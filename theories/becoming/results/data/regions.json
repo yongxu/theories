@@ -2024,7 +2024,7 @@
     "standings-not-read-off-the-occurrence-model": {
       "region": "root",
       "base": "grammar",
-      "note": "UnreadStandings DU: the occurrence model's selected relations agree at a finer unit, so for k ≠ 1 no reading gives a positive standing in both; in still worlds every relabelling keeping sign and order, so none up to a unit"
+      "note": "UnreadStandings DU: the occurrence model's selected relations agree at a finer unit, so for k ≠ 1 no reading gives a positive standing in both; in still worlds every relabelling keeping sign and order, so none up to a unit; with exchange too, on any class holding two premised worlds with taking"
     },
     "steps-met-again-after-a-fall": {
       "region": "collective",
@@ -5431,7 +5431,12 @@
     "Becoming.UnreadStandings": {
       "region": "root",
       "base": "grammar",
-      "note": "DU: what the occurrence model leaves free in the standings (01 §8.6): atFinerUnit_agree, standing_not_read, stillAt_relabel_agree, standing_not_read_up_to_unit"
+      "note": "DU: what the occurrence model leaves free in the standings (01 §8.6): atFinerUnit_agree, standing_not_read, stillAt_relabel_agree, standing_not_read_up_to_unit, not_read_up_to_unit_of_pair"
+    },
+    "Becoming.UnreadUnderExchange": {
+      "region": "root",
+      "base": "grammar",
+      "note": "UX: standings not read up to a unit where there is exchange (01 §8.6): two premised worlds with taking agree on every selected relation with no common factor; squared_agree, standing_not_read_up_to_unit_under_exchange"
     },
     "Becoming.Unrolling": {
       "region": "knowing",

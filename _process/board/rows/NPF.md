@@ -1,0 +1,5 @@
+---
+item: NPF
+order: 8
+---
+| **NPF: finish the names and folds rows NP and NPC left open** | Claude session (the formal vocabulary, rows NP and NPC), 30 Nov; scouts, implementers and readers on Opus (AI-written) | Claimed at Ren's word "continue and finish elegantly" ([his words](../sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md)). What it advances: each thing said once (rule 4), and names at what is proved. The open items are: theorems that only conjoin others (the per-package firewall copies and the within-layer case conjunctions); the name `NonPossessiveSupportWitnesses`; `ReplicatorThresholds`' handoff tail into `Core`; the fold of `UniversalKernel.ClassicalitySeparations` with `OperationalSpace.Classicality`; splitting `ReserveCoupledReading`; and the non-entailment from `EvidenceAboveUpkeepGainAboveOutlay`, which holds of every system. A scout surveys each item before any edit. The scope and cost go here, and an item that cannot be had on the present definitions is recorded with why. | `claude/finish-names-folds-20261130` in `.claude/worktrees/np-names-20261129` | NP and NPC studies → Lean, records, fronts |

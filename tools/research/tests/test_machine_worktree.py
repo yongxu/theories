@@ -157,6 +157,22 @@ class NewWorktreeTests(Case):
         self.assertTrue((lake / 'packages/mathlib/.git').is_dir())
         self.assertEqual((lake / 'packages/aesop/Aesop.lean').read_text(), '-- aesop\n')
 
+    def test_a_clone_of_read_only_packages_is_writable_and_the_main_checkouts_stay_read_only(self):
+        if self.tool.cloner() is None:
+            self.skipTest('files cannot be cloned here')
+        import subprocess as sp
+        lake = self.lake_in_main()
+        sp.run(['chmod', '-R', 'a-w', str(lake / 'packages')], check=True)
+        self.addCleanup(lambda: sp.run(['chmod', '-R', 'u+w', str(lake / 'packages')]))
+        out, path = self.new('feature', lake=True)
+        mine = path / self.tool.LEAN / '.lake'
+        self.assertIn('made writable', out['lake']['packages'])
+        (mine / 'packages' / self.tool.MATHLIB_BUILT).write_bytes(b'rebuilt here')
+        (mine / 'packages/aesop/New.lean').write_text('-- new\n')
+        self.assertEqual((lake / 'packages' / self.tool.MATHLIB_BUILT).read_bytes(), b'olean')
+        self.assertFalse((lake / 'packages' / self.tool.MATHLIB_BUILT).stat().st_mode & 0o222)
+        self.assertNotIn('made writable', out['lake']['build'])
+
     def test_a_mathlib_that_is_not_built_is_not_cloned_and_what_is_there_is_left(self):
         if self.tool.cloner() is None:
             self.skipTest('files cannot be cloned here')

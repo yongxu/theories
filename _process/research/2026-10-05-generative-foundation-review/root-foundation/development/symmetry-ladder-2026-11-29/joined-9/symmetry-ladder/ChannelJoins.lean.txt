@@ -1,0 +1,693 @@
+import StableJoin
+import KrausFreedom
+import Mathlib.FieldTheory.IsAlgClosed.Spectrum
+import Mathlib.RepresentationTheory.Basic
+
+/-!
+# Channel joins: powers, everything kept, and symmetry (row CJ)
+
+*AI-written, 30 November 2026, by board row CJ at Ren's word "push the frontier further". A study
+file of row SY (`joined-9/`), not registered.*
+
+The sixth part of row SY built three files on Kraus channels: `IteratedChannel` (CHI, the iterated
+channels and the stable set), `PeripheralSpectrum` (RAH, the peripheral and decaying parts), and
+`KrausFreedom` (KRA, the Kraus freedom, covariance, and zero gap everywhere). Its register
+(`review/REGISTER-SIX.md`, section B) names the joins across them that were not made: J2, J3 and
+J5, and K1 among KRA's entries. This file makes them, importing `StableJoin` (J1, which imports
+the first two) and `KrausFreedom`. Each theorem about channels is for every Kraus channel `Φ` on
+`n × n` complex matrices, on any finite index type, with the premises its statement shows; the
+lemmas on matrices and submodules carry their own.
+
+1. **One map, one pair of parts (K1).** Two Kraus families with the same map have the same
+   peripheral part and the same decaying part (`peripheral_decaying_eq_of_apply_eq`), a rewrite by
+   KRA's `adjoint_eq_of_apply_eq`.
+2. **Powers keep the two parts (J2).** For every `k`, the `(k + 1)`-fold channel has the same
+   peripheral part and the same decaying part as `Φ` (`peripheral_decaying_iterChannel_succ`).
+   The peripheral part of `Φ` lies in that of every power and the decaying part of `Φ` in that of
+   every positive power, each by a short argument; both pairs split the matrices
+   (`isCompl_peripheral_decaying`), so the two inclusions are equalities (`eq_of_le_of_isCompl`).
+   No generalized eigenspace is opened. The 0-fold channel is the identity, so every matrix is
+   peripheral for it (`peripheral_iterChannel_zero`), and it has both parts of `Φ` exactly where
+   `Φ` is a unitary conjugation (`peripheral_decaying_iterChannel_zero_iff_conj`, below; the
+   peripheral half alone is `peripheral_iterChannel_zero_eq_iff_conj`). A matrix decays exactly
+   where its images under the dual maps of the iterated channels, `(iterChannel Φ k).adjoint A`,
+   tend to `0` (`mem_decaying_iff_iterChannel`, a rewrite of the definition by CHI's
+   `iterChannel_adjoint_eq`). The dual map of the `(k + 1)`-fold channel has as spectrum the
+   `(k + 1)`-th powers of the spectrum of `Φ`'s dual map
+   (`spectrum_adjointLin_iterChannel_succ`, Mathlib's spectral mapping for powers), and the same
+   holds for the part of modulus one (`peripheral_spectrum_iterChannel_succ`).
+3. **Everything kept is a unitary conjugation (J3).** Every matrix is stable exactly where every
+   matrix has zero gap (`stableZeroGap_eq_top_iff`). Every matrix is peripheral exactly where the
+   channel is a unitary conjugation (`peripheral_eq_top_iff_conj`): one way, the peripheral part
+   is then trivially closed under products, so it lies in the stable set
+   (`peripheral_le_stable_iff_mul`), and KRA's `zeroGap_eq_top_iff_conj` closes it; the other
+   way, a unitary conjugation keeps the energy (`energy_conj`), so nothing nonzero decays
+   (`decaying_eq_bot_of_conj`). So nothing decays exactly where the channel is a unitary
+   conjugation (`decaying_eq_bot_iff_conj`); every eigenvalue of the dual map has modulus one
+   exactly there (`spectrum_norm_eq_one_iff_conj`); and a positive power of a channel is a
+   unitary conjugation exactly where the channel is one (`conj_iff_iterChannel_succ`), which with
+   KRA's theorem is the register's `zeroGap_iterChannel_succ_eq_top_iff`.
+4. **A unitary symmetry keeps the sets (J5).** Let `Uᴴ * U = 1` and `Φ` covariant under `U`:
+   `Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ` for every `X`. Then the dual map commutes with the
+   conjugation (`adjoint_conj_of_covariant`, from KRA's `covariant_conjTranspose_iff` and trace
+   duality), the gap is carried along (`gap_conj_of_covariant`), and `A ↦ U * A * Uᴴ` carries each
+   of the zero-gap set, the stable set, the multiplicative domain, the peripheral part and the
+   decaying part onto itself: `U * A * Uᴴ` is in it exactly where `A` is
+   (`covariant_keeps_sets`). This is stronger than the register's end form, which asked "into" for
+   four sets.
+5. **The symmetry group and its representation.** The unitaries under which `Φ` is covariant form
+   a subgroup of Mathlib's group of unitary `n × n` matrices (`symmetryGroup`: `1`, products by
+   `covariant_mul`, inverses by `covariant_conjTranspose_self`). Conjugation is a representation of
+   it on the matrices (`conjRep`, in Mathlib's `Representation`), which the dual map intertwines
+   (`adjointLin_comp_conjRep`). Every symmetry carries each eigenspace of the dual map onto itself
+   (`conjRep_mem_eigenspace_iff`), and each of the five sets onto itself
+   (`symmetryGroup_keeps_sets`).
+-/
+
+namespace SymmetryLadderI.ChannelJoins
+
+open Matrix QuantumOperatorLayer Filter Topology
+open scoped Matrix
+open SymmetryLadderI SymmetryLadderI.Peripheral SymmetryLadderI.Iterated
+
+attribute [local instance] SymmetryLadderI.instFDMatrix
+
+section SameMap
+
+variable {ι κ n : Type*} [Fintype ι] [Fintype κ] [Fintype n] [DecidableEq n]
+
+/-- Two Kraus channels with one map have one dual map as a linear map (KRA's
+`adjoint_eq_of_apply_eq`). No premise beyond the equal maps. -/
+theorem adjointLin_eq_of_apply_eq {Φ : KrausChannel ι n n} {Ψ : KrausChannel κ n n}
+    (h : ∀ X, Φ.apply X = Ψ.apply X) : adjointLin Φ = adjointLin Ψ :=
+  LinearMap.ext fun Y => congrFun (SymmetryLadderKraus.adjoint_eq_of_apply_eq h) Y
+
+/-- **K1. Two Kraus channels with one map have one peripheral part and one decaying part**, on any
+finite index types. Both parts are defined from the dual map, which the map fixes. With KRA's
+`exists_krausChannel_of_apply_eq` this covers a bare family with that map; with KRA's
+`gap_sets_eq_of_apply_eq` it completes the critic's join 4. -/
+theorem peripheral_decaying_eq_of_apply_eq {Φ : KrausChannel ι n n} {Ψ : KrausChannel κ n n}
+    (h : ∀ X, Φ.apply X = Ψ.apply X) :
+    peripheral Φ = peripheral Ψ ∧ decaying Φ = decaying Ψ := by
+  refine ⟨?_, ?_⟩
+  · unfold peripheral
+    rw [adjointLin_eq_of_apply_eq h]
+  · ext A
+    rw [mem_decaying, mem_decaying, SymmetryLadderKraus.adjoint_eq_of_apply_eq h]
+
+end SameMap
+
+section Powers
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- The dual map of the `k`-fold channel, as a linear map, is the `k`-th power of the dual map. -/
+theorem adjointLin_iterChannel (Φ : KrausChannel ι n n) (k : ℕ) :
+    adjointLin (iterChannel Φ k) = adjointLin Φ ^ k :=
+  LinearMap.ext fun Y => by
+    show (iterChannel Φ k).adjoint Y = (adjointLin Φ ^ k) Y
+    rw [iterChannel_adjoint_eq, iterate_adjoint_eq]
+
+/-- `j` steps of the `k`-fold channel's dual map are `k * j` steps of the dual map. -/
+theorem iterate_adjoint_iterChannel (Φ : KrausChannel ι n n) (k j : ℕ) (A : Matrix n n ℂ) :
+    (iterChannel Φ k).adjoint^[j] A = Φ.adjoint^[k * j] A := by
+  rw [iterChannel_adjoint_eq, Function.iterate_mul]
+
+/-- **J2 (b). A matrix decays exactly where its images under the iterated channels tend to `0`**,
+for every channel: images under their dual maps, `(iterChannel Φ k).adjoint A`. A rewrite of the
+definition by `iterChannel_adjoint_eq`. -/
+theorem mem_decaying_iff_iterChannel (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ decaying Φ ↔ Tendsto (fun k : ℕ => (iterChannel Φ k).adjoint A) atTop (𝓝 0) := by
+  rw [mem_decaying]
+  simp only [iterChannel_adjoint_eq]
+
+/-- **The peripheral part of a channel lies in that of each of its powers**, the 0-fold one
+included: an eigenvector for `μ` with `‖μ‖ = 1` is one for `μ ^ k` under `k` steps. -/
+theorem peripheral_le_iterChannel (Φ : KrausChannel ι n n) (k : ℕ) :
+    peripheral Φ ≤ peripheral (iterChannel Φ k) := by
+  refine iSup_le fun μ => ?_
+  intro A hA
+  have hA' : Φ.adjoint A = (μ : ℂ) • A := Module.End.mem_eigenspace_iff.mp hA
+  refine mem_peripheral_of_eigen (iterChannel Φ k) (μ := (μ : ℂ) ^ k) ?_ ?_
+  · rw [norm_pow, μ.2, one_pow]
+  · rw [iterChannel_adjoint_eq]
+    exact iterate_adjoint_of_eigen Φ hA' k
+
+/-- **The decaying part of a channel lies in that of each of its positive powers**: the iterates
+of the `(k + 1)`-fold channel are a subsequence of those of `Φ`. -/
+theorem decaying_le_iterChannel (Φ : KrausChannel ι n n) (k : ℕ) :
+    decaying Φ ≤ decaying (iterChannel Φ (k + 1)) := by
+  intro A hA
+  rw [mem_decaying] at hA ⊢
+  have ht : Tendsto (fun j : ℕ => (k + 1) * j) atTop atTop :=
+    tendsto_atTop_mono (fun j => Nat.le_mul_of_pos_left j (Nat.succ_pos k)) tendsto_id
+  exact (hA.comp ht).congr fun j => (iterate_adjoint_iterChannel Φ (k + 1) j A).symm
+
+/-- **Two splittings, the first inside the second part by part, are equal.** If `P ⊕ D` and
+`P' ⊕ D'` both split `V` (`IsCompl`), with `P ≤ P'` and `D ≤ D'`, then `P = P'` and `D = D'`: an
+`x ∈ P'` is `p + d` with `p ∈ P` and `d ∈ D`, and `d = x - p` lies in `P' ⊓ D' = ⊥`. -/
+theorem eq_of_le_of_isCompl {V : Type*} [AddCommGroup V] [Module ℂ V]
+    {P D P' D' : Submodule ℂ V} (h : IsCompl P D) (h' : IsCompl P' D') (hP : P ≤ P')
+    (hD : D ≤ D') : P = P' ∧ D = D' := by
+  have key : ∀ {Q E Q' E' : Submodule ℂ V}, IsCompl Q E → Disjoint Q' E' → Q ≤ Q' → E ≤ E' →
+      Q' ≤ Q := by
+    intro Q E Q' E' hc hd hQ hE x hx
+    have hx' : x ∈ Q ⊔ E := by
+      rw [hc.sup_eq_top]
+      exact Submodule.mem_top
+    obtain ⟨p, hp, d, hd', rfl⟩ := Submodule.mem_sup.mp hx'
+    have hdQ' : d ∈ Q' := by
+      have := Q'.sub_mem hx (hQ hp)
+      rwa [add_sub_cancel_left] at this
+    have hd0 : d = 0 := (Submodule.disjoint_def.mp hd) d hdQ' (hE hd')
+    rw [hd0, add_zero]
+    exact hp
+  exact ⟨le_antisymm hP (key h h'.disjoint hP hD),
+    le_antisymm hD (key h.symm h'.symm.disjoint hD hP)⟩
+
+/-- **J2 (a). Every positive power of a channel has its peripheral part and its decaying part.**
+For every channel and every `k`: the `(k + 1)`-fold channel `iterChannel Φ (k + 1)` has the same
+peripheral part and the same decaying part as `Φ`. The two inclusions
+(`peripheral_le_iterChannel`, `decaying_le_iterChannel`) between two splittings of the matrices
+(`isCompl_peripheral_decaying`) are equalities (`eq_of_le_of_isCompl`). At the 0-fold power it
+holds exactly where `Φ` is a unitary conjugation (`peripheral_decaying_iterChannel_zero_iff_conj`).
+-/
+theorem peripheral_decaying_iterChannel_succ (Φ : KrausChannel ι n n) (k : ℕ) :
+    peripheral (iterChannel Φ (k + 1)) = peripheral Φ ∧
+      decaying (iterChannel Φ (k + 1)) = decaying Φ := by
+  obtain ⟨h1, h2⟩ := eq_of_le_of_isCompl (isCompl_peripheral_decaying Φ)
+    (isCompl_peripheral_decaying (iterChannel Φ (k + 1)))
+    (peripheral_le_iterChannel Φ (k + 1)) (decaying_le_iterChannel Φ k)
+  exact ⟨h1.symm, h2.symm⟩
+
+/-- **The 0-fold channel keeps every matrix.** Its dual map is the identity, so every matrix is
+peripheral for it. `peripheral_decaying_iterChannel_succ` holds at the 0-fold power exactly where
+`Φ` is a unitary conjugation (`peripheral_decaying_iterChannel_zero_iff_conj`). -/
+theorem peripheral_iterChannel_zero (Φ : KrausChannel ι n n) :
+    peripheral (iterChannel Φ 0) = ⊤ :=
+  eq_top_iff.mpr fun A _ => mem_peripheral_of_eigen (iterChannel Φ 0) norm_one (by
+    rw [iterChannel_adjoint_eq, Function.iterate_zero_apply, one_smul])
+
+/-- **J2 (c). The spectrum of a positive power's dual map is the powers of the spectrum**, for every
+channel: Mathlib's spectral mapping for powers over `ℂ` (`spectrum.map_pow_of_pos`), at
+`adjointLin (iterChannel Φ (k + 1)) = adjointLin Φ ^ (k + 1)`. -/
+theorem spectrum_adjointLin_iterChannel_succ (Φ : KrausChannel ι n n) (k : ℕ) :
+    spectrum ℂ (adjointLin (iterChannel Φ (k + 1))) =
+      (fun μ => μ ^ (k + 1)) '' spectrum ℂ (adjointLin Φ) := by
+  rw [adjointLin_iterChannel]
+  exact spectrum.map_pow_of_pos (adjointLin Φ) (Nat.succ_pos k)
+
+/-- **The same for the part of modulus one**: the spectrum of modulus one of a positive power's
+dual map is the `(k + 1)`-th powers of the spectrum of modulus one of `Φ`'s, since
+`‖μ ^ (k + 1)‖ = 1` exactly where `‖μ‖ = 1`. -/
+theorem peripheral_spectrum_iterChannel_succ (Φ : KrausChannel ι n n) (k : ℕ) :
+    {ν | ν ∈ spectrum ℂ (adjointLin (iterChannel Φ (k + 1))) ∧ ‖ν‖ = 1} =
+      (fun μ => μ ^ (k + 1)) '' {μ | μ ∈ spectrum ℂ (adjointLin Φ) ∧ ‖μ‖ = 1} := by
+  rw [spectrum_adjointLin_iterChannel_succ]
+  ext ν
+  simp only [Set.mem_setOf_eq, Set.mem_image]
+  constructor
+  · rintro ⟨⟨μ, hμ, rfl⟩, h1⟩
+    refine ⟨μ, ⟨hμ, ?_⟩, rfl⟩
+    rw [norm_pow] at h1
+    exact (pow_eq_one_iff_of_nonneg (norm_nonneg μ) (Nat.succ_ne_zero k)).mp h1
+  · rintro ⟨μ, ⟨hμ, h1⟩, rfl⟩
+    exact ⟨⟨μ, hμ, rfl⟩, by rw [norm_pow, h1, one_pow]⟩
+
+end Powers
+
+section Everything
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- **J3 (a). Every matrix is stable exactly where every matrix has zero gap**, for every channel.
+The stable set lies in the zero-gap set; if every matrix has zero gap, so does every iterate. -/
+theorem stableZeroGap_eq_top_iff (Φ : KrausChannel ι n n) :
+    stableZeroGap Φ = ⊤ ↔ zeroGap Φ = ⊤ := by
+  constructor
+  · intro h
+    exact eq_top_iff.mpr fun A _ => (mem_zeroGap Φ A).mpr
+      (gap_zero_of_mem_stable Φ (by rw [h]; exact Algebra.mem_top))
+  · intro h
+    exact eq_top_iff.mpr fun A _ => (mem_stableZeroGap Φ A).mpr fun k =>
+      (mem_zeroGap Φ _).mp (by rw [h]; exact Algebra.mem_top)
+
+/-- The dual map of a channel whose map is a unitary conjugation `X ↦ U * X * Uᴴ` is
+`Y ↦ Uᴴ * Y * U`, whatever its Kraus family (KRA's `adjoint_eq_of_apply_eq`, against
+`conjChannel`). -/
+theorem adjoint_eq_of_conj (Φ : KrausChannel ι n n) {U : Matrix n n ℂ} (hU : Uᴴ * U = 1)
+    (h : ∀ X, Φ.apply X = U * X * Uᴴ) (Y : Matrix n n ℂ) : Φ.adjoint Y = Uᴴ * Y * U := by
+  have h' : ∀ X, Φ.apply X = (conjChannel U hU).apply X := fun X => by
+    rw [h X]
+    show U * X * Uᴴ = ∑ _ : Unit, U * X * Uᴴ
+    rw [Fintype.sum_unique]
+  rw [congrFun (SymmetryLadderKraus.adjoint_eq_of_apply_eq h') Y]
+  show ∑ _ : Unit, Uᴴ * Y * U = Uᴴ * Y * U
+  rw [Fintype.sum_unique]
+
+/-- **A unitary conjugation keeps the energy**: `energy (Uᴴ * Y * U) = energy Y` where
+`Uᴴ * U = 1`. -/
+theorem energy_conj {U : Matrix n n ℂ} (hU : Uᴴ * U = 1) (Y : Matrix n n ℂ) :
+    energy (Uᴴ * Y * U) = energy Y := by
+  have hU' : U * Uᴴ = 1 := mul_eq_one_comm.mp hU
+  have e : (Uᴴ * Y * U)ᴴ * (Uᴴ * Y * U) = Uᴴ * (Yᴴ * Y) * U := by
+    rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose]
+    calc Uᴴ * (Yᴴ * U) * (Uᴴ * Y * U) = Uᴴ * Yᴴ * (U * Uᴴ) * Y * U := by
+          simp only [Matrix.mul_assoc]
+      _ = Uᴴ * (Yᴴ * Y) * U := by rw [hU', Matrix.mul_one, Matrix.mul_assoc Uᴴ Yᴴ Y]
+  show ((Uᴴ * Y * U)ᴴ * (Uᴴ * Y * U)).trace.re = (Yᴴ * Y).trace.re
+  rw [e, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hU', Matrix.one_mul]
+
+omit [DecidableEq n] in
+/-- The energy is continuous: it is `∑ j, ∑ i, ‖Z i j‖ ^ 2` (`energy_eq_sum`). -/
+theorem continuous_energy : Continuous (energy : Matrix n n ℂ → ℝ) := by
+  have e : (energy : Matrix n n ℂ → ℝ) = fun Z => ∑ j, ∑ i, ‖Z i j‖ ^ 2 := funext energy_eq_sum
+  rw [e]
+  exact continuous_finsetSum _ fun j _ => continuous_finsetSum _ fun i _ =>
+    (continuous_id.matrix_elem i j).norm.pow 2
+
+/-- **Under a unitary conjugation nothing decays**: if `Φ.apply X = U * X * Uᴴ` for every `X`, with
+`Uᴴ * U = 1`, then `decaying Φ = ⊥`. Each iterate has the energy of `A` (`energy_conj`), and the
+energy is continuous, so a decaying `A` has energy `0`. -/
+theorem decaying_eq_bot_of_conj (Φ : KrausChannel ι n n) {U : Matrix n n ℂ} (hU : Uᴴ * U = 1)
+    (h : ∀ X, Φ.apply X = U * X * Uᴴ) : decaying Φ = ⊥ := by
+  refine eq_bot_iff.mpr fun A hA => ?_
+  rw [Submodule.mem_bot]
+  have hE : ∀ k, energy (Φ.adjoint^[k] A) = energy A := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+        rw [Function.iterate_succ_apply', adjoint_eq_of_conj Φ hU h, energy_conj hU, ih]
+  have l := (continuous_energy.tendsto 0).comp ((mem_decaying Φ A).mp hA)
+  have l' : Tendsto (fun _ : ℕ => energy A) atTop (𝓝 (energy (0 : Matrix n n ℂ))) :=
+    l.congr fun k => hE k
+  have e0 : energy A = energy (0 : Matrix n n ℂ) := tendsto_nhds_unique tendsto_const_nhds l'
+  have z : energy (0 : Matrix n n ℂ) = 0 := by simp [energy]
+  by_contra hA0
+  have hp := energy_pos hA0
+  linarith
+
+/-- **J3 (b). Every matrix is peripheral exactly where the channel is a unitary conjugation**, for
+every channel. One way: if every matrix is peripheral, the peripheral part is closed under
+products, so it lies in the stable set (`peripheral_le_stable_iff_mul`), every matrix is stable,
+every matrix has zero gap (`stableZeroGap_eq_top_iff`), and KRA's `zeroGap_eq_top_iff_conj` gives
+the unitary. The other way: nothing decays (`decaying_eq_bot_of_conj`), and the two parts split
+the matrices (`isCompl_peripheral_decaying`). -/
+theorem peripheral_eq_top_iff_conj (Φ : KrausChannel ι n n) :
+    peripheral Φ = ⊤ ↔ ∃ U : Matrix n n ℂ, Uᴴ * U = 1 ∧ ∀ X, Φ.apply X = U * X * Uᴴ := by
+  constructor
+  · intro h
+    have hle : peripheral Φ ≤ Subalgebra.toSubmodule (stableZeroGap Φ) :=
+      (peripheral_le_stable_iff_mul Φ).mpr fun A _ B _ => by
+        rw [h]
+        exact Submodule.mem_top
+    have hs : stableZeroGap Φ = ⊤ := by
+      refine eq_top_iff.mpr fun A _ => ?_
+      have hA : A ∈ peripheral Φ := by
+        rw [h]
+        exact Submodule.mem_top
+      exact hle hA
+    exact (SymmetryLadderKraus.zeroGap_eq_top_iff_conj Φ).mp ((stableZeroGap_eq_top_iff Φ).mp hs)
+  · rintro ⟨U, hU, h⟩
+    have hc := (isCompl_peripheral_decaying Φ).sup_eq_top
+    rwa [decaying_eq_bot_of_conj Φ hU h, sup_bot_eq] at hc
+
+/-- **J3 (d). Nothing decays exactly where the channel is a unitary conjugation**, for every
+channel: the two parts split the matrices, so `decaying Φ = ⊥` exactly where
+`peripheral Φ = ⊤` (`peripheral_eq_top_iff_conj`). -/
+theorem decaying_eq_bot_iff_conj (Φ : KrausChannel ι n n) :
+    decaying Φ = ⊥ ↔ ∃ U : Matrix n n ℂ, Uᴴ * U = 1 ∧ ∀ X, Φ.apply X = U * X * Uᴴ := by
+  refine ⟨fun h => (peripheral_eq_top_iff_conj Φ).mp ?_,
+    fun ⟨U, hU, h⟩ => decaying_eq_bot_of_conj Φ hU h⟩
+  have hc := (isCompl_peripheral_decaying Φ).sup_eq_top
+  rwa [h, sup_bot_eq] at hc
+
+/-- **Every eigenvalue of the dual map has modulus one exactly where the channel is a unitary
+conjugation**, for every channel. One way: were the decaying part not `0`, the dual map, which
+keeps it (`adjoint_mem_decaying`), would have an eigenvector in it (over `ℂ`), whose eigenvalue has
+modulus below one (`norm_lt_one_of_mem_decaying_of_eigen`); so nothing decays
+(`decaying_eq_bot_iff_conj`). The other way: every matrix is peripheral
+(`peripheral_eq_top_iff_conj`), and a peripheral eigenvector has an eigenvalue of modulus one
+(`norm_eq_one_of_mem_peripheral_of_eigen`). -/
+theorem spectrum_norm_eq_one_iff_conj (Φ : KrausChannel ι n n) :
+    (∀ μ ∈ spectrum ℂ (adjointLin Φ), ‖μ‖ = 1) ↔
+      ∃ U : Matrix n n ℂ, Uᴴ * U = 1 ∧ ∀ X, Φ.apply X = U * X * Uᴴ := by
+  constructor
+  · intro hs
+    refine (decaying_eq_bot_iff_conj Φ).mp ?_
+    by_contra hW
+    have hinv : ∀ x ∈ decaying Φ, adjointLin Φ x ∈ decaying Φ :=
+      fun x hx => adjoint_mem_decaying Φ hx
+    haveI : Nontrivial ↥(decaying Φ) := Submodule.nontrivial_iff_ne_bot.mpr hW
+    obtain ⟨ν, hν⟩ := Module.End.exists_eigenvalue ((adjointLin Φ).restrict hinv)
+    obtain ⟨w, hw⟩ := hν.exists_hasEigenvector
+    have hw' := Module.End.hasEigenvector_iff.mp hw
+    have hwe : Φ.adjoint (w : Matrix n n ℂ) = ν • (w : Matrix n n ℂ) :=
+      congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hw'.1)
+    have hw0 : (w : Matrix n n ℂ) ≠ 0 := fun h0 => hw'.2 (Subtype.ext h0)
+    have h2 := norm_lt_one_of_mem_decaying_of_eigen Φ hw0 hwe w.2
+    have hmem : ν ∈ spectrum ℂ (adjointLin Φ) :=
+      Module.End.hasEigenvalue_iff_mem_spectrum.mp
+        (Module.End.hasEigenvalue_of_hasEigenvector
+          (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr hwe, hw0⟩))
+    rw [hs ν hmem] at h2
+    exact lt_irrefl _ h2
+  · intro hc μ hμ
+    obtain ⟨w, hw⟩ := (Module.End.hasEigenvalue_iff_mem_spectrum.mpr hμ).exists_hasEigenvector
+    have hw' := Module.End.hasEigenvector_iff.mp hw
+    have hP : w ∈ peripheral Φ := by
+      rw [(peripheral_eq_top_iff_conj Φ).mpr hc]
+      exact Submodule.mem_top
+    exact norm_eq_one_of_mem_peripheral_of_eigen Φ hw'.2
+      (Module.End.mem_eigenspace_iff.mp hw'.1) hP
+
+/-- **J3 (c), as conjugations. A positive power of a channel is a unitary conjugation exactly where
+the channel is one**, for every channel and every `k`: both sides are "every matrix is peripheral"
+(`peripheral_eq_top_iff_conj`), and the power has the channel's peripheral part
+(`peripheral_decaying_iterChannel_succ`). -/
+theorem conj_iff_iterChannel_succ (Φ : KrausChannel ι n n) (k : ℕ) :
+    (∃ U : Matrix n n ℂ, Uᴴ * U = 1 ∧ ∀ X, (iterChannel Φ (k + 1)).apply X = U * X * Uᴴ) ↔
+      ∃ U : Matrix n n ℂ, Uᴴ * U = 1 ∧ ∀ X, Φ.apply X = U * X * Uᴴ := by
+  rw [← peripheral_eq_top_iff_conj, ← peripheral_eq_top_iff_conj,
+    (peripheral_decaying_iterChannel_succ Φ k).1]
+
+/-- **J3 (c). The zero-gap set of a positive power is everything exactly where that of the channel
+is**, for every channel: KRA's `zeroGap_eq_top_iff_conj` on both sides, and
+`conj_iff_iterChannel_succ`. -/
+theorem zeroGap_iterChannel_succ_eq_top_iff (Φ : KrausChannel ι n n) (k : ℕ) :
+    zeroGap (iterChannel Φ (k + 1)) = ⊤ ↔ zeroGap Φ = ⊤ := by
+  rw [SymmetryLadderKraus.zeroGap_eq_top_iff_conj, SymmetryLadderKraus.zeroGap_eq_top_iff_conj]
+  exact conj_iff_iterChannel_succ Φ k
+
+/-- **The 0-fold channel has the peripheral part of `Φ` exactly where `Φ` is a unitary
+conjugation**: its peripheral part is everything (`peripheral_iterChannel_zero`), and
+`peripheral_eq_top_iff_conj`. The form with both parts is
+`peripheral_decaying_iterChannel_zero_iff_conj`. -/
+theorem peripheral_iterChannel_zero_eq_iff_conj (Φ : KrausChannel ι n n) :
+    peripheral (iterChannel Φ 0) = peripheral Φ ↔
+      ∃ U : Matrix n n ℂ, Uᴴ * U = 1 ∧ ∀ X, Φ.apply X = U * X * Uᴴ := by
+  rw [peripheral_iterChannel_zero, eq_comm, peripheral_eq_top_iff_conj]
+
+/-- **Where the positive power is needed, exactly.** The 0-fold channel has both the peripheral
+part and the decaying part of `Φ` exactly where `Φ` is a unitary conjugation: its decaying part is
+`0`, since its peripheral part is everything, and `decaying_eq_bot_iff_conj`. So
+`peripheral_decaying_iterChannel_succ` fails at the 0-fold power exactly for the channels that are
+not unitary conjugations. -/
+theorem peripheral_decaying_iterChannel_zero_iff_conj (Φ : KrausChannel ι n n) :
+    (peripheral (iterChannel Φ 0) = peripheral Φ ∧ decaying (iterChannel Φ 0) = decaying Φ) ↔
+      ∃ U : Matrix n n ℂ, Uᴴ * U = 1 ∧ ∀ X, Φ.apply X = U * X * Uᴴ := by
+  refine ⟨fun h => (peripheral_iterChannel_zero_eq_iff_conj Φ).mp h.1, fun hc =>
+    ⟨(peripheral_iterChannel_zero_eq_iff_conj Φ).mpr hc, ?_⟩⟩
+  have h0 := (isCompl_peripheral_decaying (iterChannel Φ 0)).inf_eq_bot
+  rw [peripheral_iterChannel_zero, top_inf_eq] at h0
+  rw [h0, (decaying_eq_bot_iff_conj Φ).mpr hc]
+
+end Everything
+
+section Symmetry
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- Conjugation by `U`, `A ↦ U * A * Uᴴ`, as a linear map. -/
+noncomputable def conjLin (U : Matrix n n ℂ) : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ where
+  toFun A := U * A * Uᴴ
+  map_add' A B := by rw [Matrix.mul_add, Matrix.add_mul]
+  map_smul' c A := by rw [RingHom.id_apply, Matrix.mul_smul, Matrix.smul_mul]
+
+omit [DecidableEq n] in
+theorem conjLin_apply (U A : Matrix n n ℂ) : conjLin U A = U * A * Uᴴ := rfl
+
+/-- `(U * B * Uᴴ)ᴴ * (U * B * Uᴴ) = U * (Bᴴ * B) * Uᴴ` where `Uᴴ * U = 1`. -/
+theorem conj_gram {U : Matrix n n ℂ} (hU : Uᴴ * U = 1) (B : Matrix n n ℂ) :
+    (U * B * Uᴴ)ᴴ * (U * B * Uᴴ) = U * (Bᴴ * B) * Uᴴ := by
+  rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose]
+  calc U * (Bᴴ * Uᴴ) * (U * B * Uᴴ) = U * Bᴴ * (Uᴴ * U) * B * Uᴴ := by
+        simp only [Matrix.mul_assoc]
+    _ = U * (Bᴴ * B) * Uᴴ := by rw [hU, Matrix.mul_one, Matrix.mul_assoc U Bᴴ B]
+
+omit [DecidableEq n] in
+/-- `(U * A * Uᴴ)ᴴ = U * Aᴴ * Uᴴ`. No premise. -/
+theorem conj_conjTranspose (U A : Matrix n n ℂ) : (U * A * Uᴴ)ᴴ = U * Aᴴ * Uᴴ := by
+  rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc]
+
+/-- `Uᴴ * (U * A * Uᴴ) * (Uᴴ)ᴴ = A` where `Uᴴ * U = 1`. -/
+theorem conj_back {U : Matrix n n ℂ} (hU : Uᴴ * U = 1) (A : Matrix n n ℂ) :
+    Uᴴ * (U * A * Uᴴ) * (Uᴴ)ᴴ = A := by
+  rw [conjTranspose_conjTranspose]
+  simp only [← Matrix.mul_assoc]
+  rw [hU, Matrix.one_mul, Matrix.mul_assoc, hU, Matrix.mul_one]
+
+/-- **The symmetry's inverse is a symmetry.** If `Uᴴ * U = 1` and `Φ` is covariant under `U`, then
+`Uᴴ` is unitary and `Φ` is covariant under it (KRA's `covariant_conjTranspose_iff`). -/
+theorem covariant_conjTranspose_self (Φ : KrausChannel ι n n) {U : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ) :
+    (Uᴴ)ᴴ * Uᴴ = 1 ∧ ∀ X, Φ.apply (Uᴴ * X * (Uᴴ)ᴴ) = Uᴴ * Φ.apply X * (Uᴴ)ᴴ := by
+  refine ⟨by rw [conjTranspose_conjTranspose]; exact mul_eq_one_comm.mp hU, fun X => ?_⟩
+  rw [conjTranspose_conjTranspose]
+  exact (SymmetryLadderKraus.covariant_conjTranspose_iff Φ hU).mp hcov X
+
+/-- **The product of two symmetries is a symmetry**: a channel covariant under `U` and under `V`
+is covariant under `U * V`. No premise on `U` or `V`. It gives the products of `symmetryGroup`. -/
+theorem covariant_mul (Φ : KrausChannel ι n n) {U V : Matrix n n ℂ}
+    (hU : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ)
+    (hV : ∀ X, Φ.apply (V * X * Vᴴ) = V * Φ.apply X * Vᴴ) (X : Matrix n n ℂ) :
+    Φ.apply (U * V * X * (U * V)ᴴ) = U * V * Φ.apply X * (U * V)ᴴ := by
+  have e1 : U * V * X * (U * V)ᴴ = U * (V * X * Vᴴ) * Uᴴ := by
+    rw [conjTranspose_mul]
+    simp only [Matrix.mul_assoc]
+  have e2 : U * V * Φ.apply X * (U * V)ᴴ = U * (V * Φ.apply X * Vᴴ) * Uᴴ := by
+    rw [conjTranspose_mul]
+    simp only [Matrix.mul_assoc]
+  rw [e1, e2, hU, hV]
+
+/-- **The dual map commutes with a unitary symmetry.** If `Uᴴ * U = 1` and `Φ` is covariant under
+`U`, then `Φ.adjoint (U * Y * Uᴴ) = U * Φ.adjoint Y * Uᴴ`: by trace duality
+(`KrausChannel.trace_mul_adjoint_eq`) and covariance under `Uᴴ` (KRA's
+`covariant_conjTranspose_iff`). -/
+theorem adjoint_conj_of_covariant (Φ : KrausChannel ι n n) {U : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ)
+    (Y : Matrix n n ℂ) : Φ.adjoint (U * Y * Uᴴ) = U * Φ.adjoint Y * Uᴴ := by
+  have hinv := (SymmetryLadderKraus.covariant_conjTranspose_iff Φ hU).mp hcov
+  refine Matrix.ext_iff_trace_mul_left.mpr fun X => ?_
+  have s1 : Φ.apply X * (U * Y * Uᴴ) = Φ.apply X * U * Y * Uᴴ := by
+    simp only [Matrix.mul_assoc]
+  have s2 : Uᴴ * (Φ.apply X * U * Y) = Uᴴ * Φ.apply X * U * Y := by
+    simp only [Matrix.mul_assoc]
+  have s3 : Uᴴ * X * U * Φ.adjoint Y = Uᴴ * (X * U * Φ.adjoint Y) := by
+    simp only [Matrix.mul_assoc]
+  have s4 : X * U * Φ.adjoint Y * Uᴴ = X * (U * Φ.adjoint Y * Uᴴ) := by
+    simp only [Matrix.mul_assoc]
+  calc (X * Φ.adjoint (U * Y * Uᴴ)).trace = (Φ.apply X * (U * Y * Uᴴ)).trace :=
+        Φ.trace_mul_adjoint_eq X _
+    _ = (Uᴴ * Φ.apply X * U * Y).trace := by rw [s1, Matrix.trace_mul_comm, s2]
+    _ = (Φ.apply (Uᴴ * X * U) * Y).trace := by rw [hinv X]
+    _ = (Uᴴ * X * U * Φ.adjoint Y).trace := (Φ.trace_mul_adjoint_eq _ Y).symm
+    _ = (X * (U * Φ.adjoint Y * Uᴴ)).trace := by rw [s3, Matrix.trace_mul_comm, s4]
+
+/-- The iterates of the dual map commute with a unitary symmetry. -/
+theorem iterate_adjoint_conj_of_covariant (Φ : KrausChannel ι n n) {U : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ)
+    (Y : Matrix n n ℂ) (k : ℕ) : Φ.adjoint^[k] (U * Y * Uᴴ) = U * Φ.adjoint^[k] Y * Uᴴ := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+      rw [Function.iterate_succ_apply', ih, adjoint_conj_of_covariant Φ hU hcov,
+        ← Function.iterate_succ_apply' Φ.adjoint k Y]
+
+/-- **The gap is carried along a unitary symmetry**: `gap Φ (U * A * Uᴴ) = U * gap Φ A * Uᴴ`. -/
+theorem gap_conj_of_covariant (Φ : KrausChannel ι n n) {U : Matrix n n ℂ} (hU : Uᴴ * U = 1)
+    (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ) (A : Matrix n n ℂ) :
+    gap Φ (U * A * Uᴴ) = U * gap Φ A * Uᴴ := by
+  simp only [gap, gapOf]
+  rw [conj_gram hU A, adjoint_conj_of_covariant Φ hU hcov (Aᴴ * A),
+    adjoint_conj_of_covariant Φ hU hcov A, conj_gram hU (Φ.adjoint A), Matrix.mul_sub,
+    Matrix.sub_mul]
+
+/-- A unitary symmetry carries the zero-gap set into itself. -/
+theorem conj_mem_zeroGap_of_covariant (Φ : KrausChannel ι n n) {U : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ)
+    {A : Matrix n n ℂ} (hA : A ∈ zeroGap Φ) : U * A * Uᴴ ∈ zeroGap Φ := by
+  rw [mem_zeroGap, gap_conj_of_covariant Φ hU hcov, (mem_zeroGap Φ A).mp hA, Matrix.mul_zero,
+    Matrix.zero_mul]
+
+/-- A unitary symmetry carries the stable set into itself. -/
+theorem conj_mem_stable_of_covariant (Φ : KrausChannel ι n n) {U : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ)
+    {A : Matrix n n ℂ} (hA : A ∈ stableZeroGap Φ) : U * A * Uᴴ ∈ stableZeroGap Φ :=
+  (mem_stableZeroGap Φ _).mpr fun k => by
+    rw [iterate_adjoint_conj_of_covariant Φ hU hcov A k, gap_conj_of_covariant Φ hU hcov,
+      (mem_stableZeroGap Φ A).mp hA k, Matrix.mul_zero, Matrix.zero_mul]
+
+/-- A unitary symmetry carries the multiplicative domain into itself. -/
+theorem conj_mem_multDomain_of_covariant (Φ : KrausChannel ι n n) {U : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ)
+    {A : Matrix n n ℂ} (hA : A ∈ multDomain Φ) : U * A * Uᴴ ∈ multDomain Φ := by
+  obtain ⟨h1, h2⟩ := (mem_multDomain Φ A).mp hA
+  refine (mem_multDomain Φ _).mpr ⟨?_, ?_⟩
+  · rw [gap_conj_of_covariant Φ hU hcov, h1, Matrix.mul_zero, Matrix.zero_mul]
+  · rw [conj_conjTranspose, gap_conj_of_covariant Φ hU hcov, h2, Matrix.mul_zero,
+      Matrix.zero_mul]
+
+/-- A unitary symmetry carries each eigenspace of the dual map into itself: if
+`Φ.adjoint A = μ • A`, then `Φ.adjoint (U * A * Uᴴ) = μ • (U * A * Uᴴ)`
+(`adjoint_conj_of_covariant`). -/
+theorem conj_mem_eigenspace_of_covariant (Φ : KrausChannel ι n n) {U : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ) {μ : ℂ}
+    {A : Matrix n n ℂ} (hA : A ∈ (adjointLin Φ).eigenspace μ) :
+    U * A * Uᴴ ∈ (adjointLin Φ).eigenspace μ := by
+  have hA' : Φ.adjoint A = μ • A := Module.End.mem_eigenspace_iff.mp hA
+  refine Module.End.mem_eigenspace_iff.mpr ?_
+  show Φ.adjoint (U * A * Uᴴ) = μ • (U * A * Uᴴ)
+  rw [adjoint_conj_of_covariant Φ hU hcov, hA', Matrix.mul_smul, Matrix.smul_mul]
+
+/-- A unitary symmetry carries the peripheral part into itself: it carries each eigenspace into
+itself (`conj_mem_eigenspace_of_covariant`). -/
+theorem conj_mem_peripheral_of_covariant (Φ : KrausChannel ι n n) {U : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ)
+    {A : Matrix n n ℂ} (hA : A ∈ peripheral Φ) : U * A * Uᴴ ∈ peripheral Φ := by
+  have hle : peripheral Φ ≤ (peripheral Φ).comap (conjLin U) := by
+    refine iSup_le fun μ => ?_
+    intro B hB
+    exact Submodule.mem_comap.mpr
+      (Submodule.mem_iSup_of_mem μ (conj_mem_eigenspace_of_covariant Φ hU hcov hB))
+  exact hle hA
+
+/-- A unitary symmetry carries the decaying part into itself: conjugation is continuous and
+commutes with the iterates (`iterate_adjoint_conj_of_covariant`). -/
+theorem conj_mem_decaying_of_covariant (Φ : KrausChannel ι n n) {U : Matrix n n ℂ}
+    (hU : Uᴴ * U = 1) (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ)
+    {A : Matrix n n ℂ} (hA : A ∈ decaying Φ) : U * A * Uᴴ ∈ decaying Φ := by
+  rw [mem_decaying] at hA ⊢
+  have hc : Continuous fun B : Matrix n n ℂ => U * B * Uᴴ :=
+    (continuous_const.matrix_mul continuous_id).matrix_mul continuous_const
+  have l : Tendsto (fun k : ℕ => U * Φ.adjoint^[k] A * Uᴴ) atTop
+      (𝓝 (U * (0 : Matrix n n ℂ) * Uᴴ)) := (hc.tendsto 0).comp hA
+  rw [Matrix.mul_zero, Matrix.zero_mul] at l
+  exact l.congr fun k => (iterate_adjoint_conj_of_covariant Φ hU hcov A k).symm
+
+/-- A set that every unitary symmetry carries into itself is carried onto itself: the inverse
+`Uᴴ` is a symmetry (`covariant_conjTranspose_self`) and brings `U * A * Uᴴ` back to `A`
+(`conj_back`). -/
+theorem conj_mem_iff_of_into (Φ : KrausChannel ι n n) (S : Set (Matrix n n ℂ))
+    (into : ∀ V : Matrix n n ℂ, Vᴴ * V = 1 →
+      (∀ X, Φ.apply (V * X * Vᴴ) = V * Φ.apply X * Vᴴ) → ∀ A ∈ S, V * A * Vᴴ ∈ S)
+    {U : Matrix n n ℂ} (hU : Uᴴ * U = 1) (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ)
+    (A : Matrix n n ℂ) : U * A * Uᴴ ∈ S ↔ A ∈ S := by
+  obtain ⟨h1, h2⟩ := covariant_conjTranspose_self Φ hU hcov
+  refine ⟨fun h => ?_, into U hU hcov A⟩
+  have hb := into Uᴴ h1 h2 _ h
+  rwa [conj_back hU] at hb
+
+/-- **J5. A unitary symmetry keeps the gap's sets.** For every channel `Φ` and every `U` with
+`Uᴴ * U = 1` under which `Φ` is covariant (`Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ` for every
+`X`), and every matrix `A`: `U * A * Uᴴ` is in the zero-gap set, the stable set, the
+multiplicative domain, the peripheral part, or the decaying part exactly where `A` is. For all
+symmetries at once, as a group acting by `conjRep`, see `symmetryGroup_keeps_sets` and
+`adjointLin_comp_conjRep`. -/
+theorem covariant_keeps_sets (Φ : KrausChannel ι n n) {U : Matrix n n ℂ} (hU : Uᴴ * U = 1)
+    (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ) (A : Matrix n n ℂ) :
+    (U * A * Uᴴ ∈ zeroGap Φ ↔ A ∈ zeroGap Φ) ∧
+      (U * A * Uᴴ ∈ stableZeroGap Φ ↔ A ∈ stableZeroGap Φ) ∧
+      (U * A * Uᴴ ∈ multDomain Φ ↔ A ∈ multDomain Φ) ∧
+      (U * A * Uᴴ ∈ peripheral Φ ↔ A ∈ peripheral Φ) ∧
+      (U * A * Uᴴ ∈ decaying Φ ↔ A ∈ decaying Φ) :=
+  ⟨conj_mem_iff_of_into Φ (zeroGap Φ : Set (Matrix n n ℂ))
+      (fun _ hV hc _ hA => conj_mem_zeroGap_of_covariant Φ hV hc hA) hU hcov A,
+    conj_mem_iff_of_into Φ (stableZeroGap Φ : Set (Matrix n n ℂ))
+      (fun _ hV hc _ hA => conj_mem_stable_of_covariant Φ hV hc hA) hU hcov A,
+    conj_mem_iff_of_into Φ (multDomain Φ : Set (Matrix n n ℂ))
+      (fun _ hV hc _ hA => conj_mem_multDomain_of_covariant Φ hV hc hA) hU hcov A,
+    conj_mem_iff_of_into Φ (peripheral Φ : Set (Matrix n n ℂ))
+      (fun _ hV hc _ hA => conj_mem_peripheral_of_covariant Φ hV hc hA) hU hcov A,
+    conj_mem_iff_of_into Φ (decaying Φ : Set (Matrix n n ℂ))
+      (fun _ hV hc _ hA => conj_mem_decaying_of_covariant Φ hV hc hA) hU hcov A⟩
+
+/-- A unitary in Mathlib's sense meets this file's premise: `(U : Matrix n n ℂ)ᴴ * U = 1`. -/
+theorem unitary_conjTranspose_mul (U : unitary (Matrix n n ℂ)) :
+    (U : Matrix n n ℂ)ᴴ * (U : Matrix n n ℂ) = 1 := by
+  rw [← Matrix.star_eq_conjTranspose]
+  exact Unitary.coe_star_mul_self U
+
+/-- **The symmetry group of a channel**: the unitaries under which `Φ` is covariant, as a subgroup
+of Mathlib's group of unitary `n × n` matrices. It holds `1`, and it is closed under products
+(`covariant_mul`) and under inverses, the inverse of a unitary being its conjugate transpose
+(`covariant_conjTranspose_self`). -/
+noncomputable def symmetryGroup (Φ : KrausChannel ι n n) : Subgroup (unitary (Matrix n n ℂ)) where
+  carrier := {U | ∀ X, Φ.apply ((U : Matrix n n ℂ) * X * (U : Matrix n n ℂ)ᴴ) =
+    (U : Matrix n n ℂ) * Φ.apply X * (U : Matrix n n ℂ)ᴴ}
+  one_mem' := by
+    intro X
+    simp only [Submonoid.coe_one, conjTranspose_one, Matrix.one_mul, Matrix.mul_one]
+  mul_mem' := by
+    intro U V hU hV X
+    simp only [Submonoid.coe_mul]
+    exact covariant_mul Φ hU hV X
+  inv_mem' := by
+    intro U hU X
+    have e : ((U⁻¹ : unitary (Matrix n n ℂ)) : Matrix n n ℂ) = (U : Matrix n n ℂ)ᴴ := by
+      rw [← Unitary.star_eq_inv, Unitary.coe_star, Matrix.star_eq_conjTranspose]
+    rw [e]
+    exact (covariant_conjTranspose_self Φ (unitary_conjTranspose_mul U) hU).2 X
+
+/-- Membership in the symmetry group is covariance. -/
+theorem mem_symmetryGroup (Φ : KrausChannel ι n n) (U : unitary (Matrix n n ℂ)) :
+    U ∈ symmetryGroup Φ ↔ ∀ X, Φ.apply ((U : Matrix n n ℂ) * X * (U : Matrix n n ℂ)ᴴ) =
+      (U : Matrix n n ℂ) * Φ.apply X * (U : Matrix n n ℂ)ᴴ := Iff.rfl
+
+/-- **The symmetry group is represented on the matrices by conjugation**, `U ↦ (A ↦ U * A * Uᴴ)`,
+a representation over `ℂ` in Mathlib's sense. -/
+noncomputable def conjRep (Φ : KrausChannel ι n n) :
+    Representation ℂ (symmetryGroup Φ) (Matrix n n ℂ) where
+  toFun U := conjLin ((U : unitary (Matrix n n ℂ)) : Matrix n n ℂ)
+  map_one' := LinearMap.ext fun A => by
+    simp only [conjLin_apply, Subgroup.coe_one, Submonoid.coe_one, conjTranspose_one,
+      Matrix.one_mul, Matrix.mul_one, Module.End.one_apply]
+  map_mul' U V := LinearMap.ext fun A => by
+    simp only [conjLin_apply, Module.End.mul_apply, Subgroup.coe_mul, Submonoid.coe_mul,
+      conjTranspose_mul, Matrix.mul_assoc]
+
+theorem conjRep_apply (Φ : KrausChannel ι n n) (U : symmetryGroup Φ) (A : Matrix n n ℂ) :
+    conjRep Φ U A =
+      ((U : unitary (Matrix n n ℂ)) : Matrix n n ℂ) * A *
+        ((U : unitary (Matrix n n ℂ)) : Matrix n n ℂ)ᴴ := rfl
+
+/-- **The dual map intertwines the symmetry group's representation**: it commutes with
+`conjRep Φ U` for every symmetry `U` (`adjoint_conj_of_covariant`). -/
+theorem adjointLin_comp_conjRep (Φ : KrausChannel ι n n) (U : symmetryGroup Φ) :
+    adjointLin Φ ∘ₗ conjRep Φ U = conjRep Φ U ∘ₗ adjointLin Φ := by
+  have hcov := (mem_symmetryGroup Φ U.1).mp U.2
+  refine LinearMap.ext fun Y => ?_
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, conjRep_apply, conjRep_apply]
+  exact adjoint_conj_of_covariant Φ (unitary_conjTranspose_mul U.1) hcov Y
+
+/-- **Every eigenspace of the dual map is kept by the symmetry group**: for every symmetry `U` and
+every `μ`, `U * A * Uᴴ` is an eigenvector for `μ`, or `0`, exactly where `A` is. This is the
+matrix form of the usual statement that a symmetry commuting with an operator keeps its
+eigenspaces; the commutation proved here is `adjointLin_comp_conjRep`. -/
+theorem conjRep_mem_eigenspace_iff (Φ : KrausChannel ι n n) (U : symmetryGroup Φ) (μ : ℂ)
+    (A : Matrix n n ℂ) :
+    conjRep Φ U A ∈ (adjointLin Φ).eigenspace μ ↔ A ∈ (adjointLin Φ).eigenspace μ := by
+  have hcov := (mem_symmetryGroup Φ U.1).mp U.2
+  rw [conjRep_apply]
+  exact conj_mem_iff_of_into Φ ((adjointLin Φ).eigenspace μ : Set (Matrix n n ℂ))
+    (fun _ hV hc _ hB => conj_mem_eigenspace_of_covariant Φ hV hc hB)
+    (unitary_conjTranspose_mul U.1) hcov A
+
+/-- **J5, for the group.** Every element of the symmetry group carries each of the zero-gap set,
+the stable set, the multiplicative domain, the peripheral part and the decaying part onto itself
+(`covariant_keeps_sets` at a symmetry). -/
+theorem symmetryGroup_keeps_sets (Φ : KrausChannel ι n n) (U : symmetryGroup Φ)
+    (A : Matrix n n ℂ) :
+    (conjRep Φ U A ∈ zeroGap Φ ↔ A ∈ zeroGap Φ) ∧
+      (conjRep Φ U A ∈ stableZeroGap Φ ↔ A ∈ stableZeroGap Φ) ∧
+      (conjRep Φ U A ∈ multDomain Φ ↔ A ∈ multDomain Φ) ∧
+      (conjRep Φ U A ∈ peripheral Φ ↔ A ∈ peripheral Φ) ∧
+      (conjRep Φ U A ∈ decaying Φ ↔ A ∈ decaying Φ) := by
+  have hcov := (mem_symmetryGroup Φ U.1).mp U.2
+  rw [conjRep_apply]
+  exact covariant_keeps_sets Φ (unitary_conjTranspose_mul U.1) hcov A
+
+end Symmetry
+
+end SymmetryLadderI.ChannelJoins
