@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1861" width="960" height="1861" role="img" aria-labelledby="spine-title spine-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
 <title id="spine-title">八章及各章彼此之间有记录的使用</title>
-<desc id="spine-desc">八章围绕文法排成一圈，按其结果数定大小（根 91；生成、守与退化 141；认知、学习与检验 174；生命与演化 59；联合活动与选择 89；古文 16；意义、伦理与对齐 112；方法 24）。章与章之间共有 777 次记为 formal-reuse 的使用，画出 22 个至少 10 次的配对；777 次中有 318 次是逆向的，即章序在前的一章的结果使用章序在后的一章的结果，其所在配对有 10 次或以上时画得较深（章的编号是为阅读，不是证明的次序）。每章到文法的辐条，示该章在文法上陈述其定理的核心模块（根 85 个中 26 个；生成、守与退化 131 个中 31 个；认知、学习与检验 135 个中 22 个；生命与演化 31 个中 9 个；联合活动与选择 51 个中 4 个；古文 12 个中 4 个；意义、伦理与对齐 80 个中 21 个；方法 29 个中 4 个）。117 项核心声明相对于根之边的位置：11 项推导而得，1 项在一个所述的假设之下，6 项为计数，99 项处于一个指明的距离。其下，五条共律各有依于它的核心行与其中达到文法者（闭包 42 行，42 行达到；平衡 54 行，16 行达到，平衡为表示，不推导；有限运行 14 行，14 行达到；归并 2 行，1 行达到；扩大 8 行，1 行达到）。三个方框进入第七章，是排序结果在其定理取用之处所取的假设：以从己方式成立的延续条件（谁的损失算数，单凭自身不排序）、自我关切（即这样一种次序：一个进程扩大另一个时，只要多出的东西里有属于自身延续的，这一次序就把前者排在后者之上；这里把自身的延续读作自身所能到达的一切；在延续条件跨越所有步来读、以从己方式成立之处，它在一个有限列表上把每一个扩大都排在上面；生命是否会形成这种次序，尚未表明）与 C（Comparison，对次序的一项要求：在每一个主张都算作活之时，把一个进程排在它所扩大的每一个进程之上）。T1 到 T8 在其所属之处，按检验结局着色。</desc>
+<desc id="spine-desc">八章围绕文法排成一圈，按其结果数定大小（根 91；生成、守与退化 141；认知、学习与检验 174；生命与演化 59；联合活动与选择 89；古文 16；意义、伦理与对齐 112；方法 24）。章与章之间共有 778 次记为 formal-reuse 的使用，画出 22 个至少 10 次的配对；778 次中有 318 次是逆向的，即章序在前的一章的结果使用章序在后的一章的结果，其所在配对有 10 次或以上时画得较深（章的编号是为阅读，不是证明的次序）。每章到文法的辐条，示该章在文法上陈述其定理的核心模块（根 86 个中 26 个；生成、守与退化 131 个中 31 个；认知、学习与检验 135 个中 22 个；生命与演化 31 个中 9 个；联合活动与选择 51 个中 4 个；古文 12 个中 4 个；意义、伦理与对齐 80 个中 21 个；方法 29 个中 4 个）。117 项核心声明相对于根之边的位置：11 项推导而得，1 项在一个所述的假设之下，6 项为计数，99 项处于一个指明的距离。其下，五条共律各有依于它的核心行与其中达到文法者（闭包 42 行，42 行达到；平衡 54 行，16 行达到，平衡为表示，不推导；有限运行 14 行，14 行达到；归并 2 行，1 行达到；扩大 8 行，1 行达到）。三个方框进入第七章，是排序结果在其定理取用之处所取的假设：以从己方式成立的延续条件（谁的损失算数，单凭自身不排序）、自我关切（即这样一种次序：一个进程扩大另一个时，只要多出的东西里有属于自身延续的，这一次序就把前者排在后者之上；这里把自身的延续读作自身所能到达的一切；在延续条件跨越所有步来读、以从己方式成立之处，它在一个有限列表上把每一个扩大都排在上面；生命是否会形成这种次序，尚未表明）与 C（Comparison，对次序的一项要求：在每一个主张都算作活之时，把一个进程排在它所扩大的每一个进程之上）。T1 到 T8 在其所属之处，按检验结局着色。</desc>
 <defs>
 <marker id="fwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a817c"/></marker>
 <marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c1917"/></marker>
@@ -12,7 +12,7 @@
 <text x="24" y="40" font-size="24" font-weight="bold" text-anchor="start" fill="#1c1917">八章及各章彼此之间有记录的使用</text>
 <text x="24" y="66" font-size="15" text-anchor="start" fill="#57534e">由理论图画出：每个圆按其章的结果数定大小；每条实线计一章的结果使用另一章结果、记为</text>
 <text x="24" y="85" font-size="15" text-anchor="start" fill="#57534e">formal-reuse 的次数，章与章之间的虚线与点线是别种依赖。</text>
-<text x="24" y="104" font-size="15" text-anchor="start" fill="#57534e">章的编号是为阅读，不是证明的次序：章与章之间的 777 次使用中，318 次是逆向的，即章序在前的一</text>
+<text x="24" y="104" font-size="15" text-anchor="start" fill="#57534e">章的编号是为阅读，不是证明的次序：章与章之间的 778 次使用中，318 次是逆向的，即章序在前的一</text>
 <text x="24" y="123" font-size="15" text-anchor="start" fill="#57534e">章的结果使用章序在后的一章的结果（较深的曲线；formal-reuse 的实线只画出有 10 次或以上的配对）。</text>
 <rect x="20" y="133" width="920" height="96" rx="6" fill="#f5f5f4" stroke="#e7e5e4"/>
 <text x="32" y="150" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">117 项核心声明相对于根之边的位置（08 §7）：</text>
@@ -69,7 +69,7 @@
 <path d="M609,612.5 Q562.7,613.5 521.7,570.7" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="7.5" marker-end="url(#fwd)"/>
 <path d="M612.9,634.6 Q544.4,657.8 506.6,581.3" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
 <path d="M511.1,577.7 Q589.1,704.2 696.1,770.1" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="5.1" marker-end="url(#back)"/>
-<path d="M691.5,781 Q566.4,726.8 503.9,582.5" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.8" marker-end="url(#fwd)"/>
+<path d="M691.5,781 Q566.4,726.8 503.9,582.5" fill="none" stroke="#8a817c" stroke-opacity="0.85" stroke-width="6.9" marker-end="url(#fwd)"/>
 <path d="M688,790.8 Q543.8,749.4 496.6,585.1" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#thin)"/>
 <path d="M505.4,580.8 Q593.2,766.3 665.7,969.2" fill="none" stroke="#1c1917" stroke-opacity="0.85" stroke-width="3.3" marker-end="url(#back)"/>
 <path d="M445.6,575.4 Q322.4,748 282.2,988.8" fill="none" stroke="#57534e" stroke-width="1.7" stroke-dasharray="1.5 4" stroke-linecap="round" marker-end="url(#diamond)"/>
@@ -98,8 +98,8 @@
 <circle cx="480" cy="527.2" r="57.2" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="480" y="535.2" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">01</text>
 <text x="480" y="423" font-size="16" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">根</text>
-<text x="480" y="440" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">91 项结果 · 章内使用 142</text>
-<text x="480" y="457" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">85 个模块中 26 个在文法上</text>
+<text x="480" y="440" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">91 项结果 · 章内使用 143</text>
+<text x="480" y="457" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">86 个模块中 26 个在文法上</text>
 <circle cx="682.2" cy="611" r="71.2" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="682.2" y="618.9" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">02</text>
 <text x="646.6" y="492.8" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">生成、守与退化</text>
@@ -155,7 +155,7 @@
 <text x="858.1" y="818.2" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c1917">T6</text>
 <text x="564.1" y="607" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">71</text>
 <text x="572.8" y="584" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">60</text>
-<text x="597.5" y="724.1" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">57</text>
+<text x="597.5" y="724.1" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">58</text>
 <text x="692.5" y="728.2" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">55</text>
 <text x="719.1" y="716.5" font-size="14" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">41</text>
 <text x="403.4" y="681.9" font-size="14" text-anchor="middle" fill="#8a817c" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">39</text>
@@ -214,7 +214,7 @@
 <text x="506" y="1357.8" font-size="14" text-anchor="start" fill="#1c1917">的那一章；曲线旁的数字为其使用次数，15 次</text>
 <text x="506" y="1375.8" font-size="14" text-anchor="start" fill="#1c1917">及以上才标出。结果记录标明这一类别。登记检</text>
 <text x="506" y="1393.8" font-size="14" text-anchor="start" fill="#1c1917">查核对接口具备其字段、且其所引是记录中带散</text>
-<text x="506" y="1411.8" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 1769 条这样的边中有</text>
+<text x="506" y="1411.8" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 1771 条这样的边中有</text>
 <text x="506" y="1429.8" font-size="14" text-anchor="start" fill="#1c1917">1003 条，所引的都是 Lean 文件）；这项检查</text>
 <text x="506" y="1447.8" font-size="14" text-anchor="start" fill="#1c1917">不验证所引结果是否用于 Lean 证明。</text>
 <line x1="470" y1="1464.8" x2="496" y2="1464.8" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>

@@ -247,7 +247,6 @@
 {"name": "Becoming.RegimeMargin.short_of_below", "uses": ["Becoming.RegimeMargin.below_spec"]}
 {"name": "Becoming.RegimeMargin.stays_ended", "uses": ["Becoming.RegimeMargin.Adjusted.draw_pos", "Becoming.RegimeMargin.Adjusted.orbit_regime", "Becoming.RegimeMargin.Adjusted.regime_fromNothing", "Becoming.RegimeMargin.Adjusted.regime_staysShort", "Becoming.RegimeMargin.Adjusted.stays_ended"]}
 {"name": "Becoming.RegimeMargin.step_falls_by", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.add_sub_of_le"]}
-{"name": "Becoming.RegimeMargin.step_ge", "uses": ["Becoming.Naturals.sub_add_cancel"]}
 {"name": "Becoming.RegimeMargin.step_mono", "uses": []}
 {"name": "Becoming.RegimeMargin.threshold_regime", "uses": ["Becoming.Law.orbit_add", "Becoming.Law.orbit_mul", "Becoming.RegimeMargin.Adjusted.draw_pos", "Becoming.RegimeMargin.Adjusted.orbit_regime", "Becoming.RegimeMargin.Adjusted.rests_iff_falling", "Becoming.RegimeMargin.ends_below", "Becoming.RegimeMargin.holds", "Becoming.RegimeMargin.leading_eq"]}
 {"name": "Becoming.TurningInTime.held_above", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.add_sub_of_le", "Becoming.sub_eq_zero_of_le"]}

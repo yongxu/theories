@@ -20,7 +20,9 @@ The packages are cloned, never linked. On 30 November 2026 a worktree's `.lake/p
 main checkout's while a leftover `git clone` was still writing under the old folder; when that clone failed it
 removed its target by path, through the link, and the shared Mathlib with its compiled files was gone for
 every worktree linked there. A clone shares the blocks and nothing else: whatever removes or rebuilds a package
-in one worktree leaves every other as it was. A main checkout whose Mathlib is not whole is not cloned.
+in one worktree leaves every other as it was. A main checkout whose Mathlib is not whole is not cloned. The main
+checkout's packages are kept read-only (`tools/machine/packages.py`); a clone of them is made writable again,
+since a worktree's own packages are its to rebuild.
 """
 from __future__ import annotations
 
@@ -166,6 +168,9 @@ def lake_ready(source: Path, path: Path) -> dict:
             mine.mkdir(exist_ok=True)
             try:
                 said[part] = f'cloned ({clone_tree(origin, copy, clone)} files)'
+                if not origin.stat().st_mode & 0o200:  # the main checkout's packages are kept read-only (packages.py);
+                    subprocess.run(['chmod', '-R', 'u+w', str(copy)], check=False)  # a worktree's own clone is its to rebuild
+                    said[part] += ', made writable'
             except OSError as exc:
                 shutil.rmtree(copy, ignore_errors=True)  # a real folder this call made; rmtree follows no link
                 said[part] = f'not cloned: {exc}'

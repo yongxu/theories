@@ -367,6 +367,7 @@ import Becoming.SelectionGap
 import Becoming.SelectionReach
 import Becoming.UnitMatchings
 import Becoming.UnreadStandings
+import Becoming.UnreadUnderExchange
 import Becoming.DrawnBeyond
 import Becoming.WindowedWaiting
 import Becoming.PairSelection
@@ -3148,9 +3149,23 @@ tagged instance or application.
   positive standing in both (`World.standing_not_read`). In still worlds every relabelling keeping sign and
   order keeps them (`World.stillAt_relabel_agree`), and standings 1, 2 and 1, 4 agree with no common
   factor (`World.oneTwo_not_scaled`), so no reading returns every world's standings even up to a unit
-  (`World.standing_not_read_up_to_unit`). A selection reading a value or a difference of amounts is
-  not covered, nor what conservation fixes in worlds with exchange. A leaf importing
-  `Becoming.WorldRepresentation`.
+  (`World.standing_not_read_up_to_unit`), a case of the pair law `World.not_read_up_to_unit_of_pair`:
+  two worlds that agree on every such relation and stand at 1, 2 and at 1, 4 at the same two
+  occurrences refute a reading up to a unit on any class holding both. A selection reading a value
+  or a difference of amounts is not covered, nor what conservation does fix in worlds with exchange.
+  Imports `Becoming.WorldRepresentation`.
+* `Becoming.UnreadUnderExchange` (L1): standings not read up to a unit where there is exchange
+  (board item UX). Two worlds on two relata, a condition and a formation that takes from it and gives
+  nothing, each meet all eight premises (`World.UnderExchange.linear_premised`,
+  `World.UnderExchange.squared_premised`) and have something taken: standings 2, 1, 0 with takes
+  1, 1, and 4, 1, 0 with takes 3, 1. They agree on every relation of `World.ModelRelations`
+  (`World.UnderExchange.squared_agree`) and have no common factor (`World.UnderExchange.not_scaled`),
+  so by the pair law no reading keeping pointwise agreement gives the standings up to a unit on any
+  class of worlds holding both (`World.UnderExchange.standing_not_read_up_to_unit_under_exchange`):
+  not on the worlds meeting every premise, nor on those of them in which something is taken. The
+  first of these would follow from a pair without exchange too (argued, not built); there is one
+  pair, not a family of relabellings; and what conservation does fix is not stated. A leaf importing `Becoming.UnreadStandings` and
+  `Becoming.Premises`.
 * `Becoming.Junctures` (L1): where a configuration can still be had again and where it is lost.
   A juncture for `s` has a step after which `s` can still be had and one after which it cannot.
   Every loss of a returning `s` passes a juncture on its course, up to double negation; where it

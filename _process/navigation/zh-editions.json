@@ -15,21 +15,21 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-30",
-   "english": "c85ac798dace1b03cae2763c63f0bc782e74315a1e8c4e6be053e90b44ba18e3",
-   "chinese": "62972343ef36e2cb19138085b752a7490e36b17fb9454dec64e92dcfb5508b15",
-   "english_commit": "2861b2a704"
+   "english": "41e1eeeb5ecfc86959fee12ebceef491246816dea43528900a08fef533837757",
+   "chinese": "8f7d5d3332441974a58bceab73f2953a6627effb563642e5a0cb5cb2ec361815",
+   "english_commit": "ca1bb2c18e"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "e2c75eb29fd7579a89c4979f5d7efee92871e7bbeb8af9a435d1c4afdd59d61d",
-   "chinese": "791850aa3366a11e601e031a8dee28bc71f9ed6cf9ae99305aed8a59c184ca96",
-   "english_commit": "fe27f9ead5"
+   "english": "753c932a45307ea2eff8df314e2e00e8d583bb896c784490e10f7050ebb126ef",
+   "chinese": "02eaff34a2f15af039bd6e9af7f2cb559f19a661a8b654ec2f124f61271610fb",
+   "english_commit": "ac7eda5587"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
-   "english": "2ececa0c78ea327460f89e6d06c1b70a2f43af03738029d9c845c87978d98930",
-   "chinese": "1767be0772e104aa84b1731b1059bbef89c19cf2b303bea4b24032fc0adcd981",
-   "english_commit": "2861b2a704"
+   "english": "430b448641749c12915e90f27fd0aefa299e0bb32c183b6b78e278ea37cd89e2",
+   "chinese": "39830bb893598c561a3f8f1aa19a0fd1c6f891aab405b79d2e3989d421d25eec",
+   "english_commit": "ca1bb2c18e"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-11-30",
@@ -51,9 +51,9 @@
   },
   "theories/becoming/THE-MAP-OF-WISDOM.zh.md": {
    "revised": "2026-11-30",
-   "english": "fcbee5e97d19499e9d79ce2a7de95be3f0581e7cbc71f47c9062410d66b84cd3",
-   "chinese": "a27c601be9a7dee6642485105f32d34de7f8d6d8744d5ea6eb8e92a4fd0a013b",
-   "english_commit": "df01acb428"
+   "english": "ea2d5741dba66805acbddb6273862bf2576328262225225358484d8f4cdf16e3",
+   "chinese": "e1ada2967f0a09bfbbfb3dbbd4b8bd0d29ffc52419d541f6a173172c59344f72",
+   "english_commit": "37a4265bdd"
   },
   "theories/becoming/THE-THEORY-OF-BECOMING.zh.md": {
    "revised": "2026-11-29",
