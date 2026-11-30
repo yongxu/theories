@@ -131,16 +131,20 @@
    "id": "clean-weight-zero",
    "kind": "decides",
    "where": {
-    "en": "Wherever clean delivery has no weight, every round that carries weight ends at mutual withholding. This brings the loss of every return about; the loss can also come without it, where pardon has no weight.",
-    "zh": "凡无误交付没有权重之处，每一带有权重的轮都止于相互扣留。这带来一切回归的丧失；该丧失也可不经它而来，即在宽恕没有权重之处。"
+    "en": "For positive whole round weight, every supported round sends every start to mutual withholding exactly when q = 0. The converse is argued by trichotomy at zero: for q > 0, starting from mutual giving yields positive one-round mutual-giving weight q²(g+h)². For the narrower question of returning from a breach, q = 0 remains only sufficient to prevent return, since g = 0 also prevents it.",
+    "zh": "每轮总权重为正时，每个有权重的轮次从任一起点都导致相互扣留，当且仅当 q = 0。逆向由 q 与零的三分比较推得：q > 0 时，从相互给予出发，一轮后仍相互给予的权重为 q²(g+h)² > 0。若只问决裂后是否返回，q = 0 仍只是阻止返回的充分条件，因为 g = 0 也阻止返回。"
    },
-   "form": "sufficient",
+   "form": "exactly-where",
    "separates": [
     "no-clean",
     "tendency-healing"
    ],
    "declarations": [
-    "Becoming.PairForgiveness.zero_clean"
+    "Becoming.PairForgiveness.zero_clean",
+    "Becoming.PairForgiveness.one_round",
+    "Becoming.PairForgiveness.H",
+    "Becoming.PairForgiveness.whole",
+    "Becoming.PairForgiveness.strict_joint"
    ]
   },
   {

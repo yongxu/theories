@@ -493,17 +493,19 @@
    "id": "both-factors-suffice",
    "kind": "decides",
    "where": {
-    "en": "Whenever c ≤ u and c ≤ d, every course reaches the holding numerator at every horizon, for any draw weights. A down factor d < c with q > 0 suffices for a course of positive weight to miss holding at each positive horizon, whatever u is.",
-    "zh": "只要 c ≤ u 且 c ≤ d，无论抽取权重如何，每条进程在每个时限的财富分子都至少达到静持分子。若 d < c 且 q > 0，则不论 u 为何，每一正时限都有权重为正的进程低于静持。"
+    "en": "Every course, including courses of zero draw weight, reaches the holding numerator at every horizon exactly when c ≤ u and c ≤ d. The converse is argued by trichotomy against c for each factor: the one-step up and down courses have wealth numerators u and d, so either shortfall already fails at one step. If d < c and q > 0, the all-down loss carries positive weight at every positive horizon.",
+    "zh": "在每个时限，每条进程（包括抽取权重为零的进程）的财富分子都至少达到静持分子，当且仅当 c ≤ u 且 c ≤ d。逆向由两个因子各自与 c 的三分比较推得：一步上涨、一步下跌的财富分子分别为 u、d，任一因子低于 c，一步即达不到静持。若 d < c 且 q > 0，每一正时限的全跌亏损进程都带有正权重。"
    },
-   "form": "sufficient",
+   "form": "exactly-where",
    "separates": [
     "both-factors-reach-holding",
     "all-down-below-holding"
    ],
    "declarations": [
     "Becoming.RuinAndTime.above_holding",
-    "Becoming.RuinAndTime.all_down_below"
+    "Becoming.RuinAndTime.all_down_below",
+    "Becoming.RuinAndTime.all_down_weight",
+    "Becoming.RuinAndTime.holding_weight"
    ]
   },
   {
@@ -528,10 +530,10 @@
    "id": "reserve",
    "kind": "decides",
    "where": {
-    "en": "Wherever a reserve is kept (a < c), wealth is positive on every finite course; staking everything, a loss sets wealth to zero and only all-win courses survive. A reserve is sufficient for survival on every course.",
-    "zh": "凡保留余额（a < c）之处，财富在每一有限进程上为正；押上全部时，一次输即令财富为零，唯全赢之进程存活。保留余额是每一进程上存活的充分条件。"
+    "en": "For an even-money stake a ≤ c, wealth stays positive on every finite course exactly when a < c. The converse is argued by trichotomy of a and c: feasibility excludes a > c, and at a = c the single-loss course has wealth factor c − a = 0, whatever its draw weight.",
+    "zh": "对等额押注 a ≤ c，每条有限进程上的财富都保持为正，当且仅当 a < c。逆向由 a 与 c 的三分比较推得：可行性排除了 a > c；a = c 时，一步亏损的财富因子 c − a 为零，与其抽取权重无关。"
    },
-   "form": "sufficient",
+   "form": "exactly-where",
    "separates": [
     "reserve-stays-positive",
     "all-in-lives-only-on-all-wins"
@@ -539,7 +541,8 @@
    "declarations": [
     "Becoming.RuinAndTime.survives",
     "Becoming.RuinAndTime.allIn",
-    "Becoming.RuinAndTime.boundaries"
+    "Becoming.RuinAndTime.boundaries",
+    "Becoming.RuinAndTime.stakeWealth_const"
    ]
   },
   {

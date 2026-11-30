@@ -413,27 +413,31 @@
    "id": "competence-gap-strict-fall",
    "kind": "decides",
    "where": {
-    "en": "Wherever 0 < q < p, each added pair strictly lowers the error share; at p = q the error mass stays p·(2p)^(2k), share 1/2 when p > 0. The condition 0 < q < p is sufficient for the fall (at q = 0 the error mass is 0 at every size and does not fall); the Lean does not state it as an if-and-only-if.",
-    "zh": "凡 0 < q < p 之处，每增一对都严格降低错误份额；在 p = q 时，错误质量保持为 p·(2p)^(2k)，p > 0 时份额为 1/2。条件 0 < q < p 足以带来下降（q = 0 时错误质量在每一规模上皆为 0，并不下降）；Lean 未将其陈述为当且仅当。"
+    "en": "With positive total weight, adding a pair strictly lowers the error share exactly when 0 < q < p. The converse is argued by trichotomy: equal weights give one half, 0 < p < q gives a strict rise, and at q = 0 or p = 0 the error share stays zero or one respectively.",
+    "zh": "总权重为正时，增添两名评审使出错份额严格下降当且仅当 0 < q < p。逆向由三分情况推得：权重相等时份额为二分之一，0 < p < q 时严格上升，而 q = 0 或 p = 0 时份额分别恒为零或一。"
    },
-   "form": "sufficient",
+   "form": "exactly-where",
    "separates": [
     "competent-error-falls",
     "fair-half"
    ],
    "declarations": [
     "Becoming.JudgingTogether.jury_improves",
-    "Becoming.JudgingTogether.fair_stays_half"
+    "Becoming.JudgingTogether.fair_stays_half",
+    "Becoming.JudgingTogether.jury_worsens",
+    "Becoming.JudgingTogether.jury_error_pos_iff",
+    "Becoming.JudgingTogether.jury_correct_pos_iff",
+    "Becoming.JudgingTogether.jury_share"
    ]
   },
   {
    "id": "competence-gap-vanish",
    "kind": "decides",
    "where": {
-    "en": "With q < p the error share tends to zero. At p = q > 0 it stays at one half. With p < q it tends to one, including at p = 0.",
-    "zh": "q < p 时，出错份额趋于零。p = q > 0 时，该份额始终为二分之一。p < q 时，该份额趋于一，p = 0 时亦然。"
+    "en": "For positive total weight the error share tends to zero exactly when q < p. The converse is argued by trichotomy: at equal positive weights the share stays one half, and for p < q it tends to one.",
+    "zh": "总权重为正时，出错份额趋于零当且仅当 q < p。逆向由三分情况推得：正权重相等时份额恒为二分之一，p < q 时则趋于一。"
    },
-   "form": "sufficient",
+   "form": "exactly-where",
    "separates": [
     "competent-error-vanishes",
     "fair-half"
@@ -449,10 +453,10 @@
    "id": "worse-than-chance",
    "kind": "decides",
    "where": {
-    "en": "With both weights positive, p < q suffices for every added pair to raise the error share strictly, and q < p suffices for every added pair to lower it strictly.",
-    "zh": "两种权重均为正时，p < q 足以使每增两名评审都严格提高出错份额，q < p 足以使其每次都严格降低。"
+    "en": "With both weights positive, adding a pair strictly raises the error share exactly when p < q. The converse is argued by trichotomy: equal weights keep the share at one half and q < p strictly lowers it.",
+    "zh": "两种权重均为正时，增添两名评审使出错份额严格上升当且仅当 p < q。逆向由三分情况推得：权重相等时份额恒为二分之一，q < p 时则严格下降。"
    },
-   "form": "sufficient",
+   "form": "exactly-where",
    "separates": [
     "worse-error-grows",
     "competent-error-falls"
@@ -461,17 +465,18 @@
     "Becoming.JudgingTogether.jury_worsens",
     "Becoming.JudgingTogether.jury_improves",
     "Becoming.JudgingTogether.jury_balance",
-    "Becoming.JudgingTogether.jury_share"
+    "Becoming.JudgingTogether.jury_share",
+    "Becoming.JudgingTogether.fair_stays_half"
    ]
   },
   {
    "id": "below-chance-limit",
    "kind": "decides",
    "where": {
-    "en": "Wherever p < q, including p = 0, the error share tends to one as pairs are added. At equal positive weights it stays at one half.",
-    "zh": "凡 p < q，包括 p = 0 在内，逐对增添评审时出错份额趋于一。两种权重相等且为正时，该份额始终为二分之一。"
+    "en": "For positive total weight the error share tends to one exactly when p < q, including p = 0 < q. The converse is argued by trichotomy: at equal positive weights the share stays one half, and for q < p it tends to zero.",
+    "zh": "总权重为正时，出错份额趋于一当且仅当 p < q，包括 p = 0 < q。逆向由三分情况推得：正权重相等时份额恒为二分之一，q < p 时则趋于零。"
    },
-   "form": "sufficient",
+   "form": "exactly-where",
    "separates": [
     "worse-error-tends-to-one",
     "fair-half"
@@ -479,7 +484,8 @@
    "declarations": [
     "Becoming.JudgingTogether.jury_error_tends_to_one",
     "Becoming.JudgingTogether.fair_stays_half",
-    "Becoming.JudgingTogether.jury_share"
+    "Becoming.JudgingTogether.jury_share",
+    "Becoming.JudgingTogether.jury_vanishes"
    ]
   },
   {
