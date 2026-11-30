@@ -585,10 +585,15 @@ def check_maps(maps, recs, rep, root=None):
                         rep.warn(path, "a map names a declaration not found in its records' Lean files")
 
 
-def map_relation(sits):
+def map_relation(sits, maps=None, one_bearer=False):
     """The relation a map gives (version 7): a holds side (a holds placement of extent every) and a fails side,
     situational; a fails side and no holds side, contrary-reading (weaker holdings may be placed); holds placements and
-    no fails, scope or agreement; neither, divergence (or no-counterpart). A part is never a holds side."""
+    no fails, scope or agreement; neither, divergence (or no-counterpart). A part is never a holds side. For a saying
+    about one actual bearer, only class laws decide: a holds or fails placement counts only where its basis is a class."""
+    def basis(x):
+        e = map_entry(maps or {}, x.get('at')) if 'at' in x else None
+        return (e or x).get('basis')
+    sits = [x for x in sits if not one_bearer or x.get('holds') not in ('holds', 'fails') or basis(x) == 'class']
     kinds = [x.get('holds') for x in sits]
     every = any(x.get('holds') == 'holds' and x.get('extent') in HOLDS_SIDE for x in sits)
     f = 'fails' in kinds
@@ -679,7 +684,9 @@ def check_situations(where, d, recs, rep, root=None, maps=None):
             for n in names:
                 if not _decl_hits(n, sources, root):
                     rep.warn(where, 'a situation names a declaration not found in its law\'s Lean files')
-    given = map_relation(sits)
+    if d.get('bearer') is not None and d.get('bearer') != 'one':
+        rep.err(where, 'bearer, where given, is "one": the saying is about one actual bearer')
+    given = map_relation(sits, maps, d.get('bearer') == 'one')
     if rel in ('agreement', 'scope'):
         ok = given == 'scope or agreement'
     elif rel in ('divergence', 'no-counterpart'):
@@ -878,13 +885,14 @@ CREATE TABLE wisdom_link (saying TEXT NOT NULL, wisdom TEXT, pass TEXT NOT NULL,
   second TEXT, second_relation TEXT, second_reason TEXT, origin TEXT NOT NULL, link_id INTEGER NOT NULL,
   CHECK (wisdom IS NOT NULL OR relation = 'no-counterpart'));
 CREATE TABLE wisdom_situation (link_id INTEGER NOT NULL, n INTEGER NOT NULL,
-  holds TEXT NOT NULL CHECK (holds IN ('holds', 'fails', 'decides')), where_en TEXT, where_zh TEXT, law TEXT,
+  holds TEXT NOT NULL CHECK (holds IN ({situation_kinds})), where_en TEXT, where_zh TEXT, law TEXT,
   declarations TEXT, witness_kind TEXT, witness TEXT, extent TEXT, basis TEXT, outside INTEGER, existence TEXT,
   at TEXT, clause_en TEXT, clause_zh TEXT, form TEXT);
 CREATE TABLE wisdom_map_entry (record TEXT NOT NULL, id TEXT NOT NULL, kind TEXT NOT NULL, where_en TEXT, where_zh TEXT,
   proves_en TEXT, proves_zh TEXT, extent TEXT, basis TEXT, form TEXT, separates TEXT, declarations TEXT, witness_kind TEXT,
   witness TEXT, existence TEXT, n INTEGER, PRIMARY KEY (record, id));
 CREATE TABLE wisdom_credit (link_id INTEGER NOT NULL, en TEXT, zh TEXT);
+CREATE TABLE wisdom_one_bearer (link_id INTEGER PRIMARY KEY);
 CREATE TABLE wisdom_map (record TEXT PRIMARY KEY, owner TEXT, partial_en TEXT, partial_zh TEXT);
 CREATE TABLE wisdom_link_case (saying TEXT NOT NULL, wisdom TEXT NOT NULL, pass TEXT NOT NULL, record TEXT NOT NULL, link_id INTEGER NOT NULL);
 CREATE TABLE wisdom_term (id TEXT PRIMARY KEY, pass TEXT, word TEXT NOT NULL, lang TEXT NOT NULL, script TEXT, system TEXT NOT NULL,
@@ -961,7 +969,7 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None):
     """Fill the wisdom tables into an open SQLite connection (the map's index, or a file of its own)."""
     conn.executescript(SCHEMA.format(forms=_q(reg['forms']), bases=_q(reg['bases']), withheld=_q(reg['withheld']),
                                      kinds=_q(reg['derive_kinds']), relations=_q(reg['relations']),
-                                     nrel=_q(reg['notion_relations'])))
+                                     nrel=_q(reg['notion_relations']), situation_kinds=_q(SITUATION_KINDS)))
     checks = second_reads() if checks is None else checks
     maps = maps or {}
     for rec, (_, m) in maps.items():
@@ -1027,6 +1035,8 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None):
                              (d.get('saying'), x, pid, int(x in recs) if x else 0, d.get('relation'), d.get('part'), d.get('note'),
                               d.get('read_by'), int(bool(d.get('checked'))), v.get('verdict'), v.get('relation'), v.get('reason'),
                               os.path.relpath(where, ROOT), link_id))
+                if d.get('bearer') == 'one':
+                    conn.execute('INSERT OR IGNORE INTO wisdom_one_bearer VALUES (?)', (link_id,))
                 if _txt(d.get('credits')):
                     cr = _en_zh(d.get('credits'))
                     conn.execute('INSERT INTO wisdom_credit VALUES (?,?,?)', (link_id, cr.get('en'), cr.get('zh')))
@@ -1127,8 +1137,8 @@ def _second(v, relation=None):
     return f"second reader reads it as **{v.get('second_relation') or v['second']}** ({v['second']}): {v.get('second_reason') or ''}".rstrip(': ')
 
 
-SITUATION_HEADS = {'holds': 'Holds', 'fails': 'Fails', 'decides': 'What decides', 'outside': "Outside the saying's own conditions",
-                   'part': 'Part of it proved'}
+SITUATION_HEADS = {'holds': 'Holds', 'fails': 'Fails', 'decides': 'What decides', 'outside': 'Outside what the saying says',
+                   'part': 'Proves only part of it'}
 FORM_WORDS = {'exactly-where': 'exactly where', 'necessary': 'only where', 'sufficient': 'wherever'}
 EXTENT_WORDS = {'every': 'on every course', 'every-weighted': 'on every course that carries weight',
                 'positive-share': 'on a share of positive weight',
@@ -1138,6 +1148,8 @@ EXTENT_WORDS = {'every': 'on every course', 'every-weighted': 'on every course t
 def _situations(conn, link_id, indent='  '):
     """A link's map of where its saying holds and fails, as the page shows it first."""
     out = []
+    if conn.execute('SELECT 1 FROM wisdom_one_bearer WHERE link_id = ?', (link_id,)).fetchone():
+        out.append(f'{indent}- *About one actual bearer: only class laws decide; which side it is on is a recognition.*')
     cr = conn.execute('SELECT en, zh FROM wisdom_credit WHERE link_id = ?', (link_id,)).fetchone()
     if cr:
         out.append(f'{indent}- **The saying credits** {(cr[0] or "").strip().rstrip(".")}' + (f' ({cr[1].strip()})' if cr[1] else '') + '.')
