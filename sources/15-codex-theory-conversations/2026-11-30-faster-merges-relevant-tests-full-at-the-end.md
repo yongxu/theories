@@ -17,3 +17,9 @@ The session built the package checkers side by side and kept each tamper suite i
 > Yes, land it first
 
 Reading (AI-written). The second word is leave to land row QL at the head of the queue after TR-30N, by this session; it is no word on any other row's order.
+
+After the restart that followed the machine's stop at 05:44 WIB, the session reported how the landed tools had done on train TR-30B, said that its gate at four checks at once had been one of the heavy runs going before the stop, and that the gate looks at neither memory nor free disk before a heavy run. It asked whether to add that look. At about 14:35 WIB Ren replied:
+
+> Yes, add it
+
+Reading (AI-written). Leave to build the look and land it; the limits it uses (free disk, swap in use, how long a run waits) are the session's first settings, not his.

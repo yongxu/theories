@@ -31,3 +31,6 @@ experiments/guardian-anarchy/
 *-checks/
 verification-history/
 verification-runs/
+
+# The board page is a view of _process/board/ (tools/research/board.py)
+/_process/BECOMING-WORKBOARD.md

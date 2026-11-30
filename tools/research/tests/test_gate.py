@@ -3,8 +3,9 @@ changed paths reach, and a path outside every area reaches all of them; a rule n
 gate. A pass is kept for a clean tree after exit 0, under its check, environment and checker code, and reused on the
 same tree or across an ancestor whose diff reaches nothing the check reads, never across a commit that does not
 descend from it. Heavy runs queue for the machine's slots and a twin is refused; a heavy check takes a slot of its
-own kind, a run does several checks at once, and one that fails beside others counts only as it does alone. The
-gate's own checks guard the
+own kind, a run does several checks at once, and one that fails beside others counts only as it does alone. A
+run waits for the machine's headroom before it takes a slot and is refused if none comes. The gate's own checks
+guard the
 board's Queue line and the freezes, and `restated` lists the live lines linking a home section or record the change
 rewrote. A test marked expectedFailure names a place where gate.py breaks that promise; it is left for its owner."""
 import functools
@@ -127,6 +128,7 @@ class GateCase(unittest.TestCase):
         env.update(PEOPLE, GIT_CONFIG_GLOBAL=str(self.tmp / 'gitconfig'), GIT_CONFIG_NOSYSTEM='1',
                    GATE_DIR=str(self.tmp / 'gate'), GATE_SLOTS='2', GATE_CHECK_SLOTS='4', GATE_IN_SHARED_CHECKOUT='1',
                    GATE_JOBS='1',  # one check at a time, in order, unless a test asks for more
+                   GATE_HEADROOM='off',  # this machine's disk and swap are not the tests' subject, unless one asks
                    PROBE_NOTE=str(self.tmp / 'ran-probe'))
         self.patch(mock.patch.dict(os.environ, env, clear=True))
         clear_caches()
@@ -786,6 +788,68 @@ class SlotTests(GateCase):
         status = gate.status()
         self.assertEqual((status['slots'], status['check_slots'], status['jobs']), (3, 5, 6))
         self.assertEqual([(h['run'], h['kind']) for h in status['held']], [('holder', 'check')])
+
+
+class HeadroomTests(SlotTests):
+    """What the machine has left is given by the test, never read from it."""
+
+    def setUp(self):
+        super().setUp()
+        os.environ.update(GATE_HEADROOM='on', GATE_MIN_FREE_DISK_GB='10', GATE_MAX_SWAP_GB='24', GATE_HEADROOM_WAIT='30')
+        self.room = {'free_disk_gb': 90.0, 'swap_used_gb': 0.0}
+        self.patch(mock.patch.object(gate, 'headroom', lambda: dict(self.room)))
+
+    def test_what_is_short_is_named_and_what_cannot_be_read_is_not_judged(self):
+        self.assertEqual(gate.short_of(), [])
+        self.assertEqual(gate.short_of({'free_disk_gb': 3.0, 'swap_used_gb': 40.5}),
+                         ['free disk 3.0 GiB is under 10', 'swap in use 40.5 GiB is over 24'])
+        self.assertEqual(gate.short_of({'free_disk_gb': 10.0, 'swap_used_gb': 24.0}), [])
+        self.assertEqual(gate.short_of({'free_disk_gb': None, 'swap_used_gb': None}), [])
+        os.environ.update(GATE_MIN_FREE_DISK_GB='2', GATE_MAX_SWAP_GB='50')
+        self.assertEqual(gate.short_of({'free_disk_gb': 3.0, 'swap_used_gb': 40.5}), [])
+
+    def test_a_taker_waits_while_the_machine_is_short_and_goes_on_when_it_is_not(self):
+        self.room['free_disk_gb'] = 3.0
+        taker = self.waiter('core run')
+        self.assertFalse(taker.got.wait(0.5), 'took a slot while the disk was short')
+        self.assertTrue(self.until(lambda: 'waiting for headroom for core run: free disk 3.0 GiB is under 10' in self.said.getvalue()))
+        self.assertEqual(gate.status()['held'], [])
+        self.room['free_disk_gb'] = 40.0
+        self.assertTrue(taker.got.wait(20), 'still waiting after the disk was freed')
+
+    def test_a_taker_is_refused_when_no_headroom_comes_and_holds_nothing(self):
+        os.environ['GATE_HEADROOM_WAIT'] = '0.2'
+        self.room['swap_used_gb'] = 41.0
+        with self.assertRaises(ValueError) as refused:
+            with gate.slot('render', wait=0.02):
+                self.fail('took a slot')
+        self.assertIn('no headroom for render: swap in use 41.0 GiB is over 24', str(refused.exception))
+        self.assertIn('GATE_HEADROOM=off', str(refused.exception))
+        self.assertEqual(gate.status()['held'], [])
+
+    def test_off_takes_the_slot_whatever_is_left(self):
+        os.environ['GATE_HEADROOM'] = 'off'
+        self.room.update(free_disk_gb=0.5, swap_used_gb=60.0)
+        with gate.slot('render', wait=0.02) as index:
+            self.assertEqual(index, 0)
+        self.assertNotIn('headroom', self.said.getvalue())
+
+    def test_a_heavy_check_is_refused_for_want_of_headroom_and_a_light_one_runs(self):
+        os.environ['GATE_HEADROOM_WAIT'] = '0.1'
+        self.room['free_disk_gb'] = 1.0
+        self.patch(mock.patch.object(gate, 'slot', functools.partial(gate.slot, wait=0.02)))
+        self.repo.commit({'drafts/a.md': '# A, changed\n', 'tools/x.py': 'x = 2\n'})
+        light = (gate.Check('tools', self.counting('tools'), ('tools/**',)),)
+        code, out = gate.run('main', checks=light)
+        self.assertEqual((code, self.status(out), self.runs('tools')), (0, {'tools': 'passed'}, 1))
+        heavy = (gate.Check('drafts', self.counting('drafts'), ('drafts/**',), heavy=True),)
+        with self.assertRaises(ValueError):
+            gate.run('main', checks=heavy)
+        self.assertEqual(self.runs('drafts'), 0)
+
+    def test_the_status_says_what_is_left_and_what_is_short(self):
+        self.room.update(free_disk_gb=4.0, swap_used_gb=None)
+        self.assertEqual(gate.status()['headroom'], {'free_disk_gb': 4.0, 'swap_used_gb': None, 'short': ['free disk 4.0 GiB is under 10']})
 
 
 class ConcurrentTests(GateCase):
