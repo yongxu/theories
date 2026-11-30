@@ -2,7 +2,6 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic
 import FiniteProbKrylov
 import AlignmentReals
-import BecomingReals
 import Becoming.OplaxHistory
 import Becoming.OplaxHistoryBridges
 
@@ -10,7 +9,7 @@ import Becoming.OplaxHistoryBridges
 # Observational Fidelity, Multi-Query Separation, & Multi-Step Kernel Error (`ObservationalFidelity`)
 
 `Wave U6`, 24 November 2026. Formalized with Lean 4.30.0-rc2 and Mathlib over `ℝ`,
-importing `AlignmentReals`, `BecomingReals`, and core module `Becoming.OplaxHistory`. Every
+importing `AlignmentReals` and core module `Becoming.OplaxHistory`. Every
 declaration depends only on Lean's three standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`), with `0` `sorryAx`, `0` `private` declarations, `0` `lemma`/`class`/unnamed
 `instance` declarations, and `0` forbidden market words.
