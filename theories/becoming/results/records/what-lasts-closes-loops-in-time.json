@@ -188,8 +188,8 @@
     {
       "id": "a-composition-runs-down-or-renews-in-time",
       "detail": {
-        "en": "Without the window premise: at every window, running down or renewing through loops in time.",
-        "zh": "不设窗口前提：在每个窗口，或耗竭，或经时间之环更新。"
+        "en": "With amounts set aside: fed within every window, loops in time; else some member goes unfed.",
+        "zh": "撇开数量：每窗口受供给则有时间之环；否则某成员未受供给。"
       }
     },
     {
@@ -225,7 +225,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "d025f9ffc163b7a425fbd20e03dd3a5c162ec90927c10fd27e2893b073195ea2",
+      "sha256": "9e1435bc8dd15f93cf8d3450949318b72dc4f9bbb902744ec43ed973e8cf7e39",
       "declarations": [
         "Becoming.WhatLasts.FeedsBefore",
         "Becoming.WhatLasts.LoopInTime",
@@ -285,8 +285,8 @@
       "zh": "2026年11月30日，EV21 以单独记录回答了本记录跨尺度的一步；下一步随之更新。"
     },
     {
-      "en": "30 November 2026. Row EV22 answered this record's question of draining and renewing in a record of its own.",
-      "zh": "2026年11月30日，EV22 以单独记录回答了本记录关于耗尽与更新的问题。"
+      "en": "30 November 2026. Row EV22 showed, in a record of its own, that the loops need only closure and each member's being fed within every window, and that otherwise some member goes unfed; for certified drains the question stays open.",
+      "zh": "2026年11月30日，EV22 以单独记录表明：环只需闭合及每个成员在每窗口受供给，否则某成员未受供给；就已证实的耗尽而言，问题仍未定。"
     }
   ]
 }

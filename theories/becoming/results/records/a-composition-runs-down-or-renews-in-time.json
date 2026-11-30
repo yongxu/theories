@@ -2,59 +2,68 @@
   "schema_version": 2,
   "id": "a-composition-runs-down-or-renews-in-time",
   "title": {
-    "en": "At every window, a composition runs down or renews through loops in time",
-    "zh": "在每个窗口，组合或耗竭，或经时间之环更新"
+    "en": "At every window, some member goes unfed or the composition renews through loops in time",
+    "zh": "在每个窗口，或某成员未受供给，或组合经时间之环更新"
   },
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
   "reviewed_at_utc": "2026-11-30T14:00:00+00:00",
   "statement": {
-    "en": "In a list closed under feeding, each member consuming at every step of a stretch a required condition that balances there, at every window size w some consumed condition falls by w within w steps, or every member from length·w steps in is reached from loops in time. Each holds without the other.",
-    "zh": "在供给下闭合的列表中，若每个成员在区间每一步都消耗一项在该处平衡的所需条件，则在每个窗口大小 w，或某被消耗条件在 w 步内下降 w，或自第 length·w 步起每个成员都由时间中的供给之环所达及。两者各可单独成立。"
+    "en": "In a list closed under feeding whose members each require a condition at every step of a stretch, at every window size w some member's condition is given nothing across some w steps, or every member from length·w steps in is reached from loops of feeding in time. No amounts enter.",
+    "zh": "在供给下闭合的列表中，若每个成员在区间每一步都需要一项条件，则在每个窗口大小 w，或某成员的条件在某 w 步间无所受，或自第 length·w 步起每个成员都由时间中的供给之环所达及。不涉数量。"
   },
   "laws": [
     {
-      "en": "At every window size w, either some consumed condition falls by w or more across some w steps of the stretch, or every member at every step from T+length·w through T+N is the end of, or is reached by feeding before from the end of, a loop in time starting at most length·w steps earlier; which holds is decided over the finitely many members and windows.",
-      "zh": "在每个窗口大小 w，或某被消耗条件在区间某 w 步内下降至少 w，或在 T+length·w 至 T+N 的每一步，每个成员或即一个起于至多 length·w 步前的时间之环的终点，或经“先于而供给”由其所达及；何者成立，在有限多的成员与窗口上可判定。",
+      "en": "Where something taking part gives to each member's condition within every w steps of the stretch, every member at every step from T+length·w through T+N is the end of, or is reached by feeding before from the end of, a loop in time starting at most length·w steps earlier. No balance, uptake or capacity enters.",
+      "zh": "若在区间每 w 步内都有参与者给予每个成员的条件，则在 T+length·w 至 T+N 的每一步，每个成员或即一个起于至多 length·w 步前的时间之环的终点，或经“先于而供给”由其所达及。不涉平衡、汲取或容量。",
+      "declarations": [
+        "Becoming.WhatLasts.predecessorsWithin_of_fed"
+      ]
+    },
+    {
+      "en": "So at every window size w, some member's condition is given nothing by anything taking part across some w steps of the stretch, or every member from length·w steps in is reached from loops in time; which holds is decided over the finitely many members, windows and givers, with no excluded middle.",
+      "zh": "故在每个窗口大小 w，或某成员的条件在区间某 w 步间无任何参与者给予，或自第 length·w 步起每个成员都由时间之环所达及；何者成立，在有限多的成员、窗口与给予者上可判定，无需排中律。",
       "declarations": [
         "Becoming.WhatLasts.drain_or_renew"
       ]
     },
     {
-      "en": "Each side holds without the other: the steady pair never falls by one across a step, and closes a loop in time within every four steps; two formations exchanging two units once, from empty conditions, fall by one across a step and have no loop in time.",
-      "zh": "两者各可单独成立：稳态的一对在任一步都不下降一，并在每四步内闭合一个时间之环；从空条件出发、只交换一次两单位的两个形成，在某步下降一，且无时间之环。",
+      "en": "A member whose condition balances and is taken from positively at each of w steps at which nothing gives to it runs that condition down by at least w across them.",
+      "zh": "若某成员的条件在 w 步中每步都平衡且被正量汲取，而无物给予它，则该条件在这些步间至少下降 w。",
+      "declarations": [
+        "Becoming.WhatLasts.unfed_runs_down"
+      ]
+    },
+    {
+      "en": "Each side holds without the other: the steady pair is fed at every step and renews; two formations exchanging two units once from empty conditions go unfed at step one and have no loop in time.",
+      "zh": "两边各可单独成立：稳态的一对每步都受供给并更新；从空条件出发只交换一次两单位的两个形成在第一步未受供给，且无时间之环。",
       "declarations": [
         "Becoming.WhatLasts.renewing_without_running_down",
-        "Becoming.WhatLasts.running_down_without_renewing",
-        "Becoming.WhatLasts.steady_pair_loops_in_time"
+        "Becoming.WhatLasts.running_down_without_renewing"
       ]
     }
   ],
   "hypotheses": [
     {
-      "en": "Natural-number amounts and discrete steps; balance on each consumed condition at every step of the stretch.",
-      "zh": "自然数数量与离散的步；区间每一步在每个被消耗的条件上平衡。"
-    },
-    {
-      "en": "The list is closed under feeding, and each member requires, is present and takes positively from its condition at every step of the stretch.",
-      "zh": "列表在供给下闭合；每个成员在区间每一步都需要其条件、在场并正量汲取。"
+      "en": "Discrete steps; the list is closed under feeding and each member requires its condition at every step of the stretch. Natural-number amounts, balance and positive uptake only for running down.",
+      "zh": "离散的步；列表在供给下闭合，每个成员在区间每一步都需要其条件。自然数数量、平衡与正的汲取只用于耗竭。"
     }
   ],
   "does_not_show": [
     {
-      "en": "Running down here is an observed fall of w within w steps, not a certified drain (DrawGate.DrainedBy); the dichotomy is of falls and loops, not of drains and loops.",
-      "zh": "此处的耗竭是在 w 步内观察到的下降 w，而非已证实的耗尽（DrawGate.DrainedBy）；二分是关于下降与环，而非耗尽与环。",
+      "en": "Going unfed is no certified drain (DrawGate.DrainedBy); the dichotomy is of unfed windows and loops in time, not of certified drains and renewal.",
+      "zh": "未受供给并非已证实的耗尽（DrawGate.DrainedBy）；二分是关于未受供给的窗口与时间之环，而非已证实的耗尽与更新。",
       "kind": "scope"
     },
     {
-      "en": "The two sides are not exclusive: a composition can fall somewhere and still close loops elsewhere. At w = 0 the first side holds trivially wherever the list has a member and the stretch a step.",
-      "zh": "两边并不互斥：组合可在某处下降，同时在别处闭合环。在 w = 0 时，只要列表有成员、区间有一步，第一边就平凡成立。",
+      "en": "The two sides are not shown exclusive. At w = 0 the first side holds wherever the list has a member.",
+      "zh": "两边未证互斥。在 w = 0 时，只要列表有成员，第一边即成立。",
       "kind": "scope"
     },
     {
-      "en": "Which side an actual composition is on at a given window is a recognition from its levels, not a theorem.",
-      "zh": "实际组合在某窗口处于哪一边，是由其水平作出的认定，而非定理。",
+      "en": "Which side an actual composition is on at a given window is a recognition from its givings, not a theorem.",
+      "zh": "实际组合在某窗口处于哪一边，是由其给予作出的认定，而非定理。",
       "kind": "scope"
     }
   ],
@@ -62,8 +71,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "detail": {
-        "en": "The steady pair renews without running down; two formations exchanging once from empty conditions run down without renewing. Neither side of the dichotomy implies the other.",
-        "zh": "稳态的一对更新而不耗竭；从空条件出发只交换一次的两个形成耗竭而不更新。二分的任一边都不蕴涵另一边。"
+        "en": "The steady pair is fed at every step and renews; two formations exchanging once from empty conditions go unfed at step one with no loop in time: neither side implies the other.",
+        "zh": "稳态的一对每步受供给并更新；从空条件出发只交换一次的两个形成在第一步未受供给且无时间之环：任一边都不蕴涵另一边。"
       },
       "declarations": [
         "Becoming.WhatLasts.renewing_without_running_down",
@@ -76,31 +85,32 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds compiled Becoming.WholeFlows (9 theorems) and Becoming.WhatLasts (67 theorems) with Becoming.Grammar, GrammarTransport, ContinuedClasses and FiniteCycles, all with empty axiom lists; the environment audit of the six modules' generated constants admitted only the earlier structure injEq lemmas on propext. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.WholeFlows（9 项定理）与 Becoming.WhatLasts（67 项定理），连同 Becoming.Grammar、GrammarTransport、ContinuedClasses 与 FiniteCycles，公理列表均为空；六个模块生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。回执与源码绑定留待下一班列车。"
+    "en": "Scratch builds compiled Becoming.WholeFlows (9 theorems) and Becoming.WhatLasts (79 theorems) with Becoming.Grammar, GrammarTransport, ContinuedClasses and FiniteCycles, all with empty axiom lists; the environment audit of the six modules' generated constants admitted only the earlier structure injEq lemmas on propext. An independent read is folded in. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.WholeFlows（9 项定理）与 Becoming.WhatLasts（79 项定理），连同 Becoming.Grammar、GrammarTransport、ContinuedClasses 与 FiniteCycles，公理列表均为空；六个模块生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。一次独立审读已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
-    "en": "A dichotomy with certified drains in place of observed falls; how often a composition can run down within a stretch and still renew.",
-    "zh": "以已证实的耗尽代替观察到的下降的二分；组合在一个区间内能多少次耗竭而仍更新。"
+    "en": "A dichotomy with certified drains in place of unfed windows; how often a composition can go unfed within a stretch and still renew.",
+    "zh": "以已证实的耗尽代替未受供给窗口的二分；组合在一个区间内能多少次未受供给而仍更新。"
   },
   "correspondence": {
-    "en": "To read the theorem on a living composition a reader must recognise closure under feeding, balance, each member's consumption at every step, and the levels of its consumed conditions over a stretch. Then, as a reading, at any chosen window either some condition is seen to run down by a unit a step across the window, or what each member gives returns to members through later givings throughout the stretch. Against the reading: a composition so recognised with no such fall and no returning chain of givings would show a premise misrecognised (an outside feeder, an unbalanced flow, a member not consuming).",
-    "zh": "要在一个活的组合上读出此定理，须认定供给下的闭合、平衡、每个成员每一步的消耗，以及其被消耗条件在区间内的水平。此时作为解读：在任一所选窗口，或可见某条件在窗口内以每步一单位耗竭，或每个成员所给在整个区间经后续给予回到成员。反证此解读者：如此认定的组合既无此种下降、又无回返的给予之链，说明某前提被误认（外来供给者、不平衡的流、某成员不消耗）。"
+    "en": "To read the theorem on a living composition a reader must recognise discrete steps, closure under feeding, and each member's requiring its condition at every step of a stretch. Then, as a reading, at any chosen window either some member's condition is seen to receive nothing across a window of that size, and, if that member consumes, to fall by a unit a step there, or every member, from length·w steps in, is fed, directly or through others, from a chain of givings that returns to its start. Against the reading: a composition so recognised in which every condition is given to in every window yet no chain of givings returns would show a premise misrecognised (an outside feeder, or a member not requiring its condition).",
+    "zh": "要在一个活的组合上读出此定理，须认定离散的步、供给下的闭合，以及每个成员在区间每一步都需要其条件。此时作为解读：在任一所选窗口，或可见某成员的条件在该大小的某窗口间一无所受，且若该成员在消耗，其条件在那里每步下降一单位；或自第 length·w 步起每个成员都直接或经他者受一条回到起点的给予之链供给。反证此解读者：如此认定的组合每个条件在每个窗口都受给予，却无回返的给予之链，说明某前提被误认（外来供给者，或某成员并不需要其条件）。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
   "aliases": [
+    "unfed or renewed",
     "drain or renew",
-    "耗竭或更新",
-    "the dichotomy of running down and renewing",
-    "Becoming.WhatLasts.drain_or_renew"
+    "未受供给或更新",
+    "Becoming.WhatLasts.drain_or_renew",
+    "Becoming.WhatLasts.predecessorsWithin_of_fed"
   ],
   "dependencies": [
     {
       "id": "what-lasts-closes-loops-in-time",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Where no window falls, the window premise of that record holds and its theorem gives the loops.",
-        "zh": "若无窗口下降，该记录的窗口前提成立，其定理给出环。"
+        "en": "Both are cases of FiniteCycles.returns_in_time; the window premise of that record is one way to be fed within every window.",
+        "zh": "二者都是 FiniteCycles.returns_in_time 的情形；该记录的窗口前提是每窗口受供给的一种方式。"
       },
       "interface": {
         "output": {
@@ -108,12 +118,12 @@
           "zh": "每 length·w 步内的时间之环。"
         },
         "input": {
-          "en": "No consumed condition falls by w across w steps.",
-          "zh": "被消耗条件在 w 步内下降都不达 w。"
+          "en": "Each member's condition given to within every w steps.",
+          "zh": "每个成员的条件在每 w 步内受给予。"
         },
         "conditions": {
-          "en": "Closure, balance and consumption on the stretch.",
-          "zh": "区间上的闭合、平衡与消耗。"
+          "en": "Closure under feeding and requiring on the stretch.",
+          "zh": "区间上的供给闭合与需要。"
         },
         "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
       }
@@ -130,8 +140,8 @@
     {
       "id": "what-lasts-closes-loops-in-time",
       "detail": {
-        "en": "The renewing side.",
-        "zh": "更新的一边。"
+        "en": "The amount case of the renewing side.",
+        "zh": "更新一边的数量情形。"
       }
     }
   ],
@@ -139,12 +149,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "d025f9ffc163b7a425fbd20e03dd3a5c162ec90927c10fd27e2893b073195ea2",
+      "sha256": "9e1435bc8dd15f93cf8d3450949318b72dc4f9bbb902744ec43ed973e8cf7e39",
       "declarations": [
+        "Becoming.WhatLasts.predecessorsWithin_of_fed",
         "Becoming.WhatLasts.drain_or_renew",
+        "Becoming.WhatLasts.unfed_runs_down",
         "Becoming.WhatLasts.renewing_without_running_down",
-        "Becoming.WhatLasts.running_down_without_renewing",
-        "Becoming.WhatLasts.steady_pair_loops_in_time"
+        "Becoming.WhatLasts.running_down_without_renewing"
       ]
     }
   ],
@@ -159,8 +170,8 @@
   ],
   "history": [
     {
-      "en": "30 November 2026. At Ren's word \"finish still open and all named but not built\", row EV22 proved that draining and renewing exhaust the courses at every window, in the sense of observed falls and loops in time, and that each side holds without the other.",
-      "zh": "2026年11月30日，依 Ren“完成仍开放的与所有已命名而未建的”之言，EV22 证明了在每个窗口，耗竭与更新穷尽所有进程（就观察到的下降与时间之环而言），且两边各可单独成立。"
+      "en": "30 November 2026. At Ren's word \"finish still open and all named but not built\", row EV22 proved that at every window some member goes unfed or every member is reached from loops in time, needing only closure and requiring; with consumption an unfed member runs down; each side holds without the other.",
+      "zh": "2026年11月30日，依 Ren“完成仍开放的与所有已命名而未建的”之言，EV22 证明：在每个窗口，或某成员未受供给，或每个成员都由时间之环所达及，只需闭合与需要；若在消耗，未受供给者耗竭；两边各可单独成立。"
     }
   ]
 }

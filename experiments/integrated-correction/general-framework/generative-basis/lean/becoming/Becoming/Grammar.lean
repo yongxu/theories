@@ -105,8 +105,10 @@ theorem «及之首步» {R : «际» α} {x y : α} (h : «及» R x y) : ∃ w
 
 /-- **A map carrying steps carries reach (保之及):** where `φ` takes each step of `R` to a step of
 `S`, it takes each reach of `R` to a reach of `S`. Within one kind, with `φ` the identity, it is
-`«及之单调»`; its other cases include the image of a reach (`FiniteCycles` and `WhatLasts`), a line's
-image (`ContinuedClasses.line_image`) and reach kept along a correspondence (`«及之对应»`). -/
+`«及之单调»`; its other calls are the image of a reach (`WhatLasts.LoopInTime.whole`,
+`WhatLasts.WholeLoopInTime.up`), a loop of wholes in the wholes' own flow
+(`WhatLasts.WholeLoopInTime.flow`), a line's image (`ContinuedClasses.line_image`), and each
+direction of `«及之对应»`. -/
 theorem «保之及» {β : Type v} {R : «际» α} {S : «际» β} (φ : α → β)
     (keeps : ∀ x y, R x y → S (φ x) (φ y)) {x y : α} (reach : «及» R x y) : «及» S (φ x) (φ y) := by
   induction reach with
