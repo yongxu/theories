@@ -3675,6 +3675,56 @@
       "region": "collective",
       "base": "general",
       "note": "FW2: verdicts heard in turn leave the majority a floor of error; heard_floor, heard_ge_counted (05)"
+    },
+    "a-lineage-open-to-inflow": {
+      "region": "life",
+      "base": "old-base",
+      "note": "LineageInflow (EV29, chapter 04)"
+    },
+    "group-selection-under-synergy-mixing-and-inexact-transmission": {
+      "region": "life",
+      "base": "general",
+      "note": "GroupMixing (EV29, chapter 04)"
+    },
+    "joining-read-forward-in-time": {
+      "region": "life",
+      "base": "old-base",
+      "note": "JoinedInTime (EV29, chapter 04)"
+    },
+    "selection-and-mutation-in-sampled-generations": {
+      "region": "life",
+      "base": "old-base",
+      "note": "SampledFixation (EV29, chapter 04)"
+    },
+    "separately-renewing-parts-come-to-live-as-one": {
+      "region": "life",
+      "base": "old-base",
+      "note": "FoundedWholes (EV29, chapter 04)"
+    },
+    "the-normal-equations-solved": {
+      "region": "life",
+      "base": "general",
+      "note": "NormalEquations (EV29, chapter 04)"
+    },
+    "when-a-follower-outgrows-a-competitor": {
+      "region": "life",
+      "base": "general",
+      "note": "ReadingsSelected (EV29, chapter 04)"
+    },
+    "wholes-as-units-of-selection": {
+      "region": "life",
+      "base": "old-base",
+      "note": "UnitsOfSelection (EV29, chapter 04)"
+    },
+    "wholes-last-where-no-member-does": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WholesLasting (EV29, chapter 04)"
+    },
+    "wholes-whose-members-move": {
+      "region": "life",
+      "base": "old-base",
+      "note": "MovingWholes (EV29, chapter 04)"
     }
   },
   "modules": {
