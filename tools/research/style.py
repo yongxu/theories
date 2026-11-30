@@ -3,8 +3,9 @@
 Reports, never rewrites. The lint judges form only: process narration in public fields,
 boundaries written out that belong in standard_boundaries, rounds accreted in one field,
 evidence disclaimers or restated status in the wrong field, a statement that opens with a
-negation, items of more than two sentences in does_not_show and not_required, and words of
-exchange. Whether a boundary is substantive stays the author's reading.
+negation, items of more than two sentences in does_not_show and not_required, words of
+exchange, a cross-reference written as prose, and (schema 1) a title that carries a statement
+after a colon. Whether a boundary is substantive stays the author's reading.
 
 No finding concerns how long a field is or how many items a list has. Ren, 30 November
 2026: "don't set a hard limit on how many words things needs to be. If there needs to be
