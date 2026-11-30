@@ -68,7 +68,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 | 层级 | 旗舰模块（`28` 已落地：`22` 核心 + `6` 外围） | 一句话职能 | 语义基底 |
 |---|---|---|---|
 | **Tier 0a（`L0` 核 + 世界，`6` 模块）** | `Becoming.Frame`、`Grammar`、`GrammarLaws`、`Viability`、`World`（拆至 `L1`）、`RelSpan` | 商盲区与精确证书（`factorizing_cert_iff_respects`）、文法不变性、`Viability.Kernel`、交换世界与跨尺度对应（`16` 模块闭合 `L0-kernel`）。 | `0` 公理 `Init`（`L0` / `L1`） |
-| **Tier 0b（通用 Mathlib 核）** | `#20 UniversalKernel`（`5` 文件：`4` 个子模块加根模块，`37` 定理 / `75` 声明） | 非扩张 `DPI`、`ContractiveTube → Viability.Certificate`、经 `Frame` 导出 `L3` 换位子分裂、`MetaethicalFirewallWitness` 与四层元素周期表（[记录](results/records/universal-process-kernel-and-periodic-table.md)）。 | Mathlib `L0-universal` |
+| **Tier 0b（通用 Mathlib 核）** | `#20 UniversalKernel`（`5` 文件，`37` 定理 / `75` 声明） | 非扩张 `DPI`、`ContractiveTube → Viability.Certificate`、经 `Frame` 导出 `L3` 换位子分裂、`MetaethicalFirewallWitness` 与四层元素周期表（[记录](results/records/universal-process-kernel-and-periodic-table.md)）。 | Mathlib `L0-universal` |
 | **L1 支柱 A——盲区与暗耗（`3`）** | `Selection`、`ClosedCapture`、`UnifiedDrawdown` | 耦合闭合外盲区、自我指涉元吸引子锁定，以及多主体联合超支。 | `0` 公理 `Init`（`L1`） |
 | **L1 支柱 B——转向与辨识（`5`）** | `PacedStock`、`AdaptiveLoops`、`PremiseRecognition`、`PerformativeRecognition`、`EndogenousDetectionRace` | 节律时钟（`2N - 1`）、假设-保证存活性、防误绿灯监视、探针调度博弈与捕获前检测竞速。 | `0` 公理 `Init`（`L1`） |
 | **L1 支柱 C——组合与终脊（`7`）** | `OpenComposition`、`OpenEndedComposition`、`HandoffOptionEntry`、`OplaxHistory`、`DoubleKernel`、`SeamLoop`、`MasterSpine` | `OpenComponent` 隐藏/组合、世代交接门、可撤回余裕门控、oplax/Beck–Chevalley 阻塞、`SeamLoop` 与 `MasterSpine`（[记录](results/records/whole-becoming-master-spine.md)）。 | `0` 公理 `Init`（`L1`） |
