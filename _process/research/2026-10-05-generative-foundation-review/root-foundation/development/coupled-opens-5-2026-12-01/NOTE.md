@@ -29,7 +29,7 @@ Row CL4 (frozen at `114a0c4cf2`, [its note](../coupled-opens-4-2026-12-01/NOTE.m
 
 - **The model change:** at Ren's word of 1 December ("use astra to do more work"), the lanes, reads, fixes and integration ran on Codex astra; Claude only designed, judged and integrated. The verdict ran on Opus, because the Fable limit was reached.
 - **Design:** six designers, six adversarial readers and the verdict ([design-round.json](design-round.json), [VERDICT.md](VERDICT.md)).
-- **Build:** three lanes in overlays through the shared queue, then an adversarial Codex read of each lane and a Codex fix pass on each. One Codex integration pass, an adversarial Codex read of its prose, and a fix pass on that. The Codex reports are in [codex/](codex/).
+- **Build:** three lanes in overlays through the shared queue, then an adversarial Codex read of each lane and a Codex fix pass on each. One Codex integration pass, an adversarial Codex read of its prose, and a fix pass on that. The Codex reports are kept as plain text in `codex/` (their links point into the worktree's `tmp/`).
 - **Checks:**
   - The integrated Lean files match the read overlays byte for byte.
   - Existing statements are unchanged except the two `live` drops the verdict allowed; `restartSim` and `restartSim_certifiesAt` are retired.
