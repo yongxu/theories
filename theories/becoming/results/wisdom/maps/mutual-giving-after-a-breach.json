@@ -1,8 +1,8 @@
 {
  "record": "mutual-giving-after-a-breach",
  "owner": "WD",
- "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
- "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md); updated by Codex for row WD after train TR-30M",
+ "checked_by": "",
  "entries": [
   {
    "id": "restoring-round",
@@ -73,14 +73,16 @@
     "zh": "配对之一步，每轮四个独立抽取（两个出错位，出错权重 p、无误交付权重 q；两个宽恕位，宽恕权重 g、拒绝权重 h；两位参与者权重相同；自然数权重在参与者、抽取种类与轮之间相乘），其中 p 与 q 皆为零，或 g 与 h 皆为零。"
    },
    "proves": {
-    "en": "The whole of n rounds weighs Bⁿ with B = ((p+q)(g+h))² = 0, so for every n ≥ 1 no course of n rounds carries weight and no share is defined. The laws state nothing else here.",
-    "zh": "n 轮之整体的权重为 Bⁿ，其中 B = ((p+q)(g+h))² = 0，故对每一 n ≥ 1，没有 n 轮的进程带有权重，份额无定义。此处诸定律不再陈述别的。"
+    "en": "The whole of n rounds weighs Bⁿ with B = ((p+q)(g+h))² = 0, so at every n ≥ 1 the whole is zero and no share is defined. The restoring weight U = (qg)² and the endpoint mass floor U·Bⁿ are both zero, including the floor at n = 0.",
+    "zh": "n 轮总权重为 Bⁿ，其中 B = ((p+q)(g+h))² = 0。故每个 n ≥ 1 的总权重为零，份额无定义。恢复权重 U = (qg)² 与终点质量下界 U·Bⁿ 均为零，n = 0 时的下界亦为零。"
    },
    "extent": "every",
    "basis": "class",
    "declarations": [
     "Becoming.PairForgiveness.whole",
-    "Becoming.PairForgiveness.B"
+    "Becoming.PairForgiveness.B",
+    "Becoming.PairForgiveness.restoring_weight_pos",
+    "Becoming.PairForgiveness.endpoint_floor_pos"
    ],
    "witness": {
     "kind": "argued",
@@ -91,8 +93,8 @@
    "id": "total-weight",
    "kind": "decides",
    "where": {
-    "en": "The n-round whole weighs exactly Bⁿ; for n ≥ 1 it is positive exactly where p+q > 0 and g+h > 0 (the positivity of the product is arithmetic, argued from the theorem). Every other region of this map that rests on the independent weights takes them on the positive side; the round regions, the coupled courses and the single stated courses are read without a share.",
-    "zh": "n 轮之整体的权重恰为 Bⁿ；对 n ≥ 1，它为正恰当 p+q > 0 且 g+h > 0（乘积之为正是算术，由该定理论证）。本图其余凡依独立权重之区域皆在为正的一侧；单轮之区域、耦合进程与所陈述的单一进程，不以份额来读。"
+    "en": "The whole of n independent rounds weighs Bⁿ. For n ≥ 1 it is positive exactly where p+q > 0 and g+h > 0 (by arithmetic from the product). A positive whole is required to read an endpoint mass as a share.",
+    "zh": "独立的 n 轮总权重为 Bⁿ。n ≥ 1 时，总权重为正当且仅当 p+q > 0 且 g+h > 0（由乘积作算术推得）。终点质量能读成份额，须以正的总权重为前提。"
    },
    "form": "exactly-where",
    "separates": [
@@ -248,6 +250,59 @@
    ]
   },
   {
+   "id": "positive-endpoint-floor",
+   "kind": "region",
+   "where": {
+    "en": "Under independent draws, the error, clean delivery, pardon and refusal weights are p, q, g, h. Clean delivery and pardon have positive weights q and g. Take any start and n ≥ 0; one round weighs B = ((p+q)(g+h))².",
+    "zh": "在独立抽取下，出错、无误交付、宽恕、拒绝宽恕的权重分别为 p、q、g、h。无误交付权重 q 和宽恕权重 g 均为正。起点任意，n ≥ 0，每轮权重为 B = ((p+q)(g+h))²。"
+   },
+   "proves": {
+    "en": "For every start the weight ending at mutual giving after round n+1 is at least U·Bⁿ > 0, with U = (qg)² > 0. The whole weighs B^(n+1), giving the positive endpoint share floor U/B.",
+    "zh": "从每一起点出发，第 n+1 轮后终于相互给予的权重至少为 U·Bⁿ > 0，其中 U = (qg)² > 0。总权重为 B^(n+1)，故终点份额的下界 U/B 为正。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.PairForgiveness.endpoint_floor",
+    "Becoming.PairForgiveness.endpoint_floor_pos",
+    "Becoming.PairForgiveness.restoring_weight_pos",
+    "Becoming.PairForgiveness.whole",
+    "Becoming.PairForgiveness.U",
+    "Becoming.PairForgiveness.B"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.PairForgiveness.frozen_counts"
+   }
+  },
+  {
+   "id": "zero-endpoint-floor",
+   "kind": "region",
+   "where": {
+    "en": "Under the same independent draws, clean delivery or pardon has zero weight (q = 0 or g = 0). The other weights and the start are arbitrary.",
+    "zh": "在同样的独立抽取下，无误交付或宽恕的权重为零（q = 0 或 g = 0）；其余权重和起点任意。"
+   },
+   "proves": {
+    "en": "The restoring weight U and the endpoint mass floor U·Bⁿ are zero for every n ≥ 0. When B > 0 the share floor U/B is zero as well.",
+    "zh": "恢复权重 U 为零，对每个 n ≥ 0，终点质量下界 U·Bⁿ 也为零。B > 0 时，份额下界 U/B 亦为零。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.PairForgiveness.U",
+    "Becoming.PairForgiveness.B",
+    "Becoming.PairForgiveness.restoring_weight_pos",
+    "Becoming.PairForgiveness.endpoint_floor_pos",
+    "Becoming.PairForgiveness.endpoint_floor",
+    "Becoming.PairForgiveness.whole"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.PairForgiveness.endpoint_floor_pos",
+    "existence": "Take p = q = h = 1 and g = 0. At these weights B = 4 and the equivalence gives a zero floor at every n."
+   }
+  },
+  {
    "id": "sure-healing",
    "kind": "region",
    "where": {
@@ -280,8 +335,8 @@
     "zh": "配对之一步，每轮四个独立抽取（出错:无误交付权重 p:q，宽恕:拒绝权重 g:h，两位相同，在参与者、抽取种类与轮之间相乘），其中无误交付与宽恕有权重（q > 0，g > 0），且出错或拒绝也有权重（p > 0 或 h > 0）；起点任意。"
    },
    "proves": {
-    "en": "From every start, at least U·Bⁿ of the whole B^(n+1) ends at mutual giving after round n+1, with U = (qg)² > 0: a floor U/B on that share at every positive time (the share and its positivity argued from the theorem). At most (B−U)ⁿ of the whole Bⁿ misses mutual giving after every one of rounds one to n, so the share that reaches mutual giving at some round by n is at least 1 − (1 − U/B)ⁿ and tends to one (argued from the theorem). The laws state a floor for the endpoint share, not its value or its limit, and no time by which a given course returns.",
-    "zh": "从每一起点，整体 B^(n+1) 中至少 U·Bⁿ 在第 n+1 轮后止于相互给予，其中 U = (qg)² > 0：在每一正时刻该份额有下界 U/B（份额及其为正由该定理论证）。整体 Bⁿ 中至多 (B−U)ⁿ 在第一至第 n 轮的每一轮之后都错过相互给予，故在 n 轮内某一轮到达相互给予的份额至少为 1 − (1 − U/B)ⁿ，趋于一（由该定理论证）。诸定律给出止点份额的下界，不给出其值或其极限，也不给出某一进程回归的时限。"
+    "en": "From every start the endpoint mass after round n+1 is at least U·Bⁿ > 0 out of B^(n+1), with U = (qg)². The share floor U/B is positive. At most (B−U)ⁿ of Bⁿ misses mutual giving at every round through n. Dividing this last bound gives a share of at least 1 − (1 − U/B)ⁿ reaching mutual giving by n, which tends to one (the limiting share is argued from the bound).",
+    "zh": "从每一起点出发，第 n+1 轮后终于相互给予的质量在总权重 B^(n+1) 中至少为 U·Bⁿ > 0，其中 U = (qg)²。份额下界 U/B 为正。在总权重 Bⁿ 中，前 n 轮每轮均未达相互给予者至多占 (B−U)ⁿ。将此界除以总权重，第 n 轮或此前曾达相互给予的份额至少为 1 − (1 − U/B)ⁿ，趋于一（此极限由界推得）。"
    },
    "extent": "share-to-one",
    "basis": "class",
@@ -293,7 +348,9 @@
     "Becoming.PairForgiveness.dd_return_iff",
     "Becoming.PairForgiveness.clean_pardons_restore",
     "Becoming.PairForgiveness.U",
-    "Becoming.PairForgiveness.B"
+    "Becoming.PairForgiveness.B",
+    "Becoming.PairForgiveness.restoring_weight_pos",
+    "Becoming.PairForgiveness.endpoint_floor_pos"
    ],
    "witness": {
     "kind": "lean",
@@ -304,8 +361,8 @@
    "id": "return-from-withholding",
    "kind": "decides",
    "where": {
-    "en": "From mutual withholding the one-round weight reaching mutual giving is exactly q²·g·g = U; it is positive exactly where clean delivery and pardon both have weight (the positivity of the product is arithmetic, argued from the theorem). Across every horizon the positive side holds from every start by the floor U·Bⁿ, and the zero side holds where pardon has no weight by strict_joint and where clean delivery has none by zero_clean.",
-    "zh": "从相互扣留出发，一轮到达相互给予的权重恰为 q²·g·g = U；它为正恰当无误交付与宽恕皆有权重（乘积之为正是算术，由该定理论证）。在每一时限上，为正的一侧凭下界 U·Bⁿ 从每一起点成立；为零的一侧，在宽恕没有权重处凭 strict_joint 成立，在无误交付没有权重处凭 zero_clean 成立。"
+    "en": "From mutual withholding the one-round weight reaching mutual giving is U = (qg)². It is positive exactly when both clean delivery and pardon have positive weight.",
+    "zh": "从相互扣留出发，一轮后达到相互给予的权重为 U = (qg)²。此权重为正，当且仅当无误交付与宽恕的权重均为正。"
    },
    "form": "exactly-where",
    "separates": [
@@ -314,9 +371,28 @@
    ],
    "declarations": [
     "Becoming.PairForgiveness.one_round",
+    "Becoming.PairForgiveness.H",
+    "Becoming.PairForgiveness.U",
+    "Becoming.PairForgiveness.restoring_weight_pos"
+   ]
+  },
+  {
+   "id": "endpoint-floor-positive",
+   "kind": "decides",
+   "where": {
+    "en": "For any independent weights and any n ≥ 0 the endpoint mass floor U·Bⁿ is positive exactly when q > 0 and g > 0. For B > 0 this is also exactly when the endpoint share floor U/B is positive.",
+    "zh": "对任意独立权重与任意 n ≥ 0，终点质量下界 U·Bⁿ 为正当且仅当 q > 0 且 g > 0。若 B > 0，这也是终点份额下界 U/B 为正的充要条件。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "positive-endpoint-floor",
+    "zero-endpoint-floor"
+   ],
+   "declarations": [
+    "Becoming.PairForgiveness.endpoint_floor_pos",
+    "Becoming.PairForgiveness.restoring_weight_pos",
     "Becoming.PairForgiveness.endpoint_floor",
-    "Becoming.PairForgiveness.strict_joint",
-    "Becoming.PairForgiveness.zero_clean"
+    "Becoming.PairForgiveness.whole"
    ]
   },
   {
@@ -471,7 +547,10 @@
    "declarations": [
     "Becoming.PairForgiveness.coupled_trap",
     "Becoming.PairForgiveness.coupled_marginals",
-    "Becoming.PairForgiveness.endpoint_floor"
+    "Becoming.PairForgiveness.endpoint_floor",
+    "Becoming.PairForgiveness.endpoint_floor_pos",
+    "Becoming.PairForgiveness.zero_pardon_trap",
+    "Becoming.PairForgiveness.zero_clean"
    ]
   }
  ]

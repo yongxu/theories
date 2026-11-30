@@ -1,8 +1,8 @@
 {
  "record": "a-race-for-position-draws-everything",
  "owner": "WD",
- "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
- "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md); updated by Codex for row WD after train TR-30M",
+ "checked_by": "",
  "entries": [
   {
    "id": "keeps-for-nothing",
@@ -31,8 +31,9 @@
     "Becoming.Optimum.InTurn.pass_zero"
    ],
    "witness": {
-    "kind": "argued",
-    "detail": "Two drawers (k = 2), horizon N = 1, G t x = 1 for every t and x, and the profile and its revision both drawing everything (every rule leaves nothing). Each rule leaves at most what it is given (0 ≤ a). By Optimum.InTurn.zero_position_perfect (its premise G t 0 ≤ G t x holds, 1 ≤ 1) the profile is perfect for position, so it revises itself for position. At t = 0, j = 0 (0 + 0 + 1 = 1): later is drawn over zero steps, nothing, whatever is left, so the drawer's own later draw is the same; what all draw later is drawnAll over zero steps, nothing from every level, so all draw no less later. Argued, not stated in Lean."
+    "kind": "lean",
+    "name": "Becoming.PerfectStopping.profile_perfect",
+    "existence": "Use the last step of this two-drawer perfect profile, with zero later steps. All later draws are zero for every amount left, and the amount passed on is at most the amount left."
    }
   },
   {
@@ -59,8 +60,9 @@
     "Becoming.Optimum.InTurn.pass_zero"
    ],
    "witness": {
-    "kind": "argued",
-    "detail": "The same as for keeps-for-nothing: k = 2, N = 1, G t x = 1, profile and revision drawing everything; each rule leaves at most what it is given; by Optimum.InTurn.zero_position_perfect the profile revises itself for position; t = 0 is the last step (0 + 1 = 1). Argued, not stated in Lean."
+    "kind": "lean",
+    "name": "Becoming.PerfectStopping.profile_perfect",
+    "existence": "PerfectStopping.profile_perfect proves that this profile revises itself for position over the two steps of Stopping."
    }
   },
   {
@@ -122,7 +124,6 @@
    "declarations": [
     "Becoming.Web.position_broken",
     "Becoming.Web.drain_position_broken",
-    "Becoming.Web.Broken",
     "Becoming.Optimum.InTurn.position_levels",
     "Becoming.Optimum.InTurn.position_perfect_draws",
     "Becoming.Optimum.InTurn.zero_position_perfect",
@@ -178,12 +179,38 @@
     "Becoming.Optimum.InTurn.PerfectPosition",
     "Becoming.Optimum.InTurn.position_last",
     "Becoming.Optimum.InTurn.drawn_other_none",
-    "Becoming.Optimum.InTurn.drawnAll_none"
+    "Becoming.Optimum.InTurn.drawnAll_none",
+    "Becoming.PerfectStopping.profile_perfect"
    ],
    "witness": {
     "kind": "lean",
-    "name": "Becoming.Optimum.InTurn.Stopping.perfect_keeps",
-    "existence": "A perfect profile exists there, checked by hand against the definitions of Optimum.lean, not stated in Lean: the first drawer draws everything at both steps; the second draws everything at the second step and at the first leaves the lesser of one and what it is given. Each rule leaves at most what it is given. Last step (t = 1, j = 0): no later draws; for drawer 0, what passes drawer 1 is nothing, so k(a − b) + a ≤ k·a + a; for drawer 1, k(a − b) + a ≤ k·a + (a − b). First step (t = 0, j = 1), writing S for Stopping: for drawer 0 the revised amount is 0, what passes drawer 1 of b is min(1, b), its later draw is S(min(1, b)) and what all draw later is the same; the condition 2(a − b) + 2·S(min(1, b)) + a + 2 ≤ 2(a + 2) + (a − min(1, b)) + S(min(1, b)) holds at b = 0 (equal) and at b ≥ 1 (3a − 2b + 2 ≤ 3a + 3). For drawer 1, with r = min(1, a), its later draw is nothing and what all draw later is S of what it leaves; the condition reduces to r + S(r) ≤ b + S(b) for every b ≤ a: at a = 0, 2 ≤ 2; at a ≥ 1, 1 ≤ 2 at b = 0 and 1 ≤ b at b ≥ 1."
+    "name": "Becoming.PerfectStopping.profile_perfect",
+    "existence": "PerfectStopping.profile_perfect proves that this profile revises itself for position over the two steps of Stopping."
+   }
+  },
+  {
+   "id": "perfect-stopping-profile",
+   "kind": "region",
+   "where": {
+    "en": "In Stopping with two drawers and two steps, leaving nothing brings two units next and leaving a positive amount brings none. Consider this profile at every offer, including offers away from its prescribed play.",
+    "zh": "在两位抽取者、两步的 Stopping 中，什么也不留则下步有两单位，留下正量则下步为零。考察此组合面对的每种给定量，包括依其规则运行时不会出现的给定量。"
+   },
+   "proves": {
+    "en": "The profile is perfect for position. The first drawer takes everything at both steps. The second takes everything at the last step and leaves min(1,a) from an offer a at the first, keeping exactly one from every positive offer.",
+    "zh": "此组合对位次完美。第一位在两步都取尽，第二位在末步取尽，首步面对给定量 a 则留下 min(1,a)，凡给定正量都恰留一单位。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.PerfectStopping.profile",
+    "Becoming.PerfectStopping.profile_perfect",
+    "Becoming.PerfectStopping.keeps_one",
+    "Becoming.Optimum.InTurn.stopping"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.PerfectStopping.profile_perfect",
+    "existence": "PerfectStopping.profile_perfect proves that this profile revises itself for position over the two steps of Stopping."
    }
   },
   {
@@ -221,7 +248,8 @@
     "Becoming.Optimum.InTurn.zero_position_perfect",
     "Becoming.Optimum.InTurn.Stopping.not_least",
     "Becoming.Optimum.InTurn.Stopping.zero_not_perfect",
-    "Becoming.Optimum.InTurn.Stopping.perfect_keeps"
+    "Becoming.Optimum.InTurn.Stopping.perfect_keeps",
+    "Becoming.PerfectStopping.profile_perfect"
    ]
   },
   {
