@@ -231,7 +231,7 @@
       ]
     },
     {
-      "en": "One lax certificate for a family of fine processes (FamilyLaxViability). A fine set serves the whole family when it is a certificate of the pooled law, in which the member may change at every step (Viability.certificate_pooled_iff). 'Needed for a family' is a proposition that can fail (LaxSim.FamilyNeeded, LaxSim.LaxNeededForFamily): the shared macro data certify every member with common epochs, and no set of a given shape containing the start is a certificate of the pooled law. Against every set this is the pooled law having no kernel at the start (familyNeeded_iff, a call of Viability.kernel_iff_certificate). At unit stride, with common epochs and a member, it never holds (unit_stride_not_needed): the union of the members' certified sets is a certificate of the pooled law (family_unit_stride_certificate, which calls unit_stride_certificate and certifiedSet_invariant). A JoinClosed family needs nothing (JoinClosed.pooled_kernel). At stride two, SwitchedDrainWitness is a family that one identity macro with σ k = 2k, K = {40} and Δ = 0 certifies at floor 39 for each member, while the pooled law reaches (40 − n, n) for every n (needed, lax_needed). That family is not JoinClosed, and no unit-stride family with common epochs certifies its members (stride_needed). Under the dwell law, where a member may change only at block starts, the same data keep the floor (dwell_kernel, a case of LaxSim.dwell_lax_kernel). Switching only at block starts keeps what one certificate with common bounds keeps: dwellLaw P σ carries a clock and the active member, whose step is always the one taken and which may change only on arriving at a block start; a dwell trace with no block start inside is one member's trace (dwell_held_trace, no_start_inside); the members' lax simulations with common epochs and common bounds give one of the dwell law (LaxSim.dwellSim), and one macro certificate keeps the guard under every choice of members at the block starts (LaxSim.dwell_lax_kernel). With epochs specific to each member, the weaker Certifies holds together with FamilyNeeded (orbit_weak_needed, orbit_not_common), which is why common epochs are in the definition. The dwell law holds for path simulations that share one macro path too (PathLaxSim.dwell_lax_kernel, premise hmid); the step, block and excursion fields of LaxSim.dwellSim are those of PathLaxSim.dwellSim at constant paths, and no family with non-constant paths is exhibited. A kernel of the dwell law at (s, n, m) is a kernel of member m at s (kernel_of_dwell), and a kernel of the dwell law moves to every coarser schedule of block starts (dwell_kernel_of_starts, through the pullback Viability.kernel_of_stepMap). On SwitchedDrainWitness, under a minimum dwell τ whose switches are not tied to the block starts (minDwellLaw), the guard is not kept from first member true, for every τ (min_dwell_leaves, aligned_not_duration): alignment, not duration, shown on this family. For member true alone, with the identity macro, reading and drop metric held, a unit-stride lax simulation whose fine epoch at 0 holds (1, 0) and whose macro epoch at 0 holds every value absorbs no radius (unit_wide_epochs_never_absorb), the same wide epochs certify at stride two (sim, uniform), and epochs narrowed to the member's orbit certify the same guard at unit stride and Δ = 1 (narrow_unit_certifies): there the stride is needed only relative to the epoch domain. For a lax causal abstraction and a menu of interventions, one certificate of the pooled menu macro, with absorption, the margin and the start in the fine epoch at σ 0, keeps every controller whose steps map to the menu's dwell law at a schedule whose block starts are starts of σ (LaxCausalAbs.aligned_kernel, one call each of LaxSim.dwell_lax_kernel, dwell_kernel_of_starts and Viability.kernel_of_stepMap); the sample-and-hold controller and, under Strict, the open-loop schedule map so (sampled_kernel, scheduled_kernel). laxCausal_sampledFeedback_kernel_transfer and laxCausal_openLoop_kernel_transfer keep their own premises and are not cases. On SwitchedDrainWitness read as one interventional system (lcW, whose macro is the same under every intervention), on-grid sampling keeps the floor and off-grid sampling with blocks no shorter can leave the guard (on_grid_not_off_grid).",
+      "en": "One lax certificate for a family of fine processes (FamilyLaxViability). A fine set serves the whole family when it is a certificate of the pooled law, in which the member may change at every step (Viability.certificate_pooled_iff). 'Needed for a family' is a proposition that can fail (LaxSim.FamilyNeeded, LaxSim.LaxNeededForFamily): the shared macro data certify every member with common epochs, and no set of a given shape containing the start is a certificate of the pooled law. Against every set this is the pooled law having no kernel at the start (familyNeeded_iff, a call of Viability.kernel_iff_certificate). At unit stride, with common epochs and a member, it never holds (unit_stride_not_needed): the union of the members' certified sets is a certificate of the pooled law (family_unit_stride_certificate, which calls unit_stride_certificate and certifiedSet_invariant). A JoinClosed family needs nothing (JoinClosed.pooled_kernel). At stride two, SwitchedDrainWitness is a family that one identity macro with σ k = 2k, K = {40} and Δ = 0 certifies at floor 39 for each member, while the pooled law reaches (40 − n, n) for every n (needed, lax_needed). That family is not JoinClosed, and no unit-stride family with common epochs certifies its members (stride_needed). Under the dwell law, where a member may change only at block starts, the same data keep the floor (dwell_kernel, a case of LaxSim.dwell_lax_kernel). Switching only at block starts keeps what one certificate with common bounds keeps: dwellLaw P σ carries a clock and the active member, whose step is always the one taken and which may change only on arriving at a block start; a dwell trace with no block start inside is one member's trace (dwell_held_trace, no_start_inside); the members' lax simulations with common epochs and common bounds give one of the dwell law (LaxSim.dwellSim), and one macro certificate keeps the guard under every choice of members at the block starts (LaxSim.dwell_lax_kernel). With epochs specific to each member, the weaker Certifies holds together with FamilyNeeded (orbit_weak_needed, orbit_not_common), which is why common epochs are in the definition. The dwell law holds for path simulations that share one macro path too (PathLaxSim.dwell_lax_kernel, premise hmid); the step, block and excursion fields of LaxSim.dwellSim are those of PathLaxSim.dwellSim at constant paths, and no family with non-constant paths is exhibited. A kernel of the dwell law at (s, n, m) is a kernel of member m at s (kernel_of_dwell), and a kernel of the dwell law moves to every coarser schedule of block starts (dwell_kernel_of_starts, through the pullback Viability.kernel_of_stepMap). On SwitchedDrainWitness, under a minimum dwell τ whose switches are not tied to the block starts (minDwellLaw), the guard is not kept from first member true, for every τ (min_dwell_leaves, aligned_not_duration): alignment, not duration, shown on this family. For member true alone, with the identity macro, reading and drop metric held, a unit-stride lax simulation whose fine epoch at 0 holds (1, 0) and whose macro epoch at 0 holds every value absorbs no radius (unit_wide_epochs_never_absorb), the same wide epochs certify at stride two (sim, uniform), and epochs narrowed to the member's orbit certify the same guard at unit stride and Δ = 1 (narrow_unit_certifies): there the stride is needed only relative to the epoch domain. For a lax causal abstraction and a menu of interventions, one certificate of the pooled menu macro, with absorption, the margin and the start in the fine epoch at σ 0, keeps every controller whose steps map to the menu's dwell law at a schedule whose block starts are starts of σ (LaxCausalAbs.aligned_kernel, one call each of LaxSim.dwell_lax_kernel, dwell_kernel_of_starts and Viability.kernel_of_stepMap); the sample-and-hold controller and, under Strict, the open-loop schedule map so (sampled_kernel, scheduled_kernel). laxCausal_sampledFeedback_kernel_transfer and laxCausal_openLoop_kernel_transfer keep their own premises and are not cases. On SwitchedDrainWitness read as one interventional system (lcW, whose macro is the same under every intervention), on-grid sampling keeps the floor and off-grid sampling with blocks no shorter can leave the guard (on_grid_not_off_grid). A lax causal abstraction restricted to a menu of interventions is again one, with the same epochs, bounds and slacks (LaxCausalAbs.restrict), so every theorem stated for one applies on the menu. On ModeMenuWitness, three modes whose macro maps differ by intervention at stride two, the menu {drop, recover} has a common certificate (menu_cert) and every sample-and-hold controller choosing from it on a sub-grid of the block starts with first sample 0 keeps the guard from (40, 0) (menu_on_grid_kept, one call of sampled_kernel on the restriction); each mode alone keeps the guard, yet no certificate inside 39 ≤ q of the pooled macro of all three contains 40, and an on-grid controller over all three leaves the guard (members_not_menu). That the failure lies in the macro closed loop, not in the stride or the slack, is argued.",
       "declarations": [
         "Becoming.Viability.certificate_pooled_iff",
         "Becoming.JoinClosed.pooled_kernel",
@@ -296,7 +296,13 @@
         "Becoming.SwitchedDrainWitness.σ₃_long",
         "Becoming.SwitchedDrainWitness.off_grid_leaves",
         "Becoming.SwitchedDrainWitness.dwell_off_grid_leaves",
-        "Becoming.SwitchedDrainWitness.on_grid_not_off_grid"
+        "Becoming.SwitchedDrainWitness.on_grid_not_off_grid",
+        "Becoming.LaxCausalAbs.restrict",
+        "Becoming.ModeMenuWitness.lcM",
+        "Becoming.ModeMenuWitness.menu_cert",
+        "Becoming.ModeMenuWitness.member_cert",
+        "Becoming.ModeMenuWitness.menu_on_grid_kept",
+        "Becoming.ModeMenuWitness.members_not_menu"
       ]
     },
     {
@@ -322,7 +328,7 @@
       ]
     },
     {
-      "en": "The stride question in the class of path closings along the iterates of a held macro step (StrideTube). IterCertifies holds the path closings at block stride n + 1 onto stepQ iterated n + 1 times whose in-block path is the iterates of stepQ; the epochs, gains, certificate and radius are free. A closing in the class at some radius exists exactly when, at some D, every fine course stays time for time within D in reading of the orbit of stepQ from the start's reading (ReadingTube) and every state within D of that orbit meets the guard (OrbitMargin) (iterCertifies_iff_tube); neither condition mentions the stride, so closability in the class does not depend on it (iterCertifies_stride_iff). The converse is built with constant gains (tubeSim), which make absorption vacuous, so this closing notion measures no contraction. A path closing along the orbit gives the tube at its margin radius, with every premise asked only on the orbit (PathLaxSim.certifiesAt_tube). A unit-stride lax simulation onto a deterministic step must restart from every fine reading (LaxSim.unit_step, a call of unit_chain; unit_restart_defect; UnitCertifiesAt.restart_defect). On SwitchedDrainWitness, for member true and the held fine step swapQ (whose square is the macro there), stride two certifies and no unit-stride lax simulation onto a process stepping by swapQ closes in the sense of UnitCertifiesAt at any radius with any epochs and gains (swap_unit_never_closes, stride_needed_for_swap_step): in the lax class a coarser stride is needed for that step; with the identity as the fine step the unit stride closes (narrow_unit_certifies).",
+      "en": "The stride question in the class of path closings along the iterates of a held macro step (StrideTube). IterCertifies holds the path closings at block stride n + 1 onto stepQ iterated n + 1 times whose in-block path is the iterates of stepQ; the epochs, gains, certificate and radius are free. A closing in the class at some radius exists exactly when, at some D, every fine course stays time for time within D in reading of the orbit of stepQ from the start's reading (ReadingTube) and every state within D of that orbit meets the guard (OrbitMargin) (iterCertifies_iff_tube); neither condition mentions the stride, so closability in the class does not depend on it (iterCertifies_stride_iff). The converse is built with constant gains (tubeSim), which make absorption vacuous, so this closing notion measures no contraction. A path closing along the orbit gives the tube at its margin radius, with every premise asked only on the orbit (PathLaxSim.certifiesAt_tube). A unit-stride lax simulation onto a deterministic step must restart from every fine reading (LaxSim.unit_step, a call of unit_chain; unit_restart_defect; UnitCertifiesAt.restart_defect). On SwitchedDrainWitness, for member true and the held fine step swapQ (whose square is the macro there), stride two certifies and no unit-stride lax simulation onto a process stepping by swapQ closes in the sense of UnitCertifiesAt at any radius with any epochs and gains (swap_unit_never_closes, stride_needed_for_swap_step): in the lax class a coarser stride is needed for that step; with the identity as the fine step the unit stride closes (narrow_unit_certifies). A unit-stride lax simulation onto a deterministic step, with the start in its fine epoch at 0 and absorbing Δ, keeps the reading tube at radius Δ from every reached state (LaxSim.restart_tube), so every restart defect along the reach is a radius the closing's margin must hold (LaxSim.UnitCertifiesAt.restart_margin; restart_defect and swap_unit_never_closes are its calls). At unit stride, onto a deterministic step, with every reached state live, a lax closing in the sense of UnitCertifiesAt with epochs, gains and certificate free exists exactly when a monotone α and ε absorbing Δ, the cross-restart bound CrossRestart and the orbit margin hold (unitCertifiesAt_iff_crossRestart; necessity by LaxSim.crossRestart and UnitCertifiesAt.orbitMargin, the converse built by restartSim); that the cross-restart bound does not measure contraction is argued, not proved. With the macro free, under the drop distance, a floor of a reading in Nat that the fine process keeps closes at unit stride at radius 0 onto the constant step (LaxSim.floor_unitCertifies). On PhaseWitness, whose reading 40 recurs at two phases with different two-step outcomes, stride two closes onto the held coarse macro stepR (grid_certifies), no unit step whose second iterate agrees with stepR at the start's reading gives a unit lax closing (root_unit_never_closes), nor does any relational unit macro whose two-step traces from 40 end at 41 (root_relational_never_closes, through LaxSim.restart_relational), and the floor step closes at unit stride (stride_needed_for_macro): needed relative to the held coarse macro, not to the process.",
       "declarations": [
         "Becoming.ReadingTube",
         "Becoming.OrbitMargin",
@@ -345,7 +351,34 @@
         "Becoming.SwitchedDrainWitness.R_square",
         "Becoming.SwitchedDrainWitness.swap_unit_never_closes",
         "Becoming.SwitchedDrainWitness.stride_needed_for_swap_step",
-        "Becoming.SwitchedDrainWitness.swap_unit_path"
+        "Becoming.SwitchedDrainWitness.swap_unit_path",
+        "Becoming.LaxSim.restart_tube",
+        "Becoming.LaxSim.UnitCertifiesAt.restart_margin",
+        "Becoming.CrossRestart",
+        "Becoming.LaxSim.crossRestart",
+        "Becoming.LaxSim.UnitCertifiesAt.orbitMargin",
+        "Becoming.restartSim",
+        "Becoming.restartSim_certifiesAt",
+        "Becoming.unitCertifiesAt_iff_crossRestart",
+        "Becoming.LaxSim.floorSim",
+        "Becoming.LaxSim.floor_unitCertifies",
+        "Becoming.LaxSim.restart_relational",
+        "Becoming.PhaseWitness.cyc",
+        "Becoming.PhaseWitness.rootQ",
+        "Becoming.PhaseWitness.stepR",
+        "Becoming.PhaseWitness.Kg",
+        "Becoming.PhaseWitness.cyc_floor",
+        "Becoming.PhaseWitness.cyc_grid",
+        "Becoming.PhaseWitness.grid_step",
+        "Becoming.PhaseWitness.grid_excursion",
+        "Becoming.PhaseWitness.kgcert",
+        "Becoming.PhaseWitness.kept",
+        "Becoming.PhaseWitness.gridSim",
+        "Becoming.PhaseWitness.grid_certifies",
+        "Becoming.PhaseWitness.root_unit_never_closes",
+        "Becoming.PhaseWitness.root_relational_never_closes",
+        "Becoming.PhaseWitness.root_iter_never_closes",
+        "Becoming.PhaseWitness.stride_needed_for_macro"
       ]
     }
   ],
@@ -396,11 +429,11 @@
       "kind": "scope"
     },
     {
-      "en": "LaxSim.coarsen_certifiesAt_iff is about this coarsening of a unit-stride source with a deterministic, live macro step at a fixed radius; it says nothing about simulations given directly at a coarser stride. Whether a coarser stride is ever needed for one process and one guard, with the epochs and gains free, is settled only in two classes: in the class of path closings along the iterates of a held step closability does not depend on the stride (iterCertifies_stride_iff, a closing notion that measures no contraction), and in the lax class it is needed for SwitchedDrainWitness's held fine step swapQ (swap_unit_never_closes); an iff for lax closings in general is not proved; on SwitchedDrainWitness's member true, with the macro, reading and metric held, it is needed only relative to the epoch domain.",
+      "en": "LaxSim.coarsen_certifiesAt_iff is about this coarsening of a unit-stride source with a deterministic, live macro step at a fixed radius; it says nothing about simulations given directly at a coarser stride. Whether a coarser stride is ever needed for one process and one guard, with the epochs and gains free, is settled only in two classes: in the class of path closings along the iterates of a held step closability does not depend on the stride (iterCertifies_stride_iff, a closing notion that measures no contraction), and in the lax class it is needed for SwitchedDrainWitness's held fine step swapQ (swap_unit_never_closes); at unit stride onto a deterministic step with every reached state live, an iff for lax closings is proved (unitCertifiesAt_iff_crossRestart); the stride-(n+1) lax iff with an excursion gain and an iff for relational unit macros are not proved; that live is necessary is not shown; on SwitchedDrainWitness's member true, with the macro, reading and metric held, it is needed only relative to the epoch domain.",
       "kind": "scope"
     },
     {
-      "en": "LaxCausalAbs.aligned_kernel has no instance whose macros depend on the intervention at stride 2 or more (lcW's macro family is constant); that on-grid starts are necessary in general is not claimed. No family with non-constant shared paths meeting the path dwell law, and no lower path simulation under an upper one (a second route of vertical composition), is exhibited.",
+      "en": "ModeMenuWitness is an instance whose macros depend on the intervention at stride 2; no converse of aligned_kernel is proved, and that on-grid starts are necessary in general is not claimed. No family with non-constant shared paths meeting the path dwell law, and no lower path simulation under an upper one (a second route of vertical composition), is exhibited.",
       "kind": "scope"
     }
   ],
@@ -417,7 +450,7 @@
     "en": "Core run receipt 20261129T151032.225585Z (becoming-verification.json, status passed, 483 modules) binds the five cited Lean sources by hash: MultiScaleViability (82 declarations, 41 theorems), MultiScaleTowerBridge (20, 11), Tower (9, 6), LaxChain (12, 8) and LaxChainWitness (91, 57), every declaration with an empty axiom report."
   },
   "next_delta": {
-    "en": "An instance of aligned_kernel with intervention-dependent macros; vertical composition with a lower path simulation (a drift premise, or a block-indexed path); an iff for lax closings across strides; real or stochastic contraction bounds in a Mathlib periphery module."
+    "en": "The stride-(n+1) lax iff with an excursion gain; an iff for relational unit macros; vertical composition with a lower path simulation by path transport; real or stochastic contraction bounds in a Mathlib periphery module."
   },
   "correspondence": {
     "en": "Reading: coarse oversight need not satisfy exact state lumping so long as block boundaries track a contractive macro model within slack Δ and inter-sample excursion stays inside the margin β Δ + η."
@@ -627,7 +660,45 @@
         "Becoming.SwitchedDrainWitness.orbit_swap",
         "Becoming.SwitchedDrainWitness.swap_unit_never_closes",
         "Becoming.SwitchedDrainWitness.stride_needed_for_swap_step",
-        "Becoming.SwitchedDrainWitness.swap_unit_path"
+        "Becoming.SwitchedDrainWitness.swap_unit_path",
+        "Becoming.LaxSim.restart_tube",
+        "Becoming.LaxSim.UnitCertifiesAt.restart_margin",
+        "Becoming.CrossRestart",
+        "Becoming.traces_of_live",
+        "Becoming.LaxSim.crossRestart",
+        "Becoming.LaxSim.UnitCertifiesAt.orbitMargin",
+        "Becoming.restartSim",
+        "Becoming.restartSim_certifiesAt",
+        "Becoming.unitCertifiesAt_iff_crossRestart",
+        "Becoming.LaxSim.floorSim",
+        "Becoming.LaxSim.floor_unitCertifies",
+        "Becoming.LaxSim.restart_relational",
+        "Becoming.PhaseWitness.kick",
+        "Becoming.PhaseWitness.nextPh",
+        "Becoming.PhaseWitness.next",
+        "Becoming.PhaseWitness.P",
+        "Becoming.PhaseWitness.cyc",
+        "Becoming.PhaseWitness.rootQ",
+        "Becoming.PhaseWitness.stepR",
+        "Becoming.PhaseWitness.Kg",
+        "Becoming.PhaseWitness.cyc_trace",
+        "Becoming.PhaseWitness.cyc_cases",
+        "Becoming.PhaseWitness.cyc_floor",
+        "Becoming.PhaseWitness.grid_two",
+        "Becoming.PhaseWitness.cyc_grid",
+        "Becoming.PhaseWitness.grid_step_values",
+        "Becoming.PhaseWitness.grid_step",
+        "Becoming.PhaseWitness.excursion_values",
+        "Becoming.PhaseWitness.grid_excursion",
+        "Becoming.PhaseWitness.kgcert",
+        "Becoming.PhaseWitness.kept",
+        "Becoming.PhaseWitness.gridSim",
+        "Becoming.PhaseWitness.grid_certifies",
+        "Becoming.PhaseWitness.root_unit_never_closes",
+        "Becoming.PhaseWitness.root_relational_never_closes",
+        "Becoming.PhaseWitness.cyc_reach",
+        "Becoming.PhaseWitness.root_iter_never_closes",
+        "Becoming.PhaseWitness.stride_needed_for_macro"
       ],
       "sha256": "9aa1a086833af61b7581c857729766d8ac55ad9d8ad9c639936851af58791da4"
     },
@@ -851,7 +922,42 @@
         "Becoming.SwitchedDrainWitness.σ₃_long",
         "Becoming.SwitchedDrainWitness.off_grid_leaves",
         "Becoming.SwitchedDrainWitness.dwell_off_grid_leaves",
-        "Becoming.SwitchedDrainWitness.on_grid_not_off_grid"
+        "Becoming.SwitchedDrainWitness.on_grid_not_off_grid",
+        "Becoming.LaxCausalAbs.restrict",
+        "Becoming.ModeMenuWitness.Mode",
+        "Becoming.ModeMenuWitness.g",
+        "Becoming.ModeMenuWitness.dir",
+        "Becoming.ModeMenuWitness.nextM",
+        "Becoming.ModeMenuWitness.Cfine",
+        "Becoming.ModeMenuWitness.Cmac",
+        "Becoming.ModeMenuWitness.menu",
+        "Becoming.ModeMenuWitness.guardS",
+        "Becoming.ModeMenuWitness.guardQ",
+        "Becoming.ModeMenuWitness.K",
+        "Becoming.ModeMenuWitness.memberK",
+        "Becoming.ModeMenuWitness.κL",
+        "Becoming.ModeMenuWitness.g_lo",
+        "Becoming.ModeMenuWitness.g_hi",
+        "Becoming.ModeMenuWitness.step_of_eq",
+        "Becoming.ModeMenuWitness.step_id",
+        "Becoming.ModeMenuWitness.step_pred",
+        "Becoming.ModeMenuWitness.g_step_39",
+        "Becoming.ModeMenuWitness.g_step",
+        "Becoming.ModeMenuWitness.g_shift",
+        "Becoming.ModeMenuWitness.g_mono",
+        "Becoming.ModeMenuWitness.g_bound",
+        "Becoming.ModeMenuWitness.le_block",
+        "Becoming.ModeMenuWitness.nextM_even",
+        "Becoming.ModeMenuWitness.nextM_block",
+        "Becoming.ModeMenuWitness.lcM",
+        "Becoming.ModeMenuWitness.K_within",
+        "Becoming.ModeMenuWitness.drop_closed",
+        "Becoming.ModeMenuWitness.recover_closed",
+        "Becoming.ModeMenuWitness.menu_cert",
+        "Becoming.ModeMenuWitness.member_cert",
+        "Becoming.ModeMenuWitness.floor",
+        "Becoming.ModeMenuWitness.menu_on_grid_kept",
+        "Becoming.ModeMenuWitness.members_not_menu"
       ]
     }
   ],
@@ -943,6 +1049,9 @@
     },
     {
       "en": "30 November 2026 (row CL3): vertical composition of path simulations (PathLaxSim.compOf, LaxSim.compPath, comp its case) and a tower whose upper level is a coarsening; block-aligned controllers kept by one pooled menu certificate (LaxCausalAbs.aligned_kernel); the stride question settled in the class of path closings along the iterates of a held step (new module StrideTube) and, for one held fine step, a coarser stride needed in the lax class. AI-written."
+    },
+    {
+      "en": "1 December 2026 (row CL4): the restart tube and the unit lax iff (unitCertifiesAt_iff_crossRestart) in StrideTube, with a phase witness where a held coarse macro needs the stride while the process closes onto a floor; a lax causal abstraction restricted to a menu, and a stride-2 instance whose macros depend on the intervention. AI-written."
     }
   ]
 }
