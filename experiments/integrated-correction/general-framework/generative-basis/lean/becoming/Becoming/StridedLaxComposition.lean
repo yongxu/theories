@@ -936,6 +936,16 @@ theorem triple2_absorb :
       CoreHelpers.natMax simX240x2.ε tripleSim2.ε ≤ 7 := by
   decide
 
+/-- **Below `7` the stride-`2` condition fails** (`triple2_absorb_fails_six`): at drift `0`, for every
+`Δ ≤ 6` the block gain plus the slack exceeds `Δ` (the values `4, 5, 5, 5, 6, 6, 7` at
+`Δ = 0, …, 6`), by `decide`. So with the certificate at `tripleFix` the stride-`2` path closing
+certifies no floor above `198 - 8 = 190`, its radius at `Δ = 7` being `8` (`triple2_radius`). -/
+theorem triple2_absorb_fails_six :
+    ∀ Δ, Δ < 7 →
+      Δ < closePathBlockGain simX240x2 tripleSim2 0 2 Δ +
+        CoreHelpers.natMax simX240x2.ε tripleSim2.ε := by
+  decide
+
 /-- The excursion radius at `δ = 0`, `Δ = 7`: one iterate of the step gain, `8`. -/
 theorem triple2_radius :
     Viability.iterMap (closePathStepGain simX240x2 tripleSim2 0) (2 - 1) 7 = 8 := by
@@ -1243,7 +1253,9 @@ at which the stride-`1` condition holds (`triple_absorb_fails_six`), with the on
 certificate `tripleCert`. `three_part_lax_kernel` uses radius `10` and certifies `188`. Against
 the stride-`2` closing of `three_part_stride_two_lax_kernel` (floor `190`, from the stride-`1`
 simulations coarsened): on this system the coarser stride does not certify more than the finest; it
-certifies `1` less. Whether a stride-`2` radius below `7` closes is not checked here. -/
+certifies `1` less: below `7` neither condition holds (`triple_absorb_fails_six`,
+`StrideTwoWitness.triple2_absorb_fails_six`), and at `7` the stride-`1` margin radius is `7` while
+the stride-`2` path radius is `8`. -/
 theorem three_part_stride_one_seven :
     Viability.Kernel
       (OpenComposition.closedProcess

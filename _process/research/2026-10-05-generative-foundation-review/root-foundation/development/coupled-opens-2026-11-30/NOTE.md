@@ -129,15 +129,46 @@ Changed: `StridedLaxComposition`.
 - **An independent read, on Codex** (gpt-6.2-astra, high effort, read-only, session `01a22beb`), of the two commits and this note. It found no unsound step. The three promised signatures are byte-identical, both stride-2 witnesses call the coarsenings, and the stride-2 fields agree with the hand-built ones after unfolding. Its own searches reproduced every outside-Lean figure. It found seven tellings that said more, or other, than the Lean: a depth range for the whole-modulus radius, docstrings still naming the whole-modulus charge, the coarsenings' premises stated too broadly, two names (`hide` / `seal` for `hideWith` / `sealWith`), the step-equivalence and `σ ∘ ρ` gaps against the verdict, and "all declarations have empty axiom reports" beside a `propext` `.injEq`. All are fixed in the commit after its read.
 - Not run: the core run, `proof_uses.py`, the records ([record-drafts-2.md](record-drafts-2.md)), the render.
 
+## Third round: the dwell law, and stride 1 at its least radius
+
+At the user's word "Continue, keep pushing the frontier". Built by hand in this session, commit `9403087555` on `claude/cl-round3-20261130`, above round two's frozen `a8f34579c`.
+
+### The dwell law (`FamilyLaxViability`)
+
+Round one's (e) left "a general dwell-time law" open: that switching members cannot hurt uniform certification when switches fall only at block starts. This round proves it.
+
+- **The law.** `dwellLaw P σ` carries the fine state, a clock and the active member. A step is a step of the active member, and the member may change only on arriving at a block start `σ k`.
+- **One member per block.** A dwell trace with no block start strictly inside is one member's trace (`dwell_held_trace`). Under `Strict σ`, no block start lies inside a block (`no_start_inside`).
+- **One simulation for the law.** The members' lax simulations, with common epochs and common bounds `α`, `β`, `ε`, `η`, give one lax simulation of the dwell law (`LaxSim.dwellSim`).
+- **The kernel.** One macro certificate keeps the guard under every choice of members at the block starts (`LaxSim.dwell_lax_kernel`, one call of `lax_kernel_of_certificate`).
+- **The witness.** `SwitchedDrainWitness.dwell_kernel` is now its case. The hand-built `Dwell`, `dwellStep` and `dwellSim` were retired.
+- **The pair.** On the same two-member family, the dwell law at `σ k = 2k` keeps `39 ≤ x` (`dwell_kernel`), while the pooled law, which switches at any step, drains (`drain`, `needed`). Uniform certification is kept by switching at block starts, and can be lost by switching inside a block.
+- **Not covered.** A coupled family at stride 2 or more. A member held over several blocks is `dwellLaw` at a coarser schedule.
+
+### Stride 1 at its least radius (`StridedLaxComposition`)
+
+Rounds one and two compared the stride-2 closing's 190 with "stride 1 certifies 188". But 188 is only the stride-1 instance's radius 10. The stride-1 condition holds already at Δ = 7.
+
+- `three_part_stride_one_seven`: the three-part system keeps the substrate at or above **191** at stride 1.
+- `triple_absorb_fails_six`: below 7 the stride-1 condition fails for every ρ ≥ Δ.
+
+So on this system the coarser stride certifies 1 less than the finest one. "Is a coarser stride ever needed?" stays open, and this instance does not show it. The docstrings that compared against 188 now compare against 191. The stride-2 condition also fails below 7 (`StrideTwoWitness.triple2_absorb_fails_six`, by `decide`). At 7 its path radius is 8, against stride 1's 7. So with the certificate at the fixed point, the comparison is exact: 191 at stride 1, 190 at stride 2.
+
+### Checked, third round
+
+- A scratch build of `StridedLaxComposition` and `FamilyLaxViability`: nothing unclean, empty axiom reports.
+- The environment audit: no axioms at all. A first draft used core `Nat.add_sub_of_le`, which brought in `propext`. It was replaced by `Naturals.add_sub_of_le`.
+- An independent read on Codex: see below.
+
 ## What remains open
 
 - **From (c):** the per-site laws that compute a sealing's hidden and kept moduli from the leaves. The hidden-site modulus is supplied per sealing.
 - **From (a):** coarsenings for relational macros and for epochs that read time; path versions of `hide` and `SealTree`; levels that keep different strides without a common coarsening.
 - **From (d):**
-  - whether stride 2 is ever needed;
+  - whether stride 2 is ever needed (on the three-part system it is not: stride 1 certifies 191, stride 2 190);
   - `certifiedSet`, `unit_stride_certificate` and `comp` for `PathLaxSim`;
   - a shared base structure for the repeated fields.
 
   `laxSim_trace_epoch` has no caller; it was kept for (a)'s first design, which this round did not use. It can be retired with the next change to `PolyComposition`.
-- **From (e):** the general dwell-time law; a coupled family at stride 2 or more (now in reach through the coarsenings); a satisfying instance of `stride_needed`'s hypotheses.
+- **From (e):** a coupled family at stride 2 or more (now in reach through the coarsenings); a satisfying instance of `stride_needed`'s hypotheses. The general dwell-time law is proved (third round).
 - **From (b):** `hideContract` with a hidden floor is not widened.
