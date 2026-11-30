@@ -2,7 +2,7 @@
  "record": "what-demand-leaves-of-renewal",
  "owner": "WD",
  "written_by": "astra (Codex) for row WD, 1 December 2026",
- "checked_by": "",
+ "checked_by": "an Opus session for row WD, 1 December 2026, against the Lean (tmp/wisdom-domains-2026-11-29/sa-map/SECOND-READ.md); its fixes applied",
  "entries": [
   {
    "id": "reversing-band",
@@ -27,7 +27,7 @@
    "witness": {
     "kind": "lean",
     "name": "Becoming.LeftOfRenewal.reflect_is_left",
-    "existence": "Take reflection on the band up to 2. Its images in order are 2, 1, 0, all within the band. The two endpoints exchange and 1 is fixed. Both 0 and 1 are in-band starts."
+    "existence": "Reflection is the left-over step with constant renewal two and demand the level (reflect_is_left). Demand rises and renewal does not, so by reverses_band and within it reverses the order on the band up to R(0) = 2 and keeps the band (argued from those two declarations). Its images in order are 2, 1, 0: the two endpoints exchange and 1 is fixed. Both 0 and 1 are in-band starts."
    }
   },
   {
@@ -56,7 +56,8 @@
     "Becoming.LeftOfRenewal.rest_unique",
     "Becoming.LeftOfRenewal.straddles",
     "Becoming.LeftOfRenewal.rests_or_alternates",
-    "Becoming.LeftOfRenewal.rest_within"
+    "Becoming.LeftOfRenewal.rest_within",
+    "Becoming.LeftOfRenewal.swaps"
    ],
    "witness": {
     "kind": "lean",
@@ -72,8 +73,8 @@
     "zh": "自然数上的步为不足取零的 R(x) − d(x)，需求严格上升，更新不升。比较 y < z 且 z 所剩为正，或两个像相同且为正的输入。关于运行的结论以 p 为正的静止水平、运行曾到达 p 为前提。"
    },
    "proves": {
-    "en": "The lower input leaves strictly more than z. Equal positive images have equal inputs. Every run that visits p started at p.",
-    "zh": "较低的输入所剩严格多于 z。相同的正像必有相同的输入。凡曾到达 p 的运行，起点就是 p。"
+    "en": "The lower input leaves strictly more than z leaves. Equal positive images have equal inputs. Every run that visits p started at p.",
+    "zh": "较低的输入所剩严格多于 z 所剩。相同的正像必有相同的输入。凡曾到达 p 的运行，起点就是 p。"
    },
    "extent": "every",
    "basis": "class",
@@ -392,7 +393,7 @@
    "id": "entering-positive-rest",
    "kind": "decides",
    "where": {
-    "en": "With non-increasing renewal, a left-over run can reach a positive rest from a different start only if demand is not strictly increasing. This follows by contraposition from reached_only_from. In the weak-demand example, one enters the rest at two.",
+    "en": "With non-increasing renewal, a left-over run can reach a positive rest from a different start only if demand is not strictly increasing. This follows by contraposition from reached_only_from. In the weak-demand example, the run enters the rest at two from level one.",
     "zh": "更新不升时，所余之步的运行若自别处到达正的静止水平，需求必非严格上升。这由 reached_only_from 的逆否命题得出。在弱增需求的例子中，运行从一进入静止水平二。"
    },
    "form": "necessary",
