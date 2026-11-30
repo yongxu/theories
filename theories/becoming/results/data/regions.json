@@ -2024,7 +2024,7 @@
     "standings-not-read-off-the-occurrence-model": {
       "region": "root",
       "base": "grammar",
-      "note": "UnreadStandings DU: the occurrence model's selected relations agree at a finer unit, so for k ≠ 1 no reading gives a positive standing in both; in still worlds every relabelling keeping sign and order, so none up to a unit"
+      "note": "UnreadStandings DU: the occurrence model's selected relations agree at a finer unit, so for k ≠ 1 no reading gives a positive standing in both; in still worlds every relabelling keeping sign and order, so none up to a unit; with exchange too, on any class holding two premised worlds with taking"
     },
     "steps-met-again-after-a-fall": {
       "region": "collective",

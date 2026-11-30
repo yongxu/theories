@@ -26,7 +26,7 @@ and after the link to `Becoming.UnreadStandings` add "; [`Becoming.UnreadUnderEx
 
 Old: "- what conservation's equation fixes of the standings in worlds with exchange: the worlds that refute a reading up to a unit are still worlds on two relata, and a reading up to a unit on worlds with exchange, or on any class without those two worlds, is not ruled out;"
 
-New: "- what conservation's equation does fix of the standings in worlds with exchange, beyond not fixing them up to a unit on a class holding the pair below: the worlds shown to refute a reading up to a unit are the two still worlds and two premised worlds with taking and no giving, needs or requirements, and a reading up to a unit on a class holding neither pair is not ruled out here; with exchange one relabelling, squaring, is shown, not a family;"
+New: "- what conservation's equation does fix of the standings in worlds with exchange, beyond not fixing them up to a unit on a class holding the premised pair: the worlds shown to refute a reading up to a unit are the two still worlds and two premised worlds with taking and no giving, needs or requirements, and a reading up to a unit on a class holding neither pair is not ruled out here; with exchange one relabelling, squaring, is shown, not a family;"
 
 ## The same section, row AM's reading "An amount as a count in a unit" (at its owner's word, row AM being closed)
 

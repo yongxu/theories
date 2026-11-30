@@ -57,8 +57,8 @@
       ]
     },
     {
-      "en": "In a still world every relabelling of the standings keeping sign and order keeps every such relation, squaring among them; standings 1, 2 and 1, 4 on two relata agree with no common factor; so no reading keeping agreement has, for every world, positive whole factors p and q with q times every standing equal to p times what it reads.",
-      "zh": "于静止之世界，保号保序之每一立度重标皆保每一此等关系，平方为其一；二关系项上立度 1、2 与 1、4 一致而无公因子；故无保一致之读法，对每一世界皆有正整因子 p 与 q，使 q 乘每一立度等于 p 乘其所读。",
+      "en": "In a still world every relabelling of the standings keeping sign and order keeps every such relation, squaring among them. A reading gives the standings up to a unit on a class of worlds when, for every world of the class, there are positive whole factors p and q with q times every standing equal to p times what it reads. Two worlds that agree on every such relation and stand at 1 and 2, and at 1 and 4, at the same two occurrences refute, on any class of worlds holding both, every such reading that keeps agreement; the still worlds with those standings are such a pair, so no reading keeping agreement gives every world's standings up to a unit.",
+      "zh": "于静止之世界，保号保序之每一立度重标皆保每一此等关系，平方为其一。一读法于一类世界给出立度至一单位，谓对此类之每一世界皆有正整因子 p 与 q，使 q 乘每一立度等于 p 乘其所读。二世界于每一此等关系一致，而于同二出现处立度为 1 与 2、及 1 与 4 者，于含此二者之任一类世界，驳倒每一保一致之此种读法；具此立度之静止世界即如此一对，故无保一致之读法给出每一世界之立度至一单位。",
       "declarations": [
         "Becoming.UnreadStandings.eq_relabelled",
         "Becoming.UnreadStandings.lt_relabelled",
@@ -75,7 +75,25 @@
         "Becoming.World.oneTwo",
         "Becoming.World.oneTwo_not_scaled",
         "Becoming.World.ratio_apart",
-        "Becoming.World.standing_not_read_up_to_unit"
+        "Becoming.World.standing_not_read_up_to_unit",
+        "Becoming.World.not_read_up_to_unit_of_pair"
+      ]
+    },
+    {
+      "en": "Two worlds on two relata, a condition and a formation that takes from it and gives nothing, each meet all eight premises and have something taken: standings 2, 1, 0 with takes 1, 1, and 4, 1, 0 with takes 3, 1. They agree on every such relation and have no common factor, though in the first the two takes are equal and in the second they are not. So no reading of those relations keeping agreement gives the standings up to a unit on any class of worlds holding both: not on the worlds meeting every premise, nor on those of them in which something is taken.",
+      "zh": "二关系项上之二世界，一条件与一自其取而无所予之形成，各满足全部八前提且有所取：立度 2、1、0 而所取 1、1，及立度 4、1、0 而所取 3、1。二者于每一此等关系一致而无公因子，虽于前者二所取相等，于后者不等。故于含此二者之任一类世界，无保一致之此等关系读法给出立度至一单位：于满足每一前提之世界不然，于其中有所取者亦不然。",
+      "declarations": [
+        "Becoming.World.UnderExchange.linear_premised",
+        "Becoming.World.UnderExchange.squared_premised",
+        "Becoming.World.UnderExchange.linear_takes",
+        "Becoming.World.UnderExchange.squared_takes",
+        "Becoming.World.UnderExchange.linear_equal_takes",
+        "Becoming.World.UnderExchange.squared_unequal_takes",
+        "Becoming.World.UnderExchange.squared_agree",
+        "Becoming.World.UnderExchange.not_scaled",
+        "Becoming.World.UnderExchange.standing_not_read_up_to_unit_under_exchange",
+        "Becoming.World.UnderExchange.not_read_on_premised_worlds",
+        "Becoming.World.UnderExchange.not_read_on_premised_worlds_with_taking"
       ]
     }
   ],
@@ -91,8 +109,13 @@
   ],
   "does_not_show": [
     {
-      "en": "What conservation's equation fixes of the standings in worlds with exchange: a reading up to a unit there, or on any class without the two still worlds, is not ruled out.",
-      "zh": "于有交换之世界，守恒之方程定立度至何程度：于彼处，或于无此二静止世界之任一类，至一单位之读法未被排除。",
+      "en": "What conservation's equation fixes of standings in worlds with exchange, beyond not fixing them up to a unit on a class holding the premised pair; on a class holding neither it nor the still pair, no reading up to a unit is ruled out.",
+      "zh": "于有交换之世界，守恒之方程定立度至何程度，除其于含此满足前提之一对之类不定立度至一单位之外；于既不含此对、亦不含静止之一对之类，至一单位之读法未被排除。",
+      "kind": "scope"
+    },
+    {
+      "en": "With exchange one relabelling is shown, squaring, with takes chosen so that conservation agrees: no family of relabellings, and no pair among worlds with giving, needs or requirements.",
+      "zh": "于有交换者，所示唯一重标，即平方，其所取经择定以使守恒一致：无重标之族，亦无有所予、有所需或有所要求之世界中之一对。",
       "kind": "scope"
     },
     {
@@ -121,12 +144,12 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Pure core, every axiom report empty: UnreadStandings imports WorldRepresentation, a leaf nothing imports. Its multiplication lemmas are proved in the module because Init's Nat.mul_assoc and Nat.mul_left_comm report propext. An independent AI review of the leaf, every finding taken. The record's 40 declarations (32 theorems) compile with the whole package in the core run whose receipt the record binds.",
-    "zh": "纯核，公理报告皆空：UnreadStandings 引 WorldRepresentation，为无引之者之叶。其乘法引理于本模块中证之，因 Init 之 Nat.mul_assoc 与 Nat.mul_left_comm 报 propext。此叶经一独立之 AI 审阅，所见皆取。此记录 40 声明（定理 32）与全包同编译于记录所系收据之核心运行。"
+    "en": "Pure core, every axiom report empty: UnreadStandings imports WorldRepresentation; UnreadUnderExchange, a leaf, imports UnreadStandings and Premises. Its multiplication lemmas are proved in the module because Init's Nat.mul_assoc and Nat.mul_left_comm report propext. An independent AI review of UnreadStandings, every finding taken. UnreadUnderExchange had two independent AI reads, the pair law, its registration and these sentences a third, and the edits after it a fourth; the findings taken are listed in the study. The record's 52 declarations (44 theorems) compile with the whole package in the core run whose receipt the record binds.",
+    "zh": "纯核，公理报告皆空：UnreadStandings 引 WorldRepresentation；UnreadUnderExchange 为一叶，引 UnreadStandings 与 Premises。其乘法引理于本模块中证之，因 Init 之 Nat.mul_assoc 与 Nat.mul_left_comm 报 propext。UnreadStandings 经一独立之 AI 审阅，所见皆取。UnreadUnderExchange 经二独立之 AI 阅读，对律、其登记与此诸句经第三次，其后之改动经第四次；所取之所见列于研究之中。此记录 52 声明（定理 44）与全包同编译于记录所系收据之核心运行。"
   },
   "next_delta": {
-    "en": "What conservation's equation fixes of the standings in worlds with exchange, up to a unit or to what else; review by a person.",
-    "zh": "于有交换之世界，守恒之方程定立度至一单位或至他何；人之审查。"
+    "en": "What conservation's equation does fix of the standings in worlds with exchange; whether a relation comparing two takes, added to the selection, gives a reading up to a unit; review by a person.",
+    "zh": "于有交换之世界，守恒之方程于立度实定者为何；于所选之外加一比较二所取之关系，是否给出至一单位之读法；人之审查。"
   },
   "correspondence": {
     "en": "That a selection of relations reading amounts only through sign, comparison in one unit and a homogeneous linear equation cannot fix the unit is the familiar fact that such measurement is at best of ratio scale; in still worlds the selection reads only order and sign, an ordinal scale, so not even the ratio is fixed.",
@@ -149,6 +172,14 @@
       "detail": {
         "en": "The occurrence model (World.conservationStep, Web.partialIdentity, World.withinStep), F1's worlds (World.standingAt, Witnesses.unrequired, Flow.still) and Becoming.GrammarTransport's keeping theorems («对应之像», «同族之对应», «生之对应», «亡之对应»).",
         "zh": "出现模型（World.conservationStep、Web.partialIdentity、World.withinStep）、F1 之世界（World.standingAt、Witnesses.unrequired、Flow.still）与 Becoming.GrammarTransport 之保持定理（«对应之像»、«同族之对应»、«生之对应»、«亡之对应»）。"
+      }
+    },
+    {
+      "id": "map-of-premises",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The eight premises and World.Premised.of, which the two worlds with taking are shown to meet.",
+        "zh": "八前提与 World.Premised.of，此二有所取之世界经证皆满足之。"
       }
     }
   ],
@@ -202,14 +233,39 @@
         "Becoming.World.oneTwo",
         "Becoming.World.oneTwo_not_scaled",
         "Becoming.World.ratio_apart",
-        "Becoming.World.standing_not_read_up_to_unit"
+        "Becoming.World.standing_not_read_up_to_unit",
+        "Becoming.World.not_read_up_to_unit_of_pair"
       ],
       "sha256": "9af12bed3d877a6ddca74d0cca80111798a4be20db81c5e764dd62cf9dffa888"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnreadUnderExchange.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.World.UnderExchange.linear_premised",
+        "Becoming.World.UnderExchange.squared_premised",
+        "Becoming.World.UnderExchange.linear_takes",
+        "Becoming.World.UnderExchange.squared_takes",
+        "Becoming.World.UnderExchange.linear_equal_takes",
+        "Becoming.World.UnderExchange.squared_unequal_takes",
+        "Becoming.World.UnderExchange.squared_agree",
+        "Becoming.World.UnderExchange.not_scaled",
+        "Becoming.World.UnderExchange.standing_not_read_up_to_unit_under_exchange",
+        "Becoming.World.UnderExchange.not_read_on_premised_worlds",
+        "Becoming.World.UnderExchange.not_read_on_premised_worlds_with_taking"
+      ],
+      "sha256": "4e3b5d31dd55d769b256ce3a5810e41a093bcbe0c2978041284dbcf311af0854"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/du-deep-unification-review/scratch/units/REVIEW.md",
       "role": "review",
       "sha256": "e568327003f0647b448cccf67ab41490fb1fe687a09e48d25f681c3ecf75ef18",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ux-unread-under-exchange-2026-11-30/INSTALL.md",
+      "role": "review",
+      "sha256": "6c893768bb225d491f2cef6139173f8d76978a3a348f578dc3bfa91766adbe3b",
       "declarations": []
     },
     {
@@ -257,6 +313,13 @@
       "success_value": "passed"
     },
     {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnreadUnderExchange.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.UnreadUnderExchange",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.Flow",
@@ -279,6 +342,10 @@
     {
       "en": "6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.",
       "zh": "2026年11月6日，工作板条目 LM：此记录所列辅助引理现只陈述一次，在 Prelude、Flow、Change 或 Laws，或即 Lean 自有者而从列表除去；改其名，诸律不变。"
+    },
+    {
+      "en": "30 November 2026, board item UX: the last law is proved through a pair law stated once (World.not_read_up_to_unit_of_pair), and a second pair is added, two worlds meeting every premise with something taken, so a reading up to a unit is ruled out on any class holding them; the open sentence on worlds with exchange is narrowed to what conservation does fix. No earlier theorem's statement changed; the fourth law's sentence is restated through the pair law. Four independent AI reads, every finding taken.",
+      "zh": "2026年11月30日，工作板条目 UX：末律经一陈述一次之对律（World.not_read_up_to_unit_of_pair）而证，并增第二对，即二满足每一前提且有所取之世界，故于含此二者之任一类，至一单位之读法被排除；关于有交换之世界之未决句收窄为守恒实定者为何。先前定理之陈述皆未改；第四律之句经对律重述。经四次独立之 AI 阅读，所见皆取。"
     }
   ]
 }
