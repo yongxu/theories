@@ -402,7 +402,7 @@ All four capabilities join back onto the frozen Layer 1 and Layer 2 modules thro
    - `bell_local_marginals_blind_and_global_orthogonal` (`Tr_A = Tr_B = I₂/2`, `Tr(ρ_+ ρ_-) = 0`, `traceDist ρ_+ ρ_- = 1`, computational-basis marginal equals `diagLift fairBool`).
    - `lhv_chsh_le_two`, `separable_chsh_le_two` (with explicit `IsHermitian M`), `bell_chsh_eq_two_sqrt_two` ($2\sqrt{2} > 2$), `bell_not_separable`.
 
-5. **`PetzRecovery.lean`** (Capability 4 — imports `QuantumOperatorBase`, `Becoming.OplaxHistory`, `Becoming.PacedStock`, `ObservationalFidelity`, plus prebuilt `Mathlib.Analysis.SpecialFunctions.Log.Deriv`):
+5. **`PetzRecovery.lean`** (Capability 4 — imports `QuantumOperatorBase`, `ObservationalFidelity`, plus prebuilt `Mathlib.Analysis.SpecialFunctions.Log.Deriv`):
    - `petzChannel`, `petz_is_cptp`, `petz_fixes_reference`, `petz_unitary_exact_recovery`, `petz_condExp_exact_recovery` (retaining `σ ∈ A`), `petz_ampDamp_nonrecovery_witness`.
    - `entanglementFidelity`, `barnum_knill_petz_bound`.
    - `chi2Divergence`, `chi2_data_processing` (retaining `IsPosDef (Φ.apply σ.mat)`), `traceNorm_sq_le_chi2`, `continuous_chi2_headroom_margin`.
@@ -433,7 +433,7 @@ A self-contained pure-stdlib Python script `verify_countermodels.py` (no externa
 | **Cap 2 (R2.2): Endogenous Subalgebra Boundaries** | **PASS** | Yes (`StarSubalgebra.centralizer`, `Block`, `Kronecker`, `Floor`) | Derives `A'`, `Z(A) = A ∩ A'` (`dim > 1` edge modes), `E_A`, and `OpenComponent.compose C_A C_{A'}` (`Ext = Λ`) algebraically | Finite-dim Type I block subalgebras only (no infinite Type II/III factors); `widening_subalgebra_heals_blindness` is a structural analogue of `OpenComposition.widen_interface_heals_blindness` |
 | **Cap 3 (R3.3): Universal 3-Layer Blindness** | **PASS** | Yes (`Kronecker`, `Trace`, `Real.sqrt`) | Bell `Φ±` `I₂/2` local marginals (`TV = 0`), global orthogonality, CHSH `2√2 > 2` vs separable/LHV `≤ 2` | Separable bound proved for all finite convex mixtures `FinDist Λ` (`IsHermitian M` explicit) |
 | **Cap 4 (R3.4): Petz Recovery & Margin Geometry** | **CONDITIONAL PASS** | Yes (`SchurComplement`, `NegMulLog`, `Log.Deriv`, `ConjTranspose`, `ToLinearEquiv`) | Kraus Petz CPTP/fixed-point, Barnum–Knill `F_e ≥ F_e^opt²`, `traceNorm` (`IsHermitian`) + `χ²₁` Schur DPI, classical Bayes–Petz KL+Pinsker | **FAIL:** `0.5‖ρ - R(Φ(ρ))‖₁² ≤ ΔD` refuted (`0.3798 > 0.3576` on 2×2 $Z$-dephasing); **FAIL/Deferred:** JRS rotated Petz & general Umegaki DPI (missing Lieb/CFC/interpolation) |
-| **R4: Commutative Degeneration Bridges** | **PASS** | Yes (imports `ObservationalFidelity`, `OpenComposition`, `OplaxHistory`, `PacedStock`) | Exact diagonal & kernel embeddings reducing to `FinDist`, `FinKernel`, `tvDist`, `bayesRecover`, `OpenComponent` | Distinguishes direct calls (`FinDist`, `FinKernel`, `OpenComponent`, `compose`, `composeContract`, `viability_risk_transfer_bound`) from structural analogues (`widen_interface_heals_blindness`, `chi_bijective_iff_bc_all`, `slack_certifies_fine_kernel`) |
+| **R4: Commutative Degeneration Bridges** | **PASS** | Yes (imports `ObservationalFidelity` and `OpenComposition`) | Exact diagonal & kernel embeddings reducing to `FinDist`, `FinKernel`, `tvDist`, `bayesRecover`, `OpenComponent` | Distinguishes direct calls (`FinDist`, `FinKernel`, `OpenComponent`, `compose`, `composeContract`, `viability_risk_transfer_bound`) from structural analogues (`widen_interface_heals_blindness`, `chi_bijective_iff_bc_all`, `slack_certifies_fine_kernel`) |
 
 ---
 

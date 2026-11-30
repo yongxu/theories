@@ -2,7 +2,7 @@
 
 > **Integrated verification.** The promoted receipt records the source hashes, checker, toolchain and tamper evidence from 20261129T003740.354727Z. [open-ontology-verification.json](open-ontology-verification.json)
 > - Lean checked 6 modules, 176 theorems and 339 declarations. The isolated L1 modules contribute 113 theorems with zero authored axioms.
-> - The optimized checker passed 5 module controls, 4 probe controls, 20 localized mutations and 18 proof-body joins. The module table below gives the dependencies reached from elaborated proof bodies.
+> - The optimized checker passed 5 module controls, 4 probe controls, 20 localized mutations and 18 proof-body joins; the proof-body joins now number 15 (this branch's count of the suite's list after row NPC; the receipt has not been rerun). The module table below gives the dependencies reached from elaborated proof bodies.
 > - **Empirical stress lab (`experiments/open-ontology-lab/`):** `v1.0.0` locally frozen in this untracked worktree (`FREEZE-SPEC.json` `freeze_payload_sha256: dadc3d026d2f3f0dea9fae381f0dbc42e0501145a605e7e333abd57e3b7b33e0`; pre-run chronology is not independently timestamped in git history until commit), **`1,080` held-out episodes** (`seeds 9001..9040`, independent-stream RNG contrasts across architectures and regimes), **`15/15` `-O`-safe tests**, **`0/1,080` coded gate bypasses**, `OO1–OO3` `SUPPORTED`, `OO4–OO6` `DEFEATED_*_WALL` confirmed against single-parameter (`OO4`, `OO5`) and joint 3-parameter (`OO6`) clean counterfactuals ([`RESULTS.md`](../../../../../open-ontology-lab/RESULTS.md)).
 
 *AI-written (`28 November 2026`, strictly local per [AGENTS.md](../../../../../../AGENTS.md) Rule 7; no independent human review yet), grounded in Ren's Track A authorization ([2026-11-28-open-ontology-deep-water-track-a.md](../../../../../../sources/15-codex-theory-conversations/2026-11-28-open-ontology-deep-water-track-a.md)), [08-METHOD.md](../../../../../../theories/becoming/chapters/08-METHOD.md), frozen Tier A `Becoming.*`, and Tier B `UniversalKernel`, `GenerativeViability`, `ScaleIrreducibility`, `ObservationalFidelity`, and `QuantumOperatorLayer`.*
@@ -36,7 +36,7 @@ The OpenOntology package belongs to the L1–L3 constructive layer. The receipt 
 | L1–L3 | [OpenOntology/CrossLayerCondensation.lean](OpenOntology/CrossLayerCondensation.lean) | 8 / 19 / 72 | `Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails`, `ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim` |
 | Root | [OpenOntology.lean](OpenOntology.lean) | 0 / 0 / 0 | — |
 
-The receipt records 18 target–dependency pairs. Each pair gives the target theorem and the module owning each constant. [open-ontology-verification.json](open-ontology-verification.json)
+The receipt records 18 target–dependency pairs; 15 remain (this branch's count of the suite's list after row NPC; the receipt has not been rerun). Each pair gives the target theorem and the module owning each constant. [open-ontology-verification.json](open-ontology-verification.json)
 
 ---
 
@@ -103,7 +103,7 @@ The receipt records 18 target–dependency pairs. Each pair gives the target the
 
 ## 3. Localized semantic mutations
 
-The checked suite recorded 5 module controls, 4 probe controls, 20 localized mutations and 18 proof-body joins. Each table row below uses the target span and diagnostic from the promoted receipt. [open-ontology-verification.json](open-ontology-verification.json)
+The checked suite recorded 5 module controls, 4 probe controls, 20 localized mutations and 18 proof-body joins; 15 joins remain (this branch's count of the suite's list after row NPC; the receipt has not been rerun). Each table row below uses the target span and diagnostic from the promoted receipt. [open-ontology-verification.json](open-ontology-verification.json)
 
 | Mutation | Target declaration | Change | Diagnostic location |
 |---|---|---|---|
