@@ -208,6 +208,13 @@
         "en": "A deterministic reserve bridging a gap, the deterministic analogue of the margin h.",
         "zh": "跨越空缺之确定之储备，是边距 h 之确定之类比。"
       }
+    },
+    {
+      "id": "a-balanced-margin-runs-out-in-time",
+      "detail": {
+        "en": "Two readings of one landed first-passage law at unit steps (ConditionalWeights.fallsWithin): loss of a holding all along a line, and ruin of a margin in time.",
+        "zh": "单位步上同一已落地首达之律（ConditionalWeights.fallsWithin）之二读：一份所持始终失去，与边距随时破产。"
+      }
     }
   ],
   "references": [
@@ -290,6 +297,10 @@
     {
       "en": "1 December 2026 (row FW8, wave one of the frontier of wisdom, claimed at Ren's word \"Yes, start wave one\"): drafted from the module, its implementer's report, an independent second read and the fixes made after it; the record uses the corrected statements. Corrections taken: a kept share bounded below at every horizon holds exactly at and above the first rising size (not \"a positive chance exactly above\"); it tends to zero where u ≤ d with 0 < d; the endpoint share at the tie is one half at odd horizons; on learner histories keeping is read in time, the course reversed; the endpoint law is not a case of keeping. Draft; status set to recorded-checked, and the receipt hash and proof bindings confirmed, with the core receipt at landing. AI-written.",
       "zh": "2026年12月1日（行 FW8，智慧前沿之第一波，依 Ren 之言「Yes, start wave one」认领）：据模块、实现者之报告、一次独立之复读及其后所作之修正起草；本记录用修正后之陈述。所采之修正：在每个时域有下界之被保有份额，恰在首个上升规模及其以上成立（而非「恰在其上有正之机会」）；u ≤ d 且 0 < d 时趋于零；相等时终点之份额在奇数时域为一半；在学习者历史上按时间读保有，历程先反转；终点之律不是保有之情形。草稿；落地时以核心回执将状态设为 recorded-checked，并确认回执之哈希与证明之绑定。AI 所写。"
+    },
+    {
+      "en": "1 December 2026, rows FW6 and FW8: related link to a-balanced-margin-runs-out-in-time, both resting on the same first-passage law.",
+      "zh": "2026年12月1日，FW6 与 FW8 行：加与 a-balanced-margin-runs-out-in-time 之 related，二者皆依同一首达之律。"
     }
   ]
 }

@@ -75,8 +75,8 @@
       "kind": "non-implication"
     },
     {
-      "en": "That a cascade errs: it suppresses what later members' couplings carry, and can be accurate.",
-      "zh": "级联必误：其抑后员之耦合所载者，可为准。",
+      "en": "That a cascade errs: it suppresses what later members' couplings carry, and can be accurate; for one hearing rule, how much the majority errs is counted (a floor q²/(p²+q²) at every size, in verdicts-heard-in-turn-leave-a-floor-of-error).",
+      "zh": "级联必误：其抑后员之耦合所载者，可为准；对一种听闻之规则，多数之误几何已计（各规模之下界 q²/(p²+q²)，见 verdicts-heard-in-turn-leave-a-floor-of-error）。",
       "kind": "non-implication"
     },
     {
@@ -149,6 +149,13 @@
       "detail": {
         "en": "This record's cascade laws (acts, act, selection through the acts) with the premise asked only at the histories a world reaches, for the two couplings compared at one of the two worlds, and for the selection at every world; this record's premise gives it; weaker by a witness, member 0 reading its coupling only after a non-empty list of earlier acts, which no world gives it.",
         "zh": "本记录之级联诸律（行、一员之行、经诸行之选），前提唯问于一世界所至之历，于所比二世界之一、所比之二耦合；于选，则于每一世界；本记录之前提予之；以一见证为较弱：第 0 员唯于非空之前行列后读其耦合，而无一世界予之以此列。"
+      }
+    },
+    {
+      "id": "verdicts-heard-in-turn-leave-a-floor-of-error",
+      "detail": {
+        "en": "A rule that reads its own reading at some history from every member on, so cascade_through never applies to it (CascadeError.hearing_reads_own); its cascades leave the majority a floor of error.",
+        "zh": "一种自每员起于某历读其自身读数之规则，故 cascade_through 从不适用于它（CascadeError.hearing_reads_own）；其级联留给多数一个误之下界。"
       }
     }
   ],
@@ -240,6 +247,10 @@
     {
       "en": "4 November 2026, board item RFZ: the test TR3 frozen before any call to a model (experiments/formations-that-read/FREEZE-3.md), its walk following the act a member ignores its draw with and resting on a-cascade-at-the-histories-reached; not run. The law is unchanged; next_delta's step is now the frozen test's run, which waits on Ren's yes.",
       "zh": "2026年11月4日，看板项 RFZ：检验 TR3 于任一模型调用之前冻结（experiments/formations-that-read/FREEZE-3.md），其路随一员不读其私讯时所取之行，依 a-cascade-at-the-histories-reached；未运行。律不变；next_delta 之步今为冻结检验之运行，待 Ren 之可。"
+    },
+    {
+      "en": "1 December 2026, row FW2: the does_not_show line on a cascade's error notes the counting form proved, for one hearing rule, in verdicts-heard-in-turn-leave-a-floor-of-error; related link added. The statement and laws are unchanged.",
+      "zh": "2026年12月1日，FW2 行：关于级联之误之 does_not_show 注明，对一种听闻之规则，计数之形已证于 verdicts-heard-in-turn-leave-a-floor-of-error；加 related。陈述与律不变。"
     }
   ]
 }

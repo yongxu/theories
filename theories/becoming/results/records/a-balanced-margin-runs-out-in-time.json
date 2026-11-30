@@ -192,6 +192,13 @@
         "en": "A reserve defers an ending deterministically; here a balanced margin defers it by time of order m² and no longer.",
         "zh": "储备以确定之方式延后终止；此处平衡之边距只延后 m² 量级之时间。"
       }
+    },
+    {
+      "id": "a-holding-kept-all-along-a-line",
+      "detail": {
+        "en": "Two readings of one landed first-passage law at unit steps (ConditionalWeights.fallsWithin): ruin of a margin in time, and loss of a holding all along a line.",
+        "zh": "单位步上同一已落地首达之律（ConditionalWeights.fallsWithin）之二读：边距随时破产，与一份所持始终失去。"
+      }
     }
   ],
   "references": [
@@ -266,6 +273,10 @@
     {
       "en": "1 December 2026 (row FW6, wave one of the frontier of wisdom, claimed at Ren's word \"Yes, start wave one\"): drafted from the module, its implementer's report, an independent second read and the fixes made after it; the record uses the corrected statements. Corrections taken: ruin in time fails under favourable drift (the wall renamed no_ruin_under_favour), not \"balance is needed for ruin\"; the lower side that exit-from-a-margin lacks is supplied for unit steps of equal weight only, so that record's does_not_show line narrows to the unequal-step case and is not removed; the upper-wall count is bounded by the identity that keeps the mean, not by the kept mean. Draft; status set to recorded-checked, and the receipt hash and proof bindings confirmed, with the core receipt at landing. AI-written.",
       "zh": "2026年12月1日（行 FW6，智慧前沿之第一波，依 Ren 之言「Yes, start wave one」认领）：据模块、实现者之报告、一次独立之复读及其后所作之修正起草；本记录用修正后之陈述。所采之修正：在有利之漂移下随时破产不成立（其墙更名为 no_ruin_under_favour），而非「破产需要平衡」；exit-from-a-margin 所缺之下侧只就等权单位步给出，故该记录之 does_not_show 一行收窄为步长不等之情形，而非删去；上墙之计数以保均值之恒等式为界，而非以所保之均值。草稿；落地时以核心回执将状态设为 recorded-checked，并确认回执之哈希与证明之绑定。AI 所写。"
+    },
+    {
+      "en": "1 December 2026, rows FW6 and FW8: related link to a-holding-kept-all-along-a-line, both resting on the same first-passage law.",
+      "zh": "2026年12月1日，FW6 与 FW8 行：加与 a-holding-kept-all-along-a-line 之 related，二者皆依同一首达之律。"
     }
   ]
 }
