@@ -81,7 +81,7 @@ The [formal kernel](KERNEL.md) gives the relational and operational theorems wit
 
 ---
 
-## 3. Unified Synthesis: Obstructions, Constructive Core & Cross-Layer Conjunctions
+## 3. Unified Synthesis: Obstructions, Constructive Core & Cross-Layer Bridges
 
 ### 3.1 Three Coupled Questions (`Q1–Q3`) + Constructive Counterparts
 
