@@ -92,6 +92,19 @@ class NewWorktreeTests(Case):
         self.assertFalse((path / 'untracked.txt').exists())
         self.assertEqual((self.main / 'a.txt').read_text(), 'a, edited and not committed\n', 'the main checkout was changed')
 
+    def test_what_another_session_staged_and_did_not_commit_does_not_come_along(self):
+        """1 December 2026: a claim staged in the shared checkout (a new file added to the index) was cloned, stood
+        untracked in the new worktree, and the tool then called the worktree unclean."""
+        self.write('claim.md', 'a row another session is about to commit\n')
+        self.write('a.txt', 'a, edited and staged\n')
+        self.git('add', 'claim.md', 'a.txt')
+        out, path = self.new('feature')
+        self.assertTrue(self.clean(path))
+        self.assertFalse((path / 'claim.md').exists())
+        self.assertEqual((path / 'a.txt').read_text(), 'a, second\n')
+        self.assertEqual(sorted(self.git('diff', '--cached', '--name-only').split()), ['a.txt', 'claim.md'], 'the main checkout lost what was staged')
+        self.assertEqual((self.main / 'claim.md').read_text(), 'a row another session is about to commit\n')
+
     def test_writing_in_the_new_worktree_leaves_the_main_checkout_as_it_was(self):
         out, path = self.new('feature')
         (path / 'a.txt').write_text('a, changed in the worktree\n')
