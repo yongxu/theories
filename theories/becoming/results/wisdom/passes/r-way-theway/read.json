@@ -3,42 +3,95 @@
  "reader": "Claude (Fable 5.2), a Claude session of 27-30 November 2026 in /Users/ren/theories, at Ren's word of 30 November 2026 (\"Please go ahead\", to: do the sentence-by-sentence reading and hand it to row WS as one pass)",
  "date": "2026-11-30",
  "scope": "THEWAY.md (repository root, tracked, sha256 d8ed82b61ff4d98865a165307bfb033e80a0b09b084789ff5d4de0b7fe516680), read as the project's own text under system lineage/theway: 19 of its sentences, the core teachings, each read against the laws in the result records. Lines 1-5 are Ren's framing; lines 7-165 are the reply of his personal agent, AI-written, of which he says it understands exactly what he sees. His own spoken words (line 3 announces them) are not in the file.",
- "method": "Each saying cut from the file by line and checked as a verbatim substring (build_pass.py). Candidate laws found by meaning over the statements of all 646 records on main at a5a9623458, then read in their statements, laws and limits; each link decided by the four steps of row WS's relation definitions, version 2. A law about a particular structure was not linked to a general saying (step 1). The four classical lines at 149-155 are coined in the file and are not sayings. No Lean was run. Second read: every link read blind by a reader who wrote none (Claude Opus), under a rule frozen before it read (second-read/RULE.md): 13 of 19 agree, 0 near, 6 disagree, 0 cannot judge; agree or near 68.4% of judged, below the 85% the store asks, so the pass as first read did not qualify on the second read. Revised the same day: five links take the second reader's relation or law after its law was read (quality-of-relation, mutual-generation, scales-differ, cancer, society-and-ecology); one is kept against it with the reason (complexity-without-fragility). The first reading is kept unchanged in pass-as-first-read/. The revised pass has not been read blind.",
+ "method": "Each saying cut from the file by line and checked as a verbatim substring (build_pass.py). Candidate laws found by meaning over the statements of all 646 records on main at a5a9623458, then read in their statements, laws and limits; each link decided by the four steps of row WS's relation definitions, version 2. A law about a particular structure was not linked to a general saying (step 1). The four classical lines at 149-155 are coined in the file and are not sayings. No Lean was run. Second read: every link read blind by a reader who wrote none (Claude Opus), under a rule frozen before it read (second-read/RULE.md): 13 of 19 agree, 0 near, 6 disagree, 0 cannot judge; agree or near 68.4% of judged, below the 85% the store asks, so the pass as first read did not qualify on the second read. Revised the same day: five links take the second reader's relation or law after its law was read (quality-of-relation, mutual-generation, scales-differ, cancer, society-and-ecology); one is kept against it with the reason (complexity-without-fragility). The first reading is kept unchanged in pass-as-first-read/. The revised pass has not been read blind. Second and third revisions, 30 Nov 2026, at Ren's word (\"Yes, let's do them. ... Just take the best paths.\") after his question whether harmony and plurality are missing from the map or only not found. Searched again in the map's own words over the 662 records on main at 8012000a7b and chapters 05 and 06, and first gathered twelve laws into a wisdom node 和而不同 with five clauses (kept in pass-with-nodes/). An independent reader (Claude Opus, rule frozen first, second-read-2/) read every clause against its case records and the five unread links blind: all 14 clause-record pairs came back 'partly' (each clause dropped a premise of its law or said more), the node was judged two or three patterns side by side, and laws limiting it were found. The nodes were withdrawn. The five links stand as that reader read them, and what the search found is listed under near, law by law with its premise. The second link of line 138 has not been read by a second reader.",
  "absent": [
-  "a law in which harmony or plurality is a notion: searched harmony, plurality, sameness, uniformity, homogenization, fragmentation; the stock states keeping, widening, relation held by a whole, selection within and among groups, and has no definition of either word; so line 23, which says what harmony is, has no counterpart (the second reader's finding)",
-  "a law stating that difference among parts makes a relation or a lasting possible (line 25): nearest non-possessive-generative-coupling-and-love-field law 3 (finite partitions) and a-rule-read-with-or-against-its-share; row EV18's Becoming.WhatLasts is on a payload branch, not a record",
-  "a law stating 和实生物 (a relation among different kinds brings new things into being): the crosswalk's checked entry says no law gives sameness ending generation",
-  "a law stating how a whole first forms from parts that differ (line 41): searched forming, emerging, first coming to live as one; separation-loses-the-relation says a relation forms only by joint action; stronger-arrangement-formed-by-reconfiguration forms from a supplied repertoire",
-  "a law relating complexity to fragility (line 138): nearest coupled-webs (an end passes down every chain of total dependence), which the second reader read as its law with low confidence",
-  "a law of composition across substrates of different kinds (lines 45-47): KERNEL.md §2.3 names it as not yet proved",
-  "what-can-be-born-next (two readings of a range reverse on causal-set growth, no strict order holds both) was considered for the claim that harmony and plurality cannot be reduced to one, and not linked: its statement is about causal-set growth, a particular structure"
+  "a law saying what harmony is (line 23): searched harmony, 和, relation among differences, and in the map's words pool, witness, code, footprint; the laws found are listed under near, and none defines it",
+  "a law that bringing what differs into relation brings new kinds or formations into being (line 33, 和实生物): searched generate, new kind, new formation, arise, novelty, relation forms; nearest what-lasts-is-fed-from-within-through-a-loop (lasting, not arising), separation-loses-the-relation (a relation forms only by joint action), where-novelty-gain-comes-from and where-the-possible-grows (where gain and the possible come from, without reference to difference)",
+  "one law of which the laws under near are cases: none; three attempts on 29-30 November to find one joining law for the stock failed independent reads (sources/15-codex-theory-conversations/2026-11-30-is-there-something-more-whole.md), and this pass's node was a fourth",
+  "a law relating the number of parts or kinds to fragility (line 138): a-whole-of-every-part and coupled-webs say which wholes and webs are fragile, at any size",
+  "a law stating how a whole first forms from parts that differ (line 41): separation-loses-the-relation; confined-rise-within-a-whole names the major transitions as not shown",
+  "what-can-be-born-next was considered for the claim that harmony and plurality cannot be reduced to one, and not linked: its statement is about causal-set growth"
  ],
  "summary": {
-  "en": "19 sayings of THEWAY.md, 19 links: 12 divergence, 3 scope, 4 no-counterpart; no agreement and no contrary reading. Read blind by a second reader, 13 of 19 first readings stood; five were re-made on its verdict and one kept against it. Harmony and plurality are notions of no law: what harmony is, that plurality enables it, that 和 generates, and complexity against fragility have no counterpart. Where THEWAY describes a case (parts well answered to one another lowering what they depend on, a whole that is many at another level, a reading from within one boundary) it states part of a law. Everywhere else it speaks to matters the laws are about (where the possible grows, what keeping widening is, that continued change needs openness, what every weighting shares, what the dynamics alone settle) and adds what they do not carry: a source (harmony and plurality generating each other), a command, a direction, a value.",
-  "zh": "THEWAY.md 之说法19条，链接19条：相异12、范围3、无对应4；无相合，无相反之读。经第二读者盲读，初读19条中13条成立；5条依其判定改链，1条存异而保留。「和」与「异」非任何律之概念：何为和、异使和成为可能、和能生物、复杂而不脆弱，四者无对应。凡 THEWAY 描述一事之处（彼此相应之诸部分降低其所依之条件、一层之整体于另一层为多、于一界之内而读），皆陈述某律之一部分。其余各处，皆谈及诸律所关涉之事（可能者于何处增长、持续扩大为何、持续变化需开放、每一加权所共者、单凭动力学所能定者），而所增者为律所不承载：一个来源（和与异相生）、一个命令、一个方向、一个价值。"
+  "en": "19 sayings of THEWAY.md, 21 links: 15 divergence, 4 scope, 2 no-counterpart; no agreement and no contrary reading. Two sayings have no counterpart, on the reading of two independent readers: what harmony is (line 23) and that 和 is generative (line 33). The map does hold laws near them under other words (what a pool separates, copied witnesses, separated fault sets, imposed codes, joint excess, feeding loops), each about its own structure and with its own premise; gathered under one statement they did not stand as one pattern, and they set limits on THEWAY's sentences: what adds is independence, not difference of kind, and a pool can do worse than a member. That plurality makes more possible is a divergence against what-pooled-coupling-reaches; complexity without fragility is a divergence against the laws of wholes and webs. Elsewhere THEWAY speaks to matters the laws are about and adds a source, a command, a direction or a value.",
+  "zh": "THEWAY.md 之说法19条，链接21条：相异15、范围4、无对应2；无相合，无相反之读。经两位独立读者之读，两条说法无对应：何为和（第23行），以及和能生物（第33行）。图上确有与之相近而用词不同的律（池之所能分辨、照抄的见证者、彼此分离的故障集、强加之码、合取超取、供给之回路），各自言其结构，各有前提；汇于一句之下，它们不成一个模式，并且给 THEWAY 的句子设了限：有所增益者是相互独立，而非种类之异；一个池可以不如其中一员。「异使更多成为可能」对 what-pooled-coupling-reaches 为相异；「复杂而不脆弱」对整体与网之律为相异。其余各处，THEWAY 谈及诸律所关涉之事，而增以来源、命令、方向或价值。"
  },
  "recheck": [
   {
-   "saying": "s-lineage-theway-he-is-generative",
-   "why": "re-read against row EV18's record once Becoming.WhatLasts lands (singleton_stock_bound, lasting_composition_plural_loop): 同则不继 may then be scope"
-  },
-  {
-   "saying": "s-lineage-theway-plurality-enables",
-   "why": "re-read against row EV18's record once it is live"
-  },
-  {
-   "saying": "s-lineage-theway-whole-and-plurality",
-   "why": "re-read against row KJ round 3's tree law once it lands, in place of the depth-2 sealed-cluster sentence"
-  },
-  {
    "saying": "s-lineage-theway-no-optimal-path",
    "why": "divergence or contrary-reading turns on whether 'the space of possibilities' is the whole possible or the possible relative to what is held"
+  },
+  {
+   "saying": "s-lineage-theway-complexity-without-fragility",
+   "why": "the link to a-whole-of-every-part is unread by a second reader"
   }
  ],
  "notes": [
   "no board row was written for this pass; it was read as a draft under tmp/ and handed to row WS, who names where it lands (row WAY holds THEWAY.md)",
   "lines not read as sayings: 7 (the opening pair, said more fully at 11), 47 (no final level), 53-67 (the three kinds of balance, kept as a term), 75, 109, 123 (道 as neither destination nor single trajectory), 127-139 except 138, 143, 149-159 (coined classical lines and their renderings), 163",
-  "checked is true on the 13 links the blind second reader agreed with and on the five whose relation or law was taken from its verdict; false on the one kept against it",
-  "the second reader found the definitions silent on three points: a named law that speaks thinly beside another that speaks more exactly; possibility claims ('can') against universal ones; a saying's own key notion that no law defines, used both as a case-naming word and as the claim"
- ]
+  "the second reader found the definitions silent on three points: a named law that speaks thinly beside another that speaks more exactly; possibility claims ('can') against universal ones; a saying's own key notion that no law defines, used both as a case-naming word and as the claim",
+  "checked is false only on the link of line 138 to a-whole-of-every-part; every other link was agreed by a blind reader or takes its verdict",
+  "three readings of lines 23, 25, 33 and 138 were made in one day; all are kept: pass-as-first-read/, pass-after-first-revision/, pass-with-nodes/ (the withdrawn node), and this pass"
+ ],
+ "near": {
+  "about": "What the map holds near harmony and plurality, found by a search in the map's own words (pool, witness, copy, code, footprint, joint excess, loop, web) after the first search in the saying's words found nothing. Each is a law about its own structure, with its premise; none defines harmony, and an independent reader found that gathered under one statement they are two or three patterns, not one (reading and selecting; drawing and feeding), with 'difference' meaning a different thing in each. Not a wisdom node.",
+  "reading_and_selecting": [
+   [
+    "what-pooled-coupling-reaches",
+    "with a list holding exactly the members and each coupling decided, a pool separates exactly what some member separates; pooled selections are one member's exactly when what it couples alike all do"
+   ],
+   [
+    "copied-witnesses-change-nothing",
+    "a witness copying one on the roster, in reports, support and fault sets, changes no certificate; a witness that merely agrees is not covered"
+   ],
+   [
+    "certificates-sound-and-available",
+    "with support from exactly the domains outside the actual fault set, a certificate is available for every admitted fault set exactly where every two leave a domain outside both; pooling models can lose availability"
+   ],
+   [
+    "reviewers-count-by-independent-causes",
+    "readiness follows causes, not names"
+   ],
+   [
+    "odd-jury-error",
+    "independent votes of equal competence, each more often right than wrong, lower an odd majority's error; votes copying the first leave it at the first's"
+   ],
+   [
+    "a-code-formed-between-formations",
+    "where an imposed code tells senses apart, all agree, and each formation but the source loses what its code told apart and the imposed code merges"
+   ]
+  ],
+  "drawing_and_feeding": [
+   [
+    "own-count-misses-joint-excess",
+    "takers each within what is given can together exceed it; under the gate, n steps of joint excess from a level below n + m end those depending on the condition at a need of at least m"
+   ],
+   [
+    "selection-among-groups-by-ending",
+    "a condition shared by every group, once run into joint excess, ends every group and so selects nothing among them"
+   ],
+   [
+    "what-lasts-is-fed-from-within-through-a-loop",
+    "in a finite list closed under feeding whose members consume beyond their stock, each is fed from a loop; of two or more distinct formations where none gives back to what it consumes"
+   ],
+   [
+    "division-by-exclusive-footprints",
+    "with the root's footprint within what is given and the parts' footprints within it and apart, the joint draw is within what is given"
+   ]
+  ],
+  "limits": [
+   [
+    "a-pool-read-by-its-majority",
+    "a pool read by its majority separates no more than the pool and can go alike where a minority tells apart"
+   ],
+   [
+    "arrow-aggregation",
+    "under unanimity and pairwise independence on three or more alternatives, one fixed voter prevails"
+   ],
+   [
+    "material-cognitive-flow-and-metacognition",
+    "in one model, count-pooling locks onto the majority habit, and peers with aligned blind spots and no uncaptured teacher stay locked"
+   ]
+  ]
+ }
 }
