@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-11-29T17:46:00+00:00",
+  "reviewed_at_utc": "2026-11-30T07:15:18+00:00",
   "statement": {
     "en": "After m independent draws, the mean unread mass is the sum of p(1−p)ᵐ over lumps of mass p. A worst fit attains it. With independent fair lump labels and private coins, every total learner misses half that mass on average."
   },
@@ -28,10 +28,11 @@
       ]
     },
     {
-      "en": "Under product weights a total bit guess misses the opposite completion’s weight at each context, hence exactly half the total for a fair bit. Independent coins average these misses. On labelled lump records, misses on unread lumps average half the unread mass.",
+      "en": "Under product weights a total bit guess misses the opposite completion’s weight at each context, hence exactly half the total for a fair bit. Independent coins average these misses. On labelled lump records, misses on unread lumps average half the unread mass. The lump count rests, through unread_bit, on one count: an event not reading a listed key holds with each label there on exactly half its tables.",
       "declarations": [
         "Becoming.FreeMass.record_half",
         "Becoming.FreeMass.fair_unread_error",
+        "Becoming.FreeMass.half_given_blind",
         "Becoming.UnseenOnAverage.paired_misses",
         "Becoming.UnseenOnAverage.fair_half",
         "Becoming.UnseenOnAverage.independent_coins"
@@ -110,7 +111,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean",
       "role": "proof",
-      "sha256": "c3cd9a8fa4c8c353d9d5f695157ef236999cd888546e2ec132bcf7441fcafbe9",
+      "sha256": "f084a8c059bee865bc05b8150d435241cd95ca81c85ca848cc172f26a6bdfba5",
       "declarations": [
         "Becoming.FreeMass.fit_error_le_free",
         "Becoming.FreeMass.free_twin_error_eq",
@@ -120,7 +121,8 @@
         "Becoming.FreeMass.record_half",
         "Becoming.FreeMass.fair_unread_error",
         "Becoming.FreeMass.grouped_example",
-        "Becoming.FreeMass.shared_label_example"
+        "Becoming.FreeMass.shared_label_example",
+        "Becoming.FreeMass.half_given_blind"
       ]
     },
     {
@@ -182,6 +184,9 @@
     },
     {
       "en": "29 November 2026 (UTC). Named the paired-completion and private-coin results and the covering premise for source inputs."
+    },
+    {
+      "en": "30 November 2026 (UTC). FreeMass.unread_bit is now proved by two calls of the new FreeMass.half_given_blind (row MP's fold, at row PL's word); law 3 names that count and its declaration, and the FreeMass reference is read at the folded bytes."
     }
   ]
 }
