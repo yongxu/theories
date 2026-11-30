@@ -2646,6 +2646,11 @@
       "base": "old-base",
       "note": "WhatLasts across scales: grouped into wholes, a lasting composition closes loops of wholes in time within every wholes·w steps from its members' premises alone; loops go up towers; lift where members are kept apart, not where merged (exchange-once pair as one whole); FiniteCycles.PredecessorsWithin.regroup"
     },
+    "loops-do-not-join-a-composition": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts: two pairs meet the capacity form at capacity one with disjoint feeding closures and no common feeder; members all requiring one condition falling by less than the stretch have a common feeder"
+    },
     "widening-along-a-reading": {
       "region": "significance",
       "base": "old-base",
@@ -3449,7 +3454,7 @@
     "a-held-regulator-runs-by-itself-and-the-world-is-read-off-it": {
       "region": "knowing",
       "base": "general",
-      "note": "InternalModel: with the sensed value fixed the regulator runs by itself and the world is read off that run (row MP2 imp, 03 §12)"
+      "note": "InternalModel: with the sensed value fixed the regulator runs by itself, and where the blanket detects the world the world is read off that run (row MP2 imp, 03 §12)"
     },
     "mutual-reach-told-apart-at-a-resolution": {
       "region": "map",
@@ -3464,7 +3469,7 @@
     "a-grid-map-nearly-fixes-some-point": {
       "region": "knowing",
       "base": "general",
-      "note": "GridFixedPoint: a near grid map of the square moves some point by at most one in each coordinate (row MP2 brouwer, 03 §6)"
+      "note": "GridFixedPoint: a map of the grid square whose image changes by at most one in each coordinate per axis step moves some point by at most one in each coordinate (row MP2 brouwer, 03 §6)"
     },
     "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead": {
       "region": "knowing",
@@ -3480,6 +3485,16 @@
       "region": "method",
       "base": "periphery",
       "note": "Representation.PerronGap (Mathlib side): settling, a gap below the root and simplicity for positive matrices; dominance for primitive ones (row MP2 perron, 08 §4)"
+    },
+    "a-composition-runs-down-or-renews-in-time": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts (row EV22): a composition runs down or renews in time; home 04 §1"
+    },
+    "wholes-summed-into-a-flow-of-their-own": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WholeFlows (row EV22): wholes summed into a flow of their own; home 04 §1"
     }
   },
   "modules": {
@@ -3987,6 +4002,11 @@
       "region": "root",
       "base": "frame",
       "note": "situations are courses of one process"
+    },
+    "Becoming.WholeFlows": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV22: a flow summed along a grouping into wholes; balance passes exactly, feeding passes as an image; a whole can feed itself where no member does; support does not pass"
     },
     "Becoming.FiniteCycles": {
       "region": "root",
@@ -6367,7 +6387,7 @@
     "Becoming.GridFixedPoint": {
       "region": "knowing",
       "base": "general",
-      "note": "a grid map of the square that moves neighbours to neighbours moves some point by at most one in each coordinate; a grid form of Poincaré–Miranda (row MP2 brouwer, 03)"
+      "note": "a map of the grid square whose image changes by at most one in each coordinate per axis step moves some point by at most one in each coordinate; a grid form of Poincaré–Miranda (row MP2 brouwer, 03)"
     },
     "Becoming.DescriptionComplexity": {
       "region": "knowing",

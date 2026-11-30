@@ -8,7 +8,7 @@
 
 | Step | Time | What You Verify Directly |
 |---|---:|---|
-| [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`552` closure / `530` core / `36,586` decls / `25,612` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
+| [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`553` closure / `531` core / `36,675` decls / `25,669` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
 | [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suites → periphery isolation (`35/35`, `0` stale) |
 | [Step 3](#step-3-15-min--run-the-guarded-runtime--anti-green-light-trajectory-auditor) | ~15 min | Guarded runtime (`8` checks, `16` examples, `9` stylised proposals) + unified `tools/daoli.py`, Ville trajectory auditor (`NEVER_CERTIFIED_BY_FINITE_LOGS`), and `83/83` unit tests under `-O` |
 | [Step 4](#step-4-15-min--recover-a-failed-prediction--its-original-scope) | ~15 min | Failed empirical predictions & stress walls kept upfront (`UE31b`, `B4`/`B5` + `b5_controls.py`, and Prospective Real-Learner Study `chosen_m = null` / `online_passed = false`) |
@@ -40,10 +40,10 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **Confirm:**
-- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `receipt_utc= 20261130T092030.410040Z`, `prelude_only= True`.
-- `closure= 552`, `core= 530`, `decls= 36586`, `thms= 25612`, and `authored_axioms= 0`.
+- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `receipt_utc= 20261130T103157.364240Z`, `prelude_only= True`.
+- `closure= 553`, `core= 531`, `decls= 36675`, `thms= 25669`, and `authored_axioms= 0`.
 - `generated_axiom_entries= 452` (`['propext']`): auto-generated Lean `injEq`/structural helpers tracked separately from authored core declarations and unused by any authored core declaration.
-- *(Optional, outside the 60-minute window)*: to rebuild all `552` closure modules (`530` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself).
+- *(Optional, outside the 60-minute window)*: to rebuild all `553` closure modules (`531` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself).
 
 ---
 

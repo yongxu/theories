@@ -24,7 +24,7 @@
 
 [`Representation.PerronGap`](../../../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean), Mathlib side, 45 theorems. For a real matrix with a positive eigenvector `v` at `ρ > 0`, dividing by `v` gives a matrix whose rows sum to one. If its entries are all at least `δ`, the spread of any reading shrinks by the factor `1 − nδ` at each step (`spread_step`). That one contraction gives:
 
-- **Settling.** The ratios `(Mᵗ x)ᵢ / (ρᵗ vᵢ)` come within `(1 − nδ)ᵗ` times the starting spread of one common value, which is `(w · x)/(w · v)` for a positive left eigenvector `w` (`settling`, `limit_is_left_ratio`; for a matrix with positive entries in full, `positive_settles`).
+- **Settling.** For `δ ≥ 0`, the ratios `(Mᵗ x)ᵢ / (ρᵗ vᵢ)` come within `(1 − nδ)ᵗ` times the starting spread of one common value, which is `(w · x)/(w · v)` for a positive left eigenvector `w` (`settling`, `limit_is_left_ratio`; for a matrix with positive entries in full, `positive_settles`).
 - **A gap.** Every complex eigenvalue is `ρ` with its eigenvector a multiple of `v`, or has modulus at most `(1 − nδ)ρ` (`eigen_gap`). Some `δ > 0` exists exactly when every entry of `M` is positive (`exists_gap_iff_pos`). For a nonnegative matrix with a positive power, every eigenvalue other than the rate is strictly smaller in modulus (`primitive_dominance`).
 - **Simplicity**, for positive entries: every complex `u` with `(M − ρ)ᵏ u = 0`, for any `k`, is a multiple of `v` (`positive_simple`). That `ρ` is a simple root of the characteristic polynomial is not stated.
 - **Walls.** The identity keeps its start and the swap turns for ever (`identity_wall`, `swap_wall`).
@@ -38,7 +38,7 @@
 - `p < q`: the share is at most `(2p/(p+q))ⁿ` (`share_le_first_moment`).
 - `q < p`: the share is at least `(p−q)(p+q)/p²`, and is squeezed to that floor (`share_floor`, `floor_limit`).
 - `p = q`: the share lies between `3/(n+3)` and `4/(n+4)` (`at_threshold`). Both bounds are of order `1/n`. Kolmogorov's classical estimate for a critical branching process, `4/n` here, is the leading order of the upper bound; it is cited, not proved, and it does not lie between the two bounds.
-- A positive floor holds at every depth exactly when `q < p` (`floor_iff`).
+- For `0 < p + q`, a positive floor holds at every depth exactly when `q < p` (`floor_iff`).
 
 *Reading.* A lineage in which each member has two possible continuers persists with a positive share exactly where its mean number of continuers exceeds one (`persists_iff_mean_above_one`).
 
@@ -58,7 +58,7 @@
 
 - A map of the grid square `{0, …, N}²` to itself in which one step along an axis changes each coordinate of the image by at most one has a point that it moves by at most one in each coordinate (`nearly_fixed_point`). One is the least bound for every `N ≥ 1`: such a map with no fixed point exists exactly when `1 ≤ N` (`fixed_free_iff`); at `N = 0` the one point is fixed.
 - Under it, a grid form of Poincaré–Miranda: two integer readings with opposite signs on opposite sides and near quadrant labels have a common zero on the left side or a cell that carries all four quadrants (`zero_or_sign_change_cell`), with walls for the nearness premise and for the common-zero case (`near_labels_needed`, `common_zero_needed`).
-- **One degree argument, by proof term.** The proof rests on one path-independence law on flat cells, which this payload places in row MP's `CircleAggregation` (`path_potential`: on flat cells, every up-and-right path between two points has a sum alike the difference of the potential). Row MP's staircase law, the lemma under the two-party obstruction on the circle, is now a call of it. So the lemma under the obstruction to fair aggregation on a circle and the nearly fixed point on a square rest on one law, by proof term. *Reading, cited from memory and not checked:* classically, Chichilnisky's theorem and Brouwer's are both degree arguments.
+- **One degree argument, by proof term.** The proof rests on one path-independence law on flat cells, which this payload places in row MP's `CircleAggregation` (`path_potential`: on flat cells, every up-and-right path between two points inside the grid has a sum alike the difference of the potential). Row MP's staircase law, the lemma under the two-party obstruction on the circle, is now a call of it. So the lemma under the obstruction to fair aggregation on a circle and the nearly fixed point on a square rest on one law, by proof term. *Reading, cited from memory and not checked:* classically, Chichilnisky's theorem and Brouwer's are both degree arguments.
 
 ### 6. Description complexity, and the limit of a sound certifier
 

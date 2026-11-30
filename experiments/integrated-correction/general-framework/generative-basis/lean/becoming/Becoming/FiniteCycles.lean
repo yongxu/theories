@@ -25,8 +25,8 @@ traced back (`trace_back`) revisit a member within `length + 1` places (`revisit
 grammar's «线则及» and «线则所闭» give the reaches. Along a grouping of members into groups, read
 through the grammar's image (`«像»`), predecessors pass to the groups (`PredecessorsWithin.regroup`),
 so the law holds for the groups with their number in place of the members'; a reach maps to a reach
-of the image (`reach_image`), images compose (`image_image`), and a grouping without repeated groups
-has no more groups than members (`groups_length_le`).
+of the image (the grammar's «保之及»), images compose (`image_image`), and a grouping without repeated
+groups has no more groups than members (`groups_length_le`).
 
 Its cases: on feeding, a composition fed from within holds a loop of feeding, and where no member
 gives to the condition it consumes, one of two or more distinct formations
@@ -254,19 +254,11 @@ theorem returns_within (pred : PredecessorsWithin xs Q T N w) {x : α} (member :
 A grouping maps members to groups. Read a relation on members at steps through it, by the grammar's
 image (`«像»`) along `(q a.1, a.2)` (the map `Web.groupEvent q` of `Becoming.Regrouping`): one group
 precedes another where some member of the first precedes some member of the second, at the same
-steps. Steps are kept; only members are merged. Images compose (`image_image`), so a grouping of
-groups is a grouping of members by the composite map, and the laws below hold along any tower of
-groupings. -/
+steps. Steps are kept; only members are merged. A reach maps to a reach of the image by the grammar's
+«保之及». Images compose (`image_image`), so a grouping of groups is a grouping of members by the
+composite map, and the laws below hold along any tower of groupings. -/
 
 universe v w
-
-/-- **A reach maps to a reach of the image** along any map. The same induction gives
-`ContinuedClasses.line_image` and the forward half of «及之对应»; they are not yet calls of it. -/
-theorem reach_image {β : Type v} (π : α → β) {R : α → α → Prop} {a b : α} (reach : «及» R a b) :
-    «及» («像» π R) (π a) (π b) := by
-  induction reach with
-  | one r => exact .one ⟨_, _, rfl, r, rfl⟩
-  | more r _ ih => exact .more ⟨_, _, rfl, r, rfl⟩ ih
 
 /-- **Images compose**: the image along `p` of the image along `q` is the image along their
 composite. -/
