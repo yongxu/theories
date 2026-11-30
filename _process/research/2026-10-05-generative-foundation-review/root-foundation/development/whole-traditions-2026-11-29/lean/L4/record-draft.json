@@ -159,7 +159,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NamesLostInATotal.lean",
       "role": "proof",
-      "sha256": "cfdacbe7a52bd7db952d758c8da3abf33a114f2481fd9d43823875b25ddbeca3",
+      "sha256": "083d7a88d1d1bec5907ee4627dd9060b098d1856eefaa8b3c554d3f400684e37",
       "declarations": [
         "Becoming.NamesLostInATotal.cleared_charges",
         "Becoming.NamesLostInATotal.cleared_eq_retained_add_repeats",
