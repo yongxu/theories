@@ -219,3 +219,59 @@ At Ren's word "push the frontier further" ([his words](../../../../../../../sour
   - Two of these were answered in Lean. The group the head claimed became `symmetryGroup`, `conjRep` and the theorems after them. The 0-fold failure became an exact boundary.
   - The other five were fixed by wording.
   - A second reader checked the fixes (`review/READ-CJ-2.md`). Its six findings were answered: two in Lean (`conjRep_mem_eigenspace_iff`, `peripheral_decaying_iterChannel_zero_iff_conj`) and four by wording or a docstring pointer. Its recheck found all six answered and two cosmetic leftovers: one docstring pointer, fixed, and one line-length count, which was a count in bytes and needed no change. A third reader on Sonnet read this folder's prose on row CJ against the Lean (`review/READ-CJ-3.md`); its findings were fixed by wording.
+
+## Row OE (30 November 2026): the open ends, each pushed to its end
+
+At Ren's word "push the frontier further finish the still open" ([his words](../../../../../../../sources/15-codex-theory-conversations/2026-11-30-push-the-frontier-further-finish-the-still-open.md)), board row OE took every entry still open in the register and on the front's "Where the line ends".
+
+**The files.** Seven are on the Mathlib side, under `symmetry-ladder/`:
+- `SubalgebraBound` (C1, C2);
+- `IterateSteps` (C3);
+- `DecayIdeal` (H1);
+- `LazyScalarWall` (H2);
+- `GramEquiv` (K2);
+- `GeometricRate` (the rate of convergence);
+- `PathMeasure` (the path measure).
+
+`ParityChoice` (P1) is core-side: it imports only the core `Becoming.WeightedCourses` and uses no axiom.
+
+**How they were built.** Each was compiled against this tree's oleans, and against the lanes of rows RS and CJ, in a lane of its own (git-ignored `tmp/symmetry-ladder-2026-11-29/lanes/oe-*/`, scripts `scripts/run-oe-*.sh`). The runs went through the shared queue with the pinned toolchain `leanprover/lean4:v4.30.0-rc2`, and no script calls `lake`. Every final run exited 0 with an empty log. The register's entries say what each file proves, entry by entry.
+
+**What changed in the tree.**
+- `IteratedChannel` and `LocksAndSpread` had sentences that these results supersede: that C3 was open, that no wall for the faithfulness premise was known, and that there was no rate and no path measure. Those sentences now point to the new files.
+- The change is to comments only. With comments stripped, both files' code is identical to before. Both were recompiled with `scripts/run-pinned.sh`, which calls neither `lake` nor `elan`.
+- `run-mathlib.sh` calls `lake env` and an unpinned `lean`, which later sessions on this row do not use.
+- `IteratedChannel`'s log is empty. `LocksAndSpread`'s log holds only the output of its own `#check` lines.
+
+**Axioms.** Every declaration was printed, in `axioms/<File>Axioms.lean.txt` with its `.log`.
+
+| File | Theorems | Other declarations | On the standard three |
+|---|---|---|---|
+| `SubalgebraBound` | 55 | 15 | all |
+| `IterateSteps` | 38 | 2 | all but `antitone_from_of_step`, which depends on `propext` alone |
+| `DecayIdeal` | 28 | 1 | all |
+| `LazyScalarWall` | 14 | 0 | all |
+| `GramEquiv` | 4 | 0 | all |
+| `GeometricRate` | 58 | 7 | all but `restrict_pow_apply_coe`, which depends on `propext` and `Quot.sound` |
+| `PathMeasure` | 58 | 5 | all |
+| `ParityChoice` | 3 | 1 | none: no declaration depends on any axiom |
+
+No declaration depends on `sorryAx`.
+
+**Totals.** With these files the Mathlib side has twenty-five files and 1,226 theorems:
+- 1,207 on `propext`, `Classical.choice` and `Quot.sound`;
+- 12 on `propext` and `Quot.sound`;
+- 5 on `propext` alone;
+- 2 on none.
+
+**Reads.** Two rounds, recorded in `review/READ-OE.md`.
+- **First round.** Every file was read by an independent reader on Sonnet who did not write it.
+- **Fix round.** Where a reader found a stronger form in reach, the implementer proved it rather than narrowing the words. That added:
+  - entry into a class, Doob's predictable part and the one-start martingale in `PathMeasure`;
+  - the boundary rate and its wall in `GeometricRate`;
+  - the replacement channel and the `N = 3` witness in `SubalgebraBound`;
+  - the nilpotent ideal and the right-product wall in `DecayIdeal`;
+  - the inclusion step in `IterateSteps`.
+- **Second round.** A second reader rechecked each fix round. Its remaining points were applied, and one of them, in `GeometricRate`, became a new wall at a positive rate (`halfJ_boundary_wall`).
+
+**Numeric scouts** chose the direction for C2 and C3 before any Lean. They are in `review/SCOUT-OE.md`, as evidence, not proof.

@@ -1,0 +1,18 @@
+import LazyScalarWall
+
+/-! Axiom check for `LazyScalarWall` (row OE): `#print axioms` for every declaration of the file. -/
+
+#print axioms SymmetryLadderI.OpenEnds.entry_of_mul_single_eq
+#print axioms SymmetryLadderI.OpenEnds.lazy_kraus
+#print axioms SymmetryLadderI.OpenEnds.lazy_sqrt_ne_zero
+#print axioms SymmetryLadderI.OpenEnds.lazy_gap_zero_iff
+#print axioms SymmetryLadderI.OpenEnds.lazy_mem_stable_iff
+#print axioms SymmetryLadderI.OpenEnds.mem_bot_iff_smul_one
+#print axioms SymmetryLadderI.OpenEnds.lazy_zeroGap_eq_bot
+#print axioms SymmetryLadderI.OpenEnds.lazy_stableZeroGap_eq_bot
+#print axioms SymmetryLadderI.OpenEnds.lazy_eq_one_of_eigen
+#print axioms SymmetryLadderI.OpenEnds.lazy_peripheral_spectrum
+#print axioms SymmetryLadderI.OpenEnds.lazy_one_mem_stableStar
+#print axioms SymmetryLadderI.OpenEnds.lazy_spectrum_stableStar
+#print axioms SymmetryLadderI.OpenEnds.lazy_stable_scalar_wall
+#print axioms SymmetryLadderI.OpenEnds.spectrum_stableStar_eq_not_mul_closed

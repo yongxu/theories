@@ -1,0 +1,47 @@
+'SymmetryLadderI.OpenEnds.tendsto_entry_of_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.tendsto_mul_of_tendsto_zero_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.OpenEnds.norm_apply_sq_le_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.list_prod_mem_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.ideal_pow_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.isNilpotent_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.list_prod_eq_zero_of_isNilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.norm_iterate_adjoint_apply_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.mul_mem_decaying_of_mem_decaying_of_mem_stable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.OpenEnds.mul_mem_decaying_of_mem_stable_of_mem_decaying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.OpenEnds.mul_mem_decaying_of_mem_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.mem_decaying_of_mem_span_stable_decaying' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.OpenEnds.decayIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.mem_decayIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.isNilpotent_of_mem_decayIdeal_of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.OpenEnds.isNilpotent_of_mem_decayIdeal_of_dualFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.OpenEnds.decayIdeal_eq_bot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.decayIdeal_eq_bot_of_star_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.decayIdeal_eq_bot_iff_le_peripheral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.OpenEnds.isNilpotent_decayIdeal_of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.OpenEnds.list_prod_eq_zero_of_mem_decayIdeal_of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.OpenEnds.coin_decaying_mul_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.drop_decayIdeal_not_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.ampDamp_stable_inf_decaying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.ampDamp_mem_decayIdeal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.ampDamp_iterate_entry_zero_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.ampDamp_decaying_mul_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.ampDamp_decayIdeal_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.lazy_decayIdeal_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]

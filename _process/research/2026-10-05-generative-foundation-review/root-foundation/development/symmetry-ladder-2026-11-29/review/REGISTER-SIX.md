@@ -8,9 +8,17 @@
 
 *Updated by rows RS, RS2 and CJ (30 November 2026, AI-written): J6 is built (`ResidueSpectrum`), and J2, J3, J5 and K1 are built (`ChannelJoins`), each with a "Built" paragraph under its entry. Section B has no entry left unbuilt.*
 
+*Updated by row OE (30 November 2026, AI-written), at Ren's "push the frontier further finish the still open":*
+- *Built with the end form proved: C1 (`SubalgebraBound`), C3 (`IterateSteps`), H1 (`DecayIdeal`), H2 (`LazyScalarWall`) and K2 (`GramEquiv`).*
+- *Settled: C2's end form is refuted, and its negation is proved (`SubalgebraBound`).*
+- *Closed under a stated premise, unique choice into `Bool`: P1 (`ParityChoice`).*
+- *Unchanged: P2, P3, P4 and R1, which are statements about models of Lean's logic. A note under section C says why.*
+
+*Each entry has a "Built" or "Settled" paragraph. The front's "rate of convergence" and "path measure", which are not register entries, are built in `GeometricRate` and `PathMeasure` (`joined-9/RESULT.md`, section "Row OE").*
+
 This register holds what the close of the sixth part left unbuilt: the CHI–RAH join of the brief's aim 3, the critic's cross-item joins 2, 3, 5 and 6, every register entry of the close reports, and every finding the close reports left open. There is one entry for each, and duplicates are merged: KRA's two entries for join 3 are parts of J3, KRA's entry for join 5 is J5, RES's entry for join 6 is J6, and CHI's reader note on its step bound is in C1.
 
-Each entry gives the theorem, what it states, its end form in one Lean line where there is one, and why it was not built. **Except J1, J2, J3, J5, J6 and K1, which are built, no end form below has been compiled**, and the names in them are proposals. Where an end form uses a semantics this tree does not have (`SheafForcing`, `KripkeForcing`), it is a schematic.
+Each entry gives the theorem, what it states, its end form in one Lean line where there is one, and why it was not built. **Except J1, J2, J3, J5, J6, K1, C1, C3, H1, H2, K2 and P1 (under its premise), which are built, and C2, whose end form is refuted, no end form below has been compiled**, and the names in them are proposals. Where an end form uses a semantics this tree does not have (`SheafForcing`, `KripkeForcing`), it is a schematic.
 
 ## A. The join of aim 3 (the critic's join 1)
 
@@ -63,11 +71,14 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
 
 ## C. Register entries of the items
 
-### P1. `distinct_form_iff_separated` (PAR, open)
+### P1. `distinct_form_iff_separated` (PAR; closed under unique choice into `Bool`, row OE; open without it)
 
 - **States.** The open question is whether the two-claim form for claims listed without repetition, asked for every type with no `apart`, is exactly the separation principle. Proved so far: separation gives the form (`distinct_form_of_separated`); the form gives separation wherever WEM fails (`distinct_form_gives_separated_of_not_wem`, given `fe`); and the form gives ¬¬WEM, given `pe` and `fe` (`two_form_distinct_gives_nn_wem`).
 - **End form.** `theorem distinct_form_iff_separated (fe : ∀ A : Prop, ¬ A → (fun _ : A => false) = fun _ => true) : (∀ (K C : Type) (S : ParitySystem K C) (k : K), Distinct S.claims → EvenClosed S k → (∀ v, S.value k v = false) ∨ ∃ c₁ c₂, c₁ ∈ S.claims ∧ c₂ ∈ S.claims ∧ ∀ v, S.value k v = addParity (v c₁) (v c₂)) ↔ ∀ (C : Type) (x y : C), ¬ x = y → ¬ ∀ e : C → Bool, e x = e y`
 - **Why not built.** The → half is open. From two different inseparable points the form gives only WEM, and in Lean's logic WEM gives no `Bool`-valued separating map: there is no elimination of a `Prop` disjunction into `Bool`, and no unique choice. No route to `False` is known, so the half may be independent; showing that needs a model where the form holds and separation fails. With unique choice as an extra premise the variant is in reach, but it is not this statement.
+- **Closed under unique choice into `Bool`, by row OE** (`joined-9/symmetry-ladder/ParityChoice.lean`, a core-side file, no axiom). Under `fe` and `UniqueChoiceBool` (a relation to `Bool` holding of exactly one value at each point is a function's graph), the form is exactly the separation principle (`distinct_form_iff_separated_of_uniqueChoice`). That is the end form with that premise added. The → half goes through `separating_of_wem_of_uniqueChoice`: weak excluded middle at the propositions `z = x` alone, with unique choice into `Bool`, tells two different points apart.
+  - *Still open:* P1 in the choice-free fragment without unique choice. With `Classical.choice` both principles are theorems and the question is trivial.
+  - *What would settle it:* showing the form does not give the principle there needs a model of the choice-free fragment in which the form holds and unique choice into `Bool` fails. That is the same kind of gap as P2 to P4 and R1.
 
 ### P2. ¬¬WEM has no proof from propext and funext (PAR, argued)
 
@@ -87,6 +98,11 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
 - **End form (schematic).** `theorem solvability_chain_fork : ¬ (KripkeForcing Chain2).valid SOLV ∧ (KripkeForcing Chain2).valid SS ∧ (KripkeForcing Fork3).valid SOLV ∧ ¬ (KripkeForcing Fork3).valid (∀ Q : Prop, ¬ Q ∨ ¬ ¬ Q)`, where `SOLV := ∀ Q : Prop, ∃ (C' : Type) (A : Type) (P : Process C' A) (w : C' → A → Bool), Q ↔ ∃ φ, Potential parityGroup P w φ`
 - **Why not built.** It has the same semantics gap as P2 and P3. The Lean side has gone as far as it can: the exact reduction (`uniform_readings_iff_solvability`) and the one-premise wall (`uniform_readings_give_dne_of_stable_solvability`).
 
+*Row OE's note on P2, P3, P4 and R1 (30 November 2026, AI-written).* These four are unchanged, and for one reason. Each is a statement about a model of Lean's logic: sheaves on the real line, finite Kripke models, or a non-Boolean topos.
+- *What a proof would need.* Each needs a semantics of the type theory together with a soundness theorem for it, so that what fails in the model has no proof. Neither exists in this tree.
+- *What a cheaper version would give.* A finite Kripke computation for a propositional fragment, without soundness, would show nothing about unprovability in Lean. Row OE did not build one.
+- *What row OE did instead.* It closed P1 under unique choice into `Bool`. What stays open of P1 is now exactly a question about such models.
+
 ### R1. WEM does not give decided equality of every type (RES, a model fact)
 
 - **States.** `resFaithful_wem_iff_decEq` is a relative wall: given WEM, the faithful form for every law is exactly decided equality of every type. Its force needs that WEM alone does not prove decided equality of every type; with propext this is WEM ⊬ EM.
@@ -100,41 +116,73 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
 - **Why not built.** `KrausFreedom` does not import `PeripheralSpectrum`. Both parts are defined from `Φ.adjoint`, so in a file importing both the proof is expected, not checked, to be a rewrite by `adjoint_eq_of_apply_eq`.
 - **Built** by row CJ in `ChannelJoins`, with exactly the end form's statement, as the rewrite expected (through `adjointLin_eq_of_apply_eq`).
 
-### K2. `exists_linearIsometryEquiv_iff_inner_eq_of_span` (KRA)
+### K2. `exists_linearIsometryEquiv_iff_inner_eq_of_span` (KRA; **built**, row OE)
 
 - **States.** Under a finite-dimensional joint span (so also for a finite index type in any space), equal inner products are carried by a linear isometry equivalence of `V`.
 - **End form.** `theorem exists_linearIsometryEquiv_iff_inner_eq_of_span (x y : R → V) (hS : FiniteDimensional 𝕜 (Submodule.span 𝕜 (Set.range (Sum.elim x y)))) : (∃ W : V ≃ₗᵢ[𝕜] V, ∀ r, W (x r) = y r) ↔ ∀ r s, inner 𝕜 (x r) (x s) = inner 𝕜 (y r) (y s)`
 - **Why not built.** It needs the inverse `v ↦ W'.symm (P v) + (v - P v)` and a projection identity, which KRA estimated at more than one Lean run. Its value here is low, because the matrix forms already give unitary mixings.
+- **Built by row OE** (`joined-9/symmetry-ladder/GramEquiv.lean`), with exactly the end form's statement, over any `RCLike 𝕜` and any inner product space, complete or not.
+  - **Construction.** The map `v ↦ E (P v) + (v − P v)`, with `E` an equivalence of the finite-dimensional span and `P` the orthogonal projection onto it, is onto, and so an equivalence.
+  - **Corollaries.** The finite-index case is `exists_linearIsometryEquiv_iff_inner_eq_of_finite`. KRA's finite-dimensional theorem is the case `exists_linearIsometryEquiv_iff_inner_eq_of_finiteDimensional`.
+  - **Wall.** Without the span premise it can fail (`linearIsometryEquiv_l2_wall`, in `ℓ²`).
 
-### C1. `iterZeroGap_stable_from_sq_sub_card_add_one`: a step bound `n² − n + 1` (CHI)
+### C1. `iterZeroGap_stable_from_sq_sub_card_add_one`: a step bound `n² − n + 1` (CHI; **built**, row OE)
 
 - **States.** For every channel on `n`, `SchwarzGap`'s chain `iterZeroGap Φ k` is constant from step `(card n)^2 − card n + 1`. This equals `(card n)^2 − 1` at `card n = 2`, is sharper for `card n ≥ 3`, and at `card n = 1` is one step weaker than the proved `(card n)^2 − 1 = 0`. The argument is not checked in Lean. Each `iterZeroGap Φ k` is a unital subalgebra (proved: `iterZeroGap_eq_toSubmodule_iInf`), and step 0 is all of `M_n`. A proper unital subalgebra of `M_n(ℂ)` has dimension at most `n² − n + 1` (Burnside's theorem and the maximal subalgebras, recalled and not checked). So the first strict step drops at least `n − 1` dimensions, and each later strict step drops at least 1. The chain is constant from its first equal step (`SchwarzGap`'s `iterZeroGap_eq_of_succ_eq`, no premise). CHI's reader checked the counting as recalled, but did not check that the dimension bound is absent from the pinned Mathlib.
 - **End form.** `theorem iterZeroGap_stable_from_sq_sub_card_add_one (Φ : KrausChannel ι n n) : ∀ m, Fintype.card n ^ 2 - Fintype.card n + 1 ≤ m → iterZeroGap Φ m = iterZeroGap Φ (Fintype.card n ^ 2 - Fintype.card n + 1)`
 - **Why not built.** It needs the dimension bound for proper unital subalgebras of `M_n(ℂ)`. CHI did not find it in the pinned Mathlib, and it is far more than one Lean run.
+- **Built by row OE** (`joined-9/symmetry-ladder/SubalgebraBound.lean`).
+  - Burnside's theorem: `eq_top_of_no_invariant`, through Mathlib's `jacobson_density` and Schur's lemma over `ℂ`. It is not in the pinned Mathlib, whose "Burnside" results are group theory.
+  - The dimension bound: `finrank_le_of_ne_top_matrix`. A proper subalgebra keeps a subspace, and the stabilizer's dimension is `N² − d(N − d)` (`finrank_ker_offBlock_add`).
+  - The end form, with exactly this statement: `iterZeroGap_stable_from_sq_sub_card_add_one`.
+  - Pushed one step further, with no premise: the chain is constant from step `N² − N` (`iterZeroGap_stable_from_sq_sub_card`). A zero-gap set of dimension `N² − N + 1` stops the chain at step 1. If it keeps a line, the channel is a replacement channel (`replacement_of_line`). For `N ≥ 3` it keeps no hyperplane, by a trace count ending in `N = r(N − 1)` (`eq_top_of_hyperplane`).
+  - *Open:* the least step for `N ≥ 3`, and the longest chain.
 
-### C2. `iterZeroGap_bound_attained_fin_two`: whether the bound is attained at `n = 2` (CHI, open)
+### C2. `iterZeroGap_bound_attained_fin_two`: whether the bound is attained at `n = 2` (CHI; **settled**: the end form is refuted, row OE)
 
 - **States.** The question is whether some channel on `Fin 2` needs all 3 steps, that is, whether its `iterZeroGap` chain is strict at steps 1, 2 and 3 (dimensions 4 > 3 > 2 > 1). By `iterZeroGap_eq_of_succ_eq`, strictness at step 3 gives strictness at steps 1 and 2. If there is no such channel, the negation `∀ Φ, iterZeroGap Φ 3 = iterZeroGap Φ 2` holds on `Fin 2`. Neither direction has been argued. Four Kraus operators suffice for any channel on `Fin 2` (Choi rank at most 4).
 - **End form.** `theorem iterZeroGap_bound_attained_fin_two : ∃ Φ : KrausChannel (Fin 4) (Fin 2) (Fin 2), iterZeroGap Φ 3 ≠ iterZeroGap Φ 2`
 - **Why not built.** No candidate channel has been chosen. A witness needs the zero-gap sets of all 2 × 2 matrices computed at three steps, which is several Lean runs.
+- **Settled by row OE: the end form is false** (`SubalgebraBound`).
+  - Its negation is `not_iterZeroGap_bound_attained_fin_two`. Every channel on a 2 × 2 space, with any Kraus index, has `iterZeroGap Φ 3 = iterZeroGap Φ 2` (`iterZeroGap_three_eq_two_of_card_two`).
+  - Step 2 can be needed: `rotDephase_iterZeroGap_two_ne_one`, dephasing in a rotated basis with entries 3/5 and 4/5. So the least step at `N = 2` is exactly 2 (`fin_two_step_bound_sharp`).
+  - At `N = 3`, `rotThree` needs step 3, and every channel is constant from step 6 (`fin_three_step_bound_between`).
+  - A numeric scout pointed this way first (`review/SCOUT-OE.md`).
 
-### C3. `zeroGap_iterChannel_succ_eq_of_eq`, or a wall for its premise (CHI, open)
+### C3. `zeroGap_iterChannel_succ_eq_of_eq`, or a wall for its premise (CHI; **proved**, row OE)
 
 - **States.** The question is whether one equal step of the zero-gap sets (or of the multiplicative domains) of the iterated channels gives the next with no `DualFaithful` premise. The premise-free half is proved (`zeroGap_iterChannel_succ_le_of_eq`, `multDomain_iterChannel_succ_le_of_eq`). The other half reduces to this: `Φ.adjoint^[k+1] (gap Φ A) = 0` together with `Φ.adjoint A ∈ zeroGap (iterChannel Φ k)` gives `Φ.adjoint^[k] (gap Φ A) = 0`. At `k = 0` the hypothesis makes the dual map a unital `*`-homomorphism, hence faithful, so a witness needs `k ≥ 1`. The shift chain and `swing4` are not witnesses.
 - **End form.** `theorem zeroGap_iterChannel_succ_eq_of_eq (Φ : KrausChannel ι n n) {k : ℕ} (h : zeroGap (iterChannel Φ (k + 1)) = zeroGap (iterChannel Φ k)) : zeroGap (iterChannel Φ (k + 1 + 1)) = zeroGap (iterChannel Φ (k + 1))`
 - **Why not built.** It is not evident which way the end goes. Either a proof uses the equality hypothesis beyond the split recursion, or a wall computes three steps of a non-faithful channel. Neither fits one Lean run.
+- **Proved by row OE, with no premise** (`joined-9/symmetry-ladder/IterateSteps.lean`).
+  - The end form is `zeroGap_iterChannel_succ_eq_of_eq`, with exactly this statement. Its multiplicative-domain twin is `multDomain_iterChannel_succ_eq_of_eq`.
+  - **The step.** The hypothesis is used beyond the split recursion, on matrices `Q * Y * P`. If the dual map is not faithful, it sends a nonzero positive semidefinite `Q` to `0`. For every `Y`, `Q * Y * P` then has zero gap at step `k + 2`, so at step `k + 1`, which forces `P` to vanish on every Kraus word (`iterate_adjoint_psd_eq_zero_of_zeroGap_le`).
+  - **Only one inclusion is needed.** One step down at any step `≥ 1` gives the next (`zeroGap_iterChannel_succ_le_of_le`), so the chain is antitone from there.
+  - **Walls.** Step 0 must be excluded (`shift_step_zero_wall`). Without faithfulness the zero-gap sets need not settle at all: on a four-state chain they cycle with period 3, pairwise incomparable (`lasso_never_settles_wall`).
+  - **Superseded sentences.** The sentences in `IteratedChannel` that left this open or said "no wall for the premise is known" now point here. That change is to comments only, and the code is unchanged.
 
-### H1. `mul_mem_decaying_of_mem_stable`: the decaying stable matrices form an ideal (RAH)
+### H1. `mul_mem_decaying_of_mem_stable`: the decaying stable matrices form an ideal (RAH; **built**, row OE)
 
 - **States.** For every channel, the stable matrices that decay form a two-sided ideal of the stable subalgebra. Where the dual map is injective on the stable set (for example under `DualFaithful`), it is a nil ideal, by `isNilpotent_of_mem_stable_of_mem_decaying_of_injective`. For amplitude damping it contains the nonzero `|0⟩⟨1|` (`ampDamp_stable_decaying_wall`); that it is exactly its span is argued, not stated (corrected on the last pass, O14c).
 - **End form.** `theorem mul_mem_decaying_of_mem_stable (Φ : KrausChannel ι n n) {A B : Matrix n n ℂ} (hA : A ∈ stableZeroGap Φ) (hD : A ∈ decaying Φ) (hB : B ∈ stableZeroGap Φ) : A * B ∈ decaying Φ ∧ B * A ∈ decaying Φ`
 - **Why not built.** The proof needs a null sequence times a bounded sequence of matrix iterates. The product splits by `iterate_adjoint_mul`, and the bound comes entrywise from `energy_iterate_le` with Cauchy–Schwarz, or from a local Frobenius normed-ring instance whose topology must match the file's. That is more than one Lean run.
+- **Built by row OE** (`joined-9/symmetry-ladder/DecayIdeal.lean`). The end form `mul_mem_decaying_of_mem_stable` is proved with exactly this statement. Three things go further:
+  - **Sharper one-sided forms.** `A * B` decays when `A` decays and `B` is stable, and `B * A` decays for every `B` when `A` is stable and decays. The walls are `coin_decaying_mul_wall` and `ampDamp_decaying_mul_wall`.
+  - **The ideal.** It is a `TwoSidedIdeal` of the stable subalgebra, `decayIdeal`.
+    - It is `⊥` exactly where the stable set lies in the peripheral part.
+    - Where `stableAdjoint Φ` is injective it is nilpotent, not only nil, because it lies in the Jacobson radical of an Artinian ring (`isNilpotent_decayIdeal_of_injective`).
+    - Without injectivity it can fail to be nil (`drop_decayIdeal_not_nil`).
+  - **Amplitude damping.** Its decaying stable matrices are exactly the span of `|0⟩⟨1|` (`ampDamp_stable_inf_decaying`), which O14c had recorded as argued only.
 
-### H2. `lazy_stable_scalar_wall`: the converse of `spectrum_stableStar_eq_of_dualFaithful_of_mul_closed` fails (RAH, argued)
+### H2. `lazy_stable_scalar_wall`: the converse of `spectrum_stableStar_eq_of_dualFaithful_of_mul_closed` fails (RAH; **built**, row OE)
 
 - **States.** Argued by hand: the lazy gambler's stable set is the scalars, because the intertwining equations force a zero-gap matrix to be diagonal with `A00 = A11 = A22`. So the stable set is closed under the conjugate transpose, and the spectrum of the dual map on `stableStar` is `{1}`. That equals its peripheral spectrum, yet its peripheral part is not closed under products.
 - **End form.** `theorem lazy_stable_scalar_wall : (∀ A ∈ stableZeroGap lazyChannel, Aᴴ ∈ stableZeroGap lazyChannel) ∧ spectrum ℂ (stableStarAdjoint lazyChannel) = {μ | μ ∈ spectrum ℂ (adjointLin lazyChannel) ∧ ‖μ‖ = 1} ∧ ¬ ∀ A ∈ peripheral lazyChannel, ∀ B ∈ peripheral lazyChannel, A * B ∈ peripheral lazyChannel`
 - **Why not built.** It needs two new entrywise `fin_cases` computations: the full zero-gap set of the lazy channel (`lazy_gap_zero_diag` gives only `s00 = s22`), and its peripheral spectrum. That is more than one Lean run. The file claims only the sufficient direction, so no sentence is wrong without it.
+- **Built by row OE** (`joined-9/symmetry-ladder/LazyScalarWall.lean`), with exactly the end form's statement (`lazy_stable_scalar_wall`).
+  - The lazy gambler's zero-gap set and stable set are the scalars (`lazy_gap_zero_iff`, `lazy_stableZeroGap_eq_bot`).
+  - The spectrum of modulus one is `{1}`.
+  - The failure of the converse is also stated over the channels of that shape (`spectrum_stableStar_eq_not_mul_closed`).
 
 ## D. Findings the close left open, and where the last pass fixed them
 
