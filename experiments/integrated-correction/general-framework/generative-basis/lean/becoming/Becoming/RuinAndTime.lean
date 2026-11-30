@@ -14,12 +14,28 @@ a out of c has factors (c+a)/c and (c-a)/c for c positive. With 0 < q < p, staki
 everything uniquely maximizes mean wealth at every positive horizon. Only the all-win
 courses survive, of weight p^n out of (p+q)^n. Any smaller stake survives every finite
 course. On the grid c = p+q the Kelly stake p-q keeps 2q out of c in reserve and beats
-each other fixed stake on a share of courses tending to one.
+each other fixed stake on a share of courses tending to one. At any positive grid size c,
+the benchmark wealth ratio on a length-n course is weight (2p) (2q) / (p+q)^n when
+p+q > 0. At each fixed horizon a capped adaptive stake reaches r times that wealth on
+at most 1/r of the weight for r > 0. Fair all-in betting attains the bound. This is the
+Markov form of the fixed-horizon numeraire property (its expectation form is the adaptive
+total); Breiman's almost-sure optimality is a separate claim. The benchmark is the
+proportional (Kelly) allocation p/S, q/S at every p, q; for q <= p it is the up stake (p-q)/S.
+A geometric block below holding takes wealth below every fixed positive fraction of
+its start on a share tending to one, even when the arithmetic mean grows.
 
 The mean calls the product and total laws of Typicality. The course comparison calls its
 frequency bound and the outgrowth of powers. Kelly calls the two-part allocation bound.
+Read with counts as outcome weights and stakes as bets, FreeEnergyCounting.bound is the
+fully invested horse-race Kelly law at any fixed positive odds (the odds factor out),
+with kelly its two-part case through two_parts. This is a recognition.
+The adaptive total pairs the two extensions of each history. Summing the threshold
+inequality gives the numeraire bound by Markov's argument. The fraction law calls
+bet_hedging after Bernoulli's inequality supplies a scaled holding factor one unit lower.
 The n-step mean comparison uses the one-step comparison. The Kelly course comparison
 uses the equality condition in the allocation bound and the geometric-block comparison.
+kelly_ahead's local facts became a call of kelly_factors, a small union by proof; the
+f = 1 case of below_every_fraction is bet_hedging at (c, c), a recognition.
 This is a leaf because compounded stakes specialize those counting results. Bet-hedging
 reads the two products as offspring on the same environmental course. The all-win event
 is recognized in ConditionalWeights.mass_meetsEach and PL's unlanded SurvivingDraws.mass_all.
@@ -29,6 +45,9 @@ The strict growth gap matters: identical types tie on every course. Copying one 
 changes the all-in survival share. A loss can erase the entire stake, and positive
 wealth at every finite time allows arbitrarily small fractions of the starting wealth.
 Even under a strict gap the above-start share can rise between consecutive horizons.
+At a zero grid the one-step numeraire test counts every course. An uncapped stake can
+violate the bound at one step: in the Lean natural subtraction truncates its loss, and in
+ordinary arithmetic the loss would make wealth negative, where Markov's argument fails.
 At equal weights holding everything back ties the all-in mean. When losses have greater
 weight, natural subtraction makes the Kelly equality test admit a stake below the bound.
 -/
@@ -49,6 +68,93 @@ def mass (p q n : Nat) (event : List Bool → Bool) : Nat :=
 theorem mean (p q u d n : Nat) :
     total (Typicality.courses n) (fun w => weight p q w * weight u d w) = (p*u + q*d)^n :=
   (total_congr (weight_mul p q u d) _).trans (total_weight _ _ _)
+
+/-- Wealth numerator with the most recent outcome at the head, as in `courses`.
+The stake for that outcome sees only the earlier course in the tail. -/
+def stakeWealth (c : Nat) (a : List Bool → Nat) : List Bool → Nat
+  | [] => 1
+  | true :: w => (c + a w) * stakeWealth c a w
+  | false :: w => (c - a w) * stakeWealth c a w
+
+theorem stakeWealth_const (c a : Nat) : ∀ w,
+    stakeWealth c (fun _ => a) w = weight (c+a) (c-a) w
+  | [] => rfl
+  | true :: w => congrArg ((c+a) * ·) (stakeWealth_const c a w)
+  | false :: w => congrArg ((c-a) * ·) (stakeWealth_const c a w)
+
+-- The unweighted constant-stake sum specializes total_weight. For unequal draw
+-- weights, mean first multiplies the draw weight and the return at each step.
+example (c a n : Nat) : total (Typicality.courses n) (stakeWealth c (fun _ => a)) =
+    ((c+a)+(c-a))^n :=
+  (total_congr (stakeWealth_const c a) _).trans (total_weight _ _ _)
+
+/-- Both extensions together have 2c times their parent's wealth, for every capped stake. -/
+theorem adaptive_total (c : Nat) (a : List Bool → Nat) (cap : ∀ w, a w ≤ c) :
+    ∀ n, total (Typicality.courses n) (stakeWealth c a) = (2*c)^n
+  | 0 => rfl
+  | n+1 => by
+    have pair (w : List Bool) : stakeWealth c a (true :: w) + stakeWealth c a (false :: w) =
+        (2*c) * stakeWealth c a w := by
+      change (c+a w) * _ + (c-a w) * _ = _
+      rw [← add_mul_split, Nat.add_assoc, add_sub_of_le (cap w), Nat.two_mul]
+    rw [Typicality.courses, total_extend, total_congr pair, total_mul, adaptive_total c a cap n,
+      Nat.pow_succ, Nat.mul_comm]
+
+theorem kelly_factors (p q : Nat) (edge : q ≤ p) :
+    (p+q)+(p-q) = 2*p ∧ (p+q)-(p-q) = 2*q := by
+  constructor
+  · rw [Nat.add_assoc, add_sub_of_le edge, Nat.two_mul]
+  · apply add_right_cancel (p-q)
+    have feasible := Nat.le_trans (Nat.sub_le p q) (Nat.le_add_right p q)
+    rw [Naturals.sub_add_cancel feasible, Nat.two_mul, Nat.add_assoc, add_sub_of_le edge, Nat.add_comm q p]
+
+theorem kelly_wealth (p q : Nat) (edge : q ≤ p) (w : List Bool) :
+    stakeWealth (p+q) (fun _ => p-q) w = weight (2*p) (2*q) w := by
+  obtain ⟨up, down⟩ := kelly_factors p q edge
+  rw [stakeWealth_const, up, down]
+
+theorem holding_weight (c : Nat) (w : List Bool) : weight c c w = c^w.length := by
+  rw [weight_pow, ← Naturals.pow_add, ones_add_zeros]
+
+theorem scaled_weight (s u d : Nat) (w : List Bool) :
+    weight (s*u) (s*d) w = s^w.length * weight u d w := by
+  rw [← weight_mul, holding_weight]
+
+/-- At a fixed horizon, r times the mass reaching r times Kelly wealth is at most the
+whole mass: the Markov form of the fixed-horizon numeraire property, in counts, not
+Breiman's almost-sure optimality. It needs no divisibility or up advantage; Kelly here is
+the proportional allocation p/S, q/S, which for q <= p is the up stake (p-q)/S. -/
+theorem kelly_numeraire (p q c r n : Nat) (a : List Bool → Nat)
+    (cap : ∀ w, a w ≤ c) (pos : 0 < c) :
+    r * mass p q n (fun w => decide (r * weight (2*p) (2*q) w * c^n ≤
+      stakeWealth c a w * (p+q)^n)) ≤ (p+q)^n := by
+  let event := fun w => decide (r * weight (2*p) (2*q) w * c^n ≤ stakeWealth c a w * (p+q)^n)
+  let D := (2*c)^n
+  change r * mass p q n event ≤ _
+  apply Nat.le_of_mul_le_mul_left (c := D) _ (Nat.pow_pos (Nat.mul_pos (by decide : 0 < 2) pos))
+  calc
+    D * (r * mass p q n event) = total (Typicality.courses n)
+        (fun w => (D*r) * (if event w then weight p q w else 0)) := by
+          rw [total_mul, mul_assoc_nat, mass, ConditionalWeights.mass_eq_total]
+    _ ≤ total (Typicality.courses n) (fun w => stakeWealth c a w * (p+q)^n) := by
+      apply total_le_mem
+      intro w mem
+      change (D*r) * (if event w then weight p q w else 0) ≤ stakeWealth c a w * (p+q)^n
+      by_cases hit : event w = true
+      · have threshold : r * weight (2*p) (2*q) w * c^n ≤ stakeWealth c a w * (p+q)^n :=
+          of_decide_eq_true hit
+        rw [if_pos hit]
+        calc
+          D*r * weight p q w = (r * weight p q w) * D :=
+            (mul_assoc_nat _ _ _).trans (Nat.mul_comm _ _)
+          _ = r * weight (2*p) (2*q) w * c^n := by
+            dsimp only [D]
+            rw [scaled_weight, mem_courses_iff.mp mem, Naturals.mul_pow_eq,
+              ← mul_assoc_nat (r * weight p q w), mul_assoc_nat r, Nat.mul_comm (weight p q w)]
+          _ ≤ _ := threshold
+      · rw [if_neg hit, Nat.mul_zero]
+        exact Nat.zero_le _
+    _ = D * (p+q)^n := by rw [total_mul_right, adaptive_total c a cap]
 
 theorem allIn_indicator (p q : Nat) : ∀ w : List Bool,
     (if decide (0 < weight 2 0 w) then weight p q w else 0) = weight p 0 w
@@ -364,6 +470,89 @@ theorem bet_hedging (p q u d v z : Nat) (gap : G p q u d < G p q v z) :
     _ ≤ r*(C*(p+q)^n) := scaled
     _ < n*(p+q)^n := by rw [← mul_assoc_nat]; exact strict
 
+/-- A strict integer gap below c^(k+1) pays for shaving one unit off a scaled
+holding factor. Bernoulli bounds the cost by (k+1)*(s*c)^k. -/
+theorem scaled_holding_gap (a c k : Nat) (gap : a < c^(k+1)) :
+    ∃ s, 0 < s*c ∧ s^(k+1)*a < (s*c-1)^(k+1) := by
+  let s := (k+1)*c^k + 1
+  let y := s*c
+  let b := y-1
+  have positive : 0 < y := Nat.mul_pos (Nat.succ_pos _) (base_pos (Nat.succ_pos k)
+    (Nat.lt_of_le_of_lt (Nat.zero_le a) gap))
+  have step : b+1 = y := Naturals.sub_add_cancel positive
+  let error := (k+1)*y^k
+  have expand : (k+1)*b*y^k + error = k*y^(k+1) + y^(k+1) := calc
+    _ = (k+1)*(b+1)*y^k := by rw [Nat.mul_succ (k+1) b, add_mul_split ((k+1)*b) (k+1)]
+    _ = (k+1)*y^(k+1) := by rw [step, Naturals.mul_right_comm, mul_assoc_nat, Nat.pow_succ]
+    _ = _ := Nat.succ_mul _ _
+  have cost : y^(k+1) ≤ b^(k+1) + error := by
+    apply Naturals.le_of_add_le_add_left (k := k*y^(k+1))
+    calc
+      k*y^(k+1) + y^(k+1) = _ := expand.symm
+      _ ≤ (b^(k+1) + k*y^(k+1)) + error :=
+        Nat.add_le_add_right (FreeEnergyCounting.bernoulli b y k) error
+      _ = _ := (congrArg (· + error) (Nat.add_comm _ _)).trans (Nat.add_assoc _ _ _)
+  have small : error < s^(k+1) := by
+    change (k+1)*(s*c)^k < s^k*s
+    rw [Naturals.mul_pow_eq, mul_turn]
+    exact Nat.mul_lt_mul_of_pos_left (Nat.lt_succ_self _) (Nat.pow_pos (Nat.succ_pos _))
+  refine ⟨s, positive, Nat.lt_of_add_lt_add_right (n := error) ?_⟩
+  calc
+    s^(k+1)*a + error < s^(k+1)*(a+1) := by
+      rw [Nat.mul_succ (s^(k+1)) a]
+      exact Nat.add_lt_add_left small _
+    _ ≤ y^(k+1) := by
+      change _ ≤ (s*c)^(k+1)
+      rw [Naturals.mul_pow_eq]
+      exact Nat.mul_le_mul_left _ gap
+    _ ≤ b^(k+1) + error := cost
+
+/-- If the geometric block is below holding, the share reaching any fixed positive
+fraction 1/f of the start tends to zero. The mean numerator is still (p*u+q*d)^n. -/
+theorem below_every_fraction (p q u d c : Nat) (gap : G p q u d < G p q c c) :
+    ∀ r f : Nat, ∃ N, ∀ n, N ≤ n →
+      r * mass p q n (fun w => decide (c^n ≤ f * weight u d w)) < (p+q)^n := by
+  have positive : 0 < p+q := by
+    cases p <;> cases q
+    · exact absurd gap (Nat.lt_irrefl _)
+    all_goals exact Nat.succ_pos _
+  obtain ⟨k, hk⟩ := le_dest positive
+  have steps : p+q = k+1 := hk.trans (Nat.add_comm 1 k)
+  have flat (x : Nat) : G p q x x = x^(p+q) := (Naturals.pow_add x p q).symm
+  rw [flat, steps] at gap
+  obtain ⟨s, sc, margin⟩ := scaled_holding_gap _ _ _ gap
+  let b := s*c-1
+  have step : b+1 = s*c := Naturals.sub_add_cancel sc
+  have order : G p q (s*u) (s*d) < G p q b b := by
+    rw [← scale_block, flat, steps]
+    exact margin
+  intro r f
+  obtain ⟨N, tail⟩ := (bet_hedging p q (s*u) (s*d) b b order).2 r
+  obtain ⟨h, over⟩ := powers_outgrow b (f+1)
+  rw [ReadInTime.powers_eq_pow, ReadInTime.powers_eq_pow, step] at over
+  refine ⟨N+h, ?_⟩
+  intro n late
+  have afterN := Nat.le_trans (Nat.le_add_right N h) late
+  obtain ⟨j, more⟩ := le_dest (Nat.le_trans (Nat.le_add_left h N) late)
+  have absorb : (f+1)*b^n ≤ (s*c)^n := by
+    rw [more, Naturals.pow_add, Naturals.pow_add, ← mul_assoc_nat]
+    exact Nat.mul_le_mul (Nat.le_of_lt over) (Nat.pow_le_pow_left (Nat.sub_le _ _) j)
+  apply Nat.lt_of_le_of_lt _ (tail n afterN)
+  apply Nat.mul_le_mul_left
+  apply Becoming.mass_mono
+  intro w mem hit
+  have len := mem_courses_iff.mp mem
+  have enough : c^n ≤ f * weight u d w := of_decide_eq_true hit
+  apply decide_eq_true
+  rw [holding_weight, scaled_weight, len]
+  apply Nat.le_of_mul_le_mul_left (c := f+1) _ (Nat.succ_pos f)
+  calc
+    (f+1)*b^n ≤ (s*c)^n := absorb
+    _ = s^n*c^n := Naturals.mul_pow_eq _ _ _
+    _ ≤ s^n*(f * weight u d w) := Nat.mul_le_mul_left _ enough
+    _ = f*(s^n * weight u d w) := mul_turn _ _ _
+    _ ≤ _ := Nat.mul_le_mul_right _ (Nat.le_succ f)
+
 /-- On the grid c = p+q, the Kelly stake p-q beats each other fixed stake on a share
 tending to one. Its up and down numerators are 2p and 2q. -/
 theorem kelly_ahead (p q a : Nat) (edge : q ≤ p) (stake : a ≤ p+q) (other : a ≠ p-q) :
@@ -380,10 +569,7 @@ theorem kelly_ahead (p q a : Nat) (edge : q ≤ p) (stake : a ≤ p+q) (other : 
   have strict := Nat.lt_of_le_of_ne bound
     (fun eq => other (Nat.eq_of_mul_eq_mul_left positive (attains.mp eq)))
   have gap := Naturals.lt_of_mul_lt_mul_left strict
-  have up : (p+q)+(p-q) = 2*p := by rw [Nat.add_assoc, add_sub_of_le edge, Nat.two_mul]
-  have down : (p+q)-(p-q) = 2*q := by
-    apply add_right_cancel (p-q)
-    rw [Naturals.sub_add_cancel feasible, Nat.two_mul, Nat.add_assoc, add_sub_of_le edge, Nat.add_comm q p]
+  obtain ⟨up, down⟩ := kelly_factors p q edge
   rw [up, down]
   exact (bet_hedging p q ((p+q)+a) ((p+q)-a) (2*p) (2*q) gap).2
 
@@ -424,6 +610,57 @@ theorem no_uniform_floor (r : Nat) : ∃ n, r * weight 4 2 (List.replicate n fal
     | zero => rfl
     | succ j ih => exact congrArg (2 * ·) ih
   exact ⟨n, by rw [losses, ← ReadInTime.powers_eq_pow]; exact low⟩
+
+/-- Fair all-in betting reaches the threshold on a share exactly 1/2^n. -/
+theorem numeraire_attained (n : Nat) :
+    2^n * mass 1 1 n (fun w => decide (2^n * weight 2 2 w * 1^n ≤
+      stakeWealth 1 (fun _ => 1) w * 2^n)) = 2^n := by
+  apply Nat.le_antisymm (kelly_numeraire 1 1 1 (2^n) n (fun _ => 1)
+    (fun _ => Nat.le_refl _) (by decide))
+  have unit : mass 1 1 n (fun w => decide (0 < weight 2 0 w)) = 1 :=
+    (allIn 1 1 n).trans (Nat.one_pow n)
+  calc
+    2^n = 2^n * mass 1 1 n (fun w => decide (0 < weight 2 0 w)) := by rw [unit, Nat.mul_one]
+    _ ≤ _ := by
+      apply Nat.mul_le_mul_left
+      apply Becoming.mass_mono
+      intro w _ alive
+      have eq := allIn_indicator 2 2 w
+      rw [if_pos alive] at eq
+      apply decide_eq_true
+      change 2^n * weight 2 2 w * 1^n ≤ stakeWealth 1 (fun _ => 1) w * 2^n
+      rw [stakeWealth_const]
+      change 2^n * weight 2 2 w * 1^n ≤ weight 2 0 w * 2^n
+      exact Nat.le_of_eq (by rw [← eq, Nat.one_pow, Nat.mul_one, Nat.mul_comm])
+
+/-- At zero grid size the whole course weight passes. Above the cap, truncated
+subtraction lets a single winning numerator exceed the claimed fair budget. -/
+theorem numeraire_walls :
+    2 * mass 1 1 1 (fun w => decide (2 * weight 2 2 w * 0^1 ≤
+      stakeWealth 0 (fun _ => 0) w * 2^1)) > 2^1 ∧
+    3 * mass 1 1 1 (fun w => decide (3 * weight 2 2 w * 1^1 ≤
+      stakeWealth 1 (fun _ => 2) w * 2^1)) > 2^1 := by decide
+
+/-- With identical factors every course reaches its starting wealth. -/
+theorem fraction_without_gap (p q c n : Nat) :
+    mass p q n (fun w => decide (c^n ≤ 1 * weight c c w)) = (p+q)^n := by
+  unfold mass
+  rw [ConditionalWeights.mass_eq_total, ← total_weight]
+  apply total_congr_mem
+  intro w mem
+  have hits : c^n ≤ 1 * weight c c w := by
+    rw [holding_weight, mem_courses_iff.mp mem, Nat.one_mul]
+    exact Nat.le_refl _
+  exact if_pos (decide_eq_true hits)
+
+example :
+    let a : List Bool → Nat := fun | [] => 1 | [false] => 2 | _ => 0
+    (Typicality.courses 2).map (stakeWealth 3 a) = [12, 12, 10, 2] ∧
+    mass 2 1 2 (fun w => decide (1 * weight 4 2 w * 3^2 ≤ stakeWealth 3 a w * 3^2)) = 4 ∧
+    mass 2 1 2 (fun w => decide (2 * weight 4 2 w * 3^2 ≤ stakeWealth 3 a w * 3^2)) = 0 := by decide
+
+example : mass 1 1 6 (fun w => decide (10^6 ≤ 2 * weight 15 6 w)) = 42 ∧
+    mass 1 1 4 (fun w => decide (10^4 ≤ 2 * weight 15 6 w)) = 11 := by decide
 
 example : total (Typicality.courses 3) (fun w => weight 2 1 w * weight 9 1 w) = 19^3 := by decide
 example : mass 2 1 3 (fun w => decide (0 < weight 2 0 w)) = 8 := by decide

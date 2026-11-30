@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T19:25:39+00:00",
+  "reviewed_at_utc": "2026-11-29T21:14:48Z",
   "statement": {
-    "en": "After one handoff from the best teacher, the best of a nonempty cohort of independent copies gains a level unless all lose one. With positive gain weight, its expected score exceeds the teacher's level from a first cohort size at most one more than the loss weight."
+    "en": "In nonempty cohorts copying the last best by independent unit steps, the learner share ending against the bias vanishes along odd horizons. Mean change is linear in time at positive total weight, and with positive gain weight the bias is toward a fall below the first rising size except at a tie."
   },
   "laws": [
     {
@@ -37,6 +37,63 @@
       "declarations": [
         "Becoming.PassingOn.one_learner_falls"
       ]
+    },
+    {
+      "en": "For every positive cohort size N, a fall weighs d = b^N and a rise weighs u = T − d, where T = (a+b)^N. Each learner history matches exactly one sequence of maxima, whose product weight its matching histories carry, so any statistic of that sequence has the same weighted total on learner histories as on rise/fall courses.",
+      "declarations": [
+        "Becoming.PassingOn.handoff_total",
+        "Becoming.PassingOn.handoff_weights",
+        "Becoming.PassingOn.generation_course_weight",
+        "Becoming.PassingOn.matching_course_total",
+        "Becoming.PassingOn.learner_course_total"
+      ]
+    },
+    {
+      "en": "On rise/fall courses of G independent generations, carried to learner histories by the exact transfer, the weighted rise count is G u (u+d)^(G−1). As a cross-multiplied identity in naturals, the rise and fall counts give signed mean change G(u−d)/(u+d) when u+d > 0, linear in G.",
+      "declarations": [
+        "Becoming.PassingOn.generations_balance",
+        "Becoming.PassingOn.generations_change",
+        "Becoming.PassingOn.learner_course_total"
+      ]
+    },
+    {
+      "en": "For N > 0 and every horizon G, the learner histories ending at or above the start (falls ≤ rises) weigh the upper endpoint mass endMass u d G false out of T^G, with the analogous identity below. At G = 2k+1 each side holds exactly when at least k+1 steps point toward it, so its mass is the corresponding odd-jury majority mass.",
+      "declarations": [
+        "Becoming.PassingOn.learner_endpoint_mass",
+        "Becoming.PassingOn.odd_endpoint",
+        "Becoming.PassingOn.swap_counts",
+        "Becoming.PassingOn.odd_endpoint_mass"
+      ]
+    },
+    {
+      "en": "For u < d and every natural M, eventually at every odd horizon M times the learner-history mass ending at or above the start is strictly less than the whole. For d < u the same holds for the mass ending at or below the start.",
+      "declarations": [
+        "Becoming.PassingOn.lost_generation_courses",
+        "Becoming.PassingOn.kept_generation_courses",
+        "Becoming.PassingOn.lost_across_generations",
+        "Becoming.PassingOn.kept_across_generations"
+      ]
+    },
+    {
+      "en": "With equal positive generation weights, exactly half of the weight finishes on either side at every odd horizon.",
+      "declarations": [
+        "Becoming.PassingOn.learner_endpoint_mass",
+        "Becoming.PassingOn.tied_across_generations"
+      ]
+    },
+    {
+      "en": "For 0 < N, reading u and d as generation weights, u < d exactly when (a+b)^N < 2 b^N. For a > 0 that holds exactly below the first size at which the expected best exceeds the teacher, except at a tie (u = d); the count equivalences include N = 0.",
+      "declarations": [
+        "Becoming.PassingOn.handoff_bias",
+        "Becoming.PassingOn.lost_iff_below_threshold"
+      ]
+    },
+    {
+      "en": "When all learners repeat one draw, any nonempty cohort rises with weight a and falls with weight b. When every generation repeats one draw with rise weight 1 and fall weight 2, the share ending at or above the start stays 1/3 at every odd horizon.",
+      "declarations": [
+        "Becoming.PassingOn.copied_learners",
+        "Becoming.PassingOn.copied_luck_wall"
+      ]
     }
   ],
   "hypotheses": [
@@ -48,6 +105,12 @@
     },
     {
       "en": "The cutoff requires positive gain weight."
+    },
+    {
+      "en": "Across generations cohort size and learner weights stay fixed, each nonempty cohort copies the preceding best, and weights multiply across generations as well as within cohorts. Levels can rise and fall without a floor or ceiling."
+    },
+    {
+      "en": "Shares require positive total weight. The vanishing results compare the endpoint with the starting level at odd horizons under a strict inequality between the generation weights."
     }
   ],
   "does_not_show": [
@@ -67,7 +130,7 @@
       "witness": "Becoming.PassingOn.empty_cohort"
     },
     {
-      "en": "At gain and loss weights one and two, the best of an independent pair gains on weight 5 of 9, and repeating one draw loses on weight 2 of 3.",
+      "en": "At weights (1,2), an independent pair gains on weight 5 of 9, while two copies lose on weight 2 of 3, the two-learner case of the shared-draw formula. Its n = 1 case matches copied_learners by recognition.",
       "kind": "non-implication",
       "witness": "Becoming.PassingOn.shared_error_wall"
     },
@@ -82,8 +145,14 @@
       "witness": "Becoming.PassingOn.weaker_teacher_wall"
     },
     {
-      "en": "The theorem compares the best after one handoff, leaving the cohort mean and skill loss over successive handoffs unaddressed.",
-      "kind": "scope"
+      "en": "With one draw shared across generations the disfavored endpoint can retain a constant positive share.",
+      "kind": "non-implication",
+      "witness": "Becoming.PassingOn.copied_luck_wall"
+    },
+    {
+      "en": "An even horizon can end level, so the two weak endpoint events overlap, each weighing 3 of 4 after two fair steps.",
+      "kind": "scope",
+      "witness": "Becoming.PassingOn.even_tie_wall"
     }
   ],
   "standard_boundaries": [
@@ -91,36 +160,41 @@
   ],
   "counterexamples": [],
   "validation_scope": {
-    "en": "The queued scratch build in build.json checked 12 theorems and 3 definitions with an empty axiom report. PassingOnChecks.lean retains all 150 comparisons of the weighted score and total weight with direct enumeration for weights zero through four and sizes one through six, plus the empty-cohort check for arbitrary weights. The combined-tree core receipt `20261129T191502.046872Z` binds each cited module's source hash, with an empty authored axiom report."
+    "en": "The joint queued scratch build reports 33 theorems in PassingOn and 20 in JudgingTogether, with empty axiom reports. Enumeration covers 150 one-handoff comparisons, 25 empty cohorts and 135 learner-history grids. Concrete Lean equalities check learner masses 7/27, 425/729 and 304/729 at three generations, an even return and the empty history."
   },
   "next_delta": {
-    "en": "Measure how often learners in a common cohort improve together and how often every learner loses."
+    "en": "Measure how often all learners in a cohort lose a level together and whether the outcomes of successive cohorts retain dependence after conditioning on the preceding best."
   },
   "correspondence": {
-    "en": "Read alongside Henrich (2004), cohort size affects the best of independent copies. Henrich's Gumbel gain grows with ln N. Here the gain is capped at one level and the observable is the expected maximum after one handoff. The Bhagavad Gītā 4.1–3 recounts teaching passed through named recipients and lost over generations, beyond the span of this comparison. Applying the theorem to a cohort requires evidence for the teacher choice, the two score changes and the product weights."
+    "en": "Read with Henrich (2004), below the first rising cohort size the best tends to end below where it started along odd horizons, except at a tie. This counting form takes one-level steps. His Gumbel gains grow with ln N. Bhagavad Gītā 4.1–3 recounts a teaching lost over a long succession. The theorem compares the best learner’s level with its start. Recognizing its premises in a population requires evidence for teacher choice, step sizes and independence within and across cohorts."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean",
   "aliases": [
     "Becoming.PassingOn.best_balance",
     "Becoming.PassingOn.best_direction",
-    "Becoming.PassingOn.first_rising_size"
+    "Becoming.PassingOn.first_rising_size",
+    "Becoming.PassingOn.generations_balance",
+    "Becoming.PassingOn.learner_endpoint_mass",
+    "Becoming.PassingOn.lost_across_generations",
+    "Becoming.PassingOn.kept_across_generations",
+    "Becoming.PassingOn.lost_iff_below_threshold"
   ],
   "dependencies": [
     {
       "id": "drift-offspring-sampled",
       "relation": "formal-reuse",
       "detail": {
-        "en": "The all-loss term comes from the weight of courses with zero gains."
+        "en": "The all-loss count sets the falling weight. The weighted counts of zeros and ones give the rise count and signed mean change."
       },
       "interface": {
         "output": {
-          "en": "Courses with no draw of the first kind weigh b^N."
+          "en": "The all-loss mass is b^N. Both the rise and fall counts on product courses have known weighted first moments."
         },
         "input": {
-          "en": "The term subtracted from twice the total in the best-score balance."
+          "en": "The weight of a falling maximum and the cross-multiplied difference between total rises and total falls."
         },
         "conditions": {
-          "en": "A course has N draws with product weights a and b."
+          "en": "Learner draws have product weights within a cohort, and fresh cohorts have product weights across generations."
         },
         "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean"
       }
@@ -181,6 +255,44 @@
         },
         "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean"
       }
+    },
+    {
+      "id": "conditioning-by-restriction",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The mass of independent histories meeting successive cohort events factors into one-handoff masses."
+      },
+      "interface": {
+        "output": {
+          "en": "A product of one-event masses for a specified event at each step."
+        },
+        "input": {
+          "en": "The weight of the rise/fall course obtained by retaining only the best of each cohort."
+        },
+        "conditions": {
+          "en": "A fresh cohort is independently drawn at each handoff."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean"
+      }
+    },
+    {
+      "id": "odd-jury-error",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "At odd horizons either endpoint is a majority of steps to that side. The jury bound then applies to the less likely direction, and its fair case gives the tied mass."
+      },
+      "interface": {
+        "output": {
+          "en": "For independent binary votes the less likely majority has vanishing share along odd horizons. Equal positive weights give it half."
+        },
+        "input": {
+          "en": "The odd endpoint mass on rise/fall courses and, through the exact endpoint identity, on learner histories."
+        },
+        "conditions": {
+          "en": "There are 2k+1 independent steps with fixed weights. Vanishing requires strict bias, and the half-share reading requires equal positive weights."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean"
+      }
     }
   ],
   "related": [
@@ -195,7 +307,7 @@
     {
       "role": "proof",
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean",
-      "sha256": "e946f4afe716ae3f4cd0f72d8f3f307648e1e3a34fcc83dbadff225ae571d9a5",
+      "sha256": "4e7e63903b80c2a4bd476e0c3f1be3781ebd2542dcdfca88abec40a449a14e05",
       "declarations": [
         "Becoming.PassingOn.best?",
         "Becoming.PassingOn.B",
@@ -211,7 +323,35 @@
         "Becoming.PassingOn.empty_cohort",
         "Becoming.PassingOn.shared_error_wall",
         "Becoming.PassingOn.retaining_teacher",
-        "Becoming.PassingOn.weaker_teacher_wall"
+        "Becoming.PassingOn.weaker_teacher_wall",
+        "Becoming.PassingOn.riseWeight",
+        "Becoming.PassingOn.matchesHandoff",
+        "Becoming.PassingOn.handoff_weights",
+        "Becoming.PassingOn.generation_course_weight",
+        "Becoming.PassingOn.generations_balance",
+        "Becoming.PassingOn.endsToward",
+        "Becoming.PassingOn.endMass",
+        "Becoming.PassingOn.odd_endpoint",
+        "Becoming.PassingOn.swap_counts",
+        "Becoming.PassingOn.odd_endpoint_mass",
+        "Becoming.PassingOn.lost_across_generations",
+        "Becoming.PassingOn.kept_across_generations",
+        "Becoming.PassingOn.tied_across_generations",
+        "Becoming.PassingOn.handoff_bias",
+        "Becoming.PassingOn.lost_iff_below_threshold",
+        "Becoming.PassingOn.copied_learners",
+        "Becoming.PassingOn.copied_luck_wall",
+        "Becoming.PassingOn.even_tie_wall",
+        "Becoming.PassingOn.handoff_total",
+        "Becoming.PassingOn.generations_change",
+        "Becoming.PassingOn.learnerCourse",
+        "Becoming.PassingOn.matchesCourse",
+        "Becoming.PassingOn.matching_course_total",
+        "Becoming.PassingOn.learner_course_total",
+        "Becoming.PassingOn.learnerEndpointShare",
+        "Becoming.PassingOn.learner_endpoint_mass",
+        "Becoming.PassingOn.lost_generation_courses",
+        "Becoming.PassingOn.kept_generation_courses"
       ]
     },
     {
@@ -219,7 +359,10 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Drift.lean",
       "sha256": "b7452415dcd35ae6690d2a8d3a8b01f169fcc3e171bbc960936c9fba143c1d57",
       "declarations": [
-        "Becoming.Drift.lost_weight"
+        "Becoming.Drift.lost_weight",
+        "Becoming.Drift.weighted_zeros_step",
+        "Becoming.Drift.expected_zeros",
+        "Becoming.Drift.expected_ones"
       ]
     },
     {
@@ -232,7 +375,15 @@
         "Becoming.Typicality.total_weight",
         "Becoming.Typicality.total_add",
         "Becoming.Typicality.total_mul",
-        "Becoming.Typicality.total_congr"
+        "Becoming.Typicality.total_congr",
+        "Becoming.Typicality.mem_courses_iff",
+        "Becoming.Typicality.ones_add_zeros",
+        "Becoming.Typicality.total_congr_mem",
+        "Becoming.Typicality.total_extend",
+        "Becoming.Typicality.weight_pow",
+        "Becoming.Typicality.atLeast",
+        "Becoming.Typicality.ones",
+        "Becoming.Typicality.zeros"
       ]
     },
     {
@@ -253,6 +404,68 @@
         "Becoming.Clear.false_before",
         "Becoming.Clear.not_both"
       ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean",
+      "sha256": "479c8401487664728e63fd6d247dcfb89b2fd578185097251bcf2055cac0361f",
+      "declarations": [
+        "Becoming.ConditionalWeights.mass_eq_total",
+        "Becoming.ConditionalWeights.mass_map",
+        "Becoming.ConditionalWeights.mass_meetsEach",
+        "Becoming.ConditionalWeights.independentWeight",
+        "Becoming.ConditionalWeights.meetsEach",
+        "Becoming.ConditionalWeights.share",
+        "Becoming.ConditionalWeights.Share",
+        "Becoming.ConditionalWeights.mass_mul_right",
+        "Becoming.ConditionalWeights.whole_courses",
+        "Becoming.ConditionalWeights.whole_typical"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean",
+      "sha256": "12f6d1dd0ee6025dafffdc1942d9526a4fbe5b9307f126ad53944ef210a977be",
+      "declarations": [
+        "Becoming.JudgingTogether.errorMass",
+        "Becoming.JudgingTogether.jury_vanishes",
+        "Becoming.JudgingTogether.fair_stays_half"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weighted.lean",
+      "declarations": [
+        "Becoming.courses",
+        "Becoming.openSteps",
+        "Becoming.mass"
+      ],
+      "sha256": "5e682f2cd58cc360f36b8c45e04469a49e4c0309de508afdf058632d7248b497"
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinerTraces.lean",
+      "declarations": [
+        "Becoming.FinerTraces.of_mem_joinMap",
+        "Becoming.FinerTraces.of_mem_openSteps"
+      ],
+      "sha256": "7d95e4327028e4bfe747e256bf752d344eff34269aa19314ab4255a9a014ef3a"
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
+      "declarations": [
+        "Becoming.total_swap"
+      ],
+      "sha256": "3e88ad9f714b60ef56bdec298d89aa8b843c4d225f07993ee39f022af3016e05"
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Population.lean",
+      "declarations": [
+        "Becoming.total_congr_on"
+      ],
+      "sha256": "ff6f2ba5ddcb739270d987a8ddc145ff6075df55a987f7debddd75fe90796a2f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -310,6 +523,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30N, row WD's install step 2): installed from lanes/WD6/record-draft.json; status recorded-checked; proofs bound to core receipt 20261129T191502.046872Z. AI-written."
+    },
+    {
+      "en": "Round 2 of row WD (30 Nov): passing on across generations through JudgingTogether.jury_vanishes, with the learner-level endpoint identity, built and read twice; content installed by the row from its reviewed draft; proof bindings to be re-pointed by the next train's core run."
     }
   ]
 }
