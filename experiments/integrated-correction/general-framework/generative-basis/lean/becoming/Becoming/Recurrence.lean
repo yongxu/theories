@@ -12,8 +12,9 @@ assumed of any unfolding; it is the condition written into each law that uses it
 * **Revisiting, with no decidability.** If a list holds the first `l.length + 1`
   configurations of a sequence, two of them coincide (`revisits_within`); membership is used
   as given and nothing about the configurations is decided. A sequence held by a list
-  revisits from every step on (`revisits_from`), and so does every run of every process
-  whose configurations a list holds (`Run.revisits_from`). Never revisiting needs openness:
+  revisits from every step on, within a window the list's length (`revisits_from_within`; with
+  the window dropped, `revisits_from`); every run of every process whose configurations a list
+  holds revisits from every step on (`Run.revisits_from`). Never revisiting needs openness:
   no list holds a sequence that never revisits (`unheld_of_new`, `unlisted_of_new`).
 * **A marked change does not recur.** Where a quantity of the configuration never falls and rises
   across every change (`Marks`), change within finitely many configurations does not recur
@@ -66,6 +67,13 @@ assumed of any unfolding; it is the condition written into each law that uses it
   comes back with another history (`return_keeps_history`). Where a list holds the
   configurations an unfolding passes through, the present forgets: from every step on, two
   different histories share one present (`present_forgets`).
+* **Readings of an open course go blind.** Where the stages of an orbit never repeat, a
+  reading whose values at the stages a list holds reads two different stages alike, from every
+  step on and within a window the list's length (`blind_from_every_step`). The stages of an
+  orbit none of whose stages returns never repeat (`new_of_never_returns`), so every reading into a listed
+  space is blind on it (`blind_on_open_course`), and so is every finite family of such readings
+  read together (`family_blind_on_open_course`). The present forgetting is the case of the kept
+  history read by its present: `present_forgets` is a call of `blind_from_every_step`.
 * **The law as a process.** A determined law is a process of the spine with one action
   (`Law.process`), and its orbit is a run of it (`Law.run`, `Becoming.Labelled`). Merging,
   merging nothing, returning, being reachable and keeping every possibility are stated once for
@@ -80,7 +88,8 @@ So, with no premise: within finitely many configurations a law that merges nothi
 every configuration and raises nothing, an arrow needs a merge, a merge loses a possibility
 for good, and a marked change does not recur. What is merged stays merged and what is lost stays
 lost. Becoming that keeps what it passes through loses nothing, never returns and needs an
-open world, while its present, held within finitely many configurations, forgets. Readings
+open world, while its present, held within finitely many configurations, forgets, as every
+finite family of readings into one listed space forgets along a course that never returns. Readings
 of these laws as entropy, as the passing Ren names, or as thermodynamic recurrence belong to
 the study, not to this module.
 
@@ -162,11 +171,21 @@ theorem revisits_of_held {g : Nat → S} {l : List S} (held : ∀ n, g n ∈ l) 
   let ⟨i, j, lt, _, same⟩ := revisits_within l g (fun n _ => held n)
   ⟨i, j, lt, same⟩
 
-/-- A sequence held by a list revisits from every step on. -/
+/-- **Revisiting within every window.** Where a list `l` holds the values of `g` at the
+`l.length + 1` steps from `N` on, two of them coincide, both at or after `N` and the later
+within `l.length` steps of `N`: `revisits_within` on the sequence from `N`. -/
+theorem revisits_from_within {g : Nat → S} {l : List S} (N : Nat)
+    (held : ∀ n, n ≤ l.length → g (N + n) ∈ l) :
+    ∃ i j, N ≤ i ∧ i < j ∧ j ≤ N + l.length ∧ g i = g j :=
+  let ⟨i, j, lt, le, same⟩ := revisits_within l (fun n => g (N + n)) held
+  ⟨N + i, N + j, Nat.le_add_right N i, Nat.add_lt_add_left lt N, Nat.add_le_add_left le N, same⟩
+
+/-- A sequence held by a list revisits from every step on: `revisits_from_within` with the
+window dropped. -/
 theorem revisits_from {g : Nat → S} {l : List S} (held : ∀ n, g n ∈ l) (T : Nat) :
     ∃ i j, T ≤ i ∧ i < j ∧ g i = g j :=
-  let ⟨i, j, lt, same⟩ := revisits_of_held (g := fun n => g (T + n)) (fun n => held (T + n))
-  ⟨T + i, T + j, Nat.le_add_right T i, Nat.add_lt_add_left lt T, same⟩
+  let ⟨i, j, le, lt, _, same⟩ := revisits_from_within T (fun n _ => held (T + n))
+  ⟨i, j, le, lt, same⟩
 
 /-- **Never revisiting needs openness.** A sequence that never revisits a configuration has
 no list holding its first `l.length + 1` values, for any list `l`. -/
@@ -764,17 +783,116 @@ theorem withHistory_unlisted (next : S → S) (h : S × List S) :
     let ⟨_, _, lt, same⟩ := revisits_of_held held
     withHistory_new next h lt same
 
+/-! ## Readings of a course that never returns
+
+The pigeonhole on a window (`revisits_from_within`) read through a reading `q`: a reading whose
+values a list holds reads two different stages of a course alike wherever the stages never repeat; a course
+none of whose stages returns is such a course; and finitely many readings read together are one
+reading, into tuples. Board row SY, 30 November 2026. -/
+
+/-- Where no stage of the orbit of `x` returns, the orbit never revisits a configuration. -/
+theorem new_of_never_returns {T : S → S} {x : S} (never : ∀ n, ¬ Returns T (orbit T x n)) :
+    ∀ i j, i < j → orbit T x i ≠ orbit T x j :=
+  fun i j lt same => match le_dest (lt : i + 1 ≤ j) with
+  | ⟨m, hj⟩ => never i (returns_iff.mpr
+      ⟨1 + m, Nat.lt_of_lt_of_le Nat.zero_lt_one (Nat.le_add_right 1 m),
+       (orbit_add T x i (1 + m)).symm.trans
+         ((congrArg (orbit T x) ((Nat.add_assoc i 1 m).symm.trans hj.symm)).trans same.symm)⟩)
+
+/-- **Blind in every window, from every step on.** Where the stages of the orbit of `s` under
+`T` are pairwise different and a list `l` holds the reading by `q` of every stage, then from any
+step `N` on, two different stages within the next `l.length + 1` steps are read alike:
+`revisits_from_within` at the course read by `q`. Neither a list holding all of `Q` nor a law on
+the readings is assumed. -/
+theorem blind_from_every_step {Q : Type v} {T : S → S} {s : S} (q : S → Q) (l : List Q)
+    (new : ∀ i j, i < j → orbit T s i ≠ orbit T s j)
+    (held : ∀ n, q (orbit T s n) ∈ l) (N : Nat) :
+    ∃ i j, N ≤ i ∧ i < j ∧ j ≤ N + l.length ∧ orbit T s i ≠ orbit T s j ∧
+      q (orbit T s i) = q (orbit T s j) :=
+  let ⟨i, j, le, lt, within, same⟩ :=
+    revisits_from_within (g := fun n => q (orbit T s n)) N (fun n _ => held (N + n))
+  ⟨i, j, le, lt, within, new i j lt, same⟩
+
+/-- **A reading into a listed space is blind on a course that never returns.** If no stage of
+the orbit of `s` under `T` returns, its stages are pairwise different, and every reading `q` into
+a space a list `l` holds reads two different stages among the first `l.length + 1` alike: the
+case `N = 0` of `blind_from_every_step`. -/
+theorem blind_on_open_course {Q : Type v} {T : S → S} {s : S} (q : S → Q) (l : List Q)
+    (all : ∀ y, y ∈ l) (never : ∀ n, ¬ Returns T (orbit T s n)) :
+    (∀ i j, i < j → orbit T s i ≠ orbit T s j) ∧
+      ∃ i j, i < j ∧ j ≤ l.length ∧ orbit T s i ≠ orbit T s j ∧
+        q (orbit T s i) = q (orbit T s j) :=
+  ⟨new_of_never_returns never,
+   let ⟨i, j, _, lt, le, apart, same⟩ :=
+     blind_from_every_step q l (new_of_never_returns never) (fun _ => all _) 0
+   ⟨i, j, lt, Nat.le_trans le (Nat.le_of_eq (Nat.zero_add l.length)), apart, same⟩⟩
+
+/-- The list of the pairs of a member of `l₁` and a member of `l₂`. -/
+def pairList {Q : Type v} {R : Type w} (l₁ : List Q) (l₂ : List R) : List (Q × R) :=
+  l₁.flatMap (fun a => l₂.map (fun b => (a, b)))
+
+/-- Where `l₁` and `l₂` hold every element of `Q` and `R`, `pairList l₁ l₂` holds every pair. -/
+theorem pairList_all {Q : Type v} {R : Type w} {l₁ : List Q} {l₂ : List R}
+    (all₁ : ∀ a, a ∈ l₁) (all₂ : ∀ b, b ∈ l₂) : ∀ p : Q × R, p ∈ pairList l₁ l₂
+  | (a, b) => ListTests.mem_flatMap_iff.mpr ⟨a, all₁ a, ListTests.mem_map_of (all₂ b)⟩
+
+/-- Tuples of length `n` over `Q`: one point at `0`, and `Q × Tuple Q n` at `n + 1`. -/
+def Tuple (Q : Type v) : Nat → Type v
+  | 0 => PUnit
+  | n + 1 => Q × Tuple Q n
+
+/-- The list of the tuples of length `n` over the members of `l`, by recursion on `n`. -/
+def allTuples {Q : Type v} (l : List Q) : (n : Nat) → List (Tuple Q n)
+  | 0 => [PUnit.unit]
+  | n + 1 => pairList l (allTuples l n)
+
+/-- Where `l` holds every element of `Q`, `allTuples l n` holds every tuple of length `n`. -/
+theorem allTuples_all {Q : Type v} {l : List Q} (all : ∀ y, y ∈ l) :
+    ∀ (n : Nat) (t : Tuple Q n), t ∈ allTuples l n
+  | 0, _ => List.Mem.head []
+  | n + 1, t => pairList_all all (allTuples_all all n) t
+
+/-- A list of readings read together: the tuple of their values. -/
+def readAll {Q : Type v} : (qs : List (S → Q)) → S → Tuple Q qs.length
+  | [], _ => PUnit.unit
+  | q :: qs, x => ((q x, readAll qs x) : Q × Tuple Q qs.length)
+
+/-- Two configurations read alike by a list of readings read together are read alike by each
+reading of the list. -/
+theorem readAll_same {Q : Type v} : ∀ (qs : List (S → Q)) {x y : S},
+    readAll qs x = readAll qs y → ∀ q, q ∈ qs → q x = q y
+  | [], _, _, _, _, mem => nomatch mem
+  | _ :: qs, _, _, e, _, mem => match mem with
+    | List.Mem.head _ => congrArg (fun t : Q × Tuple Q qs.length => t.1) e
+    | List.Mem.tail _ m => readAll_same qs (congrArg (fun t : Q × Tuple Q qs.length => t.2) e) _ m
+
+/-- **Every finite family of readings is blind on a course that never returns.** If no stage
+of the orbit of `s` under `T` returns, then for every list `qs` of readings into a space a list
+`l` holds, two different stages are read alike by every reading of `qs`: `blind_on_open_course`
+at the readings read together, into tuples of length `qs.length`. -/
+theorem family_blind_on_open_course {Q : Type v} {T : S → S} {s : S} (qs : List (S → Q))
+    (l : List Q) (all : ∀ y, y ∈ l) (never : ∀ n, ¬ Returns T (orbit T s n)) :
+    ∃ i j, i < j ∧ orbit T s i ≠ orbit T s j ∧
+      ∀ q, q ∈ qs → q (orbit T s i) = q (orbit T s j) :=
+  let ⟨i, j, lt, _, apart, same⟩ :=
+    (blind_on_open_course (readAll qs) (allTuples l qs.length) (allTuples_all all qs.length)
+      never).2
+  ⟨i, j, lt, apart, readAll_same qs same⟩
+
 /-- **A finite present forgets.** Where a list holds the configurations an unfolding passes
-through, from every step on two different kept histories share one present. -/
+through, from every step on two different kept histories share one present: the kept history
+never revisits (`withHistory_new`), and its present is a reading into the list
+(`blind_from_every_step`). -/
 theorem present_forgets (next : S → S) {s : S} {l : List S} (held : ∀ n, orbit next s n ∈ l)
     (T : Nat) :
     ∃ i j, T ≤ i ∧ i < j ∧
       (orbit (withHistory next) (s, []) i).1 = (orbit (withHistory next) (s, []) j).1 ∧
       orbit (withHistory next) (s, []) i ≠ orbit (withHistory next) (s, []) j :=
-  let ⟨i, j, le, lt, same⟩ := revisits_from held T
-  ⟨i, j, le, lt,
-    (present_orbit next (s, []) i).trans (same.trans (present_orbit next (s, []) j).symm),
-    withHistory_new next (s, []) lt⟩
+  let ⟨i, j, le, lt, _, apart, same⟩ :=
+    blind_from_every_step (T := withHistory next) (s := (s, [])) Prod.fst l
+      (fun _ _ lt => withHistory_new next (s, []) lt)
+      (fun n => Eq.subst (motive := (· ∈ l)) (present_orbit next (s, []) n).symm (held n)) T
+  ⟨i, j, le, lt, same, apart⟩
 
 /-- **The present comes back; the history does not.** Where `s` returns after `p` steps, the
 kept history from `s` with any past has, `p` steps on, the present `s` again and another
