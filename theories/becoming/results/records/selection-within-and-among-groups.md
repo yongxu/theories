@@ -72,7 +72,7 @@ The multilevel form of Price's equation (Price 1972; Hamilton 1975), the law of 
 - related, not a proved adapter: [selection-among-groups-by-ending](selection-among-groups-by-ending.md). The among-group part fixed by ending: groups whose own condition ran into joint excess leave no offspring.
 - related, not a proved adapter: [selection-within-and-among-groups-of-any-sizes](selection-within-and-among-groups-of-any-sizes.md). The division for groups of any sizes, of which this is the case of equal sizes.
 
-**Used by:** [selection-among-groups-by-ending](selection-among-groups-by-ending.md) · [selection-with-returns-to-groupmates](selection-with-returns-to-groupmates.md) · [selection-within-and-among-groups-of-any-sizes](selection-within-and-among-groups-of-any-sizes.md)
+**Used by:** [selection-among-groups-by-ending](selection-among-groups-by-ending.md) · [selection-among-means-under-a-reversal-in-rates](selection-among-means-under-a-reversal-in-rates.md) · [selection-with-returns-to-groupmates](selection-with-returns-to-groupmates.md) · [selection-within-and-among-groups-of-any-sizes](selection-within-and-among-groups-of-any-sizes.md)
 
 <a id="sources--来源"></a>
 ### Sources

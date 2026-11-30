@@ -68,6 +68,8 @@ Arrow’s social welfare theorem for a finite nonempty electorate and unrestrict
 - **interpretive**: [a-pool-read-by-its-majority](a-pool-read-by-its-majority.md). The pool record studies a majority of binary readings. The Arrow module defines its own majority rules on two alternatives and on the restricted three-alternative ballots.
 - related, not a proved adapter: [protection-priority-excludes-uniform-aggregation](protection-priority-excludes-uniform-aggregation.md). The score representation result concerns comparisons of alternatives under a priority principle. Arrow concerns a rule assigning a social order to each voter profile.
 
+**Used by:** [strategy-proof-choice-has-a-dictator](strategy-proof-choice-has-a-dictator.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

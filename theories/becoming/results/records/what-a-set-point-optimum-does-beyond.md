@@ -119,7 +119,7 @@ Active inference (Friston, FitzGerald, Rigoli, Schwartenbeck, O'Doherty and Pezz
 - related, not a proved adapter: [capture-by-counted-choices](capture-by-counted-choices.md). UE1's chooser reading what couples in; its note's reading 3, that a chooser with set points escapes the optimizer's drain, is tested here and holds in part.
 - related, not a proved adapter: [risk-minimization-on-a-shared-renewal](risk-minimization-on-a-shared-renewal.md). Risk minimization on a shared renewal: the held pair's takes are one generative model's choices of least risk at each holder's own store, against shared preferences making a group goal.
 
-**Used by:** [risk-minimization-on-a-shared-renewal](risk-minimization-on-a-shared-renewal.md) · [stopping-at-a-peak-of-intake](stopping-at-a-peak-of-intake.md)
+**Used by:** [risk-minimization-on-a-shared-renewal](risk-minimization-on-a-shared-renewal.md) · [stopping-at-a-peak-of-intake](stopping-at-a-peak-of-intake.md) · [strategy-proof-choice-has-a-dictator](strategy-proof-choice-has-a-dictator.md)
 
 <a id="sources--来源"></a>
 ### Sources

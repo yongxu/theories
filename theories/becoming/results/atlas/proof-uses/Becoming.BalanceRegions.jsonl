@@ -25,8 +25,10 @@
 {"name": "Becoming.Continuity.conserved_of_absent", "uses": ["Becoming.Continuity.within_false", "Becoming.total_eq_zero"]}
 {"name": "Becoming.Continuity.conserved_of_closures", "uses": ["Becoming.Continuity.conserved_of_fewer"]}
 {"name": "Becoming.Continuity.conserved_of_fewer", "uses": ["Becoming.Continuity.closes_and_not", "Becoming.Continuity.closureListed_closes", "Becoming.Continuity.closureListed_inside", "Becoming.Continuity.closureListed_self", "Becoming.Continuity.conserved_of_absent", "Becoming.Continuity.count_lt_count", "Becoming.Continuity.within_split", "Becoming.ListTests.and_true_iff", "Becoming.ListTests.any_true_iff", "Becoming.Naturals.add_congr", "Becoming.total_add", "Becoming.total_congr"]}
-{"name": "Becoming.Continuity.count_le_count", "uses": ["Becoming.Continuity.cond_le_cond"]}
-{"name": "Becoming.Continuity.count_lt_count", "uses": ["Becoming.Continuity.cond_le_cond", "Becoming.Continuity.count_le_count"]}
+{"name": "Becoming.Continuity.count_le_count", "uses": ["Becoming.Continuity.count_le_of_imp"]}
+{"name": "Becoming.Continuity.count_le_of_imp", "uses": ["Becoming.Continuity.cond_le_cond"]}
+{"name": "Becoming.Continuity.count_lt_count", "uses": ["Becoming.Continuity.count_lt_of_imp"]}
+{"name": "Becoming.Continuity.count_lt_of_imp", "uses": ["Becoming.Continuity.cond_le_cond", "Becoming.Continuity.count_le_of_imp"]}
 {"name": "Becoming.Continuity.count_true", "uses": []}
 {"name": "Becoming.Continuity.count_unitsOn", "uses": ["Becoming.Continuity.within_false", "Becoming.Continuity.within_true", "Becoming.GrammarLaws.count_append", "Becoming.GrammarLaws.count_replicate_false", "Becoming.GrammarLaws.count_replicate_true", "Becoming.Naturals.add_congr"]}
 {"name": "Becoming.Continuity.counted_of_count", "uses": ["Becoming.Continuity.count_lt_count", "Becoming.Continuity.count_true"]}

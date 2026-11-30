@@ -10,7 +10,7 @@ import OpenOntology.PeriodicTable
 import ScaleIrreducibility.PeriodicTable
 import UniversalKernel
 import QuantumOperatorLayer.EvaluativeFirewallBridge
-import GenerativeViability.LoveFieldBridges
+import GenerativeViability.NonPossessiveSupportWitnesses
 
 /-!
 # Unified `L0–L3` Concern-Emergence Periodic Table & Multi-Dimensional Firewall (`ConcernEmergence.PeriodicTable`)
@@ -22,7 +22,7 @@ synthesis uniting:
 - `ConcernEmergence.ContinuousPhase` (`L2`, Mathlib, `0` project-`L3` direct/transitive imports),
 - `ConcernEmergence.QuantumConcern` (`L3`, native `QuantumConcernStage` + `OpenOntology.OperatorTower` + `QuantumOperatorLayer`),
 - `OpenOntology.PeriodicTable`, `ScaleIrreducibility.PeriodicTable`, `UniversalKernel`,
-  `QuantumOperatorLayer.EvaluativeFirewallBridge`, and `GenerativeViability.LoveFieldBridges`.
+  `QuantumOperatorLayer.EvaluativeFirewallBridge`, and `GenerativeViability.NonPossessiveSupportWitnesses`.
 
 ## Honest Per-Layer & Witness-Coupling Architecture (Rule 2 Discipline)
 1. **Concrete `L1 ↔ L2` W3 Harm-Aware Condensation Bridge (`Section 1`):**
@@ -695,7 +695,7 @@ noncomputable def canonicalDiscountParams : DiscountParams where
 Explicitly separated from `CoupledThreeLayerCoreWitness`. Collects companion regime-specific
 phase-model witnesses spanning the `L1–L3` periodic table — NOT claimed to be one single Markov
 chain or one coupled physical trajectory:
-- `L1`: `l1Witness` (open concern tower) & `l1ScaleWitness` (W2/W3 multi-scale + `LoveField`);
+- `L1`: `l1Witness` (open concern tower) & `l1ScaleWitness` (W2/W3 multi-scale + `NonPossessiveSupport`);
 - `L2`: `l2Assort` (supercritical assortment), `l2Synergy` (bistable synergy), `l2Discount` &
   `l2Gamma` (supercritical geometric horizon), `l2HarmCond` (approximate condensation harm tube),
   and `l2Manifold` (`FastSlowManifold`);
@@ -1257,7 +1257,7 @@ proof-body joins onto `OpenOntology.PeriodicTable.open_ontology_periodic_table`,
    with open-loop drain contrast, W2 `2 < 3 < 4` + Probe D + multi-step Moore refinement
    (`k = 0 ≠ k = 1`), and W3 all-15-partition uniqueness + cone necessity + micro kernel lift +
    `4 → 3 → 4` chain (`OpenLoopHarmableEntity`);
-2. **Tier 2 (`L2` `ContinuousPhase`, `L1 ↔ L2` W3 bridge, `UniversalKernel`, & `LoveFieldBridges`):**
+2. **Tier 2 (`L2` `ContinuousPhase`, `L1 ↔ L2` W3 bridge, `UniversalKernel`, & `NonPossessiveSupportWitnesses`):**
    W3 `Fintype.card = 3` condensation instantiation & closed-loop `FiberLumpable`, assortment
    phase-flip witness, bistable hysteresis, geometric discount threshold + one-way zero-return
    impossibility, silent step-2 breach + family-specific exact `1/8` sharpness
@@ -1369,7 +1369,7 @@ theorem concern_emergence_periodic_table :
        Viability.Kernel w3NextScaleStage.base.proc w3NextScaleStage.base.fullGuard (.inr (), (5, 3)) ∧
        ¬ ConcernSealing w3MacroToNextHandoff.pullback ∧
        OpenLoopHarmableEntity (C := w3NextScaleStage) w3NextOpenProc (.inr ()))) ∧
-    -- Tier 2: L2 ContinuousPhase, W3 L1 <-> L2 bridge, UniversalKernel, & LoveFieldBridges
+    -- Tier 2: L2 ContinuousPhase, W3 L1 <-> L2 bridge, UniversalKernel, & NonPossessiveSupportWitnesses
     ((Fintype.card (MacroBlock dom4 w3HarmEq) = 3 ∧
        (∀ a : W3Act, ∀ s : Bool × Bool,
          rowDefect (condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4)

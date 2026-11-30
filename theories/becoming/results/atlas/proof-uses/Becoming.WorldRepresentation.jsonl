@@ -15,7 +15,7 @@
 {"name": "Becoming.World.conservationStep_reidentify", "uses": ["Becoming.World.conserves_reidentify", "Becoming.«对应之像»"]}
 {"name": "Becoming.World.conservation_iff_decided", "uses": ["Becoming.World.conserves_decided"]}
 {"name": "Becoming.World.conserves_decided", "uses": []}
-{"name": "Becoming.World.conserves_difunctional", "uses": ["Becoming.World.conserves_iff_same_level"]}
+{"name": "Becoming.World.conserves_difunctional", "uses": ["Becoming.Amounts.difunctional_of_exchange", "Becoming.Amounts.exchange_of_left", "Becoming.Amounts.exchange_of_sum", "Becoming.add_right_cancel"]}
 {"name": "Becoming.World.conserves_form", "uses": []}
 {"name": "Becoming.World.conserves_identity_injective", "uses": []}
 {"name": "Becoming.World.conserves_iff_same_level", "uses": ["Becoming.add_right_cancel"]}

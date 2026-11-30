@@ -2045,7 +2045,7 @@ structure CoalitionNashGateSpec : Type 1 where
   restored₂ : (T_gate + 1) * gated.stepYield₂ d₀ < (gated.horizon + 1) * gated.stepYield₂ r₀
 
 /-- Bundled regime specification for `strictNonDrainGate`, vulnerability exclusion, predator drain,
-and symmetric `careFieldGate` viability (`GenerativeViability.LoveField`). -/
+and symmetric `careFieldGate` viability (`GenerativeViability.NonPossessiveSupport`). -/
 structure CoalitionCareFieldSpec : Type where
   sp : GenerativeViability.SharedPoolParams
   hSpInit : sp.floor ≤ sp.R₀
@@ -2086,7 +2086,7 @@ structure CoalitionCareFieldSpec : Type where
 Cross-regime synthesis join across four bundled upstream coalition/gate specifications
 (`CoalitionCommonsSpec`, `CoalitionAssortmentSpec`, `CoalitionNashGateSpec`, `CoalitionCareFieldSpec`),
 joining all 12 L1 theorems across `Becoming.ScopeDynamics`, `Becoming.EndogenousOrder`, and
-`GenerativeViability.LoveField` via direct proof-body calls. Each bundled spec stands for its own
+`GenerativeViability.NonPossessiveSupport` via direct proof-body calls. Each bundled spec stands for its own
 upstream regime (this theorem synthesizes their combined structural landscape rather than claiming
 a single common trajectory across all four regimes). -/
 theorem open_careFieldGate_coalition_phase_transition
@@ -2330,10 +2330,10 @@ theorem careField_concern_handoff_admits_vulnerable_and_rejects_predator
   exact ⟨⟨hHandoff, hNotSeal, hAdmit, hOpenHarmVuln, hGuardedNoHarm, hKernVuln⟩, hStrictRej, ⟨hPredNotConc, hRejPred, hKernPred⟩⟩
 
 /-- Combined multi-scale concern witness pairing `ConcernEmergenceWitness` with W3 condensation
-and `GenerativeViability.LoveFieldWitnessParams`. -/
+and `GenerativeViability.NonPossessiveSupportWitnessParams`. -/
 structure ScaleConcernWitness : Type 2 where
   coreWitness : ConcernEmergenceWitness
-  loveParams : GenerativeViability.LoveFieldWitnessParams
+  loveParams : GenerativeViability.NonPossessiveSupportWitnessParams
 
 /-- Two conjuncts on the witness, `ConcernKeptNonSealingEntitiesGrow w.coreWitness` and
 `GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit w.loveParams`, plus two closed facts at the fixed W3
@@ -2347,11 +2347,11 @@ def ScaleConcernKeptNonSealingEntitiesGrow (w : ScaleConcernWitness) : Prop :=
 
 def canonicalScaleConcernWitness : ScaleConcernWitness where
   coreWitness := canonicalConcernWitness
-  loveParams := GenerativeViability.witnessLoveFieldParams
+  loveParams := GenerativeViability.witnessNonPossessiveSupportParams
 
 /-- `ScaleConcernKeptNonSealingEntitiesGrow` holds at `canonicalScaleConcernWitness`, whose core
-witness is `canonicalConcernWitness` and whose love-field parameters are
-`GenerativeViability.witnessLoveFieldParams`. -/
+witness is `canonicalConcernWitness` and whose non-possessive-support parameters are
+`GenerativeViability.witnessNonPossessiveSupportParams`. -/
 theorem scaleConcernKeptNonSealingEntitiesGrow_canonical :
     ScaleConcernKeptNonSealingEntitiesGrow canonicalScaleConcernWitness :=
   ⟨concernKeptNonSealingEntitiesGrow_towerStep,
@@ -2360,19 +2360,19 @@ theorem scaleConcernKeptNonSealingEntitiesGrow_canonical :
    w3_micro_to_nextScale_concern_chain.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /-- **Multi-Scale Concern Evaluative Firewall (`scaleConcern_evaluative_firewall`):**
-Directly joins `concernEmergence_evaluative_firewall` AND `GenerativeViability.loveField_evaluative_firewall`,
+Directly joins `concernEmergence_evaluative_firewall` AND `GenerativeViability.nonPossessiveSupport_evaluative_firewall`,
 plus proves `ScaleConcernKeptNonSealingEntitiesGrow` entails NONE of `Unrestricted`, `NonWindowMyopic`,
 `BothSupported` preference, or either direction of symmetric stochastic risk attitude. -/
 theorem scaleConcern_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
     (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f') (T N K : Nat) :
     (ScaleConcernKeptNonSealingEntitiesGrow canonicalScaleConcernWitness ∧
       ConcernKeptNonSealingEntitiesGrow canonicalConcernWitness ∧
-      GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit GenerativeViability.witnessLoveFieldParams) ∧
+      GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit GenerativeViability.witnessNonPossessiveSupportParams) ∧
     (¬ (∀ (w : ScaleConcernWitness) (sig : Pos → Nat → F → Prop),
         ScaleConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) ∧
      ¬ (∀ (w : ConcernEmergenceWitness) (sig : Pos → Nat → F → Prop),
         ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) ∧
-     ¬ (∀ (lp : GenerativeViability.LoveFieldWitnessParams) (sig : Pos → Nat → F → Prop),
+     ¬ (∀ (lp : GenerativeViability.NonPossessiveSupportWitnessParams) (sig : Pos → Nat → F → Prop),
         GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit lp → Unrestricted sig)) ∧
     (¬ (∀ (w : ScaleConcernWitness) (wt : Pos → Nat → F → Nat),
         ScaleConcernKeptNonSealingEntitiesGrow w →
@@ -2399,7 +2399,7 @@ theorem scaleConcern_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) := by
   have hCoreFw := concernEmergence_evaluative_firewall p f region outside T N K
-  have hLoveFw := GenerativeViability.loveField_evaluative_firewall p f region outside T N K
+  have hLoveFw := GenerativeViability.nonPossessiveSupport_evaluative_firewall p f region outside T N K
   have hInh := scaleConcernKeptNonSealingEntitiesGrow_canonical
   have hNotUnrScale : ¬ (∀ (w : ScaleConcernWitness) (sig : Pos → Nat → F → Prop),
       ScaleConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) :=

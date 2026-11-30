@@ -1,0 +1,133 @@
+{
+ "lane": "kolmogorov",
+ "read": "L = experiments/integrated-correction/general-framework/generative-basis/lean. I read BRIEF.md in full and tmp/math-philosophy-gaps-2026-11-30/FINDINGS.md, which lists Kolmogorov, MDL and Solomonoff as not found. I searched the stock statements in tmp/theorem-stock-survey-2026-11-29/map/stmts.jsonl by name and by shape (2 ^, pigeonhole, encode/decode, Kraft, prefix, exactSummary, halt/program/interpret, Decided, LLPO, filter). I ran git grep and grep -rn over tracked files, records, chapters 01-08, the crosswalk and atlas, review/LOGIC.md and KERNEL.md, all .lean under L outside .lake, the four other rows' worktrees (PL, SY, WD, EV17: Lean files they changed against main) and their study folders in tmp. I opened the Lean of: Kernel/FiniteCounting.lean, Kernel/Diagonal.lean, Diagonal.lean, PacedStock.lean (2890-3010), Typicality.lean (courses, offBy, atLeast, few_far_ahead), TypicalRuns statements, Prelude.lean (Distinct, length_le_of_matched, list helpers), CoreHelpers declarations, Decidedness.lean (Decided.*), Likeness.lean (LLPO, LLPOForDecided, EitherNever, eitherNever_iff_llpoForDecided), Undecided.each_or_some, ReadingSchedule.lean (header and kraft_reads), ScaleIrreducibility/Core.lean (exactSummary_card_lower_bound, allWords), and the headers of row PL's FreeMass, SurvivingDraws, UnseenOnAverage and VotedElimination. I also read the record readings-within-what-they-read.md, 03-KNOWING section 6, and 08-METHOD on describing from within and self-reference. Kolmogorov complexity, incompressibility, Berry and Chaitin were not found in what was read. Every Kolmogorov hit is the maximal inequality, the zero-one law or Chapman-Kolmogorov. Every Chaitin and Berry hit is unrelated.",
+ "existing": [
+  {
+   "decl": "Becoming.length_le_of_matched",
+   "file": "L/becoming/Becoming/Prelude.lean:695",
+   "what": "Matched-count pigeonhole: a distinct list matched once-only into another is no longer. The counting law below is its case with the second list = all words shorter than k."
+  },
+  {
+   "decl": "Becoming.Kernel.FiniteCounting.{no_injective_into_shorter_list, card_lower_bound_of_pairwise_sep, stock_unheld, indexed_stock_unheld}",
+   "file": "L/becoming/Becoming/Kernel/FiniteCounting.lean",
+   "what": "Kernel pigeonhole and finite-stock exhaustion. They have no description lengths and no count of short words."
+  },
+  {
+   "decl": "Becoming.Typicality.{courses, mem_courses_iff, courses_length, ones, few_far_ahead}",
+   "file": "L/becoming/Becoming/Typicality.lean:110-161, 651",
+   "what": "All 2^n Boolean words of length n (w ∈ courses n ↔ w.length = n), and the Chernoff count total (courses n) (atLeast 1 1 k) * 3^k ≤ 4^n."
+  },
+  {
+   "decl": "Becoming.TypicalRuns.distinct_courses",
+   "file": "L/becoming/Becoming/TypicalRuns.lean:186",
+   "what": "courses n has no repetition."
+  },
+  {
+   "decl": "Becoming.PacedStock.diagonal_covering_stock_le (and unfolding_covering_stock_le)",
+   "file": "L/becoming/Becoming/PacedStock.lean:2910",
+   "what": "A stock covering the first n gaps of a Diagonal.Unfolds needs at least n entries, via length_le_of_matched and Unfolds.gaps_differ. This is the existing meeting of diagonal and counting, with no description length."
+  },
+  {
+   "decl": "Becoming.Diagonal.{gap_unsaid, Unfolds.gaps_differ, Unfolds.unheld, unfolding, flip_moves}",
+   "file": "L/becoming/Becoming/Diagonal.lean",
+   "what": "Lawvere gap and open unfolding: no finite stock holds the gaps. The record says coding and provability are not stated."
+  },
+  {
+   "decl": "Becoming.Kernel.Diagonal.{gap_unsaid, fixed_of_complete, complete_iff_alike}",
+   "file": "L/becoming/Becoming/Kernel/Diagonal.lean",
+   "what": "Kernel Lawvere schema. fixed_of_complete needs completeness for every reading, which no finite description system meets."
+  },
+  {
+   "decl": "ScaleIrreducibility.exactSummary_card_lower_bound",
+   "file": "L/scale-irreducibility/ScaleIrreducibility/Core.lean:287",
+   "what": "An exact summary needs at least as many codes as pairwise context-distinct states. Outside the core package, so a core module cannot call it. It is the summary cast of the same count."
+  },
+  {
+   "decl": "Becoming.ReadingSchedule.kraft_reads (with density)",
+   "file": "L/becoming/Becoming/ReadingSchedule.lean:529",
+   "what": "Kraft sufficiency as a dyadic code tree read by one schedule, with necessity in density form. Adjacent (prefix codes), not this lane's law."
+  },
+  {
+   "decl": "Becoming.{EitherNever, LLPOForDecided, eitherNever_iff_llpoForDecided, LLPO.of_forDecided, LLPO.decidable}",
+   "file": "L/becoming/Becoming/Likeness.lean:1566-1790",
+   "what": "Two-family Sigma-1 de Morgan for decided families. It is exactly LLPO for decided families (review L-14)."
+  },
+  {
+   "decl": "Becoming.Decided.{exists_mem, exists_below, exists_not_in, forall_in}",
+   "file": "L/becoming/Becoming/Decidedness.lean:136-148, 1067; Likeness.lean:1798",
+   "what": "Prop-decidedness closure over lists and bounded ranges, with a constructive witness from a decided not-all."
+  },
+  {
+   "decl": "Becoming.SurvivingDraws.bad_survives_le (row PL, unlanded)",
+   "file": ".claude/worktrees/probabilistic-learning-20261129/L/becoming/Becoming/SurvivingDraws.lean:234",
+   "what": "Finite-class Occam bound |B|·A^m in counting form. A description-length Occam corollary would sit on it, so it is left to row PL."
+  }
+ ],
+ "held_by_other_row": "None for the lane's subject. The adjacent corollary 'Occam by description length' (fewer than 2^k rules describable below k bits, fed into SurvivingDraws.bad_survives_le) depends on row PL's unlanded branch claude/probabilistic-learning-20261129. It is left to PL to add after its landing, and they should be told. Prefix-code Kraft necessity is adjacent to lane 'variety' and to ReadingSchedule.density. It is not proposed here.",
+ "proposals": [
+  {
+   "name": "shorter, mem_shorter_iff, shorter_length, few_short_descriptions",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.ShortDescriptions (lanes/kolmogorov/overlay/Becoming/ShortDescriptions.lean)",
+   "statement": "def shorter : Nat → List (List Bool) | 0 => [] | k + 1 => shorter k ++ Typicality.courses k\ntheorem mem_shorter_iff {k : Nat} {p : List Bool} : p ∈ shorter k ↔ p.length < k\ntheorem shorter_length : ∀ k, (shorter k).length + 1 = 2 ^ k\ntheorem few_short_descriptions {X : Type} {S : X → List Bool → Prop} {xs : List X} (distinct : Distinct xs) {k : Nat} (described : ∀ x, x ∈ xs → ∃ p, p.length < k ∧ S x p) (once : ∀ x x' p, x ∈ xs → x' ∈ xs → S x p → S x' p → x = x') : xs.length < 2 ^ k",
+   "joins": "Proof of few_short_descriptions calls Becoming.length_le_of_matched with m := shorter k, and shorter_length. mem_shorter_iff calls Becoming.Typicality.mem_courses_iff and Becoming.mem_append_iff. shorter_length calls Typicality.courses_length and ListTests.length_append.",
+   "advances": "The universal counting law under every description notion: with each description describing at most one thing, fewer than 2^k distinct things have descriptions shorter than k. The pigeonhole already in stock gets its length-indexed reading: a record shorter than k bits cannot tell apart 2^k histories. Every proposal below is a case of it.",
+   "classical_remainder": "none",
+   "est_lines": 45
+  },
+  {
+   "name": "codable_of_lt, codable_iff, exists_undescribed, incompressible_exists, most_incompressible",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "theorem codable_of_lt {X : Type} (xs : List X) {k : Nat} (fewer : xs.length < 2 ^ k) : ∃ d : List Bool → Option X, ∀ x, x ∈ xs → ∃ p, p.length < k ∧ d p = some x\ntheorem codable_iff {X : Type} {xs : List X} (distinct : Distinct xs) (k : Nat) : (∃ d : List Bool → Option X, ∀ x, x ∈ xs → ∃ p, p.length < k ∧ d p = some x) ↔ xs.length < 2 ^ k\ntheorem exists_undescribed {X : Type} {S : X → List Bool → Prop} (decided : ∀ x p, Decided (S x p)) (once : ∀ x x' p, S x p → S x' p → x = x') {xs : List X} (distinct : Distinct xs) {k : Nat} (many : 2 ^ k ≤ xs.length) : ∃ x, x ∈ xs ∧ ∀ p, p.length < k → ¬ S x p\ntheorem incompressible_exists (d : List Bool → Option (List Bool)) (n : Nat) : ∃ x, x.length = n ∧ ∀ p, p.length < n → d p ≠ some x\n(optional) theorem most_incompressible (d : List Bool → Option (List Bool)) (n k : Nat) : 2 ^ n < ((Typicality.courses n).filter (fun x => !(describedBelow d k x))).length + 2 ^ k, with describedBelow d k x : Bool deciding ∃ p ∈ shorter k, d p = some x",
+   "joins": "codable_of_lt builds a lookup decoder along zip (shorter k) xs. It needs Distinct (shorter k), from TypicalRuns.distinct_courses and Becoming.distinct_append, with CoreHelpers.ite_pos'/ite_neg'. codable_iff: forward direction is few_short_descriptions, backward is codable_of_lt. exists_undescribed calls Becoming.Decided.exists_not_in and Decided.exists_mem over shorter k, and few_short_descriptions. incompressible_exists is exists_undescribed at xs := Typicality.courses n. most_incompressible splits the filter and applies few_short_descriptions to the described part, using ListTests.mem_filter_iff.",
+   "advances": "A sharp result. The counting bound is exact: a code giving each of a set a description shorter than k exists exactly when the set has fewer than 2^k members. Constructive point: where 'p describes x' is decided, an incompressible string of each length is exhibited with no principle. The classic fraction holds: more than 2^n − 2^k strings of length n have no description shorter than k.",
+   "classical_remainder": "none. Strings use DecidableEq (Option (List Bool)) only through decEq; if a derived instance shows propext in the build, replace it with a Bool equality on lists via CoreHelpers.boolEq_true_iff.",
+   "est_lines": 70
+  },
+  {
+   "name": "FuelledWitness, fuelled_not_all_described, fuelledWitness_iff_llpo",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "def FuelledWitness : Prop := ∀ Out : List Bool → Nat → List Bool → Prop, (∀ p t x, Decided (Out p t x)) → (∀ p t t' x x', Out p t x → Out p t' x' → x = x') → ∀ n, ∃ x, x.length = n ∧ ∀ p, p.length < n → ∀ t, ¬ Out p t x\ntheorem fuelled_not_all_described (Out : List Bool → Nat → List Bool → Prop) (once : ∀ p t t' x x', Out p t x → Out p t' x' → x = x') (n : Nat) : ¬ ∀ x, x.length = n → ∃ p, p.length < n ∧ ∃ t, Out p t x\ntheorem fuelledWitness_iff_llpo : FuelledWitness ↔ LLPOForDecided",
+   "joins": "Both directions go through Becoming.eitherNever_iff_llpoForDecided. Forward uses n = 1 only: from decided α, β, with Out [] t [true] iff some α holds below t + 1 and Out [] t [false] iff some β holds below t + 1, deterministic by the apart premise. Backward is a finite Sigma-1 de Morgan built from EitherNever by induction over courses n, using Decided.forall_in, Decided.exists_mem, Decided.exists_below and natMax for a common fuel. The counting step is few_short_descriptions with S x p := ∃ t, Out p t x. Standard LLPO follows by LLPO.of_forDecided.",
+   "advances": "A calibration in the style of L-14 to L-18, and the constructive face of Chaitin's limit. That not every string of length n has a shorter description holds with no principle. Pointing at one, when descriptions are found by unbounded search and may never return, is exactly LLPO for decided families. Incompressible things abound, but exhibiting one is an omniscience principle.",
+   "classical_remainder": "The calibration itself: equivalent to LLPOForDecided. It gives standard LLPO (LLPO.of_forDecided), and LLPO gives it back where the decisions are data (LLPO.decidable).",
+   "est_lines": 90
+  },
+  {
+   "name": "NoneShorter, silent_beyond, no_selector, dyadic_unbounded, self_speaks_within, exist_but_unselected",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "def NoneShorter {X : Type} (d : List Bool → Option X) (k : Nat) (x : X) : Prop := ∀ p : List Bool, p.length < k → d p ≠ some x\ntheorem silent_beyond {X : Type} {d : List Bool → Option X} {run : List Bool → Nat → Option X} {bits level : Nat → Nat} (runs : ∀ q j x, run q j = some x → ∃ p, p.length ≤ q.length + bits j ∧ d p = some x) {q : List Bool} {j : Nat} (sound : ∀ x, run q j = some x → NoneShorter d (level j) x) (beyond : q.length + bits j < level j) : run q j = none\ntheorem no_selector (runs : …as above…) (unbounded : ∀ c, ∃ j, c + bits j < level j) (q : List Bool) : ¬ ∀ j, ∃ x, run q j = some x ∧ NoneShorter d (level j) x\ntheorem dyadic_unbounded : ∀ c, ∃ j, c + j < 2 ^ j\ndef selfRun (bits : Nat → Nat) (q : List Bool) (j : Nat) : Option (List Bool) := some (List.replicate (q.length + bits j) false)\ntheorem self_speaks_within (bits level : Nat → Nat) (q : List Bool) (j : Nat) (within : level j ≤ q.length + bits j) : (∀ q' j' x, selfRun bits q' j' = some x → ∃ p, p.length ≤ q'.length + bits j' ∧ some p = some x) ∧ ∃ x, selfRun bits q j = some x ∧ NoneShorter (fun p => some p) (level j) x\ntheorem exist_but_unselected (d : List Bool → Option (List Bool)) {run : List Bool → Nat → Option (List Bool)} {bits level : Nat → Nat} (runs : …) (unbounded : ∀ c, ∃ j, c + bits j < level j) : (∀ n, ∃ x, x.length = n ∧ NoneShorter d n x) ∧ ∀ q, ¬ ∀ j, ∃ x, run q j = some x ∧ NoneShorter d (level j) x",
+   "joins": "exist_but_unselected calls incompressible_exists for the first conjunct and no_selector for the second. dyadic_unbounded supplies unbounded at level j = 2^j, bits j = j (unary parameter, exponential levels). silent_beyond and no_selector call nothing in the stock: they are the Berry step stated on its own premise.",
+   "advances": "A sharp obstruction with its threshold proved exact. A sound certifier of 'no description shorter than level j' that the system can run with overhead bits j is silent wherever its own length plus bits j is below the level. This is the abstract form of Chaitin's incompleteness bound and of Berry. self_speaks_within shows that strict < cannot be weakened: in the self-describing system a runnable sound certifier speaks at every j up to the bound. With exist_but_unselected: strings of high complexity exist at every length, and no description selects them at every level.",
+   "classical_remainder": "none. The premise 'runs' is where a universal machine would enter, and none is built. I recall, without checking in this read, that Mathlib's Nat.Partrec.Code builds numerals by repeated succ composition, so the curried-numeral overhead is not logarithmic. A universal-machine instance is therefore not proposed.",
+   "est_lines": 50
+  },
+  {
+   "name": "gap_needs_bits, unfolding_gaps_codable",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "theorem gap_needs_bits {A B : Type} {same : B → B → Prop} {f : B → B} {φ : Nat → A → A → B} (U : Diagonal.Unfolds same f φ) (moves : Diagonal.Moves same f) (symm : ∀ b b', same b b' → same b' b) (trans : ∀ b b' b'', same b b' → same b' b'' → same b b'') (read : List Bool → A → B) (k : Nat) : ¬ ∀ i, i < 2 ^ k → ∃ p, p.length < k ∧ ∀ x, same (read p x) (Diagonal.gap f (φ i) x)\ntheorem unfolding_gaps_codable (k : Nat) : ∃ read : List Bool → Nat → Bool, ∀ i, i + 1 < 2 ^ k → ∃ p, p.length < k ∧ ∀ x, read p x = Diagonal.gap (fun b => !b) (Diagonal.unfolding i) x",
+   "joins": "gap_needs_bits calls Becoming.PacedStock.diagonal_covering_stock_le with rep := shorter k and n := 2^k, then shorter_length. The diagonal enters through Diagonal.Unfolds.gaps_differ inside that theorem. unfolding_gaps_codable calls codable_of_lt on (Undecided.upto (2^k − 1)).map of the unfolding's gaps.",
+   "advances": "The join with the Lawvere diagonal that is in reach, by proof term. The diagonal makes each completion step's gap new, and the count prices newness. In every code for readings, some gap among the first 2^k stages of a self-reading completion needs a description of length at least k. The bound is attained on the Bool unfolding (2^k − 1 gaps fit below k). This turns 03 section 6's 'held by no finite stock' into a rate in bits.",
+   "classical_remainder": "none",
+   "est_lines": 30
+  },
+  {
+   "name": "far_ahead_codable (optional)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "theorem far_ahead_codable (n k j : Nat) (room : 4 ^ n < 3 ^ k * 2 ^ j) : ∃ d : List Bool → Option (List Bool), ∀ w, w.length = n → k ≤ Typicality.ones w → ∃ p, p.length < j ∧ d p = some w",
+   "joins": "Calls Becoming.Typicality.few_far_ahead with weight 1 1 = 1 and total over courses n equal to the filter length (one small lemma), then codable_of_lt on the filtered list.",
+   "advances": "Joins counting probability with description length by proof term: what is improbable under fair coins is compressible. The Chernoff count in Typicality becomes a saving in description length. This is the finite core of 'random strings are typical'.",
+   "classical_remainder": "none",
+   "est_lines": 30
+  }
+ ],
+ "test_that_could_fail": "Frozen before any build. One overlay module, Becoming.ShortDescriptions, built by scratch_build.\n\nT1, exact count: shorter_length is stated for every k as (shorter k).length + 1 = 2 ^ k, alongside mem_shorter_iff. An off-by-one fails here.\n\nT2, sharp at k = 2, proved through the general theorems and not by decide on the instance:\n- four_not_codable : ¬ ∃ d : List Bool → Option (List Bool), ∀ x, x ∈ Typicality.courses 2 → ∃ p, p.length < 2 ∧ d p = some x, from few_short_descriptions.\n- three_codable : ∃ d, ∀ x, x ∈ [[true,true],[true,false],[false,true]] → ∃ p, p.length < 2 ∧ d p = some x, from codable_of_lt.\nA bound wrong in either direction (2^k − 2 or 2^k) breaks one of the two.\n\nT3, calibration both ways: fuelledWitness_iff_llpo : FuelledWitness ↔ LLPOForDecided. The forward proof may use the hypothesis only at n = 1. LLPO.of_forDecided must then give standard LLPO. If the witness for search-found descriptions could be had constructively, this would prove LLPO in the empty-axiom core.\n\nT4, threshold exact: silent_beyond is stated with strict <, and self_speaks_within is proved at the equality case level j = q.length + bits j. A version of silent_beyond with ≤ would contradict T4.\n\nT5, diagonal join attained: gap_needs_bits instantiated at Diagonal.unfolding forbids 2^k gaps below k bits, while unfolding_gaps_codable codes 2^k − 1 of them.\n\nT6, the core run must print unclean: [] and with_axioms: {}. The likely sources of failure are derived DecidableEq on Option or List and if-reductions.\n\nT7, the lister (proof_uses or aaRow) must show these calls:\n- few_short_descriptions calls Becoming.length_le_of_matched.\n- gap_needs_bits calls Becoming.PacedStock.diagonal_covering_stock_le.\n- fuelledWitness_iff_llpo calls Becoming.eitherNever_iff_llpoForDecided.\n- exist_but_unselected calls incompressible_exists and no_selector.\n- far_ahead_codable calls Becoming.Typicality.few_far_ahead.\nAny proof that re-derives instead of calling fails T7.",
+ "verdict": "build",
+ "verdict_reason": "Description length is not stated anywhere in what was read. The pieces underneath are in the stock: the matched-count pigeonhole, the 2^n words of length n, the diagonal finite-stock bound, the Chernoff count and LLPO for decided families. So the build is a thin, joined layer, not an island. It adds five things:\n- the count of short words with its exact iff;\n- constructive incompressible witnesses where description is decided;\n- a calibration: pointing at an incompressible string under search-found descriptions is exactly LLPOForDecided;\n- the abstract Berry–Chaitin silence with its threshold shown exact;\n- two proof-term joins, to the diagonal (PacedStock.diagonal_covering_stock_le) and to Typicality.few_far_ahead.\n\nNo other row holds the subject. Chaitin through the Lawvere fixed point (via Kleene's recursion theorem) is telling-only, because it needs a code model the core does not state. The record says so: 'coding and provability are not stated'.",
+ "risks": "1. Thinness. The first counting law is a case of length_le_of_matched. A reader may call it a re-packing unless the iff (codable_iff), the LLPO calibration and the diagonal and Typicality joins lead. The docstrings must not call any of it 'Kolmogorov's theorem' or 'Chaitin's theorem'. Say instead: fewer than 2^k things have descriptions shorter than k; and a sound certifier the system can run is silent beyond its own length plus the parameter's.\n2. silent_beyond is about 4 lines. The premise 'runs' (the system runs its own selector with overhead bits j) carries the universal machine, and the telling must say that no machine is built. self_speaks_within keeps it from being vacuous, but a universal-machine instance is out of reach. I did not check Mathlib's Nat.Partrec.Code in this read; I recall its numerals are unary-like.\n3. propext may come in through instDecidableEqOption or instDecidableEqList, or through if-reductions in the lookup decoder. Fallback: Bool equality on lists (CoreHelpers.boolEq_true_iff) and match on decEq. The calibration's Out uses Prop-valued Decided, because a Prop-valued Decided cannot build a function decoder.\n4. Importing PacedStock (large) and Likeness makes the module's dependency set heavy. The olean files exist, so a scratch build should still take seconds. If import cost matters, gap_needs_bits can instead call PacedStock.unfolding_covering_stock_le for the Bool instance only, and keep the general form.\n5. In the backward half of the calibration (finite Sigma-1 de Morgan from EitherNever), the common-fuel induction needs B monotone in t. Defining B with 'some t' < t + 1' gives monotonicity, so this is the longest proof (about 60 lines).\n6. Overlap with other lanes:\n   - lob: provability. No shared declarations.\n   - variety: also a counting law on length_le_of_matched. The two should not both restate it; variety can cite few_short_descriptions if it lands first.\n   - row PL: Occam by description length waits on PL's landing.\n7. Several proposals depend on others. P2, P5 and P6 depend on P1. P4's exist_but_unselected depends on P2. If the cap of about 25 runs binds, build P1, P2, P3 and P5 first and drop the optional most_incompressible and far_ahead_codable."
+}

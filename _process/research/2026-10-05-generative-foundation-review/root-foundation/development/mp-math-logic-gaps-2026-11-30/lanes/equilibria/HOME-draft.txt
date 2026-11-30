@@ -1,0 +1,51 @@
+Row MP, lane equilibria: home paragraphs for the batch (drafted 30 November 2026).
+Two records, two homes. Anchors and line numbers are read on main at eae6c60bca.
+
+============================================================================================
+1. Record where-unilateral-improvement-comes-to-rest
+   Home: theories/becoming/chapters/05-COLLECTIVES.md, section 7 "The optimum: one theorem, its cases".
+   Place: a new paragraph immediately before the line
+     <a id="r-a-commuting-learner-drives-no-unread-choice"></a>
+   (line 238), that is, right after the cases table, whose row
+   #r-several-optimizers-drain-by-their-joint-capacity takes "a mutual best response (its existence
+   is not shown in general)". The paragraph says which existence is now shown, of which notion, and
+   that none is given for that row's.
+--------------------------------------------------------------------------------------------
+
+<a id="r-where-unilateral-improvement-comes-to-rest"></a>
+**Theorem** (any types of profiles and members; natural-number quantities; no axiom). *Where unilateral improvement comes to rest.* Let each member reach, from a profile, the profiles that change only its own part, ranked by its own order. A profile is an *equilibrium* where no member can move alone to something better for it, and a *better-response rule* stays or makes one improving move, moving wherever one exists; such a rule is still exactly at the equilibria (`Equilibria.rests_iff_equilibrium`). Where a quantity rises at every improving step of a better-response course and is at most `B` along it, the course is at an equilibrium within `B` less the quantity at the start and stays there, through the kernel's bounded-rank chain (`Equilibria.marks_of_rising_steps`, `Equilibria.comes_to_equilibrium_within_slack`); a generalized ordinal potential, raised by every improving move (Monderer and Shapley 1996, credited by content), is such a quantity where it is at most `B` on every profile. With every profile on a list `x :: rest` and no improvement cycle, every better-response course is at an equilibrium at step `rest.length`, through [the last change of a run](08-METHOD.md#r-the-last-change-of-a-run) (`Equilibria.acyclic_comes_to_equilibrium`); with no rule given, an equilibrium exists where each improvement is weakly decided (`Equilibria.exists_equilibrium_of_acyclic`); and where a Boolean test decides improvement, a generalized ordinal potential exists exactly where no improvement cycle does (`Equilibria.potential_iff_acyclic`). Asked of every finite game with no improvement cycle, that an equilibrium exists is exactly weak excluded middle; asked of every game whose profiles `Nat` enumerates, under a bounded potential, it is exactly LPO, and with no bound it can fail (`Equilibria.acyclic_existence_iff_weakly`, `Equilibria.bounded_existence_iff_lpo`, `Equilibria.unbounded_no_equilibrium`). Every two-by-two game with natural-number payoffs has a pure Nash equilibrium (`EndogenousOrder.PureNash`) or positive weights for both choosers that are one among the weights of the same totals (`Equilibria.two_by_two_equilibrium`). In the restraint dilemma every better-response course, from every start, is at both taking from step two on (`Equilibria.Restraint.course_takes`), where each gets less than under mutual restraint (`Weighting.Restraint.each_falls`, [07](07-SIGNIFICANCE.md#r-what-would-give-c)). In the stag hunt two better-response rules reach different equilibria from one profile, and every exact potential puts hare-hare strictly on top (`Equilibria.StagHunt.rule_decides`, `Equilibria.StagHunt.every_exact_tops_hare`). Matching pennies has no pure equilibrium and no potential, and rock-paper-scissors no pure mutual best response (`Equilibria.MatchingPennies.no_equilibrium`, `Equilibria.MatchingPennies.no_potential`, `Equilibria.RPS.no_pure`); in pure coordination both moving at once cycles between the mismatches although an exact potential exists (`Equilibria.Coordination.simultaneous_cycles`). Not shown: mixed existence beyond two-by-two games (Nash), and existence for the one-step mutual best response of several optimizers in the table above ([record](../results/records/where-unilateral-improvement-comes-to-rest.md)).
+
+============================================================================================
+2. Record sperner-on-a-line
+   Home: theories/becoming/chapters/03-KNOWING.md, section 6, beside the parity law whose cycle
+   telescope the proof calls.
+   Place: a new paragraph immediately after the paragraph that opens
+     <a id="r-gluing-under-parity"></a>
+   (lines 299-300), and before the line "The merge of a part kept by the rest is [02](...)".
+--------------------------------------------------------------------------------------------
+
+<a id="r-sperner-on-a-line"></a>
+**Theorem** (any labelling of the points `0, …, n` by two values; no axiom). Along the points `0, …, n`, the number of edges `k — k + 1` whose ends are labelled differently is odd exactly where the first and last points are labelled differently; with `false` at `0` and `true` at `n` it is odd, Sperner's lemma in one dimension. The proof is a double count through the cycle law's telescope: each edge is read as the parity of its two ends over the points, the two counts are exchanged, and each point's count over the edges is `Gluing.Cycle.telescope`. Lean: `Equilibria.parity_telescope`, `Equilibria.sperner_one`; [record](../results/records/sperner-on-a-line.md). One edge rising from `false` to `true` is `Hexagram.rises_between` ([06](06-CLASSICAL-TEXTS.md#r-hexagrams-on-the-spine)); Sperner beyond one dimension, and Brouwer's fixed point through it, are not stated.
+
+============================================================================================
+Accompanying edit A (needed with paragraph 1, same chapter). 05's not-shown bullet would
+contradict paragraph 1 once it lands: existence is now shown for classes of games read by
+unilateral moves, and its failure by witnesses. Exact strings, the old one copied from line 445:
+
+old:
+- That a mutual best response exists in general (no existence is shown, and none is shown to fail), or which of several self-consistent outcomes learners come to.
+
+new:
+- That a mutual best response of several optimizers exists in general, or which of several self-consistent outcomes learners come to; for games read by unilateral moves, existence is shown for classes and its failure by witnesses ([§7](#r-where-unilateral-improvement-comes-to-rest)).
+
+Two quotations of this bullet follow it, both written as "old" then "new" byte for byte:
+- the crosswalk: crosswalk-edits.json, third edit (cx-econ-best-response-frame, targets[0].says);
+- the atlas, outside the crosswalk and outside this lane's brief, so for the integrator to apply or
+  leave: theories/becoming/results/atlas/entries/dynamics.json, the open item whose source is
+  theories/becoming/chapters/05-COLLECTIVES.md#not-shown (line 10207):
+
+old:
+That a mutual best response exists in general (no existence is shown, and none is shown to fail), or which of several self-consistent outcomes learners come to.
+
+new:
+That a mutual best response of several optimizers exists in general, or which of several self-consistent outcomes learners come to; for games read by unilateral moves, existence is shown for classes and its failure by witnesses.

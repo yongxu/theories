@@ -1,0 +1,439 @@
+{
+ "lane": "equilibria",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/equilibria/overlay/Becoming/Equilibria.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/equilibria/build-Equilibria.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/equilibria/lister/Lister.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/equilibria/lister/lister-out.txt"
+ ],
+ "modules": [
+  "Becoming.Equilibria"
+ ],
+ "theorems": [
+  {
+   "name": "ExactPotential.genOrdinal",
+   "module": "Becoming.Equilibria",
+   "statement": "ExactPotential dev pay Φ → GenOrdinalPotential dev (byPay pay) Φ",
+   "calls": ""
+  },
+  {
+   "name": "rests_iff_equilibrium",
+   "module": "Becoming.Equilibria",
+   "statement": "BetterResponse dev better next → (next p = p ↔ Equilibrium dev better p); no potential premise",
+   "calls": ""
+  },
+  {
+   "name": "localSearch_iff_betterResponse",
+   "module": "Becoming.Equilibria",
+   "statement": "Training.LocalSearch near reward next ↔ BetterResponse (fun (_ : Unit) => near) (byPay (fun _ => reward)) next",
+   "calls": "states Training.LocalSearch as the one-member case"
+  },
+  {
+   "name": "BetterResponse.localSearch",
+   "module": "Becoming.Equilibria",
+   "statement": "GenOrdinalPotential dev better Φ → BetterResponse dev better next → Training.LocalSearch (Improves dev better) Φ next",
+   "calls": ""
+  },
+  {
+   "name": "equilibrium_iff_frontier",
+   "module": "Becoming.Equilibria",
+   "statement": "(∀ i p, dev i p p) → (Equilibrium dev better p ↔ ∀ i, Requirement.Frontier (dev i p) (better i) p); an unfolding",
+   "calls": ""
+  },
+  {
+   "name": "equilibrium_of_max",
+   "module": "Becoming.Equilibria",
+   "statement": "GenOrdinalPotential dev better Φ → (∀ q, Φ q ≤ Φ p) → Equilibrium dev better p",
+   "calls": ""
+  },
+  {
+   "name": "potential_marks",
+   "module": "Becoming.Equilibria",
+   "statement": "GenOrdinalPotential dev better Φ → BetterResponse dev better next → Marks Φ (Law.orbit next p)",
+   "calls": "yields Becoming.Marks"
+  },
+  {
+   "name": "comes_to_equilibrium_within_slack",
+   "module": "Becoming.Equilibria",
+   "statement": "pot, br, (∀ p, Φ p ≤ B) → ∃ k, k ≤ B - Φ p ∧ Equilibrium dev better (Law.orbit next p k) ∧ ∀ j, Law.orbit next p (k + j) = Law.orbit next p k",
+   "calls": "Kernel.Enriched.BoundedRankChain.stabilizes_within_slack, LastChange.still_of_fixed_at, LastChange.still_stays"
+  },
+  {
+   "name": "potential_still_within",
+   "module": "Becoming.Equilibria",
+   "statement": "[DecidableEq P] pot, br, (∀ p, Φ p ≤ B) → ∃ N, N ≤ B - Φ p ∧ LastChange.StillFrom (Law.run next p) N",
+   "calls": "LastChange.still_within"
+  },
+  {
+   "name": "comes_to_equilibrium",
+   "module": "Becoming.Equilibria",
+   "statement": "pot, br, (∀ p, Φ p ≤ B) → Equilibrium dev better (Law.orbit next p (B + 1)); corollary",
+   "calls": "Training.comes_to_rest, Training.LocalSearch.improving"
+  },
+  {
+   "name": "rises_along",
+   "module": "Becoming.Equilibria",
+   "statement": "GenOrdinalPotential dev better Φ → ∀ L, (∀ k < L, Improves dev better (path k) (path (k+1))) → Φ (path 0) + L ≤ Φ (path L)",
+   "calls": "cites BoundedRankChain.strict_ascent_lower_bound (not called: no bound)"
+  },
+  {
+   "name": "improvements_le",
+   "module": "Becoming.Equilibria",
+   "statement": "pot, (∀ p, Φ p ≤ B), L improving steps along path → Φ (path 0) + L ≤ B (no 'course' premise)",
+   "calls": ""
+  },
+  {
+   "name": "exists_equilibrium_of_listed",
+   "module": "Becoming.Equilibria",
+   "statement": "GenOrdinalPotential dev better Φ → (∀ p, p ∈ x :: rest) → ∃ p, Equilibrium dev better p",
+   "calls": "Requirement.frontier_exists"
+  },
+  {
+   "name": "no_potential_of_cycle",
+   "module": "Becoming.Equilibria",
+   "statement": "ImprovementCycle dev better → ∀ Φ, ¬ GenOrdinalPotential dev better Φ",
+   "calls": ""
+  },
+  {
+   "name": "no_potential_of_recurring",
+   "module": "Becoming.Equilibria",
+   "statement": "BetterResponse dev better next → (∀ n, Law.orbit next p n ∈ l) → (∀ T, ∃ k, T ≤ k ∧ orbit (k+1) ≠ orbit k) → ∀ Φ, ¬ GenOrdinalPotential dev better Φ",
+   "calls": "not_marks"
+  },
+  {
+   "name": "rest_in_loop",
+   "module": "Becoming.Equilibria",
+   "statement": "Law.orbit next p (i + (k + m + 1)) = Law.orbit next p i → next (orbit (i+k)) = orbit (i+k) → ∀ d, orbit (i + d) = orbit (i + k)",
+   "calls": "LastChange.still_of_fixed_at, LastChange.still_stays, Law.orbit_add"
+  },
+  {
+   "name": "acyclic_no_loop",
+   "module": "Becoming.Equilibria",
+   "statement": "¬ ImprovementCycle dev better → BetterResponse dev better next → ¬ Settling.ChangesInLoop (Law.run next p)",
+   "calls": ""
+  },
+  {
+   "name": "acyclic_comes_to_equilibrium",
+   "module": "Becoming.Equilibria",
+   "statement": "(∀ p, p ∈ l) → ¬ ImprovementCycle dev better → BetterResponse dev better next → Equilibrium dev better (Law.orbit next p l.length)",
+   "calls": "LastChange.changes_lt, LastChange.still_of_fixed_at, LastChange.still_stays"
+  },
+  {
+   "name": "equilibrium_of_lpo",
+   "module": "Becoming.Equilibria",
+   "statement": "LPO → (e : Nat → P) onto → GenOrdinalPotential dev better Φ → (∀ p, Φ p ≤ B) → ∃ p, Equilibrium dev better p",
+   "calls": "CoreHelpers.sub_lt_sub_of_lt"
+  },
+  {
+   "name": "bit_potential",
+   "module": "Becoming.Equilibria",
+   "statement": "fun n => cond (s n) 1 0 is a GenOrdinalPotential of the one-player game (all moves open, true better than false)",
+   "calls": ""
+  },
+  {
+   "name": "best_choice_iff_lpo",
+   "module": "Becoming.Equilibria",
+   "statement": "(∀ s : Nat → Bool, ∃ n, Equilibrium (fun (_ : Unit) (_ _ : Nat) => True) (fun _ q p => s q = true ∧ s p = false) n) ↔ LPO",
+   "calls": "equilibrium_of_lpo (in module)"
+  },
+  {
+   "name": "rule_iff_lpo",
+   "module": "Becoming.Equilibria",
+   "statement": "(∀ s : Nat → Bool, ∃ next, BetterResponse (fun (_ : Unit) (_ _ : Nat) => True) (fun _ q p => s q = true ∧ s p = false) next) ↔ LPO",
+   "calls": "Training.comes_to_rest (via comes_to_equilibrium)"
+  },
+  {
+   "name": "two_equilibrium_iff_pureNash",
+   "module": "Becoming.Equilibria",
+   "statement": "menu₁ x = true → menu₂ y = true → (Equilibrium (twoDev menu₁ menu₂) (byPay (twoPay rank₁ rank₂)) (x, y) ↔ EndogenousOrder.PureNash rank₁ rank₂ menu₁ menu₂ x y); adapter",
+   "calls": ""
+  },
+  {
+   "name": "symm_equilibrium_iff_mutualBest",
+   "module": "Becoming.Equilibria",
+   "statement": "menu x = true → menu y = true → (Equilibrium (twoDev menu menu) (byPay (twoPay yield (fun a b => yield b a))) (x, y) ↔ Weighting.MutualBest yield menu x y); adapter",
+   "calls": "EndogenousOrder.sym_pureNash_iff_mutualBest"
+  },
+  {
+   "name": "twoDev_orbit_on_menu",
+   "module": "Becoming.Equilibria",
+   "statement": "BetterResponse (twoDev menu₁ menu₂) better next → menu₁ x → menu₂ y → ∀ n, menu₁ (orbit next (x,y) n).1 = true ∧ menu₂ (orbit next (x,y) n).2 = true",
+   "calls": ""
+  },
+  {
+   "name": "two_comes_to_pureNash",
+   "module": "Becoming.Equilibria",
+   "statement": "pot and br of the pair game, (∀ p, Φ p ≤ B), on-menu (x,y) → ∃ k ≤ B - Φ (x,y), PureNash rank₁ rank₂ menu₁ menu₂ (orbit next (x,y) k).1 (orbit next (x,y) k).2",
+   "calls": ""
+  },
+  {
+   "name": "mutualBest_of_indifferent",
+   "module": "Becoming.Equilibria",
+   "statement": "v.1 + v.2 = n → (both acts earn alike against v) → Weighting.MutualBest (mixPays pays) (ofTotal n) v v",
+   "calls": "add_mul_split (Prelude)"
+  },
+  {
+   "name": "symmetric_two_act_pure",
+   "module": "Becoming.Equilibria",
+   "statement": "∀ pays : Bool → Bool → Nat, ∃ x y, Weighting.MutualBest pays (fun _ => true) x y",
+   "calls": ""
+  },
+  {
+   "name": "symmetric_two_act_equilibrium",
+   "module": "Becoming.Equilibria",
+   "statement": "MutualBest pays all true true ∨ MutualBest pays all false false ∨ ∃ k m, 0 < k ∧ 0 < m ∧ MutualBest (mixPays pays) (ofTotal (k + m)) (k, m) (k, m)",
+   "calls": "gap_of_lt"
+  },
+  {
+   "name": "mixPays_transpose",
+   "module": "Becoming.Equilibria",
+   "statement": "mixPays B w v = mixPays (fun a b => B b a) v w",
+   "calls": "mul_turn, Naturals.add_regroup, CoreHelpers.mul_add_nat"
+  },
+  {
+   "name": "mixed_nash_of_indifferent",
+   "module": "Becoming.Equilibria",
+   "statement": "first's acts earn alike against v, second's acts earn alike against w → PureNash (mixPays A) (mixPays B) (ofTotal (w.1 + w.2)) (ofTotal (v.1 + v.2)) w v",
+   "calls": ""
+  },
+  {
+   "name": "two_by_two_equilibrium",
+   "module": "Becoming.Equilibria",
+   "statement": "∀ A B : Bool → Bool → Nat, (∃ x y, PureNash A B all all x y) ∨ ∃ w v, 0 < w.1 ∧ 0 < w.2 ∧ 0 < v.1 ∧ 0 < v.2 ∧ PureNash (mixPays A) (mixPays B) (ofTotal (w.1 + w.2)) (ofTotal (v.1 + v.2)) w v",
+   "calls": "gap_of_lt"
+  },
+  {
+   "name": "Restraint.takers_exact",
+   "module": "Becoming.Equilibria",
+   "statement": "ExactPotential (twoDev wide wide) (twoPay ownScore (fun a b => ownScore b a)) takers",
+   "calls": ""
+  },
+  {
+   "name": "Restraint.every_exact_is_takers",
+   "module": "Becoming.Equilibria",
+   "statement": "ExactPotential dev pay Φ → ∀ p, Φ p = takers p + Φ (false, false)",
+   "calls": ""
+  },
+  {
+   "name": "Restraint.take_rule",
+   "module": "Becoming.Equilibria",
+   "statement": "BetterResponse dev (byPay pay) take (non-vacuity of the rule-quantified claims)",
+   "calls": "Weighting.Restraint.wide_best_iff (via both_take)"
+  },
+  {
+   "name": "Restraint.course_takes",
+   "module": "Becoming.Equilibria",
+   "statement": "∀ next, BetterResponse dev (byPay pay) next → ∀ p, Law.orbit next p 2 = (true, true)",
+   "calls": "Weighting.Restraint.wide_best_iff; in-module comes_to_equilibrium_within_slack, symm_equilibrium_iff_mutualBest"
+  },
+  {
+   "name": "Restraint.slack_attained",
+   "module": "Becoming.Equilibria",
+   "statement": "∀ next, BetterResponse dev (byPay pay) next → Law.orbit next (false, false) 1 ≠ (true, true)",
+   "calls": ""
+  },
+  {
+   "name": "StagHunt.two_equilibria",
+   "module": "Becoming.Equilibria",
+   "statement": "Equilibrium dev (byPay pay) (true, true) ∧ Equilibrium dev (byPay pay) (false, false)",
+   "calls": "EndogenousOrder.sym_pureNash_iff_mutualBest (via adapter)"
+  },
+  {
+   "name": "StagHunt.rule_decides",
+   "module": "Becoming.Equilibria",
+   "statement": "BetterResponse toHare ∧ BetterResponse toStag ∧ Law.orbit toHare (true,false) 1 = (false,false) ∧ Law.orbit toStag (true,false) 1 = (true,true)",
+   "calls": ""
+  },
+  {
+   "name": "StagHunt.huntPot_exact",
+   "module": "Becoming.Equilibria",
+   "statement": "ExactPotential dev pay huntPot",
+   "calls": ""
+  },
+  {
+   "name": "StagHunt.every_exact_ranks_hare",
+   "module": "Becoming.Equilibria",
+   "statement": "∀ Φ, ExactPotential dev pay Φ → Φ (true, true) < Φ (false, false)",
+   "calls": ""
+  },
+  {
+   "name": "StagHunt.ordinal_ranks_stag",
+   "module": "Becoming.Equilibria",
+   "statement": "GenOrdinalPotential dev (byPay pay) stagPot ∧ stagPot (false, false) < stagPot (true, true)",
+   "calls": ""
+  },
+  {
+   "name": "StagHunt.hare_ranked_lower",
+   "module": "Becoming.Equilibria",
+   "statement": "hunt false false < hunt true true",
+   "calls": ""
+  },
+  {
+   "name": "MatchingPennies.cycle",
+   "module": "Becoming.Equilibria",
+   "statement": "ImprovementCycle dev (byPay pay)",
+   "calls": ""
+  },
+  {
+   "name": "MatchingPennies.no_equilibrium",
+   "module": "Becoming.Equilibria",
+   "statement": "(∀ p, ¬ Equilibrium dev (byPay pay) p) ∧ ∀ x y, ¬ EndogenousOrder.PureNash matcher mismatcher all all x y",
+   "calls": ""
+  },
+  {
+   "name": "MatchingPennies.never_rests",
+   "module": "Becoming.Equilibria",
+   "statement": "BetterResponse dev (byPay pay) chase ∧ (∀ p n, chase (orbit chase p n) ≠ orbit chase p n) ∧ Law.Returns chase (false, false)",
+   "calls": "Law.returns_iff"
+  },
+  {
+   "name": "MatchingPennies.no_potential",
+   "module": "Becoming.Equilibria",
+   "statement": "∀ Φ, ¬ GenOrdinalPotential dev (byPay pay) Φ",
+   "calls": "not_marks (through no_potential_of_recurring)"
+  },
+  {
+   "name": "MatchingPennies.indifferent",
+   "module": "Becoming.Equilibria",
+   "statement": "∀ k, (∀ w, mixPays matcher w (k, k) = (w.1 + w.2) * k) ∧ ∀ v, mixPays mismatcher (k, k) v = k * (v.1 + v.2)",
+   "calls": "add_mul_split"
+  },
+  {
+   "name": "MatchingPennies.half_mix",
+   "module": "Becoming.Equilibria",
+   "statement": "∀ k, PureNash (mixPays matcher) (mixPays mismatcher) (ofTotal (2 * k)) (ofTotal (2 * k)) (k, k) (k, k)",
+   "calls": "Naturals.two_mul; in-module mixed_nash_of_indifferent"
+  },
+  {
+   "name": "Coordination.simultaneous_cycles",
+   "module": "Becoming.Equilibria",
+   "statement": "ExactPotential dev pay matchPot ∧ ¬ BetterResponse dev (byPay pay) sim ∧ (∀ n, ¬ Equilibrium dev (byPay pay) (Law.orbit sim (true,false) n)) ∧ Law.Returns sim (true, false)",
+   "calls": "Law.returns_iff"
+  },
+  {
+   "name": "HawkDove.mixed_only",
+   "module": "Becoming.Equilibria",
+   "statement": "¬ MB hd all t t ∧ ¬ MB hd all f f ∧ MB hd all t f ∧ MB (mixPays hd) (ofTotal 2) (1,1) (1,1) ∧ ¬ MB (mixPays hd) (ofTotal 2) (2,0) (2,0)",
+   "calls": ""
+  },
+  {
+   "name": "RPS.no_pure",
+   "module": "Becoming.Equilibria",
+   "statement": "∀ x y : Hand, ¬ Weighting.MutualBest rps (fun _ => true) x y",
+   "calls": ""
+  },
+  {
+   "name": "RPS.uniform_mix",
+   "module": "Becoming.Equilibria",
+   "statement": "Weighting.MutualBest (mixPays₃ rps) (ofTotal₃ 3) (1, 1, 1) (1, 1, 1)",
+   "calls": "add_mul_split"
+  },
+  {
+   "name": "parity_telescope",
+   "module": "Becoming.Equilibria",
+   "statement": "∀ ℓ n, oddOver (Gluing.Cycle.down n) (fun k => addParity (ℓ k) (ℓ (k + 1))) = addParity (ℓ 0) (ℓ n)",
+   "calls": "Gluing.Cycle.telescope, oddOver_swap, Gluing.Cycle.value_pair, oddOver_and, oddOver_congr, Gluing.Cycle.lt_of_mem_down"
+  },
+  {
+   "name": "sperner_one",
+   "module": "Becoming.Equilibria",
+   "statement": "ℓ 0 = false → ℓ n = true → oddOver (Gluing.Cycle.down n) (fun k => addParity (ℓ k) (ℓ (k + 1))) = true",
+   "calls": "in-module parity_telescope"
+  }
+ ],
+ "build": {
+  "runs": 10,
+  "unclean": "[]",
+  "with_axioms": "{}",
+  "theorem_count": 70,
+  "mathlib_clean": "n/a: no Mathlib-side file (MatrixGameSaddle cut by the critic; Sion oleans absent)"
+ },
+ "tests": [
+  {
+   "test": "(1) scratch build of Becoming.Equilibria: unclean [], with_axioms {}, no warnings",
+   "result": "passed",
+   "why": "Final run (build-Equilibria.json): 70 theorems, 107 declarations, unclean [], with_axioms {}. Earlier runs caught propext from Nat.add_mul, Nat.mul_assoc and wildcard match patterns; replaced by add_mul_split, mul_turn and exhaustive patterns."
+  },
+  {
+   "test": "(2) comes_to_equilibrium_within_slack calls BoundedRankChain.stabilizes_within_slack or LastChange.still_within, the docstring naming which",
+   "result": "passed",
+   "why": "The lister shows direct calls of Kernel.Enriched.BoundedRankChain.stabilizes_within_slack, LastChange.still_of_fixed_at and still_stays. potential_still_within calls LastChange.still_within directly."
+  },
+  {
+   "test": "(2) potential_marks yields Becoming.Marks; MatchingPennies.no_potential calls Becoming.not_marks",
+   "result": "passed",
+   "why": "potential_marks concludes Marks Φ (Law.orbit next p). no_potential reaches not_marks through no_potential_of_recurring, whose term calls not_marks directly. This is a deep call, not a direct one."
+  },
+  {
+   "test": "(2) acyclic_comes_to_equilibrium calls LastChange.changes_lt; exists_equilibrium_of_listed calls Requirement.frontier_exists; Restraint.course_takes calls Weighting.Restraint.wide_best_iff",
+   "result": "passed",
+   "why": "The lister shows all three as direct calls."
+  },
+  {
+   "test": "(2) symm_equilibrium_iff_mutualBest calls sym_pureNash_iff_mutualBest",
+   "result": "met-by-construction",
+   "why": "It calls it directly, but it is an adapter (that theorem is Iff.rfl). It is reported as an adapter, not as a join."
+  },
+  {
+   "test": "(2) rests_iff_equilibrium has no potential premise; localSearch_iff_betterResponse compiles",
+   "result": "passed",
+   "why": "Both compile as stated."
+  },
+  {
+   "test": "(2) no theorem has the type of Gluing.Cycle.telescope; parity_telescope calls telescope through oddOver_swap",
+   "result": "passed",
+   "why": "The lister checks every theorem's type by isDefEq against telescope's: TELESCOPE_TYPE_TWINS []. parity_telescope's term calls Gluing.Cycle.telescope, oddOver_swap and value_pair (a double count)."
+  },
+  {
+   "test": "(3a) Restraint: step 2 under every rule, step 1 not enough from (false,false), takers exact",
+   "result": "passed",
+   "why": "course_takes, slack_attained and takers_exact compile. take_rule shows that a BetterResponse exists, so the rule-quantified claims are not vacuous. Added every_exact_is_takers."
+  },
+  {
+   "test": "(3b) MatchingPennies: cycle, no_equilibrium incl. ¬PureNash at every profile, no_potential, never_rests (period 4), indifference",
+   "result": "passed",
+   "why": "All compile; indifferent is stated for every (k,k), which includes the critic's (1,1)."
+  },
+  {
+   "test": "(3c) StagHunt: huntPot_exact, every_exact_ranks_hare, ordinal_ranks_stag",
+   "result": "passed",
+   "why": "All compile; stagPot is a generalized ordinal potential with stag-stag on top."
+  },
+  {
+   "test": "(3d) HawkDove.mixed_only incl. the pure asymmetric MutualBest at (true,false); symmetric_two_act_pure; RPS.no_pure; RPS.uniform_mix",
+   "result": "passed",
+   "why": "All compile."
+  },
+  {
+   "test": "(3e) Coordination.simultaneous_cycles",
+   "result": "passed",
+   "why": "It compiles: the exact potential exists, sim is not a BetterResponse, the course is never at an equilibrium, and it returns."
+  },
+  {
+   "test": "(3f) equilibrium_of_lpo and both directions of best_choice_iff_lpo and rule_iff_lpo, with empty axioms",
+   "result": "passed",
+   "why": "All are in the audit with with_axioms {}."
+  },
+  {
+   "test": "(4) reading test (Sperner name only for the corollary, Monderer-Shapley cited by content, no Young credit for acyclicity, menus told as weights of one total, 05 answered only for the classes proved)",
+   "result": "not-run",
+   "why": "I checked it against my own docstrings only. An independent reader is owed."
+  }
+ ],
+ "failed_statements": [
+  {
+   "original": "Scout, StagHunt.potential_top_ranked_lower telling: the potential's maximum (which the existence proof picks) is the equilibrium each ranks lower, read for a generalized ordinal potential.",
+   "counterexample": "stagPot ((t,t)=2, (f,f)=1, else 0) is a generalized ordinal potential and puts stag-stag on top: StagHunt.ordinal_ranks_stag, checked in Lean.",
+   "end_form": "StagHunt.every_exact_ranks_hare: every exact potential has Φ (true,true) < Φ (false,false). huntPot is exact (huntPot_exact), and each ranks hare-hare below stag-stag (hare_ranked_lower)."
+  },
+  {
+   "original": "Scout, HawkDove telling: hawk-dove shows the mixed case is needed for a mutual best response.",
+   "counterexample": "(hawk, dove) is a pure Weighting.MutualBest of hawk-dove: the third conjunct of HawkDove.mixed_only, checked in Lean.",
+   "end_form": "symmetric_two_act_pure: every symmetric two-act game has a pure MutualBest. A mix is needed only for a symmetric profile (HawkDove.mixed_only). With three acts no pure one need exist (RPS.no_pure), and the uniform mix is one (RPS.uniform_mix)."
+  }
+ ],
+ "taken_and_left": "Taken, all of the critic's missed items:\n- Marks and not_marks (no_potential_of_recurring, MatchingPennies.no_potential).\n- still_within and still_of_fixed_at (slack theorem, potential_still_within).\n- changes_lt and ChangesInLoop (acyclic_no_loop, acyclic_comes_to_equilibrium).\n- frontier_exists (exists_equilibrium_of_listed).\n- lpo_iff_settles, told beside rule_iff_lpo.\n- rises_between, cited in place of door.\n- The value_pair and oddOver_swap route: parity_telescope is derived from Gluing.Cycle.telescope.\n- (i) potential_marks.\n- (ii) ExactPotential, plus the added Restraint.every_exact_is_takers.\n- (iii) Coordination.simultaneous_cycles.\n- (iv) symmetric_two_act_pure and RPS.\n- (v) two_by_two_equilibrium through mixed_nash_of_indifferent, with half_mix rederived as its case.\n\nCut as frozen: optimum_mutualBest_equilibrium, door, the telescope_case duplicate, MatrixGameSaddle, and the 4-cycle / exact-potential criterion (lane chichilnisky).\n\nDeviations:\n- The slack theorem uses the critic's kernel-chain branch, so it needs no DecidableEq P; still_within is called in potential_still_within.\n- rises_along is a 6-line induction that cites strict_ascent_lower_bound; with no bound, no chain can be built.\n- Restraint.exact and StagHunt.exact are renamed takers_exact and huntPot_exact.\n- indifferent is generalized from (1,1) to (k,k).\n\nLeft:\n- The sharper acyclic step l.length - 1.\n- Hare-hare as the maximum of every exact potential; only \"above stag-stag\" is proved.\n- Extending equilibria on one total of weights to all mixes.",
+ "stacked_on": "",
+ "doubts": "- every_exact_ranks_hare proves only that hare-hare is above stag-stag, not that it is the top.\n- The mixed equilibria hold on the weights of one fixed total, a grid. By linearity they extend to all mixes, but that is not stated in Lean.\n- two_comes_to_pureNash needs the potential bounded on every profile, off the menus too.\n- equilibrium_of_lpo needs an onto enumeration of the profiles.\n- Several items are adapters or corollaries, not joins:\n  - symm_equilibrium_iff_mutualBest and two_equilibrium_iff_pureNash are adapters.\n  - equilibrium_iff_frontier is an unfolding.\n  - comes_to_equilibrium and potential_still_within are corollaries.\n- rises_along re-counts strict_ascent_lower_bound by its own induction (cited, not called).\n- MatchingPennies.no_potential reaches not_marks only through no_potential_of_recurring.\n- The literature credits are by content and unchecked: Monderer-Shapley for the generalized ordinal potential and the finite improvement property; Blume and Young for selecting the potential's maximiser.\n- The lister checks proof terms, not tellings; no independent reader has read the docstrings.\n- At landing, the parity telescope could instead move into Gluing, with telescope as its case.",
+ "report": "I built Becoming.Equilibria as a core module (Init and core modules only). It is 1141 lines with 70 theorems, and the last scratch build ends with unclean [] and with_axioms {} (build-Equilibria.json). I used 10 Lean runs through the queue: 7 builds and 3 lister runs. There is no Mathlib-side file, because MatrixGameSaddle is cut.\n\nWhat is proved:\n- **One notion.** An equilibrium is a profile from which no member can move alone to something better for it, in its own order. A better-response rule rests exactly at the equilibria, with no potential needed. Training.LocalSearch is the one-member case.\n- **Finite improvement, by the stock's laws.** potential_marks makes every potential a Becoming.Marks of every better-response course, so the stock's laws of marked runs apply:\n  - Under a potential bounded by B, every course reaches an equilibrium within B − Φ p steps and stays there (kernel stabilizes_within_slack plus LastChange.still_of_fixed_at; with decidable profiles it is still_within).\n  - On listed profiles, a potential gives an equilibrium (Requirement.frontier_exists).\n  - A finite game with no improvement cycle reaches an equilibrium (LastChange.changes_lt).\n  - Change that keeps recurring among finitely many profiles rules out any potential (not_marks).\n- **Two choosers.** Adapters to PureNash and MutualBest. Courses that start on the menus stay on them, so a bounded potential yields a PureNash.\n- **Witnesses:**\n  - Restraint dilemma: every rule reaches both-taking within two steps, and two is attained. Every exact potential is the number taking plus a constant.\n  - Stag hunt: the rule decides which equilibrium is reached. Every exact potential ranks hare-hare above stag-stag, while stagPot ranks stag-stag on top.\n  - Matching pennies: no equilibrium, no potential, and a rule that cycles with period 4.\n  - Coordination: simultaneous revision cycles even though an exact potential exists.\n  - Hawk-dove and rock-paper-scissors mark the boundary of pure existence.\n- **Constructive existence without a fixed-point theorem:**\n  - symmetric_two_act_pure and symmetric_two_act_equilibrium.\n  - two_by_two_equilibrium: every 2×2 game with Nat pays has a pure equilibrium or a fully mixed one. half_mix is a case of it.\n- **LPO calibration:** equilibrium_of_lpo, best_choice_iff_lpo and rule_iff_lpo.\n- **One-dimensional Sperner:** parity_telescope, derived from Gluing.Cycle.telescope by a double count, and sperner_one.\n\nThis answers 05's \"Not shown\" only for these classes, not for Optimum.MutualBest.\n\nTests:\n- (1) and (3a) to (3f) passed.\n- (2) passed on the lister output (lister/lister-out.txt): every named call is there, and no theorem has telescope's type.\n- symm_equilibrium_iff_mutualBest is met by construction; it is an adapter.\n- (4), the reading test, is owed to an independent reader.\n\nTwo scout tellings were false. I checked both counterexamples in Lean (stagPot, and the pure hawk-dove profile) and pushed each to the form that holds.\n\nFollowing the brief, I did not run the full suite or any gate."
+}

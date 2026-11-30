@@ -1,0 +1,39 @@
+{"name": "Becoming.NoFreeSearch.adaptive_fresh", "uses": ["Becoming.NoFreeSearch.ordered_fresh", "Becoming.NoFreeSearch.swap_last", "Becoming.NoFreeSearch.three_distinct"]}
+{"name": "Becoming.NoFreeSearch.asked_zero", "uses": ["Becoming.NoFreeSearch.extend_indicator", "Becoming.NoFreeSearch.run_history", "Becoming.NoFreeSearch.run_reads", "Becoming.total_congr", "Becoming.total_eq_zero"]}
+{"name": "Becoming.NoFreeSearch.blind_needed", "uses": ["Becoming.FreeMass.half_given_blind", "Becoming.FreeMass.tables_length", "Becoming.Naturals.two_pow_pos", "Becoming.add_right_cancel", "Becoming.total_congr", "Becoming.total_ones"]}
+{"name": "Becoming.NoFreeSearch.blind_of_unread", "uses": []}
+{"name": "Becoming.NoFreeSearch.dependence_wall", "uses": []}
+{"name": "Becoming.NoFreeSearch.distinct_of_cover", "uses": ["Becoming.ListTests.append_assoc", "Becoming.ListTests.length_append", "Becoming.ListTests.mem_append_iff", "Becoming.length_le_of_sub", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.NoFreeSearch.extend_indicator", "uses": ["Becoming.NoFreeSearch.run_history"]}
+{"name": "Becoming.NoFreeSearch.firstNotIn_spec", "uses": ["Becoming.NoFreeSearch.mem_of_askedB", "Becoming.NoFreeSearch.not_mem_of_askedB", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.NoFreeSearch.fresh_distinct", "uses": ["Becoming.NoFreeSearch.distinct_of_cover", "Becoming.NoFreeSearch.history_keys", "Becoming.NoFreeSearch.history_length", "Becoming.length_map"]}
+{"name": "Becoming.NoFreeSearch.fresh_on_runs", "uses": ["Becoming.NoFreeSearch.history_length", "Becoming.NoFreeSearch.history_listed"]}
+{"name": "Becoming.NoFreeSearch.half_given_unread", "uses": ["Becoming.FreeMass.half_given_blind", "Becoming.NoFreeSearch.blind_of_unread"]}
+{"name": "Becoming.NoFreeSearch.half_on_three", "uses": ["Becoming.FreeMass.half_given_blind"]}
+{"name": "Becoming.NoFreeSearch.history_keys", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.NoFreeSearch.history_length", "uses": []}
+{"name": "Becoming.NoFreeSearch.history_listed", "uses": ["Becoming.NoFreeSearch.history_length", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.NoFreeSearch.inOrder_fresh", "uses": ["Becoming.NoFreeSearch.ordered_fresh", "Becoming.NoFreeSearch.three_distinct"]}
+{"name": "Becoming.NoFreeSearch.mem_of_askedB", "uses": []}
+{"name": "Becoming.NoFreeSearch.mixed_performance", "uses": ["Becoming.Loops.total_mul_const", "Becoming.NoFreeSearch.performance_eq", "Becoming.Routes.total_joinMap", "Becoming.total_congr", "Becoming.total_congr_on", "Becoming.total_map", "Becoming.total_mul", "Becoming.total_swap"]}
+{"name": "Becoming.NoFreeSearch.not_mem_of_askedB", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.NoFreeSearch.ordered_fresh", "uses": ["Becoming.NoFreeSearch.ordered_fresh_at"]}
+{"name": "Becoming.NoFreeSearch.ordered_fresh_at", "uses": ["Becoming.NoFreeSearch.firstNotIn_spec", "Becoming.length_le_of_sub", "Becoming.length_map"]}
+{"name": "Becoming.NoFreeSearch.performance_eq", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.mass_single", "Becoming.NoFreeSearch.values_length", "Becoming.NoFreeSearch.values_uniform", "Becoming.TypicalRuns.distinct_courses", "Becoming.Typicality.mem_courses_iff", "Becoming.total_congr", "Becoming.total_congr_on", "Becoming.total_mul", "Becoming.total_swap"]}
+{"name": "Becoming.NoFreeSearch.reached_only", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.NoFreeSearch.revisit_wall", "uses": ["Becoming.Naturals.two_pow_pos", "Becoming.NoFreeSearch.asked_zero"]}
+{"name": "Becoming.NoFreeSearch.run_agree", "uses": []}
+{"name": "Becoming.NoFreeSearch.run_history", "uses": []}
+{"name": "Becoming.NoFreeSearch.run_reads", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.NoFreeSearch.same_performance", "uses": ["Becoming.NoFreeSearch.performance_eq"]}
+{"name": "Becoming.NoFreeSearch.swap_last", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.NoFreeSearch.three_distinct", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.NoFreeSearch.uniform_on_three", "uses": []}
+{"name": "Becoming.NoFreeSearch.unlisted_unseen", "uses": ["Becoming.NoFreeSearch.extend_indicator", "Becoming.NoFreeSearch.unlisted_zero", "Becoming.total_congr"]}
+{"name": "Becoming.NoFreeSearch.unlisted_wall", "uses": ["Becoming.Naturals.two_pow_pos", "Becoming.NoFreeSearch.history_length", "Becoming.NoFreeSearch.ordered_fresh_at", "Becoming.NoFreeSearch.unlisted_unseen"]}
+{"name": "Becoming.NoFreeSearch.unlisted_zero", "uses": ["Becoming.FreeMass.tables_cons", "Becoming.total_add", "Becoming.total_congr"]}
+{"name": "Becoming.NoFreeSearch.values_count", "uses": ["Becoming.FreeMass.half_given_blind", "Becoming.FreeMass.tables_length", "Becoming.NoFreeSearch.extend_indicator", "Becoming.NoFreeSearch.values_stay", "Becoming.nil_of_length_zero", "Becoming.total_congr", "Becoming.total_ones"]}
+{"name": "Becoming.NoFreeSearch.values_length", "uses": []}
+{"name": "Becoming.NoFreeSearch.values_stay", "uses": ["Becoming.ListTests.mem_map_of", "Becoming.NoFreeSearch.run_agree", "Becoming.NoFreeSearch.run_history"]}
+{"name": "Becoming.NoFreeSearch.values_uniform", "uses": ["Becoming.NoFreeSearch.values_count", "Becoming.add_sub_of_le"]}
+{"name": "Becoming.NoFreeSearch.values_uniform_iff", "uses": ["Becoming.ListTests.mem_map_iff", "Becoming.Naturals.two_pow_pos", "Becoming.NoFreeSearch.asked_zero", "Becoming.NoFreeSearch.mem_of_askedB", "Becoming.NoFreeSearch.not_mem_of_askedB", "Becoming.NoFreeSearch.unlisted_unseen", "Becoming.NoFreeSearch.values_uniform"]}

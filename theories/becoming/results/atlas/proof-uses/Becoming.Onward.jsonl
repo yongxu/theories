@@ -23,6 +23,7 @@
 {"name": "Becoming.Onward.run_of_returning", "uses": ["Becoming.Branching.Returns.run", "Becoming.Onward.run_of_reach"]}
 {"name": "Becoming.Onward.run_of_trace", "uses": ["Generative.Trace.brecOn"]}
 {"name": "Becoming.Onward.runs_iff_dependentChoice", "uses": ["Becoming.Onward.moveOf_eq", "Becoming.Run.step"]}
+{"name": "Becoming.Onward.searchFrom_first", "uses": ["Becoming.Onward.searchFrom._proof_2"]}
 {"name": "Becoming.Onward.searchedRun_start", "uses": []}
 {"name": "Becoming.Onward.searchedRun_within", "uses": ["Becoming.Lasting.runOf_within"]}
 {"name": "Becoming.Onward.unbounded_of_run", "uses": ["Becoming.Onward.continues_of_run"]}

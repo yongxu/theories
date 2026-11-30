@@ -1,0 +1,302 @@
+{
+ "lane": "bifurcation",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/overlay/Becoming/Hysteresis.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/FoldBifurcation.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/build-Hysteresis.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/build-FoldBifurcation.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/checks.py",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/run6.err",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/run7.out",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/run8.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/prev/Hysteresis.round1.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/prev/FoldBifurcation.round1.lean"
+ ],
+ "modules": [
+  "Becoming.Hysteresis (core, Init-only, imports Becoming.DrawHistory and Becoming.HistoryIdeals)",
+  "Becoming.FoldBifurcation (Mathlib side, file FoldBifurcation.lean, imports the landed lib SlowingDown)"
+ ],
+ "theorems": [
+  {
+   "name": "Hysteresis.kept_below_iff",
+   "module": "Becoming.Hysteresis",
+   "statement": "trans, mono, dominated by an admissible edge e (no reflexivity): Kernel (disturbed f adm) (rel · a) a ↔ rel a a ∧ rel (f a e) a",
+   "calls": "Reach.refl, Reach.of_step, below_closed, Viability.certificate_disturbed_iff, Viability.Certificate.kernel"
+  },
+  {
+   "name": "Hysteresis.history_below_iff_edge",
+   "module": "Becoming.Hysteresis",
+   "statement": "trans, mono, dominated, adm e, rel v v: (∀ admissible d, ∀ k ≤ n, rel (history f v d k) θ) ↔ ∀ k ≤ n, rel (orbit (f · e) v k) θ (helper, uncalled)",
+   "calls": "history_const, history_below_orbit (Lasting.below_orbit)"
+  },
+  {
+   "name": "Hysteresis.history_below_orbit / history_below_orbit_upto / history_add / history_clip / history_const",
+   "module": "Becoming.Hysteresis",
+   "statement": "Under draws dominated by e (always, resp. before T), rel (history f v d n) (orbit (f · e) w n) from rel v w; history splits at T; clipping keeps the history up to T",
+   "calls": "Lasting.below_orbit, obs_prefix_lockstep"
+  },
+  {
+   "name": "Hysteresis.lowKeptFrom_exact / highLostAt_exact",
+   "module": "Becoming.Hysteresis",
+   "statement": "lowers ⇒ ∀ H ≤ hi, (f a H ≤ a ↔ lowKeptFrom f a hi ≤ H) and (b ≤ f b H ↔ H < highLostAt f b hi)",
+   "calls": "RegimeMargin.leading_exact"
+  },
+  {
+   "name": "Hysteresis.rise_needs_draw_below / fall_needs_draw_at_least",
+   "module": "Becoming.Hysteresis",
+   "statement": "mono, lowers: history T ≤ a (with lowKeptFrom ≤ hi) and a < history (T+k) ⇒ ∃ j < k, Hs (T+j) < lowKeptFrom f a hi; b ≤ history T and history (T+k) < b ⇒ ∃ j < k, highLostAt f b hi ≤ Hs (T+j)",
+   "calls": "lowKeptFrom_exact, highLostAt_exact"
+  },
+  {
+   "name": "Hysteresis.band_low_iff / band_high_iff",
+   "module": "Becoming.Hysteresis",
+   "statement": "mono, lowers, L ≤ U, L ≤ hi: Kernel [L,U] (· ≤ a) a ↔ lowKeptFrom f a hi ≤ L; L ≤ U ≤ hi: Kernel [L,U] (b ≤ ·) b ↔ U < highLostAt f b hi",
+   "calls": "kept_below_iff (at ≤ and at its converse), lowKeptFrom_exact, highLostAt_exact"
+  },
+  {
+   "name": "Hysteresis.band_iff_thresholds",
+   "module": "Becoming.Hysteresis",
+   "statement": "mono, lowers, L ≤ U ≤ hi: (Kernel low a ∧ Kernel high b) ↔ (lowKeptFrom f a hi ≤ L ∧ U < highLostAt f b hi), the conjunction of the two halves",
+   "calls": "band_low_iff, band_high_iff"
+  },
+  {
+   "name": "Hysteresis.settles_low / settles_high",
+   "module": "Becoming.Hysteresis",
+   "statement": "Step at Hc keeps [0,hi], b ≤ hi, f b Hc ≤ b, no Hc-rest in (a,b], hi ≤ T, x ≤ b, draws ≥ Hc before T ⇒ history T ≤ a; mirror at Hr (a ≤ hi, a ≤ f a Hr, no Hr-rest in [a,b)) ⇒ b ≤ history T",
+   "calls": "history_below_orbit_upto, rest_from (BandRest.rests_on_band), orbit_le_start / start_le_orbit (BandRest.keeps_one_way), orbit_within"
+  },
+  {
+   "name": "Hysteresis.band_loop_low / band_loop_high",
+   "module": "Becoming.Hysteresis",
+   "statement": "settles_low premises, L ≤ hi, lowKeptFrom ≤ L, later draws ≥ L ⇒ ∀ k, history (T+k) ≤ a; settles_high premises, U ≤ hi, U < highLostAt, later draws ≤ U ⇒ ∀ k, b ≤ history (T+k)",
+   "calls": "settles_low / settles_high, below_closed, Viability.certificate_never_leaves, history_add, lowKeptFrom_exact / highLostAt_exact"
+  },
+  {
+   "name": "Hysteresis.regime_order / inflow_floor / regime_history_floor",
+   "module": "Becoming.Hysteresis",
+   "statement": "z + g z monotone ⇒ RegimeMargin.step g keeps the order in x and falls in H; g 0 ≤ step g H x; g 0 ≤ history (regime g) x Hs n for n ≥ 1",
+   "calls": "Naturals.sub_antitone"
+  },
+  {
+   "name": "Hysteresis.regime_inflow_kept_iff / regime_held_iff / regime_lowKeptFrom_iff / regime_highLostAt_iff / underDraws_eq_history",
+   "module": "Becoming.Hysteresis",
+   "statement": "step g H (g 0) ≤ g 0 ↔ (g 0 ≤ H ∨ g (g 0 − H) ≤ H); H ≤ b: b ≤ step g H b ↔ H ≤ g (b − H); ordered: the thresholds read off giving; DrawHistory.underDraws g Hs x n = history (regime g) x Hs n",
+   "calls": "DrawHistory.to_inflow, lowKeptFrom_exact, highLostAt_exact, regime_order"
+  },
+  {
+   "name": "Hysteresis.inflow_left_upward",
+   "module": "Becoming.Hysteresis",
+   "statement": "ordered g, g 0 ≤ hi, underDraws at T = g 0: lowKeptFrom (regime g) (g 0) hi ≤ g 0 ∧ (underDraws (T+k) ≠ g 0 → g 0 < it ∧ ∃ j < k, Hs (T+j) < lowKeptFrom)",
+   "calls": "rise_needs_draw_below, regime_lowKeptFrom_iff, inflow_floor, underDraws_eq_history"
+  },
+  {
+   "name": "Hysteresis.lost_draw_decided_iff_lpo",
+   "module": "Becoming.Hysteresis",
+   "statement": "(∀ f monotone and lowering, ∀ b, (∃ F, ∀ H, (b ≤ f b H ↔ H < F)) ∨ ∀ H, b ≤ f b H) ↔ LPO",
+   "calls": "HistoryIdeals.least_true_or_below, Clear.cases, Clear.mono, Clear.or_first, Clear.false_before"
+  },
+  {
+   "name": "Hysteresis.falls_at_most",
+   "module": "Becoming.Hysteresis",
+   "statement": "(∀ y ≥ b, y ≤ f y + d) ⇒ ∀ n, b + d n ≤ x → b ≤ orbit f x n ∧ x ≤ orbit f x n + d n",
+   "calls": "le_of_add_le_add_right (Prelude)"
+  },
+  {
+   "name": "Hysteresis.regime_not_before",
+   "module": "Becoming.Hysteresis",
+   "statement": "Y ≤ H, (∀ z, b ≤ z + H → Y ≤ g z) ⇒ ∀ n, b + (H − Y) n ≤ x → b ≤ orbit (RegimeMargin.step g H) x n",
+   "calls": "falls_at_most, CoreHelpers.le_sub_add_nat, Naturals.add_sub_of_le"
+  },
+  {
+   "name": "Hysteresis.plateau_passage (was peak_passage)",
+   "module": "Becoming.Hysteresis",
+   "statement": "g z = Y on b ≤ z+H ≤ x, Y ≤ H ≤ b: (∀ k ≤ n, b ≤ orbit (step g H) x k) ↔ b + (H − Y) n ≤ x",
+   "calls": "plateau_orbit, plateau_above (internal), Nat.mul_le_mul_left"
+  },
+  {
+   "name": "Hysteresis.Hump.{ordered, keeps, thresholds, rests, runs}",
+   "module": "Becoming.Hysteresis",
+   "statement": "z + giving z monotone; lowKeptFrom 1 = 1, highLostAt 8 = 5; rests ≤ 8 under draws 0..5 are {8},{1,8},{1,3,8},{1,5,8},{1,7,8},{1}; runs 8,7,5,1,1 and 1,3,7,8,8",
+   "calls": "all_of_check, iff_of_check (RegimeMargin.below_spec), decide"
+  },
+  {
+   "name": "Hysteresis.Hump.basins",
+   "module": "Becoming.Hysteresis",
+   "statement": "For draws 2,3,4 with middle rests 3,5,7: ∀ x ≤ 8, x < r → orbit at step 8 = 1, and r < x → orbit at step 8 = 8",
+   "calls": "all_of_check"
+  },
+  {
+   "name": "Hysteresis.Hump.loop",
+   "module": "Becoming.Hysteresis",
+   "statement": "∀k, 8 ≤ underDraws giving (fun _ => 2) 8 k; underDraws giving up 8 (8+k) = 1; underDraws giving down 1 (8+k) = 8",
+   "calls": "band_high_iff, band_loop_low, band_loop_high, Viability.never_leaves_iff_kernel, regime_history_floor, history_within, underDraws_eq_history"
+  },
+  {
+   "name": "Hysteresis.Hump.leaving_needs",
+   "module": "Becoming.Hysteresis",
+   "statement": "∀ Hs k, 1 < underDraws giving Hs 1 k → ∃ j < k, Hs j = 0; ∀ Hs k, underDraws giving Hs 8 k < 8 → ∃ j < k, 5 ≤ Hs j",
+   "calls": "rise_needs_draw_below, fall_needs_draw_at_least, thresholds, underDraws_eq_history"
+  },
+  {
+   "name": "Hysteresis.Hump.first_rise",
+   "module": "Becoming.Hysteresis",
+   "statement": "From 1 under 1,1,1,0: history 1..3 = 1, history 4 = 3; the only j < 4 with firstRise j = 0 is 3",
+   "calls": "decide"
+  },
+  {
+   "name": "Hysteresis.Sharper.leaving_needs_nothing",
+   "module": "Becoming.Hysteresis",
+   "statement": "giving 2,1,1,0…: lowKeptFrom (regime giving) 2 2 = 1, step 1 2 = 2, step 0 2 = 3, and ∀ Hs k, underDraws giving Hs 2 k ≠ 2 → ∃ j < k, Hs j = 0",
+   "calls": "inflow_left_upward, Sharper.ordered"
+  },
+  {
+   "name": "Hysteresis.LoopWall.no_draw_threshold",
+   "module": "Becoming.Hysteresis",
+   "statement": "∀ H ≤ 4, (8 ≤ step Loop.giving H 8 ↔ H ∈ {0,2,3}); ∀ F, ¬ ∀ H ≤ 4, (8 ≤ step H 8 ↔ H < F); z + Loop.giving z not monotone",
+   "calls": "iff_of_check"
+  },
+  {
+   "name": "Hysteresis.LoopWall.band_law_fails",
+   "module": "Becoming.Hysteresis",
+   "statement": "For regime Loop.giving on [2,3]: Kernel (· ≤ 1) 1 ∧ Kernel (8 ≤ ·) 8 ∧ lowKeptFrom 1 8 = 1 ∧ highLostAt 8 8 = 1",
+   "calls": "Viability.Certificate.kernel, Viability.certificate_disturbed_iff, DrawHistory.to_inflow, all_of_check"
+  },
+  {
+   "name": "Hysteresis.LoopWall.edge_check_passes_yet_breaks",
+   "module": "Becoming.Hysteresis",
+   "statement": "step 1 1 ≤ 1, step 0 7 ≤ 7, 8 ≤ step 2 8, 8 ≤ step 3 8, yet ∀ L ≤ 1 ≤ U, ¬ Kernel (disturbed (regime Loop.giving) [L,U]) (8 ≤ ·) 8",
+   "calls": "Reach.of_step"
+  },
+  {
+   "name": "Hysteresis.Walls.order_needed",
+   "module": "Becoming.Hysteresis",
+   "statement": "jump: lowers holds, mono fails, lowKeptFrom jump 0 1 = 0, highLostAt jump 2 1 = 2, 2 ≤ jump 2 1, history from 2 under 0,0 is 0, ¬ Kernel [0,1] (2 ≤ ·) 2",
+   "calls": "Reach.of_step, Reach.trans"
+  },
+  {
+   "name": "Hysteresis.Walls.lowering_needed",
+   "module": "Becoming.Hysteresis",
+   "statement": "dip: mono, 2 ≤ dip 2 0, 2 ≤ dip 2 2, dip 2 1 < 2, Kernel [2,2] (· ≤ 0) 0, Kernel [2,2] (2 ≤ ·) 2, highLostAt dip 2 2 = 1",
+   "calls": "kept_below_iff (twice), dip_mono"
+  },
+  {
+   "name": "Hysteresis.Walls.lowering_needed_back",
+   "module": "Becoming.Hysteresis",
+   "statement": "rise: mono, rise 0 0 < rise 0 1, lowKeptFrom rise 0 1 = 0, highLostAt rise 0 1 = 2, ¬ Kernel [1,1] (· ≤ 0) 0",
+   "calls": "Reach.of_step, rise_mono"
+  },
+  {
+   "name": "Hysteresis.Walls.dominated_needed / self_needed",
+   "module": "Becoming.Hysteresis",
+   "statement": "dip on [0,2]: both edge steps keep 2 yet ¬ Kernel (2 ≤ ·) 2; falseRel/toFalse: trans, mono, dominated, rel (f a e) a hold, ¬ rel true true, ¬ Kernel",
+   "calls": "Reach.of_step, Reach.refl"
+  },
+  {
+   "name": "FoldBifurcation.foldStep_hasDerivAt_at",
+   "module": "Becoming.FoldBifurcation",
+   "statement": "HasDerivAt (foldStep h m) (1 − 2 h x) x for every x",
+   "calls": "Mathlib hasDerivAt_pow, HasDerivAt.add/const_mul/const_sub"
+  },
+  {
+   "name": "FoldBifurcation.{foldStep_rest_iff, fold_no_rest, fold_two_rests}",
+   "module": "Becoming.FoldBifurcation",
+   "statement": "h ≠ 0: rest ↔ x² = m; m < 0: no rest; 0 ≤ m: rest ↔ x = √m ∨ x = −√m",
+   "calls": "Real.sq_sqrt"
+  },
+  {
+   "name": "FoldBifurcation.fold_node_multiplier_iff",
+   "module": "Becoming.FoldBifurcation",
+   "statement": "h > 0, m > 0: |1 − 2h√m| < 1 ↔ h√m < 1",
+   "calls": ""
+  },
+  {
+   "name": "FoldBifurcation.fold_rests_stability",
+   "module": "Becoming.FoldBifurcation",
+   "statement": "h > 0, m > 0, h√m < 1: √m rest with derivative 1 − 2h√m, |·| < 1; −√m rest with derivative 1 + 2h√m > 1",
+   "calls": "SlowingDown.foldStep_rest, foldStep_hasDerivAt_at (both branches), fold_node_multiplier_iff"
+  },
+  {
+   "name": "FoldBifurcation.foldStep_sub_sqrt / foldStep_add_sqrt",
+   "module": "Becoming.FoldBifurcation",
+   "statement": "m ≥ 0: foldStep x − √m = (x − √m)(1 − h(x + √m)); foldStep x + √m = (x + √m)(1 − h(x − √m))",
+   "calls": "Real.sq_sqrt"
+  },
+  {
+   "name": "FoldBifurcation.fold_node_draws_closer / fold_saddle_pushes_away",
+   "module": "Becoming.FoldBifurcation",
+   "statement": "m ≥ 0, 0 < h(x+√m) < 2, x ≠ √m ⇒ |foldStep x − √m| < |x − √m|; h > 0, m ≥ 0, x < √m, x ≠ −√m ⇒ |x + √m| < |foldStep x + √m|",
+   "calls": "foldStep_sub_sqrt, foldStep_add_sqrt"
+  },
+  {
+   "name": "FoldBifurcation.fold_bottleneck / fold_bottleneck_exits",
+   "module": "Becoming.FoldBifurcation",
+   "statement": "h > 0, m < 0: n·2h(−m) ≤ 2√(−m) → −√(−m) ≤ foldStep^[n] √(−m); ∃ n ≤ 2/(h√(−m)) + 1 with foldStep^[n] √(−m) < −√(−m)",
+   "calls": "foldStep_eq, Nat.floor_le, Nat.lt_floor_add_one"
+  }
+ ],
+ "build": {
+  "runs": 8,
+  "unclean": "[] (run 7, the final core run; run 6 failed on one decide in my first Sharper witness, which I fixed)",
+  "with_axioms": "{} (83 declarations, 68 theorems)",
+  "theorem_count": 81,
+  "mathlib_clean": "yes: lake env lean exit 0 with no messages, no sorry and no private (13 theorems, run 8)"
+ },
+ "tests": [
+  {
+   "test": "(1) Hump witness numbers: thresholds 1 and 5, rests by draw, runs 8,7,5,1,1 and 1,3,7,8,8",
+   "result": "passed",
+   "why": "Decided in Lean against the definitions and rerun in Python. Both agree."
+  },
+  {
+   "test": "(2 amended) band_iff_thresholds against invariance, ordered giving",
+   "result": "passed",
+   "why": "Proved in Lean, now as the conjunction of band_low_iff and band_high_iff. Python: 143,010 configurations, 0 mismatches."
+  },
+  {
+   "test": "(2 negative half, frozen) on DrawHistory.Loop the edge check passes yet the band breaks at (1,8,1,2),(1,8,1,3),(7,8,0,2),(7,8,0,3)",
+   "result": "passed",
+   "why": "Lean: LoopWall.edge_check_passes_yet_breaks. Python finds exactly these four. As the reader said, this tests the one-step check, not the headline: on these bands both sides of the headline are false."
+  },
+  {
+   "test": "Headline walls (added for F1): dip (0,2,2,2,2), jump (0,2,0,1,1), rise (0,0,1,1,1), Loop (1,8,2,3,8)",
+   "result": "passed",
+   "why": "Lean: Walls.lowering_needed, Walls.order_needed, Walls.lowering_needed_back and LoopWall.band_law_fails. Python gives (lhs, rhs) = (T,F), (F,T), (F,T), (T,F) and 11 headline mismatches on Loop.giving, matching the reader."
+  },
+  {
+   "test": "Necessity on the Hump: from 1 under (1,1,1,0), first above 1 at step 4, after draw 0 < lowKeptFrom = 1",
+   "result": "passed",
+   "why": "The run values and the uniqueness of j = 3 are decided (Hump.first_rise). The call that only met the test by construction is gone. The law now does work in Hump.leaving_needs, over every schedule."
+  },
+  {
+   "test": "(3) walls compute: 0,0 takes 2 to 3 to 0; draw 1 sends 2 to 0 while draws 0 and 2 keep it",
+   "result": "passed",
+   "why": "Decided in Walls.order_needed and Walls.lowering_needed."
+  },
+  {
+   "test": "(4) fold exit times within [1/(h√|m|), 2/(h√|m|)+1]",
+   "result": "passed",
+   "why": "Python: 158, 1571, 15708 and 16, all in band. Lean proves both bounds in general."
+  },
+  {
+   "test": "F4 basins and F11 strict sharpening (added)",
+   "result": "passed",
+   "why": "Lean decides Hump.basins over every start up to 8 and proves Sharper.leaving_needs_nothing over all schedules. Python agrees: basins hold, and over schedules up to length 6 no level leaves without a draw of 0."
+  },
+  {
+   "test": "(5) Rule 2 hysteresis test design on measured stock",
+   "result": "not-run",
+   "why": "Design only, held under Ren's hold of 6 November."
+  }
+ ],
+ "failed_statements": [
+  {
+   "original": "Critic's kept_below_iff: (trans) (edge) (mono) (dominated) ⊢ Kernel (disturbed f adm) (fun x => rel x a) a ↔ rel (f a e) a, with no reflexivity premise",
+   "counterexample": "Walls.self_needed, checked in Lean. V = Bool, P = Unit, rel x y := x = false, f _ _ := false, adm := True, a := true. trans, mono, dominated and rel (f a e) a all hold, yet rel true true fails, so true is not in the kernel.",
+   "end_form": "kept_below_iff: Kernel ↔ rel a a ∧ rel (f a e) a, with no reflexivity premise at all (the reader's end form). Round one's global refl is gone; band_low_iff and band_high_iff supply Nat.le_refl."
+  }
+ ],
+ "taken_and_left": "F1 taken. I added headline walls: Walls.order_needed (jump, backward fails without mono), Walls.lowering_needed (dip, forward fails without lowers) and the new Walls.lowering_needed_back (backward fails without lowers). LoopWall.band_law_fails does the same for the regime's order premise. The old edge-check walls are retold as walls of kept_below_iff: dominated_needed, and edge_check_passes_yet_breaks, where the headline holds with both sides false.\nF2 taken: the exact iff, with history_below_iff_edge needing only rel v v.\nF3 and F9: docstrings fixed.\nF4 taken: basins is a bounded check over all starts up to 8.\nF5 taken: fold_node_multiplier_iff, plus the one-step distance laws through the factorizations. 'Stable' is now told as multipliers and one-step facts, and convergence is not claimed.\nF6 taken: both fold derivatives now come from foldStep_hasDerivAt_at. SlowingDown.foldStep_hasDerivAt and RegimeMargin.not_before are recorded as cases by reading, for the landing note. falls_at_most is now called by the new regime_not_before.\nF7 taken: scale_le is replaced by Nat.mul_le_mul_left. history_below_iff_edge stays an uncalled helper, and its docstring says so.\nF8 taken: renamed plateau_passage, with the premise renamed flat.\nF10 taken: the redundant call is dropped. Hump.leaving_needs applies both necessity laws over every schedule.\nF11 taken. band_loop is split into band_loop_low and band_loop_high, with keeps only at Hc and Hr, a ≤ hi, and only later draws ≥ L (or ≤ U). Each band half is its own iff. band_iff_thresholds is kept as their conjunction, because it is the frozen headline. The strict-sharpening witness is Sharper.leaving_needs_nothing.\nF12: this report is under 400 words.\nLeft: the Viability re-check after round-a-joins lands (critic item 7), and an unproved separate statement that the forward direction needs no mono.",
+ "stacked_on": "none (WD's Reversal.two_rest_cost at 521e0815b is cited by name only)",
+ "doubts": "- I ran only selected checks: two core scratch builds (one failed, one clean), one Mathlib compile and the Python rerun. I deferred the full suite, core run and gate on purpose.\n- I did not print the Mathlib-side axioms. The compile showed no sorry warning, and the file uses only Mathlib.\n- That not_before and SlowingDown.foldStep_hasDerivAt are cases of the new laws is a reading, not a proof term.\n- band_iff_thresholds is a conjunction of two independent iffs. I kept it only because it is the frozen headline.\n- Some lines exceed 110 bytes. They contain UTF-8 symbols, so their character counts are lower.\n- The previous round's files are kept in prev/ for comparison.",
+ "report": "Push round on lane bifurcation. Both files build clean. Becoming.Hysteresis ends with unclean [] and with_axioms {} over 83 declarations (68 theorems). FoldBifurcation compiles with no messages (13 theorems). This round used three Lean runs, eight for the lane.\n\nWhat changed:\n- **The edge law is exact.** kept_below_iff is now Kernel ↔ rel a a ∧ rel (f a e) a, with no reflexivity premise. Walls.self_needed shows the conjunct cannot be dropped.\n- **The band law is two independent iffs.** Under draws in [L,U], a is kept exactly when lowKeptFrom ≤ L (band_low_iff). b is kept exactly when U < highLostAt (band_high_iff). band_iff_thresholds is their conjunction, kept as the frozen headline.\n- **Its premises are now shown to do work against the headline itself.**\n  - The jump, which lacks the order, breaks the backward direction.\n  - The dip, which does not fall in the draw, breaks the forward direction. A new rising family breaks the backward one.\n  - On DrawHistory.Loop.giving, both kernels hold on [2,3] while eight's loss threshold is 1. Python finds the reader's 11 mismatches.\n  - The old edge-check walls stay, as walls of kept_below_iff.\n- **The loop is split into band_loop_low and band_loop_high, with exact premises.** Later draws need only be ≥ L, or ≤ U.\n- **Necessity does work on the witness.** Hump.leaving_needs holds over every schedule: a rise from 1 needs a draw 0, and a fall from 8 needs a draw ≥ 5. Sharper.leaving_needs_nothing shows the sharpening of leaving_needs_a_lower_draw is strict, with threshold 1 below inflow 2.\n- **Hump.basins** is decided over every start up to 8.\n- **falls_at_most is now called.** regime_not_before says there is no fall below b while b + (H−Y)n ≤ x, where giving is at least Y. RegimeMargin.not_before is its Y = 0 case, as a reading.\n- **Smaller fixes.** peak_passage is renamed plateau_passage. scale_le is replaced by Nat.mul_le_mul_left. Two docstrings are fixed.\n- **Fold.** Both derivatives come from foldStep_hasDerivAt_at, and |1−2h√m| < 1 ↔ h√m < 1. The step factors through each rest. So one step draws x with 0 < h(x+√m) < 2 closer to √m, and pushes points below √m away from −√m. Convergence is not claimed.\n\nOne frozen statement failed: the critic's kept_below_iff without reflexivity. Its end form is the exact iff above.\n\nChecks run: the core scratch build, the Mathlib single-file compile, and the Python rerun. That covers frozen tests 1–4, the new walls, basins and the strict sharpening. The full suite, core run and gate were deferred on purpose, so this is selected evidence, not a full pass."
+}

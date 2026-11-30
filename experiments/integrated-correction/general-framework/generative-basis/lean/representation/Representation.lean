@@ -385,8 +385,9 @@ variable {A : Type*} [NormedRing A]
 
 /-- **The rate of a web.** For the step `M` of a web of conditions (the difference kept with
 factor `a` and returned with strengths `S`, `M = a I + S`, in any normed ring of such steps), the
-least `‖M ^ k‖ ^ (1 / k)` over the steps `k ≥ 1`. By Gelfand's formula it is the spectral radius of
-`M`; one condition's rate is `|a + r|` (`rate_real`). -/
+least `‖M ^ k‖ ^ (1 / k)` over the steps `k ≥ 1`. By Gelfand's formula, which is not proved here,
+it is the spectral radius of `M`; for real matrices the half that bounds every eigenvalue's modulus
+by the rate is `Perron.eigen_abs_le_rate`. One condition's rate is `|a + r|` (`rate_real`). -/
 noncomputable def rate (M : A) : ℝ :=
   ⨅ k : ℕ, ‖M ^ (k + 1)‖ ^ ((1 : ℝ) / (k + 1))
 

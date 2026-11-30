@@ -1,0 +1,354 @@
+{
+  "schema_version": 2,
+  "id": "falling-exactly-off-what-returns",
+  "title": {
+    "en": "A reading falling exactly off what returns"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "statement": {
+    "en": "With return decided, a determined law has a whole-number reading never rising, zero exactly on what returns and falling exactly off it, exactly where every course meets it; a listed, decided process has one falling exactly at steps that cannot be undone, exactly where none starts from what returns."
+  },
+  "laws": [
+    {
+      "en": "For any process, a whole-number reading that never rises along a step has one value at configurations that reach each other, with no list and no decision. Under a determined law a configuration returns exactly where its step can be undone, so such a reading is level at every step from a returning configuration.",
+      "declarations": [
+        "Becoming.ConleySplit.level_where_undone",
+        "Becoming.ConleySplit.law_returns_iff_reach",
+        "Becoming.ConleySplit.level_where_returns"
+      ]
+    },
+    {
+      "en": "For a decided target under a determined law, every course meets it exactly where some whole-number reading falls at every step from outside it. With the target absorbing, every course meets it within n steps exactly where some reading is at most n, never rises, is zero exactly on the target and falls exactly off it (the bounded count of steps); with no bound, the same less the first condition (the first entry).",
+      "declarations": [
+        "Becoming.ConleySplit.meets_iff_falls",
+        "Becoming.ConleySplit.entry_split",
+        "Becoming.ConleySplit.entry_split_iff",
+        "Becoming.ConleySplit.entry_time",
+        "Becoming.ConleySplit.entryAt",
+        "Becoming.ConleySplit.entryAt_first",
+        "Becoming.ConleySplit.first_entry_split",
+        "Becoming.ConleySplit.entry_split_iff_eventually"
+      ]
+    },
+    {
+      "en": "Under a determined law with returning decided, every course meets a returning configuration exactly where some whole-number reading never rises, is zero exactly where the configuration returns and falls along a step exactly where it does not. No list is used; counting down on the natural numbers has such a reading.",
+      "declarations": [
+        "Becoming.ConleySplit.split_iff_enters",
+        "Becoming.ConleySplit.Pred.split"
+      ]
+    },
+    {
+      "en": "With equality decided and every configuration listed, the number of steps to a returning configuration is such a reading, at most the list's length. It is the first step at which the course returns, and at most the number of reached configurations that do not return, which is below the list's length; on four configurations the bound is attained.",
+      "declarations": [
+        "Becoming.ConleySplit.returnsDecided",
+        "Becoming.ConleySplit.returnRank",
+        "Becoming.ConleySplit.returning_split",
+        "Becoming.ConleySplit.returnRank_entry",
+        "Becoming.ConleySplit.returnRank_bound",
+        "Becoming.ConleySplit.Chain4.bound_attained"
+      ]
+    },
+    {
+      "en": "A course that never meets a returning configuration admits no whole-number reading falling at every step from a configuration that does not return. So under counting on, where equality is decided and nothing returns, no reading both never rises and falls exactly where the configuration does not return.",
+      "declarations": [
+        "Becoming.ConleySplit.no_fall_off_return",
+        "Becoming.ConleySplit.succ_no_split"
+      ]
+    },
+    {
+      "en": "If every law on a type has a reading falling along a step exactly where the configuration does not return, any two configurations are unequal or not unequal; if every law has one zero exactly where the configuration returns, any two are equal or unequal. On a listed type with apartness decided, every law has a split whose zero clause is not not returning.",
+      "declarations": [
+        "Becoming.ConleySplit.split_needs_wem",
+        "Becoming.ConleySplit.zero_level_decides",
+        "Becoming.ConleySplit.split_of_apartness"
+      ]
+    },
+    {
+      "en": "For a process over listed configurations with equality and steps decided, reach is decided, and the number of listed configurations reached is at most the list's length, never rises along a course and falls along it exactly where the course cannot be undone, so it is constant where configurations reach each other. Under a determined law it falls exactly where the configuration does not return.",
+      "declarations": [
+        "Becoming.ConleySplit.reachB_iff",
+        "Becoming.ConleySplit.reach_decided",
+        "Becoming.ConleySplit.reachCount",
+        "Becoming.ConleySplit.reach_along",
+        "Becoming.ConleySplit.reach_split",
+        "Becoming.ConleySplit.reachCount_component",
+        "Becoming.ConleySplit.law_split"
+      ]
+    },
+    {
+      "en": "There, some reading never rises, falls along a step exactly where the step cannot be undone and is zero exactly where the configuration returns, exactly where no configuration returns while having a step that cannot be undone (a juncture for itself); the proof builds it as the count of reached configurations that do not both lead back and return. A determined law has no juncture, so each listed law has one.",
+      "declarations": [
+        "Becoming.ConleySplit.zero_split_iff_no_juncture",
+        "Becoming.ConleySplit.no_zero_split_of_lost",
+        "Becoming.ConleySplit.strayCount",
+        "Becoming.ConleySplit.closed_along",
+        "Becoming.ConleySplit.returns_of_mutual",
+        "Becoming.ConleySplit.law_no_juncture",
+        "Becoming.ConleySplit.law_zero_split"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Level: any process on configurations of any kind, and any whole-number reading that never rises along a step; no list and no decision."
+    },
+    {
+      "en": "A decided target (DecidablePred) under a determined law next : S → S. The bounded and first-entry splits also take the target absorbing (Law.Absorbing), the bounded one every course meeting it within n steps; meets_iff_falls takes no absorbing premise."
+    },
+    {
+      "en": "The split of a determined law: returning decided (DecidablePred (Law.Returns T)), with no list. The listed forms take decidable equality (DecidableEq S) and a list holding every configuration (every : ∀ x, x ∈ all)."
+    },
+    {
+      "en": "Calibration: split_needs_wem and zero_level_decides assume a split of every law on the type, with no list; split_of_apartness assumes apartness decided (∀ a b, Decidable (¬ a = b)) and a list holding every configuration."
+    },
+    {
+      "en": "The relational split: a process with decidable equality, a list holding every configuration and a Boolean test of its steps (decides : ∀ x y, edge x y = true ↔ ∃ a, P.step x a y). no_zero_split_of_lost uses no list and no decision."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "It is not Conley's theorem: there is no topology, no chain recurrence and no flow, and returning configurations stand in for the chain-recurrent set.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "A reading zero exactly on what returns does not separate one cycle from another: under a law with two fixed points, both read zero.",
+      "kind": "non-implication",
+      "witness": "Becoming.ConleySplit.Merge3.ranks"
+    },
+    {
+      "en": "Decided equality without a list does not give a split: counting on the natural numbers has none.",
+      "kind": "non-implication",
+      "witness": "Becoming.ConleySplit.succ_no_split"
+    },
+    {
+      "en": "On a branching process a returning configuration can have a step along which the count of reached configurations falls, and then no reading is zero exactly on what returns and falls exactly where a step cannot be undone.",
+      "kind": "non-implication",
+      "witness": "Becoming.ConleySplit.Fork3.no_zero_split"
+    },
+    {
+      "en": "Branching does not rule out the zero clause: a process that branches, with no configuration a juncture for itself, has a reading zero exactly on what returns.",
+      "kind": "non-implication",
+      "witness": "Becoming.ConleySplit.Join3.zero_split"
+    },
+    {
+      "en": "That weak excluded middle on equality, as a proposition, gives a split of every law on a listed type is not shown; decided apartness does.",
+      "kind": "scope",
+      "witness": "Becoming.ConleySplit.split_of_apartness"
+    },
+    {
+      "en": "The relational split with the zero clause does not restate the bound by the list's length that the listed determined split carries.",
+      "kind": "scope",
+      "witness": "Becoming.ConleySplit.law_zero_split"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps"
+  ],
+  "validation_scope": {
+    "en": "Focused zero-axiom scratch builds audit Becoming.ConleySplit, alone and joined with row MP's other modules, and the payload's scratch build from the worktree, after the folds (payload-scratch-build.json) at 71 theorems and 95 declarations, every axiom report empty, nothing unclean, no warnings. Decide checks the concrete laws Merge3, Cycle3, Chain4, Fork3 and Join3, and a call lister matched each call a docstring names. Two independent reads and a confirming read checked the statements against their premises."
+  },
+  "next_delta": {
+    "en": "Bind the integrated core receipt to the checked source. Then a reading constant on each class of configurations that reach each other and distinct across classes, falling along every step that cannot be undone, for listed processes with steps decided: the separation of components that Conley's function adds."
+  },
+  "correspondence": {
+    "en": "Conley's fundamental theorem of dynamical systems (C. Conley, Isolated Invariant Sets and the Morse Index, CBMS Regional Conference Series in Mathematics 38, AMS, 1978; locator unverified): a flow on a compact metric space has a complete Lyapunov function, strictly decreasing along orbits off the chain-recurrent set, constant on each chain component and distinct on distinct components. Here steps are discrete, the returning configurations stand in for the chain-recurrent set and the reading takes whole-number values; there is no topology and no separation of components. The first-entry and bounded forms are the completeness of whole-number ranking functions for reaching a decided target, as in termination proofs (R. W. Floyd, Assigning meanings to programs, 1967; locator unverified). Read beside the classification of a finite chain's states (Kemeny and Snell, Finite Markov Chains, 1960; locator unverified), no configuration being a juncture for itself reads as every returning configuration lying in a closed class of mutual reach; that equivalence is a reading, not proved here."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConleySplit.lean",
+  "aliases": [
+    "Becoming.ConleySplit.returning_split",
+    "Becoming.ConleySplit.split_iff_enters",
+    "Becoming.ConleySplit.zero_split_iff_no_juncture"
+  ],
+  "dependencies": [
+    {
+      "id": "market-partial-correction-boundary",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "entry_split_iff and meets_iff_falls go back from a reading to the courses through Lasting.orbit_reaches_iff_variant; entry_split builds the reading from Lasting.hitTime with Lasting.hitTime_of_reaches and Lasting.hitTime_lowers. The calibration reads necessity in the sense of Lasting.numeric_needs_decision."
+      }
+    },
+    {
+      "id": "attraction-is-not-returning",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "returning_split, split_iff_enters and split_of_apartness take the returning configurations as an absorbing target by Law.returning_absorbing."
+      }
+    },
+    {
+      "id": "basins-of-a-determined-law",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "returning_split, returnRank_bound and split_of_apartness use Law.enters_returning_within: within listed configurations every course enters what returns before as many steps as there are configurations."
+      }
+    },
+    {
+      "id": "kept-at-the-length-of-a-list",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "returnsDecided and notReturnsDecided decide returning by Law.returns_iff_reachable_count and a search of the list."
+      }
+    },
+    {
+      "id": "becoming-renewal-reading",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "no_fall_off_return, and through it succ_no_split, is a case of falls_not_recurring: along a course that never returns a reading falling at every step would never rise and fall at arbitrarily late steps."
+      }
+    },
+    {
+      "id": "recurrence-without-premise",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "succ_no_split uses Law.succ_open (nothing returns under counting on); const_returns_iff, used by both calibrations, uses Law.returns_iff."
+      }
+    },
+    {
+      "id": "endpoint-loss-and-return",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "reach_along reads the fall of the count as not_returns_iff_loses: where the course cannot be undone, the start itself is lost."
+      }
+    },
+    {
+      "id": "returning-where-the-course-branches",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The zero clause of the relational split is stated with Branching.Returns."
+      }
+    },
+    {
+      "id": "every-loss-passes-a-juncture",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The zero clause is the absence of Branching.Juncture P x x; law_no_juncture is a case of Branching.Juncture.outcomes_differ, returns_of_mutual of Branching.step_back, and reachB_iff decides reach with Branching.leadsWithin, leadsWithin_sound, leadsWithin_complete and leads_bound."
+      }
+    },
+    {
+      "id": "where-a-run-goes-on",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "entryAt is the search of Onward.searchFrom from 0, accessible by Onward.acc_below."
+      }
+    },
+    {
+      "id": "shared-laws-on-the-grammar",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The counts are the core's «计», with GrammarLaws.count_add_not, GrammarLaws.count_pos_of_mem and GrammarLaws.split_of_count_pos."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "necessarily-drawn-is-not-returning",
+      "detail": {
+        "en": "Every process necessarily draws exactly what does not return; here a whole-number reading falls exactly off what returns, and on a branching process it does so with the zero clause exactly where no returning configuration has a step that cannot be undone."
+      }
+    },
+    {
+      "id": "least-loss-rest",
+      "detail": {
+        "en": "Rest needs a least loss, and falls_not_recurring is its whole-number instance; here that instance is the wall, read off what returns: a course that never returns admits no reading falling at every step."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConleySplit.lean",
+      "role": "proof",
+      "sha256": "2e8053000ca5a4f7e14308fe0f826322093d097d842d3f15b87628b9ecd542c1",
+      "declarations": [
+        "Becoming.ConleySplit.level_where_undone",
+        "Becoming.ConleySplit.law_returns_iff_reach",
+        "Becoming.ConleySplit.level_where_returns",
+        "Becoming.ConleySplit.meets_iff_falls",
+        "Becoming.ConleySplit.entry_split",
+        "Becoming.ConleySplit.entry_split_iff",
+        "Becoming.ConleySplit.entry_time",
+        "Becoming.ConleySplit.entryAt",
+        "Becoming.ConleySplit.entryAt_first",
+        "Becoming.ConleySplit.first_entry_split",
+        "Becoming.ConleySplit.entry_split_iff_eventually",
+        "Becoming.ConleySplit.split_iff_enters",
+        "Becoming.ConleySplit.Pred.split",
+        "Becoming.ConleySplit.returnsDecided",
+        "Becoming.ConleySplit.returnRank",
+        "Becoming.ConleySplit.returning_split",
+        "Becoming.ConleySplit.returnRank_entry",
+        "Becoming.ConleySplit.returnRank_bound",
+        "Becoming.ConleySplit.Chain4.bound_attained",
+        "Becoming.ConleySplit.no_fall_off_return",
+        "Becoming.ConleySplit.succ_no_split",
+        "Becoming.ConleySplit.split_needs_wem",
+        "Becoming.ConleySplit.zero_level_decides",
+        "Becoming.ConleySplit.split_of_apartness",
+        "Becoming.ConleySplit.reachB_iff",
+        "Becoming.ConleySplit.reach_decided",
+        "Becoming.ConleySplit.reachCount",
+        "Becoming.ConleySplit.reach_along",
+        "Becoming.ConleySplit.reach_split",
+        "Becoming.ConleySplit.reachCount_component",
+        "Becoming.ConleySplit.law_split",
+        "Becoming.ConleySplit.zero_split_iff_no_juncture",
+        "Becoming.ConleySplit.no_zero_split_of_lost",
+        "Becoming.ConleySplit.strayCount",
+        "Becoming.ConleySplit.closed_along",
+        "Becoming.ConleySplit.returns_of_mutual",
+        "Becoming.ConleySplit.law_no_juncture",
+        "Becoming.ConleySplit.law_zero_split",
+        "Becoming.ConleySplit.Merge3.ranks",
+        "Becoming.ConleySplit.Cycle3.ranks",
+        "Becoming.ConleySplit.Chain4.ranks",
+        "Becoming.ConleySplit.Chain4.counts",
+        "Becoming.ConleySplit.Chain4.strays",
+        "Becoming.ConleySplit.Fork3.counts",
+        "Becoming.ConleySplit.Fork3.falls_from_returning",
+        "Becoming.ConleySplit.Fork3.no_zero_split",
+        "Becoming.ConleySplit.Join3.no_juncture",
+        "Becoming.ConleySplit.Join3.strays",
+        "Becoming.ConleySplit.Join3.zero_split"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-pieces-from-logic-topology-mathematics-philosophy.md",
+      "role": "provenance",
+      "sha256": "c652ba6ff224ecbb687e3b6a3ba6db70b43c55b7eadf005061ed2c1540163974"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConleySplit.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ConleySplit",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP's conley lane built Becoming.ConleySplit at Ren's word \"let's add them all\" (provenance reference), from the handover critic's amended Conley item; row SY, which had listed Conley, holds no rank and cites this leaf when its tree lands. A first independent read raised eleven findings and a second seven, all resolved: the zero clause was pushed to its exact condition through Branching.Juncture, and the first-entry search folded onto Onward.searchFrom. A confirming read found it ready; law_zero_split's docstring was then narrowed to returning_split's last three clauses."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/conley/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    }
+  ],
+  "text_versions": []
+}

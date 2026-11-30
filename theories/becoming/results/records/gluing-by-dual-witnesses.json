@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "id": "gluing-by-dual-witnesses",
+  "title": {
+    "en": "Dual witnesses for gluing over fields and groups of prime exponent"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "statement": {
+    "en": "Where finitely many contexts each require a sum of additive contributions, a context-free reading exists exactly where no readings of the contexts annihilate every claim's contributions but not the totals: functionals over a field, contributions linear; maps into ℤ/p for groups of prime exponent p."
+  },
+  "laws": [
+    {
+      "en": "Over commutative monoids read into any commutative monoid, with finitely many contexts and claims, additive readings of the contexts whose readings of every claim's contributions total nothing at every value, while those of the required totals do not, exclude every context-free reading.",
+      "declarations": [
+        "DualGluing.noGlobal_of_witness"
+      ]
+    },
+    {
+      "en": "Over a field, with contributions linear maps of vector spaces, no context-free reading exists exactly where linear functionals, one per context, form such a witness. With contributions coefficients times values the functionals are weights on the contexts, the Fredholm alternative.",
+      "declarations": [
+        "DualGluing.values",
+        "DualGluing.values_apply",
+        "DualGluing.noGlobal_iff_dual_witness",
+        "DualGluing.noGlobal_iff_weights"
+      ]
+    },
+    {
+      "en": "For a prime p and modules over the integers mod p, groups of exponent p whose additive maps are linear, additive readings into the integers mod p suffice; at p = 2, readings into two values.",
+      "declarations": [
+        "DualGluing.noGlobal_iff_prime_witness",
+        "DualGluing.noGlobal_iff_two_witness"
+      ]
+    },
+    {
+      "en": "Over abelian groups, no context-free reading exists exactly where additive readings into some abelian group form such a witness. The group is the cokernel of the reading-to-totals map, so the law says no more than that the required totals lie outside its range.",
+      "declarations": [
+        "DualGluing.totals",
+        "DualGluing.totals_apply",
+        "DualGluing.noGlobal_iff_additive_witness"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean's three standard axioms, through Mathlib: propext, Classical.choice and Quot.sound. The choice in Mathlib's separation of a point from a subspace by a functional is not removed."
+    },
+    {
+      "en": "Finitely many contexts and claims, each context's value the finite sum over all claims; every contribution additive: a homomorphism of commutative monoids or groups, or a linear map."
+    },
+    {
+      "en": "Over a field, values and totals in vector spaces over it; over groups of prime exponent, modules over the integers mod p for a prime p."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Completeness with one witness group fixed in advance for every abelian group, characters into ℚ/ℤ, is not stated.",
+      "kind": "scope"
+    },
+    {
+      "en": "No bridge from the core's listed linear systems to these finite sums is proved, so Gluing's parity systems and the Klein four-group system are read as instances, not proved to be.",
+      "kind": "scope"
+    },
+    {
+      "en": "Completeness needs additive contributions: the core's one-context system 1 = 2 has no reading and no contradicting witness.",
+      "kind": "non-implication"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "A single-file compile under Lean 4.30.0-rc2 with the pinned Mathlib, through the queue, exits 0 with no messages; axiom prints show only propext, Classical.choice and Quot.sound for six of its eight theorems, the two definitional evaluations not printed. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the package's build and receipt are bound at landing. Bound at landing to the package receipt `20261130T074553.027203Z`."
+  },
+  "next_delta": {
+    "en": "State completeness with characters into ℚ/ℤ once CharacterModule builds at the pin, and bridge the core's listed linear systems to these finite sums."
+  },
+  "correspondence": {
+    "en": "The Fredholm alternative for finite linear systems in dual form: a system is solvable exactly where every functional vanishing on the range vanishes at the required totals (the finite theorem of the alternative, for example Gale 1960, The Theory of Linear Economic Models; locator unverified). A group of prime exponent p is a vector space over the field of p elements, so its additive maps are linear. Over every abelian group, completeness with one fixed group would come from characters into ℚ/ℤ separating points (Pontryagin duality for discrete groups; the injectivity of ℚ/ℤ), which is not stated; the cokernel form is that module's universal property. In the sheaf-theoretic account of contextuality (Abramsky and Brandenburger 2011; Abramsky, Barbosa, Kishida, Lal and Mansfield 2015; locators unverified) all-versus-nothing witnesses are taken over a ring; here they are additive readings."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean",
+  "aliases": [
+    "the Fredholm alternative for gluing",
+    "dual witnesses of gluing",
+    "gluing over groups of prime exponent"
+  ],
+  "dependencies": [
+    {
+      "id": "claims-shown-in-context",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "States its laws on Becoming.NoGlobal, that record's absence of a context-free reading, with each context's possibilities given by a finite sum."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "gluing-over-any-amounts",
+      "detail": {
+        "en": "The core's LinearSystem.contradicts_noGlobal and DiscreteField.noGlobal_iff state the same alternative for listed claims, in the core's amounts and with decided equality; no bridge between the two forms is proved."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean",
+      "role": "proof",
+      "sha256": "6ce72a9de5de2343f68547fe0bbd14d3d2a71a1b8fe34e3939ef9a398f6852a6",
+      "declarations": [
+        "DualGluing.noGlobal_of_witness",
+        "DualGluing.totals",
+        "DualGluing.totals_apply",
+        "DualGluing.noGlobal_iff_additive_witness",
+        "DualGluing.values",
+        "DualGluing.values_apply",
+        "DualGluing.noGlobal_iff_dual_witness",
+        "DualGluing.noGlobal_iff_weights",
+        "DualGluing.noGlobal_iff_prime_witness",
+        "DualGluing.noGlobal_iff_two_witness"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-pieces-from-logic-topology-mathematics-philosophy.md",
+      "role": "provenance",
+      "sha256": "c652ba6ff224ecbb687e3b6a3ba6db70b43c55b7eadf005061ed2c1540163974"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/dual-gluing-verification.json",
+      "role": "receipt",
+      "sha256": "80ef3a190a7e7703bba45883c1a6db65e6339e6ef61d2f433c563e8d010272cc",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/dual-gluing-verification.json",
+      "sha256_pointer": "/source_sha256/DualGluing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP, lane sheaf: added beside the core modules of gluing-over-any-amounts. The frozen target, completeness through characters into ℚ/ℤ, could not be built at the pin, whose CharacterModule oleans are absent; the field form was built in its place, then the groups of prime exponent with one fixed witness group. A second reader found the every-abelian-group form to be the cokernel's universal property, and it is told as that restatement."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the package's receipt at landing; its folder (consequence-duality) is proposed by the lane, not fixed"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/sheaf/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    }
+  ],
+  "text_versions": []
+}

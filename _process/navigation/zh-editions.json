@@ -15,27 +15,28 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-30",
-   "english": "bccc761822d107a8e6c2d18ec65e217d3d80d0d039bd756ad84a1de9b620473d",
-   "chinese": "0113ff1df2d7fcbdad592a442f3dc43591bb67c2dbaab3b633310274d2701e59",
-   "english_commit": "19a26dbdf1"
+   "english": "d8cbd5996a0b1a946313ad8932daf3a1448e56fd697cf7a94377cd1dee3bd867",
+   "chinese": "5511110b10add5efb5b215a157200eea2b3b30782e0702f8b9fea709f382a70c",
+   "english_commit": "006cce0b49"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "080c6f1cc1f38156d0f0a50ac7ebafbd36fc4bf9332ff598a47ba0499dbf30ad",
-   "chinese": "c3f6c275b36a2f94de87f75f29f15ba633e4e6220891f1880e500d7862ca711b",
-   "english_commit": "7ce6b8ccf4"
+   "english": "85e2e78463e74c46d459b9854034c76533835933ea8461a99f7cb22d77543485",
+   "chinese": "28f0a7f7a3e7c6c7c72b58c979ce599aabfa7a6ffecd5cf05054d25a1d0a1a7a",
+   "english_commit": "aae6f34bc9",
+   "unchanged": "the English shortened two record-link tags to 'non-possessive' for its reading cap; the Chinese tags 非占有扶持 stand as they are"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
-   "english": "b7ea7fee0a1a663fcf52ff4db9854a0eddc38b80414265cc640dbffb0b3bb82b",
-   "chinese": "ba666c8402092a6a35a0fa291df208ebc7102e78404fc9dd9a2ef150c3b23858",
-   "english_commit": "19a26dbdf1"
+   "english": "3ffb2348d69c462f9c3ff2d403bdafd8e1b62339d04aa423b19ec877b02e33ac",
+   "chinese": "0b7b30b34090e4f4c670d8463c7393838032e22f0bdf3d1a8c9ab4d1ae1b5259",
+   "english_commit": "006cce0b49"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-11-30",
-   "english": "dab6561caee48247639122abe163326a05843466a678e9772ed38ce896c9140d",
-   "chinese": "f66ed05c8a7b7e2a2554abce90c32ba6fafaa94d47339377591fbf2aa1ff3df0",
-   "english_commit": "474d08e23e"
+   "english": "b6150371328c90cb4b1ab0d67c879265d8e76133c4b932243ef6373a8ea6393e",
+   "chinese": "6114bfa1baa234b3c67f9a5ca01adaf7ab38dcea7db986f770bb84b13cb66d58",
+   "english_commit": "741cca6d4"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-29",

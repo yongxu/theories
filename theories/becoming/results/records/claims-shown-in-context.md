@@ -88,7 +88,7 @@ Following Ren's “push the frontier, as far as possible” of 12 October 2026, 
 - related, not a proved adapter: [unity-of-readings](unity-of-readings.md). What contexts show is always the relata of one world, with no gluing; World's balance is the gluing of the standing's and the exchange's readings of change. The readings in context are the general case.
 - related, not a proved adapter: [gluing-under-parity](gluing-under-parity.md). Answers its next step “the general parity obstruction”: context-free readings glue exactly where no selection of contexts contradicts, and where one does a mixture of context-free assignments meets on average at most m − 1 of its m contexts.
 
-**Used by:** [fixed-places-and-sole-lines](fixed-places-and-sole-lines.md) · [gluing-under-parity](gluing-under-parity.md) · [how-many-reports-preserve-local-answers](how-many-reports-preserve-local-answers.md) · [place-relations-in-context](place-relations-in-context.md) · [scientific-inquiry-foundation](scientific-inquiry-foundation.md) (interpretive) · [separation-loses-the-relation](separation-loses-the-relation.md) · [unity-of-readings](unity-of-readings.md)
+**Used by:** [fixed-places-and-sole-lines](fixed-places-and-sole-lines.md) · [gluing-by-dual-witnesses](gluing-by-dual-witnesses.md) · [gluing-over-any-amounts](gluing-over-any-amounts.md) · [gluing-under-parity](gluing-under-parity.md) · [how-many-reports-preserve-local-answers](how-many-reports-preserve-local-answers.md) · [place-relations-in-context](place-relations-in-context.md) · [scientific-inquiry-foundation](scientific-inquiry-foundation.md) (interpretive) · [separation-loses-the-relation](separation-loses-the-relation.md) · [unity-of-readings](unity-of-readings.md)
 
 <a id="sources--来源"></a>
 ### Sources

@@ -1,0 +1,44 @@
+{
+ "lane": "robustness",
+ "handled": [
+  {
+   "finding": "N1: sound_withholds_iff stops at the negated form, yet the telling says it is the greatest sound certificate",
+   "action": "fixed",
+   "note": "Added the positive law sound_iff_below_fiberBox: a certificate is sound under every model iff whenever it grants o, every world any model sends to o is inside R. At the fiber box itself the right side holds outright. sound_withholds_iff now calls it in both directions, and the lister confirms the call. 'Greatest sound certificate' is now a stated theorem."
+  },
+  {
+   "finding": "N2: docstrings rest on checks in tmp/Lister.lean that will not land, and cite EV17 by an unlanded SHA",
+   "action": "registered",
+   "note": "Every 'checked in Lean for row MP' claim now reads 'a few lines; not stated'. The SHA is gone from the module. The register's item 2 says the integrator deletes the EV17 sentence if SelectionHorizon is not on main when this module lands. Lister.lean still compiles all five examples, and examples (a) and (b) are the material for item 1."
+  },
+  {
+   "finding": "N3: refutable_passes_at_sequences_iff_markov has no robustness content and belongs in Horizon, where both stock proofs should call it",
+   "action": "registered",
+   "note": "The lane may not edit a stock module, so this is a landing condition owed by Horizon's owner or the integrator. REGISTER.md item 1 gives the steps: move the theorem after Horizon.lean:453; replace refutable_passes_iff_markov.mp with Lister example (a); replace the argument in Verification.verifiable_compl_refutable_markov (Verification.lean:511) with example (b); then delete it from RobustReading and repoint refutable_coded_iff_markov. Its docstring now says it has no robustness content and stands here only until the move."
+  },
+  {
+   "finding": "N4: robust_not_verifiable, refutable_robust_iff_markov and adheres_not_robust read as general laws but are stated only for the coded family",
+   "action": "fixed",
+   "note": "Renamed to coded_not_verifiable, refutable_coded_iff_markov and adheres_not_coded_robust, everywhere in the lane: the module, its docstrings and Lister.lean. The docstring heads now say 'At the coded family'. Nothing outside the lane cited the old names; I searched the MP folder, git grep on main, and the worktrees."
+  },
+  {
+   "finding": "N5: the module is 291 lines against a target of about 120",
+   "action": "fixed",
+   "note": "Partly fixed. The module docstring is cut from about 105 lines to 66, keeping only the main pointers, and the module now has 268 lines. Moving the calibration (N3) removes about 20 more. The remaining excess comes from the reader's end forms and is accepted; REGISTER.md records it."
+  },
+  {
+   "finding": "F6 residual wording: 'its failure exhibits no such pair' could read as 'there is none'",
+   "action": "fixed",
+   "note": "Now reads 'its failure does not by itself exhibit a confused pair'."
+  }
+ ],
+ "build": "Core module Becoming.RobustReading, built through the queue with scratch_build.py: unclean [], with_axioms {}, 11 theorems, 15 declarations. Lister and checks run: exit 0, all five Lister.lean examples compile, and the proof-term calls are as told. This pass used 2 Lean runs (13 for the lane in all). There is no Mathlib-side file, so 'Mathlib clean' does not apply. The full suite was deliberately not run.",
+ "register": "# Row MP, lane robustness: register (30 November 2026)\n\n## What the lane proves\n\n`Becoming.RobustReading` reads a target `R` of worlds through observations `obs i w` under a family of models `i`. With no axioms, it proves that one model-free decoder reads `R` exactly iff `R` agrees at any two (model, world) pairs that share an observation. This is Kernel I's `exactSummary_iff_fibers` on models × worlds.\n\nFor certificates of observations, a certificate is sound under every model iff it lies below the fiber box, so the box is the greatest sound certificate. A complete certificate grants `o` iff the fiber diamond holds at `o`. Through the kernel bus `agree_refutes_closed_cert`, an observation reached from both sides is withheld by every sound certificate and certified by no exact one. Under two one-bit models, each model reads exactly, yet the pool grants nothing.\n\nAt the coded family over Boolean sequences, robust reading is Horizon's `Passes` pointwise. It is refutable at finite stages exactly under Markov's principle, never verifiable, and every run is approached by runs that do not read robustly. That an actual family of models meets these premises, no proof gives.\n\n## Modules and build\n\n- `overlay/Becoming/RobustReading.lean`: 268 lines, 11 theorems, 15 declarations.\n- Last build: `build-RobustReading.json`, with `unclean: []` and `with_axioms: {}`.\n- `lister-RobustReading.txt` comes from the same tree. All five checks in `Lister.lean` compile.\n- The lane has used 13 Lean runs in all; this pass used 2.\n- The full suite was deliberately not run.\n\n## This pass (findings of the second read)\n\n- **N1: fixed.** Added `sound_iff_below_fiberBox`, the positive law. `sound_withholds_iff` now calls it in both directions, so \"greatest sound certificate\" is now a stated theorem.\n- **N4: fixed.** Renamed the three coded-family theorems:\n  - `robust_not_verifiable` → `coded_not_verifiable`\n  - `refutable_robust_iff_markov` → `refutable_coded_iff_markov`\n  - `adheres_not_robust` → `adheres_not_coded_robust`\n\n  Nothing outside the lane cited the old names. I checked the MP folder, main and the worktrees.\n- **N2: fixed in the text.** Claims that rested on the `Lister.lean` checks now read \"a few lines; not stated\". The EV17 citation no longer carries a SHA. Item 2 below is what is owed.\n- **N5: partly fixed.** The module docstring went from 105 lines to 66, and the module from 291 lines to 268. Item 1 removes about 20 more lines. The remaining excess over about 120 lines is accepted: it comes from the reader's end forms.\n- **F6 wording:** now reads \"does not by itself exhibit a confused pair\".\n\n## Owed\n\n1. **Move the fixed-process calibration into Horizon (N3, medium; a landing condition).** Owner: Horizon's owner, or the integrator at landing. The steps:\n   - (a) Move `RobustReading.refutable_passes_at_sequences_iff_markov`, with its statement and proof unchanged, into `L/becoming/Becoming/Horizon.lean`. Put it after `refutable_passes_iff_markov` (line 453) as `Becoming.Sequences.refutable_passes_iff_markov` or a name the owner prefers.\n   - (b) Replace the `.mp` direction of `refutable_passes_iff_markov` with `Lister.lean` example (a): the calibration applied to `law Unit Bool (Sequences.process Bool) (fun n r => r.act n) …`.\n   - (c) Replace the argument inside `Verification.verifiable_compl_refutable_markov` (`Verification.lean:511`) with `Lister.lean` example (b): `¬ Eventually ↔ Passes`, through `Ideals.RefutableBy.congr`.\n   - (d) In `RobustReading`:\n     - delete the theorem;\n     - change the last step of `refutable_coded_iff_markov` to Horizon's name;\n     - change the docstring's \"its home is Horizon … owed at landing\" into a pointer.\n2. **EV17 citation (N2, low).** Owner: the integrator. The module docstring names row EV17's `SelectionHorizon.threshold_locating_band_failure_iff_markov`. It is unlanded, on `claude/ev17-selection-horizon-20261129` at `b5eb20825`. If EV17 is not on main when RobustReading lands, delete that sentence. Otherwise leave it.\n",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/overlay/Becoming/RobustReading.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/Lister.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/build-RobustReading.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/lister-RobustReading.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/REGISTER.md"
+ ]
+}

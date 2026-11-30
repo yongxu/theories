@@ -81,7 +81,7 @@
 {"name": "Becoming.same_hull_same_refutations", "uses": ["Becoming.refutes_iff_refutes_hull"]}
 {"name": "Becoming.split", "uses": ["Becoming.Ideals.splitBy", "Becoming.adheres_iff_adheresBy", "Becoming.remainder_iff_remainderBy"]}
 {"name": "Becoming.split_or", "uses": ["Becoming.Ideals.splitBy_or", "Becoming.adheres_iff_adheresBy"]}
-{"name": "Becoming.verifiable_compl_refutable_markov", "uses": ["Becoming.Sequences.splice_after", "Becoming.Sequences.splice_agree", "Becoming.false_below_or_true"]}
+{"name": "Becoming.verifiable_compl_refutable_markov", "uses": ["Becoming.Ideals.RefutableBy.congr", "Becoming.Sequences.refutable_passes_iff_markov", "Becoming.refutable_iff_refutableBy"]}
 {"name": "Becoming.verifiable_iff_verifiableBy", "uses": ["Becoming.Run.AgreeUpTo.refl", "Becoming.Run.AgreeUpTo.trans"]}
 {"name": "Becoming.verifiable_iff_verified", "uses": ["Becoming.Ideals.verifiableBy_iff_interior", "Becoming.verifiable_iff_verifiableBy", "Becoming.verified_iff_interiorBy"]}
 {"name": "Becoming.verified_iff_interiorBy", "uses": ["Becoming.Run.AgreeUpTo.refl", "Becoming.Run.AgreeUpTo.trans"]}

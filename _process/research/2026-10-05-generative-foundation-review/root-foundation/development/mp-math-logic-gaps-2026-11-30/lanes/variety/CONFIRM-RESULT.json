@@ -1,0 +1,10 @@
+{
+ "lane": "variety",
+ "unhandled": [],
+ "new_problems": [
+  "held_leaves_list_within docstring (overlay/Becoming/RequisiteVariety.lean lines 486-490) says a finite record of the window 'refutes that a course ... holds the sensed value from then on'. The premise is HeldAt b o x, which is holding at every step after x's start, including the steps before N. So the Lean refutes holding from the start, not holding from N on. The stronger reading does follow: apply the theorem to b.course x N at N := 0 and rewrite the window by Law.orbit_add (and model_of_held only uses holding from N+i on). But that step is not stated. Fix one of two ways: word the docstring as 'refutes that the course from x holds the sensed value at every step after its start', or add the shifted corollary. REGISTER item 8 repeats 'refutes holding from then on' as the board wording, so the same fix applies there (low).",
+  "REGISTER.md 'What the lane proves' omits the sensory-step column premise. It says 'a regulator holding what it senses needs as many active values as the worlds it meets (holding assumed only at the listed steps)', and the fixer's report says the same in its third 'What it proves' bullet. held_needs_actives assumes ColumnsApart (fun e a => b.nextSensory o a e), and detects_needed refutes the sentence as worded. This is the same class of slip as N2, and item 8 does not cover it. The sentence should begin 'where no column of the sensory step's table at the held value repeats' (low).",
+  "REGISTER.md item 6 has a garbled sentence: 'derive agent_new's use from not_injective_on_open_course Re-prove ...' is a fragment followed by a missing period (nit)."
+ ],
+ "verdict": "ready"
+}
