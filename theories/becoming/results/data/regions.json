@@ -6139,6 +6139,11 @@
       "base": "general",
       "note": "one end whatever the order where steps lower a rank and forks rejoin (row WT)"
     },
+    "Becoming.SinkTriangleFirings": {
+      "region": "root",
+      "base": "general",
+      "note": "the sink triangle: one stable end from every marking, an instance of one end whatever the order on a place/transition net (row WT)"
+    },
     "Becoming.NamesLostInATotal": {
       "region": "collective",
       "base": "general",

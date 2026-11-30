@@ -225,7 +225,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OneEndWhateverOrder.lean",
       "role": "proof",
-      "sha256": "45cfbabe80a8130ea9f857434458e0d212e22bb557007a313ac2409ec7317ef5",
+      "sha256": "8926bad2aede1678ced824b4d02d37611511cb026f2da866659eff2df75b5438",
       "declarations": [
         "Becoming.OneEndWhateverOrder.CompetingRules.both_rules_end_at_zero",
         "Becoming.OneEndWhateverOrder.ThreeExchanges.adjacent_descent_has_two_ends",
@@ -239,7 +239,14 @@
         "Becoming.OneEndWhateverOrder.one_end_of_joinable_forks",
         "Becoming.OneEndWhateverOrder.paths_join_of_joinable_forks",
         "Becoming.OneEndWhateverOrder.reaches_irreducible",
-        "Becoming.OneEndWhateverOrder.schedules_agree_by_rank",
+        "Becoming.OneEndWhateverOrder.schedules_agree_by_rank"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean",
+      "role": "proof",
+      "sha256": "60fc1974480ab630d6db79f33304f867eec479b6da4fa367974d9b40b7f788a6",
+      "declarations": [
         "Becoming.OneEndWhateverOrder.triangle_firing_loses_one",
         "Becoming.OneEndWhateverOrder.triangle_firings_from_two_two",
         "Becoming.OneEndWhateverOrder.triangle_forks_join",
@@ -329,6 +336,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30B, row WT): installed from lean/L3/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row WT, for the next train): the sink-triangle witness moved to the instance module `Becoming.SinkTriangleFirings`, which reads the law on a place/transition net; the law itself (`OneEndWhateverOrder`) returned to the core, importing no ring module. Declaration names unchanged; `terminating_of_rank` made public so the instance reads it. AI-written."
     }
   ],
   "proof_bindings": [
@@ -336,6 +346,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OneEndWhateverOrder.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.OneEndWhateverOrder",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SinkTriangleFirings.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.SinkTriangleFirings",
       "success_pointer": "/status",
       "success_value": "passed"
     },
