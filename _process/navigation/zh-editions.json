@@ -21,9 +21,10 @@
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "b7281348114da6690c34b38e7a7ddd8160d4649e3bd1ea5d9da461c5ea0abe72",
+   "english": "85e2e78463e74c46d459b9854034c76533835933ea8461a99f7cb22d77543485",
    "chinese": "28f0a7f7a3e7c6c7c72b58c979ce599aabfa7a6ffecd5cf05054d25a1d0a1a7a",
-   "english_commit": "006cce0b49"
+   "english_commit": "aae6f34bc9",
+   "unchanged": "the English shortened two record-link tags to 'non-possessive' for its reading cap; the Chinese tags 非占有扶持 stand as they are"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
