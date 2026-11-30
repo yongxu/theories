@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T09:56:13+00:00",
+  "reviewed_at_utc": "2026-11-30T13:34:06+00:00",
   "statement": {
     "en": "A map of the grid square {0, …, N}² to itself in which one step along an axis changes each coordinate of the image by at most one has a point it moves by at most one in each coordinate; for every N ≥ 1 some such map fixes no point."
   },
@@ -23,16 +23,8 @@
         "Becoming.CircleAggregation.pathEnd_ge",
         "Becoming.CircleAggregation.path_potential",
         "Becoming.CircleAggregation.path_independent",
-        "Becoming.CircleAggregation.rights",
-        "Becoming.CircleAggregation.ups",
         "Becoming.CircleAggregation.stairs",
-        "Becoming.CircleAggregation.pathEnd_append",
-        "Becoming.CircleAggregation.pathSum_append",
-        "Becoming.CircleAggregation.pathEnd_rights",
-        "Becoming.CircleAggregation.pathEnd_ups",
         "Becoming.CircleAggregation.pathEnd_stairs",
-        "Becoming.CircleAggregation.rights_sum",
-        "Becoming.CircleAggregation.ups_sum",
         "Becoming.CircleAggregation.stairs_sum",
         "Becoming.GridFixedPoint.boundary_same_of_flat",
         "Becoming.CircleAggregation.plus_zero_right"
@@ -475,16 +467,8 @@
         "Becoming.CircleAggregation.pathEnd_ge",
         "Becoming.CircleAggregation.path_potential",
         "Becoming.CircleAggregation.path_independent",
-        "Becoming.CircleAggregation.rights",
-        "Becoming.CircleAggregation.ups",
         "Becoming.CircleAggregation.stairs",
-        "Becoming.CircleAggregation.pathEnd_append",
-        "Becoming.CircleAggregation.pathSum_append",
-        "Becoming.CircleAggregation.pathEnd_rights",
-        "Becoming.CircleAggregation.pathEnd_ups",
         "Becoming.CircleAggregation.pathEnd_stairs",
-        "Becoming.CircleAggregation.rights_sum",
-        "Becoming.CircleAggregation.ups_sum",
         "Becoming.CircleAggregation.stairs_sum",
         "Becoming.CircleAggregation.plus_zero_right"
       ]
@@ -535,6 +519,9 @@
     },
     {
       "en": "30 November 2026, row MP4. Green's identity for a grid rectangle went into CircleAggregation under the strip lemma of the path law (a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns). At row MP's owner's word that one proof is right, boundary_same_of_flat, its statement unchanged, became a call of that identity's flat case on the square (flat_square_sides), and boundary_turns_zero_of_flat, its statement unchanged, the flat case of the new boundary_cell_sum: for a near grid on at least three places, flat or not, the walk round the boundary is alike the sum of the cell turns. The path law is still stated here and still under the staircase law and the circle obstruction; the nearly fixed point no longer calls it, and both now rest on CircleAggregation.flat_rectangle_sides. loop_shift, and in CircleAggregation the helpers ups, rights, pathEnd_append, pathSum_append, pathEnd_ups, pathEnd_rights, ups_sum and rights_sum, are called by no proof outside their own group. The triangle step of next_delta is done in tricolored-triangles-count-the-boundary-rounds-on-three-places, and the square's fixed point over the reals in a-continuous-map-of-the-square-to-itself-fixes-some-point. An independent reader checked the move."
+    },
+    {
+      "en": "30 November 2026, row MP5 item (3), as row MP4's install notes hand on (study folder mp4-next-step-2026-11-30, INSTALL.md, 'Later pieces': row MP5 retires the eight helpers and takes loop_shift in the same pass at row MP4's yes as its owner): the nine declarations that row MP4's one proof of the grid laws left called by nothing are retired from the Lean, in CircleAggregation the path helpers ups, rights, pathEnd_append, pathSum_append, pathEnd_ups, pathEnd_rights, ups_sum and rights_sum, and GridFixedPoint.loop_shift. The eight helpers leave the path law's list and the CircleAggregation reference's list; loop_shift was in no list. No statement changed: every kept declaration of both modules is byte-identical. The file pins are left to the landing's re-pin. AI-written."
     }
   ],
   "text_versions": []
