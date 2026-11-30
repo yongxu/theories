@@ -86,35 +86,56 @@ The change touches `MultiScaleViability`, `PolyComposition`, `OpenLaxComposition
 
 Lane (e) and lane (d) are longer than the design estimates: about 600 lines against 300, and about +1250 against 800–950. The extra is docstrings, and in (d) duplicated structure fields and a duplicated `compose` proof. "A shared base structure for the repeated fields" is open.
 
-## Not built: (c) and (a)
+## Second round: (c) and (a), built by hand
 
-The second design round started on the built (b) and (d). It stopped before any output: the account's weekly limit for subagents was reached, and it resets on 5 December. So these two items stay at the first verdict.
+The second design round started with subagents. It stopped before any output when the account's weekly limit for subagents was reached. At the user's word ("Let's do it now. Keep pushing frontier.") this session did the round itself, following the first verdict's specification for each item. Every number below that Lean does not prove was checked by a short computation outside Lean. No independent reader read this round; a reader is owed before landing (see below).
 
-- **(c) A kept modulus computed by the tree: REVISE.** The `SiteLip` laws alone change no statement and no number, so landing them would only relocate existing results. The modulus does work where `hide` charges the hidden substrate the whole `simC.drawMod`. The next round must deliver the five points of [VERDICT-1 §(c)](VERDICT-1.md#c-a-kept-modulus-computed-by-the-tree--revise), on top of the built `hideEnv` and `sealEnv`:
-  - a hidden-site modulus;
-  - the `SiteLip` laws;
-  - the nested instance at its new least radius, with exact numbers. An attacker's hand check claims Δ = ρ = 20 and floor 181; this is unverified.
-  - a forced contrast;
-  - the pair-distance lemma.
-- **(a) A schedule per level: REVISE.** `closed_lax_kernel_held` is withdrawn. `closed_lax_kernel_with` is already generic in the macro and the simulation, so a per-level closing is a call of it, not its generalisation. The next round must deliver the six points of section (a) of [VERDICT-1](VERDICT-1.md), on top of the built path simulations:
-  - coarsenings that produce path simulations;
-  - (d)'s hand-built stride-2 simulations as their case;
-  - the boundary decision: a time-exact letter hypothesis, or `PhaseFree`;
-  - the identity case;
-  - an informative per-level instance;
-  - the smaller fixes.
-  
-  What holds on the present definitions is recorded in the verdict as argued, not proved.
+### (c) The hidden substrate charged the hidden sites only
+
+Changed: `SealedLaxComposition`.
+
+- **The charge.** `hide` charges the hidden substrate the cluster's whole draw modulus `simC.drawMod`, which also counts the kept sites. This round lets it be charged a modulus of the cluster's draws on the hidden sites only.
+  - `hideOneStepGainWith`, `hide_excursion_bound`, `OpenSubLaxSim.hideEnv`, `hide_gain_le` and the `SealTree` constructor `sealEnv` take `drawModHide` with its Lipschitz premise on the hidden sites (`draw_lip_hide`).
+  - The new `OpenSubLaxSim.hideWith` and `SealTree.sealWith` carry it at no world draw.
+  - `hideOneStepGain`, `OpenSubLaxSim.hide` and the theorem `SealTree.seal` keep their statements. They are the case at `simC.drawMod`, by their proof terms.
+- **The nest.** `NestedCellsWitness` charges each sealing the nest's draw on the sealed site (`nestHideMod`, `nestHide_lip`, `nestCellHide_lip`). That draw is the top cell's `u / 3` plus the inner nest's kept draw on its parent. For every depth the nest closes at Δ = ρ = 20 and keeps every level at or above **181** (`nest_lax_kernel`; it was 39 and 162).
+- **Contrast.** Charged the whole modulus, as `SealTree.seal` charges it, the top hidden term fails at every Δ ≤ 38 from 2 cells (`whole_hidden_absorb_fails`). Outside Lean, the least closing radius is then 39, against 20 with the hidden-site charge, at every depth checked (0 to 6).
+- **The leak contrast.** Its outside-Lean radii were recomputed for the hidden-site charge: 20, 36, 53, 69, 86, 102, 117 for 1 to 7 cells, where they had been 20, 39, 57, 75, 93, 111, 129. `leak_absorb_fails` and `leak_leaves` are unchanged.
+- **What (c) does not do.** The verdict asked for a modulus computed by the tree. Here the hidden-site modulus is still supplied per sealing. For the nest it is proved by hand (`nestHide_lip`), by the same recursion a tree-level law would carry: compose adds per site, and a sealing passes kept draws outward. The general per-site laws (`SiteLip`) that would compute it from the leaves are not built. Those laws alone change no number, which is why the verdict did not freeze them by themselves. The pair-distance lemma question does not arise.
+
+### (a) A stride-1 simulation read in blocks
+
+Changed: `StridedLaxComposition`.
+
+- **The coarsenings.** `SubstrateLaxSim.coarsenPath` and `OpenSubLaxSim.coarsenPath` take a lax simulation at unit stride whose macro is a deterministic step and whose epochs do not read time. They give a path simulation at block stride `n + 1`, onto that step held under one draw (`heldMacro`) or held at one substrate macro value (`heldMacroOpen`).
+  - A block is within the `(n+1)`-th iterate of `r ↦ gain r _ + ε` (`held_chain`, one `sim_block` per fine step).
+  - One step along the path is within `max r (gain r _) + ε`.
+  - At block length 1 the gain is the fine gain (`coarsenPath_gain_one`, `rfl`).
+- **(d)'s instance as a case.** `StrideTwoWitness.simX240x2` and `partPathSim`, hand-built in (d), are now the coarsenings at `n = 1` of the stride-1 simulations `simX240` and `partSim`, by their proof terms. The stride-2 kernel (floor 190) and the drift-1 kernel (189) check through them unchanged. So parts simulated at stride 1 close together at a coarser common stride, and that closing beats the block-start form's 120. This is the per-level instance the verdict asked for, and per-level here means coarsened to a common stride, as the verdict said it must.
+- **The boundary decision.** Time-free epochs settle which substrate epoch an open component reads at a fine step. The coarsening needs `EpochX` at the exact time, and the letter carries `∃ t`. Neither a time-exact letter hypothesis nor `PhaseFree` was added to the structures. The premise is on the epochs, every instance built meets it, and it is stated on the theorems.
+- **What (a) does not do.**
+  - Coarsenings for simulations whose macro is relational (not deterministic), or whose epochs read time.
+  - Path versions of `hide` and `SealTree`, so a sealed level is not coarsened.
+  - A closing where levels keep different strides without a common coarsening.
+  - The withdrawn `closed_lax_kernel_held` stays withdrawn.
+
+### Checked, second round
+
+- A scratch build of `SealedLaxComposition` and its importer `StridedLaxComposition`: nothing unclean, empty axiom reports. `SealedLaxComposition` has 80 theorems and 177 declarations; `StridedLaxComposition` has 44 and 62.
+- The environment audit: the only axiom is `propext` on `NestOuter.mk.injEq`, as before.
+- No module was added, so CORE and the rule-nine pin are unchanged.
+- **Not done: an independent read.** It is owed before landing. The subagent limit resets 5 December, or another session can read the two commits on `claude/cl-round2-20261130` (`a5313f5b0`, `6567d5c3d`).
+- Not run: the core run, `proof_uses.py`, the records ([record-drafts-2.md](record-drafts-2.md)), the render.
 
 ## What remains open
 
-- (c) and (a), as above.
+- **From (c):** the per-site laws that compute a sealing's hidden and kept moduli from the leaves. The hidden-site modulus is supplied per sealing.
+- **From (a):** coarsenings for relational macros and for epochs that read time; path versions of `hide` and `SealTree`; levels that keep different strides without a common coarsening.
 - **From (d):**
   - whether stride 2 is ever needed;
-  - path versions of `hide` and `SealTree`;
   - `certifiedSet`, `unit_stride_certificate` and `comp` for `PathLaxSim`;
   - a shared base structure for the repeated fields.
 
-  `laxSim_trace_epoch` now has no caller. (a)'s design calls it, so it stays until (a) lands.
-- **From (e):** the general dwell-time law; a coupled family at stride 2 or more (after (d)); and a satisfying instance of `stride_needed`'s hypotheses. Their satisfiability is argued, not built.
+  `laxSim_trace_epoch` has no caller; it was kept for (a)'s first design, which this round did not use. It can be retired with the next change to `PolyComposition`.
+- **From (e):** the general dwell-time law; a coupled family at stride 2 or more (now in reach through the coarsenings); a satisfying instance of `stride_needed`'s hypotheses.
 - **From (b):** `hideContract` with a hidden floor is not widened.
