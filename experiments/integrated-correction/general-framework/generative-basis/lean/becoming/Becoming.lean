@@ -3157,8 +3157,10 @@ tagged instance or application.
 * `Becoming.UnreadUnderExchange` (L1): standings not read up to a unit where there is exchange
   (board item UX). Two worlds on two relata, a condition and a formation that takes from it and gives
   nothing, each meet all eight premises (`World.UnderExchange.linear_premised`,
-  `World.UnderExchange.squared_premised`) and have something taken: standings 2, 1, 0 with takes
-  1, 1, and 4, 1, 0 with takes 3, 1. They agree on every relation of `World.ModelRelations`
+  `World.UnderExchange.squared_premised`) and have something taken: the condition stands at 2, 1
+  and then 0 with takes 1, 1 and then none in the first, and at 4, 1 and then 0 with takes 3, 1 and
+  then none in the second, the formation standing at 1 throughout. They agree on every relation of
+  `World.ModelRelations`
   (`World.UnderExchange.squared_agree`) and have no common factor (`World.UnderExchange.not_scaled`),
   so by the pair law no reading keeping pointwise agreement gives the standings up to a unit on any
   class of worlds holding both (`World.UnderExchange.standing_not_read_up_to_unit_under_exchange`):
