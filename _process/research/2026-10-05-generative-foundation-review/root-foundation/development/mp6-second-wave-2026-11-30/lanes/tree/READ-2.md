@@ -246,3 +246,32 @@ Verdict: **ready after two small fixes (findings 1 and 2); findings 3 to 5 are o
 5. **Edit 7 (floor record `does_not_show[4]`): wording. Low.** "Per-link weights and a floor for other webs containing the tree remain open here." The workflow's lint warns on the status in other words ("remains open"). **Fix:** "No weight for each link and no floor for other webs containing the tree is stated."
 
 Minor, no fix needed: edit 14's "with equality in the second at depth zero" and edit 21's "At n=0 the stronger inequality is an equality" are each the law's depth-zero arithmetic (`sq_gap`, resp. `coefficients_add`), not a stated theorem. The landed laws already said so in the same way.
+
+## Confirm of the fixes to the whole-claim edits
+
+*AI-written, 30 November 2026, by the lane's Opus reader. Read against `lanes/tree/landed-record-edits.json` (24 numbered edits and `without_the_fold`), `lanes/tree/FULL-CLAIMS.md`, the study-folder copy under the worktree (`_process/research/…/mp6-second-wave-2026-11-30/lanes/tree/landed-record-edits.json`), the records in the worktree, and the payload state at commit `874588ab7e`. Nothing built; no file changed but this one.*
+
+Verdict: **ready.** All five findings are taken, and nothing else in the edits changed. One thing to know: edit 4's pin is `b2bde838…` only in the study-folder copy, while the lane folder's copy still has `b86348aa…`. Install from the study-folder copy, or from the lane copy after the assembly's re-pin.
+
+1. **Finding 2 (selection without the fold): taken, and consistent.**
+   - The file's `what`, `without_the_fold.numbered_edits` and FULL-CLAIMS.md line 49 all say the same thing. With the fold, apply edits 1–24. Without it, apply 7, 8 and 14–24, plus the four alternatives. Edits 1–6 and 11 depend on the fold, and the wording of 9, 10, 12 and 13 does too.
+   - The payload at `874588ab7e` has the same bytes I read in the final confirm (`TreeWeb.lean` `270a3d29…`, `TreeThreshold.lean` `0ba27edc…`, `TreeSubcritical.lean` `61615fb9…`):
+     - `TreeThreshold` has 78 theorems, `reached_le_moment` (l. 431) and `share_le_first_moment` (l. 502);
+     - `TreeSubcritical` imports `Becoming.TreeThreshold`;
+     - `TreeWeb` has no `share_le_first_moment`.
+   - All four alternatives are true at that state, and none tells the move:
+     - instead of 9: `payload-scratch-build.json`, nine modules, `unclean` and axiom reports empty, `TreeThreshold` 78/96, the first-moment inequality proved in `TreeThreshold`, my read of the placed payload, the train still to bind. True.
+     - instead of 10: the whole-claim completion and the payload's coding, with no word of a move. True.
+     - instead of 12: `TreeSubcritical` importing `Becoming.TreeThreshold`, 7/7. True.
+     - instead of 13: true, with no move.
+   - Each alternative replacing a field carries an `old` equal to the worktree record's current value.
+   - At the payload the unapplied edit 1 leaves laws[2] with `S n ≤ M n` (`reached_le_moment`), which is true there.
+2. **Finding 3: taken.** Edits 9 and 12 no longer have the two Mathlib-side sentences. The rest of each scope is as I read it.
+3. **Finding 4: taken, exact.** Edit 21 now says "For arbitrary natural t, r, e, d, W, Y and f with 2r+e=t, f+rY=2tW and dW ≤ f, … 2·(d·e·(tW)² + r·t·f·(rY)) ≤ (d·e·W + r·t·Y)·(tf)". That is `weighted_step {t p c d W S f} (split : 2 * p + c = t) (balance : f + p * S = 2 * (t * W)) (floor : d * W ≤ f)` with `p ↦ r`, `c ↦ e`, `S ↦ Y`, conclusion term for term.
+4. **Finding 5: taken.** Edit 7 now ends "No weight for each link and no floor for other webs containing the tree is stated."
+5. **Nothing else changed.**
+   - The statement of edit 14 is word for word the one I read. The statement of edit 21 differs only in the one-step sentence.
+   - Edits 1–3, 5, 6, 8, 10, 11, 13, 15–20 and 22–24 begin as I read them. I compared each against the text I read, not by a stored copy.
+   - The lane-folder file and the study-folder copy agree in every edit except edit 4's `new.sha256`, and in `what`, `apply_after` and `without_the_fold`.
+   - Every `old`, in the numbered edits and the alternatives, equals the record's current value in the worktree in both copies, checked by script.
+   - No edit replaces an existing `sha256`. Edit 4 appends a new reference, pinned in the study-folder copy to the placed fold `TreeWeb.lean`, `b2bde838588846f432f433029f22b93a9f26b1f61105f0616ec834ecc5b37841`.

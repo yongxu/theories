@@ -207,3 +207,44 @@ Read the file as it stands: `lanes/perron3/Representation/PerronIrreducible.lean
    - Fix: "…suffices for all of these conclusions: …" (or "four").
 
 **Verdict: ready after the listed fixes.** Only finding 1 is of substance: the scope should say what this row changed and that the pins are refreshed at landing. The statements themselves match the Lean, with every premise present and "exactly" only at iffs.
+
+## Confirm of the fixes to the whole-claim edits
+
+*Read by the lane's reader. I built nothing and changed no file other than this one.*
+
+1. **Finding 1: taken, and each sentence is true.**
+   - **MP2's scope** now says:
+     - "MP6 changed only one header paragraph of PerronGap.lean to point to Representation.PerronIrreducible. No theorem statement or proof changed."
+     - `payload-mathlib.txt` records exit 0 with warnings as errors for the placed `PerronGap.lean`, and "these bytes differ from the source currently pinned by this record".
+     - The train repins the reference and binds it to the refreshed `perron-gap-verification.json`.
+   - **MP4's scope** says the same of `PerronPrimitive.lean`. It adds that its dependency `PerronGap.lean` likewise gained only a header pointer and that `Perron.lean` is unchanged. It names both refreshed receipts.
+   - All of this matches my diff against the main checkout: one header paragraph in each of the two files, and `Perron.lean` at the same `89f802…`.
+2. **Finding 2: taken.** The sentences on the nine core modules, `env-audit.log` and the audit of `PerronIrreducible` are gone from both landed records' scopes.
+3. **Finding 3: taken, and the sentence is true of the Lean.**
+   - The new sentence: "On a nonempty index type, if M is entrywise positive and Mv = ρv with v > 0, then ρ > 0 and there exists δ > 0 with δ ≤ Bᵢⱼ for every i,j and 1−nδ < 1. For this same δ, every complex λ and every nonzero complex u with Au = λu satisfy the alternative: either λ = ρ and u is a complex multiple of v, or |λ| ≤ (1−nδ)ρ."
+   - `PerronGap.positive_gap` takes `[Nonempty ι]`, `∀ i j, 0 < M i j`, `∀ i, 0 < v i` and `M *ᵥ v = ρ • v`, with the finite type from the section, and no sign on ρ. It gives `∃ δ, 0 < δ ∧ (∀ i j, δ ≤ divided M v ρ i j) ∧ 1 - n δ < 1 ∧ ∀ lam u, u ≠ 0 → A u = lam • u → (lam = ρ ∧ ∃ c, u = c • v) ∨ ‖lam‖ ≤ (1 - n δ) ρ`.
+   - `ρ > 0` is `root_pos_of_pos`, under the same premises.
+   - Every premise, the δ and both alternatives match.
+4. **Finding 4: taken.** The paragraph now names four conclusions before "suffices for all of these conclusions":
+   - eigenvectors at ρ on ℂv;
+   - generalized vectors on ℂv;
+   - no real solution of Mu − ρu = v;
+   - no complex solution of Au − ρu = v.
+   These are the four conjuncts of `positive_simple`.
+5. **Everything else in the edits.**
+   - Every `old` value in `landed-record-edits.json` still equals the record's current value in the worktree. I compared them by a script, all 24 replaces including the rate record's.
+   - Each field is edited once, and no path touches a `sha256`.
+   - I kept no byte copy from my first read. The other new values of the two records open with the same sentences and carry the same content as when I read them; I found no change beyond the four fixes.
+6. **The implementer's check of my draft.**
+   - I read `RECORDS-RETURN.md` ("Check of the whole-claim statement") and `record-draft.json` as it now stands.
+   - The rewritten statement is true of the placed Lean:
+     - `ω^(hᵢ) = 1` in place of "a root of unity of the period's order" is exact, and also covers `hᵢ = 0`.
+     - The eventual-return clause, period positivity and equality, and the surjective labelling into the residues modulo h with walk residues and +1 on edges are as stated.
+     - Under irreducibility on a nonempty type: ρ > 0 with a positive eigenvector, the outer eigenvalues as ρω with `ω^h = 1`, a finite set of cardinality h, and the positive-power criterion at k > 0. "Exactly" appears only at iffs.
+     - The primitivity criterion on a nonempty type at a chosen kind is as stated.
+   - The laws keep the premises the Lean has. Laws 0, 4 and 9 correctly use no nonempty type where the Lean omits `[Nonempty ι]` (`irreducible_iff_walks`, `primitive_iff_positive_power`, `phases_of_closed`, `rotation_iff`, `cyclic_classes`). The last history line is restored verbatim.
+   - **Two low points remain in my draft.** Neither changes a claim.
+     - (a) Its `validation_scope` again carries the sentences on the nine core modules and `env-audit.log`, which concern modules this record's proofs do not use. That is finding 2 again, here in the new record; drop them or prefix them as said there.
+     - (b) Its references still pin `PerronPrimitive.lean` and `PerronGap.lean` at `1e0c7bdc…` and `ffd698dd…`, the bytes before this row's header pointers. The placed bytes are `0e9f1a86…` and `9162f9d3…`. The batch repins at install (INSTALL step 3); the scope could say so in the words the two landed records now use.
+
+**Verdict: ready.** All four findings are taken, each corrected sentence matches the Lean, and no `old` value or pin has drifted. The two low points in my own draft can be applied at install without another read.
