@@ -1301,9 +1301,10 @@ def w3FitsReserve (O : GenerativeViability.Partition (Bool × Bool)) : Prop :=
     (EndogenousHeadroomDP.extAdd (.fin 1)
       (GenerativeViability.totalBurden dom4 w3Acts w3JointDebit w3CareIface O (O.obs x))) (.fin 5)
 
-/-- At the closed-loop W3 quotient, the condensed process has exactly the open futures (`AG EF`)
-of the micro process lifted to it; the harm-aware observation `w3OHarmCond` fits the reserve; and
-every observation that fits the reserve summarizes those open futures with zero error. -/
+/-- At the closed-loop W3 quotient, the condensed process has an open future (`AG EF`) for a macro
+target family exactly when the micro process has one for the lifted family; the harm-aware
+observation `w3OHarmCond` fits the reserve; and every observation that fits the reserve summarizes
+those open futures with zero error. -/
 theorem w3_affordable_observation_decodes_open_futures :
     let q := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4
     let P := Assurance.ofMap (fun s (_ : Unit) => w3ClosedMicroStep s)
