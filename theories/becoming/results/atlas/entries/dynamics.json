@@ -42991,7 +42991,7 @@
       "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim",
       "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted",
       "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
-      "Becoming.AlignmentSpine.alignment_spine_end_to_end"
+      "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.witness_viable"
     ],
     "base": "any type",
     "hypotheses": [
@@ -43021,9 +43021,9 @@
         "to": {
           "en": "a witness: the constructed MasterSpineWitness system stays in its viability kernel with its port exposed and with it hidden, beside constructed systems that each fail one safeguard"
         },
-        "law": "Becoming.AlignmentSpine.alignment_spine_end_to_end",
+        "law": "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.witness_viable",
         "edge": {
-          "en": "A conjunction over constructed cases: the two MasterSpineWitness kernels, five conjuncts of master_alignment_dichotomy, the collapse or leak of each of the eleven counter-models, the non-transitive slack distance beside an exact equivalence, and the WaterTank pair."
+          "en": "The constructed MasterSpineWitness system stays in its viability kernel with its port exposed and with it hidden (witness_viable); the eleven counter-models beside it are their own witnesses, each a failure mode of one premise."
         },
         "strength": "witness",
         "records": [

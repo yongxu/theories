@@ -64,19 +64,27 @@ Branch `claude/finish-names-folds-20261130`. A study note, not a live page. AI-w
   counter-models" and "separate failure modes of the spine's premises" in place of "CE01–CE10,
   CE14" and "dropping individual safeguards"; the render rebuilds the two SVGs.
 
+- **`alignment_spine_end_to_end` retired (done).** It only projected
+  `MasterSpineWitness.witness_viable`, `master_alignment_dichotomy` and the counter-model witnesses,
+  and no Lean code used it. The record, the atlas entry (its exit now names `witness_viable`), the
+  core root, the package README and the review addendum cite the witnesses instead.
+- **CE10's last conjunct dropped (done).** `ViableSelfExternalizesVictim.witness` ended in a
+  non-entailment of `Unrestricted` from its kernel fact, which said nothing about the system; no
+  Lean code projected it (the retired end-to-end slice projected only its third conjunct, and the
+  panorama reads the witness through `type_of%`). The witness keeps its three conjuncts and no
+  longer takes `Pos`, `F`, `p`, `f`; the docstring says what was dropped.
+
 ## Open
 
 - **Each safeguard necessary on one fixed implication.** The stronger statement than the eleven
   counter-models: one implication (the composed spine's viability from its premises) such that,
   for each premise, a model meeting all the others fails the conclusion. Not built; the
   counter-models are separate systems, one failure mode each.
-- **CE10's last conjunct.** `ViableSelfExternalizesVictim.witness` ends in the same weak pattern
-  (a law holding at the witness does not entail that every significance is unrestricted), which
-  says nothing about the system; MasterSpine's `AlignmentPanoramaProp` now carries it through
-  `type_of%`.
-- **Two pure assemblies remain**: `AlignmentSpine.alignment_spine_end_to_end` (a slice of projections)
-  and `MasterSpine.full_obstruction_and_sharpness_panorama` (which says of itself that it adds no
-  cross-module inference). Both have callers or pages that cite them; not retired here.
+- **MasterSpine's family of master conjunctions** (`whole_becoming_master_theorem`,
+  `full_obstruction_and_sharpness_panorama`, the panorama propositions,
+  `witness_holds_master_theorem`, and the `master_*` spine theorems) is the same pattern in the
+  core. `becoming-spec-check/Solution.lean` uses `whole_becoming_master_theorem`, so retiring the
+  family needs its own survey and a decision about the spec-check pair; not done in NPF.
 - **The fold of `UniversalKernel.ClassicalitySeparations` with `OperationalSpace.Classicality`**,
   named on the row, is not in payloads 1 and 2.
 - **The receipts, generated pages and proof-uses files** follow at the landing run, not here.
