@@ -1,0 +1,323 @@
+{
+  "schema_version": 2,
+  "id": "tree-reach-is-root-reach-on-a-web-of-kept-links",
+  "title": {
+    "en": "The binary tree as a web of kept links, by a coding that keeps every mass"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T15:00:00+00:00",
+  "statement": {
+    "en": "For every natural depth n and common natural link weights p:q, each Boolean event has the same mass on the prescribed courses as it has on the codes of the full depth-n configurations. Being joined on a full configuration equals reach from the leaves to the root at step n on its code. A leaf codes to the empty course. At a node, read the left link bit, the left subtree’s code, the right link bit and the right subtree’s code, in that order. A full configuration of depth n has a code of len n bits, where len 0 = 0 and len (n+1) = (len n + 1) + (len n + 1). For any configuration t, its code has the same product weight as t. For every natural-valued observation of courses, its total over the courses of len n steps equals its total over the configurations of depth n read on their codes. The codes of the configurations of depth n, in their listed order, have no repetition and have exactly the courses of len n steps as members, so each such course occurs once among them. For all natural weights p and q, none assumed positive, every Boolean event of courses weighs the same on the courses of len n steps, a true step weighing p and a false one q, as the same event read on the codes weighs on the configurations of depth n, a kept link weighing p and a dropped one q.\n\nIn the inward web of depth n, the vertices are the paths of at most n branch choices from the root, each vertex lists its children with the course position of each child's link into it, the start is the leaves (the paths of n choices), and reach is the threshold-one law along kept links. At every depth each vertex has at most two incoming links. Every listed position is below len n and determines the ordered pair (child, parent). For every full configuration t of depth n, t is joined (a line of kept links runs from the root to a leaf) exactly when the root is reached at step n on the course that codes t. On every course, of any length, the root of the depth-n web is not reached at any step m < n, so first arrival at the root at distance n equals its reach at step n.\n\nFor all natural p, q and n, write S n for the joined weight and T n for the whole weight of the depth-n configurations. S n is the mass of root reach at step n on the courses of len n steps, and T n = (p+q)^(len n). The tree’s first-moment inequality S n·(p+q)^n ≤ (2p)^n·T n follows by applying WebSubcritical.target_bound to first arrival at the root, from the leaves, on len n course positions. The general bound requires in-degree at most Δ and at most one link up to reversal per listed position. The tree supplies both premises at Δ = 2. For all natural p, q, p', q' with p·q' ≤ p'·q and every n, S n at p : q times T n at p' : q' is at most S n at p' : q' times T n at p : q.\n\nDirect the same links outward from parent to child on the same positions and start at the root. For every full configuration t of depth n, every vertex u of that tree and every natural step m, u is reached by step m on the course that codes t exactly when the path from the root to u has at most m links and every link on it is kept in t. For all natural p, q and n, any two vertices u and v and any two steps j and k, on the configurations of depth n under the tree's weight, let A and B test outward reach on a configuration’s code, at u by j and at v by k. Then mass A · mass B ≤ mass (A and B) · T n, and mass (not A) · mass (not B) ≤ mass (not A and not B) · T n. The same two inequalities hold, for all natural p, q, n and any two vertices u and v, for the events that every link from the root to u is kept and that every link from the root to v is kept."
+  },
+  "laws": [
+    {
+      "en": "Let len 0 = 0 and len (n+1) = (len n + 1) + (len n + 1), with a leaf coded by the empty course. At a node the code reads the left link bit, left subtree code, right link bit and right subtree code in order. Common natural link weights give any configuration and its code the same weight. A full configuration of depth n has a code of len n bits. For every n and every natural-valued observation f of courses, the total of f over the courses of len n steps equals the total over the configurations of depth n of f read on their codes. So for all natural p, q and every Boolean event E, E weighs the same on the courses, a true step weighing p and a false one q, as E read on the codes weighs on the configurations under the tree's weight. At every depth n, code_listing proves that the codes have no repetitions and have exactly the members of the course list. For every member of that list, code_count_once gives count one among the codes. At depths 0, 1 and 2, coding_small computes the count-one test for every listed course.",
+      "declarations": [
+        "Becoming.TreeWeb.len",
+        "Becoming.TreeWeb.code",
+        "Becoming.TreeWeb.code_length",
+        "Becoming.TreeWeb.code_weight",
+        "Becoming.TreeWeb.code_total",
+        "Becoming.TreeWeb.code_mass",
+        "Becoming.TreeWeb.code_listing",
+        "Becoming.TreeWeb.code_count_once",
+        "Becoming.TreeWeb.codesOnce",
+        "Becoming.TreeWeb.coding_small"
+      ]
+    },
+    {
+      "en": "In the depth-n tree, vertices are paths of at most n branch choices. Each vertex lists its children with the positions of their links into it. At the root of a depth-(k+1) tree the left and right positions are 0 and len k + 1. A local subtree position i becomes i+1 on the left and (len k+1)+(i+1) on the right. The start consists of the paths of length n. At every depth n, each vertex has at most two incoming links, and every listed position is below len n and determines both endpoints, so two links listed on one position are the same link.",
+      "declarations": [
+        "Becoming.TreeWeb.Vertex",
+        "Becoming.TreeWeb.root",
+        "Becoming.TreeWeb.leaves",
+        "Becoming.TreeWeb.treeUps",
+        "Becoming.TreeWeb.edgeAt",
+        "Becoming.TreeWeb.treeUps_degree",
+        "Becoming.TreeWeb.treeUps_edge",
+        "Becoming.TreeWeb.treeUps_oneLink"
+      ]
+    },
+    {
+      "en": "Reach is the threshold-one law along kept links of webs with kept links, started at the leaves. For every full configuration t of depth n, t is joined (a line of kept links runs from the root to a leaf) exactly when the root is reached at step n on the course that codes t, as an equality of truth values; on every course, a list of truth values of any length, the root is not reached at any step m < n; so on every course first arrival at the root at distance n is its reach at step n.",
+      "declarations": [
+        "Becoming.TreeWeb.reach",
+        "Becoming.TreeWeb.reach_root_step",
+        "Becoming.TreeWeb.reach_inside",
+        "Becoming.TreeWeb.root_before",
+        "Becoming.TreeWeb.joined_root",
+        "Becoming.TreeWeb.exactly_root"
+      ]
+    },
+    {
+      "en": "For all natural p, q and n, the joined weight S n of the configurations of depth n equals the mass of the root's reach at step n over the courses of len n steps, and the whole weight T n equals (p+q)^(len n).",
+      "declarations": [
+        "Becoming.TreeWeb.reached_web",
+        "Becoming.TreeWeb.whole_closed"
+      ]
+    },
+    {
+      "en": "For all natural p, q and n, S n·(p+q)^n ≤ (2p)^n·T n. TreeThreshold.share_le_first_moment uses reached_web and whole_closed to express the two masses on courses of len n steps. WebSubcritical.event_mass_congr with exactly_root identifies the root event with first arrival from the leaves at distance n. WebSubcritical.target_bound then applies at the root with Δ = 2. The proofs treeUps_degree and treeUps_oneLink supply its in-degree bound and its one-link-up-to-reversal premise.",
+      "declarations": [
+        "Becoming.TreeThreshold.share_le_first_moment"
+      ]
+    },
+    {
+      "en": "For all natural p, q, p', q' with p·q' ≤ p'·q and every depth n, the joined share under p' : q' is at least the joined share under p : q, by cross-multiplication: S n at p : q times T n at p' : q' is at most S n at p' : q' times T n at p : q.",
+      "declarations": [
+        "Becoming.TreeWeb.reached_share_mono"
+      ]
+    },
+    {
+      "en": "Directing the same links from parent to child on the same positions, with the root as the start, a link is listed in the outward web exactly when its reverse is listed in the tree's web. On every full configuration t of depth n, for every vertex u and every step m, u is reached by step m on the course that codes t exactly when its path from the root has at most m links and every link on it is kept in t; so the tree's own test that every link from the root to u is kept equals that reach at the length of u's path.",
+      "declarations": [
+        "Becoming.TreeWeb.vertices",
+        "Becoming.TreeWeb.forwardUps",
+        "Becoming.TreeWeb.forwardUps_iff",
+        "Becoming.TreeWeb.atRoot",
+        "Becoming.TreeWeb.forwardReach",
+        "Becoming.TreeWeb.pathLength",
+        "Becoming.TreeWeb.keptPathTo",
+        "Becoming.TreeWeb.forwardReach_iff",
+        "Becoming.TreeWeb.keptPathTo_forwardReach"
+      ]
+    },
+    {
+      "en": "For all natural p, q and n, any two vertices u, v and any two step counts j, k, on the configurations of depth n under the tree's weight: with A the outward reach of u by step j and B that of v by step k, mass A·mass B ≤ mass (A ∧ B)·T n and mass (not A)·mass (not B) ≤ mass (not A ∧ not B)·T n. In the tree's own terms, the events that every link from the root to u is kept and that every link from the root to v is kept satisfy both inequalities.",
+      "declarations": [
+        "Becoming.TreeWeb.forward_reach_correlate",
+        "Becoming.TreeWeb.keptPaths_correlate"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Weights are natural numbers, one pair p : q for every link and every step, none assumed positive. The configurations of depth n, their listing, the tree's weight, joined, T n and S n are those of the record on the tree's floor."
+    },
+    {
+      "en": "The webs are the webs with kept links: each formation lists its links in, each with the course position that keeps it, read under the threshold-one law along kept links from a start; the tree's web is one such web, its formations the paths from the root."
+    },
+    {
+      "en": "The pointwise identities for joined and for outward path reach assume a full depth-n configuration. The mass identities, first-moment bound and correlations hold for all natural p, q, n. The comparison of joined shares at fixed depth assumes p·q′ ≤ p′·q."
+    },
+    {
+      "en": "In the inward depth-n web started at the leaves, root_before allows any Boolean list w and assumes m < n. For every natural n and every Boolean list w, exactly_root identifies first arrival at distance n with reach at step n, including at n=0 when the root is a leaf. The mass comparisons use courses of len n steps or the list of depth-n configurations. Both correlation inequalities are on that configuration list with its tree weight and whole mass T n."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "WebEnsembles proves positive association under product weights that may vary by course position. The tree coding here preserves event mass for a common natural pair p:q. Its extension to separate weights for each link remains open here.",
+      "kind": "scope"
+    },
+    {
+      "en": "The tree’s positive floor is not transferred to other webs containing a binary tree.",
+      "kind": "scope"
+    },
+    {
+      "en": "The codes and the courses have equal totals for every observation and each course occurs once among the codes; a permutation of lists between the two listings is not stated.",
+      "kind": "scope"
+    },
+    {
+      "en": "The exact weighted count of kept lines is proved in TreeThreshold. Equating lines t with the number of kept root-to-leaf chains on code t and deriving that count from the web’s kept-chain moment remain open here.",
+      "kind": "scope"
+    },
+    {
+      "en": "The tree's events here are reach at given steps; connection on the tree's web by a kept chain of any length is not stated as such.",
+      "kind": "scope"
+    },
+    {
+      "en": "That an actual lineage or network has one independent kept share for every link, so that these laws apply to it, is a correspondence the theorems do not show.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "The lane’s last guarded scratch receipt (build.json) covers WebSubcritical, TreeThreshold, TreeWeb and TreeSubcritical. The joint scratch receipts for the placed payload and fold (payload-scratch-build.json and fold-scratch-build.json) each cover nine core modules, with empty unclean lists and empty declaration axiom reports throughout. The theorem/declaration counts are TreeWeb 37/59 and TreeThreshold 78/96 at the payload, TreeWeb 38/60 and TreeThreshold 74/92 at the fold, and TreeSubcritical 7/7 at both. The fold places the first-moment theorem in TreeWeb. The fold environment audit (env-audit.log) inspected 147 TreeWeb constants and reported no axiom dependencies among them. At depths 0, 1 and 2, coding_small uses decide to check that each prescribed course has count one among the codes. The independent lane reader reviewed the initial module, the fixes and the fold, then confirmed code_listing, the header wording and the two placed states. Assembly reader A checked the placed fold against the owner’s conditions. The Lean implementer checked the revised record against the placed definitions and theorems. The landing train runs core verification and binds the installed proofs to its receipt."
+  },
+  "next_delta": {
+    "en": "Prove the coding under a weight for each link, a product weighting with the course positions of the links, so that the positive association of webs with kept links under every product weighting holds on the tree."
+  },
+  "correspondence": {
+    "en": "Reading: for p+q>0, common natural weights p:q give independent Bernoulli bonds with kept probability p/(p+q) on the finite binary tree (Broadbent and Hammersley, 1957). The two outward path events satisfy the product-measure association inequality of Harris (1960), a special case of the setting of Fortuin, Kasteleyn and Ginibre (1971). The joined share is monotone in the kept probability, and its upper bound (2p/(p+q))^n is the expected number of kept root-to-leaf paths. The Lean statements use finite products and cross-multiplied masses, including zero weights. The proofs call the web theorems for these events. Bibliographic locators unverified."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean",
+  "aliases": [
+    "binary-tree bond configurations coded as independent courses",
+    "Becoming.TreeWeb.joined_root",
+    "Becoming.TreeWeb.code_mass"
+  ],
+  "dependencies": [
+    {
+      "id": "reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "TreeThreshold.share_le_first_moment calls WebSubcritical.target_bound at Δ = 2 on the tree's web, with treeUps_degree for the degree premise and treeUps_oneLink for the single-link premise, through WebSubcritical.event_mass_congr and exactly_root, which unfolds WebSubcritical.exactly."
+      },
+      "interface": {
+        "output": {
+          "en": "For threshold-one reach from a fixed start with common natural weights p:q, if each vertex has in-degree at most Δ and each listed position determines one link up to reversal, first-arrival mass at a fixed vertex at distance n times (p+q)^n is at most (Δp)^n·(p+q)^N on length-N courses."
+        },
+        "input": {
+          "en": "The tree's web of depth n at its root from the leaves, on the courses of len n steps, at Δ = 2."
+        },
+        "conditions": {
+          "en": "For common natural weights p:q, treeUps_degree and treeUps_oneLink supply the structural premises. On every course exactly_root equates first arrival at distance n with reach at step n. reached_web identifies that event’s mass with S n, and whole_closed identifies T n with (p+q)^(len n)."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean"
+      }
+    },
+    {
+      "id": "rising-events-hold-together",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses WebEnsembles.keptThreshold, KeptReach and kept_reach for reach along kept links on the tree's web, kept_share_mono in reached_share_mono, ensemble_correlate with keptThreshold_mono and keptThreshold_more in forward_reach_correlate, and Correlation.weight_product and Correlation.entry."
+      }
+    },
+    {
+      "id": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses TreeThreshold.Tree, weight, joined, confs, Full, branches, graft, whole, reached, full_of_mem and mul_congr; TreeThreshold.share_le_first_moment keeps its statement byte for byte and is proved here."
+      }
+    },
+    {
+      "id": "conditioning-by-restriction",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "code_total uses mass_joinMap and mass_map through total_blocks. code_mass uses ConditionalWeights.mass_eq_total and code_total. reached_web and keptPaths_correlate use mass_congr_mem, code_listing uses mass_eq_sum, and code_count_once uses mass_single."
+      }
+    },
+    {
+      "id": "exit-from-a-margin",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses ConditionalWeights.courses_add (courses of k + n steps as appended pairs) in code_total, weight_append in code_weight, whole_typical in whole_closed and reached_share_mono, and drop_append_length in entry_append_right."
+      }
+    },
+    {
+      "id": "typicality-by-counting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Typicality.courses, weight and total_extend for the courses of len n steps, their weights and the split of a total by the first step."
+      }
+    },
+    {
+      "id": "short-descriptions-by-counting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "code_listing uses TypicalRuns.distinct_courses for the repetition-free course list and states the result with TypicalRuns.Listing. code_count_once calls code_listing."
+      }
+    },
+    {
+      "id": "more-needs-renewers",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses total_swap, totals over two finite lists taken in either order, in code_total."
+      }
+    },
+    {
+      "id": "sum-over-histories-exact",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses mem_openSteps in mem_vertices and mem_joinMap in forwardUps_iff."
+      }
+    },
+    {
+      "id": "weights-count-situations",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses FinerTraces.of_mem_joinMap in forwardUps_iff and Situations.occ, the number of occurrences in a list, in code_listing."
+      }
+    },
+    {
+      "id": "survival-under-independent-draws",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "In code_listing, SurvivingDraws.mass_dirac_at gives mass one for the constant-true event at a member of the repetition-free list of prescribed courses."
+      }
+    },
+    {
+      "id": "fulfillment-chance-floor",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses dirac, the point mass of Weighted.lean, with its lemmas mass_dirac_pos and mem_of_mass_dirac_pos, in code_listing."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants",
+      "detail": {
+        "en": "For natural weights with p < q and c + p = q, TreeSubcritical.subcritical_rate calls TreeThreshold.share_le_first_moment for its upper bound. That bound holds here for all natural p, q and n by the degree-two web proof. The lower estimate uses the tree’s own recursion."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean",
+      "role": "proof",
+      "sha256": "b2bde838588846f432f433029f22b93a9f26b1f61105f0616ec834ecc5b37841",
+      "declarations": [
+        "Becoming.TreeWeb.len",
+        "Becoming.TreeWeb.code",
+        "Becoming.TreeWeb.code_length",
+        "Becoming.TreeWeb.code_weight",
+        "Becoming.TreeWeb.code_total",
+        "Becoming.TreeWeb.code_mass",
+        "Becoming.TreeWeb.code_listing",
+        "Becoming.TreeWeb.code_count_once",
+        "Becoming.TreeWeb.codesOnce",
+        "Becoming.TreeWeb.coding_small",
+        "Becoming.TreeWeb.Vertex",
+        "Becoming.TreeWeb.root",
+        "Becoming.TreeWeb.leaves",
+        "Becoming.TreeWeb.treeUps",
+        "Becoming.TreeWeb.edgeAt",
+        "Becoming.TreeWeb.treeUps_degree",
+        "Becoming.TreeWeb.treeUps_edge",
+        "Becoming.TreeWeb.treeUps_oneLink",
+        "Becoming.TreeWeb.reach",
+        "Becoming.TreeWeb.reach_root_step",
+        "Becoming.TreeWeb.reach_inside",
+        "Becoming.TreeWeb.root_before",
+        "Becoming.TreeWeb.joined_root",
+        "Becoming.TreeWeb.exactly_root",
+        "Becoming.TreeWeb.reached_web",
+        "Becoming.TreeWeb.whole_closed",
+        "Becoming.TreeThreshold.share_le_first_moment",
+        "Becoming.TreeWeb.reached_share_mono",
+        "Becoming.TreeWeb.vertices",
+        "Becoming.TreeWeb.forwardUps",
+        "Becoming.TreeWeb.forwardUps_iff",
+        "Becoming.TreeWeb.atRoot",
+        "Becoming.TreeWeb.forwardReach",
+        "Becoming.TreeWeb.pathLength",
+        "Becoming.TreeWeb.keptPathTo",
+        "Becoming.TreeWeb.forwardReach_iff",
+        "Becoming.TreeWeb.keptPathTo_forwardReach",
+        "Becoming.TreeWeb.forward_reach_correlate",
+        "Becoming.TreeWeb.keptPaths_correlate"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026, row MP6, lane tree: the coding of the binary tree into courses of a web of kept links, which row MP2 named as the next step of the tree's floor record. Written by a GPT Astra implementer against frozen targets set after a read-only scout; read by an independent Opus reader, who found it ready with six low findings (both halves of the correlation, the outward events in the tree's own terms, each course once at every depth, the header and the docstrings), all taken. A second stage, at the yes of row MP2 as TreeThreshold's owner, proved TreeThreshold.share_le_first_moment here as the web bound at in-degree two, its statement byte for byte, and retired reached_le_moment, lines_pos and entry_le from TreeThreshold; a second read of the fixes and the fold found it ready; its two wording points on TreeThreshold's header were taken, and each course once was also stated as a listing without repetition of exactly the courses. At the owner's ask of 30 November that this row's records carry their whole claims, the reader wrote the statement out with every premise of every theorem it tells, revised laws 2, 3, 5 and 7, added a hypothesis and updated the validation scope. The implementer checked the revision against the placed fold and the scratch receipts and corrected the coding, bound and validation wording."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

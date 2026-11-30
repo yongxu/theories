@@ -26,17 +26,30 @@ operator algebra (`QuantumOperatorLayer`) directly as Model B of `OperationalSpa
    decomposition, instantiating `BipartiteComposite` with `partialTraceRightChannel`,
    `partialTraceLeftChannel`, `prodDensity`, and bilinear Kronecker pairing `rieszHerm φ ⊗ₖ rieszHerm ψ`.
 4. **All Four Intrinsic Matrix-Free Tier +1 Separations on `quantumBaseNormSpace (Fin 2)`:**
+   - `jointEffectCompatible_iff_psd_table`: two effects have a joint table iff four positive
+     semidefinite matrices sum to their Riesz matrices and complements (`traceForm` reads a
+     matrix as a functional; `rieszHerm_unit_sub`).
    - `l3_pauli_not_joint_effect_compatible`: `¬ JointEffectCompatible` for `projZ0Effect`, `projXPlusEffect`
-     (reduced directly to `pauli_xz_no_joint_povm`).
+     (through the iff, the matrix statement `pauli_xz_no_joint_povm`).
+   - `ludersInstrument P hP`: the Lüders measurement of any orthogonal projection family as an
+     `OperationalInstrument`, with average channel `ludersChannel P hP`
+     (`ludersInstrument_totalChannel_apply`) and outcome effects the projector effects
+     (`ludersInstrument_branchEffect`); `pauliZLudersInstrument` is its Pauli-`Z` case.
    - `l3_pauliZ_instrument_disturbs` & `l3_pauliZ_instrument_disturbs_plusState`:
      `¬ InstrumentNonDisturbing` for `pauliZLudersInstrument`, derived via
      `incompatible_implies_instrument_disturbs` and witnessed explicitly on `plusState`.
+   - `chshValue_involutionEffect` & `chshBounded_involutions`: the operational CHSH value of
+     involution effects is the matrix CHSH value, so `CHSHBounded` gives `|CHSH| ≤ 2` for every
+     four Hermitian involutions.
    - `l3_chsh_separable_vs_entangled`: `CHSHBounded` holds on `QuantumSeparable` yet fails on
      `fun _ => True` via `bellPhiPlus` attaining `2 * √2 > 2`.
+   - `l3_no_cloning_zeroQubit_plusState`: no CPTP channel clones `|0⟩⟨0|` and `|+⟩⟨+|`, a case of
+     `OperationalSpace.no_cloning_of_product_dist_expansion` with the distance expansion
+     `quantum_baseDist_zeroQubit_plusState_expands`.
    - `l3_no_universal_broadcasting_via_operational_dpi`: full pure-state no-broadcasting for all
      CPTP `KrausChannel ι (Fin 2) (Fin 2 × Fin 2)`, derived directly from
-     `OperationalSpace.no_broadcasting_of_dist_expansion` and
-     `OperationalSpace.Quantum.pure_both_marginals_eq_prod`.
+     `OperationalSpace.no_broadcasting_of_dist_expansion`,
+     `OperationalSpace.Quantum.pure_both_marginals_eq_prod` and the same distance expansion.
 5. **Exact Commutative Downward Recovery (`diagEmbedChannel`, `l3_commutative_recovers_l2`):**
    `diagState` / `diagEmbedChannel` embeds `classicalBaseNormSpace U` isometrically into
    `quantumBaseNormSpace U` at both vector (`baseNorm`) and state (`traceDist = tvDist`) levels.
@@ -453,6 +466,15 @@ theorem rieszHerm_quantumUnit (n : Type*) [Fintype n] [DecidableEq n] :
   rw [Matrix.one_mul]
   rfl
 
+/-- The Riesz matrix of `unit - φ` is `1 - rieszHerm φ`. -/
+theorem rieszHerm_unit_sub {n : Type*} [Fintype n] [DecidableEq n]
+    (φ : HermMat n →ₗ[ℝ] ℝ) :
+    rieszHerm ((quantumBaseNormSpace n).unit - φ) = 1 - rieszHerm φ :=
+  rieszHerm_eq_of_trace_re _ (isHermitian_one.sub (rieszHerm_isHermitian φ)) fun X => by
+    rw [Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Complex.sub_re, ← rieszHerm_eval,
+      LinearMap.sub_apply]
+    rfl
+
 theorem kronecker_add_left_mat {m n : Type*} (A₁ A₂ : Matrix m m ℂ) (B : Matrix n n ℂ) :
     (A₁ + A₂) ⊗ₖ B = A₁ ⊗ₖ B + A₂ ⊗ₖ B := by
   ext p q
@@ -548,19 +570,35 @@ noncomputable def quantumBipartiteComposite (m n : Type*) [Fintype m] [Decidable
 
 /-! ## Section 4: All Four Intrinsic Matrix-Free Tier +1 Separations on `L3` -/
 
+/-- The trace functional `X ↦ Re Tr (M * X)` on `HermMat n`. -/
+noncomputable def traceForm {n : Type*} [Fintype n] (M : Matrix n n ℂ) :
+    HermMat n →ₗ[ℝ] ℝ where
+  toFun X := (M * X.1).trace.re
+  map_add' X Y := by
+    change (M * (X.1 + Y.1)).trace.re = (M * X.1).trace.re + (M * Y.1).trace.re
+    rw [Matrix.mul_add, Matrix.trace_add, Complex.add_re]
+  map_smul' r X := by
+    change (M * (r • X).1).trace.re = r * (M * X.1).trace.re
+    rw [herm_smul_val, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, Complex.re_ofReal_mul]
+
+/-- Two trace functionals add as their matrices do. -/
+theorem traceForm_add_apply {n : Type*} [Fintype n] (M N : Matrix n n ℂ) (X : HermMat n) :
+    traceForm M X + traceForm N X = traceForm (M + N) X := by
+  change (M * X.1).trace.re + (N * X.1).trace.re = ((M + N) * X.1).trace.re
+  rw [Matrix.add_mul, Matrix.trace_add, Complex.add_re]
+
+/-- `Re Tr ((1 - M) X) = Re Tr X - Re Tr (M X)`. -/
+theorem traceForm_one_sub_apply {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n ℂ)
+    (X : HermMat n) :
+    traceForm (1 - M) X = X.1.trace.re - traceForm M X := by
+  change ((1 - M) * X.1).trace.re = X.1.trace.re - (M * X.1).trace.re
+  rw [Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Complex.sub_re]
+
 /-- Build an operational `Effect (quantumBaseNormSpace n)` from any POVM matrix `0 ≤ E ≤ 1`. -/
 noncomputable def effectOfMatrix {n : Type*} [Fintype n] [DecidableEq n]
     (E : Matrix n n ℂ) (hE : IsPosSemidef E) (h1E : IsPosSemidef (1 - E)) :
     Effect (quantumBaseNormSpace n) where
-  form :=
-    { toFun := fun X => (E * X.1).trace.re
-      map_add' := fun X Y => by
-        change (E * (X.1 + Y.1)).trace.re = (E * X.1).trace.re + (E * Y.1).trace.re
-        rw [Matrix.mul_add, Matrix.trace_add, Complex.add_re]
-      map_smul' := fun r X => by
-        change (E * (r • X).1).trace.re = r * (E * X.1).trace.re
-        rw [herm_smul_val, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul,
-          Complex.re_ofReal_mul] }
+  form := traceForm E
   nonneg_on_pos := fun {X} hX => hE.trace_mul_nonneg hX
   le_unit_on_pos := fun {X} hX => by
     have hnonneg : 0 ≤ ((1 - E) * X.1).trace.re := h1E.trace_mul_nonneg hX
@@ -573,109 +611,133 @@ theorem rieszHerm_effectOfMatrix {n : Type*} [Fintype n] [DecidableEq n]
     rieszHerm (effectOfMatrix E hE h1E).form = E :=
   rieszHerm_eq_of_trace_re (effectOfMatrix E hE h1E).form hE.1 fun _ => rfl
 
+/-- **Joint compatibility is a table of positive semidefinite matrices
+(`jointEffectCompatible_iff_psd_table`):** two effects on `quantumBaseNormSpace n` have a joint
+table (`JointEffectCompatible`) iff four positive semidefinite matrices sum, along each outcome,
+to their Riesz matrices and the complements. Forward by `rieszHerm` of the table's functionals;
+backward by reading the matrices through `traceForm`. -/
+theorem jointEffectCompatible_iff_psd_table {n : Type*} [Fintype n] [DecidableEq n]
+    (e f : Effect (quantumBaseNormSpace n)) :
+    JointEffectCompatible (quantumBaseNormSpace n) e f ↔
+      ∃ G : Bool × Bool → Matrix n n ℂ, (∀ ab, IsPosSemidef (G ab)) ∧
+        G (true, true) + G (true, false) = rieszHerm e.form ∧
+        G (false, true) + G (false, false) = 1 - rieszHerm e.form ∧
+        G (true, true) + G (false, true) = rieszHerm f.form ∧
+        G (true, false) + G (false, false) = 1 - rieszHerm f.form := by
+  constructor
+  · rintro ⟨g, hpos, he1, he0, hf1, hf0⟩
+    refine ⟨fun ab => rieszHerm (g ab), fun ab => rieszHerm_psd_of_nonneg (hpos ab), ?_, ?_, ?_, ?_⟩
+    · rw [← rieszHerm_add]
+      exact congrArg rieszHerm (LinearMap.ext he1)
+    · rw [← rieszHerm_add, ← rieszHerm_unit_sub]
+      exact congrArg rieszHerm (LinearMap.ext he0)
+    · rw [← rieszHerm_add]
+      exact congrArg rieszHerm (LinearMap.ext hf1)
+    · rw [← rieszHerm_add, ← rieszHerm_unit_sub]
+      exact congrArg rieszHerm (LinearMap.ext hf0)
+  · rintro ⟨G, hG, he1, he0, hf1, hf0⟩
+    refine ⟨fun ab => traceForm (G ab), fun ab x hx => (hG ab).trace_mul_nonneg hx,
+      fun x => ?_, fun x => ?_, fun x => ?_, fun x => ?_⟩
+    · change traceForm (G (true, true)) x + traceForm (G (true, false)) x = e.form x
+      rw [traceForm_add_apply, he1, rieszHerm_eval e.form x]
+      rfl
+    · change traceForm (G (false, true)) x + traceForm (G (false, false)) x =
+        (quantumBaseNormSpace n).unit x - e.form x
+      rw [traceForm_add_apply, he0, traceForm_one_sub_apply, rieszHerm_eval e.form x]
+      rfl
+    · change traceForm (G (true, true)) x + traceForm (G (false, true)) x = f.form x
+      rw [traceForm_add_apply, hf1, rieszHerm_eval f.form x]
+      rfl
+    · change traceForm (G (true, false)) x + traceForm (G (false, false)) x =
+        (quantumBaseNormSpace n).unit x - f.form x
+      rw [traceForm_add_apply, hf0, traceForm_one_sub_apply, rieszHerm_eval f.form x]
+      rfl
+
+/-- `1 - |0⟩⟨0| = |1⟩⟨1|`. -/
+theorem one_sub_projZ0 : (1 : Matrix (Fin 2) (Fin 2) ℂ) - projZ0 = projZ1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [projZ0, projZ1]
+
+/-- `1 - |+⟩⟨+| = |-⟩⟨-|`. -/
+theorem one_sub_projXPlus : (1 : Matrix (Fin 2) (Fin 2) ℂ) - projXPlus = projXMinus := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [projXPlus, projXMinus] <;> norm_num
+
 /-- Pauli-Z `+1` projector effect `|0⟩⟨0|` on `quantumBaseNormSpace (Fin 2)`. -/
 noncomputable def projZ0Effect : Effect (quantumBaseNormSpace (Fin 2)) :=
   effectOfMatrix projZ0
     (isPosSemidef_of_starProjection (pauliZProj_isOrthoProjFamily.1 true))
-    (by
-      have hsub : (1 : Matrix (Fin 2) (Fin 2) ℂ) - projZ0 = projZ1 := by
-        ext i j
-        fin_cases i <;> fin_cases j <;> simp [projZ0, projZ1]
-      rw [hsub]
-      exact isPosSemidef_of_starProjection (pauliZProj_isOrthoProjFamily.1 false))
+    (one_sub_projZ0 ▸ isPosSemidef_of_starProjection (pauliZProj_isOrthoProjFamily.1 false))
 
 /-- Pauli-X `+1` projector effect `|+⟩⟨+|` on `quantumBaseNormSpace (Fin 2)`. -/
 noncomputable def projXPlusEffect : Effect (quantumBaseNormSpace (Fin 2)) :=
   effectOfMatrix projXPlus
     (isPosSemidef_of_starProjection (pauliXProj_isOrthoProjFamily.1 true))
-    (by
-      have hsub : (1 : Matrix (Fin 2) (Fin 2) ℂ) - projXPlus = projXMinus := by
-        ext i j
-        fin_cases i <;> fin_cases j <;> simp [projXPlus, projXMinus] <;> norm_num
-      rw [hsub]
-      exact isPosSemidef_of_starProjection (pauliXProj_isOrthoProjFamily.1 false))
+    (one_sub_projXPlus ▸ isPosSemidef_of_starProjection (pauliXProj_isOrthoProjFamily.1 false))
 
 /-- **Tier +1 Break 1 (`l3_pauli_not_joint_effect_compatible`):**
-The Pauli `Z` and `X` binary effects are intrinsically incompatible in `quantumBaseNormSpace (Fin 2)`,
-reducing directly to `QuantumOperatorLayer.pauli_xz_no_joint_povm`. -/
+The Pauli `Z` and `X` binary effects are intrinsically incompatible in `quantumBaseNormSpace (Fin 2)`:
+through `jointEffectCompatible_iff_psd_table`, the matrix statement
+`QuantumOperatorLayer.pauli_xz_no_joint_povm`. -/
 theorem l3_pauli_not_joint_effect_compatible :
     ¬ JointEffectCompatible (quantumBaseNormSpace (Fin 2)) projZ0Effect projXPlusEffect := by
-  rintro ⟨g, hpos, he1, he0, hf1, hf0⟩
-  apply pauli_xz_no_joint_povm
-  refine ⟨fun ab => rieszHerm (g ab), fun ab => rieszHerm_psd_of_nonneg (hpos ab),
-    ?_, ?_, ?_, ?_⟩
-  · rw [← rieszHerm_add]
-    exact rieszHerm_eq_of_trace_re (g (true, true) + g (true, false))
-      (isHermitian_of_starProjection (pauliZProj_isOrthoProjFamily.1 true))
-      fun X => he1 X
-  · rw [← rieszHerm_add]
-    refine rieszHerm_eq_of_trace_re (g (false, true) + g (false, false))
-      (isHermitian_of_starProjection (pauliZProj_isOrthoProjFamily.1 false))
-      fun X => ?_
-    have hsum : projZ1 = (1 : Matrix (Fin 2) (Fin 2) ℂ) - projZ0 := by
-      ext i j
-      fin_cases i <;> fin_cases j <;> simp [projZ0, projZ1]
-    rw [hsum, Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Complex.sub_re]
-    exact he0 X
-  · rw [← rieszHerm_add]
-    exact rieszHerm_eq_of_trace_re (g (true, true) + g (false, true))
-      (isHermitian_of_starProjection (pauliXProj_isOrthoProjFamily.1 true))
-      fun X => hf1 X
-  · rw [← rieszHerm_add]
-    refine rieszHerm_eq_of_trace_re (g (true, false) + g (false, false))
-      (isHermitian_of_starProjection (pauliXProj_isOrthoProjFamily.1 false))
-      fun X => ?_
-    have hsum : projXMinus = (1 : Matrix (Fin 2) (Fin 2) ℂ) - projXPlus := by
-      ext i j
-      fin_cases i <;> fin_cases j <;> simp [projXPlus, projXMinus] <;> norm_num
-    rw [hsum, Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Complex.sub_re]
-    exact hf0 X
+  have hZ : rieszHerm projZ0Effect.form = projZ0 := rieszHerm_effectOfMatrix _ _ _
+  have hX : rieszHerm projXPlusEffect.form = projXPlus := rieszHerm_effectOfMatrix _ _ _
+  rw [jointEffectCompatible_iff_psd_table, hZ, hX, one_sub_projZ0, one_sub_projXPlus]
+  exact pauli_xz_no_joint_povm
 
-/-- Pauli-Z projective Lüders measurement packaged as a binary `OperationalInstrument`. -/
-noncomputable def pauliZLudersInstrument :
-    OperationalInstrument (quantumBaseNormSpace (Fin 2)) Bool where
-  branch b :=
-    { toFun := fun X =>
-        ⟨pauliZProj b * X.1 * (pauliZProj b)ᴴ, (herm_isHermitian X).conj_right (pauliZProj b)⟩
+/-- Projective Lüders measurement of an orthogonal projection family `P`, packaged as an
+`OperationalInstrument` with branches `X ↦ P k * X * (P k)ᴴ`. -/
+noncomputable def ludersInstrument {n κ : Type*} [Fintype n] [DecidableEq n] [Fintype κ]
+    (P : κ → Matrix n n ℂ) (hP : IsOrthoProjFamily P) :
+    OperationalInstrument (quantumBaseNormSpace n) κ where
+  branch k :=
+    { toFun := fun X => ⟨P k * X.1 * (P k)ᴴ, (herm_isHermitian X).conj_right (P k)⟩
       map_add' := fun X Y => Subtype.ext (by
-        change pauliZProj b * (X.1 + Y.1) * (pauliZProj b)ᴴ =
-          pauliZProj b * X.1 * (pauliZProj b)ᴴ + pauliZProj b * Y.1 * (pauliZProj b)ᴴ
+        change P k * (X.1 + Y.1) * (P k)ᴴ = P k * X.1 * (P k)ᴴ + P k * Y.1 * (P k)ᴴ
         rw [Matrix.mul_add, Matrix.add_mul])
       map_smul' := fun r X => Subtype.ext (by
-        change pauliZProj b * (r • X).1 * (pauliZProj b)ᴴ =
-          (r • (⟨pauliZProj b * X.1 * (pauliZProj b)ᴴ,
-            (herm_isHermitian X).conj_right (pauliZProj b)⟩ : HermMat (Fin 2))).1
+        change P k * (r • X).1 * (P k)ᴴ =
+          (r • (⟨P k * X.1 * (P k)ᴴ, (herm_isHermitian X).conj_right (P k)⟩ : HermMat n)).1
         rw [herm_smul_val, herm_smul_val, Matrix.mul_smul, Matrix.smul_mul]) }
-  maps_pos b := fun {_} hX => hX.conj_right (pauliZProj b)
+  maps_pos k := fun {_} hX => hX.conj_right (P k)
   sum_preserves_unit X := by
-    change ∑ b : Bool, (pauliZProj b * X.1 * (pauliZProj b)ᴴ).trace.re = X.1.trace.re
+    change ∑ k : κ, (P k * X.1 * (P k)ᴴ).trace.re = X.1.trace.re
     rw [← Complex.re_sum, ← Matrix.trace_sum]
-    exact congrArg Complex.re
-      ((ludersChannel pauliZProj pauliZProj_isOrthoProjFamily).apply_trace X.1)
+    exact congrArg Complex.re ((ludersChannel P hP).apply_trace X.1)
 
-theorem pauliZLudersInstrument_branchEffect_true :
-    pauliZLudersInstrument.branchEffect true = projZ0Effect := by
+/-- The average channel of `ludersInstrument P hP` is `ludersChannel P hP`. -/
+theorem ludersInstrument_totalChannel_apply {n κ : Type*} [Fintype n] [DecidableEq n] [Fintype κ]
+    (P : κ → Matrix n n ℂ) (hP : IsOrthoProjFamily P) (X : HermMat n) :
+    ((ludersInstrument P hP).totalChannel.map X).1 = (ludersChannel P hP).apply X.1 := by
+  change ((∑ k : κ, (ludersInstrument P hP).branch k) X).1 = _
+  rw [LinearMap.sum_apply, AddSubgroup.val_finsetSum]
+  rfl
+
+/-- The outcome-`k` effect of `ludersInstrument P hP` is the projector effect of `P k`. -/
+theorem ludersInstrument_branchEffect {n κ : Type*} [Fintype n] [DecidableEq n] [Fintype κ]
+    (P : κ → Matrix n n ℂ) (hP : IsOrthoProjFamily P) (k : κ) :
+    (ludersInstrument P hP).branchEffect k =
+      effectOfMatrix (P k) (isPosSemidef_of_starProjection (hP.1 k))
+        (isPosSemidef_of_starProjection (hP.1 k).one_sub) := by
   apply Effect.ext
   ext X
-  change (projZ0 * X.1 * projZ0ᴴ).trace.re = (projZ0 * X.1).trace.re
-  have hP : IsStarProjection projZ0 := pauliZProj_isOrthoProjFamily.1 true
-  have htr : (projZ0 * X.1 * projZ0ᴴ).trace = (projZ0 * X.1).trace := by
+  change (P k * X.1 * (P k)ᴴ).trace.re = (P k * X.1).trace.re
+  have hPk : IsStarProjection (P k) := hP.1 k
+  have htr : (P k * X.1 * (P k)ᴴ).trace = (P k * X.1).trace := by
     calc
-      (projZ0 * X.1 * projZ0ᴴ).trace
-          = (projZ0 * (X.1 * projZ0ᴴ)).trace := by rw [Matrix.mul_assoc]
-      _ = (X.1 * projZ0ᴴ * projZ0).trace := Matrix.trace_mul_comm _ _
-      _ = (X.1 * (projZ0ᴴ * projZ0)).trace := by rw [Matrix.mul_assoc]
-      _ = (X.1 * projZ0).trace := by
-            rw [(isHermitian_of_starProjection hP).eq, hP.isIdempotentElem]
-      _ = (projZ0 * X.1).trace := Matrix.trace_mul_comm _ _
+      (P k * X.1 * (P k)ᴴ).trace = (P k * (X.1 * (P k)ᴴ)).trace := by rw [Matrix.mul_assoc]
+      _ = (X.1 * (P k)ᴴ * P k).trace := Matrix.trace_mul_comm _ _
+      _ = (X.1 * ((P k)ᴴ * P k)).trace := by rw [Matrix.mul_assoc]
+      _ = (X.1 * P k).trace := by
+            rw [(isHermitian_of_starProjection hPk).eq, hPk.isIdempotentElem]
+      _ = (P k * X.1).trace := Matrix.trace_mul_comm _ _
   rw [htr]
 
-theorem pauliZLudersInstrument_totalChannel_apply (X : HermMat (Fin 2)) :
-    (pauliZLudersInstrument.totalChannel.map X).1 =
-      (ludersChannel pauliZProj pauliZProj_isOrthoProjFamily).apply X.1 := by
-  change (∑ b : Bool, pauliZLudersInstrument.branch b X).1 = _
-  rw [AddSubgroup.val_finsetSum]
-  rfl
+/-- Pauli-Z projective Lüders measurement packaged as a binary `OperationalInstrument`. -/
+noncomputable abbrev pauliZLudersInstrument :
+    OperationalInstrument (quantumBaseNormSpace (Fin 2)) Bool :=
+  ludersInstrument pauliZProj pauliZProj_isOrthoProjFamily
 
 /-- **Tier +1 Break 2 (`l3_pauliZ_instrument_disturbs`):**
 `pauliZLudersInstrument` cannot be non-disturbing — derived in two lines directly from
@@ -683,7 +745,7 @@ theorem pauliZLudersInstrument_totalChannel_apply (X : HermMat (Fin 2)) :
 theorem l3_pauliZ_instrument_disturbs :
     ¬ InstrumentNonDisturbing (quantumBaseNormSpace (Fin 2)) pauliZLudersInstrument := by
   refine incompatible_implies_instrument_disturbs (f := projXPlusEffect) ?_
-  rw [pauliZLudersInstrument_branchEffect_true]
+  rw [ludersInstrument_branchEffect pauliZProj pauliZProj_isOrthoProjFamily true]
   exact l3_pauli_not_joint_effect_compatible
 
 /-- Explicit Pauli-`X` disturbance witness on `plusState`, connecting directly to
@@ -708,7 +770,7 @@ theorem l3_pauliZ_instrument_disturbs_plusState :
       (1 / 2 : ℝ) := by
     change (projXPlus * (pauliZLudersInstrument.totalChannel.map (densityToState plusState).val).1).trace.re =
       (1 / 2 : ℝ)
-    rw [pauliZLudersInstrument_totalChannel_apply]
+    rw [ludersInstrument_totalChannel_apply]
     change (projXPlus * (ludersChannel pauliZProj pauliZProj_isOrthoProjFamily).apply
       plusState.mat).trace.re = (1 / 2 : ℝ)
     rw [hXeq, Matrix.smul_mul, Matrix.add_mul, Matrix.one_mul, Matrix.trace_smul,
@@ -796,11 +858,56 @@ theorem rieszHerm_involutionEffect_signedForm {n : Type*} [Fintype n] [Decidable
     smul_eq_mul, Complex.re_ofReal_mul, Complex.add_re]
   ring
 
+/-- The operational CHSH value of the involution effects of `A₀ A₁` and `B₀ B₁` on a density
+state `ρ` is the matrix CHSH value `Re Tr (ρ * chshOp A₀ A₁ B₀ B₁)`. -/
+theorem chshValue_involutionEffect {m n : Type*} [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n] {A₀ A₁ : Matrix m m ℂ} {B₀ B₁ : Matrix n n ℂ}
+    (hA₀ : IsHermitian A₀ ∧ A₀ * A₀ = 1) (hA₁ : IsHermitian A₁ ∧ A₁ * A₁ = 1)
+    (hB₀ : IsHermitian B₀ ∧ B₀ * B₀ = 1) (hB₁ : IsHermitian B₁ ∧ B₁ * B₁ = 1)
+    (ρ : DensityState (m × n)) :
+    (quantumBipartiteComposite m n).chshValue (involutionEffect A₀ hA₀) (involutionEffect A₁ hA₁)
+        (involutionEffect B₀ hB₀) (involutionEffect B₁ hB₁) (densityToState ρ) =
+      (ρ.mat * chshOp A₀ A₁ B₀ B₁).trace.re := by
+  change ((rieszHerm (involutionEffect A₀ hA₀).signedForm ⊗ₖ
+        rieszHerm (involutionEffect B₀ hB₀).signedForm) * ρ.mat).trace.re +
+      ((rieszHerm (involutionEffect A₀ hA₀).signedForm ⊗ₖ
+        rieszHerm (involutionEffect B₁ hB₁).signedForm) * ρ.mat).trace.re +
+      ((rieszHerm (involutionEffect A₁ hA₁).signedForm ⊗ₖ
+        rieszHerm (involutionEffect B₀ hB₀).signedForm) * ρ.mat).trace.re -
+      ((rieszHerm (involutionEffect A₁ hA₁).signedForm ⊗ₖ
+        rieszHerm (involutionEffect B₁ hB₁).signedForm) * ρ.mat).trace.re =
+    (ρ.mat * chshOp A₀ A₁ B₀ B₁).trace.re
+  rw [rieszHerm_involutionEffect_signedForm A₀ hA₀, rieszHerm_involutionEffect_signedForm A₁ hA₁,
+    rieszHerm_involutionEffect_signedForm B₀ hB₀, rieszHerm_involutionEffect_signedForm B₁ hB₁,
+    Matrix.trace_mul_comm ρ.mat (chshOp A₀ A₁ B₀ B₁)]
+  dsimp only [chshOp]
+  rw [Matrix.sub_mul, Matrix.add_mul, Matrix.add_mul, Matrix.trace_sub, Matrix.trace_add,
+    Matrix.trace_add, Complex.sub_re, Complex.add_re, Complex.add_re]
+
+/-- **`CHSHBounded` gives the matrix bound for every four involutions
+(`chshBounded_involutions`):** if every density state in `S` is `CHSHBounded` in
+`quantumBipartiteComposite m n`, then `|Re Tr (ρ * chshOp A₀ A₁ B₀ B₁)| ≤ 2` for every `ρ` in `S`
+and all Hermitian involutions `A₀ A₁ B₀ B₁` (their involution effects in
+`chshValue_involutionEffect`). -/
+theorem chshBounded_involutions {m n : Type*} [Fintype m] [DecidableEq m]
+    [Fintype n] [DecidableEq n] (S : DensityState (m × n) → Prop)
+    (h : CHSHBounded (quantumBipartiteComposite m n) (fun s => S (stateToDensity s)))
+    {A₀ A₁ : Matrix m m ℂ} {B₀ B₁ : Matrix n n ℂ}
+    (hA₀ : IsHermitian A₀ ∧ A₀ * A₀ = 1) (hA₁ : IsHermitian A₁ ∧ A₁ * A₁ = 1)
+    (hB₀ : IsHermitian B₀ ∧ B₀ * B₀ = 1) (hB₁ : IsHermitian B₁ ∧ B₁ * B₁ = 1)
+    {ρ : DensityState (m × n)} (hρ : S ρ) :
+    |(ρ.mat * chshOp A₀ A₁ B₀ B₁).trace.re| ≤ 2 := by
+  have hbound := h (densityToState ρ) hρ
+    (involutionEffect A₀ hA₀) (involutionEffect A₁ hA₁)
+    (involutionEffect B₀ hB₀) (involutionEffect B₁ hB₁)
+  rwa [chshValue_involutionEffect] at hbound
+
 /-- **Tier +1 Break 3 (`l3_chsh_separable_vs_entangled`):**
 On `quantumBipartiteComposite (Fin 2) (Fin 2)`, `CHSHBounded` holds across all separable states
 `QuantumSeparable`, yet fails globally (`¬ CHSHBounded ... (fun _ => True)`) because `bellPhiPlus`
-reaches the CHSH value `2 * √2 > 2` with the standard CHSH observables; every model is bounded by
-`4` (`OperationalSpace.chsh_le_four`); the quantum upper bound `2 * √2` is not proved. -/
+reaches the CHSH value `2 * √2 > 2` with the standard CHSH observables (through
+`chshBounded_involutions`); every model is bounded by `4` (`OperationalSpace.chsh_le_four`); the
+quantum upper bound `2 * √2` is not proved. -/
 theorem l3_chsh_separable_vs_entangled :
     CHSHBounded (quantumBipartiteComposite (Fin 2) (Fin 2)) QuantumSeparable ∧
     ¬ CHSHBounded (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True) := by
@@ -809,30 +916,10 @@ theorem l3_chsh_separable_vs_entangled :
     exact chsh_le_two_of_separable (quantumBipartiteComposite (Fin 2) (Fin 2)) s
       ((quantumSeparable_iff_isSeparableState s).mp hs) a₀ a₁ b₀ b₁
   · intro hAll
-    let a₀ := involutionEffect chshA₀ chshA₀_involution
-    let a₁ := involutionEffect chshA₁ chshA₁_involution
-    let b₀ := involutionEffect chshB₀ chshB₀_involution
-    let b₁ := involutionEffect chshB₁ chshB₁_involution
-    have hbound := hAll (densityToState bellPhiPlus) trivial a₀ a₁ b₀ b₁
-    have hval : (quantumBipartiteComposite (Fin 2) (Fin 2)).chshValue a₀ a₁ b₀ b₁
-        (densityToState bellPhiPlus) = (bellPhiPlus.mat * bellChshOp).trace.re := by
-      change ((rieszHerm a₀.signedForm ⊗ₖ rieszHerm b₀.signedForm) * bellPhiPlus.mat).trace.re +
-          ((rieszHerm a₀.signedForm ⊗ₖ rieszHerm b₁.signedForm) * bellPhiPlus.mat).trace.re +
-          ((rieszHerm a₁.signedForm ⊗ₖ rieszHerm b₀.signedForm) * bellPhiPlus.mat).trace.re -
-          ((rieszHerm a₁.signedForm ⊗ₖ rieszHerm b₁.signedForm) * bellPhiPlus.mat).trace.re =
-        (bellPhiPlus.mat * bellChshOp).trace.re
-      rw [rieszHerm_involutionEffect_signedForm chshA₀ chshA₀_involution,
-        rieszHerm_involutionEffect_signedForm chshA₁ chshA₁_involution,
-        rieszHerm_involutionEffect_signedForm chshB₀ chshB₀_involution,
-        rieszHerm_involutionEffect_signedForm chshB₁ chshB₁_involution]
-      rw [Matrix.trace_mul_comm bellPhiPlus.mat bellChshOp]
-      dsimp only [bellChshOp, chshOp]
-      rw [Matrix.sub_mul, Matrix.add_mul, Matrix.add_mul, Matrix.trace_sub, Matrix.trace_add,
-        Matrix.trace_add, Complex.sub_re, Complex.add_re, Complex.add_re]
-    rw [hval] at hbound
-    have hgt : (2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re := bell_chsh_eq_two_sqrt_two.2
-    have hle : (bellPhiPlus.mat * bellChshOp).trace.re ≤ 2 := (abs_le.mp hbound).2
-    linarith
+    have hle : (bellPhiPlus.mat * bellChshOp).trace.re ≤ 2 :=
+      (abs_le.mp (chshBounded_involutions (fun _ => True) hAll chshA₀_involution chshA₁_involution
+        chshB₀_involution chshB₁_involution (ρ := bellPhiPlus) trivial)).2
+    linarith [bell_chsh_eq_two_sqrt_two.2]
 
 /-- Every pure quantum state `|ψ⟩⟨ψ|` satisfies `UniqueProductMarginal` in
 `quantumBipartiteComposite n n`, lifted directly from `PureMarginalFactorization.pure_both_marginals_eq_prod`. -/
@@ -872,60 +959,60 @@ theorem pure_uniqueProductMarginal {n : Type*} [Fintype n] [DecidableEq n]
       (stateToDensity (densityToState (DensityState.pure ψ hψ)))).mat
   rw [stateToDensity_densityToState]
 
-/-- **Tier +1 Break 4 (`l3_no_universal_broadcasting_via_operational_dpi`):**
-Full Barnum pure-state no-broadcasting for every CPTP `KrausChannel ι (Fin 2) (Fin 2 × Fin 2)`,
-derived directly from the 5-line universal base-norm DPI (`OperationalSpace.no_broadcasting_of_dist_expansion`)
-and `PureMarginalFactorization.pure_both_marginals_eq_prod`. -/
-theorem l3_no_universal_broadcasting_via_operational_dpi {ι : Type*} [Fintype ι]
-    (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
-    ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True)
-      (krausOperationalChannel Φ) := by
-  have hexpand :
-      (quantumBaseNormSpace (Fin 2)).baseDist
-        (densityToState OperationalSpace.Quantum.zeroQubit).val
-        (densityToState plusState).val <
+/-- The product of two lifted density states in `quantumBipartiteComposite` is the lifted
+Kronecker product. -/
+theorem quantumBipartiteComposite_prodState_densityToState {m n : Type*} [Fintype m]
+    [DecidableEq m] [Fintype n] [DecidableEq n] (ρ : DensityState m) (σ : DensityState n) :
+    (quantumBipartiteComposite m n).prodState (densityToState ρ) (densityToState σ) =
+      densityToState (OperationalSpace.Quantum.prodDensity ρ σ) :=
+  State.ext (Subtype.ext rfl)
+
+/-- Cloning expands the distance of `|0⟩⟨0|` and `|+⟩⟨+|`: their base distance (`≤ 3/4`) is
+strictly below that of `|00⟩⟨00|` and `|++⟩⟨++|` (`≥ 6/7`). -/
+theorem quantum_baseDist_zeroQubit_plusState_expands :
+    (quantumBaseNormSpace (Fin 2)).baseDist
+        (densityToState OperationalSpace.Quantum.zeroQubit).val (densityToState plusState).val <
       (quantumBaseNormSpace (Fin 2 × Fin 2)).baseDist
         ((quantumBipartiteComposite (Fin 2) (Fin 2)).prodState
           (densityToState OperationalSpace.Quantum.zeroQubit)
           (densityToState OperationalSpace.Quantum.zeroQubit)).val
         ((quantumBipartiteComposite (Fin 2) (Fin 2)).prodState
           (densityToState plusState) (densityToState plusState)).val := by
-    have h1 : (quantumBaseNormSpace (Fin 2)).baseDist
-        (densityToState OperationalSpace.Quantum.zeroQubit).val
-        (densityToState plusState).val =
-      traceDist OperationalSpace.Quantum.zeroQubit plusState :=
-      quantum_baseDist_eq_traceDist OperationalSpace.Quantum.zeroQubit plusState
-    have h2 : (quantumBaseNormSpace (Fin 2 × Fin 2)).baseDist
-        ((quantumBipartiteComposite (Fin 2) (Fin 2)).prodState
-          (densityToState OperationalSpace.Quantum.zeroQubit)
-          (densityToState OperationalSpace.Quantum.zeroQubit)).val
-        ((quantumBipartiteComposite (Fin 2) (Fin 2)).prodState
-          (densityToState plusState) (densityToState plusState)).val =
-      traceDist
-        (OperationalSpace.Quantum.prodDensity
-          OperationalSpace.Quantum.zeroQubit OperationalSpace.Quantum.zeroQubit)
-        (OperationalSpace.Quantum.prodDensity plusState plusState) := by
-      have hp0 : (quantumBipartiteComposite (Fin 2) (Fin 2)).prodState
-          (densityToState OperationalSpace.Quantum.zeroQubit)
-          (densityToState OperationalSpace.Quantum.zeroQubit) =
-        densityToState (OperationalSpace.Quantum.prodDensity
-          OperationalSpace.Quantum.zeroQubit OperationalSpace.Quantum.zeroQubit) := by
-        dsimp only [quantumBipartiteComposite]
-        rw [stateToDensity_densityToState]
-      have hpp : (quantumBipartiteComposite (Fin 2) (Fin 2)).prodState
-          (densityToState plusState) (densityToState plusState) =
-        densityToState (OperationalSpace.Quantum.prodDensity plusState plusState) := by
-        dsimp only [quantumBipartiteComposite]
-        rw [stateToDensity_densityToState]
-      rw [hp0, hpp, quantum_baseDist_eq_traceDist]
-    rw [h1, h2]
-    linarith [OperationalSpace.Quantum.traceDist_zeroQubit_plusState_le,
-      OperationalSpace.Quantum.traceDist_prod_zeroQubit_plusState_ge]
-  exact no_broadcasting_of_dist_expansion (quantumBipartiteComposite (Fin 2) (Fin 2))
+  rw [quantum_baseDist_eq_traceDist, quantumBipartiteComposite_prodState_densityToState,
+    quantumBipartiteComposite_prodState_densityToState, quantum_baseDist_eq_traceDist]
+  linarith [OperationalSpace.Quantum.traceDist_zeroQubit_plusState_le,
+    OperationalSpace.Quantum.traceDist_prod_zeroQubit_plusState_ge]
+
+/-- **No cloning of `|0⟩⟨0|` and `|+⟩⟨+|` (`l3_no_cloning_zeroQubit_plusState`):**
+No CPTP `KrausChannel ι (Fin 2) (Fin 2 × Fin 2)` clones both states: a case of
+`OperationalSpace.no_cloning_of_product_dist_expansion` with
+`quantum_baseDist_zeroQubit_plusState_expands`. -/
+theorem l3_no_cloning_zeroQubit_plusState {ι : Type*} [Fintype ι]
+    (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
+    ¬ (Φ.applyDensity OperationalSpace.Quantum.zeroQubit =
+        OperationalSpace.Quantum.prodDensity OperationalSpace.Quantum.zeroQubit
+          OperationalSpace.Quantum.zeroQubit ∧
+       Φ.applyDensity plusState = OperationalSpace.Quantum.prodDensity plusState plusState) := by
+  rintro ⟨h0, h1⟩
+  refine no_cloning_of_product_dist_expansion (quantumBipartiteComposite (Fin 2) (Fin 2))
+    (krausOperationalChannel Φ) quantum_baseDist_zeroQubit_plusState_expands ⟨?_, ?_⟩
+  · rw [krausOperationalChannel_applyState, h0, quantumBipartiteComposite_prodState_densityToState]
+  · rw [krausOperationalChannel_applyState, h1, quantumBipartiteComposite_prodState_densityToState]
+
+/-- **Tier +1 Break 4 (`l3_no_universal_broadcasting_via_operational_dpi`):**
+Full Barnum pure-state no-broadcasting for every CPTP `KrausChannel ι (Fin 2) (Fin 2 × Fin 2)`,
+derived directly from the 5-line universal base-norm DPI (`OperationalSpace.no_broadcasting_of_dist_expansion`),
+`PureMarginalFactorization.pure_both_marginals_eq_prod` and
+`quantum_baseDist_zeroQubit_plusState_expands`. -/
+theorem l3_no_universal_broadcasting_via_operational_dpi {ι : Type*} [Fintype ι]
+    (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
+    ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True)
+      (krausOperationalChannel Φ) :=
+  no_broadcasting_of_dist_expansion (quantumBipartiteComposite (Fin 2) (Fin 2))
     (fun _ => True) (krausOperationalChannel Φ) trivial trivial
     (pure_uniqueProductMarginal ket0 ket0_norm)
     (pure_uniqueProductMarginal plusVec plusVec_norm)
-    hexpand
+    quantum_baseDist_zeroQubit_plusState_expands
 
 /-! ## Section 5: Exact Commutative Downward Recovery (`L3` → `L2`) -/
 

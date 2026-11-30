@@ -22,6 +22,12 @@ For the generalized Perron line, the two-kind identity fixes every complex vecto
 `(1, 0)` outside the line of the ones. For the positive left eigenvector, the matrix with
 rows `(2, 0)` and `(1, 1)` doubles the ones, while its left eigenvectors at two vanish
 in the second coordinate.
+
+The swap has period two. More generally, for a finite nonempty irreducible nonnegative real
+matrix, `Representation.PerronIrreducible` proves that the period is one exactly when some
+positive exponent gives an entrywise positive power. With period `h` and rate `ρ`, the
+eigenvalues of modulus `ρ` are exactly the `h` values `ρ ω` with `ω ^ h = 1`. Given a positive
+right eigenvector at `ρ`, the complex generalized eigenspace at each such value is a line.
 -/
 
 open Matrix Filter Topology

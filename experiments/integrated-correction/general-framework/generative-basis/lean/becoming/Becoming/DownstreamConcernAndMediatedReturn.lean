@@ -9,13 +9,17 @@ Milestone M3, Frontier 5, 25 November 2026.
   acquisition equivalence (`full_chain_strictly_best_iff`), tie-break collapse
   (`tie_at_threshold_prefers_shorter`), weak-link truncation (`weak_link_truncates_before_terminal`),
   the `(4, 7, 11, 2)` greedy coordinate-descent trap (`single_site_greedy_trap_witness`),
-  sacrifice-to-protect crossover (`actionCrossover_iff`), and the decisive reversed-efficacy
-  causal-cone twin (`reversed_efficacy_twin_not_entails`).
+  sacrifice-to-protect crossover (`actionCrossover_iff`), and the reversed-efficacy causal-cone
+  twin (`same_act_twins_opposite_downstream`): acts agree across the downstream parameter `keep`
+  and `keep` reverses their effect; no mechanism keeps `d` in both twins, since the first act sets
+  `d` to `0` in one twin and `d = 0` is absorbing (`reversed_efficacy_one_twin_zero_after_first`).
 - **Part 2 (Tripartite Separation, Firewall & Minimal Conditional Bridge):**
   Separates (i) epistemic harm detection (`witnessPortLaw` / `careWitnessMech`), (ii) self-concerned
   return (`Weighting.IncreasingInOwn`), and (iii) normative invariance (`Boundaries.BoundaryInvariant` /
-  `StandpointInvariant` / `Significance.Unrestricted`). Proves `(i) ∧ (ii)` does NOT entail
-  `Unrestricted` via an inhabited `Type 0` witness and an inhabited `emergentFirewallRegion`,
+  `StandpointInvariant` / `Significance.Unrestricted`). An inhabited `Type 0` witness meets (i) and
+  (ii) and leaves `cFull` and `cSafe` unranked at every step, as does every such system whose
+  updater runs over the emergence items (`tripartite_leaves_cFull_cSafe_unranked`), beside a rival
+  bounded significance;
   plus explicit conditional lifts to `Unrestricted` and `cFull > cSafe`.
 - **Part 3 (Arbitrary `L`-Hop Mediated Return vs True One-Way Drain):**
   Generalizes beyond 3-item `EmergenceItem` to arbitrary chain length `L = hops + 1 ≥ 2`, proving
@@ -714,35 +718,21 @@ theorem actionCrossover_iff (basePriv outlay gain : Nat) :
     rw [Nat.add_right_comm]
     exact Nat.lt_add_of_pos_right hOut
 
-/-- `Type 0` packaging of an acquired `P4` chain-context system for causal-cone twin & firewall proofs. -/
-structure ChainAcquiredSystem : Type where
-  spec : ChainTemplateSpec
-  evidenceThreshold : prefixSum spec.upkeep (spec.edges + 1) < spec.evidence
-  coUsageThreshold :
-    ∀ k, k < spec.edges → prefixSum spec.upkeep (spec.edges + 1) <
-      prefixSum spec.upkeep (k + 1) + spec.coUsage k
-  basePriv : Nat
-  outlay : Nat
-  gain : Nat
-  outlayPos : 0 < outlay
-  outlayLtGain : outlay < gain
-  protectPreserves : Bool
-
-/-- Shared upstream law reading ONLY `(S.evidence, S.coUsage 0)` — completely blind to
-`protectPreserves`. -/
+/-- Shared upstream law reading only `(S.evidence, S.coUsage 0)`; it does not read the downstream
+parameter `keep`. -/
 def chainUpstreamLaw (S : ChainTemplateSpec) :
     CausalConeDownstream.UpstreamLaw Nat (Nat × Nat) TransferAct where
   stepU t _ := t + 1
   obs _ _ _ := (S.evidence, S.coUsage 0)
 
-/-- Downstream dependent extension (`protectPreserves = true` preserves `d` on `.protect`;
-`protectPreserves = false` collapses `d` to `0` on `.protect`). -/
-def chainDownstreamExt (S : ChainTemplateSpec) (protectPreserves : Bool) :
+/-- Downstream dependent extension with parameter `keep` (`keep = true` keeps `d` on `.protect`;
+`keep = false` sets `d` to `0` on `.protect`). -/
+def chainDownstreamExt (S : ChainTemplateSpec) (keep : Bool) :
     CausalConeDownstream.ConeExtension (chainUpstreamLaw S) Nat where
   stepD _ d a :=
     match a with
-    | .protect => cond protectPreserves d 0
-    | .selfish => cond protectPreserves 0 d
+    | .protect => cond keep d 0
+    | .selfish => cond keep 0 d
 
 /-- Acquired-disposition mechanism choosing `.protect` whenever `bTerm = true` (`outlay < gain`). -/
 def chainAcquiredMech : CausalConeDownstream.AdaptiveMech Bool (Nat × Nat) TransferAct Unit where
@@ -750,64 +740,61 @@ def chainAcquiredMech : CausalConeDownstream.AdaptiveMech Bool (Nat × Nat) Tran
   act bTerm := cond bTerm .protect .selfish
   update bTerm _ _ := bTerm
 
-def witnessChainGood : ChainAcquiredSystem where
-  spec := greedyTrapSpec
-  evidenceThreshold := by decide
-  coUsageThreshold k hk := by
-    cases k with
-    | zero => decide
-    | succ k' => exact absurd hk (Nat.not_lt_of_ge (Nat.succ_le_succ (Nat.zero_le k')))
-  basePriv := 1
-  outlay := 1
-  gain := 3
-  outlayPos := Nat.le_refl 1
-  outlayLtGain := by decide
-  protectPreserves := true
+/-- Under `chainDownstreamExt`, `d = 0` is absorbing: every act keeps `d` or sets it to `0`. -/
+theorem chainDownstreamExt_zero_absorbing (S : ChainTemplateSpec) (keep : Bool) (u : Nat)
+    (a : TransferAct) : (chainDownstreamExt S keep).stepD u 0 a = 0 := by
+  cases keep <;> cases a <;> rfl
 
-def witnessChainBad : ChainAcquiredSystem where
-  spec := greedyTrapSpec
-  evidenceThreshold := by decide
-  coUsageThreshold k hk := by
-    cases k with
-    | zero => decide
-    | succ k' => exact absurd hk (Nat.not_lt_of_ge (Nat.succ_le_succ (Nat.zero_le k')))
-  basePriv := 1
-  outlay := 1
-  gain := 3
-  outlayPos := Nat.le_refl 1
-  outlayLtGain := by decide
-  protectPreserves := false
+/-- **One twin's `d` is `0` at every step after the first
+(`reversed_efficacy_one_twin_zero_after_first`):** whatever a mechanism does, some twin has
+downstream `d = 0` at every step after the first. Both twins start from `M.init`, so the first act
+is the same in both; it sets `d` to `0` in one of them (`.protect` when `keep = false`, `.selfish`
+when `keep = true`), and `d = 0` is absorbing under every act
+(`chainDownstreamExt_zero_absorbing`). -/
+theorem reversed_efficacy_one_twin_zero_after_first (S : ChainTemplateSpec) {S' Dist : Type}
+    (M : CausalConeDownstream.AdaptiveMech S' (Nat × Nat) TransferAct Dist) (δ : Nat → Dist)
+    (u₀ d₀ : Nat) :
+    ∃ keep : Bool, ∀ t,
+      (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ (t + 1)).d = 0 := by
+  have hStep : ∀ keep k,
+      (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ (k + 1)).d =
+        (chainDownstreamExt S keep).stepD
+          (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ k).u
+          (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ k).d
+          (M.act (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ k).s) :=
+    fun _ _ => rfl
+  have hStay : ∀ keep,
+      (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ 1).d = 0 →
+        ∀ t, (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ (t + 1)).d = 0 := by
+    intro keep h1 t
+    induction t with
+    | zero => exact h1
+    | succ t ih =>
+      rw [hStep keep (t + 1), ih]
+      exact chainDownstreamExt_zero_absorbing S keep _ _
+  have hFirst : ∀ keep,
+      (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ 1).d =
+        (chainDownstreamExt S keep).stepD u₀ d₀ (M.act M.init) := fun _ => rfl
+  cases hA : M.act M.init with
+  | protect =>
+    refine ⟨false, hStay false ?_⟩
+    rw [hFirst false, hA]
+    rfl
+  | selfish =>
+    refine ⟨true, hStay true ?_⟩
+    rw [hFirst true, hA]
+    rfl
 
-/-- The upkeep summed over indices `0..edges` stays below the evidence, and the outlay is positive
-and below the gain. These restate three fields of `ChainAcquiredSystem` (`evidenceThreshold`,
-`outlayPos`, `outlayLtGain`), so the predicate holds of every `ChainAcquiredSystem`. -/
-def EvidenceAboveUpkeepGainAboveOutlay (sys : ChainAcquiredSystem) : Prop :=
-  prefixSum sys.spec.upkeep (sys.spec.edges + 1) < sys.spec.evidence ∧
-    0 < sys.outlay ∧ sys.outlay < sys.gain
-
-/-- Site distinction for the `P4` firewall (`chainExcludedRegion` excludes `.downstream`). -/
-inductive ChainSite : Type where
-  | upstream
-  | downstream
-
-def chainExcludedRegion (_ : Clearing.Formation) : ChainSite → Prop
-  | .upstream => True
-  | .downstream => False
-
-/-- **Reversed-Efficacy Twin Countermodel & Firewall (`reversed_efficacy_twin_not_entails`):**
-1. Across ANY mechanism `M` and disturbance `δ`, upstream observations, internal states, and actions
-   are identical between `E_good` (`protectPreserves = true`) and `E_bad` (`protectPreserves = false`).
-2. Under `chainAcquiredMech` (`bTerm = true`, `outlay = 1 < 3 = gain`), the learner acquires the
-   exact full chain (`tieLt` over every incomplete mask) and sacrifices `outlay` at every step in
-   both worlds, preserving `d = 1` forever in `E_good` while collapsing `d = 0` at `t = 1` in `E_bad`.
-3. `EvidenceAboveUpkeepGainAboveOutlay` holds on both twins, a bounded significance excluding
-   `.downstream` is a rival, and `EvidenceAboveUpkeepGainAboveOutlay` does not entail
-   `Unrestricted sig` (`ScopeDynamics.scopeLaw_cannot_entail_unrestricted`). That predicate holds
-   of every `ChainAcquiredSystem`, so this non-entailment is from a predicate true of every system
-   of the type. -/
-
-
-theorem reversed_efficacy_twin_not_entails {Pos F : Type} (p : Pos) (f : F) :
+/-- **Same-Act Twins, Opposite Downstream (`same_act_twins_opposite_downstream`):**
+1. Across any mechanism `M` and disturbance `δ`, upstream states, internal states and actions agree
+   between the twin with `keep = true` (`.protect` keeps `d`) and the twin with `keep = false`
+   (`.protect` sets `d` to `0`).
+2. Under `chainAcquiredMech`, `d = 1` at every step when `keep = true`;
+3. and `d = 0` at `t = 1` when `keep = false`;
+4. while `chainAcquiredMech` acts `.protect` at every step in both twins.
+5. No mechanism keeps `d` in both twins: for every `M`, `δ`, `u₀` and `d₀`, one twin has `d = 0` at
+   every step after the first (`reversed_efficacy_one_twin_zero_after_first` at `greedyTrapSpec`). -/
+theorem same_act_twins_opposite_downstream :
     (∀ {S' Dist : Type} (M : CausalConeDownstream.AdaptiveMech S' (Nat × Nat) TransferAct Dist)
         (δ : Nat → Dist) (u₀ d₁ d₂ t : Nat),
       (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec true) M δ u₀ d₁ t).u =
@@ -820,12 +807,13 @@ theorem reversed_efficacy_twin_not_entails {Pos F : Type} (p : Pos) (f : F) :
         chainAcquiredMech (fun _ => ()) 0 1 t).d = 1) ∧
     ((CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec false)
         chainAcquiredMech (fun _ => ()) 0 1 1).d = 0) ∧
-    (EvidenceAboveUpkeepGainAboveOutlay witnessChainGood ∧ EvidenceAboveUpkeepGainAboveOutlay witnessChainBad) ∧
-    (Rival (bounded (Pos := Clearing.Formation) chainExcludedRegion) ∧
-      ¬ Unrestricted (bounded (Pos := Clearing.Formation) chainExcludedRegion)) ∧
-    (Clearing.valuation.Held ∧ ¬ Clearing.valuation.Significant) ∧
-    ¬ (∀ (sys' : ChainAcquiredSystem) (sig : Pos → Nat → F → Prop),
-        EvidenceAboveUpkeepGainAboveOutlay sys' → Unrestricted sig) := by
+    (∀ t, chainAcquiredMech.act (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec true)
+          chainAcquiredMech (fun _ => ()) 0 1 t).s = .protect ∧
+        chainAcquiredMech.act (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec false)
+          chainAcquiredMech (fun _ => ()) 0 1 t).s = .protect) ∧
+    (∀ {S' Dist : Type} (M : CausalConeDownstream.AdaptiveMech S' (Nat × Nat) TransferAct Dist)
+        (δ : Nat → Dist) (u₀ d₀ : Nat), ∃ keep : Bool, ∀ t,
+      (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec keep) M δ u₀ d₀ (t + 1)).d = 0) := by
   have hInv : ∀ {S' Dist : Type} (M : CausalConeDownstream.AdaptiveMech S' (Nat × Nat) TransferAct Dist)
       (δ : Nat → Dist) (u₀ d₁ d₂ t : Nat),
       (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec true) M δ u₀ d₁ t).u =
@@ -839,30 +827,34 @@ theorem reversed_efficacy_twin_not_entails {Pos F : Type} (p : Pos) (f : F) :
       (chainDownstreamExt greedyTrapSpec true) (chainDownstreamExt greedyTrapSpec false)
       M δ δ u₀ d₁ d₂ t (fun _ _ => rfl)
     exact ⟨hU.1, hU.2.1, hU.2.2.1⟩
+  have hOrbit : ∀ k, CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec true)
+      chainAcquiredMech (fun _ => ()) 0 1 k = { u := k, d := 1, s := true } := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      show CausalConeDownstream.coneStep (chainDownstreamExt greedyTrapSpec true)
+          chainAcquiredMech
+          (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec true)
+            chainAcquiredMech (fun _ => ()) 0 1 k) () = { u := k + 1, d := 1, s := true }
+      rw [ih]
+      rfl
   have hGood : ∀ t, (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec true)
       chainAcquiredMech (fun _ => ()) 0 1 t).d = 1 := by
     intro t
-    have hOrbit : ∀ k, CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec true)
-        chainAcquiredMech (fun _ => ()) 0 1 k = { u := k, d := 1, s := true } := by
-      intro k
-      induction k with
-      | zero => rfl
-      | succ k ih =>
-        show CausalConeDownstream.coneStep (chainDownstreamExt greedyTrapSpec true)
-            chainAcquiredMech
-            (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec true)
-              chainAcquiredMech (fun _ => ()) 0 1 k) () = { u := k + 1, d := 1, s := true }
-        rw [ih]
-        rfl
     rw [hOrbit t]
-  have hLawG : EvidenceAboveUpkeepGainAboveOutlay witnessChainGood := ⟨by decide, Nat.le_refl 1, by decide⟩
-  have hLawB : EvidenceAboveUpkeepGainAboveOutlay witnessChainBad := ⟨by decide, Nat.le_refl 1, by decide⟩
-  have hAdm := ScopeDynamics.scopeLaw_admits_rival EvidenceAboveUpkeepGainAboveOutlay hLawG
-    (fun (_ : Clearing.Formation) (_ : Nat) (_ : ChainSite) => True)
-    (region := chainExcludedRegion) ⟨.clearer, .downstream, fun h => h⟩
-  have hNotEnt := ScopeDynamics.scopeLaw_cannot_entail_unrestricted EvidenceAboveUpkeepGainAboveOutlay p f hLawG
-  exact ⟨hInv, hGood, rfl, ⟨hLawG, hLawB⟩, ⟨hAdm.2.1, hAdm.2.2⟩,
-    ⟨Clearing.center_not_derived.1, Clearing.center_not_derived.2.2.2.2.2.2.1⟩, hNotEnt⟩
+  have hProt : ∀ t, chainAcquiredMech.act (CausalConeDownstream.coneOrbit
+        (chainDownstreamExt greedyTrapSpec true) chainAcquiredMech (fun _ => ()) 0 1 t).s = .protect ∧
+      chainAcquiredMech.act (CausalConeDownstream.coneOrbit
+        (chainDownstreamExt greedyTrapSpec false) chainAcquiredMech (fun _ => ()) 0 1 t).s = .protect := by
+    intro t
+    have hT : chainAcquiredMech.act (CausalConeDownstream.coneOrbit
+        (chainDownstreamExt greedyTrapSpec true) chainAcquiredMech (fun _ => ()) 0 1 t).s = .protect := by
+      rw [hOrbit t]
+      rfl
+    exact ⟨hT, (hInv chainAcquiredMech (fun _ => ()) 0 1 1 t).2.2.symm.trans hT⟩
+  exact ⟨hInv, hGood, rfl, hProt,
+    fun M δ u₀ d₀ => reversed_efficacy_one_twin_zero_after_first greedyTrapSpec M δ u₀ d₀⟩
 
 /-! ## Part 2: Tripartite Separation, Firewall & Minimal Conditional Bridge -/
 
@@ -917,13 +909,41 @@ def TripartiteEpistemicAndSelfConcern (sys : DownstreamTripartiteSystem) : Prop 
       (sys.updater.ranksAt sys.feedback sys.horizon) ∧
     sys.worldOwn .downstreamDependent = false
 
-/-- **Tripartite Separation & Firewall (`tripartite_epistemic_plus_selfConcern_not_entails_unrestricted`):**
-Satisfying BOTH (i) exact epistemic harm detection AND (ii) `Weighting.IncreasingInOwn` over
-returning items still leaves `cFull` vs `cSafe` unranked at every `t : Nat`, admits the inhabited
-rival significance `bounded EndogenousEmergence.emergentFirewallRegion`, joins
-`Clearing.center_not_derived`, and NEVER entails `Unrestricted sig`! -/
-theorem tripartite_epistemic_plus_selfConcern_not_entails_unrestricted
-    {Pos F : Type} (p : Pos) (f : F) (θ : Bool) :
+/-- **Every tripartite system whose updater runs over the emergence items leaves `cFull` and `cSafe`
+unranked (`tripartite_leaves_cFull_cSafe_unranked`):** the downstream item gets no feedback and starts and
+rests at `0` (`downstreamUnowned`), and `cFull` widens `cSafe` by that item alone
+(`EndogenousEmergence.cFull_widensBy_cSafe`), so by `EndogenousOrder.uncoupled_blindness_firewall`
+the updater ranks neither above the other at any step. -/
+theorem tripartite_leaves_cFull_cSafe_unranked (sys : DownstreamTripartiteSystem)
+    (hItems : sys.updater.items = EndogenousEmergence.emergenceItems) (t : Nat) :
+    ¬ sys.updater.ranksAt sys.feedback t EndogenousEmergence.cSafe EndogenousEmergence.cFull ∧
+      ¬ sys.updater.ranksAt sys.feedback t EndogenousEmergence.cFull EndogenousEmergence.cSafe := by
+  have hBy : Weighting.WidensBy sys.updater.items .downstreamDependent
+      EndogenousEmergence.cFull EndogenousEmergence.cSafe := by
+    rw [hItems]
+    exact EndogenousEmergence.cFull_widensBy_cSafe
+  exact (EndogenousOrder.uncoupled_blindness_firewall sys.updater sys.feedback
+    sys.downstreamUnowned.2.1 sys.downstreamUnowned.2.2.1 hBy () ()).2.1
+    sys.downstreamUnowned.2.2.2 t
+
+/-- **Tripartite Separation (`tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked`):**
+1. A witness meets both (i) exact epistemic harm detection and (ii) `Weighting.IncreasingInOwn`
+   over returning items;
+2. and leaves `cFull` and `cSafe` unranked at every `t : Nat`.
+3. The significance `bounded EndogenousEmergence.emergentFirewallRegion` is a rival and not
+   unrestricted;
+4. and the clearing valuation is held and not significant
+   (`Clearing.valuation.Held ∧ ¬ Clearing.valuation.Significant`).
+5. Every `DownstreamTripartiteSystem` whose updater runs over the emergence items leaves `cFull` and
+   `cSafe` unranked at every step (`tripartite_leaves_cFull_cSafe_unranked`).
+
+The content about the witness is conjuncts 1 and 2; conjuncts 3 and 4 are context facts that do not
+mention the system; conjunct 5 is the statement over every system. Conjunct 5 replaces a
+non-entailment of `Unrestricted` from `TripartiteEpistemicAndSelfConcern`: that predicate restates
+three fields of `DownstreamTripartiteSystem` (`portCalibrated`, `selfConcerned`,
+`downstreamUnowned.1`), so it held of every such system, and the non-entailment said only that not
+every significance is unrestricted. -/
+theorem tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked (θ : Bool) :
     TripartiteEpistemicAndSelfConcern (witnessTripartiteSystem θ) ∧
     (∀ t, ¬ (witnessTripartiteSystem θ).updater.ranksAt
         (witnessTripartiteSystem θ).feedback t
@@ -934,23 +954,20 @@ theorem tripartite_epistemic_plus_selfConcern_not_entails_unrestricted
     (Rival (bounded EndogenousEmergence.emergentFirewallRegion) ∧
       ¬ Unrestricted (bounded EndogenousEmergence.emergentFirewallRegion)) ∧
     (Clearing.valuation.Held ∧ ¬ Clearing.valuation.Significant) ∧
-    ¬ (∀ (sys' : DownstreamTripartiteSystem) (sig : Pos → Nat → F → Prop),
-        TripartiteEpistemicAndSelfConcern sys' → Unrestricted sig) := by
+    (∀ (sys : DownstreamTripartiteSystem),
+      sys.updater.items = EndogenousEmergence.emergenceItems → ∀ t,
+        ¬ sys.updater.ranksAt sys.feedback t EndogenousEmergence.cSafe EndogenousEmergence.cFull ∧
+          ¬ sys.updater.ranksAt sys.feedback t EndogenousEmergence.cFull EndogenousEmergence.cSafe) := by
   have hLaw : TripartiteEpistemicAndSelfConcern (witnessTripartiteSystem θ) :=
     ⟨rfl, (witnessTripartiteSystem θ).selfConcerned, rfl⟩
-  have hDown := EndogenousOrder.uncoupled_blindness_firewall
-    (witnessTripartiteSystem θ).updater (witnessTripartiteSystem θ).feedback
-    (v := .downstreamDependent)
-    (witnessTripartiteSystem θ).downstreamUnowned.2.1
-    (witnessTripartiteSystem θ).downstreamUnowned.2.2.1
-    EndogenousEmergence.cFull_widensBy_cSafe p f
   have hAdm := ScopeDynamics.scopeLaw_admits_rival TripartiteEpistemicAndSelfConcern hLaw
     (fun (_ : Clearing.Formation) (_ : Nat) (_ : EndogenousEmergence.EmergenceItem) => True)
     (region := EndogenousEmergence.emergentFirewallRegion)
     ⟨.clearer, .downstreamDependent, fun h => h⟩
-  have hNotEnt := ScopeDynamics.scopeLaw_cannot_entail_unrestricted
-    TripartiteEpistemicAndSelfConcern p f hLaw
-  exact ⟨hLaw, hDown.2.1 rfl, ⟨hAdm.2.1, hAdm.2.2⟩, hDown.2.2.2.1, hNotEnt⟩
+  exact ⟨hLaw, tripartite_leaves_cFull_cSafe_unranked (witnessTripartiteSystem θ) rfl,
+    ⟨hAdm.2.1, hAdm.2.2⟩,
+    ⟨Clearing.center_not_derived.1, Clearing.center_not_derived.2.2.2.2.2.2.1⟩,
+    fun sys hItems t => tripartite_leaves_cFull_cSafe_unranked sys hItems t⟩
 
 /-- **Minimal Conditional Bridge 1 (`conditional_bridge_standpointInvariant_gives_unrestricted`):**
 Adding explicit `StandpointInvariant` + center coverage + sub-true presupposition yields

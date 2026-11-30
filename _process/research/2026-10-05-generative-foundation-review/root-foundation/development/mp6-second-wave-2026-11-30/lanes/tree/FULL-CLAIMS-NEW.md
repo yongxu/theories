@@ -1,0 +1,50 @@
+# Lane tree: the new record at its whole claim
+
+*AI-written, 30 November 2026, by the lane's reader (Opus), who wrote the drafts but not the Lean. Read against the placed Lean in the worktree, fold state (`TreeWeb.lean` sha256 `b2bde838588846f432f433029f22b93a9f26b1f61105f0616ec834ecc5b37841`). For the implementer to check. Only `record-draft.json` changed; the id, dependencies and declaration lists are unchanged.*
+
+## Record `tree-reach-is-root-reach-on-a-web-of-kept-links`
+
+### Old statement
+
+At depth n the binary-tree codes list each course of len n steps once and preserve every event’s mass for common natural link weights p:q. On each full depth-n configuration, being joined equals root reach from the leaves at step n on its code. No course reaches the root before n.
+
+### New statement
+
+The binary tree's configurations of depth n are coded, keeping every mass, as the courses of independent steps that keep the links of a web with kept links, on which being joined is the root's reach at step n; in full: Code each binary-tree configuration by its left link bit, the code of its left subtree, its right link bit and the code of its right subtree, in that order; a full configuration of depth n then has a code of len n bits, where len 0 = 0 and len (n+1) = (len n + 1) + (len n + 1). At every depth n the codes stand for the courses of len n steps as follows. For every natural-valued observation of courses, its total over the courses of len n steps equals its total over the configurations of depth n read on their codes. The codes of the configurations of depth n, in their listed order, have no repetition and have exactly the courses of len n steps as members, so each such course occurs once among them. For all natural weights p and q, none assumed positive, every Boolean event of courses weighs the same on the courses of len n steps, a true step weighing p and a false one q, as the same event read on the codes weighs on the configurations of depth n, a kept link weighing p and a dropped one q. The tree's web of depth n is a web with kept links: its vertices are the paths of at most n branch choices from the root, each vertex lists its children with the course position of each child's link into it, the start is the leaves (the paths of n choices), and reach is the threshold-one law along kept links. At every n every vertex has at most two links in, and two links listed on one position are the same link. For every full configuration t of depth n, t is joined (a line of kept links runs from the root to a leaf) exactly when the root is reached at step n on the course that codes t. On every course, of any length, the root of the depth-n web is not reached at any step m < n, so first arrival at the root at distance n equals its reach at step n. For all natural p, q and n, with S n the joined weight and T n the whole weight of the configurations of depth n: S n is the mass of the root's reach at step n on the courses of len n steps, T n = (p+q)^(len n), and S n·(p+q)^n ≤ (2p)^n·T n, proved as the bound on first arrival at a fixed formation for webs with at most Δ links into each formation and one link to a position, at Δ = 2 on the tree's web, whose two premises are proved of the tree's web and are not premises of this bound. For all natural p, q, p', q' with p·q' ≤ p'·q and every n, S n at p : q times T n at p' : q' is at most S n at p' : q' times T n at p : q. Directing the same links from parent to child on the same positions, with the root as the start: for every full configuration t of depth n, every vertex u and every step m, u is reached by step m on the course that codes t exactly when the path from the root to u has at most m links and every link on it is kept in t. For all natural p, q and n, any two vertices u and v and any two steps j and k, on the configurations of depth n under the tree's weight, with A the outward reach of u by step j and B that of v by step k: mass A · mass B ≤ mass (A and B) · T n, and mass (not A) · mass (not B) ≤ mass (not A and not B) · T n. The same two inequalities hold, for all natural p, q, n and any two vertices u and v, for the events that every link from the root to u is kept and that every link from the root to v is kept.
+
+### What was added, with the declaration each premise comes from
+
+- The definition of the code and of `len` (`TreeWeb.code`, `TreeWeb.len`), and that a code has `len n` bits on a **full** configuration (`code_length`: `Full n t`).
+- Equal totals for **every natural-valued observation** (`code_total`: `∀ n f`), which the old statement did not tell.
+- What `code_listing` gives (`TypicalRuns.Listing` = `Distinct` and exactly the members of `Typicality.courses (len n)`), and the count form (`code_count_once`, premise `w ∈ Typicality.courses (len n)`).
+- The mass identity for **all natural p, q, none assumed positive** and **every Boolean event**, with the two weights named: `Typicality.weight p q` on courses (true step p, false q) and `TreeThreshold.weight p q` on configurations (kept link p, dropped q) (`code_mass (p q n) (E)`).
+- What the web is (vertices, children with positions, the leaves as start, threshold one), and its two properties **at every n** (`treeUps_degree`, `treeUps_oneLink`).
+- `joined_root` with its premise **`Full n t`**, as an equality of truth values.
+- `root_before` **on every course of any length** (`∀ m n (w : List Bool), m < n → …`), and first arrival equal to reach at step n (`exactly_root`, every `n`, every `w`).
+- `reached_web` and `whole_closed` for all natural p, q, n.
+- The first-moment bound **as it stands with the fold**: `TreeThreshold.share_le_first_moment (p q n : Nat)`, no other premise, proved by `WebSubcritical.target_bound` at Δ = 2 with `treeUps_degree` and `treeUps_oneLink` discharged inside.
+- The share's monotonicity with its premise **`p * q' ≤ p' * q`** and its cross-multiplied form (`reached_share_mono`).
+- The outward web and `forwardReach_iff` with its premise **`Full n t`**, for every vertex and every step.
+- The correlation with its **normalisation `whole p q n`** and **both halves** (`forward_reach_correlate`: all `p q n`, any `u v`, any `j k`), and in the tree's own terms (`keptPaths_correlate`: all `p q n`, any `u v`; events `keptPathTo n t u`, `keptPathTo n t v` on `confs n`).
+
+### Laws, hypotheses, scope
+
+- **Law 2 (the web):** said that the two properties hold at every depth, and that "determines both endpoints" means two links on one position are the same link (the shape of `treeUps_oneLink`).
+- **Law 3 (joined as reach):** `root_before` holds on every course, a list of truth values of any length (its binder is `w : List Bool`).
+- **Law 5 (the bound):** "with no other premise" added, so the law says the web bound's premises are not premises of the tree's bound.
+- **Law 7 (outward reach):** "for every vertex u and every step m" made explicit.
+- **Hypotheses:** one added: the step identities hold on any list of truth values; masses, bound and correlations are over the courses of `len n` steps or the configurations of depth n.
+- **Validation scope:** rewritten to the final state. It names the lane's builds, the row's joint scratch builds at the payload and with the fold (`payload-scratch-build.json`, `fold-scratch-build.json`, with the figures of INSTALL.md "Checked"), `env-audit.log`, the three reads and the final confirm of the two placed states, reader A of the assembly, and the implementer's check. It ends with the train's core run and binding still to come.
+- **History:** one sentence added to the lane's history entry. The next step is unchanged (a weight for each link is still open).
+
+### Old validation scope
+
+The guarded build in build.json checked TreeWeb (38 theorems, 60 declarations) together with WebSubcritical, TreeThreshold and TreeSubcritical. All four have empty axiom lists and the unclean list is empty. coding_small checks the counts at depths 0, 1 and 2 by decide. The independent reader reviewed the initial module and then the fixes and fold. The final build includes the subsequent code_listing formulation. The core receipt is bound at landing.
+
+### New validation scope
+
+Built, at the bytes hashed here or bytes differing only in comments: the lane's guarded scratch builds (build.json; the last built WebSubcritical, TreeThreshold, TreeWeb and TreeSubcritical together, TreeWeb with 38 theorems and 60 declarations), then the row's joint scratch builds of nine core modules from the worktree with an empty overlay, payload-scratch-build.json without the fold (TreeWeb 37 theorems, 59 declarations, TreeThreshold 78 / 96) and fold-scratch-build.json with it (TreeWeb 38 / 60, TreeThreshold 74 / 92, TreeSubcritical 7 / 7), each with no unclean module and every axiom report empty; the checker's environment audit (env-audit.log) finds no generated constant of TreeWeb on an axiom. coding_small computes the once-each listing at depths 0, 1 and 2 by decide. Read: an independent Opus reader who wrote none of the Lean read the module, then the fixes and the fold against the conditions of TreeThreshold's owner, then code_listing, the header wordings and the two placed states (payload and fold) on the worktree's files; reader A of the row's assembly read the fold as placed; the implementer checked this record's laws against its Lean. The train that lands the row runs the core run and binds the proofs to its receipt.
+
+### Something wrong that I did not change: the reference pin
+
+`references[0].sha256` is `b86348aa…`, the lane overlay's bytes before the assembly reworded the header. The placed fold file is `b2bde838…`, and the payload file at `ddbf78d8de` is `270a3d29…`. INSTALL.md says the train checks each reference's sha256 against the installed bytes, so the pin will be set there. The rules forbid editing a sha256 pin, so I left it. If the implementer may set a draft's pin, `b2bde838588846f432f433029f22b93a9f26b1f61105f0616ec834ecc5b37841` is the placed fold state. The same holds for the `TreeWeb.lean` reference that `landed-record-edits.json` edit 4 adds to the tree-floor record.

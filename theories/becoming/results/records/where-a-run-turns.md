@@ -67,7 +67,7 @@ Asked by dialectics' 物极必反 and 反者道之动, read as a turn: on a regi
 - related, not a proved adapter: [closed-capture](closed-capture.md). The lock does not fall because one turn keeps it and lowers neither the share nor the rule: the same shape, a region the step keeps on which the step does not lower.
 - related, not a proved adapter: [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md). G03 reads the 反 of 物壮则老 as 返, a line not returning on a bounded room.
 
-**Used by:** [two-thresholds-on-the-draw-axis](two-thresholds-on-the-draw-axis.md) · [when-success-spends-its-reserve](when-success-spends-its-reserve.md)
+**Used by:** [two-thresholds-on-the-draw-axis](two-thresholds-on-the-draw-axis.md) · [what-demand-leaves-of-renewal](what-demand-leaves-of-renewal.md) · [when-success-spends-its-reserve](when-success-spends-its-reserve.md)
 
 <a id="sources--来源"></a>
 ### Sources

@@ -1,0 +1,572 @@
+{
+ "row": "MP6",
+ "lane": "halt",
+ "made": "30 November 2026",
+ "what": "Narrow the landed scope items answered by MP6 and identify the shared size_pack_le in the two pairing proofs. The independent reader drafted those edits. The halt implementer completed the English claims of the two parent records against the worktree Lean. Edits 1 to 4 concern readings-within-what-they-read and are offered to its owner.",
+ "apply_after": "the installation of the three records of record-draft.json, record-draft-2.json and record-draft-3.json, which the new text names; apply the piece 5 parts of edits 6, 7, 9, 11, 12 and 14 with the overhead lane's DescriptionComplexity and DescriptionPairing sources. The old values are the values in the worktree claude/mp6-second-wave-20261130 at 1f98e8cbd6. Apply in order; appends do not shift earlier indices. No sha256 pin is edited here.",
+ "edits": [
+  {
+   "n": 1,
+   "record": "readings-within-what-they-read",
+   "file": "theories/becoming/results/records/readings-within-what-they-read.json",
+   "path": [
+    "does_not_show",
+    0,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Gödel's incompleteness and the halting problem lie outside its laws: arithmetic coding and provability are not stated.",
+   "new": "Gödel's incompleteness lies outside its laws: arithmetic coding and provability are not stated. For any numbered family, the claims gap at halting says that no member halts exactly where the input fails to halt on itself (the-unhalted-diagonal-is-the-halting-set-of-no-member).",
+   "why": "Row MP6's HaltingGap.halts_gap is Kernel.Diagonal.claims_gap at the relation 'e halts on x', for every numbered family, and the decision forms follow under named premises; the halting half of this item is now a case. Gödel's half is not.",
+   "offered_to_owner": true
+  },
+  {
+   "n": 2,
+   "record": "readings-within-what-they-read",
+   "file": "theories/becoming/results/records/readings-within-what-they-read.json",
+   "path": [
+    "does_not_show",
+    0,
+    "zh"
+   ],
+   "op": "replace",
+   "old": "哥德尔的不完备与停机问题在其规律之外：算术编码与可证性没有陈述。",
+   "new": "哥德尔的不完备定理在其规律之外：这里没有陈述算术编码或可证性。对任意编号族，将主张缺口用于停机可得：没有成员的停机集恰是输入在自身上不停机的集合（the-unhalted-diagonal-is-the-halting-set-of-no-member）。",
+   "why": "The Chinese of the same item.",
+   "offered_to_owner": true
+  },
+  {
+   "n": 3,
+   "record": "readings-within-what-they-read",
+   "file": "theories/becoming/results/records/readings-within-what-they-read.json",
+   "path": [
+    "related"
+   ],
+   "op": "append",
+   "new": {
+    "id": "the-unhalted-diagonal-is-the-halting-set-of-no-member",
+    "detail": {
+     "en": "The claims gap read at halting in a numbered family: the inputs on which member x does not halt on x are the halting set of no member, by Kernel.Diagonal.claims_gap; with a universal member and diagonal precomposition the diagonal halting set is a halting set, and with persistent outputs and a zero gate no member decides it."
+    }
+   },
+   "why": "The case this record's laws now have at halting.",
+   "offered_to_owner": true
+  },
+  {
+   "n": 4,
+   "record": "readings-within-what-they-read",
+   "file": "theories/becoming/results/records/readings-within-what-they-read.json",
+   "path": [
+    "history"
+   ],
+   "op": "append",
+   "new": {
+    "en": "30 November 2026, row MP6 (offered to this record's owner): the scope item on Gödel and halting narrowed to Gödel; the unhalted-diagonal statement instantiates the claims gap, recorded in the-unhalted-diagonal-is-the-halting-set-of-no-member and added as related. No law, premise or source of this record changed. AI-written."
+   },
+   "why": "The record's history.",
+   "offered_to_owner": true
+  },
+  {
+   "n": 5,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "does_not_show",
+    3,
+    "en"
+   ],
+   "op": "replace",
+   "old": "In the core no family is shown to run every computable function (the periphery record shows it for Mathlib's partial recursive codes), and no family with a member universal under word' is built; the least description length is not defined, only the relation of being described within k bits.",
+   "new": "In the core no family is shown to run every computable function (the periphery record shows it for Mathlib's partial recursive codes), and no family with a member universal under word' is built; under word'' a family without a reflection primitive has a member built from its own indices universal under it (a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing). The least description length is not defined, only the relation of being described within k bits.",
+   "why": "Row MP6's SchemeUniversal.scheme_universal builds, beyond the toy, a core family with a member universal under word''; the item stays true of word' and of running every computable function."
+  },
+  {
+   "n": 6,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "laws",
+    0,
+    "declarations"
+   ],
+   "op": "replace",
+   "old": [
+    "Becoming.DescriptionComplexity.size",
+    "Becoming.DescriptionComplexity.size_le_iff",
+    "Becoming.DescriptionComplexity.size_bounds",
+    "Becoming.DescriptionComplexity.size_mono",
+    "Becoming.DescriptionComplexity.Overhead",
+    "Becoming.DescriptionComplexity.word",
+    "Becoming.DescriptionComplexity.size_word",
+    "Becoming.DescriptionComplexity.word_overhead",
+    "Becoming.DescriptionComplexity.ones",
+    "Becoming.DescriptionComplexity.ones_succ",
+    "Becoming.DescriptionComplexity.word'",
+    "Becoming.DescriptionComplexity.word'_succ",
+    "Becoming.DescriptionComplexity.word'_overhead"
+   ],
+   "new": [
+    "Becoming.DescriptionComplexity.size",
+    "Becoming.DescriptionComplexity.size_le_iff",
+    "Becoming.DescriptionComplexity.size_bounds",
+    "Becoming.DescriptionComplexity.size_mono",
+    "Becoming.DescriptionComplexity.Overhead",
+    "Becoming.DescriptionComplexity.word",
+    "Becoming.DescriptionComplexity.size_word",
+    "Becoming.DescriptionComplexity.word_overhead",
+    "Becoming.DescriptionComplexity.ones",
+    "Becoming.DescriptionComplexity.ones_succ",
+    "Becoming.DescriptionComplexity.word'",
+    "Becoming.DescriptionComplexity.word'_succ",
+    "Becoming.DescriptionComplexity.size_pack_le",
+    "Becoming.DescriptionComplexity.word'_overhead"
+   ],
+   "why": "Row MP6's piece 5 (lane overhead): word'_overhead now calls the new shared lemma size_pack_le (size (w·2^(size e) + e) ≤ size w + size e); its read's finding 5a."
+  },
+  {
+   "n": 7,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "references",
+    0,
+    "declarations"
+   ],
+   "op": "replace",
+   "old": [
+    "Becoming.DescriptionComplexity.size",
+    "Becoming.DescriptionComplexity.size_le_iff",
+    "Becoming.DescriptionComplexity.size_bounds",
+    "Becoming.DescriptionComplexity.size_mono",
+    "Becoming.DescriptionComplexity.size_succ_of_lt",
+    "Becoming.DescriptionComplexity.size_succ_of_ge",
+    "Becoming.DescriptionComplexity.Overhead",
+    "Becoming.DescriptionComplexity.word",
+    "Becoming.DescriptionComplexity.size_word",
+    "Becoming.DescriptionComplexity.word_overhead",
+    "Becoming.DescriptionComplexity.lt_word",
+    "Becoming.DescriptionComplexity.ones",
+    "Becoming.DescriptionComplexity.ones_succ",
+    "Becoming.DescriptionComplexity.word'",
+    "Becoming.DescriptionComplexity.word'_succ",
+    "Becoming.DescriptionComplexity.word'_overhead",
+    "Becoming.DescriptionComplexity.Family",
+    "Becoming.DescriptionComplexity.FuelMonotone",
+    "Becoming.DescriptionComplexity.Computes",
+    "Becoming.DescriptionComplexity.Universal",
+    "Becoming.DescriptionComplexity.Described",
+    "Becoming.DescriptionComplexity.Described.mono",
+    "Becoming.DescriptionComplexity.invariance",
+    "Becoming.DescriptionComplexity.computes_unique",
+    "Becoming.DescriptionComplexity.few_described",
+    "Becoming.DescriptionComplexity.not_all_described",
+    "Becoming.DescriptionComplexity.Sound",
+    "Becoming.DescriptionComplexity.silent_where_room",
+    "Becoming.DescriptionComplexity.room_of_ge",
+    "Becoming.DescriptionComplexity.chaitin_limit",
+    "Becoming.DescriptionComplexity.chaitin_limit_word",
+    "Becoming.DescriptionComplexity.chaitin_limit_word'",
+    "Becoming.DescriptionComplexity.certifies_only_below",
+    "Becoming.DescriptionComplexity.no_certifier_without_bound",
+    "Becoming.DescriptionComplexity.split_word",
+    "Becoming.DescriptionComplexity.toy",
+    "Becoming.DescriptionComplexity.toy_mono",
+    "Becoming.DescriptionComplexity.toy_universal",
+    "Becoming.DescriptionComplexity.toy_describes",
+    "Becoming.DescriptionComplexity.soundness_needed",
+    "Becoming.DescriptionComplexity.input_by_value_no_overhead",
+    "Becoming.DescriptionComplexity.wall",
+    "Becoming.DescriptionComplexity.wall_universal",
+    "Becoming.DescriptionComplexity.wall_lower",
+    "Becoming.DescriptionComplexity.invariance_fails_when_input_charged_by_value"
+   ],
+   "new": [
+    "Becoming.DescriptionComplexity.size",
+    "Becoming.DescriptionComplexity.size_le_iff",
+    "Becoming.DescriptionComplexity.size_bounds",
+    "Becoming.DescriptionComplexity.size_mono",
+    "Becoming.DescriptionComplexity.size_succ_of_lt",
+    "Becoming.DescriptionComplexity.size_succ_of_ge",
+    "Becoming.DescriptionComplexity.Overhead",
+    "Becoming.DescriptionComplexity.word",
+    "Becoming.DescriptionComplexity.size_word",
+    "Becoming.DescriptionComplexity.word_overhead",
+    "Becoming.DescriptionComplexity.lt_word",
+    "Becoming.DescriptionComplexity.ones",
+    "Becoming.DescriptionComplexity.ones_succ",
+    "Becoming.DescriptionComplexity.word'",
+    "Becoming.DescriptionComplexity.word'_succ",
+    "Becoming.DescriptionComplexity.size_pack_le",
+    "Becoming.DescriptionComplexity.word'_overhead",
+    "Becoming.DescriptionComplexity.Family",
+    "Becoming.DescriptionComplexity.FuelMonotone",
+    "Becoming.DescriptionComplexity.Computes",
+    "Becoming.DescriptionComplexity.Universal",
+    "Becoming.DescriptionComplexity.Described",
+    "Becoming.DescriptionComplexity.Described.mono",
+    "Becoming.DescriptionComplexity.invariance",
+    "Becoming.DescriptionComplexity.computes_unique",
+    "Becoming.DescriptionComplexity.few_described",
+    "Becoming.DescriptionComplexity.not_all_described",
+    "Becoming.DescriptionComplexity.Sound",
+    "Becoming.DescriptionComplexity.silent_where_room",
+    "Becoming.DescriptionComplexity.room_of_ge",
+    "Becoming.DescriptionComplexity.chaitin_limit",
+    "Becoming.DescriptionComplexity.chaitin_limit_word",
+    "Becoming.DescriptionComplexity.chaitin_limit_word'",
+    "Becoming.DescriptionComplexity.certifies_only_below",
+    "Becoming.DescriptionComplexity.no_certifier_without_bound",
+    "Becoming.DescriptionComplexity.split_word",
+    "Becoming.DescriptionComplexity.toy",
+    "Becoming.DescriptionComplexity.toy_mono",
+    "Becoming.DescriptionComplexity.toy_universal",
+    "Becoming.DescriptionComplexity.toy_describes",
+    "Becoming.DescriptionComplexity.soundness_needed",
+    "Becoming.DescriptionComplexity.input_by_value_no_overhead",
+    "Becoming.DescriptionComplexity.wall",
+    "Becoming.DescriptionComplexity.wall_universal",
+    "Becoming.DescriptionComplexity.wall_lower",
+    "Becoming.DescriptionComplexity.invariance_fails_when_input_charged_by_value"
+   ],
+   "why": "As above; the reference's sha256 is re-pinned by the train to the installed DescriptionComplexity bytes, not by this edit."
+  },
+  {
+   "n": 8,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "related"
+   ],
+   "op": "append",
+   "new": {
+    "id": "a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing",
+    "detail": {
+     "en": "A core family with a member built from its own indices universal under word''; this record's Family, Computes, Universal and computes_unique carry its laws."
+    }
+   },
+   "why": "The family this record's scope item now points to."
+  },
+  {
+   "n": 9,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "history"
+   ],
+   "op": "append",
+   "new": {
+    "en": "30 November 2026, row MP6. The scope item and related record identify the core member universal under word''. The proof lists include size_pack_le, now shared by the two overhead proofs. With the length cap lifted, the English statement, laws and hypotheses give the pairing, counting, soundness and fuel premises and their separate conclusions. The validation scope distinguishes the MP2 receipt from the MP6 checks, and the next step specifies the open prefix-free and formal-theory results. AI-written."
+   },
+   "why": "One history entry covers the original MP6 edits and the whole-claim completion."
+  },
+  {
+   "n": 10,
+   "record": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+   "file": "theories/becoming/results/records/sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.json",
+   "path": [
+    "does_not_show",
+    4,
+    "en"
+   ],
+   "op": "replace",
+   "old": "In the core, universality under word'' is a premise; the periphery record shows Mathlib's partial recursive codes meet it. The certifier is a member taking n as input, not a formal theory.",
+   "new": "Universality under word'' is a premise of the bound. In the core a family without a reflection primitive meets it with a member built from its own indices (a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing), and the periphery record shows Mathlib's partial recursive codes meet it. The certifier is a member taking n as input, not a formal theory.",
+   "why": "Row MP6's SchemeUniversal.scheme_universal meets the premise in the core; scheme_chaitin_limit is chaitin_limit_word'' with Sound the only premise left."
+  },
+  {
+   "n": 11,
+   "record": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+   "file": "theories/becoming/results/records/sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.json",
+   "path": [
+    "dependencies",
+    0,
+    "detail",
+    "en"
+   ],
+   "op": "replace",
+   "old": "word'' is built on word'; word''_overhead calls word'_overhead; readWord'_word' calls word'_succ, split_word and lt_word; silent_where_room_word'' and chaitin_limit_word'' call silent_where_room; chaitin_limit_word''_double calls chaitin_limit; size_add_le calls size_succ_of_lt and size_succ_of_ge.",
+   "new": "word'' is built on word'; word''_overhead calls word'_overhead and size_pack_le; readWord'_word' calls word'_succ, split_word and lt_word; silent_where_room_word'' and chaitin_limit_word'' call silent_where_room; chaitin_limit_word''_double calls chaitin_limit; size_add_le calls size_succ_of_lt and size_succ_of_ge.",
+   "why": "Piece 5 (lane overhead, finding 5a of its read): word''_overhead now calls the shared size_pack_le."
+  },
+  {
+   "n": 12,
+   "record": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+   "file": "theories/becoming/results/records/sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.json",
+   "path": [
+    "references",
+    1,
+    "declarations"
+   ],
+   "op": "replace",
+   "old": [
+    "Becoming.DescriptionComplexity.size",
+    "Becoming.DescriptionComplexity.size_bounds",
+    "Becoming.DescriptionComplexity.size_le_iff",
+    "Becoming.DescriptionComplexity.size_succ_of_lt",
+    "Becoming.DescriptionComplexity.size_succ_of_ge",
+    "Becoming.DescriptionComplexity.Overhead",
+    "Becoming.DescriptionComplexity.word'",
+    "Becoming.DescriptionComplexity.word'_succ",
+    "Becoming.DescriptionComplexity.word'_overhead",
+    "Becoming.DescriptionComplexity.lt_word",
+    "Becoming.DescriptionComplexity.split_word",
+    "Becoming.DescriptionComplexity.Universal",
+    "Becoming.DescriptionComplexity.Sound",
+    "Becoming.DescriptionComplexity.silent_where_room",
+    "Becoming.DescriptionComplexity.chaitin_limit"
+   ],
+   "new": [
+    "Becoming.DescriptionComplexity.size",
+    "Becoming.DescriptionComplexity.size_bounds",
+    "Becoming.DescriptionComplexity.size_le_iff",
+    "Becoming.DescriptionComplexity.size_succ_of_lt",
+    "Becoming.DescriptionComplexity.size_succ_of_ge",
+    "Becoming.DescriptionComplexity.Overhead",
+    "Becoming.DescriptionComplexity.word'",
+    "Becoming.DescriptionComplexity.word'_succ",
+    "Becoming.DescriptionComplexity.size_pack_le",
+    "Becoming.DescriptionComplexity.word'_overhead",
+    "Becoming.DescriptionComplexity.lt_word",
+    "Becoming.DescriptionComplexity.split_word",
+    "Becoming.DescriptionComplexity.Universal",
+    "Becoming.DescriptionComplexity.Sound",
+    "Becoming.DescriptionComplexity.silent_where_room",
+    "Becoming.DescriptionComplexity.chaitin_limit"
+   ],
+   "why": "As above; the sha256 pin is re-pointed by the train, not by this edit."
+  },
+  {
+   "n": 13,
+   "record": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+   "file": "theories/becoming/results/records/sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.json",
+   "path": [
+    "related"
+   ],
+   "op": "append",
+   "new": {
+    "id": "a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing",
+    "detail": {
+     "en": "A core member universal under word'', built from its family's own indices; there scheme_chaitin_limit is chaitin_limit_word'' at it, with soundness the only premise left."
+    }
+   },
+   "why": "Where the bound's universality premise is met in the core."
+  },
+  {
+   "n": 14,
+   "record": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+   "file": "theories/becoming/results/records/sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.json",
+   "path": [
+    "history"
+   ],
+   "op": "append",
+   "new": {
+    "en": "30 November 2026, row MP6. The scope item and related record identify the core interpreter meeting the word'' universality premise. The reuse line and proof list name the shared size_pack_le. With the length cap lifted, the English statement, decoding law and hypotheses give the width, room, injectivity and finite-sum conditions with their conclusions. The validation scope records the MP4 binding and MP6 checks, and the next step retains the open sharp-threshold and overhead questions. AI-written."
+   },
+   "why": "One history entry covers the original MP6 edits and the whole-claim completion."
+  },
+  {
+   "n": 15,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "statement",
+    "en"
+   ],
+   "op": "replace",
+   "old": "In a numbered family of fuelled partial functions with a member U universal under a pairing of overhead o, what member e describes within k bits U describes within k + o e, and a member s outputting on n only values U does not describe within n bits is silent from 2·o s + 1.",
+   "new": "A universal member preserves every member’s descriptions up to the overhead of the pairing. In any numbered family with natural indices, inputs, fuel and outputs, e describes x within k bits when some input w of bit length size w ≤ k yields x at some fuel. If U computes x on pair(e,w) exactly when e computes x on w for all e,w,x, and size(pair(e,w)) ≤ size w + o(e) for all e,w, then every x described by e within k bits is described by U within k + o(e) bits. For any member, a description within k bits also counts within k′ whenever k ≤ k′. If every returned answer in the family persists at the next fuel, two outputs on the same member and input are equal. For each fixed e and k, any finite list of distinct values all described by e within k bits then has length at most 2^k, so e cannot describe every x < 2^k + 1 within k bits. Under the universality and overhead premises, suppose every value s computes on any n lacks a U-description within n bits. Then s gives no output whenever size n + o(s) ≤ n, in particular for every n ≥ 2·o(s) + 1. Indeed, 2m + 1 ≤ n implies size n + m ≤ n for all natural m,n. Every output of s is therefore on an input below 2·o(s) + 1, so it is impossible that for every bound c some n ≥ c and x satisfy that s computes x on n. For all natural w,k, size w ≤ k exactly when w < 2^k, and w < 2^(size w) ≤ 2w + 1. If v ≤ w then size v ≤ size w. The encoding word(e,w) = (2w + 1)·2^e has length size w + 1 + e and overhead e + 1. Put p = w·2^(size e) + e. Its length is at most size w + size e. The delimiter of L one-bits satisfies ones(L) + 1 = 2^L for every L, and word'(e,w) + 1 = word(size e,p), giving word' overhead 2·size e + 1. For a sound s under U universal for the respective pairing, silence follows for n ≥ 2s + 3 under word and n ≥ 4·size s + 3 under word'. On word(e,w) the splitter recovers (e,w) with any fuel f > e. The fuel-monotone toy family has member 0 universal under word, member 1 the identity, and member e + 2 returning e. Member 1 describes 5 within 3 bits and member 0 describes 5 within 5 bits.",
+   "why": "Restore the whole claim from the declarations in this record’s laws, with the premises of each conclusion."
+  },
+  {
+   "n": 16,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "laws",
+    0,
+    "en"
+   ],
+   "op": "replace",
+   "old": "The size of a number is its bit length: size w ≤ k exactly when w < 2ᵏ. A pairing has overhead o when size (pair e w) ≤ size w + o e. The word (2w + 1)·2ᵉ has size exactly size w + 1 + e, so overhead e + 1. The self-delimiting word' e w, from the low end size e ones, a zero, the bits of e, then w, is one less than word (size e) (w·2^(size e) + e), with overhead 2·size e + 1.",
+   "new": "For natural w,k, size w ≤ k exactly when w < 2^k, and w < 2^(size w) ≤ 2w + 1. If v ≤ w then size v ≤ size w. An overhead o bounds size(pair(e,w)) by size w + o(e) for every e,w. The word (2w + 1)·2^e has size exactly size w + 1 + e and overhead e + 1. Packing e in the low bits gives p = w·2^(size e) + e with size p ≤ size w + size e. The delimiter satisfies ones(L) + 1 = 2^L for every natural L. The self-delimiting word' satisfies word'(e,w) + 1 = word(size e,p) and has overhead 2·size e + 1.",
+   "why": "State the arithmetic and recovery laws with their full domains and bounds."
+  },
+  {
+   "n": 17,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "laws",
+    1,
+    "en"
+   ],
+   "op": "replace",
+   "old": "A member computes x on w where some fuel gives x, and describes x within k bits where it computes x on some w of size at most k. A member U is universal under a pairing where on pair e w it computes exactly what e computes on w. Under a pairing with overhead o, what e describes within k bits U describes within k + o e. Where more fuel never changes an answer, a member computes at most one value on each input.",
+   "new": "A member e computes x on w when some fuel returns x. It describes x within k bits when it computes x on an input of size at most k. If k ≤ k′, every such description also qualifies within k′ bits. Suppose U computes x on pair(e,w) exactly when e computes x on w for every e,w,x, and pair has overhead o. If e describes x within k bits, U describes x within k + o(e) bits. In a family where every returned value persists at the next fuel, any two values computed by the same member on the same input are equal.",
+   "why": "Give the description-budget premise and the full simulation and persistence conditions."
+  },
+  {
+   "n": 18,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "laws",
+    2,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Under any member whose answers more fuel never changes, a list without repetition of values each described within k bits has at most 2ᵏ members, so not every value below 2ᵏ + 1 is described within k bits; which one is not is not exhibited.",
+   "new": "Suppose every returned value in the family persists at the next fuel. For every e and k, a finite list without repetition whose entries are all described by e within k bits has length at most 2^k. It follows that e cannot describe every x < 2^k + 1 within k bits.",
+   "why": "Use the family-wide persistence premise and fix one member and budget for every listed value."
+  },
+  {
+   "n": 19,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "laws",
+    3,
+    "en"
+   ],
+   "op": "replace",
+   "old": "A member s is sound under U where whatever it computes on n has no description within n bits under U. Where U is universal under a pairing with overhead o, a sound s computes nothing on any n with size n + o s ≤ n, so on no n from 2·o s + 1 on, and it does not output on inputs beyond every bound; the start is 2s + 3 under word and 4·size s + 3 under word'.",
+   "new": "Suppose U is universal under a pairing with overhead o and s is sound under U, meaning that whenever s computes x on n, U has no description of x within n bits. Then s computes no value on any n with size n + o(s) ≤ n. For any natural m,n, 2m + 1 ≤ n implies size n + m ≤ n. Thus s is silent for every n ≥ 2·o(s) + 1. If s computes any x on n, then n < 2·o(s) + 1, so it cannot be the case that for every bound c there are n ≥ c and x computed by s on n. With U universal under word or word' respectively and s sound under that U, the thresholds are 2s + 3 and 4·size s + 3.",
+   "why": "Distinguish the numerical room bound, soundness, computation and pairing-specific universality."
+  },
+  {
+   "n": 20,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "laws",
+    4,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Not vacuous: a family defined by fuel, member 0 decoding a word and running the member it names, 1 the identity and e + 2 giving e, is monotone in fuel with member 0 universal under word; the identity describes 5 within 3 bits, and through invariance the universal member within 5.",
+   "new": "For all e,w,f with e < f, split f (word e w) recovers (e,w). In the fuelled toy family, member 0 decodes the input and runs the member it names, member 1 is the identity, and member e + 2 returns e. Outputs persist and member 0 is universal under word. Member 1 describes 5 within 3 bits and member 0 describes 5 within 5 bits.",
+   "why": "State the splitter’s strict fuel premise and the concrete descriptions."
+  },
+  {
+   "n": 21,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "hypotheses",
+    1,
+    "en"
+   ],
+   "op": "replace",
+   "old": "A family is any function giving, for an index, an input and a fuel, perhaps a value. Invariance and the limit take as premises a member universal under a pairing and an overhead bound on that pairing; the count takes that more fuel never changes an answer.",
+   "new": "A family takes a natural member number, input and fuel to an optional natural output. For invariance, U must reproduce every member’s full computation relation on paired inputs, and the overhead must bound every encoded input length. For silence, s must also be sound under that U and the input n must meet the stated room or threshold inequality. For uniqueness and counting, every answer in the family must persist from f to f + 1. The list bound fixes one member and one bit budget for all entries of a finite list without repetition. The toy-family conclusions need no family premise.",
+   "why": "Assign the premises to the results that use them."
+  },
+  {
+   "n": 22,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "validation_scope",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Pure core, Init-only: the lane's scratch build over the core reports no unclean module and an empty axiom list for DescriptionComplexity (46 theorems, 69 declarations); the row's joint scratch build of the placed bytes, one header phrase changed, reports the same (payload-scratch-build.json in the row's study folder). Read against the Lean by two independent AI statement reads, with every finding taken, not reviewed by a person; the instance for Mathlib's partial recursive codes is a separate periphery record. The integrated core receipt binds the source at landing.",
+   "new": "Init-only core. MP2’s lane and joint scratch builds reported 46 theorems over 69 declarations in DescriptionComplexity with no axioms. Two independent AI statement reads informed the corrections. Train TR-30E bound the landed proofs to the passed core receipt 20261130T092030.410040Z. MP6 extracted size_pack_le for both pairing proofs. DescriptionComplexity now has 47 theorems over 70 declarations. The overhead lane’s independent reader checked the extraction and its callers. The Mathlib code instance has its own periphery record. In the MP6 study folder, payload-scratch-build.json and fold-scratch-build.json cover nine core modules each, with unclean empty and every declaration axiom report empty. env-audit.log also checks generated constants at the fold. It reports no axiom dependency in DescriptionComplexity or DescriptionPairing. payload-mathlib.txt records warnings-as-errors compiles of the Mathlib-side files and their stock dependencies. Its audits of the two new periphery modules report only propext, Classical.choice and Quot.sound. The train landing MP6 runs the integrated core check and binds the revised sources to its receipt.",
+   "why": "Record the completed original binding, the independent reads and MP6 scratch and environment checks separately from the landing train’s binding."
+  },
+  {
+   "n": 23,
+   "record": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+   "file": "theories/becoming/results/records/sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead.json",
+   "path": [
+    "next_delta",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Prefix-free descriptions; and a formal theory's theorems enumerated by a member, giving the incompleteness form.",
+   "new": "Develop a description-length and certifier bound for a prefix-free description system, beyond the finite word-list weight and reading results. Formalize an enumerated theory whose theorems assert lower bounds on description length, with the hypotheses needed to transfer the member’s silence bound to that theory.",
+   "why": "State the remaining question after the landed results and MP6."
+  },
+  {
+   "n": 24,
+   "record": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+   "file": "theories/becoming/results/records/sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.json",
+   "path": [
+    "statement",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The length-first pairing adds at most H(e) = size e + 2·size(size e) + 1 bits. Under a universal member for this pairing, a sound certifier s is silent from H(s) + size(H(s)) + 1 onward. No injective pairing on all natural indices and inputs can always add at most size e + c bits for fixed c.",
+   "new": "The length-first pairing adds at most H(e) = size e + 2·size(size e) + 1 bits to an input’s bit length. For all natural e,w it is word''(e,w) = word'(size e, w·2^(size e) + e), where size is bit length. At any natural width b, if e < 2^b then readBlock b (w·2^b + e) recovers (e,w). The total decoders recover (e,w) on every word'(e,w) and word''(e,w) respectively. Equal word'' encodings therefore have equal indices and equal inputs. In any numbered family of fuelled partial functions on naturals, suppose U computes y on word''(e,w) exactly when e computes y on w, for all e,w,y, where computing means returning y at some fuel. Suppose also that whenever member s outputs x on n, no input of size at most n yields x under U. Then s gives no output on any n with size n + H(s) ≤ n, in particular on every n ≥ H(s) + size(H(s)) + 1 and on every n ≥ 2·H(s) + 1. For natural m,n,d, m + size m + 1 < 2^(size m + 1), size(n + d) ≤ size n + d, and m + size m + 1 ≤ n implies size n + m ≤ n. For any pairing of natural indices and inputs whose equal encodings force equality of both arguments, assume size(pair(e,w)) ≤ size w + o(e) for every e,w. For every natural N and every finite list E of distinct indices satisfying o(e) ≤ N for each listed e, the sum over E of 2^(N − o(e)) is at most 2^N. For natural D,k with k ≤ D + 1, the sum of 2^(D + 1 − size e) over all e < 2^k equals 2^(D + 1) + k·2^D. For every jointly injective pairing on all natural indices and inputs and every natural constant c, the bound with o(e) = size e + c fails.",
+   "why": "Restore the whole claim from the declarations in this record’s laws, with the premises of each conclusion."
+  },
+  {
+   "n": 25,
+   "record": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+   "file": "theories/becoming/results/records/sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.json",
+   "path": [
+    "laws",
+    0,
+    "en"
+   ],
+   "op": "replace",
+   "old": "word'' e w is word' (size e) (w·2^(size e) + e): the bit length of e written self-delimited, then the size e bits of e, then w. Its encoded length is at most size w + size e + 2·size(size e) + 1. Total decoders, by division by a power of two and fuel taken from the word itself, give back (e, w) from word' e w and from word'' e w, so word'' is one to one in both arguments jointly.",
+   "new": "For all natural e,w, word''(e,w) = word'(size e, w·2^(size e) + e) and its bit length is at most size w + size e + 2·size(size e) + 1. For any width b and low field e < 2^b, readBlock b (w·2^b + e) returns (e,w). The two total word decoders recover (e,w) from every word'(e,w) and word''(e,w) respectively. If word''(e,w) = word''(e′,w′), then e = e′ and w = w′.",
+   "why": "State the arithmetic and recovery laws with their full domains and bounds."
+  },
+  {
+   "n": 26,
+   "record": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+   "file": "theories/becoming/results/records/sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.json",
+   "path": [
+    "hypotheses",
+    1,
+    "en"
+   ],
+   "op": "replace",
+   "old": "The bound takes as premises a member U universal under word'' in a numbered family of fuelled partial functions and a member s sound under U: whatever s outputs on n has no description within n bits under U.",
+   "new": "In a numbered family giving an optional natural output for each index, input and fuel, computation means returning a value at some fuel. The silence results require that for every e,w,y, U computes y on word''(e,w) exactly when e computes y on w. Whenever s computes x on n, no input of size at most n may compute x under U. Each sufficient bound applies to the inputs n satisfying its own inequality.",
+   "why": "Assign the premises to the results that use them."
+  },
+  {
+   "n": 27,
+   "record": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+   "file": "theories/becoming/results/records/sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.json",
+   "path": [
+    "hypotheses",
+    2,
+    "en"
+   ],
+   "op": "replace",
+   "old": "The obstruction takes a pairing one to one in both arguments jointly, with an overhead bound holding for every natural index and input.",
+   "new": "The fixed-width recovery law assumes that the low field is below 2^width. For the finite-sum obstruction, equal encoded words must force equality of both arguments, the length bound must hold for every index and input, the finite index list must have no repetition, and each listed overhead must fit the common budget N. The explicit index-weight identity assumes k ≤ D + 1. The constant-allowance obstruction assumes only joint injectivity on all natural pairs and takes any fixed natural c.",
+   "why": "Assign the premises to the results that use them."
+  },
+  {
+   "n": 28,
+   "record": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+   "file": "theories/becoming/results/records/sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.json",
+   "path": [
+    "validation_scope",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Pure core, Init-only: the row's joint scratch build (payload-scratch-build.json) built the bytes hashed here over the payload's core: no unclean module, an empty axiom list, DescriptionPairing at 20 theorems and 26 declarations; the lane's build.json had the same over the earlier core. Read against the Lean by an independent AI statement reader, and again on the revised bytes; the optional shared-lemma extraction was deferred; not reviewed by a person. The integrated core receipt binds the source at landing.",
+   "new": "Init-only core. MP4’s lane and joint scratch builds reported 20 theorems over 26 declarations in DescriptionPairing with no axioms. An independent AI reader checked the Lean and the revised bounds, followed by a separate draft check. Train TR-30H bound the landed proofs to the passed core receipt 20261130T122854.873128Z. In MP6 the proof of word''_overhead uses the shared size_pack_le from DescriptionComplexity. The overhead lane’s independent reader checked both callers. The theorem statements and the 20/26 counts in DescriptionPairing are unchanged. In the MP6 study folder, payload-scratch-build.json and fold-scratch-build.json cover nine core modules each, with unclean empty and every declaration axiom report empty. env-audit.log also checks generated constants at the fold. It reports no axiom dependency in DescriptionComplexity or DescriptionPairing. payload-mathlib.txt records warnings-as-errors compiles of the Mathlib-side files and their stock dependencies. Its audits of the two new periphery modules report only propext, Classical.choice and Quot.sound. The train landing MP6 runs the integrated core check and binds the revised sources to its receipt.",
+   "why": "Record the completed original binding, the independent reads and MP6 scratch and environment checks separately from the landing train’s binding."
+  },
+  {
+   "n": 29,
+   "record": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+   "file": "theories/becoming/results/records/sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.json",
+   "path": [
+    "next_delta",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The least threshold of silence under word'', and the slowest growth of a one-to-one pairing's overhead above size e, through the counting law of the obstruction.",
+   "new": "Determine the least sufficient silence threshold under word'' for a certifier sound under a member universal for that pairing, and how slowly the overhead of a jointly injective pairing on all natural pairs can grow above the index bit length. The sufficient thresholds, the finite index-weight bound and the obstruction to every fixed extra constant leave these questions open.",
+   "why": "State the remaining question after the landed results and MP6."
+  }
+ ]
+}

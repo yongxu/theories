@@ -1384,7 +1384,7 @@
     "non-possessive-support": {
       "region": "significance",
       "base": "periphery",
-      "note": "GenerativeViability NonPossessiveSupport & NonPossessiveSupportWitnesses (#21): 0-axiom L1 care cone, anti-martyrdom, possessive vs enabling fiber split, non-definition plurality, self-effacing handoff, symmetric vulnerability-tolerant careFieldGate, L2 stochastic capacity & FEP walls, L3 intrusive definition disturbance, and universal not_entails firewall"
+      "note": "GenerativeViability NonPossessiveSupport (#21): 0-axiom L1 care cone, anti-martyrdom, possessive vs enabling fiber split, non-definition plurality, self-effacing handoff, symmetric vulnerability-tolerant careFieldGate, L2 FEP walls, L3 intrusive definition disturbance, and the joint witness the core not_entails schemas take"
     },
     "normal-forms-need-decided-apartness": {
       "region": "root",
@@ -2974,7 +2974,7 @@
     "master-alignment-spine-and-sharpness": {
       "region": "map",
       "base": "general",
-      "note": "AlignmentSpine L5: 0-axiom 3-pillar OpenComposition master alignment spine, inhabited-Int hide and live replacement witnesses, failure/metaethical dichotomy, and CE01-CE15 sharpness counter-models"
+      "note": "AlignmentSpine L5: 0-axiom 3-pillar OpenComposition master alignment spine, inhabited-Int hide and live replacement witnesses, failure/metaethical dichotomy, and eleven counter-models (CE01a, CE01b, CE02-CE04, CE05b, CE08a, CE08b, CE09, CE10, CE14), each a failure mode of a premise the spine's theorems take"
     },
     "selection-through-couplings-at-a-coarser-step": {
       "region": "knowing",
@@ -3585,6 +3585,46 @@
       "region": "life",
       "base": "old-base",
       "note": "WholeFlows (row EV22): wholes summed into a flow of their own; home 04 §1"
+    },
+    "a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing": {
+      "region": "knowing",
+      "base": "general",
+      "note": "SchemeUniversal: a family without reflection that carries its own universal member (row MP6 halt, 03)"
+    },
+    "no-partial-recursive-code-decides-diagonal-halting": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "KolmogorovHalting (Mathlib side): diagonal halting at Mathlib's partial recursive codes (row MP6 halt, 03)"
+    },
+    "the-unhalted-diagonal-is-the-halting-set-of-no-member": {
+      "region": "knowing",
+      "base": "general",
+      "note": "HaltingGap: halting as a case of the diagonal gap (row MP6 halt, 03)"
+    },
+    "reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree": {
+      "region": "collective",
+      "base": "general",
+      "note": "WebSubcritical: where each step names at most one link and at most Δ links enter a formation, first arrival at distance n weighs at most (Δp/(p+q))^n of the courses (row MP6 web, 05)"
+    },
+    "tree-reach-is-root-reach-on-a-web-of-kept-links": {
+      "region": "collective",
+      "base": "general",
+      "note": "TreeWeb: the binary tree as a web of kept links, by a coding that keeps every mass (row MP6 tree, 05)"
+    },
+    "irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one": {
+      "region": "method",
+      "base": "periphery",
+      "note": "PerronIrreducible (Mathlib side): the outer eigenvalues of an irreducible web, and its period (row MP6 perron3, 08)"
+    },
+    "continuations-within-a-symmetry-orbit": {
+      "region": "root",
+      "base": "general",
+      "note": "RelationalIdentity (row IR): continuations within a symmetry orbit; home 01"
+    },
+    "what-demand-leaves-of-renewal": {
+      "region": "map",
+      "base": "general",
+      "note": "LeftOfRenewal (row SA): what demand leaves of renewal; home 02"
     }
   },
   "modules": {
@@ -3837,6 +3877,11 @@
       "region": "root",
       "base": "grammar",
       "note": "R49 classes along continuation, split/merge laws; Grammar + Web"
+    },
+    "Becoming.RelationalIdentity": {
+      "region": "root",
+      "base": "grammar",
+      "note": "IR: identity read off a structure of relations, continuations within a symmetry orbit (01 identity across steps): continuations_coset, fixed_iff_orbit, DirectedTriangle.wall; conservation a case (fixed_iff_as_case, continues_as_alike_as_case)"
     },
     "Becoming.ContinuingRevision": {
       "region": "life",
@@ -5643,6 +5688,11 @@
       "base": "general",
       "note": "where a run turns: the step breaks the order there; reversing steps end at rest or period two; a period-three witness (CY)"
     },
+    "Becoming.LeftOfRenewal": {
+      "region": "map",
+      "base": "general",
+      "note": "what demand leaves of renewal (demand rising, renewal not): at most one rest, rest or period two; under strictly rising demand collapse or an alternation that never rests; two walls (SA)"
+    },
     "Becoming.BandRest": {
       "region": "map",
       "base": "general",
@@ -5766,7 +5816,7 @@
     "Becoming.AlignmentSpine": {
       "region": "map",
       "base": "general",
-      "note": "L5 0-axiom 3-pillar OpenComposition master alignment spine, failure/non-entailment dichotomy, and CE01-CE15 hypothesis-dropping sharpness suite"
+      "note": "L5 0-axiom 3-pillar OpenComposition master alignment spine, failure/non-entailment dichotomy, and eleven counter-models (CE01a, CE01b, CE02-CE04, CE05b, CE08a, CE08b, CE09, CE10, CE14), each a failure mode of a premise the spine's theorems take"
     },
     "Becoming.PolyComposition": {
       "region": "map",
@@ -6033,6 +6083,21 @@
       "base": "periphery",
       "note": "For a base-norm space with a finitely generated positive cone and a strict unit, all pairs of effects have joint tables exactly where it is carried onto a finite classical model."
     },
+    "LayerJoins.DualClosed": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Dual-closed cones and bounded states, stated with functionals; in finite dimension an atom among the positive functionals exists and every functional attains its maximum on the states."
+    },
+    "LayerJoins.ClosedCones": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For a finite-dimensional base-norm space with a dual-closed cone and bounded states, all pairs of effects have joint tables exactly where it is carried onto a finite classical model."
+    },
+    "LayerJoins.DiscCone": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "The cone over a disc: dual-closed, bounded states, not finitely generated, with an explicit pair of effects that has no joint table."
+    },
     "GenerativeViability": {
       "region": "knowing",
       "base": "periphery",
@@ -6157,7 +6222,7 @@
     "Becoming.StridedLaxComposition": {
       "region": "map",
       "base": "general",
-      "note": "obstruction at stride bound 2 or more under the block-start excursion: every closing's margin contains one drawn substrate step, so the three-part composite certifies no floor above 120; measured along a path within the block the same system closes at stride 2 with floor 190"
+      "note": "obstruction at stride bound 2 or more under the block-start excursion: every closing's margin contains one drawn substrate step, so the three-part composite certifies no floor above 120; measured along a path within the block the same system closes at stride 2 with floor 191"
     },
     "Becoming.LockedReserve": {
       "region": "map",
@@ -6504,6 +6569,11 @@
       "base": "periphery",
       "note": "Mathlib periphery: dual (character) witnesses for gluing over fields and groups of prime exponent (row MP sheaf, 03)"
     },
+    "Becoming.StrideTube": {
+      "region": "map",
+      "base": "general",
+      "note": "path closings along the iterates of a held macro step exist exactly when the fine courses stay in a reading tube around the orbit and every state within that radius of the orbit meets the guard; neither condition mentions the stride, so closability in this class is the same at every stride; on SwitchedDrainWitness, for the held fine step swapQ no unit-stride lax simulation closes (LaxSim.UnitCertifiesAt) while stride two certifies (row CL3)"
+    },
     "Becoming.LaxCoarsening": {
       "region": "map",
       "base": "general",
@@ -6603,6 +6673,41 @@
       "region": "knowing",
       "base": "periphery",
       "note": "PlaneFixedPoint gives a fixed point for every continuous self-map of a nonempty closed real rectangle, including segments and singletons, by applying the square common-zero theorem to displacements (row MP4 brouwer2, 03)"
+    },
+    "Becoming.HaltingGap": {
+      "region": "knowing",
+      "base": "general",
+      "note": "HaltingGap rules out a member halting exactly on the unhalted diagonal in any numbered family, while universality and diagonal precomposition realize diagonal halting (row MP6 halt, 03)"
+    },
+    "Becoming.SchemeFamily": {
+      "region": "knowing",
+      "base": "general",
+      "note": "SchemeFamily has persistent outputs, local steps, a zero gate and diagonal precomposition, and no member decides whether the input halts on itself (row MP6 halt, 03)"
+    },
+    "Becoming.SchemeUniversal": {
+      "region": "knowing",
+      "base": "general",
+      "note": "SchemeUniversal builds an interpreter from its family’s own indices under the length-first pairing and exhibits a paired word on which it has no output (row MP6 halt, 03)"
+    },
+    "Becoming.WebSubcritical": {
+      "region": "collective",
+      "base": "general",
+      "note": "For threshold-one reach on N product steps p:q with one link up to reversal per position and in-degree ≤ Δ, first-arrival mass at a fixed vertex at n times (p+q)^n is at most (Δp)^n(p+q)^N (row MP6 web, 05)"
+    },
+    "Becoming.TreeWeb": {
+      "region": "collective",
+      "base": "general",
+      "note": "At depth n the full binary-tree codes list every prescribed course once, preserve event mass for common natural link weights, and identify the joined event with root reach from the leaves at step n (row MP6 tree, 05)"
+    },
+    "Representation.PerronIrreducible": {
+      "region": "method",
+      "base": "periphery",
+      "note": "For a finite nonempty irreducible nonnegative real matrix of period h and rate ρ, the outer eigenvalues are the h values ρω with ω^h = 1, and some M^k with k > 0 is entrywise positive iff h = 1 (row MP6 perron3, 08)"
+    },
+    "KolmogorovHalting": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "KolmogorovHalting shows that definedness of a Mathlib code on its own number is not computable and that a length-first universal code diverges on a named word (row MP6 halt, 03)"
     }
   }
 }
