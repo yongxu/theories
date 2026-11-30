@@ -2,11 +2,8 @@ import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 import OpenConcern.Core
 import OpenConcern.HarmAwareCondensation
 import OpenConcern.ReplicatorThresholds
-import OpenConcern.NetworkHandoffs
 import OpenConcern.OperatorConcern
 import OpenOntology.CrossLayerCondensation
-import UniversalKernel
-import QuantumOperatorLayer.EvaluativeFirewallBridge
 
 /-!
 # The W3 Harm-Aware Cross-Layer Condensation (`OpenConcern.CrossLayerCondensation`)
@@ -17,8 +14,7 @@ synthesis uniting:
 - `OpenConcern.HarmAwareCondensation` (`L1`, `0` authored axioms, `0` Mathlib / `0` project-`L3` imports),
 - `OpenConcern.ReplicatorThresholds` (`L2`, Mathlib, `0` project-`L3` direct/transitive imports),
 - `OpenConcern.OperatorConcern` (`L3`, native `QuantumConcernStage` + `OpenOntology.OperatorTower` + `QuantumOperatorLayer`),
-- `OpenOntology.CrossLayerCondensation`, `UniversalKernel`, and
-  `QuantumOperatorLayer.EvaluativeFirewallBridge`.
+- `OpenOntology.CrossLayerCondensation`.
 
 ## Honest Per-Layer & Witness-Coupling Architecture (Rule 2 Discipline)
 1. **Concrete `L1 ↔ L2` W3 Harm-Aware Condensation Bridge (`Section 1`):**
@@ -74,7 +70,6 @@ open OpenOntology.OperatorTower
 open OpenOntology.CrossLayerCondensation
 open ObservationalFidelity
 open QuantumOperatorLayer
-open UniversalKernel
 open OpenConcern
 open OpenConcern.HarmAwareCondensation
 open OpenConcern.ReplicatorThresholds

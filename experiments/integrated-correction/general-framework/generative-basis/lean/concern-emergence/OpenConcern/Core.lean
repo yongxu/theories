@@ -1,8 +1,6 @@
 import OpenOntology.Core
 import Becoming.EvaluativeIndependence
-import Becoming.EndogenousOrder
 import Becoming.DownstreamConcernAndMediatedReturn
-import Becoming.ScopeDynamics
 import GenerativeViability.NonPossessiveSupport
 
 /-!

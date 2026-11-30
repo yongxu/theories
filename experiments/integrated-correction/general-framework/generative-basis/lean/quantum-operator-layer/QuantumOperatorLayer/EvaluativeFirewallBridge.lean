@@ -1,5 +1,4 @@
 import QuantumOperatorLayer.BellBlindness
-import QuantumOperatorLayer.IncompatibleObservables
 import Becoming.EvaluativeIndependence
 import ObservationalFidelity
 
@@ -8,7 +7,7 @@ import ObservationalFidelity
 
 27 November 2026. Joins Layer 1 (`Becoming.EvaluativeIndependence`),
 Layer 2 (`ObservationalFidelity` and `ℝ`-valued discounting/risk rules), and Layer 3
-(`QuantumOperatorLayer.BellBlindness` and `QuantumOperatorLayer.IncompatibleObservables`):
+(`QuantumOperatorLayer.BellBlindness`):
 
 1. **Real Geometric Myopia & `Nat`-vs.-`ℝ` Weight Granularity Contrast (`RealPositiveWeight`, `RealWindowDominated`):**
    - `real_geometric_positive_yet_arbitrarily_myopic`: for ANY horizon `T : Nat` and real
