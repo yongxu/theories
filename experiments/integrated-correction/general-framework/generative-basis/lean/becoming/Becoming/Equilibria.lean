@@ -24,7 +24,7 @@ below, in `PureNash` or `Weighting.MutualBest` form. It gives no existence for `
   improves, and moves wherever an improvement exists), Monderer and Shapley's generalized ordinal
   potential (`GenOrdinalPotential`, credited by content: the finite improvement property) and an
   exact potential in `Nat` form (`ExactPotential`). A rule rests exactly at equilibria, with no
-  potential needed (`rests_iff_equilibrium`). `Improves`, `Equilibrium`, `byPay`, `BetterResponse`
+  potential needed (`rests_iff_equilibrium`). `Improves`, `Equilibrium`, `byUtility`, `BetterResponse`
   and `rests_iff_equilibrium` stand below `Becoming.Training`, in `Becoming.Unilateral`, so that
   Training's local search is a better-response rule with one member
   (`Training.LocalSearch.betterResponse`; both ways, `localSearch_iff_betterResponse`) and
@@ -50,12 +50,12 @@ below, in `PureNash` or `Weighting.MutualBest` form. It gives no existence for `
   improvement is decided, a finite game has a generalized ordinal potential exactly where it has no
   improvement cycle (`potential_iff_acyclic`, Monderer and Shapley's characterization, credited by
   content; the potential is built in `potential_of_acyclic` from the longest improving paths).
-* **Two choosers.** The pair game of two menus (`twoDev`, `twoPay`) has `EndogenousOrder.PureNash` and
-  `Weighting.MutualBest` as its equilibria (adapters). Courses from an on-menu start stay on the
+* **Two choosers.** The pair game of two menus (`twoDev`, `twoUtility`) has `EndogenousOrder.PureNash`
+  and `Weighting.MutualBest` as its equilibria (adapters). Courses from an on-menu start stay on the
   menus (`twoDev_orbit_on_menu`), so a potential on the menus, bounded there, gives a `PureNash`
   within the slack that the course keeps (`two_comes_to_pureNash`).
 * **Exact potentials on a grid.** Two choosers each on `0, …, N`, each free to move its own
-  coordinate anywhere on the grid (`gridDev`), with pays in `Nat`, have an exact potential in `Nat`
+  coordinate anywhere on the grid (`gridDev`), with utilities in `Nat`, have an exact potential in `Nat`
   exactly where every cell is flat for the first's gain along a row and the second's up a column
   (`exact_potential_iff_flat`), equivalently where every four-cycle of unilateral moves gains
   nothing (`exact_potential_iff_cycles`; Monderer and Shapley's four-cycle criterion, credited by
@@ -77,7 +77,7 @@ below, in `PureNash` or `Weighting.MutualBest` form. It gives no existence for `
   total `n`): the menu of a mixed extension is the weights of that total. Every symmetric two-act
   game has a pure `Weighting.MutualBest`, possibly asymmetric (`symmetric_two_act_pure`), and a
   symmetric one, pure or mixed (`symmetric_two_act_equilibrium`); hawk-dove needs the mix for a
-  symmetric profile (`HawkDove.mixed_only`). Every two-by-two game with pays in `Nat` has a pure
+  symmetric profile (`HawkDove.mixed_only`). Every two-by-two game with utilities in `Nat` has a pure
   equilibrium or a fully mixed one read off the gaps of a strict cycle of best replies
   (`two_by_two_equilibrium`, through `mixed_nash_of_indifferent`, of which the symmetric
   `mutualBest_of_indifferent` and `MatchingPennies.half_mix` are cases). Rock-paper-scissors has no
@@ -118,26 +118,26 @@ raises `Φ`. -/
 def GenOrdinalPotential (dev : I → P → P → Prop) (better : I → P → P → Prop) (Φ : P → Nat) : Prop :=
   ∀ p q, Improves dev better p q → Φ p < Φ q
 
-/-- An exact potential, in `Nat`: each unilateral move changes the mover's pay exactly as it changes
+/-- An exact potential, in `Nat`: each unilateral move changes the mover's utility exactly as it changes
 `Φ`. -/
 def ExactPotential (dev : I → P → P → Prop) (pay : I → P → Nat) (Φ : P → Nat) : Prop :=
   ∀ i p q, dev i p q → pay i q + Φ p = pay i p + Φ q
 
 variable {dev : I → P → P → Prop} {better : I → P → P → Prop}
 
-/-- An exact potential is a generalized ordinal potential of the order read from pay. -/
+/-- An exact potential is a generalized ordinal potential of the order read from utility. -/
 theorem ExactPotential.genOrdinal {pay : I → P → Nat} {Φ : P → Nat}
-    (exact : ExactPotential dev pay Φ) : GenOrdinalPotential dev (byPay pay) Φ :=
+    (exact : ExactPotential dev pay Φ) : GenOrdinalPotential dev (byUtility pay) Φ :=
   fun p q ⟨i, d, up⟩ => Naturals.lt_of_add_lt_add_left (k := pay i p)
     (Nat.lt_of_lt_of_le (Nat.add_lt_add_right up (Φ p)) (Nat.le_of_eq (exact i p q d)))
 
 /-- **Training's local search is exactly a better-response rule with one member**: its
-neighbourhood is the member's moves and its reward the member's pay. The forward half is
+neighbourhood is the member's moves and its reward the member's utility. The forward half is
 `Training.LocalSearch.betterResponse`, through which `Training.LocalSearch.rests_iff` is proved as the
 one-member case of `rests_iff_equilibrium`. -/
 theorem localSearch_iff_betterResponse {near : P → P → Prop} {reward : P → Nat} {next : P → P} :
     Training.LocalSearch near reward next ↔
-      BetterResponse (fun (_ : Unit) => near) (byPay (fun _ => reward)) next :=
+      BetterResponse (fun (_ : Unit) => near) (byUtility (fun _ => reward)) next :=
   ⟨Training.LocalSearch.betterResponse,
    fun br => ⟨fun p => match br.1 p with
       | .inl same => .inl same
@@ -605,12 +605,12 @@ theorem bounded_existence_iff_lpo :
         (fun n => cond_le_one (s n)),
    fun lpo _ _ dev better e onto _ _ pot bounded => equilibrium_of_lpo lpo dev better e onto pot bounded⟩
 
-/-- **The bound is needed.** On the profiles `Nat`, one member who may move anywhere and is paid the
-profile itself, the identity is a generalized ordinal potential, enumerated by `Nat`, and there is no
+/-- **The bound is needed.** On the profiles `Nat`, one member who may move anywhere and whose utility is
+the profile itself, the identity is a generalized ordinal potential, enumerated by `Nat`, and there is no
 equilibrium: `n + 1` is always better. -/
 theorem unbounded_no_equilibrium :
-    GenOrdinalPotential (fun (_ : Unit) (_ _ : Nat) => True) (byPay fun _ n => n) (fun n => n) ∧
-      ∀ n, ¬ Equilibrium (fun (_ : Unit) (_ _ : Nat) => True) (byPay fun _ n => n) n :=
+    GenOrdinalPotential (fun (_ : Unit) (_ _ : Nat) => True) (byUtility fun _ n => n) (fun n => n) ∧
+      ∀ n, ¬ Equilibrium (fun (_ : Unit) (_ _ : Nat) => True) (byUtility fun _ n => n) n :=
   ⟨fun _ _ ⟨_, _, up⟩ => up, fun n eq => eq () (n + 1) trivial (Nat.lt_succ_self n)⟩
 
 /-- **Asked of every finite game with no improvement cycle, an equilibrium exists exactly under weak
@@ -677,15 +677,15 @@ def twoDev (menu₁ menu₂ : Act → Bool) : Bool → Act × Act → Act × Act
   | true, (_, y), (x', y') => menu₁ x' = true ∧ y' = y
   | false, (x, _), (x', y') => menu₂ y' = true ∧ x' = x
 
-/-- The two choosers' pay: `rank₁ x y` to the first, `rank₂ x y` to the second. -/
-def twoPay (rank₁ rank₂ : Act → Act → Nat) : Bool → Act × Act → Nat
+/-- The two choosers' utility: `rank₁ x y` to the first, `rank₂ x y` to the second. -/
+def twoUtility (rank₁ rank₂ : Act → Act → Nat) : Bool → Act × Act → Nat
   | true, (x, y) => rank₁ x y
   | false, (x, y) => rank₂ x y
 
 /-- On the menus, an equilibrium of the pair game is `EndogenousOrder.PureNash`. An adapter. -/
 theorem two_equilibrium_iff_pureNash {menu₁ menu₂ : Act → Bool} {rank₁ rank₂ : Act → Act → Nat}
     {x y : Act} (h₁ : menu₁ x = true) (h₂ : menu₂ y = true) :
-    Equilibrium (twoDev menu₁ menu₂) (byPay (twoPay rank₁ rank₂)) (x, y) ↔
+    Equilibrium (twoDev menu₁ menu₂) (byUtility (twoUtility rank₁ rank₂)) (x, y) ↔
       EndogenousOrder.PureNash rank₁ rank₂ menu₁ menu₂ x y :=
   ⟨fun eq => ⟨h₁, h₂, fun x' m => Nat.le_of_not_lt (eq true (x', y) ⟨m, rfl⟩),
     fun y' m => Nat.le_of_not_lt (eq false (x, y') ⟨m, rfl⟩)⟩,
@@ -693,11 +693,11 @@ theorem two_equilibrium_iff_pureNash {menu₁ menu₂ : Act → Bool} {rank₁ r
     | true, (x', _), ⟨m, rfl⟩ => Nat.not_lt_of_le (first x' m)
     | false, (_, y'), ⟨m, rfl⟩ => Nat.not_lt_of_le (second y' m)⟩
 
-/-- On one menu with one pay, an equilibrium of the pair game is `Weighting.MutualBest`: the adapter
+/-- On one menu with one utility, an equilibrium of the pair game is `Weighting.MutualBest`: the adapter
 above composed with `EndogenousOrder.sym_pureNash_iff_mutualBest`. -/
 theorem symm_equilibrium_iff_mutualBest {menu : Act → Bool} {yield : Act → Act → Nat} {x y : Act}
     (hx : menu x = true) (hy : menu y = true) :
-    Equilibrium (twoDev menu menu) (byPay (twoPay yield (fun a b => yield b a))) (x, y) ↔
+    Equilibrium (twoDev menu menu) (byUtility (twoUtility yield (fun a b => yield b a))) (x, y) ↔
       Weighting.MutualBest yield menu x y :=
   (two_equilibrium_iff_pureNash hx hy).trans (EndogenousOrder.sym_pureNash_iff_mutualBest yield menu x y)
 
@@ -728,8 +728,8 @@ better-response course from a profile on the menus is at an `EndogenousOrder.Pur
 theorem two_comes_to_pureNash {menu₁ menu₂ : Act → Bool} {rank₁ rank₂ : Act → Act → Nat}
     {Φ : Act × Act → Nat} {next : Act × Act → Act × Act}
     (pot : ∀ p q, menu₁ p.1 = true → menu₂ p.2 = true →
-      Improves (twoDev menu₁ menu₂) (byPay (twoPay rank₁ rank₂)) p q → Φ p < Φ q)
-    (br : BetterResponse (twoDev menu₁ menu₂) (byPay (twoPay rank₁ rank₂)) next) {B : Nat}
+      Improves (twoDev menu₁ menu₂) (byUtility (twoUtility rank₁ rank₂)) p q → Φ p < Φ q)
+    (br : BetterResponse (twoDev menu₁ menu₂) (byUtility (twoUtility rank₁ rank₂)) next) {B : Nat}
     (bounded : ∀ a b, menu₁ a = true → menu₂ b = true → Φ (a, b) ≤ B) {x y : Act}
     (h₁ : menu₁ x = true) (h₂ : menu₂ y = true) :
     ∃ k, k ≤ B - Φ (x, y) ∧ EndogenousOrder.PureNash rank₁ rank₂ menu₁ menu₂
@@ -820,7 +820,7 @@ theorem line_differences {N : Nat} {R : Nat → Nat × Nat} {a : Nat → Nat}
     (pair_step (R 0) (a x) (a 0) (a x'))).trans (from_origin step x' hx'))
 
 /-- **From a difference-pair potential to one in `Nat`.** Where `A` and `B` have negative parts at most
-`K`, a move whose pay goes from `w` to `u` exactly as `A` goes to `B` changes the pay exactly as
+`K`, a move whose utility goes from `w` to `u` exactly as `A` goes to `B` changes the utility exactly as
 `A.1 + (K - A.2)` goes to `B.1 + (K - B.2)`. -/
 theorem shift_exact {A B : Nat × Nat} {u w K : Nat} (hA : A.2 ≤ K) (hB : B.2 ≤ K)
     (same : Same (plus A (u, w)) B) : u + (A.1 + (K - A.2)) = w + (B.1 + (K - B.2)) :=
@@ -856,9 +856,9 @@ theorem loop_zero {P₀ P₁ P₂ P₃ s₁ s₂ s₃ s₄ : Nat × Nat} (h₁ :
 variable {N : Nat} {pay₁ pay₂ : Nat → Nat → Nat}
 
 /-- **Under an exact potential every four-cycle of unilateral moves gains nothing.** Each of the four
-moves changes its mover's pay as it changes the potential, and the potential comes back
+moves changes its mover's utility as it changes the potential, and the potential comes back
 (`loop_zero`). -/
-theorem cycles_of_exact {Φ : Nat × Nat → Nat} (exact : ExactPotential (gridDev N) (twoPay pay₁ pay₂) Φ) :
+theorem cycles_of_exact {Φ : Nat × Nat → Nat} (exact : ExactPotential (gridDev N) (twoUtility pay₁ pay₂) Φ) :
     ∀ x x' y y', x ≤ N → x' ≤ N → y ≤ N → y' ≤ N → Same (cycleSum pay₁ pay₂ x x' y y') (0, 0) :=
   fun x x' y y' hx hx' hy hy' => loop_zero
     (exact_pair (exact true (x, y) (x', y) ⟨hx, hy, hx', rfl⟩))
@@ -880,11 +880,11 @@ theorem flat_of_cycles
 /-- **Flat cells give an exact potential in `Nat`.** `CircleAggregation.flat_iff_potential` gives a
 difference-pair potential whose differences along each row are the first chooser's gains and up each
 column the second's. Along a line those differences add up between any two places
-(`line_differences`), so every unilateral move, not only a step, changes the mover's pay as it
+(`line_differences`), so every unilateral move, not only a step, changes the mover's utility as it
 changes the potential. Lifting the negative parts by their sum over the grid (`shift_exact`) makes
 the potential a `Nat` one. -/
 theorem exact_of_flat (flat : CircleAggregation.Flat N (firstGain pay₁) (secondGain pay₂)) :
-    ∃ Φ, ExactPotential (gridDev N) (twoPay pay₁ pay₂) Φ :=
+    ∃ Φ, ExactPotential (gridDev N) (twoUtility pay₁ pay₂) Φ :=
   match CircleAggregation.flat_iff_potential.mp flat with
   | ⟨P, hDiff, vDiff⟩ =>
     let K := sumThrough (fun x => sumThrough (fun y => (P x y).2) N) N
@@ -902,13 +902,13 @@ theorem exact_of_flat (flat : CircleAggregation.Flat N (firstGain pay₁) (secon
             (fun y hy => vDiff x y hx hy) hy hy')⟩
 
 /-- **An exact potential exists exactly where every cell is flat.** For two choosers on the grid
-`0, …, N` with pays `pay₁`, `pay₂` in `Nat`, some `Φ` changes with every unilateral move exactly as
-the mover's pay does if and only if, round every cell, the first's gain along the bottom plus the
-second's up the right side equals the second's up the left side plus the first's along the top: the
-gains are flat labels for `CircleAggregation.Flat`. The hard half is a case of
+`0, …, N` with utilities `pay₁`, `pay₂` in `Nat`, some `Φ` changes with every unilateral move
+exactly as the mover's utility does if and only if, round every cell, the first's gain along the
+bottom plus the second's up the right side equals the second's up the left side plus the first's
+along the top: the gains are flat labels for `CircleAggregation.Flat`. The hard half is a case of
 `CircleAggregation.flat_iff_potential` (`exact_of_flat`). -/
 theorem exact_potential_iff_flat :
-    (∃ Φ, ExactPotential (gridDev N) (twoPay pay₁ pay₂) Φ) ↔
+    (∃ Φ, ExactPotential (gridDev N) (twoUtility pay₁ pay₂) Φ) ↔
       CircleAggregation.Flat N (firstGain pay₁) (secondGain pay₂) :=
   ⟨fun ⟨_, exact⟩ => flat_of_cycles (cycles_of_exact exact), exact_of_flat⟩
 
@@ -916,7 +916,7 @@ theorem exact_potential_iff_flat :
 (the four-cycle criterion, credited by content to Monderer and Shapley 1996). On the grid it is
 enough to check the cells (`exact_potential_iff_flat`). -/
 theorem exact_potential_iff_cycles :
-    (∃ Φ, ExactPotential (gridDev N) (twoPay pay₁ pay₂) Φ) ↔
+    (∃ Φ, ExactPotential (gridDev N) (twoUtility pay₁ pay₂) Φ) ↔
       ∀ x x' y y', x ≤ N → x' ≤ N → y ≤ N → y' ≤ N → Same (cycleSum pay₁ pay₂ x x' y y') (0, 0) :=
   ⟨fun ⟨_, exact⟩ => cycles_of_exact exact, fun cycles => exact_of_flat (flat_of_cycles cycles)⟩
 
@@ -925,14 +925,14 @@ end Grid
 /-! ## Mixed weights of two acts
 
 A mix of two acts is a pair of `Nat` weights `(on true, on false)`; `ofTotal n` admits the pairs of
-total `n`, so the menu of a mixed extension is the weights of one total. `mixPays pays w v` is what a
+total `n`, so the menu of a mixed extension is the weights of one total. `mixUtility pays w v` is what a
 mix `w` earns against a mix `v`, each pair of acts weighted by the product of their weights. -/
 
 section Mixed
 
 /-- What the weights `w` earn against the weights `v`, where `pays a b` is what `a` earns against
 `b`. -/
-def mixPays (pays : Bool → Bool → Nat) : Nat × Nat → Nat × Nat → Nat :=
+def mixUtility (pays : Bool → Bool → Nat) : Nat × Nat → Nat × Nat → Nat :=
   fun w v => w.1 * (v.1 * pays true true + v.2 * pays true false) +
     w.2 * (v.1 * pays false true + v.2 * pays false false)
 
@@ -940,10 +940,10 @@ def mixPays (pays : Bool → Bool → Nat) : Nat × Nat → Nat × Nat → Nat :
 def ofTotal (n : Nat) : Nat × Nat → Bool := fun w => Nat.beq (w.1 + w.2) n
 
 /-- Where both acts earn alike against `v`, every mix earns its total times that. -/
-theorem mixPays_of_indifferent (pays : Bool → Bool → Nat) {v : Nat × Nat}
+theorem mixUtility_of_indifferent (pays : Bool → Bool → Nat) {v : Nat × Nat}
     (same : v.1 * pays true true + v.2 * pays true false =
       v.1 * pays false true + v.2 * pays false false) (w : Nat × Nat) :
-    mixPays pays w v = (w.1 + w.2) * (v.1 * pays true true + v.2 * pays true false) :=
+    mixUtility pays w v = (w.1 + w.2) * (v.1 * pays true true + v.2 * pays true false) :=
   (congrArg (fun z => w.1 * (v.1 * pays true true + v.2 * pays true false) + w.2 * z) same.symm).trans
     (add_mul_split w.1 w.2 _).symm
 
@@ -978,7 +978,7 @@ theorem indifference_arith (a d k m : Nat) : k * a + m * (d + k) = k * (a + m) +
     _ = k * a + k * m + m * d := (Nat.add_assoc _ _ _).symm
     _ = k * (a + m) + m * d := congrArg (· + m * d) (Nat.mul_add k a m).symm
 
-/-- The pays read with the two acts' places exchanged, in `Nat`. -/
+/-- The utilities read with the two acts' places exchanged, in `Nat`. -/
 theorem transpose_arith (w1 w2 v1 v2 a b c d : Nat) :
     w1 * (v1 * a + v2 * b) + w2 * (v1 * c + v2 * d) =
       v1 * (w1 * a + w2 * c) + v2 * (w1 * b + w2 * d) :=
@@ -995,55 +995,56 @@ theorem transpose_arith (w1 w2 v1 v2 a b c d : Nat) :
     _ = v1 * (w1 * a + w2 * c) + v2 * (w1 * b + w2 * d) :=
         (Naturals.add_congr (CoreHelpers.mul_add_nat v1 _ _) (CoreHelpers.mul_add_nat v2 _ _)).symm
 
-/-- What the second earns, read from its own side: `mixPays B w v` with `B` indexed (first's act,
-second's act) is `mixPays` of the exchanged pays, with the second's weights first. -/
-theorem mixPays_transpose (B : Bool → Bool → Nat) (w v : Nat × Nat) :
-    mixPays B w v = mixPays (fun a b => B b a) v w :=
+/-- What the second earns, read from its own side: `mixUtility B w v` with `B` indexed (first's act,
+second's act) is `mixUtility` of the exchanged utilities, with the second's weights first. -/
+theorem mixUtility_transpose (B : Bool → Bool → Nat) (w v : Nat × Nat) :
+    mixUtility B w v = mixUtility (fun a b => B b a) v w :=
   transpose_arith w.1 w.2 v.1 v.2 (B true true) (B true false) (B false true) (B false false)
 
 /-- **Mutual indifference is an equilibrium of the mixed extension.** Two choosers with two acts each,
-the first paid `A x y` and the second `B x y`: where both of the first's acts earn alike against the
-second's weights `v`, and both of the second's acts earn alike against the first's weights `w`, the
-pair `w, v` is an `EndogenousOrder.PureNash` of the earnings on the weights of their totals. -/
+with utility `A x y` to the first and `B x y` to the second: where both of the first's acts earn
+alike against the second's weights `v`, and both of the second's acts earn alike against the first's
+weights `w`, the pair `w, v` is an `EndogenousOrder.PureNash` of the earnings on the weights of their
+totals. -/
 theorem mixed_nash_of_indifferent (A B : Bool → Bool → Nat) {w v : Nat × Nat}
     (rowSame : v.1 * A true true + v.2 * A true false = v.1 * A false true + v.2 * A false false)
     (colSame : w.1 * B true true + w.2 * B false true = w.1 * B true false + w.2 * B false false) :
-    EndogenousOrder.PureNash (mixPays A) (mixPays B) (ofTotal (w.1 + w.2)) (ofTotal (v.1 + v.2)) w v :=
+    EndogenousOrder.PureNash (mixUtility A) (mixUtility B) (ofTotal (w.1 + w.2)) (ofTotal (v.1 + v.2)) w v :=
   ⟨beq_self _, beq_self _,
-   fun w' m => Nat.le_of_eq ((mixPays_of_indifferent A rowSame w').trans
-     ((congrArg (· * _) (Nat.eq_of_beq_eq_true m)).trans (mixPays_of_indifferent A rowSame w).symm)),
-   fun v' m => Nat.le_of_eq ((mixPays_transpose B w v').trans
-     ((mixPays_of_indifferent (fun a b => B b a) colSame v').trans
+   fun w' m => Nat.le_of_eq ((mixUtility_of_indifferent A rowSame w').trans
+     ((congrArg (· * _) (Nat.eq_of_beq_eq_true m)).trans (mixUtility_of_indifferent A rowSame w).symm)),
+   fun v' m => Nat.le_of_eq ((mixUtility_transpose B w v').trans
+     ((mixUtility_of_indifferent (fun a b => B b a) colSame v').trans
        ((congrArg (· * _) (Nat.eq_of_beq_eq_true m)).trans
-         ((mixPays_of_indifferent (fun a b => B b a) colSame v).symm.trans
-           (mixPays_transpose B w v).symm))))⟩
+         ((mixUtility_of_indifferent (fun a b => B b a) colSame v).symm.trans
+           (mixUtility_transpose B w v).symm))))⟩
 
 /-- Weights of total `n` against which both acts earn alike are a symmetric mutual best response of
 the mixed extension on the weights of total `n`: the case of `mixed_nash_of_indifferent` with the
-second's pays the first's exchanged, where the second's indifference is the first's, and both halves
+second's utilities the first's exchanged, where the second's indifference is the first's, and both halves
 of `Weighting.MutualBest` at one profile are the first chooser's half. -/
 theorem mutualBest_of_indifferent (pays : Bool → Bool → Nat) {n : Nat} {v : Nat × Nat}
     (total : v.1 + v.2 = n)
     (same : v.1 * pays true true + v.2 * pays true false =
       v.1 * pays false true + v.2 * pays false false) :
-    Weighting.MutualBest (mixPays pays) (ofTotal n) v v :=
+    Weighting.MutualBest (mixUtility pays) (ofTotal n) v v :=
   match mixed_nash_of_indifferent pays (fun a b => pays b a) (w := v) (v := v) same same with
   | ⟨onMenu, _, top, _⟩ =>
     have onMenu' : ofTotal n v = true :=
       Eq.subst (motive := fun z => ofTotal z v = true) total onMenu
-    have top' : ∀ w, ofTotal n w = true → mixPays pays w v ≤ mixPays pays v v := fun w m =>
+    have top' : ∀ w, ofTotal n w = true → mixUtility pays w v ≤ mixUtility pays v v := fun w m =>
       top w (Eq.subst (motive := fun z => ofTotal z w = true) total.symm m)
     ⟨onMenu', onMenu', top', top'⟩
 
 /-- **Every symmetric two-act game has a symmetric mutual best response, pure or mixed**, constructively
 and without a fixed-point theorem. Where neither act is a best reply to itself, the weights
-`(b - d, c - a)` (with `a, b, c, d` the pays of true-true, true-false, false-true, false-false) make both
-acts earn alike, so they are a symmetric mutual best response of the mixed extension on the weights of
-their total. -/
+`(b - d, c - a)` (with `a, b, c, d` the utilities of true-true, true-false, false-true, false-false)
+make both acts earn alike, so they are a symmetric mutual best response of the mixed extension on the
+weights of their total. -/
 theorem symmetric_two_act_equilibrium (pays : Bool → Bool → Nat) :
     Weighting.MutualBest pays (fun _ => true) true true ∨
       Weighting.MutualBest pays (fun _ => true) false false ∨
-        ∃ k m, 0 < k ∧ 0 < m ∧ Weighting.MutualBest (mixPays pays) (ofTotal (k + m)) (k, m) (k, m) :=
+        ∃ k m, 0 < k ∧ 0 < m ∧ Weighting.MutualBest (mixUtility pays) (ofTotal (k + m)) (k, m) (k, m) :=
   match Nat.lt_or_ge (pays true true) (pays false true),
       Nat.lt_or_ge (pays false false) (pays true false) with
   | .inr ca, _ => .inl ⟨rfl, rfl, fun x' _ => best_against (x := true) (y := true) ca x',
@@ -1064,17 +1065,17 @@ theorem pure_nash_of (A B : Bool → Bool → Nat) {x y : Bool} (row : A (!x) y 
    fun y' _ => best_against (pays := fun b a => B a b) (x := y) (y := x) col y'⟩
 
 /-- **Every two-by-two game has an equilibrium, pure or fully mixed**, constructively and without a
-fixed-point theorem. Two choosers with two acts each, the first paid `A x y` and the second `B x y`
-in `Nat`: either some pure profile is an `EndogenousOrder.PureNash`, or the best replies go round a
-strict cycle, and then positive weights read off the four strict gaps make each chooser indifferent,
-so they are an equilibrium of the mixed extension on the weights of their totals
+fixed-point theorem. Two choosers with two acts each, with utility `A x y` to the first and `B x y` to
+the second in `Nat`: either some pure profile is an `EndogenousOrder.PureNash`, or the best replies
+go round a strict cycle, and then positive weights read off the four strict gaps make each chooser
+indifferent, so they are an equilibrium of the mixed extension on the weights of their totals
 (`mixed_nash_of_indifferent`). Matching pennies falls in the second case
 (`MatchingPennies.only_mixed`); its half-half mix (`MatchingPennies.half_mix`) is a case of
 `mixed_nash_of_indifferent`, not of this theorem. -/
 theorem two_by_two_equilibrium (A B : Bool → Bool → Nat) :
     (∃ x y, EndogenousOrder.PureNash A B (fun _ => true) (fun _ => true) x y) ∨
       ∃ w v : Nat × Nat, 0 < w.1 ∧ 0 < w.2 ∧ 0 < v.1 ∧ 0 < v.2 ∧
-        EndogenousOrder.PureNash (mixPays A) (mixPays B) (ofTotal (w.1 + w.2)) (ofTotal (v.1 + v.2))
+        EndogenousOrder.PureNash (mixUtility A) (mixUtility B) (ofTotal (w.1 + w.2)) (ofTotal (v.1 + v.2))
           w v :=
   match Nat.lt_or_ge (A true true) (A false true) with
   | .inr rT =>
@@ -1132,8 +1133,8 @@ namespace Restraint
 /-- The pair game's moves on the wide menu. -/
 abbrev dev := twoDev Weighting.Restraint.wide Weighting.Restraint.wide
 
-/-- The pair game's pay. -/
-abbrev pay := twoPay Weighting.Restraint.ownScore (fun a b => Weighting.Restraint.ownScore b a)
+/-- The pair game's utility. -/
+abbrev utility := twoUtility Weighting.Restraint.ownScore (fun a b => Weighting.Restraint.ownScore b a)
 
 /-- How many take. -/
 def takers : Bool × Bool → Nat := fun p => cond p.1 1 0 + cond p.2 1 0
@@ -1142,7 +1143,7 @@ theorem takers_le (p : Bool × Bool) : takers p ≤ 2 := Nat.add_le_add (cond_le
 
 /-- **The number taking is an exact potential**: each member's gain from taking is one, whatever the
 other does. -/
-theorem takers_exact : ExactPotential dev pay takers := by
+theorem takers_exact : ExactPotential dev utility takers := by
   intro i p q d
   rcases p with ⟨a, b⟩
   rcases q with ⟨a', b'⟩
@@ -1153,7 +1154,7 @@ theorem takers_exact : ExactPotential dev pay takers := by
 measures the number taking. Among generalized ordinal potentials this fails (`ordinal_not_takers`);
 what holds of the game itself is that every improving move adds exactly one taker
 (`improves_adds_taker`). The number taking is no member's good (`Weighting.Restraint.each_falls`). -/
-theorem every_exact_is_takers (Φ : Bool × Bool → Nat) (ex : ExactPotential dev pay Φ) :
+theorem every_exact_is_takers (Φ : Bool × Bool → Nat) (ex : ExactPotential dev utility Φ) :
     ∀ p, Φ p = takers p + Φ (false, false) :=
   have e1 : 3 + Φ (false, false) = 2 + Φ (true, false) := ex true (false, false) (true, false) ⟨rfl, rfl⟩
   have e2 : 3 + Φ (false, false) = 2 + Φ (false, true) :=
@@ -1170,9 +1171,9 @@ theorem every_exact_is_takers (Φ : Bool × Bool → Nat) (ex : ExactPotential d
   | (true, true) => ((Nat.zero_add _).symm.trans e3.symm).trans
       ((congrArg (1 + ·) htf).trans (Nat.add_assoc 1 1 _).symm)
 
-/-- **Every improving move adds exactly one taker**, with no potential chosen: taking pays each member
-one more whatever the other does, and restraining pays it one less. -/
-theorem improves_adds_taker : ∀ p q, Improves dev (byPay pay) p q → takers q = takers p + 1 := by
+/-- **Every improving move adds exactly one taker**, with no potential chosen: taking raises each
+member's utility by one whatever the other does, and restraining lowers it by one. -/
+theorem improves_adds_taker : ∀ p q, Improves dev (byUtility utility) p q → takers q = takers p + 1 := by
   intro p q imp
   rcases imp with ⟨i, d, up⟩
   rcases p with ⟨a, b⟩
@@ -1191,7 +1192,7 @@ def skewPot : Bool × Bool → Nat
 /-- **A generalized ordinal potential need not be the number taking up to a constant**: `skewPot`
 rises along every improving move, yet differs from `takers` plus its value at both restraining.
 So the uniqueness of `every_exact_is_takers` holds among exact potentials only. -/
-theorem ordinal_not_takers : GenOrdinalPotential dev (byPay pay) skewPot ∧
+theorem ordinal_not_takers : GenOrdinalPotential dev (byUtility utility) skewPot ∧
     skewPot (false, true) ≠ takers (false, true) + skewPot (false, false) := by
   refine ⟨?_, by decide⟩
   intro p q imp
@@ -1207,7 +1208,7 @@ theorem one_mover : ∀ (i : Bool) (q : Bool × Bool), dev i (false, false) q �
   | false, (_, _), ⟨_, e⟩, h => Bool.noConfusion (e.symm.trans (congrArg Prod.fst h))
 
 /-- Both taking is the equilibrium (`Weighting.Restraint.wide_best_iff`). -/
-theorem both_take : Equilibrium dev (byPay pay) (true, true) :=
+theorem both_take : Equilibrium dev (byUtility utility) (true, true) :=
   (symm_equilibrium_iff_mutualBest (menu := Weighting.Restraint.wide)
     (yield := Weighting.Restraint.ownScore) rfl rfl).mpr ((Weighting.Restraint.wide_best_iff true true).mpr ⟨rfl, rfl⟩)
 
@@ -1217,7 +1218,7 @@ def take : Bool × Bool → Bool × Bool
   | (true, _) => (true, true)
 
 /-- `take` is a better-response rule, so the claims for every rule below are not empty. -/
-theorem take_rule : BetterResponse dev (byPay pay) take :=
+theorem take_rule : BetterResponse dev (byUtility utility) take :=
   ⟨fun p => match p with
     | (false, false) => .inr ⟨true, ⟨rfl, rfl⟩, by decide⟩
     | (false, true) => .inr ⟨true, ⟨rfl, rfl⟩, by decide⟩
@@ -1238,7 +1239,7 @@ theorem both_of {q : Bool × Bool} : q.1 = true ∧ q.2 = true → q = (true, tr
 every rule.** It calls `comes_to_equilibrium_within_slack` at the mark of the exact potential `takers`
 (bound 2), then `symm_equilibrium_iff_mutualBest` and `Weighting.Restraint.wide_best_iff`. Each gets
 less there than under mutual restraint (`Weighting.Restraint.each_falls`). -/
-theorem course_takes {next : Bool × Bool → Bool × Bool} (br : BetterResponse dev (byPay pay) next)
+theorem course_takes {next : Bool × Bool → Bool × Bool} (br : BetterResponse dev (byUtility utility) next)
     (p : Bool × Bool) : ∀ j, Law.orbit next p (2 + j) = (true, true) :=
   match comes_to_equilibrium_within_slack br (potential_marks takers_exact.genOrdinal br p)
       (fun _ => takers_le _) with
@@ -1255,7 +1256,7 @@ theorem course_takes {next : Bool × Bool → Bool × Bool} (br : BetterResponse
 
 /-- **The slack is attained**: from both restraining no better-response rule is at both taking after
 one step, so the bound `2 - takers (false, false) = 2` cannot be lowered. -/
-theorem slack_attained {next : Bool × Bool → Bool × Bool} (br : BetterResponse dev (byPay pay) next) :
+theorem slack_attained {next : Bool × Bool → Bool × Bool} (br : BetterResponse dev (byUtility utility) next) :
     Law.orbit next (false, false) 1 ≠ (true, true) :=
   match br.1 (false, false) with
   | .inl same => fun h => Bool.noConfusion (congrArg Prod.fst (same.symm.trans h))
@@ -1263,7 +1264,7 @@ theorem slack_attained {next : Bool × Bool → Bool × Bool} (br : BetterRespon
 
 end Restraint
 
-/-! The stag hunt: `true` is hunting stag. Stag-stag pays 3 each; a lone stag hunter gets 0; hare pays
+/-! The stag hunt: `true` is hunting stag. Stag-stag gets 3 each; a lone stag hunter gets 0; hare gets
 2 whatever the other does. -/
 namespace StagHunt
 
@@ -1275,7 +1276,7 @@ def hunt : Bool → Bool → Nat
 
 abbrev dev := twoDev (fun (_ : Bool) => true) (fun _ => true)
 
-abbrev pay := twoPay hunt (fun a b => hunt b a)
+abbrev utility := twoUtility hunt (fun a b => hunt b a)
 
 /-- An exact potential of the stag hunt. -/
 def huntPot : Bool × Bool → Nat
@@ -1305,16 +1306,16 @@ def toStag : Bool × Bool → Bool × Bool
   | (true, true) => (true, true)
   | (false, false) => (false, false)
 
-theorem two_equilibria : Equilibrium dev (byPay pay) (true, true) ∧ Equilibrium dev (byPay pay) (false, false) :=
+theorem two_equilibria : Equilibrium dev (byUtility utility) (true, true) ∧ Equilibrium dev (byUtility utility) (false, false) :=
   ⟨(symm_equilibrium_iff_mutualBest (menu := fun _ => true) (yield := hunt) rfl rfl).mpr
       ⟨rfl, rfl, fun x' _ => best_against (by decide) x', fun y' _ => best_against (by decide) y'⟩,
    (symm_equilibrium_iff_mutualBest (menu := fun _ => true) (yield := hunt) rfl rfl).mpr
       ⟨rfl, rfl, fun x' _ => best_against (by decide) x', fun y' _ => best_against (by decide) y'⟩⟩
 
 /-- **The rule decides which equilibrium is reached.** From the same profile two better-response
-rules reach different equilibria in one step: the pays fix which rules are better-response rules,
-but which equilibrium is reached is fixed by the rule and the start, not by the pays alone. Told beside `Training.settled_stays`, not a call of it. -/
-theorem rule_decides : BetterResponse dev (byPay pay) toHare ∧ BetterResponse dev (byPay pay) toStag ∧
+rules reach different equilibria in one step: the utilities fix which rules are better-response rules,
+but which equilibrium is reached is fixed by the rule and the start, not by the utilities alone. Told beside `Training.settled_stays`, not a call of it. -/
+theorem rule_decides : BetterResponse dev (byUtility utility) toHare ∧ BetterResponse dev (byUtility utility) toStag ∧
     Law.orbit toHare (true, false) 1 = (false, false) ∧ Law.orbit toStag (true, false) 1 = (true, true) :=
   ⟨⟨fun p => match p with
       | (true, true) => .inl rfl
@@ -1338,7 +1339,7 @@ theorem rule_decides : BetterResponse dev (byPay pay) toHare ∧ BetterResponse 
       | (false, true), _, _ => fun h => Bool.noConfusion (congrArg Prod.fst h)⟩,
    rfl, rfl⟩
 
-theorem huntPot_exact : ExactPotential dev pay huntPot := by
+theorem huntPot_exact : ExactPotential dev utility huntPot := by
   intro i p q d
   rcases p with ⟨a, b⟩
   rcases q with ⟨a', b'⟩
@@ -1348,7 +1349,7 @@ theorem huntPot_exact : ExactPotential dev pay huntPot := by
 /-- **Every exact potential is `huntPot` up to a constant.** Three deviation equations (stag-hare to
 hare-hare, hare-hare to hare-stag, hare-stag to stag-stag) fix every value from the value at
 stag-hare. -/
-theorem every_exact_is_huntPot (Φ : Bool × Bool → Nat) (ex : ExactPotential dev pay Φ) :
+theorem every_exact_is_huntPot (Φ : Bool × Bool → Nat) (ex : ExactPotential dev utility Φ) :
     ∀ p, Φ p = huntPot p + Φ (true, false) :=
   have e1 : 2 + Φ (true, false) = 0 + Φ (false, false) :=
     ex true (true, false) (false, false) ⟨rfl, rfl⟩
@@ -1372,7 +1373,7 @@ theorem every_exact_is_huntPot (Φ : Bool × Bool → Nat) (ex : ExactPotential 
 (`every_exact_is_huntPot`). So the selection reading that log-linear learning and stochastic
 stability pick a maximiser of the potential (Blume, Young; credited, not checked) picks hare-hare,
 which each ranks below stag-stag (`hare_ranked_lower`). -/
-theorem every_exact_tops_hare (Φ : Bool × Bool → Nat) (ex : ExactPotential dev pay Φ) :
+theorem every_exact_tops_hare (Φ : Bool × Bool → Nat) (ex : ExactPotential dev utility Φ) :
     (∀ p, p ≠ (false, false) → Φ p < Φ (false, false)) ∧ Φ (false, false) = Φ (true, true) + 1 :=
   have is := every_exact_is_huntPot Φ ex
   have below : ∀ a, a < 2 → a + Φ (true, false) < Φ (false, false) := fun a lt =>
@@ -1389,7 +1390,7 @@ theorem every_exact_tops_hare (Φ : Bool × Bool → Nat) (ex : ExactPotential d
    (is (false, false)).trans ((Nat.succ_add 1 _).trans (congrArg (· + 1) (is (true, true)).symm))⟩
 
 /-- **Exactness is needed**: `stagPot` is a generalized ordinal potential and ranks stag-stag on top. -/
-theorem ordinal_ranks_stag : GenOrdinalPotential dev (byPay pay) stagPot ∧
+theorem ordinal_ranks_stag : GenOrdinalPotential dev (byUtility utility) stagPot ∧
     stagPot (false, false) < stagPot (true, true) :=
   ⟨by
     intro p q ⟨i, d, up⟩
@@ -1413,7 +1414,7 @@ def mismatcher : Bool → Bool → Nat := fun x y => cond (x == y) 0 1
 
 abbrev dev := twoDev (fun (_ : Bool) => true) (fun _ => true)
 
-abbrev pay := twoPay matcher mismatcher
+abbrev utility := twoUtility matcher mismatcher
 
 /-- The loser moves. -/
 def chase : Bool × Bool → Bool × Bool
@@ -1422,7 +1423,7 @@ def chase : Bool × Bool → Bool × Bool
   | (false, false) => (false, true)
   | (false, true) => (true, true)
 
-theorem chase_improves : ∀ p, Improves dev (byPay pay) p (chase p)
+theorem chase_improves : ∀ p, Improves dev (byUtility utility) p (chase p)
   | (true, true) => ⟨false, ⟨rfl, rfl⟩, by decide⟩
   | (true, false) => ⟨true, ⟨rfl, rfl⟩, by decide⟩
   | (false, false) => ⟨false, ⟨rfl, rfl⟩, by decide⟩
@@ -1440,22 +1441,22 @@ theorem all_mem : ∀ p : Bool × Bool, p ∈ [(true, true), (true, false), (fal
   | (false, false) => .tail _ (.tail _ (.head _))
   | (false, true) => .tail _ (.tail _ (.tail _ (.head _)))
 
-theorem cycle : ImprovementCycle dev (byPay pay) :=
+theorem cycle : ImprovementCycle dev (byUtility utility) :=
   ⟨Law.orbit chase (true, true), 4, by decide, rfl, fun _ _ => chase_improves _⟩
 
 /-- **No pure equilibrium**, as an `Equilibrium` and as `EndogenousOrder.PureNash` at every profile.
 `OpenGames.pennies_no_pureNash` (`Becoming.OpenGamesOneShot`) is the case of the second conjunct at
-the components of `OpenGames.Pennies.pay`, which equal `matcher` and `mismatcher` on `Bool`. -/
-theorem no_equilibrium : (∀ p, ¬ Equilibrium dev (byPay pay) p) ∧
+the components of `OpenGames.Pennies.utility`, which equal `matcher` and `mismatcher` on `Bool`. -/
+theorem no_equilibrium : (∀ p, ¬ Equilibrium dev (byUtility utility) p) ∧
     ∀ x y, ¬ EndogenousOrder.PureNash matcher mismatcher (fun _ => true) (fun _ => true) x y :=
-  have noEq : ∀ p, ¬ Equilibrium dev (byPay pay) p := fun p eq =>
+  have noEq : ∀ p, ¬ Equilibrium dev (byUtility utility) p := fun p eq =>
     match chase_improves p with
     | ⟨i, d, up⟩ => eq i _ d up
   ⟨noEq, fun x y nash => noEq (x, y) ((two_equilibrium_iff_pureNash (menu₁ := fun _ => true)
     (menu₂ := fun _ => true) (rank₁ := matcher) (rank₂ := mismatcher) rfl rfl).mpr nash)⟩
 
 /-- **`chase` is a better-response rule that never rests and comes back after four steps.** -/
-theorem never_rests : BetterResponse dev (byPay pay) chase ∧
+theorem never_rests : BetterResponse dev (byUtility utility) chase ∧
     (∀ p n, chase (Law.orbit chase p n) ≠ Law.orbit chase p n) ∧
       Law.Returns chase (false, false) :=
   ⟨⟨fun p => .inr (chase_improves p), fun p _ _ => chase_moves p⟩, fun _ _ => chase_moves _,
@@ -1465,15 +1466,15 @@ theorem never_rests : BetterResponse dev (byPay pay) chase ∧
 marks it (`no_potential_of_recurring`, through `Becoming.not_marks`). The same follows from `cycle`
 by `no_potential_of_cycle`; the route through `not_marks` is taken to show by proof term that the
 stock law of marked runs applies to a better-response course. -/
-theorem no_potential : ∀ Φ, ¬ GenOrdinalPotential dev (byPay pay) Φ :=
+theorem no_potential : ∀ Φ, ¬ GenOrdinalPotential dev (byUtility utility) Φ :=
   no_potential_of_recurring never_rests.1 (p := (true, true)) (fun _ => all_mem _)
     (fun T => ⟨T, Nat.le_refl T, chase_moves _⟩)
 
 /-- **Indifference.** Against the half-half weights `(k, k)` every mix of the first earns its total
 times `k`, and every mix of the second earns `k` times its total. `mismatcher` is indexed (first's
-act, second's act), so `mixPays mismatcher w v` is the second's earning. -/
-theorem indifferent (k : Nat) : (∀ w : Nat × Nat, mixPays matcher w (k, k) = (w.1 + w.2) * k) ∧
-    ∀ v : Nat × Nat, mixPays mismatcher (k, k) v = k * (v.1 + v.2) :=
+act, second's act), so `mixUtility mismatcher w v` is the second's earning. -/
+theorem indifferent (k : Nat) : (∀ w : Nat × Nat, mixUtility matcher w (k, k) = (w.1 + w.2) * k) ∧
+    ∀ v : Nat × Nat, mixUtility mismatcher (k, k) v = k * (v.1 + v.2) :=
   ⟨fun w => (show w.1 * (k * 1 + k * 0) + w.2 * (k * 0 + k * 1) = (w.1 + w.2) * k by
       rw [Nat.mul_one, Nat.mul_zero, Nat.add_zero, Nat.zero_add, add_mul_split]),
    fun v => (show k * (v.1 * 0 + v.2 * 1) + k * (v.1 * 1 + v.2 * 0) = k * (v.1 + v.2) by
@@ -1483,9 +1484,9 @@ theorem indifferent (k : Nat) : (∀ w : Nat × Nat, mixPays matcher w (k, k) = 
 /-- **The half-half mix is an equilibrium of the mixed extension on the weights of each even total**,
 as `EndogenousOrder.PureNash` of the earnings: a case of `mixed_nash_of_indifferent`, since against
 `(k, k)` each chooser's two acts earn alike. -/
-theorem half_mix (k : Nat) : EndogenousOrder.PureNash (mixPays matcher) (mixPays mismatcher)
+theorem half_mix (k : Nat) : EndogenousOrder.PureNash (mixUtility matcher) (mixUtility mismatcher)
     (ofTotal (2 * k)) (ofTotal (2 * k)) (k, k) (k, k) :=
-  Eq.subst (motive := fun n => EndogenousOrder.PureNash (mixPays matcher) (mixPays mismatcher)
+  Eq.subst (motive := fun n => EndogenousOrder.PureNash (mixUtility matcher) (mixUtility mismatcher)
       (ofTotal n) (ofTotal n) (k, k) (k, k)) (Naturals.two_mul k).symm
     (mixed_nash_of_indifferent matcher mismatcher (w := (k, k)) (v := (k, k))
       (Nat.add_comm _ _) (Nat.add_comm _ _))
@@ -1495,7 +1496,7 @@ theorem half_mix (k : Nat) : EndogenousOrder.PureNash (mixPays matcher) (mixPays
 `two_by_two_equilibrium`, the first being excluded by `no_equilibrium`; and no pure profile is a
 `PureNash` (`no_equilibrium.2`). -/
 theorem only_mixed : (∃ w v : Nat × Nat, 0 < w.1 ∧ 0 < w.2 ∧ 0 < v.1 ∧ 0 < v.2 ∧
-    EndogenousOrder.PureNash (mixPays matcher) (mixPays mismatcher) (ofTotal (w.1 + w.2))
+    EndogenousOrder.PureNash (mixUtility matcher) (mixUtility mismatcher) (ofTotal (w.1 + w.2))
       (ofTotal (v.1 + v.2)) w v) ∧
     ∀ x y, ¬ EndogenousOrder.PureNash matcher mismatcher (fun _ => true) (fun _ => true) x y :=
   ⟨(two_by_two_equilibrium matcher mismatcher).resolve_left fun ⟨x, y, nash⟩ =>
@@ -1503,14 +1504,14 @@ theorem only_mixed : (∃ w v : Nat × Nat, 0 < w.1 ∧ 0 < w.2 ∧ 0 < v.1 ∧ 
 
 end MatchingPennies
 
-/-! Pure coordination: each is paid one on a match. -/
+/-! Pure coordination: each gets one on a match. -/
 namespace Coordination
 
 def coord : Bool → Bool → Nat := fun x y => cond (x == y) 1 0
 
 abbrev dev := twoDev (fun (_ : Bool) => true) (fun _ => true)
 
-abbrev pay := twoPay coord coord
+abbrev utility := twoUtility coord coord
 
 /-- The match indicator. -/
 def matchPot : Bool × Bool → Nat := fun p => coord p.1 p.2
@@ -1528,8 +1529,8 @@ theorem sim_orbit : ∀ n, Law.orbit sim (true, false) n = (true, false) ∨
 /-- **The one-mover premise is needed.** The coordination game has an exact potential (the match
 indicator), yet simultaneous revision, which is not a better-response rule since both move at once,
 goes from a mismatch to the other mismatch and back, never at an equilibrium. -/
-theorem simultaneous_cycles : ExactPotential dev pay matchPot ∧ ¬ BetterResponse dev (byPay pay) sim ∧
-    (∀ n, ¬ Equilibrium dev (byPay pay) (Law.orbit sim (true, false) n)) ∧
+theorem simultaneous_cycles : ExactPotential dev utility matchPot ∧ ¬ BetterResponse dev (byUtility utility) sim ∧
+    (∀ n, ¬ Equilibrium dev (byUtility utility) (Law.orbit sim (true, false) n)) ∧
       Law.Returns sim (true, false) :=
   ⟨by
     intro i p q d
@@ -1542,15 +1543,15 @@ theorem simultaneous_cycles : ExactPotential dev pay matchPot ∧ ¬ BetterRespo
     | .inr ⟨true, ⟨_, e⟩, _⟩ => Bool.noConfusion e
     | .inr ⟨false, ⟨_, e⟩, _⟩ => Bool.noConfusion e,
    fun n eq => match sim_orbit n with
-    | .inl h => Eq.subst (motive := Equilibrium dev (byPay pay)) h eq true (false, false) ⟨rfl, rfl⟩
+    | .inl h => Eq.subst (motive := Equilibrium dev (byUtility utility)) h eq true (false, false) ⟨rfl, rfl⟩
         (by decide)
-    | .inr h => Eq.subst (motive := Equilibrium dev (byPay pay)) h eq true (true, true) ⟨rfl, rfl⟩
+    | .inr h => Eq.subst (motive := Equilibrium dev (byUtility utility)) h eq true (true, true) ⟨rfl, rfl⟩
         (by decide),
    Law.returns_iff.mpr ⟨2, by decide, rfl⟩⟩
 
 end Coordination
 
-/-! Hawk-dove: hawk (`true`) against hawk pays 0, against dove 3; dove against hawk 1, against dove
+/-! Hawk-dove: hawk (`true`) against hawk gets 0, against dove 3; dove against hawk 1, against dove
 2. -/
 namespace HawkDove
 
@@ -1566,8 +1567,8 @@ total 2 are a symmetric one of the mixed extension, and all-hawk weights are not
 theorem mixed_only : ¬ Weighting.MutualBest hd (fun _ => true) true true ∧
     ¬ Weighting.MutualBest hd (fun _ => true) false false ∧
     Weighting.MutualBest hd (fun _ => true) true false ∧
-    Weighting.MutualBest (mixPays hd) (ofTotal 2) (1, 1) (1, 1) ∧
-    ¬ Weighting.MutualBest (mixPays hd) (ofTotal 2) (2, 0) (2, 0) :=
+    Weighting.MutualBest (mixUtility hd) (ofTotal 2) (1, 1) (1, 1) ∧
+    ¬ Weighting.MutualBest (mixUtility hd) (ofTotal 2) (2, 0) (2, 0) :=
   ⟨fun mb => absurd (mb.2.2.1 false rfl) (by decide),
    fun mb => absurd (mb.2.2.1 true rfl) (by decide),
    ⟨rfl, rfl, fun x' _ => best_against (by decide) x', fun y' _ => best_against (by decide) y'⟩,
@@ -1576,7 +1577,7 @@ theorem mixed_only : ¬ Weighting.MutualBest hd (fun _ => true) true true ∧
 
 end HawkDove
 
-/-! Rock-paper-scissors: a win pays 2, a tie 1, a loss 0. -/
+/-! Rock-paper-scissors: a win is worth 2, a tie 1, a loss 0. -/
 namespace RPS
 
 inductive Hand where
@@ -1598,7 +1599,7 @@ def rps : Hand → Hand → Nat
   | scissors, scissors => 1
 
 /-- What the weights `w = (rock, paper, scissors)` earn against `v`. -/
-def mixPays₃ (pays : Hand → Hand → Nat) : Nat × Nat × Nat → Nat × Nat × Nat → Nat :=
+def mixUtility₃ (pays : Hand → Hand → Nat) : Nat × Nat × Nat → Nat × Nat × Nat → Nat :=
   fun w v =>
     w.1 * (v.1 * pays rock rock + v.2.1 * pays rock paper + v.2.2 * pays rock scissors) +
     w.2.1 * (v.1 * pays paper rock + v.2.1 * pays paper paper + v.2.2 * pays paper scissors) +
@@ -1621,13 +1622,13 @@ theorem no_pure : ∀ x y, ¬ Weighting.MutualBest rps (fun _ => true) x y
 
 /-- **The uniform mix is a symmetric mutual best response of the mixed extension** on the weights of
 total 3: against it every act earns 3. -/
-theorem uniform_mix : Weighting.MutualBest (mixPays₃ rps) (ofTotal₃ 3) (1, 1, 1) (1, 1, 1) :=
-  have top : ∀ w, ofTotal₃ 3 w = true → mixPays₃ rps w (1, 1, 1) ≤ mixPays₃ rps (1, 1, 1) (1, 1, 1) :=
+theorem uniform_mix : Weighting.MutualBest (mixUtility₃ rps) (ofTotal₃ 3) (1, 1, 1) (1, 1, 1) :=
+  have top : ∀ w, ofTotal₃ 3 w = true → mixUtility₃ rps w (1, 1, 1) ≤ mixUtility₃ rps (1, 1, 1) (1, 1, 1) :=
     fun w m => Nat.le_of_eq (calc
-      mixPays₃ rps w (1, 1, 1) = w.1 * 3 + w.2.1 * 3 + w.2.2 * 3 := rfl
+      mixUtility₃ rps w (1, 1, 1) = w.1 * 3 + w.2.1 * 3 + w.2.2 * 3 := rfl
       _ = (w.1 + w.2.1 + w.2.2) * 3 := by rw [add_mul_split, add_mul_split]
       _ = 3 * 3 := congrArg (· * 3) (Nat.eq_of_beq_eq_true m)
-      _ = mixPays₃ rps (1, 1, 1) (1, 1, 1) := rfl)
+      _ = mixUtility₃ rps (1, 1, 1) (1, 1, 1) := rfl)
   ⟨rfl, rfl, top, top⟩
 
 end RPS

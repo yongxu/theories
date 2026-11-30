@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-30T10:15:04+00:00",
   "statement": {
     "en": "Under a standing draw and each law's premises, the point of no return, the draw above the least level whose giving meets it, is exact up to a top the step keeps, more than the draw above the need where giving there falls short, and rises with the draw, superadditively for joint draws, up to one.",
     "zh": "在常设汲取下且各律前提成立时，不可回返点即所给满足汲取的最低水平加上汲取，在步所保持之上限内确切；在需求处所给不足汲取时高出需求不止一份汲取；随汲取升高，联合汲取下其升高在一单位之内超可加。"
@@ -69,12 +69,12 @@
       ]
     },
     {
-      "en": "The time to break lies in a band: the level stays at or above any d at every step n with d + H n <= x; where giving is at most Y and Y <= H <= d, it falls below d within any n with x < d + (H - Y) n.",
-      "zh": "破断的时间在一个区间内：对任一 d，在 d + H n <= x 的每一步 n，水平不低于 d；所给至多为 Y 且 Y <= H <= d 时，在 x < d + (H - Y) n 的任何 n 步之内降到 d 之下。",
+      "en": "The time to break lies in a band: the level stays at or above any d at every step n with d + H n <= x, the case Y = 0 of its staying there at every n with d + (H - Y) n <= x where giving is at least Y <= H at every amount left from which the draw added back reaches d; where giving is at most Y and Y <= H <= d, it falls below d within any n with x < d + (H - Y) n.",
+      "zh": "破断的时间在一个区间内：对任一 d，在 d + H n <= x 的每一步 n，水平不低于 d，这是所给在汲取加回可达 d 的每一所留量处至少为 Y <= H 时、在 d + (H - Y) n <= x 的每一步不低于 d 的 Y = 0 情形；所给至多为 Y 且 Y <= H <= d 时，在 x < d + (H - Y) n 的任何 n 步之内降到 d 之下。",
       "declarations": [
         "Becoming.RegimeMargin.AtMost",
-        "Becoming.RegimeMargin.step_ge",
-        "Becoming.RegimeMargin.orbit_ge",
+        "Becoming.RegimeMargin.falls_at_most",
+        "Becoming.RegimeMargin.regime_not_before",
         "Becoming.RegimeMargin.not_before",
         "Becoming.RegimeMargin.step_falls_by",
         "Becoming.RegimeMargin.falls_or_bound",
@@ -258,6 +258,7 @@
         "Becoming.RegimeMargin.ends_below",
         "Becoming.RegimeMargin.ends_beyond_giving",
         "Becoming.RegimeMargin.ends_iff_below",
+        "Becoming.RegimeMargin.falls_at_most",
         "Becoming.RegimeMargin.falls_or_bound",
         "Becoming.RegimeMargin.falls_within",
         "Becoming.RegimeMargin.rises_superadditive",
@@ -269,7 +270,7 @@
         "Becoming.RegimeMargin.not_before",
         "Becoming.RegimeMargin.Adjusted.orbit_bound",
         "Becoming.RegimeMargin.Adjusted.from_zero",
-        "Becoming.RegimeMargin.orbit_ge",
+        "Becoming.RegimeMargin.regime_not_before",
         "Becoming.RegimeMargin.rises_by_draw",
         "Becoming.RegimeMargin.root_above_need",
         "Becoming.RegimeMargin.root_mono",
@@ -390,6 +391,10 @@
     },
     {
       "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
+    },
+    {
+      "en": "30 November 2026 (UTC). Row MP3: RegimeMargin.orbit_ge, which no proof called after row MP's fold, is deleted. not_before has been proved, since that fold, as the case Y = 0 of regime_not_before, through the speed limit falls_at_most; the band's law now says so and names both, and no longer lists step_ge, which none of its proofs uses. No kept statement changes; the proofs are rebound at the next core run. AI-written.",
+      "zh": "2026年11月30日（UTC）。行 MP3：行 MP 折入后无证明调用的 RegimeMargin.orbit_ge 删去。自那次折入起，not_before 已作为 regime_not_before 在 Y = 0 的情形证明，经速度之限 falls_at_most；区间之律今如是说并列出二者，不再列其证明皆不用的 step_ge。保留的陈述不变；证明在下一次核心运行重新绑定。AI 撰写。"
     }
   ]
 }
