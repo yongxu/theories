@@ -53,7 +53,9 @@ Implements an unindexed open-ontology protocol (no pre-declared global carrier `
 7. **Inhabited `OpenKeptNonSealingObsGrow`:**
    `OpenOntologyWitness` (binding `nextRefExt.pullback = nextHandoff.pullback`),
    `OpenKeptNonSealingObsGrow` (with strict observation-cardinality growth), `canonicalOpenWitness`,
-   `openKeptNonSealingObsGrow_towerStep` (the witness that the core `not_entails` schemas (`Becoming.dynamicsLaw_admits_rival`, `dynamicsLaw_cannot_entail_unrestricted`, `EvaluativeIndependence.nonWindowMyopic_not_entails`, `bothSupported_preference_not_entails`, `risk_attitude_not_entails_both`) take).
+   `openKeptNonSealingObsGrow_towerStep` (the witness that the core `not_entails` schemas
+   `EvaluativeIndependence.independent_of_dynamics … .cannot_entail`, `nonWindowMyopic_not_entails`,
+   `bothSupported_preference_not_entails` and `risk_attitude_not_entails_both` take).
 
 What is not shown: whether any empirical system satisfies anchor pullback, headroom cones, or
 exact summary hypotheses (`AGENTS.md` Rule 2). No ethical premise or ranking is entailed.

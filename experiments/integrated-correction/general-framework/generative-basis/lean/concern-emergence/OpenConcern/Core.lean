@@ -55,7 +55,7 @@ Proves, in six parts, that concern is kept along unindexed open-ontology handoff
 5. **Concern Kept, Non-Sealing, Entities Grow at the Tower Step:**
    `OpenConcernWitness`, `ConcernKeptNonSealingEntitiesGrow`, `canonicalConcernWitness`,
    `concernKeptNonSealingEntitiesGrow_towerStep` (the witness that the core `not_entails` schemas
-   `Becoming.dynamicsLaw_cannot_entail_unrestricted`, `EvaluativeIndependence.nonWindowMyopic_not_entails`,
+   `EvaluativeIndependence.independent_of_dynamics … .cannot_entail`, `nonWindowMyopic_not_entails`,
    `bothSupported_preference_not_entails` and `risk_attitude_not_entails_both` take).
 
 What is not shown: whether any empirical system meets anchor pullback, headroom cones, or

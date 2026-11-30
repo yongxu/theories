@@ -75,9 +75,12 @@ their joint witness:
 
 6. **Joint Witness (`careKeepsFloorsOnlyEnablingSurvivesExit_witness`):**
    - the conjunction `CareKeepsFloorsOnlyEnablingSurvivesExit` holds at
-     `witnessNonPossessiveSupportParams`; that witness is what the core `not_entails` schemas (`Becoming.dynamicsLaw_admits_rival`, `dynamicsLaw_cannot_entail_unrestricted`, `EvaluativeIndependence.nonWindowMyopic_not_entails`, `bothSupported_preference_not_entails`, `risk_attitude_not_entails_both`) take, so it
-     entails neither `Unrestricted` concern, `NonWindowMyopic` weights, `BothSupported`
-     preference, nor stochastic risk attitude; the ethics stays an open offer, not a theorem.
+     `witnessNonPossessiveSupportParams`; that witness is what the core `not_entails` schemas
+     (`Becoming.dynamicsLaw_admits_rival`, `dynamicsLaw_cannot_entail_unrestricted`,
+     `EvaluativeIndependence.nonWindowMyopic_not_entails`, `bothSupported_preference_not_entails`,
+     `risk_attitude_not_entails_both`) take, so it entails neither `Unrestricted` concern,
+     `NonWindowMyopic` weights, `BothSupported` preference, nor stochastic risk attitude; the
+     ethics stays an open offer, not a theorem.
 -/
 
 namespace GenerativeViability
