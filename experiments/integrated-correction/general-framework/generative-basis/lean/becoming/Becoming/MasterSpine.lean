@@ -1651,9 +1651,11 @@ def FullObstructionPanoramaProp {Pos F : Type} (p : Pos) (f : F) : Prop :=
   EndogenousOrderPanoramaProp p f ∧
   EvolutionaryDrawdownPanoramaProp
 
-/-- Direct-reference aggregation of the following structural obstructions and sharpness witnesses
-across `AlignmentSpine`, `PolyComposition`, `CausalAbstraction`, `ActiveInquiryLoop`,
-`EndogenousOrder`, and `EvolutionaryDrawdown` (zero duplicated proofs). -/
+/-- Direct-reference aggregation of the structural obstructions and counter-model witnesses that
+`AlignmentPanoramaProp`, `PolyPanoramaProp`, `CausalPanoramaProp`, `GeneralObstructionsProp`,
+`ActiveInquiryPanoramaProp`, `EndogenousOrderPanoramaProp` and `EvolutionaryDrawdownPanoramaProp`
+read off with `type_of%` (save the one restated conjunct noted above), across `AlignmentSpine`, `PolyComposition`, `CausalAbstraction`,
+`ActiveInquiryLoop`, `EndogenousOrder`, and `EvolutionaryDrawdown` (zero duplicated proofs). -/
 theorem full_obstruction_and_sharpness_panorama {Pos F : Type} (p : Pos) (f : F) :
     FullObstructionPanoramaProp p f :=
   ⟨⟨⟨AlignmentSpine.SharpnessSuite.ReconfigCountdownJumpFails.witness,

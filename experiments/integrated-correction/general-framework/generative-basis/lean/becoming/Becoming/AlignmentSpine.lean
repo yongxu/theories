@@ -43,8 +43,9 @@ pure `Init`-only Core (`0` axioms, `0` `sorry`, zero Mathlib imports, strict `L2
   `ReadsNoOrder.not_entails`.
 
 * **Part 3 — Hypothesis-Dropping Counter-Models & `文理生生 v0.2` (`SharpnessSuite`)**:
-  Eleven finite zero-axiom counter-models, each a witness that dropping one safeguard or coupling
-  of the 3-pillar spine lets it fail. They witness separate failure modes; they do not show each
+  Eleven small constructed systems (finite, zero-axiom), each a failure mode of a premise the
+  spine's theorems take (ten with that premise dropped; CE14 with the hiding safeguards met and a
+  threshold crossing still leaked). They witness separate failure modes; they do not show each
   safeguard necessary, premise by premise, on one fixed implication:
   - `L5-CE01a` (`ReconfigCountdownJumpFails`): countdown handoff `cA'.eta s' ≤ cA.eta st₁.2`
   - `L5-CE01b` (`BlindHideCollapse`): `wire_hide_warn` in `hideContract_keeps_hidden`
