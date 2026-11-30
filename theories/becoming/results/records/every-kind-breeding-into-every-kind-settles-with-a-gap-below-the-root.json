@@ -294,7 +294,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
       "role": "receipt",
-      "sha256": "a0739c3d028442b0f3566e466f97ca3f26e9a1409289111fb6cc18892c6b4e1f",
+      "sha256": "c6a1078fd9ee86bccab6e9fcc789eda315ccc736b0e113ff580d9d52013b4585",
       "declarations": []
     }
   ],

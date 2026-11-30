@@ -757,7 +757,7 @@
         "Becoming.PolyComposition.NestedCellsWitness.nestHideMod_le",
         "Becoming.PolyComposition.NestedCellsWitness.whole_hidden_absorb_fails"
       ],
-      "sha256": "a7979d124d87112c45d9d537711ef9a1ae4f744f088a2dac1bf2f812ea1a9453"
+      "sha256": "d58a3562604c412660ddc08fba4803e1a3c430a3f61121a7cd5ae74e28c9db32"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean",
@@ -781,13 +781,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
+      "sha256": "e2bd59c7587fc6584d012f27320a4074cc2a2a60c07eca00990c6d6526675a56",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StridedLaxComposition.lean",
       "role": "proof",
-      "sha256": "6e51b5f4dc25cbfb0a784e4aec68a80445d771c7090fb43b4d2c224599b1b122",
+      "sha256": "be6a94ffd60dbb200e7c9709ecda29f49d851861ecd8a4393cac9832d6a30d27",
       "declarations": [
         "Becoming.PolyComposition.SubstrateLaxSim.drawn_step_le_of_excursion",
         "Becoming.PolyComposition.closed_margin_drawn_step",

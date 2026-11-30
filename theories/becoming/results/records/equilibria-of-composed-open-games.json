@@ -241,7 +241,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGames.lean",
       "role": "proof",
-      "sha256": "b51a83984de10179831832efa75469f1e343e4cd25b3fc717c9939e82f8c8972",
+      "sha256": "2395503355b6c16e8b96b66833220f66ca365b895768fb77dbfea6209e9bfa5c",
       "declarations": [
         "Becoming.OpenGames.OpenGame",
         "Becoming.OpenGames.seq",
@@ -312,7 +312,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenGamesOneShot.lean",
       "role": "proof",
-      "sha256": "b19768190c2d47f0451efd53083ec8fed699f2b8f9374636a7320094f1c5dd3e",
+      "sha256": "6917865cc10c89879de3812c1dbadb20d082bc96ee63ff7b2348efb60806874f",
       "declarations": [
         "Becoming.OpenGames.par_decisions_equil_iff_pureNash",
         "Becoming.OpenGames.full_menu_lists",
@@ -326,7 +326,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
+      "sha256": "e2bd59c7587fc6584d012f27320a4074cc2a2a60c07eca00990c6d6526675a56",
       "declarations": []
     }
   ],
