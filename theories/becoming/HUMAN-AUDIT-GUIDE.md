@@ -8,8 +8,8 @@
 
 | Step | Time | What You Verify Directly |
 |---|---:|---|
-| [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`559` closure / `537` core / `36,929` decls / `25,851` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
-| [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suites → periphery isolation (`44/44`, `0` stale) |
+| [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`559` closure / `537` core / `36,944` decls / `25,865` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
+| [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suites → periphery isolation (`46/46`, `0` stale) |
 | [Step 3](#step-3-15-min--run-the-guarded-runtime--anti-green-light-trajectory-auditor) | ~15 min | Guarded runtime (`8` checks, `16` examples, `9` stylised proposals) + unified `tools/daoli.py`, Ville trajectory auditor (`NEVER_CERTIFIED_BY_FINITE_LOGS`), and `83/83` unit tests under `-O` |
 | [Step 4](#step-4-15-min--recover-a-failed-prediction--its-original-scope) | ~15 min | Failed empirical predictions & stress walls kept upfront (`UE31b`, `B4`/`B5` + `b5_controls.py`, and Prospective Real-Learner Study `chosen_m = null` / `online_passed = false`) |
 | [Step 5](#step-5-10-min--inspect-the-two-firewalls--complete-the-reviewer-scorecard) | ~10 min | Normative firewall (`not_entails`), empirical recognition boundary (Rule 2), and independent cold-read scorecard |
@@ -40,8 +40,8 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **Confirm:**
-- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `receipt_utc= 20261130T132923.632938Z`, `prelude_only= True`.
-- `closure= 559`, `core= 537`, `decls= 36929`, `thms= 25851`, and `authored_axioms= 0`.
+- `status= passed`, `toolchain= leanprover/lean4:v4.30.0-rc2`, `receipt_utc= 20261130T144821.220152Z`, `prelude_only= True`.
+- `closure= 559`, `core= 537`, `decls= 36944`, `thms= 25865`, and `authored_axioms= 0`.
 - `generated_axiom_entries= 452` (`['propext']`): auto-generated Lean `injEq`/structural helpers tracked separately from authored core declarations and unused by any authored core declaration.
 - *(Optional, outside the 60-minute window)*: to rebuild all `559` closure modules (`537` core) from scratch on your own machine via `make lean-check` or `BECOMING_FRESH=1`, follow the single rebuild reference in [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself).
 
@@ -55,7 +55,7 @@ Rather than skimming hundreds of module summaries, trace **one** concrete cross-
 2. **Read the exact Lean proof head & witness:** open [`SeamLoop.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L760-L826) (`sharedFacadePlant` and `recognition_backedge_witness`, lines 760–826). Verify directly:
    - On one shared plant (`initPlant 6`, draining `2`/step, collapsing at `t_dead = 3`), the reserve-reading monitor `stepViolationMonitor 1` (sound for `BoundedLinearReserve 1`) refutes at `t_ref = 1`, switches to `safeStep`, and keeps `1 ≤ sub` for all `t : Nat`.
    - On the exact same plant, every sound `obs`-only monitor (sound for `PlantPremise`) stays undecided (`.u`) through `t = 3`, never switches, and lands at `sub = 0`.
-3. **Run the hypothesis-dropping tamper suites (`6/6` + `7/7` + `18/18` + `14/14` + `20/20` + `24/24` under `-O` with Lean `v4.30.0-rc2`) and check periphery isolation (`44/44`, `0` stale):**
+3. **Run the hypothesis-dropping tamper suites (`6/6` + `7/7` + `18/18` + `14/14` + `20/20` + `24/24` under `-O` with Lean `v4.30.0-rc2`) and check periphery isolation (`46/46`, `0` stale):**
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest experiments/hard-unknowns/test_seam_loop_tampers.py -v
@@ -69,7 +69,7 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 
 **Confirm:**
 - All `6` tests in [`test_seam_loop_tampers.py`](../../experiments/hard-unknowns/test_seam_loop_tampers.py), all `7` tests in [`test_universal_kernel_tampers.py`](../../tools/research/tests/test_universal_kernel_tampers.py), all `18` tests in [`test_evaluative_independence_tampers.py`](../../experiments/hard-unknowns/test_evaluative_independence_tampers.py), all `14` tampers in [`test_scale_irreducibility_tampers.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py), all `20` localized tampers (`+ 5/5` module & `4/4` probe positive controls + `18/18` proof-body Rule 9 joins) in [`test_open_ontology_tampers.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py), and all `24` ALL-diagnostic-localized tampers (`+ 5/5` module & `14/14` positive controls incl. `CM1`/`CM2` + `20/20` proof-body Rule 9 joins) in [`test_concern_emergence_tampers.py`](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py) pass — alongside `test_core_kernel_i_rule9.py` (`6/6`), `test_operational_space_tampers.py` (`9/9`), and `test_constructive_synthesis_tampers.py` (`12/12`) — confirming clean `0`-axiom baseline compilation, downward Rule 9 dependency onto `Becoming.Kernel.*`/`Becoming.Frame`, universal parameter-independence `not_entails`, `OperationalSpace`/`ConstructiveSynthesis`/`ScaleIrreducibility`/`OpenOntology`/`OpenConcern` `L1`–`L3` bounds, and rejection of weakened-hypothesis tampers.
-- `check_periphery.py --check-stale` reports `"total": 44, "stale_count": 0` across all `42` Mathlib `v4.30.0-rc2` modules (`2` `L0-universal` [`OperationalSpace`, `UniversalKernel`] + `5` `L1-L3-constructive` [`GenerativeViability`, `ScaleIrreducibility`, `OpenOntology`, `ConstructiveSynthesis`, `OpenConcern`] + `13` `L2-continuous` + `1` `L3-operator` `QuantumOperatorLayer` + `16` `bridges-domain`) and `2` non-Mathlib `v4.30.0-rc2` modules (`bridges-legacy`) in [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json).
+- `check_periphery.py --check-stale` reports `"total": 46, "stale_count": 0` across all `44` Mathlib `v4.30.0-rc2` modules (`2` `L0-universal` [`OperationalSpace`, `UniversalKernel`] + `5` `L1-L3-constructive` [`GenerativeViability`, `ScaleIrreducibility`, `OpenOntology`, `ConstructiveSynthesis`, `OpenConcern`] + `13` `L2-continuous` + `1` `L3-operator` `QuantumOperatorLayer` + `16` `bridges-domain`) and `2` non-Mathlib `v4.30.0-rc2` modules (`bridges-legacy`) in [`periphery-manifest.json`](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json).
 
 ---
 
