@@ -21,8 +21,8 @@ A run is done by a session fresh to this night, after the tools are built, since
 | 4 | **Read by meaning, recognition first** | for each core teaching: the saying verbatim, from the stored edition where there is one, with its language, script and system; the law it bears on, found in the stock by meaning before anything is called absent; the relation, part and note; terms by headword; the `absent` list | `wisdom.py find "<the teaching in plain words>"` over the records' statements and laws in the map's index *(to build)*; the reading brief | no placeholder stands as a reading (row DT's lesson); "no counterpart" only after the search |
 | 5 | **Check** | a clean draft | `wisdom.py check <draft>` *(built)* | ids unique across the store; links resolve; stored text verbatim by its named decoder; languages and scripts in ISO 639-3 and ISO 15924; stored sources tracked in git |
 | 6 | **Second reader** | verdicts in `checks/`, under a rule frozen with its hash before reading: sample size, seed, thresholds; the reader blind to the links' relations | `wisdom.py second-read sample \| blind \| verdicts <pass>` *(to build, from `second_reader_sample.py`)*; the second reader's brief | the pass's sample passes, or its owner revises |
-| 7 | **Revise** | each disputed link kept, changed or argued, with its reason, in the owner's own commit | `stores.py commit` *(built)* | nothing is deleted; both readings stay visible |
-| 8 | **Land** | the folder moved whole into `passes/<read-id>/`, on a payload branch for the integrator's train | `wisdom.py land <draft> <read-id>` *(to build)* | the light `wisdom` gate check; pages and indexes written by the train |
+| 7 | **Revise** | each disputed link kept, changed or argued, with its reason, in the owner's own commit; then the pages written again | `stores.py commit` *(built)*; `wisdom.py pages` *(built)* | nothing is deleted; both readings stay visible; the `wisdom` check fails while pages lag the store |
+| 8 | **Land** | the folder moved whole into `passes/<read-id>/`, on a payload branch; with no `.lean` in it, its owner lands it in a queue gap ([how](../../../../_process/RESULT-WORKFLOW.md)) | `wisdom.py land <draft> <read-id>` *(to build)*; `wisdom.py pages`, then `research.py render --indexes` | the light `wisdom` gate check, run after the pages are written: whoever changes a link or a pass writes the pages before the gate, never the gate's runner after it |
 | 9 | **Read one page** | Ren, or a reader he names, reads one wisdom's page from the new pass | `wisdom.py pages` *(built)* | he can see how the languages and systems map onto it |
 
 What a run feeds, beyond its pages: the index lists teachings with no counterpart, and wisdoms that have sayings but no law. Those lists are the queue for new Lean. Each is claimed on its own (rules 1 and 2). Recognising a law in a passage is a reading; proving a new one is a different piece of work.
@@ -110,7 +110,7 @@ A page will show each pass's standing against this table, rather than one "check
 - **Ren:** picks the paradigms, approves each download batch, decides on copyright and community-restricted material, and reads one page per run.
 - **The reader** (a session or an agent lane, one per pass of about a tradition's size): steps 1–5 and 7, under the reading brief.
 - **The second reader** (an agent that wrote none of the links): step 6, under its brief and the frozen rule.
-- **The integrator:** step 8's train.
+- **The integrator:** step 8's queue: the owner lands a payload with no `.lean` in a gap; a payload with Lean rides a train.
 
 ## The night's lessons, where each run meets them
 
@@ -122,6 +122,7 @@ A page will show each pass's standing against this table, rather than one "check
 - No placeholder relation: steps 4 and 6.
 - The reader blind, the rule frozen first: step 6.
 - One-command pathspec commits, and owners named in subjects: steps 7 and 8.
+- Pages written by whoever changes a link, before the gate (row NW's landing, 30 November): steps 7 and 8.
 - Times from the clock and the transcript, never typed: steps 1 and 6.
 
 The full table is in row WS's [PLAN.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ws-wisdom-sayings-2026-11-29/PLAN.md).
