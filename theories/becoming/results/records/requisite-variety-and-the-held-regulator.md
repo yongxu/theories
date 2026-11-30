@@ -86,7 +86,7 @@ Ashby's law of requisite variety (Ashby 1956, An Introduction to Cybernetics, ch
 - related, not a proved adapter: [readings-a-response-needs](readings-a-response-needs.md). There requisite variety is read as telling apart the disturbances that need different responses; here the count of it is proved.
 - related, not a proved adapter: [readings-within-what-they-read](readings-within-what-they-read.md). Its finite-stock law and the unlisted regulator both call the kernel's stock exhaustion.
 
-**Used by:** [a-held-regulator-runs-by-itself-and-the-world-is-read-off-it](a-held-regulator-runs-by-itself-and-the-world-is-read-off-it.md)
+**Used by:** [a-held-regulator-runs-by-itself-and-the-world-is-read-off-it](a-held-regulator-runs-by-itself-and-the-world-is-read-off-it.md) · [a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle](a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle.md)
 
 <a id="sources--来源"></a>
 ### Sources

@@ -32,7 +32,7 @@
 
 - Soundness cannot be dropped: in the toy family the identity is not sound and outputs on every input. Witness: `Becoming.DescriptionComplexity.soundness_needed`.
 - The overhead premise cannot be dropped: the swapped pairing counts the input at its value, meets no overhead bound, and under it a universal member describes within no size x + c a value the identity describes within size x. Witness: `Becoming.DescriptionComplexity.invariance_fails_when_input_charged_by_value`.
-- Under word' the bound grows linearly in the bit length of the certifier's index, with factor four; the classical shape, its own size plus a constant, is not reached: the room proved is size n + 2·size s + 1 ≤ n.
+- Under word' the bound grows linearly in the bit length of the certifier's index, with factor four; the classical shape, its own size plus a constant, is not reached: the room proved is size n + 2·size s + 1 ≤ n. In part in the record sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms: under the length-first pairing word'', with a member universal for it, a sound certifier s is silent from H(s) + size(H(s)) + 1 on, where H(s) = size s + 2·size(size s) + 1, its own size plus logarithmic terms; and no pairing that is one to one on pairs has overhead size e + c for a constant c.
 - In the core no family is shown to run every computable function (the periphery record shows it for Mathlib's partial recursive codes), and no family with a member universal under word' is built; the least description length is not defined, only the relation of being described within k bits.
 - Prefix-free complexity, the halting probability and the incompleteness of a formal theory proving that values have no short description are not stated.
 
@@ -48,7 +48,7 @@ Canonical source: [DescriptionComplexity.lean](../../../../experiments/integrate
 <a id="next--下一步"></a>
 ## Next
 
-A self-delimiting code of the index with overhead size e plus lower terms, giving the classical shape of the bound; prefix-free descriptions; and a formal theory's theorems enumerated by a member, giving the incompleteness form.
+Prefix-free descriptions; and a formal theory's theorems enumerated by a member, giving the incompleteness form.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -66,8 +66,9 @@ The invariance theorem of description complexity (Solomonoff 1964; Kolmogorov 19
   - Preserved conditions: The values are listed without repetition, and more fuel never changes an answer of the member. [DescriptionComplexity.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean)
 - related, not a proved adapter: [short-descriptions-by-counting](short-descriptions-by-counting.md). The same counting law, read there at the words shorter than k under one decoder and here at the numbers below 2ᵏ under a member of a family; neither calls the other. That record states no Berry or Chaitin limit, and ShortDescriptions' module note gives the reason: its content lies in a decoder universal for the system's own runs with logarithmic overhead; here that is a premise, met for Mathlib's partial recursive codes in the periphery record.
 - related, not a proved adapter: [partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead](partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead.md). The periphery instance: Mathlib's partial recursive codes form such a family, are exactly the partial recursive functions, and have a member universal under word and under word'.
+- related, not a proved adapter: [sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms](sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.md). The same limit under the length-first pairing word'', which writes the index's length self-delimited: the certifier's own size plus logarithmic terms in place of four times its size plus three. Its proof is a call of this record's silent_where_room at the new pairing's overhead.
 
-**Used by:** [partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead](partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead.md)
+**Used by:** [partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead](partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead.md) · [sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms](sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -89,6 +90,7 @@ Aliases: —
 - draft; status set to recorded-checked with the core receipt at landing
 - 30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/complexity/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written.
 - 30 November 2026 (train TR-30E, at the integrator's ask): the statement shortened to the record check's limit by a plain cut; no claim changed. AI-written.
+- 30 November 2026 (row MP4): the first step of the next step, a self-delimiting code of the index, is done in DescriptionPairing with overhead size e + 2·size(size e) + 1, and the not-shown item on the bound's shape now says so (record sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms, added as related). The constant form of the classical shape is shown there to be out of reach of any pairing one to one on pairs. Nothing else in the record changed. AI-written.
 
 </details>
 

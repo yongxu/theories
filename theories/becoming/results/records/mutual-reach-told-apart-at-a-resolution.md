@@ -33,13 +33,13 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- It is not Conley's theorem: there is no compact space, no passage ε → 0, no chain-recurrent set as an intersection over ε and no complete Lyapunov function; nor attractor–repeller pairs or a Morse decomposition.
-- Chains here use d(T x, y) ≤ ε; the usual chains use < ε. On the natural numbers, < ε + 1 is ≤ ε; on other scales the two are not compared.
+- It is not Conley's theorem: there is no compact space, no passage ε → 0, no chain-recurrent set as an intersection over ε and no complete Lyapunov function; nor attractor–repeller pairs or a Morse decomposition. In part in the record strict-chain-recurrence-is-return-on-listed-configurations: on listed configurations, with a decided total preorder on the scale that has a positive value, d(x, x) = 0 and d(x, y) ≤ 0 → x = y, the configurations returning by strict chains at every positive ε are those returning under the law, and one code never rises along the law, falls exactly off them and separates mutual strict reach at every positive ε. Compact spaces, attractor–repeller pairs and a Morse decomposition are not there either.
+- Chains here use d(T x, y) ≤ ε; the usual chains use < ε. On the natural numbers, < ε + 1 is ≤ ε; on other scales the two are not compared. The record strict-chain-recurrence-is-return-on-listed-configurations states the listed case with < ε chains.
 - Coming back within ε need not be returning: on three points of a line under a ↦ b ↦ c ↦ c, a returns at ε = 1 and not at ε = 0. Witness: `Becoming.ConleyResolution.Witness.fine_not_returns`.
 - Classes of mutual reach at a fine ε can merge at a coarse one: on the same line b and c reach each other at ε = 1 and not at ε = 0. Witness: `Becoming.ConleyResolution.Witness.merge_at_coarse`.
 - The count of reached configurations does not separate: under a ↦ a, b ↦ a, c ↦ c the two fixed configurations reach one each, while their binary readings are 1 and 4. Witness: `Becoming.ConleyResolution.Witness.count_merges`.
 - Without 0 ≤ ε a step of the law need not be a step at ε: on a scale whose zero is not least, with d(x, x) = 0, it fails. Witness: `Becoming.ConleyResolution.Witness.zero_le_needed`.
-- That mutual reach decided as a proposition, x related to y or not, gives a separating reading on a listed type is not shown; its decision as data does.
+- That mutual reach decided as a proposition, x related to y or not, gives a separating reading on a listed type is not shown; its decision as data does. Calibrated in the record separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice: taken over all listed types of a universe at once, separating every equivalence decided as a proposition is equivalent to two-valued unique choice on listed types. For mutual reach alone the converse is not shown, and whether that choice principle holds without Classical.choice is not settled.
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · Stated for discrete steps.
 
@@ -53,7 +53,7 @@ Canonical source: [ConleyResolution.lean](../../../../experiments/integrated-cor
 <a id="next--下一步"></a>
 ## Next
 
-Bind the integrated core receipt to the checked source. Then the passage ε → 0 on a compact metric space: the configurations returning at every ε > 0, a reading falling strictly off them and separating their classes, compared with < ε chains.
+The passage ε → 0 on a compact metric space: the configurations returning at every ε > 0, a reading falling strictly off them and separating their classes. On listed configurations the passage is taken, with < ε chains, in the record strict-chain-recurrence-is-return-on-listed-configurations.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -69,6 +69,8 @@ Conley's chain recurrence and his fundamental theorem (C. Conley, Isolated Invar
 - **formal-reuse**: [finite-trace-transport](finite-trace-transport.md). chain_reach_mono, law_reach_chain and chain_reach_iff_law carry reach between processes by Frame.Reach.map, the reach form of trace_map.
 - **formal-reuse**: [balance-from-conservation-along-a-relation](balance-from-conservation-along-a-relation.md). bits_le and bits_lt compare bits by Continuity.cond_le_cond; count_congr is Continuity.count_le_of_imp both ways, a law row MP added to BalanceRegions.
 - related, not a proved adapter: [rest-at-every-resolution](rest-at-every-resolution.md). A different resolution: there the unit of amounts is refined; here the tolerance of a step about the law's image is widened or narrowed.
+
+**Used by:** [separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice](separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice.md) · [strict-chain-recurrence-is-return-on-listed-configurations](strict-chain-recurrence-is-return-on-listed-configurations.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -88,6 +90,7 @@ Aliases: `Becoming.ConleyResolution.reach_separate`, `Becoming.ConleyResolution.
 - draft; status set to recorded-checked with the core receipt at landing
 - 30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/conley/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written.
 - 30 November 2026 (train TR-30E, at the integrator's ask): the validation scope shortened to the record check's limit by a plain cut; no claim changed. AI-written.
+- 30 November 2026 (row MP4): the next step and three not-shown items now say what row MP4 proved of them in ConleyListed: strict chains and the passage to every positive resolution on listed configurations, and the calibration of separation by a propositional decision as two-valued unique choice (two records). The receipt named in the next step was bound when the record landed. Nothing else in the record changed. AI-written.
 
 </details>
 

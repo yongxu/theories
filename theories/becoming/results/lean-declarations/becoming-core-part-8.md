@@ -11,6 +11,39 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 8 of 9
 
+<a id="module-bd3c9e9ad270"></a>
+
+<details>
+<summary>RobustReading.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Horizon`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.RobustReading.robustExact_iff_cross_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L85) | 85 |
+| [Becoming.RobustReading.sound_iff_below_fiberBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L99) | 99 |
+| [Becoming.RobustReading.sound_withholds_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L110) | 110 |
+| [Becoming.RobustReading.complete_grants_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L121) | 121 |
+| [Becoming.RobustReading.two_sided_erases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L134) | 134 |
+| [Becoming.RobustReading.each_model_exact_pool_erases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L163) | 163 |
+| [Becoming.RobustReading.robustExact_coded_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L197) | 197 |
+| [Becoming.RobustReading.refutable_coded_iff_markov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L214) | 214 |
+| [Becoming.RobustReading.adheres_not_coded_robust](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L224) | 224 |
+| [Becoming.RobustReading.coded_not_verifiable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L236) | 236 |
+
+Definitions and types:
+
+- `abbrev` [Becoming.RobustReading.RobustExact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L79) (L79)
+- `def` [Becoming.RobustReading.flipObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L148) (L148)
+- `def` [Becoming.RobustReading.IsTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L153) (L153)
+- `def` [Becoming.RobustReading.coded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L189) (L189)
+
+</details>
+
 <a id="module-33c3f51ffbf2"></a>
 
 <details>

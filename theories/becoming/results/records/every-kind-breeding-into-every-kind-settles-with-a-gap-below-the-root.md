@@ -40,7 +40,7 @@
 - Nonnegativity with a positive eigenvector at the rate does not give dominance: the 2×2 swap has rate 1 at the ones, the eigenvalue −1 of the same modulus, and no power with all entries positive. Witness: `Becoming.Representation.PerronGap.swap_wall`.
 - The factor 1 − nδ bounds the other eigenvalues' moduli; the second-largest modulus itself is not stated. Witness: `Becoming.Representation.PerronGap.eigen_gap`.
 - That ρ is a simple root of the characteristic polynomial is not stated; what is stated is that the generalized eigenspace at ρ is the line through v. Witness: `Becoming.Representation.PerronGap.root_generalized_pow`.
-- Settling and the line of eigenvectors are stated for positive matrices, not for a primitive one through its positive power; irreducible webs no power of which is positive are not treated. Witness: `Becoming.Representation.PerronGap.positive_settles`.
+- Settling and the line of eigenvectors are stated for positive matrices, not for a primitive one through its positive power; irreducible webs no power of which is positive are not treated. In part in the record every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step: for a nonnegative matrix with an entrywise positive power M^k, k > 0, positive right and left eigenvectors exist at one positive eigenvalue ρ, every ratio settles at every step, and every complex vector killed by a power of M − ρ is a multiple of the right eigenvector. Witness: `Becoming.Representation.PerronGap.positive_settles`.
 - That the two-kind law in counts is a case of the spread contraction is not stated: the two measure the distance between shares differently.
 - That an actual population or coupled web acts by one fixed matrix at every step, every kind breeding into every kind, is a correspondence the theorems do not show.
 
@@ -56,7 +56,7 @@ Canonical source: [PerronGap.lean](../../../../experiments/integrated-correction
 <a id="next--下一步"></a>
 ## Next
 
-Settling and the line of eigenvectors for a primitive matrix through its positive power; the simple root of the characteristic polynomial through Mathlib's charpoly; the primitivity premise as Mathlib's Matrix.IsPrimitive.
+The simple root of the characteristic polynomial through Mathlib's charpoly; the primitivity premise as Mathlib's Matrix.IsPrimitive; an irreducible web no power of which is positive.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -77,6 +77,9 @@ Perron's theorem for positive matrices (Perron 1907) and its extension to primit
   - Input: The rows of a stochastic matrix with entries at least δ, read as a finite kernel, with α = 1 − nδ.
   - Preserved conditions: Nonnegative entries and rows summing to one. [ObservationalFidelity.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean)
 - related, not a proved adapter: [two-kinds-breeding-into-each-other-forget-their-start](two-kinds-breeding-into-each-other-forget-their-start.md). The two-kind form in counts: every pair of courses forgets its start. Reading it as a case of the spread contraction is a recognition, not a stated theorem.
+- related, not a proved adapter: [every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step](every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step.md). For real M ≥ 0 on n > 0 kinds with M^k entrywise positive, k > 0, positive right and left eigenvectors v,w exist at ρ > 0. For lo ≤ x/v ≤ hi, each ratio converges to (w·x)/(w·v) with error ≤ (1−nδ)^⌊t/k⌋(hi−lo), δ the least divided entry of M^k. Every complex generalized ρ-eigenvector lies on ℂv.
+
+**Used by:** [every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step](every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -99,6 +102,7 @@ Aliases: `Dominance of the Perron root with a computable gap`, `Settling of n ki
 - draft, written by the same reader after the lane was confirmed ready; status set to recorded-checked with the package receipt at landing.
 - 30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/perron/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written.
 - 30 November 2026 (train TR-30E, at the integrator's ask): the validation scope shortened to the record check's limit by a plain cut; no claim changed. AI-written.
+- 30 November 2026 (row MP4): the first step of the next step, settling and the line of eigenvectors for a primitive matrix through its positive power, is done in Representation.PerronPrimitive (record every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step, added as related). The not-shown item on positive matrices now says so; it stays true of this record's own theorems. Nothing else in the record changed. AI-written.
 
 </details>
 

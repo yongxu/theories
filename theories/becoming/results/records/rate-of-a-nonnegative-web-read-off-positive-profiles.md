@@ -75,7 +75,7 @@ Perron's theorem for positive matrices (Perron 1907, Math. Ann. 64) and its exte
 - related, not a proved adapter: [two-kinds-breeding-into-each-other-forget-their-start](two-kinds-breeding-into-each-other-forget-their-start.md). The two-kind step in counts: there every pair of courses forgets its start, the settling of proportions this record does not state, and under the golden step no population keeps its share.
 - related, not a proved adapter: [market-protected-continuation](market-protected-continuation.md). The invariance kernel and certificates that each sublevel of a falling weighting is.
 
-**Used by:** [every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root](every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root.md)
+**Used by:** [every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step](every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step.md) · [every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root](every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root.md)
 
 <a id="sources--来源"></a>
 ### Sources

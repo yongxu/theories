@@ -76,6 +76,8 @@ Bond percolation on the binary tree, equivalently a Galton–Watson process with
 - related, not a proved adapter: [rising-events-hold-together](rising-events-hold-together.md). Positive association and kept-share monotonicity of connection events on every finite web; this record states a threshold for one web family, the binary tree, and its failures of the two subtrees meet Harris's form with equality, read and not called.
 - related, not a proved adapter: [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md). One continuer: the all-win courses weigh p^n of (p+q)^n, a share falling for every q > 0; two continuers keep a floor exactly where q < p.
 
+**Used by:** [tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants](tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
