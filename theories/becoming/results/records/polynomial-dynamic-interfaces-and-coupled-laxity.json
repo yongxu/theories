@@ -683,7 +683,7 @@
         "Becoming.PolyComposition.closed_path_lax_kernel_with",
         "Becoming.PolyComposition.closed_path_lax_kernel"
       ],
-      "sha256": "04cdb6ca1ead48c97ea272fc574d3f6aaa82108f8b5eb4b309780c7bbb597b3a"
+      "sha256": "10b64ed08a4bf69346452087ec4c18ad310c6cf0eeea1fb4b3524a1f8c3b7e7b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyCompositionCore.lean",
@@ -899,7 +899,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StridedLaxComposition.lean",
       "role": "proof",
-      "sha256": "7609e38bc8f43acb24613e0cef74379765bfa0317368119827793b2f84e53749",
+      "sha256": "9bdbf4fa5bbd7e17114b5f90fe79a3a2ca2e84b282a70bee131b38b24ce5f003",
       "declarations": [
         "Becoming.PolyComposition.SubstrateLaxSim.drawn_step_le_of_excursion",
         "Becoming.PolyComposition.closed_margin_drawn_step",
@@ -1046,7 +1046,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
+      "sha256": "edd16d29c314973f9a085cd7ae49f3366d0ade5d89d978916e1dc152336d76d9",
       "declarations": []
     }
   ],

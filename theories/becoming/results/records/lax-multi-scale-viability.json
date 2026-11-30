@@ -625,7 +625,7 @@
         "Becoming.PathLaxSim.advance_blocks",
         "Becoming.PathLaxSim.compTransport"
       ],
-      "sha256": "82bc79218876f09c56fba28f911133451be98f2cc761982c21837940858c8a79"
+      "sha256": "e1a4cf8b081e06506c1ebf8f9e131a11d48c73d0b689ef25dbb5fa5c724690a3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean",
@@ -768,7 +768,7 @@
         "Becoming.BranchWitness.G",
         "Becoming.BranchWitness.choice_needed"
       ],
-      "sha256": "0c095fb0f3cf21fb285f6aa9dc294e6dfd4d5a48bdb63d972237593fe457a195"
+      "sha256": "ea0a94b3ff6ac6227e488c7236ebf7e24c6d706c2f97aa65a4a2c44f5517c08d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MultiScaleTowerBridge.lean",
@@ -1025,7 +1025,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
+      "sha256": "edd16d29c314973f9a085cd7ae49f3366d0ade5d89d978916e1dc152336d76d9",
       "declarations": []
     }
   ],

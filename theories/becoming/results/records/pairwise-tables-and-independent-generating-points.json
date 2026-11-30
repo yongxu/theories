@@ -412,7 +412,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/generated-cones-verification.json",
       "role": "receipt",
-      "sha256": "e3fdb1d0b409b8b6bfd2f491490103792e1e1020d3de6e0fec90cb1ff8102d72"
+      "sha256": "fc66355a86043eeb3ee848f78f7be1730ec34f88f8feb05cd8a35c1dd3025e33"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finite-separation-verification.json",
@@ -422,27 +422,27 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/finitely-generated-cones-verification.json",
       "role": "receipt",
-      "sha256": "facc4dc7b416939b8b4d5d25098532c21d8dbaa9b7839cbbf2f70a6eb5538594"
+      "sha256": "2ac118fbeb510e3c5df925c11be5a1e0d43366260ac734ffc7661cbb8ca7b647"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/dual-closed-verification.json",
       "role": "receipt",
-      "sha256": "4ca13f5611021d42b49b3a90362b6bb74b31286f158054814e4dc56bbc5c8270"
+      "sha256": "e7eb670a9255b9394d80576dc186258164db519a57152d54dd1f5ebc33729493"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/closed-cones-verification.json",
       "role": "receipt",
-      "sha256": "6c7c08cf62810d62029b5e3fb6f8eff998e34b4803dd640da0169310e26e1743"
+      "sha256": "9bf3cfb4c4a9e226c5a398a1e08f3289f9b11809159b599247e676ab62cb2b4b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/disc-cone-verification.json",
       "role": "receipt",
-      "sha256": "fad6cb6dd5b9899a862141ea46754f1ff16cf2e099959a9bea7318e642c19498"
+      "sha256": "1eedee2d5d3464de2197e38c581e7ffadab8f51b27f3f4fc066f3fa38a8cf013"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/quantum-cone-verification.json",
       "role": "receipt",
-      "sha256": "569321ec7d502f89ff7963aa2767d147624535ede0956422f438edd236f03489"
+      "sha256": "3487c6218ecc65fac63f43ea061c755a6eb027c2cf1d1daf4f6f9a0e79dce286"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/README.md",

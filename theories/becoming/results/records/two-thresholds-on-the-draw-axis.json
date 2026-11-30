@@ -335,7 +335,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Hysteresis.lean",
       "role": "proof",
-      "sha256": "ef46a6c73b7d6a7cb79f498da06e1d07eb513643869caeb7c4d242e866523dfb",
+      "sha256": "683603367fe671c211e1aaf9cdc985e3b34a721201c3aa629275b90a4a219f46",
       "declarations": [
         "Becoming.Hysteresis.history_const",
         "Becoming.Hysteresis.history_add",
@@ -448,7 +448,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
+      "sha256": "edd16d29c314973f9a085cd7ae49f3366d0ade5d89d978916e1dc152336d76d9",
       "declarations": []
     }
   ],
