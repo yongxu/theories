@@ -3584,7 +3584,7 @@
     "reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree": {
       "region": "collective",
       "base": "general",
-      "note": "WebSubcritical: where a step keeps one link and at most Δ links enter a formation, first arrival at distance n weighs at most (Δp/(p+q))^n of the courses (row MP6 web, 05)"
+      "note": "WebSubcritical: where each step names at most one link and at most Δ links enter a formation, first arrival at distance n weighs at most (Δp/(p+q))^n of the courses (row MP6 web, 05)"
     },
     "tree-reach-is-root-reach-on-a-web-of-kept-links": {
       "region": "collective",
