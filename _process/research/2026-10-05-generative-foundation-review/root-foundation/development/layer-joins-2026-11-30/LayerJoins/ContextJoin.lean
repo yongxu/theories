@@ -32,8 +32,8 @@ line's parity) and with integer 4×4 observables (`Square.obs`, `obs_sq`, `line_
   holds both cells (`square_joint_iff_same_line`, from the core's `line_commute` and
   `off_line_anticommute`).
 * **The separation** (`square_not_classical`): no density state's line statistics are the
-  statistics of a distribution over deterministic, context-free readouts of the nine cells. Its two
-  steps are stated together in `square_separates`.
+  statistics of a distribution over deterministic, context-free readouts of the nine cells on a
+  finite type of points. Its two steps are `quantum_line_sure` and `classical_some_context_unsure`.
 -/
 
 namespace LayerJoins
@@ -624,30 +624,18 @@ theorem square_joint_iff_same_line (c : Cell) (b : Bool) (c' : Cell) (b' : Bool)
 
 /-! ## The separation -/
 
-/-- The two properties the separation uses. (1) For every density state on
-`Fin 4` and every line, the Born weights of the line's joint measurement put mass `1` on the
-outcomes with the line's parity (`quantum_line_sure`). (2) For every finite type of points, every
-deterministic, context-free readout of the nine cells and every distribution over points, some line
-holds with probability strictly below `1` (`classical_some_context_unsure` at `Square.noGlobal`). -/
-theorem square_separates :
-    (∀ (ρ : QuantumOperatorLayer.DensityState (Fin 4)) (l : Line),
-        ∑ v, (if Square.support l (fun p => v (pos l p)) then (lineDist l ρ).w v else 0) = 1) ∧
-    (∀ (U : Type) [Fintype U] (read : Square.Cell → U → Bool) (p : ObservationalFidelity.FinDist U),
-        ∃ l : Line, ∑ u, (if Square.support l (fun c => read c u) then p.w u else 0) < 1) :=
-  ⟨quantum_line_sure, fun _ _ read p => classical_some_context_unsure Square.noGlobal read p⟩
-
 /-- **No density state's line statistics come from deterministic, context-free readouts.** For
 every `ρ : DensityState (Fin 4)` there are no finite type `U`, readout `read : Cell → U → Bool` and
 distribution `p : FinDist U` such that, for every line `l` and every joint outcome `v`, the
 `p`-mass of the points reading `v` on `l`'s cells equals the Born weight `(lineDist l ρ).w v`.
-From the two halves of `square_separates`. -/
+From `quantum_line_sure` and `classical_some_context_unsure` at `Square.noGlobal`. -/
 theorem square_not_classical (ρ : QuantumOperatorLayer.DensityState (Fin 4)) :
     ¬ ∃ (U : Type) (_ : Fintype U) (read : Square.Cell → U → Bool)
         (p : ObservationalFidelity.FinDist U),
       ∀ (l : Line) (v : Fin 3 → Bool),
         ∑ u, (if ∀ q, read (at_ l q) u = v q then p.w u else 0) = (lineDist l ρ).w v := by
   rintro ⟨U, hU, read, p, H⟩
-  obtain ⟨l, hl⟩ := square_separates.2 U read p
+  obtain ⟨l, hl⟩ := classical_some_context_unsure Square.noGlobal read p
   have per : ∀ u, ∑ v : Fin 3 → Bool, (if Square.support l (fun x => v (pos l x)) then
       (if ∀ q, read (at_ l q) u = v q then p.w u else 0) else 0) =
       if Square.support l (fun c => read c u) then p.w u else 0 := by
@@ -669,7 +657,7 @@ theorem square_not_classical (ρ : QuantumOperatorLayer.DensityState (Fin 4)) :
     · intro h
       exact absurd (Finset.mem_univ _) h
   have key : ∑ u, (if Square.support l (fun c => read c u) then p.w u else 0) = 1 := by
-    rw [← square_separates.1 ρ l]
+    rw [← quantum_line_sure ρ l]
     calc ∑ u, (if Square.support l (fun c => read c u) then p.w u else 0)
         = ∑ u, ∑ v : Fin 3 → Bool, (if Square.support l (fun x => v (pos l x)) then
             (if ∀ q, read (at_ l q) u = v q then p.w u else 0) else 0) :=
@@ -705,7 +693,6 @@ end LayerJoins
 #print axioms LayerJoins.square_on_line_joint
 #print axioms LayerJoins.square_off_line_not_joint
 #print axioms LayerJoins.square_joint_iff_same_line
-#print axioms LayerJoins.square_separates
 #print axioms LayerJoins.cproj_orth
 #print axioms LayerJoins.lineProj_orth
 #print axioms LayerJoins.lineProj_isOrthoProjFamily

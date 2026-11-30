@@ -46,15 +46,6 @@ theorem diagonal_iff_classical {U : Type*} [Fintype U] [DecidableEq U] (ρ : Den
   · rintro ⟨p, rfl⟩ i j hij
     rw [diagState_mat, Matrix.diagonal_apply_ne _ hij]
 
-/-- The image of `diagState` is the set of density states with zero off-diagonal entries
-(a restatement of `diagonal_iff_classical`). -/
-theorem range_diagState {U : Type*} [Fintype U] [DecidableEq U] :
-    Set.range (diagState (U := U)) = {ρ | ∀ i j, i ≠ j → ρ.mat i j = 0} := by
-  ext ρ
-  simp only [Set.mem_range, Set.mem_setOf_eq]
-  rw [diagonal_iff_classical]
-  exact ⟨fun ⟨p, hp⟩ => ⟨p, hp.symm⟩, fun ⟨p, hp⟩ => ⟨p, hp.symm⟩⟩
-
 /-- The diagonal 0/1 projector onto the basis vector `i`. -/
 noncomputable def basisProj {U : Type*} [DecidableEq U] (i : U) : Matrix U U ℂ :=
   Matrix.diagonal (fun k => if k = i then 1 else 0)
@@ -90,6 +81,5 @@ theorem diagState_injective {U : Type*} [Fintype U] [DecidableEq U] :
 end LayerJoins
 
 #print axioms LayerJoins.diagonal_iff_classical
-#print axioms LayerJoins.range_diagState
 #print axioms LayerJoins.commutes_with_diagonals_iff_classical
 #print axioms LayerJoins.diagState_injective
