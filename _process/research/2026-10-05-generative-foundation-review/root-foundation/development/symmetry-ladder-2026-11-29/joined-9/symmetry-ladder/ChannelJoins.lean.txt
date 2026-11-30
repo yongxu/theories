@@ -28,7 +28,7 @@ lemmas on matrices and submodules carry their own.
    (`isCompl_peripheral_decaying`), so the two inclusions are equalities (`eq_of_le_of_isCompl`).
    No generalized eigenspace is opened. The 0-fold channel is the identity, so every matrix is
    peripheral for it (`peripheral_iterChannel_zero`), and it has both parts of `Φ` exactly where
-   `Φ` is a unitary conjugation (`peripheral_decaying_iterChannel_zero_iff_conj`, item 3; the
+   `Φ` is a unitary conjugation (`peripheral_decaying_iterChannel_zero_iff_conj`, below; the
    peripheral half alone is `peripheral_iterChannel_zero_eq_iff_conj`). A matrix decays exactly
    where its images under the dual maps of the iterated channels, `(iterChannel Φ k).adjoint A`,
    tend to `0` (`mem_decaying_iff_iterChannel`, a rewrite of the definition by CHI's

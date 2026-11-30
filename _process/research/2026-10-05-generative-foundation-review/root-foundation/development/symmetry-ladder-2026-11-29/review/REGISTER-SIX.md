@@ -25,7 +25,7 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
 
 ## B. The critic's cross-item joins 2, 3, 5 and 6
 
-### J2. CHI's iterates against RAH's parts
+### J2. CHI's iterates against RAH's parts (**built**, row CJ)
 
 - **States.** For every channel, with no premise: (a) a positive power has the same peripheral part and the same decaying part as the channel; (b) the decaying part is read through the iterated channels; (c) the spectrum of the `(k + 1)`-fold dual map is the set of `(k + 1)`-th powers of the dual map's spectrum. With these, RAH's exact condition for `Φ` and for its powers is one condition. The critic argued (a); this joiner checked it in outline, not in Lean. For ⊆ of the peripheral part, a modulus-one eigenvector of the power splits over generalized eigenspaces of the dual map for modulus-one eigenvalues, which are eigenspaces (`adjoint_eq_smul_of_sq_of_one_le_norm`). For the decaying part, power-boundedness (`energy_iterate_le`) carries decay along a subsequence to the whole sequence. (b) is a rewrite by `iterChannel_adjoint_eq`.
 - **End forms.**
@@ -35,7 +35,7 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
 - **Why not built.** The brief makes joins 2, 3, 5 and 6 register entries, not builds. When the close ended no file imported both `IteratedChannel` and `PeripheralSpectrum`; `StableJoin` (J1) now does, so J2 can be built there, but the last pass, whose remit was J1 and the findings, did not build it.
 - **Built** at Ren's word of 30 November 2026 ("push the frontier further"), by board row CJ, as `joined-9/symmetry-ladder/ChannelJoins.lean` (imports `StableJoin` and `KrausFreedom`; namespace `SymmetryLadderI.ChannelJoins`; `joined-9/RESULT.md`, section "Row CJ"). The three end forms are theorems with exactly these statements: `peripheral_decaying_iterChannel_succ`, `mem_decaying_iff_iterChannel` and `spectrum_adjointLin_iterChannel_succ`. (a) took another route than the critic's: no generalized eigenspace is opened. The channel's peripheral part lies in every power's (`peripheral_le_iterChannel`) and its decaying part in every positive power's (`decaying_le_iterChannel`, a subsequence), and two splittings ordered part by part are equal (`eq_of_le_of_isCompl`). (c) is Mathlib's `spectrum.map_pow_of_pos`, and its part of modulus one follows (`peripheral_spectrum_iterChannel_succ`). At the 0-fold power, (a) holds exactly where the channel is a unitary conjugation (`peripheral_decaying_iterChannel_zero_iff_conj`). Read by an independent reader and its fixes rechecked twice by a second (`review/READ-CJ-1.md`, `review/READ-CJ-2.md`).
 
-### J3. The zero-gap-everywhere case across KRA, CHI and RAH
+### J3. The zero-gap-everywhere case across KRA, CHI and RAH (**built**, row CJ)
 
 - **States.** Four statements, each for every channel `Φ : KrausChannel ι n n`. (a) Every matrix is stable exactly where every matrix has zero gap. This is KRA's register entry, whose proof is short: the stable set lies in the zero-gap set, and if every matrix has zero gap, so does every iterate. (b) The peripheral part is everything exactly where the channel is a unitary conjugation. This is KRA's register entry. The critic argued it, without a Lean check: a power-bounded dual map whose spectrum is all on the circle has powers tending to the identity along a subsequence, and `zeroGap_eq_top_iff_conj` closes it. (c) The zero-gap set of a positive power is everything exactly where that of the channel is. (d) The decaying part is `⊥` exactly where the channel is a unitary conjugation; the first step is (b) with `isCompl_peripheral_decaying`.
 - **End forms.**
@@ -46,7 +46,7 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
 - **Why not built.** The brief makes join 3 a register entry. (a) stated for the iterated channels needs CHI's `IteratedChannel`. (b) and (d) need `PeripheralSpectrum`, which `KrausFreedom` does not import. The critic argued (c), but neither the critic nor this joiner checked it.
 - **Built** by row CJ in `ChannelJoins`, the four end forms with exactly these statements: `stableZeroGap_eq_top_iff`, `peripheral_eq_top_iff_conj`, `zeroGap_iterChannel_succ_eq_top_iff` and `decaying_eq_bot_iff_conj`. (b) took a shorter route than the critic's subsequence argument. One way, if every matrix is peripheral, the peripheral part is closed under products, so it lies in the stable set (RAH's `peripheral_le_stable_iff_mul`), and KRA's `zeroGap_eq_top_iff_conj` closes it through (a). The other way, a unitary conjugation keeps the energy (`energy_conj`), so nothing nonzero decays (`decaying_eq_bot_of_conj`). (c) goes through `conj_iff_iterChannel_succ`: a positive power is a unitary conjugation exactly where the channel is one, by (b) and J2 (a). Also built is the spectral form, every eigenvalue of the dual map of modulus one exactly at a unitary conjugation (`spectrum_norm_eq_one_iff_conj`).
 
-### J5. A unitary symmetry of a channel keeps its sets
+### J5. A unitary symmetry of a channel keeps its sets (**built**, row CJ)
 
 - **States.** Let `U` be unitary and the channel covariant under `U`. Then `A ↦ U * A * Uᴴ` carries the zero-gap set into itself, and the same holds for `stableZeroGap`, `peripheral` and `decaying`. KRA's route: `covariant_conjTranspose_iff` and trace duality give `Φ.adjoint (U * Y * Uᴴ) = U * Φ.adjoint Y * Uᴴ`, so `gap Φ (U * A * Uᴴ) = U * gap Φ A * Uᴴ`.
 - **End form.** `theorem conj_mem_zeroGap_of_covariant (Φ : KrausChannel ι n n) {U : Matrix n n ℂ} (hU : Uᴴ * U = 1) (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ) {A : Matrix n n ℂ} (hA : A ∈ SymmetryLadderI.zeroGap Φ) : U * A * Uᴴ ∈ SymmetryLadderI.zeroGap Φ`. The other three are the same line with the set changed.
@@ -93,7 +93,7 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
 - **End form.** None inside Lean. As a metatheorem: there is no axiom-free closed term of type `(∀ Q : Prop, ¬ Q ∨ ¬ ¬ Q) → ∀ (Y : Type) (y y' : Y), y = y' ∨ y ≠ y'`, witnessed by a non-Boolean model in which WEM holds.
 - **Why not built.** It needs a model, such as a non-Boolean De Morgan topos, not a proof inside the module. Lean cannot state unprovability without formalizing that model.
 
-### K1. `peripheral_decaying_eq_of_apply_eq` (KRA; the rest of the critic's join 4)
+### K1. `peripheral_decaying_eq_of_apply_eq` (KRA; the rest of the critic's join 4; **built**, row CJ)
 
 - **States.** Two Kraus channels with the same map, on any index types, have the same peripheral part and the same decaying part. With `exists_krausChannel_of_apply_eq`, this also covers a bare family with that map. It completes join 4, whose dual-map, gap and set parts are built (`adjoint_eq_of_apply_eq`, `gap_sets_eq_of_apply_eq`, `exists_krausChannel_gap_sets_eq`).
 - **End form.** `theorem peripheral_decaying_eq_of_apply_eq {Φ : KrausChannel ι n n} {Ψ : KrausChannel κ n n} (h : ∀ X, Φ.apply X = Ψ.apply X) : SymmetryLadderI.Peripheral.peripheral Φ = SymmetryLadderI.Peripheral.peripheral Ψ ∧ SymmetryLadderI.Peripheral.decaying Φ = SymmetryLadderI.Peripheral.decaying Ψ`
