@@ -5,7 +5,7 @@
 **L1–L4 are proved as stated.** For two orbits covered by lists of lengths `m` and `n`, agreement on
 the first `m + n − 1` readings implies agreement forever. The proof uses the core’s
 eventual-periodicity argument and needs no decidable equality on readings or states.
-[Lean module][lean] · [Report][report]
+Lean module · Report
 
 - **L1** uses the requested strict inequality `t + 1 < la.length + lb.length`.
 - **L2** attains the bound with a constantly false one-state machine and an `n`-state path.
@@ -120,5 +120,3 @@ theorem held_readings_agree {I S A E J T B F : Type} {O : Type w}
 Apply L1 to the two listed frozen orbits, use `length_pairsOf` for their sizes, and transport
 the readings in both directions with `held_runs_frozen`.
 
-[lean]: /Users/ren/theories/tmp/mp12-2026-12-01/overlay/Becoming/ListedReadings.lean
-[report]: /Users/ren/theories/tmp/mp12-2026-12-01/REPORT.md
