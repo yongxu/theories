@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261130T224551.093246Z",
+  "utc": "20261130T231302.409113Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "architecture_layer": "bridges-legacy",
   "package": "BecomingLegacyBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/fallible-inquiry-checks/20261130T224551.093246Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/fallible-inquiry-checks/20261130T231302.409113Z",
   "bridge_module": "Becoming.FallibleInquiry",
   "compile_order": [
     "RelationalRenewal",
@@ -147,12 +147,12 @@
   "checker_sha256": {
     "check_fallible_inquiry.py": "107c7dcc99903fd47346fcc97e4378f46dc5f057e5fa86aea84a89c8e587f66c",
     "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
-    "check_becoming.py": "e0caf48a904bb767b1fd67d7609fec89f7d246cdb121db4d40248f26376f7cb0",
+    "check_becoming.py": "0a687ddf32bcd921ba241bfb85012ba19a6384d8c65607b7ea23d72a0448dc02",
     "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
   },
-  "runner_sha256": "d131b1dae564ca18daf2ba1ebaae3379874713aff335ca1e21bb6a8bae8c4294",
+  "runner_sha256": "5710a2c169ec806f60149a02cd03b452d1c371b71129ee2f6b76abf4345cdfa4",
   "source_commit": {
-    "main": "35bfe9c61bafce62e59e6a3b5a1a090577ed3019",
+    "main": "c910f70315a302278f855d7df31f6d3d5f01ec86",
     "copied": [
       "check_becoming.py"
     ]
@@ -399,9 +399,9 @@
       "Becoming.FallibleInquirySignatures.log": "c1aa688f9774115590bfefe2fc7449f676afe96dd22d49113e161542447ba6c6"
     },
     "seconds": {
-      "version.log": 0.254
+      "version.log": 0.05
     },
-    "wall_seconds": 0.335
+    "wall_seconds": 0.085
   },
   "inherited_receipts": {
     "RelationalRenewal": [
@@ -3076,7 +3076,7 @@
     "GenerativeCore.log": "eae342f61e22744208cddbc5144ff1f5b58b3849a5a827563fb58e65833a3257",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ScientificInquiryNecessity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_becoming.py": "e0caf48a904bb767b1fd67d7609fec89f7d246cdb121db4d40248f26376f7cb0",
+    "check_becoming.py": "0a687ddf32bcd921ba241bfb85012ba19a6384d8c65607b7ea23d72a0448dc02",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }
