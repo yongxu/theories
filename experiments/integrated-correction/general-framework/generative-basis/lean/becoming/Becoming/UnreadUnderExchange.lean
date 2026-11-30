@@ -44,8 +44,9 @@ conservation's step agrees at each of the twelve cases of a step and two relata
 **No reading up to a unit** (`standing_not_read_up_to_unit_under_exchange`): on any class of worlds
 holding both, no reading of the selected relations that keeps pointwise agreement has, for every
 world of the class, positive whole factors `p` and `q` with `q` times every standing equal to `p`
-times what it reads. The proof is the one of `World.standing_not_read_up_to_unit`, through its
-`ratio_apart`, at the condition's standings 1, 2 and 1, 4 across two steps. The worlds meeting
+times what it reads. It is a call of `World.not_read_up_to_unit_of_pair`, the law
+`World.standing_not_read_up_to_unit` is also a case of, at the condition's standings 1, 2 and
+1, 4 across two steps. The worlds meeting
 every premise are such a class (`not_read_on_premised_worlds`), and so are those of them in which
 something is taken (`not_read_on_premised_worlds_with_taking`). The still pair of
 `Becoming.UnreadStandings` fails embodiment and is in neither. The first of these two results does
@@ -302,13 +303,9 @@ theorem standing_not_read_up_to_unit_under_exchange (K : World → Prop)
       (∀ R (a b : ModelRelations R), a.Agree b → ∀ x, Ψ R a x = Ψ R b x) ∧
       ∀ w : World, K w → ∃ p q : Nat, 0 < p ∧ 0 < q ∧ ∀ x : Nat × w.Relatum,
         q * w.web.level x.1 x.2 = p * Ψ w.Relatum w.modelRelations x :=
-  fun ⟨_, keeps, reads⟩ =>
-    match reads linear holdsLinear, reads squared holdsSquared with
-    | ⟨_, _, pp, _, first⟩, ⟨p', _, _, qq', second⟩ =>
-      have same := keeps Bool _ _ squared_agree
-      ratio_apart pp qq' (first (1, true)) (first (0, true))
-        ((second (1, true)).trans (congrArg (p' * ·) (same (1, true))))
-        ((second (0, true)).trans (congrArg (p' * ·) (same (0, true))))
+  not_read_up_to_unit_of_pair (L₁ := drainFlow 1 1) (L₂ := drainFlow 3 1)
+    (W₁ := drainWeb fun n => n) (W₂ := drainWeb fun n => n * n)
+    K holdsLinear holdsSquared squared_agree (x := (1, true)) (y := (0, true)) rfl rfl rfl rfl
 
 /-- **The worlds meeting every premise: no reading up to a unit on that class.** -/
 theorem not_read_on_premised_worlds :

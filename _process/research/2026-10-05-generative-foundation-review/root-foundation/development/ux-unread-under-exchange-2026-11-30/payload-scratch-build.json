@@ -1,0 +1,48 @@
+{
+  "tree": "(empty overlay; the modules are the worktree's)",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/empty-overlay-5c98badfc07c7e2e",
+  "modules": 60,
+  "ran": [
+    "Becoming.UnreadStandings",
+    "BecomingUnreadStandingsAxiomAudit",
+    "BecomingUnreadStandingsSignatures",
+    "Becoming.UnreadUnderExchange",
+    "BecomingUnreadUnderExchangeAxiomAudit",
+    "Becoming.ScaleTypes",
+    "BecomingScaleTypesAxiomAudit",
+    "BecomingScaleTypesSignatures",
+    "Becoming.UnreadStandings.PreludeOnly",
+    "Becoming.ScaleTypes.PreludeOnly"
+  ],
+  "reused": 113,
+  "unclean": [],
+  "audits": {
+    "Becoming.UnreadStandings": {
+      "theorems": 30,
+      "declarations": 38,
+      "with_axioms": {}
+    },
+    "Becoming.UnreadUnderExchange": {
+      "theorems": 30,
+      "declarations": 38,
+      "with_axioms": {}
+    },
+    "Becoming.ScaleTypes": {
+      "theorems": 63,
+      "declarations": 89,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.UnreadStandings": 0.941,
+    "BecomingUnreadStandingsAxiomAudit": 0.462,
+    "BecomingUnreadStandingsSignatures": 0.41,
+    "Becoming.UnreadUnderExchange": 0.593,
+    "BecomingUnreadUnderExchangeAxiomAudit": 0.392,
+    "Becoming.ScaleTypes": 1.244,
+    "BecomingScaleTypesAxiomAudit": 0.486,
+    "BecomingScaleTypesSignatures": 0.541,
+    "Becoming.UnreadStandings.PreludeOnly": 1.174,
+    "Becoming.ScaleTypes.PreludeOnly": 0.754
+  }
+}

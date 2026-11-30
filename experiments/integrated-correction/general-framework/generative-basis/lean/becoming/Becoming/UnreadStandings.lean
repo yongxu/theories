@@ -11,7 +11,8 @@ requiring, drawing, a need met, giving and taking within a step). There F1
 while every selected field agrees, and F1′ (`World.balance_needs_conservation`) shows that no
 property of the web and the signs of exchange is balance. This module states two freedoms the model
 leaves in the standings: the unit, in every world, and, in still worlds, every relabelling that
-keeps sign and order. It does not say what the model fixes in worlds with exchange.
+keeps sign and order. It does not say what the model fixes in worlds with exchange; that it does
+not fix their standings up to a unit either is `Becoming.UnreadUnderExchange`'s.
 
 The ten relations are a stated selection (`Becoming.WorldRepresentation`'s module doc, and the
 hypotheses of the record `the-world-represented-both-ways`): a re-identification also carries a
@@ -53,11 +54,14 @@ every relation a World carries.
   (`oneTwo_not_scaled`). So no single reading of the model returns the standings of every world even
   up to a unit, that is, with positive whole factors `p` and `q`, chosen world by world, such that
   `q` times every standing is `p` times what is read; this covers a reading in a finer unit and one
-  in a coarser unit (`standing_not_read_up_to_unit`). The worlds that refute it are still worlds on
-  two relata; a reading that returns the standings up to a unit on every world with exchange, or on
-  any class without these two worlds, is not ruled out. The freedom the model leaves is more than
-  the unit. Whether conservation's equation, in worlds with exchange, fixes standings up to a unit,
-  or to what else, is not stated here.
+  in a coarser unit (`standing_not_read_up_to_unit`). It is a case of the pair law
+  `not_read_up_to_unit_of_pair`: two worlds that agree on every model relation and stand at 1 and 2,
+  and at 1 and 4, at the same two occurrences refute such a reading on any class of worlds holding
+  both. The two used here are still worlds on two relata. `Becoming.UnreadUnderExchange` gives the
+  same law two worlds that meet every premise and in which something is taken, so a reading up to a
+  unit is ruled out on any class holding those; on a class holding neither pair it is not ruled
+  out. The freedom the model leaves is more than the unit. What conservation's equation does fix of
+  the standings in worlds with exchange is not stated here.
 * **Balance does not need the unit.** A world at a finer unit balances exactly where it does
   (`atFinerUnit_balanced_iff`). So one thing the model leaves free, the unit, is not what balance
   reads; what it reads beyond the web and the signs of exchange is conservation (F1′), which is
@@ -434,27 +438,52 @@ theorem ratio_apart {p q p' q' a b : Nat} (pp : 0 < p) (qq' : 0 < q')
     left.symm.trans (mid.trans (mul_assoc_nat p q' 4).symm)
   absurd (Nat.eq_of_mul_eq_mul_left (Nat.mul_pos pp qq') two_four) (by decide)
 
+/-- **Two agreeing worlds standing at 1, 2 and at 1, 4 refute a reading up to a unit on any class
+holding both.** Let two worlds on the same relata agree pointwise on every model relation, the
+first standing at 1 and 2 at two occurrences and the second at 1 and 4 at the same two. Then on
+any class `K` of worlds holding both, no `Ψ` that reads a number at each occurrence from a world's
+model relations as selected, the same wherever two readings agree pointwise, has, for every world
+of `K`, positive whole factors `p` and `q` with `q` times every standing equal to `p` times what
+`Ψ` reads. -/
+theorem not_read_up_to_unit_of_pair {R : Type} {L₁ L₂ : Flow R R} {W₁ W₂ : Web R R}
+    (K : World → Prop) (holds₁ : K (World.of R L₁ W₁)) (holds₂ : K (World.of R L₂ W₂))
+    (agree : (World.of R L₂ W₂).modelRelations.Agree (World.of R L₁ W₁).modelRelations)
+    {x y : Nat × R} (x₁ : W₁.level x.1 x.2 = 1) (y₁ : W₁.level y.1 y.2 = 2)
+    (x₂ : W₂.level x.1 x.2 = 1) (y₂ : W₂.level y.1 y.2 = 4) :
+    ¬ ∃ Ψ : (R : Type) → ModelRelations R → Nat × R → Nat,
+      (∀ R (a b : ModelRelations R), a.Agree b → ∀ x, Ψ R a x = Ψ R b x) ∧
+      ∀ w : World, K w → ∃ p q : Nat, 0 < p ∧ 0 < q ∧ ∀ x : Nat × w.Relatum,
+        q * w.web.level x.1 x.2 = p * Ψ w.Relatum w.modelRelations x :=
+  fun ⟨_, keeps, reads⟩ =>
+    match reads _ holds₁, reads _ holds₂ with
+    | ⟨_, q, pp, _, first⟩, ⟨p', q', _, qq', second⟩ =>
+      have same := keeps R _ _ agree
+      ratio_apart pp qq'
+        ((congrArg (q * ·) x₁).symm.trans (first x))
+        ((congrArg (q * ·) y₁).symm.trans (first y))
+        (((congrArg (q' * ·) x₂).symm.trans (second x)).trans (congrArg (p' * ·) (same x)))
+        (((congrArg (q' * ·) y₂).symm.trans (second y)).trans (congrArg (p' * ·) (same y)))
+
 /-- **No single reading of the selected relations gives the standings of every world even up to a
 unit.** No `Ψ` that reads a number at each occurrence from a world's model relations as selected,
 the same wherever two
 readings agree pointwise, has, for every world, positive whole factors `p` and `q` with `q` times
 every standing equal to `p` times what `Ψ` reads. The factors are chosen world by world;
 `q = k`, `p = 1` is a reading in a unit `k` times finer than the count's, and `q = 1`, `p = k` one
-in a unit `k` times coarser. The worlds that refute it are the still worlds on two relata with
-standings 1, 2 and 1, 4; a reading up to a unit on a class of worlds without them is not ruled
-out. -/
+in a unit `k` times coarser. It is `not_read_up_to_unit_of_pair` at the class of all worlds and the
+still worlds on two relata with standings 1, 2 and 1, 4. -/
 theorem standing_not_read_up_to_unit :
     ¬ ∃ Ψ : (R : Type) → ModelRelations R → Nat × R → Nat,
       (∀ R (a b : ModelRelations R), a.Agree b → ∀ x, Ψ R a x = Ψ R b x) ∧
       ∀ w : World, ∃ p q : Nat, 0 < p ∧ 0 < q ∧ ∀ x : Nat × w.Relatum,
         q * w.web.level x.1 x.2 = p * Ψ w.Relatum w.modelRelations x :=
-  fun ⟨_, keeps, reads⟩ =>
-    match reads (stillAt Bool oneTwo), reads (stillAt Bool fun t x => oneTwo t x * oneTwo t x) with
-    | ⟨_, _, pp, _, first⟩, ⟨p', _, _, qq', second⟩ =>
-      have same := keeps Bool _ _ (stillAt_squared_agree oneTwo)
-      ratio_apart pp qq' (first (0, false)) (first (0, true))
-        ((second (0, false)).trans (congrArg (p' * ·) (same (0, false))))
-        ((second (0, true)).trans (congrArg (p' * ·) (same (0, true))))
+  fun ⟨Ψ, keeps, reads⟩ =>
+    not_read_up_to_unit_of_pair (L₁ := Flow.still) (L₂ := Flow.still)
+      (W₁ := Witnesses.unrequired oneTwo fun _ _ => False)
+      (W₂ := Witnesses.unrequired (fun t x => oneTwo t x * oneTwo t x) fun _ _ => False)
+      (fun _ => True) trivial trivial (stillAt_squared_agree oneTwo)
+      (x := (0, false)) (y := (0, true)) rfl rfl rfl rfl
+      ⟨Ψ, keeps, fun w _ => reads w⟩
 
 end World
 
