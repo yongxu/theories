@@ -1,6 +1,6 @@
 # EV23: drawn down or renewed, exactness for every number of members, capacity, connectedness
 
-*30 November 2026, row EV23 on [the board](../../../../../board/rows/EV23.md), at Ren's word "Yes, please claim them. Keep pushing frontier." ([his words](../../../../../../sources/15-codex-theory-conversations/2026-11-30-claim-them-keep-pushing.md)). AI-written. Stacked on EV22 ([its note](../ev22-finish-2026-11-30/NOTE.md)).*
+*30 November 2026, row EV23 on [the board](../../../../../BECOMING-WORKBOARD.md), at Ren's word "Yes, please claim them. Keep pushing frontier." ([his words](../../../../../../sources/15-codex-theory-conversations/2026-11-30-claim-them-keep-pushing.md)). AI-written. Stacked on EV22 ([its note](../ev22-finish-2026-11-30/NOTE.md)).*
 
 ## The four items and what each became
 

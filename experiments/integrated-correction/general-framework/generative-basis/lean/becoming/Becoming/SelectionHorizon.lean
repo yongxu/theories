@@ -779,6 +779,28 @@ theorem deadline_budget (level m : Nat) {loss : Nat} (strict : 0 < loss) :
       (Nat.add_lt_add_right less m)
 
 
+/-- **The deadline is at most `w` exactly where `w` losses would take the level below the gate**: the
+converse of `deadline_budget`, joined with it. -/
+theorem drawDeadline_le_iff (level m : Nat) {loss w : Nat} (strict : 0 < loss) :
+    drawDeadline level m loss ≤ w ↔ level < m + w * loss := by
+  constructor
+  · intro within
+    rw [Nat.add_comm m]
+    exact Nat.lt_of_lt_of_le (deadline_budget level m strict)
+      (Nat.add_le_add_right (Nat.mul_le_mul_right loss within) m)
+  · intro room
+    unfold drawDeadline
+    match Nat.lt_or_ge level m with
+    | .inl low => rw [if_pos low]; exact Nat.zero_le w
+    | .inr met =>
+      rw [if_neg (Nat.not_lt_of_ge met)]
+      obtain ⟨split, _⟩ := CoreHelpers.div_mod_decomp strict (level - m)
+      have short : level - m < w * loss :=
+        Naturals.lt_of_add_lt_add_left (k := m) (by rw [Naturals.add_sub_of_le met]; exact room)
+      exact Nat.lt_of_not_le fun many => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le short
+        (Nat.le_trans (Nat.mul_le_mul_right loss many)
+          (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq split.symm))))
+
 variable {L : Flow F C} {W : Web F C} {c : C} {S m loss : Nat}
 
 /-- **If the gated level meets the threshold now, it met it at every earlier step.** -/
@@ -808,6 +830,11 @@ theorem deficit_while_met_ends (balances : L.Balances W) (acting : L.Acting W)
 /-- The actual draw of the named part of the present list. -/
 def memberDraw (L : Flow F C) (kind : F → Bool) (t : Nat) (c : C) : Nat :=
   total (L.present t) fun p => bif kind p then L.take t p c else 0
+
+/-- At the kind of every formation, the draw is what is taken. -/
+theorem memberDraw_all (L : Flow F C) (t : Nat) (c : C) :
+    memberDraw L (fun _ => true) t c = L.taken t c :=
+  rfl
 
 /-- **A shortfall covered by the named members alone is a shortfall on the whole flow.** -/
 theorem deficit_of_memberDraw {kind : F → Bool} {t : Nat}

@@ -53,19 +53,28 @@
       ]
     },
     {
-      "en": "Conversely, where every present giver to a condition, at every step, requires it at a need of at least a gate, a window of w steps on whose met steps a kind's draw exceeds all giving by loss > 0, with the starting level below gate + w·loss, is a certified drain by that kind at that loss; at the kind of every formation and loss one, the premise is that the window is drawn down.",
-      "zh": "反之，若某条件的每个在场给予者在每一步都以不低于门的需要量需要它，则一个 w 步窗口，若在其达门之步上某类的汲取超出全部给予至少 loss > 0，且起始水平低于门加 w·loss，即为该类在此损失下的已证实耗尽；取全体形成之类且损失为一时，前提即该窗口被耗下。",
+      "en": "Where every present giver to a condition, at every step, requires it at a need of at least a gate, a window of w steps on whose met steps a kind's draw exceeds all giving by loss > 0, with the starting level below gate + w·loss, is a certified drain by that kind at that loss: the certificate's constructor with the deadline replaced by any such w. At the kind of every formation and loss one the premise is that the window is drawn down, a converse of the drawn-down law; at another kind or loss it is stronger.",
+      "zh": "若某条件的每个在场给予者在每一步都以不低于门的需要量需要它，则一个 w 步窗口，若在其达门之步上某类的汲取超出全部给予至少 loss > 0，且起始水平低于门加 w·loss，即为该类在此损失下的已证实耗尽：即证实的构造，以任一此类 w 代替截止。取全体形成之类且损失为一时，前提即该窗口被耗下，为“被耗下”定律的一个逆；在其他类或损失下前提更强。",
       "declarations": [
         "Becoming.WhatLasts.DrawGate.drainedBy_of_drawn_down",
-        "Becoming.WhatLasts.drawDeadline_le",
-        "Becoming.WhatLasts.memberDraw_all"
+        "Becoming.SelectionHorizon.drawDeadline_le_iff",
+        "Becoming.SelectionHorizon.memberDraw_all"
       ]
     },
     {
-      "en": "A giving, at any step, by a present formation that does not require the condition blocks every certificate, at any gate, start, loss and kind.",
-      "zh": "任何一步上，不需要该条件的在场形成对它的一次给予，即阻断在任何门、起点、损失与类下的一切证实。",
+      "en": "A giving by a present formation that does not require the condition at a need of at least the gate, at that step, blocks every certificate at that gate, at any start, loss and kind.",
+      "zh": "在场形成若在某一步给予该条件、却不以不低于门的需要量需要它，即阻断该门下、任何起点、损失与类的一切证实。",
       "declarations": [
         "Becoming.WhatLasts.DrawGate.not_drainedBy_of_ungated"
+      ]
+    },
+    {
+      "en": "The gating is what makes a drawn-down window a one-way loss: where a renewer that does not require a condition gives to it, on a flow that balances, with only active givers and supported activity, a window meeting every other premise of the certificate is followed by the condition's return to the gate.",
+      "zh": "门限使被耗下的窗口成为单向之失：若不需要某条件的更新者给予它，在平衡、只有活跃者给予且活跃需受支持的流上，满足证实其余全部前提的窗口之后，条件回到门处。",
+      "declarations": [
+        "Becoming.WhatLasts.renewed_without_gating",
+        "Becoming.WhatLasts.Renewer.flow",
+        "Becoming.WhatLasts.Renewer.web"
       ]
     }
   ],
@@ -77,8 +86,8 @@
   ],
   "does_not_show": [
     {
-      "en": "A drawn-down window is shown certified only where every present giver, at every step, requires the condition at the gate, and the window is long enough at its loss; which windows of an actual composition are so gated is a recognition, not a theorem.",
-      "zh": "被耗下的窗口仅在每个在场给予者每一步都在门处需要该条件、且窗口在其损失下足够长时被证实；实际组合的哪些窗口如此受门所限，是一种认定，而非定理。",
+      "en": "A drawn-down window is shown certified where every present giver, at every step, requires the condition at the gate and the window is long enough at its loss; which windows of an actual composition are so gated is a recognition, not a theorem.",
+      "zh": "被耗下的窗口在每个在场给予者每一步都在门处需要该条件、且窗口在其损失下足够长时被证实；实际组合的哪些窗口如此受门所限，是一种认定，而非定理。",
       "kind": "scope"
     },
     {
@@ -107,14 +116,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "detail": {
-        "en": "In the exchange-once pair with a positive gift, each condition balances, starts at stock, is drawn down at each of the first stock steps, and is then given gift by the other formation, which does not require it, standing at gift−1 after. For positive stock that window meets every premise of the certificate but the gating; no gate, start, loss or kind certifies a drain of either condition.",
-        "zh": "在只交换一次、gift 为正的一对中，每个条件平衡，起于 stock，在前 stock 步每步都被耗下，随后由不需要它的另一形成给予 gift，此后处于 gift−1。stock 为正时，该窗口满足证实除门限外的全部前提；任何门、起点、损失或类都不能证实任一条件的耗尽。"
+        "en": "A renewer that does not require a condition gives one unit at odd steps; a drawer that requires it takes one at even steps; the condition stands at one at even steps. The flow balances, only active formations give, and activity needs support. At gate one, start zero, loss one and the kind of every formation, the first step meets every premise of the certificate but the gating; yet the condition is back at the gate at every even step, and no certificate exists.",
+        "zh": "不需要某条件的更新者在奇数步给予一单位；需要它的汲取者在偶数步取一单位；条件在偶数步处于一。流平衡，只有活跃者给予，活跃需受支持。在门为一、起点为零、损失为一、取全体形成之类时，第一步满足证实除门限外的全部前提；然而条件在每个偶数步都回到门处，且无任何证实。"
       },
       "declarations": [
-        "Becoming.WhatLasts.drawn_down_uncertified",
-        "Becoming.WhatLasts.DrawGate.not_drainedBy_of_ungated",
-        "Becoming.WhatLasts.ExchangeOnce.given_eq",
-        "Becoming.WhatLasts.ExchangeOnce.taken_eq"
+        "Becoming.WhatLasts.renewed_without_gating",
+        "Becoming.WhatLasts.Renewer.flow",
+        "Becoming.WhatLasts.Renewer.web",
+        "Becoming.WhatLasts.Renewer.odd_double",
+        "Becoming.WhatLasts.DrawGate.not_drainedBy_of_ungated"
       ]
     }
   ],
@@ -123,8 +133,8 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds compiled Becoming.WhatLasts (128 theorems) with the modules it imports, all with empty axiom lists and no warnings; the environment audit of its generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads are folded in. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.WhatLasts（128 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。独立审读已采纳。回执与源码绑定留待下一班列车。"
+    "en": "Scratch builds compiled Becoming.WhatLasts (126 theorems) with the modules it imports, all with empty axiom lists and no warnings; the environment audit of its generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads are folded in. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.WhatLasts（126 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。独立审读已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
     "en": "How often a composition can go unfed within a stretch and still renew.",
@@ -188,7 +198,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "6fe5642b0abdfd41a0809cc5caecdb6635a1381d3744ddd5876f9c9cc0650a67",
+      "sha256": "1bb99dcfb2331b71becd4b45c7a7b0c65c89232e5c208baed410dc08c3b8db54",
       "declarations": [
         "Becoming.WhatLasts.predecessorsWithin_of_fed",
         "Becoming.WhatLasts.unfed_or_renewed",
@@ -198,12 +208,12 @@
         "Becoming.WhatLasts.drawn_down_or_renewed",
         "Becoming.WhatLasts.DrawGate.DrainedBy.drawn_down",
         "Becoming.WhatLasts.DrawGate.drainedBy_of_drawn_down",
-        "Becoming.WhatLasts.drawn_down_uncertified",
-        "Becoming.WhatLasts.ExchangeOnce.given_eq",
-        "Becoming.WhatLasts.ExchangeOnce.taken_eq",
-        "Becoming.WhatLasts.drawDeadline_le",
-        "Becoming.WhatLasts.memberDraw_all",
-        "Becoming.WhatLasts.DrawGate.not_drainedBy_of_ungated"
+        "Becoming.WhatLasts.DrawGate.not_drainedBy_of_ungated",
+        "Becoming.WhatLasts.renewed_without_gating",
+        "Becoming.WhatLasts.Renewer.flow",
+        "Becoming.WhatLasts.Renewer.web",
+        "Becoming.WhatLasts.Renewer.odd",
+        "Becoming.WhatLasts.Renewer.odd_double"
       ]
     },
     {
@@ -212,6 +222,15 @@
       "sha256": "84cd77901db85e0ddf96fe6ccda145851dd0544f720200bdffec6bc9cd07bc9a",
       "declarations": [
         "Becoming.FiniteCycles.returns_in_time"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean",
+      "role": "proof",
+      "sha256": "5de4a3c244b86b61016ec1e97aff14648d1834cbf71cd2949f3c2ecd10d5547d",
+      "declarations": [
+        "Becoming.SelectionHorizon.drawDeadline_le_iff",
+        "Becoming.SelectionHorizon.memberDraw_all"
       ]
     }
   ],
@@ -234,8 +253,8 @@
       "zh": "2026年11月30日，依 Ren \"Yes, please claim them. Keep pushing frontier.\" 之言，EV23 加入成员消耗时的“被耗下”形式，并表明已证实的耗尽在达门之步上被耗下。"
     },
     {
-      "en": "30 November 2026. At Ren's word \"Yeah, let's figure out all that's still open.\", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, and a giving by one that does not require it blocks every certificate; the wholes' bound is attained for every grouping into wholes of equal size; chains of shared needs join a group read either way, a shared need is renewed by one who requires it, and a common feeder need not be fed back; each rise of a required condition is given from within.",
-      "zh": "2026年11月30日，依 Ren \"Yeah, let's figure out all that's still open.\" 之言，EV24 处理了 EV23 留下的四项：每个在场给予者都在门处需要该条件时，足够长且被某类耗下的窗口即为该类的已证实耗尽，而不需要它者的一次给予即阻断一切证实；整体之界对每个等大小整体的分组都被取到；共享需要之链使群体在双向读法下相连，共享需要由需要它者之一更新，而共同的供给者未必得到回馈；所需条件的每次上升都由内部给予。"
+      "en": "30 November 2026. At Ren's word \"Yeah, let's figure out all that's still open.\", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, a giving by one that does not require it blocks every certificate, and without that gating a drawn-down window can be followed by the condition's return; at every number of wholes and every common size, a rotation grouped by place modulo the number of wholes attains the wholes' bound; chains of shared needs join a closed list read either way, and read forward where the linked members all give; the common feeder of a shared need gives to it, and need not be fed back; in a closed list every giver to a required condition is a member.",
+      "zh": "2026年11月30日，依 Ren \"Yeah, let's figure out all that's still open.\" 之言，EV24 处理了 EV23 留下的四项：每个在场给予者都在门处需要该条件时，足够长且被某类耗下的窗口即为该类的已证实耗尽，不需要它者的一次给予即阻断一切证实，而无此门限时被耗下的窗口之后条件可以回升；在每个整体数与每个共同大小下，按位置模整体数分组的轮转取到整体之界；共享需要之链使闭合列表在双向读法下相连，链上成员都给予时亦在顺向读法下相连；共享需要的共同供给者给予该条件，且未必得到回馈；在闭合列表中，所需条件的每个给予者都是成员。"
     }
   ]
 }

@@ -80,19 +80,25 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   Members of a nonempty list closed under feeding, all requiring one condition through a balanced
   stretch of positive uptake across which it falls by less than the stretch's length, have a common
   feeder, which lies in each member's feeding closure
-  (`shared_need_common_feeder`, through `GivenFromWithin.common_feeder` and `feeds_of_gives`); a common
-  feeder is not mutual feeding (for that, `Flow.feeding_whole_of_common`), and need not be fed back:
-  a steward giving to a condition it shares with one other feeds it and is not fed by it
-  (`steward_not_fed_back`). The shared need is renewed by a member that requires it
-  (`shared_need_renewed_by_a_sharer`), so members all requiring one condition, none giving to a
-  condition it requires, cannot meet those premises. Two givers to a condition both require feed each
-  other (`givers_feed_each_other`). Chains of conditions, each given from within over a stretch on
-  which the two members it links require it, are chains of feeding read either way, through members
-  (`shared_given_join`); in a list closed under feeding a shared need is such a condition
-  (`SharesNeed.given`), so chains of shared needs join a lasting group read either way
-  (`shared_needs_join`); read forward they need not (the steward: the other member does not reach it
-  along feeding). At a step where a balanced condition a member requires loses less than is taken
-  from it, as wherever it rises, a member present there gives to it (`given_from_within_at`). A formation whose needs at a horizon the
+  (`shared_need_common_feeder`, through `feeds_of_gives`): it gives to the condition at a step of the
+  stretch, so the shared need is renewed by a member that requires it, and members all requiring one
+  condition, none giving to a condition it requires, cannot meet those premises (`list_stock_bound`,
+  argued from the two statements). A common feeder is not mutual feeding (for that,
+  `Flow.feeding_whole_of_common`), and need not be fed back: a steward giving to a condition it shares
+  with one other feeds it and is not fed by it (`steward_not_fed_back`). Two givers to a condition both
+  require feed each other (`givers_feed_each_other`, two calls of `feeds_of_gives`). Where members are
+  linked two at a time by a condition given from within over a stretch on which both require it, each
+  link has a member feeding both its ends (`SharesGiven.common_feeder`), so the two ends of every chain
+  of such links are joined by a chain of members, each feeding or fed by the next, passing through the
+  givers (`shared_given_join`). In a list closed under feeding a shared need is such a link
+  (`SharesNeed.given`), so chains of shared needs join the list's members read either way
+  (`shared_needs_join`); read forward they need not (the steward). Where both linked members give to
+  their shared condition, chains of links lie within the feeding closure both ways
+  (`sharers_giving_join_forward`): a premise sufficient for one piece read forward. In a list closed
+  under feeding, every present giver to a condition a member requires is a member feeding it
+  (`giver_within`); so at a step where a balanced condition a member requires loses less than is taken
+  from it, as wherever it rises, something is given to it, all by members (`given_from_within_at`). A
+  formation whose needs at a horizon the
   starting levels already meet is supported at that horizon, where on every earlier step each
   condition it then requires balances and its giving covers its uptake (`members_supported_of_cover`,
   a finite-stretch generalization of `Flow.supported_of_within` and `Flow.level_kept`).
@@ -126,7 +132,8 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   number of members: `n` formations round a circle, each giving `cap + 1` to the next one's condition
   at every `(cap + 1)`-th step, all at the same steps, `n - 1` times in all, meet every premise of the
   capacity form but its length on `n · (cap + 1) - 1` steps with no loop in time; a chain of feeding
-  before is a step round the circle (`Rotation.link`), a chain of them moves one place per refill,
+  before is a step round the circle (`Rotation.link`), a chain of them moves one place per refill (on
+  the core's Euclidean clock, `UnifiedDrawdown.cyclePair`),
   and only `n - 1` refills are made, one fewer than a loop needs (`rotation_without_loop_in_time`,
   `Rotation.chain`, `Rotation.no_return`). A loop need keep no capacity:
   two formations each giving two units to the other's condition while taking one of their own close a
@@ -158,13 +165,13 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   time of members exists (`FeedsBefore.whole_loop`, `exchange_once_whole_loop`); and two wholes of
   two members each close a loop between them, each link joining distinct wholes, while no loop in
   time of members exists, the handoff inside a whole untraced (`two_wholes_loop_without_member_loop`,
-  a witness of the relations only). The wholes' bound is exact above the members' scale, for every
-  grouping into wholes of equal size: `m · k` formations round a circle, refilling `k - 1` times,
-  grouped by place modulo `k` into `k` wholes of `m` members each (`Rotation.phase (k - 1)`), meet
-  every premise of `whole_loop_in_time_within` under a capacity (`keeps_of_capped`) but its length, one
-  step short, on `k · (cap + 1) - 1` steps, with no loop of wholes at any steps; wholes feed one another
-  only by steps round their own circle of `k` (`rotation_wholes_without_loop_in_time`,
-  `Rotation.whole_link`, `Rotation.phase_prev`). Summed into a flow of their own (`Becoming.WholeFlows`) over
+  a witness of the relations only). The wholes' bound is attained above the members' scale, at every
+  number `k ≥ 1` of wholes and every common size `m ≥ 1`: `m · k` formations round a circle, refilling
+  `k - 1` times, grouped by place modulo `k` (`UnifiedDrawdown.cycleRem k`), meet every premise of
+  `whole_loop_in_time_within` under a capacity (`keeps_of_capped`) but its length, one step short, on
+  `k · (cap + 1) - 1` steps, with no loop of wholes at any steps; that each whole holds `m` members is
+  argued; wholes feed one another only by steps round their own circle of `k`
+  (`rotation_wholes_without_loop_in_time`, `Rotation.whole_link`, `Rotation.phase_prev`). Summed into a flow of their own (`Becoming.WholeFlows`) over
   wholes listed without repeats that hold every formation taking part, where a member of each whole
   meets the members' premises, the wholes' flow meets them too (`wholes_flow_premises`) and closes
   loops in time within every `wholes.length · w` steps, between distinct wholes where no formation of
@@ -189,15 +196,17 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   `unfed_or_renewed`. A certified drain is drawn down on its gated steps before its deadline
   (`DrawGate.DrainedBy.drawn_down`); where the drained condition is a member's consumed condition and
   a window of such steps lies in the stretch, that window witnesses the first side, by the two
-  statements, no theorem joining them. Conversely, where every present giver to a condition, at every
-  step, requires it at a gate, a window on whose met steps a kind's draw exceeds all giving by
-  `loss > 0`, long enough that such losses would take the level below the gate, is a certified drain
-  by that kind at that loss (`DrawGate.drainedBy_of_drawn_down`); at the kind of every formation and
-  loss one its premise is that the window is drawn down (`memberDraw_all`). A giving by a formation
-  that does not require the condition, at any step, blocks every certificate
-  (`DrawGate.not_drainedBy_of_ungated`): in the exchange-once pair each condition is drawn down for
-  its first `stock` steps, then renewed by such a giver back to `gift - 1`, and no gate, start, loss or
-  kind certifies its drain (`drawn_down_uncertified`).
+  statements, no theorem joining them. Where every present giver to a condition, at every step,
+  requires it at a gate, a window on whose met steps a kind's draw exceeds all giving by `loss > 0`,
+  long enough that such losses would take the level below the gate, is a certified drain by that kind
+  at that loss (`DrawGate.drainedBy_of_drawn_down`, through `SelectionHorizon.drawDeadline_le_iff`); at
+  the kind of every formation and loss one its premise is that the window is drawn down
+  (`SelectionHorizon.memberDraw_all`), a converse of `DrawGate.DrainedBy.drawn_down`. A giving by a
+  present formation that does not require the condition at the gate at that step blocks every
+  certificate (`DrawGate.not_drainedBy_of_ungated`). The gating is what makes a drawn-down window a
+  one-way loss: where a renewer that does not require a condition gives to it, on a flow that
+  balances with only active givers and supported activity, a window meeting every other premise of the
+  certificate is followed by the condition's return to the gate (`renewed_without_gating`).
 * **Where a drain is certified, nothing outlasts the stock.** A drain on a condition (`DrawGate`,
   `DrawGate.DrainedBy`): on the steps from its start to its deadline at which the condition meets its
   gate, the draw of a kind's members alone exceeds all giving, the consumers' own included, by at
@@ -264,6 +273,14 @@ theorem withinJoint_of_stock_lt (balances : ∀ k, k < n → L.BalancesOn W [c] 
   | .inr absent => False.elim (Nat.not_le_of_lt beyond (Flow.excess_bounded_at n balances
       fun k below => Nat.lt_of_not_ge fun within => absent ⟨k, Nat.zero_le k, below, within⟩))
 
+/-- **In a list closed under feeding, every present giver to a condition a member requires is a
+member, and feeds it**: closure under feeding, read at one step. -/
+theorem giver_within (closed : L.FedClosed W (fun f => f ∈ members)) (member : g ∈ members) {t : Nat}
+    {f : F} (requires : W.requires t g c) (present : f ∈ L.present t) (gives : 0 < L.give t f c) :
+    f ∈ members ∧ Feeds L W f g :=
+  have fed : L.FedFrom W g f := ⟨t, rfl, c, requires, present, gives⟩
+  ⟨closed g f member fed, fed⟩
+
 /-- **A closed list gives to a condition that a member requires throughout a balanced stretch
 with positive uptake whenever the ending level plus the stretch length exceeds the start.**
 Positive uptake is the total over the present formations at each step. At the covered step
@@ -277,8 +294,7 @@ theorem givenFromWithin_of_stock_lt (closed : L.FedClosed W (fun f => f ∈ memb
   obtain ⟨k, below, within⟩ := withinJoint_of_stock_lt balances beyond
   obtain ⟨f, present, gives⟩ := total_pos (L.present (T + k))
     (Nat.lt_of_lt_of_le (uptake k below) within)
-  have fed : L.FedFrom W g f := ⟨T + k, rfl, c, requires k below, present, gives⟩
-  exact ⟨k, below, f, closed g f member fed, present, gives⟩
+  exact ⟨k, below, f, (giver_within closed member (requires k below) present gives).1, present, gives⟩
 
 /-- **A giver feeds every formation requiring its condition throughout a stretch**: `g`, present
 and giving to `c` at some step of the stretch, feeds any formation requiring `c` at every step of it. -/
@@ -635,8 +651,11 @@ end Lasting
 /-- **Members sharing a required condition have a common feeder.** In a list closed under feeding
 with a member, where every member requires one condition `c` at every step of a balanced stretch of
 positive uptake (by whatever takes part) across which `c` falls by less than the stretch's length,
-as when the stretch is longer than `c`'s starting level, one member feeds every member: each member's
-feeding closure holds it (`GivenFromWithin.common_feeder`). A common feeder is not mutual feeding;
+as when the stretch is longer than `c`'s starting level, one member gives to `c` at a step of the
+stretch and so feeds every member: each member's feeding closure holds it (`feeds_of_gives`). The
+shared need is renewed by a member that requires it; so members all requiring one condition, none
+giving to a condition it requires, cannot meet these premises (`list_stock_bound`, argued from the two
+statements). A common feeder is not mutual feeding;
 where every formation gives to the shared condition at one step, every formation lies in every
 other's feeding closure (`Flow.feeding_whole_of_common`). Without a shared condition there need be
 no common feeder: two pairs on separate conditions have none (`two_pairs_last_apart`). -/
@@ -646,11 +665,13 @@ theorem shared_need_common_feeder {L : Flow F C} {W : Web F C} {members : List F
     (requires : ∀ f ∈ members, ∀ k, k < n → W.requires (T + k) f c)
     (uptake : ∀ k, k < n → 0 < L.taken (T + k) c)
     (beyond : W.level T c < W.level (T + n) c + n) :
-    ∃ g, g ∈ members ∧ ∀ f ∈ members, Feeds L W g f ∧ L.WithinFeeding W f g :=
-  match (givenFromWithin_of_stock_lt closed member balances (requires f₀ member) uptake
-      beyond).common_feeder with
-  | ⟨g, listed, feeds⟩ => ⟨g, listed, fun f inside =>
-      ⟨feeds f (requires f inside), WithinClosure.of_rel (feeds f (requires f inside))⟩⟩
+    ∃ g, g ∈ members ∧ (∃ k, k < n ∧ g ∈ L.present (T + k) ∧ 0 < L.give (T + k) g c) ∧
+      ∀ f ∈ members, Feeds L W g f ∧ L.WithinFeeding W f g :=
+  match givenFromWithin_of_stock_lt closed member balances (requires f₀ member) uptake beyond with
+  | ⟨k, below, g, listed, present, gives⟩ =>
+    have feeds := fun f inside => feeds_of_gives (W := W) ⟨k, below, present, gives⟩ (requires f inside)
+    ⟨g, listed, ⟨k, below, present, gives⟩, fun f inside =>
+      ⟨feeds f inside, WithinClosure.of_rel (feeds f inside)⟩⟩
 
 /-- **Two members joined under feeding, read either way**: both members, one feeding the other. -/
 def Joined (L : Flow F C) (W : Web F C) (members : List F) (f g : F) : Prop :=
@@ -662,21 +683,30 @@ def SharesGiven (L : Flow F C) (W : Web F C) (members : List F) (f g : F) : Prop
   f ∈ members ∧ g ∈ members ∧ ∃ c T n, GivenFromWithin L members c T n ∧
     ∀ k, k < n → W.requires (T + k) f c ∧ W.requires (T + k) g c
 
-/-- **Chains of shared conditions are chains of feeding read either way.** Where members are linked,
-two at a time, by a condition given from within over a stretch on which both require it, a chain of
-such links is a chain of members each feeding or fed by the next: the giver to each shared condition,
-a member, feeds both members it links (`GivenFromWithin.common_feeder`). Where such chains link every
-two members, the group is one piece under feeding read either way; read forward it need not be, since
-a common feeder need not be fed back. -/
+/-- **Two members sharing a condition given from within have a common feeder among the members.** -/
+theorem SharesGiven.common_feeder {L : Flow F C} {W : Web F C} {members : List F} {f g : F}
+    (shares : SharesGiven L W members f g) :
+    ∃ h, h ∈ members ∧ Feeds L W h f ∧ Feeds L W h g :=
+  match shares with
+  | ⟨_, _, _, _, _, given, requires⟩ =>
+    match given.common_feeder (W := W) with
+    | ⟨h, listed, feeds⟩ =>
+      ⟨h, listed, feeds f fun k below => (requires k below).1, feeds g fun k below => (requires k below).2⟩
+
+/-- **Chains of shared conditions join their ends read either way.** Where members are linked, two at
+a time, by a condition given from within over a stretch on which both require it, the two ends of every
+chain of such links are joined by a chain of members, each feeding or fed by the next, passing through
+the givers: each link has a member feeding both its ends (`SharesGiven.common_feeder`). Where such
+chains link every two members, the group is one piece under feeding read either way; read forward it
+need not be, since a common feeder need not be fed back (`steward_not_fed_back`). -/
 theorem shared_given_join {L : Flow F C} {W : Web F C} {members : List F} :
     «则» («所闭» (SharesGiven L W members)) («所闭» (Joined L W members)) :=
   fun f _ within => within (fun z => «所闭» (Joined L W members) f z)
-    (fun x y reached ⟨inX, inY, _, _, _, given, requires⟩ =>
-      match given.common_feeder (W := W) with
-      | ⟨_, listed, feeds⟩ =>
-        «所闭之传递» reached («所闭之传递»
-          («缘在所闭» ⟨inX, listed, .inr (feeds x fun k below => (requires k below).1)⟩)
-          («缘在所闭» ⟨listed, inY, .inl (feeds y fun k below => (requires k below).2)⟩)))
+    (fun _ _ reached shares =>
+      match shares, shares.common_feeder with
+      | ⟨inX, inY, _⟩, ⟨_, listed, feedsX, feedsY⟩ =>
+        «所闭之传递» reached («所闭之传递» («缘在所闭» ⟨inX, listed, .inr feedsX⟩)
+          («缘在所闭» ⟨listed, inY, .inl feedsY⟩)))
     («所闭之自反» _ f)
 
 /-- **Two members share a need**: both require `c` at every step of a balanced stretch of positive
@@ -707,45 +737,29 @@ theorem shared_needs_join {L : Flow F C} {W : Web F C} {members : List F}
   fun f g within => shared_given_join f g
     («所闭之单调» (fun _ _ shares => SharesNeed.given closed shares) f g within)
 
-/-- **A need shared by all is renewed by one who requires it.** Under the premises of
-`shared_need_common_feeder`, some member, which requires `c` throughout the stretch, gives to it at a
-step of the stretch. So members that all require one condition, none of them giving to a condition it
-requires, cannot meet these premises: a lasting shared need is renewed from among those who need it.
-The steward of `steward_not_fed_back` is such a member. -/
-theorem shared_need_renewed_by_a_sharer {L : Flow F C} {W : Web F C} {members : List F} {c : C}
-    {T n : Nat} {f₀ : F} (closed : L.FedClosed W (fun f => f ∈ members)) (member : f₀ ∈ members)
-    (balances : ∀ k, k < n → L.BalancesOn W [c] (T + k))
-    (requires : ∀ f ∈ members, ∀ k, k < n → W.requires (T + k) f c)
-    (uptake : ∀ k, k < n → 0 < L.taken (T + k) c)
-    (beyond : W.level T c < W.level (T + n) c + n) :
-    ∃ g, g ∈ members ∧ (∀ k, k < n → W.requires (T + k) g c) ∧
-      ∃ k, k < n ∧ g ∈ L.present (T + k) ∧ 0 < L.give (T + k) g c :=
-  match givenFromWithin_of_stock_lt closed member balances (requires f₀ member) uptake beyond with
-  | ⟨k, below, g, listed, present, gives⟩ => ⟨g, listed, requires g listed, k, below, present, gives⟩
-
-/-- **What a group keeps of a condition, beyond what is taken, it is given from within.** In a list
-closed under feeding, at a step where a balanced condition that a member requires loses less than is
-taken from it (in particular, wherever it rises), a member present there gives to it, and so feeds
-that member. A capacity the group builds, a level that rises, is built at each rise by a member. -/
+/-- **What a closed group keeps of a condition beyond what is taken from it, its members give.** In a
+list closed under feeding, at a step where a balanced condition that a member requires loses less than
+is taken from it (in particular, wherever it rises), something is given to it, and every present
+giver to it there is a member feeding that member (`giver_within`). Under balance the premise is
+exactly that something is given. -/
 theorem given_from_within_at {L : Flow F C} {W : Web F C} {members : List F} {g : F} {c : C}
     {t : Nat} (closed : L.FedClosed W (fun f => f ∈ members)) (member : g ∈ members)
     (requires : W.requires t g c) (balances : L.BalancesOn W [c] t)
     (kept : W.level t c < W.level (t + 1) c + L.taken t c) :
-    ∃ f, f ∈ members ∧ f ∈ L.present t ∧ 0 < L.give t f c ∧ Feeds L W f g := by
-  have given : 0 < L.given t c := Nat.pos_of_ne_zero fun zero => by
-    have same := balances c (.head _)
-    rw [zero, Nat.add_zero] at same
-    rw [same] at kept
-    exact Nat.lt_irrefl _ kept
-  obtain ⟨f, present, gives⟩ := total_pos (L.present t) given
-  have fed : L.FedFrom W g f := ⟨t, rfl, c, requires, present, gives⟩
-  exact ⟨f, closed g f member fed, present, gives, fed⟩
+    0 < L.given t c ∧
+      ∀ f, f ∈ L.present t → 0 < L.give t f c → f ∈ members ∧ Feeds L W f g :=
+  ⟨Nat.pos_of_ne_zero fun zero => by
+      have same := balances c (.head _)
+      rw [zero, Nat.add_zero] at same
+      rw [same] at kept
+      exact Nat.lt_irrefl _ kept,
+    fun _ present gives => giver_within closed member requires present gives⟩
 
 /-- **Givers to a shared condition feed one another.** Where `g` and `g'` each give to `c` at some
 step of a stretch on which both require it, each feeds the other: two calls of `feeds_of_gives`, by
 which each also feeds every formation requiring `c` throughout the stretch. Where only some of the
 members sharing a condition give to it, the givers feed one another and, by `feeds_of_gives`, every
-member sharing it; lasting asks one giver (`shared_need_renewed_by_a_sharer`), not two. The stretch
+member sharing it; lasting asks one giver (`shared_need_common_feeder`), not two. The stretch
 form matches `GivenFromWithin.common_feeder`; each giver need only require `c` at the step the other
 gives. At `g = g'` it says a giver that requires its condition feeds itself. -/
 theorem givers_feed_each_other {L : Flow F C} {W : Web F C} {c : C} {T n : Nat} {g g' : F}
@@ -755,6 +769,32 @@ theorem givers_feed_each_other {L : Flow F C} {W : Web F C} {c : C} {T n : Nat} 
     Feeds L W g g' ∧ Feeds L W g' g :=
   ⟨feeds_of_gives gives fun k below => (requires k below).2,
     feeds_of_gives gives' fun k below => (requires k below).1⟩
+
+/-- **Two members share a condition both give to**: both require `c` at every step of a stretch, and
+each, present, gives to it at some step of the stretch. -/
+def SharesGiving (L : Flow F C) (W : Web F C) (members : List F) (f g : F) : Prop :=
+  f ∈ members ∧ g ∈ members ∧ ∃ c T n,
+    (∀ k, k < n → W.requires (T + k) f c ∧ W.requires (T + k) g c) ∧
+    (∃ k, k < n ∧ f ∈ L.present (T + k) ∧ 0 < L.give (T + k) f c) ∧
+    (∃ k, k < n ∧ g ∈ L.present (T + k) ∧ 0 < L.give (T + k) g c)
+
+/-- **Chains of shared conditions that the linked members all give to join a group read forward.**
+Where members are linked, two at a time, by a condition both require throughout a stretch and both give
+to on it, every chain of such links lies within the feeding closure both ways: each link's two members
+feed each other (`givers_feed_each_other`). A premise sufficient for one piece read forward, every
+member within every other's feeding closure; beside it, `Flow.feeding_whole_of_common` asks every
+formation to give at one step. -/
+theorem sharers_giving_join_forward {L : Flow F C} {W : Web F C} {members : List F} {f g : F}
+    (within : «所闭» (SharesGiving L W members) f g) :
+    L.WithinFeeding W f g ∧ L.WithinFeeding W g f :=
+  have fed : «则» (SharesGiving L W members) (L.FedFrom W) := fun _ _ shares =>
+    match shares with
+    | ⟨_, _, _, _, _, requires, gives, gives'⟩ => (givers_feed_each_other gives gives' requires).2
+  have swap : «则» (SharesGiving L W members) («逆» (SharesGiving L W members)) := fun _ _ shares =>
+    match shares with
+    | ⟨inX, inY, c, T, n, requires, gives, gives'⟩ =>
+      ⟨inY, inX, c, T, n, fun k below => ⟨(requires k below).2, (requires k below).1⟩, gives', gives⟩
+  ⟨«所闭之单调» fed f g within, «所闭之单调» fed g f («所闭之对称» swap f g within)⟩
 
 namespace Steward
 
@@ -790,10 +830,12 @@ theorem steward_not_fed_back :
     (∀ t, Steward.flow.BalancesOn Steward.web [()] t) ∧
     (∀ t f, Steward.web.requires t f () ∧ f ∈ Steward.flow.present t ∧
       0 < Steward.flow.take t f ()) ∧
+    (∀ t, 0 < Steward.flow.taken t ()) ∧
     (∀ T n, 0 < n → Steward.web.level T () < Steward.web.level (T + n) () + n) ∧
     Feeds Steward.flow Steward.web true false ∧ ¬ Feeds Steward.flow Steward.web false true ∧
     ¬ Steward.flow.WithinFeeding Steward.web true false := by
-  refine ⟨?_, fun _ _ _ => rfl, ?_, fun _ _ positive => Nat.lt_add_of_pos_right positive, ?_, ?_, ?_⟩
+  refine ⟨?_, fun _ _ _ => rfl, ?_, fun _ => Nat.succ_pos _,
+    fun _ _ positive => Nat.lt_add_of_pos_right positive, ?_, ?_, ?_⟩
   · intro _ _ _ fed
     cases Steward.fed_only_by_steward fed
     exact show true ∈ [true, false] from .head _
@@ -1224,7 +1266,7 @@ theorem predecessorsWithin_of_fed
   have required : W.requires (T + d + j) f (need f) := by
     rw [Nat.add_assoc]; exact requires f member (d + j) inside
   have edge : L.FedBy W (f, T + d + j) (g, T + d + j) := ⟨rfl, need f, required, present, gives⟩
-  have giver : g ∈ members := closed f g member ⟨_, edge⟩
+  have giver : g ∈ members := (giver_within closed member required present gives).1
   have before : T + d + j < t := by
     rw [← start, Nat.add_right_comm T w d]
     exact Nat.add_lt_add_left below (T + d)
@@ -1853,40 +1895,36 @@ theorem loop_in_time_within_of_no_gain {L : Flow F C} {W : Web F C} {members : L
 
 namespace Rotation
 
-/-- Steps since the last refill: zero, one, …, `cap`, then zero again. -/
-def phase (cap : Nat) : Nat → Nat
-  | 0 => 0
-  | t + 1 => if phase cap t = cap then 0 else phase cap t + 1
+/-- Steps since the last refill: zero, one, …, `cap`, then zero again: the step modulo `cap + 1` on
+the core's Euclidean clock (`UnifiedDrawdown.cycleRem`). -/
+def phase (cap t : Nat) : Nat := UnifiedDrawdown.cycleRem (cap + 1) t
 
-/-- Refills before step `t`: how many times the phase has come round. -/
-def refills (cap : Nat) : Nat → Nat
-  | 0 => 0
-  | t + 1 => if phase cap t = cap then refills cap t + 1 else refills cap t
+/-- Refills before step `t`: how many times the phase has come round, the step divided by `cap + 1`
+(`UnifiedDrawdown.cyclePair`). -/
+def refills (cap t : Nat) : Nat := (UnifiedDrawdown.cyclePair (cap + 1) t).1
 
-theorem phase_le (cap : Nat) : ∀ t, phase cap t ≤ cap
-  | 0 => Nat.zero_le cap
-  | t + 1 => by
-    show (if phase cap t = cap then 0 else phase cap t + 1) ≤ cap
-    match Nat.decEq (phase cap t) cap with
-    | isTrue same => rw [if_pos same]; exact Nat.zero_le cap
-    | isFalse other => rw [if_neg other]; exact Nat.lt_of_le_of_ne (phase_le cap t) other
+theorem phase_le (cap t : Nat) : phase cap t ≤ cap :=
+  Nat.le_of_lt_succ (UnifiedDrawdown.cyclePair_spec (cap + 1) (Nat.succ_pos cap) t).2
 
-theorem step_clock (cap r p : Nat) :
-    (if p = cap then r + 1 else r) * (cap + 1) + (if p = cap then 0 else p + 1) =
-      r * (cap + 1) + p + 1 :=
-  match Nat.decEq p cap with
-  | isTrue same => by
-    rw [if_pos same, if_pos same, Nat.add_zero, Nat.succ_mul, same, Nat.add_assoc]
-  | isFalse other => by
-    rw [if_neg other, if_neg other, Nat.add_assoc]
+/-- **The clock.** Every step is so many whole rounds of `cap + 1` steps and the phase
+(`UnifiedDrawdown.cyclePair_spec`). -/
+theorem clock (cap t : Nat) : t = refills cap t * (cap + 1) + phase cap t := by
+  rw [Nat.mul_comm]
+  exact (UnifiedDrawdown.cyclePair_spec (cap + 1) (Nat.succ_pos cap) t).1.symm
 
-/-- **The clock.** Every step is so many whole rounds of `cap + 1` steps and the phase. -/
-theorem clock (cap : Nat) : ∀ t, t = refills cap t * (cap + 1) + phase cap t
-  | 0 => (Nat.zero_mul (cap + 1)).symm
-  | t + 1 => by
-    show t + 1 = (if phase cap t = cap then refills cap t + 1 else refills cap t) * (cap + 1) +
-      (if phase cap t = cap then 0 else phase cap t + 1)
-    rw [step_clock, ← clock cap t]
+/-- The phase counts up to `cap`, then returns to zero. -/
+theorem phase_succ (cap t : Nat) :
+    phase cap (t + 1) = if phase cap t = cap then 0 else phase cap t + 1 := by
+  have low := phase_le cap t
+  unfold phase UnifiedDrawdown.cycleRem at *
+  dsimp only [UnifiedDrawdown.cyclePair]
+  cases hb : Nat.blt ((UnifiedDrawdown.cyclePair (cap + 1) t).2 + 1) (cap + 1) with
+  | true =>
+    dsimp only
+    rw [if_neg (Nat.ne_of_lt (Nat.lt_of_succ_lt_succ (CoreHelpers.natBlt_true_iff.mp hb)))]
+  | false =>
+    dsimp only
+    rw [if_pos (Nat.le_antisymm low (Nat.le_of_succ_le_succ (CoreHelpers.natBlt_false_iff.mp hb)))]
 
 /-- Refill steps come in order of their counts. -/
 theorem refills_lt {cap s u : Nat} (before : s < u) (atS : phase cap s = cap)
@@ -2058,10 +2096,8 @@ theorem premises (n E cap : Nat) :
         (pulse E cap t)
     show cap - phase cap (t + 1) + (flow n E cap).taken t d =
       cap - phase cap t + (flow n E cap).given t d
-    rw [taken, given]
+    rw [taken, given, phase_succ]
     unfold pulse
-    show cap - (if phase cap t = cap then 0 else phase cap t + 1) + 1 =
-      cap - phase cap t + (if phase cap t = cap ∧ refills cap t + 1 < E then cap + 1 else 0)
     match Nat.decEq (phase cap t) cap with
     | isTrue atRefill =>
       rw [if_pos atRefill, if_pos ⟨atRefill, refills_bound within atRefill⟩, atRefill,
@@ -2075,26 +2111,6 @@ theorem premises (n E cap : Nat) :
     rw [if_pos rfl]
     exact Nat.zero_lt_one
 
-/-- From a step where the phase is zero, it counts up to `cap`. -/
-theorem phase_add {cap s : Nat} (start : phase cap s = 0) : ∀ {p : Nat}, p ≤ cap →
-    phase cap (s + p) = p
-  | 0, _ => start
-  | p + 1, within => by
-    show (if phase cap (s + p) = cap then 0 else phase cap (s + p) + 1) = p + 1
-    rw [phase_add start (Nat.le_of_succ_le within), if_neg (Nat.ne_of_lt within)]
-
-/-- Every whole number of rounds leaves the phase at zero. -/
-theorem phase_round (cap : Nat) : ∀ r, phase cap (r * (cap + 1)) = 0
-  | 0 => (congrArg (phase cap) (Nat.zero_mul (cap + 1))).trans rfl
-  | r + 1 => by
-    rw [Nat.succ_mul, ← Nat.add_assoc]
-    show (if phase cap (r * (cap + 1) + cap) = cap then 0 else phase cap (r * (cap + 1) + cap) + 1) = 0
-    rw [phase_add (phase_round cap r) (Nat.le_refl cap), if_pos rfl]
-
-/-- **The phase is the place modulo `cap + 1`**: so many rounds of `cap + 1`, then `p ≤ cap`. -/
-theorem phase_eq {cap p : Nat} (r : Nat) (within : p ≤ cap) : phase cap (r * (cap + 1) + p) = p :=
-  phase_add (phase_round cap r) within
-
 /-- **Grouping a circle of `m · (c + 1)` places by place modulo `c + 1` turns with it**: the place
 before, on the circle of wholes, is the whole of the place before. -/
 theorem phase_prev {c m y : Nat} (inside : y < m * (c + 1)) :
@@ -2104,14 +2120,13 @@ theorem phase_prev {c m y : Nat} (inside : y < m * (c + 1)) :
     cases m with
     | zero => rw [Nat.zero_mul] at inside; exact absurd inside (Nat.not_lt_zero 0)
     | succ r =>
-      show prev (c + 1) 0 = phase c (prev ((r + 1) * (c + 1)) 0)
+      have start : phase c 0 = 0 := rfl
       unfold prev
-      rw [if_pos rfl, if_pos rfl, Nat.succ_mul, ← Nat.add_assoc,
-        Naturals.add_sub_cancel (r * (c + 1) + c) 1, phase_eq r (Nat.le_refl c),
-        Naturals.add_sub_cancel c 1]
+      rw [start, if_pos rfl, if_pos rfl, Nat.mul_comm (r + 1) (c + 1), Nat.mul_succ, ← Nat.add_assoc,
+        Naturals.add_sub_cancel ((c + 1) * r + c) 1, Naturals.add_sub_cancel c 1]
+      exact (UnifiedDrawdown.cycleRem_mul_add (c + 1) r c (Nat.lt_succ_self c)).symm
   | succ x =>
-    rw [show prev (m * (c + 1)) (x + 1) = x from prev_of (.inr rfl)]
-    show prev (c + 1) (if phase c x = c then 0 else phase c x + 1) = phase c x
+    rw [show prev (m * (c + 1)) (x + 1) = x from prev_of (.inr rfl), phase_succ]
     match Nat.decEq (phase c x) c with
     | isTrue top => rw [if_pos top]; exact prev_of (.inl ⟨rfl, by rw [top]⟩)
     | isFalse other => rw [if_neg other]; exact prev_of (.inr rfl)
@@ -2158,21 +2173,22 @@ theorem rotation_without_loop_in_time (n cap : Nat) :
       fun ⟨_, _, _, loop⟩ => no_return (Nat.le_refl n) («及之单调» link _ _ loop)⟩
 
 open Rotation in
-/-- **The wholes' bound is attained above the members' scale, for every grouping into wholes of equal
-size.** For every `m ≥ 1`, `k ≥ 1` and `cap`, `m · k` formations round a circle, each giving `cap + 1`
-to the next one's condition at every `(cap + 1)`-th step, all at the same steps, `k - 1` times in all,
-grouped by place modulo `k` into `k` wholes of `m` members each (`Rotation.phase (k - 1)`, the place
-modulo `k` by `Rotation.phase_eq`), form a list closed under feeding that, at every step `t` with
-`t + 1 < k · (cap + 1)`, balances, and at every step requires, holds and takes its conditions, each at
-most `cap`; every member's whole is listed and every listed whole holds a member; and no loop of wholes
-in time exists at any steps. So they meet every premise of `whole_loop_in_time_within` under a
-capacity (`keeps_of_capped`, with `w = cap + 1`) but its length, on a stretch of `k · (cap + 1) - 1`
-steps, one fewer than `wholes.length · (cap + 1)`: the bound counting wholes cannot be shortened. The
-members' own bound, `(m · k) · (cap + 1)`, is `m` times as long (by the two statements;
+/-- **The wholes' bound is attained above the members' scale, at every number of wholes and every
+common size.** For every `m ≥ 1`, `k ≥ 1` and `cap`, `m · k` formations round a circle, each giving
+`cap + 1` to the next one's condition at every `(cap + 1)`-th step, all at the same steps, `k - 1`
+times in all, grouped by place modulo `k` (`UnifiedDrawdown.cycleRem k`) into `k` wholes, form a list
+closed under feeding that, at every step `t` with `t + 1 < k · (cap + 1)`, balances, and at every
+step requires, holds and takes its conditions, each at most `cap`; every member's whole is listed and
+every listed whole holds a member; and no loop of wholes in time exists at any steps. So they meet
+every premise of `whole_loop_in_time_within` under a capacity (`need := id`, `keeps_of_capped` with
+`w = cap + 1`, a listed whole from `0 < k`) but its length, on a stretch of `k · (cap + 1) - 1` steps,
+one fewer than `wholes.length · (cap + 1)`: the bound counting wholes cannot be shortened for this
+grouping. That each whole holds exactly `m` members is argued from the clock, not stated. The members'
+own bound, `(m · k) · (cap + 1)`, is `m` times as long (by the two statements;
 `rotation_without_loop_in_time` at `n = m · k` attains it, with a different rotation). Wholes feed one
 another before only by steps round their own circle of `k` (`Rotation.whole_link`,
-`Rotation.phase_prev`), one place per refill, and only `k - 1` refills are made. At `m = 1` the
-grouping keeps every place. -/
+`Rotation.phase_prev`), one place per refill, and only `k - 1` refills are made. At `m = 1` the grouping
+keeps every place. -/
 theorem rotation_wholes_without_loop_in_time (m k cap : Nat) (several : 0 < m) (wholes : 0 < k) :
     (flow (m * k) k cap).FedClosed (web cap) (fun f => f ∈ Undecided.upto (m * k)) ∧
     (∀ f ∈ Undecided.upto (m * k), ∀ t, t + 1 < k * (cap + 1) →
@@ -2181,14 +2197,14 @@ theorem rotation_wholes_without_loop_in_time (m k cap : Nat) (several : 0 < m) (
       (web cap).requires (0 + t) f f ∧ f ∈ (flow (m * k) k cap).present (0 + t) ∧
         0 < (flow (m * k) k cap).take (0 + t) f f) ∧
     (∀ f ∈ Undecided.upto (m * k), ∀ t, (web cap).level (0 + t) f ≤ cap) ∧
-    (∀ f, f ∈ Undecided.upto (m * k) → phase (k - 1) f ∈ Undecided.upto k) ∧
-    (∀ d, d ∈ Undecided.upto k → ∃ f, f ∈ Undecided.upto (m * k) ∧ phase (k - 1) f = d) ∧
+    (∀ f, f ∈ Undecided.upto (m * k) → UnifiedDrawdown.cycleRem k f ∈ Undecided.upto k) ∧
+    (∀ d, d ∈ Undecided.upto k →
+      ∃ f, f ∈ Undecided.upto (m * k) ∧ UnifiedDrawdown.cycleRem k f = d) ∧
     (Undecided.upto k).length = k ∧ (Undecided.upto (m * k)).length = m * k ∧
     ¬ ∃ d s s', WholeLoopInTime (flow (m * k) k cap) (web cap) (Undecided.upto (m * k))
-      (phase (k - 1)) d s s' := by
+      (UnifiedDrawdown.cycleRem k) d s s' := by
   match m, several, k, wholes with
   | r + 1, _, c + 1, _ =>
-    rw [show c + 1 - 1 = c from Naturals.add_sub_cancel c 1]
     obtain ⟨closed, balances, consumes, capped⟩ := premises ((r + 1) * (c + 1)) (c + 1) cap
     refine ⟨closed, balances, consumes, capped, ?_, ?_, Undecided.upto_length _,
       Undecided.upto_length _, ?_⟩
@@ -2196,14 +2212,12 @@ theorem rotation_wholes_without_loop_in_time (m k cap : Nat) (several : 0 < m) (
       exact Undecided.mem_upto (Nat.lt_succ_of_le (phase_le c f))
     · intro d listed
       have low := PacedStock.upto_lt listed
-      refine ⟨d, Undecided.mem_upto (Nat.lt_of_lt_of_le low ?_), ?_⟩
-      · rw [Nat.succ_mul]
-        exact Nat.le_add_left _ _
-      · have same := phase_eq (cap := c) 0 (Nat.le_of_lt_succ low)
-        rwa [Nat.zero_mul, Nat.zero_add] at same
+      refine ⟨d, Undecided.mem_upto (Nat.lt_of_lt_of_le low ?_), UnifiedDrawdown.cycleRem_of_lt low⟩
+      rw [Nat.succ_mul]
+      exact Nat.le_add_left _ _
     · intro ⟨_, _, _, loop⟩
-      exact no_return (Nat.le_refl _) («及之单调» (whole_link (fun j _ => Nat.lt_succ_of_le
-        (phase_le c j)) (fun _ inside => phase_prev inside)) _ _ loop)
+      exact no_return (Nat.le_refl _) («及之单调» (whole_link (q := phase c)
+        (fun j _ => Nat.lt_succ_of_le (phase_le c j)) (fun _ inside => phase_prev inside)) _ _ loop)
 
 end InTime
 
@@ -2364,39 +2378,20 @@ theorem DrawGate.DrainedBy.drawn_down {q : DrawGate C} (drain : q.DrainedBy L W 
     rw [← Nat.add_assoc] at deficit
     exact Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right drain.strict) deficit
 
-/-- At a positive loss, the deadline is at most `w` where the level stands below the gate plus `w`
-losses. -/
-theorem drawDeadline_le {level gate loss w : Nat} (strict : 0 < loss)
-    (room : level < gate + w * loss) : drawDeadline level gate loss ≤ w := by
-  unfold drawDeadline
-  match Nat.lt_or_ge level gate with
-  | .inl low => rw [if_pos low]; exact Nat.zero_le w
-  | .inr met =>
-    rw [if_neg (Nat.not_lt_of_ge met)]
-    obtain ⟨split, _⟩ := CoreHelpers.div_mod_decomp strict (level - gate)
-    have short : level - gate < w * loss :=
-      Naturals.lt_of_add_lt_add_left (k := gate) (by rw [Naturals.add_sub_of_le met]; exact room)
-    exact Nat.lt_of_not_le fun many => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le short
-      (Nat.le_trans (Nat.mul_le_mul_right loss many)
-        (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_of_eq split.symm))))
-
-/-- At the kind of every formation, the draw is what is taken. -/
-theorem memberDraw_all (L : Flow F C) (s : Nat) (c : C) :
-    memberDraw L (fun _ => true) s c = L.taken s c :=
-  rfl
-
 /-- **A window drawn down by a kind is a certified drain where the givers are gated.** Where every
 present giver to `c`, at every step, requires it at a need of at least `gate`, and at every step of a
 window of `w` steps from `start` at which `c` meets the gate the draw of `kind`'s members exceeds all
 giving by at least `loss > 0`, the window long enough that such losses would take the level below the
-gate (`level < gate + w · loss` at `start`), the gate is a certified drain by `kind` at that loss. At
-the kind of every formation the draw is what is taken (`memberDraw_all`), so at loss one the window's
-premise is that `c` is drawn down, taken from more than it is given to, at each step where it meets
-the gate. This is the converse of `DrawGate.DrainedBy.drawn_down`: given a window that long
-(`drawDeadline_le`), a certificate is the gating and the draw-down on the window and nothing more. On
-a balanced flow with only active givers and supported activity, the condition then stays below the
-gate from the deadline on (`DrawGate.DrainedBy.below`). A giving, at any step, by a formation that does
-not require the condition blocks every certificate (`DrawGate.not_drainedBy_of_ungated`). -/
+gate (`level < gate + w · loss` at `start`), the gate is a certified drain by `kind` at that loss. It
+is the certificate's constructor, with the deadline replaced by any such `w`
+(`SelectionHorizon.drawDeadline_le_iff`). At the kind of every formation the draw is what is taken
+(`SelectionHorizon.memberDraw_all`), so at that kind and loss one the window's premise is that `c` is
+drawn down, taken from more than it is given to, at each step where it meets the gate: there it is a
+converse of `DrawGate.DrainedBy.drawn_down`; at another kind or loss its premise is stronger. On a
+balanced flow with only active givers and supported activity, the condition then stays below the gate
+from the deadline on (`DrawGate.DrainedBy.below`). A giving by a present formation that does not
+require the condition at the gate at that step blocks every certificate
+(`DrawGate.not_drainedBy_of_ungated`). -/
 theorem DrawGate.drainedBy_of_drawn_down {kind : F → Bool} {c : C} {gate start loss w : Nat}
     (strict : 0 < loss)
     (gated : ∀ t f, f ∈ L.present t → 0 < L.give t f c → W.requires t f c ∧ gate ≤ W.need t f c)
@@ -2405,58 +2400,89 @@ theorem DrawGate.drainedBy_of_drawn_down {kind : F → Bool} {c : C} {gate start
       L.given (start + j) c + loss ≤ memberDraw L kind (start + j) c) :
     (DrawGate.mk c gate start loss).DrainedBy L W kind :=
   ⟨strict, gated, fun j before met =>
-    drawn j (Nat.lt_of_lt_of_le before (drawDeadline_le strict room)) met⟩
+    drawn j (Nat.lt_of_lt_of_le before ((drawDeadline_le_iff _ _ strict).mpr room)) met⟩
 
-/-- **A giving by a formation that does not require the condition blocks every certificate**, at any
-gate, start, loss and kind: the certificate asks every present giver, at every step, to require it. -/
+/-- **A giving by a formation that does not require the condition at the gate blocks every
+certificate**, at any gate, start, loss and kind: the certificate asks every present giver, at every
+step, to require the condition at a need of at least the gate. -/
 theorem DrawGate.not_drainedBy_of_ungated {q : DrawGate C} {kind : F → Bool} {s : Nat} {f : F}
     (present : f ∈ L.present s) (gives : 0 < L.give s f q.condition)
-    (unrequired : ¬ W.requires s f q.condition) : ¬ q.DrainedBy L W kind :=
-  fun drain => unrequired (drain.gated s f present gives).1
+    (unrequired : ¬ q.RequiredAt W s f) : ¬ q.DrainedBy L W kind :=
+  fun drain => unrequired (drain.gated s f present gives)
 
-/-- **A drawn-down window need not be a one-way loss.** In the pair that exchanges once, with
-`gift > 0`, each condition balances on the stretch of `stock + gift` steps, starts at `stock`, and is
-drawn down at each of the first `stock` steps (nothing given, one taken); then the other formation,
-which does not require it, gives it `gift`, so at step `stock + 1` it stands at `gift - 1`. For
-positive `stock`, at gate one, start zero and loss one, the first `stock` steps are a window meeting
-every premise of `DrawGate.drainedBy_of_drawn_down` but the gating (`stock < 1 + stock · 1`, argued),
-and where `gift ≥ 2` the level is back at the gate after it. No gate, start, loss or kind certifies a
-drain of either condition (`DrawGate.not_drainedBy_of_ungated`). -/
-theorem drawn_down_uncertified (stock gift : Nat) (positive : 0 < gift) (c : Bool) :
-    (∀ t, t < stock + gift →
-      (ExchangeOnce.flow stock gift).BalancesOn (ExchangeOnce.web stock gift) [c] t) ∧
-    (∀ j, j < stock →
-      (ExchangeOnce.flow stock gift).given j c < (ExchangeOnce.flow stock gift).taken j c) ∧
-    (ExchangeOnce.web stock gift).level 0 c = stock ∧
-    (ExchangeOnce.web stock gift).level (stock + 1) c + 1 = gift ∧
-    ∀ (gate start loss : Nat) (kind : Bool → Bool), ¬ (DrawGate.mk c gate start loss).DrainedBy
-      (ExchangeOnce.flow stock gift) (ExchangeOnce.web stock gift) kind := by
-  have giving : 0 < ExchangeOnce.pulse stock gift stock := by
-    unfold ExchangeOnce.pulse
-    rw [if_pos rfl]
-    exact positive
-  refine ⟨fun t within => ExchangeOnce.balances stock gift t within c, fun j below => ?_, ?_, ?_, ?_⟩
-  · rw [ExchangeOnce.given_eq, ExchangeOnce.taken_eq]
-    unfold ExchangeOnce.pulse
-    rw [if_neg (Nat.ne_of_lt below)]
-    exact Nat.zero_lt_one
-  · show ExchangeOnce.level stock gift 0 = stock
-    unfold ExchangeOnce.level
-    rw [if_pos (Nat.zero_le stock), Nat.sub_zero]
-  · show ExchangeOnce.level stock gift (stock + 1) + 1 = gift
-    rw [ExchangeOnce.level_step stock gift stock (Nat.lt_add_of_pos_right positive)]
-    unfold ExchangeOnce.level ExchangeOnce.pulse
-    rw [if_pos (Nat.le_refl stock), Nat.sub_self, if_pos rfl, Nat.zero_add]
-  · intro gate start loss kind
-    cases c with
-    | true =>
-      exact DrawGate.not_drainedBy_of_ungated (s := stock) (f := false)
-        (show false ∈ [true, false] from .tail _ (.head _)) giving
-        (fun required => nomatch (required : true = false))
+namespace Renewer
+
+/-- Odd steps. -/
+def odd : Nat → Bool
+  | 0 => false
+  | t + 1 => !odd t
+
+theorem odd_double : ∀ r, odd (2 * r) = false
+  | 0 => rfl
+  | r + 1 => by
+    show (!!odd (2 * r)) = false
+    rw [odd_double r]
+    rfl
+
+/-- A renewer (`true`) and a drawer (`false`) share one condition. The drawer takes one unit at even
+steps; the renewer gives one at odd steps. -/
+def flow : Flow Bool Unit :=
+  ⟨fun _ => [true, false], fun t f _ => bif f then 0 else bif odd t then 0 else 1,
+    fun t f _ => bif f then (bif odd t then 1 else 0) else 0⟩
+
+/-- The condition stands at one at even steps and zero at odd ones. Only the drawer requires it, at
+need one, and is active at even steps; the renewer, requiring nothing, is always active. -/
+def web : Web Bool Unit :=
+  ⟨fun t _ => bif odd t then 0 else 1, fun t f => f = true ∨ odd t = false, fun _ f _ => f = false,
+    fun _ _ _ => 1, fun _ _ _ => True⟩
+
+end Renewer
+
+/-- **Without the gating, a drawn-down window need not be a one-way loss.** A drawer and a renewer
+share one condition. The drawer requires it and takes one unit at even steps; the renewer, which does
+not require it, gives one at odd steps; the condition stands at one at even steps and zero at odd
+ones. The flow balances, only active formations give, and activity needs support: every premise of
+`DrawGate.DrainedBy.below` but the certificate holds. At gate one, start zero, loss one and the kind
+of every formation, the first step is a window meeting every premise of
+`DrawGate.drainedBy_of_drawn_down` but the gating. Yet the condition is back at the gate at every
+even step, so the conclusion of `DrawGate.DrainedBy.below` fails; and the renewer's giving blocks
+every certificate (`DrawGate.not_drainedBy_of_ungated`). -/
+theorem renewed_without_gating :
+    Renewer.flow.Balances Renewer.web ∧ Renewer.flow.Acting Renewer.web ∧ Renewer.web.Dependent ∧
+    Renewer.web.level 0 () < 1 + 1 * 1 ∧
+    (∀ j, j < 1 → 1 ≤ Renewer.web.level (0 + j) () →
+      Renewer.flow.given (0 + j) () + 1 ≤ memberDraw Renewer.flow (fun _ => true) (0 + j) ()) ∧
+    (∀ r, Renewer.web.level (2 * r) () = 1) ∧
+    ∀ (gate start loss : Nat) (kind : Bool → Bool),
+      ¬ (DrawGate.mk () gate start loss).DrainedBy Renewer.flow Renewer.web kind := by
+  refine ⟨?_, ?_, ?_, by decide, ?_, fun r => congrArg (fun b => bif b then 0 else 1)
+    (Renewer.odd_double r), ?_⟩
+  · intro t c
+    show (bif !Renewer.odd t then 0 else 1) + (0 + ((bif Renewer.odd t then 0 else 1) + 0)) =
+      (bif Renewer.odd t then 0 else 1) + ((bif Renewer.odd t then 1 else 0) + (0 + 0))
+    cases Renewer.odd t <;> rfl
+  · intro t f _ _ gives
+    cases f with
+    | true => exact .inl rfl
+    | false => exact absurd gives (Nat.lt_irrefl 0)
+  · intro t f active c required
+    cases f with
+    | true => exact nomatch (required : true = false)
     | false =>
-      exact DrawGate.not_drainedBy_of_ungated (s := stock) (f := true)
-        (show true ∈ [true, false] from .head _) giving
-        (fun required => nomatch (required : false = true))
+      have even : Renewer.odd t = false := match active with
+        | .inl wrong => nomatch wrong
+        | .inr even => even
+      show 1 ≤ (bif Renewer.odd t then 0 else 1)
+      rw [even]
+      exact Nat.le_refl 1
+  · intro j below _
+    match j, below with
+    | 0, _ => decide
+    | _ + 1, below => exact absurd (Nat.lt_of_succ_lt_succ below) (Nat.not_lt_zero _)
+  · intro gate start loss kind
+    exact DrawGate.not_drainedBy_of_ungated (s := 1) (f := true)
+      (show true ∈ [true, false] from .head _) (show 0 < 1 from Nat.zero_lt_one)
+      (fun required => nomatch (required.1 : true = false))
 
 /-- **On a balanced flow, a stretch of positive uptake after a drain starts costs at least
 as many stock units as there are steps.** Only active formations give, and activity needs

@@ -10,8 +10,8 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-30T12:00:00+00:00",
   "statement": {
-    "en": "Group the members of a list meeting the premises of loops in time into listed wholes, each member's whole listed and each whole holding a member. From the members' premises alone, every wholes·w-step window holds a loop of wholes in time; for wholes of equal size it cannot be one step shorter.",
-    "zh": "把满足时间中之环前提的列表成员分组为列出的整体，每个成员的整体被列出，每个整体含一成员。仅凭成员的前提，每个 wholes·w 步的窗口都含一个整体的时间之环；对等大小的整体，不能缩短一步。"
+    "en": "Group the members of a list with a member, meeting the premises of loops in time, into listed wholes, each member's whole listed and each whole holding a member. From the members' premises alone, every wholes·w-step window of the stretch holds a loop of wholes; one rotation per size shows it exact.",
+    "zh": "把有成员且满足时间中之环前提的列表成员分组为列出的整体，每个成员的整体被列出，每个整体含一成员。仅凭成员的前提，区间内每个 wholes·w 步的窗口都含一个整体之环；每种大小各一个轮转表明此界恰好。"
   },
   "laws": [
     {
@@ -78,8 +78,8 @@
       "kind": "scope"
     },
     {
-      "en": "For one whole the window bound says only that some member is given to within every w steps. The bound is shown attained above the members' scale for every grouping into wholes of equal size; for wholes of unequal sizes it is not shown attained.",
-      "zh": "仅有一个整体时，窗口之界只表明每 w 步内有某成员得到给予。此界在成员以上的尺度、对每个等大小整体的分组被证明取到；对大小不等的整体未证明。",
+      "en": "For one whole the window bound says only that some member is given to within every w steps. The bound is shown attained above the members' scale at every number of wholes and every common size, by one grouping each; for wholes of unequal sizes it is not shown attained.",
+      "zh": "仅有一个整体时，窗口之界只表明每 w 步内有某成员得到给予。此界在成员以上的尺度、每个整体数与每个共同大小下各由一种分组证明取到；对大小不等的整体未证明。",
       "kind": "scope"
     },
     {
@@ -118,12 +118,11 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "detail": {
-        "en": "m·k formations round a circle, refilling k−1 times, grouped by place modulo k into k wholes of m members each, meet every premise of whole_loop_in_time_within under a capacity but its length, one step short, on k·(cap+1)−1 steps, with no loop of wholes: the wholes' bound is attained above the members' scale for every grouping into wholes of equal size.",
-        "zh": "m·k 个形成围成一圈，补给 k−1 次，按位置模 k 分为 k 个各含 m 成员的整体，在 k·(cap+1)−1 步内满足容量下 whole_loop_in_time_within 除长度外的全部前提（只差一步），且无整体之环：整体之界在成员以上的尺度、对每个等大小整体的分组都被取到。"
+        "en": "m·k formations round a circle, refilling k−1 times, grouped by place modulo k into k wholes, meet every premise of whole_loop_in_time_within under a capacity but its length, one step short, on k·(cap+1)−1 steps, with no loop of wholes: at every number of wholes k ≥ 1 and common size m ≥ 1 this grouping attains the bound (that each whole holds m members is argued).",
+        "zh": "m·k 个形成围成一圈，补给 k−1 次，按位置模 k 分为 k 个整体，在 k·(cap+1)−1 步内满足容量下 whole_loop_in_time_within 除长度外的全部前提（只差一步），且无整体之环：在每个整体数 k ≥ 1 与每个共同大小 m ≥ 1 下，此分组取到此界（每个整体含 m 个成员为论证）。"
       },
       "declarations": [
         "Becoming.WhatLasts.rotation_wholes_without_loop_in_time",
-        "Becoming.WhatLasts.Rotation.phase_eq",
         "Becoming.WhatLasts.Rotation.phase_prev",
         "Becoming.WhatLasts.Rotation.whole_link"
       ]
@@ -134,8 +133,8 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "The scratch build compiled Becoming.FiniteCycles (13 theorems, 17 declarations) and Becoming.WhatLasts with empty axiom lists; the environment audit of their generated constants admitted only the earlier DrawGate.mk.injEq on propext. Independent reads are folded in. Receipts and source bindings are left to the next train. Rows EV23 and EV24 have since extended Becoming.WhatLasts (128 theorems), compiled with empty axiom lists.",
-    "zh": "暂存构建已编译 Becoming.FiniteCycles（13 项定理、17 项声明）与 Becoming.WhatLasts，公理列表均为空；生成常量的环境审计只放行此前已有的 DrawGate.mk.injEq（依赖 propext）。独立审读已采纳。回执与源码绑定留待下一班列车。此后 EV23 与 EV24 扩展了 Becoming.WhatLasts（128 项定理），编译时公理列表为空。"
+    "en": "The scratch build compiled Becoming.FiniteCycles (13 theorems, 17 declarations) and Becoming.WhatLasts with empty axiom lists; the environment audit of their generated constants admitted only the earlier DrawGate.mk.injEq on propext. Independent reads are folded in. Receipts and source bindings are left to the next train. Rows EV23 and EV24 have since extended Becoming.WhatLasts (126 theorems), compiled with empty axiom lists.",
+    "zh": "暂存构建已编译 Becoming.FiniteCycles（13 项定理、17 项声明）与 Becoming.WhatLasts，公理列表均为空；生成常量的环境审计只放行此前已有的 DrawGate.mk.injEq（依赖 propext）。独立审读已采纳。回执与源码绑定留待下一班列车。此后 EV23 与 EV24 扩展了 Becoming.WhatLasts（126 项定理），编译时公理列表为空。"
   },
   "next_delta": {
     "en": "Whether the bound wholes·w is attained for groupings into wholes of unequal sizes; which further laws of the members pass to the wholes' own flow (wholes-summed-into-a-flow-of-their-own).",
@@ -206,7 +205,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "6fe5642b0abdfd41a0809cc5caecdb6635a1381d3744ddd5876f9c9cc0650a67",
+      "sha256": "1bb99dcfb2331b71becd4b45c7a7b0c65c89232e5c208baed410dc08c3b8db54",
       "declarations": [
         "Becoming.WhatLasts.WholesFeedBefore",
         "Becoming.WhatLasts.WholeLoopInTime",
@@ -224,7 +223,6 @@
         "Becoming.WhatLasts.two_wholes_loop_without_member_loop",
         "Becoming.WhatLasts.rotation_wholes_without_loop_in_time",
         "Becoming.WhatLasts.Rotation.whole_link",
-        "Becoming.WhatLasts.Rotation.phase_eq",
         "Becoming.WhatLasts.Rotation.phase_prev"
       ]
     },
@@ -280,8 +278,8 @@
       "zh": "2026年11月30日，EV22 加入了不能提升为成员之环的两整体之环，把像的可及移入文法的「保之及」，并在单独记录中构建了整体自身之流。"
     },
     {
-      "en": "30 November 2026. At Ren's word \"Yeah, let's figure out all that's still open.\", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, and a giving by one that does not require it blocks every certificate; the wholes' bound is attained for every grouping into wholes of equal size; chains of shared needs join a group read either way, a shared need is renewed by one who requires it, and a common feeder need not be fed back; each rise of a required condition is given from within.",
-      "zh": "2026年11月30日，依 Ren \"Yeah, let's figure out all that's still open.\" 之言，EV24 处理了 EV23 留下的四项：每个在场给予者都在门处需要该条件时，足够长且被某类耗下的窗口即为该类的已证实耗尽，而不需要它者的一次给予即阻断一切证实；整体之界对每个等大小整体的分组都被取到；共享需要之链使群体在双向读法下相连，共享需要由需要它者之一更新，而共同的供给者未必得到回馈；所需条件的每次上升都由内部给予。"
+      "en": "30 November 2026. At Ren's word \"Yeah, let's figure out all that's still open.\", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, a giving by one that does not require it blocks every certificate, and without that gating a drawn-down window can be followed by the condition's return; at every number of wholes and every common size, a rotation grouped by place modulo the number of wholes attains the wholes' bound; chains of shared needs join a closed list read either way, and read forward where the linked members all give; the common feeder of a shared need gives to it, and need not be fed back; in a closed list every giver to a required condition is a member.",
+      "zh": "2026年11月30日，依 Ren \"Yeah, let's figure out all that's still open.\" 之言，EV24 处理了 EV23 留下的四项：每个在场给予者都在门处需要该条件时，足够长且被某类耗下的窗口即为该类的已证实耗尽，不需要它者的一次给予即阻断一切证实，而无此门限时被耗下的窗口之后条件可以回升；在每个整体数与每个共同大小下，按位置模整体数分组的轮转取到整体之界；共享需要之链使闭合列表在双向读法下相连，链上成员都给予时亦在顺向读法下相连；共享需要的共同供给者给予该条件，且未必得到回馈；在闭合列表中，所需条件的每个给予者都是成员。"
     }
   ]
 }
