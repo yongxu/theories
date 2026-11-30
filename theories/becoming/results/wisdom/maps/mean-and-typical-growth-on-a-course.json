@@ -61,7 +61,7 @@
     "en": "The courses on which A ends strictly above B weigh 8 of 27 at three steps and 48 of 81 at four: that share rises between these horizons, and it is positive. Argued, not stated in Lean: on the all-up course, of weight 2^n, A ends above B at every horizon (9^n > 5^n), so the larger block's lead is not on every course that carries weight.",
     "zh": "A 终于严格高于 B 之进程，三步时权重为 27 中之 8，四步时为 81 中之 48：此份额在这两个时限之间上升，且为正。论证而得、Lean 未陈述：在权重为 2^n 的全升进程上，A 在每一时限都终于高于 B（9^n > 5^n），故较大几何块之领先并不在每一有权重的进程上。"
    },
-   "extent": "some",
+   "extent": "positive-share",
    "basis": "example",
    "declarations": [
     "Becoming.RuinAndTime.above_start_rises"
@@ -174,7 +174,7 @@
     "en": "The two have equal weighted endpoint sums at every horizon.",
     "zh": "二者在每一时限都有相等的加权终点和。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.RuinAndTime.mean_max_tie"
@@ -308,7 +308,7 @@
     "en": "In natural-number subtraction the stake 0 satisfies 3·0 = 3·(1−2), while its scaled block 3^3·G(3,3) is strictly below 3^3·G(2,4).",
     "zh": "在自然数减法中，押注 0 满足 3·0 = 3·(1−2)，而其缩放几何块 3^3·G(3,3) 严格低于 3^3·G(2,4)。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.RuinAndTime.kelly_equality_fails_below_even"
@@ -353,7 +353,7 @@
     "en": "At every horizon n, the courses reaching 2^n times Kelly wealth weigh exactly 1/2^n of the whole, so the numeraire bound holds with equality at r = 2^n.",
     "zh": "在每一时限 n，达到凯利财富 2^n 倍之进程，其权重恰为全体的 1/2^n，故计价界在 r = 2^n 处取等。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.RuinAndTime.numeraire_attained",
@@ -375,7 +375,7 @@
     "en": "At c = 0, twice the weight of the courses meeting the threshold at r = 2 exceeds the whole 2; at stake 2 out of 1, three times the weight meeting it at r = 3 exceeds 2. The numeraire bound fails in both.",
     "zh": "在 c = 0 时，于 r = 2 达到门槛之进程权重的两倍超过全体 2；在一中押二时，于 r = 3 达到门槛之权重的三倍超过 2。两者中计价界皆不成立。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.RuinAndTime.numeraire_walls"
@@ -396,7 +396,7 @@
     "en": "The surviving share with one draw used twice is strictly larger than with fresh draws (the Lean states the strict inequality; computed, 2/3 against 4/9).",
     "zh": "一次抽取用两遍时的存活份额严格大于重新抽取时（Lean 陈述此严格不等式；计算得 2/3 对 4/9）。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.RuinAndTime.boundaries"

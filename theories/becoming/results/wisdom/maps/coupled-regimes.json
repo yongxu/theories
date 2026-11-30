@@ -50,7 +50,7 @@
     "en": "One constructed pair: the first's giving does not rise with what is left; the coupled step keeps a band up to two; the first does not end from two and nothing, nor the second from nothing and two; from two and two both end, though two and nothing lies below two and two. With the band at two, the first's threshold is two with its partner at nothing and three with its partner at two: it rises with the partner.",
     "zh": "一个构造的对：第一个的所给不随所余而升；耦合之步保持至二的带；第一个自二与无不终结，第二个自无与二亦不终结；自二与二两者皆终结，而二与无在二与二之下。带为二时，第一个的阈值在伙伴为无时为二，伙伴为二时为三：随伙伴上升而升。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.RegimeMargin.Coupled.MutualInhibition.first",
@@ -204,7 +204,7 @@
     "en": "One constructed run: the first's giving does not rise with what is left, the band up to two is kept, and the run is not still from any step.",
     "zh": "一个构造的运行：第一个的所给不随所余而升，至二的带得保持，运行自任何一步起皆不静止。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.RegimeMargin.Coupled.alternation_never_rests",
@@ -249,7 +249,7 @@
     "en": "One constructed pair: each alone ends from every level (the first from any level with the second at nothing, the second from any level with the first at nothing); yet the run from two and three is at two and three and at three and two in turn at every step, stays within three, neither condition ever ends, and the run is not still from any step.",
     "zh": "一个构造的对：各自单独自每个水平终结（第二个为无时第一个自任何水平终结，第一个为无时第二个自任何水平终结）；而自二与三出发的运行每步在二与三、三与二之间交替，留在三之内，两个条件皆永不终结，运行自任何一步起皆不静止。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.RegimeMargin.Coupled.Relay.first",

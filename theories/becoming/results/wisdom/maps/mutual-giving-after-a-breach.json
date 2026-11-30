@@ -423,7 +423,7 @@
     "en": "Of the whole weight 256, 25 ends at mutual giving after round two and 219 misses mutual giving after both rounds.",
     "zh": "整体权重 256 中，25 在第二轮后止于相互给予，219 在两轮之后都错过相互给予。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.PairForgiveness.frozen_counts"

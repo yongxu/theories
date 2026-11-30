@@ -164,7 +164,7 @@
     "en": "The takes at steps 0 to 4 are 1, 2, 4, 2, 0 and the reserves 5, 5, 4, 1, 0. The request first exceeds reserve plus b at step 3. At step 4 the course is released with success nine and reserve zero. It is at its full starting state at steps 9 and 18. The take falls from four to two, from step 2 to step 3, while one reserve unit remains.",
     "zh": "第 0 至 4 步的所取为 1、2、4、2、0，储备为 5、5、4、1、0。请求在第 3 步首次超过储备加 b。第 4 步进程处于释放，成功为九，储备为零。它在第 9 步与第 18 步处于完整起始状态。所取自第 2 步到第 3 步由四降为二，此时尚余一单位储备。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.Reversal.frozen_run",
@@ -186,7 +186,7 @@
     "en": "The takes at steps 0 to 4 are 1, 2, 4, 7, 0 and the reserves 10, 10, 9, 6, 0: the take rises at every step up to step 3 and first falls, to zero, at step 4, when the reserve is empty.",
     "zh": "第 0 至 4 步的所取为 1、2、4、7、0，储备为 10、10、9、6、0：所取直到第 3 步每步上升，在第 4 步储备耗尽时首次下降，降为零。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.Reversal.rises_until_empty"
@@ -207,7 +207,7 @@
     "en": "From step 4 on, at every step, the course is released with success nine and reserve zero.",
     "zh": "自第 4 步起，每一步进程都处于释放，成功为九，储备为零。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.Reversal.empty_absorbs"
@@ -228,7 +228,7 @@
     "en": "From step 9 on, at every step, the course is released with success zero and reserve five.",
     "zh": "自第 9 步起，每一步进程都处于释放，成功为零，储备为五。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.Reversal.refilled_absorbs",
@@ -250,7 +250,7 @@
     "en": "At step 4 the course is released with success nine and reserve zero; at step 9 it is drawing again with success nine and reserve five, which is not its starting state.",
     "zh": "第 4 步进程处于释放，成功为九，储备为零；第 9 步它重新汲取，成功为九，储备为五，这不是其起始状态。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.Reversal.uncleared_restart"

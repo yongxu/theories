@@ -146,7 +146,7 @@
     "en": "The step keeps every level up to three within three. The run from one goes to three, then two, and is back at one at the third step; it is at one at every third step and at neither of steps one and two. The step neither keeps nor reverses the order of the band: one below two goes to three and one, and two below three goes to one and two.",
     "zh": "该步使三以下每个水平保持在三之内。自一出发的运行到三、再到二，第三步回到一；它在每个第三步处于一，而在第一、第二步都不处于一。该步既不保持也不反转带上的次序：一低于二，被带到三与一；二低于三，被带到一与二。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.RunTurns.ThreeCycle.giving",

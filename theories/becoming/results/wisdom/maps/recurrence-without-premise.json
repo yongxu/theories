@@ -19,7 +19,7 @@
     "en": "No configuration returns, so no course ever is at a returning configuration. The law merges no two configurations, zero cannot be had one step on, and every course rises at every step.",
     "zh": "没有构型复归，故没有进程曾处于复归构型。此律不合并任何两个构型，零不能在一步之后得到，每个进程每一步都上升。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.Law.succ_open",

@@ -154,7 +154,7 @@
     "en": "The majority's error mass is 1, the whole weight (0+1)^3 = 1, and the exponential bound 2q·(4pq)^k = 0 lies strictly below it.",
     "zh": "多数之错误质量为 1，即全部权重 (0+1)^3 = 1；指数界 2q·(4pq)^k = 0 严格低于它。"
    },
-   "extent": "some",
+   "extent": "every-weighted",
    "basis": "example",
    "declarations": [
     "Becoming.JudgingTogether.tail_bound_fails",
@@ -199,7 +199,7 @@
     "en": "The majority errs on 9 of 27 for the copies, 7 of 27 for the independent bits, and 16 of 54 for the mixture, while each of the three judges in the mixture errs on 18 of 54. Argued, not stated in Lean: each judge also errs on 9 of 27 in the copies and in the independent bits (its bit is an error on weight 1·3·3), so equal individual error leaves the majority's error undetermined.",
     "zh": "多数之出错：抄本为 27 中之 9，独立位为 27 中之 7，混合为 54 中之 16；而混合中三名判断者各在 54 中错 18。论证而得、Lean 未陈述：在抄本与独立位中，每名判断者亦各在 27 中错 9（其位出错之权重为 1·3·3），故个体错误相等，并不决定多数之错误。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.JudgingTogether.mixture_wall"
@@ -220,7 +220,7 @@
     "en": "The courses with at least one error weigh 5 of 9. Argued, not stated in Lean: one judge errs on 1 of 3, that is 3 of 9, so this two-judge rule errs more than one judge.",
     "zh": "至少有一个错误的进程权重为 9 中之 5。论证而得、Lean 未陈述：单个判断者在 3 中错 1，即 9 中之 3，故此二人规则比单个判断者错得更多。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.JudgingTogether.competence_and_tie_walls",
@@ -242,7 +242,7 @@
     "en": "Pairwise majority puts A over B, B over C and C over A, each two ballots to one, and the pairwise majority relation is not transitive.",
     "zh": "两两多数使 A 胜 B、B 胜 C、C 胜 A，各以二比一；两两多数关系不具传递性。"
    },
-   "extent": "some",
+   "extent": "every",
    "basis": "example",
    "declarations": [
     "Becoming.JudgingTogether.majority_cycle"
