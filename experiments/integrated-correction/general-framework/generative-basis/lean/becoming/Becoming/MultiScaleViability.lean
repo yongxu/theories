@@ -17,6 +17,11 @@ This module supplies:
 * `lax_kernel_of_certificate`, `lax_kernel_of_kernel`, and `lax_keptFor_linear`: infinite-horizon
   and finite-horizon viability transfer for arbitrary `Becoming.Strict σ` (including `σ 0 > 0`),
   specialized directly from `Becoming.Viability.{epochTrace, blockAdvance, blockTraceBound}`.
+* `PathLaxSim`, `LaxSim.toPath` and `path_lax_kernel_of_certificate`: the excursion inside a
+  block measured against a macro path `mid q i` instead of the block-start macro state `q`,
+  with the start's macro epoch a premise in place of `epoch_proj`, and a margin asked only at
+  offsets inside a block. `lax_kernel_of_certificate` is the case of the constant path
+  (`LaxSim.toPath`).
 * `LaxSim.certifiedSet`, `LaxSim.certifiedSet_start`, `LaxSim.certifiedSet_invariant` and
   `LaxSim.unit_stride_certificate`: at block stride one (`σ (k + 1) = σ k + 1`), the fine states
   within `Δ` of a macro certificate form a fine `Viability.Certificate`.
@@ -261,11 +266,99 @@ theorem advance_blocks {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
 
 end LaxSim
 
+/-! ## Lax simulation with the excursion measured against a macro path -/
+
+/-- Lax `(π, σ)`-viability simulation whose excursion inside a block is measured against a
+macro path `mid q i` (`i` fine steps into the block from the block-start macro state `q`)
+instead of `q` itself. Its fields are those of `LaxSim` with `mid` added, the excursion
+measured against `mid q w₁.length`, and two fields dropped: `epoch_proj` (the start's macro
+epoch is a premise of `path_lax_kernel_of_certificate` instead, so `EpochQ` may carry a set
+that only the macro steps keep) and `β_ge_id`. -/
+structure PathLaxSim {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
+    (P : Process S A) (R : Process Q B)
+    (π : S → Q) (σ : Nat → Nat) (M : SlackDist Q) where
+  strict : Strict σ
+  Epoch : Nat → S → Prop
+  EpochQ : Nat → Q → Prop
+  epoch_step : ∀ t s a s', Epoch t s → P.step s a s' → Epoch (t + 1) s'
+  α : Nat → Nat
+  β : Nat → Nat
+  α_mono : ∀ {r₁ r₂}, r₁ ≤ r₂ → α r₁ ≤ α r₂
+  β_mono : ∀ {r₁ r₂}, r₁ ≤ r₂ → β r₁ ≤ β r₂
+  ε : Nat
+  η : Nat
+  mid : Q → Nat → Q
+  sim_block : ∀ k s q r w s',
+    Epoch (σ k) s → EpochQ k q → M.d (π s) q ≤ r →
+    w.length = σ (k + 1) - σ k → Trace P s w s' →
+    ∃ b q', R.step q b q' ∧ EpochQ (k + 1) q' ∧ M.d (π s') q' ≤ α r + ε
+  excursion : ∀ k s q r w₁ u,
+    Epoch (σ k) s → EpochQ k q → M.d (π s) q ≤ r →
+    w₁.length < σ (k + 1) - σ k → Trace P s w₁ u →
+    M.d (π u) (mid q w₁.length) ≤ β r + η
+
+/-- A `LaxSim` read as a `PathLaxSim` with the constant path `mid q _ := q`. -/
+def LaxSim.toPath {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
+    {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
+    (sim : LaxSim P R π σ M) : PathLaxSim P R π σ M where
+  strict := sim.strict
+  Epoch := sim.Epoch
+  EpochQ := sim.EpochQ
+  epoch_step := sim.epoch_step
+  α := sim.α
+  β := sim.β
+  α_mono := sim.α_mono
+  β_mono := sim.β_mono
+  ε := sim.ε
+  η := sim.η
+  mid q _ := q
+  sim_block := sim.sim_block
+  excursion := sim.excursion
+
 /-! ## Viability kernel transfer theorems -/
+
+/-- **Certificate transfer with the excursion measured against a macro path**: a macro
+`Viability.Certificate` of `R`, absorption `sim.α Δ + sim.ε ≤ Δ`, the start in the fine epoch at
+`σ 0` and in the macro epoch at `0`, the start's macro value in the certificate's set, and a
+margin giving `guardS u` whenever `π u` is within `sim.β Δ + sim.η` of `sim.mid q i` for a
+guarded `q` and an offset `i` inside some block, give a fine `Viability.Kernel` of `guardS`. The
+margin is asked only at offsets `i < σ (k + 1) - σ k`, the offsets the excursion field produces.
+Proved by `Viability.blockTraceBound`. -/
+theorem path_lax_kernel_of_certificate {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
+    {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
+    (sim : PathLaxSim P R π σ M)
+    {guardQ : Q → Prop} {K : Q → Prop} {guardS : S → Prop}
+    (cert : Viability.Certificate R guardQ K)
+    (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ)
+    (margin : ∀ q i u, guardQ q → (∃ k, i < σ (k + 1) - σ k) →
+      M.d (π u) (sim.mid q i) ≤ sim.β Δ + sim.η → guardS u)
+    {s₀ : S} (epoch₀ : sim.Epoch (σ 0) s₀) (epochQ₀ : sim.EpochQ 0 (π s₀))
+    (init : K (π s₀)) :
+    Viability.Kernel P guardS s₀ := by
+  intro t ⟨w, tr⟩
+  obtain ⟨k, q_k, bs, _, _, _, _, trR, j, i, hi, d_ex⟩ :=
+    Viability.blockTraceBound
+      (near := fun s q r => M.d (π s) q ≤ r) (gain := fun x => sim.α x + sim.ε)
+      (after := fun u q r =>
+        ∃ k i, i < σ (k + 1) - σ k ∧ M.d (π u) (sim.mid q i) ≤ sim.β r + sim.η)
+      (strict_mono_le sim.strict)
+      (fun n => block_of_strict sim.strict (Nat.le_add_right (σ 0) n))
+      (fun ep step => sim.epoch_step _ _ _ _ ep step)
+      sim.sim_block
+      (fun k s q r w₁ u ep epQ d_le lt tr₁ =>
+        ⟨k, w₁.length, lt, sim.excursion k s q r w₁ u ep epQ d_le lt tr₁⟩)
+      epoch₀ epochQ₀ (Nat.le_of_eq (M.refl (π s₀))) tr
+  have hbound : Viability.iterMap (fun x => sim.α x + sim.ε) k 0 ≤ Δ :=
+    Viability.natOrderedScale.iterMap_le_of_absorb
+      (fun h => Nat.le_trans (Nat.add_le_add_right (sim.α_mono h) sim.ε) absorb) k (Nat.zero_le Δ)
+  exact margin q_k i t (cert.within q_k (cert.closed.reach ⟨bs, trR⟩ init)) ⟨j, hi⟩
+    (Nat.le_trans d_ex (Nat.add_le_add_right (sim.β_mono hbound) sim.η))
 
 /-- **Infinite-horizon certificate transfer**: a macro `Viability.Certificate` plus slack
     absorption `sim.α Δ + sim.ε ≤ Δ` and guard margin certifies a fine `Viability.Kernel`,
-    for any `Becoming.Strict σ` (including `σ 0 > 0`). -/
+    for any `Becoming.Strict σ` (including `σ 0 > 0`). Proved as
+    `path_lax_kernel_of_certificate` at the constant path `sim.toPath`, with the start's macro
+    epoch from `epoch_proj`. -/
 theorem lax_kernel_of_certificate {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
     (sim : LaxSim P R π σ M)
@@ -274,22 +367,9 @@ theorem lax_kernel_of_certificate {S : Type u} {A : Type v} {Q : Type w} {B : Ty
     (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ)
     (margin : ∀ q u, guardQ q → M.d (π u) q ≤ sim.β Δ + sim.η → guardS u)
     {s₀ : S} (epoch₀ : sim.Epoch (σ 0) s₀) (init : K (π s₀)) :
-    Viability.Kernel P guardS s₀ := by
-  intro t ⟨w, tr⟩
-  obtain ⟨k, q_k, bs, _, _, _, _, trR, d_ex⟩ :=
-    Viability.blockTraceBound
-      (near := fun s q r => M.d (π s) q ≤ r) (gain := fun x => sim.α x + sim.ε)
-      (after := fun u q r => M.d (π u) q ≤ sim.β r + sim.η)
-      (strict_mono_le sim.strict)
-      (fun n => block_of_strict sim.strict (Nat.le_add_right (σ 0) n))
-      (fun ep step => sim.epoch_step _ _ _ _ ep step)
-      sim.sim_block sim.excursion epoch₀ (sim.epoch_proj 0 s₀ epoch₀)
-      (Nat.le_of_eq (M.refl (π s₀))) tr
-  have hbound : Viability.iterMap (fun x => sim.α x + sim.ε) k 0 ≤ Δ :=
-    Viability.natOrderedScale.iterMap_le_of_absorb
-      (fun h => Nat.le_trans (Nat.add_le_add_right (sim.α_mono h) sim.ε) absorb) k (Nat.zero_le Δ)
-  exact margin q_k t (cert.within q_k (cert.closed.reach ⟨bs, trR⟩ init))
-    (Nat.le_trans d_ex (Nat.add_le_add_right (sim.β_mono hbound) sim.η))
+    Viability.Kernel P guardS s₀ :=
+  path_lax_kernel_of_certificate sim.toPath cert Δ absorb
+    (fun q _ u hq _ hd => margin q u hq hd) epoch₀ (sim.epoch_proj 0 s₀ epoch₀) init
 
 /-- **Infinite-horizon kernel transfer** directly from `Viability.Kernel R guardQ (π s₀)`. -/
 theorem lax_kernel_of_kernel {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
