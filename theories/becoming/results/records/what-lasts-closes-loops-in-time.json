@@ -10,8 +10,8 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-30T09:30:00+00:00",
   "statement": {
-    "en": "In a list with a member, closed under feeding, each member consuming at every step of a stretch a required condition that balances and falls by less than w across any w steps, every window of length·w steps of the stretch holds a loop of feeding in time. The stretch cannot be shorter, at any length.",
-    "zh": "在有成员且在供给下闭合的列表中，若每个成员在区间每一步都消耗一项所需条件，此条件平衡且任意 w 步中下降少于 w，则区间内每个 length·w 步的窗口都含一个时间中的供给之环。在任何成员数下区间都不可更短。"
+    "en": "In a list with a member, closed under feeding, each member consuming at every step of a stretch a required condition that balances and falls by less than w across any w steps, every window of length·w steps of the stretch holds a loop of feeding in time. The bound is exact at every positive length.",
+    "zh": "在有成员且在供给下闭合的列表中，若每个成员在区间每一步都消耗一项所需条件，此条件平衡且任意 w 步中下降少于 w，则区间内每个 length·w 步的窗口都含一个时间中的供给之环。在任何正的成员数下此界都恰好。"
   },
   "laws": [
     {
@@ -43,6 +43,14 @@
       "declarations": [
         "Becoming.WhatLasts.lasting_composition_plural_loops_in_time",
         "Becoming.WhatLasts.steady_pair_loops_in_time"
+      ]
+    },
+    {
+      "en": "Where a condition balances and is given no more than is taken from it at each step, its level never rises above its start; so a composition with no net gain on its consumed conditions, starting at most at S, closes a loop in time within the first length·(S+1) steps.",
+      "zh": "若某条件每步平衡且所受不多于所取，其水平从不升过起点；故所耗条件无净增、起始至多为 S 的组合，在前 length·(S+1) 步内闭合一个时间之环。",
+      "declarations": [
+        "Becoming.WhatLasts.levels_kept_of_no_gain",
+        "Becoming.WhatLasts.loop_in_time_within_of_no_gain"
       ]
     }
   ],
@@ -94,8 +102,8 @@
       "kind": "scope"
     },
     {
-      "en": "In the capacity form the stretch length·(cap+1) cannot be one step shorter at any number of members; a longer stretch meeting the premises is not shown to have a shorter window without a loop, nor the window form exact at other w.",
-      "zh": "容量形式中，任何成员数下区间 length·(cap+1) 都不能缩短一步；未证明在更长区间上满足前提者存在更短而无环的窗口，也未证明窗口形式在其他 w 下恰好。",
+      "en": "In the capacity form length·(cap+1) cannot be one step shorter at any positive number of members, and so length·w at every w ≥ 1 (argued, through keeps_of_capped); a longer stretch is not shown to have a shorter loop-free window.",
+      "zh": "容量形式中，任何正的成员数下 length·(cap+1) 都不能缩短一步，故每个 w ≥ 1 的 length·w 亦然（经 keeps_of_capped 论证）；未证明更长区间存在更短而无环的窗口。",
       "kind": "scope"
     },
     {
@@ -136,13 +144,25 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "detail": {
-        "en": "n formations round a circle, each refilling the next with cap+1 once a round, meet every premise of the capacity form for n·(cap+1)−1 steps with no loop in time at any steps: the bound is attained at every number of members.",
-        "zh": "n 个形成围成一圈，每轮各以 cap+1 补给下一个，在 n·(cap+1)−1 步内满足容量形式的所有前提，在任何步上都没有时间之环：此界在任何成员数下都被取到。"
+        "en": "n formations round a circle, each giving cap+1 to the next one's condition at every (cap+1)-th step, all at the same steps, n−1 times in all, meet every premise of the capacity form but its length for n·(cap+1)−1 steps with no loop in time: the bound is attained at every positive number of members.",
+        "zh": "n 个形成围成一圈，每隔 cap+1 步各以 cap+1 补给下一个（同步进行），共 n−1 次，在 n·(cap+1)−1 步内满足容量形式除长度外的全部前提，且无时间之环：此界在任何正的成员数下都被取到。"
       },
       "declarations": [
         "Becoming.WhatLasts.rotation_without_loop_in_time",
         "Becoming.WhatLasts.Rotation.chain",
         "Becoming.WhatLasts.Rotation.clock"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "detail": {
+        "en": "Two formations each giving two units to the other's condition and taking one of their own close a loop in time from every step while their conditions rise past every bound: a loop keeps no capacity.",
+        "zh": "两个形成各给对方条件两单位、取自身条件一单位，自每一步起闭合时间之环，而其条件升过一切界：环并不保持容量。"
+      },
+      "declarations": [
+        "Becoming.WhatLasts.loop_without_capacity",
+        "Becoming.WhatLasts.Growing.flow",
+        "Becoming.WhatLasts.Growing.web"
       ]
     }
   ],
@@ -155,8 +175,8 @@
     "zh": "暂存构建已编译 Becoming.FiniteCycles（8 项定理、12 项声明）与 Becoming.WhatLasts（50 项定理、63 项声明），公理列表均为空；生成常量的环境审计只放行此前已有的 DrawGate.mk.injEq（依赖 propext）。两次独立审读核对了每条陈述与其表述，所见均已采纳。回执与源码绑定留待下一班列车。此后 EV21 扩展了两个模块（13 与 59 项定理），其暂存构建编译，公理列表为空。"
   },
   "next_delta": {
-    "en": "Whether a stretch longer than the bound always has its loops sooner; how often a composition can go unfed and still renew. Draining or renewing is in a-composition-runs-down-or-renews-in-time.",
-    "zh": "长于此界的区间是否总更早有环；组合能多少次未受供给而仍更新。耗尽或更新见 a-composition-runs-down-or-renews-in-time。"
+    "en": "Whether a composition's own giving builds a capacity (one that rises, not one assumed or kept by no net gain); whether a stretch longer than the bound has its loops sooner. Draining or renewing is in a-composition-runs-down-or-renews-in-time.",
+    "zh": "组合自身的给予是否建立容量（会上升的，而非假定或因无净增而保持的）；长于此界的区间是否更早有环。耗尽或更新见 a-composition-runs-down-or-renews-in-time。"
   },
   "correspondence": {
     "en": "To read the theorem on a living composition (the members of a metabolic network, the species of an ecosystem, the parties to an exchange) a reader must recognise discrete steps, closure under feeding, balance, each member consuming a required condition at every step, and a bounded store on each consumed condition, or more weakly that none falls by w across w steps. Then meeting these for length·w steps or longer requires a loop in time: some member's giving is followed, through later givings, by a giving to a condition that member requires, and every member is reached from such a loop; where none gives to the condition it consumes, each link runs between distinct members. Which units pass is not traced. As a reading, not a derivation, this stands beside the cycling of matter in ecosystems and hypercycles (Eigen and Schuster); the theorem has no catalysis or fitness relation. Against the reading: a composition recognised as meeting the premises through length·w steps with no such returning chain of givings would show a premise misrecognised (an outside feeder, an unbalanced flow, an unbounded store).",
@@ -237,7 +257,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "52bedf74687cb2a368e5404b73258f6ed0d3a7283b2940f2e2f02b5f79144bbb",
+      "sha256": "6681ce57cfb0686c56c66decab84439c8b6fcd1480424ff424398d926c03113f",
       "declarations": [
         "Becoming.WhatLasts.FeedsBefore",
         "Becoming.WhatLasts.LoopInTime",
@@ -262,7 +282,12 @@
         "Becoming.WhatLasts.Rotation.chain",
         "Becoming.WhatLasts.Rotation.clock",
         "Becoming.WhatLasts.Rotation.flow",
-        "Becoming.WhatLasts.Rotation.web"
+        "Becoming.WhatLasts.Rotation.web",
+        "Becoming.WhatLasts.loop_without_capacity",
+        "Becoming.WhatLasts.levels_kept_of_no_gain",
+        "Becoming.WhatLasts.loop_in_time_within_of_no_gain",
+        "Becoming.WhatLasts.Growing.flow",
+        "Becoming.WhatLasts.Growing.web"
       ]
     },
     {
@@ -306,8 +331,8 @@
       "zh": "2026年11月30日，EV22 以单独记录表明：环只需闭合、每个成员全程需要其条件，以及在每窗口受供给，否则某成员未受供给；就已证实的耗尽而言，问题仍未定。"
     },
     {
-      "en": "30 November 2026. At Ren's word \"Yes, please claim them. Keep pushing frontier.\", row EV23 showed the bound exact at every number of members by a rotation round a circle.",
-      "zh": "2026年11月30日，依 Ren“请认领它们，继续推进前沿”之言，EV23 以绕圈轮转之例表明此界在任何成员数下都恰好。"
+      "en": "30 November 2026. At Ren's word \"Yes, please claim them. Keep pushing frontier.\", row EV23 showed the bound exact at every positive number of members by a rotation round a circle, that a loop keeps no capacity, and that no net gain keeps the starting stock as one.",
+      "zh": "2026年11月30日，依 Ren \"Yes, please claim them. Keep pushing frontier.\" 之言，EV23 以绕圈轮转之例表明此界在任何正的成员数下都恰好，表明环不保持容量，且无净增则保持起始存量为容量。"
     }
   ]
 }

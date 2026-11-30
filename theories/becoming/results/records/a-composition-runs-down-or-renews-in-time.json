@@ -45,8 +45,8 @@
       ]
     },
     {
-      "en": "Where members consume, a condition given nothing while it is taken from is drawn down, taken from more than it is given to at each step; so at every window size some member's condition is drawn down across a window, or loops in time close. A certified drain is drawn down on its gated steps before its deadline.",
-      "zh": "若成员在消耗，被汲取而无所受的条件即被耗下：每步所取多于所受；故在每个窗口大小，或某成员的条件在某窗口间被耗下，或时间之环闭合。已证实的耗尽在其截止前的达门之步上被耗下。",
+      "en": "Where members consume, a condition given nothing while it is taken from is drawn down; so at every window size some member's condition is drawn down across a window, or loops in time close: the weaker form of the unfed dichotomy. A certified drain is drawn down on its gated steps before its deadline.",
+      "zh": "若成员在消耗，被汲取而无所受的条件即被耗下；故在每个窗口大小，或某成员的条件在某窗口间被耗下，或时间之环闭合：此为未受供给二分的较弱形式。已证实的耗尽在其截止前的达门之步上被耗下。",
       "declarations": [
         "Becoming.WhatLasts.drawn_down_or_renewed",
         "Becoming.WhatLasts.DrawGate.DrainedBy.drawn_down"
@@ -61,8 +61,8 @@
   ],
   "does_not_show": [
     {
-      "en": "A certified drain (DrawGate.DrainedBy) is drawn down on its gated steps, so it falls on the first side of drawn_down_or_renewed; a drawn-down window is not shown to be certified by a kind and a gate.",
-      "zh": "已证实的耗尽（DrawGate.DrainedBy）在其达门之步上被耗下，故落在 drawn_down_or_renewed 的第一边；未证明被耗下的窗口可由某类与某门证实。",
+      "en": "A certified drain is drawn down on its gated steps before its deadline; where its condition is a member's consumed condition and such a window lies in the stretch, it witnesses the first side. A drawn-down window is not shown certified.",
+      "zh": "已证实的耗尽在截止前的达门之步上被耗下；若其条件为某成员所耗条件且此窗口落在区间内，即为第一边的见证。未证明被耗下的窗口可被证实。",
       "kind": "scope"
     },
     {
@@ -143,8 +143,8 @@
     {
       "id": "a-certified-drain-lets-nothing-outlast-its-stock",
       "detail": {
-        "en": "Certified drains, drawn down on their gated steps and so on the first side of drawn_down_or_renewed.",
-        "zh": "已证实的耗尽：在达门之步上被耗下，故在 drawn_down_or_renewed 的第一边。"
+        "en": "Certified drains, drawn down on their gated steps before their deadlines.",
+        "zh": "已证实的耗尽：在截止前的达门之步上被耗下。"
       }
     },
     {
@@ -159,7 +159,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "52bedf74687cb2a368e5404b73258f6ed0d3a7283b2940f2e2f02b5f79144bbb",
+      "sha256": "6681ce57cfb0686c56c66decab84439c8b6fcd1480424ff424398d926c03113f",
       "declarations": [
         "Becoming.WhatLasts.predecessorsWithin_of_fed",
         "Becoming.WhatLasts.unfed_or_renewed",
@@ -195,7 +195,7 @@
     },
     {
       "en": "30 November 2026. At Ren's word \"Yes, please claim them. Keep pushing frontier.\", row EV23 added the drawn-down form, where members consume, and showed a certified drain drawn down on its gated steps.",
-      "zh": "2026年11月30日，依 Ren“请认领它们，继续推进前沿”之言，EV23 加入成员消耗时的“被耗下”形式，并表明已证实的耗尽在达门之步上被耗下。"
+      "zh": "2026年11月30日，依 Ren \"Yes, please claim them. Keep pushing frontier.\" 之言，EV23 加入成员消耗时的“被耗下”形式，并表明已证实的耗尽在达门之步上被耗下。"
     }
   ]
 }
