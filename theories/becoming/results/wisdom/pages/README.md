@@ -78,7 +78,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Identification where bounded](identification-where-bounded.md) | 1 | 1 | 1 | 1 |
 | [Identity across steps](identity-across-steps.md) | 1 | 1 | 1 | 2 |
 | [Keeping widening is generation that loses nothing](keeping-widening-is-generation-losing-nothing.md) | 1 | 1 | 1 | 1 |
-| [Non-possessive generative coupling and the Love Field (L1-L3)](non-possessive-generative-coupling-and-love-field.md) | 1 | 1 | 1 | 1 |
+| [Non-possessive support (L1-L3)](non-possessive-support.md) | 1 | 1 | 1 | 1 |
 | [Normal forms of named exchanges need exactly decided apartness on the stretch](normal-forms-need-decided-apartness.md) | 1 | 1 | 1 | 1 |
 | [What one move ensures, and covering of moves](one-move-covering.md) | 1 | 1 | 1 | 1 |
 | [Rule revision and actual generation with open forms](open-form-realization-under-revision.md) | 1 | 1 | 1 | 1 |
