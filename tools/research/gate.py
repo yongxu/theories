@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The landing gate: the checks a change can reach, each run once per tree, heavy runs a few at a time.
+"""The landing gate: the checks a change can reach, each run once per tree and several at a time, heavy runs a few
+at a time.
 
 A check's result is a function of what it reads. So a landing runs only the checks whose inputs its changed
 paths touch (CHECKS), and a pass is kept with the tree it passed on: it holds again on the same tree, and on a
@@ -8,7 +9,9 @@ is still found) and the diff between them touches nothing the check reads. A cha
 the rules know selects every check, and a rule naming a path the tree lacks fails: a missing rule costs time,
 a stale one stops the gate, and neither lets a change past a check that reads it. Heavy runs, the core run and
 the render included (`gate.py hold`), take one of a few slots shared by every worktree of the repository; a slot
-is a lock the kernel frees when its holder dies.
+is a lock the kernel frees when its holder dies. The gate's own heavy checks are single processes, so they take
+slots of a second kind and do not queue behind a Lean run; a run does GATE_JOBS checks at once, and a check that
+fails beside others is run again alone before it counts.
 
 What writes (the core run, the render) runs before the gate and is committed; the strict check then fails on a
 page a render would change or a record bound to Lean bytes no receipt covers, and no cache here or in the
@@ -21,6 +24,8 @@ usage (from a clean worktree of the merged commit, never the shared checkout):
   python3 -B tools/research/gate.py plan [--base main] [--train BRANCH ...]
   python3 -B tools/research/gate.py run [--base main] [--full [--fresh]] [--only NAME ...] [--train BRANCH ...]
   python3 -B tools/research/gate.py hold -- COMMAND ...   run a heavy command in a slot (the core run, the render)
+settings: GATE_JOBS (checks one run does at once, 4), GATE_CHECK_SLOTS (heavy checks at once across worktrees, 4),
+GATE_SLOTS (runs held by `hold` at once, 2).
   python3 -B tools/research/gate.py restated [--base main]
   python3 -B tools/research/gate.py status
 """
@@ -28,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from functools import lru_cache
 from dataclasses import dataclass
@@ -238,6 +244,8 @@ TESTS = {
                        LEAN + '/**/*.lean', 'tools/publishing/build_site.py'),
     'test_moves': (),
     'test_navigation_pages': (RECORDS, DATA + 'law-families.json', DATA + 'shared-laws.json'),
+    # the periphery driver on a made-up manifest in a temporary folder; it runs no Lean and reads no live receipt
+    'test_periphery_driver': (LEAN + '/check_periphery.py',),
     # the tool's pure parts on made-up receipts and rows in temporary folders; it reads no live file
     'test_proof_uses': (),
     'test_registry': (RECORDS,),
@@ -407,6 +415,13 @@ CHECKS: tuple[Check, ...] = (
            '_process/research/2026-10-05-generative-foundation-review/root-foundation/development/one-unfolding-root/review-scripts/**',
            PACKET + '/check_dossiers.py'), derived='quoted_paths',
           note="quotations, Lean names and Lean blocks in the review packet's dossiers"),
+    # A refresh of a package receipt without its tamper suite rewrites `tampers_checked` to false, and records state
+    # tamper counts for those receipts. The check reads the manifest, the checkers (one that takes --with-tampers
+    # offers a suite) and their receipts; it runs no checker and no Lean.
+    Check('tampers', (*PY, LEAN + '/check_periphery.py', '--check-tampers'),
+          (LEAN + '/check_periphery.py', LEAN + '/periphery-manifest.json', LEAN + '/**/check_*.py', LEAN + '/**/*verification.json'),
+          note='every package checker that offers a tamper suite has a receipt saying the suite ran, so a refresh '
+               'that dropped the suite does not land unseen'),
 )
 CHECKS = CHECKS[:3] + test_checks() + CHECKS[3:]
 BY_NAME = {c.name: c for c in CHECKS}
@@ -685,18 +700,34 @@ def keep(check: Check, env: dict, seconds: float, ran_on: tuple):
 
 # --- slots -----------------------------------------------------------------------------------------------------
 
-def slot_count() -> int:
+# Two kinds of slot. A run slot is for what uses many cores, a Lean run or a render (`gate.py hold`): two keep the
+# machine at most full from this repository. A check slot is for one of the gate's heavy checks, each a single
+# process run at low priority: they are counted apart, so a gate does not wait behind a core run for a core it would
+# not have used. The settings: GATE_SLOTS, GATE_CHECK_SLOTS.
+SLOTS = {'run': ('slot', 'GATE_SLOTS', 2), 'check': ('check', 'GATE_CHECK_SLOTS', 4)}
+
+
+def _count(variable: str, default: int) -> int:
     try:
-        return max(1, int(os.environ.get('GATE_SLOTS', '2')))
+        return max(1, int(os.environ.get(variable, default)))
     except ValueError:
-        return 2
+        return default
+
+
+def slot_count(kind='run') -> int:
+    return _count(*SLOTS[kind][1:])
+
+
+def jobs_count() -> int:
+    """How many checks one gate run does at once; GATE_JOBS=1 runs them one after another, in order."""
+    return _count('GATE_JOBS', 4)
 
 
 def holders() -> list[dict]:
-    """What holds each slot now. A lock whose holder died is free: the kernel releases it."""
+    """What holds each slot now, of either kind. A lock whose holder died is free: the kernel releases it."""
     d = state_dir() / 'slots'
     out = []
-    for p in sorted(d.glob('slot-*.lock')) if d.is_dir() else []:
+    for p in sorted(q for prefix, _, _ in SLOTS.values() for q in d.glob(f'{prefix}-*.lock')) if d.is_dir() else []:
         with p.open('a+') as stream:
             try:
                 fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -711,12 +742,15 @@ def holders() -> list[dict]:
 
 
 @contextmanager
-def slot(label: str, wait=10.0):
-    """One of the slots, held while the body runs; a run identical to one held now (same tree, same command) is
-    refused rather than started twice."""
+def slot(label: str, wait=None, kind='run'):
+    """One of the slots of a kind, held while the body runs; a run identical to one held now (same tree, same
+    command) is refused rather than started twice. A taker that finds none free looks again every `wait` seconds:
+    ten for a run, two for a check, which ends sooner."""
     d = state_dir() / 'slots'
     d.mkdir(exist_ok=True)
-    me = {'pid': os.getpid(), 'run': label, 'root': str(ROOT), 'tree': tree()}
+    wait = (10.0 if kind == 'run' else 2.0) if wait is None else wait
+    prefix, count = SLOTS[kind][0], slot_count(kind)
+    me = {'pid': os.getpid(), 'run': label, 'kind': kind, 'root': str(ROOT), 'tree': tree()}
     waited, said = 0.0, -60.0
     while True:
         meta = (d / 'claim.lock').open('a+')
@@ -727,8 +761,8 @@ def slot(label: str, wait=10.0):
             raise ValueError(f'the same run is already in a slot (pid {twin.get("pid")}, {twin.get("root")}); '
                              'wait for it rather than starting a second copy')
         taken = None
-        for i in range(slot_count()):
-            stream = (d / f'slot-{i}.lock').open('a+')
+        for i in range(count):
+            stream = (d / f'{prefix}-{i}.lock').open('a+')
             try:
                 fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
@@ -752,7 +786,7 @@ def slot(label: str, wait=10.0):
                 stream.close()
             return
         if waited - said >= 60:
-            print(f'gate: waiting for a slot for {label} ({slot_count()} held: gate.py status)', file=sys.stderr, flush=True)
+            print(f'gate: waiting for a slot for {label} ({count} held: gate.py status)', file=sys.stderr, flush=True)
             said = waited
         time.sleep(wait)
         waited += wait
@@ -1216,7 +1250,7 @@ def run(base='main', full=False, fresh=False, only=None, checks=CHECKS, train=()
     chosen = planned['selected'] if not full else {c.name: {'paths': ['(full)']} for c in checks}
     if only:
         chosen = {n: v for n, v in chosen.items() if n in only}
-    results, failed = {}, []
+    results, failed, todo = {}, [], []
     logs = state_dir() / 'logs'
     logs.mkdir(exist_ok=True)
     for c in checks:
@@ -1228,21 +1262,59 @@ def run(base='main', full=False, fresh=False, only=None, checks=CHECKS, train=()
         if prior:
             results[c.name] = {'status': 'reused', 'from': prior.get('reused_across') or prior['tree'][:12], 'utc': prior['utc']}
             continue
-        log = logs / f'{c.name}-{tree()[:12]}.log'
+        results[c.name] = None  # its place, in the checks' order
+        todo.append((c, command, env))
+    began = tree()
+
+    def once(c: Check, command: list, log: Path) -> dict:
+        """One run of a check, its output in its log: the exit, the seconds it ran (a wait for a slot aside) and the
+        tree and commit it began on."""
         ran_on = (tree(), git('rev-parse', 'HEAD').strip())
-        start = time.monotonic()
 
         def execute():
+            start = time.monotonic()
             with log.open('w') as out:
-                return subprocess.run(['nice', '-n', '10', *command], cwd=ROOT, stdout=out, stderr=subprocess.STDOUT).returncode
+                code = subprocess.run(['nice', '-n', '10', *command], cwd=ROOT, stdout=out, stderr=subprocess.STDOUT).returncode
+            return code, time.monotonic() - start
         if c.heavy:
-            with slot(c.name):
-                code = execute()
+            with slot(c.name, kind='check'):
+                code, seconds = execute()
         else:
-            code = execute()
-        seconds = time.monotonic() - start
-        results[c.name] = {'status': 'passed' if code == 0 else 'failed', 'exit': code, 'seconds': round(seconds, 1),
+            code, seconds = execute()
+        return {'exit': code, 'seconds': round(seconds, 1), 'ran_on': ran_on}
+
+    def log_of(c: Check) -> Path:
+        return logs / f'{c.name}-{began[:12]}.log'
+
+    # Independent checks run at the same time: each reads the tree and writes only its own log. One that fails
+    # beside others is run again alone before it counts, since load or another check's passing files can redden it;
+    # what it did the first time stays in the result and in a log of its own.
+    jobs = min(jobs_count(), len(todo))
+    ran, refused = {}, None
+    if jobs > 1:
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            futures = {c.name: pool.submit(once, c, command, log_of(c)) for c, command, _ in todo}
+        for name, future in futures.items():
+            try:
+                ran[name] = future.result()
+            except ValueError as exc:  # a twin of a held run: said once the others have ended
+                refused = refused or exc
+        if refused:
+            raise refused
+    for c, command, env in todo:
+        log = log_of(c)
+        first = None
+        if jobs > 1 and ran[c.name]['exit'] != 0:
+            first = {'exit': ran[c.name]['exit'], 'seconds': ran[c.name]['seconds'], 'log': str(log.with_suffix('.first.log'))}
+            os.replace(log, first['log'])
+            ran[c.name] = once(c, command, log)
+        elif jobs <= 1:
+            ran[c.name] = once(c, command, log)
+        code, seconds, ran_on = ran[c.name]['exit'], ran[c.name]['seconds'], ran[c.name]['ran_on']
+        results[c.name] = {'status': 'passed' if code == 0 else 'failed', 'exit': code, 'seconds': seconds,
                            'log': str(log), 'reached_by': chosen[c.name].get('paths'), 'landings': chosen[c.name].get('landings')}
+        if first:
+            results[c.name]['beside_others'] = first
         if c.name == 'proof-uses' and code == 0:
             # A pass by the escape says its reason in the run's summary, beside the check's log, and is not kept: each
             # run of a landing let through runs the check and says so itself.
@@ -1254,9 +1326,11 @@ def run(base='main', full=False, fresh=False, only=None, checks=CHECKS, train=()
             keep(c, env, seconds, ran_on)
         if code != 0:
             failed.append(c.name)
+    alone = [name for name, r in results.items() if r.get('beside_others') and r['status'] == 'passed']
     note = ('A red under load: rerun that check alone (--only NAME) before calling it a failure. '
             'In a train, the landings listed under a failing check are the ones whose change reaches it.')
-    return (1 if failed else 0), {'tree': tree()[:12], 'base': base, 'full': full, 'results': results, 'failed': failed,
+    return (1 if failed else 0), {'tree': tree()[:12], 'base': base, 'full': full, 'jobs': jobs, 'results': results, 'failed': failed,
+                                  'passed_alone_after_a_red_beside_others': alone,
                                   'before_the_gate': planned['before_the_gate'], 'note': note if failed else None}
 
 
@@ -1435,7 +1509,8 @@ def push(tip='HEAD', base=None) -> tuple[int, dict]:
 def status() -> dict:
     d = state_dir()
     kept = {p.name: len(list(p.glob('*.json'))) for p in sorted((d / 'passes').glob('*'))} if (d / 'passes').is_dir() else {}
-    return {'slots': slot_count(), 'held': holders(), 'passes_kept': kept, 'dir': str(d)}
+    return {'slots': slot_count(), 'check_slots': slot_count('check'), 'jobs': jobs_count(), 'held': holders(),
+            'passes_kept': kept, 'dir': str(d)}
 
 
 def main(argv=None):

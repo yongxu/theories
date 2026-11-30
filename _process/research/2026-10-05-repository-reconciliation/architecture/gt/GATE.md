@@ -127,8 +127,8 @@ What this saves:
 
 `GATE_SLOTS` slots (two by default) are lock files under the common git directory, shared by this repository's worktrees; other repositories' runs take none, so the machine's load is still looked at before a heavy run. The kernel frees a slot's lock when its holder ends, so a dead process never blocks one. These take a slot:
 
-- **the gate's heavy checks**, the strict check and the tests;
-- **any heavy command run through `gate.py hold -- …`**, the core run and the render included.
+- **any heavy command run through `gate.py hold -- …`**, the core run and the render included;
+- **the gate's heavy checks**, the strict check and the tests, which since 30 November 2026 take slots of a second kind (§3.8).
 
 Checking for a twin and taking a slot are one step, under a short lock. A run identical to one already held, the same command on the same tree, is refused rather than started twice. `gate.py status` shows who holds what. The core checker uses half the cores by default, so two slots keep the machine at most full from this repository.
 
@@ -188,7 +188,51 @@ python3 -B tools/research/gate.py hold -- make research-render
 python3 -B tools/research/gate.py status
 ```
 
-Run it in the background with a log. A red under load is rerun alone (`--only NAME`) before it is called a failure, as the machine-wide practice asks. A report says which checks ran, which were reused and from which tree, and that the full set waits for the phase's end.
+Run it in the background with a log. A red under load is rerun alone before it is called a failure, as the machine-wide practice asks: a run of several checks at once does this itself (§3.8), and `--only NAME` does it by hand. A report says which checks ran, which were reused and from which tree, and that the full set waits for the phase's end.
+
+### 3.8 Checks at the same time (QL, 30 November 2026)
+
+**What was measured.** Train TR-30N carried eight payloads and took about 130 minutes from its claim to its gate, at loads of 9 to 60 (the times are those of its step logs, kept under `tmp/train-logs/` in the train's worktree while it stands, and of the commits on `claude/train-20261130-736719`).
+
+| Part of the train | Minutes | How it ran |
+|---|---|---|
+| Eight merges, with their joins | about 15 | by hand |
+| Core run on the combined tree | 5 | 916 Lean steps run, 1,076 reused |
+| Proof-use print, connectivity, shared laws, one receipt | about 10 | one after another; 5 of them waiting for a slot |
+| Records installed and re-pointed, counted figures, Chinese editions | about 20 | by hand, beside the next row |
+| 21 package receipts | about 43 | one package after another; about 30 of it repairing a shared Mathlib build that a `lake` run on the wrong toolchain had deleted |
+| Four tamper suites | 28 | one after another (565 s, 254 s and 246 s for three of them) |
+| Render | 3 | |
+| Full gate | about 17 of work | 55 checks, one at a time |
+
+The gate already ran only what a change reaches and kept its passes (§3.1, §3.2). It ran them one at a time, and its heavy checks, each a single process, shared two slots with the Lean runs, which use half the cores each.
+
+**What changed.** No check, and nothing a check verifies.
+
+- **A run does several checks at once**: `GATE_JOBS`, four by default (`make gate JOBS=N`). `GATE_JOBS=1` is the old run, one check after another in order.
+- **Slots of two kinds.** `gate.py hold` keeps the two run slots (`GATE_SLOTS`). The gate's heavy checks take check slots (`GATE_CHECK_SLOTS`, four by default, shared by this repository's worktrees), so a gate does not wait behind a core run for a core it would not use. Checks run at low priority, as before.
+- **A red beside others is run again alone before it counts.** Load, or a file another check writes and removes, can redden a check that passes alone. The result keeps the first run under `beside_others`, with a log of its own, and the run's summary lists every check that passed only alone (`passed_alone_after_a_red_beside_others`). A check that fails alone has failed.
+- **A pass is kept as before**: for the tree and commit the check began on, with the worktree clean, now looked at once the checks that ran together have ended.
+
+**The first real run (30 November 2026, this change's own landing, which reaches every check).** 57 checks at four at once took 10 minutes 46 seconds at loads of 26 to 43, where the checks' own times summed to 34 minutes: about a third of the time one after another would have taken under that load. No check failed beside others and passed alone. One, `test_universal_kernel_tampers`, failed both ways: it runs `lake env lean`, and the fresh worktree had no built libraries, so Lake first cloned the nine packages into it (686 MB, removed) and then found no `UniversalKernel`. With `.lake/packages` linked to the main checkout's and `lake +leanprover/lean4:v4.30.0-rc2 -d <the Lean folder> build UniversalKernel` (through `gate.py hold`, which runs from the repository root, so the folder is named), it passed alone. A worktree that will run the gate needs that link and build first; without the link the test clones the packages.
+
+### 3.9 Package receipts side by side, and tamper suites kept (QL, 30 November 2026)
+
+The package receipts and the four tamper suites were the largest part of TR-30N (§3.8): `check_periphery.py` ran one checker after another, without `--with-tampers`, so the four receipts that carried tamper evidence lost it and were run a second time by hand, one after another.
+
+**What the checkers already allow.** Every checker compiles through the core checker's step cache, which writes each step under a lock of its own and replaces files whole, and every Lean process takes one of the machine's Lean slots (`BECOMING_LEAN_SLOTS`), whichever checker starts it. A checker asks, for each module it inherits, for a passed receipt that binds the module's current bytes; any receipt that does so counts.
+
+**What changed, in `check_periphery.py`.**
+
+- **Checkers run side by side**: `--jobs`, three by default (`PERIPHERY_JOBS`); `--jobs 1` is the old run.
+- **A checker waits only for what it needs.** It waits for another selected checker where its last receipt reads a file of that package whose bytes have changed, since only that checker's new receipt may bind them. After a change to the core alone no checker waits. Where the ones left all wait for each other, the first in the manifest's order goes.
+- **A checker that fails is run once more after the others have ended.** OperationalSpace and GenerativeViability import each other's modules, so when both change the first to run fails for want of the other's receipt; this was a rerun by hand. The output keeps the first failure (`first_failures`, `failed_first_then_passed`). A single selected checker is not rerun.
+- **A tamper suite runs where the receipt being replaced says it ran** (`--tampers keep`, the default), in the same pass. `--tampers all` runs every suite a checker offers. `--tampers none` runs none and lists what it dropped; without it, a refresh that leaves `tampers_checked` false where it was true fails.
+- **`--check-tampers`** reads the receipts and fails where a checker offers a suite and its receipt does not say it ran. The gate runs it as the check `tampers`, reached by a change to a package receipt, a checker, the manifest or the driver.
+
+**Why the suites are not left for the phase's end.** Fifteen records name a tamper suite, most with its count (44/44, 24/24, 20/20, 14/14 and others), beside the receipt they are bound to. A receipt refreshed without its suite says `tampers_checked: false`, and a record re-pointed to it would then state a count the receipt does not carry. Leaving the suites for the phase's end needs the receipt to name the run its count comes from and the records to say so; that is a change to four checkers and to those records, not made here. Run side by side, the four suites take about as long as the longest of them, which was 1,112 s for ConcernEmergence at its last full run, against 28 minutes one after another on TR-30N plus the first pass without them.
+
+**What is checked.** The driver on a made-up manifest (`test_periphery_driver.py`, 14 tests: the order, a circle, the second pass, the three tamper settings, the audit), and three real checkers side by side on cached steps (FiniteProbKrylov, InterfaceBits, SurvivalDistinguishability: all passed, their receipts not kept). **Not run:** a real refresh after a Lean change, and the four tamper suites side by side; the times above are from receipts and logs, and the saving is an estimate until a train measures it.
 
 ## 4. Part 3: trains
 

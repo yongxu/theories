@@ -57,11 +57,11 @@ experiment-test:
 artifacts-check:
 	python3 -B -O tools/research/research.py artifacts --staged
 
-# A landing's gate: the checks its changed paths can reach, a pass kept per tree, heavy runs in the
-# slots this repository's worktrees share (tools/research/gate.py). FULL=1 runs every check, reusing only passes on
-# this same tree, at a phase's end and before a push; FRESH=1 with it reuses none.
+# A landing's gate: the checks its changed paths can reach, several at a time (JOBS=N, four by default), a pass kept
+# per tree, heavy runs in the slots this repository's worktrees share (tools/research/gate.py). FULL=1 runs every
+# check, reusing only passes on this same tree, at a phase's end and before a push; FRESH=1 with it reuses none.
 gate:
-	python3 -B tools/research/gate.py run --base $(or $(BASE),main) $(if $(FULL),--full,) $(if $(FRESH),--fresh,)
+	$(if $(JOBS),GATE_JOBS=$(JOBS) ,)python3 -B tools/research/gate.py run --base $(or $(BASE),main) $(if $(FULL),--full,) $(if $(FRESH),--fresh,)
 
 gate-plan:
 	python3 -B tools/research/gate.py plan --base $(or $(BASE),main)
