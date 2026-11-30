@@ -872,60 +872,60 @@ theorem pure_uniqueProductMarginal {n : Type*} [Fintype n] [DecidableEq n]
       (stateToDensity (densityToState (DensityState.pure ψ hψ)))).mat
   rw [stateToDensity_densityToState]
 
-/-- **Tier +1 Break 4 (`l3_no_universal_broadcasting_via_operational_dpi`):**
-Full Barnum pure-state no-broadcasting for every CPTP `KrausChannel ι (Fin 2) (Fin 2 × Fin 2)`,
-derived directly from the 5-line universal base-norm DPI (`OperationalSpace.no_broadcasting_of_dist_expansion`)
-and `PureMarginalFactorization.pure_both_marginals_eq_prod`. -/
-theorem l3_no_universal_broadcasting_via_operational_dpi {ι : Type*} [Fintype ι]
-    (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
-    ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True)
-      (krausOperationalChannel Φ) := by
-  have hexpand :
-      (quantumBaseNormSpace (Fin 2)).baseDist
-        (densityToState OperationalSpace.Quantum.zeroQubit).val
-        (densityToState plusState).val <
+/-- The product of two lifted density states in `quantumBipartiteComposite` is the lifted
+Kronecker product. -/
+theorem quantumBipartiteComposite_prodState_densityToState {m n : Type*} [Fintype m]
+    [DecidableEq m] [Fintype n] [DecidableEq n] (ρ : DensityState m) (σ : DensityState n) :
+    (quantumBipartiteComposite m n).prodState (densityToState ρ) (densityToState σ) =
+      densityToState (OperationalSpace.Quantum.prodDensity ρ σ) :=
+  State.ext (Subtype.ext rfl)
+
+/-- Cloning expands the distance of `|0⟩⟨0|` and `|+⟩⟨+|`: their base distance (`≤ 3/4`) is
+strictly below that of `|00⟩⟨00|` and `|++⟩⟨++|` (`≥ 6/7`). -/
+theorem quantum_baseDist_zeroQubit_plusState_expands :
+    (quantumBaseNormSpace (Fin 2)).baseDist
+        (densityToState OperationalSpace.Quantum.zeroQubit).val (densityToState plusState).val <
       (quantumBaseNormSpace (Fin 2 × Fin 2)).baseDist
         ((quantumBipartiteComposite (Fin 2) (Fin 2)).prodState
           (densityToState OperationalSpace.Quantum.zeroQubit)
           (densityToState OperationalSpace.Quantum.zeroQubit)).val
         ((quantumBipartiteComposite (Fin 2) (Fin 2)).prodState
           (densityToState plusState) (densityToState plusState)).val := by
-    have h1 : (quantumBaseNormSpace (Fin 2)).baseDist
-        (densityToState OperationalSpace.Quantum.zeroQubit).val
-        (densityToState plusState).val =
-      traceDist OperationalSpace.Quantum.zeroQubit plusState :=
-      quantum_baseDist_eq_traceDist OperationalSpace.Quantum.zeroQubit plusState
-    have h2 : (quantumBaseNormSpace (Fin 2 × Fin 2)).baseDist
-        ((quantumBipartiteComposite (Fin 2) (Fin 2)).prodState
-          (densityToState OperationalSpace.Quantum.zeroQubit)
-          (densityToState OperationalSpace.Quantum.zeroQubit)).val
-        ((quantumBipartiteComposite (Fin 2) (Fin 2)).prodState
-          (densityToState plusState) (densityToState plusState)).val =
-      traceDist
-        (OperationalSpace.Quantum.prodDensity
-          OperationalSpace.Quantum.zeroQubit OperationalSpace.Quantum.zeroQubit)
-        (OperationalSpace.Quantum.prodDensity plusState plusState) := by
-      have hp0 : (quantumBipartiteComposite (Fin 2) (Fin 2)).prodState
-          (densityToState OperationalSpace.Quantum.zeroQubit)
-          (densityToState OperationalSpace.Quantum.zeroQubit) =
-        densityToState (OperationalSpace.Quantum.prodDensity
-          OperationalSpace.Quantum.zeroQubit OperationalSpace.Quantum.zeroQubit) := by
-        dsimp only [quantumBipartiteComposite]
-        rw [stateToDensity_densityToState]
-      have hpp : (quantumBipartiteComposite (Fin 2) (Fin 2)).prodState
-          (densityToState plusState) (densityToState plusState) =
-        densityToState (OperationalSpace.Quantum.prodDensity plusState plusState) := by
-        dsimp only [quantumBipartiteComposite]
-        rw [stateToDensity_densityToState]
-      rw [hp0, hpp, quantum_baseDist_eq_traceDist]
-    rw [h1, h2]
-    linarith [OperationalSpace.Quantum.traceDist_zeroQubit_plusState_le,
-      OperationalSpace.Quantum.traceDist_prod_zeroQubit_plusState_ge]
-  exact no_broadcasting_of_dist_expansion (quantumBipartiteComposite (Fin 2) (Fin 2))
+  rw [quantum_baseDist_eq_traceDist, quantumBipartiteComposite_prodState_densityToState,
+    quantumBipartiteComposite_prodState_densityToState, quantum_baseDist_eq_traceDist]
+  linarith [OperationalSpace.Quantum.traceDist_zeroQubit_plusState_le,
+    OperationalSpace.Quantum.traceDist_prod_zeroQubit_plusState_ge]
+
+/-- **No cloning of `|0⟩⟨0|` and `|+⟩⟨+|` (`l3_no_cloning_zeroQubit_plusState`):**
+No CPTP `KrausChannel ι (Fin 2) (Fin 2 × Fin 2)` clones both states: a case of
+`OperationalSpace.no_cloning_of_product_dist_expansion` with
+`quantum_baseDist_zeroQubit_plusState_expands`. -/
+theorem l3_no_cloning_zeroQubit_plusState {ι : Type*} [Fintype ι]
+    (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
+    ¬ (Φ.applyDensity OperationalSpace.Quantum.zeroQubit =
+        OperationalSpace.Quantum.prodDensity OperationalSpace.Quantum.zeroQubit
+          OperationalSpace.Quantum.zeroQubit ∧
+       Φ.applyDensity plusState = OperationalSpace.Quantum.prodDensity plusState plusState) := by
+  rintro ⟨h0, h1⟩
+  refine no_cloning_of_product_dist_expansion (quantumBipartiteComposite (Fin 2) (Fin 2))
+    (krausOperationalChannel Φ) quantum_baseDist_zeroQubit_plusState_expands ⟨?_, ?_⟩
+  · rw [krausOperationalChannel_applyState, h0, quantumBipartiteComposite_prodState_densityToState]
+  · rw [krausOperationalChannel_applyState, h1, quantumBipartiteComposite_prodState_densityToState]
+
+/-- **Tier +1 Break 4 (`l3_no_universal_broadcasting_via_operational_dpi`):**
+Full Barnum pure-state no-broadcasting for every CPTP `KrausChannel ι (Fin 2) (Fin 2 × Fin 2)`,
+derived directly from the 5-line universal base-norm DPI (`OperationalSpace.no_broadcasting_of_dist_expansion`),
+`PureMarginalFactorization.pure_both_marginals_eq_prod` and
+`quantum_baseDist_zeroQubit_plusState_expands`. -/
+theorem l3_no_universal_broadcasting_via_operational_dpi {ι : Type*} [Fintype ι]
+    (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
+    ¬ StateBroadcastable (quantumBipartiteComposite (Fin 2) (Fin 2)) (fun _ => True)
+      (krausOperationalChannel Φ) :=
+  no_broadcasting_of_dist_expansion (quantumBipartiteComposite (Fin 2) (Fin 2))
     (fun _ => True) (krausOperationalChannel Φ) trivial trivial
     (pure_uniqueProductMarginal ket0 ket0_norm)
     (pure_uniqueProductMarginal plusVec plusVec_norm)
-    hexpand
+    quantum_baseDist_zeroQubit_plusState_expands
 
 /-! ## Section 5: Exact Commutative Downward Recovery (`L3` → `L2`) -/
 
