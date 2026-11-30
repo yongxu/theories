@@ -47723,8 +47723,7 @@
       "QuantumOperatorLayer.chi2_data_processing",
       "QuantumOperatorLayer.traceNorm_sq_le_chi2",
       "QuantumOperatorLayer.diagState_traceDist_eq_tvDist",
-      "QuantumOperatorLayer.petz_specializes_to_bayes_any",
-      "QuantumOperatorLayer.petz_specializes_to_bayes"
+      "QuantumOperatorLayer.petz_specializes_to_bayes_any"
     ],
     "base": "periphery",
     "hypotheses": [
@@ -47808,7 +47807,7 @@
         ]
       },
       {
-        "law": "QuantumOperatorLayer.petz_specializes_to_bayes",
+        "law": "QuantumOperatorLayer.chi2_data_processing",
         "takes": [
           "qol-finite-type1-posdef"
         ]
@@ -48467,13 +48466,6 @@
           "uk-tier0b-typed-metric-and-contractive-tube",
           "qol-finite-type1-posdef"
         ]
-      },
-      {
-        "law": "UniversalKernel.l3_mixDensity_contractive",
-        "takes": [
-          "uk-tier0b-typed-metric-and-contractive-tube",
-          "qol-finite-type1-posdef"
-        ]
       }
     ]
   },
@@ -48802,7 +48794,7 @@
         ]
       },
       {
-        "law": "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
+        "law": "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
         "takes": [
           "card-discrete-steps",
           "cf-inhibitory-hold-and-tension-refinement"

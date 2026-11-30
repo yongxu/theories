@@ -36440,7 +36440,7 @@
       "QuantumOperatorLayer.typeI_center_eq_span_centralProj",
       "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
       "QuantumOperatorLayer.barnum_knill_petz_bound",
-      "QuantumOperatorLayer.petz_specializes_to_bayes"
+      "QuantumOperatorLayer.chi2_data_processing"
     ],
     "holds_in": [],
     "fails_in": [],
@@ -36581,8 +36581,7 @@
     "kind": "hypothesis of a law",
     "lean": [
       "UniversalKernel.ContractiveTube.certifies_kernel",
-      "UniversalKernel.l3_commutant_drain_viability_split",
-      "UniversalKernel.l3_mixDensity_contractive"
+      "UniversalKernel.l3_commutant_drain_viability_split"
     ],
     "holds_in": [],
     "fails_in": [],
@@ -36651,7 +36650,6 @@
       "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
       "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
       "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-      "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
       "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
       "GenerativeViability.bidirectional_material_attentional_coupling",
       "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
