@@ -1,0 +1,18 @@
+{
+  "id": "r-wd-contrary-sayings-2026-11-30",
+  "reader": "astra (row WD)",
+  "date": "2026-11-30",
+  "scope": "Fourteen readings across ruin and time, judging together, reversal, measure, repair and passing on. The unit is a saying as used in a stated sense, including familiar rules recorded by their critics. A character’s speech belongs to that character.",
+  "method": "Read the eight result records and their Lean declarations, using the local merge worktree for RuinAndTime and PassingOn. Both modules and both updated records match the blobs of the round-2 branch at f0f6b5779. Searched the source collections, their provenance manifests, the project corpus and the existing pass IDs. Checked cited editions at their locators. Applied the registry tests to the plain reading: identify the shared matter, restrict to the premises, distinguish an addition from a denial, then distinguish a partial from a whole statement when there is no addition. For each link, the failure clause identifies exactly which reading the counterexample defeats. The remaining clause gives a compatible use. The three existing saying IDs resolve to their original passes. Modern copyrighted articles are cited with their text withheld. To reproduce the cross-pass ID check in the worktree, omit --with so the validator scans every sibling while excluding the target itself. Giving the common parent to --with also indexes the target as an external pass.",
+  "absent": [
+    "No stored witness found under sources/ for Virgil’s Aeneid 10.284, the two opposing speeches in Sharp’s Ibsen, or Haggard’s greeting after a quarrel. Checked the quoted phrases and spelling variants and used cited editions.",
+    "Searched for the received headwords 多多益善, 一代不如一代 and 青出於藍, and simplified forms. The corpus has Li Zhi’s shorter 青出藍 in 焚書, 卷三. No exact stored witness was found for the three headwords used here.",
+    "Searched for the long-horizon stock maxim and the prescriptive discounted-mean rule in the project corpus. No matching stored passage was located for either cited article.",
+    "Read arrow-aggregation and ArrowAggregation.arrow alongside the jury record. Neither speech in the Ibsen exchange specifies an unrestricted preference domain, pairwise independence or a social weak order. Neither supplies a reading of Arrow’s ranking theorem."
+  ],
+  "summary": {
+    "en": "Fourteen links, two or three per wisdom. Nine plain readings meet a counterexample, three add a prescription or encouragement, and two express part of a law. Eleven saying records are new and three use existing IDs. The fourteen linked texts are in English (7), Mandarin (4), Latin (1), Literary Chinese (1) and Biblical Hebrew (1).",
+    "zh": "六种智慧各有二至三条，共十四条链接。九条说法按所列读法在定理前提内有反例；三条另加了选择目标、劝勉或规范；两条只说出定理的一部分。新录十一条，另三条沿用已有编号。按所引文本计，英语七条，现代汉语四条，拉丁语、文言、圣经希伯来语各一条。"
+  },
+  "recheck": []
+}
