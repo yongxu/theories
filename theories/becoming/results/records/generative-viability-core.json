@@ -62,7 +62,7 @@
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), CognitiveFlow (125 thms / 261 decls), and LoveField (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), CognitiveFlow (125 thms / 261 decls), and NonPossessiveSupport (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
     },
     {
       "en": "Finite state/action/probe lists in L1, discrete finite-support distributions in L2 variational bridges, and finite-dimensional Type I matrix direct-sum subalgebras in L3."
@@ -171,7 +171,7 @@
     {
       "id": "non-possessive-generative-coupling-and-love-field",
       "detail": {
-        "en": "Extends GenerativeViability with zero-axiom L1 LoveField and L2/L3 LoveFieldBridges for non-possessive dyadic and collective care dynamics and symmetric careFieldGate."
+        "en": "Extends GenerativeViability with zero-axiom L1 NonPossessiveSupport and L2/L3 NonPossessiveSupportWitnesses for non-possessive dyadic and collective care dynamics and symmetric careFieldGate."
       }
     }
   ],

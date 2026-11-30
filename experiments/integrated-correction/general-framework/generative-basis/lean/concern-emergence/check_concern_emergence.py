@@ -206,7 +206,7 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
     ("ConcernEmergence.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"):
         ("ConcernEmergence.Core", "OpenOntology.Core"),
     ("ConcernEmergence.greedy_multi_entity_concern_barrier", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"):
-        ("ConcernEmergence.Core", "GenerativeViability.LoveField"),
+        ("ConcernEmergence.Core", "GenerativeViability.NonPossessiveSupport"),
     ("ConcernEmergence.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"):
         ("ConcernEmergence.Core", "Becoming.EvaluativeIndependence"),
     ("ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable", "Becoming.«定后遍后则核为其内最粗同行之类»"):
@@ -222,7 +222,7 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
     ("ConcernEmergence.ScaleConcern.open_careFieldGate_coalition_phase_transition", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"):
         ("ConcernEmergence.ScaleConcern", "Becoming.ScopeDynamics"),
     ("ConcernEmergence.ScaleConcern.careField_concern_handoff_admits_vulnerable_and_rejects_predator", "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"):
-        ("ConcernEmergence.ScaleConcern", "GenerativeViability.LoveField"),
+        ("ConcernEmergence.ScaleConcern", "GenerativeViability.NonPossessiveSupport"),
     ("ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube", "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel"):
         ("ConcernEmergence.ContinuousPhase", "OpenOntology.ContinuousCondensation"),
     ("ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube", "ObservationalFidelity.viability_risk_transfer_bound"):

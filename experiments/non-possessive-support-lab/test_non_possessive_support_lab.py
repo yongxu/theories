@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit and falsifier contract tests for `love-field-lab` (-O-safe).
+"""Unit and falsifier contract tests for `non-possessive-support-lab` (-O-safe).
 
 AI-written (28 November 2026) on branch `feat/love-field-frontier-20261128`.
 """
@@ -13,10 +13,10 @@ import unittest
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import run_love_field_lab as lab  # noqa: E402
+import run_non_possessive_support_lab as lab  # noqa: E402
 
 
-class TestLoveFieldLab(unittest.TestCase):
+class TestNonPossessiveSupportLab(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.summary = lab.run_all()

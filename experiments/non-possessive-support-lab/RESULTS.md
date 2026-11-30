@@ -1,6 +1,6 @@
-# Love Field Lab: Seeded Simulations of the Lean Cases (`love-field-lab` v1.0.0)
+# Non-Possessive Support Lab: Seeded Simulations of the Lean Cases (`non-possessive-support-lab` v1.0.0)
 
-*A seeded, reproducible simulation of the cases of `GenerativeViability.LoveField` (`L1`, `0` axioms) and `GenerativeViability.LoveFieldBridges` (`L2`/`L3`) over `240` seeds `8001..8240` (`40` per regime, pure Python stdlib, `-O`-safe). It landed in the same commit as those proofs, with no freeze file; the verdict column below is fixed text in the runner and the thresholds in `latest_summary.json` landed with the results, so it is not a pre-registered or held-out test and no outcome below is a prediction that could have failed. Its rates are sampled frequencies of seeded random events (`LF6` is a Moran birth–death process), which the Lean files do not state. A `DEFEATED_*_WALL` label marks the regime built for a boundary of a Lean case.*
+*A seeded, reproducible simulation of the cases of `GenerativeViability.NonPossessiveSupport` (`L1`, `0` axioms) and `GenerativeViability.NonPossessiveSupportWitnesses` (`L2`/`L3`) over `240` seeds `8001..8240` (`40` per regime, pure Python stdlib, `-O`-safe). It landed in the same commit as those proofs, with no freeze file; the verdict column below is fixed text in the runner and the thresholds in `latest_summary.json` landed with the results, so it is not a pre-registered or held-out test and no outcome below is a prediction that could have failed. Its rates are sampled frequencies of seeded random events (`LF6` is a Moran birth–death process), which the Lean files do not state. A `DEFEATED_*_WALL` label marks the regime built for a boundary of a Lean case.*
 
 ## Summary Table (Constructive Regimes & Kept Failure Walls)
 
@@ -21,4 +21,4 @@
 4. **Coordination overhead wall (`LF3`):** Plural diversity only beats assimilation inside the viability cone where coordination overhead stays below joint complementarity gain.
 5. **Scope limit (`not_entails`):** These simulations test dynamical viability of non-possessive coupling architectures; they do not model subjective affection, moral motivation, or derive any ethical obligation.
 
-Reproduce: `python3 -B -O experiments/love-field-lab/run_love_field_lab.py && python3 -B -O -m unittest experiments/love-field-lab/test_love_field_lab.py`.
+Reproduce: `python3 -B -O experiments/non-possessive-support-lab/run_non_possessive_support_lab.py && python3 -B -O -m unittest experiments/non-possessive-support-lab/test_non_possessive_support_lab.py`.
