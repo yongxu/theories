@@ -4,6 +4,7 @@
 {"name": "Becoming.WhatLasts.DrawGate.DrainedBy.gated", "uses": []}
 {"name": "Becoming.WhatLasts.DrawGate.DrainedBy.stock_bound", "uses": ["Becoming.Flow.Acting.giversSupported", "Becoming.Flow.Balances.on", "Becoming.SelectionHorizon.deficit_of_memberDraw", "Becoming.WhatLasts.DrawGate.DrainedBy.below", "Becoming.WhatLasts.DrawGate.DrainedBy.deficit", "Becoming.WhatLasts.DrawGate.DrainedBy.gated", "Becoming.WhatLasts.DrawGate.DrainedBy.strict", "Becoming.WhatLasts.withinJoint_of_stock_lt", "Becoming.le_dest", "Becoming.total_pos"]}
 {"name": "Becoming.WhatLasts.DrawGate.DrainedBy.strict", "uses": []}
+{"name": "Becoming.WhatLasts.DrawGate.DrainedBy.wholes", "uses": ["Becoming.Flow.wholes_given", "Becoming.WhatLasts.DrawGate.DrainedBy.deficit", "Becoming.WhatLasts.DrawGate.DrainedBy.gated", "Becoming.WhatLasts.DrawGate.DrainedBy.strict", "Becoming.WhatLasts.memberDraw_wholes", "Becoming.grouped_pos"]}
 {"name": "Becoming.WhatLasts.DrawGate.drainedBy_of_drawn_down", "uses": ["Becoming.SelectionHorizon.drawDeadline_le_iff"]}
 {"name": "Becoming.WhatLasts.DrawGate.not_drainedBy_of_ungated", "uses": ["Becoming.WhatLasts.DrawGate.DrainedBy.gated"]}
 {"name": "Becoming.WhatLasts.ExchangeOnce.balances", "uses": ["Becoming.WhatLasts.ExchangeOnce.given_eq", "Becoming.WhatLasts.ExchangeOnce.level_step", "Becoming.WhatLasts.ExchangeOnce.taken_eq"]}
@@ -27,6 +28,7 @@
 {"name": "Becoming.WhatLasts.PairsSharing.balances", "uses": []}
 {"name": "Becoming.WhatLasts.PairsSharing.feeders_stay", "uses": []}
 {"name": "Becoming.WhatLasts.PairsSharing.listed", "uses": []}
+{"name": "Becoming.WhatLasts.PairsSharing.same_totals", "uses": []}
 {"name": "Becoming.WhatLasts.Renewer.odd_double", "uses": []}
 {"name": "Becoming.WhatLasts.Rotation.chain", "uses": ["Becoming.WhatLasts.Rotation.prev_cases", "Becoming.WhatLasts.Rotation.refills_lt"]}
 {"name": "Becoming.WhatLasts.Rotation.clock", "uses": ["Becoming.UnifiedDrawdown.cyclePair_spec"]}
@@ -43,6 +45,8 @@
 {"name": "Becoming.WhatLasts.Rotation.whole_link", "uses": ["Becoming.WhatLasts.Rotation.link", "Becoming.WhatLasts.Rotation.prev_lt"]}
 {"name": "Becoming.WhatLasts.SharesGiven.common_feeder", "uses": ["Becoming.WhatLasts.GivenFromWithin.common_feeder"]}
 {"name": "Becoming.WhatLasts.SharesNeed.given", "uses": ["Becoming.WhatLasts.givenFromWithin_of_stock_lt"]}
+{"name": "Becoming.WhatLasts.SharesNeed.of_totals", "uses": []}
+{"name": "Becoming.WhatLasts.SharesNeed.wholes", "uses": ["Becoming.Flow.wholes_balancesOn_iff", "Becoming.Flow.wholes_taken"]}
 {"name": "Becoming.WhatLasts.Trio.fed_across_kinds", "uses": ["Becoming.Flow.Balances.on", "Becoming.WhatLasts.members_fed_by_other_kinds"]}
 {"name": "Becoming.WhatLasts.TwoPairs.amounts", "uses": []}
 {"name": "Becoming.WhatLasts.TwoPairs.listed", "uses": []}
@@ -92,6 +96,7 @@
 {"name": "Becoming.WhatLasts.loop_without_capacity", "uses": ["Becoming.WhatLasts.Growing.amounts", "Becoming.WhatLasts.Growing.feedsBefore", "Becoming.WhatLasts.Growing.member"]}
 {"name": "Becoming.WhatLasts.loops_in_time_under_rising_capacity", "uses": ["Becoming.WhatLasts.renew_or_store"]}
 {"name": "Becoming.WhatLasts.loops_not_sooner", "uses": ["Becoming.WhatLasts.LoopInTime.whole", "Becoming.WhatLasts.whole_loops_not_sooner"]}
+{"name": "Becoming.WhatLasts.memberDraw_wholes", "uses": ["Becoming.total_congr", "Becoming.total_eq_zero", "Becoming.total_regroup"]}
 {"name": "Becoming.WhatLasts.members_fed_by_other_kinds", "uses": ["Becoming.WhatLasts.GivenFromWithin.other_kind_feeder", "Becoming.WhatLasts.members_given_from_within"]}
 {"name": "Becoming.WhatLasts.members_fed_by_others", "uses": ["Becoming.WhatLasts.members_fed_by_other_kinds"]}
 {"name": "Becoming.WhatLasts.members_given_from_within", "uses": ["Becoming.WhatLasts.GivenFromWithin.fedFrom", "Becoming.WhatLasts.givenFromWithin_of_stock_lt", "Becoming.total_pos_of_mem"]}
@@ -100,6 +105,7 @@
 {"name": "Becoming.WhatLasts.mutual_fate_substrate_fit", "uses": ["Becoming.ScopeDynamics.NarrowCoalition.atMost", "Becoming.ScopeDynamics.NarrowCoalition.exceeds", "Becoming.ScopeDynamics.NarrowCoalition.level_eq", "Becoming.ScopeDynamics.NarrowCoalition.posNeed", "Becoming.ScopeDynamics.WideCoalition.initCeil", "Becoming.ScopeDynamics.WideCoalition.initFloor", "Becoming.ScopeDynamics.WideCoalition.keeps", "Becoming.ScopeDynamics.WideCoalition.meets", "Becoming.ScopeDynamics.WideCoalition.safeFloor", "Becoming.WhatLasts.narrow_pool_exhausts_by_drain", "Becoming.WhatLasts.wide_pool_within_joint"]}
 {"name": "Becoming.WhatLasts.mutually_fed_on_loop", "uses": ["Becoming.WhatLasts.withinFeeding_of_path"]}
 {"name": "Becoming.WhatLasts.narrow_pool_exhausts_by_drain", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right", "Becoming.EndogenousTurning.clamped_balances_trap", "Becoming.ScopeDynamics.SubstratePool.fromNothing", "Becoming.UnifiedDrawdown.activeUnitWeb_dependent", "Becoming.UnifiedDrawdown.gated_one_of_fromNothing", "Becoming.UnifiedDrawdown.unit_giversSupported_of_gated", "Becoming.WhatLasts.DrawGate.DrainedBy.below", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.WhatLasts.no_shared_need_condition_decides_forward", "uses": ["Becoming.WhatLasts.PairsSharing.balances", "Becoming.WhatLasts.same_needs_apart_forward"]}
 {"name": "Becoming.WhatLasts.one_forward_feeds_and_fed", "uses": ["Becoming.WhatLasts.reached_feeds_another", "Becoming.WhatLasts.reaching_fed_by_another"]}
 {"name": "Becoming.WhatLasts.one_need_not_one_forward", "uses": ["Becoming.WhatLasts.PairsSharing.balances", "Becoming.WhatLasts.PairsSharing.feeders_stay", "Becoming.WhatLasts.PairsSharing.listed", "Becoming.WhatLasts.shared_needs_join", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.WhatLasts.pair_lasts_without_self_return", "uses": ["Becoming.Overshoot.steady_continues"]}
@@ -111,6 +117,7 @@
 {"name": "Becoming.WhatLasts.renewed_without_gating", "uses": ["Becoming.WhatLasts.DrawGate.not_drainedBy_of_ungated", "Becoming.WhatLasts.Renewer.odd_double"]}
 {"name": "Becoming.WhatLasts.rotation_wholes_without_loop_in_time", "uses": ["Becoming.PacedStock.upto_lt", "Becoming.Undecided.mem_upto", "Becoming.Undecided.upto_length", "Becoming.WhatLasts.Rotation.no_return", "Becoming.WhatLasts.Rotation.premises", "Becoming.WhatLasts.Rotation.whole_link", "Becoming.«及之单调»"]}
 {"name": "Becoming.WhatLasts.rotation_without_loop_in_time", "uses": ["Becoming.WhatLasts.LoopInTime.whole", "Becoming.WhatLasts.rotation_wholes_without_loop_in_time"]}
+{"name": "Becoming.WhatLasts.same_needs_apart_forward", "uses": ["Becoming.Flow.feeding_whole_of_common", "Becoming.WhatLasts.PairsSharing.listed", "Becoming.WhatLasts.PairsSharing.same_totals", "Becoming.WhatLasts.SharesNeed.of_totals", "Becoming.WhatLasts.one_need_not_one_forward"]}
 {"name": "Becoming.WhatLasts.shared_crossing_ends_generations", "uses": ["Becoming.SelectionHorizon.DrawingCourse.descended", "Becoming.SelectionHorizon.DrawingCourse.first_crossing", "Becoming.WhatLasts.shared_low_ends_generations"]}
 {"name": "Becoming.WhatLasts.shared_drain_ends_groups", "uses": ["Becoming.Flow.ends_below_at", "Becoming.GroupEnding.Flow.group_childless", "Becoming.SelectionTerm.concord_uniform", "Becoming.SelectionTerm.discord_uniform", "Becoming.WhatLasts.shared_low_ends_generations"]}
 {"name": "Becoming.WhatLasts.shared_given_join", "uses": ["Becoming.WhatLasts.SharesGiven.common_feeder", "Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}

@@ -163,6 +163,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [When drawing is favoured in a group and selected against in the whole](the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md) | 1 | 1 | 1 | 1 |
 | [The world an interleaving builds](the-world-an-interleaving-builds.md) | 1 | 1 | 1 | 1 |
 | [Transmission as inheritance with a bounded need](transmission-is-inheritance-and-need.md) | 1 | 1 | 1 | 1 |
+| [Two kinds breeding into each other forget their start](two-kinds-breeding-into-each-other-forget-their-start.md) | 1 | 1 | 1 | 1 |
 | [Unceasing arising needs renewal](unceasing-generation-needs-renewal.md) | 1 | 1 | 1 | 1 |
 | [One unfolding, read in context](unity-of-readings.md) | 1 | 1 | 1 | 2 |
 | [Valuing what is left at the horizon](valuing-what-is-left-at-the-horizon.md) | 1 | 1 | 1 | 1 |

@@ -109,8 +109,8 @@
   ],
   "does_not_show": [
     {
-      "en": "What conservation's equation fixes of standings in worlds with exchange, beyond not fixing them up to a unit on a class holding the premised pair; on a class holding no two worlds that meet the pair law's premises, no reading up to a unit is ruled out.",
-      "zh": "于有交换之世界，守恒之方程定立度至何程度，除其于含此满足前提之一对之任一类不定立度至一单位之外；于不含合于对律前提之二世界之类，至一单位之读法未被排除。",
+      "en": "What conservation's equation fixes of standings in worlds with exchange, beyond not fixing them up to a unit on a class holding the premised pair; on a class holding no two worlds that are a pair as in the fourth law (on the same relata, agreeing on every such relation, standing at 1 and 2 and at 1 and 4 at the same two occurrences), a reading up to a unit is not ruled out here.",
+      "zh": "于有交换之世界，守恒之方程定立度至何程度，除其于含此满足前提之一对之任一类不定立度至一单位之外；于不含如第四律所言之一对（关系项相同，于每一此等关系一致，于同二出现处立度为 1 与 2 及 1 与 4）之类，至一单位之读法于此未被排除。",
       "kind": "scope"
     },
     {
@@ -265,7 +265,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ux-unread-under-exchange-2026-11-30/INSTALL.md",
       "role": "review",
-      "sha256": "0b5c2cf2e60e99165689c392c92b9607dda1157116957b5d9dc3412bee2e2647",
+      "sha256": "80fbffbe38c05554066a65542fdad2a864c6d8436d82c94942fa2ddbd3eee34a",
       "declarations": []
     },
     {
@@ -277,7 +277,7 @@
     {
       "path": "theories/becoming/chapters/01-ROOT.md",
       "role": "statement",
-      "sha256": "a6318b7ba2c74398cfa32aa3a8017953f119dd421291dbbd3ade83e910072f17",
+      "sha256": "3fc32f21b08f0230c0af8258ed1019776cba343498d8fd330dab61e6d728a697",
       "declarations": []
     },
     {
@@ -300,7 +300,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
+      "sha256": "b567297066585cecc650102011a8c3737269e9bbc1e4c19018111171a402c14e",
       "declarations": []
     }
   ],
