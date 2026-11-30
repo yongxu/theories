@@ -241,6 +241,15 @@ After round 3, version 3 of the relation definitions was written and amended (`r
 
 *The rule above, from its heading to here, has sha256 `10071112a90e62d9a04b61f9bec9cd7b4598f16dcf652109a53d63a9f11e6c5d`. It is not edited after the reader starts; a change is a new rule with a new hash, said before reading.*
 
+## The second reader, round 5 (frozen 30 November 2026, before any link of round 5 is read)
+
+Row WD took round 4's verdicts on its passes (`5720e9046`, merged at `02ea9464f`) and asked for a fresh sample of what is still unread in its main pass.
+
+- **As round 4's rule, except:** the pass is row WD's main pass at `d71192c2a8`, alone. Its population is every link whose present relation no second reader of rounds 1 to 4 has given against its present law: 114 of 207. The seed is the first 8 bytes of sha256 of `r-ws-round-5|` followed by the pass id. The reader is a fifth, new to the links, to rounds 1 to 4 and to the owners' revisions, under version 3 of the definitions at `fafac2af1`. `second_reader_round5.py` computes the population and the draw.
+- **Where the verdicts go:** `theories/becoming/results/wisdom/checks/r-ws-second-reader-round-5-2026-11-30.jsonl`, each line with `"round": 5`, and a `read.json` beside it.
+
+*The rule above, from its heading to here, has sha256 `42522ebb24ce0e93302c8c20c7fbd8088e56286e94d1bc7925466a7975609aff`. It is not edited after the reader starts; a change is a new rule with a new hash, said before reading.*
+
 ## The night's lessons, kept as checks
 
 Ren, 30 November, 01:04 WIB: "Oh, let's just pick the long horizon. Best choices for the whole wisdom to have is best representation, right? So, and we improve as we learn, and then we make less or not make the same mistakes." A lesson kept only in prose is met by the next session too late. So each lesson of 29–30 November has a check or a tool that enforces it:
