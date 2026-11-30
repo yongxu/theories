@@ -6083,6 +6083,11 @@
       "base": "periphery",
       "note": "The cone over a disc: dual-closed, bounded states, not finitely generated, with an explicit pair of effects that has no joint table."
     },
+    "LayerJoins.QuantumCone": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For a finite index type, a real-linear equivalence carries the quantum positive semidefinite cone and trace unit onto the cone and unit of a finite classical model exactly where the index type has at most one element."
+    },
     "GenerativeViability": {
       "region": "knowing",
       "base": "periphery",

@@ -169,7 +169,7 @@
         "expected_non_mathlib_entries": 2,
         "require_unified_toolchain": true,
         "expected_layers": {
-          "L0-universal": 14,
+          "L0-universal": 15,
           "L1-L3-constructive": 5,
           "L2-continuous": 13,
           "L3-operator": 1,

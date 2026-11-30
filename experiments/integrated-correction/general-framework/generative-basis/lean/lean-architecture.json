@@ -77,7 +77,8 @@
         "LayerJoins.FinitelyGeneratedCones",
         "LayerJoins.DualClosed",
         "LayerJoins.ClosedCones",
-        "LayerJoins.DiscCone"
+        "LayerJoins.DiscCone",
+        "LayerJoins.QuantumCone"
       ]
     },
     "L2-continuous": {
