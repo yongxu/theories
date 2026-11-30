@@ -227,6 +227,16 @@ class IndexAndPages(unittest.TestCase):
             self.assertNotIn('天命靡常', text)                      # agreement and scope are not listed
             self.assertIn('(contrary.md)', (out / 'README.md').read_text(encoding='utf-8'))
 
+    def test_frontier_page_counts_what_the_laws_prove_against_what_they_leave_beside(self):
+        with tempfile.TemporaryDirectory() as d:
+            conn = self.build(d)
+            out = Path(d, 'pages')
+            wisdom.write_pages(str(out), conn, d)
+            text = (out / 'frontier.md').read_text(encoding='utf-8')
+            self.assertIn('| agreement | 1 | 33% |', text)
+            self.assertIn('| contrary-reading | 1 | 33% |', text)
+            self.assertIn('(frontier.md)', (out / 'README.md').read_text(encoding='utf-8'))
+
 
 class Situations(unittest.TestCase):
     """Ren, 1 December 2026: where a saying holds and where it fails is mapped, each with its law and witness."""

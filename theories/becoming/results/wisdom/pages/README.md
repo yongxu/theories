@@ -2,7 +2,7 @@
 
 # Wisdoms with their sayings
 
-One page per law that sayings in some language and system of thought bear on, most independent lines first. Sayings held as wisdom that a law reads against, across all laws, are on [one page](contrary.md).
+One page per law that sayings in some language and system of thought bear on, most independent lines first. Sayings held as wisdom that a law reads against, across all laws, are on [one page](contrary.md); where the laws stop short of the wisdom, across the whole store, on [another](frontier.md).
 
 | Wisdom | Independent lines | Languages | Systems | Links |
 |---|---:|---:|---:|---:|

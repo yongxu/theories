@@ -1051,6 +1051,59 @@ def contrary_page(conn, root=ROOT):
     return '\n'.join(out).rstrip() + '\n'
 
 
+def frontier_page(conn):
+    """Where the laws stop short of the wisdom: for the whole store, for each wisdom node and for each law, how much of
+    what the sayings say the laws prove (agreement, scope) against how much they leave beside them (divergence) or do
+    not reach (no-counterpart); and the sayings no law speaks to, by system. Ren, 1 December 2026."""
+    out = [GENERATED, '', '# Where the laws stop short of the wisdom', '',
+           'Ren, 1 December 2026: "Keep pushing the frontier of wisdom. I think right now we can\'t see the direction, we can\'t '
+           'see the wisdom, so follow that" ([his words](../../../../../sources/15-codex-theory-conversations/2026-12-01-follow-where-we-cannot-see-the-wisdom.md)).', '',
+           'Each saying is read against the laws it bears on. **Proved** counts the links a law proves (agreement or scope); '
+           '**beside** counts divergence, where a law speaks to the saying\'s matter and proves neither it nor its negation; '
+           '**unreached** counts no-counterpart, where no law speaks to it. A divergence is of two kinds the counts do not '
+           'separate: a value the saying asserts, which no statement of the dynamics entails (Firewall 2) and which belongs to '
+           'the open offer of 生生, not to the laws; and a claim about the dynamics no law proves yet, which is the frontier. '
+           'The notes of each link say which.', '']
+    tot = dict(conn.execute('SELECT relation, COUNT(*) FROM wisdom_link GROUP BY relation').fetchall())
+    n = sum(tot.values()) or 1
+    out += ['## The whole store', '', '| Relation | Links | Share |', '|---|---:|---:|']
+    for r in ('agreement', 'scope', 'situational', 'divergence', 'contrary-reading', 'no-counterpart'):
+        if r in tot:
+            out.append(f'| {r} | {tot[r]} | {100 * tot[r] / n:.0f}% |')
+    out += ['', '## Each wisdom node: how much of it the laws prove', '',
+            'A wisdom node gathers sayings of many traditions on one matter, read against the laws that are its cases.', '',
+            '| Wisdom | Independent lines | Languages | Links | Proved | Beside | Contrary | Unreached |', '|---|---:|---:|---:|---:|---:|---:|---:|']
+    q = ('SELECT l.wisdom, COUNT(DISTINCT s.line_id), COUNT(DISTINCT s.lang), COUNT(*), SUM(l.relation IN (\'agreement\', \'scope\')), '
+         'SUM(l.relation = \'divergence\'), SUM(l.relation = \'contrary-reading\'), SUM(l.relation = \'no-counterpart\') '
+         'FROM wisdom_link l JOIN wisdom_saying s ON s.id = l.saying WHERE l.is_record = 0 AND l.wisdom IS NOT NULL '
+         'AND l.wisdom NOT LIKE \'%/%\' GROUP BY l.wisdom HAVING COUNT(*) >= 3 ORDER BY 2 DESC, 1')
+    for w, lines, langs, links, met, beside, contra, nc in conn.execute(q).fetchall():
+        out.append(f'| `{w}` | {lines} | {langs} | {links} | {met} | {beside} | {contra} | {nc} |')
+    out += ['', '## The laws the sayings say most beside', '',
+            'Laws that many sayings bear on but most of which they say more than, or other than, the law proves: by links beside.', '',
+            '| Law | Links | Proved | Beside | Contrary |', '|---|---:|---:|---:|---:|']
+    q = ('SELECT law, COUNT(*), SUM(relation IN (\'agreement\', \'scope\')), SUM(relation = \'divergence\'), '
+         'SUM(relation = \'contrary-reading\') FROM wisdom_law_link GROUP BY law HAVING SUM(relation = \'divergence\') >= 5 '
+         'ORDER BY 4 DESC, 1 LIMIT 25')
+    for law, links, met, beside, contra in conn.execute(q).fetchall():
+        out.append(f'| [{law}](../../records/{law}.md) | {links} | {met} | {beside} | {contra} |')
+    out += ['', '## Sayings no law speaks to, by system', '',
+            'Each was searched for by meaning, in the map\'s words and the saying\'s; the pass\'s `absent` list says what was searched. '
+            'Some are about what no dynamics law should speak to (a god, a sacrament); others are the queue for new Lean.', '']
+    rows = conn.execute('SELECT s.system, s.id, s.text FROM wisdom_link l JOIN wisdom_saying s ON s.id = l.saying '
+                        "WHERE l.relation = 'no-counterpart' ORDER BY s.system, s.id").fetchall()
+    by_root = {}
+    for system, sid, text in rows:
+        by_root.setdefault(system.split('/')[0], []).append((system, sid, text))
+    for root_, items in sorted(by_root.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        out += [f'### {root_} ({len(items)})', '']
+        for system, sid, text in items:
+            t = ' '.join((text or '').split())
+            out.append(f'- `{sid}` ({system})' + (f': {_html.escape(t[:90])}{"…" if len(t) > 90 else ""}' if t else ''))
+        out.append('')
+    return '\n'.join(out).rstrip() + '\n'
+
+
 def write_pages(out_dir, conn, root=ROOT):
     """Write one page per wisdom that is a result record and has at least one link, the page of contrary readings,
     and a list of them."""
@@ -1059,10 +1112,13 @@ def write_pages(out_dir, conn, root=ROOT):
                         'ORDER BY r.lines DESC, r.languages DESC, r.law').fetchall()
     listing = [GENERATED, '', '# Wisdoms with their sayings', '',
                'One page per law that sayings in some language and system of thought bear on, most independent lines first. '
-               'Sayings held as wisdom that a law reads against, across all laws, are on [one page](contrary.md).', '',
+               'Sayings held as wisdom that a law reads against, across all laws, are on [one page](contrary.md); where the laws '
+               'stop short of the wisdom, across the whole store, on [another](frontier.md).', '',
                '| Wisdom | Independent lines | Languages | Systems | Links |', '|---|---:|---:|---:|---:|']
     with open(os.path.join(out_dir, 'contrary.md'), 'w', encoding='utf-8') as fh:
         fh.write(contrary_page(conn, root))
+    with open(os.path.join(out_dir, 'frontier.md'), 'w', encoding='utf-8') as fh:
+        fh.write(frontier_page(conn))
     for wisdom, lines, langs, systems, links in rows:
         rec = _json(os.path.join(root, 'theories', 'becoming', 'results', 'records', wisdom + '.json'))
         with open(os.path.join(out_dir, wisdom + '.md'), 'w', encoding='utf-8') as fh:
@@ -1070,7 +1126,7 @@ def write_pages(out_dir, conn, root=ROOT):
         listing.append(f"| [{(rec.get('title') or {}).get('en', wisdom)}]({wisdom}.md) | {lines} | {langs} | {systems} | {links} |")
     with open(os.path.join(out_dir, 'README.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(listing) + '\n')
-    written = {w + '.md' for w, *_ in rows} | {'README.md', 'contrary.md'}
+    written = {w + '.md' for w, *_ in rows} | {'README.md', 'contrary.md', 'frontier.md'}
     for f in os.listdir(out_dir):                     # the folder is the writer's: a page no law reaches now goes
         if f.endswith('.md') and f not in written:
             os.remove(os.path.join(out_dir, f))
