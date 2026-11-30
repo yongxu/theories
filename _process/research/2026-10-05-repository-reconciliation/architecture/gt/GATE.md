@@ -249,6 +249,30 @@ A run that waits says so once a minute. After `GATE_HEADROOM_WAIT` seconds (900)
 
 **Checked:** six tests on given readings (`HeadroomTests`), never the machine's own.
 
+### 3.11 What takes the disk, and what is made again (30 November 2026)
+
+The afternoon after the machine's stop (§3.10), free disk fell from 93 GiB at 13:54 WIB to 35 GiB at 17:53. Measured then:
+
+| What | Then | Grown that afternoon | Why |
+|---|---|---|---|
+| Linked worktrees | 30, 98 GiB | 8 new, about 24 GiB | each is a full checkout of 3.7 GiB |
+| Lean cache, step entries | 160,000, 77 GiB | about 7 GiB | every passed step is kept; nothing was ever removed |
+| Lean cache, scratch builds | 255 folders, 41 GiB | about 9 GiB | each scratch tree keeps up to 0.9 GiB of copies of step products |
+| Swap | 7 GiB | 7 GiB | memory |
+
+Of the step entries, 40 GiB had been read by no run for three days. The file system keeps each file's last read, so use is told from that and not from when an entry was made: entries made over a month earlier and still read every day stay.
+
+**What was done, at Ren's word ("Yes, prune it").** One prune of the cache: 214 scratch folders not written for 12 hours and 105,433 step entries neither read nor written for 3 days, 68.4 GiB, with no error; free disk stood at 103.7 GiB after. Two package checkers run afterwards passed, compiling their 12 steps again in under two minutes: a checker that finds no entry runs the step, so a removed entry costs that time and nothing else. No receipt, run folder, salvage or worktree was touched.
+
+**What now keeps it from filling again.**
+
+- `python3 -B tools/machine/disk.py report` shows the free disk, the cache by last use and every worktree with whether it is clean and already on main. `prune` names what a prune would remove and removes nothing without `--apply`; the ages are `--scratch-hours` (12) and `--steps-days` (3). The integrator runs it at a train's start, or when `gate.py status` shows the disk short.
+- `scratch_build.py` removes, at each build, the cache's scratch folders that no build has written for 12 hours (`BECOMING_SCRATCH_KEEP_HOURS`; a negative value removes none), never its own.
+
+**What it leaves.** Step entries are still removed only by the tool, since the core checker's own code is part of every step's key and was not changed. Worktrees are the larger part and are their owners' to remove: fifteen of the thirty were clean with their commit on main when counted, though a session may still be using one it has just switched. A worktree made as a copy-on-write clone of the main checkout would take almost no disk; that is not built.
+
+**Checked:** six tests of the tool and two of the scratch cleanup on made-up folders, the dry run and the prune on the real cache, and one real scratch build with the cleanup in place.
+
 ## 4. Part 3: trains
 
 When landings are ready together, they go as one train under the Queue line's order, which still decides who boards.
