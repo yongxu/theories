@@ -37,9 +37,20 @@ is near the path under its own draw (`SubstratePathSim.drawn_step_near_path`, wh
 `drawn_step_le_of_excursion` calls at the constant path), and the margin is asked only along the
 paths of guarded macro states.
 
+* **A stride-1 simulation read in blocks: a path simulation at any stride.**
+  `SubstrateLaxSim.coarsenPath` and `OpenSubLaxSim.coarsenPath` take a lax simulation at unit
+  stride whose macro is a deterministic step and whose epochs do not read time, and give a path
+  simulation at block stride `n + 1` onto that step held under one draw (`heldMacro`) or at one
+  substrate macro value (`heldMacroOpen`) for `n + 1` steps: the path is the step iterated, a block
+  is within the `n + 1`-th iterate of `r ↦ gain r _ + ε` (`SubstrateLaxSim.held_chain`,
+  `OpenSubLaxSim.held_chain`), one step along the path within `max r (gain r _) + ε`. At block length
+  `1` the gain is the fine gain (`SubstrateLaxSim.coarsenPath_gain_one`). Time-free epochs are the
+  premise that settles the substrate epoch an open component reads at a fine step; every instance
+  built has them. So parts simulated at stride `1` close together at a coarser common stride.
 * **Witness `StrideTwoWitness`:** the same closed three-part system and start as
   `three_part_floor_le_of_stride_bound`, at block stride `2` (`σ k = 2k`) with two-step macros
-  (`RX240x2`, `partMacro2`) and path simulations (`simX240x2`, `partPathSim`), has the certified
+  (`RX240x2`, `partMacro2`) and path simulations (`simX240x2`, `partPathSim`, the coarsenings at
+  `n = 1` of the stride-1 simulations `simX240` and `partSim`, by their proof terms), has the certified
   floor `190` (`three_part_stride_two_lax_kernel`, one-point certificate at the fixed point
   `tripleFix`, drift `δ = 0`, `Δ = 7`). From the start `(200; 99, 99, 99)` the two-point
   certificate `{(200; 99, 99, 99), tripleFix}` has a substrate path that moves inside the block
@@ -474,6 +485,268 @@ theorem three_part_floor_le_of_stride_bound
 
 end StrideBoundWitness
 
+/-! ## A stride-1 substrate simulation read in blocks: a path simulation at any stride -/
+
+/-- A deterministic macro step `stepQ` held under one draw for `L` steps, as one macro step. -/
+def heldMacro {QX Ext : Type} (stepQ : QX → (Ext → Nat) → QX) (L : Nat) :
+    Process QX ((Ext → Nat) × Unit) where
+  step q a q' := q' = Viability.iterMap (fun y => stepQ y a.1) L q
+
+/-- **Fine blocks chained under one held draw** (`SubstrateLaxSim.held_chain`): for a substrate
+simulation at unit stride (`σ = id`) whose macro is the deterministic step `stepQ` and whose macro
+epoch does not read time, along a fine trace whose draws stay within `rH` of one macro draw `hQ`,
+the fine state stays within the `w.length`-th iterate of `r ↦ gain r rH + ε` of the macro state
+`stepQ` reaches under `hQ` in as many steps, and that macro state is in the epoch. One call of
+`sim_block` per step. -/
+theorem SubstrateLaxSim.held_chain {Ext Env QX BX : Type} {G : Ext → (Ext → Nat) → Nat}
+    {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop} {RX : Process QX ((Ext → Nat) × BX)}
+    {πX : (Ext → Nat) → QX} {MX : SlackDist QX}
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX id MX)
+    (stepQ : QX → (Ext → Nat) → QX)
+    (det : ∀ q h b q', RX.step q (h, b) q' → q' = stepQ q h)
+    (epochQX_free : ∀ k k' q, simX.EpochQX k q → simX.EpochQX k' q)
+    (hQ : Ext → Nat) (rH : Nat) :
+    ∀ {t : Nat} {x x' : Ext → Nat} {w : List ((Ext → Nat) × Env)} {qX : QX} {rX : Nat},
+      simX.EpochX t x → simX.EpochQX t qX → MX.d (πX x) qX ≤ rX →
+      (∀ a, a ∈ w → ∀ j, distNat (a.1 j) (hQ j) ≤ rH) →
+      Trace (SubstratePortProcess G envDraw jointAdm) x w x' →
+      simX.EpochQX t (Viability.iterMap (fun y => stepQ y hQ) w.length qX) ∧
+        MX.d (πX x') (Viability.iterMap (fun y => stepQ y hQ) w.length qX) ≤
+          Viability.iterMap (fun r => simX.gain r rH + simX.ε) w.length rX := by
+  intro t x x' w qX rX epX epQ dX hw tr
+  induction tr generalizing t qX rX with
+  | nil _ => exact ⟨epQ, dX⟩
+  | @cons x₀ x₁ _ a rest hstep _ ih =>
+    have hHead : ∀ a', a' ∈ [a] → ∀ j, distNat (a'.1 j) (hQ j) ≤ rH := fun a' ha' j => by
+      cases ListTests.mem_cons_iff.mp ha' with
+      | inl h => rw [h]; exact hw a (ListTests.mem_cons_iff.mpr (Or.inl rfl)) j
+      | inr h => exact False.elim (ListTests.not_mem_nil h)
+    obtain ⟨b, q₁, st₁, epQ₁, d₁⟩ := simX.sim_block t x₀ qX hQ rX rH [a] x₁ epX epQ dX hHead
+      (succ_sub_self t).symm (.cons hstep (.nil x₁))
+    have e₁ : q₁ = stepQ qX hQ := det qX hQ b q₁ st₁
+    rw [e₁] at epQ₁ d₁
+    have r := ih (t := t + 1) (qX := stepQ qX hQ) (rX := simX.gain rX rH + simX.ε)
+      (simX.epoch_step t x₀ a x₁ epX hstep) epQ₁ d₁
+      (fun a' ha' => hw a' (ListTests.mem_cons_iff.mpr (Or.inr ha')))
+    exact ⟨epochQX_free _ t _ r.1, r.2⟩
+
+/-- **A stride-1 substrate simulation read in blocks of `n + 1` steps** (`SubstrateLaxSim.coarsenPath`):
+from a lax simulation `simX` of a substrate at unit stride (`σ = id`) whose macro is a deterministic
+step `stepQ` (`det`), whose macro epoch does not read time (`epochQX_free`) and whose macro
+step keeps the macro epoch (`epochQ_step`), the substrate has a path simulation at block stride
+`n + 1` (`σ k = (n + 1) k`) onto `stepQ` held under one draw for `n + 1` steps (`heldMacro`): the
+path is `stepQ` iterated under the held draw; one step along it is within `max rX (gain rX rH) + ε`
+(one call of `sim_block`); a block is within the `n + 1`-th iterate of `r ↦ gain r rH + ε`
+(`held_chain`). The one-step bound is measured against the path, not the block start, so the fully
+drawn step that `StridedLaxComposition`'s obstruction puts in every margin under the block-start
+form does not enter. `StrideTwoWitness.simX240x2` is its case at `simX240`, `n = 1`. -/
+def SubstrateLaxSim.coarsenPath {Ext Env QX BX : Type} {G : Ext → (Ext → Nat) → Nat}
+    {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop} {RX : Process QX ((Ext → Nat) × BX)}
+    {πX : (Ext → Nat) → QX} {MX : SlackDist QX}
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX id MX)
+    (stepQ : QX → (Ext → Nat) → QX)
+    (det : ∀ q h b q', RX.step q (h, b) q' → q' = stepQ q h)
+    (epochQX_free : ∀ k k' q, simX.EpochQX k q → simX.EpochQX k' q)
+    (epochQ_step : ∀ k q h, simX.EpochQX k q → simX.EpochQX k (stepQ q h))
+    (n : Nat) :
+    SubstratePathSim G envDraw jointAdm (heldMacro stepQ (n + 1)) πX (fun k => (n + 1) * k) MX where
+  EpochX := simX.EpochX
+  EpochQX := simX.EpochQX
+  epoch_step := simX.epoch_step
+  epoch_proj k x ep := epochQX_free _ k _ (simX.epoch_proj ((n + 1) * k) x ep)
+  gain rX rH := simX.gain (Viability.iterMap (fun r => simX.gain r rH + simX.ε) n rX) rH
+  gain_mono {rX₁ rX₂ rH₁ rH₂} hX hH :=
+    simX.gain_mono
+      (iterMap_le_iterMap (f := fun r => simX.gain r rH₁ + simX.ε)
+        (g := fun r => simX.gain r rH₂ + simX.ε)
+        (fun r => Nat.add_le_add_right (simX.gain_mono (Nat.le_refl r) hH) simX.ε)
+        (fun h => Nat.add_le_add_right (simX.gain_mono h (Nat.le_refl rH₂)) simX.ε) n hX) hH
+  ε := simX.ε
+  β rX rH := CoreHelpers.natMax rX (simX.gain rX rH)
+  β_mono hX hH :=
+    CoreHelpers.natMax_le (Nat.le_trans hX (CoreHelpers.le_natMax_left _ _))
+      (Nat.le_trans (simX.gain_mono hX hH) (CoreHelpers.le_natMax_right _ _))
+  β_ge_left _ _ := CoreHelpers.le_natMax_left _ _
+  η := simX.ε
+  sim_block k x qX hQ rX rH wX x' epX epQX dX hwX hlen trX := by
+    have hL : wX.length = n + 1 :=
+      hlen.trans ((congrArg (· - (n + 1) * k) (Nat.mul_succ (n + 1) k)).trans
+        (Naturals.add_sub_cancel_left ((n + 1) * k) (n + 1)))
+    have c := simX.held_chain stepQ det epochQX_free hQ rH (t := (n + 1) * k) epX
+      (epochQX_free _ _ _ epQX) dX hwX trX
+    rw [hL] at c
+    refine ⟨(), Viability.iterMap (fun y => stepQ y hQ) (n + 1) qX, rfl,
+      epochQX_free _ (k + 1) _ c.1, ?_⟩
+    exact Nat.le_trans c.2
+      (Nat.le_of_eq (Viability.iterMap_succ_apply (fun r => simX.gain r rH + simX.ε) n rX))
+  pathX qX hQ i := Viability.iterMap (fun y => stepQ y hQ) i qX
+  path_zero _ _ := rfl
+  path_step _ x qX hQ rX rH i t h env x' epX epQX dX dH hstep := by
+    have epP : ∀ (i : Nat) (q : QX), simX.EpochQX t q →
+        simX.EpochQX t (Viability.iterMap (fun y => stepQ y hQ) i q) := by
+      intro i
+      induction i with
+      | zero => intro q hq; exact hq
+      | succ i ih => intro q hq; exact ih (stepQ q hQ) (epochQ_step t q hQ hq)
+    obtain ⟨b, q₁, st₁, _, d₁⟩ := simX.sim_block t x
+      (Viability.iterMap (fun y => stepQ y hQ) i qX) hQ rX rH [(h, env)] x' epX
+      (epP i qX (epochQX_free _ t _ epQX)) dX
+      (fun a ha j => by
+        cases ListTests.mem_cons_iff.mp ha with
+        | inl e => rw [e]; exact dH j
+        | inr e => exact False.elim (ListTests.not_mem_nil e))
+      (succ_sub_self t).symm (.cons hstep (.nil x'))
+    have e₁ : q₁ = Viability.iterMap (fun y => stepQ y hQ) (i + 1) qX :=
+      (det _ hQ b q₁ st₁).trans
+        (Viability.iterMap_succ_apply (fun y => stepQ y hQ) i qX).symm
+    rw [e₁] at d₁
+    exact Nat.le_trans d₁ (Nat.add_le_add_right (CoreHelpers.le_natMax_right _ _) simX.ε)
+
+/-- **At block length `1` the coarsened gain is the fine gain** (`coarsenPath_gain_one`), by `rfl`. -/
+theorem SubstrateLaxSim.coarsenPath_gain_one {Ext Env QX BX : Type} {G : Ext → (Ext → Nat) → Nat}
+    {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop} {RX : Process QX ((Ext → Nat) × BX)}
+    {πX : (Ext → Nat) → QX} {MX : SlackDist QX}
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX id MX)
+    (stepQ : QX → (Ext → Nat) → QX)
+    (det : ∀ q h b q', RX.step q (h, b) q' → q' = stepQ q h)
+    (epochQX_free : ∀ k k' q, simX.EpochQX k q → simX.EpochQX k' q)
+    (epochQ_step : ∀ k q h, simX.EpochQX k q → simX.EpochQX k (stepQ q h)) (rX rH : Nat) :
+    (simX.coarsenPath stepQ det epochQX_free epochQ_step 0).gain rX rH =
+      simX.gain rX rH := rfl
+
+/-- A deterministic component macro step `stepA` held at one substrate macro value for `L` steps,
+as one macro step. -/
+def heldMacroOpen {QA QX : Type} (stepA : QA → QX → QA) (L : Nat) : Process QA (QX × Unit) where
+  step q a q' := q' = Viability.iterMap (fun y => stepA y a.1) L q
+
+/-- **Fine blocks of an open component chained under one substrate macro value**
+(`OpenSubLaxSim.held_chain`): for an open lax simulation at unit stride whose macro is the
+deterministic step `stepA` and whose epochs (its own macro epoch and the substrate's fine and macro
+epochs) do not read time, along a port trace whose substrate values stay in the epoch and within
+`rX` of one substrate macro value `qX`, the state stays within the `w.length`-th iterate of
+`r ↦ gain r rX + ε` of the macro state `stepA` reaches at `qX` in as many steps. One call of
+`sim_block` per step; the substrate epoch read at the exact time is what time-free epochs supply. -/
+theorem OpenSubLaxSim.held_chain {S Obs Dist Int Ext QX QA BA : Type}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext}
+    {tol : Obs × Bool → Dist → Prop} {obs : (Ext → Nat) → Obs} {RA : Process QA (QX × BA)}
+    {πA : S → QA} {drawQA : QA → Ext → Nat} {MA : SlackDist QA} {MX : SlackDist QX}
+    {πX : (Ext → Nat) → QX} {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+    (simA : OpenSubLaxSim C tol obs RA πA drawQA id MA MX πX EpochX EpochQX)
+    (stepA : QA → QX → QA)
+    (det : ∀ q qX b q', RA.step q (qX, b) q' → q' = stepA q qX)
+    (epochX_free : ∀ t t' x, EpochX t x → EpochX t' x)
+    (epochQX_free : ∀ k k' q, EpochQX k q → EpochQX k' q)
+    (epochQ_free : ∀ k k' q, simA.EpochQ k q → simA.EpochQ k' q)
+    (qX : QX) (rX : Nat) :
+    ∀ {t : Nat} {s s' : S} {w : List ((Ext → Nat) × Bool × Dist)} {q : QA} {r : Nat},
+      simA.Epoch t s → simA.EpochQ t q → EpochQX t qX → MA.d (πA s) q ≤ r →
+      (∀ a, a ∈ w → (∃ t', EpochX t' a.1) ∧ MX.d (πX a.1) qX ≤ rX) →
+      Trace (OpenPortProcess C tol obs) s w s' →
+      simA.EpochQ t (Viability.iterMap (fun y => stepA y qX) w.length q) ∧
+        MA.d (πA s') (Viability.iterMap (fun y => stepA y qX) w.length q) ≤
+          Viability.iterMap (fun r => simA.gain r rX + simA.ε) w.length r := by
+  intro t s s' w q r ep epQ epQX d hw tr
+  induction tr generalizing t q r with
+  | nil _ => exact ⟨epQ, d⟩
+  | @cons s₀ s₁ _ a rest hstep _ ih =>
+    have hA := hw a (ListTests.mem_cons_iff.mpr (Or.inl rfl))
+    have hHead : ∀ a', a' ∈ [a] → (∃ t', EpochX t' a'.1) ∧ MX.d (πX a'.1) qX ≤ rX :=
+      fun a' ha' => by
+        cases ListTests.mem_cons_iff.mp ha' with
+        | inl h => rw [h]; exact hA
+        | inr h => exact False.elim (ListTests.not_mem_nil h)
+    obtain ⟨b, q₁, st₁, epQ₁, d₁⟩ := simA.sim_block t s₀ q qX r rX [a] s₁ ep epQ epQX d hHead
+      (succ_sub_self t).symm (.cons hstep (.nil s₁))
+    have e₁ : q₁ = stepA q qX := det q qX b q₁ st₁
+    rw [e₁] at epQ₁ d₁
+    obtain ⟨t', epX'⟩ := hA.1
+    have r' := ih (t := t + 1) (q := stepA q qX) (r := simA.gain r rX + simA.ε)
+      (simA.epoch_step t s₀ a s₁ ep (epochX_free t' t _ epX') hstep) epQ₁
+      (epochQX_free _ _ _ epQX) d₁
+      (fun a' ha' => hw a' (ListTests.mem_cons_iff.mpr (Or.inr ha')))
+    exact ⟨epochQ_free _ t _ r'.1, r'.2⟩
+
+/-- **A stride-1 open lax simulation read in blocks of `n + 1` steps** (`OpenSubLaxSim.coarsenPath`):
+from an open lax simulation `simA` at unit stride whose macro is a deterministic step `stepA`
+(`det`), whose macro epoch and the substrate's fine and macro epochs do not read time, and whose
+macro step keeps its macro epoch (`epochQ_step`), the component has an open path simulation at
+block stride `n + 1` onto `stepA` held at the block-start substrate macro value for `n + 1` steps
+(`heldMacroOpen`): the path is `stepA` iterated at that value; one step along it is within
+`max r (gain r rX) + ε` (one call of `sim_block`); a block is within the `n + 1`-th iterate of
+`r ↦ gain r rX + ε` (`OpenSubLaxSim.held_chain`). Epochs, draw modulus and its Lipschitz bound are
+`simA`'s. The time-free epochs are the premise on which the substrate epoch a component reads at a
+fine step is the one its letter carries; every instance built has them.
+`StrideTwoWitness.partPathSim` is its case at `partSim`, `n = 1`. -/
+def OpenSubLaxSim.coarsenPath {S Obs Dist Int Ext QX QA BA : Type}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext}
+    {tol : Obs × Bool → Dist → Prop} {obs : (Ext → Nat) → Obs} {RA : Process QA (QX × BA)}
+    {πA : S → QA} {drawQA : QA → Ext → Nat} {MA : SlackDist QA} {MX : SlackDist QX}
+    {πX : (Ext → Nat) → QX} {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+    (simA : OpenSubLaxSim C tol obs RA πA drawQA id MA MX πX EpochX EpochQX)
+    (stepA : QA → QX → QA)
+    (det : ∀ q qX b q', RA.step q (qX, b) q' → q' = stepA q qX)
+    (epochX_free : ∀ t t' x, EpochX t x → EpochX t' x)
+    (epochQX_free : ∀ k k' q, EpochQX k q → EpochQX k' q)
+    (epochQ_free : ∀ k k' q, simA.EpochQ k q → simA.EpochQ k' q)
+    (epochQ_step : ∀ k q qX, simA.EpochQ k q → simA.EpochQ k (stepA q qX))
+    (n : Nat) :
+    OpenSubPathSim C tol obs (heldMacroOpen stepA (n + 1)) πA drawQA (fun k => (n + 1) * k) MA MX
+      πX EpochX EpochQX where
+  Epoch := simA.Epoch
+  EpochQ := simA.EpochQ
+  epoch_step := simA.epoch_step
+  epoch_proj k s ep := epochQ_free _ k _ (simA.epoch_proj ((n + 1) * k) s ep)
+  gain r rX := simA.gain (Viability.iterMap (fun r => simA.gain r rX + simA.ε) n r) rX
+  gain_mono {r₁ r₂ rX₁ rX₂} hr hX :=
+    simA.gain_mono
+      (iterMap_le_iterMap (f := fun r => simA.gain r rX₁ + simA.ε)
+        (g := fun r => simA.gain r rX₂ + simA.ε)
+        (fun r => Nat.add_le_add_right (simA.gain_mono (Nat.le_refl r) hX) simA.ε)
+        (fun h => Nat.add_le_add_right (simA.gain_mono h (Nat.le_refl rX₂)) simA.ε) n hr) hX
+  ε := simA.ε
+  β r rX := CoreHelpers.natMax r (simA.gain r rX)
+  β_mono hr hX :=
+    CoreHelpers.natMax_le (Nat.le_trans hr (CoreHelpers.le_natMax_left _ _))
+      (Nat.le_trans (simA.gain_mono hr hX) (CoreHelpers.le_natMax_right _ _))
+  β_ge_left _ _ := CoreHelpers.le_natMax_left _ _
+  η := simA.ε
+  drawMod := simA.drawMod
+  drawMod_mono := simA.drawMod_mono
+  draw_lip := simA.draw_lip
+  sim_block k s q qX r rX w s' ep epQ epQX d hw hlen tr := by
+    have hL : w.length = n + 1 :=
+      hlen.trans ((congrArg (· - (n + 1) * k) (Nat.mul_succ (n + 1) k)).trans
+        (Naturals.add_sub_cancel_left ((n + 1) * k) (n + 1)))
+    have c := simA.held_chain stepA det epochX_free epochQX_free epochQ_free qX rX
+      (t := (n + 1) * k) ep (epochQ_free _ _ _ epQ) (epochQX_free _ _ _ epQX) d hw tr
+    rw [hL] at c
+    refine ⟨(), Viability.iterMap (fun y => stepA y qX) (n + 1) q, rfl,
+      epochQ_free _ (k + 1) _ c.1, ?_⟩
+    exact Nat.le_trans c.2
+      (Nat.le_of_eq (Viability.iterMap_succ_apply (fun r => simA.gain r rX + simA.ε) n r))
+  pathA q qX i := Viability.iterMap (fun y => stepA y qX) i q
+  path_zero _ _ := rfl
+  path_step _ s q qX r rX i t xSub al d s' ep epX epQ epQX dA dX hstep := by
+    have epP : ∀ (i : Nat) (q : QA), simA.EpochQ t q →
+        simA.EpochQ t (Viability.iterMap (fun y => stepA y qX) i q) := by
+      intro i
+      induction i with
+      | zero => intro q hq; exact hq
+      | succ i ih => intro q hq; exact ih (stepA q qX) (epochQ_step t q qX hq)
+    obtain ⟨b, q₁, st₁, _, d₁⟩ := simA.sim_block t s
+      (Viability.iterMap (fun y => stepA y qX) i q) qX r rX [(xSub, al, d)] s' ep
+      (epP i q (epochQ_free _ t _ epQ)) (epochQX_free _ t _ epQX) dA
+      (fun a ha => by
+        cases ListTests.mem_cons_iff.mp ha with
+        | inl e => rw [e]; exact ⟨⟨t, epX⟩, dX⟩
+        | inr e => exact False.elim (ListTests.not_mem_nil e))
+      (succ_sub_self t).symm (.cons hstep (.nil s'))
+    have e₁ : q₁ = Viability.iterMap (fun y => stepA y qX) (i + 1) q :=
+      (det _ qX b q₁ st₁).trans
+        (Viability.iterMap_succ_apply (fun y => stepA y qX) i q).symm
+    rw [e₁] at d₁
+    exact Nat.le_trans d₁ (Nat.add_le_add_right (CoreHelpers.le_natMax_right _ _) simA.ε)
+
 /-! ## Witness `StrideTwoWitness` -/
 
 namespace StrideTwoWitness
@@ -536,69 +809,13 @@ def RX240x2 : Process Nat ((Unit → Nat) × Unit) where
 
 /-- Substrate path simulation of `G240` onto `RX240x2` at block stride `2`: path
 `iterMap (path240 hQ) i qX`, one-step path bound `max(rX, (rX + rH + 1) / 2)` with `η := 0`,
-block gain `((rX + rH + 1) / 2 + rH + 1) / 2` with `ε := 0`. -/
+block gain `((rX + rH + 1) / 2 + rH + 1) / 2` with `ε := 0`. It is `simX240` read in blocks of two
+(`SubstrateLaxSim.coarsenPath` at `n = 1`), by its proof term: the macro `RX240x2` is the step of
+`RX240` held for two steps, and the fields are the coarsening's. -/
 def simX240x2 :
-    SubstratePathSim G240 sgEnvDraw sgJointAdm RX240x2 (fun x => x ()) sigma2 SlackDist.nat where
-  EpochX := epochX240
-  EpochQX := epochQX240
-  epoch_step := simX240.epoch_step
-  epoch_proj _ _ epX := epX
-  gain rX rH := ((rX + rH + 1) / 2 + rH + 1) / 2
-  gain_mono hX hH :=
-    div_mono_nat
-      (Nat.add_le_add_right
-        (Nat.add_le_add (div_mono_nat (Nat.add_le_add_right (Nat.add_le_add hX hH) 1) 2) hH) 1) 2
-  ε := 0
-  β rX rH := CoreHelpers.natMax rX ((rX + rH + 1) / 2)
-  β_mono hX hH :=
-    CoreHelpers.natMax_le (Nat.le_trans hX (CoreHelpers.le_natMax_left _ _))
-      (Nat.le_trans (div_mono_nat (Nat.add_le_add_right (Nat.add_le_add hX hH) 1) 2)
-        (CoreHelpers.le_natMax_right _ _))
-  β_ge_left _ _ := CoreHelpers.le_natMax_left _ _
-  η := 0
-  sim_block k x qX hQ rX rH wX x' epX epQX dX hwX hlen trX := by
-    have hw2 : wX.length = 2 := hlen.trans (sigma2_stride k)
-    cases wX with
-    | nil => exact absurd hw2.symm (Naturals.succ_ne_zero 1)
-    | cons a rest =>
-      cases rest with
-      | nil => exact absurd (Nat.succ.inj hw2).symm (Naturals.succ_ne_zero 0)
-      | cons b rest' =>
-        cases rest' with
-        | cons _ _ => exact absurd (Nat.succ.inj (Nat.succ.inj hw2)) (Naturals.succ_ne_zero _)
-        | nil =>
-          cases trX with
-          | cons hstep₁ htr =>
-            cases htr with
-            | cons hstep₂ htr₂ =>
-              cases htr₂ with
-              | nil =>
-                obtain ⟨_, rfl⟩ := hstep₂
-                obtain ⟨_, rfl⟩ := hstep₁
-                have hHa := hwX a (ListTests.mem_cons_iff.mpr (Or.inl rfl)) ()
-                have hHb := hwX b (ListTests.mem_cons_iff.mpr
-                  (Or.inr (ListTests.mem_cons_iff.mpr (Or.inl rfl)))) ()
-                have hp₁ : qX - hQ () + (240 - (qX - hQ ())) / 2 ≤ 240 :=
-                  halfStep_le 240 qX (hQ ()) epQX
-                have hx₁ : x () - (a.1 () + 0) + (240 - (x () - (a.1 () + 0))) / 2 ≤ 240 :=
-                  halfStep_le 240 (x ()) (a.1 () + 0) epX
-                have d₁ := sub240_lip (x := x ()) (y := qX) (h := a.1 () + 0) (hQ := hQ ())
-                  epX epQX dX hHa
-                have d₂ := sub240_lip (h := b.1 () + 0) (hQ := hQ ()) hx₁ hp₁ d₁ hHb
-                exact ⟨(), subStep240 (fun _ => subStep240 (fun _ => qX) hQ ()) hQ (), rfl,
-                  halfStep_le 240 (qX - hQ () + (240 - (qX - hQ ())) / 2) (hQ ()) hp₁,
-                  Nat.le_trans d₂ (Nat.le_add_right _ 0)⟩
-  pathX qX hQ i := Viability.iterMap (path240 hQ) i qX
-  path_zero _ _ := rfl
-  path_step _ x qX hQ rX rH i _ h env x' epX epQX dX dH hstep := by
-    obtain ⟨_, rfl⟩ := hstep
-    have hp : Viability.iterMap (path240 hQ) i qX ≤ 240 :=
-      iterMap_le_of_maps (g := path240 hQ) (fun y hy => halfStep_le 240 y (hQ ()) hy) i epQX
-    have e := sub240_lip (x := x ()) (y := Viability.iterMap (path240 hQ) i qX)
-      (h := h () + sgEnvDraw env ()) (hQ := hQ ()) epX hp dX (dH ())
-    show distNat _ (Viability.iterMap (path240 hQ) (i + 1) qX) ≤ _
-    rw [Viability.iterMap_succ_apply]
-    exact Nat.le_trans e (Nat.le_trans (CoreHelpers.le_natMax_right _ _) (Nat.le_add_right _ 0))
+    SubstratePathSim G240 sgEnvDraw sgJointAdm RX240x2 (fun x => x ()) sigma2 SlackDist.nat :=
+  simX240.coarsenPath (fun y h => subStep240 (fun _ => y) h ()) (fun _ _ _ _ st => st)
+    (fun _ _ _ ep => ep) (fun _ q h ep => halfStep_le 240 q (h ()) ep) 1
 
 /-! ### The parts in blocks of two -/
 
@@ -629,77 +846,16 @@ theorem part_step_lip {s q x qX r rX : Nat} (dsq : distNat s q ≤ r) (dx : dist
 /-- Open path simulation of a part onto `partMacro2` at block stride `2`: path
 `iterMap (partPath qX) i q`, one-step path bound `max(r, (r + rX + 2) / 3)` with `η := 1`, block
 gain `((r + rX + 2) / 3 + 1 + rX + 2) / 3` with `ε := 1`; epochs, draw modulus and its Lipschitz
-bound are `partSim`'s. -/
+bound are `partSim`'s. It is `partSim` read in blocks of two (`OpenSubLaxSim.coarsenPath` at
+`n = 1`), by its proof term: `partMacro2` is `partMacro` held at one substrate macro value for two
+steps. -/
 def partPathSim (k : Nat) (bit : Bool) (init : Nat × Bool) (hInit : init.1 ≤ 121) :
     OpenSubPathSim (partComp k bit) (partContract k bit init hInit).tol sgObs partMacro2 Prod.fst
-      (partDrawQ k) sigma2 SlackDist.nat SlackDist.nat (fun x => x ()) epochX240 epochQX240 where
-  Epoch _ st := st.1 ≤ 121
-  EpochQ _ q := q ≤ 121
-  epoch_step := (partSim k bit init hInit).epoch_step
-  epoch_proj _ _ ep := ep
-  gain r rX := ((r + rX + 2) / 3 + 1 + rX + 2) / 3
-  gain_mono hr hrX :=
-    div_mono_nat
-      (Nat.add_le_add_right
-        (Nat.add_le_add
-          (Nat.add_le_add_right
-            (div_mono_nat (Nat.add_le_add_right (Nat.add_le_add hr hrX) 2) 3) 1) hrX) 2) 3
-  ε := 1
-  β r rX := CoreHelpers.natMax r ((r + rX + 2) / 3)
-  β_mono hr hrX :=
-    CoreHelpers.natMax_le (Nat.le_trans hr (CoreHelpers.le_natMax_left _ _))
-      (Nat.le_trans (div_mono_nat (Nat.add_le_add_right (Nat.add_le_add hr hrX) 2) 3)
-        (CoreHelpers.le_natMax_right _ _))
-  β_ge_left _ _ := CoreHelpers.le_natMax_left _ _
-  η := 1
-  drawMod := (partSim k bit init hInit).drawMod
-  drawMod_mono := (partSim k bit init hInit).drawMod_mono
-  draw_lip := (partSim k bit init hInit).draw_lip
-  sim_block k' st q qX r rX w s' _ epQ _ d_le hw hlen tr := by
-    have hw2 : w.length = 2 := hlen.trans (sigma2_stride k')
-    cases w with
-    | nil => exact absurd hw2.symm (Naturals.succ_ne_zero 1)
-    | cons a rest =>
-      cases rest with
-      | nil => exact absurd (Nat.succ.inj hw2).symm (Naturals.succ_ne_zero 0)
-      | cons b rest' =>
-        cases rest' with
-        | cons _ _ => exact absurd (Nat.succ.inj (Nat.succ.inj hw2)) (Naturals.succ_ne_zero _)
-        | nil =>
-          cases tr with
-          | cons hstep₁ htr =>
-            cases htr with
-            | cons hstep₂ htr₂ =>
-              cases htr₂ with
-              | nil =>
-                obtain ⟨_, rfl⟩ := hstep₂
-                obtain ⟨_, rfl⟩ := hstep₁
-                have haX := (hw a (ListTests.mem_cons_iff.mpr (Or.inl rfl))).2
-                have hbX := (hw b (ListTests.mem_cons_iff.mpr
-                  (Or.inr (ListTests.mem_cons_iff.mpr (Or.inl rfl))))).2
-                have d₁ := part_step_lip (s := st.1) (q := q) (x := a.1 ()) (qX := qX)
-                  d_le haX a.2.2
-                have d₂ := part_step_lip (x := b.1 ()) (qX := qX) d₁ hbX b.2.2
-                have hQ₁ : (q + CoreHelpers.natMin 240 qX) / 3 ≤ 120 :=
-                  Nat.le_trans
-                    (div_mono_nat (Nat.add_le_add epQ (CoreHelpers.natMin_le_left 240 qX)) 3)
-                    (by decide)
-                have hQ' : ((q + CoreHelpers.natMin 240 qX) / 3 + CoreHelpers.natMin 240 qX) / 3 ≤
-                    121 :=
-                  Nat.le_trans
-                    (div_mono_nat (Nat.add_le_add hQ₁ (CoreHelpers.natMin_le_left 240 qX)) 3)
-                    (by decide)
-                exact ⟨(), ((q + CoreHelpers.natMin 240 qX) / 3 + CoreHelpers.natMin 240 qX) / 3,
-                  rfl, hQ', d₂⟩
-  pathA q qX i := Viability.iterMap (partPath qX) i q
-  path_zero _ _ := rfl
-  path_step _ st q qX r rX i _ xSub _ d _ _ _ _ _ d_le dX hstep := by
-    obtain ⟨_, rfl⟩ := hstep
-    have e := part_step_lip (s := st.1) (q := Viability.iterMap (partPath qX) i q)
-      (x := xSub ()) (qX := qX) d_le dX d
-    show distNat _ (Viability.iterMap (partPath qX) (i + 1) q) ≤ _
-    rw [Viability.iterMap_succ_apply]
-    exact Nat.le_trans e (Nat.add_le_add_right (CoreHelpers.le_natMax_right _ _) 1)
+      (partDrawQ k) sigma2 SlackDist.nat SlackDist.nat (fun x => x ()) epochX240 epochQX240 :=
+  (partSim k bit init hInit).coarsenPath (fun y qX => (y + CoreHelpers.natMin 240 qX) / 3)
+    (fun _ _ _ _ st => st) (fun _ _ _ ep => ep) (fun _ _ _ ep => ep) (fun _ _ _ ep => ep)
+    (fun _ q _ ep => Nat.le_trans (div_mono_nat
+      (Nat.add_le_add ep (CoreHelpers.natMin_le_left 240 _)) 3) (by decide)) 1
 
 /-- The parts indexed by `(k, bit)`, all started at `(u, false)`, as path simulations. -/
 def partsPathSim (u : Nat) (hu : u ≤ 121) (p : Nat × Bool) :
