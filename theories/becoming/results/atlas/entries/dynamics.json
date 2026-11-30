@@ -48261,7 +48261,7 @@
     },
     "family": "B",
     "mechanism": {
-      "en": "Subsuming TransferredConcernChain Part 1 under Rule 4 / Board Rule 9: characterizes exact terminal feature acquisition on ChainTemplateSpec and costly sacrifice crossover, proves reversed-efficacy twin harm and tripartite (epistemic + self-concern) non-entailment of Unrestricted, gives minimal conditional normative bridges, and separates L-hop mediated return (K + 1 <= 2h) from true one-way drain indifference."
+      "en": "Subsuming TransferredConcernChain Part 1 under Rule 4 / Board Rule 9: characterizes exact terminal feature acquisition on ChainTemplateSpec and costly sacrifice crossover, proves that protecting at every step does not entail downstream protection (the reversed-efficacy twin, by the kernel's parameter firewall) and that a witness meeting epistemic detection and self-concern leaves cFull and cSafe unranked, gives minimal conditional normative bridges, and separates L-hop mediated return (K + 1 <= 2h) from true one-way drain indifference."
     },
     "records": [
       "downstream-concern-and-mediated-return"
@@ -48273,6 +48273,7 @@
       "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal",
       "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
       "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
+      "Becoming.DownstreamConcernAndMediatedReturn.protectsAtEveryStep_paramIndep",
       "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
       "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted",
@@ -48316,7 +48317,7 @@
     "tests": [],
     "open": [
       {
-        "en": "Does not derive Unrestricted from dynamics (proven outside Lean by tripartite_epistemic_plus_selfConcern_not_entails_unrestricted).",
+        "en": "Does not derive downstream protection from protecting at every step (reversed_efficacy_twin_not_entails, by Kernel.Modal.ParamIndep.cannot_entail_dep). The tripartite theorem's non-entailment of Unrestricted is weak: its predicate restates fields of the system type and holds of every such system.",
         "source": "theories/becoming/results/records/downstream-concern-and-mediated-return.md#does-not-show--未表明"
       }
     ],
