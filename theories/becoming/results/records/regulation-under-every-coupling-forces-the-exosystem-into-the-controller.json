@@ -152,7 +152,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "robust-internal-model-verification.json passed at 20261130T204502.802487Z on Lean 4.30.0-rc2. The checker audited 61 declarations, including 48 theorems, with only propext, Classical.choice and Quot.sound. Row MP9 compiled the robust and linear modules together with warnings as errors and recorded its independent reads in READ.md."
+    "en": "robust-internal-model-verification.json passed at 20261130T205155.384316Z on Lean 4.30.0-rc2. The checker audited 61 declarations, including 48 theorems, with only propext, Classical.choice and Quot.sound. Row MP9 compiled the robust and linear modules together with warnings as errors and recorded its independent reads in READ.md."
   },
   "next_delta": {
     "en": "Over the reals or complexes, derive the algebraic premise from decay of the error under a stable closed loop for every coupling, so that the necessity reads from robust asymptotic regulation; state the same in continuous time; replace the nonresonance premise by perturbation of the plant's own maps A, B, C in a neighbourhood; for exosystems that are not cyclic, state the copies through invariant factors; give a synthesis theorem for a prescribed plant."

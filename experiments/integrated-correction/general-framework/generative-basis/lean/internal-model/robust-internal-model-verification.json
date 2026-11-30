@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261130T204502.802487Z",
+  "utc": "20261130T205155.384316Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "BecomingBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-checks/20261130T204502.802487Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-checks/20261130T205155.384316Z",
   "bridge_module": "RobustInternalModel",
   "compile_order": [
     "LinearInternalModel",
@@ -27,7 +27,7 @@
   },
   "runner_sha256": "f9615eb8e60325b65e1f0b387e97a1ac9d91634621c2ffff852bcfca9dd77f54",
   "source_commit": {
-    "main": "22e94e5ae1d2b1653dac34acc3df1f559f8687a5",
+    "main": "cb59f7685236c74b4880f7c3d940cecdc6c207d2",
     "copied": [
       "LinearInternalModel.lean",
       "RobustInternalModel.lean",
@@ -40,15 +40,24 @@
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
-      "version.log",
-      "RobustInternalModel.log",
-      "RobustInternalModelAxiomAudit.log",
-      "RobustInternalModelSignatures.log"
+      "version.log"
     ],
     "reused": {
       "LinearInternalModel.log": {
         "utc": "20261130T204402.642100Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261130T204402.642100Z"
+      },
+      "RobustInternalModel.log": {
+        "utc": "20261130T204502.802487Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-checks/20261130T204502.802487Z"
+      },
+      "RobustInternalModelAxiomAudit.log": {
+        "utc": "20261130T204502.802487Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-checks/20261130T204502.802487Z"
+      },
+      "RobustInternalModelSignatures.log": {
+        "utc": "20261130T204502.802487Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-checks/20261130T204502.802487Z"
       }
     },
     "keys": {
@@ -58,12 +67,9 @@
       "RobustInternalModelSignatures.log": "91993d287cf04c2373da7c2940db48c6e5a8f169431b466fd5ded42c5684cc65"
     },
     "seconds": {
-      "version.log": 0.058,
-      "RobustInternalModel.log": 21.267,
-      "RobustInternalModelAxiomAudit.log": 8.126,
-      "RobustInternalModelSignatures.log": 8.242
+      "version.log": 0.088
     },
-    "wall_seconds": 29.587
+    "wall_seconds": 0.12
   },
   "inherited_receipts": {
     "LinearInternalModel": [

@@ -155,7 +155,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "robust-internal-model-verification.json passed at 20261130T204502.802487Z on Lean 4.30.0-rc2. The checker audited 61 declarations, including 48 theorems, with only propext, Classical.choice and Quot.sound. Row MP9 compiled the robust and linear modules together with warnings as errors and recorded its independent reads in READ.md."
+    "en": "robust-internal-model-verification.json passed at 20261130T205155.384316Z on Lean 4.30.0-rc2. The checker audited 61 declarations, including 48 theorems, with only propext, Classical.choice and Quot.sound. Row MP9 compiled the robust and linear modules together with warnings as errors and recorded its independent reads in READ.md."
   },
   "next_delta": {
     "en": "Over the reals or complexes, relate the run characterization to decay of the error under a stable loop (annihilation by the witness polynomial against convergence to zero when the loop's modes are stable), and state it in continuous time; replace the nonresonance premise by perturbation of the plant's own maps in a neighbourhood; give a synthesis theorem for a prescribed plant; prove that the companion of the restricted minimal polynomial is similar to S on the cyclic span, and for exosystems that are not cyclic state the controller through invariant factors."
@@ -172,7 +172,13 @@
     "Becoming.RobustInternalModel.companion_carries"
   ],
   "dependencies": [
-    "regulation-under-every-coupling-forces-the-exosystem-into-the-controller"
+    {
+      "id": "regulation-under-every-coupling-forces-the-exosystem-into-the-controller",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The proof of RobustInternalModel.annihilator_of_run_errors applies RobustInternalModel.annihilator_transfer to regulation obtained from regulates_iff_run_errors."
+      }
+    }
   ],
   "related": [
     {
@@ -225,7 +231,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
       "role": "receipt",
-      "sha256": "600d1b7a78df3f8d38b0313c7b510be1240beebb3dc159fb632ebcd9fa3fd382",
+      "sha256": "5d09370f10a542af54f3447b57c86c093dd29a39101b838aed6617a9f027b29b",
       "declarations": []
     }
   ],
