@@ -60,9 +60,10 @@ paths of guarded macro states.
   (`three_part_drift_one_lax_kernel`). With drift `δ = 120` (the whole-epoch drift, outside
   Lean) absorption fails at every `Δ ≤ 123` (`uniform_drift_absorb_fails`); this sufficient
   condition fails. The instance shows that the closing applies at stride `2`; it does not show that
-  stride `2` is needed: at its least radius `7` the stride-`1` closing certifies `191`
-  (`three_part_stride_one_seven`; below `7` its condition fails, `triple_absorb_fails_six`), so on
-  this system the coarser stride certifies `1` less.
+  stride `2` is needed: at `Δ = 7` the stride-`1` closing certifies `191`
+  (`three_part_stride_one_seven`) and the stride-`2` path closing `190`; below `7` neither
+  condition holds (`triple_absorb_fails_six`, `StrideTwoWitness.triple2_absorb_fails_six`). That
+  no other radius does better with this certificate is an argument outside Lean.
 
 All declarations have empty axiom reports.
 -/
@@ -939,7 +940,9 @@ theorem triple2_absorb :
 /-- **Below `7` the stride-`2` condition fails** (`triple2_absorb_fails_six`): at drift `0`, for every
 `Δ ≤ 6` the block gain plus the slack exceeds `Δ` (the values `4, 5, 5, 5, 6, 6, 7` at
 `Δ = 0, …, 6`), by `decide`. So with the certificate at `tripleFix` the stride-`2` path closing
-certifies no floor above `198 - 8 = 190`, its radius at `Δ = 7` being `8` (`triple2_radius`). -/
+certifies no floor above `198 - 8 = 190`, its radius at `Δ = 7` being `8` (`triple2_radius`)
+(an argument outside Lean: any admissible `ρ` is at least `Δ`, so the margin at
+`tripleFix` must hold at substrate `198` minus the margin radius with every part at `99`). -/
 theorem triple2_absorb_fails_six :
     ∀ Δ, Δ < 7 →
       Δ < closePathBlockGain simX240x2 tripleSim2 0 2 Δ +
@@ -1252,10 +1255,11 @@ theorem triple_margin_seven :
 at which the stride-`1` condition holds (`triple_absorb_fails_six`), with the one-point
 certificate `tripleCert`. `three_part_lax_kernel` uses radius `10` and certifies `188`. Against
 the stride-`2` closing of `three_part_stride_two_lax_kernel` (floor `190`, from the stride-`1`
-simulations coarsened): on this system the coarser stride does not certify more than the finest; it
-certifies `1` less: below `7` neither condition holds (`triple_absorb_fails_six`,
-`StrideTwoWitness.triple2_absorb_fails_six`), and at `7` the stride-`1` margin radius is `7` while
-the stride-`2` path radius is `8`. -/
+simulations coarsened): at `Δ = 7` the stride-`1` certificate gives `191` and the stride-`2` one
+`190`, the stride-`2` path radius being `8` (`triple2_radius`) against the stride-`1` margin radius
+`7`; below `7` neither condition holds (`triple_absorb_fails_six`,
+`StrideTwoWitness.triple2_absorb_fails_six`). That no larger radius does better with this
+certificate is an argument outside Lean (the margin radius grows with `Δ`). -/
 theorem three_part_stride_one_seven :
     Viability.Kernel
       (OpenComposition.closedProcess
@@ -1279,7 +1283,9 @@ theorem three_part_stride_one_seven :
 /-- **Below `7` the stride-`1` condition fails** (`triple_absorb_fails_six`): for every `Δ ≤ 6`
 and `ρ ≥ Δ`, the substrate's gain at the parts' summed draw modulus, plus the slack `1`, exceeds
 `Δ`; by monotonicity in `ρ` and a table of the `7` values `Δ < 7` at `ρ = Δ`, by `decide`. So with
-the certificate at `(198; 99, 99, 99)` the stride-`1` closing certifies no floor above `191`. -/
+the certificate at `(198; 99, 99, 99)` the stride-`1` closing certifies no floor above `191`
+(an argument outside Lean: any admissible `ρ` is at least `Δ`, so the margin at
+`tripleFix` must hold at substrate `198` minus the margin radius with every part at `99`). -/
 theorem triple_absorb_fails_six :
     ∀ Δ ρ : Nat, Δ ≤ ρ → Δ ≤ 6 →
       ¬ (CoreHelpers.natMax

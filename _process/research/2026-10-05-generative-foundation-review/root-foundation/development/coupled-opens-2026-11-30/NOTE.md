@@ -137,13 +137,13 @@ At the user's word "Continue, keep pushing the frontier". Built by hand in this 
 
 Round one's (e) left "a general dwell-time law" open: that switching members cannot hurt uniform certification when switches fall only at block starts. This round proves it.
 
-- **The law.** `dwellLaw P σ` carries the fine state, a clock and the active member. A step is a step of the active member, and the member may change only on arriving at a block start `σ k`.
+- **The law.** `dwellLaw P σ` carries the fine state, a clock and the active member. A step is always the current member's step, and the member may change only on arriving at a block start `σ k`. At `σ k = k` it is not the pooled law: there a step can be any member's.
 - **One member per block.** A dwell trace with no block start strictly inside is one member's trace (`dwell_held_trace`). Under `Strict σ`, no block start lies inside a block (`no_start_inside`).
 - **One simulation for the law.** The members' lax simulations, with common epochs and common bounds `α`, `β`, `ε`, `η`, give one lax simulation of the dwell law (`LaxSim.dwellSim`).
-- **The kernel.** One macro certificate keeps the guard under every choice of members at the block starts (`LaxSim.dwell_lax_kernel`, one call of `lax_kernel_of_certificate`).
+- **The kernel.** One macro certificate, with common absorbing bounds and a common margin, keeps the guard under every choice of members at the block starts (`LaxSim.dwell_lax_kernel`, one call of `lax_kernel_of_certificate`). This asks more than `UniformlyCertifies`, which lets each member absorb with its own `α` and `ε`.
 - **The witness.** `SwitchedDrainWitness.dwell_kernel` is now its case. The hand-built `Dwell`, `dwellStep` and `dwellSim` were retired.
-- **The pair.** On the same two-member family, the dwell law at `σ k = 2k` keeps `39 ≤ x` (`dwell_kernel`), while the pooled law, which switches at any step, drains (`drain`, `needed`). Uniform certification is kept by switching at block starts, and can be lost by switching inside a block.
-- **Not covered.** A coupled family at stride 2 or more. A member held over several blocks is `dwellLaw` at a coarser schedule.
+- **The pair.** On the same two-member family, the dwell law at `σ k = 2k` keeps `39 ≤ x` (`dwell_kernel`), while the pooled law, which may switch at any step, can drain (`drain`, `needed`).
+- **Not covered.** A coupled family at stride 2 or more. A minimum time between switches that is not aligned with a schedule of block starts: a prescribed coarser schedule is again a `dwellLaw`, but no theorem here moves a simulation or certificate to it.
 
 ### Stride 1 at its least radius (`StridedLaxComposition`)
 
@@ -152,13 +152,13 @@ Rounds one and two compared the stride-2 closing's 190 with "stride 1 certifies 
 - `three_part_stride_one_seven`: the three-part system keeps the substrate at or above **191** at stride 1.
 - `triple_absorb_fails_six`: below 7 the stride-1 condition fails for every ρ ≥ Δ.
 
-So on this system the coarser stride certifies 1 less than the finest one. "Is a coarser stride ever needed?" stays open, and this instance does not show it. The docstrings that compared against 188 now compare against 191. The stride-2 condition also fails below 7 (`StrideTwoWitness.triple2_absorb_fails_six`, by `decide`). At 7 its path radius is 8, against stride 1's 7. So with the certificate at the fixed point, the comparison is exact: 191 at stride 1, 190 at stride 2.
+So on this system the coarser stride certifies 1 less than the finest one. "Is a coarser stride ever needed?" stays open, and this instance does not show it. The docstrings that compared against 188 now compare against 191. The stride-2 condition also fails below 7 (`StrideTwoWitness.triple2_absorb_fails_six`, by `decide`). At 7 its path radius is 8, against stride 1's 7. So at Δ = 7 the stride-1 certificate gives 191 and the stride-2 certificate gives 190, and neither condition holds below 7. That no larger radius does better with this certificate is an argument outside Lean: the margin radius grows with Δ.
 
 ### Checked, third round
 
 - A scratch build of `StridedLaxComposition` and `FamilyLaxViability`: nothing unclean, empty axiom reports.
 - The environment audit: no axioms at all. A first draft used core `Nat.add_sub_of_le`, which brought in `propext`. It was replaced by `Naturals.add_sub_of_le`.
-- An independent read on Codex: see below.
+- An independent read on Codex (gpt-6.2-astra, high effort, read-only, session `01a22bfc`). It found no unsound step and confirmed the block endpoints, the premises and the "case of" claim. It flagged three tellings that said more than the Lean: "the pooled law with a clock" at `σ k = k`; "uniform certification is kept", where the theorem needs common absorbing bounds; and "certifies 1 less" before the stride-2 table existed. It also flagged four smaller points: the floor caps as an argument outside Lean, "drains" for "can drain", a stale 188 in the package listing, and "held for several blocks". All are fixed. The unused member component of the dwell law's action was removed, so the action is the members' own.
 
 ## What remains open
 
