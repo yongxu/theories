@@ -10,8 +10,8 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-30T17:30:00+00:00",
   "statement": {
-    "en": "Two pairs can meet the capacity form's premises with disjoint feeding closures and no common feeder. Members of a closed list sharing a need have a common feeder that gives to it; chains of shared needs join them read either way, and read forward where the linked members all give.",
-    "zh": "两对形成可满足容量形式的前提，而供给闭包互不相交、无共同供给者。共享需要的闭合列表成员有一个给予该条件的共同供给者；共享需要之链使其在双向读法下相连，链上成员都给予时亦在顺向读法下相连。"
+    "en": "Two pairs can meet the capacity premises with disjoint feeding closures and no common feeder. Members of a closed list sharing a need have a common feeder; chains of shared needs join them read either way. Read forward, linked members all giving suffices; each feeding another is only necessary.",
+    "zh": "两对形成可满足容量形式的前提，而供给闭包互不相交、无共同供给者。共享需要的闭合列表成员有一个共同供给者；共享需要之链使其在双向读法下相连。顺向读法下，相连成员都给予即为充分，每个成员供给另一成员为必要而不充分。"
   },
   "laws": [
     {
@@ -51,6 +51,14 @@
         "Becoming.WhatLasts.SharesGiving",
         "Becoming.WhatLasts.sharers_giving_join_forward"
       ]
+    },
+    {
+      "en": "In a list closed under feeding, a formation within a member's feeding closure, other than that member, feeds a member other than itself: the last link of the chain that reaches it. So where every member lies within every other's feeding closure and the list has two members or more, every member feeds another member.",
+      "zh": "在供给下闭合的列表中，处于某成员供给闭包之中、而非该成员本身的形成，供给一个异于自身的成员：即到达它之链的最后一环。故若每个成员都在其他每个成员的供给闭包之中，且列表有两个或更多成员，则每个成员都供给另一成员。",
+      "declarations": [
+        "Becoming.WhatLasts.last_from_other",
+        "Becoming.WhatLasts.reached_feeds_another"
+      ]
     }
   ],
   "hypotheses": [
@@ -66,8 +74,8 @@
       "kind": "scope"
     },
     {
-      "en": "Chains of shared needs join the members read either way; read forward they need not (the steward). Sufficient for forward: the linked members all give (sharers_giving_join_forward), or all formations give at one step (Flow.feeding_whole_of_common). Not shown: any weaker premise, or what is necessary.",
-      "zh": "共享需要之链使成员在双向读法下相连；顺向读法下未必（守护者之例）。顺向的充分前提：链上成员都给予（sharers_giving_join_forward），或全体形成在同一步给予（Flow.feeding_whole_of_common）。未证明：更弱的前提，或必要条件。",
+      "en": "Read forward, joining is bracketed: sufficient where linked members all give (sharers_giving_join_forward) or all formations give at one step (Flow.feeding_whole_of_common); necessary that every member feeds another (reached_feeds_another), which is not sufficient. Between them lies reachability along feeding itself; no condition on the links alone is shown to decide it.",
+      "zh": "顺向读法下的相连被夹住：相连成员都给予（sharers_giving_join_forward）或全体形成在同一步给予（Flow.feeding_whole_of_common）为充分；每个成员都供给另一成员（reached_feeds_another）为必要而不充分。二者之间即沿供给的可达性本身；未证明有仅凭连结即可判定它的条件。",
       "kind": "scope"
     },
     {
@@ -93,14 +101,14 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "detail": {
-        "en": "A steward and one other formation require one shared condition at every step and each takes one unit; the steward gives two. The list is closed, uptake is positive, the condition balances and falls by less than any positive stretch's length, so a common feeder exists; the steward feeds the other, which neither feeds it nor lies in its feeding closure.",
-        "zh": "一位守护者与另一形成每步都需要同一共享条件，各取一单位；守护者给予二。列表闭合，汲取为正，条件平衡且下降少于任何正区间的长度，故有共同供给者；守护者供给另一形成，后者既不供给它，也不在其供给闭包之中。"
+        "en": "Three formations: a and b share a condition that a renews; b and c share another that both renew. The list is closed under feeding, balances, and is chained by shared needs, so a and c are joined read either way; every member feeds another member. Yet a is fed only by itself, so b is not within a's feeding closure: the necessary condition is not sufficient, and the common feeder a is not fed back.",
+        "zh": "三个形成：a 与 b 共享一项由 a 更新的条件；b 与 c 共享另一项二者都更新的条件。列表在供给下闭合、平衡，并由共享需要相连，故 a 与 c 在双向读法下相连；每个成员都供给另一成员。然而 a 只由自身供给，故 b 不在 a 的供给闭包之中：此必要条件并不充分，共同供给者 a 也未得到回馈。"
       },
       "declarations": [
-        "Becoming.WhatLasts.steward_not_fed_back",
-        "Becoming.WhatLasts.Steward.flow",
-        "Becoming.WhatLasts.Steward.web",
-        "Becoming.WhatLasts.Steward.fed_only_by_steward"
+        "Becoming.WhatLasts.chained_needs_not_one_forward",
+        "Becoming.WhatLasts.GiverChain.flow",
+        "Becoming.WhatLasts.GiverChain.web",
+        "Becoming.WhatLasts.GiverChain.fed_only_from_a"
       ]
     }
   ],
@@ -109,12 +117,12 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds compiled Becoming.WhatLasts (126 theorems) with the modules it imports, all with empty axiom lists and no warnings; the environment audit of its generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads are folded in. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.WhatLasts（126 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。独立审读已采纳。回执与源码绑定留待下一班列车。"
+    "en": "Scratch builds compiled Becoming.WhatLasts (131 theorems) with the modules it imports, all with empty axiom lists and no warnings; the environment audit of its generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads are folded in. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.WhatLasts（131 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。独立审读已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
-    "en": "Which premise weaker than all linked members giving makes a closed group one read forward, and what is necessary; whether kinds, not only members, are joined along shared needs.",
-    "zh": "何种比“链上成员都给予”更弱的前提使闭合群体在顺向读法下合一，以及何为必要；沿共享需要相连的，是否不只成员，亦及于类。"
+    "en": "A condition on the links of shared needs alone that decides whether a closed list is one read forward, if any; whether kinds, not only members, are joined along shared needs.",
+    "zh": "是否存在仅凭共享需要之连结即可判定闭合列表在顺向读法下合一的条件；沿共享需要相连的，是否不只成员，亦及于类。"
   },
   "correspondence": {
     "en": "To read the theorem on a community or an economy, a reader must recognise closure under feeding, balance, and which members consume which conditions. Then, as a reading, parts that each renew themselves can persist side by side without joining, while parts that draw on one store beyond what it holds are fed by a common source. Against the reading: members recognised as sharing a consumed condition beyond its stock with no common giver would show a premise misrecognised.",
@@ -168,7 +176,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "1bb99dcfb2331b71becd4b45c7a7b0c65c89232e5c208baed410dc08c3b8db54",
+      "sha256": "cdd8f0308b092ae9b31325253ce3b0621908f0a46607a04005480ea057cc669c",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin.common_feeder",
         "Becoming.WhatLasts.GivenFromWithin.fedFrom",
@@ -184,15 +192,18 @@
         "Becoming.WhatLasts.shared_given_join",
         "Becoming.WhatLasts.shared_needs_join",
         "Becoming.WhatLasts.givers_feed_each_other",
-        "Becoming.WhatLasts.steward_not_fed_back",
-        "Becoming.WhatLasts.Steward.flow",
-        "Becoming.WhatLasts.Steward.web",
-        "Becoming.WhatLasts.Steward.fed_only_by_steward",
         "Becoming.WhatLasts.SharesNeed",
         "Becoming.WhatLasts.SharesNeed.given",
         "Becoming.WhatLasts.SharesGiven.common_feeder",
         "Becoming.WhatLasts.SharesGiving",
-        "Becoming.WhatLasts.sharers_giving_join_forward"
+        "Becoming.WhatLasts.sharers_giving_join_forward",
+        "Becoming.WhatLasts.last_from_other",
+        "Becoming.WhatLasts.reached_feeds_another",
+        "Becoming.WhatLasts.chained_needs_not_one_forward",
+        "Becoming.WhatLasts.GiverChain.flow",
+        "Becoming.WhatLasts.GiverChain.web",
+        "Becoming.WhatLasts.GiverChain.fed_only_from_a",
+        "Becoming.WhatLasts.GiverChain.balances"
       ]
     }
   ],
@@ -213,6 +224,10 @@
     {
       "en": "30 November 2026. At Ren's word \"Yeah, let's figure out all that's still open.\", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, a giving by one that does not require it blocks every certificate, and without that gating a drawn-down window can be followed by the condition's return; at every number of wholes and every common size, a rotation grouped by place modulo the number of wholes attains the wholes' bound; chains of shared needs join a closed list read either way, and read forward where the linked members all give; the common feeder of a shared need gives to it, and need not be fed back; in a closed list every giver to a required condition is a member.",
       "zh": "2026年11月30日，依 Ren \"Yeah, let's figure out all that's still open.\" 之言，EV24 处理了 EV23 留下的四项：每个在场给予者都在门处需要该条件时，足够长且被某类耗下的窗口即为该类的已证实耗尽，不需要它者的一次给予即阻断一切证实，而无此门限时被耗下的窗口之后条件可以回升；在每个整体数与每个共同大小下，按位置模整体数分组的轮转取到整体之界；共享需要之链使闭合列表在双向读法下相连，链上成员都给予时亦在顺向读法下相连；共享需要的共同供给者给予该条件，且未必得到回馈；在闭合列表中，所需条件的每个给予者都是成员。"
+    },
+    {
+      "en": "30 November 2026. At Ren's word \"Yes, take them up and finish elegantly.\", row EV25 took up the four items EV24 left: lasting does not bound the levels but trades renewal against storage, so that within every length·(M+1) steps a loop in time closes or a store rises above M; under a rising capacity the window at each step is set by the capacity at that step; the wholes' bound is attained for every grouping onto nonempty wholes, whatever their sizes, with the members' exactness its case; joining read forward is bracketed by a sufficient condition (linked members both give) and a necessary one (every member feeds another), the latter shown not sufficient.",
+      "zh": "2026年11月30日，依 Ren \"Yes, take them up and finish elegantly.\" 之言，EV25 处理了 EV24 留下的四项：持续并不为水平设界，而是在更新与储存之间取舍，故在每 length·(M+1) 步内或闭合一个时间之环、或某存量升过 M；容量上升时，每一步的窗口由该步的容量决定；整体之界对任何映满非空整体的分组都被取到，不论大小，成员之恰好为其特例；顺向读法下的相连由一个充分条件（相连成员都给予）与一个必要条件（每个成员都供给另一成员）夹住，后者被证明并不充分。"
     }
   ]
 }
