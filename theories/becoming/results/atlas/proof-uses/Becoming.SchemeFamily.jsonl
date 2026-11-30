@@ -1,0 +1,34 @@
+{"name": "Becoming.SchemeFamily.bind_keeps", "uses": ["Becoming.ListTests.bind_eq_some"]}
+{"name": "Becoming.SchemeFamily.common_fuel", "uses": ["Becoming.DescriptionComplexity.more_fuel", "Becoming.SchemeFamily.scheme_mono"]}
+{"name": "Becoming.SchemeFamily.computes_comp", "uses": ["Becoming.ListTests.bind_eq_some", "Becoming.SchemeFamily.common_fuel", "Becoming.SchemeFamily.computes_mk"]}
+{"name": "Becoming.SchemeFamily.computes_diagWord", "uses": ["Becoming.SchemeFamily.computes_id", "Becoming.SchemeFamily.computes_pair"]}
+{"name": "Becoming.SchemeFamily.computes_gate", "uses": ["Becoming.DescriptionPairing.readWord''_word''", "Becoming.Naturals.succ_ne_zero", "Becoming.SchemeFamily.computes_comp", "Becoming.SchemeFamily.computes_id", "Becoming.SchemeFamily.computes_left", "Becoming.SchemeFamily.computes_pair", "Becoming.SchemeFamily.computes_search", "Becoming.SchemeFamily.computes_zero"]}
+{"name": "Becoming.SchemeFamily.computes_high", "uses": ["Becoming.SchemeFamily.computes_mk", "Becoming.SchemeFamily.constant_iff"]}
+{"name": "Becoming.SchemeFamily.computes_id", "uses": ["Becoming.SchemeFamily.computes_mk", "Becoming.SchemeFamily.constant_iff"]}
+{"name": "Becoming.SchemeFamily.computes_left", "uses": ["Becoming.SchemeFamily.computes_mk", "Becoming.SchemeFamily.constant_iff"]}
+{"name": "Becoming.SchemeFamily.computes_low", "uses": ["Becoming.SchemeFamily.computes_mk", "Becoming.SchemeFamily.constant_iff"]}
+{"name": "Becoming.SchemeFamily.computes_mk", "uses": ["Becoming.DescriptionComplexity.none_ne_some", "Becoming.SchemeFamily.run_mk"]}
+{"name": "Becoming.SchemeFamily.computes_on_diagonal", "uses": ["Becoming.SchemeFamily.computes_comp", "Becoming.SchemeFamily.computes_diagWord"]}
+{"name": "Becoming.SchemeFamily.computes_pair", "uses": ["Becoming.ListTests.bind_eq_some", "Becoming.SchemeFamily.common_fuel", "Becoming.SchemeFamily.computes_mk"]}
+{"name": "Becoming.SchemeFamily.computes_prec", "uses": ["Becoming.DescriptionPairing.readWord''_word''", "Becoming.ListTests.bind_eq_some", "Becoming.SchemeFamily.common_fuel", "Becoming.SchemeFamily.computes_mk"]}
+{"name": "Becoming.SchemeFamily.computes_pred", "uses": ["Becoming.SchemeFamily.computes_mk", "Becoming.SchemeFamily.constant_iff"]}
+{"name": "Becoming.SchemeFamily.computes_right", "uses": ["Becoming.SchemeFamily.computes_mk", "Becoming.SchemeFamily.constant_iff"]}
+{"name": "Becoming.SchemeFamily.computes_search", "uses": ["Becoming.ListTests.bind_eq_some", "Becoming.SchemeFamily.common_fuel", "Becoming.SchemeFamily.firstZero_of_run", "Becoming.SchemeFamily.run_search", "Becoming.le_dest"]}
+{"name": "Becoming.SchemeFamily.computes_select", "uses": ["Becoming.SchemeFamily.computes_mk", "Becoming.SchemeFamily.constant_iff"]}
+{"name": "Becoming.SchemeFamily.computes_sub", "uses": ["Becoming.SchemeFamily.computes_mk", "Becoming.SchemeFamily.constant_iff"]}
+{"name": "Becoming.SchemeFamily.computes_succ", "uses": ["Becoming.SchemeFamily.computes_mk", "Becoming.SchemeFamily.constant_iff"]}
+{"name": "Becoming.SchemeFamily.computes_zero", "uses": ["Becoming.SchemeFamily.computes_mk", "Becoming.SchemeFamily.constant_iff"]}
+{"name": "Becoming.SchemeFamily.constant_iff", "uses": []}
+{"name": "Becoming.SchemeFamily.firstZero_of_run", "uses": ["Becoming.DescriptionComplexity.none_ne_some", "Becoming.ListTests.bind_eq_some", "Becoming.SchemeFamily.run_search"]}
+{"name": "Becoming.SchemeFamily.gate_halts_iff", "uses": ["Becoming.SchemeFamily.computes_gate"]}
+{"name": "Becoming.SchemeFamily.index_examples", "uses": []}
+{"name": "Becoming.SchemeFamily.readIdx_mk", "uses": ["Becoming.DescriptionPairing.readBlock_pack", "Becoming.DescriptionPairing.readWord''_word''"]}
+{"name": "Becoming.SchemeFamily.run_mk", "uses": ["Becoming.SchemeFamily.readIdx_mk"]}
+{"name": "Becoming.SchemeFamily.run_search", "uses": ["Becoming.DescriptionPairing.readWord''_word''", "Becoming.SchemeFamily.run_mk"]}
+{"name": "Becoming.SchemeFamily.scheme_diagonal", "uses": ["Becoming.SchemeFamily.computes_on_diagonal"]}
+{"name": "Becoming.SchemeFamily.scheme_gate", "uses": ["Becoming.SchemeFamily.computes_comp", "Becoming.SchemeFamily.computes_gate", "Becoming.SchemeFamily.gate_halts_iff"]}
+{"name": "Becoming.SchemeFamily.scheme_halting_undecided", "uses": ["Becoming.HaltingGap.no_halting_decider", "Becoming.SchemeFamily.scheme_gate", "Becoming.SchemeFamily.scheme_mono"]}
+{"name": "Becoming.SchemeFamily.scheme_mono", "uses": ["Becoming.DescriptionComplexity.none_ne_some", "Becoming.SchemeFamily.tagStep_keeps"]}
+{"name": "Becoming.SchemeFamily.tagStep_keeps", "uses": ["Becoming.SchemeFamily.tagStep_keeps_local"]}
+{"name": "Becoming.SchemeFamily.tagStep_keeps_local", "uses": ["Becoming.SchemeFamily.bind_keeps"]}
+{"name": "Becoming.SchemeFamily.tagStep_local", "uses": ["Becoming.SchemeFamily.tagStep_keeps_local"]}

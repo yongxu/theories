@@ -5,13 +5,20 @@
 {"name": "Becoming.LaxSim.unitCertifiesAt_of_closing", "uses": ["Becoming.LaxSim.β_ge_id"]}
 {"name": "Becoming.LaxSim.unit_chain", "uses": ["Becoming.LaxSim.epoch_step", "Becoming.LaxSim.sim_block", "Becoming.succ_sub_self"]}
 {"name": "Becoming.PathLaxSim.CertifiesAt.kernel", "uses": ["Becoming.path_lax_kernel_of_certificate"]}
+{"name": "Becoming.PathTowerWitness.place", "uses": ["Becoming.distNat_self", "_private.Becoming.LaxCoarsening.0.Becoming.PathTowerWitness.double_offset", "_private.Becoming.LaxCoarsening.0.Becoming.PathTowerWitness.half_eq"]}
+{"name": "Becoming.PathTowerWitness.tower_certifies", "uses": ["Becoming.add_sub_turn", "_private.Becoming.LaxCoarsening.0.Becoming.PathTowerWitness.le_iterMap_add_two"]}
 {"name": "Becoming.coarsen_block_length", "uses": ["Becoming.Naturals.add_sub_cancel_left"]}
 {"name": "Becoming.dropStep_mono", "uses": []}
 {"name": "Becoming.iterMap_absorb_iff", "uses": ["Becoming.Viability.OrderedScale.iterMap_le_of_absorb", "Becoming.iterMap_absorb_slack"]}
 {"name": "Becoming.iterMap_absorb_slack", "uses": []}
 {"name": "Becoming.iterMap_absorb_slack_of_step", "uses": ["Becoming.Viability.OrderedScale.iterMap_le_of_absorb"]}
+{"name": "Becoming.iterMap_eq_peakIter", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.natMax_le", "Becoming.le_peakIter", "Becoming.peakIter_le_of_absorb"]}
 {"name": "Becoming.iterMap_le_peakIter", "uses": ["Becoming.CoreHelpers.le_natMax_right", "Becoming.le_peakIter"]}
 {"name": "Becoming.le_peakIter", "uses": ["Becoming.CoreHelpers.le_natMax_left"]}
 {"name": "Becoming.peakIter_le_of_absorb", "uses": ["Becoming.CoreHelpers.natMax_le"]}
 {"name": "Becoming.peakIter_mono", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le"]}
 {"name": "Becoming.slack_two_contrast", "uses": []}
+{"name": "_private.Becoming.LaxCoarsening.0.Becoming.PathTowerWitness.double_offset", "uses": ["Becoming.Naturals.add_sub_cancel_left"]}
+{"name": "_private.Becoming.LaxCoarsening.0.Becoming.PathTowerWitness.half_eq", "uses": []}
+{"name": "_private.Becoming.LaxCoarsening.0.Becoming.PathTowerWitness.le_iterMap_add_two", "uses": []}
+{"name": "_private.Becoming.LaxCoarsening.0.Becoming.PathTowerWitness.lower_excursion_bound", "uses": ["Becoming.distNat_add_one"]}

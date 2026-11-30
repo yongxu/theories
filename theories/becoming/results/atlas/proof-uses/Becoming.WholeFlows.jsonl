@@ -1,21 +1,28 @@
+{"name": "Becoming.Flow.More.wholesAlong_more", "uses": ["Becoming.Flow.wholes_takers_regroup", "Becoming.sign_eq_of_pos_iff", "Becoming.total_congr", "Becoming.total_grouped_swap", "Becoming.total_le_count", "Becoming.total_pos_iff_count_pos"]}
 {"name": "Becoming.Flow.More.wholes_no_capacity", "uses": ["Becoming.Flow.More.replenishment_unbounded", "Becoming.Flow.replenishment_le", "Becoming.Flow.wholes_given", "Becoming.count_le_length", "Becoming.total_congr"]}
-{"name": "Becoming.Flow.More.wholes_unbounded", "uses": ["Becoming.Flow.wholes_takers_regroup", "Becoming.total_congr", "Becoming.total_le", "Becoming.total_mul", "Becoming.total_ones"]}
+{"name": "Becoming.Flow.More.wholes_unbounded", "uses": ["Becoming.Flow.More.wholesAlong_more", "Becoming.Flow.wholes_not_more"]}
+{"name": "Becoming.Flow.levelling_balances", "uses": ["Becoming.add_sub_turn"]}
+{"name": "Becoming.Flow.wholesAlong_balancesOn_iff", "uses": ["Becoming.Flow.wholesAlong_given", "Becoming.Flow.wholesAlong_taken"]}
+{"name": "Becoming.Flow.wholesAlong_fedBy_iff", "uses": ["Becoming.Flow.wholes_fedBy_members", "Becoming.grouped_pos_of_mem"]}
+{"name": "Becoming.Flow.wholesAlong_given", "uses": ["Becoming.total_regroup"]}
+{"name": "Becoming.Flow.wholesAlong_taken", "uses": ["Becoming.total_regroup"]}
 {"name": "Becoming.Flow.wholesNet_balancesOn_iff", "uses": ["Becoming.add_sub_turn", "Becoming.book_iff", "Becoming.total_add", "Becoming.total_congr"]}
 {"name": "Becoming.Flow.wholesNet_fedBy", "uses": []}
+{"name": "Becoming.Flow.wholesNet_of_all", "uses": ["Becoming.Flow.wholes_given", "Becoming.Flow.wholes_taken", "Becoming.sub_eq_sub_of_add_eq"]}
 {"name": "Becoming.Flow.wholesNet_withinFeeding", "uses": ["Becoming.Flow.wholesNet_fedBy", "Becoming.«所闭之单调»"]}
 {"name": "Becoming.Flow.wholes_acting", "uses": ["Becoming.grouped_pos"]}
-{"name": "Becoming.Flow.wholes_balancesOn_iff", "uses": ["Becoming.Flow.wholes_given", "Becoming.Flow.wholes_taken"]}
+{"name": "Becoming.Flow.wholes_balancesOn_iff", "uses": ["Becoming.Flow.wholesAlong_balancesOn_iff"]}
 {"name": "Becoming.Flow.wholes_balances_iff", "uses": ["Becoming.Flow.wholes_balancesOn_iff"]}
 {"name": "Becoming.Flow.wholes_capacity", "uses": ["Becoming.total_grouped_swap", "Becoming.total_le_count"]}
-{"name": "Becoming.Flow.wholes_fedBy_iff", "uses": ["Becoming.Flow.wholes_fedBy_members", "Becoming.grouped_pos_of_mem"]}
+{"name": "Becoming.Flow.wholes_fedBy_iff", "uses": ["Becoming.Flow.wholesAlong_fedBy_iff"]}
 {"name": "Becoming.Flow.wholes_fedBy_members", "uses": ["Becoming.grouped_pos"]}
 {"name": "Becoming.Flow.wholes_fedClosed", "uses": []}
 {"name": "Becoming.Flow.wholes_fedClosed_image", "uses": ["Becoming.Flow.wholes_fedBy_members"]}
 {"name": "Becoming.Flow.wholes_give_eq_zero_iff", "uses": ["Becoming.le_total_of_mem", "Becoming.total_eq_zero"]}
-{"name": "Becoming.Flow.wholes_given", "uses": ["Becoming.total_regroup"]}
+{"name": "Becoming.Flow.wholes_given", "uses": ["Becoming.Flow.wholesAlong_given"]}
 {"name": "Becoming.Flow.wholes_not_more", "uses": ["Becoming.Flow.not_more_of_bounded", "Becoming.count_le_length"]}
 {"name": "Becoming.Flow.wholes_renewers_le", "uses": ["Becoming.count_grouped_le", "Becoming.total_congr", "Becoming.total_grouped_swap"]}
-{"name": "Becoming.Flow.wholes_taken", "uses": ["Becoming.total_regroup"]}
+{"name": "Becoming.Flow.wholes_taken", "uses": ["Becoming.Flow.wholesAlong_taken"]}
 {"name": "Becoming.Flow.wholes_takers_le", "uses": ["Becoming.count_grouped_le", "Becoming.total_congr", "Becoming.total_grouped_swap"]}
 {"name": "Becoming.Flow.wholes_takers_regroup", "uses": ["Becoming.sign_le", "Becoming.total_congr", "Becoming.total_regroup"]}
 {"name": "Becoming.Flow.wholes_taking", "uses": ["Becoming.grouped_pos"]}
@@ -23,6 +30,7 @@
 {"name": "Becoming.Web.NeedBounded.attained", "uses": []}
 {"name": "Becoming.Web.consumed_of_whole", "uses": ["Becoming.Web.NeedBounded.attained"]}
 {"name": "Becoming.Web.dependence_fails_above", "uses": []}
+{"name": "Becoming.Web.dependence_fails_frozen", "uses": []}
 {"name": "Becoming.Web.dependent_of_whole", "uses": ["Becoming.Web.supported_of_whole"]}
 {"name": "Becoming.Web.kept_of_whole", "uses": ["Becoming.Web.met_of_covers"]}
 {"name": "Becoming.Web.lost_of_whole", "uses": []}
@@ -37,6 +45,7 @@
 {"name": "Becoming.Web.wholesWith_consumed", "uses": ["Becoming.Web.unmet_of_covers"]}
 {"name": "Becoming.Web.wholesWith_dependent", "uses": ["Becoming.Web.supported_of_bound"]}
 {"name": "Becoming.Web.wholesWith_kept", "uses": ["Becoming.Web.met_of_bounded"]}
+{"name": "Becoming.Web.wholesWith_lost_iff", "uses": ["Becoming.Web.NeedBounded.attained", "Becoming.Web.wholesWith_broken_iff"]}
 {"name": "Becoming.Web.wholesWith_renewed", "uses": ["Becoming.Web.wholesWith_kept"]}
 {"name": "Becoming.Web.wholesWith_supported_iff", "uses": ["Becoming.Web.met_of_bounded", "Becoming.Web.met_of_covers"]}
 {"name": "Becoming.Web.wholes_covers", "uses": ["Becoming.le_total_of_mem"]}
@@ -45,9 +54,14 @@
 {"name": "Becoming.exchange_feeds_whole_itself", "uses": ["Becoming.Flow.wholes_fedBy_iff"]}
 {"name": "Becoming.grouped_pos", "uses": ["Becoming.total_pos"]}
 {"name": "Becoming.grouped_pos_of_mem", "uses": ["Becoming.total_pos_of_mem"]}
+{"name": "Becoming.loss_not_lifted", "uses": []}
 {"name": "Becoming.netting_hides_feeding", "uses": ["Becoming.Flow.wholesNet_balancesOn_iff", "Becoming.Flow.wholes_balancesOn_iff", "Becoming.Flow.wholes_fedBy_iff"]}
+{"name": "Becoming.netting_hides_feeding_between", "uses": ["Becoming.Flow.wholes_fedBy_iff"]}
+{"name": "Becoming.sign_eq_of_pos_iff", "uses": ["Becoming.sign_eq_one"]}
 {"name": "Becoming.sign_total_le_count", "uses": ["Becoming.le_total_of_mem", "Becoming.sign_eq_one", "Becoming.sign_le", "Becoming.sign_le_one", "Becoming.total_pos"]}
+{"name": "Becoming.sub_eq_sub_of_add_eq", "uses": ["Becoming.Naturals.add_sub_cancel", "Becoming.Naturals.add_sub_cancel_left", "Becoming.Naturals.sub_sub"]}
 {"name": "Becoming.support_does_not_pass", "uses": []}
 {"name": "Becoming.total_grouped_swap", "uses": ["Becoming.total_congr", "Becoming.total_swap", "Becoming.total_zero"]}
+{"name": "Becoming.total_pos_iff_count_pos", "uses": ["Becoming.count_le", "Becoming.sign_eq_one", "Becoming.total_pos", "Becoming.total_pos_of_mem"]}
 {"name": "Becoming.total_regroup", "uses": ["Becoming.total_add", "Becoming.total_single", "Becoming.total_zero"]}
 {"name": "Becoming.total_single", "uses": ["Becoming.total_eq_zero"]}

@@ -1,0 +1,22 @@
+{"name": "Becoming.LaxSim.UnitCertifiesAt.restart_defect", "uses": ["Becoming.LaxSim.epoch_trace", "Becoming.LaxSim.unit_restart_defect", "Becoming.LaxSim.α_mono"]}
+{"name": "Becoming.LaxSim.unit_restart_defect", "uses": ["Becoming.LaxSim.epoch_proj", "Becoming.LaxSim.unit_step", "Becoming.SlackDist.refl"]}
+{"name": "Becoming.LaxSim.unit_step", "uses": ["Becoming.LaxSim.unit_chain"]}
+{"name": "Becoming.PathLaxSim.certifiesAt_every_stride", "uses": ["Becoming.PathLaxSim.certifiesAt_tube", "Becoming.iterCertifies_of_tube"]}
+{"name": "Becoming.PathLaxSim.certifiesAt_tube", "uses": ["Becoming.PathLaxSim.tiedSet_start", "Becoming.PathLaxSim.tiedSet_step", "Becoming.PathLaxSim.tiedSet_tube", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.epochTrace", "Becoming.block_decompose", "_private.Becoming.StrideTube.0.Becoming.stride_block"]}
+{"name": "Becoming.PathLaxSim.tiedSet_start", "uses": ["Becoming.SlackDist.refl"]}
+{"name": "Becoming.PathLaxSim.tiedSet_step", "uses": ["Becoming.ListTests.length_append", "Becoming.Naturals.add_sub_of_le", "Becoming.PathLaxSim.epoch_step", "Becoming.PathLaxSim.sim_block", "Becoming.PathLaxSim.strict", "Becoming.Viability.epochTrace", "Generative.trace_append_iff", "_private.Becoming.StrideTube.0.Becoming.stride_block"]}
+{"name": "Becoming.PathLaxSim.tiedSet_tube", "uses": ["Becoming.PathLaxSim.excursion", "_private.Becoming.StrideTube.0.Becoming.stride_block"]}
+{"name": "Becoming.SwitchedDrainWitness.R_square", "uses": ["Becoming.SwitchedDrainWitness.swapQ_swapQ"]}
+{"name": "Becoming.SwitchedDrainWitness.orbit_swap", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.stride_needed_for_swap_step", "uses": ["Becoming.SwitchedDrainWitness.R_square", "Becoming.SwitchedDrainWitness.floor", "Becoming.SwitchedDrainWitness.kcert", "Becoming.SwitchedDrainWitness.narrow_unit_certifies"]}
+{"name": "Becoming.SwitchedDrainWitness.swapQ_swapQ", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.swap_unit_never_closes", "uses": ["Becoming.LaxSim.UnitCertifiesAt.restart_defect", "Becoming.Viability.Certificate.within"]}
+{"name": "Becoming.SwitchedDrainWitness.swap_unit_path", "uses": ["Becoming.PathLaxSim.certifiesAt_every_stride", "Becoming.PathLaxSim.sim_block", "Becoming.SlackDist.refl", "Becoming.SwitchedDrainWitness.floor", "Becoming.SwitchedDrainWitness.kcert", "Becoming.SwitchedDrainWitness.orbit_swap"]}
+{"name": "Becoming.block_decompose", "uses": []}
+{"name": "Becoming.iterCertifies_iff_tube", "uses": ["Becoming.PathLaxSim.certifiesAt_tube", "Becoming.iterCertifies_of_tube", "Becoming.iterMap_add", "_private.Becoming.StrideTube.0.Becoming.iterMap_block"]}
+{"name": "Becoming.iterCertifies_of_tube", "uses": ["Becoming.tubeSim_certifiesAt"]}
+{"name": "Becoming.iterCertifies_stride_iff", "uses": ["Becoming.iterCertifies_iff_tube"]}
+{"name": "Becoming.iterMap_add", "uses": ["Becoming.Viability.iterMap_succ_apply"]}
+{"name": "Becoming.tubeSim_certifiesAt", "uses": ["Becoming.iterMap_add", "_private.Becoming.StrideTube.0.Becoming.iterMap_block"]}
+{"name": "_private.Becoming.StrideTube.0.Becoming.iterMap_block", "uses": ["Becoming.iterMap_add"]}
+{"name": "_private.Becoming.StrideTube.0.Becoming.stride_block", "uses": ["Becoming.coarsen_block_length"]}

@@ -1,0 +1,13 @@
+{"name": "Becoming.HaltingGap.diagonal_halting_boundary", "uses": ["Becoming.HaltingGap.diagonal_halting_is_halting_set", "Becoming.HaltingGap.halts_gap"]}
+{"name": "Becoming.HaltingGap.diagonal_halting_is_halting_set", "uses": ["Becoming.HaltingGap.halts_diagonal_precomp_iff"]}
+{"name": "Becoming.HaltingGap.gate_needed", "uses": []}
+{"name": "Becoming.HaltingGap.halts_diagonal_precomp_iff", "uses": []}
+{"name": "Becoming.HaltingGap.halts_gap", "uses": ["Becoming.Kernel.Diagonal.claims_gap"]}
+{"name": "Becoming.HaltingGap.no_halting_decider", "uses": ["Becoming.DescriptionComplexity.computes_unique", "Becoming.HaltingGap.no_zero_set_of_unhalted"]}
+{"name": "Becoming.HaltingGap.no_universal_halting_decider", "uses": ["Becoming.HaltingGap.no_halting_decider"]}
+{"name": "Becoming.HaltingGap.no_zero_set_of_unhalted", "uses": ["Becoming.HaltingGap.no_zero_set_of_unhalted_at"]}
+{"name": "Becoming.HaltingGap.no_zero_set_of_unhalted_at", "uses": ["Becoming.HaltingGap.halts_gap"]}
+{"name": "Becoming.HaltingGap.succ_after_needed", "uses": []}
+{"name": "Becoming.HaltingGap.succ_moves", "uses": ["Becoming.Naturals.succ_ne_self"]}
+{"name": "Becoming.HaltingGap.universal_diverges_at", "uses": ["Becoming.DescriptionComplexity.computes_unique", "Becoming.HaltingGap.succ_moves"]}
+{"name": "Becoming.HaltingGap.universal_no_total_table", "uses": ["Becoming.DescriptionComplexity.computes_unique", "Becoming.HaltingGap.succ_moves", "Becoming.Kernel.Diagonal.gap_unsaid"]}

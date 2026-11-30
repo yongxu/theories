@@ -1,0 +1,38 @@
+{"name": "Becoming.TreeThreshold.share_le_first_moment", "uses": ["Becoming.TreeWeb.exactly_root", "Becoming.TreeWeb.reached_web", "Becoming.TreeWeb.treeUps_degree", "Becoming.TreeWeb.treeUps_oneLink", "Becoming.TreeWeb.whole_closed", "Becoming.WebSubcritical.event_mass_congr", "Becoming.WebSubcritical.target_bound"]}
+{"name": "Becoming.TreeWeb.block_lt", "uses": []}
+{"name": "Becoming.TreeWeb.branch_entry", "uses": ["Becoming.TreeWeb.code_length", "Becoming.TreeWeb.entry_append_left", "Becoming.TreeWeb.entry_append_right"]}
+{"name": "Becoming.TreeWeb.code_count_once", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.mass_single", "Becoming.TreeWeb.code_listing", "Becoming.bool_eq_of_iff"]}
+{"name": "Becoming.TreeWeb.code_length", "uses": ["Becoming.ListTests.length_append"]}
+{"name": "Becoming.TreeWeb.code_listing", "uses": ["Becoming.ConditionalWeights.mass_eq_sum", "Becoming.ConditionalWeights.mass_eq_total", "Becoming.SituationTraces.distinct_of_occ", "Becoming.SurvivingDraws.mass_dirac_at", "Becoming.TreeWeb.code_total", "Becoming.TypicalRuns.distinct_courses", "Becoming.mass_dirac_pos", "Becoming.mem_of_mass_dirac_pos", "Becoming.total_map"]}
+{"name": "Becoming.TreeWeb.code_mass", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.TreeWeb.code_total", "Becoming.TreeWeb.code_weight", "Becoming.total_congr"]}
+{"name": "Becoming.TreeWeb.code_total", "uses": ["Becoming.ConditionalWeights.courses_add", "Becoming.TreeWeb.total_blocks", "Becoming.Typicality.total_extend", "Becoming.total_add", "Becoming.total_congr", "Becoming.total_map", "Becoming.total_swap"]}
+{"name": "Becoming.TreeWeb.code_weight", "uses": ["Becoming.ConditionalWeights.weight_append", "Becoming.TreeThreshold.mul_congr"]}
+{"name": "Becoming.TreeWeb.coding_small", "uses": []}
+{"name": "Becoming.TreeWeb.count_mapped", "uses": []}
+{"name": "Becoming.TreeWeb.edgeAt_block", "uses": ["Becoming.Naturals.add_sub_cancel_left", "Becoming.TreeWeb.edgeAt.eq_2"]}
+{"name": "Becoming.TreeWeb.entry_append_left", "uses": []}
+{"name": "Becoming.TreeWeb.entry_append_right", "uses": ["Becoming.ConditionalWeights.drop_append_length", "Becoming.TreeWeb.entry_drop"]}
+{"name": "Becoming.TreeWeb.entry_drop", "uses": []}
+{"name": "Becoming.TreeWeb.exactly_root", "uses": ["Becoming.TreeWeb.root_before"]}
+{"name": "Becoming.TreeWeb.forwardReach_iff", "uses": ["Becoming.TreeWeb.forwardUps_iff", "Becoming.TreeWeb.path_at_edge", "Becoming.TreeWeb.root_or_parent", "Becoming.TreeWeb.root_path", "Becoming.WebEnsembles.kept_reach", "Becoming.bool_and_true", "Becoming.bool_of_and_true"]}
+{"name": "Becoming.TreeWeb.forwardUps_iff", "uses": ["Becoming.FinerTraces.of_mem_joinMap", "Becoming.ListTests.mem_filter_iff", "Becoming.ListTests.mem_map_of", "Becoming.TreeWeb.mem_vertices", "Becoming.mem_joinMap", "Becoming.preimage_of_mem_map"]}
+{"name": "Becoming.TreeWeb.forward_reach_correlate", "uses": ["Becoming.Correlation.weight_product", "Becoming.TreeWeb.code_mass", "Becoming.TreeWeb.whole_closed", "Becoming.WebEnsembles.ensemble_correlate", "Becoming.WebEnsembles.keptThreshold_mono", "Becoming.WebEnsembles.keptThreshold_more"]}
+{"name": "Becoming.TreeWeb.joined_root", "uses": ["Becoming.TreeWeb.branch_entry", "Becoming.TreeWeb.reach_inside", "Becoming.TreeWeb.reach_root_step", "Becoming.TreeWeb.root_before"]}
+{"name": "Becoming.TreeWeb.keptPathTo_forwardReach", "uses": ["Becoming.TreeWeb.forwardReach_iff", "Becoming.bool_eq_of_iff"]}
+{"name": "Becoming.TreeWeb.keptPaths_correlate", "uses": ["Becoming.ConditionalWeights.mass_congr_mem", "Becoming.TreeThreshold.full_of_mem", "Becoming.TreeWeb.forward_reach_correlate", "Becoming.TreeWeb.keptPathTo_forwardReach"]}
+{"name": "Becoming.TreeWeb.mem_vertices", "uses": ["Becoming.ListTests.mem_bools", "Becoming.ListTests.mem_map_of", "Becoming.mem_openSteps"]}
+{"name": "Becoming.TreeWeb.path_at_edge", "uses": ["Becoming.TreeWeb.branch_entry", "Becoming.TreeWeb.root_path", "Becoming.TreeWeb.treeUps_edge", "Becoming.mem_cons_cases", "Becoming.preimage_of_mem_map"]}
+{"name": "Becoming.TreeWeb.reach_inside", "uses": ["Becoming.TreeWeb.count_mapped", "Becoming.TreeWeb.treeUps_edge"]}
+{"name": "Becoming.TreeWeb.reach_inside_drop", "uses": ["Becoming.TreeWeb.entry_drop", "Becoming.TreeWeb.reach_inside"]}
+{"name": "Becoming.TreeWeb.reach_root_step", "uses": ["Becoming.TreeWeb.threshold_pair"]}
+{"name": "Becoming.TreeWeb.reached_share_mono", "uses": ["Becoming.ConditionalWeights.whole_typical", "Becoming.TreeWeb.reached_web", "Becoming.TreeWeb.whole_closed", "Becoming.WebEnsembles.kept_share_mono"]}
+{"name": "Becoming.TreeWeb.reached_web", "uses": ["Becoming.ConditionalWeights.mass_congr_mem", "Becoming.TreeThreshold.full_of_mem", "Becoming.TreeWeb.code_mass", "Becoming.TreeWeb.joined_root"]}
+{"name": "Becoming.TreeWeb.root_before", "uses": ["Becoming.TreeWeb.reach_inside_drop", "Becoming.TreeWeb.reach_root_step"]}
+{"name": "Becoming.TreeWeb.root_or_parent", "uses": ["Becoming.ListTests.mem_map_of"]}
+{"name": "Becoming.TreeWeb.root_path", "uses": []}
+{"name": "Becoming.TreeWeb.threshold_pair", "uses": []}
+{"name": "Becoming.TreeWeb.total_blocks", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.mass_joinMap", "Becoming.ConditionalWeights.mass_map", "Becoming.total_congr"]}
+{"name": "Becoming.TreeWeb.treeUps_degree", "uses": ["Becoming.length_map"]}
+{"name": "Becoming.TreeWeb.treeUps_edge", "uses": ["Becoming.TreeWeb.block_lt", "Becoming.TreeWeb.edgeAt_block", "Becoming.mem_cons_cases", "Becoming.preimage_of_mem_map"]}
+{"name": "Becoming.TreeWeb.treeUps_oneLink", "uses": ["Becoming.TreeWeb.treeUps_edge"]}
+{"name": "Becoming.TreeWeb.whole_closed", "uses": ["Becoming.ConditionalWeights.whole_typical", "Becoming.TreeWeb.code_mass"]}

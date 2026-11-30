@@ -1,0 +1,34 @@
+{"name": "Becoming.DirectedTriangle.next_moves", "uses": []}
+{"name": "Becoming.DirectedTriangle.next_symmetry", "uses": ["Becoming.DirectedTriangle.next_three"]}
+{"name": "Becoming.DirectedTriangle.next_three", "uses": []}
+{"name": "Becoming.DirectedTriangle.no_twins", "uses": []}
+{"name": "Becoming.DirectedTriangle.wall", "uses": ["Becoming.DirectedTriangle.next_moves", "Becoming.DirectedTriangle.next_symmetry", "Becoming.DirectedTriangle.next_three", "Becoming.DirectedTriangle.no_twins", "Becoming.continues_as_iff"]}
+{"name": "Becoming.Flipping.beyond_held", "uses": ["Becoming.Flipping.flip_across", "Becoming.Flipping.flip_keeps", "Becoming.Flipping.symmetry_still", "Becoming.continues_as_coset"]}
+{"name": "Becoming.Flipping.flip_across", "uses": []}
+{"name": "Becoming.Flipping.flip_keeps", "uses": []}
+{"name": "Becoming.Flipping.symmetry_still", "uses": []}
+{"name": "Becoming.Reidentify.Keeps.across", "uses": ["Becoming.Reidentify.old_new"]}
+{"name": "Becoming.Reidentify.back_across", "uses": ["Becoming.Reidentify.new_old", "Becoming.Reidentify.old_new"]}
+{"name": "Becoming.Reidentify.exchangeAfter_eq_twistAfter", "uses": []}
+{"name": "Becoming.Reidentify.forth_across", "uses": ["Becoming.Reidentify.new_old", "Becoming.Reidentify.old_new"]}
+{"name": "Becoming.RelatedAlike.symm", "uses": []}
+{"name": "Becoming.RelatedAlike.symmetry", "uses": ["Becoming.iff_through", "Becoming.transpose_cases"]}
+{"name": "Becoming.RelatedAlike.symmetryOrbit", "uses": ["Becoming.RelatedAlike.symmetry", "Becoming.transpose_left", "Becoming.transpose_transpose"]}
+{"name": "Becoming.World.conservation_held_iff", "uses": ["Becoming.World.balanced_reidentify_iff", "Becoming.World.keeps_conservation_iff"]}
+{"name": "Becoming.World.continues_as_alike_as_case", "uses": ["Becoming.World.conservation_held_iff", "Becoming.World.keeps_conservation_iff", "Becoming.World.orbit_standing_iff", "Becoming.continues_as_iff"]}
+{"name": "Becoming.World.continues_as_alike_same_statement", "uses": ["Becoming.World.continues_as_alike"]}
+{"name": "Becoming.World.fixed_iff_as_case", "uses": ["Becoming.World.conservation_held_iff", "Becoming.World.keeps_conservation_iff", "Becoming.World.orbit_standing_iff", "Becoming.fixed_iff_orbit"]}
+{"name": "Becoming.World.fixed_iff_same_statement", "uses": ["Becoming.World.fixed_iff"]}
+{"name": "Becoming.World.keeps_conservation_iff", "uses": ["Becoming.Reidentify.new_old", "Becoming.Reidentify.old_new", "Becoming.World.balanced_reidentify_iff", "Becoming.add_right_cancel"]}
+{"name": "Becoming.World.orbit_standing_iff", "uses": ["Becoming.RelatedAlike.symmetryOrbit"]}
+{"name": "Becoming.continuations_coset", "uses": ["Becoming.Reidentify.Keeps.across", "Becoming.Reidentify.back_across", "Becoming.Reidentify.forth_across", "Becoming.Reidentify.new_old", "Becoming.Reidentify.old_new", "Becoming.keeps_through", "Becoming.stepBeyond_next", "Becoming.stepBeyond_self", "Becoming.stepBeyond_step"]}
+{"name": "Becoming.continues_as_coset", "uses": ["Becoming.continuations_coset"]}
+{"name": "Becoming.continues_as_iff", "uses": ["Becoming.continues_as_coset"]}
+{"name": "Becoming.fixed_iff_orbit", "uses": ["Becoming.continues_as_iff"]}
+{"name": "Becoming.fixed_no_twin", "uses": ["Becoming.twin_continues"]}
+{"name": "Becoming.iff_through", "uses": []}
+{"name": "Becoming.keeps_through", "uses": []}
+{"name": "Becoming.orbit_law_needs_held", "uses": []}
+{"name": "Becoming.transpose_cases", "uses": ["Becoming.transpose_left", "Becoming.transpose_other", "Becoming.transpose_right"]}
+{"name": "Becoming.turn_inverse", "uses": []}
+{"name": "Becoming.twin_continues", "uses": ["Becoming.RelatedAlike.symmetryOrbit", "Becoming.continues_as_iff"]}
