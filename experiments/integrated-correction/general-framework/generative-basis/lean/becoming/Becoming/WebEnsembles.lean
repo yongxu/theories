@@ -12,7 +12,7 @@ tolerance, never gives less along a course (`Tolerance.tolerating_mono`,
 (`Lasting.orbit_mono`, `Lasting.below_orbit`). `Becoming.PairChance` already reads one fixed pair
 over error courses drawn by chance. This module reads ensembles of two kinds over a course of
 independent steps (`Typicality.courses`): of **webs**, where the law itself depends on the course,
-each step keeping a link or not; and, as the case of a constant law, of **starts** on one fixed web,
+each listed link kept when its assigned course position is true, and of **starts** on one fixed web,
 each step setting a formation's start. The correlation laws (`ensemble_correlate`,
 `kept_correlate`) hold under every product weighting of `Correlation`; the share laws, the windows
 and the tails use one weight `p : q` for every step (`Typicality.weight`), and the witnesses
@@ -20,13 +20,12 @@ and the tails use one weight `p : q` for every step (`Typicality.weight`), and t
 kind; the triad and the threshold window are of the second.
 
 * **Events read off an orbit are rising where the law rises with the course**
-  (`orbit_event_rising`). Let configurations be ordered by a transitive relation, let each course's
-  law keep the order, let the law of a higher course give at least what the law of a lower one
-  gives from the same configuration, let starts rise with the course, and let a reading be upward
-  in the order. Then the reading at any step is a rising event of the course (`Correlation.Rising`).
-  The proof calls `Lasting.below_orbit`, the comparison of a growth with a monotone map's orbit. A
-  fixed web with random starts is the case of a constant law (`fixed_web_event_rising`, through
-  `Lasting.orbit_mono`).
+  (`orbit_event_rising`). Let `rel` be a transitive relation on configurations that each course's
+  law preserves. For courses `w` below `w'`, assume `rel (g w a) (g w' a)` at every configuration
+  `a`, and `rel (start w) (start w')`. Then an upward reading at any step is a rising event of the
+  course (`Correlation.Rising`), by `Lasting.below_orbit`. For one fixed law,
+  `fixed_web_event_rising` uses `Lasting.orbit_mono` directly. Preservation of the relation,
+  related starts and an upward reading suffice.
 * **Holdings cluster, and so do withholdings** (`ensemble_correlate`), under every product
   weighting, so each step may keep its link with its own weight: a composition of
   `orbit_event_rising` with `Correlation.ProductWeighting.harris` and `harris_falling`. **Each
@@ -42,10 +41,10 @@ kind; the triad and the threshold window are of the second.
   gives at step `all.length` (`kept_connected`). So connection events are among its events, and they
   are positively correlated (`kept_correlate` at that step, under every product weighting: links of
   different reliabilities) and their share is nondecreasing in the kept share (`kept_share_mono`),
-  for every finite web: Harris's use of his inequality in percolation. A shared
-  link makes the correlation strict (`Witness.shared_link_correlates`: on links source–hub,
-  hub–left and hub–right, kept with `p = q = 1`, reaching the left and reaching the right by step 2
-  have `2 · 2 = 4 < 1 · 8 = 8`).
+  for every finite web: Harris's use of his inequality in percolation. On the star with only the
+  source giving initially, the routes to the two leaves share the source–hub link. With the three
+  links kept by distinct fair steps, each leaf is reached by step 2 on two of eight courses, and
+  both are reached on one, giving `2 · 2 < 1 · 8` (`Witness.shared_link_correlates`).
 * **A cascade makes correlation out of independent starts** (`Witness.cascade_manufactures_correlation`).
   The triad of the thresholds-of-waiting record (`Tolerance.Triad`, tolerance `0`), with each
   formation's start an independent step at `p = q = 1`, read through the Boolean form of the
@@ -53,22 +52,22 @@ kind; the triad and the threshold window are of the second.
   the first two formations are independent at the start (`16 = 16`) and strictly correlated one
   step later (`4 < 8`). At step 2 the two events are one event (checked), so step 1 is the case
   that is not self-correlation.
-* **A threshold window of one tolerating formation** (`threshold_above`, `threshold_below`). A
-  formation waiting once on each of `n` other formations whose starts are independent steps,
-  tolerating `f` withholdings (`hubGives`), withholds on at most `n·p·q / m²` of the whole weight
-  once its tolerance is above the expected number of withholdings by a margin
-  (`q·n + m ≤ (p + q)·(f + 1)`), and gives on at most that share once its tolerance is below it by
-  the margin (`(p + q)·f + m ≤ q·n`). These are the stock Chebyshev windows
+* **A threshold window of one tolerating formation** (`threshold_above`, `threshold_below`). For a
+  formation waiting once on each of `n` independent starts and tolerating `f` withholdings
+  (`hubGives`), let `T = (p + q)^n`. If `q·n + m ≤ (p + q)·(f + 1)`, its withholding mass times
+  `m²` is at most `n·p·q·T`. If `(p + q)·f + m ≤ q·n`, its giving mass times `m²` satisfies
+  the same bound. These are the stock Chebyshev windows
   `ConditionalWeights.fallsTo_bound` and `deviates_bound` read on the formation's event through one
   inclusion each; what is new is that the formation's count of withholdings is the course's count
-  of zeros (`hub_count`). The formation reaches `Tolerance.tolerating` through the definition of
-  `toleratingB` (`toleratingB_iff`), not through a further proof. Read with the margin `m` of order
-  `√n`, the window in `f / n` narrows like `1/√n`; that reading varies `n` and is not a statement
-  here. Both sides also have the stock exponential tail `Typicality.concentrated`, read on the
-  formation's events for every tolerance (`gives_tail`; `withholds_tail`, through flipping every
-  step, `mass_flip`). Row WD's Condorcet jury (`JudgingTogether.jury_vanishes`, `jury_tail`, on
-  its branch) is the majority case; it is cited, not reproved. This is a window for one formation;
-  it says nothing of a threshold for a whole web.
+  of zeros (`hub_count`). `toleratingB_iff` identifies the Boolean count test with
+  `Tolerance.tolerating` by `Tolerance.allBut_iff_count`. For fixed `p, q` with `p + q > 0` and
+  positive `m` of order `√n`, the margins describe a window in `f / n` of order `1/√n` as `n`
+  varies. This is a reading of the finite bounds. For `v ≤ u`, `gives_tail` applies when
+  `k + f ≤ n`, and `withholds_tail` applies for every `f` by flipping every step (`mass_flip`).
+  Both use `Typicality.concentrated`. For an odd jury of `2k + 1` voters, withholding at tolerance
+  `k` is majority error when false starts represent errors. `JudgingTogether.jury_tail` bounds
+  that error mass for `q ≤ p`. For `q < p`, `jury_vanishes` says that for every natural `M`,
+  eventually `M` times the error mass is strictly below the whole.
 
 What is not here: a giant component, a critical probability on a lattice, the narrowing window of
 every symmetric monotone property (Friedgut–Kalai), and size scaling. In the crosswalk's terms,
@@ -100,8 +99,8 @@ theorem orbit_event_rising {V : Type} {rel : V → V → Prop}
     upward _ _ (Lasting.below_orbit trans (mono w') (x := Law.orbit (g w) (start w))
       (starts w w' below) (fun n => more w w' below (Law.orbit (g w) (start w) n)) t) holds
 
-/-- **One fixed law, starts rising with the course.** The case of `orbit_event_rising` with a
-constant law, through `Lasting.orbit_mono`, with no transitivity needed. -/
+/-- **One fixed law, starts rising with the course.** A law preserving the relation keeps the
+starts related at every step (`Lasting.orbit_mono`), so an upward reading is rising. -/
 theorem fixed_web_event_rising {V : Type} {rel : V → V → Prop} {g : V → V}
     (mono : ∀ a b, rel a b → rel (g a) (g b)) {start : List Bool → V}
     (starts : ∀ w w', Below w w' → rel (start w) (start w')) {read : V → Bool}
@@ -273,14 +272,15 @@ theorem kept_reach {α : Type} (ups : α → List (α × Nat)) (w : List Bool) (
             (bool_of_and_true both).1,
      reach_gives⟩
 
-/-- The step of reach along kept links, on predicates of formations: `b` is reached where it was,
-or where one of its waits `a` was reached through a link the course keeps. -/
+/-- One step of reach along kept links. Formation `b` is reached if it was already reached, or
+if `(a, i)` is listed among its waits, `a` was already reached, and the course keeps the link
+from `a` to `b` at position `i`. -/
 abbrev keptStep {α : Type} (ups : α → List (α × Nat)) (w : List Bool) (X : α → Prop) (b : α) :
     Prop :=
   X b ∨ ∃ a i, (a, i) ∈ ups b ∧ entry w i = true ∧ X a
 
-/-- Reach along kept links within `t` steps is the `t`-th predicate iterate (`Iteration.iter`) of
-`keptStep` from the start. -/
+/-- If `b` is reached from `s₀` within `t` kept links, it belongs to the `t`-th iterate of
+`keptStep ups w` from the predicate `fun a => s₀ a = true`. -/
 theorem keptReach_iter {α : Type} {ups : α → List (α × Nat)} {w : List Bool} {s₀ : α → Bool}
     {t : Nat} {b : α} (reached : KeptReach ups w s₀ t b) :
     Iteration.iter (keptStep ups w) (fun a => s₀ a = true) t b := by
@@ -298,9 +298,8 @@ theorem iter_keptReach {α : Type} {ups : α → List (α × Nat)} {w : List Boo
     | .inl here => .stay (iter_keptReach t b here)
     | .inr ⟨_, _, mem, kept, there⟩ => .link (iter_keptReach t _ there) mem kept
 
-/-- **Reach by a chain of any length is reach within as many links as there are formations.** On a
-web whose formations are all listed in `all`, a formation reached from the start along kept links
-by a chain of any length is reached by one of at most `all.length` links. The proof calls the stock
+/-- **Reach along kept links can be shortened to the length of any list holding every formation.**
+The proof calls the stock
 `Iteration.iter_within_length` on `keptStep`, whose commutation premise comes from
 `Iteration.commutes_false` and from the decidedness of reach within `all.length` links, which is
 whether the formation gives under the Boolean law (`kept_reach`). Without such decidedness the
@@ -690,8 +689,9 @@ theorem triadGives_rising (t : Nat) (a : Tolerance.Triad) : Rising (triadGives t
 
 namespace Witness
 
-/-- **A shared link makes the correlation strict.** On the star with links source–hub, hub–left and
-hub–right, each kept by a step at `p = q = 1`, reach from the source (`keptThreshold` with every
+/-- **The two leaf-reach events on this fair three-link star are strictly positively correlated.**
+On the star with links source–hub, hub–left and hub–right, each kept by a step at `p = q = 1`,
+reach from the source (`keptThreshold` with every
 threshold `1`, which is `KeptReach` by `kept_reach`): reaching the left by step 2 and reaching the
 right by step 2 each hold on 2 of the 8 courses and together on 1, so `2 · 2 = 4 < 1 · 8 = 8`. -/
 theorem shared_link_correlates :

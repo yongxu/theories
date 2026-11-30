@@ -77983,6 +77983,57 @@
   ]
  },
  {
+  "id": "cx-ecoevo-simpson-reversal-and-collapsibility",
+  "name": {
+   "en": "Simpson's reversal and collapsibility under pooling"
+  },
+  "domain": "ecology-evolution",
+  "group": "cxg-ecology-evolution",
+  "source": {
+   "work": "Yule (1903), Simpson (1951), Fisher (1935), Greenland, Robins and Pearl (1999), Bishop, Fienberg and Holland (1975), and Whittemore (1978)",
+   "locator": "as cited in the pooling record's correspondence field",
+   "basis": "unverified-recollection"
+  },
+  "sense": {
+   "en": "Read as rates, Simpson's reversal occurs when one arm has a lower rate in every stratum yet a higher pooled rate because the strata contribute in different proportions to the two arms (Yule 1903, Simpson 1951). With the same stratum proportions in both arms, the pooled rate difference is a weighted mean of the within-stratum differences."
+  },
+  "quote": null,
+  "carried": "carried-in-part",
+  "relation": "agreement",
+  "agreement_of": "law",
+  "reading": {
+   "en": "The record reads equal stratum proportions across arms as no confounding by the stratum (Fisher 1935, Greenland, Robins and Pearl 1999). Its product weighting realizes this condition by assigning one coordinate to the stratum and the other to the arm."
+  },
+  "targets": [
+   {
+    "record": "stratum-comparisons-kept-or-turned-by-pooling",
+    "anchor": "theories/becoming/chapters/03-KNOWING.md#r-stratum-comparisons-kept-or-turned-by-pooling",
+    "says": {
+     "en": "In the witness, 0/1 < 1/5 and 4/5 < 1/1 within strata, yet 4/6 > 2/6 after pooling. Over any listed strata, pooling preserves a stratum-wise weak inequality if each stratum's whole stands in the same ratio to its arm's whole in both arms (by cross-multiplication) and a zero whole in the lower arm has zero part."
+    },
+    "role": "carries"
+   }
+  ],
+  "account_adds": {
+   "en": "For listed strata of a type with decidable equality, one arm's pool is at most the other's under every pair of natural-number arm weightings that are positive on every listed stratum exactly when every listed share in the first arm is at most every listed share in the second."
+  },
+  "source_adds": {
+   "en": "Collapsibility in the sense of Bishop, Fienberg and Holland (1975) and Whittemore (1978) concerns odds ratios. Whether an odds ratio is preserved on pooling lies outside this rate comparison."
+  },
+  "absence": null,
+  "same_as": null,
+  "labels": [
+   "AI reading"
+  ],
+  "reads": [
+   "map",
+   "revise",
+   "check",
+   "repair",
+   "compare"
+  ]
+ },
+ {
   "id": "cx-ecoevo-fisher-fundamental-theorem",
   "name": {
    "en": "Fisher's fundamental theorem"

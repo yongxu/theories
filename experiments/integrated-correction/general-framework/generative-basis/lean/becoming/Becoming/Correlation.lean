@@ -6,9 +6,10 @@ import Becoming.FreeEnergyCounting
 `Becoming.Typicality` weighs the courses of `n` independent steps, each step `true` with natural
 weight `p` and `false` with natural weight `q`, so that the courses of `n` steps weigh
 `(p + q) ^ n` together (`Typicality.total_weight`). `Becoming.ConditionalWeights` reads a record as
-a restriction of that weighting and compares shares by cross-multiplication. Neither states how two
-events of the same courses bear on each other. This module states it for the events that more
-holding never undoes.
+a restriction of that weighting and compares shares by cross-multiplication.
+`ConditionalWeights.mass_restrict` identifies an event's restricted mass with the mass of its
+conjunction with the record. This module compares the product of two rising events' masses with
+the mass of their conjunction times the whole weight.
 
 A course is below another of the same length where every step `true` in the first is `true` in
 the second (`Below`, which relates only courses of equal length). An event is **rising**
@@ -28,42 +29,45 @@ one weight for every step (`weight_product`); `stepWeights P Q` gives each step 
   inequality (Harris 1960) for product weights on `{0,1}^n`, in counting form. Its case of one
   weight `p : q` for every step is `harris`, `mass A · mass B ≤ mass (A ∧ B) · (p + q) ^ n`; at
   `p = q = 1` that is Kleitman's inequality (1966) for up-closed families of subsets of an `n`-set,
-  whose `Finset` form is Mathlib's `IsUpperSet.le_card_inter_finset`. The proof is an induction on
-  the steps: the two slices of a rising event, after a first step `false` and after a first step
-  `true`, are ordered (`Rising.slice_le`), and the one-step inequality is exactly the two-point
-  rearrangement `FreeEnergyCounting.rearrange`, called in the induction; the masses of the slices
-  come from `ProductWeighting.mass_step`, which goes through `Typicality.total_extend`.
+  whose `Finset` form is Mathlib's `IsUpperSet.le_card_inter_finset`. The induction fixes the latest
+  step to `false` or `true`. `Rising.slice_le` orders the two slice masses. `harris_step` combines
+  the induction hypotheses for the two slices with the cross inequality from
+  `FreeEnergyCounting.rearrange`. `ProductWeighting.mass_step` computes the slices' contributions
+  using `Typicality.total_extend`.
 * **Falling events hold together too, and a rising and a falling event hold together at most as
   often as independence predicts** (`ProductWeighting.harris_falling`,
   `ProductWeighting.rising_falling_anticorrelate`; one-weight cases `harris_falling`,
   `rising_falling_anticorrelate`), both from `harris` by complements: the law of total weight
   `ConditionalWeights.mass_split` with no subtraction (`cancel_cross`).
 * **A record that a rising property holds never lowers another rising property's share**
-  (`record_never_lowers`). This is `harris` read as conditioning, through
-  `ConditionalWeights.mass_restrict` and `whole_restrict`; it adds no law.
+  (`record_never_lowers`). For a common weight `p : q`, this follows from `harris`,
+  `ConditionalWeights.mass_restrict` and `whole_restrict` by cross-multiplication.
 * **The independence product is a lower bound on joint holding, for any number of events**
   (`joint_at_least_product`), and for falling events, failures, as well
-  (`joint_failure_at_least_product`). Both are cases of one iteration (`joint_of_pairwise`) over any
-  class of events closed under conjunction whose pairs obey the pairwise inequality. The equality
-  case, events reading disjoint independent steps, is `ConditionalWeights.mass_meetsEach` and
-  `share_meetsEach` (joined by recognition). Read for faults: where the faults that make a
-  component fail are independent steps and each failure is falling in what holds, joint failure is
-  at least the product of the failure shares, so the independent-fault estimate under-counts. This
-  is shared dependency on independent steps, not a common-mode shock. Its reading of
+  (`joint_failure_at_least_product`). Both common-weight bounds use `joint_of_pairwise`. On any
+  weighted list with sure-event mass `T`, take a class containing the sure event, closed under
+  conjunction, and satisfying the pairwise bound with `T`. For any list of `k` events in the
+  class, their conjunction belongs to the class, and the product of their masses times `T` is at
+  most the mass of their conjunction times `T^k`. `ConditionalWeights.mass_meetsEach` and
+  `share_meetsEach` give equality for one event on each independent step. For failures falling
+  in the independent holding steps, the product of the individual failure shares is a lower bound
+  on the joint failure share. Several failures may depend on the same step. The reading of
   `FaultEnvelopes` and `Reconfiguration.correlated_faults_break_envelope_channel`, of row WD's
   `copy_share` and `mixture_wall` (on its branch), and of the periphery's
   `CorrectionPopulation.common_mode_floor` is by recognition only.
-* **A rising property's share is nondecreasing in the kept share, exactly where the kept shares are
-  ordered** (`rising_share_mono`, `rising_share_mono_iff`). Where `p : q ≤ p' : q'` as ratios
-  (`p * q' ≤ p' * q`), `mass_{p,q} A · (p' + q') ^ n ≤ mass_{p',q'} A · (p + q) ^ n`; the
-  one-step inequality is again `FreeEnergyCounting.rearrange`, now with the two weight products as
-  the ordered pair. The proof is an induction, not a coupling construction. Conversely, if every
+* **The share comparison holds for every rising event at every length exactly when
+  `p · q' ≤ p' · q`** (`rising_share_mono`, `rising_share_mono_iff`). Under that order,
+  `mass_{p,q} A · (p' + q') ^ n ≤ mass_{p',q'} A · (p + q) ^ n`.
+  `FreeEnergyCounting.rearrange` gives the cross inequality from the ordered weight products
+  and the ordered slice masses. `mono_step` combines it with the induction hypotheses for the
+  true and false slices. Conversely, if every
   rising event's share is nondecreasing from `p : q` to `p' : q'`, the ratios are ordered: the
   event read off one step, over courses of one step, already forces it.
 * **What each premise does** (`Witness.premises_needed`, `Witness.product_not_needed`). Not every
   weighting keeps positive association: one that gives weight only to the two courses on which two
-  steps disagree makes the two readings negatively correlated (`0 · 2 < 1 · 1`). An event and its
-  complement are not positively correlated (`1 · 1 ≤ 0 · 2` fails). Product weights are sufficient
+  steps disagree makes the two readings negatively correlated (`0 · 2 < 1 · 1`). On one fair step,
+  its reading and its complement each have mass 1 and their conjunction has mass 0, so
+  `1 · 1 ≤ 0 · 2` fails. Product weights are sufficient
   but not necessary: the weighting `2` on the courses of two steps that agree and `1` on the others
   agrees on those courses with no product weighting (`ProductWeighting.cross` fails for it), yet
   every pair of rising events is positively correlated under it. That weighting is
