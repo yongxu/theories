@@ -10,11 +10,20 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 2 | 2 | 0 | 1 | 1 | 0 | 2 of 2 |
+| 6 | 6 | 4 | 6 | 0 | 2 | 4 | 0 | 2 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where the sayings meet it
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/wisdom
+
+- *the original text is owed*  
+  Ecclesiastes, 3:19–20, c. 4th–3rd century BCE; text owed; saying `s-abrahamic-eccl-mortality`, independent line 199
+  - **scope**: Ecclesiastes 3:19-20: the fate of human beings and the fate of beasts is one fate for them; as the one dies so dies the other; all go to one place. Restricted to the record's premises (a formation, of whatever kind, unsupported from some step on, carried at most by a reserve that does not rise while it is unsupported), the record proves, as a consequence, that such a formation is not active at arbitrarily late steps and is active at most as often as its reserve: the end comes alike to every kind of formation the law ranges over. The saying states this sameness of ending for two kinds, without the bound by the reserve. — That every human and every beast comes to be unsupported is the saying's recognition, set aside. Other claims of the passage stay the source's own and are not read here: that there is one breath for all, that the human has no advantage over the beast, that all is vanity, and that all come from the dust and return to it. The account adds that a reserve defers the end and bounds by how much, and that with no reserve the end comes when support goes. The report hands the passage to the theme of ending. (read by UR-L03 (Claude Opus))
+  - not read by a second reader
 
 ### English (`eng`)
 
@@ -29,9 +38,32 @@ An independent line counts sayings that come from one another (translation, comm
 
 ### Standard Arabic (`arb`)
 
+#### abrahamic/islamic/hadith
+
+- *the original text is owed*  
+  Ṣaḥīḥ al-Bukhārī, 3059, ʿUmar’s instructions to Hunayy, 9th century CE (compilation); text owed; saying `s-abrahamic-small-herders`, independent line 235
+  - **divergence**: ʿUmar to Hunayy, keeper of the protected pasture (stored in Ṣaḥīḥ al-Bukhārī, Book of Jihād, numbered 2894 in that edition, 3059 in the cited one): admit the owner of the small herd of camels and the owner of the small flock, and keep out the herds of Ibn ʿAwf and Ibn ʿAffān, for if their livestock perish they fall back on palms and crops, while if the small owners' livestock perish they bring their children to me asking whether I will abandon them; water and pasture are easier for me than gold and silver. It meets the record's laws that a reserve, which may be a held condition, carries a formation past the loss of its support for at most as long as the reserve, and that with no reserve the loss of support is the end (second, sixth and seventh laws). — The saying is an instruction justified by its reason: give the common pasture to those with no other holding, because the rich have palms and crops to fall back on and the poor would fall on the public purse. The account proves what carries a formation after a support fails and that with no reserve it ends at once; it does not prove that another holding which renews (palms and crops) carries the rich indefinitely, a substitute dependence rather than a reserve, nor does it carry the choice to admit the poor, ʿUmar's weighing of pasture against gold and silver, or his fear of the prayer of the wronged. The report reads the ḥimā reports as a concrete example of whose loss counts in managing a common pasture. (read by UR-L03 (Claude Opus))
+  - not read by a second reader
+
+#### abrahamic/islamic/history
+
+- *the original text is owed*  
+  Ibn Khaldūn, al-Muqaddimah, III.2, 1377 CE, with later revisions; text owed; saying `s-abrahamic-khaldun-obedience`, independent line 248
+  - **divergence**: Muqaddimah III.2 (Arabic edition: chapter 2, that when a dynasty is firmly established it may dispense with group feeling): at its beginning people obey a dynasty only under strong force; when rule has passed down in one house over many generations, people forget its beginnings, obedience becomes rooted like an article of faith, as if a scripture from God that cannot be changed, and the dynasty needs little group feeling, relying instead on clients and followers and on groups outside its stock; so the Abbasids after al-Muʿtaṣim and the Umayyads of Spain lasted, shrinking, until a people with strong group feeling swept them away. It meets the record's laws that a reserve carries a formation past the loss of its support for at most as long as the reserve, the end still coming, and that a lag can be read as dependence moved onto a held condition (fourth and sixth laws). — Ibn Khaldūn's claim is that a different support replaces the group feeling: inherited obedience held like a creed, renewed from generation to generation, and hired or adopted supporters. The account proves that a reserve defers an end and does not escape it, and that a dependence can be read as moved onto a held condition; it does not prove that inherited obedience or clients carry a dynasty, how long they do, or that its end comes by an outside group with strong solidarity. The saying speaks to what carries a formation after its first support fails and adds a substitute support and the agent of its end. The report notes that established obedience or clients can preserve a dynasty after the founders' solidarity has gone. (read by UR-L03 (Claude Opus))
+  - not read by a second reader
+
 #### abrahamic/islamic/quran
 
 - <span lang="arb-Arab" dir="rtl">فَمَا حَصَدتُّمْ فَذَرُوهُ فِى سُنۢبُلِهِۦٓ إِلَّا قَلِيلًا مِّمَّا تَأْكُلُونَ</span>  
   Qur’an, 12:47–49, early 7th century CE; stored, verbatim; saying `s-abrahamic-q-joseph`, independent line 228
   - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): That what is harvested be left in its ears, all but the little eaten, as a store for the hard years: in a balanced flow, a condition nothing gives to while its holder is unsupported and that is taken from while the holder is active stands as the holder's reserve (Flow.carries_of_held, a consequence), and a formation unsupported from some step on is active over any stretch at most as often as its reserve at the start (Web.Carries.lasts, a consequence); the record demands no storing. — The reserve gives future households time through scarcity. Re-read under the defined relations (registry at 2fabada680): Storing today's harvest can carry people through later scarcity, but Joseph's instruction to leave it in the ears and eat only a little adds a particular storage practice. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Keeping grain in reserve carries the community into years of scarcity, and Joseph prescribes leaving it in the ears and eating little now; case changed from horizon-optima-hold-the-greatest-renewal, valuing-what-is-left-at-the-horizon, reserve-defers-ending to reserve-defers-ending. Version 4 re-read: step 3, divergence unchanged. A held grain reserve can carry activity after support fails. Leaving most of the harvest in its ears is Joseph's instruction for provisioning the later years. Version 6 re-read r-wd-v6-2026-11-30: step 2, points C and A. The words are Joseph's, answering the king's dream (12:46 to 12:49); the Qur'an gives them as a prophet's counsel, so the claim is his and the tradition's, not a reported claim with a separate reporter. فَذَرُوهُ is an imperative: the saying demands a practice, asserted and never entailed. A: the practice is grounded on what follows, 12:48, ثُمَّ يَأْتِى مِنۢ بَعْدِ ذَٰلِكَ سَبْعٌ شِدَادٌ يَأْكُلْنَ مَا قَدَّمْتُمْ لَهُنَّ إِلَّا قَلِيلًا مِّمَّا تُحْصِنُونَ (then seven hard years will come that eat what you laid up for them, but a little of what you keep); the join justifies the practice by its purpose, asserted and never entailed. Of that side the law proves a case: a held store carries activity through unsupported steps at most as often as its size, and the end is deferred, not escaped (Web.Carries.lasts, Web.Carries.active_not_recurring); that seven such years will come is a foretelling about actual years, a recognition the record does not give. The record also says nothing of leaving grain in its ears, a way of storing that slows the store's decay (Web.Decays is a premise the application supplies). So divergence. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30; v6 re-read r-wd-v6-2026-11-30 (Opus, six lanes; second reader on changes and witnesses))
   - **checked** by a second reader
+
+### Literary Chinese (`lzh`)
+
+#### chinese/military/sima-fa
+
+- <span lang="lzh-Hant">故國雖大，好戰必亡；天下雖安，忘戰必危。</span>  
+  司馬法, 仁本 (BI1-S-SM:3), Warring States, c. 4th–3rd century BCE; stored, verbatim; saying `s-chinese-sima-fa-restraint`, independent line 332
+  - **divergence**: However peaceful the realm, forgetting war it must be in danger. Forgetting preparedness is read as holding no reserve against a failing support; the record's first law is a definition there (the zero reserve is exactly Dependent, activity only where supported), and its sixth and tenth laws are consequences: a reserve defers an end, and with the zero reserve a link ends at once. — The law says what a reserve does when support fails; that a peaceful realm will face such a failure, and that forgetting war leaves it without a reserve, are the saying's claims about the realm, neither proved nor denied. The danger it names is a modal claim the law does not state, and the sentence carries the military writers' counsel to keep war in mind. (read by UR-L11 (Claude Opus))
+  - not read by a second reader

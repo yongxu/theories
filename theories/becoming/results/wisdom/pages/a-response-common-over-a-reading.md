@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 3 | 1 | 1 | 0 | 2 | 2 | 0 | 0 of 4 |
+| 7 | 6 | 2 | 2 | 0 | 3 | 4 | 0 | 0 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -29,6 +29,16 @@ An independent line counts sayings that come from one another (translation, comm
   - **scope**: Zichan defends meeting a present need under a public code. — The common-response theorem takes a requirement as given. Zichan makes the time horizon part of what needs defending. (read by WT-chinese-beyond (Codex astra ultra))
   - not read by a second reader
 
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Nicomachean Ethics, V.10, 4th century BCE; text owed; saying `s-greek-aristotle-equity`, independent line 456
+  - rendering (eng, W. D. Ross): <span lang="eng">a correction of law where it is defective owing to its universality</span>
+  - **scope**: The nature of the equitable is a correction of law where it is defective owing to its universality (V.10, 1137b26-27), read in its sentence: the law speaks universally, a case arises outside the universal, and then the omission is rightly corrected; for the indefinite the rule is indefinite, like the leaden rule that bends to the stone. It meets L5 as a consequence: where each situation has one acceptable act, a response common over a reading exists exactly where situations the reading does not tell apart have the same act; so a rule that reads cases only through a general description fails wherever two cases it reads alike need different acts. L4 (a response common over a reading is common over every finer one) meets the leaden rule. — Restricted to the law's premises (a supplied requirement giving one act per situation, a reading of situations), the defect owing to universality is entailed; the saying states only this part, not the kernel laws or the converse, so scope. The source adds that correcting the law is just and better than a kind of justice, and that the corrector should say what the legislator would have said: a value and a demanded practice, which the law does not carry (its record: which requirement is right is supplied, not ranked). That a given statute reads cases through such a description is a recognition. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+
 ## Where they diverge from it or read it contrary
 
 ### Literary Chinese (`lzh`)
@@ -38,6 +48,14 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hans">将弃礼而征于书．锥刀之末．将尽争之．乱狱滋丰．贿赂并行．</span>  
   春秋左氏傳, 昭公六年, Shuxiang’s warning (P07:128), Warring States compilation, narrating the 6th–5th centuries BCE; stored, verbatim; saying `s-chinese-zuozhuan-argue-from-code`, independent line 357
   - **divergence**: A text groups cases for judgment, while Shuxiang advocates noble discretion. — A common response works when each group admits a judgment meeting the requirement throughout its closure. The speaker predicts that publication changes who can contest judgments. (read by WT-chinese-beyond (Codex astra ultra))
+  - not read by a second reader
+- <span lang="lzh-Hans">夏有乱政而作禹刑．商有乱政而作汤刑．周有乱政而作九刑．</span>  
+  春秋左氏傳, 昭公六年, Shuxiang’s letter (P07:128), Warring States compilation, narrating the 6th–5th centuries BCE; stored, verbatim; saying `s-chinese-zuozhuan-earlier-disorder`, independent line 356
+  - **divergence**: Xia had disordered government and made Yu's penal code; Shang had disordered government and made Tang's; Zhou had disordered government and made the Nine Punishments. Each code is a response common over a reading of cases, the matter of the record's covering law. — Shuxiang adds the occasion of each code: it came when the government was already in disorder, and his next sentence names those ages as declining (三辟之興，皆叔世也). The law gives when a common response can meet a requirement and nothing of when or why one is made, so the claim of occasion is a further claim about the matter, neither proved nor denied. That three historical codes are such responses is a recognition, recorded here. (read by UR-L11 (Claude Opus))
+  - not read by a second reader
+- <span lang="lzh-Hans">以铸刑鼎，著范宣子所谓刑书焉。</span>  
+  春秋左氏傳, 昭公二十九年, the bronze tripod in Jin (P07:559), Warring States compilation, narrating the 6th–5th centuries BCE; stored, verbatim; saying `s-chinese-zuozhuan-jin-inscription`, independent line 358
+  - **divergence**: In its sentence (Zhao 29): Zhao Yang and Xun Yin levied iron in Jin to cast a penal tripod, inscribing on it the penal code of Fan Xuanzi. A written code fixes one response for each class of cases, which is what the record's covering law calls a response common over a reading (one region per act, given as the object the law is about). — The sentence reports that such a common response was made and published; it asserts only that a bearer set one up, which the law assumes and does not prove, so it is a recognition and the relation is divergence. The law gives when such a response can meet a requirement (every situation has an act acceptable throughout its closure under the reading). The chronicle supplies who cast it and when; Zhongni's and Cai Shimo's judgments on it are other sayings. (read by UR-L11 (Claude Opus))
   - not read by a second reader
 - <span lang="lzh-Hans">民在鼎矣，何以尊贵？</span>  
   春秋左氏傳, 昭公二十九年, Zhongni on rank (P07:560), Warring States compilation, narrating the 6th–5th centuries BCE; stored, verbatim; saying `s-chinese-zuozhuan-people-and-tripod`, independent line 359

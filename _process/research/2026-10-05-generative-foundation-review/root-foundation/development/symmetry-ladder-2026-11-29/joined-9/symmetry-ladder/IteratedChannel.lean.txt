@@ -52,8 +52,10 @@ Proved:
    `iterZeroGap Φ k` lie in the zero-gap set of the `k`-fold channel
    (`stableZeroGap_le_zeroGap_iterChannel`, `iterZeroGap_le_zeroGap_iterChannel`). With no premise
    each `iterZeroGap Φ k` is the subspace of the subalgebra `⨅ j ≤ k, zeroGap (iterChannel Φ j)`
-   (`iterZeroGap_eq_toSubmodule_iInf`), so the chain is a chain of unital subalgebras. Whether a
-   channel ever needs step `(card n)^2 - 1` is not settled here.
+   (`iterZeroGap_eq_toSubmodule_iInf`), so the chain is a chain of unital subalgebras. Row OE
+   (30 November 2026) settled the step later, in the study file `SubalgebraBound`: with no premise
+   the chain is constant from step `(card n)^2 - card n` (`iterZeroGap_stable_from_sq_sub_card`,
+   through Burnside's theorem), so no channel needs step `(card n)^2 - 1` once `card n ≥ 2`.
 4. **The two-sided stable set.** `stableMultDomain Φ`, the meet of the multiplicative domains of
    the iterated channels (Rahaman's `M_{E^∞}` with `E = Φ.adjoint`), is with no premise the set of
    `A` with `A` and `Aᴴ` stable (`mem_stableMultDomain_iff`), the meet of the two-sided
@@ -136,8 +138,9 @@ Proved:
    `multDomain_iterChannel_eq_of_succ_eq_of_faithful`, `stableZeroGap_eq_of_succ_eq_of_faithful`,
    `stableMultDomain_eq_of_succ_eq_of_faithful`). With no premise one equal step gives one
    inclusion at the next (`zeroGap_iterChannel_succ_le_of_eq`,
-   `multDomain_iterChannel_succ_le_of_eq`); whether it gives the other without `DualFaithful` is
-   not settled here. That an equal step's set is the stable set (for the multiplicative domains,
+   `multDomain_iterChannel_succ_le_of_eq`). Row OE (30 November 2026) proved the other with no
+   premise either, in the study file `IterateSteps` (`zeroGap_iterChannel_succ_eq_of_eq`,
+   `multDomain_iterChannel_succ_eq_of_eq`), so `DualFaithful` is not needed for it. That an equal step's set is the stable set (for the multiplicative domains,
    the two-sided stable set) needs the premise (`shift_first_equal_step_wall`, at the equal step
    `k = 2`; that it is the first equal step of the shift chain follows from
    `shift_iterChannel_wall` and is not a conjunct of the wall). Every
@@ -1303,8 +1306,8 @@ theorem mem_multDomain_iterChannel_succ_iff_of_faithful {Φ : KrausChannel ι n 
 /-- **One equal step of the zero-gap sets gives one inclusion at the next, with no premise.** For
 every channel and `k`: if the `(k+1)`-fold and the `k`-fold channels have the same zero-gap set,
 the zero-gap set of the `(k+1)`-fold channel lies in that of the `(k+2)`-fold one
-(`mem_zeroGap_iterChannel_succ_iff_split`). The reverse inclusion is where
-`zeroGap_iterChannel_succ_eq_of_eq_of_faithful` uses its premise. -/
+(`mem_zeroGap_iterChannel_succ_iff_split`). The reverse inclusion holds with no premise too
+(row OE's `IterateSteps.zeroGap_iterChannel_succ_eq_of_eq`). -/
 theorem zeroGap_iterChannel_succ_le_of_eq (Φ : KrausChannel ι n n) {k : ℕ}
     (h : zeroGap (iterChannel Φ (k + 1)) = zeroGap (iterChannel Φ k)) :
     zeroGap (iterChannel Φ (k + 1)) ≤ zeroGap (iterChannel Φ (k + 1 + 1)) := by
@@ -1318,8 +1321,8 @@ theorem zeroGap_iterChannel_succ_le_of_eq (Φ : KrausChannel ι n n) {k : ℕ}
 /-- **One equal step of the multiplicative domains gives one inclusion at the next, with no
 premise.** For every channel and `k`: if the `(k+1)`-fold and the `k`-fold channels have the same
 multiplicative domain, that of the `(k+1)`-fold channel lies in that of the `(k+2)`-fold one
-(`mem_multDomain_iterChannel_succ_iff_split`). The reverse inclusion is where
-`multDomain_iterChannel_succ_eq_of_eq_of_faithful` uses its premise. -/
+(`mem_multDomain_iterChannel_succ_iff_split`). The reverse inclusion holds with no premise too
+(row OE's `IterateSteps.multDomain_iterChannel_succ_eq_of_eq`). -/
 theorem multDomain_iterChannel_succ_le_of_eq (Φ : KrausChannel ι n n) {k : ℕ}
     (h : multDomain (iterChannel Φ (k + 1)) = multDomain (iterChannel Φ k)) :
     multDomain (iterChannel Φ (k + 1)) ≤ multDomain (iterChannel Φ (k + 1 + 1)) := by
@@ -1333,7 +1336,8 @@ theorem multDomain_iterChannel_succ_le_of_eq (Φ : KrausChannel ι n n) {k : ℕ
 
 /-- One equal step of the zero-gap sets gives the next, where the dual map is faithful
 (`mem_zeroGap_iterChannel_succ_iff`). The inclusion `≥` needs no premise
-(`zeroGap_iterChannel_succ_le_of_eq`); no wall for the premise of `≤` is known. -/
+(`zeroGap_iterChannel_succ_le_of_eq`). The premise is not needed: row OE's
+`IterateSteps.zeroGap_iterChannel_succ_eq_of_eq` has none, and this is its case by statement. -/
 theorem zeroGap_iterChannel_succ_eq_of_eq_of_faithful {Φ : KrausChannel ι n n}
     (hΦ : DualFaithful Φ) {k : ℕ}
     (h : zeroGap (iterChannel Φ (k + 1)) = zeroGap (iterChannel Φ k)) :
@@ -1343,7 +1347,8 @@ theorem zeroGap_iterChannel_succ_eq_of_eq_of_faithful {Φ : KrausChannel ι n n}
 
 /-- One equal step of the multiplicative domains gives the next, where the dual map is faithful
 (`mem_multDomain_iterChannel_succ_iff_of_faithful`). The inclusion `≥` needs no premise
-(`multDomain_iterChannel_succ_le_of_eq`); no wall for the premise of `≤` is known. -/
+(`multDomain_iterChannel_succ_le_of_eq`). The premise is not needed: row OE's
+`IterateSteps.multDomain_iterChannel_succ_eq_of_eq` has none, and this is its case by statement. -/
 theorem multDomain_iterChannel_succ_eq_of_eq_of_faithful {Φ : KrausChannel ι n n}
     (hΦ : DualFaithful Φ) {k : ℕ}
     (h : multDomain (iterChannel Φ (k + 1)) = multDomain (iterChannel Φ k)) :
@@ -1354,8 +1359,8 @@ theorem multDomain_iterChannel_succ_eq_of_eq_of_faithful {Φ : KrausChannel ι n
 
 /-- **The zero-gap sets are constant from their first equal step**, where the dual map is
 faithful: if the `(k+1)`-fold and the `k`-fold channels have the same zero-gap set, the `m`-fold
-one has it for every `m ≥ k`. No wall for the premise is known
-(`zeroGap_iterChannel_succ_eq_of_eq_of_faithful`). -/
+one has it for every `m ≥ k` (from `zeroGap_iterChannel_succ_eq_of_eq_of_faithful`). The premise
+is not needed: row OE's `IterateSteps.zeroGap_iterChannel_eq_of_succ_eq` has none. -/
 theorem zeroGap_iterChannel_eq_of_succ_eq_of_faithful {Φ : KrausChannel ι n n}
     (hΦ : DualFaithful Φ) {k : ℕ}
     (h : zeroGap (iterChannel Φ (k + 1)) = zeroGap (iterChannel Φ k)) :
@@ -1365,8 +1370,8 @@ theorem zeroGap_iterChannel_eq_of_succ_eq_of_faithful {Φ : KrausChannel ι n n}
 
 /-- **The multiplicative domains are constant from their first equal step**, where the dual map
 is faithful: if the `(k+1)`-fold and the `k`-fold channels have the same multiplicative domain, the
-`m`-fold one has it for every `m ≥ k`. No wall for the premise is known
-(`multDomain_iterChannel_succ_eq_of_eq_of_faithful`). -/
+`m`-fold one has it for every `m ≥ k` (from `multDomain_iterChannel_succ_eq_of_eq_of_faithful`).
+The premise is not needed: row OE's `IterateSteps.multDomain_iterChannel_eq_of_succ_eq` has none. -/
 theorem multDomain_iterChannel_eq_of_succ_eq_of_faithful {Φ : KrausChannel ι n n}
     (hΦ : DualFaithful Φ) {k : ℕ}
     (h : multDomain (iterChannel Φ (k + 1)) = multDomain (iterChannel Φ k)) :

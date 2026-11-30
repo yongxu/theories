@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 1 | 0 | 2 | 0 | 0 | 1 of 2 |
+| 3 | 3 | 1 | 2 | 0 | 2 | 1 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -27,4 +27,15 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">絕假純真，最初一念之本心也。</span>  
   焚書, 卷三 童心說, opening definition, late 16th century CE; stored, verbatim; saying `s-chinese-li-zhi-child-heart`, independent line 374
   - **scope**: The personal judgment placed at risk by a cascade. — The theorem can describe repetition. Li supplies the positive ideal of an unfeigned first heart. (read by WT-chinese-beyond (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Literary Chinese (`lzh`)
+
+#### chinese/historiography/zuo-zhuan
+
+- <span lang="lzh-Hans">仪刑文王．万邦作孚．</span>  
+  春秋左氏傳, 昭公六年, Shuxiang quotes 文王 in his letter (P07:128), Warring States compilation, narrating the 6th–5th centuries BCE; stored, verbatim; saying `s-chinese-zuozhuan-cites-wenwang`, independent line 394
+  - **divergence**: Shuxiang quotes the ode: take King Wen as the pattern, and the myriad states will trust. The demanded practice of modelling conduct on an exemplar meets the record's matter, members acting on the acts of those before them; its second law is a consequence: from the member on whom all act alike whatever their own coupling, the acts carry no more than what coupled into those before. — The ode commands imitation of a model and promises an outcome, the trust of all states; trust is a notion no law defines, and the command and promise are never entailed by the dynamics. The law says what a chain of imitation carries (only what reached its first members), not that imitation brings trust. In the letter Shuxiang draws from it that a ruler so modelled needs no penal code (如是何辟之有), another claim of the passage. (read by UR-L11 (Claude Opus))
   - not read by a second reader

@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 5 | 4 | 4 | 4 | 1 | 0 | 0 | 1 of 5 |
+| 15 | 15 | 6 | 9 | 4 | 2 | 9 | 0 | 2 of 15 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -34,6 +34,11 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### abrahamic/hebrew-bible/wisdom
 
+- *the original text is owed*  
+  Ecclesiastes, 7:15, c. 4th–3rd century BCE; text owed; saying `s-abrahamic-eccl-retribution`, independent line 190
+  - rendering (eng, King James Version translators (1611)): <span lang="eng">a just man that perisheth in his righteousness</span>
+  - **scope**: Ecclesiastes 7:15: I have seen everything in the days of my vanity: there is a righteous man who perishes in his righteousness, and there is a wicked man who lives long in his wickedness. Restricted to the record's premises (what befalls a life is a selection that goes through the couplings of what deals it, and righteousness or wickedness is a difference that does not couple in), the record proves, as consequences, that every such selection treats alike histories that are alike through the couplings (second law) and that, with the rest fixed, it is blind to what lies beyond the coupling closure (sixth law): the righteousness makes no difference to the lot, so the lot can fall against desert. The saying states this one case, a lot falling against desert in both directions, not the law's converse that histories apart through the couplings are told apart by some selection. — That an actual righteous man perished and an actual wicked man lived long, and that what decides a life's length does not read righteousness, is Qoheleth's recognition from what he saw, set aside. He frames it as vanity and draws, in the next verses, counsel against being overly righteous or overly wicked; those are other claims. The account adds where the blindness lies, at the coupling closure, and that pooling couplings or a flow raising what couples in can lift it. The report cites 7:15 among Qoheleth's clearest counterexamples to retribution; the same work's other passages were read by the first reader as divergence from the reversal theme. (read by UR-L03 (Claude Opus))
+  - not read by a second reader
 - <span lang="hbo-Hebr" dir="rtl">תָּם וְרָשָׁע, הוּא מְכַלֶּה.</span>  
   Job, 9:22, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-job-destruction`, independent line 174
   - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">He destroyeth the innocent and the wicked.</span>
@@ -57,4 +62,68 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="arb-Arab" dir="rtl">أَفَلاَ جَعَلْتَهُ فَوْقَ الطَّعَامِ كَىْ يَرَاهُ النَّاسُ</span>  
   Ṣaḥīḥ Muslim, Book of Faith, 102, 9th century CE (compilation); cited; saying `s-abrahamic-wet-grain`, independent line 231
   - **agreement**: What a buyer can distinguish at the surface. — Dry-looking surfaces can yield identical choices while concealing different interiors. Moving the wet grain into view makes a distinction available. The report lays responsibility on the seller. (read by WT-abrahamic (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/prophets
+
+- *the original text is owed*  
+  2 Samuel, 12:7–13, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-nathan-david`, independent line 177
+  - **divergence**: Nathan's "You are the man" (12:7), said after David has condemned the rich man of the parable: that David's own deed is alike, in what David's verdict read, to the deed he judged. It meets the law's premise that two histories are alike through what a selection reads; the law's consequence is that a selection through those couplings then selects them alike. — The sentence is wholly a recognition: it says that David's case meets the premise of being alike through what the verdict read, which the law assumes and never shows. Nathan does not state the carrying-over the law proves; the hearer draws it. The rest of 12:7-13 is God's indictment and sentence (the sword never departing from David's house, his wives given openly because he acted in secret), David's confession and Nathan's word that the LORD has put away his sin: an agent who judges, punishes and pardons, which the law does not include. The law supplies why the parable works on David: a verdict that reads only the deed cannot spare the one who did it. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+
+#### abrahamic/hebrew-bible/wisdom
+
+- *the original text is owed*  
+  Ecclesiastes, 8:14, c. 4th–3rd century BCE; text owed; saying `s-abrahamic-eccl-reversal-of-deserts`, independent line 191
+  - **divergence**: Ecclesiastes 8:14: there is a vanity done on the earth: there are righteous people to whom it happens according to the deeds of the wicked, and there are wicked people to whom it happens according to the deeds of the righteous; I said that this too is vanity. Restricted to the record's premises (what reaches a person is a selection through the couplings of what deals it, and desert does not couple in), the record's second law proves, as a consequence, that two histories alike through those couplings are selected alike whatever their desert: the righteous and the wicked who are alike there receive one lot. The saying states this case in both directions, not the converse half of the equivalence. — The saying names what it reports a vanity (הבל), a name of blame the law does not carry. The law proves only that a selection alike on what couples into it does not tell the righteous from the wicked. That there are actual righteous and wicked people alike in what couples into their lot is the saying's recognition, set aside; the name vanity for it is the source's verdict and is not read. The account adds why the lots coincide (selection cannot reach beyond what couples in) and that the same law separates lots wherever histories are apart through the couplings, so the saying does not say every lot is unjust. The report cites 8:14 among the clearest counterexamples to retribution. (read by UR-L03 (Claude Opus))
+  - not read by a second reader
+- <span lang="hbo-Hebr" dir="rtl">לְבַלְּע֥וֹ חִנָּֽם׃</span>  
+  Job, 2:3, first millennium BCE (composition and transmission); stored, verbatim; saying `s-abrahamic-job-without-cause`, independent line 175
+  - **divergence**: Job 2:3, God to the Satan: have you considered my servant Job, that there is none like him on earth, a blameless and upright man who fears God and turns from evil; he still holds fast his integrity, and you incited me against him to destroy him without cause. The part read is the last clause, that Job's ruin came without cause in his conduct, against the law that a selection through the couplings treats histories alike exactly when they are alike through those couplings. — The saying speaks to a ruin that does not follow from what the ruined man did; it adds two agents as its cause, the Satan who incites and God who acts on the incitement, and a verdict on Job (blameless, holding his integrity). The account knows no such agents and proves nothing about why Job was struck; it only says that whatever selects through couplings cannot reach a difference that does not couple in. The report reads this verse as one of three voices in Job's argument, beside Job's own protest (9:22, linked by the first reader) and the rebuke of the friends (42:7). (read by UR-L03 (Claude Opus))
+  - not read by a second reader
+
+### Standard Arabic (`arb`)
+
+#### abrahamic/islamic/jurisprudence
+
+- <span lang="arb-Arab" dir="rtl">هي أمر بالمعروف إذا ظهر تركه، ونهي عن المنكر إذا أظهر فعله.</span>  
+  Al-Māwardī, al-Aḥkām al-sulṭāniyya, ch. 20, defining the office and distinguishing the appointee from the volunteer, 11th century CE; cited; saying `s-abrahamic-mawardi-hisba`, independent line 214
+  - **divergence**: هي أمر بالمعروف إذا ظهر تركه، ونهي عن المنكر إذا أظهر فعله: it (ḥisba) is commanding the right when its neglect has become manifest and forbidding the wrong when its doing has been made manifest. The conditions when manifest meet the record's second law: whatever acts only through what appears to it, a selection through its couplings, treats alike any two histories alike in what appears, and tells apart only those apart there. — Al-Māwardī defines an office by a duty bounded by what is manifest: the officer acts on neglect and wrongdoing that appear, not on what is hidden. The account proves that a response through what appears cannot tell concealed conduct from its absence; it neither sets the office's duty nor proves that it should stop at the manifest. The definition sets a practice and its limit; the law speaks to what such a limit reaches. In the same chapter al-Māwardī distinguishes the appointed officer from the volunteer in nine respects, which this link does not read. The report calls these prescriptions for an office. (read by UR-L03 (Claude Opus))
+  - **checked** by a second reader
+- *the original text is owed*  
+  Ibn Taymiyya, al-Ḥisba fī al-Islām, Ethical Guidelines for Regulating Business and Economic Life, Checking Business Frauds, late 13th–early 14th century CE; text owed; saying `s-abrahamic-taymiyya-frauds`, independent line 240
+  - **divergence**: Fraud enters sales by concealing defects and disguising goods, as where the outside of what is sold is better than its inside. It meets the law's consequence that every selection through a selector's couplings selects alike two histories alike through those couplings: a buyer choosing through what the surface passes cannot part a lot sound inside from one spoiled inside. — The sentence files the disguised lot under ghishsh, a name of blame, and the sentence after it makes forbidding fraud in trades a duty of the muḥtasib; the law gives neither the blame nor the duty, and that the buyer reads only the surface is the premise the law assumes (that the selection goes through those couplings), which the passage takes for granted rather than states. Ibn Taymiyya adds the Prophet's report of the wet grain and the verdict that the defrauder is not of us. Passage read in the Arabic of the stored Majmūʿ al-fatāwā vol. 28, 'Qāʿida fī al-ḥisba', the Arabic of the work Holland translated as Public Duties in Islam; Holland's English at the packet's URL was not reached. (read by UR-L04 (Claude Opus))
+  - not read by a second reader
+- *the original text is owed*  
+  Ibn Taymiyya, al-Ḥisba fī al-Islām, Ethical Guidelines for Regulating Business and Economic Life, right weights and measures, pp. 29ff., late 13th–early 14th century CE; text owed; saying `s-abrahamic-taymiyya-weights`, independent line 239
+  - **divergence**: The muḥtasib commands truthful speech and fulfilling trusts and forbids lying and betrayal, among them short-weighing the measure and the scale (with Q 83:1–3 and 26:181–183). Its matter meets the law where a buyer receives what the scale shows: every selection through what couples in selects alike two deliveries alike through it, so a rigged scale makes a short delivery alike to a full one for whoever reads only the scale. — The sentence is a commission: what the officer is to command and forbid, with short weight classed as lying and betrayal. The law proves only what a reading through the scale cannot part; the duty, the classing as betrayal and the office are the saying's own. That the buyer has no other reading than the scale is the law's premise, not something the passage states. Passage read in the Arabic of the stored Majmūʿ al-fatāwā vol. 28, 'Qāʿida fī al-ḥisba', the Arabic of the work Holland translated as Public Duties in Islam; Holland's English at the packet's URL was not reached. A search for a law of measure itself (amounts-by-unit-matchings, which supplies the unit rather than derives it; census and room read off the exchange) found none that speaks of a measure misreported in exchange. (read by UR-L04 (Claude Opus))
+  - not read by a second reader
+
+### Literary Chinese (`lzh`)
+
+#### chinese/historiography/zuo-zhuan
+
+- <span lang="lzh-Hans">鲁君世从其失．季氏世修其勤．民忘君矣．</span>  
+  春秋左氏傳, 昭公三十二年, Shi Mo on the Ji house (P07:605), Warring States compilation, narrating the 6th–5th centuries BCE; stored, verbatim; saying `s-chinese-zuozhuan-ji-allegiance`, independent line 362
+  - **divergence**: The Lu rulers generation after generation followed their failings, the Ji house generation after generation cultivated its diligence, and the people forgot their lord. It meets the record's second law, a consequence with no premise: a selection through a formation's couplings selects alike exactly the histories alike through those couplings, so what does not couple in (a title whose bearer's acts no longer reach the people) cannot be selected for. — The law gives the blindness: the people's allegiance, as a selection, can read only what reaches them. Shi Mo adds which way it turned and why: generations of service drew the people to the Ji and generations of failure lost them the ruler, a further claim about the matter with a cause and a judgment of blame and merit. His wider answer also grounds it in a cosmic pairing (天生季氏，以貳魯侯), which the law does not carry. Reading allegiance as a selection through couplings is a recognition, recorded here. (read by UR-L11 (Claude Opus))
+  - not read by a second reader
+
+#### chinese/statecraft/qingzhong
+
+- <span lang="lzh-Hant">飢者得食，寒者得衣，死者得葬，不𠸆者得振，則天下之歸我者若流水。</span>  
+  管子, 輕重甲 80, opening exchange on attracting people, late Warring States to Han, c. 3rd–1st century BCE; stored, verbatim; saying `s-chinese-guanzi-people-and-stores`, independent line 337
+  - **divergence**: If the hungry get food, the cold get clothing, the dead get burial and the destitute get relief, then those in the realm who come over to me will be like flowing water. It meets the record's second law, a consequence: a selection through a formation's couplings separates histories exactly where they differ through those couplings, so people choosing where to settle can be moved by what reaches them, food and relief among it. — The law gives only that the people's choice reads what couples into them; that they will come, and come in a flood, to the ruler who feeds them is the Guanzi's further claim about the matter, with the ruler's gain as its frame. Reading the people's settling as a selection through their couplings is a recognition, recorded here. The same shape, allegiance following what reaches the people, recurs in the Zuo zhuan's Ji house (s-chinese-zuozhuan-ji-allegiance). (read by UR-L11 (Claude Opus))
+  - not read by a second reader
+
+### English (`eng`)
+
+#### abrahamic/islamic/scholarship
+
+- *the original is withheld (copyright)*  
+  Michael Cook, Forbidding Wrong in Islam, What about privacy?, 2003; withheld (copyright), Cambridge University Press; saying `s-abrahamic-cook-privacy`, independent line 233
+  - **divergence**: The jurists' basic limit on forbidding wrong, as Cook reports it: a wrong must already be known in some public way to be a target of the duty, and a hidden wrong is immune from it. Its matter meets the law: every selection through a selector's couplings selects alike histories alike through them, so a duty exercised through what shows cannot part a hidden wrong from its absence. — Withheld (copyright): read in the chapter's opening and summary as Cambridge Core displays them, in my own words; the rest of the chapter was not reached. The jurists make the limit a rule of the duty: one is not to seek out what is hidden, and the home is a refuge; Cook adds that the scholars had no single notion of privacy and treated it unsystematically. The law proves what a reading through what couples in cannot separate; it does not say that one should not widen what couples in, which is the limit's own demand. (read by UR-L04 (Claude Opus))
   - not read by a second reader

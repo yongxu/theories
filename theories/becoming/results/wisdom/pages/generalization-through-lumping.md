@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 9 | 5 | 2 | 4 | 4 | 5 | 0 | 0 | 1 of 9 |
+| 10 | 6 | 2 | 5 | 4 | 5 | 1 | 0 | 1 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -67,4 +67,15 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="grc-Grek">ἀβέβαιος ἔσται ἡ ἐπαγωγή</span>  
   Sextus Empiricus, Outlines of Pyrrhonism, II.204, late 2nd–early 3rd century CE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-sextus-induction`, independent line 509
   - **agreement**: A case omitted from the survey may reverse the universal conclusion. — With two possible values and unrestricted assignments the omitted value is undetermined. A known class constraint supplies a precise exception. Sextus puts its warrant in question. (read by WT-greek-roman (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Sanskrit (`san`)
+
+#### buddhist/epistemology/pramana
+
+- <span lang="san-Latn">anyat sāmānyalakṣaṇam</span>  
+  Dharmakīrti, Nyāyabindu, I.16–17, quoted I.16, c. 7th century CE; cited; saying `s-buddhist-inference-generality`, independent line 320
+  - **divergence**: Nyāyabindu I.16–17, quoted I.16, in its sentence: the other, the generally characterised (sāmānyalakṣaṇa), is the object of inference. It meets law 2, which speaks to how data fix a value at an unobserved case: only through a lumping that puts the case with an observed one, so that what is fixed is the value shared across the lump. — The source defines the object of inference as the general characteristic, against perception's particular. The account proves that an extension from data to an unobserved case reaches it only through a lumping and fixes only the value common to the lump; that inference is such an extension, and that its object is therefore the general, is a reading the law does not give, so the definition is neither proved nor denied. The near fit is worth a second reading, with the law's premise of a lumping supplied from outside the learning. (read by UR-L09 (Claude Opus))
   - not read by a second reader

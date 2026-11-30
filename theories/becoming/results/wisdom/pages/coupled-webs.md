@@ -10,11 +10,21 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
+| 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### abrahamic/christian/pauline
+
+- *the original text is owed*  
+  1 Corinthians, 12:26–27, c. 53–55 CE; text owed; saying `s-abrahamic-paul-suffering`, independent line 259
+  - rendering (eng, King James Version translators): <span lang="eng">all the members suffer with it</span>
+  - **divergence**: 1 Corinthians 12:26: if one member suffers, all the members suffer with it; if one is honoured, all rejoice with it. It meets law 4: along every chain of total dependence with positive draws, the end of one condition ends every condition downstream, and two conditions each downstream of the other end together. — The law proves that an ending passes downstream along total dependence and that a dependence cycle ends together; Paul says every member shares in each one's suffering and honour, which is neither an ending nor confined to what lies downstream, and he grounds it in the body being Christ's (12:27). The law does not prove that a loss reaches members it does not lie upstream of. (read by UR-L01 (Claude Opus))
+  - not read by a second reader
 
 ### English (`eng`)
 

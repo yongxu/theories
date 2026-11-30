@@ -1,0 +1,8 @@
+import GramEquiv
+
+/-! Axiom check for `GramEquiv` (row OE): `#print axioms` for every declaration of the file. -/
+
+#print axioms SymmetryLadderI.OpenEnds.exists_linearIsometryEquiv_iff_inner_eq_of_span
+#print axioms SymmetryLadderI.OpenEnds.exists_linearIsometryEquiv_iff_inner_eq_of_finite
+#print axioms SymmetryLadderI.OpenEnds.exists_linearIsometryEquiv_iff_inner_eq_of_finiteDimensional
+#print axioms SymmetryLadderI.OpenEnds.linearIsometryEquiv_l2_wall

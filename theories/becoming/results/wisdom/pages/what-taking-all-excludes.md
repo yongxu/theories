@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 of 1 |
+| 8 | 6 | 2 | 5 | 1 | 0 | 7 | 0 | 1 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -24,4 +24,54 @@ An independent line counts sayings that come from one another (translation, comm
   Leviticus, 19:9–10, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-lev-gleaning`, independent line 157
   - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">thou shalt leave them for the poor and for the stranger</span>
   - **agreement**: A positive second share from one finite harvest. — If the owner takes the entire yield, a second positive draw exceeds it. Leviticus names the poor and the resident stranger, and gives them the opportunity to gather. (read by WT-abrahamic (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/torah
+
+- *the original text is owed*  
+  Exodus, 23:10–11, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-ex-fallow`, independent line 162
+  - **divergence**: "Six years you shall sow your land and gather in its yield, but the seventh year you shall let it rest and lie fallow, that the poor of your people may eat, and what they leave the wild beasts may eat; so with your vineyard and your olive grove" (23:10-11): the owner leaves a year's yield so that others may take from it. It meets the law's matter: one taking all that is given leaves no other taking, while taking within what is given admits others. — Exodus gives a practice and its purpose (that the poor and then the beasts eat); the law proves that a full taker continuing alongside another taker excludes it, and that joint taking within what is given keeps the level, but it ranks neither course (its does-not-show) and does not say the owner is to leave the yield. The source names the beneficiaries and orders them, the poor first, then the wild animals. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+- <span lang="hbo-Hebr" dir="rtl">וַיַּנִּחֵהוּ בְגַן-עֵדֶן, לְעָבְדָהּ וּלְשָׁמְרָהּ.</span>  
+  Genesis, 2:15, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-gen-garden`, independent line 165
+  - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">and put him into the garden of Eden to dress it and to keep it.</span>
+  - **divergence**: "And the LORD God took the man, and put him into the garden of Eden to dress it and to keep it" (2:15): the human placed in the garden for the purpose of working it and keeping it. It meets the law's matter, what keeps a condition's level while formations take from it: taking jointly within what is given at every step keeps the level at least where it started. — The sentence gives God's act and its purpose, so the work and the keeping are a role assigned by an agent the saying adds; the verse does not say how much is taken or how the garden is kept. The law proves only that taking within what is given keeps the level, and ranks no course. The source gives the human a place and a charge; later readings (the first reader's note on Laudato si' and on dominion) read it as care, which is the reader's, not the verse's. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+
+#### abrahamic/rabbinic/mishnah
+
+- *the original text is owed*  
+  Mishnah Peah, 5:6, c. 200 CE (compilation); text owed; saying `s-abrahamic-peah-admission`, independent line 157
+  - **divergence**: One who does not let the poor gather, or lets one gather and not another, or helps one of them, is a robber of the poor (m. Peah 5:6). Its matter meets the law: joint taking within what is given keeps supported only those who take; and the law's levels admit the excluded formation where it ends, the exclusion acting through the taking, not through the level. — The Mishnah names the gatekeeping owner a robber, a name of blame, and cites Proverbs 22:28. The law shows why a share left standing does not by itself feed a gleaner kept from taking it, which is the mechanism the ruling presupposes; it gives no blame and no right of access. Read in the stored Hebrew of the Mishnah (Sefaria, Mishnah_Peah.hebrew.json, 5:6). (read by UR-L04 (Claude Opus))
+  - **checked** by a second reader
+- <span lang="hbo-Hebr" dir="rtl">אֵין פּוֹחֲתִין לַפֵּאָה מִשִּׁשִּׁים</span>  
+  Mishnah Peah, 1:1–2, c. 200 CE (compilation); stored, verbatim; saying `s-abrahamic-peah-size`, independent line 157
+  - **divergence**: One may not give less than one sixtieth for peʾah, though they said peʾah has no measure; all is according to the size of the field, the number of the poor and the yield (m. Peah 1:2). It meets the law's matter, a yield shared rather than taken whole: taking jointly within what is given keeps the level and keeps every formation depending on it supported at needs it met at the start, while full taking alongside another excludes it. — A minimum share set as a rule, scaled to the need of the poor and the yield. The law proves what leaving a share does for those who take it; it fixes no fraction, and that one sixtieth meets the poor's needs is outside it. The rule is the saying's own. Read in the stored Hebrew of the Mishnah (Sefaria). (read by UR-L04 (Claude Opus))
+  - not read by a second reader
+
+### Standard Arabic (`arb`)
+
+#### abrahamic/islamic/hadith
+
+- <span lang="arb-Arab" dir="rtl">لاَ حِمَى إِلاَّ لِلَّهِ وَلِرَسُولِهِ</span>  
+  Ṣaḥīḥ al-Bukhārī, Distribution of Water, 2370, Arabic chapter heading and report, 9th century CE (compilation); cited; saying `s-abrahamic-hima`, independent line 234
+  - **divergence**: لا حمى إلا لله ولرسوله: there is no protected pasture except for God and his Messenger. It meets the record's matter: a formation that takes all that is given to a condition and continues leaves no other taker present through any window one step longer than the level (second law), while taking jointly within what is given keeps the level and every taker supported (third law). — The saying is a rule of law with its ground: enclosing common pasture is reserved to God and his Messenger, that is, to the public authority, and denied to private persons. The account proves that one who takes the whole of a renewed condition excludes the others and that joint taking within what is given keeps all; it carries no rule of who may enclose, no ground in God's and the Messenger's prerogative, and does not prove that a public enclosure will be held for the many. ʿUmar's instruction to admit small herders (Bukhārī 3059) shows one use of such a reserve. (read by UR-L03 (Claude Opus))
+  - not read by a second reader
+
+#### abrahamic/islamic/jurisprudence
+
+- *the original text is owed*  
+  Ibn Taymiyya, al-Ḥisba fī al-Islām, Ethical Guidelines for Regulating Business and Economic Life, Hoarding, late 13th–early 14th century CE; text owed; saying `s-abrahamic-taymiyya-hoards`, independent line 241
+  - **divergence**: The hoarder is one who sets out to buy the food people need, withholds it from them and wants its price raised on them; he wrongs the buyers. It meets the law's matter, taking from a condition others need: a formation taking all that is given and continuing leaves no other taking through a window one step longer than the level. — The passage defines the practice by its intent (raising the price) and names the hoarder a wrongdoer and, through the report from Maʿmar, a sinner; it then gives the ruler the right to compel sale at the price of the like when people are in need. The law has no price, no intent and no market, and proves only what full taking excludes on a renewed condition; that withholding bought-up food is such a taking is a recognition the passage does not state in the law's terms. Blame, intent and remedy are the saying's own. Passage read in the Arabic of the stored Majmūʿ al-fatāwā vol. 28, 'Qāʿida fī al-ḥisba', the Arabic of the work Holland translated as Public Duties in Islam; Holland's English at the packet's URL was not reached. (read by UR-L04 (Claude Opus))
+  - not read by a second reader
+
+#### abrahamic/islamic/quran
+
+- *the original text is owed*  
+  Qur’an, 6:141, early 7th century CE; text owed; saying `s-abrahamic-q-harvest`, independent line 225
+  - **divergence**: Eat of its fruit when it bears fruit, and give its due on the day of its harvest, and do not be excessive (Q 6:141). It meets the law's matter, a yield taken in whole or in part: taking jointly within what is given at every step keeps the level and keeps every formation supported, while full taking alongside another excludes it. — Commands, with the reason that God does not love the excessive. The law proves what taking all or taking within the given does to others who depend on the yield; it has no due, no day of harvest and no excess named as such. That the due goes to those who would otherwise not take is the verse's tradition, not its text here. Read in the stored Tanzil Arabic. (read by UR-L04 (Claude Opus))
   - not read by a second reader

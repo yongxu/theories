@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 18 | 15 | 4 | 11 | 3 | 6 | 9 | 0 | 0 of 18 |
+| 23 | 20 | 5 | 13 | 3 | 6 | 14 | 0 | 0 of 23 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -132,4 +132,42 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   Oglala Lakota College, 2019 Teacher Education Self-Study, “Community Goals,” pp. 9–10, use of mitákuye oyás’iŋ in educating community leaders., 2019; withheld (copyright), Oglala Lakota College, South Dakota Department of Education self-study; saying `s-indigenous-oglala-related-teacher`, independent line 653
   - **divergence**: Kinship as a reason to participate in community life. — The theorem identifies dependence through a common condition. The college asks the teacher to turn relatedness into public service. (read by WT-indigenous-african (Codex astra ultra))
+  - not read by a second reader
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Nicomachean Ethics, IX.4, 1166a31, 4th century BCE; text owed; saying `s-greek-aristotle-another-self`, independent line 463
+  - rendering (eng, W. D. Ross): <span lang="eng">his friend is another self</span>
+  - **divergence**: The good man is related to his friend as to himself, for the friend is another self (IX.4, 1166a30-32). It meets L1: self-concern held de se is the same from every standpoint exactly where the centers lie within one another's closures. — The law gives an exact condition under which one center's own concern and another's coincide; it is the account's nearest statement of a relation to another as to oneself. The source asserts something else: an identity of the friend with the self as the ground of the good man's attitude, within a theory of friendship and virtue that no law defines. The law neither proves nor denies that the virtuous stand so to friends; whether two actual persons lie within one another's closures is a recognition the record leaves empirical. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+- *the original text is owed*  
+  Aristotle, Politics, II.5, 4th century BCE; text owed; saying `s-greek-aristotle-common-property`, independent line 443
+  - rendering (eng, Benjamin Jowett): <span lang="eng">the use of it common</span>
+  - **divergence**: It is better that property be private and that use make it common (Politics II.5, 1263a37-39), read with the reason given just before: divided cares give no ground for mutual complaint and make more progress, each attending to his own. It meets L4 and L6: where several members can each carry what is needed, none is needed; where one is the only one, it is needed exactly then. — The law proves the structural point behind the source's reason: when a holding has one carer, that carer is needed; when many can each carry it, none is singly needed (the account of common neglect the first reader linked from Politics II.3). The source turns this into a demanded arrangement justified by its purpose, with the legislator's task to make citizens such as to share use; a practice and a value which the law does not entail. That actual owners attend more to what is their own is the source's observation, not the law's. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+
+#### roman/stoic/antonine
+
+- <span lang="grc-Grek">Τὸ τῷ σμήνει μὴ συμφέρον οὐδὲ τῇ μελίσσῃ συμφέρει.</span>  
+  Marcus Aurelius, Meditations, VI.54, 2nd century CE; cited; saying `s-roman-marcus-hive`, independent line 537
+  - rendering (eng, George Long): <span lang="eng">That which is not good for the swarm, neither is it good for the bee.</span>
+  - **divergence**: Marcus Aurelius, Meditations VI.54: what is not to the advantage of the swarm is not to the advantage of the bee. Met: the record's law that self-concern held de se is the same from every standpoint exactly where the centers lie within one another's closures, and that centers requiring and giving to one condition lie within one another's feeding closures. — The saying asserts, of every case, that the part's good does not part from the whole's: advantage is a value word. The record proves that one formation's concern for its continuation and another's coincide exactly where each lies within the other's closure, as members sharing a condition they require and feed do; outside that, the de se readings part (what-the-step-across-standpoints-reaches gives the witness Divided). That a bee lies within its swarm's closure would be a recognition the saying supplies. (read by UR-L07 (Claude Opus))
+  - not read by a second reader
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/torah
+
+- <span lang="hbo-Hebr" dir="rtl">וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ:</span>  
+  Leviticus, 19:18, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-lev-neighbour`, independent line 159
+  - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">but thou shalt love thy neighbour as thyself: I am the LORD.</span>
+  - **divergence**: "Thou shalt love thy neighbour as thyself: I am the LORD" (19:18): concern for the neighbour commanded in the measure of one's concern for oneself. It meets the law's matter: self-concern held de se is the same from every standpoint exactly where the centres lie within one another's closures, as they do where they take part in, require and give to one condition. — Leviticus commands the love and grounds it in "I am the LORD": a duty and a ground. The law proves when self-concern drawn along feeding or need reaches the other as it reaches oneself (common dependence on one condition); it does not show that actual neighbours so depend, and it commands nothing. The same sentence first forbids taking vengeance and bearing a grudge against the children of your people, another claim; on that the records giving-that-waits-on-giving (with memory one withholding ends all giving it reaches) and mutual-giving-after-a-breach (pardon restores mutual giving) bear. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+- <span lang="hbo-Hebr" dir="rtl">וְאָהַבְתָּ לוֹ כָּמוֹךָ--כִּי-גֵרִים הֱיִיתֶם, בְּאֶרֶץ מִצְרָיִם:</span>  
+  Leviticus, 19:33–34, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-lev-stranger`, independent line 160
+  - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">and thou shalt love him as thyself; for ye were strangers in the land of Egypt: I am the LORD your God.</span>
+  - **divergence**: "The stranger that sojourneth with you shall be unto you as the home-born among you, and thou shalt love him as thyself; for ye were strangers in the land of Egypt: I am the LORD your God" (19:34): concern for the resident stranger commanded in the measure of concern for oneself, with the hearers' own past as strangers given as the reason. It meets the law's matter: self-concern held de se is the same from every standpoint exactly where the centres lie within one another's closures. — Leviticus adds a duty, a legal standing (the stranger as the native-born) and two grounds: the hearers were once in the stranger's place, and the LORD speaks. The law proves when self-concern drawn along a common dependence is one from all standpoints; it does not prove that the stranger and the native share such a closure, nor anything owed. Verse 33 adds the prohibition of wronging the stranger. (read by UR-L02 (Claude Opus))
   - not read by a second reader

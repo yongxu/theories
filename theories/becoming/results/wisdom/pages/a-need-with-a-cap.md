@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 11 | 11 | 7 | 10 | 0 | 6 | 8 | 0 | 6 of 14 |
+| 12 | 12 | 7 | 10 | 0 | 6 | 9 | 0 | 6 of 15 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -68,6 +68,11 @@ prasannātmendriyamanāḥ svastha ity abhidhīyate ||41||</span>
 
 #### greek/epicurean
 
+- *the original text is owed*  
+  Epicurus, Letter to Menoeceus, 130, 4th–3rd century BCE; text owed; saying `s-greek-epicurus-sufficient-little`, independent line 488
+  - rendering (eng, R. D. Hicks): <span lang="eng">so as to be contented with little if we have not much</span>
+  - **divergence**: Letter to Menoeceus 130: we count self-sufficiency a great good, not to use little always but so that, lacking much, we are content with little, being persuaded that whatever is natural is easily got and the empty hard to get. It meets the record's band between a need and its cap, within which levels keep a formation. — The law speaks to needs with a cap and proves exactly when the levels keep a formation within its band. Epicurus asserts a value (self-sufficiency a great good), a practice justified by a purpose (being content with little), and a further claim that natural needs are easily met and empty ones hard; the law states which needs have caps nowhere (its limit) and proves none of these. (read by UR-L05 (Claude Opus))
+  - not read by a second reader
 - *the original text is owed*  
   Epicurus, Principal Doctrines, 15, 4th–3rd century BCE; text owed; saying `s-greek-epicurus-wealth`, independent line 483
   - rendering (eng, R. D. Hicks): <span lang="eng">wealth of vain fancies</span>

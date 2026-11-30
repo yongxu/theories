@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 1 of 1 |
+| 4 | 4 | 2 | 3 | 0 | 1 | 3 | 0 | 1 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -25,3 +25,29 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, Elizabeth Carter): <span lang="eng">Some things are in our control and others not.</span>
   - **scope**: Owning a choice versus being able to secure the external outcome. — The theorem asks whether an enabled action meets the goal in every possible successor. Epictetus locates moral freedom in the agent’s own judgments. (read by WT-greek-roman (Codex astra ultra))
   - **checked** by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Nicomachean Ethics, VI.12–13, 1144a–b, 4th century BCE; text owed; saying `s-greek-aristotle-cleverness`, independent line 460
+  - rendering (eng, W. D. Ross): <span lang="eng">the mark we have set before ourselves</span>
+  - **divergence**: There is a faculty called cleverness, able to do what tends toward the mark set before oneself and to hit it; if the mark is noble the cleverness is laudable, if bad it is mere smartness (VI.12, 1144a23-27). The capacity meets L1: a goal is ensured from a configuration exactly where some enabled move has all its outcomes inside it, for any goal. — The law makes ensuring a goal relative to whatever goal is given (goals are any predicates of configurations) and ranks no goal; its record says covering more goals is not shown to be a gain. The source attaches praise or blame to the faculty according to the goal: a name of praise and of blame, which no statement of the dynamics entails. The law agrees that the capacity itself is the same whatever the goal; that agreement concerns the premise, not the praise. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+- *the original text is owed*  
+  Aristotle, Nicomachean Ethics, VI.5, 4th century BCE; text owed; saying `s-greek-aristotle-practical-wisdom`, independent line 457
+  - rendering (eng, W. D. Ross): <span lang="eng">able to deliberate well</span>
+  - **divergence**: It is thought the mark of a man of practical wisdom to be able to deliberate well about what is good and expedient for himself, not in some particular respect, such as health or strength, but about what conduces to the good life as a whole (VI.5, 1140a25-28). It meets the law's matter, what one's moves can ensure toward a goal, partial or whole. — The law proves when a goal can be ensured and, in its witnesses, that goals ensured separately need not be ensured together, which bears on the source's contrast between partial ends and the good life as a whole. The source gives a mark of a virtue and an end (living well as a whole) that no law defines; the account neither proves nor denies that such deliberation is wisdom. The record practical-judgment-under-living-significance takes its commitments as premises and gives no law to read this against. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+
+### Standard Arabic (`arb`)
+
+#### abrahamic/islamic/hadith
+
+- <span lang="arb-Arab" dir="rtl">فَإِنْ لَمْ يَسْتَطِعْ فَبِلِسَانِهِ فَإِنْ لَمْ يَسْتَطِعْ فَبِقَلْبِهِ</span>  
+  Ṣaḥīḥ Muslim, Book of Faith, 49a, 9th century CE (compilation); cited; saying `s-abrahamic-graded-duty`, independent line 233
+  - **divergence**: The sentence of Ṣaḥīḥ Muslim 49a (quoted whole by Ibn Khaldūn, Muqaddimah III.6, in the stored text): من رأى منكم منكرا فليغيره بيده فإن لم يستطع فبلسانه فإن لم يستطع فبقلبه, whoever of you sees a wrong, let him change it with his hand; if he cannot, then with his tongue; if he cannot, then with his heart. The packet's text is the two conditional clauses, read in this sentence. It meets the record's first law, which defines when a move ensures a goal from a configuration: where it is enabled there and every outcome meets the goal. — The saying commands a response to a wrong, graded by what one is able to do; the condition if he cannot is the matter of what moves are open and what they ensure. The account defines and orders what moves ensure and when one process's moves cover another's; it does not command any response, nor rank hand, tongue and heart, nor say that the heart's response discharges the duty. The report gives the hadith as grading the response by capacity; Ibn Khaldūn reads it to say that God commanded the change only where there is the power to make it. (read by UR-L03 (Claude Opus))
+  - not read by a second reader
