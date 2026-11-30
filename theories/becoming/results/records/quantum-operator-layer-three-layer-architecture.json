@@ -50,7 +50,7 @@
       ]
     },
     {
-      "en": "Capability 3 (BellBlindness): Bell states Phi+ and Phi- share identical I_2/2 local subsystem marginals and identical Z x Z computational-basis marginals while remaining globally orthogonal with trace distance 1 (bell_local_marginals_blind_and_global_orthogonal); all local hidden-variable and separable bipartite states satisfy |CHSH| <= 2 (lhv_chsh_le_two, isSeparable_chsh_le_two), whereas Bell states attain 2*sqrt(2) > 2 (bell_chsh_eq_two_sqrt_two, bell_not_separable), separating three-layer universal blindness laws from commutative-only laws (three_layer_blindness_separation).",
+      "en": "Capability 3 (BellBlindness): Bell states Phi+ and Phi- share identical I_2/2 local subsystem marginals and identical Z x Z computational-basis marginals while remaining globally orthogonal with trace distance 1 (bell_local_marginals_blind_and_global_orthogonal); all local hidden-variable and separable bipartite states satisfy |CHSH| <= 2 (lhv_chsh_le_two, isSeparable_chsh_le_two), whereas Bell states attain 2*sqrt(2) > 2 (bell_chsh_eq_two_sqrt_two, bell_not_separable).",
       "declarations": [
         "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
         "QuantumOperatorLayer.bell_compBasis_contrasts_joint_marginal",
@@ -60,8 +60,7 @@
         "QuantumOperatorLayer.isSeparable_chsh_le_two",
         "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two",
         "QuantumOperatorLayer.bell_not_separable",
-        "QuantumOperatorLayer.bellPhiMinus_not_separable",
-        "QuantumOperatorLayer.three_layer_blindness_separation"
+        "QuantumOperatorLayer.bellPhiMinus_not_separable"
       ]
     },
     {
@@ -87,7 +86,7 @@
       ]
     },
     {
-      "en": "Commutative Degeneration Bridges & Three-Layer Synthesis (QuantumCommutativeBridge): Under diagonal/commutative subalgebras, quantum trace distance equals ObservationalFidelity.tvDist (diagState_traceDist_eq_tvDist), quantum chi^2_1 equals Pearson chi^2 (diagState_chi2_eq_pearson), kernelToKraus pushes forward identically to ObservationalFidelity.pushKernel, petzChannel reduces to classical bayesRecover (petz_specializes_to_bayes, petz_specializes_to_bayes_any), diagonal states are separable and obey |CHSH| <= 2 (diagonal_state_obeys_chsh_two), unit-sector subalgebras collapse to classical edgeLaw OpenComponents (commutative_subalgebra_induced_openComponent), and three_layer_operator_synthesis joins Layer 1 (OpenComposition, OplaxHistory, PacedStock), Layer 2 (ObservationalFidelity), and Layer 3 (QuantumOperatorLayer).",
+      "en": "Commutative Degeneration Bridges (QuantumCommutativeBridge): Under diagonal/commutative subalgebras, quantum trace distance equals ObservationalFidelity.tvDist (diagState_traceDist_eq_tvDist), quantum chi^2_1 equals Pearson chi^2 (diagState_chi2_eq_pearson), kernelToKraus pushes forward identically to ObservationalFidelity.pushKernel, petzChannel reduces to classical bayesRecover (petz_specializes_to_bayes, petz_specializes_to_bayes_any), diagonal states are separable and obey |CHSH| <= 2 (diagonal_state_obeys_chsh_two), and unit-sector subalgebras collapse to classical edgeLaw OpenComponents (commutative_subalgebra_induced_openComponent).",
       "declarations": [
         "QuantumOperatorLayer.diagState",
         "QuantumOperatorLayer.diagState_traceDist_eq_tvDist",
@@ -97,8 +96,7 @@
         "QuantumOperatorLayer.petz_specializes_to_bayes",
         "QuantumOperatorLayer.petz_specializes_to_bayes_any",
         "QuantumOperatorLayer.diagonal_state_obeys_chsh_two",
-        "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent",
-        "QuantumOperatorLayer.three_layer_operator_synthesis"
+        "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent"
       ]
     }
   ],
@@ -169,10 +167,8 @@
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean",
   "aliases": [
-    "QuantumOperatorLayer.three_layer_operator_synthesis",
     "QuantumOperatorLayer.pauli_xz_no_joint_povm",
     "QuantumOperatorLayer.typeI_center_eq_span_centralProj",
-    "QuantumOperatorLayer.three_layer_blindness_separation",
     "QuantumOperatorLayer.barnum_knill_petz_bound",
     "QuantumOperatorLayer.diagState_traceDist_eq_tvDist",
     "QuantumOperatorLayer.petz_specializes_to_bayes_any"
@@ -196,14 +192,14 @@
       "id": "oplax-history-comparison-and-relational-loss",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Imports Becoming.OplaxHistory (C2CoupledAlignmentWitness) into BellBlindness.three_layer_blindness_separation and QuantumCommutativeBridge.three_layer_operator_synthesis."
+        "en": "Imports Becoming.OplaxHistory into PetzRecovery.oplax_paced_petz_summary (chi_bijective_iff_bc_all) and EvaluativeFirewallBridge.classical_zero_tv_coupled_value_blind (FiberViabilitySplit)."
       }
     },
     {
       "id": "paced-stock-and-cadence-margin-sandwich",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Imports Becoming.PacedStock (slack_certifies_fine_kernel) into PetzRecovery.oplax_paced_petz_summary and QuantumCommutativeBridge.three_layer_operator_synthesis."
+        "en": "Imports Becoming.PacedStock (slack_certifies_fine_kernel) into PetzRecovery.oplax_paced_petz_summary."
       }
     }
   ],
@@ -286,8 +282,7 @@
         "QuantumOperatorLayer.isSeparable_chsh_le_two",
         "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two",
         "QuantumOperatorLayer.bell_not_separable",
-        "QuantumOperatorLayer.bellPhiMinus_not_separable",
-        "QuantumOperatorLayer.three_layer_blindness_separation"
+        "QuantumOperatorLayer.bellPhiMinus_not_separable"
       ],
       "sha256": "cf567366ecec6a843755ee14f3aacc104f71afd8af3e5d815f0d2d260baca1c0"
     },
@@ -327,8 +322,7 @@
         "QuantumOperatorLayer.petz_specializes_to_bayes",
         "QuantumOperatorLayer.petz_specializes_to_bayes_any",
         "QuantumOperatorLayer.diagonal_state_obeys_chsh_two",
-        "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent",
-        "QuantumOperatorLayer.three_layer_operator_synthesis"
+        "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent"
       ],
       "sha256": "ef14a8417dbb8e1d0ddcf131a80beeb30fea0ed1c39c9c394b4a2d8202d877ce"
     },
@@ -371,6 +365,9 @@
   "history": [
     {
       "en": "26 November 2026 (v2 Three-Semantic-Layer Architecture): added Tier B #19 QuantumOperatorLayer (Mathlib v4.30.0-rc2, 7 modules, 500 declarations / 371 theorems, receipt 20261126T152956.795759Z) formalizing incompatible observations, endogenous subalgebra edge modes, Bell/CHSH three-layer separation, Petz recovery (4A-4D, with honest Z-dephasing refutation of 4.0a and deferral of 4.0b), and commutative degeneration bridges onto ObservationalFidelity, Becoming.OpenComposition, Becoming.OplaxHistory, and Becoming.PacedStock, paired with verify_countermodels.py and diagnose_quantum_channel.py. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): three_layer_blindness_separation and three_layer_operator_synthesis, which only gathered theorems proved elsewhere (bell_local_marginals_blind_and_global_orthogonal, lhv_chsh_le_two, separable_chsh_le_two, bell_chsh_eq_two_sqrt_two, bell_not_separable, traceDist_data_processing, pauli_xz_no_joint_povm, luders_nondisturb_iff_commute, typeI_center_eq_span_centralProj, commutant_drain_blind_to_local, the Petz bounds, diagState_traceDist_eq_tvDist, petz_specializes_to_bayes, and their L1/L2 cases), are retired. Laws 3 and 5 no longer name them; they are removed from the declarations, aliases and references; the OplaxHistory and PacedStock dependencies now name the theorems that use those modules. AI-written."
     }
   ]
 }

@@ -41,14 +41,13 @@
       ]
     },
     {
-      "en": "Open-loop Markov kernels accumulate per-step TV error linearly (sequential_kernel_tv_bound) and subadditively across independent tensor sites (independent_tensor_tv_bound), while three_regime_error_contrast and three_regime_kernel_contrast join linear drift, contractive closed-loop tubes, and feedback/C2/concurrent breakdown.",
+      "en": "Open-loop Markov kernels accumulate per-step TV error linearly (sequential_kernel_tv_bound) and subadditively across independent tensor sites (independent_tensor_tv_bound), while three_regime_kernel_contrast joins linear drift, contractive closed-loop tubes, and feedback breakdown.",
       "declarations": [
         "ObservationalFidelity.FinKernel",
         "ObservationalFidelity.pushKernel_tv_step",
         "ObservationalFidelity.sequential_kernel_tv_bound",
         "ObservationalFidelity.tvDist_prodDist_le",
         "ObservationalFidelity.independent_tensor_tv_bound",
-        "ObservationalFidelity.three_regime_error_contrast",
         "ObservationalFidelity.three_regime_kernel_contrast"
       ]
     },
@@ -129,7 +128,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
       "detail": {
-        "en": "empty_source_infeasible (IsEmpty U), zero_tv_does_not_prevent_fiber_viability_split (zero TV on C2CoupledAlignmentWitness where in-phase has Viability.Kernel and anti-phase lacks one, refuting any sound and complete macro predicate), per_query_not_implies_joint_marginal (3/5 gap), joint_marginal_not_implies_joint_dist (1/2 gap), sharp_oplax_dobrushin_attainment (tight d_n equality on Bool), fiber_split_readout_floor (1/2 gap on {0,1} split), feedback_destroys_openloop_contraction (alpha=0 rows switching to alpha=1 identity), three_regime_error_contrast part 3 (ConcurrentSerialWitness depletion), and fixed_macro_nonzero_rowDefect_witness (FiberLumpable singleton fibers with mismatched fixed L giving rowDefect = 1); signed_cancellation_beats_occupation_witness & cemetery_direction_tube_attained (within-step opposite-signed drift across {0, 1} yields aggDefect = 0 < occDefect = 1/2 at s = 0, and cemetery_direction_tube_attained hits sharp immortal-micro/mortal-macro tube bounds)"
+        "en": "empty_source_infeasible (IsEmpty U), zero_tv_does_not_prevent_fiber_viability_split (zero TV on C2CoupledAlignmentWitness where in-phase has Viability.Kernel and anti-phase lacks one, refuting any sound and complete macro predicate), per_query_not_implies_joint_marginal (3/5 gap), joint_marginal_not_implies_joint_dist (1/2 gap), sharp_oplax_dobrushin_attainment (tight d_n equality on Bool), fiber_split_readout_floor (1/2 gap on {0,1} split), feedback_destroys_openloop_contraction (alpha=0 rows switching to alpha=1 identity), Becoming.OplaxHistory.reserve_disjoint_vs_serial_reconfig (ConcurrentSerialWitness depletion), and fixed_macro_nonzero_rowDefect_witness (FiberLumpable singleton fibers with mismatched fixed L giving rowDefect = 1); signed_cancellation_beats_occupation_witness & cemetery_direction_tube_attained (within-step opposite-signed drift across {0, 1} yields aggDefect = 0 < occDefect = 1/2 at s = 0, and cemetery_direction_tube_attained hits sharp immortal-micro/mortal-macro tube bounds)"
       }
     }
   ],
@@ -164,7 +163,7 @@
       "id": "oplax-history-comparison-and-relational-loss",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Imports C2CoupledAlignmentWitness and reserve_disjoint_vs_serial_reconfig into zero_tv_does_not_prevent_fiber_viability_split and three_regime_error_contrast."
+        "en": "Imports C2CoupledAlignmentWitness into zero_tv_does_not_prevent_fiber_viability_split."
       }
     },
     {
@@ -172,13 +171,6 @@
       "relation": "formal-reuse",
       "detail": {
         "en": "Instantiates Becoming.AlignmentReals.MetricLaxSim via kernelMetricLaxSim and reuses metricSlack_eq, metricSlack_le, metricSlack_le_max, and metric_laxSim_contraction_tube."
-      }
-    },
-    {
-      "id": "unified-becoming-over-reals",
-      "relation": "formal-reuse",
-      "detail": {
-        "en": "Reuses Becoming.Reals.iterVar_eq_metricSlack in three_regime_error_contrast."
       }
     }
   ],
@@ -206,7 +198,6 @@
         "ObservationalFidelity.sequential_kernel_tv_bound",
         "ObservationalFidelity.tvDist_prodDist_le",
         "ObservationalFidelity.independent_tensor_tv_bound",
-        "ObservationalFidelity.three_regime_error_contrast",
         "ObservationalFidelity.rowDefect",
         "ObservationalFidelity.optimal_floor_le_rowDefect",
         "ObservationalFidelity.tvDist_pushKernel_dobrushin",
@@ -287,6 +278,9 @@
     },
     {
       "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
+    },
+    {
+      "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): three_regime_error_contrast, which gathered sequential_kernel_tv_bound at equal starts, AlignmentReals.metricSlack_le, metricSlack_le_max, Becoming.Reals.iterVar_eq_metricSlack, zero_tv_does_not_prevent_fiber_viability_split and Becoming.OplaxHistory.reserve_disjoint_vs_serial_reconfig, is retired. Law 4 no longer names it; the counterexample cites reserve_disjoint_vs_serial_reconfig directly; the module no longer imports BecomingReals, so the dependency on unified-becoming-over-reals (which existed only for that theorem) is removed. AI-written."
     }
   ]
 }
