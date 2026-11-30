@@ -214,6 +214,21 @@ Round 1's verdicts were shown to the passes' owners, who revised their links wit
 
 *The rule above, from its heading to here, has sha256 `08a5641912630cab3ed8e988ee1058cea34bee93848b47a5d42efb3f3d5525cc`. It is not edited after the reader starts; a change is a new rule with a new hash, said before reading.*
 
+## The second reader, round 3 (frozen 30 November 2026, before any link of round 3 is read)
+
+After round 2, version 2 of the relation definitions was written (`registry.json`, at `1bcab0b36`), and rows DT and WD re-read their passes under it (`12e6b02e4`; row WD's `0c9b59b3c`, merged at `008aa7047`). Each owner took the round-1 and round-2 readers' relations on the links those readers drew. Round 3 therefore reads only what no second reader has judged.
+
+- **Who reads:** a third reader. It wrote none of the links and has seen none of rounds 1 and 2, nor the owners' revisions: a fresh agent session, given only this rule, version 2 of the definitions and the packets.
+- **Population, per pass:** every link of the pass at the commit above that no second reader has judged against the law it names now. A link's law is the set of records under its `cases`, or else its `wisdom` where that is a record or a row DT theme; a no-counterpart link names no law. A link is judged when a verdict of round 1 or 2 judged its saying against the same law, in the pass as it stood when read. A no-counterpart link is judged when a reader also found no law. `second_reader_round3.py` computes this from the tracked checks and the commits each round read: row DT, 5 of 22 links; row WD, 155 of 198.
+- **Sample, per pass:** as in round 2, over the population: n = the larger of 25 and a tenth, rounded up, capped at the population. Links are drawn by Python's `random.Random`, seeded with the integer of the first 8 bytes of sha256 of `r-ws-round-3|` followed by the pass id, over the population sorted by (saying, wisdom). Every relation the population uses appears at least twice where it has two.
+- **The packet:** the saying, and the law. Where a link names `cases`, the law is their records, and a row DT theme's paragraph is shown only as the wisdom node's context. Where a row DT theme link names no case, the law is the theme's paragraph without its closing sentence about a saying. Where a link names no law, the packet says so, and the reader searches the stock. It never shows the link's relation, part or note.
+- **The reader's answer, per link:** its relation, or `cannot-judge` with the reason; the step that decided it; `other_law`, when step 1 finds that the law named is not the one the saying speaks to, or finds a law for a link that names none; and one sentence of reason. Where it gives `other_law`, its relation is judged from step 2 against that law.
+- **Verdict:** `agree`, `near` (agreement against scope, or divergence against contrary-reading), `disagree`, or `cannot-judge`, as before. One addition: a link whose named law the reader finds wrong, or a no-counterpart link for which it finds a law, is `disagree` whatever the relation, since the link names the wrong law.
+- **Pass:** as before. Of the links judged, at least 85% are `agree` or `near` and at least 60% are `agree`, and `cannot-judge` is at most 20% of the sample. A pass whose sample is smaller than 25 says so beside its result.
+- **Where the verdicts go:** `theories/becoming/results/wisdom/checks/r-ws-second-reader-round-3-2026-11-30.jsonl`, each line with `"round": 3`, and a `read.json` beside it. The reader writes nothing else.
+
+*The rule above, from its heading to here, has sha256 `6a5385bf6689762358e6d30690067fb1c98feccacd17e812f687e0a26db1e7eb`. It is not edited after the reader starts; a change is a new rule with a new hash, said before reading.*
+
 ## The night's lessons, kept as checks
 
 Ren, 30 November, 01:04 WIB: "Oh, let's just pick the long horizon. Best choices for the whole wisdom to have is best representation, right? So, and we improve as we learn, and then we make less or not make the same mistakes." A lesson kept only in prose is met by the next session too late. So each lesson of 29–30 November has a check or a tool that enforces it:
