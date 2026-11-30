@@ -1,0 +1,581 @@
+import IteratedChannel
+
+/-!
+# One equal step of the zero-gap sets of the iterated channels gives the next (row OE, register C3)
+
+A `KrausChannel ι n n` of the operator layer with Kraus operators `K i` and dual map
+`Φ.adjoint A = ∑ i, (K i)ᴴ * A * K i`; `iterChannel Φ k` is the `k`-fold channel, whose dual map is
+`Φ.adjoint^[k]`; `zeroGap` and `multDomain` are `SchwarzGap`'s. Register entry C3
+(`review/REGISTER-SIX.md`) asked whether one equal step of the zero-gap sets of the iterated
+channels gives the next with no faithfulness premise. It does.
+
+Proved:
+
+1. The step, as an inclusion. `zeroGap_iterChannel_succ_le_of_le`, for every channel and every
+   `k`: if the zero-gap set of the `(k+2)`-fold channel lies in that of the `(k+1)`-fold one, the
+   zero-gap set of the `(k+3)`-fold channel lies in that of the `(k+2)`-fold one.
+   `multDomain_iterChannel_succ_le_of_le` is the same for the multiplicative domains. So once
+   either chain steps down at some step `≥ 1` it is antitone from there
+   (`zeroGap_iterChannel_antitone_of_succ_le`, `multDomain_iterChannel_antitone_of_succ_le`). No
+   premise on the channel. The hypothesis must be at a step `≥ 1`: one step lower it is
+   `zeroGap (iterChannel Φ 1) ≤ zeroGap (iterChannel Φ 0)`, which holds for every channel because
+   the 0-fold channel is the identity and every matrix has zero gap for it, so it carries nothing;
+   and the conclusion there fails for the shift chain (`shift_step_zero_wall`).
+2. `zeroGap_iterChannel_succ_eq_of_eq` (C3's end form), for every channel and every `k ≥ 0`: if the
+   `(k+1)`-fold and the `k`-fold channels have the same zero-gap set, so have the `(k+2)`-fold and
+   the `(k+1)`-fold ones. `≥` is `IteratedChannel`'s `zeroGap_iterChannel_succ_le_of_eq`; `≤` at
+   `k ≥ 1` is item 1; at `k = 0` the equality (not the inclusion) puts every matrix in
+   `zeroGap (iterChannel Φ 1)`. `multDomain_iterChannel_succ_eq_of_eq` is the same for the
+   multiplicative domains. So each chain is constant from any equal step on
+   (`zeroGap_iterChannel_eq_of_succ_eq`, `multDomain_iterChannel_eq_of_succ_eq`). No premise on
+   the channel.
+3. What carries item 1: `iterate_adjoint_psd_eq_zero_of_zeroGap_le` (and
+   `iterate_adjoint_psd_eq_zero_of_multDomain_le`). One inclusion
+   `zeroGap (iterChannel Φ (k + 2)) ≤ zeroGap (iterChannel Φ (k + 1))` makes the `(k+2)`-fold and
+   the `(k+1)`-fold dual maps send the same positive semidefinite matrices to `0`. The argument,
+   for positive semidefinite `P` with `Φ.adjoint^[k+2] P = 0`. If the dual map is faithful, one
+   application of faithfulness to `Φ.adjoint^[k+1] P` gives it, and the inclusion is not used. If
+   it is not, there is a positive semidefinite `Q ≠ 0` with `Φ.adjoint Q = 0`, so `Q * W = 0` for
+   every Kraus operator `W` of the `(k+1)`-fold channel; every `Q * Y * P` has zero gap for the
+   `(k+2)`-fold channel and is sent to `0` by it (`mul_mem_zeroGap_of_mul_kraus_eq_zero`), so by
+   the inclusion it intertwines the `(k+1)`-fold channel: `Q * Y * P * W = W * 0`; this for every
+   `Y` gives `P * W = 0` (`eq_zero_of_forall_mul_mul_eq_zero`).
+4. `lasso_never_settles_wall`: the chain `0 → 1 or 2` (half each), `1 → 2 → 3 → 1` as a channel.
+   Its conjuncts: the dual map is not faithful; no two consecutive iterated channels have the same
+   zero-gap set; the zero-gap sets have period 3 from step 1; those of steps 1, 2, 3 are pairwise
+   incomparable. (That its 4-fold dual map is its dual map is a separate theorem,
+   `lasso_adjoint_four`, from which the period follows.) So without faithfulness the chain of
+   zero-gap sets need not have an equal step, need not be nested either way, and need not settle.
+-/
+
+namespace SymmetryLadderI.IterateSteps
+
+open Matrix QuantumOperatorLayer SymmetryLadderI SymmetryLadderI.Iterated
+open scoped Matrix
+
+section General
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- **A positive semidefinite matrix sent to `0` annihilates every Kraus operator.** For every
+channel and every positive semidefinite `P` with `Φ.adjoint P = 0`: `P * K i = 0` for every `i`. -/
+theorem psd_mul_kraus_eq_zero (Φ : KrausChannel ι n n) {P : Matrix n n ℂ}
+    (hP : IsPosSemidef P) (h0 : Φ.adjoint P = 0) (i : ι) : P * Φ.kraus i = 0 := by
+  obtain ⟨L, rfl⟩ := hP.exists_gram
+  have e : ∑ i, (Lᴴ * Φ.kraus i)ᴴ * (Lᴴ * Φ.kraus i) = Φ.adjoint (L * Lᴴ) := by
+    show _ = ∑ i, (Φ.kraus i)ᴴ * (L * Lᴴ) * Φ.kraus i
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc]
+  have hK : Lᴴ * Φ.kraus i = 0 :=
+    SymmetryLadderF.eq_zero_of_sum_conjTranspose_mul_self (M := fun i => Lᴴ * Φ.kraus i)
+      (e.trans h0) i
+  rw [Matrix.mul_assoc, hK, Matrix.mul_zero]
+
+/-- **Left multiples of an annihilating matrix have zero gap and are sent to `0`.** For every
+channel and every `P` with `P * K i = 0` for every Kraus operator: for every `X`,
+`Φ.adjoint (X * P) = 0` and `X * P ∈ zeroGap Φ`. -/
+theorem mul_mem_zeroGap_of_mul_kraus_eq_zero (Φ : KrausChannel ι n n) {P : Matrix n n ℂ}
+    (hK : ∀ i, P * Φ.kraus i = 0) (X : Matrix n n ℂ) :
+    Φ.adjoint (X * P) = 0 ∧ X * P ∈ zeroGap Φ := by
+  have h0 : Φ.adjoint (X * P) = 0 := by
+    show ∑ i, (Φ.kraus i)ᴴ * (X * P) * Φ.kraus i = 0
+    refine Finset.sum_eq_zero fun i _ => ?_
+    have e : (Φ.kraus i)ᴴ * (X * P) * Φ.kraus i = (Φ.kraus i)ᴴ * X * (P * Φ.kraus i) := by
+      simp only [Matrix.mul_assoc]
+    rw [e, hK i, Matrix.mul_zero]
+  refine ⟨h0, (mem_zeroGap Φ _).mpr ((gap_eq_zero_iff Φ _).mpr fun i => ?_)⟩
+  rw [h0, Matrix.mul_zero, Matrix.mul_assoc, hK i, Matrix.mul_zero]
+
+/-- For matrices `Q ≠ 0` and `M`: if `Q * Y * M = 0` for every `Y`, then `M = 0`. -/
+theorem eq_zero_of_forall_mul_mul_eq_zero {Q M : Matrix n n ℂ} (hQ : Q ≠ 0)
+    (h : ∀ Y : Matrix n n ℂ, Q * Y * M = 0) : M = 0 := by
+  obtain ⟨a, b, hab⟩ : ∃ a b, Q a b ≠ 0 := by
+    refine Classical.byContradiction fun hc => hQ ?_
+    ext a b
+    exact Classical.byContradiction fun hne => hc ⟨a, b, hne⟩
+  ext c d
+  show M c d = 0
+  have h1 : (Q * (single b c 1 : Matrix n n ℂ) * M) a d = 0 := by rw [h]; rfl
+  rw [Matrix.mul_apply, Finset.sum_eq_single c
+    (fun x _ hx => by rw [mul_single_apply_of_ne (hbj := hx), zero_mul])
+    (fun hc => absurd (Finset.mem_univ c) hc), mul_single_apply_same, mul_one] at h1
+  exact (mul_eq_zero.mp h1).resolve_left hab
+
+/-- **The core of the step.** For a channel `Ψ`, a positive semidefinite `Q ≠ 0` with
+`Ψ.adjoint Q = 0`, and any `P`: if `Q * Y * P` has zero gap for `Ψ` for every `Y`, then
+`P * W = 0` for every Kraus operator `W` of `Ψ`, and `Ψ.adjoint P = 0`. -/
+theorem adjoint_eq_zero_of_forall_mul_mem_zeroGap {κ : Type*} [Fintype κ]
+    (Ψ : KrausChannel κ n n) {P Q : Matrix n n ℂ} (hQ : IsPosSemidef Q) (hQne : Q ≠ 0)
+    (hQ0 : Ψ.adjoint Q = 0) (hmem : ∀ Y : Matrix n n ℂ, Q * Y * P ∈ zeroGap Ψ) :
+    (∀ g, P * Ψ.kraus g = 0) ∧ Ψ.adjoint P = 0 := by
+  have hQW := psd_mul_kraus_eq_zero Ψ hQ hQ0
+  have hWQ : ∀ g, (Ψ.kraus g)ᴴ * Q = 0 := by
+    intro g
+    have e := congrArg conjTranspose (hQW g)
+    rwa [conjTranspose_mul, hQ.1.eq, conjTranspose_zero] at e
+  have hW : ∀ g, P * Ψ.kraus g = 0 := by
+    intro g
+    refine eq_zero_of_forall_mul_mul_eq_zero hQne fun Y => ?_
+    have hint := (gap_eq_zero_iff Ψ _).mp ((mem_zeroGap Ψ _).mp (hmem Y)) g
+    have hz : Ψ.adjoint (Q * Y * P) = 0 := by
+      show ∑ g', (Ψ.kraus g')ᴴ * (Q * Y * P) * Ψ.kraus g' = 0
+      refine Finset.sum_eq_zero fun g' _ => ?_
+      have e2 : (Ψ.kraus g')ᴴ * (Q * Y * P) * Ψ.kraus g' =
+          (Ψ.kraus g')ᴴ * Q * (Y * P * Ψ.kraus g') := by
+        simp only [Matrix.mul_assoc]
+      rw [e2, hWQ g', Matrix.zero_mul]
+    rwa [hz, Matrix.mul_zero, Matrix.mul_assoc] at hint
+  refine ⟨hW, ?_⟩
+  show ∑ g, (Ψ.kraus g)ᴴ * P * Ψ.kraus g = 0
+  refine Finset.sum_eq_zero fun g _ => ?_
+  rw [Matrix.mul_assoc, hW g, Matrix.mul_zero]
+
+/-- Where the dual map is not faithful, some positive semidefinite `Q ≠ 0` is sent to `0`
+(the definition of `DualFaithful`, read classically). -/
+theorem exists_psd_adjoint_eq_zero_of_not_dualFaithful {Φ : KrausChannel ι n n}
+    (hΦ : ¬ DualFaithful Φ) : ∃ Q : Matrix n n ℂ, IsPosSemidef Q ∧ Φ.adjoint Q = 0 ∧ Q ≠ 0 :=
+  Classical.byContradiction fun hc => hΦ fun R hR hR0 =>
+    Classical.byContradiction fun hne => hc ⟨R, hR, hR0, hne⟩
+
+/-- **One inclusion of zero-gap sets, from step 1 on, fixes what the iterated dual maps send to
+`0`.** For every channel and `k`: if the zero-gap set of the `(k+2)`-fold channel lies in that of
+the `(k+1)`-fold one, then every positive semidefinite `P` with `Φ.adjoint^[k+2] P = 0` has
+`Φ.adjoint^[k+1] P = 0`. No premise on the channel. (The other way, `Φ.adjoint^[k+1] P = 0` gives
+`Φ.adjoint^[k+2] P = 0`, holds for every `P` by `adjoint_zero`.) One step lower the statement
+fails (`shift_step_zero_wall`). -/
+theorem iterate_adjoint_psd_eq_zero_of_zeroGap_le (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : zeroGap (iterChannel Φ (k + 1 + 1)) ≤ zeroGap (iterChannel Φ (k + 1)))
+    {P : Matrix n n ℂ} (hP : IsPosSemidef P) (h0 : Φ.adjoint^[k + 1 + 1] P = 0) :
+    Φ.adjoint^[k + 1] P = 0 := by
+  by_cases hΦ : DualFaithful Φ
+  · rw [Function.iterate_succ_apply'] at h0
+    exact hΦ _ (iterate_adjoint_psd Φ (k + 1) hP) h0
+  · obtain ⟨Q, hQ, hQ0, hQne⟩ := exists_psd_adjoint_eq_zero_of_not_dualFaithful hΦ
+    have hQk : (iterChannel Φ (k + 1)).adjoint Q = 0 := by
+      rw [iterChannel_adjoint, Function.iterate_succ_apply, hQ0, iterate_adjoint_zero]
+    have hPW := psd_mul_kraus_eq_zero (iterChannel Φ (k + 1 + 1)) hP
+      (by rw [iterChannel_adjoint]; exact h0)
+    have key := adjoint_eq_zero_of_forall_mul_mem_zeroGap (iterChannel Φ (k + 1)) (P := P) hQ hQne
+      hQk fun Y => h (mul_mem_zeroGap_of_mul_kraus_eq_zero (iterChannel Φ (k + 1 + 1)) hPW (Q * Y)).2
+    rw [← iterChannel_adjoint]
+    exact key.2
+
+/-- **The same from one inclusion of multiplicative domains.** For every channel and `k`: if the
+multiplicative domain of the `(k+2)`-fold channel lies in that of the `(k+1)`-fold one, then every
+positive semidefinite `P` with `Φ.adjoint^[k+2] P = 0` has `Φ.adjoint^[k+1] P = 0`. No premise on
+the channel. -/
+theorem iterate_adjoint_psd_eq_zero_of_multDomain_le (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : multDomain (iterChannel Φ (k + 1 + 1)) ≤ multDomain (iterChannel Φ (k + 1)))
+    {P : Matrix n n ℂ} (hP : IsPosSemidef P) (h0 : Φ.adjoint^[k + 1 + 1] P = 0) :
+    Φ.adjoint^[k + 1] P = 0 := by
+  by_cases hΦ : DualFaithful Φ
+  · rw [Function.iterate_succ_apply'] at h0
+    exact hΦ _ (iterate_adjoint_psd Φ (k + 1) hP) h0
+  · obtain ⟨Q, hQ, hQ0, hQne⟩ := exists_psd_adjoint_eq_zero_of_not_dualFaithful hΦ
+    have hQk : ∀ j, (iterChannel Φ (j + 1)).adjoint Q = 0 := by
+      intro j
+      rw [iterChannel_adjoint, Function.iterate_succ_apply, hQ0, iterate_adjoint_zero]
+    have hPW := psd_mul_kraus_eq_zero (iterChannel Φ (k + 1 + 1)) hP
+      (by rw [iterChannel_adjoint]; exact h0)
+    have hQW := psd_mul_kraus_eq_zero (iterChannel Φ (k + 1 + 1)) hQ (hQk (k + 1))
+    have key := adjoint_eq_zero_of_forall_mul_mem_zeroGap (iterChannel Φ (k + 1)) (P := P) hQ hQne
+      (hQk k) fun Y => by
+        have hs : (Q * Y * P)ᴴ = P * Yᴴ * Q := by
+          rw [conjTranspose_mul, conjTranspose_mul, hP.1.eq, hQ.1.eq, Matrix.mul_assoc]
+        have hm : Q * Y * P ∈ multDomain (iterChannel Φ (k + 1 + 1)) := by
+          refine (mem_multDomain _ _).mpr ⟨(mem_zeroGap _ _).mp
+            (mul_mem_zeroGap_of_mul_kraus_eq_zero _ hPW (Q * Y)).2, ?_⟩
+          rw [hs]
+          exact (mem_zeroGap _ _).mp (mul_mem_zeroGap_of_mul_kraus_eq_zero _ hQW (P * Yᴴ)).2
+        exact (mem_zeroGap _ _).mpr ((mem_multDomain _ _).mp (h hm)).1
+    rw [← iterChannel_adjoint]
+    exact key.2
+
+/-- **One step down of the zero-gap sets, at a step `≥ 1`, gives the next, with no premise.** For
+every channel and `k`: if the zero-gap set of the `(k+2)`-fold channel lies in that of the
+`(k+1)`-fold one, the zero-gap set of the `(k+3)`-fold channel lies in that of the `(k+2)`-fold
+one. Split `A` at the `(k+3)`-fold channel (`mem_zeroGap_iterChannel_succ_iff_split`):
+`Φ.adjoint^[k+2] (gap Φ A) = 0`, and `Φ.adjoint A` has zero gap at step `k + 2`, so at step
+`k + 1` by the hypothesis; `iterate_adjoint_psd_eq_zero_of_zeroGap_le` gives
+`Φ.adjoint^[k+1] (gap Φ A) = 0`. One step lower the statement fails (`shift_step_zero_wall`). -/
+theorem zeroGap_iterChannel_succ_le_of_le (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : zeroGap (iterChannel Φ (k + 1 + 1)) ≤ zeroGap (iterChannel Φ (k + 1))) :
+    zeroGap (iterChannel Φ (k + 1 + 1 + 1)) ≤ zeroGap (iterChannel Φ (k + 1 + 1)) := by
+  intro A hA
+  obtain ⟨g1, g2⟩ := (mem_zeroGap_iterChannel_succ_iff_split Φ (k + 1 + 1) A).mp hA
+  exact (mem_zeroGap_iterChannel_succ_iff_split Φ (k + 1) A).mpr
+    ⟨iterate_adjoint_psd_eq_zero_of_zeroGap_le Φ h (gap_psd Φ A) g1, h g2⟩
+
+/-- **One step down of the multiplicative domains, at a step `≥ 1`, gives the next, with no
+premise.** For every channel and `k`: if the multiplicative domain of the `(k+2)`-fold channel
+lies in that of the `(k+1)`-fold one, that of the `(k+3)`-fold channel lies in that of the
+`(k+2)`-fold one (`mem_multDomain_iterChannel_succ_iff_split`,
+`iterate_adjoint_psd_eq_zero_of_multDomain_le`). -/
+theorem multDomain_iterChannel_succ_le_of_le (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : multDomain (iterChannel Φ (k + 1 + 1)) ≤ multDomain (iterChannel Φ (k + 1))) :
+    multDomain (iterChannel Φ (k + 1 + 1 + 1)) ≤ multDomain (iterChannel Φ (k + 1 + 1)) := by
+  intro A hA
+  obtain ⟨g1, g1s, g2⟩ := (mem_multDomain_iterChannel_succ_iff_split Φ (k + 1 + 1) A).mp hA
+  exact (mem_multDomain_iterChannel_succ_iff_split Φ (k + 1) A).mpr
+    ⟨iterate_adjoint_psd_eq_zero_of_multDomain_le Φ h (gap_psd Φ A) g1,
+      iterate_adjoint_psd_eq_zero_of_multDomain_le Φ h (gap_psd Φ Aᴴ) g1s, h g2⟩
+
+/-- **A chain in which one step down gives the next is antitone from a step down.** For `f : ℕ → α`
+in a preorder with `f (j + 1) ≤ f j → f (j + 2) ≤ f (j + 1)` for every `j ≥ c`: if
+`f (c + 1) ≤ f c`, then `f b ≤ f a` whenever `c ≤ a ≤ b`. -/
+theorem antitone_from_of_step {α : Type*} [Preorder α] {f : ℕ → α} {c : ℕ}
+    (hstep : ∀ j, c ≤ j → f (j + 1) ≤ f j → f (j + 1 + 1) ≤ f (j + 1)) (h : f (c + 1) ≤ f c) :
+    ∀ a b, c ≤ a → a ≤ b → f b ≤ f a := by
+  have step : ∀ d, f (c + d + 1) ≤ f (c + d) := by
+    intro d
+    induction d with
+    | zero => exact h
+    | succ d ihd => exact hstep _ (Nat.le_add_right c d) ihd
+  intro a b hca hab
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hca
+  obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_le hab
+  induction e with
+  | zero => exact le_refl _
+  | succ e ihe =>
+    have hs := step (d + e)
+    rw [← Nat.add_assoc] at hs
+    exact hs.trans (ihe (Nat.le_add_right _ _))
+
+/-- **The zero-gap sets are antitone from a step down at a step `≥ 1`, with no premise.** For every
+channel and `k`: if the zero-gap set of the `(k+2)`-fold channel lies in that of the `(k+1)`-fold
+one, then the zero-gap set of the `b`-fold channel lies in that of the `a`-fold one whenever
+`k + 1 ≤ a ≤ b` (`zeroGap_iterChannel_succ_le_of_le`). -/
+theorem zeroGap_iterChannel_antitone_of_succ_le (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : zeroGap (iterChannel Φ (k + 1 + 1)) ≤ zeroGap (iterChannel Φ (k + 1))) :
+    ∀ a b, k + 1 ≤ a → a ≤ b → zeroGap (iterChannel Φ b) ≤ zeroGap (iterChannel Φ a) :=
+  antitone_from_of_step (f := fun j => zeroGap (iterChannel Φ j)) (c := k + 1)
+    (fun j hj hle => by
+      obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+      exact zeroGap_iterChannel_succ_le_of_le Φ hle) h
+
+/-- **The multiplicative domains are antitone from a step down at a step `≥ 1`, with no premise.**
+For every channel and `k`: if the multiplicative domain of the `(k+2)`-fold channel lies in that
+of the `(k+1)`-fold one, then that of the `b`-fold channel lies in that of the `a`-fold one
+whenever `k + 1 ≤ a ≤ b` (`multDomain_iterChannel_succ_le_of_le`). -/
+theorem multDomain_iterChannel_antitone_of_succ_le (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : multDomain (iterChannel Φ (k + 1 + 1)) ≤ multDomain (iterChannel Φ (k + 1))) :
+    ∀ a b, k + 1 ≤ a → a ≤ b → multDomain (iterChannel Φ b) ≤ multDomain (iterChannel Φ a) :=
+  antitone_from_of_step (f := fun j => multDomain (iterChannel Φ j)) (c := k + 1)
+    (fun j hj hle => by
+      obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+      exact multDomain_iterChannel_succ_le_of_le Φ hle) h
+
+/-- **One equal step of the zero-gap sets gives the next, with no premise** (register C3's end
+form). For every channel and `k`: if the `(k+1)`-fold and the `k`-fold channels have the same
+zero-gap set, the `(k+2)`-fold and the `(k+1)`-fold ones have the same zero-gap set. `≥` is
+`zeroGap_iterChannel_succ_le_of_eq`. `≤` at `k ≥ 1` is `zeroGap_iterChannel_succ_le_of_le`. `≤` at
+`k = 0`: every matrix `A` has zero gap for the 0-fold channel, so by the hypothesis `A` lies in
+`zeroGap (iterChannel Φ 1)`; the hypothesis `Z₁ = Z₀` makes `Z₁` all matrices, so `≤` is
+immediate. -/
+theorem zeroGap_iterChannel_succ_eq_of_eq (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : zeroGap (iterChannel Φ (k + 1)) = zeroGap (iterChannel Φ k)) :
+    zeroGap (iterChannel Φ (k + 1 + 1)) = zeroGap (iterChannel Φ (k + 1)) := by
+  refine le_antisymm ?_ (zeroGap_iterChannel_succ_le_of_eq Φ h)
+  cases k with
+  | zero =>
+    intro A _
+    have hA0 : A ∈ zeroGap (iterChannel Φ 0) := by
+      rw [mem_zeroGap_iterChannel]
+      exact sub_self _
+    rw [← h] at hA0
+    exact hA0
+  | succ j => exact zeroGap_iterChannel_succ_le_of_le Φ h.le
+
+/-- **One equal step of the multiplicative domains gives the next, with no premise.** For every
+channel and `k`: if the `(k+1)`-fold and the `k`-fold channels have the same multiplicative
+domain, so have the `(k+2)`-fold and the `(k+1)`-fold ones. `≥` is
+`multDomain_iterChannel_succ_le_of_eq`; `≤` at `k ≥ 1` is `multDomain_iterChannel_succ_le_of_le`;
+at `k = 0` every matrix is in the multiplicative domain of the 0-fold channel, so by the
+hypothesis in that of the 1-fold one. -/
+theorem multDomain_iterChannel_succ_eq_of_eq (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : multDomain (iterChannel Φ (k + 1)) = multDomain (iterChannel Φ k)) :
+    multDomain (iterChannel Φ (k + 1 + 1)) = multDomain (iterChannel Φ (k + 1)) := by
+  refine le_antisymm ?_ (multDomain_iterChannel_succ_le_of_eq Φ h)
+  cases k with
+  | zero =>
+    intro A _
+    have hA0 : A ∈ multDomain (iterChannel Φ 0) := by
+      rw [mem_multDomain_iterChannel]
+      exact ⟨sub_self _, sub_self _⟩
+    rw [← h] at hA0
+    exact hA0
+  | succ j => exact multDomain_iterChannel_succ_le_of_le Φ h.le
+
+/-- **The zero-gap sets are constant from any equal step on, with no premise**: if the
+`(k+1)`-fold and the `k`-fold channels have the same zero-gap set, the `m`-fold one has it for
+every `m ≥ k` (`zeroGap_iterChannel_succ_eq_of_eq`, `eq_of_succ_eq_of_step`). A step before `k`
+need not equal it: for the shift chain `Z₃ = Z₂` (`shift_first_equal_step_wall`), while `|0⟩⟨1|`
+lies in the multiplicative domain, hence the zero-gap set, of step 2 and outside the zero-gap set
+of step 1 (`shift_iterChannel_wall`), so `Z₁ ≠ Z₂`. An equal step
+need not exist (`lasso_never_settles_wall`). -/
+theorem zeroGap_iterChannel_eq_of_succ_eq (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : zeroGap (iterChannel Φ (k + 1)) = zeroGap (iterChannel Φ k)) :
+    ∀ m, k ≤ m → zeroGap (iterChannel Φ m) = zeroGap (iterChannel Φ k) :=
+  eq_of_succ_eq_of_step (f := fun j => zeroGap (iterChannel Φ j))
+    (fun _ hj => zeroGap_iterChannel_succ_eq_of_eq Φ hj) h
+
+/-- **The multiplicative domains are constant from any equal step on, with no premise**: if
+the `(k+1)`-fold and the `k`-fold channels have the same multiplicative domain, the `m`-fold one
+has it for every `m ≥ k` (`multDomain_iterChannel_succ_eq_of_eq`, `eq_of_succ_eq_of_step`). -/
+theorem multDomain_iterChannel_eq_of_succ_eq (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : multDomain (iterChannel Φ (k + 1)) = multDomain (iterChannel Φ k)) :
+    ∀ m, k ≤ m → multDomain (iterChannel Φ m) = multDomain (iterChannel Φ k) :=
+  eq_of_succ_eq_of_step (f := fun j => multDomain (iterChannel Φ j))
+    (fun _ hj => multDomain_iterChannel_succ_eq_of_eq Φ hj) h
+
+end General
+
+/-! ## The wall for the step `≥ 1` -/
+
+section ShiftStepWall
+
+/-- **Wall: the inclusion step needs a step `≥ 1`.** For the shift chain `0 → 1 → 2 → 2` as a
+channel: the zero-gap set of the 1-fold channel lies in that of the 0-fold one (the proof uses that
+every matrix has zero gap for the 0-fold channel, which holds for every channel), yet that of the 2-fold channel does not
+lie in that of the 1-fold one (`|0⟩⟨1|`, `shift_iterChannel_wall`), so
+`zeroGap_iterChannel_succ_le_of_le` fails one step lower; and `|0⟩⟨0|` is positive semidefinite,
+nonzero and sent to `0` by the dual map (`shift_wall`), so
+`iterate_adjoint_psd_eq_zero_of_zeroGap_le` fails one step lower too. -/
+theorem shift_step_zero_wall :
+    zeroGap (iterChannel shiftChannel 1) ≤ zeroGap (iterChannel shiftChannel 0) ∧
+    ¬ zeroGap (iterChannel shiftChannel 2) ≤ zeroGap (iterChannel shiftChannel 1) ∧
+    IsPosSemidef (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) ∧
+    shiftChannel.adjoint^[1] (single 0 0 1) = 0 ∧
+    shiftChannel.adjoint^[0] (single 0 0 1) ≠ 0 := by
+  obtain ⟨-, hn1, hN, -, -, -⟩ := shift_iterChannel_wall
+  refine ⟨fun A _ => ?_, fun hle => hn1 (hle ?_), ?_, shift_wall.2.2.1, shift_wall.2.2.2⟩
+  · rw [mem_zeroGap_iterChannel]
+    exact sub_self _
+  · exact (mem_zeroGap _ _).mpr ((mem_multDomain _ _).mp (hN 2 le_rfl)).1
+  · have e : (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) * (single 0 0 1)ᴴ = single 0 0 1 := by
+      rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+    rw [← e]
+    exact IsPosSemidef.gram_left _
+
+end ShiftStepWall
+
+/-! ## The wall: a chain whose zero-gap sets never settle -/
+
+section LassoWall
+
+open SymmetryLadderD (Stochastic)
+
+/-- The chain on four states: `0 → 1` or `2` with probability `1/2` each, and the cycle
+`1 → 2 → 3 → 1`. State `0` is never entered. -/
+noncomputable def lasso4 : Fin 4 → Fin 4 → ℝ :=
+  ![![0, 1 / 2, 1 / 2, 0], ![0, 0, 1, 0], ![0, 0, 0, 1], ![0, 1, 0, 0]]
+
+/-- `lasso4` is a transition matrix. No premise. -/
+theorem lasso4_stochastic : Stochastic lasso4 where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [lasso4]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [lasso4, Fin.sum_univ_succ]
+
+/-- The chain `lasso4` as lane F's channel. -/
+noncomputable abbrev lassoChannel : KrausChannel (Fin 4 × Fin 4) (Fin 4) (Fin 4) :=
+  SymmetryLadderF.classicalChannel lasso4_stochastic
+
+/-- The dual map of the lasso chain, on every matrix `A`:
+`diag ((A 1 1 + A 2 2) / 2, A 2 2, A 3 3, A 1 1)`. -/
+theorem lasso_adjoint (A : Matrix (Fin 4) (Fin 4) ℂ) :
+    lassoChannel.adjoint A = diagonal ![(A 1 1 + A 2 2) / 2, A 2 2, A 3 3, A 1 1] := by
+  rw [classical_adjoint_apply]
+  congr 1
+  funext i
+  fin_cases i <;> simp [lasso4, Fin.sum_univ_succ]
+  ring
+
+/-- The 2-fold dual map of the lasso chain, on every matrix `A`:
+`diag ((A 2 2 + A 3 3) / 2, A 3 3, A 1 1, A 2 2)`. -/
+theorem lasso_adjoint_two (A : Matrix (Fin 4) (Fin 4) ℂ) :
+    lassoChannel.adjoint^[2] A = diagonal ![(A 2 2 + A 3 3) / 2, A 3 3, A 1 1, A 2 2] := by
+  show lassoChannel.adjoint (lassoChannel.adjoint A) = _
+  rw [lasso_adjoint A, lasso_adjoint]
+  simp
+
+/-- The 3-fold dual map of the lasso chain, on every matrix `A`:
+`diag ((A 3 3 + A 1 1) / 2, A 1 1, A 2 2, A 3 3)`. -/
+theorem lasso_adjoint_three (A : Matrix (Fin 4) (Fin 4) ℂ) :
+    lassoChannel.adjoint^[3] A = diagonal ![(A 3 3 + A 1 1) / 2, A 1 1, A 2 2, A 3 3] := by
+  show lassoChannel.adjoint (lassoChannel.adjoint^[2] A) = _
+  rw [lasso_adjoint_two, lasso_adjoint]
+  simp
+
+/-- The 4-fold dual map of the lasso chain is its dual map. -/
+theorem lasso_adjoint_four : lassoChannel.adjoint^[4] = lassoChannel.adjoint := by
+  funext A
+  show lassoChannel.adjoint (lassoChannel.adjoint^[3] A) = lassoChannel.adjoint A
+  rw [lasso_adjoint_three, lasso_adjoint, lasso_adjoint A]
+  simp
+
+/-- From step 1 on, the iterated dual maps of the lasso chain have period 3. -/
+theorem lasso_adjoint_iterate_period (k : ℕ) :
+    lassoChannel.adjoint^[k + 1 + 3] = lassoChannel.adjoint^[k + 1] := by
+  rw [show k + 1 + 3 = k + 4 by omega, Function.iterate_add, lasso_adjoint_four,
+    Function.iterate_succ]
+
+/-- From step 1 on, the zero-gap sets of the iterated lasso channels have period 3. -/
+theorem lasso_zeroGap_period (k : ℕ) :
+    zeroGap (iterChannel lassoChannel (k + 1 + 3)) = zeroGap (iterChannel lassoChannel (k + 1)) := by
+  ext A
+  rw [mem_zeroGap_iterChannel, mem_zeroGap_iterChannel, lasso_adjoint_iterate_period]
+
+/-- `|j⟩⟨j|ᴴ * |j⟩⟨j| = |j⟩⟨j|`. -/
+theorem single_diag_sq (j : Fin 4) :
+    (single j j 1 : Matrix (Fin 4) (Fin 4) ℂ)ᴴ * single j j 1 = single j j 1 := by
+  rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+
+/-- An entry of `|j⟩⟨j|` on the diagonal away from `j` is `0`. -/
+theorem single_diag_apply_of_ne {i j : Fin 4} (h : j ≠ i) :
+    (single j j 1 : Matrix (Fin 4) (Fin 4) ℂ) i i = 0 := by
+  rw [single_apply]
+  exact if_neg fun hc => h hc.1
+
+/-- `|3⟩⟨3|` has zero gap for the 1-fold lasso channel. -/
+theorem lasso_E33_mem_one :
+    (single 3 3 1 : Matrix (Fin 4) (Fin 4) ℂ) ∈ zeroGap (iterChannel lassoChannel 1) := by
+  rw [mem_zeroGap_iterChannel, gapOf, single_diag_sq, Function.iterate_one, lasso_adjoint]
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp
+
+/-- `|1⟩⟨1|` has nonzero gap for the 1-fold lasso channel. -/
+theorem lasso_E11_not_mem_one :
+    (single 1 1 1 : Matrix (Fin 4) (Fin 4) ℂ) ∉ zeroGap (iterChannel lassoChannel 1) := by
+  intro hm
+  rw [mem_zeroGap_iterChannel, gapOf, single_diag_sq, Function.iterate_one, lasso_adjoint] at hm
+  rw [single_diag_apply_of_ne (show ((1 : Fin 4)) ≠ 2 by decide)] at hm
+  have h00 := congrFun (congrFun hm 0) 0
+  norm_num [map_ofNat] at h00
+
+/-- `|2⟩⟨2|` has nonzero gap for the 1-fold lasso channel. -/
+theorem lasso_E22_not_mem_one :
+    (single 2 2 1 : Matrix (Fin 4) (Fin 4) ℂ) ∉ zeroGap (iterChannel lassoChannel 1) := by
+  intro hm
+  rw [mem_zeroGap_iterChannel, gapOf, single_diag_sq, Function.iterate_one, lasso_adjoint] at hm
+  rw [single_diag_apply_of_ne (show ((2 : Fin 4)) ≠ 1 by decide)] at hm
+  have h00 := congrFun (congrFun hm 0) 0
+  norm_num [map_ofNat] at h00
+
+/-- `|1⟩⟨1|` has zero gap for the 2-fold lasso channel. -/
+theorem lasso_E11_mem_two :
+    (single 1 1 1 : Matrix (Fin 4) (Fin 4) ℂ) ∈ zeroGap (iterChannel lassoChannel 2) := by
+  rw [mem_zeroGap_iterChannel, gapOf, single_diag_sq, lasso_adjoint_two]
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp
+
+/-- `|2⟩⟨2|` has nonzero gap for the 2-fold lasso channel. -/
+theorem lasso_E22_not_mem_two :
+    (single 2 2 1 : Matrix (Fin 4) (Fin 4) ℂ) ∉ zeroGap (iterChannel lassoChannel 2) := by
+  intro hm
+  rw [mem_zeroGap_iterChannel, gapOf, single_diag_sq, lasso_adjoint_two] at hm
+  rw [single_diag_apply_of_ne (show ((2 : Fin 4)) ≠ 3 by decide)] at hm
+  have h00 := congrFun (congrFun hm 0) 0
+  norm_num [map_ofNat] at h00
+
+/-- `|3⟩⟨3|` has nonzero gap for the 2-fold lasso channel. -/
+theorem lasso_E33_not_mem_two :
+    (single 3 3 1 : Matrix (Fin 4) (Fin 4) ℂ) ∉ zeroGap (iterChannel lassoChannel 2) := by
+  intro hm
+  rw [mem_zeroGap_iterChannel, gapOf, single_diag_sq, lasso_adjoint_two] at hm
+  rw [single_diag_apply_of_ne (show ((3 : Fin 4)) ≠ 2 by decide)] at hm
+  have h00 := congrFun (congrFun hm 0) 0
+  norm_num [map_ofNat] at h00
+
+/-- `|2⟩⟨2|` has zero gap for the 3-fold lasso channel. -/
+theorem lasso_E22_mem_three :
+    (single 2 2 1 : Matrix (Fin 4) (Fin 4) ℂ) ∈ zeroGap (iterChannel lassoChannel 3) := by
+  rw [mem_zeroGap_iterChannel, gapOf, single_diag_sq, lasso_adjoint_three]
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp
+
+/-- `|1⟩⟨1|` has nonzero gap for the 3-fold lasso channel. -/
+theorem lasso_E11_not_mem_three :
+    (single 1 1 1 : Matrix (Fin 4) (Fin 4) ℂ) ∉ zeroGap (iterChannel lassoChannel 3) := by
+  intro hm
+  rw [mem_zeroGap_iterChannel, gapOf, single_diag_sq, lasso_adjoint_three] at hm
+  rw [single_diag_apply_of_ne (show ((1 : Fin 4)) ≠ 3 by decide)] at hm
+  have h00 := congrFun (congrFun hm 0) 0
+  norm_num [map_ofNat] at h00
+
+/-- `|3⟩⟨3|` has nonzero gap for the 3-fold lasso channel. -/
+theorem lasso_E33_not_mem_three :
+    (single 3 3 1 : Matrix (Fin 4) (Fin 4) ℂ) ∉ zeroGap (iterChannel lassoChannel 3) := by
+  intro hm
+  rw [mem_zeroGap_iterChannel, gapOf, single_diag_sq, lasso_adjoint_three] at hm
+  rw [single_diag_apply_of_ne (show ((3 : Fin 4)) ≠ 1 by decide)] at hm
+  have h00 := congrFun (congrFun hm 0) 0
+  norm_num [map_ofNat] at h00
+
+/-- The dual map of the lasso chain is not faithful: it sends the nonzero positive semidefinite
+`|0⟩⟨0|` to `0`. -/
+theorem lasso_not_dualFaithful : ¬ DualFaithful lassoChannel := by
+  intro hf
+  have hpsd : IsPosSemidef (single 0 0 1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+    have e : (single 0 0 1 : Matrix (Fin 4) (Fin 4) ℂ) * (single 0 0 1)ᴴ = single 0 0 1 := by
+      rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+    rw [← e]
+    exact IsPosSemidef.gram_left _
+  have h0 : lassoChannel.adjoint (single 0 0 1) = 0 := by
+    rw [lasso_adjoint]
+    ext a b
+    fin_cases a <;> fin_cases b <;> simp
+  have h := congrFun (congrFun (hf _ hpsd h0) 0) 0
+  simp at h
+
+/-- From step 1 on, no two consecutive iterated lasso channels have the same zero-gap set. -/
+theorem lasso_zeroGap_succ_ne : ∀ k : ℕ,
+    zeroGap (iterChannel lassoChannel (k + 1 + 1)) ≠ zeroGap (iterChannel lassoChannel (k + 1))
+  | 0 => fun h => lasso_E33_not_mem_two (by rw [h]; exact lasso_E33_mem_one)
+  | 1 => fun h => lasso_E11_not_mem_three (by rw [h]; exact lasso_E11_mem_two)
+  | 2 => fun h => lasso_E33_not_mem_three (by
+      rw [← h, lasso_zeroGap_period 0]
+      exact lasso_E33_mem_one)
+  | k + 3 => fun h => lasso_zeroGap_succ_ne k
+      (((lasso_zeroGap_period (k + 1)).symm.trans h).trans (lasso_zeroGap_period k))
+
+/-- **Wall: without faithfulness the zero-gap sets of the iterated channels need not settle.** For
+the chain `0 → 1` or `2` (half each), `1 → 2 → 3 → 1` as a channel: its dual map is not faithful;
+no two consecutive iterated channels have the same zero-gap set, at any step `k ≥ 0`; from step 1
+on the zero-gap sets have period 3; and those of steps 1, 2 and 3 are pairwise incomparable
+(`|3⟩⟨3|` is in the first only, `|1⟩⟨1|` in the second only, `|2⟩⟨2|` in the third only). So the
+chain of zero-gap sets is not nested either way and has no equal step
+(`zeroGap_iterChannel_eq_of_succ_eq`: an equal step would make it constant from there on). Under `DualFaithful` the chain is antitone and settles
+(`zeroGap_iterChannel_antitone`, `zeroGap_iterates_stabilize_by_sq_sub_one`), so the premise is
+needed there. -/
+theorem lasso_never_settles_wall :
+    ¬ DualFaithful lassoChannel ∧
+    (∀ k, zeroGap (iterChannel lassoChannel (k + 1)) ≠ zeroGap (iterChannel lassoChannel k)) ∧
+    (∀ k, zeroGap (iterChannel lassoChannel (k + 1 + 3)) =
+      zeroGap (iterChannel lassoChannel (k + 1))) ∧
+    ((single 3 3 1 : Matrix (Fin 4) (Fin 4) ℂ) ∈ zeroGap (iterChannel lassoChannel 1) ∧
+      (single 3 3 1 : Matrix (Fin 4) (Fin 4) ℂ) ∉ zeroGap (iterChannel lassoChannel 2) ∧
+      (single 3 3 1 : Matrix (Fin 4) (Fin 4) ℂ) ∉ zeroGap (iterChannel lassoChannel 3)) ∧
+    ((single 1 1 1 : Matrix (Fin 4) (Fin 4) ℂ) ∈ zeroGap (iterChannel lassoChannel 2) ∧
+      (single 1 1 1 : Matrix (Fin 4) (Fin 4) ℂ) ∉ zeroGap (iterChannel lassoChannel 1) ∧
+      (single 1 1 1 : Matrix (Fin 4) (Fin 4) ℂ) ∉ zeroGap (iterChannel lassoChannel 3)) ∧
+    ((single 2 2 1 : Matrix (Fin 4) (Fin 4) ℂ) ∈ zeroGap (iterChannel lassoChannel 3) ∧
+      (single 2 2 1 : Matrix (Fin 4) (Fin 4) ℂ) ∉ zeroGap (iterChannel lassoChannel 1) ∧
+      (single 2 2 1 : Matrix (Fin 4) (Fin 4) ℂ) ∉ zeroGap (iterChannel lassoChannel 2)) := by
+  refine ⟨lasso_not_dualFaithful, fun k => ?_, lasso_zeroGap_period,
+    ⟨lasso_E33_mem_one, lasso_E33_not_mem_two, lasso_E33_not_mem_three⟩,
+    ⟨lasso_E11_mem_two, lasso_E11_not_mem_one, lasso_E11_not_mem_three⟩,
+    ⟨lasso_E22_mem_three, lasso_E22_not_mem_one, lasso_E22_not_mem_two⟩⟩
+  cases k with
+  | zero =>
+    intro h
+    refine lasso_E11_not_mem_one ?_
+    rw [h, mem_zeroGap_iterChannel]
+    exact sub_self _
+  | succ j => exact lasso_zeroGap_succ_ne j
+
+end LassoWall
+
+end SymmetryLadderI.IterateSteps

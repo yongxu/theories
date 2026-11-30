@@ -1,0 +1,50 @@
+@SymmetryLadderG.eq_zero_of_reach_set : ∀ {ι : Type u_1} [inst : Fintype ι] {P : ι → ι → ℝ},
+  SymmetryLadderD.Stochastic P →
+    ∀ (A : ι → Prop),
+      (∀ (i : ι), ∃ a, A a ∧ SymmetryLadderG.Reach P i a) →
+        ∀ {f : ι → ℝ}, (∀ (i : ι), SymmetryLadderD.avg P f i = f i) → (∀ (a : ι), A a → f a = 0) → ∀ (i : ι), f i = 0
+@SymmetryLadderG.succ_eq_of_local_max : ∀ {ι : Type u_1} [inst : Fintype ι] {P : ι → ι → ℝ},
+  SymmetryLadderD.Stochastic P →
+    ∀ {f : ι → ℝ},
+      (∀ (i : ι), SymmetryLadderD.avg P f i = f i) →
+        ∀ {i : ι}, (∀ (k : ι), 0 < P i k → f k ≤ f i) → ∀ {j : ι}, 0 < P i j → f j = f i
+'SymmetryLadderJ.eq_zero_of_absorbing_as_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_reach_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.const_on_closed_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.spread_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.mass_off_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.gaps_sum_tendsto_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.absorbLimit_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.sum_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.gaps_sum_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.exists_recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classLimit_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classLimit_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classLimit_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classReps_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.sum_conserved_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.conserved_eq_sum_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.sum_classLimit_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.gaps_sum_tendsto_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.conserved_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.sum_absorbLimit_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.gaps_sum_tendsto_absorbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_square_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.signed_square_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.signed_absorbing_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.signed_lock_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.telescope_le_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.reach_set_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.closed_not_connected_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.leak_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_alternation_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.three_ends_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.telescope_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classLimit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.two_valued_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.alt_changes_along_every_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.signed_commute_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.signed_telescope_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_mass_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_spread_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.unreached_absorbed_wall' depends on axioms: [propext, Classical.choice, Quot.sound]

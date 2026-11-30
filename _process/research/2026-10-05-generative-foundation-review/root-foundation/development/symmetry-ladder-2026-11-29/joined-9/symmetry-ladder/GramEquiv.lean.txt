@@ -1,0 +1,145 @@
+import KrausFreedom
+
+/-!
+# Equal inner products are carried by a linear isometry equivalence, under a finite-dimensional joint span (row OE; register K2)
+
+`KrausFreedom` (row SY, lane KRA) proved, in any inner product space `V` over `𝕜 = ℝ` or `ℂ`, for
+two families `x y : R → V` on any index type:
+
+* `exists_linearIsometry_iff_inner_eq_of_span`: where the joint span `S` of all `x r` and `y r`
+  is finite-dimensional, some linear isometry `V →ₗᵢ[𝕜] V` carries each `x r` to `y r` exactly
+  where `⟪x r, x s⟫ = ⟪y r, y s⟫` for all `r`, `s`;
+* `exists_linearIsometryEquiv_iff_inner_eq`: the same with a linear isometry equivalence
+  `V ≃ₗᵢ[𝕜] V`, where `V` itself is finite-dimensional.
+
+Register entry K2 (`review/REGISTER-SIX.md`, section C) asked for the equivalence under the
+finite-dimensional joint span alone, `V` arbitrary. This file proves it.
+
+Proved:
+
+1. `exists_linearIsometryEquiv_iff_inner_eq_of_span` (K2's end form, unchanged): under
+   `FiniteDimensional 𝕜 (span (range (Sum.elim x y)))`, some `W : V ≃ₗᵢ[𝕜] V` has
+   `W (x r) = y r` for every `r` exactly where the inner products agree. The map is
+   `v ↦ E (P v) + (v - P v)`, with `P` the orthogonal projection on `S` and `E` a linear isometry
+   equivalence of `S` (onto, `S` being finite-dimensional); it is onto `V`, with preimage of `v`
+   the vector `E⁻¹ (P v) + (v - P v)`. No completeness of `V` is assumed: `S`, being
+   finite-dimensional, is complete, which is what the orthogonal projection needs.
+2. `exists_linearIsometryEquiv_iff_inner_eq_of_finite`: the case of a finite index type, in any
+   inner product space.
+3. `exists_linearIsometryEquiv_iff_inner_eq_of_finiteDimensional`: the case of a
+   finite-dimensional `V` (the statement of `KrausFreedom`'s
+   `exists_linearIsometryEquiv_iff_inner_eq`), derived from 1.
+4. `linearIsometryEquiv_l2_wall`: the premise on the span cannot be dropped. In `ℓ²` the families
+   `e (n + 1)` and `e n` have equal inner products and no linear isometry equivalence carries one
+   to the other (`KrausFreedom`'s `linearIsometry_l2_wall`, since an equivalence is an isometry).
+-/
+
+namespace SymmetryLadderI.OpenEnds
+
+/-- **K2: equal inner products are carried by a linear isometry equivalence of `V` (finite-
+dimensional joint span).** In any inner product space `V` over `𝕜 = ℝ` or `ℂ`, complete or not,
+for `x y : R → V` on any index type `R` whose joint span `S` (the span of all `x r` and `y r`) is
+finite-dimensional: some `W : V ≃ₗᵢ[𝕜] V` has `W (x r) = y r` for every `r` exactly where
+`⟪x r, x s⟫ = ⟪y r, y s⟫` for all `r`, `s`. Inside `S` the finite-dimensional case
+(`SymmetryLadderKraus.exists_linearIsometryEquiv_iff_inner_eq`) gives an equivalence `E` of `S`;
+`W v = E (P v) + (v - P v)`, with `P` the orthogonal projection on `S`, keeps norms (the two
+summands are orthogonal) and is onto: `W (E⁻¹ (P v) + (v - P v)) = v`. Without the premise on the
+span it can fail (`linearIsometryEquiv_l2_wall`). -/
+theorem exists_linearIsometryEquiv_iff_inner_eq_of_span {𝕜 V R : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] (x y : R → V)
+    (hS : FiniteDimensional 𝕜 (Submodule.span 𝕜 (Set.range (Sum.elim x y)))) :
+    (∃ W : V ≃ₗᵢ[𝕜] V, ∀ r, W (x r) = y r) ↔
+      ∀ r s, inner 𝕜 (x r) (x s) = inner 𝕜 (y r) (y s) := by
+  refine ⟨fun ⟨W, hW⟩ r s => by rw [← hW r, ← hW s, LinearIsometryEquiv.inner_map_map],
+    fun h => ?_⟩
+  let S : Submodule 𝕜 V := Submodule.span 𝕜 (Set.range (Sum.elim x y))
+  haveI : FiniteDimensional 𝕜 S := hS
+  haveI : CompleteSpace S := FiniteDimensional.complete 𝕜 S
+  have hxS : ∀ r, x r ∈ S := fun r => Submodule.subset_span ⟨Sum.inl r, rfl⟩
+  have hyS : ∀ r, y r ∈ S := fun r => Submodule.subset_span ⟨Sum.inr r, rfl⟩
+  obtain ⟨E, hE⟩ := (SymmetryLadderKraus.exists_linearIsometryEquiv_iff_inner_eq (𝕜 := 𝕜)
+    (V := S) (fun r => ⟨x r, hxS r⟩) (fun r => ⟨y r, hyS r⟩)).mpr fun r s => by
+      rw [Submodule.coe_inner, Submodule.coe_inner]
+      exact h r s
+  let M : V →ₗ[𝕜] V :=
+    S.subtype ∘ₗ E.toLinearEquiv.toLinearMap ∘ₗ (S.orthogonalProjection : V →ₗ[𝕜] S) +
+      (LinearMap.id - (S.starProjection : V →ₗ[𝕜] V))
+  have hM : ∀ v, M v = (E (S.orthogonalProjection v) : V) + (v - S.starProjection v) :=
+    fun v => rfl
+  have hq : ∀ v, v - S.starProjection v ∈ Sᗮ := fun v =>
+    Submodule.sub_starProjection_mem_orthogonal v
+  have hnorm : ∀ v, ‖M v‖ = ‖v‖ := by
+    intro v
+    have h1 : inner 𝕜 (E (S.orthogonalProjection v) : V) (v - S.starProjection v) = 0 :=
+      Submodule.inner_right_of_mem_orthogonal (E (S.orthogonalProjection v)).2 (hq v)
+    have h2 : inner 𝕜 (S.starProjection v) (v - S.starProjection v) = 0 :=
+      Submodule.inner_right_of_mem_orthogonal (S.starProjection_apply_mem v) (hq v)
+    have e1 := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ h1
+    have e2 := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ h2
+    rw [show S.starProjection v + (v - S.starProjection v) = v by abel] at e2
+    have hn : ‖(E (S.orthogonalProjection v) : V)‖ = ‖S.starProjection v‖ := by
+      rw [← Submodule.coe_norm, LinearIsometryEquiv.norm_map, Submodule.coe_norm,
+        Submodule.coe_orthogonalProjection_apply]
+    rw [hM, ← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), sq, sq, e1, hn]
+    exact e2.symm
+  let Mi : V →ₗᵢ[𝕜] V := { toLinearMap := M, norm_map' := hnorm }
+  have hsurj : Function.Surjective Mi := by
+    intro v
+    obtain ⟨u, hu⟩ : ∃ u : V,
+        u = (E.symm (S.orthogonalProjection v) : V) + (v - S.starProjection v) := ⟨_, rfl⟩
+    have hPu : S.orthogonalProjection u = E.symm (S.orthogonalProjection v) := by
+      rw [hu, map_add, Submodule.orthogonalProjection_mem_subspace_eq_self,
+        Submodule.orthogonalProjection_mem_subspace_orthogonalComplement_eq_zero (hq v),
+        add_zero]
+    have hsu : S.starProjection u = (E.symm (S.orthogonalProjection v) : V) := by
+      rw [Submodule.starProjection_apply, hPu]
+    refine ⟨u, ?_⟩
+    show M u = v
+    rw [hM, hPu, LinearIsometryEquiv.apply_symm_apply, hsu, hu,
+      Submodule.coe_orthogonalProjection_apply]
+    abel
+  refine ⟨LinearIsometryEquiv.ofSurjective Mi hsurj, fun r => ?_⟩
+  show M (x r) = y r
+  have hp : S.orthogonalProjection (x r) = ⟨x r, hxS r⟩ :=
+    Submodule.orthogonalProjection_mem_subspace_eq_self ⟨x r, hxS r⟩
+  have hs : S.starProjection (x r) = x r := Submodule.starProjection_eq_self_iff.mpr (hxS r)
+  rw [hM, hp, hs, sub_self, add_zero, hE r]
+
+/-- **Equal inner products are carried by a linear isometry equivalence (finite index type).**
+In any inner product space `V` over `𝕜 = ℝ` or `ℂ`, for `x y : R → V` on a finite index type:
+some `W : V ≃ₗᵢ[𝕜] V` has `W (x r) = y r` for every `r` exactly where the inner products agree.
+The case of `exists_linearIsometryEquiv_iff_inner_eq_of_span` where the span of finitely many
+vectors is finite-dimensional. -/
+theorem exists_linearIsometryEquiv_iff_inner_eq_of_finite {𝕜 V R : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [Finite R] (x y : R → V) :
+    (∃ W : V ≃ₗᵢ[𝕜] V, ∀ r, W (x r) = y r) ↔
+      ∀ r s, inner 𝕜 (x r) (x s) = inner 𝕜 (y r) (y s) :=
+  exists_linearIsometryEquiv_iff_inner_eq_of_span x y
+    (FiniteDimensional.span_of_finite 𝕜 (Set.finite_range _))
+
+/-- **The finite-dimensional case, as a case.** In a finite-dimensional inner product space `V`
+over `𝕜 = ℝ` or `ℂ`, for `x y : R → V` on any index type: some `W : V ≃ₗᵢ[𝕜] V` has
+`W (x r) = y r` for every `r` exactly where the inner products agree. This is the statement of
+`SymmetryLadderKraus.exists_linearIsometryEquiv_iff_inner_eq`, here proved as the case of
+`exists_linearIsometryEquiv_iff_inner_eq_of_span` where every subspace is finite-dimensional. -/
+theorem exists_linearIsometryEquiv_iff_inner_eq_of_finiteDimensional {𝕜 V R : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
+    [FiniteDimensional 𝕜 V] (x y : R → V) :
+    (∃ W : V ≃ₗᵢ[𝕜] V, ∀ r, W (x r) = y r) ↔
+      ∀ r s, inner 𝕜 (x r) (x s) = inner 𝕜 (y r) (y s) :=
+  exists_linearIsometryEquiv_iff_inner_eq_of_span x y inferInstance
+
+/-- **Wall: the premise on the span cannot be dropped.** In `ℓ²` the families `e (n + 1)` and
+`e n` have equal inner products, and no linear isometry equivalence carries each `e (n + 1)` to
+`e n`: it would be a linear isometry doing so, which `SymmetryLadderKraus.linearIsometry_l2_wall`
+excludes. -/
+theorem linearIsometryEquiv_l2_wall :
+    (∀ r s : ℕ, inner ℂ (SymmetryLadderKraus.ell2Single (r + 1))
+        (SymmetryLadderKraus.ell2Single (s + 1)) =
+      inner ℂ (SymmetryLadderKraus.ell2Single r) (SymmetryLadderKraus.ell2Single s)) ∧
+    ¬ ∃ W : lp (fun _ : ℕ => ℂ) 2 ≃ₗᵢ[ℂ] lp (fun _ : ℕ => ℂ) 2,
+      ∀ r, W (SymmetryLadderKraus.ell2Single (r + 1)) = SymmetryLadderKraus.ell2Single r :=
+  ⟨SymmetryLadderKraus.linearIsometry_l2_wall.1, fun ⟨W, hW⟩ =>
+    SymmetryLadderKraus.linearIsometry_l2_wall.2 ⟨W.toLinearIsometry, hW⟩⟩
+
+end SymmetryLadderI.OpenEnds

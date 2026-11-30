@@ -37,7 +37,6 @@
 {"name": "Becoming.GridFixedPoint.forBelow_sound", "uses": ["Becoming.ListTests.and_true_iff"]}
 {"name": "Becoming.GridFixedPoint.left_avoids", "uses": ["Becoming.CircleAggregation.below_three"]}
 {"name": "Becoming.GridFixedPoint.lift_step", "uses": ["Becoming.CircleAggregation.below_four"]}
-{"name": "Becoming.GridFixedPoint.loop_shift", "uses": []}
 {"name": "Becoming.GridFixedPoint.nearX_of_bands", "uses": ["Becoming.GridFixedPoint.checkNearX_ok", "Becoming.GridFixedPoint.forBelow_sound"]}
 {"name": "Becoming.GridFixedPoint.nearY_of_bands", "uses": ["Becoming.GridFixedPoint.checkNearY_ok", "Becoming.GridFixedPoint.forBelow_sound"]}
 {"name": "Becoming.GridFixedPoint.nearZero_of_eq", "uses": []}
