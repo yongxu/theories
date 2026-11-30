@@ -212,6 +212,8 @@ TESTS = {
     'test_spine': (),
     # lineage.json's evidence is checked by every render; the test reads fixtures and the live data's shape
     'test_lineage': (),
+    # the intuition and seam-loop diagrams built from their own SPECs with labels lengthened; it reads no live file
+    'test_diagram_fit': (),
     'test_architecture': ('tools/research/boundary_check.lean', RECORDS, DATA + 'law-families.json', DATA + 'shared-laws.json'),
     'test_boundary': ('tools/research/boundary_check.lean', RECORDS, DATA + 'law-families.json',
                       DATA + 'shared-laws.json', DATA + 'standard-boundaries.json', ROOTF + '/THEOREM-CONNECTIVITY-DUMP.lean',

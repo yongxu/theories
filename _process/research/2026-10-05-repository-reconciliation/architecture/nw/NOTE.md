@@ -24,6 +24,8 @@ Over all 687 records the style lint went from 853 warnings to 155 (272 records w
 | `one-sentence` | 11 | 11 |
 | `stock-boundary` | 2 | 2 |
 
+In the second round (branch `claude/lift-word-caps-2-20261130`, at Ren's word after reading the first round's report: "remove the two-sentence rule too, and fix the diagram boxes") the 11 `one-sentence` warnings went too: 144 warnings on 89 records, the other kinds unchanged.
+
 ## (A) Limits on how much is said: lifted
 
 | Where (before) | What it limited | Effect before |
@@ -63,21 +65,22 @@ None limits what a source may say; each shapes a picture or an excerpt.
 
 - `connection_map._short` (50) and a 90-character label cut shorten SVG labels with an ellipsis; `mirror.short` (40) shortens titles the same way; `atlas._clip` shortens Mermaid node labels (60 and 70) and an exit's text in a table cell (120); `wisdom_ir.py` cuts a test's note to 100 characters in the rosetta's summary line, which links to `TESTS.md`; `build_site.LEAD_MAX` (360) cuts the search snippet. In each the full text stays in its source.
 - `spine.wrap` wraps text into the SVG; its test checks only the wrapping width.
-- `architecture_map.py`, `intuition_diagrams.py`, `seam_loop_diagram.py` and `tools/publishing/build_chiang_mai_canvas.py` raise an error when text overflows a drawn box. Their text is written inside those scripts, so a longer label stops the render until the box is resized. Making the boxes grow is more than a small change and was left.
+- `architecture_map.py`, `intuition_diagrams.py` and `seam_loop_diagram.py` now fit longer text (second round, `tools/research/svg_fit.py`): a label wider than its room is wrapped at words (between characters in Chinese), never cut, and its extra lines get room by inserting height under its first line, so everything below moves down, every box spanning that height grows, and the canvas grows; where that height would cut a box in another column, the room goes in at that box's foot. Today's labels fit, so the six SVGs come out byte for byte as the unchanged generators wrote them. Lengthened four times, one at a time, every label of the architecture map fits (90 of 90 in each language). In the seam loop every label fits (76 of 90) except those inside the two witness plots: the axis ticks, the `R` axis label and the two callouts on each plot. In the four-intuitions diagram the titles, subtitles, captions, footers and most card and row labels fit (42 of 65 in English, 44 in Chinese); the labels inside the plots of panels 1, 2 and 4, the panel-3 grid cards and two of its rows, and panel 4's branch boxes do not, because a curve in that panel or in the panel beside it crosses the height where room would go; there `svg_fit.Unfittable` names the label rather than stretching the curve, and the `t=1`/`t=2` tick labels of panel 4 still collide with their neighbours under the diagram's own text-overlap check. Taking those would need room inserted per panel (column) rather than across the picture, or labels placed by hand.
+- `tools/publishing/build_chiang_mai_canvas.py` (a one-page PDF worksheet that reproduces a printed template) still raises on overflow. It was left: it needs `reportlab`, which is not installed here, it writes into the shared checkout by an absolute path, and its PDF carries a creation time, so byte identity with the tracked PDF could not be checked.
 
 ## Decided here, and why
 
-- **The two-sentence rule stays.** `one-sentence` warns where one item of `does_not_show` or `not_required` runs past two sentences (11 warnings). With the number of items no longer limited, the rule never asks for less to be said, only for one boundary to an item; it is form, not length. It is one line to remove if read otherwise.
+- **The two-sentence rule: removed at Ren's word** (second round). `one-sentence` warned where one item of `does_not_show` or `not_required` ran past two sentences; it no longer exists, and `RESULT-WORKFLOW.md` says what the fields are for (one boundary to an item; what holds, leading with it) rather than how many sentences they take.
 - **History is not rewritten.** About forty record-making scripts of October to 1 November under `_process/research/.../development/` import the removed constants and would fail if rerun. Their records are landed and the scripts are history.
 
 ## Left for their owners
 
 - `CANONICAL-MAP.md` and `CANONICAL-MAP.zh.md`, line 62, call the wisdom kernel card a "`<= 1,200`-token summary". That stays true only while the card stays that size. A front is not reworded by this row.
 - The `brief_en` and `brief_zh` fields of `wisdom-ir.json` exist to fit that budget; they have no length check of their own and may now be lengthened or retired.
-- `_process/RESULT-WORKFLOW.md` still guides in words ("a short name", "in one or two sentences", "one sentence each"). Those are guidance, not checks, and were left.
+- `_process/RESULT-WORKFLOW.md` still calls a title "a short name": guidance, not a check, and left. "In one or two sentences" and "one sentence each" went with the two-sentence rule.
 
 ## What was run
 
-Each test file alone, `python3 -B -m unittest tools.research.tests.<name>`, at loads of 9 to 16: `test_style` 24 tests (also with `-O`), `test_schema2` 16, `test_wisdom_ir` 11, `test_uses_pages` 38, `test_lineage` 16, `test_featured_results` 32, `test_the_map` 35 (13 skipped), `test_map_sheet` 39 (11 skipped); all passed. `research.py lint` before and after, for the table above. Not run: the full suite, the gate, any render, Lean, `test_site`, `test_navigation_pages`. Research tools reach every check, so the full gate is the train's.
+Each test file alone, `python3 -B -m unittest tools.research.tests.<name>`, at loads of 9 to 16: `test_style` 24 tests (also with `-O`), `test_schema2` 16, `test_wisdom_ir` 11, `test_uses_pages` 38, `test_lineage` 16, `test_featured_results` 32, `test_the_map` 35 (13 skipped), `test_map_sheet` 39 (11 skipped); all passed. `research.py lint` before and after, for the table above. Not run: the full suite, the gate, any render, Lean, `test_site`, `test_navigation_pages`. Research tools reach every check, so the full gate is the train's. Second round, each alone at loads of 6 to 16: `test_style` 24, `test_diagram_fit` 6 (new; also with `-O`), `test_systemic_root_causes` 12, `test_gate` 161; all passed; `intuition_diagrams.py --check` and `seam_loop_diagram.py --check` pass against the tracked SVGs; `architecture_map.py --check` fails before and after the change alike, because the tracked `architecture(.zh).svg` predate today's live counts (a render refreshes them).
 
 `_process/RESULT-WORKFLOW.md` is a hash-bound source for some records; its edit (the Limit column removed from the field table, the caps and the ratchet removed from the Checks paragraph) may show as Markdown drift for a record whose reviewed text included those lines, to be read and re-pointed at the landing.
