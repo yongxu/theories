@@ -53,24 +53,27 @@ Where the first passes stand:
 - **Row WT** qualifies on 1–4 and 9 (88.6%, an upper bound, since its relations were visible to the reader), and on 10 through the page Ren read.
 - **Row DT's pass as drawn** did not qualify on 9.
 - **Row WD's pass** qualifies on 1–4, and not on 9: agree or near 42.3% of judged, agree 30.8%, cannot judge 3.7% (27 links, read blind).
-- **Rows DT and WD have since re-read their passes under the definitions below** (`c8e924912`, `9b715e1a7`). Their fresh samples are being read under a second rule, frozen before reading (row WS's PLAN.md, round 2), by a reader new to the links and to round 1. Until those verdicts land, neither re-read pass qualifies on 9.
+- **Rows DT and WD re-read their passes under the definitions below** (`c8e924912`, `9b715e1a7`). A reader new to the links and to round 1 read fresh samples blind, under a second rule frozen before reading (row WS's PLAN.md, round 2). Neither re-read pass qualifies on 9:
+  - row DT: agree or near 54.5% of judged, agree 50.0% (22 links);
+  - row WD: agree or near 53.6% of judged, agree 46.4%, cannot judge 3.4% (29 links).
+
+Round 2 moved the failure. 15 of its 23 disagreements fall at the first step: the link names a law whose statement does not speak to the saying, mostly where a saying was linked by a theme's or wisdom's name to that theme's law. For several, the reader names the law that does speak to the saying. 恕, for example, goes to `what-the-step-across-standpoints-reaches`. Where it finds none, the saying is a wisdom the laws do not yet reach: just weight (Qur'an 55:9), renunciation, reverence as the beginning of knowledge. That list is the queue for new Lean. Version 2 of the definitions answers the five places where round 2's reader was unsure. No pass has yet been read under version 2.
 
 The two blind reads failed on one line. Of the links their writers marked `scope`, the second reader read 10 of row DT's 19 and 13 of row WD's 19 as `divergence`: a saying that meets part of the law and asks for more (a duty, a practice, a ground) than the law carries. A second line split as often without failing anyone, since the rule counts it as near. Of the links their writers marked `contrary-reading`, the reader read 31 as `divergence`: 27 of row WT's (22 of them on the page Ren read), 3 of row DT's and 1 of row WD's. Each is a saying that adds a command or a god to the matter without denying the law. The registry named the relations and defined none, so each reader drew both lines for itself.
 
 ## The relations
 
-Each relation is defined once, in English and Chinese, in [`registry.json`](registry.json) (`relation_meanings`). Four numbered steps decide between them (`relation_tests`):
-1. does the saying speak to the law's matter at all;
-2. restricted to the law's premises, does it state some of the law and add nothing;
-3. does what it adds only add, or deny;
-4. does it carry the law's whole point, or only part.
+Each relation is defined once, in English and Chinese, in [`registry.json`](registry.json) (`relation_meanings`; `relation_definitions` gives the version). Four numbered steps decide between them (`relation_tests`):
+1. does the saying speak to what the law's statement is about, read at the statement's own generality? If not, find the law whose statement does; only if none does is it no-counterpart;
+2. restricted to the law's premises, does it state some of the law and add nothing: no duty, practice, ground, asserted value, asserted agent or further claim?
+3. does what it adds only add, or deny?
+4. does it carry everything the law's statement asserts, or only some of it?
 
-The definitions take the blind reader's side on both lines: `divergence` adds what the law does not carry, and `contrary-reading` denies what it states. Before landing, that reader checked the wording against its 135 verdicts and corrected three things:
-- a case that carries the law's whole point is agreement, not scope;
-- a divergence need not state any part of the law, only speak to its matter;
-- a first step is needed, since a saying that states nothing of its law would otherwise have passed as scope (the *Suwen* seasonal regimen against `a-loss-read-before-its-point-of-no-return`).
+The definitions take the blind readers' side on both lines: `divergence` adds what the law does not carry, and `contrary-reading` denies what it states. Each version was checked, before anyone read under it, by the reader whose verdicts it answers:
+- **version 1** (`2fabada68`) by round 1's reader: a case can carry a law's whole point; a divergence need only speak to the law's matter; a first step is needed;
+- **version 2** by round 2's reader. A law's matter is its statement, not a wisdom's name. A word that only names the case or the bearer (君子, the Great Way) is no remainder, while a value or agent the saying asserts is one. A saying is read in its sentence, and only a gloss that asserts nothing there is a term. A link to the wrong law is re-made to the right one.
 
-Every reader and second reader reads the definitions before any link. They change no verdict already given, since the frozen rule stays as it was.
+Every reader and second reader reads the definitions before any link. A new version changes no verdict already given, since each frozen rule names the version it was read under.
 
 Worked cases, each one where the link's writer and the blind reader gave the same relation:
 - **agreement:** Plato's honours for whoever best predicts the shadows, against `selection-through-couplings`, a case that carries the law's whole point;

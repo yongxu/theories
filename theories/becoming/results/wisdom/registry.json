@@ -1053,18 +1053,23 @@
   "contrary-reading",
   "no-counterpart"
  ],
+ "relation_definitions": {
+  "version": 2,
+  "en": "Version 2, after round 2's fresh reader, who also checked this wording: the law's matter is its statement, read at its own generality, not a wisdom's name; a link to the wrong law is re-made to the right one, and no-counterpart means no law; a saying is read in its sentence, and only a gloss that asserts nothing there is a term; a value the saying asserts, or an agent it asserts acts, is a remainder, a word that only names its case or bearer is not; the law's point is everything its statement asserts. Version 1 is at 2fabada68.",
+  "zh": "第二版，依第二轮新读者的意见，并经其核对措辞：定律所关涉之事是其陈述，按其本身的一般程度来读，不是智慧之名；指错定律的链接改链到对的定律，无对应即无任何定律；说法按其原句来读，只有在原句中也不作主张的释义才是术语；说法所主张的价值、所主张的施动者算剩余，只指明其事其人的词不算；定律的要义是其陈述所主张的全部。第一版见 2fabada68。"
+ },
  "relation_meanings": {
   "agreement": {
-   "en": "The saying states the law's whole point, in general or through a case that carries all of it, and asserts nothing beyond it.",
-   "zh": "说法陈述该定律的全部要义，或一般地说，或借一个承载其全部要义的事例，且不多主张什么。"
+   "en": "The saying states everything the law's statement asserts, in general or through a case that carries all of it, and asserts nothing beyond it.",
+   "zh": "说法陈述该定律陈述所主张的全部，或一般地说，或借一个承载其全部的事例，且不多主张什么。"
   },
   "scope": {
-   "en": "The saying states part of the law's point, or its point only over a narrower, wider or different range (one field, one scale, one agent's choices), and asserts nothing of another kind.",
-   "zh": "说法陈述该定律要义的一部分，或仅在更窄、更宽或不同的范围内陈述其要义（一个领域、一个尺度、一个行动者的选择），且不添加别种主张。"
+   "en": "The saying states some of what the law's statement asserts, or all of it only over a narrower, wider or different range (one field, one scale, one agent's choices), and asserts nothing of another kind.",
+   "zh": "说法陈述该定律陈述所主张的一部分，或仅在更窄、更宽或不同的范围内陈述其全部（一个领域、一个尺度、一个行动者的选择），且不添加别种主张。"
   },
   "divergence": {
-   "en": "The saying speaks to the matter the law is about and asserts what the law does not carry, without denying it: a duty or command, a practice or design demand, a ground (a god, a vow, virtue, the self), an agent or bearer, or a further claim about the matter (that a turn must come). It may state part of the law, or none of it.",
-   "zh": "说法谈及该定律所关涉之事，并主张定律所不承载之物，而不否定它：义务或命令、实践或设计要求、根据（神、誓愿、德、自我）、施动者或承载者，或关于此事的进一步主张（如“必有转折”）。它可以陈述定律的一部分，也可以一点不陈述。"
+   "en": "The saying speaks to the matter the law is about and asserts what the law does not carry, without denying it: a duty or command, a practice or design demand, a ground (a god, a vow, virtue, the self), a value it asserts, an agent or bearer, or a further claim about the matter that the law neither states nor shows false or not to follow. It may state part of the law, or none of it.",
+   "zh": "说法谈及该定律所关涉之事，并主张定律所不承载之物，而不否定它：义务或命令、实践或设计要求、根据（神、誓愿、德、自我）、它所主张的价值、施动者或承载者，或关于此事的进一步主张，而定律对此既未陈述，也未表明其为假或不能推出。它可以陈述定律的一部分，也可以一点不陈述。"
   },
   "contrary-reading": {
    "en": "On its plain reading the saying asserts what the law, within its premises, shows false or shows not to follow, as when a norm or a course of action is read off natural signs or the dynamics where the law shows that no statement of the dynamics alone entails one. The two read one matter against each other, and both readings are kept.",
@@ -1081,8 +1086,8 @@
    "decides": [
     "no-counterpart"
    ],
-   "en": "Does the saying speak to the matter the law is about, whether by stating it, adding to it or denying it? If not, the link names the wrong law: find the right one, or the saying is no-counterpart when the stock, searched by meaning, holds none.",
-   "zh": "说法是否谈及该定律所关涉之事，无论是陈述、添加还是否定？若否，链接指错了定律：找到对的定律；若按意义检索后库中一条也没有，该说法即无对应。"
+   "en": "Does the saying speak to the matter the law is about, whether by stating it, adding to it or denying it? The law's matter is what its statement is about, read at the generality the statement has: a statement about any run, step or formation speaks to a dynasty, a body or a market that is one; a statement about a particular structure (a reserve under capped inflow) speaks only to a saying about that structure. The name of the wisdom, theme or domain the law is grouped under is not its matter. If another law's statement does speak to the saying, the link names the wrong law: it is re-made to that law and decided from step 2 against it (a second reader gives that law as other_law). Only if no law does, when the stock is searched by meaning, is the saying no-counterpart: it names no law, keeps the wisdom node it belongs to, and the pass's absent list says what was searched. A saying is read in the sentence it comes from; only a headword or gloss that asserts nothing even there is a term, kept in terms.jsonl, not a saying to link.",
+   "zh": "说法是否谈及该定律所关涉之事，无论是陈述、添加还是否定？定律所关涉之事，是其陈述所谈的，按陈述本身的一般程度来读：关于任一历程、步骤或形构的陈述，谈及作为其一的朝代、身体或市场；关于某一特定结构（如流入有上限的储备）的陈述，只谈及谈论该结构的说法。定律所归属的智慧、主题或领域之名，不是它所关涉之事。若另一条定律的陈述确实谈及该说法，链接即指错了定律：改链到那条定律，并从第二步起对它判定（第二读者把它记为 other_law）。只有按意义检索后没有任何定律如此，该说法才是无对应：不指向任何定律，保留它所属的智慧节点，本批次的 absent 列表写明检索了什么。说法按其所出的句子来读；只有在原句中也不作任何主张的词头或释义，才是术语，记入 terms.jsonl，不作为说法来链接。"
   },
   {
    "step": 2,
@@ -1090,8 +1095,8 @@
     "scope",
     "divergence"
    ],
-   "en": "Restrict the saying to the situations the law's premises describe. If it states none of what the law states there, or if something remains once what the law states is taken away (a duty, practice, ground, agent or further claim), go to step 3. If it states some of it and nothing remains, go to step 4.",
-   "zh": "把说法限制在定律前提所描述的情形之内。若它在那里一点不陈述定律所陈述的，或去掉定律所陈述的之后仍有剩余（义务、实践、根据、施动者或进一步的主张），进入第三步。若它陈述了其中一些且一无所剩，进入第四步。"
+   "en": "Restrict the saying to the situations the law's premises describe. If it states none of what the law states there, or if something remains once what the law states is taken away (a duty, practice, ground, asserted value, agent or further claim), go to step 3. If it states some of it and nothing remains, go to step 4. A word that only names which case, or which bearer, the saying speaks of (just acts, the wise, 君子, the Great Way) is not a remainder. A value the saying asserts (that something is good, owed or to be done, or a name of praise or blame it gives) is, and so is an agent it asserts acts on or grounds the matter (a Lord who dispenses the fruit of acts).",
+   "zh": "把说法限制在定律前提所描述的情形之内。若它在那里一点不陈述定律所陈述的，或去掉定律所陈述的之后仍有剩余（义务、实践、根据、所主张的价值、施动者或进一步的主张），进入第三步。若它陈述了其中一些且一无所剩，进入第四步。只用来指明说法所谈何事、何者的词（义行、智者、君子、大道）不算剩余。说法所主张的价值（某事为善、应得、当为，或它所给的褒贬之名）算剩余；它所主张的、作用于此事或为此事立根据的施动者（如分配业果的主宰）也算。"
   },
   {
    "step": 3,
@@ -1108,8 +1113,8 @@
     "agreement",
     "scope"
    ],
-   "en": "Does the saying carry the law's whole point? A case may carry it. If so: agreement. If it carries only part, or the point only over a narrower, wider or different range: scope.",
-   "zh": "说法是否承载定律的全部要义？一个事例也可以承载。若是：一致。若只承载一部分，或仅在更窄、更宽或不同的范围内承载其要义：范围。"
+   "en": "Does the saying carry everything the law's statement asserts? A case may carry it. If so: agreement. If it carries only some of the statement's claims, or all of them only over a narrower, wider or different range: scope.",
+   "zh": "说法是否承载定律陈述所主张的全部？一个事例也可以承载。若是：一致。若只承载陈述中的部分主张，或仅在更窄、更宽或不同的范围内承载其全部：范围。"
   }
  ],
  "derive_kinds": [
