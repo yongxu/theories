@@ -154,6 +154,11 @@ name = "UniversalKernel"
 srcDir = "universal-kernel"
 roots = ["UniversalKernel"]
 
+[[lean_lib]]
+name = "LayerJoins"
+srcDir = "layer-joins"
+roots = ["LayerJoins"]
+
 # --- Constructive Cross-Layer Generative Core (L1 0-axiom + L2/L3 Mathlib) ---
 
 [[lean_lib]]
@@ -172,9 +177,9 @@ srcDir = "open-ontology"
 roots = ["OpenOntology"]
 
 [[lean_lib]]
-name = "ConcernEmergence"
+name = "OpenConcern"
 srcDir = "concern-emergence"
-roots = ["ConcernEmergence"]
+roots = ["OpenConcern"]
 
 [[lean_lib]]
 name = "SharedEncounter"
@@ -196,7 +201,7 @@ roots = ["EntropyProduction"]
 [[lean_lib]]
 name = "Representation"
 srcDir = "representation"
-roots = ["Representation", "Representation.Perron"]
+roots = ["Representation", "Representation.Perron", "Representation.PerronGap", "Representation.PerronPrimitive"]
 
 [[lean_lib]]
 name = "SlowingDown"
@@ -207,6 +212,21 @@ roots = ["SlowingDown", "FoldBifurcation"]
 name = "DualGluing"
 srcDir = "consequence-duality"
 roots = ["DualGluing"]
+
+[[lean_lib]]
+name = "KolmogorovCodes"
+srcDir = "description-complexity"
+roots = ["KolmogorovCodes", "KolmogorovPairing"]
+
+[[lean_lib]]
+name = "LinearInternalModel"
+srcDir = "internal-model"
+roots = ["LinearInternalModel"]
+
+[[lean_lib]]
+name = "PlaneFixedPoint"
+srcDir = "fixed-point"
+roots = ["PlaneFixedPoint"]
 
 # --- Legacy Pre-Spine Bridges (No Mathlib) ---
 

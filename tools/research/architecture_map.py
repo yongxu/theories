@@ -28,6 +28,8 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from tools.research import svg_fit  # noqa: E402
+from tools.research.svg_fit import Elem  # noqa: E402
 OUT_PATHS = {
     'en': ROOT / 'theories' / 'becoming' / 'results' / 'architecture.svg',
     'zh': ROOT / 'theories' / 'becoming' / 'results' / 'architecture.zh.svg',
@@ -73,7 +75,7 @@ def conservative_text_width(body: str, size: float, bold: bool = False) -> float
     return w * size * (1.08 if bold else 1.0)
 
 
-@dataclass(frozen=True)
+@dataclass
 class Box:
     x: float
     y: float
@@ -89,7 +91,7 @@ class SvgBuilder:
         self.lang = lang
         self.title = title
         self.desc = desc
-        self.elements: list[str] = []
+        self.elements: list[Elem] = []
         self.text_checks: list[tuple[str, float, float, str, float, bool, Box | None, float]] = []
         self.peer_groups: dict[str, list[tuple[str, Box]]] = {}
         self.parent_checks: list[tuple[str, Box, Box]] = []
@@ -111,11 +113,10 @@ class SvgBuilder:
         parent: Box | None = None,
     ) -> Box:
         dash_attr = f' stroke-dasharray="{dash}"' if dash else ''
-        self.elements.append(
-            f'<rect x="{fnum(x)}" y="{fnum(y)}" width="{fnum(w)}" height="{fnum(h)}" '
-            f'rx="{fnum(rx)}" fill="{fill}" stroke="{stroke}" stroke-width="{fnum(stroke_width)}"{dash_attr}/>'
-        )
         b = Box(x, y, w, h)
+        self.elements.append(Elem('rect', b, lambda b: (
+            f'<rect x="{fnum(b.x)}" y="{fnum(b.y)}" width="{fnum(b.w)}" height="{fnum(b.h)}" '
+            f'rx="{fnum(rx)}" fill="{fill}" stroke="{stroke}" stroke-width="{fnum(stroke_width)}"{dash_attr}/>')))
         if peer_group is not None:
             self.peer_groups.setdefault(peer_group, []).append((box_name or f'box_{len(self.elements)}', b))
         if parent is not None:
@@ -136,10 +137,9 @@ class SvgBuilder:
     ) -> None:
         dash_attr = f' stroke-dasharray="{dash}"' if dash else ''
         end_attr = f' marker-end="url(#{marker_end})"' if marker_end else ''
-        self.elements.append(
-            f'<line x1="{fnum(x1)}" y1="{fnum(y1)}" x2="{fnum(x2)}" y2="{fnum(y2)}" '
-            f'stroke="{stroke}" stroke-width="{fnum(stroke_width)}"{dash_attr}{end_attr}/>'
-        )
+        self.elements.append(Elem('line', {'x1': x1, 'y1': y1, 'x2': x2, 'y2': y2}, lambda g: (
+            f'<line x1="{fnum(g["x1"])}" y1="{fnum(g["y1"])}" x2="{fnum(g["x2"])}" y2="{fnum(g["y2"])}" '
+            f'stroke="{stroke}" stroke-width="{fnum(stroke_width)}"{dash_attr}{end_attr}/>')))
 
     def text(
         self,
@@ -155,11 +155,13 @@ class SvgBuilder:
         pad_x: float = 8.0,
     ) -> None:
         weight_attr = ' font-weight="bold"' if bold else ''
-        self.elements.append(
-            f'<text x="{fnum(x)}" y="{fnum(y)}" font-size="{fnum(size)}"{weight_attr} '
-            f'text-anchor="{anchor}" fill="{fill}">{escape(body)}</text>'
-        )
-        self.text_checks.append((body, x, y, anchor, size, bold, box, pad_x))
+        # a check list, [body, x, y, anchor, size, bold, box, pad_x], is also the text's geometry: svg_fit
+        # wraps a text wider than its room and moves what lies below
+        check = [body, x, y, anchor, size, bold, box, pad_x]
+        self.elements.append(Elem('text', check, lambda c: (
+            f'<text x="{fnum(c[1])}" y="{fnum(c[2])}" font-size="{fnum(size)}"{weight_attr} '
+            f'text-anchor="{anchor}" fill="{fill}">{escape(c[0])}</text>')))
+        self.text_checks.append(check)
 
     def validate(self, total_height: int) -> list[str]:
         errors: list[str] = []
@@ -217,6 +219,9 @@ class SvgBuilder:
         return errors
 
     def render(self, total_height: int) -> str:
+        # Text wider than its room is wrapped and given room (svg_fit), so no length stops the render; the checks
+        # below stay as assertions on the hand-laid geometry.
+        total_height = svg_fit.fit(self, total_height, conservative_text_width)
         errors = self.validate(total_height)
         if errors:
             raise ValueError('\n'.join(errors))
@@ -236,7 +241,7 @@ class SvgBuilder:
             '</defs>',
             f'<rect x="0.5" y="0.5" width="{self.width - 1}" height="{total_height - 1}" rx="10" fill="{PAPER}" stroke="{BORDER}"/>',
         ]
-        return '\n'.join(header + self.elements + ['</svg>']) + '\n'
+        return '\n'.join(header + [e.render() for e in self.elements] + ['</svg>']) + '\n'
 
 
 SPEC = {
@@ -286,7 +291,7 @@ SPEC = {
         'bridge_note': 'downstream imports only — 0-axiom core stays isolated',
         'l1b_head': 'TIER B  ·  CORE KERNEL II & 26-MODULE STACK (24 Mathlib incl. OperationalSpace, OpenOntology, Synthesis & Concern + 2 legacy)',
         'periph_leaf_title': 'Core II OperationalSpace (#24) · OpenOntology (#23) · Synthesis (#25) · Concern (#26)',
-        'periph_leaf_sub': 'Base-Norm DPI · DV/Willems · Open Ontology · 7 Pillars · Concern Emergence (L1–L3) · Periodic Table',
+        'periph_leaf_sub': 'Base-Norm DPI · DV/Willems · Open Ontology · 7 Pillars · Open Concern (L1–L3)',
         'periph_boxes': [
             ('ObservationalFidelity', 'TV floor, Dobrushin, 0-TV split'),
             ('SurvivalDistinguishability', 'All mode words <= |S|-1'),
@@ -391,7 +396,7 @@ SPEC = {
         'bridge_note': '仅向下游单向引入 —— 零公理核心保持严格隔离',
         'l1b_head': '层级 B  ·  Core Kernel II 与 26 模块扩展（24 Mathlib 含 OperationalSpace、OpenOntology、Synthesis 与 Concern + 2 遗留）',
         'periph_leaf_title': 'Core II OperationalSpace (#24) · OpenOntology (#23) · Synthesis (#25) · Concern (#26)',
-        'periph_leaf_sub': '基范数 DPI · DV/Willems · 开放本体 · 七支柱 · 关切涌现 (L1–L3) · 元素周期表',
+        'periph_leaf_sub': '基范数 DPI · DV/Willems · 开放本体 · 七支柱 · 关切涌现 (L1–L3) · 元素跨层合取',
         'periph_boxes': [
             ('ObservationalFidelity', 'TV 下界、Dobrushin、零TV分裂'),
             ('SurvivalDistinguishability', '长度 <= |S|-1 之全部模态词'),

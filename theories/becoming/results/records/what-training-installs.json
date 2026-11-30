@@ -443,7 +443,7 @@
         "Becoming.Training.trained_alike_iff",
         "Becoming.Training.trained_alike_of_along"
       ],
-      "sha256": "9872bd8da788ec33fa710e0d9b675aaecec45cfd587b4bcaf01abd29dfb59514"
+      "sha256": "3d381c4aa086342c0ea2b0f3b30ffad46a6536da01cb93060aa49d5d39ce6d57"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Counterfactual.lean",
@@ -483,7 +483,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
       "declarations": []
     }
   ],

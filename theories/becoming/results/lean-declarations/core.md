@@ -5735,6 +5735,21 @@ Definitions and types:
 
 </details>
 
+<a id="module-f7e2e8968e2e"></a>
+
+<details>
+<summary>LayerJoins.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean`
+
+Imports: `LayerJoins.SureSafety`, `LayerJoins.SharpCompatibility`, `LayerJoins.ContextJoin`, `LayerJoins.DiagonalImage`, `LayerJoins.ClassicalFamilies`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-6b8e6a0d66ac"></a>
 
 <details>

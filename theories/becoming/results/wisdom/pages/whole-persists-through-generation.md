@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 3 | 3 | 2 | 3 | 0 | 0 | 3 | 0 | 3 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -18,9 +18,25 @@ An independent line counts sayings that come from one another (translation, comm
 
 ### English (`eng`)
 
+#### cybernetics/community-swarms
+
+- <span lang="eng-Latn">An executing agent is temporary.</span>  
+  theories/evolving-community-swarms/next-vision/ARCHITECTURE.md, The organizing model; README The maintained module · crosswalk cx-ecs-durable-module-temporary-worker, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-ecs-durable-module-temporary-worker`, independent line 92
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The executing agent is temporary. Brief activity is a premise of the whole's renewal law. — An identity held in records through stretches when no worker is active. Then the maintenance dossier as a design, wake conditions, and that durable context lets a new worker resume cheaply: not stated. That persistence is relative to a chosen pair of classes, and that a kept rule still needs continuing participation. Re-read under the defined relations (registry at 2fabada680): A module can retain its identity across temporary workers, carrying the handoff's distinction between a continuing rule and changing participants without claiming how the rule is amended. Version 2 re-read: step 1, rejudged from step 2 at step 4 — Temporary agents can carry a module that endures through their replacement, without stating the law’s necessity of recurring new parts; case changed from organizational-rule-inheritance to whole-persists-through-generation. Round 5's blind reader read this link as divergence (step 3): Read in its sentence, 'an executing agent is temporary' asserts only the law's premise that parts are brief, as a design of the organizing model, and states none of the law's conclusion that a persisting whole needs its parts to keep arising (that is closer to the neighbouring sentences on a durable module served by several workers over time). Both readings are kept: version 3 does not yet fix the line between scope and divergence (PROCESS.md, after round 5), so the writer's relation stands until the definitions do. Version 4 re-read: step 3, scope → divergence. Temporary execution supplies the brief-parts premise. The sentence gives no consequence about fresh parts arising while a whole persists, so restricting to that premise would make entailment vacuous. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); round-5 blind reader r-ws-second-reader-round-5-2026-11-30; v4 re-read r-wd-v4-2026-11-30)
+  - **checked** by a second reader
+
 #### lineage/theway
 
 - <span lang="eng-Latn">The deeper continuity is not the preservation of form, but the preservation and enrichment of the capacity to form.</span>  
   THEWAY.md, line 73, 27 November 2026; stored, verbatim; saying `s-lineage-theway-capacity-to-form`, independent line 15
   - **divergence**: not the preservation of form, but the preservation and enrichment of the capacity to form. — Step 1: the saying is about what continuing consists in, the law's matter (where parts are brief, or end with finitely many active at once, a persisting whole needs its parts to keep arising). Step 2: it states part of it, that continuity is not the keeping of the same form; what remains is 'enrichment' and 'deeper', a further claim and a ranking the law does not carry (a whole can persist by parts arising with nothing enriched). Step 3: adds, denies nothing: divergence. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
-  - not read by a second reader
+  - **checked** by a second reader
+
+### Mandarin Chinese (`cmn`)
+
+#### philosophy/human-solutions-museum
+
+- <span lang="cmn-Hans">文明不是自然发生的，而是一代代人解决问题的结果</span>  
+  theories/human-solutions-museum/README.md, The theory in one paragraph; Claims 19, 26-28, 83 · crosswalk cx-hsm-stock-of-methods, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-hsm-stock-of-methods`, independent line 129
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Civilization as an accumulated stock of methods. — Civilization as the unit; methods as what accumulates; that what exists results from problem-solving, where 04's reading would tell apart other origins; tangible and intangible creations on equal terms. No law says cooperation good or a shared code worth keeping. Where a rule is kept, it can be kept and be the wrong rule [AI reading]. Re-read under the defined relations (registry at 2fabada680): Across successive generations, the saying credits civilization itself to people's work of solving problems, an origin claim beyond the inheritance of particular procedures and rules. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Civilization continues through successive generations and is credited specifically to their work of solving problems; case changed from learned-procedure-transmission, organizational-rule-inheritance to whole-persists-through-generation. Version 4 re-read: step 3, divergence unchanged. A lasting whole with short-lived parts needs fresh parts. Crediting civilization across generations specifically to the work of solving problems adds an explanation of what those people accomplish. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
+  - **checked** by a second reader

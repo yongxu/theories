@@ -5,12 +5,12 @@ AI-written (Stage 2B, 27 November 2026) on branch `feat/generative-viability-cor
 
 Compiles and audits all eight modules of `GenerativeViability`:
 - `GenerativeViability.Core` (`L1`: `Init` + frozen `Becoming.*`, zero Mathlib imports, strictly 0 axioms)
-- `GenerativeViability.CognitiveFlow` (`L1`: `Init` + `Becoming.*` + `Core`, zero Mathlib imports, strictly 0 axioms)
+- `GenerativeViability.ReserveCoupledReading` (`L1`: `Init` + `Becoming.*` + `Core`, zero Mathlib imports, strictly 0 axioms)
 - `GenerativeViability.ContinuousFEPBridge` (`L2`: Mathlib + `ObservationalFidelity` +
   `FreeEnergyReals` + `ExpectedFreeEnergyReals`, axioms within `{propext, Classical.choice, Quot.sound}`)
 - `GenerativeViability.DynamicSubalgebraBoundary` (`L3`: Mathlib + `QuantumOperatorLayer.*`,
   axioms within `{propext, Classical.choice, Quot.sound}`)
-- `GenerativeViability.CognitiveBridges` (`L2`/`L3`: Mathlib + `UniversalKernel.Base` +
+- `GenerativeViability.ReserveCoupledReadingBridges` (`L2`/`L3`: Mathlib + `UniversalKernel.Base` +
   `ContinuousFEPBridge` + `DynamicSubalgebraBoundary`, axioms within `{propext, Classical.choice, Quot.sound}`)
 - `GenerativeViability` (root re-export)
 
@@ -46,11 +46,11 @@ import check_becoming as core  # noqa: E402
 
 TARGET = "GenerativeViability"
 CORE_MODULE = "GenerativeViability.Core"
-COGNITIVE_CORE_MODULE = "GenerativeViability.CognitiveFlow"
+COGNITIVE_CORE_MODULE = "GenerativeViability.ReserveCoupledReading"
 NON_POSSESSIVE_SUPPORT_MODULE = "GenerativeViability.NonPossessiveSupport"
 L2_MODULE = "GenerativeViability.ContinuousFEPBridge"
 L3_MODULE = "GenerativeViability.DynamicSubalgebraBoundary"
-COGNITIVE_BRIDGE_MODULE = "GenerativeViability.CognitiveBridges"
+COGNITIVE_BRIDGE_MODULE = "GenerativeViability.ReserveCoupledReadingBridges"
 NON_POSSESSIVE_SUPPORT_WITNESSES_MODULE = "GenerativeViability.NonPossessiveSupportWitnesses"
 L1_ZERO_AXIOM_MODULES = {CORE_MODULE, COGNITIVE_CORE_MODULE, NON_POSSESSIVE_SUPPORT_MODULE}
 PACKAGE_MODULES = [
@@ -76,7 +76,7 @@ QUANTUM_MODULES = [
 UNIVERSAL_MODULES = [
     "UniversalKernel.Base",
     "UniversalKernel.UniversalLaws",
-    "UniversalKernel.PeriodicTable",
+    "UniversalKernel.ClassicalitySeparations",
     "UniversalKernel.Instances",
     "UniversalKernel",
 ]
@@ -89,7 +89,6 @@ OPERATIONAL_SPACE_MODULES = [
     "OperationalSpace.PureMarginalFactorization",
     "OperationalSpace.Models.ClassicalL2",
     "OperationalSpace.Models.QuantumL3",
-    "OperationalSpace.PeriodicTable",
     "OperationalSpace",
 ]
 
@@ -116,10 +115,10 @@ FORBIDDEN_UNBUILT_MATHLIB = (
 )
 
 SCOPE = (
-    "On GenerativeViability (GenerativeViability.Core, GenerativeViability.CognitiveFlow, "
+    "On GenerativeViability (GenerativeViability.Core, GenerativeViability.ReserveCoupledReading, "
     "GenerativeViability.ContinuousFEPBridge, GenerativeViability.DynamicSubalgebraBoundary, "
-    "GenerativeViability.CognitiveBridges, and root GenerativeViability) under Lean v4.30.0-rc2: "
-    "(1) L1 Core & CognitiveFlow (0 axioms, Init + Becoming.* only): closed-loop variational cone "
+    "GenerativeViability.ReserveCoupledReadingBridges, and root GenerativeViability) under Lean v4.30.0-rc2: "
+    "(1) L1 Core & ReserveCoupledReading (0 axioms, Init + Becoming.* only): closed-loop variational cone "
     "floor + V_O(b) + ifaceDraw(O) <= reserve, inductive safety -> Viability.Certificate & Kernel, "
     "universal tension-triggered splitBy concept birth, boundary sweet-spot sandwich & partition optimality, "
     "witness pooling, OpenComponent composition, SharedPoolProcess gates, Rule 9 bridges, "
@@ -127,15 +126,15 @@ SCOPE = (
     "coupling, parametric OrderedEcologySpec/OrderedFlowSpec over OrderedScale, PacedStock/SeamLoop "
     "ThreePhasePlant specialization, Diagonal covering-stock reserve growth, Wave 2-5 cognitive flow & "
     "skill-compilation/coregulation/imagination/option laws, and non-hollow not_entails firewall; "
-    "(2) L2 ContinuousFEPBridge & CognitiveBridges (<= standard axioms): viable_kernel_via_slack_refinement, "
+    "(2) L2 ContinuousFEPBridge & ReserveCoupledReadingBridges (<= standard axioms): viable_kernel_via_slack_refinement, "
     "Fin 3 macro-refinement kernel contraction, dual-branch l2Burden minimax and FreeEnergyReals KL-evidence "
     "equivalence, ExpectedFreeEnergyReals compatibility, parametric l2EcologySpec/l2FlowSpec over "
     "realOrderedScale, Bernoulli Fin T_pre -> Bool CF2 precision-agility tradeoff over R, and Wave 3-5 "
     "plasticity/network-diameter/imagination-horizon sandwiches; "
-    "(3) L3 DynamicSubalgebraBoundary & CognitiveBridges (<= standard axioms): operational POVM "
+    "(3) L3 DynamicSubalgebraBoundary & ReserveCoupledReadingBridges (<= standard axioms): operational POVM "
     "subalgebraHeadroom V_A^wc, operational_subalgebra_widening_lowers_burden on (|+>, |->), commutative "
     "reduction to L1 singleton-fiber headroom, l3FlowSpec commuting widening vs. non-commuting Pauli break "
-    "via maxDisturbDraw, and unified material_cognitive_metacognitive_periodic_table."
+    "via maxDisturbDraw."
 )
 
 
@@ -518,7 +517,7 @@ def check_mathlib_whitelist(sources: dict[str, bytes], mpaths: list[Path]) -> di
     for mod in PACKAGE_MODULES:
         m_imports = [imp for imp in imports_of_bytes(sources[mod]) if imp.split(".")[0] in EXTERNAL]
         if mod in L1_ZERO_AXIOM_MODULES:
-            require(not m_imports, (mod, "L1 Core/CognitiveFlow must have zero external/Mathlib imports", m_imports))
+            require(not m_imports, (mod, "L1 Core/ReserveCoupledReading must have zero external/Mathlib imports", m_imports))
         for imp in m_imports:
             require(
                 not any(imp == bad or imp.startswith(bad) for bad in FORBIDDEN_UNBUILT_MATHLIB),
@@ -785,7 +784,7 @@ def main(argv: list[str] | None = None) -> None:
             L2_MODULE: "layer2-fep-bridge",
             L3_MODULE: "layer3-subalgebra-boundary",
             COGNITIVE_BRIDGE_MODULE: "layer2-3-cognitive-bridges",
-            NON_POSSESSIVE_SUPPORT_WITNESSES_MODULE: "layer2-3-non-possessive-support-witnesses",
+            NON_POSSESSIVE_SUPPORT_WITNESSES_MODULE: "layer2-non-possessive-support-real-identity",
             TARGET: "root-reexport",
         }
         env_audit_out = outputs["env_audit"]

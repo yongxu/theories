@@ -89,7 +89,16 @@ linear systems and no robustness. The model is a functional relation from the re
 held steps to the world's part, read as a function on held configurations only (none is
 constructed); `model_steps` states the square in which the
 regulator's step under the held value, read through it, is the world's step. In the principle the
-exosystem runs on its own; here the world's step takes the regulator's active part. A feedforward
+exosystem runs on its own; here the world's step takes the regulator's active part.
+`Becoming.InternalModel`, which imports this module, goes on from the same premises: where the
+sensed value stays at one value from step one, the regulator's internal and active parts run by
+one map that reads nothing of the world (`held_runs_frozen`); where the blanket also detects the
+world, equal states of that run carry equal world parts (`world_of_frozen`, a call of
+`model_of_held`); and, still where the blanket detects the world and the sensed value is held,
+for a world that steps by itself, with the regulator's parts listed and their equality decided,
+the regulator's step on the states it reaches factors through a constructed reading into the
+world's step (`listed_model_factors`). Sufficiency, robustness and linear systems are not proved
+there either. A feedforward
 regulator, which senses the disturbance, falls under the count and `held_reads_apart` instead: its
 reading must be faithful; `model_of_held`, whose regulator senses only what it holds, does not speak
 of it. `held_leaves_list_within` and `unreturning_needs_unlisted_agent` are the discrete counterpart

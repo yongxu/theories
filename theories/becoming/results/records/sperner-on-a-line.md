@@ -23,7 +23,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- Sperner's lemma in two or more dimensions, an odd number of fully labelled cells, and Brouwer's fixed point through it.
+- Sperner's lemma in two or more dimensions, and Brouwer's fixed point through it. In part: with three labels, distinct corners and endpoint-only sides on the standard grid right triangle the count of fully labelled triangles is odd (tricolored-triangles-count-the-boundary-rounds-on-three-places). General triangulations, higher dimensions and Brouwer via Sperner remain open here.
 - Labels of more than two values, and where on the line the changing edges lie, beyond the hexagram law that one edge rises from false to true.
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · A law of the formal model; its correspondence to actual systems is a separate obligation.
@@ -74,6 +74,8 @@ Aliases: `Sperner's lemma in one dimension`
 - 30 November 2026. Row MP, lane equilibria, on Ren's "let's add them all" of the same day (the provenance reference): the one-dimensional case was built in Becoming.Equilibria from Gluing's telescope, read twice with the module.
 - draft; status set to recorded-checked with the core receipt at landing
 - 30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/equilibria/record-draft-sperner-on-a-line.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written.
+- 30 November 2026 (row MP2, at row MP's owner's yes): the not-shown item on two dimensions and Brouwer's fixed point now says that row MP2's GridFixedPoint answers it in part (record a-grid-map-nearly-fixes-some-point). Nothing else in the record changed. AI-written.
+- 30 November 2026 (row MP4, at row MP's owner's yes): the not-shown item on two or more dimensions now says that Sperner's parity is proved in part, on the standard triangulation of a right triangle with three labels (record tricolored-triangles-count-the-boundary-rounds-on-three-places, GridSperner). The earlier pointer to the grid's nearly fixed point leaves this item; that record and the square's fixed point over the reals are joined to it by their own records. Nothing else in the record changed. AI-written.
 
 </details>
 

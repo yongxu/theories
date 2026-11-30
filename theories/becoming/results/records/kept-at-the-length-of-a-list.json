@@ -42,6 +42,21 @@
       ]
     },
     {
+      "en": "Exactly: given a monotone step, a start inside V₀ and a list holding V₀, the iterate at the list's length is the kernel at every state exactly when every class the step preserves lies in V₀ (Iteration.iter_iff_gfp_iff_bounded). iter_iff_gfp is one call of Iteration.iter_iff_gfp_of_bounded, which needs only that bound. In OneMoveKeeps the kernel's verdict at 0, 1 and 2 is reached by evaluation (box_kernel_computed). Without the guard in the step, every other premise holds and the bound fails: state 1 is in the guard and the kernel but not in the iterate (unguarded). For a step that is not monotone (the observed-control operator of ObservedControl's Fork), the iterates oscillate, and at the guard list's length the iterate is not the kernel (Fork.iterate_not_kernel).",
+      "zh": "确切地说：设步单调、起点在 V₀ 之内、列表含尽 V₀，则在列表长度处的迭代在每一状态上都等于核，当且仅当该步所保持的每个类都落在 V₀ 之内（Iteration.iter_iff_gfp_iff_bounded）。iter_iff_gfp 是对 Iteration.iter_iff_gfp_of_bounded 的一次调用，后者只需要这一界。在 OneMoveKeeps 中，核在 0、1、2 处的判定由求值得到（box_kernel_computed）。若步中去掉守卫，其余前提都成立而此界不成立：状态 1 在守卫内、在核内，却不在迭代内（unguarded）。对不单调的步（ObservedControl 中 Fork 的观测控制算子），迭代来回振荡，在守卫列表的长度处迭代不是核（Fork.iterate_not_kernel）。",
+      "declarations": [
+        "Becoming.Iteration.iterDecidable",
+        "Becoming.Iteration.iter_iff_gfp_of_bounded",
+        "Becoming.Iteration.iter_iff_gfp_iff_bounded",
+        "Becoming.Iteration.gfpDecidable",
+        "Becoming.GuardHorizon.OneMoveKeeps.box_kernel_computed",
+        "Becoming.GuardHorizon.OneMoveKeeps.unguarded",
+        "Becoming.ObservedControl.Fork.iterate_premises",
+        "Becoming.ObservedControl.Fork.iterate_not_kernel",
+        "Becoming.ObservedControl.Fork.iterate_at_all_states"
+      ]
+    },
+    {
       "en": "Witness: where from state 1 one move keeps the guard (the states below 3) and the other leaves it, at the length of [0, 1, 2] state 1 is in the choice step's iterate and not in the iterate over all moves, both read off by the law. Contrast: on a descending process with the guard 'not 0', which no list holds, state k + 1 is in iterate k for every k and no state is in the greatest fixed point.",
       "zh": "见证：在一过程中，自状态 1 一动保持守卫（小于 3 的状态），另一动离开它；在列表 [0, 1, 2] 的长度处，状态 1 在选择之步的迭代之中，而不在遍及每个动之步的迭代之中，二者皆由此律读出。对照：在下降过程上取守卫“非 0”，无列表容纳之；对每个 k，状态 k + 1 在第 k 迭代中，而无一状态在最大不动点中。",
       "declarations": [
@@ -325,9 +340,10 @@
         "Becoming.Iteration.not_iter_of_not_succ",
         "Becoming.Iteration.postfixed_in_iter",
         "Becoming.gather_listed",
-        "Becoming.remove_mem"
+        "Becoming.remove_mem",
+        "Becoming.Iteration.iterDecidable"
       ],
-      "sha256": "113dc53073eafd4510ada5ea3d5bc9398bb8f71bb818b6eccc6ab90c815baaa6"
+      "sha256": "0a602332f4cdf846b01e755a2c549277c70066856c77ab5a17e1a7d0f6767516"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RisingIteration.lean",
@@ -351,9 +367,12 @@
         "Becoming.reachStep",
         "Becoming.reach_commutes",
         "Becoming.reach_within_pred_length",
-        "Becoming.regionStep"
+        "Becoming.regionStep",
+        "Becoming.Iteration.iter_iff_gfp_of_bounded",
+        "Becoming.Iteration.iter_iff_gfp_iff_bounded",
+        "Becoming.Iteration.gfpDecidable"
       ],
-      "sha256": "0fc43c3bb366b5d085844e694afeb6f2a50e15ebe69539d3e405a5a0ee1225a0"
+      "sha256": "feb9900107acd8b10740999fc6a980503fac04999294a4ce587cdc692a5409d9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
@@ -409,9 +428,11 @@
         "Becoming.GuardHorizon.viable_closed",
         "Becoming.GuardHorizon.viable_iff_closed",
         "Becoming.GuardHorizon.viable_iff_every_horizon",
-        "Becoming.GuardHorizon.viable_persists"
+        "Becoming.GuardHorizon.viable_persists",
+        "Becoming.GuardHorizon.OneMoveKeeps.box_kernel_computed",
+        "Becoming.GuardHorizon.OneMoveKeeps.unguarded"
       ],
-      "sha256": "11160789c57f629b7004bd51e26e5c0cb48ff521c8610742bb83e596fd9be5d1"
+      "sha256": "89b3d573802e4d0f4f653603977ec90b38981060555519cb9f3658fe03ad55ea"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
@@ -479,8 +500,18 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ObservedControl.lean",
+      "role": "proof",
+      "sha256": "019fb7d8bf5c910a67ad9d07830bf83fe3bc318de783463264802ee05ffb4814",
+      "declarations": [
+        "Becoming.ObservedControl.Fork.iterate_premises",
+        "Becoming.ObservedControl.Fork.iterate_not_kernel",
+        "Becoming.ObservedControl.Fork.iterate_at_all_states"
+      ]
     }
   ],
   "proof_bindings": [
@@ -592,6 +623,10 @@
     {
       "en": "29 November 2026: two laws added. Listed iteration of a monotone step whose values lie in the start computes the kernel's greatest fixed point (Iteration.iter_iff_gfp, from iter_largest alone), with a witness and a contrast in GuardHorizon (OneMoveKeeps.iterates_at_length; Descent.in_iterate and Descent.not_in_gfp). held_iff_iter keeps its statement and is now Kernel.Modal.gfp_guardBoxOp_iff_within_closure composed with iter_iff_gfp, so it no longer shows each side inside the other and no longer calls «所闭之承最大», which no proof term now calls and which is still proved from the grammar's closure lemmas, not from the kernel. The partial-observation winning region (ConstructiveSynthesis.winningBelief_iff_predicateIteration) is now a call of iter_iff_gfp through mem_winningBelief_iff_gfp, checked by that package's receipt of the same day (20261129T122248.854517Z). GuardHorizon's choiceStep and Closed are now abbreviations, with the statements this record cites unchanged; viable_iff_closed is now a call of ControlKernel.ctrlKernel_iff_iter, and so a case of iter_iff_gfp. Kernel/Modal.lean added as a source; hashes and the receipt bound to core run 20261129T114252.395821Z; validation scope restated for that run.",
       "zh": "2026年11月29日：新增两条律。单调之步（其值皆在起始类之内）的列表迭代即计算内核的最大不动点（Iteration.iter_iff_gfp，仅由 iter_largest 证得），GuardHorizon 中有其见证与对照（OneMoveKeeps.iterates_at_length；Descent.in_iterate 与 Descent.not_in_gfp）。held_iff_iter 陈述不变，现为 Kernel.Modal.gfp_guardBoxOp_iff_within_closure 与 iter_iff_gfp 之复合，不再证两边互含，也不再调用 «所闭之承最大»；后者现无证明项调用，仍由语法的闭包引理证出，而非由内核证出。部分观测的必胜区域（ConstructiveSynthesis.winningBelief_iff_predicateIteration）现经 mem_winningBelief_iff_gfp 调用 iter_iff_gfp，已由该包当日回执（20261129T122248.854517Z）核验。GuardHorizon 的 choiceStep 与 Closed 现为缩写，此记录所引陈述不变；viable_iff_closed 现为 ControlKernel.ctrlKernel_iff_iter 的调用，故亦为 iter_iff_gfp 之例。新增来源 Kernel/Modal.lean；哈希与回执绑定于核心运行 20261129T114252.395821Z；检验范围按此运行重述。"
+    },
+    {
+      "en": "30 November 2026 (row CL): iter_iff_gfp a call of iter_iff_gfp_of_bounded, with the exact boundary (iter_iff_gfp_iff_bounded), an evaluated instance and contrasts inside the guard and for a step that is not monotone.",
+      "zh": "2026 年 11 月 30 日（CL 行）：iter_iff_gfp 成为对 iter_iff_gfp_of_bounded 的调用，并给出确切边界（iter_iff_gfp_iff_bounded）、一个求值实例，以及守卫之内与不单调之步的两个反例。"
     }
   ]
 }

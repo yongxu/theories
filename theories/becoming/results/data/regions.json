@@ -209,7 +209,7 @@
     "amounts-by-unit-matchings": {
       "region": "root",
       "base": "old-base",
-      "note": "UnitMatchings U1b: amounts, the root's second sort, by their interface: balance represented by selected frame matchings, both ways; the crossing laws at a rise; the residual counts and dissipation; not derived, the residual units accounting"
+      "note": "UnitMatchings U1b: amounts, counted in a supplied unit, by their interface: balance represented by selected frame matchings, both ways; the crossing laws at a rise; the residual counts and dissipation; not derived, the residual units accounting"
     },
     "any-number-of-drawers-in-turn": {
       "region": "retire",
@@ -330,6 +330,11 @@
       "region": "life",
       "base": "general",
       "note": "SelectionHorizon: read with the share a strict lock leaves the others below every bound; read against it both kinds keep a share exactly when the reading gaps are bounded"
+    },
+    "what-lasts-closes-loops-in-time": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts: where no consumed condition falls by w across w steps (a capacity gives w = cap+1), a list closed under feeding closes a loop of feeding in time within every length·w steps; FiniteCycles.returns_in_time; the capacity bound is exact at two members"
     },
     "what-lasts-is-fed-from-within-through-a-loop": {
       "region": "life",
@@ -2636,6 +2641,16 @@
       "base": "old-base",
       "note": "Wholes"
     },
+    "wholes-close-loops-in-time-at-their-own-scale": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts across scales: grouped into wholes, a lasting composition closes loops of wholes in time within every wholes·w steps from its members' premises alone; loops go up towers; lift where members are kept apart, not where merged (exchange-once pair as one whole); FiniteCycles.PredecessorsWithin.regroup"
+    },
+    "loops-do-not-join-a-composition": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts: two pairs meet the capacity form at capacity one with disjoint feeding closures and no common feeder; members all requiring one condition falling by less than the stretch have a common feeder"
+    },
     "widening-along-a-reading": {
       "region": "significance",
       "base": "old-base",
@@ -3096,10 +3111,15 @@
       "base": "general",
       "note": "Becoming.DownstreamConcernAndMediatedReturn: chain-context concern acquisition, tripartite separation, and L-hop mediated return"
     },
-    "universal-process-kernel-and-periodic-table": {
+    "universal-process-kernel-and-classicality-separations": {
       "region": "knowing",
       "base": "periphery",
-      "note": "Tier 0a Becoming.Frame + Tier 0b UniversalKernel (#20): proved-once DPI, ContractiveTube certificates, L3 commutant splits, and 4-tier Periodic Table"
+      "note": "Tier 0a Becoming.Frame + Tier 0b UniversalKernel (#20): proved-once DPI, ContractiveTube certificates, L3 commutant splits, and four classicality separations"
+    },
+    "joins-between-the-layers": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "What a finite stochastic system surely keeps is the relational kernel of its support; a sharp effect has a joint table exactly under commutation; the integer square's lines are its jointly measurable pairs; the classical model is the diagonal states."
     },
     "evaluative-independence-universal": {
       "region": "significance",
@@ -3111,25 +3131,25 @@
       "base": "periphery",
       "note": "GenerativeViability (#21): 0-axiom L1 open viability-refinement cone, boundary sandwich, witness pooling, L2 variational FEP bridge, and L3 dynamic subalgebra boundary"
     },
-    "material-cognitive-flow-and-metacognition": {
+    "reserve-coupled-reading": {
       "region": "knowing",
       "base": "periphery",
-      "note": "GenerativeViability CognitiveFlow & CognitiveBridges (#21): 0-axiom L1 inner ecology, calibrated inhibitory hold, concept synthesis, co-regulation, and L2/L3 bridges"
+      "note": "GenerativeViability ReserveCoupledReading & ReserveCoupledReadingBridges (#21): 0-axiom L1 inner ecology, calibrated inhibitory hold, concept synthesis, co-regulation, and L2/L3 bridges"
     },
     "scale-irreducibility-hierarchy": {
       "region": "knowing",
       "base": "periphery",
-      "note": "ScaleIrreducibility (#22): 0-authored-axiom L1 contextual anti-ranking (k >= 2), constructive k -> k+1 scale-lift hierarchy, greedy oOpt drain blockage, (m+1)^k & bits(m+1) capacity across L1-L3, and Periodic Table"
+      "note": "ScaleIrreducibility (#22): 0-authored-axiom L1 contextual anti-ranking (k >= 2), constructive k -> k+1 scale-lift hierarchy, greedy oOpt drain blockage, (m+1)^k & bits(m+1) capacity across L1-L3, and cross-layer conjunction"
     },
     "open-ontology-and-scale-condensation": {
       "region": "knowing",
       "base": "periphery",
       "note": "OpenOntology (#23): 102 L1 0-authored-axiom thms for unindexed OntologyStage/AnchorPullback, diagonal escape, endogenous Moore/bisimulation condensation & dom4 all-partition uniqueness, L2 slow-manifold transfer, L3 Type I operator tower & tower-native Pauli disturbance, and coupled 3-layer firewall"
     },
-    "concern-emergence-and-open-ontology-phases": {
+    "open-concern": {
       "region": "knowing",
       "base": "periphery",
-      "note": "ConcernEmergence (#26): 66 L1 0-authored-axiom thms for anti-aliasing/anti-relabel ConcernPullback, harm-aware Moore condensation & dom4 uniqueness, L2 replicator/bistable/discount phase transitions & 1/8 leakage sharpness, native L3 QuantumConcernStage, zero-free-parameter NonConstantCondensesAcrossThreeLayers, and 4-dim firewall"
+      "note": "OpenConcern (#26): 66 L1 0-authored-axiom thms for anti-aliasing/anti-relabel ConcernPullback, harm-aware Moore condensation & dom4 uniqueness, L2 replicator/bistable/discount phase transitions & 1/8 leakage sharpness, native L3 QuantumConcernStage, zero-free-parameter NonConstantCondensesAcrossThreeLayers, and 4-dim firewall"
     },
     "a-selection-read-from-its-share-closed-over-its-reserve": {
       "region": "map",
@@ -3435,6 +3455,116 @@
       "region": "collective",
       "base": "general",
       "note": "Unilateral, Equilibria: better-response rules rest exactly at equilibria; potentials and acyclicity bring play to rest (row MP equilibria, 05 §7)"
+    },
+    "a-held-regulator-runs-by-itself-and-the-world-is-read-off-it": {
+      "region": "knowing",
+      "base": "general",
+      "note": "InternalModel: with the sensed value fixed the regulator runs by itself, and where the blanket detects the world the world is read off that run (row MP2 imp, 03 §12)"
+    },
+    "mutual-reach-told-apart-at-a-resolution": {
+      "region": "map",
+      "base": "frame",
+      "note": "ConleyResolution: a reading equal exactly at configurations that reach each other, and the split along chains at a fixed resolution (row MP2 conley, 02 §2)"
+    },
+    "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped": {
+      "region": "collective",
+      "base": "general",
+      "note": "TreeThreshold: the share joined to depth n keeps a positive floor exactly where the kept weight exceeds the dropped (row MP2 tree, 05 §5)"
+    },
+    "a-grid-map-nearly-fixes-some-point": {
+      "region": "knowing",
+      "base": "general",
+      "note": "GridFixedPoint: a map of the grid square whose image changes by at most one in each coordinate per axis step moves some point by at most one in each coordinate (row MP2 brouwer, 03 §6)"
+    },
+    "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead": {
+      "region": "knowing",
+      "base": "general",
+      "note": "DescriptionComplexity: under a universal member with an overhead, a sound certifier of no short description is silent beyond twice its overhead (row MP2 complexity, 03 §6)"
+    },
+    "partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "KolmogorovCodes (Mathlib side): the universality premise met for Mathlib's partial recursive codes (row MP2 complexity, 03 §6)"
+    },
+    "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root": {
+      "region": "method",
+      "base": "periphery",
+      "note": "Representation.PerronGap (Mathlib side): settling, a gap below the root and simplicity for positive matrices; dominance for primitive ones (row MP2 perron, 08 §4)"
+    },
+    "a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle": {
+      "region": "knowing",
+      "base": "general",
+      "note": "InternalModelSufficiency: universal decoding for held, detecting regulators implies limited omniscience (row MP4 imp2, 03)"
+    },
+    "a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses": {
+      "region": "knowing",
+      "base": "general",
+      "note": "InternalModelSufficiency: a regulator carrying a model along its own orbit holds what it senses (row MP4 imp2, 03)"
+    },
+    "a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "LinearInternalModel (Mathlib side): finite-dimensional linear signal generators carry excited, observed eigenvalues (row MP4 lin, 03)"
+    },
+    "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step": {
+      "region": "method",
+      "base": "periphery",
+      "note": "PerronPrimitive (Mathlib side): settling at every step through a positive power (row MP4 perron2, 08)"
+    },
+    "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants": {
+      "region": "collective",
+      "base": "general",
+      "note": "TreeSubcritical: reach to depth n on the binary tree below the threshold: the mean rate, up to constants (row MP4 tree2, 05)"
+    },
+    "separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice": {
+      "region": "map",
+      "base": "frame",
+      "note": "ConleyListed: separating propositionally decided equivalences and two-valued unique choice on listed types (row MP4 conley2, 02)"
+    },
+    "strict-chain-recurrence-is-return-on-listed-configurations": {
+      "region": "map",
+      "base": "frame",
+      "note": "ConleyListed: when strict chain recurrence is law return on a listed space (row MP4 conley2, 02)"
+    },
+    "tricolored-triangles-count-the-boundary-rounds-on-three-places": {
+      "region": "knowing",
+      "base": "general",
+      "note": "GridSperner: Sperner's lemma on the standard triangulation of the right triangle, by the winding of the boundary (row MP4 green, 03)"
+    },
+    "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns": {
+      "region": "collective",
+      "base": "general",
+      "note": "CircleAggregation: Green's identity on the grid, for any edge labels (row MP4 green, 05)"
+    },
+    "a-continuous-map-of-the-square-to-itself-fixes-some-point": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "PlaneFixedPoint (Mathlib side): a continuous map of the square to itself fixes some point (row MP4 brouwer2, 03)"
+    },
+    "prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them": {
+      "region": "knowing",
+      "base": "general",
+      "note": "DescriptionPairing: Kraft's inequality for prefix-free words, and one schedule reading them (row MP4 pair, 03)"
+    },
+    "partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "KolmogorovPairing (Mathlib side): partial recursive codes under the length-first pairing (row MP4 pair, 03)"
+    },
+    "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms": {
+      "region": "knowing",
+      "base": "general",
+      "note": "DescriptionPairing: a length-first pairing, and a sound certifier's bound at its own size plus logarithmic terms (row MP4 pair, 03)"
+    },
+    "a-composition-runs-down-or-renews-in-time": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts (row EV22): a composition runs down or renews in time; home 04 §1"
+    },
+    "wholes-summed-into-a-flow-of-their-own": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WholeFlows (row EV22): wholes summed into a flow of their own; home 04 §1"
     }
   },
   "modules": {
@@ -3942,6 +4072,11 @@
       "region": "root",
       "base": "frame",
       "note": "situations are courses of one process"
+    },
+    "Becoming.WholeFlows": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV22: a flow summed along a grouping into wholes; balance passes exactly, feeding passes as an image; a whole can feed itself where no member does; support does not pass"
     },
     "Becoming.FiniteCycles": {
       "region": "root",
@@ -5826,7 +5961,32 @@
     "UniversalKernel": {
       "region": "knowing",
       "base": "periphery",
-      "note": "Mathlib v4.30.0-rc2 periphery #20 (Tier 0b): cross-substrate DPI, ContractiveTube viability transfer, L3 commutant splits via Frame, and 4-tier Periodic Table"
+      "note": "Mathlib v4.30.0-rc2 periphery #20 (Tier 0b): cross-substrate DPI, ContractiveTube viability transfer, L3 commutant splits via Frame, and four classicality separations"
+    },
+    "LayerJoins.SureSafety": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "A guard is surely kept by a finite Markov kernel exactly where the core’s viability kernel of the support process holds."
+    },
+    "LayerJoins.SharpCompatibility": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "A Hermitian idempotent effect and any effect have a joint table exactly where their matrices commute."
+    },
+    "LayerJoins.ContextJoin": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "The core’s Mermin–Peres square in the operator model: lines as the jointly measurable pairs, line statistics on the core’s supports, and no classical readout model of them."
+    },
+    "LayerJoins.DiagonalImage": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "A density state is the diagonal embedding of a finite distribution exactly where its off-diagonal entries vanish."
+    },
+    "LayerJoins.ClassicalFamilies": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "An effect of the quantum model has a joint table with every computational-basis projector exactly where its matrix is diagonal; all pairs are compatible exactly where the index type has at most one element."
     },
     "GenerativeViability": {
       "region": "knowing",
@@ -5839,7 +5999,7 @@
       "base": "periphery",
       "note": "v4.30.0-rc2 periphery #23 (L1-L3 constructive core): 0-authored-axiom L1 Core & ScaleCondensation, L2 ContinuousCondensation, L3 OperatorTower, and PeriodicTable"
     },
-    "ConcernEmergence": {
+    "OpenConcern": {
       "region": "knowing",
       "base": "periphery",
       "note": "v4.30.0-rc2 periphery #26 (L1-L3 constructive core): 0-authored-axiom L1 Core & ScaleConcern, L2 ContinuousPhase (0 project-L3 imports), native L3 QuantumConcernStage, and PeriodicTable"
@@ -5952,7 +6112,7 @@
     "Becoming.StridedLaxComposition": {
       "region": "map",
       "base": "general",
-      "note": "obstruction at stride bound 2 or more: every closing's margin contains one drawn substrate step under any draw, so the three-part composite certifies no floor above 120; no coupled instance at stride 2 or more"
+      "note": "obstruction at stride bound 2 or more under the block-start excursion: every closing's margin contains one drawn substrate step, so the three-part composite certifies no floor above 120; measured along a path within the block the same system closes at stride 2 with floor 190"
     },
     "Becoming.LockedReserve": {
       "region": "map",
@@ -6129,6 +6289,11 @@
       "base": "general",
       "note": "one end whatever the order where steps lower a rank and forks rejoin (row WT)"
     },
+    "Becoming.SinkTriangleFirings": {
+      "region": "root",
+      "base": "general",
+      "note": "the sink triangle: one stable end from every marking, an instance of one end whatever the order on a place/transition net (row WT)"
+    },
     "Becoming.NamesLostInATotal": {
       "region": "collective",
       "base": "general",
@@ -6293,6 +6458,91 @@
       "region": "knowing",
       "base": "periphery",
       "note": "Mathlib periphery: dual (character) witnesses for gluing over fields and groups of prime exponent (row MP sheaf, 03)"
+    },
+    "Becoming.FamilyLaxViability": {
+      "region": "map",
+      "base": "general",
+      "note": "a lax certificate for a family over a parameter: needed as a proposition that can fail; never needed at unit stride with common epochs; needed at stride two (switched drain)"
+    },
+    "Becoming.InternalModel": {
+      "region": "knowing",
+      "base": "general",
+      "note": "a regulator whose sensed value stays fixed runs by one map of its own; where the blanket detects the world its course is read off that run, and a listed regulator holding its sensed value has only an eventually periodic world (row MP2 imp, 03)"
+    },
+    "Becoming.ConleyResolution": {
+      "region": "map",
+      "base": "frame",
+      "note": "mutual reach told apart by a reading on listed configurations, and the split along chains at a fixed resolution; not Conley's theorem (row MP2 conley, 02)"
+    },
+    "Becoming.TreeThreshold": {
+      "region": "collective",
+      "base": "general",
+      "note": "kept links on the binary tree: the share joined to depth n falls geometrically, keeps a floor, or falls like 1/n, by whether kept outweighs dropped (row MP2 tree, 05)"
+    },
+    "Becoming.GridFixedPoint": {
+      "region": "knowing",
+      "base": "general",
+      "note": "a map of the grid square whose image changes by at most one in each coordinate per axis step moves some point by at most one in each coordinate; a grid form of Poincaré–Miranda (row MP2 brouwer, 03)"
+    },
+    "Becoming.DescriptionComplexity": {
+      "region": "knowing",
+      "base": "general",
+      "note": "descriptions under a universal member with an overhead: invariance, and a sound certifier of no short description falls silent beyond twice its overhead (row MP2 complexity, 03)"
+    },
+    "Representation.PerronGap": {
+      "region": "method",
+      "base": "periphery",
+      "note": "Mathlib ℝ periphery: a positive matrix settles at a geometric rate, with a gap below the Perron root and a one-line generalized eigenspace; strict dominance for a primitive one (row MP2 perron, 08)"
+    },
+    "KolmogorovCodes": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Mathlib periphery: partial recursive codes have a universal member under the self-delimiting pairing, overhead linear in the index's bit length; a classical complexity function and its limit (row MP2 complexity, 03)"
+    },
+    "Becoming.InternalModelSufficiency": {
+      "region": "knowing",
+      "base": "general",
+      "note": "From a matching sensor and world, a model that commutes with the world step and keeps the next sensor fixed on the reached frozen orbit gives holding and decodes the world from step zero (row MP4 imp2, 03)"
+    },
+    "Becoming.ConleyListed": {
+      "region": "map",
+      "base": "frame",
+      "note": "For a law on listed points with a decided total scale preorder, a positive value, zero diagonal and d(x,y) ≤ 0 → x = y, strict chain recurrence is law return (row MP4 conley2, 02)"
+    },
+    "Becoming.TreeSubcritical": {
+      "region": "collective",
+      "base": "general",
+      "note": "With natural product weights p < q and c+p=q on the binary tree, the share joined to depth n is between [(2q+p)c/(2q²)]·m^n and m^n for m=2p/(p+q) (row MP4 tree2, 05)"
+    },
+    "Becoming.GridSperner": {
+      "region": "knowing",
+      "base": "general",
+      "note": "On the standard triangulation of x + y ≤ N, labels in {0,1,2}, distinct corner labels and only endpoint labels on each side give an odd number of tricolored triangles (row MP4 green, 03)"
+    },
+    "Becoming.DescriptionPairing": {
+      "region": "knowing",
+      "base": "general",
+      "note": "The length-first pairing adds at most the index length plus logarithmic terms, and no injective pairing on all natural inputs and indices can always add at most the index length plus a fixed constant (row MP4 pair, 03)"
+    },
+    "KolmogorovPairing": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For the length-first pairing a universal code exists, and any code certifying only outputs whose plain complexity under it exceeds the input is silent from its code length plus logarithmic terms (row MP4 pair, 03)"
+    },
+    "LinearInternalModel": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Over a field, matching every output transfers controller-start annihilators to the exosystem start when its excited span is observable, and failure of observability gives a shift witness (row MP4 lin, 03)"
+    },
+    "Representation.PerronPrimitive": {
+      "region": "method",
+      "base": "periphery",
+      "note": "If a nonnegative real matrix on n > 0 kinds has an entrywise positive k-th power at k > 0, its normalized ratios converge to one level and its complex generalized Perron eigenspace is a line (row MP4 perron2, 08)"
+    },
+    "PlaneFixedPoint": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "PlaneFixedPoint gives a fixed point for every continuous self-map of a nonempty closed real rectangle, including segments and singletons, by applying the square common-zero theorem to displacements (row MP4 brouwer2, 03)"
     }
   }
 }

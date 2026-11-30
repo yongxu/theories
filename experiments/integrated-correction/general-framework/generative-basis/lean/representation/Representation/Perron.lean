@@ -70,7 +70,16 @@ of a matrix without a positive eigenvector (Gelfand's formula; its half `eigen_a
 proved); the simplicity of the Perron root and its strict dominance over the other eigenvalues of a
 primitive web (only `‖μ‖ ≤ ρ` is proved, not `‖μ‖ < ρ` for `μ ≠ ρ`); the settling of `n`-kind
 proportions (its two-kind constructive case is `Becoming.ShareMixing.uniform_forgetting` and
-`bracketed`). The existence proof is classical
+`bracketed`). `Representation.PerronGap`, which imports this module, proves the dominance, the
+simplicity and the settling in these forms. For a matrix with positive entries, with `v` its
+positive eigenvector at `ρ` and `n` the number of kinds: the ratios `(M ^ t x) i / (ρ ^ t * v i)`
+settle to one common value at a geometric rate (`positive_settles`); every complex eigenvalue
+other than `ρ` has modulus at most `(1 - n δ) ρ`, for a `δ > 0` read off the entries
+(`positive_gap`); and the generalized eigenspace at `ρ` is the line through `v`
+(`positive_simple`). For a nonnegative matrix with a positive power, every complex eigenvalue
+other than the rate is strictly smaller in modulus (`primitive_dominance`).
+Simplicity as a root of the characteristic polynomial, and the irreducible but imprimitive case,
+are not proved there either. The existence proof is classical
 (compactness, choice). At landing, once Mathlib's `Analysis.Matrix.Normed` and
 `LinearAlgebra.Matrix.Irreducible.Defs` are compiled at the pin, two bridges are owed:
 `rate (step M)` equals `rate M` in `Matrix.linftyOpNormedRing` (`Matrix.linfty_opNorm_eq_opNorm`),

@@ -66,7 +66,7 @@ Reading: coarse oversight faces a two-sided sandwich — reading faster than the
 - **formal-reuse**: [a-line-on-a-stock](a-line-on-a-stock.md). Reuses LineOnAStock (step, Goes, net, step_lowers, generation) as the fine-step plant inside fineStep.
 - **formal-reuse**: [lax-multi-scale-viability](lax-multi-scale-viability.md). Reuses MultiScaleViability (LaxSim, lax_kernel_of_certificate) via LaxSimBridge joining intra-span block slack onto lax simulations.
 
-**Used by:** [continuous-stochastic-alignment-reals](continuous-stochastic-alignment-reals.md) · [endogenous-detection-before-capture-lock](endogenous-detection-before-capture-lock.md) · [master-alignment-spine-and-sharpness](master-alignment-spine-and-sharpness.md) · [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md) · [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md) · [short-descriptions-by-counting](short-descriptions-by-counting.md) · [unified-drawdown-overdraw-and-aliasing](unified-drawdown-overdraw-and-aliasing.md)
+**Used by:** [continuous-stochastic-alignment-reals](continuous-stochastic-alignment-reals.md) · [endogenous-detection-before-capture-lock](endogenous-detection-before-capture-lock.md) · [master-alignment-spine-and-sharpness](master-alignment-spine-and-sharpness.md) · [reserve-coupled-reading](reserve-coupled-reading.md) · [short-descriptions-by-counting](short-descriptions-by-counting.md) · [unified-drawdown-overdraw-and-aliasing](unified-drawdown-overdraw-and-aliasing.md)
 
 <a id="sources--来源"></a>
 ### Sources

@@ -5,11 +5,14 @@
 {"name": "Becoming.GuardHorizon.Kept.start", "uses": []}
 {"name": "Becoming.GuardHorizon.Kept.trace", "uses": ["Becoming.GuardHorizon.Kept.brecOn"]}
 {"name": "Becoming.GuardHorizon.OneMoveKeeps.box_depth", "uses": []}
+{"name": "Becoming.GuardHorizon.OneMoveKeeps.box_kernel_computed", "uses": []}
 {"name": "Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length", "uses": ["Becoming.GuardHorizon.OneMoveKeeps.listed", "Becoming.GuardHorizon.OneMoveKeeps.one_in_choice_gfp", "Becoming.GuardHorizon.OneMoveKeeps.one_not_in_box_gfp", "Becoming.GuardHorizon.OneMoveKeeps.zero_in_box_gfp", "Becoming.GuardHorizon.choice_mono", "Becoming.Iteration.iter_iff_gfp", "Becoming.region_mono"]}
 {"name": "Becoming.GuardHorizon.OneMoveKeeps.listed", "uses": []}
 {"name": "Becoming.GuardHorizon.OneMoveKeeps.one_in_choice_gfp", "uses": []}
 {"name": "Becoming.GuardHorizon.OneMoveKeeps.one_not_in_box_gfp", "uses": []}
 {"name": "Becoming.GuardHorizon.OneMoveKeeps.one_viable_not_kernel", "uses": ["Becoming.GuardHorizon.OneMoveKeeps.listed", "Becoming.GuardHorizon.OneMoveKeeps.one_in_choice_gfp", "Becoming.GuardHorizon.OneMoveKeeps.one_not_in_box_gfp", "Becoming.GuardHorizon.viable_iff_closed", "Becoming.Viability.kernel_iff_gfp"]}
+{"name": "Becoming.GuardHorizon.OneMoveKeeps.steps_iff", "uses": ["Becoming.ListTests.mem_singleton_iff"]}
+{"name": "Becoming.GuardHorizon.OneMoveKeeps.unguarded", "uses": ["Becoming.GuardHorizon.OneMoveKeeps.listed", "Becoming.region_mono"]}
 {"name": "Becoming.GuardHorizon.OneMoveKeeps.zero_in_box_gfp", "uses": []}
 {"name": "Becoming.GuardHorizon.bellman_bounds_safe", "uses": ["Becoming.GuardHorizon.pathSafe_dViable", "Becoming.IntegerOrder.add_le_add_left", "Becoming.IntegerOrder.le_refl", "Becoming.IntegerOrder.le_trans"]}
 {"name": "Becoming.GuardHorizon.certificate_closed", "uses": ["Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}

@@ -1,0 +1,17 @@
+--- GridFixedPoint.lean at 68013e5032 (statements)
++++ GridFixedPoint.lean on the payload (statements)
+@@ -46,6 +46,14 @@
+ 
+ ### loop_shift
+ theorem loop_shift {X Y k : Nat × Nat} (h : Same X (plus Y k)) : Same (plus X (swap Y)) k
++
++### boundary_rim
++theorem boundary_rim {N n : Nat} (hn : 3 ≤ n) (F : NearGrid N n) :
++    Same (boundaryTurns F) (rim (bottomTurns F) (rightTurns F) (leftTurns F) (topTurns F))
++
++### boundary_cell_sum
++theorem boundary_cell_sum {N n : Nat} (hn : 3 ≤ n) (F : NearGrid N n) :
++    Same (boundaryTurns F) (cellSum N N (cellTurn (hMove F) (vMove F)))
+ 
+ ### boundary_turns_zero_of_flat
+ theorem boundary_turns_zero_of_flat {N n : Nat} (three : 3 ≤ n) (F : NearGrid N n)

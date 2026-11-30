@@ -11,7 +11,7 @@ Compiles the full import closure of `OpenOntology` cleanly across:
      `UniversalKernel`),
   4. `OpenOntology.OperatorTower` (`L3`, whitelisted Mathlib + `QuantumOperatorLayer.*` +
      `ScaleIrreducibility.OperatorBoundary`),
-  5. `OpenOntology.PeriodicTable` (`L1`–`L3` master table synthesis + 4-dimension `not_entails`),
+  5. `OpenOntology.CrossLayerCondensation` (`L1`–`L3` master table synthesis + 4-dimension `not_entails`),
   6. `OpenOntology` (package root re-export, 0 declarations),
 audits kernel environment constants (including inductive constructors), declaration hygiene,
 `MARKET_WORDS`, pre-built Mathlib whitelist, and axiom footprints, and writes
@@ -66,7 +66,7 @@ PACKAGE_MODULES = (
     "OpenOntology.ScaleCondensation",
     "OpenOntology.ContinuousCondensation",
     "OpenOntology.OperatorTower",
-    "OpenOntology.PeriodicTable",
+    "OpenOntology.CrossLayerCondensation",
     "OpenOntology",
 )
 PACKAGE_MODULE_SET = frozenset(PACKAGE_MODULES)
@@ -82,7 +82,7 @@ TAMPER_SCRIPT = PACKAGE_DIR / "test_open_ontology_tampers.py"
 REPO_ROOT = LEAN_ROOT.parents[4]
 FOUNDATION_FREEZE_FILE = REPO_ROOT / "_process" / "FOUNDATION-FREEZE-v1.json"
 FROZEN_CORE_RECEIPT = BECOMING_DIR / "becoming-verification.json"
-EXPECTED_FROZEN_CORE_RECEIPT_SHA256 = "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0"
+EXPECTED_FROZEN_CORE_RECEIPT_SHA256 = "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976"
 
 EXTERNAL_ROOTS = frozenset({"Init", "Std", "Lean", "Mathlib"})
 STANDARD_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
@@ -710,7 +710,7 @@ def layer_role_of(mod_name: str) -> str:
         return "L2-continuous-condensation"
     if mod_name == "OpenOntology.OperatorTower":
         return "L3-operator-tower"
-    if mod_name == "OpenOntology.PeriodicTable":
+    if mod_name == "OpenOntology.CrossLayerCondensation":
         return "L1-L3-periodic-table"
     return "package-root"
 
@@ -952,7 +952,7 @@ def run_verification(with_tampers: bool = False) -> dict:
         "frozen_core_receipt_verified": frozen_core_info["frozen_core_receipt_verified"],
         "frozen_core_receipt_sha256": frozen_core_info["frozen_core_receipt_sha256"],
         "source_commit": source_commit,
-        "scope": "L1-L3-constructive (Core & ScaleCondensation strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ContinuousCondensation/OperatorTower/PeriodicTable standard Mathlib axioms)",
+        "scope": "L1-L3-constructive (Core & ScaleCondensation strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ContinuousCondensation/OperatorTower/CrossLayerCondensation standard Mathlib axioms)",
         "lean_steps": sorted(lean_steps, key=lambda s: order.index(s["module"])),
         "inherited_receipts": collect_inherited_receipts(order, paths),
         "mathlib_imports": mathlib_imports,

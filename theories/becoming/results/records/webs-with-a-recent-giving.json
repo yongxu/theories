@@ -233,7 +233,7 @@
         "Becoming.RegimeMargin.Coupled.Indexed.within_below",
         "Becoming.RegimeMargin.Coupled.Relay.threshold_beyond_band"
       ],
-      "sha256": "d3f8b0ebda5495814c1c1ad54f749ccfcee5451f4c4a33015cea4e29fa74f676"
+      "sha256": "3e17a59141cc40d393186a41dd79c790736d1e3dc0ab9316a2d8596f1d74335c"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -253,7 +253,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
       "declarations": []
     }
   ],

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "id": "amounts-by-unit-matchings",
   "title": {
-    "en": "Amounts, the root's second sort: balance represented by selected unit matchings, not derived",
-    "zh": "数量为根之第二类：平衡由所选之单位配对表示，非推出"
+    "en": "Amounts, counted in a supplied unit: balance represented by selected unit matchings, not derived",
+    "zh": "数量，以所给之单位计之：平衡由所选之单位配对表示，非推出"
   },
   "kind": "theorem",
   "status": "recorded-checked",
@@ -179,7 +179,7 @@
         "Becoming.UnitMatchings.residual_pos_of_dissipates",
         "Becoming.UnitMatchings.lossless_not_dissipative"
       ],
-      "sha256": "6bcdc7f56494b6f37e2c6d7dfc6c81ab4b9c0512f6057d67c25acb68d6645772"
+      "sha256": "0b78d71bfc5ea990e6976ed536d514df5c47945e6e4eb288c623a55a3bb17ec3"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u1-balance-under-units/u1b/REVIEW-U1B.md",
@@ -214,7 +214,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
       "declarations": []
     }
   ],
@@ -231,6 +231,10 @@
     {
       "en": "31 October 2026, board item U1b (study section 481): added. U1's limited interface for amounts, the root's second sort, reviewed in U1's design and until then in scratch only, ported into one core leaf, Becoming.UnitMatchings, with structural names, what the package already states cited and not restated, U1's failures its boundary; a cross-model review of the leaf and its recheck, every finding taken.",
       "zh": "2026年10月31日，工作板条目 U1b（研究第 481 节）：增。U1 为数量（根之第二类）所立之有限接口，经 U1 之设计审阅，前此唯在草稿，移入一核心之叶 Becoming.UnitMatchings，名以结构，本包已陈者引之而不重述，U1 之不成为其界；此叶经跨模型之审及其复读，所见皆取。"
+    },
+    {
+      "en": "30 November 2026: retitled at Ren's word. 'The root's second sort' becomes 'counted in a supplied unit'; the root has one kind of symbol and the numbers are the model's. No declaration, law or hypothesis changed.",
+      "zh": "2026年11月30日：依 Ren 之言改题。「根之第二类」改为「以所给之单位计之」；根唯有一类符号，数乃模型之数。声明、律、假设皆未改。"
     }
   ]
 }

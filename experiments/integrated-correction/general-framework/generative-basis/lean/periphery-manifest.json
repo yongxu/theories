@@ -132,6 +132,34 @@
       "record": "rate-of-a-nonnegative-web-read-off-positive-profiles"
     },
     {
+      "module": "Representation.PerronGap",
+      "region": "method",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "representation/Representation/PerronGap.lean",
+      "receipt": "representation/perron-gap-verification.json",
+      "checker": "representation/check_perron_gap.py",
+      "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root"
+    },
+    {
+      "module": "Representation.PerronPrimitive",
+      "region": "method",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "representation/Representation/PerronPrimitive.lean",
+      "receipt": "representation/perron-primitive-verification.json",
+      "checker": "representation/check_perron_primitive.py",
+      "record": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step"
+    },
+    {
       "module": "SlowingDown",
       "region": "map",
       "layer": "bridges-domain",
@@ -172,6 +200,62 @@
       "receipt": "consequence-duality/dual-gluing-verification.json",
       "checker": "consequence-duality/check_dual_gluing.py",
       "record": "gluing-by-dual-witnesses"
+    },
+    {
+      "module": "KolmogorovCodes",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "description-complexity/KolmogorovCodes.lean",
+      "receipt": "description-complexity/kolmogorov-codes-verification.json",
+      "checker": "description-complexity/check_kolmogorov_codes.py",
+      "record": "partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead"
+    },
+    {
+      "module": "KolmogorovPairing",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "description-complexity/KolmogorovPairing.lean",
+      "receipt": "description-complexity/kolmogorov-pairing-verification.json",
+      "checker": "description-complexity/check_kolmogorov_pairing.py",
+      "record": "partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing"
+    },
+    {
+      "module": "LinearInternalModel",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "internal-model/LinearInternalModel.lean",
+      "receipt": "internal-model/linear-internal-model-verification.json",
+      "checker": "internal-model/check_linear_internal_model.py",
+      "record": "a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes"
+    },
+    {
+      "module": "PlaneFixedPoint",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "fixed-point/PlaneFixedPoint.lean",
+      "receipt": "fixed-point/plane-fixed-point-verification.json",
+      "checker": "fixed-point/check_plane_fixed_point.py",
+      "record": "a-continuous-map-of-the-square-to-itself-fixes-some-point"
     },
     {
       "module": "Becoming.FallibleInquiry",
@@ -325,7 +409,7 @@
       "source": "operational-space/OperationalSpace.lean",
       "receipt": "operational-space/operational-space-verification.json",
       "checker": "operational-space/check_operational_space.py",
-      "record": "universal-process-kernel-and-periodic-table"
+      "record": "universal-process-kernel-and-classicality-separations"
     },
     {
       "module": "UniversalKernel",
@@ -339,7 +423,77 @@
       "source": "universal-kernel/UniversalKernel.lean",
       "receipt": "universal-kernel/universal-kernel-verification.json",
       "checker": "universal-kernel/check_universal_kernel.py",
-      "record": "universal-process-kernel-and-periodic-table"
+      "record": "universal-process-kernel-and-classicality-separations"
+    },
+    {
+      "module": "LayerJoins.SureSafety",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/SureSafety.lean",
+      "receipt": "layer-joins/sure-safety-verification.json",
+      "checker": "layer-joins/check_sure_safety.py",
+      "record": "joins-between-the-layers"
+    },
+    {
+      "module": "LayerJoins.SharpCompatibility",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/SharpCompatibility.lean",
+      "receipt": "layer-joins/sharp-compatibility-verification.json",
+      "checker": "layer-joins/check_sharp_compatibility.py",
+      "record": "joins-between-the-layers"
+    },
+    {
+      "module": "LayerJoins.ContextJoin",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/ContextJoin.lean",
+      "receipt": "layer-joins/context-join-verification.json",
+      "checker": "layer-joins/check_context_join.py",
+      "record": "joins-between-the-layers"
+    },
+    {
+      "module": "LayerJoins.DiagonalImage",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/DiagonalImage.lean",
+      "receipt": "layer-joins/diagonal-image-verification.json",
+      "checker": "layer-joins/check_diagonal_image.py",
+      "record": "joins-between-the-layers"
+    },
+    {
+      "module": "LayerJoins.ClassicalFamilies",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/ClassicalFamilies.lean",
+      "receipt": "layer-joins/classical-families-verification.json",
+      "checker": "layer-joins/check_classical_families.py",
+      "record": "joins-between-the-layers"
     },
     {
       "module": "GenerativeViability",
@@ -398,18 +552,18 @@
       "record": "generative-viability-core"
     },
     {
-      "module": "ConcernEmergence",
+      "module": "OpenConcern",
       "region": "knowing",
       "layer": "L1-L3-constructive",
       "package": "BecomingConstructive",
-      "role": "concern-emergence-and-open-ontology-phases",
+      "role": "open-concern",
       "axiom_policy": "standard-mathlib",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "mathlib": true,
-      "source": "concern-emergence/ConcernEmergence.lean",
+      "source": "concern-emergence/OpenConcern.lean",
       "receipt": "concern-emergence/concern-emergence-verification.json",
       "checker": "concern-emergence/check_concern_emergence.py",
-      "record": "concern-emergence-and-open-ontology-phases"
+      "record": "open-concern"
     },
     {
       "module": "ProbabilisticLearning.Agnostic",

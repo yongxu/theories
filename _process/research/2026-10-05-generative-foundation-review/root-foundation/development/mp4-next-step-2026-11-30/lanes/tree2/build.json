@@ -1,0 +1,22 @@
+{
+  "tree": "/Users/ren/theories/tmp/mp-round3-2026-11-30/lanes/tree2/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-8d378aea179db078",
+  "modules": 78,
+  "ran": [
+    "Becoming.TreeSubcritical",
+    "BecomingTreeSubcriticalAxiomAudit"
+  ],
+  "reused": 77,
+  "unclean": [],
+  "audits": {
+    "Becoming.TreeSubcritical": {
+      "theorems": 7,
+      "declarations": 7,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.TreeSubcritical": 0.542,
+    "BecomingTreeSubcriticalAxiomAudit": 0.411
+  }
+}

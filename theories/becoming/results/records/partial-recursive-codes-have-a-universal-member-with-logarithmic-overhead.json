@@ -1,0 +1,255 @@
+{
+  "schema_version": 2,
+  "id": "partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead",
+  "title": {
+    "en": "Partial recursive codes as a family with a universal member"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T09:56:13+00:00",
+  "statement": {
+    "en": "Mathlib's fuelled partial recursive codes are the partial recursive functions; every primitive recursive one-to-one pairing has a universal member, the core's word' (overhead 2·size e + 1) among them; so least size K is invariant, and a certifier of n < K x is silent from 4·size s + 3."
+  },
+  "laws": [
+    {
+      "en": "Member e of the family is the partial recursive code numbered e, run with fuel by evaln; more fuel never changes an answer, and a member computes x on w exactly when x is a value of its code at w. Every member computes a partial recursive function, and every partial recursive function is computed by some member.",
+      "declarations": [
+        "KolmogorovCodes.codeRun",
+        "KolmogorovCodes.codeRun_mono",
+        "KolmogorovCodes.computes_iff_eval",
+        "KolmogorovCodes.index_partrec",
+        "KolmogorovCodes.every_partrec_has_index"
+      ]
+    },
+    {
+      "en": "For every pairing that is primitive recursive and one to one, some member is universal under it in the core's sense: it searches for the pair a word names and runs the code that pair names. The core's word and word' are both such pairings, word' through the core's size being primitive recursive.",
+      "declarations": [
+        "KolmogorovCodes.word_inj",
+        "KolmogorovCodes.word'_inj",
+        "KolmogorovCodes.primrec_word",
+        "KolmogorovCodes.primrec_size",
+        "KolmogorovCodes.size_eq_rec",
+        "KolmogorovCodes.primrec_word'",
+        "KolmogorovCodes.decodeRun",
+        "KolmogorovCodes.partrec_decodeRun",
+        "KolmogorovCodes.decodeRun_pair",
+        "KolmogorovCodes.exists_universal_of",
+        "KolmogorovCodes.exists_universal_word",
+        "KolmogorovCodes.exists_universal_word'"
+      ]
+    },
+    {
+      "en": "Under a universal member U every value has a description, so K x, the least k within which U describes x, exists (classically, by Nat.find). Under a pairing with overhead o, a description of x within k by member e gives K x ≤ k + o e, and K under U is at most K under another universal member U' plus o U'.",
+      "declarations": [
+        "KolmogorovCodes.const_computes",
+        "KolmogorovCodes.exists_described",
+        "KolmogorovCodes.K",
+        "KolmogorovCodes.K_spec",
+        "KolmogorovCodes.K_min",
+        "KolmogorovCodes.K_invariance",
+        "KolmogorovCodes.K_invariant"
+      ]
+    },
+    {
+      "en": "A member s that on input n outputs only values x with n < K x is sound in the core's sense, so under a pairing with overhead o it outputs nothing from 2·o s + 1 on: from 2s + 3 under word and from 4·size s + 3 under word'. Any one member describes at most 2ᵏ values within k bits.",
+      "declarations": [
+        "KolmogorovCodes.sound_of_K",
+        "KolmogorovCodes.chaitin_K",
+        "KolmogorovCodes.chaitin_K_word",
+        "KolmogorovCodes.chaitin_K_word'",
+        "KolmogorovCodes.few_described_codes"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Periphery: Mathlib's Nat.Partrec.Code, its evaln and its Denumerable numbering of codes; Lean's three standard axioms."
+    },
+    {
+      "en": "K is defined classically, as a least number by Nat.find; universality is relative to one of the core's pairings, and the overhead of a code is counted in its Denumerable number, for word' in that number's bit length."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "The code number's bit length is one measure of a code's size among others; that K equals the classical plain complexity up to an additive constant is a reading by the usual argument, not proved.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "The bound under word' is linear in the bit length of the certifier's code number with factor four, not that bit length plus a constant. In part in the record partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing: among Mathlib's partial recursive codes some member is universal under the length-first pairing word'' as well, and a code s sound for it outputs nothing at any n with size n + size s + 2·size(size s) + 1 ≤ n, its bit length plus logarithmic terms.",
+      "kind": "scope"
+    },
+    {
+      "en": "That K is not computable, prefix-free complexity, the halting probability, and the incompleteness of a formal theory, which needs its theorems enumerated by a member, are not stated.",
+      "kind": "scope"
+    },
+    {
+      "en": "That the core's size equals Mathlib's Nat.size is not proved.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Compiled with Lean 4.30.0-rc2 from the worktree against the pinned Mathlib, whose Computability modules were compiled to private files, and the core's scratch build: exit 0 with no output, and the axiom listing reports propext, Classical.choice and Quot.sound and no other (payload-mathlib.txt in the row's study folder). Read against the Lean by two independent AI statement reads, not reviewed by a person; its periphery checker had not run when this was written."
+  },
+  "next_delta": {
+    "en": "A formal theory whose theorems a member enumerates, giving the limit as the incompleteness of that theory."
+  },
+  "correspondence": {
+    "en": "Kleene's enumeration of the partial recursive functions with a universal function (Kleene 1938, On notation for ordinal numbers, and Introduction to Metamathematics 1952; Turing 1936 for the universal machine), in Mathlib's formalization of partial recursive codes (Carneiro 2019, Formalizing computability theory via partial recursive functions, ITP); the plain complexity K and its invariance (Solomonoff 1964; Kolmogorov 1965; Chaitin 1969); Chaitin's limit (Chaitin 1974). All locators unverified. Here the universal member decodes the core's own pairings by unbounded search, sizes are bit lengths of numbers, and the certifier is a member, not a formal theory."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Universal, Overhead, Described, Sound, word and word' are the core's definitions; K_invariance, and through it K_invariant, calls invariance; few_described_codes calls few_described; chaitin_K, chaitin_K_word and chaitin_K_word' call chaitin_limit, chaitin_limit_word and chaitin_limit_word'; word'_inj and primrec_word' call word'_succ, and size_eq_rec, through which primrec_size, calls size_succ_of_lt and size_succ_of_ge; word'_inj also calls size_bounds."
+      },
+      "interface": {
+        "output": {
+          "en": "Under a member universal for a pairing of overhead o, what e describes within k the universal member describes within k + o e, and a sound member is silent from 2·o s + 1 on."
+        },
+        "input": {
+          "en": "The family of partial recursive codes run with fuel, and the universal member under word or word' built here."
+        },
+        "conditions": {
+          "en": "Fuel monotonicity (Code.evaln_mono); soundness of s with respect to K under that universal member."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "short-descriptions-by-counting",
+      "detail": {
+        "en": "That record states no Berry or Chaitin limit; ShortDescriptions' module note names as the missing premise a decoder universal for the system's own runs with logarithmic overhead. exists_universal_word' gives one for Mathlib's codes, with overhead 2·size e + 1 in the bit length of the code number."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
+      "role": "proof",
+      "sha256": "9b6c23e49c5290092d4f494d9b9401af9c12e2a77978b64f39c82201911d625f",
+      "declarations": [
+        "KolmogorovCodes.codeRun",
+        "KolmogorovCodes.codeRun_mono",
+        "KolmogorovCodes.computes_iff_eval",
+        "KolmogorovCodes.index_partrec",
+        "KolmogorovCodes.every_partrec_has_index",
+        "KolmogorovCodes.word_inj",
+        "KolmogorovCodes.word'_inj",
+        "KolmogorovCodes.primrec_word",
+        "KolmogorovCodes.primrec_size",
+        "KolmogorovCodes.size_eq_rec",
+        "KolmogorovCodes.primrec_word'",
+        "KolmogorovCodes.decodeRun",
+        "KolmogorovCodes.partrec_decodeRun",
+        "KolmogorovCodes.decodeRun_pair",
+        "KolmogorovCodes.exists_universal_of",
+        "KolmogorovCodes.exists_universal_word",
+        "KolmogorovCodes.exists_universal_word'",
+        "KolmogorovCodes.const_computes",
+        "KolmogorovCodes.exists_described",
+        "KolmogorovCodes.K",
+        "KolmogorovCodes.K_spec",
+        "KolmogorovCodes.K_min",
+        "KolmogorovCodes.K_invariance",
+        "KolmogorovCodes.K_invariant",
+        "KolmogorovCodes.few_described_codes",
+        "KolmogorovCodes.sound_of_K",
+        "KolmogorovCodes.chaitin_K",
+        "KolmogorovCodes.chaitin_K_word",
+        "KolmogorovCodes.chaitin_K_word'"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+      "role": "proof",
+      "sha256": "0aa7a6437f124c0c37b2dfc7ab1d907de1125b6924bd6caa80482e9740b81bd9",
+      "declarations": [
+        "Becoming.DescriptionComplexity.size",
+        "Becoming.DescriptionComplexity.size_bounds",
+        "Becoming.DescriptionComplexity.size_succ_of_lt",
+        "Becoming.DescriptionComplexity.size_succ_of_ge",
+        "Becoming.DescriptionComplexity.Overhead",
+        "Becoming.DescriptionComplexity.word",
+        "Becoming.DescriptionComplexity.word'",
+        "Becoming.DescriptionComplexity.word'_succ",
+        "Becoming.DescriptionComplexity.Family",
+        "Becoming.DescriptionComplexity.FuelMonotone",
+        "Becoming.DescriptionComplexity.Computes",
+        "Becoming.DescriptionComplexity.Universal",
+        "Becoming.DescriptionComplexity.Described",
+        "Becoming.DescriptionComplexity.Sound",
+        "Becoming.DescriptionComplexity.invariance",
+        "Becoming.DescriptionComplexity.few_described",
+        "Becoming.DescriptionComplexity.chaitin_limit",
+        "Becoming.DescriptionComplexity.chaitin_limit_word",
+        "Becoming.DescriptionComplexity.chaitin_limit_word'"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-the-six-left-unproved.md",
+      "role": "provenance",
+      "sha256": "442a4fafcff3e2afd0280ebf55fc6fce8b4f48ebc7ee2d5d0501d6d681bf256a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
+      "role": "receipt",
+      "sha256": "00bf6b49a8519c73ddafe16afbf39ad50a638643ca3f9413ce840e88b69bcf2d",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DescriptionComplexity",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
+      "sha256_pointer": "/source_sha256/KolmogorovCodes",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP2, lane complexity, at Ren's word (the provenance source). The Mathlib side was built after the core was clean, Mathlib's Computability modules compiled one at a time to private files in the lane folder, with nothing written to the shared build. A first independent statement read asked for a pairing with logarithmic overhead; the universal member was then built for every primitive recursive one-to-one pairing, with word' as an instance, and the converse that every member is partial recursive was added. A second independent read asked that K's docstring mark its equality with classical plain complexity as a reading; that was done, and the axiom report was printed once and removed."
+    },
+    {
+      "en": "30 November 2026. The Lean file was placed at description-complexity/KolmogorovCodes.lean (module KolmogorovCodes) with one docstring phrase of lane wording changed, so its hash differs from the lane file's. canonical_source, the first reference and the dependency's evidence now give that path; the file and DescriptionComplexity, whose header changed by one phrase, are re-pinned, and the compile of the placed bytes is added."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the periphery receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/complexity/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, at the integrator's ask): the statement and the validation scope shortened to the record check's limit by a plain cut; no claim changed. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP4): the not-shown item on the bound's shape now says that KolmogorovPairing states the limit under the length-first pairing (record partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing). The file's landing under its checker, named in the next step, was done by train TR-30E. Nothing else in the record changed. AI-written."
+    }
+  ],
+  "text_versions": []
+}

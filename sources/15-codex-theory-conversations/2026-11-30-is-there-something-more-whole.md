@@ -213,6 +213,54 @@ What came of it (AI-written; no Lean built, no board claim). The session read th
 
 The session's reading of what remains, not proved and changing no page: his doubt and the home's sentence do not differ on a fact. Both say an amount needs something supplied, what counts as one, as continuation needs its relation and class supplied. What differs is the telling: the home concedes the unit as not yet derived, and takes the class as given. Whether that sentence should be told otherwise is his to decide; no build settles it.
 
+## "let's explore whether amounts can be derived from relations"
+
+To the fork, after the section "Amount" above had been worked in the first session and the telling of amounts brought to "counted in a supplied unit", Ren wrote (before 16:30):
+
+> let's explore whether amounts can be derived from relations
+
+What the fork did (AI-written; scratch, one file, nothing built into the package, no board claim; read by an independent reader, Opus, read-only, before it was told to him, and the file's head rewritten to that read). It read the home first: chapter 01 §8.4 to §8.6, 08 §9 and the October design on balance under units. It did not read the first session's work of the same day on amounts until the reader pointed to it, and its first telling quoted "the root's second sort", which that work had retired at his word hours earlier.
+
+It then worked on the edge the record of `World.standing_not_read_up_to_unit` leaves open, "what conservation's equation fixes of the standings in worlds with exchange", on bare courses of numbers. `StepsLeft.lean` has 7 theorems and no axioms: a level that falls by equal takes to zero, with nothing given, stands with `k` steps left at `k` times the take (`steps_left`).
+
+**The reader's verdict, taken: the file adds little to the home, and its by-product, argued and not built, answers that open edge in the negative.**
+
+- `steps_left` is the equality case of the spine's stretch balance (`Prelude.balance_over_stretch_on` with `Regulation.total_steps_const`) and the zero-anchored ratio analogue of `ScaleTypes.equally_spaced_interval_unique`. Its count comes from the step index and the step at which zero is reached; its unit is the take. "Counting units" and "counting equal steps" are one way, not two.
+- `World.modelRelations` reads a take only by its sign within a step, and its order compares standings only, so it cannot say that two takes are equal. The file's first pair of courses (levels 3, 2, 0 with takes 1, 2; levels 4, 3, 0 with takes 1, 3), made into two Worlds in which one formation drains one condition and gives nothing, would be two balanced Worlds with exchange that agree on every selected relation and whose standings have no common factor. So on that selection a reading up to a unit fails on worlds with exchange too, and would still fail with every pairwise comparison of levels and takes added. This is argued by the reader from `UnreadStandings.lean`; no such Worlds are built.
+- What the steps reading needs, that two takes are equal, is a comparison of differences. It is kept at a finer unit and is not among the selected relations.
+
+So the home's sentence stands: amounts are counted in a supplied unit, represented and not derived. 08 §9's condition, counts fixed by relations independent of them, is not met by anything here.
+
+## "Yes, build it"
+
+To the fork's question "Should I build that pair of Worlds in Lean, claimed on the board first?" Ren answered:
+
+> Yes, build it
+
+What the fork did (AI-written). It claimed row UX on main (`61133ab270`) once the queue's head was free, before any build; its filing of the section above had gone onto main under row SY's head, which it told that lander. It then built one leaf, `Becoming.UnreadUnderExchange`, alone in scratch (30 theorems, 38 declarations, no axioms), and had it read twice by independent readers (Opus, read-only) before telling him.
+
+**The claim held.** Two worlds on two relata, a condition and a formation that takes from it, each meet all eight premises of the World and have something taken: standings 2, 1, 0 with takes 1, 1, and standings 4, 1, 0 with takes 3, 1. They agree on every relation of `World.ModelRelations` and their standings have no common factor. So no reading of the selected relations that keeps agreement gives the standings up to a unit on any class of worlds holding both: not on the worlds meeting every premise, nor on those of them in which something is taken. The proof is the home's own, through `World.ratio_apart`, with the new pair in place of the still one.
+
+What the reads changed. The first found the main claim established and the head's count of premises wrong (the first version's worlds met seven, not four), and proposed the change that meets embodiment; the module was rebuilt so that both worlds meet all eight, proved with `World.Premised.of`. The second found that the result on the premised class does not need exchange (a still pair active exactly while it stands would do), so the part that needs exchange is the class with taking; that there is one pair, the squares, and not a family of relabellings; and that three premises hold only because nothing is required or given. All taken into the head.
+
+Not shown: what conservation's equation does fix in worlds with exchange; a class on which a reading up to a unit exists; that a comparison of two takes, added to the selection, would give one. The payload is the branch `claude/ux-unread-under-exchange-20261130` at `b3be6d00a9`; its registration and the home's sentences are owed and listed there, and nothing of it is on main but the row.
+
+## "Yes, register it"
+
+To the fork's question "Should I do the registration and home edits on the branch now?" Ren answered:
+
+> Yes, register it
+
+and, when the fork reported the branch committed and two steps on main waiting on another row's landing:
+
+> continue, and finish elegantly
+
+What the fork did (AI-written; in a worktree on the payload branch, nothing on main but the row and this filing). It folded the proof into the existing module, as rule 4 asks: `Becoming.UnreadStandings` gains one pair law, `World.not_read_up_to_unit_of_pair`, and both `World.standing_not_read_up_to_unit`, its statement unchanged, and the new leaf's main theorem are calls of it. It registered the leaf in the package's lists, corrected the existing module's sentences that said a reading on worlds with exchange was not ruled out, and wrote drafts of the record amendment and of the sentences for chapters 01 and 08, since a record is bound only after the batch's core run. A third independent reader (Opus, read-only) read the fold, the registration and the drafts; its findings were taken, among them one the first two readers had missed: dissipation, like three other premises, holds in these two worlds only because nothing is given. The first session, whose row AM added the neighbouring paragraphs of 01 §8.6, took the reader's words for its sentence pointing to the scale-type theorem and left that edit to this row's batch.
+
+Checked: the three touched modules built from the worktree with no axioms; four focused tests, each alone, 50 tests in all. No gate, full suite or render was run. A whole-package check ran once by mistake (the checker takes no `--help`), passed, and its receipt was discarded. The payload is `claude/ux-unread-under-exchange-20261130` at `d66319fdd1`, handed to the integrator for the next train.
+
+At his word "continue, and finish elegantly", said a second time, the edits made after the third read were given a fourth independent read (Opus, read-only), since nobody had read them. It confirmed that no statement or proof had changed, and that every sentence the home draft replaces is on main once. It corrected the sentence above about the premises: the home has its own definition of a premise binding (`World.Premise.Binds`, 01 §8.2: something meets its condition), and by it three premises bind in the two worlds (balance; only active relata taking; and dissipation, which holds whatever is taken since nothing is given), three hold vacuously because nothing is required or given (activity needing support, only active relata giving, bounded transmission), and embodiment and the census are met without binding (nothing arises; the world is finite). It also found that "a still pair active exactly while it stands" contradicts what a still world is, that one sentence about what "needs exchange" had no theorem behind it, and that two sentences of the record draft had lost "keeping agreement". All were taken. The first session then opened the scale-type theorem and added its second premise to the sentence pointing to it. After these edits the three modules were rebuilt with no axioms and three focused tests passed (22 tests); the payload is at `c9034dae5e`. These last edits, comments and drafts only, have had no read of their own.
+
 ## Where the checks are
 
 The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11), `Counted.lean` (16) and `RootJoins.lean` (5), each with its own build log, and the count in `edge-count/`, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. `UnitsCensus.lean` (9), with its build log, is there too and has no owner. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).

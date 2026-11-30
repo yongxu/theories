@@ -38,10 +38,10 @@
 
 - A positive power with positive entries does not give a positive eigenvector at a positive eigenvalue without nonnegative entries: the 1×1 matrix −1 has a positive square. Witness: `Becoming.Representation.Perron.primitive_needs_nonneg`.
 - A positive zero-th power does not give it: the 1×1 zero matrix's zero-th power is positive, and it has no positive eigenvector at a positive eigenvalue. Witness: `Becoming.Representation.Perron.primitive_needs_positive_power`.
-- The simplicity of the Perron root and its strict dominance over the other eigenvalues of a primitive web are not stated; only that every complex eigenvalue's modulus is at most the rate. Witness: `Becoming.Representation.Perron.eigen_abs_le_rate`.
+- The simplicity of the Perron root and its strict dominance over the other eigenvalues of a primitive web are not stated here; only that every complex eigenvalue's modulus is at most the rate. In part in the record every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root: strict dominance for a nonnegative matrix with a positive power, and, for a matrix with positive entries, a gap below the root and a generalized eigenspace at the root that is one line. Simplicity as a root of the characteristic polynomial, and the irreducible but imprimitive case, are not shown there either. Witness: `Becoming.Representation.Perron.eigen_abs_le_rate`.
 - That every nonnegative matrix has a nonnegative eigenvector at its rate, the reducible case, is not stated; only that a nonnegative nonzero eigenvector's eigenvalue is at most the rate. Witness: `Becoming.Representation.Perron.eigen_le_rate`.
 - That the rate is the largest eigenvalue modulus of a matrix with no positive eigenvector, Gelfand's formula, is not stated here.
-- Strict monotonicity of the rate in the entries is not stated; the settling of proportions under a primitive web is not stated. Witness: `Becoming.Representation.Perron.rate_mono`.
+- Strict monotonicity of the rate in the entries is not stated; the settling of proportions under a primitive web is not stated here. In part in the same record: for a matrix with positive entries the proportions settle at a geometric rate; for a primitive web whose entries are not all positive, settling is not stated there. Witness: `Becoming.Representation.Perron.rate_mono`.
 - That an actual structured population or coupled web acts by one fixed nonnegative matrix at every step is a correspondence the theorems do not show.
 
 **Standard boundaries:** A law of the formal model; its correspondence to actual systems is a separate obligation.
@@ -75,6 +75,8 @@ Perron's theorem for positive matrices (Perron 1907, Math. Ann. 64) and its exte
 - related, not a proved adapter: [two-kinds-breeding-into-each-other-forget-their-start](two-kinds-breeding-into-each-other-forget-their-start.md). The two-kind step in counts: there every pair of courses forgets its start, the settling of proportions this record does not state, and under the golden step no population keeps its share.
 - related, not a proved adapter: [market-protected-continuation](market-protected-continuation.md). The invariance kernel and certificates that each sublevel of a falling weighting is.
 
+**Used by:** [every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step](every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step.md) · [every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root](every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
@@ -96,6 +98,7 @@ Aliases: `Perron certificates for the rate of a nonnegative web`, `Collatz–Wie
 - 30 November 2026, payload review: the six statements were read by a reader who did not write them, verdict ready. On its low points, rate_is_spectral_radius's docstring now says that its spectral-radius reading and its primitive case are one-line compositions not stated as theorems; the duplicated eigen lemma and three proofs that repeat abs_rowsum_le are registered for later.
 - draft; status set to recorded-checked with the package receipt at landing; the bytes hashed here are lanes/perron/PerronCertificate.lean, to be copied unchanged to the canonical path, and the hash rebound if the owed bridges are added there
 - 30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/perron/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written.
+- 30 November 2026 (row MP2, at row MP's owner's yes): the not-shown items on the Perron root's simplicity and strict dominance, and on the settling of proportions, now say that row MP2's Representation.PerronGap answers them in part (record every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root). Nothing else in the record changed. AI-written.
 
 </details>
 

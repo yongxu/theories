@@ -914,7 +914,7 @@
    {
     "anchor": "theories/becoming/chapters/08-METHOD.md#known-results",
     "says": {
-     "en": "Row on loops: 'the periphery's rate decides vanishing and runaway', and 'for a nonnegative web with a positive eigenvector, which every positive or primitive web has, it is that eigenvector's eigenvalue and bounds every eigenvalue's modulus'; 'a primitive one's root is simple and strictly dominates its other eigenvalues' is listed as not yet stated."
+     "en": "Row on loops: 'the periphery's rate decides vanishing and runaway', and 'for a nonnegative web with a positive eigenvector, which every positive or primitive web has, it is that eigenvector's eigenvalue and bounds every eigenvalue's modulus' and 'every other eigenvalue of a primitive web is strictly smaller'; 'a primitive one's root is a simple root of its characteristic polynomial' is listed as not yet stated."
     },
     "role": "limit"
    },
@@ -21656,7 +21656,7 @@
   "relation": "scope",
   "agreement_of": null,
   "reading": {
-   "en": "The account has one exact form of this: count as a perfect pairing of units. Balance is represented on the grammar, 'represented and not derived', and near-definitional under the full relation. Beyond that the World's amounts are not read: 08 concedes that no reading of its selected relations gives the count. So a form of the claim holds for equal counts, and stops at amounts until that sort is derived."
+   "en": "The account has one exact form of this: count as a perfect pairing of units. Balance is represented on the grammar, 'represented and not derived', and near-definitional under the full relation. Beyond that the World's amounts are not read: 08 concedes that no reading of its selected relations gives the count. So a form of the claim holds for equal counts, and stops at amounts until the counts are fixed by relations independent of them."
   },
   "targets": [
    {
@@ -21678,7 +21678,7 @@
    {
     "anchor": "theories/becoming/chapters/08-METHOD.md#what-would-defeat-the-reading",
     "says": {
-     "en": "「The World's amounts are not: no reading of its selected relations gives the count (`World.standing_not_read`), and balance is represented, not derived」. 「Until that sort is derived from relations, this is conceded there.」"
+     "en": "「The World's amounts are not: no reading of its selected relations gives the count (`World.standing_not_read`), and balance is represented, not derived」. 「Until the counts are fixed by relations independent of them, and balance derived, this is conceded there.」"
     },
     "role": "limit"
    }
@@ -44412,7 +44412,7 @@
     "record": "amounts-by-unit-matchings",
     "anchor": "theories/becoming/chapters/01-ROOT.md#r-amounts-by-unit-matchings",
     "says": {
-     "en": "Theorem (Flow and Web; the grammar's pairing): 'Amounts, the root's second sort: balance represented by selected unit matchings, not derived.'"
+     "en": "Theorem (Flow and Web; the grammar's pairing): 'Amounts, counted in a supplied unit: balance represented by selected unit matchings, not derived.'"
     },
     "role": "neighbour"
    },
@@ -45504,7 +45504,7 @@
   "relation": "divergence",
   "agreement_of": null,
   "reading": {
-   "en": "The account refuses the blur by method: conditions are not silently amounts, and amounts are a second sort its relations do not give, which is conceded. The source's later split of conserved custody from issued authority moves nearer this, without saying why. On what blending would do, a currency with voting weight has the form of influence eroding correction in the market model: there the floor is kept only where the margin allows. One periphery model."
+   "en": "The account refuses the blur by method: conditions are not silently amounts, and amounts are numbers its selected relations do not give, which is conceded. The source's later split of conserved custody from issued authority moves nearer this, without saying why. On what blending would do, a currency with voting weight has the form of influence eroding correction in the market model: there the floor is kept only where the margin allows. One periphery model."
   },
   "targets": [
    {
@@ -45517,7 +45517,7 @@
    {
     "anchor": "theories/becoming/chapters/08-METHOD.md#what-would-defeat-the-reading",
     "says": {
-     "en": "Thesis, argued: 'The World's amounts are not: no reading of its selected relations gives the count (`World.standing_not_read`), and balance is represented, not derived'; 'Until that sort is derived from relations, this is conceded there.'"
+     "en": "Thesis, argued: 'The World's amounts are not: no reading of its selected relations gives the count (`World.standing_not_read`), and balance is represented, not derived'; 'Until the counts are fixed by relations independent of them, and balance derived, this is conceded there.'"
     },
     "role": "carries"
    },
@@ -46321,7 +46321,7 @@
   "relation": "agreement",
   "agreement_of": "thesis-or-method",
   "reading": {
-   "en": "The same honesty has a count here: each central declaration is placed once against the root's edge, most at a named distance with a reason, and amounts are named as the root's second sort. Form shared: what does not reduce is named where it stands. They part at the seam: the source hides specialization below one author surface and counts that no defect; the account states each assumption where a law depends on it."
+   "en": "The same honesty has a count here: each central declaration is placed once against the root's edge, most at a named distance with a reason, and amounts are named as numbers the model holds beside its relations. Form shared: what does not reduce is named where it stands. They part at the seam: the source hides specialization below one author surface and counts that no defect; the account states each assumption where a law depends on it."
   },
   "targets": [
    {
@@ -46336,7 +46336,7 @@
     "record": "amounts-by-unit-matchings",
     "anchor": "theories/becoming/chapters/01-ROOT.md#r-amounts-by-unit-matchings",
     "says": {
-     "en": "Theorem (Flow and Web): 'Amounts, the root's second sort'."
+     "en": "Theorem (Flow and Web): 'Amounts, counted in a supplied unit'."
     },
     "role": "neighbour"
    },
@@ -74638,7 +74638,7 @@
    "en": "At rate one the law undecides: the identity is bounded and a shear carries 1 + n, both rate one. Stated in any normed ring. In whole-number factors nothing lies between closing at once and keeping, so decay below one belongs to the periphery's damping."
   },
   "source_adds": {
-   "en": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law and no chance of extinction is stated; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. That a web's rate is its spectral radius is cited from Gelfand's formula, and shown for nonnegative webs with a positive eigenvector, every positive or primitive one among them; the Perron root's dominance is not stated."
+   "en": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law. A chance of surviving is stated for the binary tree whose links are kept independently with natural weights p and q, 0 < p + q, as a share of weighted configurations: the share joined to depth n keeps a positive floor at every depth exactly where kept outweighs dropped (tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped), and where dropped outweighs kept it falls at the mean rate 2p/(p+q) per depth, up to constants (tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants). The limit over depth, the extinction probability itself, is not stated, and no general branching process is; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. That a web's rate is its spectral radius is cited from Gelfand's formula, and shown for nonnegative webs with a positive eigenvector, every positive or primitive one among them."
   },
   "absence": null,
   "same_as": null,
@@ -75484,7 +75484,7 @@
   "relation": "agreement",
   "agreement_of": "law",
   "reading": {
-   "en": "What is carried are the finite laws the threshold arguments rest on. On every finite web whose links independent steps keep, each with its own weight, connection to a start is a rising event of the course, so connection events are positively correlated (Harris's inequality), and with one weight each one's share rises with the kept share. One tolerating formation over independent starts has a finite window in its tolerance. No law gives a critical kept share, a cluster's size or a threshold for a whole web; the per-graph neighbours, a kept set and cascades down chains of total dependence, stand beside it."
+   "en": "What is carried are the finite laws the threshold arguments rest on. On every finite web whose links independent steps keep, each with its own weight, connection to a start is a rising event of the course, so connection events are positively correlated (Harris's inequality), and with one weight each one's share rises with the kept share. One tolerating formation over independent starts has a finite window in its tolerance. On the binary tree the share joined to depth n keeps a positive floor at every depth exactly where a link's kept weight exceeds its dropped weight, with bounds of order 1/n at equal weights, the counting form of the tree's critical share one half. No law gives a critical kept share for a lattice or a whole web, or a cluster's size; the per-graph neighbours, a kept set and cascades down chains of total dependence, stand beside it."
   },
   "targets": [
    {
@@ -75492,6 +75492,14 @@
     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-rising-events-hold-together",
     "says": {
      "en": "Theorem (courses of independent steps with natural product weights, none assumed positive; one weight for the share laws; for connection, every formation listed): two rising events hold together at least as often as independence predicts, and with one weight every rising event's share is nondecreasing from p : q to p' : q' exactly where they are ordered. On a web whose links the steps keep, connection to the start is giving at the step equal to the length of a list of every formation, so connection events are positively correlated and their share rises with the kept share; one tolerating formation has a window at a margin."
+    },
+    "role": "carries"
+   },
+   {
+    "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+    "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+    "says": {
+     "en": "Theorem (the binary tree of depth n, each link kept with natural weight p or dropped with weight q, product weights; 0 < p + q for the exclusion): the share joined to depth n never rises, keeps a positive floor at every depth exactly when q < p, exceeds that floor by at most (q/p)²·(2q/(p+q))^n, and at p = q lies between 3/(n+3) and 4/(n+4). That reaching depth n is a web's connection event is a recognition."
     },
     "role": "carries"
    },
@@ -75508,7 +75516,7 @@
    "en": "Each step of the induction is the account's two-point rearrangement, with no weight assumed positive; the share order is exact, every rising event's share rising from one kept share to another exactly where the two are ordered; and under the tolerating law a cascade makes independent starts strictly correlated one step later."
   },
   "source_adds": {
-   "en": "The sharp threshold itself: a critical kept share for a whole web, its dependence on degree distribution, the giant component and size scaling, statements about limits in the web's size. Over ensembles the account states only finite laws: positive association, monotonicity in a kept share of one weight, and one formation's window."
+   "en": "The sharp threshold itself: a critical kept share for a whole web, its dependence on degree distribution, the giant component and size scaling, statements about limits in the web's size. Over ensembles the account states only finite laws: positive association, monotonicity in a kept share of one weight, one formation's window, and on the binary tree the three regimes of reaching depth n, each at every finite depth, with no limit stated."
   },
   "absence": null,
   "same_as": null,
@@ -75865,7 +75873,7 @@
   "relation": "divergence",
   "agreement_of": null,
   "reading": {
-   "en": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly at the steps that cannot be undone, exactly when no returning configuration takes such a step. It is not Conley's theorem: there is no chain recurrence, and the reading does not separate components."
+   "en": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. Counting on draws 0 and merges nothing, so a course escaping to infinity can be drawn in this sense. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations with equality and steps decided, a process has a nonincreasing reading that falls exactly at steps that cannot be undone and is zero exactly at returning configurations iff no returning configuration takes a step that cannot be undone. At a resolution ε the separation is proved as well (mutual-reach-told-apart-at-a-resolution): on listed configurations, with equality and steps decided, a reading is equal exactly where configurations reach each other, and, with the scale's order decided, it holds for the process stepping from x to anything within ε of its image, d(T x, y) ≤ ε, at every ε; what returns at a coarse ε need not return at a finer one. For a law on a covering list, assume a decided total scale preorder with a positive value, d(x,x) = 0 and d(x,y) ≤ 0 → x = y. One positive resolution isolates the points. Its strict code agrees with the law’s code on that list, falls along the law exactly off the returning set, and is equal at two points exactly when they reach one another by strict chains at every positive resolution (strict-chain-recurrence-is-return-on-listed-configurations). Return by strict chains at every positive resolution is law return. MP2’s three-point line shows the failure of the corresponding assertion for closed chains. The continuous Lyapunov function on a compact metric space remains outside these results."
   },
   "targets": [
    {
@@ -75889,6 +75897,22 @@
     "anchor": "theories/becoming/chapters/02-MAP.md#r-falling-exactly-off-what-returns",
     "says": {
      "en": "Theorem (any type; any process): with returning decided, a determined law has a reading that never rises, is 0 exactly where the configuration returns and falls exactly where it does not, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly where a step cannot be undone exactly when no configuration is a juncture for itself. 'a finite form of Conley's split, not his theorem'."
+    },
+    "role": "carries"
+   },
+   {
+    "record": "mutual-reach-told-apart-at-a-resolution",
+    "anchor": "theories/becoming/chapters/02-MAP.md#r-mutual-reach-told-apart-at-a-resolution",
+    "says": {
+     "en": "Theorem (a process on listed configurations, equality and steps decided; for chains, a law, a distance and a resolution ε): a reading never rises, falls exactly where a step cannot be undone and is equal exactly where configurations reach each other, at every ε for steps within ε of the law's image, the scale's order decided. 'a finite form, at one resolution, of Conley's chain recurrence and his separation of components, not his theorem'."
+    },
+    "role": "carries"
+   },
+   {
+    "record": "strict-chain-recurrence-is-return-on-listed-configurations",
+    "anchor": "theories/becoming/chapters/02-MAP.md#r-strict-chain-recurrence-is-return-on-listed-configurations",
+    "says": {
+     "en": "For a law on a covering list with a decided total scale preorder having a positive value, zero diagonal and d(x,y) ≤ 0 → x = y, 'the chain-recurrent set is the returning set'. The code at a positive isolating resolution falls along the law exactly off this set and separates mutual strict reach at every positive resolution."
     },
     "role": "carries"
    }

@@ -89,6 +89,43 @@
       "declarations": [
         "Becoming.WhatLasts.members_supported_of_cover"
       ]
+    },
+    {
+      "en": "A list closed under feeding in which a member requires a balanced condition throughout n steps of positive uptake, no member giving to it on those steps, leaves its level after them, plus n, at most its level at their start; the bound for a list of one that gives nothing back is its case, its proof now a call of it.",
+      "zh": "供给下闭合之列表中，若某成员在汲取为正的 n 步上全程需要一项收支平衡的条件，而无一成员在这些步上给予它，则 n 步之后该条件的水平加 n 不超过其起始水平；只有一个成员且不回馈的列表之界是其特例，其证明现为对它的一次调用。",
+      "declarations": [
+        "Becoming.WhatLasts.list_stock_bound"
+      ]
+    },
+    {
+      "en": "In a list closed under feeding whose members each consume, beyond its starting stock, a balanced condition they require throughout their stretches, and for any map of formations to kinds: a member is fed by a member of another kind where no member of its own kind gives, on its stretch, to the condition it consumes. With each formation its own kind it is the law of a feeder other than itself, now its call.",
+      "zh": "在供给下闭合、每个成员都在其区间内全程需要并消耗一项收支平衡的条件且超过其起始存量的列表中，对任一把形成映到「类」的映射：若一个成员的同类无一在它的区间内给予它所消耗的条件，则它由另一类的成员供给。这是对「自内而来的给予者」之律的一种读法：该律找到的给予者给出正的数量，故不在任何被排除给予的类之中。以每个形成自为一类，这就是「由自身以外者供给」之律，现为对它的一次调用。",
+      "declarations": [
+        "Becoming.WhatLasts.GivenFromWithin.other_kind_feeder",
+        "Becoming.WhatLasts.members_fed_by_other_kinds"
+      ]
+    },
+    {
+      "en": "Under the same premises every member is reached from a loop of feeding whose consecutive members are of different kinds, and every loop of such edges has members of two kinds; the loop of distinct formations is the case of each formation its own kind.",
+      "zh": "在同样的前提下，每个成员都由一个相邻成员异类的供给环所达及，而每个由这种边构成的环都有两类成员；由不同形成组成的环是「每个形成自为一类」的特例。",
+      "declarations": [
+        "Becoming.WhatLasts.lasting_composition_kinds_loop",
+        "Becoming.WhatLasts.kinds_feeding_loop_has_two_kinds"
+      ]
+    },
+    {
+      "en": "Under the same premises, read with a member's kind as the condition it consumes: where no member gives to the condition it consumes on the stretch of a member consuming the same condition, a nonempty list has two members consuming different conditions.",
+      "zh": "在同样的前提下，以成员所消耗的条件为其类：若无一成员在消耗同一条件之成员的区间内给予自己所消耗的条件，则非空列表中有两个成员消耗不同的条件。",
+      "declarations": [
+        "Becoming.WhatLasts.lasting_composition_two_needs"
+      ]
+    },
+    {
+      "en": "Witness (Trio): three formations, two consuming one condition and the third another, each taking a unit a step, the third giving two to the first condition and one of the two giving one to the second, both levels staying at one. The flow balances, the two are distinct and alike in what they consume, and each member is fed by one consuming a different condition.",
+      "zh": "见证（三者之例）：三个形成，其二消耗同一条件，其三消耗另一条件，各自每步取一单位；第三者给第一条件两单位，前二者之一给第二条件一单位，两个水平都保持为一。流收支平衡，那二者彼此不同而所消耗者相同，且每个成员都由消耗不同条件者供给。",
+      "declarations": [
+        "Becoming.WhatLasts.Trio.fed_across_kinds"
+      ]
     }
   ],
   "hypotheses": [
@@ -152,6 +189,11 @@
       "en": "How parts first come to live as one composition is not shown.",
       "zh": "部分如何最初结合而共同生存为一个组合，此处未予说明。",
       "kind": "scope"
+    },
+    {
+      "en": "A kind is any map of formations, here the condition a member consumes, not a form or role; two kinds is a lower bound under a premise barring same-kind giving. Harmony is not defined, and nothing new is shown to arise from difference.",
+      "zh": "「类」是形成上的任一映射，此处即成员所消耗的条件，非形态或角色；两类是排除同类给予之前提下的下界。未定义「和」，也未证明有新者因相异而生起。",
+      "kind": "scope"
     }
   ],
   "counterexamples": [
@@ -182,12 +224,12 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree receipt and source bindings are pending. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.",
-    "zh": "暂存构建已编译 Becoming.WhatLasts：40 项定理、50 项声明，公理列表均为空（tmp/ev18-1130/join/BUILD.json）。合并树的回执与源码绑定待补。"
+    "en": "The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report. That receipt binds the EV18 sources. Rows EV20 and EV21 have since extended Becoming.WhatLasts (59 theorems, 74 declarations) and Becoming.FiniteCycles; they were compiled by EV21's scratch build, and the receipt for the present source hashes is left to the next train.",
+    "zh": "暂存构建已编译 Becoming.WhatLasts：40 项定理、50 项声明，公理列表均为空（tmp/ev18-1130/join/BUILD.json）。合并树核心回执 `20261130T063548.155827Z` 绑定所引各核心模块的源码哈希，自撰公理为空。该回执绑定的是 EV18 的源码。此后 EV20 与 EV21 扩展了 Becoming.WhatLasts（59 项定理、74 项声明）与 Becoming.FiniteCycles，由 EV21 暂存构建编译；当前源码哈希的回执留待下一班列车。"
   },
   "next_delta": {
-    "en": "Loops in time rather than with time collapsed; how parts first come to live as one composition; whether draining and renewing exhaust the courses at a horizon.",
-    "zh": "时间中的环，而非时间折叠后的环；部分如何最初结合为一个组合；在某时界，耗尽与更新是否穷尽所有进程。"
+    "en": "Whether draining and renewing exhaust the courses at a horizon; loops of compositions, where a whole fed through a loop is itself a member of a larger one. Loops in time are in what-lasts-closes-loops-in-time.",
+    "zh": "在某时界，耗尽与更新是否穷尽所有进程；组合之环：经由一个环供给的整体本身又是更大组合的成员。时间中的环见 what-lasts-closes-loops-in-time。"
   },
   "correspondence": {
     "en": "A composition is any finite list of formations on one flow: the members of a metabolic network, the species of an ecosystem, the parts of a training. To read the theorem on one, a reader must recognise that nothing outside the list gives to the conditions its members require, and that each member consumes its condition over a stretch longer than the condition's stock. The loop of feeding then corresponds to the closure studied as autocatalytic sets (Kauffman) and reflexively autocatalytic, food-generated sets (Hordijk and Steel), here without a catalysis relation and with time collapsed.",
@@ -298,6 +340,13 @@
   ],
   "related": [
     {
+      "id": "what-lasts-closes-loops-in-time",
+      "detail": {
+        "en": "The loop in time: where consumed conditions fall by less than w across w steps, every window of length·w steps of the stretch holds a loop of feeding at strictly increasing steps.",
+        "zh": "时间中的环：被消耗条件在 w 步内下降少于 w 时，区间内每个 length·w 步的窗口都含一个环节步次严格递增的供给之环。"
+      }
+    },
+    {
       "id": "a-certified-drain-lets-nothing-outlast-its-stock",
       "detail": {
         "en": "The negative counterpart: on a condition a drain is certified on, no one's giving carries consumption beyond the stock.",
@@ -316,7 +365,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "c699ad618461a319a1247815b0db2bf29e42422baca0d86608cc90548b4b5362",
+      "sha256": "c257ec3d7f629b2ceda57cc2e988c6506fc44115ce67a74dd08d78febdffa6dc",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin",
         "Becoming.WhatLasts.Feeds",
@@ -341,13 +390,20 @@
         "Becoming.WhatLasts.singleton_attains_bound",
         "Becoming.WhatLasts.pair_lasts_without_self_return",
         "Becoming.WhatLasts.steady_pair_two_member_loop",
-        "Becoming.WhatLasts.members_supported_of_cover"
+        "Becoming.WhatLasts.members_supported_of_cover",
+        "Becoming.WhatLasts.list_stock_bound",
+        "Becoming.WhatLasts.GivenFromWithin.other_kind_feeder",
+        "Becoming.WhatLasts.members_fed_by_other_kinds",
+        "Becoming.WhatLasts.lasting_composition_kinds_loop",
+        "Becoming.WhatLasts.kinds_feeding_loop_has_two_kinds",
+        "Becoming.WhatLasts.lasting_composition_two_needs",
+        "Becoming.WhatLasts.Trio.fed_across_kinds"
       ]
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
       "role": "proof",
-      "sha256": "70cb7ae0c3b6eafab8f043dbb9339667c018e656cbb3eec0d85d62ad15c4ffbb",
+      "sha256": "3c5088d5c3868c128700b86fd4cc6aa3364094b12a65c342d5e43db34a53b479",
       "declarations": [
         "Becoming.FiniteCycles.StepIn",
         "Becoming.FiniteCycles.PathIn",
@@ -381,7 +437,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
       "declarations": []
     }
   ],
@@ -416,6 +472,18 @@
     {
       "en": "30 November 2026. At Ren's word \"no toy work … finish elegantly\", the general finite cycle law moved from WhatLasts into Becoming.FiniteCycles below Centers, and Centers' returning reach became its case; declarations re-pointed.",
       "zh": "2026年11月30日，依 Ren“不做玩具式工作……优雅收尾”之言，一般有限环定理由 WhatLasts 移入 Centers 之下的 Becoming.FiniteCycles，Centers 的回返可及成为其情形；声明随之改指。"
+    },
+    {
+      "en": "30 November 2026. Row EV20 answered this record's first next step, loops in time, in a record of its own; next steps and validation scope brought up to date.",
+      "zh": "2026年11月30日，EV20 以单独记录回答了本记录的第一个下一步“时间中的环”；下一步与验证范围随之更新。"
+    },
+    {
+      "en": "30 November 2026, row WAY2. At Ren's word \"please address them elegantly\", the list form of the stock bound and the kind forms of the feeder and loop laws were added in Becoming.WhatLasts, with a three-formation witness; singleton_stock_bound, GivenFromWithin.other_feeder, members_fed_by_others and distinct_feeding_loop_has_two_members became calls of them, their statements unchanged.",
+      "zh": "2026年11月30日，WAY2 行。依 Ren 之言 \"please address them elegantly\"，在 Becoming.WhatLasts 中加入存量之界的列表形式、供给者与环二律的「类」形式，以及一个三形成的见证；singleton_stock_bound、GivenFromWithin.other_feeder、members_fed_by_others 与 distinct_feeding_loop_has_two_members 成为对它们的调用，陈述不变。"
+    },
+    {
+      "en": "30 November 2026. Row WAY2 withdrew these list and kind laws from its own payload and gave them to row EV22, since its kind is the grouping of the wholes row EV21 added; row EV22 placed them beside the wholes, unchanged.",
+      "zh": "2026年11月30日，WAY2 从其自身载荷中撤出这些列表与「类」的定律并交给 EV22，因为其「类」即 EV21 所加整体之分组；EV22 将其原样置于整体之旁。"
     }
   ]
 }

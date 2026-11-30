@@ -41,9 +41,9 @@
 - Without holding, a one-state regulator whose blanket detects the world stays in one list beside a world that never returns. Witness: `Becoming.RequisiteVariety.held_needed`.
 - That a regulator meeting every premise uses what it senses: the counter that meets them ignores it and holds because its start is aligned with the world's. Witness: `Becoming.RequisiteVariety.Ramp.law`.
 - Conant and Ashby's good regulator theorem: neither optimality nor simplicity of a regulator is stated.
-- The internal model principle with an autonomous exosystem: here the world's step takes the regulator's active part, with no linear systems and no robustness.
+- The internal model principle with an autonomous exosystem: here the world's step takes the regulator's active part, with no linear systems and no robustness. In part in the record a-held-regulator-runs-by-itself-and-the-world-is-read-off-it: where the sensed value stays fixed the regulator's parts run by one map of their own, and, where the blanket also detects the world, for a world that steps by itself, with the regulator's parts listed and their equality decided, the regulator's step on the states it reaches factors through a constructed reading into the world's step. Sufficiency, robustness and linear systems are not shown there either.
 - Ashby's entropy form, probability, or variety engineering by amplifying and attenuating.
-- A function from the regulator's parts to the world's part: only the relation on held configurations is proved, and none is constructed.
+- A function from the regulator's parts to the world's part: only the relation on held configurations is proved here, and none is constructed. In part in the same record: where the blanket detects the world, the sensed value is held, and the regulator's parts are listed with their equality decided, a function built by search gives the world's part at each held step from the regulator's state at that step; for a regulator that is not listed none is constructed.
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision.
 
@@ -86,6 +86,8 @@ Ashby's law of requisite variety (Ashby 1956, An Introduction to Cybernetics, ch
 - related, not a proved adapter: [readings-a-response-needs](readings-a-response-needs.md). There requisite variety is read as telling apart the disturbances that need different responses; here the count of it is proved.
 - related, not a proved adapter: [readings-within-what-they-read](readings-within-what-they-read.md). Its finite-stock law and the unlisted regulator both call the kernel's stock exhaustion.
 
+**Used by:** [a-held-regulator-runs-by-itself-and-the-world-is-read-off-it](a-held-regulator-runs-by-itself-and-the-world-is-read-off-it.md) · [a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle](a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
@@ -108,6 +110,7 @@ Aliases: `Requisite variety, and the model a held regulator carries`, `Ashby's c
 - 30 November 2026. Row MP, lane variety, at Ren's word on the mathematics and logic gaps ('let's add them all'): a scout checked Kernel/FiniteCounting and ReadingLoop first; an implementer built the module; a critic's six findings (F1 to F6) and a second reader's six (N1 to N6) were each pushed to the end or fixed, and a confirming read's three wording points were taken; nothing was found false. The kernel product law joining the count with Landauer's by proof term is registered, not written (lane REGISTER item 2).
 - draft; status set to recorded-checked with the core receipt at landing
 - 30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/variety/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written.
+- 30 November 2026 (row MP2, at row MP's owner's yes): the not-shown items on the internal model principle with a world that steps by itself, and on a function from the regulator's parts to the world's part, now say that row MP2's InternalModel answers them in part (record a-held-regulator-runs-by-itself-and-the-world-is-read-off-it). Nothing else in the record changed. AI-written.
 
 </details>
 

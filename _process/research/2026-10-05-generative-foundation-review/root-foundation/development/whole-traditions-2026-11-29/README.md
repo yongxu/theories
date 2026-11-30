@@ -197,12 +197,12 @@ The tools are [`tools/fetch_tier_a.py`](tools/fetch_tier_a.py) and [`tools/verif
 
 Ren on 30 November: "long horizon, elegant outcome, please, finish". In the reading filed at [`2026-11-30-long-horizon-elegant-outcome-finish.md`](../../../../../../sources/15-codex-theory-conversations/2026-11-30-long-horizon-elegant-outcome-finish.md), finishing row WT means a payload branch for the integrator's next train. The branch is `claude/whole-traditions-20261130`.
 
-**What it carries:**
-- the six modules at their package paths;
-- their registration: the root imports, the package README, the CORE list, the architecture counts and `regions.json`;
-- a record draft and a home-section draft per module, in `lean/<lane>/`. An [independent read](DRAFT-READER.md) signed each, and its fixes are applied.
+**What landed.** Train TR-30B (main `93b628111`) carried five core leaves, six records and six home paragraphs. It also carried `OneEndWhateverOrder`, registered as an instance, because its sink-triangle witness imported `PlaceTransitionNets`, a module of the instance ring, and a core module may not import one.
 
-All six modules and the root compile clean, with empty axiom reports, in a scratch build from the branch. The core run, the proof-uses step, the records and the home sections are the batch's.
+**The second payload** (branch `claude/wt-split-renames-20261130`) puts each part where it belongs:
+- Newman's lemma returns to the core.
+- The triangle becomes the instance `SinkTriangleFirings`, which reads the lemma on a net.
+- `NamesLostInATotal`'s three names with a word of exchange are renamed at what they state: `addedRate`, `cleared_adds_per_period`, `retained_adds_once`. "Charge" stays where it belongs, in the reading of Huang's levies.
 
 **How each lands under board rule 9.** Each lands as a leaf, its reason given on its README row:
 - `StandpointReports` derives the Boolean instance of `Contextual.glues_iff_agree`, but the general gluing law is not its case.

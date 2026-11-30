@@ -1,0 +1,144 @@
+{
+  "schema_version": 2,
+  "id": "separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice",
+  "title": {
+    "en": "Separating propositionally decided equivalences and two-valued unique choice on listed types"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "statement": {
+    "en": "In each universe, the principle that every propositionally decided equivalence on every listed type has natural-number labels equal exactly on related pairs is equivalent to the principle that every total, single-valued Boolean relation on every listed type has a selecting function."
+  },
+  "laws": [
+    {
+      "en": "In each universe the following principles are equivalent over all types S with a covering list. Every equivalence R with ∀ x y, R x y ∨ ¬ R x y has some v : S → Nat with ∀ x y, v x = v y ↔ R x y. Every G : S → Bool → Prop with exactly one Boolean value at each x has some f : S → Bool with ∀ x, G x (f x).",
+      "declarations": [
+        "Becoming.ConleyListed.ListedSeparation",
+        "Becoming.ConleyListed.ListedBoolChoice",
+        "Becoming.ConleyListed.choice_of_separation",
+        "Becoming.ConleyListed.separation_of_choice",
+        "Becoming.ConleyListed.separation_iff_bool_choice"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Both principles quantify over every S : Type u with a list all and every : ∀ x, x ∈ all, in the same universe u; no decided equality of S. Both conclusions are existence statements in Prop."
+    },
+    {
+      "en": "Given separation, use the equivalence of sharing a G-value. The empty list gives a vacuous selector. For a nonempty list, compare each point’s code to the head’s and use the head’s Boolean or its opposite. Conversely, two-valued unique choice on the listed pairs gives decisions as data, and ConleyResolution.separating_iff_decided supplies the labels."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Whether either listed principle holds without Classical.choice remains open here. The equivalence supplies neither principle unconditionally and proves no unprovability result.",
+      "kind": "scope"
+    },
+    {
+      "en": "The equivalence gives no comparison with weak excluded middle on equality.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation"
+  ],
+  "validation_scope": {
+    "en": "The guarded lane build of Becoming.ConleyListed reported 18 theorems, 27 declarations, no warnings and empty axiom reports (build.json). The reader checked both implications and the universe-wide quantifiers and confirmed the revised proofs. The header and calibration docstring were edited after confirmation; this draft review compared the current source with the claims. The row's joint scratch build (payload-scratch-build.json) built the bytes hashed here: the same counts, no unclean module, empty axiom reports."
+  },
+  "next_delta": {
+    "en": "Bind the integrated core receipt to the checked source. Then place the listed principle among the core's other calibrations, against weak excluded middle on equality and the limited principles LPO and LLPO."
+  },
+  "correspondence": {
+    "en": "The general unique-choice principle takes a total relation with a unique value at each input to a function selecting those values. Here the inputs have a covering list and the output is Boolean. The theorem characterizes this restricted principle by the existence of natural-number class labels for every propositionally decided equivalence on every listed type in the same universe."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConleyListed.lean",
+  "aliases": [
+    "Becoming.ConleyListed.separation_iff_bool_choice"
+  ],
+  "dependencies": [
+    {
+      "id": "mutual-reach-told-apart-at-a-resolution",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "For an equivalence on a listed type, separation_of_choice applies ConleyResolution.separating_iff_decided to the decision data obtained by choosing Booleans on the listed pairs."
+      }
+    },
+    {
+      "id": "tests-fix-likeness-where-determined",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "separation_of_choice lists the pairs by pairsOf and mem_pairsOf."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "processes-represented-both-ways",
+      "detail": {
+        "en": "There unique choice on one carrier is what a functional total relation needs to be a law's step, and is not assumed."
+      }
+    },
+    {
+      "id": "falling-exactly-off-what-returns",
+      "detail": {
+        "en": "On a listed type with decidable apartness, each law admits a nonincreasing reading that falls exactly at nonreturning points and is zero exactly at points whose return cannot be refuted."
+      }
+    },
+    {
+      "id": "strict-chain-recurrence-is-return-on-listed-configurations",
+      "detail": {
+        "en": "The companion result obtains decidable configuration equality from decided scale comparison, zero diagonal and a positive isolating resolution."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConleyListed.lean",
+      "role": "proof",
+      "sha256": "250d1bf6eee191349226c5ba9ac493ea159acf65da9839544ec4ca0b3f877cfd",
+      "declarations": [
+        "Becoming.ConleyListed.ListedBoolChoice",
+        "Becoming.ConleyListed.ListedSeparation",
+        "Becoming.ConleyListed.choice_of_separation",
+        "Becoming.ConleyListed.separation_iff_bool_choice",
+        "Becoming.ConleyListed.separation_of_choice"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
+      "role": "provenance",
+      "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConleyListed.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ConleyListed",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP4's conley2 lane took up the general separation question raised by row MP2 at Ren’s request to go on to what stays unproved. A GPT Astra implementer wrote the module against the frozen targets. An independent reader confirmed the proofs. The final docstring and draft distinguish the equivalence of the listed principles from either principle’s unconditional validity."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/conley2/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

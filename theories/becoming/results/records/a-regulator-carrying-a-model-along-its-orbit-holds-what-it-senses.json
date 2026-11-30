@@ -1,0 +1,332 @@
+{
+  "schema_version": 2,
+  "id": "a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses",
+  "title": {
+    "en": "A regulator carrying a model along its own orbit holds what it senses"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "statement": {
+    "en": "From a matching sensor and world, a model that commutes with the world step and keeps the sensor fixed on the frozen orbit decodes the world from step zero and holds the sensor. With detection, decidable regulator equality and window listing, such a match and model at step one characterize holding."
+  },
+  "laws": [
+    {
+      "en": "On a blanketed law, let m send the regulator's internal and active parts to a world part. Where a start senses o, its world part is m of its parts, and along the frozen orbit from its parts the world's step from o at m is m of the next iterate and the sensory step from o at m is o, the course senses o at every step from step 0 and its world part at step k is m of the k-th iterate; the all-states form is its case.",
+      "declarations": [
+        "Becoming.InternalModelSufficiency.ModelAlong",
+        "Becoming.InternalModelSufficiency.holds_of_model_along",
+        "Becoming.InternalModelSufficiency.holds_of_model",
+        "Becoming.InternalModelSufficiency.follower_holds_and_decodes",
+        "Becoming.InternalModel.frozen",
+        "Becoming.InternalModel.step_agentParts"
+      ]
+    },
+    {
+      "en": "With matching starts and a copying sensor, the constant true model commutes with the identity world step, yet the sensor leaves false at one. The constant false model keeps the modelled sensor false with a flipping world, yet the actual sensor leaves false at two. Neither course holds false. On the latch both equations hold everywhere, yet changing either initial match alone makes the sensor true at one.",
+      "declarations": [
+        "Becoming.InternalModelSufficiency.Walls.copySensor",
+        "Becoming.InternalModelSufficiency.Walls.sensor_equation_needed",
+        "Becoming.InternalModelSufficiency.Walls.world_equation_needed",
+        "Becoming.InternalModelSufficiency.Walls.latch",
+        "Becoming.InternalModelSufficiency.Walls.initial_matches_needed"
+      ]
+    },
+    {
+      "en": "On every blanketed law, where a course senses o at step 1, m of its parts there is its world part there, and both equations hold along the frozen orbit from those parts, the course holds o and m of the k-th iterate is its world part at step 1 + k, for every k.",
+      "declarations": [
+        "Becoming.InternalModelSufficiency.holds_of_model_from_one",
+        "Becoming.InternalModel.course_one_add"
+      ]
+    },
+    {
+      "en": "Where the blanket's course fixes the world's start, equality on internal and active parts is decided and lists is and as hold them at steps 1 + n for n ≤ is.length * as.length, a course holds o exactly when it senses o at step 1 and some m gives its world part at step 1 and meets both equations along the frozen orbit from there. Forward, m is the listed search decoder; the world may read the sensed and active parts.",
+      "declarations": [
+        "Becoming.InternalModelSufficiency.held_iff_model_from_one",
+        "Becoming.InternalModel.listedModel",
+        "Becoming.InternalModel.listed_model_decodes",
+        "Becoming.InternalModel.held_runs_frozen"
+      ]
+    },
+    {
+      "en": "Two blanketed laws with equal internal and active steps, over any two world types, have one frozen map at each sensed value. Where both fix their world's start and starts with equal internal, active and sensed parts each hold o, a return of the frozen orbit from step 1, from iterate i after k steps, gives in both worlds the part at step 1 + (i + n + k) equal to that at step 1 + (i + n), for every n.",
+      "declarations": [
+        "Becoming.InternalModelSufficiency.frozen_eq_of_regulator_steps",
+        "Becoming.InternalModelSufficiency.same_parts_at_one",
+        "Becoming.InternalModelSufficiency.both_worlds_return",
+        "Becoming.InternalModelSufficiency.both_worlds_return_from_common_start",
+        "Becoming.InternalModel.world_returns"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The core uses no axioms. The part types lie in Lean’s Type. Only the construction from holding to a model in the equivalence requires decidable equality of the internal and active parts."
+    },
+    {
+      "en": "A blanketed law of internal, sensory, active and external parts with discrete synchronous steps; the held quantity is the whole sensory part, and holding is its being one value at every step after the start."
+    },
+    {
+      "en": "For sufficiency: a start that senses the value and whose world part is the model of its parts (at step 0, or at step 1 in the form from one), and the two step equations along the frozen orbit from there."
+    },
+    {
+      "en": "For the model constructed from holding, equal blanket histories must imply equal initial world parts, and the lists must cover both regulator parts through the stated window. For the shared return, both blankets must detect, both courses must hold the same value, the regulator step functions must agree, and the regulator parts and sensor must agree initially."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "That commuting alone ensures holding the target value from a matching start: with the identity world and constant true model, the sensor leaves false at step one.",
+      "kind": "non-implication",
+      "witness": "Becoming.InternalModelSufficiency.Walls.sensor_equation_needed"
+    },
+    {
+      "en": "That keeping the modelled sensor fixed alone ensures holding from a matching start: with the flipping world and constant false model, the sensor leaves false at step two.",
+      "kind": "non-implication",
+      "witness": "Becoming.InternalModelSufficiency.Walls.world_equation_needed"
+    },
+    {
+      "en": "That the two equations ensure holding when either initial match is dropped: the latch senses true at one after changing only the initial sensor or only the initial world.",
+      "kind": "non-implication",
+      "witness": "Becoming.InternalModelSufficiency.Walls.initial_matches_needed"
+    },
+    {
+      "en": "Existence of a total model for an arbitrary held, detecting regulator from decidable equality of its parts alone.",
+      "kind": "scope"
+    },
+    {
+      "en": "How a regulator acquires a model or reaches a matching start.",
+      "kind": "scope"
+    },
+    {
+      "en": "The internal model principle of Francis and Wonham: no linear systems, no structural stability, and no holding under perturbation of the law.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "The final guarded scratch build of the Init-only module reported 27 theorems, 41 audited declarations, no warnings and empty axiom reports. The independent AI reader gave a statement review and a confirmation review, then checked the final Nat-world revision while drafting the records. The receipt is for the module build. It does not certify a full core run, gate or human review."
+  },
+  "next_delta": {
+    "en": "Join this form to the linear internal model on the Mathlib side, and prove a robust form: a model that keeps the sensed value under every law in a neighbourhood of the world's law."
+  },
+  "correspondence": {
+    "en": "Reading [AI]. The comparison with the internal model principle of Francis and Wonham (1976, Automatica 12(5), locator unverified) concerns exact regulation on one deterministic course. A modelled world and a sensor matching at one, with both equations along the frozen orbit, suffice for holding. Conversely, detection, decidable equality of the regulator parts and lists covering the actual window yield such a model from holding. The map takes values in the world type. The proof does not require it to cover that type. For two detecting blankets with equal regulator steps, a common regulator and sensor start and courses holding the same value, each frozen return constrains both worlds. Linear systems and structural stability under perturbations lie outside this result."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean",
+  "aliases": [
+    "A regulator carrying a model along its own orbit holds what it senses",
+    "internal model principle, deterministic sufficiency form",
+    "Becoming.InternalModelSufficiency.holds_of_model_along",
+    "Becoming.InternalModelSufficiency.held_iff_model_from_one",
+    "Becoming.InternalModelSufficiency.both_worlds_return_from_common_start"
+  ],
+  "dependencies": [
+    {
+      "id": "a-held-regulator-runs-by-itself-and-the-world-is-read-off-it",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The laws are stated on its frozen map; holds_of_model_along calls step_agentParts; the equivalence's forward direction calls listed_model_decodes and held_runs_frozen and takes listedModel as the model; holds_of_model_from_one calls course_one_add; both_worlds_return calls world_returns twice; the Follower test uses its law and xorB_self."
+      },
+      "interface": {
+        "output": {
+          "en": "Under holding and detection, with the parts listed on the window and equality decided, the listed search decoder gives the world's part at step 1 + k from the k-th frozen iterate."
+        },
+        "input": {
+          "en": "The course and its lists; the decoder taken as the model m."
+        },
+        "conditions": {
+          "en": "Holding, detection, the lists on the window and decided equality on the internal and active parts."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean"
+      }
+    },
+    {
+      "id": "the-markov-blanket-as-a-coupling-structure",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The laws are stated on Blanket.Blanketed, its step and course; the inductions carry the steps by Blanket.congr3."
+      },
+      "interface": {
+        "output": {
+          "en": "A blanketed law's step, whose internal and active parts read no external part."
+        },
+        "input": {
+          "en": "Each step of the course from the start."
+        },
+        "conditions": {
+          "en": "None beyond the blanketed law."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle",
+      "detail": {
+        "en": "Universal total decoding for held, detecting blankets with decidable regulator equality implies LPO."
+      }
+    },
+    {
+      "id": "a-formations-couplings-as-its-blanket",
+      "detail": {
+        "en": "The regulator's parts are read with its BlanketCouplings.agentParts; none of that record's laws is called."
+      }
+    },
+    {
+      "id": "requisite-variety-and-the-held-regulator",
+      "detail": {
+        "en": "This record uses its definitions HeldAt and Detects. The sufficiency proof itself calls no theorem from that record directly."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean",
+      "role": "proof",
+      "sha256": "5555ffcfd1be2bd1f8b0a071fcfd94cd65f923267b996a17f71bc4cc55093529",
+      "declarations": [
+        "Becoming.InternalModelSufficiency.ModelAlong",
+        "Becoming.InternalModelSufficiency.holds_of_model_along",
+        "Becoming.InternalModelSufficiency.holds_of_model",
+        "Becoming.InternalModelSufficiency.follower_holds_and_decodes",
+        "Becoming.InternalModelSufficiency.Walls.copySensor",
+        "Becoming.InternalModelSufficiency.Walls.sensor_equation_needed",
+        "Becoming.InternalModelSufficiency.Walls.world_equation_needed",
+        "Becoming.InternalModelSufficiency.Walls.latch",
+        "Becoming.InternalModelSufficiency.Walls.initial_matches_needed",
+        "Becoming.InternalModelSufficiency.holds_of_model_from_one",
+        "Becoming.InternalModelSufficiency.held_iff_model_from_one",
+        "Becoming.InternalModelSufficiency.frozen_eq_of_regulator_steps",
+        "Becoming.InternalModelSufficiency.same_parts_at_one",
+        "Becoming.InternalModelSufficiency.both_worlds_return",
+        "Becoming.InternalModelSufficiency.both_worlds_return_from_common_start"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModel.lean",
+      "role": "proof",
+      "sha256": "7b8f9d1939aa89bad9bfc212a716bf3514b5cfc888908d0df5466fc4b84befa0",
+      "declarations": [
+        "Becoming.InternalModel.frozen",
+        "Becoming.InternalModel.step_agentParts",
+        "Becoming.InternalModel.course_one_add",
+        "Becoming.InternalModel.held_runs_frozen",
+        "Becoming.InternalModel.world_returns",
+        "Becoming.InternalModel.listedModel",
+        "Becoming.InternalModel.listed_model_decodes",
+        "Becoming.InternalModel.Follower.law",
+        "Becoming.InternalModel.Follower.start",
+        "Becoming.InternalModel.Follower.xorB_self"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean",
+      "role": "proof",
+      "sha256": "d7e1bbd5cf21f63f17b6eac1d69c72e8d1bd7a725609a0b2b93df8ba13499e90",
+      "declarations": [
+        "Becoming.RequisiteVariety.HeldAt",
+        "Becoming.RequisiteVariety.Detects"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
+      "role": "proof",
+      "sha256": "772cdae63f20f6ec5c42f84f090ebc4978083d4e00159e6aa9421d7b8a335458",
+      "declarations": [
+        "Becoming.Blanket.Blanketed",
+        "Becoming.Blanket.Parts",
+        "Becoming.Blanket.Blanketed.step",
+        "Becoming.Blanket.Blanketed.course",
+        "Becoming.Blanket.congr3"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BlanketCouplings.lean",
+      "role": "proof",
+      "sha256": "4e68578cf22b521c3117c2027ed48918ec9c5ee4fe95fe633f07aa700d0ede74",
+      "declarations": [
+        "Becoming.BlanketCouplings.agentParts"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
+      "role": "proof",
+      "sha256": "9cbe2ac442a85f43a4f5208540bb543d427ae5bf311d3ac9d316100cbff85501",
+      "declarations": [
+        "Becoming.Law.orbit",
+        "Becoming.Law.orbit_add"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.InternalModelSufficiency",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModel.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.InternalModel",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RequisiteVariety",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Blanket",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BlanketCouplings.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.BlanketCouplings",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Recurrence",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. For row MP4 imp2, a GPT Astra implementer wrote the module against the frozen targets on row MP2's InternalModel. An independent Opus reader made eight findings in the statement review and two in the confirmation review. All were addressed. The reader checked the final Nat-world change while drafting the records, and the implementer independently checked the drafts against the final source."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/imp2/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

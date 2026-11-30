@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 1 | 1 | 1 | 0 | 2 | 0 | 0 | 0 of 2 |
+| 3 | 2 | 2 | 2 | 0 | 2 | 1 | 0 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -27,4 +27,15 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="arb-Arab" dir="rtl">بحيث إذا فقدت لم تجر مصالح الدنيا على استقامة</span>  
   Al-Shāṭibī, al-Muwāfaqāt, II, Book of Purposes, first kind, §1, pp. 17–20, 14th century CE; cited; saying `s-abrahamic-shatibi-tiers`, independent line 245
   - **scope**: Priority among necessities, needs and refinements. — The no-trade conclusion holds if strict priority is assumed and the alternatives really differ on a basic condition. The jurist supplies the goods, ranks and warrant. (read by WT-abrahamic (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### English (`eng`)
+
+#### ai-alignment/zhishan
+
+- <span lang="eng-Latn">Ordinary gains in efficiency, products or translation cannot compensate their loss</span>  
+  theories/zhishan-intelligence-must-be-good/README.md, Claims 73, 175, 185, 207 · crosswalk cx-zhishan-irreversible-closure-priority, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-zhishan-irreversible-closure-priority`, independent line 65
+  - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): Irreversible closure has priority across values. — The four-step bridge grounding priority in what makes evaluation possible. That the priority is independent of C. Re-read under the defined relations (registry at 2fabada680): The growth comparison is the wrong law because protection-priority-excludes-uniform-aggregation represents giving a basic condition priority over any number of gains, while the saying claims the capacity to judge deserves that priority. Version 4 re-read: step 3, divergence unchanged. Basic protection and a ranking that subordinates it are both compatible with the stated formal conditions. The source gives irreversible losses priority and explains why human capacity to judge benefits matters. Points re-read r-wd-points-2026-11-30: divergence kept, on the saying's own words: 'cannot compensate their loss' asserts a priority: no ordinary gain in efficiency, products or translation makes up the loss of the meta-capacities. The record shows that priority holding in one constructed situation beside C, which holds as well beside an order ranking gains above protection, so the statement entails neither the priority nor its negation, and a priority among values is never entailed. The version-4 re-read's remainder (that the source gives irreversible losses priority and explains why the human capacity to judge benefits matters) is in its first half this saying's own, the remainder above; the explanation is another clause of the sentence ('because they are among the conditions under which benefit and harm can still be judged'), not this saying's. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30; points re-read r-wd-points-2026-11-30 (Opus))
   - not read by a second reader

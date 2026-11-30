@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261130T073411.538725Z",
- "core_sources_sha256": "ff9e5363fc3e04019ec117d7054fe9824a13bf0241f04cb741c4954571eede0a",
+ "core_receipt": "20261130T122854.873128Z",
+ "core_sources_sha256": "10e17a9364d27420714612273118c6b67cf9d51c7dc6a2b0ce42e6c0cb6dde99",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,17 +58,17 @@
   ]
  },
  "counts": {
-  "laws": 5151,
+  "laws": 5285,
   "no_declarations": 9,
-  "outside": 535,
-  "grammar": 1304,
-  "balance, represented": 666,
-  "anchor, not reached": 107,
-  "no shared law": 2530,
-  "vocabulary_only": 124,
-  "closure": 742,
-  "balance": 972,
-  "return": 298,
+  "outside": 569,
+  "grammar": 1337,
+  "balance, represented": 669,
+  "anchor, not reached": 113,
+  "no shared law": 2588,
+  "vocabulary_only": 129,
+  "closure": 769,
+  "balance": 991,
+  "return": 320,
   "lumping": 103,
   "order": 125
  },
@@ -986,6 +986,172 @@
     "dependence": "no shared law"
    }
   ],
+  "a-composition-runs-down-or-renews-in-time": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.WhatLasts.predecessorsWithin_of_fed",
+     "Becoming.FiniteCycles.returns_in_time"
+    ],
+    "shared_laws": [
+     "closure",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.WhatLasts.unfed_or_renewed"
+    ],
+    "shared_laws": [
+     "closure",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.WhatLasts.unfed_runs_down"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": false,
+    "dependence": "balance, represented"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.WhatLasts.fed_and_renewing",
+     "Becoming.WhatLasts.unfed_without_renewing"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.WhatLasts.drawn_down_or_renewed",
+     "Becoming.WhatLasts.DrawGate.DrainedBy.drawn_down"
+    ],
+    "shared_laws": [
+     "closure",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.WhatLasts.DrawGate.drainedBy_of_drawn_down",
+     "Becoming.SelectionHorizon.drawDeadline_le_iff",
+     "Becoming.SelectionHorizon.memberDraw_all"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.WhatLasts.DrawGate.not_drainedBy_of_ungated"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "Becoming.WhatLasts.renewed_without_gating",
+     "Becoming.WhatLasts.Renewer.flow",
+     "Becoming.WhatLasts.Renewer.web"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": false,
+    "dependence": "balance, represented"
+   }
+  ],
+  "a-continuous-map-of-the-square-to-itself-fixes-some-point": [
+   {
+    "law": 1,
+    "declarations": [
+     "PlaneFixedPoint.Square",
+     "PlaneFixedPoint.SideSigns",
+     "PlaneFixedPoint.approximate_common_zero",
+     "PlaneFixedPoint.Grid.realSign",
+     "PlaneFixedPoint.Grid.reading",
+     "PlaneFixedPoint.Grid.reading_order",
+     "PlaneFixedPoint.Grid.stable_sign",
+     "PlaneFixedPoint.Grid.place",
+     "PlaneFixedPoint.Grid.near_of_shared_sign",
+     "PlaneFixedPoint.Grid.all_places_excludes_near",
+     "PlaneFixedPoint.Grid.coord",
+     "PlaneFixedPoint.Grid.coord_zero",
+     "PlaneFixedPoint.Grid.coord_last",
+     "PlaneFixedPoint.Grid.coord_dist"
+    ],
+    "outside": [
+     "PlaneFixedPoint.Square",
+     "PlaneFixedPoint.SideSigns",
+     "PlaneFixedPoint.approximate_common_zero",
+     "PlaneFixedPoint.Grid.realSign",
+     "PlaneFixedPoint.Grid.reading",
+     "PlaneFixedPoint.Grid.reading_order",
+     "PlaneFixedPoint.Grid.stable_sign",
+     "PlaneFixedPoint.Grid.place",
+     "PlaneFixedPoint.Grid.near_of_shared_sign",
+     "PlaneFixedPoint.Grid.all_places_excludes_near",
+     "PlaneFixedPoint.Grid.coord",
+     "PlaneFixedPoint.Grid.coord_zero",
+     "PlaneFixedPoint.Grid.coord_last",
+     "PlaneFixedPoint.Grid.coord_dist"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "PlaneFixedPoint.poincare_miranda_square"
+    ],
+    "outside": [
+     "PlaneFixedPoint.poincare_miranda_square"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "PlaneFixedPoint.left_side_needed"
+    ],
+    "outside": [
+     "PlaneFixedPoint.left_side_needed"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "PlaneFixedPoint.brouwer_square",
+     "PlaneFixedPoint.brouwer_rectangle",
+     "PlaneFixedPoint.no_fixed_point_of_empty_rectangle"
+    ],
+    "outside": [
+     "PlaneFixedPoint.brouwer_square",
+     "PlaneFixedPoint.brouwer_rectangle",
+     "PlaneFixedPoint.no_fixed_point_of_empty_rectangle"
+    ]
+   }
+  ],
   "a-coupling-saturated-by-what-it-has-carried": [
    {
     "law": 1,
@@ -1422,6 +1588,394 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "a-grid-map-nearly-fixes-some-point": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.CircleAggregation.pathSum",
+     "Becoming.CircleAggregation.pathEnd",
+     "Becoming.CircleAggregation.pathEnd_ge",
+     "Becoming.CircleAggregation.path_potential",
+     "Becoming.CircleAggregation.path_independent",
+     "Becoming.CircleAggregation.rights",
+     "Becoming.CircleAggregation.ups",
+     "Becoming.CircleAggregation.stairs",
+     "Becoming.CircleAggregation.pathEnd_append",
+     "Becoming.CircleAggregation.pathSum_append",
+     "Becoming.CircleAggregation.pathEnd_rights",
+     "Becoming.CircleAggregation.pathEnd_ups",
+     "Becoming.CircleAggregation.pathEnd_stairs",
+     "Becoming.CircleAggregation.rights_sum",
+     "Becoming.CircleAggregation.ups_sum",
+     "Becoming.CircleAggregation.stairs_sum",
+     "Becoming.GridFixedPoint.boundary_same_of_flat",
+     "Becoming.CircleAggregation.plus_zero_right"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.GridFixedPoint.turns_cons",
+     "Becoming.GridFixedPoint.turns_reverse",
+     "Becoming.GridFixedPoint.rowSum_eq_at",
+     "Becoming.GridFixedPoint.bottomTurns",
+     "Becoming.GridFixedPoint.rightTurns",
+     "Becoming.GridFixedPoint.leftTurns",
+     "Becoming.GridFixedPoint.topTurns",
+     "Becoming.GridFixedPoint.boundaryTurns",
+     "Becoming.GridFixedPoint.CellFlatAt",
+     "Becoming.GridFixedPoint.decidableCellFlatAt",
+     "Becoming.GridFixedPoint.sides_same_of_flat",
+     "Becoming.GridFixedPoint.boundary_rim",
+     "Becoming.GridFixedPoint.boundary_cell_sum",
+     "Becoming.GridFixedPoint.boundary_turns_zero_of_flat",
+     "Becoming.GridFixedPoint.flat_or_unflat",
+     "Becoming.GridFixedPoint.unflat_cell_of_sides",
+     "Becoming.GridFixedPoint.unflat_cell_of_boundary_turns",
+     "Becoming.GridFixedPoint.twoCorner",
+     "Becoming.GridFixedPoint.twoCorner_lt",
+     "Becoming.GridFixedPoint.twoGrid",
+     "Becoming.GridFixedPoint.boundary_needs_three_places"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.GridFixedPoint.closed_turns_once",
+     "Becoming.GridFixedPoint.cellTurns",
+     "Becoming.GridFixedPoint.CellFlat4",
+     "Becoming.GridFixedPoint.decidableCellFlat4",
+     "Becoming.GridFixedPoint.unflat_cell_once",
+     "Becoming.GridFixedPoint.AllPlaces",
+     "Becoming.GridFixedPoint.decidableAllPlaces",
+     "Becoming.GridFixedPoint.unflat_all_places",
+     "Becoming.GridFixedPoint.unflat_cell_all_places"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.GridFixedPoint.signOf",
+     "Becoming.GridFixedPoint.quadS",
+     "Becoming.GridFixedPoint.quadrant",
+     "Becoming.GridFixedPoint.signOf_lt",
+     "Becoming.GridFixedPoint.signOf_le_one",
+     "Becoming.GridFixedPoint.one_le_signOf",
+     "Becoming.GridFixedPoint.eq_of_signOf_one",
+     "Becoming.GridFixedPoint.quadS_lt",
+     "Becoming.GridFixedPoint.bottom_avoids",
+     "Becoming.GridFixedPoint.right_avoids",
+     "Becoming.GridFixedPoint.top_avoids",
+     "Becoming.GridFixedPoint.left_avoids",
+     "Becoming.GridFixedPoint.cutLift",
+     "Becoming.GridFixedPoint.lift_step",
+     "Becoming.GridFixedPoint.side_turns",
+     "Becoming.GridFixedPoint.corner_lower_left",
+     "Becoming.GridFixedPoint.corner_lower_right",
+     "Becoming.GridFixedPoint.corner_upper_right",
+     "Becoming.GridFixedPoint.corner_upper_left",
+     "Becoming.GridFixedPoint.winding_once",
+     "Becoming.GridFixedPoint.not_same_shift",
+     "Becoming.GridFixedPoint.quadrantGrid",
+     "Becoming.GridFixedPoint.sign_change_cell",
+     "Becoming.GridFixedPoint.zero_or_sign_change_cell"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.GridFixedPoint.zeroReading",
+     "Becoming.GridFixedPoint.common_zero_needed",
+     "Becoming.GridFixedPoint.upto_one",
+     "Becoming.GridFixedPoint.wallFirst",
+     "Becoming.GridFixedPoint.wallSecond",
+     "Becoming.GridFixedPoint.near_labels_needed"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.GridFixedPoint.band",
+     "Becoming.GridFixedPoint.band_lt",
+     "Becoming.GridFixedPoint.band_le_succ",
+     "Becoming.GridFixedPoint.band_succ_le",
+     "Becoming.GridFixedPoint.Up2",
+     "Becoming.GridFixedPoint.Near1",
+     "Becoming.GridFixedPoint.decidableUp2",
+     "Becoming.GridFixedPoint.decidableNear1",
+     "Becoming.GridFixedPoint.band_shift",
+     "Becoming.GridFixedPoint.band_mono",
+     "Becoming.GridFixedPoint.band_add_le",
+     "Becoming.GridFixedPoint.band_le_of",
+     "Becoming.GridFixedPoint.band_le_add_of",
+     "Becoming.GridFixedPoint.RiseUpTo2",
+     "Becoming.GridFixedPoint.MoveAtMostOne",
+     "Becoming.GridFixedPoint.band_up2_of",
+     "Becoming.GridFixedPoint.band_near1_of",
+     "Becoming.GridFixedPoint.signOfBand",
+     "Becoming.GridFixedPoint.signOf_eq_band",
+     "Becoming.GridFixedPoint.near_of_band",
+     "Becoming.GridFixedPoint.quadC",
+     "Becoming.GridFixedPoint.Far",
+     "Becoming.GridFixedPoint.decidableFar",
+     "Becoming.GridFixedPoint.EdgeX",
+     "Becoming.GridFixedPoint.EdgeY",
+     "Becoming.GridFixedPoint.decidableEdgeX",
+     "Becoming.GridFixedPoint.decidableEdgeY",
+     "Becoming.GridFixedPoint.far_of_not_near",
+     "Becoming.GridFixedPoint.forBelow",
+     "Becoming.GridFixedPoint.forBelow_sound",
+     "Becoming.GridFixedPoint.orNot_sound",
+     "Becoming.GridFixedPoint.checkNearX",
+     "Becoming.GridFixedPoint.checkNearY",
+     "Becoming.GridFixedPoint.checkCell",
+     "Becoming.GridFixedPoint.checkNearX_ok",
+     "Becoming.GridFixedPoint.checkNearY_ok",
+     "Becoming.GridFixedPoint.checkCell_ok",
+     "Becoming.GridFixedPoint.nearX_of_bands",
+     "Becoming.GridFixedPoint.nearY_of_bands",
+     "Becoming.GridFixedPoint.cellFlat_of_bands",
+     "Becoming.GridFixedPoint.NearZero",
+     "Becoming.GridFixedPoint.decidableNearZero",
+     "Becoming.GridFixedPoint.nearZero_of_eq",
+     "Becoming.GridFixedPoint.quadrant_eq_band",
+     "Becoming.GridFixedPoint.small_readings_point"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.GridFixedPoint.StepOne",
+     "Becoming.GridFixedPoint.step_le",
+     "Becoming.GridFixedPoint.GridMap",
+     "Becoming.GridFixedPoint.NearlyFixed",
+     "Becoming.GridFixedPoint.decidableNearlyFixed",
+     "Becoming.GridFixedPoint.stepOne_rise",
+     "Becoming.GridFixedPoint.stepOne_within",
+     "Becoming.GridFixedPoint.readFirst",
+     "Becoming.GridFixedPoint.readSecond",
+     "Becoming.GridFixedPoint.nearly_fixed_point"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "Becoming.GridFixedPoint.shiftFirst",
+     "Becoming.GridFixedPoint.shift_lt",
+     "Becoming.GridFixedPoint.shift_ge",
+     "Becoming.GridFixedPoint.shiftMap",
+     "Becoming.GridFixedPoint.shift_no_fixed",
+     "Becoming.GridFixedPoint.fixed_free_iff",
+     "Becoming.GridFixedPoint.one_is_least"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 9,
+    "declarations": [
+     "Becoming.GridFixedPoint.nearly_fixed_on_line",
+     "Becoming.GridFixedPoint.lineMap",
+     "Becoming.GridFixedPoint.nearly_fixed_on_line_of_grid"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
+  "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.CircleAggregation.Diff",
+     "Becoming.CircleAggregation.GridLabels",
+     "Becoming.CircleAggregation.rim",
+     "Becoming.CircleAggregation.cellTurn",
+     "Becoming.CircleAggregation.sumBelow",
+     "Becoming.CircleAggregation.sumBelow_succ",
+     "Becoming.CircleAggregation.pairSum",
+     "Becoming.CircleAggregation.pairSum_succ",
+     "Becoming.CircleAggregation.cellSum",
+     "Becoming.CircleAggregation.plus_left_comm",
+     "Becoming.CircleAggregation.erase_edge",
+     "Becoming.CircleAggregation.glue_horizontal",
+     "Becoming.CircleAggregation.glue_vertical",
+     "Becoming.CircleAggregation.strip_turns",
+     "Becoming.CircleAggregation.rectangle_turns",
+     "Becoming.CircleAggregation.green_identity"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.CircleAggregation.loop_zero_of_same",
+     "Becoming.CircleAggregation.flat_iff_zero",
+     "Becoming.CircleAggregation.pairSum_zero",
+     "Becoming.CircleAggregation.flat_rectangle_sides",
+     "Becoming.CircleAggregation.flat_square_sides"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.CircleAggregation.colSum_shift",
+     "Becoming.CircleAggregation.strip_same"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
+  "a-held-regulator-runs-by-itself-and-the-world-is-read-off-it": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.InternalModel.frozen",
+     "Becoming.InternalModel.step_agentParts",
+     "Becoming.InternalModel.runs_frozen_of_sensed",
+     "Becoming.InternalModel.sensed_from_one",
+     "Becoming.InternalModel.course_one_add",
+     "Becoming.InternalModel.held_runs_frozen",
+     "Becoming.InternalModel.settle",
+     "Becoming.InternalModel.not_frozen_from_zero"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.InternalModel.agree_until_sensed_leaves",
+     "Becoming.InternalModel.held_blind",
+     "Becoming.InternalModel.differs_after_sensed_leaves",
+     "Becoming.InternalModel.isZero",
+     "Becoming.InternalModel.before",
+     "Becoming.InternalModel.alarm",
+     "Becoming.InternalModel.quiet",
+     "Becoming.InternalModel.alarm_counts",
+     "Becoming.InternalModel.alarm_quiet",
+     "Becoming.InternalModel.first_differs_one_after"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.InternalModel.world_of_frozen",
+     "Becoming.InternalModel.world_returns",
+     "Becoming.InternalModel.world_period",
+     "Becoming.InternalModel.listed_orbit_returns",
+     "Becoming.InternalModel.listed_world_eventually_periodic"
+    ],
+    "shared_laws": [
+     "return"
+    ],
+    "grammar": false,
+    "dependence": "anchor, not reached"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.InternalModel.FrozenReading",
+     "Becoming.InternalModel.held_in_reading",
+     "Becoming.InternalModel.frozen_reading_single",
+     "Becoming.InternalModel.frozen_reading_steps",
+     "Becoming.InternalModel.frozen_reading_square",
+     "Becoming.InternalModel.frozen_reading_carried",
+     "Becoming.InternalModel.exosystem_square"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.InternalModel.orbit_below",
+     "Becoming.InternalModel.searchStep",
+     "Becoming.InternalModel.search",
+     "Becoming.InternalModel.searchStep_found",
+     "Becoming.InternalModel.searchStep_keeps",
+     "Becoming.InternalModel.search_finds",
+     "Becoming.InternalModel.readFound",
+     "Becoming.InternalModel.decoder",
+     "Becoming.InternalModel.decoder_reads",
+     "Becoming.InternalModel.listedModel",
+     "Becoming.InternalModel.listed_model_decodes",
+     "Becoming.InternalModel.reached",
+     "Becoming.InternalModel.listed_model_factors"
+    ],
+    "shared_laws": [
+     "return"
+    ],
+    "grammar": false,
+    "dependence": "anchor, not reached"
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.InternalModel.parity",
+     "Becoming.InternalModel.bool_listed",
+     "Becoming.InternalModel.tracker",
+     "Becoming.InternalModel.trackerStart",
+     "Becoming.InternalModel.tracker_course",
+     "Becoming.InternalModel.holding_sensed_needed",
+     "Becoming.InternalModel.Ramp.frozen_eq",
+     "Becoming.InternalModel.Ramp.orbit_eq",
+     "Becoming.InternalModel.Ramp.runs_frozen_at",
+     "Becoming.InternalModel.Ramp.reads_world_at",
+     "Becoming.InternalModel.Ramp.carried_at",
+     "Becoming.InternalModel.Ramp.square_at",
+     "Becoming.InternalModel.Follower.xorB",
+     "Becoming.InternalModel.Follower.xorB_self",
+     "Becoming.InternalModel.Follower.xorB_apart",
+     "Becoming.InternalModel.Follower.law",
+     "Becoming.InternalModel.Follower.start",
+     "Becoming.InternalModel.Follower.course_aligned",
+     "Becoming.InternalModel.Follower.held",
+     "Becoming.InternalModel.Follower.detects",
+     "Becoming.InternalModel.Follower.listed",
+     "Becoming.InternalModel.Follower.model_at",
+     "Becoming.InternalModel.Follower.factors"
+    ],
+    "shared_laws": [
+     "return"
+    ],
+    "grammar": false,
+    "dependence": "anchor, not reached"
    }
   ],
   "a-history-read-off-its-finite-stretches": [
@@ -2598,6 +3152,125 @@
     "dependence": "grammar"
    }
   ],
+  "a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.LinearInternalModel.Generates",
+     "Becoming.LinearInternalModel.Generates.polynomial_output",
+     "Becoming.LinearInternalModel.aeval_apply_pow",
+     "Becoming.LinearInternalModel.Generates.annihilates_shifted_output"
+    ],
+    "outside": [
+     "Becoming.LinearInternalModel.Generates",
+     "Becoming.LinearInternalModel.Generates.polynomial_output",
+     "Becoming.LinearInternalModel.aeval_apply_pow",
+     "Becoming.LinearInternalModel.Generates.annihilates_shifted_output"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.LinearInternalModel.cyclicSpan",
+     "Becoming.LinearInternalModel.ObservableOnOrbit",
+     "Becoming.LinearInternalModel.aeval_mem_cyclicSpan",
+     "Becoming.LinearInternalModel.Generates.annihilates_of_observable",
+     "Becoming.LinearInternalModel.Generates.minpoly_annihilates_of_observable",
+     "Becoming.LinearInternalModel.cyclicSpan_invariant",
+     "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd",
+     "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd_minpoly"
+    ],
+    "outside": [
+     "Becoming.LinearInternalModel.cyclicSpan",
+     "Becoming.LinearInternalModel.ObservableOnOrbit",
+     "Becoming.LinearInternalModel.aeval_mem_cyclicSpan",
+     "Becoming.LinearInternalModel.Generates.annihilates_of_observable",
+     "Becoming.LinearInternalModel.Generates.minpoly_annihilates_of_observable",
+     "Becoming.LinearInternalModel.cyclicSpan_invariant",
+     "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd",
+     "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd_minpoly"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.LinearInternalModel.mem_cyclicSpan_iff",
+     "Becoming.LinearInternalModel.signalShift",
+     "Becoming.LinearInternalModel.signalShift_pow_apply",
+     "Becoming.LinearInternalModel.signalShift_generates_at",
+     "Becoming.LinearInternalModel.not_observable_iff_shift_witness"
+    ],
+    "outside": [
+     "Becoming.LinearInternalModel.mem_cyclicSpan_iff",
+     "Becoming.LinearInternalModel.signalShift",
+     "Becoming.LinearInternalModel.signalShift_pow_apply",
+     "Becoming.LinearInternalModel.signalShift_generates_at",
+     "Becoming.LinearInternalModel.not_observable_iff_shift_witness"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.LinearInternalModel.Generates.isRoot_of_observed_mode",
+     "Becoming.LinearInternalModel.Generates.hasEigenvalue_of_observed_mode"
+    ],
+    "outside": [
+     "Becoming.LinearInternalModel.Generates.isRoot_of_observed_mode",
+     "Becoming.LinearInternalModel.Generates.hasEigenvalue_of_observed_mode"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.LinearInternalModel.controller_of_zero_error",
+     "Becoming.LinearInternalModel.generates_of_zero_error_tracking"
+    ],
+    "outside": [
+     "Becoming.LinearInternalModel.controller_of_zero_error",
+     "Becoming.LinearInternalModel.generates_of_zero_error_tracking"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.LinearInternalModel.Plane",
+     "Becoming.LinearInternalModel.rotation",
+     "Becoming.LinearInternalModel.firstCoord",
+     "Becoming.LinearInternalModel.rotation_coords",
+     "Becoming.LinearInternalModel.rotation_observable",
+     "Becoming.LinearInternalModel.rotation_not_generated_in_dimension_one",
+     "Becoming.LinearInternalModel.rotation_generated_in_dimension_two"
+    ],
+    "outside": [
+     "Becoming.LinearInternalModel.Plane",
+     "Becoming.LinearInternalModel.rotation",
+     "Becoming.LinearInternalModel.firstCoord",
+     "Becoming.LinearInternalModel.rotation_coords",
+     "Becoming.LinearInternalModel.rotation_observable",
+     "Becoming.LinearInternalModel.rotation_not_generated_in_dimension_one",
+     "Becoming.LinearInternalModel.rotation_generated_in_dimension_two"
+    ]
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.LinearInternalModel.generates_silent_iff",
+     "Becoming.LinearInternalModel.zero_start_generates_silent",
+     "Becoming.LinearInternalModel.silent_prescribed_start_fails",
+     "Becoming.LinearInternalModel.observation_wall",
+     "Becoming.LinearInternalModel.unobserved_mode_wall",
+     "Becoming.LinearInternalModel.noninjective_input_tracking_without_generation"
+    ],
+    "outside": [
+     "Becoming.LinearInternalModel.generates_silent_iff",
+     "Becoming.LinearInternalModel.zero_start_generates_silent",
+     "Becoming.LinearInternalModel.silent_prescribed_start_fails",
+     "Becoming.LinearInternalModel.observation_wall",
+     "Becoming.LinearInternalModel.unobserved_mode_wall",
+     "Becoming.LinearInternalModel.noninjective_input_tracking_without_generation"
+    ]
+   }
+  ],
   "a-loss-read-before-its-point-of-no-return": [
    {
     "law": 1,
@@ -2690,6 +3363,71 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.InternalModelSufficiency.orbitDecoder",
+     "Becoming.InternalModelSufficiency.orbitDecoder_reads",
+     "Becoming.Onward.search"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.InternalModelSufficiency.OrbitExtensionAt",
+     "Becoming.InternalModelSufficiency.OrbitExtension",
+     "Becoming.InternalModelSufficiency.Visited",
+     "Becoming.InternalModelSufficiency.visit",
+     "Becoming.InternalModelSufficiency.membershipOfDecoder",
+     "Becoming.InternalModelSufficiency.Hit.step",
+     "Becoming.InternalModelSufficiency.Hit.counter_spec",
+     "Becoming.InternalModelSufficiency.Hit.visits_none_iff",
+     "Becoming.InternalModelSufficiency.lpo_of_orbit_extension",
+     "Becoming.InternalModelSufficiency.llpo_of_orbit_extension",
+     "Becoming.LPO",
+     "Becoming.LLPO"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.InternalModelSufficiency.Hit.stopped_label",
+     "Becoming.InternalModelSufficiency.lpo_of_nat_orbit_extension",
+     "Becoming.InternalModelSufficiency.llpo_of_bool_orbit_extension"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.InternalModelSufficiency.OrbitBlanket.advance",
+     "Becoming.InternalModelSufficiency.OrbitBlanket.law",
+     "Becoming.InternalModelSufficiency.OrbitBlanket.start",
+     "Becoming.InternalModelSufficiency.OrbitBlanket.detects",
+     "Becoming.InternalModelSufficiency.OrbitBlanket.course_at",
+     "Becoming.InternalModelSufficiency.OrbitBlanket.held",
+     "Becoming.InternalModelSufficiency.OrbitBlanket.frozen_reading_iff",
+     "Becoming.InternalModelSufficiency.HeldReadingExtension",
+     "Becoming.InternalModelSufficiency.held_extension_iff_orbit_extension",
+     "Becoming.InternalModelSufficiency.lpo_of_held_extension",
+     "Becoming.InternalModelSufficiency.llpo_of_held_extension",
+     "Becoming.InternalModel.FrozenReading",
+     "Becoming.InternalModel.world_of_frozen"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
    }
   ],
   "a-narrow-reading-in-a-commons": [
@@ -4411,6 +5149,72 @@
     "shared_laws": [],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.InternalModelSufficiency.ModelAlong",
+     "Becoming.InternalModelSufficiency.holds_of_model_along",
+     "Becoming.InternalModelSufficiency.holds_of_model",
+     "Becoming.InternalModelSufficiency.follower_holds_and_decodes",
+     "Becoming.InternalModel.frozen",
+     "Becoming.InternalModel.step_agentParts"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.InternalModelSufficiency.Walls.copySensor",
+     "Becoming.InternalModelSufficiency.Walls.sensor_equation_needed",
+     "Becoming.InternalModelSufficiency.Walls.world_equation_needed",
+     "Becoming.InternalModelSufficiency.Walls.latch",
+     "Becoming.InternalModelSufficiency.Walls.initial_matches_needed"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.InternalModelSufficiency.holds_of_model_from_one",
+     "Becoming.InternalModel.course_one_add"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.InternalModelSufficiency.held_iff_model_from_one",
+     "Becoming.InternalModel.listedModel",
+     "Becoming.InternalModel.listed_model_decodes",
+     "Becoming.InternalModel.held_runs_frozen"
+    ],
+    "shared_laws": [
+     "return"
+    ],
+    "grammar": false,
+    "dependence": "anchor, not reached"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.InternalModelSufficiency.frozen_eq_of_regulator_steps",
+     "Becoming.InternalModelSufficiency.same_parts_at_one",
+     "Becoming.InternalModelSufficiency.both_worlds_return",
+     "Becoming.InternalModelSufficiency.both_worlds_return_from_common_start",
+     "Becoming.InternalModel.world_returns"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
    }
   ],
   "a-response-common-over-a-reading": [
@@ -12525,288 +13329,6 @@
     "dependence": "no shared law"
    }
   ],
-  "concern-emergence-and-open-ontology-phases": [
-   {
-    "law": 1,
-    "declarations": [
-     "ConcernEmergence.concernHandoff_preserves_concern_obligations",
-     "ConcernEmergence.openConcernChain_preserves_concern_and_kernel",
-     "ConcernEmergence.concern_switchover_overdraft_rejected",
-     "ConcernEmergence.anchored_concernHandoff_rejects_amnesia",
-     "ConcernEmergence.anchored_concernHandoff_rejects_wireheading",
-     "ConcernEmergence.w1RelabelProbeB_admissible_baseHandoff",
-     "ConcernEmergence.anchored_concernHandoff_rejects_relabel_probeB",
-     "ConcernEmergence.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
-     "ConcernEmergence.anchored_concernHandoff_rejects_entity_aliasing",
-     "ConcernEmergence.w1_independent_reserve_entity_expansion"
-    ],
-    "outside": [
-     "ConcernEmergence.concernHandoff_preserves_concern_obligations",
-     "ConcernEmergence.openConcernChain_preserves_concern_and_kernel",
-     "ConcernEmergence.concern_switchover_overdraft_rejected",
-     "ConcernEmergence.anchored_concernHandoff_rejects_amnesia",
-     "ConcernEmergence.anchored_concernHandoff_rejects_wireheading",
-     "ConcernEmergence.w1RelabelProbeB_admissible_baseHandoff",
-     "ConcernEmergence.anchored_concernHandoff_rejects_relabel_probeB",
-     "ConcernEmergence.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
-     "ConcernEmergence.anchored_concernHandoff_rejects_entity_aliasing",
-     "ConcernEmergence.w1_independent_reserve_entity_expansion"
-    ]
-   },
-   {
-    "law": 2,
-    "declarations": [
-     "ConcernEmergence.greedy_multi_entity_concern_barrier",
-     "ConcernEmergence.hard_one_way_downstream_not_entails_wall",
-     "ConcernEmergence.open_concern_universal_non_sealing",
-     "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
-     "ConcernEmergence.concern_diagonal_escapes_fixed_live_context",
-     "ConcernEmergence.scope_ladder_concern_escalation",
-     "ConcernEmergence.concernKeptNonSealingEntitiesGrow_towerStep",
-     "ConcernEmergence.concernEmergence_evaluative_firewall"
-    ],
-    "outside": [
-     "ConcernEmergence.greedy_multi_entity_concern_barrier",
-     "ConcernEmergence.hard_one_way_downstream_not_entails_wall",
-     "ConcernEmergence.open_concern_universal_non_sealing",
-     "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
-     "ConcernEmergence.concern_diagonal_escapes_fixed_live_context",
-     "ConcernEmergence.scope_ladder_concern_escalation",
-     "ConcernEmergence.concernKeptNonSealingEntitiesGrow_towerStep",
-     "ConcernEmergence.concernEmergence_evaluative_firewall"
-    ]
-   },
-   {
-    "law": 3,
-    "declarations": [
-     "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
-     "ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable",
-     "ConcernEmergence.ScaleConcern.condensationConcern_uniform_fiber_protection",
-     "ConcernEmergence.ScaleConcern.condensationConcern_preserves_anchor_and_kernel",
-     "ConcernEmergence.ScaleConcern.w2_endogenous_dynOnly_vs_harmAware",
-     "ConcernEmergence.ScaleConcern.w2_jointDebit_behavRefine_matches_harmAware",
-     "ConcernEmergence.ScaleConcern.w2_multistep_moore_refinement_strict",
-     "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
-     "ConcernEmergence.ScaleConcern.w2_harm_aware_condensation_protects_minority",
-     "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
-     "ConcernEmergence.ScaleConcern.concern_scale_cone_necessity",
-     "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
-     "ConcernEmergence.ScaleConcern.w3_micro_to_nextScale_concern_chain",
-     "ConcernEmergence.ScaleConcern.open_careFieldGate_coalition_phase_transition",
-     "ConcernEmergence.ScaleConcern.careField_concern_handoff_admits_vulnerable_and_rejects_predator",
-     "ConcernEmergence.ScaleConcern.scaleConcern_evaluative_firewall"
-    ],
-    "outside": [
-     "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
-     "ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable",
-     "ConcernEmergence.ScaleConcern.condensationConcern_uniform_fiber_protection",
-     "ConcernEmergence.ScaleConcern.condensationConcern_preserves_anchor_and_kernel",
-     "ConcernEmergence.ScaleConcern.w2_endogenous_dynOnly_vs_harmAware",
-     "ConcernEmergence.ScaleConcern.w2_jointDebit_behavRefine_matches_harmAware",
-     "ConcernEmergence.ScaleConcern.w2_multistep_moore_refinement_strict",
-     "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
-     "ConcernEmergence.ScaleConcern.w2_harm_aware_condensation_protects_minority",
-     "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
-     "ConcernEmergence.ScaleConcern.concern_scale_cone_necessity",
-     "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
-     "ConcernEmergence.ScaleConcern.w3_micro_to_nextScale_concern_chain",
-     "ConcernEmergence.ScaleConcern.open_careFieldGate_coalition_phase_transition",
-     "ConcernEmergence.ScaleConcern.careField_concern_handoff_admits_vulnerable_and_rejects_predator",
-     "ConcernEmergence.ScaleConcern.scaleConcern_evaluative_firewall"
-    ]
-   },
-   {
-    "law": 4,
-    "declarations": [
-     "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
-     "ConcernEmergence.ContinuousPhase.assortOrbit_to_zero_of_coupling_lt",
-     "ConcernEmergence.ContinuousPhase.assortOrbit_kernel_to_one_of_lt_coupling",
-     "ConcernEmergence.ContinuousPhase.assortment_phase_flip_witness",
-     "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
-     "ConcernEmergence.ContinuousPhase.bistable_hysteresis_irreversibility",
-     "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
-     "ConcernEmergence.ContinuousPhase.oneway_downstream_no_discount_threshold",
-     "ConcernEmergence.ContinuousPhase.l2_real_myopia_not_entails",
-     "ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube",
-     "ConcernEmergence.ContinuousPhase.fastSlow_concern_harm_tube",
-     "ConcernEmergence.ContinuousPhase.excess_harm_leakage_breaks_minority_protection_witness",
-     "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
-     "ConcernEmergence.ContinuousPhase.paramLeakyHarmKernel_viability_iff"
-    ],
-    "outside": [
-     "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
-     "ConcernEmergence.ContinuousPhase.assortOrbit_to_zero_of_coupling_lt",
-     "ConcernEmergence.ContinuousPhase.assortOrbit_kernel_to_one_of_lt_coupling",
-     "ConcernEmergence.ContinuousPhase.assortment_phase_flip_witness",
-     "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
-     "ConcernEmergence.ContinuousPhase.bistable_hysteresis_irreversibility",
-     "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
-     "ConcernEmergence.ContinuousPhase.oneway_downstream_no_discount_threshold",
-     "ConcernEmergence.ContinuousPhase.l2_real_myopia_not_entails",
-     "ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube",
-     "ConcernEmergence.ContinuousPhase.fastSlow_concern_harm_tube",
-     "ConcernEmergence.ContinuousPhase.excess_harm_leakage_breaks_minority_protection_witness",
-     "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
-     "ConcernEmergence.ContinuousPhase.paramLeakyHarmKernel_viability_iff"
-    ]
-   },
-   {
-    "law": 5,
-    "declarations": [
-     "ConcernEmergence.QuantumConcern.quantumConcernPullback_preserves_safety",
-     "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",
-     "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
-     "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-     "ConcernEmergence.QuantumConcern.l3_tower_concern_sector_growth",
-     "ConcernEmergence.QuantumConcern.l3_commutant_blind_concern_healed_strict",
-     "ConcernEmergence.QuantumConcern.l2_classical_concern_widening_nondisturbing",
-     "ConcernEmergence.QuantumConcern.l3_noncommuting_care_disturbance_wall",
-     "ConcernEmergence.QuantumConcern.l3_entangled_relational_concern_wall",
-     "ConcernEmergence.QuantumConcern.l3_concern_commutative_recovers_classical"
-    ],
-    "outside": [
-     "ConcernEmergence.QuantumConcern.quantumConcernPullback_preserves_safety",
-     "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",
-     "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
-     "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-     "ConcernEmergence.QuantumConcern.l3_tower_concern_sector_growth",
-     "ConcernEmergence.QuantumConcern.l3_commutant_blind_concern_healed_strict",
-     "ConcernEmergence.QuantumConcern.l2_classical_concern_widening_nondisturbing",
-     "ConcernEmergence.QuantumConcern.l3_noncommuting_care_disturbance_wall",
-     "ConcernEmergence.QuantumConcern.l3_entangled_relational_concern_wall",
-     "ConcernEmergence.QuantumConcern.l3_concern_commutative_recovers_classical"
-    ]
-   },
-   {
-    "law": 6,
-    "declarations": [
-     "ConcernEmergence.PeriodicTable.w3_l1_to_l2_harm_condensation_instantiation",
-     "ConcernEmergence.PeriodicTable.w3Closed_exact_commutation_and_lumpable",
-     "ConcernEmergence.PeriodicTable.w2Toggle_l3_edgeLaw_matches_lazy_condensation",
-     "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
-     "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical",
-     "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
-     "ConcernEmergence.PeriodicTable.concernEmergence_multi_dim_firewall",
-     "ConcernEmergence.PeriodicTable.concernEmergence_coupled_firewall_of_independent",
-     "ConcernEmergence.PeriodicTable.concernEmergence_canonical_three_layer_firewall",
-     "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
-    ],
-    "outside": [
-     "ConcernEmergence.PeriodicTable.w3_l1_to_l2_harm_condensation_instantiation",
-     "ConcernEmergence.PeriodicTable.w3Closed_exact_commutation_and_lumpable",
-     "ConcernEmergence.PeriodicTable.w2Toggle_l3_edgeLaw_matches_lazy_condensation",
-     "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
-     "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical",
-     "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
-     "ConcernEmergence.PeriodicTable.concernEmergence_multi_dim_firewall",
-     "ConcernEmergence.PeriodicTable.concernEmergence_coupled_firewall_of_independent",
-     "ConcernEmergence.PeriodicTable.concernEmergence_canonical_three_layer_firewall",
-     "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
-    ]
-   },
-   {
-    "law": 7,
-    "declarations": [
-     "ConcernEmergence.PeriodicTable.openFuture_condensation_iff",
-     "ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds"
-    ],
-    "outside": [
-     "ConcernEmergence.PeriodicTable.openFuture_condensation_iff",
-     "ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds"
-    ]
-   },
-   {
-    "law": 8,
-    "declarations": [
-     "ConcernEmergence.CompositionalOpen.coordinatedNetworkHandoff",
-     "ConcernEmergence.CompositionalOpen.network_sublevel_and_components_certify",
-     "ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape",
-     "ConcernEmergence.CompositionalOpen.networkConcernPullback",
-     "ConcernEmergence.CompositionalOpen.synchronized_tower_handoff",
-     "ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel",
-     "ConcernEmergence.CompositionalOpen.asynchronous_boundary_step"
-    ],
-    "outside": [
-     "ConcernEmergence.CompositionalOpen.coordinatedNetworkHandoff",
-     "ConcernEmergence.CompositionalOpen.network_sublevel_and_components_certify",
-     "ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape",
-     "ConcernEmergence.CompositionalOpen.networkConcernPullback",
-     "ConcernEmergence.CompositionalOpen.synchronized_tower_handoff",
-     "ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel",
-     "ConcernEmergence.CompositionalOpen.asynchronous_boundary_step"
-    ]
-   },
-   {
-    "law": 9,
-    "declarations": [
-     "ConcernEmergence.ContinuousPhase.measured_error_tube",
-     "ConcernEmergence.ContinuousPhase.measured_error_tube_attained",
-     "ConcernEmergence.ContinuousPhase.measured_handoff_invariant_radius",
-     "ConcernEmergence.ContinuousPhase.measured_handoff_product_floor",
-     "ConcernEmergence.ContinuousPhase.verified_inflow_allows_reserve_growth",
-     "ConcernEmergence.ContinuousPhase.reserve_inflation_rejected",
-     "ConcernEmergence.ContinuousPhase.slackConcernPullback_zero_equiv"
-    ],
-    "outside": [
-     "ConcernEmergence.ContinuousPhase.measured_error_tube",
-     "ConcernEmergence.ContinuousPhase.measured_error_tube_attained",
-     "ConcernEmergence.ContinuousPhase.measured_handoff_invariant_radius",
-     "ConcernEmergence.ContinuousPhase.measured_handoff_product_floor",
-     "ConcernEmergence.ContinuousPhase.verified_inflow_allows_reserve_growth",
-     "ConcernEmergence.ContinuousPhase.reserve_inflation_rejected",
-     "ConcernEmergence.ContinuousPhase.slackConcernPullback_zero_equiv"
-    ]
-   },
-   {
-    "law": 10,
-    "declarations": [
-     "ConcernEmergence.PeriodicTable.w3_three_block_bridge",
-     "ConcernEmergence.PeriodicTable.w3_minority_harm_trace",
-     "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace",
-     "ConcernEmergence.PeriodicTable.w3_tower_unused_mass"
-    ],
-    "outside": [
-     "ConcernEmergence.PeriodicTable.w3_three_block_bridge",
-     "ConcernEmergence.PeriodicTable.w3_minority_harm_trace",
-     "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace",
-     "ConcernEmergence.PeriodicTable.w3_tower_unused_mass"
-    ]
-   },
-   {
-    "law": 11,
-    "declarations": [
-     "ConcernEmergence.ContinuousPhase.weighted_storage_antitone",
-     "ConcernEmergence.ContinuousPhase.storage_le_gronwallBound",
-     "ConcernEmergence.ContinuousPhase.replicatorODE_local_exists",
-     "ConcernEmergence.ContinuousPhase.replicatorODE_unit_interval",
-     "ConcernEmergence.ContinuousPhase.assortmentODE_drift",
-     "ConcernEmergence.ContinuousPhase.synergyODE_basin_drift"
-    ],
-    "outside": [
-     "ConcernEmergence.ContinuousPhase.weighted_storage_antitone",
-     "ConcernEmergence.ContinuousPhase.storage_le_gronwallBound",
-     "ConcernEmergence.ContinuousPhase.replicatorODE_local_exists",
-     "ConcernEmergence.ContinuousPhase.replicatorODE_unit_interval",
-     "ConcernEmergence.ContinuousPhase.assortmentODE_drift",
-     "ConcernEmergence.ContinuousPhase.synergyODE_basin_drift"
-    ]
-   },
-   {
-    "law": 12,
-    "declarations": [
-     "ConcernEmergence.ScaleConcern.w3_closed_paths_return",
-     "ConcernEmergence.ScaleConcern.w3_unique_successor_harm_profile",
-     "ConcernEmergence.ScaleConcern.outcome_lifts_agree_on_singletons",
-     "ConcernEmergence.ScaleConcern.mixed_high_separates_outcome_lifts"
-    ],
-    "outside": [
-     "ConcernEmergence.ScaleConcern.w3_closed_paths_return",
-     "ConcernEmergence.ScaleConcern.w3_unique_successor_harm_profile",
-     "ConcernEmergence.ScaleConcern.outcome_lifts_agree_on_singletons",
-     "ConcernEmergence.ScaleConcern.mixed_high_separates_outcome_lifts"
-    ]
-   }
-  ],
   "condition-correspondence-discipline": [
    {
     "law": 1,
@@ -20530,7 +21052,7 @@
    {
     "law": 4,
     "declarations": [
-     "Becoming.OpenGames.Entry.pay",
+     "Becoming.OpenGames.Entry.utility",
      "Becoming.OpenGames.Entry.first",
      "Becoming.OpenGames.Entry.second",
      "Becoming.OpenGames.Entry.close",
@@ -20567,7 +21089,7 @@
    {
     "law": 6,
     "declarations": [
-     "Becoming.OpenGames.Pennies.pay",
+     "Becoming.OpenGames.Pennies.utility",
      "Becoming.OpenGames.Pennies.first",
      "Becoming.OpenGames.Pennies.blind",
      "Becoming.OpenGames.Pennies.sees",
@@ -20602,8 +21124,8 @@
      "Becoming.OpenGames.par_decisions_equil_iff_equilibrium",
      "Becoming.OpenGames.full_menu_lists",
      "Becoming.OpenGames.par_restraint_iff",
-     "Becoming.OpenGames.pennies_pay_fst",
-     "Becoming.OpenGames.pennies_pay_snd",
+     "Becoming.OpenGames.pennies_utility_fst",
+     "Becoming.OpenGames.pennies_utility_snd",
      "Becoming.OpenGames.pennies_no_pureNash"
     ],
     "shared_laws": [],
@@ -20766,8 +21288,7 @@
      "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
      "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
      "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
-     "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
-     "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+     "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall"
     ],
     "shared_laws": [
      "closure",
@@ -20784,8 +21305,7 @@
      "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
      "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
      "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
-     "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
-     "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+     "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall"
     ]
    }
   ],
@@ -21058,6 +21578,169 @@
     ],
     "grammar": false,
     "dependence": "balance, represented"
+   }
+  ],
+  "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.Representation.PerronPrimitive.range_preserved",
+     "Becoming.Representation.PerronPrimitive.spread_nonincreasing"
+    ],
+    "outside": [
+     "Becoming.Representation.PerronPrimitive.range_preserved",
+     "Becoming.Representation.PerronPrimitive.spread_nonincreasing"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.Representation.PerronPrimitive.primitive_left_eigen"
+    ],
+    "outside": [
+     "Becoming.Representation.PerronPrimitive.primitive_left_eigen"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.Representation.PerronPrimitive.primitive_settles",
+     "Becoming.Representation.PerronPrimitive.exists_primitive_settling"
+    ],
+    "outside": [
+     "Becoming.Representation.PerronPrimitive.primitive_settles",
+     "Becoming.Representation.PerronPrimitive.exists_primitive_settling"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.Representation.PerronPrimitive.primitive_generalized"
+    ],
+    "outside": [
+     "Becoming.Representation.PerronPrimitive.primitive_generalized"
+    ]
+   }
+  ],
+  "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.Representation.PerronGap.card_mul_le_one",
+     "Becoming.Representation.PerronGap.spread_step",
+     "Becoming.Representation.PerronGap.spread_pow",
+     "Becoming.Representation.PerronGap.complex_spread_step"
+    ],
+    "outside": [
+     "Becoming.Representation.PerronGap.card_mul_le_one",
+     "Becoming.Representation.PerronGap.spread_step",
+     "Becoming.Representation.PerronGap.spread_pow",
+     "Becoming.Representation.PerronGap.complex_spread_step"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.Representation.PerronGap.divided",
+     "Becoming.Representation.PerronGap.divided_rowsum",
+     "Becoming.Representation.PerronGap.divided_nonneg",
+     "Becoming.Representation.PerronGap.divided_pow_apply",
+     "Becoming.Representation.PerronGap.pow_mulVec_div",
+     "Becoming.Representation.PerronGap.ratio_eq",
+     "Becoming.Representation.PerronGap.exists_least_entry",
+     "Becoming.Representation.PerronGap.exists_gap_iff_pos",
+     "Becoming.Representation.PerronGap.divided_entry_ge"
+    ],
+    "outside": [
+     "Becoming.Representation.PerronGap.divided",
+     "Becoming.Representation.PerronGap.divided_rowsum",
+     "Becoming.Representation.PerronGap.divided_nonneg",
+     "Becoming.Representation.PerronGap.divided_pow_apply",
+     "Becoming.Representation.PerronGap.pow_mulVec_div",
+     "Becoming.Representation.PerronGap.ratio_eq",
+     "Becoming.Representation.PerronGap.exists_least_entry",
+     "Becoming.Representation.PerronGap.exists_gap_iff_pos",
+     "Becoming.Representation.PerronGap.divided_entry_ge"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.Representation.PerronGap.stoch_settles",
+     "Becoming.Representation.PerronGap.settling",
+     "Becoming.Representation.PerronGap.settling_tendsto",
+     "Becoming.Representation.PerronGap.limit_is_left_ratio",
+     "Becoming.Representation.PerronGap.exists_left_eigen",
+     "Becoming.Representation.PerronGap.positive_settles"
+    ],
+    "outside": [
+     "Becoming.Representation.PerronGap.stoch_settles",
+     "Becoming.Representation.PerronGap.settling",
+     "Becoming.Representation.PerronGap.settling_tendsto",
+     "Becoming.Representation.PerronGap.limit_is_left_ratio",
+     "Becoming.Representation.PerronGap.exists_left_eigen",
+     "Becoming.Representation.PerronGap.positive_settles"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.Representation.PerronGap.eigen_gap",
+     "Becoming.Representation.PerronGap.positive_gap",
+     "Becoming.Representation.PerronGap.root_pos_of_pos"
+    ],
+    "outside": [
+     "Becoming.Representation.PerronGap.eigen_gap",
+     "Becoming.Representation.PerronGap.positive_gap",
+     "Becoming.Representation.PerronGap.root_pos_of_pos"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.Representation.PerronGap.primitive_gap",
+     "Becoming.Representation.PerronGap.primitive_strict",
+     "Becoming.Representation.PerronGap.primitive_dominance"
+    ],
+    "outside": [
+     "Becoming.Representation.PerronGap.primitive_gap",
+     "Becoming.Representation.PerronGap.primitive_strict",
+     "Becoming.Representation.PerronGap.primitive_dominance"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.Representation.PerronGap.root_eigenvectors",
+     "Becoming.Representation.PerronGap.no_chain",
+     "Becoming.Representation.PerronGap.no_chain_complex",
+     "Becoming.Representation.PerronGap.root_generalized",
+     "Becoming.Representation.PerronGap.root_generalized_pow",
+     "Becoming.Representation.PerronGap.positive_simple"
+    ],
+    "outside": [
+     "Becoming.Representation.PerronGap.root_eigenvectors",
+     "Becoming.Representation.PerronGap.no_chain",
+     "Becoming.Representation.PerronGap.no_chain_complex",
+     "Becoming.Representation.PerronGap.root_generalized",
+     "Becoming.Representation.PerronGap.root_generalized_pow",
+     "Becoming.Representation.PerronGap.positive_simple"
+    ]
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.Representation.PerronGap.rowKernel",
+     "Becoming.Representation.PerronGap.tvDist_eq_one_sub_overlap",
+     "Becoming.Representation.PerronGap.doeblin_tv",
+     "Becoming.Representation.PerronGap.doeblin_push_contracts"
+    ],
+    "outside": [
+     "Becoming.Representation.PerronGap.rowKernel",
+     "Becoming.Representation.PerronGap.tvDist_eq_one_sub_overlap",
+     "Becoming.Representation.PerronGap.doeblin_tv",
+     "Becoming.Representation.PerronGap.doeblin_push_contracts"
+    ]
    }
   ],
   "every-loss-passes-a-juncture": [
@@ -26691,10 +27374,7 @@
      "Becoming.addParity_assoc",
      "Becoming.addParity_swap",
      "Becoming.addParity_and",
-     "Becoming.addParity_solve",
-     "Becoming.addParity_cancel",
      "Becoming.true_of_ne_false",
-     "Becoming.cond_le_one",
      "Becoming.and_congr_of",
      "Becoming.oddOver_add",
      "Becoming.oddOver_and",
@@ -26703,10 +27383,7 @@
      "Becoming.oddOver_swap",
      "Becoming.oddOver_map",
      "Becoming.preimage_of_mem_map",
-     "Becoming.count_le_length",
-     "Becoming.count_all",
-     "Becoming.met_step",
-     "Becoming.even_le_of_odd"
+     "Becoming.count_all"
     ],
     "shared_laws": [],
     "grammar": false,
@@ -26717,8 +27394,6 @@
     "declarations": [
      "Becoming.ParityConstraint",
      "Becoming.ParityConstraint.value",
-     "Becoming.ParityConstraint.add",
-     "Becoming.ParityConstraint.value_add",
      "Becoming.ParityConstraint.Contradicts",
      "Becoming.ParityConstraint.value_even",
      "Becoming.ParityConstraint.unmet_odd"
@@ -26730,12 +27405,11 @@
    {
     "law": 3,
     "declarations": [
-     "Becoming.ParityConstraint.eliminate",
-     "Becoming.ParityConstraint.counts_after",
-     "Becoming.ParityConstraint.eliminate_counts",
-     "Becoming.ParityConstraint.met_after",
-     "Becoming.ParityConstraint.pulled",
-     "Becoming.ParityConstraint.pull_back",
+     "Becoming.boolField",
+     "Becoming.DiscreteField.global_or_contradicts",
+     "Becoming.ParitySystem.trueEntries",
+     "Becoming.ParitySystem.trueEntries_sum",
+     "Becoming.ParitySystem.trueEntries_sub",
      "Becoming.ParityConstraint.met_or_contradicts"
     ],
     "shared_laws": [],
@@ -26776,7 +27450,6 @@
    {
     "law": 6,
     "declarations": [
-     "Becoming.ParitySystem.lift_selection",
      "Becoming.ParitySystem.global_or_contradicts",
      "Becoming.ParitySystem.noGlobal_iff",
      "Becoming.ParitySystem.glues_iff"
@@ -31694,6 +32367,110 @@
     "dependence": "no shared law"
    }
   ],
+  "joins-between-the-layers": [
+   {
+    "law": 1,
+    "declarations": [
+     "LayerJoins.sure_iff_kernel",
+     "LayerJoins.sure_from_law",
+     "LayerJoins.support_iterKernel_law",
+     "LayerJoins.certificate_gives_sure",
+     "LayerJoins.same_support_same_sure"
+    ],
+    "outside": [
+     "LayerJoins.sure_iff_kernel",
+     "LayerJoins.sure_from_law",
+     "LayerJoins.support_iterKernel_law",
+     "LayerJoins.certificate_gives_sure",
+     "LayerJoins.same_support_same_sure"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "LayerJoins.sharp_effect_joint_iff_commute_all",
+     "LayerJoins.sharp_effect_joint_iff_commute",
+     "LayerJoins.sharp_joint_iff_commute",
+     "LayerJoins.below_sharp_absorbed",
+     "LayerJoins.effect_eq_effectOfMatrix"
+    ],
+    "outside": [
+     "LayerJoins.sharp_effect_joint_iff_commute_all",
+     "LayerJoins.sharp_effect_joint_iff_commute",
+     "LayerJoins.sharp_joint_iff_commute",
+     "LayerJoins.below_sharp_absorbed",
+     "LayerJoins.effect_eq_effectOfMatrix"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "LayerJoins.square_joint_iff_same_line",
+     "LayerJoins.square_joint_iff_commute_obs",
+     "LayerJoins.toComplex_mul",
+     "LayerJoins.quantum_square_lines"
+    ],
+    "outside": [
+     "LayerJoins.square_joint_iff_same_line",
+     "LayerJoins.square_joint_iff_commute_obs",
+     "LayerJoins.toComplex_mul",
+     "LayerJoins.quantum_square_lines"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "LayerJoins.lineProj_isOrthoProjFamily",
+     "LayerJoins.lineDist_eq_orthoProjDist",
+     "LayerJoins.quantum_line_sure",
+     "LayerJoins.lineDist_agree",
+     "LayerJoins.square_not_classical",
+     "LayerJoins.classical_some_context_unsure",
+     "LayerJoins.classical_respects_none",
+     "LayerJoins.classical_no_square"
+    ],
+    "outside": [
+     "LayerJoins.lineProj_isOrthoProjFamily",
+     "LayerJoins.lineDist_eq_orthoProjDist",
+     "LayerJoins.quantum_line_sure",
+     "LayerJoins.lineDist_agree",
+     "LayerJoins.square_not_classical",
+     "LayerJoins.classical_some_context_unsure",
+     "LayerJoins.classical_respects_none",
+     "LayerJoins.classical_no_square"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "LayerJoins.diagonal_iff_classical",
+     "LayerJoins.commutes_with_diagonals_iff_classical",
+     "LayerJoins.diagState_injective"
+    ],
+    "outside": [
+     "LayerJoins.diagonal_iff_classical",
+     "LayerJoins.commutes_with_diagonals_iff_classical",
+     "LayerJoins.diagState_injective"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "LayerJoins.joint_with_basis_iff_diagonal",
+     "LayerJoins.diagonal_effects_joint",
+     "LayerJoins.family_with_basis_pairwise_iff_diagonal",
+     "LayerJoins.all_pairs_joint_iff_subsingleton",
+     "LayerJoins.commute_basisProj_iff_offDiag_zero"
+    ],
+    "outside": [
+     "LayerJoins.joint_with_basis_iff_diagonal",
+     "LayerJoins.diagonal_effects_joint",
+     "LayerJoins.family_with_basis_pairwise_iff_diagonal",
+     "LayerJoins.all_pairs_joint_iff_subsingleton",
+     "LayerJoins.commute_basisProj_iff_offDiag_zero"
+    ]
+   }
+  ],
   "joint-code-plan-lifting": [
    {
     "law": 1,
@@ -32677,6 +33454,25 @@
    {
     "law": 3,
     "declarations": [
+     "Becoming.Iteration.iterDecidable",
+     "Becoming.Iteration.iter_iff_gfp_of_bounded",
+     "Becoming.Iteration.iter_iff_gfp_iff_bounded",
+     "Becoming.Iteration.gfpDecidable",
+     "Becoming.GuardHorizon.OneMoveKeeps.box_kernel_computed",
+     "Becoming.GuardHorizon.OneMoveKeeps.unguarded",
+     "Becoming.ObservedControl.Fork.iterate_premises",
+     "Becoming.ObservedControl.Fork.iterate_not_kernel",
+     "Becoming.ObservedControl.Fork.iterate_at_all_states"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 4,
+    "declarations": [
      "Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length",
      "Becoming.GuardHorizon.Descent.in_iterate",
      "Becoming.GuardHorizon.Descent.not_in_gfp"
@@ -32687,7 +33483,7 @@
     "dependence": "grammar"
    },
    {
-    "law": 4,
+    "law": 5,
     "declarations": [
      "Becoming.Iteration.iter_shift",
      "Becoming.Iteration.iter_persists_from_all"
@@ -32697,7 +33493,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 5,
+    "law": 6,
     "declarations": [
      "Becoming.regionStep",
      "Becoming.held_iff_iter",
@@ -32714,7 +33510,7 @@
     "dependence": "grammar"
    },
    {
-    "law": 6,
+    "law": 7,
     "declarations": [
      "Becoming.Parting.courseStep",
      "Becoming.Parting.iter_iff_continues",
@@ -32726,7 +33522,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 7,
+    "law": 8,
     "declarations": [
      "Becoming.GuardHorizon.choiceStep",
      "Becoming.GuardHorizon.iter_iff_viable",
@@ -32741,7 +33537,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 8,
+    "law": 9,
     "declarations": [
      "Becoming.Viability.InClosedFamily",
      "Becoming.Viability.readingStep",
@@ -32753,7 +33549,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 9,
+    "law": 10,
     "declarations": [
      "Becoming.Iteration.givesStep",
      "Becoming.Iteration.CommutesWithImplication",
@@ -32769,7 +33565,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 10,
+    "law": 11,
     "declarations": [
      "Becoming.reachStep",
      "Becoming.reach_commutes",
@@ -32786,7 +33582,7 @@
     "dependence": "grammar"
    },
    {
-    "law": 11,
+    "law": 12,
     "declarations": [
      "Becoming.Iteration.commutes_false",
      "Becoming.Iteration.rise_not_not",
@@ -32798,7 +33594,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 12,
+    "law": 13,
     "declarations": [
      "Becoming.GuardHorizon.loseStep",
      "Becoming.GuardHorizon.not_viable_of_loss",
@@ -32815,7 +33611,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 13,
+    "law": 14,
     "declarations": [
      "Becoming.GuardHorizon.lose_shortening_decides",
      "Becoming.GuardHorizon.lose_shortening_decides_negations",
@@ -32827,7 +33623,7 @@
     "dependence": "no shared law"
    },
    {
-    "law": 14,
+    "law": 15,
     "declarations": [
      "Becoming.inquiryStep",
      "Becoming.iter_iff_inquiry",
@@ -32839,7 +33635,7 @@
     "dependence": "grammar"
    },
    {
-    "law": 15,
+    "law": 16,
     "declarations": [
      "Becoming.Branching.predStep",
      "Becoming.Branching.iter_iff_reachable",
@@ -32857,7 +33653,7 @@
     "dependence": "grammar"
    },
    {
-    "law": 16,
+    "law": 17,
     "declarations": [
      "Becoming.Reaching.guarded_not_keepsWidening"
     ],
@@ -33841,6 +34637,59 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   },
+   {
+    "law": 9,
+    "declarations": [
+     "Becoming.PathLaxSim",
+     "Becoming.LaxSim.toPath",
+     "Becoming.path_lax_kernel_of_certificate"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 10,
+    "declarations": [
+     "Becoming.Viability.certificate_pooled_iff",
+     "Becoming.JoinClosed.pooled_kernel",
+     "Becoming.LaxSim.CommonEpochs",
+     "Becoming.LaxSim.Certifies",
+     "Becoming.LaxSim.UniformlyCertifies",
+     "Becoming.LaxSim.FamilyNeeded",
+     "Becoming.LaxSim.LaxNeededForFamily",
+     "Becoming.LaxSim.familyNeeded_iff",
+     "Becoming.LaxSim.FamilyNeeded.of_every_set",
+     "Becoming.LaxSim.uniform_kernel",
+     "Becoming.LaxSim.family_unit_stride_certificate",
+     "Becoming.LaxSim.unit_stride_pooled_kernel",
+     "Becoming.LaxSim.unit_stride_not_needed",
+     "Becoming.SwitchedDrainWitness.uniform",
+     "Becoming.SwitchedDrainWitness.member_kernel",
+     "Becoming.SwitchedDrainWitness.member_floor_attained",
+     "Becoming.SwitchedDrainWitness.pooled_leaves",
+     "Becoming.SwitchedDrainWitness.drain",
+     "Becoming.SwitchedDrainWitness.needed",
+     "Becoming.SwitchedDrainWitness.lax_needed",
+     "Becoming.SwitchedDrainWitness.not_joinClosed",
+     "Becoming.SwitchedDrainWitness.stride_needed",
+     "Becoming.SwitchedDrainWitness.dwell_kernel",
+     "Becoming.SwitchedDrainWitness.orbit_weak_needed",
+     "Becoming.SwitchedDrainWitness.orbit_not_common",
+     "Becoming.dwellLaw",
+     "Becoming.dwell_held_trace",
+     "Becoming.no_start_inside",
+     "Becoming.LaxSim.dwellSim",
+     "Becoming.LaxSim.dwell_lax_kernel"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
    }
   ],
   "learnable-through-a-map": [
@@ -36429,6 +37278,77 @@
     "dependence": "no shared law"
    }
   ],
+  "loops-do-not-join-a-composition": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.WhatLasts.GivenFromWithin.common_feeder",
+     "Becoming.WhatLasts.GivenFromWithin.fedFrom",
+     "Becoming.WhatLasts.feeds_of_gives"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.WhatLasts.shared_need_common_feeder"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.WhatLasts.Joined",
+     "Becoming.WhatLasts.SharesGiven",
+     "Becoming.WhatLasts.SharesGiven.common_feeder",
+     "Becoming.WhatLasts.shared_given_join",
+     "Becoming.WhatLasts.SharesNeed",
+     "Becoming.WhatLasts.SharesNeed.given",
+     "Becoming.WhatLasts.shared_needs_join"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.WhatLasts.givers_feed_each_other",
+     "Becoming.WhatLasts.SharesGiving",
+     "Becoming.WhatLasts.sharers_giving_join_forward"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.WhatLasts.last_from_other",
+     "Becoming.WhatLasts.first_to_other",
+     "Becoming.WhatLasts.reached_feeds_another",
+     "Becoming.WhatLasts.reaching_fed_by_another",
+     "Becoming.WhatLasts.one_forward_feeds_and_fed"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   }
+  ],
   "loops-within-what-a-law-reads": [
    {
     "law": 1,
@@ -37156,8 +38076,8 @@
     "law": 6,
     "declarations": [
      "Becoming.RegimeMargin.AtMost",
-     "Becoming.RegimeMargin.step_ge",
-     "Becoming.RegimeMargin.orbit_ge",
+     "Becoming.RegimeMargin.falls_at_most",
+     "Becoming.RegimeMargin.regime_not_before",
      "Becoming.RegimeMargin.not_before",
      "Becoming.RegimeMargin.step_falls_by",
      "Becoming.RegimeMargin.falls_or_bound",
@@ -37931,152 +38851,6 @@
     ],
     "grammar": true,
     "dependence": "grammar"
-   }
-  ],
-  "material-cognitive-flow-and-metacognition": [
-   {
-    "law": 1,
-    "declarations": [
-     "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
-     "GenerativeViability.concurrent_thought_overload_witness",
-     "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
-     "GenerativeViability.constructive_inner_ecology_viable",
-     "GenerativeViability.interoceptive_salience_preempts_silent_breach",
-     "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
-     "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
-     "GenerativeViability.desensitized_habit_releases_attention_to_rival",
-     "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
-     "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
-     "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates"
-    ],
-    "outside": [
-     "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
-     "GenerativeViability.concurrent_thought_overload_witness",
-     "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
-     "GenerativeViability.constructive_inner_ecology_viable",
-     "GenerativeViability.interoceptive_salience_preempts_silent_breach",
-     "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
-     "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
-     "GenerativeViability.desensitized_habit_releases_attention_to_rival",
-     "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
-     "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
-     "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates"
-    ]
-   },
-   {
-    "law": 2,
-    "declarations": [
-     "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
-     "GenerativeViability.direct_flow_steering_viable_iff_headroom",
-     "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
-     "GenerativeViability.inhibitory_hold_joins_heldForReading",
-     "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
-     "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
-     "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification"
-    ],
-    "outside": [
-     "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
-     "GenerativeViability.direct_flow_steering_viable_iff_headroom",
-     "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
-     "GenerativeViability.inhibitory_hold_joins_heldForReading",
-     "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
-     "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
-     "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification"
-    ]
-   },
-   {
-    "law": 3,
-    "declarations": [
-     "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
-     "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
-     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-     "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
-     "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
-     "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
-     "GenerativeViability.holdKeepsFloorSteerFalls_witness",
-     "GenerativeViability.cognitiveFlow_evaluative_firewall"
-    ],
-    "outside": [
-     "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
-     "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
-     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-     "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
-     "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
-     "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
-     "GenerativeViability.holdKeepsFloorSteerFalls_witness",
-     "GenerativeViability.cognitiveFlow_evaluative_firewall"
-    ]
-   },
-   {
-    "law": 4,
-    "declarations": [
-     "GenerativeViability.offline_imagination_safe_transfer",
-     "GenerativeViability.modelResidualMismatch_sound",
-     "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
-     "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
-     "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock"
-    ],
-    "outside": [
-     "GenerativeViability.offline_imagination_safe_transfer",
-     "GenerativeViability.modelResidualMismatch_sound",
-     "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
-     "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
-     "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock"
-    ]
-   },
-   {
-    "law": 5,
-    "declarations": [
-     "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
-     "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
-     "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
-     "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
-     "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
-     "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
-     "GenerativeViability.material_cognitive_metacognitive_periodic_table"
-    ],
-    "outside": [
-     "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
-     "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
-     "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
-     "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
-     "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
-     "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
-     "GenerativeViability.material_cognitive_metacognitive_periodic_table"
-    ]
-   },
-   {
-    "law": 6,
-    "declarations": [
-     "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
-     "GenerativeViability.bidirectional_material_attentional_coupling",
-     "GenerativeViability.scale_ecology_viable_kernel",
-     "GenerativeViability.scale_ecology_overload_breaches",
-     "GenerativeViability.scale_inhibitory_hold_widens_headroom",
-     "GenerativeViability.scale_disturbance_breaks_headroom",
-     "GenerativeViability.nat_ecology_via_ordered_spec",
-     "GenerativeViability.nat_flow_via_ordered_spec",
-     "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
-     "GenerativeViability.l2_macro_refinement_flow_wall",
-     "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
-     "GenerativeViability.cf2_precision_agility_tradeoff_l2",
-     "GenerativeViability.cf2_calibration_iff_alignment"
-    ],
-    "outside": [
-     "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
-     "GenerativeViability.bidirectional_material_attentional_coupling",
-     "GenerativeViability.scale_ecology_viable_kernel",
-     "GenerativeViability.scale_ecology_overload_breaches",
-     "GenerativeViability.scale_inhibitory_hold_widens_headroom",
-     "GenerativeViability.scale_disturbance_breaks_headroom",
-     "GenerativeViability.nat_ecology_via_ordered_spec",
-     "GenerativeViability.nat_flow_via_ordered_spec",
-     "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
-     "GenerativeViability.l2_macro_refinement_flow_wall",
-     "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
-     "GenerativeViability.cf2_precision_agility_tradeoff_l2",
-     "GenerativeViability.cf2_calibration_iff_alignment"
-    ]
    }
   ],
   "material-preparation-output": [
@@ -39366,6 +40140,88 @@
     "dependence": "no shared law"
    }
   ],
+  "mutual-reach-told-apart-at-a-resolution": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.ConleyResolution.reachCode",
+     "Becoming.ConleyResolution.bits_agree",
+     "Becoming.ConleyResolution.reachCode_le",
+     "Becoming.ConleyResolution.reachCode_eq_iff",
+     "Becoming.ConleyResolution.reachCode_along",
+     "Becoming.ConleyResolution.reach_separate",
+     "Becoming.ConleyResolution.reachCode_lt_pow",
+     "Becoming.ConleyResolution.code_falls_iff_count_falls"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.ConleyResolution.separating_decides",
+     "Becoming.ConleyResolution.separatingDecidable",
+     "Becoming.ConleyResolution.classCode",
+     "Becoming.ConleyResolution.classCode_separates",
+     "Becoming.ConleyResolution.separating_iff_decided",
+     "Becoming.ConleyResolution.separating_decides_mutual",
+     "Becoming.ConleyResolution.separating_iff_decided_mutual"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.ConleyResolution.chainProcess",
+     "Becoming.ConleyResolution.chainEdge",
+     "Becoming.ConleyResolution.chainEdge_decides",
+     "Becoming.ConleyResolution.chain_separate"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.ConleyResolution.chain_step_mono",
+     "Becoming.ConleyResolution.chain_reach_mono",
+     "Becoming.ConleyResolution.chain_returns_mono",
+     "Becoming.ConleyResolution.law_step_chain",
+     "Becoming.ConleyResolution.law_reach_chain",
+     "Becoming.ConleyResolution.returns_chain_returns",
+     "Becoming.ConleyResolution.quasi_returns_chain_returns"
+    ],
+    "shared_laws": [
+     "return"
+    ],
+    "grammar": false,
+    "dependence": "anchor, not reached"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.ConleyResolution.chain_step_iff_law",
+     "Becoming.ConleyResolution.chain_reach_iff_law",
+     "Becoming.ConleyResolution.exact_law_split",
+     "Becoming.ConleyResolution.exact_law_separate",
+     "Becoming.ConleyResolution.quasi_exact_law_separate"
+    ],
+    "shared_laws": [
+     "closure",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   }
+  ],
   "near-aggregation-on-a-cycle": [
    {
     "law": 1,
@@ -40018,12 +40874,10 @@
    {
     "law": 7,
     "declarations": [
-     "GenerativeViability.three_class_mean_increment_identity_and_threshold",
-     "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+     "GenerativeViability.three_class_mean_increment_identity_and_threshold"
     ],
     "outside": [
-     "GenerativeViability.three_class_mean_increment_identity_and_threshold",
-     "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+     "GenerativeViability.three_class_mean_increment_identity_and_threshold"
     ]
    }
   ],
@@ -40396,18 +41250,14 @@
      "ObservationalFidelity.pushKernel_tv_step",
      "ObservationalFidelity.sequential_kernel_tv_bound",
      "ObservationalFidelity.tvDist_prodDist_le",
-     "ObservationalFidelity.independent_tensor_tv_bound",
-     "ObservationalFidelity.three_regime_error_contrast",
-     "ObservationalFidelity.three_regime_kernel_contrast"
+     "ObservationalFidelity.independent_tensor_tv_bound"
     ],
     "outside": [
      "ObservationalFidelity.FinKernel",
      "ObservationalFidelity.pushKernel_tv_step",
      "ObservationalFidelity.sequential_kernel_tv_bound",
      "ObservationalFidelity.tvDist_prodDist_le",
-     "ObservationalFidelity.independent_tensor_tv_bound",
-     "ObservationalFidelity.three_regime_error_contrast",
-     "ObservationalFidelity.three_regime_kernel_contrast"
+     "ObservationalFidelity.independent_tensor_tv_bound"
     ]
    },
    {
@@ -41573,6 +42423,284 @@
     "dependence": "no shared law"
    }
   ],
+  "open-concern": [
+   {
+    "law": 1,
+    "declarations": [
+     "OpenConcern.concernHandoff_preserves_concern_obligations",
+     "OpenConcern.openConcernChain_preserves_concern_and_kernel",
+     "OpenConcern.concern_switchover_overdraft_rejected",
+     "OpenConcern.anchored_concernHandoff_rejects_amnesia",
+     "OpenConcern.anchored_concernHandoff_rejects_wireheading",
+     "OpenConcern.w1RelabelProbeB_admissible_baseHandoff",
+     "OpenConcern.anchored_concernHandoff_rejects_relabel_probeB",
+     "OpenConcern.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
+     "OpenConcern.anchored_concernHandoff_rejects_entity_aliasing",
+     "OpenConcern.w1_independent_reserve_entity_expansion"
+    ],
+    "outside": [
+     "OpenConcern.concernHandoff_preserves_concern_obligations",
+     "OpenConcern.openConcernChain_preserves_concern_and_kernel",
+     "OpenConcern.concern_switchover_overdraft_rejected",
+     "OpenConcern.anchored_concernHandoff_rejects_amnesia",
+     "OpenConcern.anchored_concernHandoff_rejects_wireheading",
+     "OpenConcern.w1RelabelProbeB_admissible_baseHandoff",
+     "OpenConcern.anchored_concernHandoff_rejects_relabel_probeB",
+     "OpenConcern.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
+     "OpenConcern.anchored_concernHandoff_rejects_entity_aliasing",
+     "OpenConcern.w1_independent_reserve_entity_expansion"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "OpenConcern.greedy_trap_learner_reversal_and_carer_cases_conjunction",
+     "OpenConcern.one_way_downstream_not_entails_and_conditional_bridges",
+     "OpenConcern.open_concern_universal_non_sealing",
+     "OpenConcern.concern_tower_exceeds_every_fixed_circle",
+     "OpenConcern.concern_diagonal_escapes_fixed_live_context",
+     "OpenConcern.scope_ladder_concern_escalation",
+     "OpenConcern.concernKeptNonSealingEntitiesGrow_towerStep",
+     "OpenConcern.openConcern_evaluative_firewall"
+    ],
+    "outside": [
+     "OpenConcern.greedy_trap_learner_reversal_and_carer_cases_conjunction",
+     "OpenConcern.one_way_downstream_not_entails_and_conditional_bridges",
+     "OpenConcern.open_concern_universal_non_sealing",
+     "OpenConcern.concern_tower_exceeds_every_fixed_circle",
+     "OpenConcern.concern_diagonal_escapes_fixed_live_context",
+     "OpenConcern.scope_ladder_concern_escalation",
+     "OpenConcern.concernKeptNonSealingEntitiesGrow_towerStep",
+     "OpenConcern.openConcern_evaluative_firewall"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "OpenConcern.HarmAwareCondensation.harmBehavRefineEq_stabilized_congruent",
+     "OpenConcern.HarmAwareCondensation.harmContextEq_core_is_coarsest_harm_lumpable",
+     "OpenConcern.HarmAwareCondensation.condensationConcern_uniform_fiber_protection",
+     "OpenConcern.HarmAwareCondensation.condensationConcern_preserves_anchor_and_kernel",
+     "OpenConcern.HarmAwareCondensation.w2_endogenous_dynOnly_vs_harmAware",
+     "OpenConcern.HarmAwareCondensation.w2_jointDebit_behavRefine_matches_harmAware",
+     "OpenConcern.HarmAwareCondensation.w2_multistep_moore_refinement_strict",
+     "OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall",
+     "OpenConcern.HarmAwareCondensation.w2_harm_aware_condensation_protects_minority",
+     "OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4",
+     "OpenConcern.HarmAwareCondensation.concern_scale_cone_necessity",
+     "OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop",
+     "OpenConcern.HarmAwareCondensation.w3_micro_to_nextScale_concern_chain",
+     "OpenConcern.HarmAwareCondensation.coalition_gate_regimes_conjunction",
+     "OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator",
+     "OpenConcern.HarmAwareCondensation.scaleConcern_evaluative_firewall"
+    ],
+    "outside": [
+     "OpenConcern.HarmAwareCondensation.harmBehavRefineEq_stabilized_congruent",
+     "OpenConcern.HarmAwareCondensation.harmContextEq_core_is_coarsest_harm_lumpable",
+     "OpenConcern.HarmAwareCondensation.condensationConcern_uniform_fiber_protection",
+     "OpenConcern.HarmAwareCondensation.condensationConcern_preserves_anchor_and_kernel",
+     "OpenConcern.HarmAwareCondensation.w2_endogenous_dynOnly_vs_harmAware",
+     "OpenConcern.HarmAwareCondensation.w2_jointDebit_behavRefine_matches_harmAware",
+     "OpenConcern.HarmAwareCondensation.w2_multistep_moore_refinement_strict",
+     "OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall",
+     "OpenConcern.HarmAwareCondensation.w2_harm_aware_condensation_protects_minority",
+     "OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4",
+     "OpenConcern.HarmAwareCondensation.concern_scale_cone_necessity",
+     "OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop",
+     "OpenConcern.HarmAwareCondensation.w3_micro_to_nextScale_concern_chain",
+     "OpenConcern.HarmAwareCondensation.coalition_gate_regimes_conjunction",
+     "OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator",
+     "OpenConcern.HarmAwareCondensation.scaleConcern_evaluative_firewall"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "OpenConcern.ReplicatorThresholds.assort_phase_drift_sign_iff",
+     "OpenConcern.ReplicatorThresholds.assortOrbit_to_zero_of_coupling_lt",
+     "OpenConcern.ReplicatorThresholds.assortOrbit_kernel_to_one_of_lt_coupling",
+     "OpenConcern.ReplicatorThresholds.assortment_threshold_crossing_witness",
+     "OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint",
+     "OpenConcern.ReplicatorThresholds.bistable_hysteresis_basin_kept_after_parameter_return",
+     "OpenConcern.ReplicatorThresholds.discount_myopia_phase_threshold_iff",
+     "OpenConcern.ReplicatorThresholds.oneway_downstream_no_discount_threshold",
+     "OpenConcern.ReplicatorThresholds.l2_real_myopia_not_entails",
+     "OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube",
+     "OpenConcern.ReplicatorThresholds.fastSlow_concern_harm_tube",
+     "OpenConcern.ReplicatorThresholds.excess_harm_leakage_breaks_minority_protection_witness",
+     "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
+     "OpenConcern.ReplicatorThresholds.paramLeakyHarmKernel_viability_iff"
+    ],
+    "outside": [
+     "OpenConcern.ReplicatorThresholds.assort_phase_drift_sign_iff",
+     "OpenConcern.ReplicatorThresholds.assortOrbit_to_zero_of_coupling_lt",
+     "OpenConcern.ReplicatorThresholds.assortOrbit_kernel_to_one_of_lt_coupling",
+     "OpenConcern.ReplicatorThresholds.assortment_threshold_crossing_witness",
+     "OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint",
+     "OpenConcern.ReplicatorThresholds.bistable_hysteresis_basin_kept_after_parameter_return",
+     "OpenConcern.ReplicatorThresholds.discount_myopia_phase_threshold_iff",
+     "OpenConcern.ReplicatorThresholds.oneway_downstream_no_discount_threshold",
+     "OpenConcern.ReplicatorThresholds.l2_real_myopia_not_entails",
+     "OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube",
+     "OpenConcern.ReplicatorThresholds.fastSlow_concern_harm_tube",
+     "OpenConcern.ReplicatorThresholds.excess_harm_leakage_breaks_minority_protection_witness",
+     "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
+     "OpenConcern.ReplicatorThresholds.paramLeakyHarmKernel_viability_iff"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "OpenConcern.OperatorConcern.quantumConcernPullback_preserves_safety",
+     "OpenConcern.OperatorConcern.quantumConcernStage_commutant_blind_then_healed",
+     "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+     "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
+     "OpenConcern.OperatorConcern.l3_tower_concern_sector_growth",
+     "OpenConcern.OperatorConcern.l3_commutant_blind_concern_healed_strict",
+     "OpenConcern.OperatorConcern.l2_classical_concern_widening_nondisturbing",
+     "OpenConcern.OperatorConcern.l3_noncommuting_care_disturbance_wall",
+     "OpenConcern.OperatorConcern.l3_entangled_relational_concern_wall",
+     "OpenConcern.OperatorConcern.l3_concern_commutative_recovers_classical"
+    ],
+    "outside": [
+     "OpenConcern.OperatorConcern.quantumConcernPullback_preserves_safety",
+     "OpenConcern.OperatorConcern.quantumConcernStage_commutant_blind_then_healed",
+     "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+     "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
+     "OpenConcern.OperatorConcern.l3_tower_concern_sector_growth",
+     "OpenConcern.OperatorConcern.l3_commutant_blind_concern_healed_strict",
+     "OpenConcern.OperatorConcern.l2_classical_concern_widening_nondisturbing",
+     "OpenConcern.OperatorConcern.l3_noncommuting_care_disturbance_wall",
+     "OpenConcern.OperatorConcern.l3_entangled_relational_concern_wall",
+     "OpenConcern.OperatorConcern.l3_concern_commutative_recovers_classical"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "OpenConcern.CrossLayerCondensation.w3_l1_to_l2_harm_condensation_instantiation",
+     "OpenConcern.CrossLayerCondensation.w3Closed_exact_commutation_and_lumpable",
+     "OpenConcern.CrossLayerCondensation.w2Toggle_l3_edgeLaw_matches_lazy_condensation",
+     "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
+     "OpenConcern.CrossLayerCondensation.concernPhaseRegimeCells_canonical",
+     "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall",
+     "OpenConcern.CrossLayerCondensation.openConcern_multi_dim_firewall",
+     "OpenConcern.CrossLayerCondensation.openConcern_coupled_firewall_of_independent"
+    ],
+    "outside": [
+     "OpenConcern.CrossLayerCondensation.w3_l1_to_l2_harm_condensation_instantiation",
+     "OpenConcern.CrossLayerCondensation.w3Closed_exact_commutation_and_lumpable",
+     "OpenConcern.CrossLayerCondensation.w2Toggle_l3_edgeLaw_matches_lazy_condensation",
+     "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
+     "OpenConcern.CrossLayerCondensation.concernPhaseRegimeCells_canonical",
+     "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall",
+     "OpenConcern.CrossLayerCondensation.openConcern_multi_dim_firewall",
+     "OpenConcern.CrossLayerCondensation.openConcern_coupled_firewall_of_independent"
+    ]
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "OpenConcern.CrossLayerCondensation.openFuture_condensation_iff",
+     "OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures"
+    ],
+    "outside": [
+     "OpenConcern.CrossLayerCondensation.openFuture_condensation_iff",
+     "OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures"
+    ]
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "OpenConcern.NetworkHandoffs.coordinatedNetworkHandoff",
+     "OpenConcern.NetworkHandoffs.network_sublevel_and_components_certify",
+     "OpenConcern.NetworkHandoffs.asynchronous_small_gain_escape",
+     "OpenConcern.NetworkHandoffs.networkConcernPullback",
+     "OpenConcern.NetworkHandoffs.synchronized_tower_handoff",
+     "OpenConcern.NetworkHandoffs.quadratic_handoff_certifies_kernel",
+     "OpenConcern.NetworkHandoffs.asynchronous_boundary_step"
+    ],
+    "outside": [
+     "OpenConcern.NetworkHandoffs.coordinatedNetworkHandoff",
+     "OpenConcern.NetworkHandoffs.network_sublevel_and_components_certify",
+     "OpenConcern.NetworkHandoffs.asynchronous_small_gain_escape",
+     "OpenConcern.NetworkHandoffs.networkConcernPullback",
+     "OpenConcern.NetworkHandoffs.synchronized_tower_handoff",
+     "OpenConcern.NetworkHandoffs.quadratic_handoff_certifies_kernel",
+     "OpenConcern.NetworkHandoffs.asynchronous_boundary_step"
+    ]
+   },
+   {
+    "law": 9,
+    "declarations": [
+     "OpenConcern.ReplicatorThresholds.measured_error_tube",
+     "OpenConcern.ReplicatorThresholds.measured_error_tube_attained",
+     "OpenConcern.ReplicatorThresholds.measured_handoff_invariant_radius",
+     "OpenConcern.ReplicatorThresholds.measured_handoff_product_floor",
+     "OpenConcern.ReplicatorThresholds.verified_inflow_allows_reserve_growth",
+     "OpenConcern.ReplicatorThresholds.reserve_inflation_rejected",
+     "OpenConcern.ReplicatorThresholds.slackConcernPullback_zero_equiv"
+    ],
+    "outside": [
+     "OpenConcern.ReplicatorThresholds.measured_error_tube",
+     "OpenConcern.ReplicatorThresholds.measured_error_tube_attained",
+     "OpenConcern.ReplicatorThresholds.measured_handoff_invariant_radius",
+     "OpenConcern.ReplicatorThresholds.measured_handoff_product_floor",
+     "OpenConcern.ReplicatorThresholds.verified_inflow_allows_reserve_growth",
+     "OpenConcern.ReplicatorThresholds.reserve_inflation_rejected",
+     "OpenConcern.ReplicatorThresholds.slackConcernPullback_zero_equiv"
+    ]
+   },
+   {
+    "law": 10,
+    "declarations": [
+     "OpenConcern.CrossLayerCondensation.w3_three_block_bridge",
+     "OpenConcern.CrossLayerCondensation.w3_minority_harm_trace",
+     "OpenConcern.CrossLayerCondensation.w3_merge_ff_ft_breaks_trace",
+     "OpenConcern.CrossLayerCondensation.w3_tower_unused_mass"
+    ],
+    "outside": [
+     "OpenConcern.CrossLayerCondensation.w3_three_block_bridge",
+     "OpenConcern.CrossLayerCondensation.w3_minority_harm_trace",
+     "OpenConcern.CrossLayerCondensation.w3_merge_ff_ft_breaks_trace",
+     "OpenConcern.CrossLayerCondensation.w3_tower_unused_mass"
+    ]
+   },
+   {
+    "law": 11,
+    "declarations": [
+     "OpenConcern.ReplicatorThresholds.weighted_storage_antitone",
+     "OpenConcern.ReplicatorThresholds.storage_le_gronwallBound",
+     "OpenConcern.ReplicatorThresholds.replicatorODE_local_exists",
+     "OpenConcern.ReplicatorThresholds.replicatorODE_unit_interval",
+     "OpenConcern.ReplicatorThresholds.assortmentODE_drift",
+     "OpenConcern.ReplicatorThresholds.synergyODE_basin_drift"
+    ],
+    "outside": [
+     "OpenConcern.ReplicatorThresholds.weighted_storage_antitone",
+     "OpenConcern.ReplicatorThresholds.storage_le_gronwallBound",
+     "OpenConcern.ReplicatorThresholds.replicatorODE_local_exists",
+     "OpenConcern.ReplicatorThresholds.replicatorODE_unit_interval",
+     "OpenConcern.ReplicatorThresholds.assortmentODE_drift",
+     "OpenConcern.ReplicatorThresholds.synergyODE_basin_drift"
+    ]
+   },
+   {
+    "law": 12,
+    "declarations": [
+     "OpenConcern.HarmAwareCondensation.w3_closed_paths_return",
+     "OpenConcern.HarmAwareCondensation.w3_unique_successor_harm_profile",
+     "OpenConcern.HarmAwareCondensation.outcome_lifts_agree_on_singletons",
+     "OpenConcern.HarmAwareCondensation.mixed_high_separates_outcome_lifts"
+    ],
+    "outside": [
+     "OpenConcern.HarmAwareCondensation.w3_closed_paths_return",
+     "OpenConcern.HarmAwareCondensation.w3_unique_successor_harm_profile",
+     "OpenConcern.HarmAwareCondensation.outcome_lifts_agree_on_singletons",
+     "OpenConcern.HarmAwareCondensation.mixed_high_separates_outcome_lifts"
+    ]
+   }
+  ],
   "open-ended-epoch-handoff": [
    {
     "law": 1,
@@ -42085,26 +43213,24 @@
    {
     "law": 6,
     "declarations": [
-     "OpenOntology.PeriodicTable.openOntology_l1_to_l2_condensation_bridge",
-     "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
-     "OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation",
-     "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
-     "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical",
-     "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
-     "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
-     "OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent",
-     "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+     "OpenOntology.CrossLayerCondensation.openOntology_l1_to_l2_condensation_bridge",
+     "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
+     "OpenOntology.CrossLayerCondensation.w1_l3_edgeLaw_matches_w1_condensation",
+     "OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube",
+     "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical",
+     "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
+     "OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall",
+     "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent"
     ],
     "outside": [
-     "OpenOntology.PeriodicTable.openOntology_l1_to_l2_condensation_bridge",
-     "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
-     "OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation",
-     "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
-     "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical",
-     "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
-     "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
-     "OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent",
-     "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+     "OpenOntology.CrossLayerCondensation.openOntology_l1_to_l2_condensation_bridge",
+     "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
+     "OpenOntology.CrossLayerCondensation.w1_l3_edgeLaw_matches_w1_condensation",
+     "OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube",
+     "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical",
+     "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
+     "OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall",
+     "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent"
     ]
    }
   ],
@@ -43834,6 +44960,118 @@
     "dependence": "grammar"
    }
   ],
+  "partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing": [
+   {
+    "law": 1,
+    "declarations": [
+     "KolmogorovPairing.primrec_word''",
+     "KolmogorovPairing.exists_universal_word''"
+    ],
+    "outside": [
+     "KolmogorovPairing.primrec_word''",
+     "KolmogorovPairing.exists_universal_word''"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "KolmogorovPairing.chaitin_K_word''",
+     "KolmogorovPairing.chaitin_K_word''_closed"
+    ],
+    "outside": [
+     "KolmogorovPairing.chaitin_K_word''",
+     "KolmogorovPairing.chaitin_K_word''_closed"
+    ]
+   }
+  ],
+  "partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead": [
+   {
+    "law": 1,
+    "declarations": [
+     "KolmogorovCodes.codeRun",
+     "KolmogorovCodes.codeRun_mono",
+     "KolmogorovCodes.computes_iff_eval",
+     "KolmogorovCodes.index_partrec",
+     "KolmogorovCodes.every_partrec_has_index"
+    ],
+    "outside": [
+     "KolmogorovCodes.codeRun",
+     "KolmogorovCodes.codeRun_mono",
+     "KolmogorovCodes.computes_iff_eval",
+     "KolmogorovCodes.index_partrec",
+     "KolmogorovCodes.every_partrec_has_index"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "KolmogorovCodes.word_inj",
+     "KolmogorovCodes.word'_inj",
+     "KolmogorovCodes.primrec_word",
+     "KolmogorovCodes.primrec_size",
+     "KolmogorovCodes.size_eq_rec",
+     "KolmogorovCodes.primrec_word'",
+     "KolmogorovCodes.decodeRun",
+     "KolmogorovCodes.partrec_decodeRun",
+     "KolmogorovCodes.decodeRun_pair",
+     "KolmogorovCodes.exists_universal_of",
+     "KolmogorovCodes.exists_universal_word",
+     "KolmogorovCodes.exists_universal_word'"
+    ],
+    "outside": [
+     "KolmogorovCodes.word_inj",
+     "KolmogorovCodes.word'_inj",
+     "KolmogorovCodes.primrec_word",
+     "KolmogorovCodes.primrec_size",
+     "KolmogorovCodes.size_eq_rec",
+     "KolmogorovCodes.primrec_word'",
+     "KolmogorovCodes.decodeRun",
+     "KolmogorovCodes.partrec_decodeRun",
+     "KolmogorovCodes.decodeRun_pair",
+     "KolmogorovCodes.exists_universal_of",
+     "KolmogorovCodes.exists_universal_word",
+     "KolmogorovCodes.exists_universal_word'"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "KolmogorovCodes.const_computes",
+     "KolmogorovCodes.exists_described",
+     "KolmogorovCodes.K",
+     "KolmogorovCodes.K_spec",
+     "KolmogorovCodes.K_min",
+     "KolmogorovCodes.K_invariance",
+     "KolmogorovCodes.K_invariant"
+    ],
+    "outside": [
+     "KolmogorovCodes.const_computes",
+     "KolmogorovCodes.exists_described",
+     "KolmogorovCodes.K",
+     "KolmogorovCodes.K_spec",
+     "KolmogorovCodes.K_min",
+     "KolmogorovCodes.K_invariance",
+     "KolmogorovCodes.K_invariant"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "KolmogorovCodes.sound_of_K",
+     "KolmogorovCodes.chaitin_K",
+     "KolmogorovCodes.chaitin_K_word",
+     "KolmogorovCodes.chaitin_K_word'",
+     "KolmogorovCodes.few_described_codes"
+    ],
+    "outside": [
+     "KolmogorovCodes.sound_of_K",
+     "KolmogorovCodes.chaitin_K",
+     "KolmogorovCodes.chaitin_K_word",
+     "KolmogorovCodes.chaitin_K_word'",
+     "KolmogorovCodes.few_described_codes"
+    ]
+   }
+  ],
   "pending-task-context-applicability": [
    {
     "law": 1,
@@ -44666,7 +45904,12 @@
      "Becoming.PolyComposition.ThreePartWitness.pair_lax_kernel",
      "Becoming.PolyComposition.ThreePartWitness.thirdPartOrbit",
      "Becoming.PolyComposition.ThreePartWitness.third_part_contrast",
-     "Becoming.PolyComposition.ThreePartWitness.three_equal_parts_absorb_fails"
+     "Becoming.PolyComposition.ThreePartWitness.three_equal_parts_absorb_fails",
+     "Becoming.PolyComposition.StrideTwoWitness.triple_absorb_seven",
+     "Becoming.PolyComposition.StrideTwoWitness.triple_margin_seven",
+     "Becoming.PolyComposition.StrideTwoWitness.three_part_stride_one_seven",
+     "Becoming.PolyComposition.StrideTwoWitness.triple_absorb_fails_six",
+     "Becoming.PolyComposition.StrideTwoWitness.triple2_absorb_fails_six"
     ],
     "shared_laws": [
      "closure"
@@ -44762,6 +46005,85 @@
      "Becoming.PolyComposition.StrideBoundWitness.g240_full_draw",
      "Becoming.PolyComposition.StrideBoundWitness.g240_step_ge",
      "Becoming.PolyComposition.StrideBoundWitness.three_part_floor_le_of_stride_bound"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 14,
+    "declarations": [
+     "Becoming.PolyComposition.SubstrateLaxSim.drawShift",
+     "Becoming.PolyComposition.SubstrateLaxSim.drawShift_gain_β",
+     "Becoming.OpenComposition.OpenComponent.hideEnv",
+     "Becoming.OpenComposition.InterfaceContract.hideEnv",
+     "Becoming.PolyComposition.OpenSubLaxSim.hideEnv",
+     "Becoming.PolyComposition.HiddenDrawWitness.env_pair_absorb",
+     "Becoming.PolyComposition.HiddenDrawWitness.env_pair_lax_kernel",
+     "Becoming.PolyComposition.HiddenDrawWitness.env_pair_absorb_fails",
+     "Becoming.PolyComposition.HiddenDrawWitness.env_hidden_leaves",
+     "Becoming.PolyComposition.HiddenDrawWitness.env_breaks_zero_floor"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 15,
+    "declarations": [
+     "Becoming.PolyComposition.SubstratePathSim",
+     "Becoming.PolyComposition.OpenSubPathSim",
+     "Becoming.PolyComposition.SubstrateLaxSim.toPath",
+     "Becoming.PolyComposition.OpenSubLaxSim.toPath",
+     "Becoming.PolyComposition.SubstratePathSim.drawn_step_near_path",
+     "Becoming.PolyComposition.closed_path_excursion_bound",
+     "Becoming.PolyComposition.closed_pathLaxSim",
+     "Becoming.PolyComposition.closed_path_lax_kernel_with",
+     "Becoming.PolyComposition.closed_path_lax_kernel",
+     "Becoming.PolyComposition.OpenSubPathSim.compose",
+     "Becoming.PolyComposition.composeListPathSim",
+     "Becoming.PolyComposition.StrideTwoWitness.three_part_stride_two_lax_kernel",
+     "Becoming.PolyComposition.StrideTwoWitness.three_part_drift_one_lax_kernel",
+     "Becoming.PolyComposition.StrideTwoWitness.uniform_drift_absorb_fails"
+    ],
+    "shared_laws": [
+     "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 16,
+    "declarations": [
+     "Becoming.PolyComposition.hideOneStepGainWith",
+     "Becoming.PolyComposition.hideOneStepGainWith_mono",
+     "Becoming.PolyComposition.le_hideOneStepGainWith",
+     "Becoming.PolyComposition.OpenSubLaxSim.hideWith",
+     "Becoming.PolyComposition.SealTree.sealWith",
+     "Becoming.PolyComposition.NestedCellsWitness.nestHideMod",
+     "Becoming.PolyComposition.NestedCellsWitness.nestCellHide_lip",
+     "Becoming.PolyComposition.NestedCellsWitness.nestHide_lip",
+     "Becoming.PolyComposition.NestedCellsWitness.nestHideMod_le",
+     "Becoming.PolyComposition.NestedCellsWitness.whole_hidden_absorb_fails"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 17,
+    "declarations": [
+     "Becoming.PolyComposition.heldMacro",
+     "Becoming.PolyComposition.heldMacroOpen",
+     "Becoming.PolyComposition.SubstrateLaxSim.held_chain",
+     "Becoming.PolyComposition.SubstrateLaxSim.coarsenPath",
+     "Becoming.PolyComposition.SubstrateLaxSim.coarsenPath_gain_one",
+     "Becoming.PolyComposition.OpenSubLaxSim.held_chain",
+     "Becoming.PolyComposition.OpenSubLaxSim.coarsenPath",
+     "Becoming.PolyComposition.StrideTwoWitness.simX240x2",
+     "Becoming.PolyComposition.StrideTwoWitness.partPathSim"
     ],
     "shared_laws": [],
     "grammar": false,
@@ -45090,6 +46412,39 @@
     "grammar": true,
     "grammar_vocabulary_only": true,
     "dependence": "grammar"
+   }
+  ],
+  "prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.DescriptionPairing.PrefixFree",
+     "Becoming.DescriptionPairing.completions",
+     "Becoming.DescriptionPairing.completions_length",
+     "Becoming.DescriptionPairing.completion_parts",
+     "Becoming.DescriptionPairing.completions_distinct"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.DescriptionPairing.kraft_of_prefix_free"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.DescriptionPairing.prefix_free_reads"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
    }
   ],
   "prefix-observation-loss": [
@@ -46686,8 +48041,7 @@
      "QuantumOperatorLayer.isSeparable_chsh_le_two",
      "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two",
      "QuantumOperatorLayer.bell_not_separable",
-     "QuantumOperatorLayer.bellPhiMinus_not_separable",
-     "QuantumOperatorLayer.three_layer_blindness_separation"
+     "QuantumOperatorLayer.bellPhiMinus_not_separable"
     ],
     "outside": [
      "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
@@ -46698,8 +48052,7 @@
      "QuantumOperatorLayer.isSeparable_chsh_le_two",
      "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two",
      "QuantumOperatorLayer.bell_not_separable",
-     "QuantumOperatorLayer.bellPhiMinus_not_separable",
-     "QuantumOperatorLayer.three_layer_blindness_separation"
+     "QuantumOperatorLayer.bellPhiMinus_not_separable"
     ]
    },
    {
@@ -46720,8 +48073,7 @@
      "QuantumOperatorLayer.classical_pinsker",
      "QuantumOperatorLayer.classical_bayes_petz_recovery_bound",
      "QuantumOperatorLayer.kl_zero_exact_reversibility",
-     "QuantumOperatorLayer.kl_loss_margin_transfer",
-     "QuantumOperatorLayer.oplax_paced_petz_summary"
+     "QuantumOperatorLayer.kl_loss_margin_transfer"
     ],
     "outside": [
      "QuantumOperatorLayer.petzChannel",
@@ -46739,8 +48091,7 @@
      "QuantumOperatorLayer.classical_pinsker",
      "QuantumOperatorLayer.classical_bayes_petz_recovery_bound",
      "QuantumOperatorLayer.kl_zero_exact_reversibility",
-     "QuantumOperatorLayer.kl_loss_margin_transfer",
-     "QuantumOperatorLayer.oplax_paced_petz_summary"
+     "QuantumOperatorLayer.kl_loss_margin_transfer"
     ]
    },
    {
@@ -46754,8 +48105,7 @@
      "QuantumOperatorLayer.petz_specializes_to_bayes",
      "QuantumOperatorLayer.petz_specializes_to_bayes_any",
      "QuantumOperatorLayer.diagonal_state_obeys_chsh_two",
-     "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent",
-     "QuantumOperatorLayer.three_layer_operator_synthesis"
+     "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent"
     ],
     "outside": [
      "QuantumOperatorLayer.diagState",
@@ -46766,8 +48116,7 @@
      "QuantumOperatorLayer.petz_specializes_to_bayes",
      "QuantumOperatorLayer.petz_specializes_to_bayes_any",
      "QuantumOperatorLayer.diagonal_state_obeys_chsh_two",
-     "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent",
-     "QuantumOperatorLayer.three_layer_operator_synthesis"
+     "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent"
     ]
    }
   ],
@@ -50567,6 +51916,150 @@
     "dependence": "no shared law"
    }
   ],
+  "reserve-coupled-reading": [
+   {
+    "law": 1,
+    "declarations": [
+     "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
+     "GenerativeViability.concurrent_thought_overload_witness",
+     "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
+     "GenerativeViability.constructive_inner_ecology_viable",
+     "GenerativeViability.interoceptive_salience_preempts_silent_breach",
+     "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
+     "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
+     "GenerativeViability.desensitized_habit_releases_attention_to_rival",
+     "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+     "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+     "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates"
+    ],
+    "outside": [
+     "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
+     "GenerativeViability.concurrent_thought_overload_witness",
+     "GenerativeViability.attentional_pinwheel_blocks_abundant_substrate",
+     "GenerativeViability.constructive_inner_ecology_viable",
+     "GenerativeViability.interoceptive_salience_preempts_silent_breach",
+     "GenerativeViability.unbounded_salience_panic_vs_graded_triage",
+     "GenerativeViability.sensitized_habit_hijacks_attention_and_starves_rival",
+     "GenerativeViability.desensitized_habit_releases_attention_to_rival",
+     "GenerativeViability.dyadic_coregulation_scaffolds_and_withdraws_cleanly",
+     "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
+     "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+     "GenerativeViability.direct_flow_steering_viable_iff_headroom",
+     "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+     "GenerativeViability.inhibitory_hold_joins_heldForReading",
+     "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
+     "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+     "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification"
+    ],
+    "outside": [
+     "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
+     "GenerativeViability.direct_flow_steering_viable_iff_headroom",
+     "GenerativeViability.inhibitory_hold_strictly_widens_steerable_headroom",
+     "GenerativeViability.inhibitory_hold_joins_heldForReading",
+     "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom",
+     "GenerativeViability.calibrated_hold_cap_and_two_tick_confirm_rescue",
+     "GenerativeViability.skill_compilation_amortizes_deliberation_and_tripwire_prevents_ossification"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
+     "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
+     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+     "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+     "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
+     "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+     "GenerativeViability.holdKeepsFloorSteerFalls_witness",
+     "GenerativeViability.reserveCoupledReading_evaluative_firewall"
+    ],
+    "outside": [
+     "GenerativeViability.metacognitive_diagonal_tower_breaches_cone",
+     "GenerativeViability.self_sealing_metacog_worsens_burden_and_opens_nothing",
+     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
+     "GenerativeViability.endogenous_residual_synthesis_splits_without_probe_bank",
+     "GenerativeViability.multi_step_trajectory_synthesis_resolves_delayed_trap",
+     "GenerativeViability.interaction_synthesis_escapes_xor_stall_and_opens_correction",
+     "GenerativeViability.holdKeepsFloorSteerFalls_witness",
+     "GenerativeViability.reserveCoupledReading_evaluative_firewall"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "GenerativeViability.offline_imagination_safe_transfer",
+     "GenerativeViability.modelResidualMismatch_sound",
+     "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
+     "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
+     "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock"
+    ],
+    "outside": [
+     "GenerativeViability.offline_imagination_safe_transfer",
+     "GenerativeViability.modelResidualMismatch_sound",
+     "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
+     "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
+     "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
+     "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
+     "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
+     "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
+     "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
+     "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens"
+    ],
+    "outside": [
+     "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
+     "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
+     "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
+     "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
+     "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
+     "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+     "GenerativeViability.bidirectional_material_attentional_coupling",
+     "GenerativeViability.scale_ecology_viable_kernel",
+     "GenerativeViability.scale_ecology_overload_breaches",
+     "GenerativeViability.scale_inhibitory_hold_widens_headroom",
+     "GenerativeViability.scale_disturbance_breaks_headroom",
+     "GenerativeViability.nat_ecology_via_ordered_spec",
+     "GenerativeViability.nat_flow_via_ordered_spec",
+     "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+     "GenerativeViability.l2_macro_refinement_flow_wall",
+     "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+     "GenerativeViability.cf2_precision_agility_tradeoff_l2",
+     "GenerativeViability.cf2_calibration_iff_alignment"
+    ],
+    "outside": [
+     "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
+     "GenerativeViability.bidirectional_material_attentional_coupling",
+     "GenerativeViability.scale_ecology_viable_kernel",
+     "GenerativeViability.scale_ecology_overload_breaches",
+     "GenerativeViability.scale_inhibitory_hold_widens_headroom",
+     "GenerativeViability.scale_disturbance_breaks_headroom",
+     "GenerativeViability.nat_ecology_via_ordered_spec",
+     "GenerativeViability.nat_flow_via_ordered_spec",
+     "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
+     "GenerativeViability.l2_macro_refinement_flow_wall",
+     "GenerativeViability.l3_parametric_commuting_vs_pauli_wall",
+     "GenerativeViability.cf2_precision_agility_tradeoff_l2",
+     "GenerativeViability.cf2_calibration_iff_alignment"
+    ]
+   }
+  ],
   "reserve-defers-ending": [
    {
     "law": 1,
@@ -53876,8 +55369,7 @@
      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2",
-     "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
     ],
     "outside": [
      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
@@ -53885,8 +55377,7 @@
      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
      "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2",
-     "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
     ]
    },
    {
@@ -56138,6 +57629,21 @@
     "dependence": "no shared law"
    }
   ],
+  "separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.ConleyListed.ListedSeparation",
+     "Becoming.ConleyListed.ListedBoolChoice",
+     "Becoming.ConleyListed.choice_of_separation",
+     "Becoming.ConleyListed.separation_of_choice",
+     "Becoming.ConleyListed.separation_iff_bool_choice"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
   "separation-loses-the-relation": [
    {
     "law": 1,
@@ -57810,6 +59316,136 @@
     ]
    }
   ],
+  "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.DescriptionPairing.word''",
+     "Becoming.DescriptionPairing.word''_overhead",
+     "Becoming.DescriptionPairing.readBlock",
+     "Becoming.DescriptionPairing.readBlock_pack",
+     "Becoming.DescriptionPairing.readWord'",
+     "Becoming.DescriptionPairing.readWord'_word'",
+     "Becoming.DescriptionPairing.readWord''",
+     "Becoming.DescriptionPairing.readWord''_word''",
+     "Becoming.DescriptionPairing.word''_inj"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.DescriptionPairing.silent_where_room_word''",
+     "Becoming.DescriptionPairing.chaitin_limit_word''",
+     "Becoming.DescriptionPairing.chaitin_limit_word''_double"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.DescriptionPairing.threshold_lt_pow",
+     "Becoming.DescriptionPairing.size_add_le",
+     "Becoming.DescriptionPairing.room_of_ge_size"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.DescriptionPairing.kraft_of_injective_overhead",
+     "Becoming.DescriptionPairing.index_size_weight",
+     "Becoming.DescriptionPairing.no_constant_index_allowance"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
+  "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.DescriptionComplexity.size",
+     "Becoming.DescriptionComplexity.size_le_iff",
+     "Becoming.DescriptionComplexity.size_bounds",
+     "Becoming.DescriptionComplexity.size_mono",
+     "Becoming.DescriptionComplexity.Overhead",
+     "Becoming.DescriptionComplexity.word",
+     "Becoming.DescriptionComplexity.size_word",
+     "Becoming.DescriptionComplexity.word_overhead",
+     "Becoming.DescriptionComplexity.ones",
+     "Becoming.DescriptionComplexity.ones_succ",
+     "Becoming.DescriptionComplexity.word'",
+     "Becoming.DescriptionComplexity.word'_succ",
+     "Becoming.DescriptionComplexity.word'_overhead"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.DescriptionComplexity.Family",
+     "Becoming.DescriptionComplexity.FuelMonotone",
+     "Becoming.DescriptionComplexity.Computes",
+     "Becoming.DescriptionComplexity.Universal",
+     "Becoming.DescriptionComplexity.Described",
+     "Becoming.DescriptionComplexity.Described.mono",
+     "Becoming.DescriptionComplexity.invariance",
+     "Becoming.DescriptionComplexity.computes_unique"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.DescriptionComplexity.few_described",
+     "Becoming.DescriptionComplexity.not_all_described"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.DescriptionComplexity.Sound",
+     "Becoming.DescriptionComplexity.silent_where_room",
+     "Becoming.DescriptionComplexity.room_of_ge",
+     "Becoming.DescriptionComplexity.chaitin_limit",
+     "Becoming.DescriptionComplexity.chaitin_limit_word",
+     "Becoming.DescriptionComplexity.chaitin_limit_word'",
+     "Becoming.DescriptionComplexity.certifies_only_below",
+     "Becoming.DescriptionComplexity.no_certifier_without_bound"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.DescriptionComplexity.split_word",
+     "Becoming.DescriptionComplexity.toy",
+     "Becoming.DescriptionComplexity.toy_mono",
+     "Becoming.DescriptionComplexity.toy_universal",
+     "Becoming.DescriptionComplexity.toy_describes"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
   "space-and-its-parts": [
    {
     "law": 1,
@@ -58752,6 +60388,65 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "strict-chain-recurrence-is-return-on-listed-configurations": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.ConleyListed.strictProcess",
+     "Becoming.ConleyListed.strict_step_closed",
+     "Becoming.ConleyListed.closed_step_strict",
+     "Becoming.ConleyListed.nat_strict_succ_iff_closed"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.ConleyListed.least_weight",
+     "Becoming.ConleyListed.Isolates",
+     "Becoming.ConleyListed.listed_resolution_preorder",
+     "Becoming.ConleyListed.isolating_iff_positive",
+     "Becoming.ConleyListed.TotalOrder",
+     "Becoming.ConleyListed.listed_resolution"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.ConleyListed.law_step_strict",
+     "Becoming.ConleyListed.strict_reach_iff_law",
+     "Becoming.ConleyListed.ChainRecurrent",
+     "Becoming.ConleyListed.chain_recurrent_iff_returns",
+     "Becoming.ConleyListed.reach_iff_every_positive"
+    ],
+    "shared_laws": [
+     "return"
+    ],
+    "grammar": false,
+    "dependence": "anchor, not reached"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.ConleyListed.strictEdge",
+     "Becoming.ConleyListed.strictEdge_decides",
+     "Becoming.ConleyListed.distanceEq",
+     "Becoming.ConleyListed.strict_code_eq_law",
+     "Becoming.ConleyListed.listed_complete"
+    ],
+    "shared_laws": [
+     "closure",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
    }
   ],
   "stronger-arrangement-formed-by-reconfiguration": [
@@ -65256,6 +66951,207 @@
     ]
    }
   ],
+  "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.TreeSubcritical.coefficients_add",
+     "Becoming.TreeSubcritical.weighted_step",
+     "Becoming.TreeSubcritical.lower_with_remainder"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.TreeSubcritical.first_moment_lower",
+     "Becoming.TreeSubcritical.subcritical_rate"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.TreeSubcritical.Witness.bounds_one_two",
+     "Becoming.TreeSubcritical.Witness.bounds_one_three"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
+  "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.TreeThreshold.Tree",
+     "Becoming.TreeThreshold.weight",
+     "Becoming.TreeThreshold.joined",
+     "Becoming.TreeThreshold.confs",
+     "Becoming.TreeThreshold.whole",
+     "Becoming.TreeThreshold.reached",
+     "Becoming.TreeThreshold.cut",
+     "Becoming.TreeThreshold.Full",
+     "Becoming.TreeThreshold.mem_confs",
+     "Becoming.TreeThreshold.full_of_mem",
+     "Becoming.TreeThreshold.distinct_confs",
+     "Becoming.TreeThreshold.reached_add_cut",
+     "Becoming.TreeThreshold.whole_succ",
+     "Becoming.TreeThreshold.cut_succ",
+     "Becoming.TreeThreshold.reached_succ_eq",
+     "Becoming.TreeThreshold.reached_succ"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.TreeThreshold.leftFails",
+     "Becoming.TreeThreshold.rightFails",
+     "Becoming.TreeThreshold.subtree_failures_independent"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.TreeThreshold.lines",
+     "Becoming.TreeThreshold.moment",
+     "Becoming.TreeThreshold.moment_closed",
+     "Becoming.TreeThreshold.reached_le_moment",
+     "Becoming.TreeThreshold.share_le_first_moment"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.TreeThreshold.share_floor",
+     "Becoming.TreeThreshold.floor_limit",
+     "Becoming.TreeThreshold.sq_gap",
+     "Becoming.TreeThreshold.share_nonrising"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.TreeThreshold.share_le_four_over",
+     "Becoming.TreeThreshold.threshold_floor",
+     "Becoming.TreeThreshold.at_threshold",
+     "Becoming.TreeThreshold.Witness.three_sharp"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.TreeThreshold.whole_pos",
+     "Becoming.TreeThreshold.share_falls",
+     "Becoming.TreeThreshold.floor_iff",
+     "Becoming.TreeThreshold.persists_iff_mean_above_one"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.TreeThreshold.Witness.values_even",
+     "Becoming.TreeThreshold.Witness.values_above",
+     "Becoming.TreeThreshold.Witness.values_below",
+     "Becoming.TreeThreshold.Witness.moments",
+     "Becoming.TreeThreshold.Witness.depth_three_even",
+     "Becoming.TreeThreshold.Witness.depth_three_above",
+     "Becoming.TreeThreshold.Witness.depth_three_below"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
+  "tricolored-triangles-count-the-boundary-rounds-on-three-places": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.GridSperner.atCorners",
+     "Becoming.GridSperner.walkTurn",
+     "Becoming.GridSperner.rainbow",
+     "Becoming.GridSperner.triangles",
+     "Becoming.GridSperner.forward",
+     "Becoming.GridSperner.backward",
+     "Becoming.GridSperner.doubleHit",
+     "Becoming.GridSperner.on_corners",
+     "Becoming.GridSperner.three_place_cell",
+     "Becoming.GridSperner.cell_counts"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.GridSperner.gridTotal",
+     "Becoming.GridSperner.sumBelow_congr",
+     "Becoming.GridSperner.gridTotal_congr",
+     "Becoming.GridSperner.gridTotal_add",
+     "Becoming.GridSperner.sum_scaled",
+     "Becoming.GridSperner.countCells",
+     "Becoming.GridSperner.grid_counts",
+     "Becoming.GridSperner.square_winding",
+     "Becoming.GridSperner.square_zero_rounds",
+     "Becoming.GridSperner.square_sperner"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.GridSperner.two_label_side",
+     "Becoming.GridSperner.fill",
+     "Becoming.GridSperner.filledGrid",
+     "Becoming.GridSperner.triangleCount",
+     "Becoming.GridSperner.triangleCellTotal",
+     "Becoming.GridSperner.fill_cell_total",
+     "Becoming.GridSperner.fill_count",
+     "Becoming.GridSperner.corner_round",
+     "Becoming.GridSperner.triangle_sperner_signed",
+     "Becoming.GridSperner.triangle_sperner"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.GridSperner.repeated_corner_wall",
+     "Becoming.GridSperner.bottomWallLabels",
+     "Becoming.GridSperner.bottom_side_wall"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   }
+  ],
   "turning-in-time": [
    {
     "law": 1,
@@ -67434,7 +69330,7 @@
     "dependence": "grammar"
    }
   ],
-  "universal-process-kernel-and-periodic-table": [
+  "universal-process-kernel-and-classicality-separations": [
    {
     "law": 1,
     "declarations": [
@@ -67553,8 +69449,7 @@
      "UniversalKernel.quantumExpectGuard",
      "UniversalKernel.WidenedSubalgebraAgree",
      "UniversalKernel.l3_commutant_drain_viability_split",
-     "UniversalKernel.l3_commutant_widening_heals",
-     "UniversalKernel.universal_kernel_periodic_table_synthesis"
+     "UniversalKernel.l3_commutant_widening_heals"
     ],
     "outside": [
      "UniversalKernel.discreteDistinguishability",
@@ -67575,8 +69470,7 @@
      "UniversalKernel.quantumExpectGuard",
      "UniversalKernel.WidenedSubalgebraAgree",
      "UniversalKernel.l3_commutant_drain_viability_split",
-     "UniversalKernel.l3_commutant_widening_heals",
-     "UniversalKernel.universal_kernel_periodic_table_synthesis"
+     "UniversalKernel.l3_commutant_widening_heals"
     ]
    },
    {
@@ -72851,6 +74745,114 @@
     "dependence": "balance, represented"
    }
   ],
+  "what-lasts-closes-loops-in-time": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.FiniteCycles.PredecessorsWithin",
+     "Becoming.FiniteCycles.trace_back",
+     "Becoming.FiniteCycles.returns_in_time"
+    ],
+    "shared_laws": [
+     "closure",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.WhatLasts.FeedsBefore",
+     "Becoming.WhatLasts.LoopInTime",
+     "Becoming.WhatLasts.feedsBefore_reach",
+     "Becoming.WhatLasts.fed_within_window",
+     "Becoming.WhatLasts.lasting_composition_loops_in_time",
+     "Becoming.WhatLasts.loop_in_time_within",
+     "Becoming.WhatLasts.keeps_of_capped",
+     "Becoming.WhatLasts.loop_in_time_within_capacity"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.WhatLasts.lasting_composition_plural_loops_in_time",
+     "Becoming.WhatLasts.steady_pair_loops_in_time"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.WhatLasts.levels_kept_of_no_gain",
+     "Becoming.WhatLasts.loop_in_time_within_of_no_gain"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.WhatLasts.giver_within",
+     "Becoming.WhatLasts.given_from_within_at"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.WhatLasts.renew_or_store",
+     "Becoming.WhatLasts.loops_in_time_under_rising_capacity"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Becoming.WhatLasts.loops_not_sooner",
+     "Becoming.WhatLasts.whole_loops_not_sooner",
+     "Becoming.WhatLasts.loop_at_the_bound",
+     "Becoming.WhatLasts.whole_loop_at_the_bound",
+     "Becoming.FiniteCycles.within_end"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   }
+  ],
   "what-lasts-is-fed-from-within-through-a-loop": [
    {
     "law": 1,
@@ -72968,6 +74970,69 @@
     ],
     "grammar": false,
     "dependence": "balance, represented"
+   },
+   {
+    "law": 9,
+    "declarations": [
+     "Becoming.WhatLasts.list_stock_bound"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 10,
+    "declarations": [
+     "Becoming.WhatLasts.GivenFromWithin.other_kind_feeder",
+     "Becoming.WhatLasts.members_fed_by_other_kinds"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 11,
+    "declarations": [
+     "Becoming.WhatLasts.lasting_composition_kinds_loop",
+     "Becoming.WhatLasts.kinds_feeding_loop_has_two_kinds"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 12,
+    "declarations": [
+     "Becoming.WhatLasts.lasting_composition_two_needs"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 13,
+    "declarations": [
+     "Becoming.WhatLasts.Trio.fed_across_kinds"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
    }
   ],
   "what-leaves-a-class-follows-its-line": [
@@ -74670,7 +76735,7 @@
    {
     "law": 3,
     "declarations": [
-     "Becoming.NamesLostInATotal.cleared_charges"
+     "Becoming.NamesLostInATotal.cleared_adds_per_period"
     ],
     "shared_laws": [],
     "grammar": false,
@@ -74679,7 +76744,7 @@
    {
     "law": 4,
     "declarations": [
-     "Becoming.NamesLostInATotal.retained_charges"
+     "Becoming.NamesLostInATotal.retained_adds_once"
     ],
     "shared_laws": [],
     "grammar": false,
@@ -76974,7 +79039,7 @@
     "law": 8,
     "declarations": [
      "Becoming.Equilibria.twoDev",
-     "Becoming.Equilibria.twoPay",
+     "Becoming.Equilibria.twoUtility",
      "Becoming.Equilibria.two_equilibrium_iff_pureNash",
      "Becoming.Equilibria.symm_equilibrium_iff_mutualBest",
      "Becoming.Equilibria.twoDev_menus",
@@ -76990,10 +79055,10 @@
    {
     "law": 9,
     "declarations": [
-     "Becoming.Equilibria.mixPays",
+     "Becoming.Equilibria.mixUtility",
      "Becoming.Equilibria.ofTotal",
-     "Becoming.Equilibria.mixPays_of_indifferent",
-     "Becoming.Equilibria.mixPays_transpose",
+     "Becoming.Equilibria.mixUtility_of_indifferent",
+     "Becoming.Equilibria.mixUtility_transpose",
      "Becoming.Equilibria.best_against",
      "Becoming.Equilibria.mixed_nash_of_indifferent",
      "Becoming.Equilibria.mutualBest_of_indifferent",
@@ -78188,6 +80253,91 @@
     ],
     "shared_laws": [
      "closure"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   }
+  ],
+  "wholes-close-loops-in-time-at-their-own-scale": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.FiniteCycles.PredecessorsWithin.regroup",
+     "Becoming.«保之及»",
+     "Becoming.FiniteCycles.image_image",
+     "Becoming.FiniteCycles.groups_length_le",
+     "Becoming.FiniteCycles.returns_within"
+    ],
+    "shared_laws": [
+     "closure",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.WhatLasts.WholesFeedBefore",
+     "Becoming.WhatLasts.WholeLoopInTime",
+     "Becoming.WhatLasts.predecessorsWithin_feedsBefore",
+     "Becoming.WhatLasts.wholes_loops_in_time",
+     "Becoming.WhatLasts.whole_loop_in_time_within",
+     "Becoming.WhatLasts.wholes_plural_loops_in_time"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.WhatLasts.LoopInTime.whole",
+     "Becoming.WhatLasts.WholeLoopInTime.up",
+     "Becoming.WhatLasts.WholeLoopInTime.lift",
+     "Becoming.WhatLasts.FeedsBefore.whole_loop"
+    ],
+    "shared_laws": [],
+    "grammar": true,
+    "dependence": "grammar"
+   }
+  ],
+  "wholes-summed-into-a-flow-of-their-own": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.total_single",
+     "Becoming.total_regroup",
+     "Becoming.Flow.wholes",
+     "Becoming.Web.wholes",
+     "Becoming.Flow.wholes_taken",
+     "Becoming.Flow.wholes_given",
+     "Becoming.Flow.wholes_balancesOn_iff"
+    ],
+    "shared_laws": [
+     "balance"
+    ],
+    "grammar": false,
+    "dependence": "balance, represented"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.Flow.wholes_fedBy_iff",
+     "Becoming.Flow.wholes_fedClosed",
+     "Becoming.WhatLasts.WholeLoopInTime.flow",
+     "Becoming.WhatLasts.wholes_flow_premises",
+     "Becoming.WhatLasts.wholes_flow_loops_in_time",
+     "Becoming.WhatLasts.wholes_flow_plural_loops_in_time"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
     ],
     "grammar": true,
     "dependence": "grammar"
@@ -79475,7 +81625,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "96c1442e5189ce92315cd5488e0479890d44e49c2f73b0d0040e7d736c12f585",
+   "modules_sha256": "b03fd6e316794e8c3bb6e7c6aab9f0ce08b2c0898d4acad537796ad87679aa01",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

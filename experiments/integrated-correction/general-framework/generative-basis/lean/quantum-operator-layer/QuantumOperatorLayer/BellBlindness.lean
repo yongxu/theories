@@ -1,9 +1,8 @@
 import QuantumOperatorLayer.QuantumOperatorBase
-import Becoming.OplaxHistory
 import ObservationalFidelity
 
 /-!
-# Quantum Entanglement Blindness & Three-Layer Separation (`BellBlindness`)
+# Quantum Entanglement Blindness (`BellBlindness`)
 
 `Worker M3a`, 26 November 2026. Formalizes Capability 3 (`R3.3`) of the
 finite-dimensional non-commutative operator algebra layer (`QuantumOperatorLayer`):
@@ -26,11 +25,6 @@ finite-dimensional non-commutative operator algebra layer (`QuantumOperatorLayer
      standard CHSH observables (the quantum upper bound `2 * Real.sqrt 2` is not proved), with explicit
      Hermitian involution certificates `A₀² = A₁² = B₀² = B₁² = 1`,
    - Non-separability proof `¬ IsSeparable bellPhiPlus` (and `¬ IsSeparable bellPhiMinus`).
-4. **Proposition 3C (`three_layer_blindness_separation`):**
-   - Directly joins Layer 1 (`Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_fiber_split`),
-     Layer 2 (`ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split`), and Layer 3
-     (`bell_local_marginals_blind_and_global_orthogonal` + `bell_not_separable` + `separable_chsh_le_two`),
-     separating universal 3-layer blindness & data processing from commutative-only LHV/CHSH `≤ 2` laws.
 -/
 
 namespace QuantumOperatorLayer
@@ -863,77 +857,5 @@ theorem bellPhiMinus_not_separable : ¬ IsSeparable bellPhiMinus := by
       _ < Real.sqrt 2 := Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   have hle' : (bellPhiMinus.mat * chshOp chshA₀ chshA₁ chshB₁ chshB₀).trace.re ≤ 2 := (abs_le.mp hle).2
   linarith
-
-/-! ## Section 4: Proposition 3C — Universal Three-Layer Blindness Separation -/
-
-/-- **Proposition 3C (`three_layer_blindness_separation`):**
-Unifies all three formal layers on one structural theorem:
-1. **Layer 1 (`Becoming.OplaxHistory.C2CoupledAlignmentWitness`):** deterministic projection
-   `c2ProjMicro` agrees (`= 1`) while viability splits (`c2_coupled_fiber_split`).
-2. **Layer 2 (`ObservationalFidelity`):** classical `tvDist = 0` under `c2FinProj` coexists with
-   `FiberViabilitySplit` (`zero_tv_does_not_prevent_fiber_viability_split`), `joint_marginal_not_implies_joint_dist`
-   exhibits `diagLift fairBool` matching `fairBool` marginals, and universal classical data processing
-   (`tvDist_pushforward_le`) coexists with the commutative-only LHV polytope bound `lhv_chsh_le_two`.
-3. **Layer 3 (`BellBlindness`):** `bellPhiPlus` and `bellPhiMinus` have `traceDist = 0` on both local
-   subsystems and identical `Z ⊗ Z` classical joint distribution `diagLift fairBool`, yet are globally
-   orthogonal (`traceDist = 1`), obey universal quantum data processing (`traceDist_data_processing`),
-   and violate the commutative/separable CHSH `≤ 2` law (`2 < 2 * √2`, `¬ IsSeparable bellPhiPlus`). -/
-theorem three_layer_blindness_separation :
-    -- Layer 1: Deterministic relational fiber split
-    Becoming.OplaxHistory.FiberViabilitySplit
-      Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro
-      (Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc
-        Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS) ∧
-    -- Layer 2: Classical zero-TV fiber split + marginal-vs-joint gap + TV data processing
-    (ObservationalFidelity.tvDist
-        (ObservationalFidelity.pushforward ObservationalFidelity.c2FinProj
-          (ObservationalFidelity.diracDist ObservationalFidelity.c2FinInPhase))
-        (ObservationalFidelity.pushforward ObservationalFidelity.c2FinProj
-          (ObservationalFidelity.diracDist ObservationalFidelity.c2FinAntiPhase)) = 0 ∧
-      Becoming.OplaxHistory.FiberViabilitySplit
-        ObservationalFidelity.c2FinProj ObservationalFidelity.c2FinViable ∧
-      (∀ ν : ObservationalFidelity.FinDist (Bool × Bool),
-        ObservationalFidelity.diagSupport ν →
-        (1 / 2 : ℝ) ≤ ObservationalFidelity.tvDist ν ObservationalFidelity.uniformPairBool) ∧
-      (∀ (Y Z : Type) [Fintype Y] [Fintype Z] (g : Y → Z)
-          (μ ν : ObservationalFidelity.FinDist Y),
-        ObservationalFidelity.tvDist (ObservationalFidelity.pushforward g μ)
-          (ObservationalFidelity.pushforward g ν) ≤ ObservationalFidelity.tvDist μ ν)) ∧
-    -- Commutative-only laws: classical LHV CHSH ≤ 2 & separable quantum CHSH ≤ 2
-    ((∀ (Λ : Type) [Fintype Λ] (p : ObservationalFidelity.FinDist Λ) (a₀ a₁ b₀ b₁ : Λ → ℝ),
-        (∀ l, |a₀ l| ≤ 1) → (∀ l, |a₁ l| ≤ 1) → (∀ l, |b₀ l| ≤ 1) → (∀ l, |b₁ l| ≤ 1) →
-        |∑ l : Λ, p.w l * (a₀ l * b₀ l + a₀ l * b₁ l + a₁ l * b₀ l - a₁ l * b₁ l)| ≤ 2) ∧
-      (∀ (Λ : Type) [Fintype Λ] (w : ObservationalFidelity.FinDist Λ)
-          (σA : Λ → DensityState (Fin 2)) (σB : Λ → DensityState (Fin 2))
-          (A₀ A₁ B₀ B₁ : Matrix (Fin 2) (Fin 2) ℂ),
-        (IsHermitian A₀ ∧ A₀ * A₀ = 1) → (IsHermitian A₁ ∧ A₁ * A₁ = 1) →
-        (IsHermitian B₀ ∧ B₀ * B₀ = 1) → (IsHermitian B₁ ∧ B₁ * B₁ = 1) →
-        |((∑ l : Λ, (w.w l : ℂ) • ((σA l).mat ⊗ₖ (σB l).mat)) * chshOp A₀ A₁ B₀ B₁).trace.re| ≤ 2)) ∧
-    -- Layer 3: Bell local/classical-joint blindness vs global orthogonality, quantum DPI, & CHSH > 2
-    (traceDist (partialTraceA_density bellPhiPlus) (partialTraceA_density bellPhiMinus) = 0 ∧
-      traceDist (partialTraceB_density bellPhiPlus) (partialTraceB_density bellPhiMinus) = 0 ∧
-      compBasisJointDist bellPhiPlus = ObservationalFidelity.diagLift ObservationalFidelity.fairBool ∧
-      compBasisJointDist bellPhiMinus = ObservationalFidelity.diagLift ObservationalFidelity.fairBool ∧
-      (bellPhiPlus.mat * bellPhiMinus.mat).trace = 0 ∧
-      traceDist bellPhiPlus bellPhiMinus = 1 ∧
-      (∀ (ι m n : Type) [Fintype ι] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
-          (Φ : KrausChannel ι m n) (ρ σ : DensityState m),
-        traceDist (Φ.applyDensity ρ) (Φ.applyDensity σ) ≤ traceDist ρ σ) ∧
-      (bellPhiPlus.mat * bellChshOp).trace.re = 2 * Real.sqrt 2 ∧
-      (2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧
-      ¬ IsSeparable bellPhiPlus) := by
-  have hL2 := ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split
-  have hL3 := bell_local_marginals_blind_and_global_orthogonal
-  have hChsh := bell_chsh_eq_two_sqrt_two
-  refine ⟨Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_fiber_split,
-    ⟨hL2.2.1, hL2.2.2.2.1, ObservationalFidelity.joint_marginal_not_implies_joint_dist.2,
-      fun _ _ _ _ g μ ν => ObservationalFidelity.tvDist_pushforward_le g μ ν⟩,
-    ⟨fun _ _ p a₀ a₁ b₀ b₁ ha₀ ha₁ hb₀ hb₁ => lhv_chsh_le_two p a₀ a₁ b₀ b₁ ha₀ ha₁ hb₀ hb₁,
-      fun _ _ w σA σB A₀ A₁ B₀ B₁ hA₀ hA₁ hB₀ hB₁ =>
-        separable_chsh_le_two w σA σB hA₀ hA₁ hB₀ hB₁⟩,
-    ⟨hL3.2.2.2.2.1, hL3.2.2.2.2.2.1, hL3.2.2.2.2.2.2.2.2.1, hL3.2.2.2.2.2.2.2.2.2.1,
-      hL3.2.2.2.2.2.2.2.2.2.2.1, hL3.2.2.2.2.2.2.2.2.2.2.2.2,
-      fun _ _ _ _ _ _ _ _ Φ ρ σ => traceDist_data_processing Φ ρ σ,
-      hChsh.1, hChsh.2, bell_not_separable⟩⟩
 
 end QuantumOperatorLayer

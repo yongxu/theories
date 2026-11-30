@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 2 | 2 | 1 | 2 | 0 | 0 | 2 | 0 | 2 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,11 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">Developing complexity without making existence increasingly fragile.</span>  
   THEWAY.md, line 138, 27 November 2026; stored, verbatim; saying `s-lineage-theway-complexity-without-fragility`, independent line 23
   - **divergence**: without making existence increasingly fragile. — Step 1: the saying speaks to what makes a whole of many parts fragile, the law's matter (a whole active while every part is ends as soon as one part ends; a whole of at least j of its listed parts arises and ceases only through one, and is diminished where some are active, not all). Step 2: it states none of it; it names, among what a desirable world is increasingly capable of (line 133), complexity growing without fragility growing. The law says which wholes are fragile to the loss of a part, not that more parts make a whole more fragile. Step 3: adds a value and a direction: divergence. Named by the second independent reader (Claude Opus, second-read-2/, version 3 with step 1 as amended) as the law that speaks to the saying more exactly; this link has not itself been read by a second reader. (read by Claude (Fable 5.2), 30 Nov 2026; first read under version 2, searched again in the map's own words and re-read under version 3 of row WS's relation definitions (registry.json, e20cf05d58); set as two independent readers read it)
-  - not read by a second reader
+  - **checked** by a second reader
+
+#### science/ecology/architecture-for-a-living-earth
+
+- <span lang="eng-Latn">The objective is dependable life when one part is unavailable.</span>  
+  theories/architecture-for-a-living-earth/chiang-mai-2025/CITY-DESIGN.md, Underground movement without an underground citywide slab; chiang-mai-2025/README.md, Afternoon rain · crosswalk cx-archearth-part-failure-kept-local, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-science-archearth-part-failure-kept-local`, independent line 148
+  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): A whole active exactly while every listed part is ends as soon as one part ends. A whole active exactly where at least j of its listed parts are, j below their number, stays active when one part ceases while the rest are active, and is then diminished, some parts active and not all. — Version 3 re-read: several laws, The outage objective also turns on which parts must be active for the city’s services to continue, a dependence the whole-of-every-part law makes explicit. Version 4 re-read: step 3, divergence unchanged. A service requiring every part ends when a part is lost. Keeping life dependable through an outage is a design objective and requires some provision for continuing without that part. Points re-read r-wd-points-2026-11-30: part restated to the saying's own text; the earlier part's second sentence read the source's preceding sentence (independently usable alternatives in the below-ground networks), not this saying. (read by v3 re-read r-wd-v3-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30; points re-read r-wd-points-2026-11-30 (Opus))
+  - **checked** by a second reader

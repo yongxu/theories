@@ -26,13 +26,13 @@
     {
       "en": "Starting with empty receipts and clearing them between periods, each registry entry contributes its rate once per period containing that name.",
       "declarations": [
-        "Becoming.NamesLostInATotal.cleared_charges"
+        "Becoming.NamesLostInATotal.cleared_adds_per_period"
       ]
     },
     {
       "en": "Starting with any list of receipts and retaining them, each registry entry contributes its rate once if requested anywhere in the stream and absent from the initial receipts, and zero otherwise.",
       "declarations": [
-        "Becoming.NamesLostInATotal.retained_charges"
+        "Becoming.NamesLostInATotal.retained_adds_once"
       ]
     },
     {
@@ -159,12 +159,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NamesLostInATotal.lean",
       "role": "proof",
-      "sha256": "083d7a88d1d1bec5907ee4627dd9060b098d1856eefaa8b3c554d3f400684e37",
+      "sha256": "516be8ba999ec5b1e3f046e7b610490c990d672cb0535cd69b29453335cb45cd",
       "declarations": [
-        "Becoming.NamesLostInATotal.cleared_charges",
+        "Becoming.NamesLostInATotal.cleared_adds_per_period",
         "Becoming.NamesLostInATotal.cleared_eq_retained_add_repeats",
         "Becoming.NamesLostInATotal.periodCount_pos_iff",
-        "Becoming.NamesLostInATotal.retained_charges",
+        "Becoming.NamesLostInATotal.retained_adds_once",
         "Becoming.NamesLostInATotal.retained_single_request",
         "Becoming.NamesLostInATotal.retained_two_requests",
         "Becoming.NamesLostInATotal.retaining_eq_single_period",
@@ -215,7 +215,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
       "declarations": []
     }
   ],
@@ -231,6 +231,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30B, row WT): installed from lean/L4/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row WT, for the next train): three names renamed at what they state, without a word of exchange (`newCharge` → `addedRate`, `cleared_charges` → `cleared_adds_per_period`, `retained_charges` → `retained_adds_once`); statements unchanged. AI-written."
     }
   ],
   "proof_bindings": [

@@ -1,0 +1,278 @@
+{
+  "schema_version": 2,
+  "id": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+  "title": {
+    "en": "Descriptions on a universal member, and the bound of a sound certifier"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T09:56:13+00:00",
+  "statement": {
+    "en": "In a numbered family of fuelled partial functions with a member U universal under a pairing of overhead o, what member e describes within k bits U describes within k + o e, and a member s outputting on n only values U does not describe within n bits is silent from 2·o s + 1."
+  },
+  "laws": [
+    {
+      "en": "The size of a number is its bit length: size w ≤ k exactly when w < 2ᵏ. A pairing has overhead o when size (pair e w) ≤ size w + o e. The word (2w + 1)·2ᵉ has size exactly size w + 1 + e, so overhead e + 1. The self-delimiting word' e w, from the low end size e ones, a zero, the bits of e, then w, is one less than word (size e) (w·2^(size e) + e), with overhead 2·size e + 1.",
+      "declarations": [
+        "Becoming.DescriptionComplexity.size",
+        "Becoming.DescriptionComplexity.size_le_iff",
+        "Becoming.DescriptionComplexity.size_bounds",
+        "Becoming.DescriptionComplexity.size_mono",
+        "Becoming.DescriptionComplexity.Overhead",
+        "Becoming.DescriptionComplexity.word",
+        "Becoming.DescriptionComplexity.size_word",
+        "Becoming.DescriptionComplexity.word_overhead",
+        "Becoming.DescriptionComplexity.ones",
+        "Becoming.DescriptionComplexity.ones_succ",
+        "Becoming.DescriptionComplexity.word'",
+        "Becoming.DescriptionComplexity.word'_succ",
+        "Becoming.DescriptionComplexity.word'_overhead"
+      ]
+    },
+    {
+      "en": "A member computes x on w where some fuel gives x, and describes x within k bits where it computes x on some w of size at most k. A member U is universal under a pairing where on pair e w it computes exactly what e computes on w. Under a pairing with overhead o, what e describes within k bits U describes within k + o e. Where more fuel never changes an answer, a member computes at most one value on each input.",
+      "declarations": [
+        "Becoming.DescriptionComplexity.Family",
+        "Becoming.DescriptionComplexity.FuelMonotone",
+        "Becoming.DescriptionComplexity.Computes",
+        "Becoming.DescriptionComplexity.Universal",
+        "Becoming.DescriptionComplexity.Described",
+        "Becoming.DescriptionComplexity.Described.mono",
+        "Becoming.DescriptionComplexity.invariance",
+        "Becoming.DescriptionComplexity.computes_unique"
+      ]
+    },
+    {
+      "en": "Under any member whose answers more fuel never changes, a list without repetition of values each described within k bits has at most 2ᵏ members, so not every value below 2ᵏ + 1 is described within k bits; which one is not is not exhibited.",
+      "declarations": [
+        "Becoming.DescriptionComplexity.few_described",
+        "Becoming.DescriptionComplexity.not_all_described"
+      ]
+    },
+    {
+      "en": "A member s is sound under U where whatever it computes on n has no description within n bits under U. Where U is universal under a pairing with overhead o, a sound s computes nothing on any n with size n + o s ≤ n, so on no n from 2·o s + 1 on, and it does not output on inputs beyond every bound; the start is 2s + 3 under word and 4·size s + 3 under word'.",
+      "declarations": [
+        "Becoming.DescriptionComplexity.Sound",
+        "Becoming.DescriptionComplexity.silent_where_room",
+        "Becoming.DescriptionComplexity.room_of_ge",
+        "Becoming.DescriptionComplexity.chaitin_limit",
+        "Becoming.DescriptionComplexity.chaitin_limit_word",
+        "Becoming.DescriptionComplexity.chaitin_limit_word'",
+        "Becoming.DescriptionComplexity.certifies_only_below",
+        "Becoming.DescriptionComplexity.no_certifier_without_bound"
+      ]
+    },
+    {
+      "en": "Not vacuous: a family defined by fuel, member 0 decoding a word and running the member it names, 1 the identity and e + 2 giving e, is monotone in fuel with member 0 universal under word; the identity describes 5 within 3 bits, and through invariance the universal member within 5.",
+      "declarations": [
+        "Becoming.DescriptionComplexity.split_word",
+        "Becoming.DescriptionComplexity.toy",
+        "Becoming.DescriptionComplexity.toy_mono",
+        "Becoming.DescriptionComplexity.toy_universal",
+        "Becoming.DescriptionComplexity.toy_describes"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Descriptions and values are natural numbers; a description's size is its bit length, defined in the module by recursion."
+    },
+    {
+      "en": "A family is any function giving, for an index, an input and a fuel, perhaps a value. Invariance and the limit take as premises a member universal under a pairing and an overhead bound on that pairing; the count takes that more fuel never changes an answer."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Soundness cannot be dropped: in the toy family the identity is not sound and outputs on every input.",
+      "kind": "non-implication",
+      "witness": "Becoming.DescriptionComplexity.soundness_needed"
+    },
+    {
+      "en": "The overhead premise cannot be dropped: the swapped pairing counts the input at its value, meets no overhead bound, and under it a universal member describes within no size x + c a value the identity describes within size x.",
+      "kind": "non-implication",
+      "witness": "Becoming.DescriptionComplexity.invariance_fails_when_input_charged_by_value"
+    },
+    {
+      "en": "Under word' the bound grows linearly in the bit length of the certifier's index, with factor four; the classical shape, its own size plus a constant, is not reached: the room proved is size n + 2·size s + 1 ≤ n. In part in the record sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms: under the length-first pairing word'', with a member universal for it, a sound certifier s is silent from H(s) + size(H(s)) + 1 on, where H(s) = size s + 2·size(size s) + 1, its own size plus logarithmic terms; and no pairing that is one to one on pairs has overhead size e + c for a constant c.",
+      "kind": "scope"
+    },
+    {
+      "en": "In the core no family is shown to run every computable function (the periphery record shows it for Mathlib's partial recursive codes), and no family with a member universal under word' is built; the least description length is not defined, only the relation of being described within k bits.",
+      "kind": "scope"
+    },
+    {
+      "en": "Prefix-free complexity, the halting probability and the incompleteness of a formal theory proving that values have no short description are not stated.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Pure core, Init-only: the lane's scratch build over the core reports no unclean module and an empty axiom list for DescriptionComplexity (46 theorems, 69 declarations); the row's joint scratch build of the placed bytes, one header phrase changed, reports the same (payload-scratch-build.json in the row's study folder). Read against the Lean by two independent AI statement reads, with every finding taken, not reviewed by a person; the instance for Mathlib's partial recursive codes is a separate periphery record. The integrated core receipt binds the source at landing."
+  },
+  "next_delta": {
+    "en": "Prefix-free descriptions; and a formal theory's theorems enumerated by a member, giving the incompleteness form."
+  },
+  "correspondence": {
+    "en": "The invariance theorem of description complexity (Solomonoff 1964; Kolmogorov 1965, Three approaches to the quantitative definition of information; Chaitin 1969) and Chaitin's information-theoretic limit, by Berry's paradox (Chaitin 1974, Information-theoretic limitations of formal systems; Berry's paradox as published by Russell 1908; Li and Vitányi, An Introduction to Kolmogorov Complexity and Its Applications; all locators unverified). Here the universal machine is a premise on any numbered family of fuelled partial functions, with descriptions as numbers and plain, not prefix-free, sizes; the certifier is a member that outputs, on input n, a value with no description within n bits, not a formal theory proving that a value's complexity exceeds n; and the bound, 4·size s + 3 under word', is linear in the certifier's size with factor four, where the classical bound is its size plus a constant."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "identity-across-steps",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "few_described is length_le_of_matched (Prelude, among that record's references) with the numbers below 2ᵏ as the second list and being described by an input as the matching; no input describes two values because more fuel never changes an answer (computes_unique)."
+      },
+      "interface": {
+        "output": {
+          "en": "A list without repetition each member of which is related to a member of a second list, no member of the second related to two, is no longer than the second."
+        },
+        "input": {
+          "en": "The 2ᵏ numbers below 2ᵏ as the second list, and the relation 'x is computed by the member on an input w of size at most k' as the matching."
+        },
+        "conditions": {
+          "en": "The values are listed without repetition, and more fuel never changes an answer of the member."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "short-descriptions-by-counting",
+      "detail": {
+        "en": "The same counting law, read there at the words shorter than k under one decoder and here at the numbers below 2ᵏ under a member of a family; neither calls the other. That record states no Berry or Chaitin limit, and ShortDescriptions' module note gives the reason: its content lies in a decoder universal for the system's own runs with logarithmic overhead; here that is a premise, met for Mathlib's partial recursive codes in the periphery record."
+      }
+    },
+    {
+      "id": "partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead",
+      "detail": {
+        "en": "The periphery instance: Mathlib's partial recursive codes form such a family, are exactly the partial recursive functions, and have a member universal under word and under word'."
+      }
+    },
+    {
+      "id": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+      "detail": {
+        "en": "The same limit under the length-first pairing word'', which writes the index's length self-delimited: the certifier's own size plus logarithmic terms in place of four times its size plus three. Its proof is a call of this record's silent_where_room at the new pairing's overhead."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+      "role": "proof",
+      "sha256": "0aa7a6437f124c0c37b2dfc7ab1d907de1125b6924bd6caa80482e9740b81bd9",
+      "declarations": [
+        "Becoming.DescriptionComplexity.size",
+        "Becoming.DescriptionComplexity.size_le_iff",
+        "Becoming.DescriptionComplexity.size_bounds",
+        "Becoming.DescriptionComplexity.size_mono",
+        "Becoming.DescriptionComplexity.size_succ_of_lt",
+        "Becoming.DescriptionComplexity.size_succ_of_ge",
+        "Becoming.DescriptionComplexity.Overhead",
+        "Becoming.DescriptionComplexity.word",
+        "Becoming.DescriptionComplexity.size_word",
+        "Becoming.DescriptionComplexity.word_overhead",
+        "Becoming.DescriptionComplexity.lt_word",
+        "Becoming.DescriptionComplexity.ones",
+        "Becoming.DescriptionComplexity.ones_succ",
+        "Becoming.DescriptionComplexity.word'",
+        "Becoming.DescriptionComplexity.word'_succ",
+        "Becoming.DescriptionComplexity.word'_overhead",
+        "Becoming.DescriptionComplexity.Family",
+        "Becoming.DescriptionComplexity.FuelMonotone",
+        "Becoming.DescriptionComplexity.Computes",
+        "Becoming.DescriptionComplexity.Universal",
+        "Becoming.DescriptionComplexity.Described",
+        "Becoming.DescriptionComplexity.Described.mono",
+        "Becoming.DescriptionComplexity.invariance",
+        "Becoming.DescriptionComplexity.computes_unique",
+        "Becoming.DescriptionComplexity.few_described",
+        "Becoming.DescriptionComplexity.not_all_described",
+        "Becoming.DescriptionComplexity.Sound",
+        "Becoming.DescriptionComplexity.silent_where_room",
+        "Becoming.DescriptionComplexity.room_of_ge",
+        "Becoming.DescriptionComplexity.chaitin_limit",
+        "Becoming.DescriptionComplexity.chaitin_limit_word",
+        "Becoming.DescriptionComplexity.chaitin_limit_word'",
+        "Becoming.DescriptionComplexity.certifies_only_below",
+        "Becoming.DescriptionComplexity.no_certifier_without_bound",
+        "Becoming.DescriptionComplexity.split_word",
+        "Becoming.DescriptionComplexity.toy",
+        "Becoming.DescriptionComplexity.toy_mono",
+        "Becoming.DescriptionComplexity.toy_universal",
+        "Becoming.DescriptionComplexity.toy_describes",
+        "Becoming.DescriptionComplexity.soundness_needed",
+        "Becoming.DescriptionComplexity.input_by_value_no_overhead",
+        "Becoming.DescriptionComplexity.wall",
+        "Becoming.DescriptionComplexity.wall_universal",
+        "Becoming.DescriptionComplexity.wall_lower",
+        "Becoming.DescriptionComplexity.invariance_fails_when_input_charged_by_value"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "role": "proof",
+      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "declarations": [
+        "Becoming.length_le_of_matched"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-the-six-left-unproved.md",
+      "role": "provenance",
+      "sha256": "442a4fafcff3e2afd0280ebf55fc6fce8b4f48ebc7ee2d5d0501d6d681bf256a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DescriptionComplexity",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP2, lane complexity, at Ren's word to get down the six pieces row MP left unproved, each in the form in reach (the provenance source). The design was fixed before any Lean: the core states the relation of being described for any numbered family with a universal member as a premise, and Mathlib's partial recursive codes are shown an instance on the Mathlib side. An implementer built one Init-only core module with a linear-overhead pairing. A first independent statement read raised nine findings, all taken; at its answer the core was made generic over the pairing and its overhead, with the self-delimiting pairing word' of overhead 2·size e + 1 and the pairing wall restated as the failure of the overhead premise. A second independent read found the bound under word' told as the classical shape; that sentence was corrected by hand to the classical order of growth, and two more docstring items were taken. Scratch builds reported 46 theorems with an empty axiom list."
+    },
+    {
+      "en": "30 November 2026. When the row's Lean was placed, one phrase of DescriptionComplexity's header changed: the periphery file is named as the module KolmogorovCodes, outside the core, not as a file in the lane folder. The source is re-pinned and the joint build's figures are added; no statement changed."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/complexity/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, at the integrator's ask): the statement shortened to the record check's limit by a plain cut; no claim changed. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP4): the first step of the next step, a self-delimiting code of the index, is done in DescriptionPairing with overhead size e + 2·size(size e) + 1, and the not-shown item on the bound's shape now says so (record sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms, added as related). The constant form of the classical shape is shown there to be out of reach of any pairing one to one on pairs. Nothing else in the record changed. AI-written."
+    }
+  ],
+  "text_versions": []
+}

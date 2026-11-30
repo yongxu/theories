@@ -1,0 +1,549 @@
+{
+  "schema_version": 2,
+  "id": "a-held-regulator-runs-by-itself-and-the-world-is-read-off-it",
+  "title": {
+    "en": "A held regulator runs by itself, and the world is read off it"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T09:56:13+00:00",
+  "statement": {
+    "en": "Where a blanketed regulator senses one value from step 1 on, its internal and active parts run from there by one map that reads nothing of the world. Where the blanket also fixes the world's start, the world's part is read off that map's orbit, and the map's step, so read, is the world's."
+  },
+  "laws": [
+    {
+      "en": "On a blanketed law, where a course senses one value o at every step after its start, its internal and active parts at step 1 + k are the k-th iterate, from their values at step 1, of one map that steps them as from o and reads nothing of the external part. A witness holds its sensed value and breaks the same equation from step 0, whose step reads the start's sensed value.",
+      "declarations": [
+        "Becoming.InternalModel.frozen",
+        "Becoming.InternalModel.step_agentParts",
+        "Becoming.InternalModel.runs_frozen_of_sensed",
+        "Becoming.InternalModel.sensed_from_one",
+        "Becoming.InternalModel.course_one_add",
+        "Becoming.InternalModel.held_runs_frozen",
+        "Becoming.InternalModel.settle",
+        "Becoming.InternalModel.not_frozen_from_zero"
+      ]
+    },
+    {
+      "en": "Two courses whose internal and active parts agree at step 1 agree at step 1 + n where both sense o at steps 1 to n (equal sensed values suffice); two courses each holding o whose parts agree at step 1 agree at every later step, whatever their worlds and without detection. On a countdown, for every m, two such courses, both sensing o at steps 1 to m, agree at step 1 + m, where one first senses another value, and differ at step 1 + m + 1.",
+      "declarations": [
+        "Becoming.InternalModel.agree_until_sensed_leaves",
+        "Becoming.InternalModel.held_blind",
+        "Becoming.InternalModel.differs_after_sensed_leaves",
+        "Becoming.InternalModel.isZero",
+        "Becoming.InternalModel.before",
+        "Becoming.InternalModel.alarm",
+        "Becoming.InternalModel.quiet",
+        "Becoming.InternalModel.alarm_counts",
+        "Becoming.InternalModel.alarm_quiet",
+        "Becoming.InternalModel.first_differs_one_after"
+      ]
+    },
+    {
+      "en": "Where the blanket's course fixes the world's start and courses hold o, equal iterates of that map give equal world parts at the matching steps, so a return of its orbit is a return of the world from that step on. With the parts in lists is and as at steps 1 to 1 + L, L = is.length * as.length, the orbit returns with start plus period at most L, and the world is periodic from there.",
+      "declarations": [
+        "Becoming.InternalModel.world_of_frozen",
+        "Becoming.InternalModel.world_returns",
+        "Becoming.InternalModel.world_period",
+        "Becoming.InternalModel.listed_orbit_returns",
+        "Becoming.InternalModel.listed_world_eventually_periodic"
+      ]
+    },
+    {
+      "en": "Relate r to e where some k has the k-th iterate r and the world at step 1 + k equal to e. Under holding, r to e gives the iterate after r to the world's step from o, r's active part and e; with detection the relation is single-valued, so that step is all it gives there. Where the world steps by itself by α, its graph is invariant under (r, e) to (the iterate after r, α e).",
+      "declarations": [
+        "Becoming.InternalModel.FrozenReading",
+        "Becoming.InternalModel.held_in_reading",
+        "Becoming.InternalModel.frozen_reading_single",
+        "Becoming.InternalModel.frozen_reading_steps",
+        "Becoming.InternalModel.frozen_reading_square",
+        "Becoming.InternalModel.frozen_reading_carried",
+        "Becoming.InternalModel.exosystem_square"
+      ]
+    },
+    {
+      "en": "With detection, holding, the parts listed on that window and equality on the internal and active parts decided, a search of iterates 0 to L gives a function from regulator states to world parts, with no choice, whose value at the k-th iterate is the world's part at step 1 + k for every k. Where the world steps by itself by α, the map on the states its orbit reaches factors through this function into α.",
+      "declarations": [
+        "Becoming.InternalModel.orbit_below",
+        "Becoming.InternalModel.searchStep",
+        "Becoming.InternalModel.search",
+        "Becoming.InternalModel.searchStep_found",
+        "Becoming.InternalModel.searchStep_keeps",
+        "Becoming.InternalModel.search_finds",
+        "Becoming.InternalModel.readFound",
+        "Becoming.InternalModel.decoder",
+        "Becoming.InternalModel.decoder_reads",
+        "Becoming.InternalModel.listedModel",
+        "Becoming.InternalModel.listed_model_decodes",
+        "Becoming.InternalModel.reached",
+        "Becoming.InternalModel.listed_model_factors"
+      ]
+    },
+    {
+      "en": "Without holding, a regulator with one internal state and two active values, its sensory part passing through a world that counts up and never returns, detects the world, stays listed, keeps its active part equal to the world's parity and holds no sensed value. The orbit, the reading and the square are computed at the counter regulator; at one state with an active part flipping beside a flipping world, the function is computed and factors into the flip.",
+      "declarations": [
+        "Becoming.InternalModel.parity",
+        "Becoming.InternalModel.bool_listed",
+        "Becoming.InternalModel.tracker",
+        "Becoming.InternalModel.trackerStart",
+        "Becoming.InternalModel.tracker_course",
+        "Becoming.InternalModel.holding_sensed_needed",
+        "Becoming.InternalModel.Ramp.frozen_eq",
+        "Becoming.InternalModel.Ramp.orbit_eq",
+        "Becoming.InternalModel.Ramp.runs_frozen_at",
+        "Becoming.InternalModel.Ramp.reads_world_at",
+        "Becoming.InternalModel.Ramp.carried_at",
+        "Becoming.InternalModel.Ramp.square_at",
+        "Becoming.InternalModel.Follower.xorB",
+        "Becoming.InternalModel.Follower.xorB_self",
+        "Becoming.InternalModel.Follower.xorB_apart",
+        "Becoming.InternalModel.Follower.law",
+        "Becoming.InternalModel.Follower.start",
+        "Becoming.InternalModel.Follower.course_aligned",
+        "Becoming.InternalModel.Follower.held",
+        "Becoming.InternalModel.Follower.detects",
+        "Becoming.InternalModel.Follower.listed",
+        "Becoming.InternalModel.Follower.model_at",
+        "Becoming.InternalModel.Follower.factors"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom and no choice. The laws are on any types; decided equality is used only for the constructed function and the witnesses' computations."
+    },
+    {
+      "en": "A blanketed law of internal, sensory, active and external parts, discrete synchronous steps, the regulator's whole sensory part the held quantity. Holding is the sensed value equal to one value at every step after the start, whatever makes it so."
+    },
+    {
+      "en": "For reading the world: the blanket's course fixes the world's start (two courses alike on the sensory and active parts at every step start from one world part). It reads whole courses, so holding is used at every step after the start."
+    },
+    {
+      "en": "For eventual periodicity and the function: the internal parts in a list is and the active parts in a list as at steps 1 to 1 + is.length * as.length; for the function, decidable equality on the internal and active types."
+    },
+    {
+      "en": "For the exosystem forms: the world's next part is a fixed function of its part, whatever the sensed and active parts."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Without holding, a two-valued memoryless regulator tracks the parity of a detected world that never returns: no unbounded model is needed, though its parity table is itself a small model.",
+      "kind": "non-implication",
+      "witness": "Becoming.InternalModel.holding_sensed_needed"
+    },
+    {
+      "en": "The run by one map from step 0: the first step reads the start's sensed value, which need not be the held one.",
+      "kind": "scope",
+      "witness": "Becoming.InternalModel.not_frozen_from_zero"
+    },
+    {
+      "en": "That a regulator meeting every premise uses what it senses: both test regulators ignore it and hold because their starts are aligned with their worlds.",
+      "kind": "non-implication",
+      "witness": "Becoming.InternalModel.Follower.law"
+    },
+    {
+      "en": "A function from regulator states to world parts for an unlisted regulator: in general only the single-valued relation on the reached orbit is proved; the search needs the window that listing gives. In part in the record a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle: asking such a function for every held, detecting regulator with decided equality of its parts is equivalent to extending every single-valued reading of an orbit, on state types with decided equality, to a function on all states, and either gives the limited principle of omniscience; where being on the orbit is decided as data, the function exists by search.",
+      "kind": "scope"
+    },
+    {
+      "en": "Anything off the reached orbit: the factoring through the function is stated on the states the orbit reaches only.",
+      "kind": "scope"
+    },
+    {
+      "en": "The internal model principle of Francis and Wonham: no linear systems, no structural stability or robustness, and not its sufficiency half, in this record. In part in two records. The record a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses proves the other half on one course: from a start whose sensed value is held and whose world is the model's value, a model that commutes with the world's step and keeps the sensed value along the frozen orbit gives holding. The record a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes gives, outside the core, the linear algebraic core of the necessity half under exact regulation on one course. Structural stability and robustness are in neither.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "Regulation or optimality: nothing says how the sensed value comes to be held, or that holding it is good.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Focused scratch builds of the Init-only core module, through the row's queue, report no unclean declaration and an empty axiom report for its 47 theorems and their definitions; the one example checking the stock obstruction's type is not a declaration and has no axiom report. Read by one AI reader who did not write it, over three rounds, every finding handled; not reviewed by a person. The full core run and gate have not been run on it."
+  },
+  "next_delta": {
+    "en": "State the stock obstruction as a named case of eventual periodicity. Then robustness: holding that survives a perturbation of the law, and with it Francis and Wonham's structurally stable theorem in the linear form."
+  },
+  "correspondence": {
+    "en": "A deterministic, possibilistic form of the necessity half of the internal model principle (Francis and Wonham 1976, Automatica 12(5); locator unverified): a regulator whose sensed quantity stays fixed, where the blanket detects the world, carries the world's course in its own autonomous dynamics, and where the exosystem runs on its own the regulator's step, read through the single-valued relation of its orbit to the world, is the exosystem's step; where, besides, the regulator's states are listed and equality is decided, that relation is a constructed function from regulator states to world parts, through which the regulator's step on the reached orbit factors onto the exosystem's. The classical statement is for linear systems, asks structural stability, holds the error at zero under perturbation and gives sufficiency as well; none of these is reproduced. Here the held quantity is the regulator's whole sensory part, holding is assumed rather than achieved by feedback, and the world may read the regulator's active part except in the exosystem forms. The good regulator theorem (Conant and Ashby 1970) is not reproduced. Reading [AI]: blindness says that a regulator whose sensed value stays fixed receives no signal of a change in the world's law until a sensed value leaves the held one."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModel.lean",
+  "aliases": [
+    "A held regulator runs by itself, and the world is read off it",
+    "internal model principle, deterministic necessity form",
+    "Becoming.InternalModel.held_runs_frozen",
+    "Becoming.InternalModel.world_of_frozen",
+    "Becoming.InternalModel.listed_model_decodes",
+    "Becoming.InternalModel.listed_model_factors"
+  ],
+  "dependencies": [
+    {
+      "id": "requisite-variety-and-the-held-regulator",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "world_of_frozen calls model_of_held; holding is HeldAt with held_from, detection is Detects; the wall uses detects_of_apart, counting_unreturning and unreturning_needs_unlisted_agent; the tests use Ramp's law, start, detects and held."
+      },
+      "interface": {
+        "output": {
+          "en": "Where the blanket's course fixes the world's start and two courses hold the sensed value, equal internal and active parts at held steps give equal world parts."
+        },
+        "input": {
+          "en": "Two held courses whose frozen iterates are equal, so whose internal and active parts at the matching held steps are equal."
+        },
+        "conditions": {
+          "en": "Detection and holding at every step after the start."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModel.lean"
+      }
+    },
+    {
+      "id": "the-markov-blanket-as-a-coupling-structure",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "agree_until_sensed_leaves is one call of Blanket.Blanketed.agent_through_sensory from step 1; the module's laws are stated on Blanket.Blanketed and its course."
+      },
+      "interface": {
+        "output": {
+          "en": "From one internal and one active state, courses alike on the sensory part before n have one internal and one active state at n."
+        },
+        "input": {
+          "en": "The two courses from step 1, with equal internal and active parts there and equal sensed values at steps 1 to n."
+        },
+        "conditions": {
+          "en": "None beyond the blanketed law."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModel.lean"
+      }
+    },
+    {
+      "id": "recurrence-without-premise",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "listed_orbit_returns applies revisits_within to the regulator's parts at steps 1 to 1 + L in pairsOf is as; held_runs_frozen and the returns use Law.orbit_add."
+      },
+      "interface": {
+        "output": {
+          "en": "A list holding the first l.length + 1 values of a sequence holds two of them at one place, with no decision."
+        },
+        "input": {
+          "en": "The regulator's internal and active parts at the window's steps, all in pairsOf is as, of length is.length * as.length."
+        },
+        "conditions": {
+          "en": "The lists hold the parts on the window."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModel.lean"
+      }
+    },
+    {
+      "id": "where-a-move-is-formed",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "frozen_reading_single turns world_of_frozen, the world going alike across equal frozen iterates, into single-valuedness of the reading by Readout.reading_single_iff."
+      },
+      "interface": {
+        "output": {
+          "en": "What an observable reads through a reduction is single-valued exactly where the observable goes alike across what the reduction merges."
+        },
+        "input": {
+          "en": "The frozen orbit as the reduction of steps and the world's part at step 1 + k as the observable."
+        },
+        "conditions": {
+          "en": "Detection and holding, through world_of_frozen."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModel.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "projection-carrying-a-law",
+      "detail": {
+        "en": "listed_model_factors is stated through its FactorsThrough, on the regulator's map restricted to its orbit; none of that record's laws is called."
+      }
+    },
+    {
+      "id": "a-formations-couplings-as-its-blanket",
+      "detail": {
+        "en": "The regulator's parts are read with its BlanketCouplings.agentParts; none of that record's laws is called."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModel.lean",
+      "role": "proof",
+      "sha256": "7b8f9d1939aa89bad9bfc212a716bf3514b5cfc888908d0df5466fc4b84befa0",
+      "declarations": [
+        "Becoming.InternalModel.frozen",
+        "Becoming.InternalModel.step_agentParts",
+        "Becoming.InternalModel.runs_frozen_of_sensed",
+        "Becoming.InternalModel.sensed_from_one",
+        "Becoming.InternalModel.course_one_add",
+        "Becoming.InternalModel.held_runs_frozen",
+        "Becoming.InternalModel.settle",
+        "Becoming.InternalModel.not_frozen_from_zero",
+        "Becoming.InternalModel.agree_until_sensed_leaves",
+        "Becoming.InternalModel.held_blind",
+        "Becoming.InternalModel.differs_after_sensed_leaves",
+        "Becoming.InternalModel.isZero",
+        "Becoming.InternalModel.before",
+        "Becoming.InternalModel.alarm",
+        "Becoming.InternalModel.quiet",
+        "Becoming.InternalModel.alarm_counts",
+        "Becoming.InternalModel.alarm_quiet",
+        "Becoming.InternalModel.first_differs_one_after",
+        "Becoming.InternalModel.world_of_frozen",
+        "Becoming.InternalModel.world_returns",
+        "Becoming.InternalModel.world_period",
+        "Becoming.InternalModel.listed_orbit_returns",
+        "Becoming.InternalModel.listed_world_eventually_periodic",
+        "Becoming.InternalModel.FrozenReading",
+        "Becoming.InternalModel.held_in_reading",
+        "Becoming.InternalModel.frozen_reading_single",
+        "Becoming.InternalModel.frozen_reading_steps",
+        "Becoming.InternalModel.frozen_reading_square",
+        "Becoming.InternalModel.frozen_reading_carried",
+        "Becoming.InternalModel.exosystem_square",
+        "Becoming.InternalModel.orbit_below",
+        "Becoming.InternalModel.searchStep",
+        "Becoming.InternalModel.search",
+        "Becoming.InternalModel.searchStep_found",
+        "Becoming.InternalModel.searchStep_keeps",
+        "Becoming.InternalModel.search_finds",
+        "Becoming.InternalModel.readFound",
+        "Becoming.InternalModel.decoder",
+        "Becoming.InternalModel.decoder_reads",
+        "Becoming.InternalModel.listedModel",
+        "Becoming.InternalModel.listed_model_decodes",
+        "Becoming.InternalModel.reached",
+        "Becoming.InternalModel.listed_model_factors",
+        "Becoming.InternalModel.parity",
+        "Becoming.InternalModel.bool_listed",
+        "Becoming.InternalModel.tracker",
+        "Becoming.InternalModel.trackerStart",
+        "Becoming.InternalModel.tracker_course",
+        "Becoming.InternalModel.holding_sensed_needed",
+        "Becoming.InternalModel.Ramp.frozen_eq",
+        "Becoming.InternalModel.Ramp.orbit_eq",
+        "Becoming.InternalModel.Ramp.runs_frozen_at",
+        "Becoming.InternalModel.Ramp.reads_world_at",
+        "Becoming.InternalModel.Ramp.carried_at",
+        "Becoming.InternalModel.Ramp.square_at",
+        "Becoming.InternalModel.Follower.xorB",
+        "Becoming.InternalModel.Follower.xorB_self",
+        "Becoming.InternalModel.Follower.xorB_apart",
+        "Becoming.InternalModel.Follower.law",
+        "Becoming.InternalModel.Follower.start",
+        "Becoming.InternalModel.Follower.course_aligned",
+        "Becoming.InternalModel.Follower.held",
+        "Becoming.InternalModel.Follower.detects",
+        "Becoming.InternalModel.Follower.listed",
+        "Becoming.InternalModel.Follower.model_at",
+        "Becoming.InternalModel.Follower.factors"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean",
+      "role": "proof",
+      "sha256": "d7e1bbd5cf21f63f17b6eac1d69c72e8d1bd7a725609a0b2b93df8ba13499e90",
+      "declarations": [
+        "Becoming.RequisiteVariety.Detects",
+        "Becoming.RequisiteVariety.HeldAt",
+        "Becoming.RequisiteVariety.held_from",
+        "Becoming.RequisiteVariety.model_of_held",
+        "Becoming.RequisiteVariety.detects_of_apart",
+        "Becoming.RequisiteVariety.counting_unreturning",
+        "Becoming.RequisiteVariety.unreturning_needs_unlisted_agent",
+        "Becoming.RequisiteVariety.Ramp.law",
+        "Becoming.RequisiteVariety.Ramp.start",
+        "Becoming.RequisiteVariety.Ramp.detects",
+        "Becoming.RequisiteVariety.Ramp.held"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
+      "role": "proof",
+      "sha256": "772cdae63f20f6ec5c42f84f090ebc4978083d4e00159e6aa9421d7b8a335458",
+      "declarations": [
+        "Becoming.Blanket.Blanketed",
+        "Becoming.Blanket.Parts",
+        "Becoming.Blanket.Blanketed.step",
+        "Becoming.Blanket.Blanketed.course",
+        "Becoming.Blanket.Blanketed.agent_through_sensory",
+        "Becoming.Blanket.congr3"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BlanketCouplings.lean",
+      "role": "proof",
+      "sha256": "4e68578cf22b521c3117c2027ed48918ec9c5ee4fe95fe633f07aa700d0ede74",
+      "declarations": [
+        "Becoming.BlanketCouplings.agentParts"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Readout.lean",
+      "role": "proof",
+      "sha256": "d8305c678093c8166ca20be48826b48f44336d57bb518598cbc632b5d5fc0482",
+      "declarations": [
+        "Becoming.Readout.Reading",
+        "Becoming.Readout.SingleValued",
+        "Becoming.Readout.reading_single_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Experiment.lean",
+      "role": "proof",
+      "sha256": "7634077005d8a36d9d0a9c0f85fc408aa7a13a97aa6db60b43a5c4c722086045",
+      "declarations": [
+        "Becoming.FactorsThrough"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
+      "role": "proof",
+      "sha256": "9cbe2ac442a85f43a4f5208540bb543d427ae5bf311d3ac9d316100cbff85501",
+      "declarations": [
+        "Becoming.Law.orbit",
+        "Becoming.Law.orbit_add",
+        "Becoming.Law.orbit_shift",
+        "Becoming.Law.process"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "role": "proof",
+      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "declarations": [
+        "Becoming.revisits_within",
+        "Becoming.le_dest",
+        "Becoming.le_succ_cases"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean",
+      "role": "proof",
+      "sha256": "bcd46cbecbd4173232cba5ba15f11f9b22acebb44f65561e459955e5f7f5129f",
+      "declarations": [
+        "Becoming.pairsOf",
+        "Becoming.mem_pairsOf",
+        "Becoming.length_pairsOf"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
+      "role": "proof",
+      "sha256": "cd928fb5677dc7e77cab6918d10ef462d4cbf9fe0fac55b3e6042f1140e2ef6f",
+      "declarations": [
+        "Becoming.Invariant"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModel.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.InternalModel",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RequisiteVariety",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Blanket",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/BlanketCouplings.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.BlanketCouplings",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Readout.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Readout",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Experiment.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Experiment",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Recurrence",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Likeness",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Frame",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP2, lane imp, at Ren's word on the six pieces row MP left unproved ('let's get those things down'): an implementer built the module on row MP's RequisiteVariety; an independent statement reader made three rounds of reads (nine findings, then three, then one header sentence), each handled: a repacked factoring was replaced by a constructed function, a duplicate proof of the stock obstruction by eventual periodicity, and witnesses were added for step 0 and for the bound on blindness. Nothing was found false."
+    },
+    {
+      "en": "30 November 2026. When the row's Lean was placed, the stock RequisiteVariety.lean gained a docstring pointer to this module; its sha256 is re-pinned. Nothing else changed."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/imp/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, at the integrator's ask): the statement shortened to the record check's limit by a plain cut; no claim changed. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP4): the next step and two not-shown items now say what row MP4 proved of them. The sufficiency half on one course and the calibration of a model as a function without a list are in InternalModelSufficiency (two records), and a linear form of necessity, without robustness, is in LinearInternalModel outside the core. Robustness and the structurally stable theorem stay open. Nothing else in the record changed. AI-written."
+    }
+  ],
+  "text_versions": []
+}

@@ -1,0 +1,81 @@
+{"name": "Becoming.GridFixedPoint.GridMap.firstAlongX", "uses": []}
+{"name": "Becoming.GridFixedPoint.GridMap.firstAlongY", "uses": []}
+{"name": "Becoming.GridFixedPoint.GridMap.firstWithin", "uses": []}
+{"name": "Becoming.GridFixedPoint.GridMap.secondAlongX", "uses": []}
+{"name": "Becoming.GridFixedPoint.GridMap.secondAlongY", "uses": []}
+{"name": "Becoming.GridFixedPoint.GridMap.secondWithin", "uses": []}
+{"name": "Becoming.GridFixedPoint.band_add_le", "uses": ["Becoming.GridFixedPoint.band_succ_le"]}
+{"name": "Becoming.GridFixedPoint.band_le_add_of", "uses": ["Becoming.GridFixedPoint.band_add_le", "Becoming.GridFixedPoint.band_mono", "Becoming.GridFixedPoint.band_shift", "Becoming.le_dest"]}
+{"name": "Becoming.GridFixedPoint.band_le_of", "uses": ["Becoming.GridFixedPoint.band_mono", "Becoming.GridFixedPoint.band_shift", "Becoming.le_dest"]}
+{"name": "Becoming.GridFixedPoint.band_le_succ", "uses": []}
+{"name": "Becoming.GridFixedPoint.band_lt", "uses": []}
+{"name": "Becoming.GridFixedPoint.band_mono", "uses": ["Becoming.GridFixedPoint.band_le_succ"]}
+{"name": "Becoming.GridFixedPoint.band_near1_of", "uses": ["Becoming.GridFixedPoint.band_le_add_of"]}
+{"name": "Becoming.GridFixedPoint.band_shift", "uses": []}
+{"name": "Becoming.GridFixedPoint.band_succ_le", "uses": []}
+{"name": "Becoming.GridFixedPoint.band_up2_of", "uses": ["Becoming.GridFixedPoint.band_le_add_of", "Becoming.GridFixedPoint.band_le_of"]}
+{"name": "Becoming.GridFixedPoint.bottom_avoids", "uses": ["Becoming.CircleAggregation.below_three"]}
+{"name": "Becoming.GridFixedPoint.boundary_cell_sum", "uses": ["Becoming.CircleAggregation.colSum_eq", "Becoming.CircleAggregation.rectangle_turns", "Becoming.GridFixedPoint.boundary_rim", "Becoming.GridFixedPoint.rowSum_eq_at", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.GridFixedPoint.boundary_needs_three_places", "uses": []}
+{"name": "Becoming.GridFixedPoint.boundary_rim", "uses": ["Becoming.CircleAggregation.NearGrid.nearFirst", "Becoming.CircleAggregation.NearGrid.nearSecond", "Becoming.CircleAggregation.plus_comm", "Becoming.GridFixedPoint.turns_reverse", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.GridFixedPoint.boundary_same_of_flat", "uses": ["Becoming.CircleAggregation.flat_square_sides"]}
+{"name": "Becoming.GridFixedPoint.boundary_turns_zero_of_flat", "uses": ["Becoming.CircleAggregation.flat_iff_zero", "Becoming.CircleAggregation.pairSum_zero", "Becoming.GridFixedPoint.boundary_cell_sum", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.GridFixedPoint.cellFlat_of_bands", "uses": ["Becoming.GridFixedPoint.checkCell_ok", "Becoming.GridFixedPoint.forBelow_sound", "Becoming.GridFixedPoint.orNot_sound"]}
+{"name": "Becoming.GridFixedPoint.checkCell_ok", "uses": []}
+{"name": "Becoming.GridFixedPoint.checkNearX_ok", "uses": []}
+{"name": "Becoming.GridFixedPoint.checkNearY_ok", "uses": []}
+{"name": "Becoming.GridFixedPoint.closed_turns_once", "uses": ["Becoming.CircleAggregation.eq_of_wrap", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.GridFixedPoint.common_zero_needed", "uses": []}
+{"name": "Becoming.GridFixedPoint.corner_lower_left", "uses": ["Becoming.CircleAggregation.below_four"]}
+{"name": "Becoming.GridFixedPoint.corner_lower_right", "uses": ["Becoming.CircleAggregation.below_four"]}
+{"name": "Becoming.GridFixedPoint.corner_upper_left", "uses": ["Becoming.CircleAggregation.below_four"]}
+{"name": "Becoming.GridFixedPoint.corner_upper_right", "uses": ["Becoming.CircleAggregation.below_four"]}
+{"name": "Becoming.GridFixedPoint.eq_of_signOf_one", "uses": []}
+{"name": "Becoming.GridFixedPoint.far_of_not_near", "uses": ["Becoming.GridFixedPoint.near_of_band"]}
+{"name": "Becoming.GridFixedPoint.fixed_free_iff", "uses": ["Becoming.GridFixedPoint.GridMap.firstWithin", "Becoming.GridFixedPoint.GridMap.secondWithin", "Becoming.GridFixedPoint.shift_no_fixed"]}
+{"name": "Becoming.GridFixedPoint.flat_or_unflat", "uses": []}
+{"name": "Becoming.GridFixedPoint.forBelow_sound", "uses": ["Becoming.ListTests.and_true_iff"]}
+{"name": "Becoming.GridFixedPoint.left_avoids", "uses": ["Becoming.CircleAggregation.below_three"]}
+{"name": "Becoming.GridFixedPoint.lift_step", "uses": ["Becoming.CircleAggregation.below_four"]}
+{"name": "Becoming.GridFixedPoint.loop_shift", "uses": []}
+{"name": "Becoming.GridFixedPoint.nearX_of_bands", "uses": ["Becoming.GridFixedPoint.checkNearX_ok", "Becoming.GridFixedPoint.forBelow_sound"]}
+{"name": "Becoming.GridFixedPoint.nearY_of_bands", "uses": ["Becoming.GridFixedPoint.checkNearY_ok", "Becoming.GridFixedPoint.forBelow_sound"]}
+{"name": "Becoming.GridFixedPoint.nearZero_of_eq", "uses": []}
+{"name": "Becoming.GridFixedPoint.near_labels_needed", "uses": ["Becoming.GridFixedPoint.upto_one"]}
+{"name": "Becoming.GridFixedPoint.near_of_band", "uses": []}
+{"name": "Becoming.GridFixedPoint.nearly_fixed_on_line", "uses": ["Becoming.GridFixedPoint.step_le", "Becoming.mark_le_one", "Becoming.mark_pos", "Becoming.mark_zero", "Becoming.rises_between"]}
+{"name": "Becoming.GridFixedPoint.nearly_fixed_on_line_of_grid", "uses": ["Becoming.GridFixedPoint.nearly_fixed_point"]}
+{"name": "Becoming.GridFixedPoint.nearly_fixed_point", "uses": ["Becoming.GridFixedPoint.GridMap.firstAlongX", "Becoming.GridFixedPoint.GridMap.firstAlongY", "Becoming.GridFixedPoint.GridMap.firstWithin", "Becoming.GridFixedPoint.GridMap.secondAlongX", "Becoming.GridFixedPoint.GridMap.secondAlongY", "Becoming.GridFixedPoint.GridMap.secondWithin", "Becoming.GridFixedPoint.small_readings_point", "Becoming.GridFixedPoint.stepOne_rise", "Becoming.GridFixedPoint.stepOne_within"]}
+{"name": "Becoming.GridFixedPoint.not_same_shift", "uses": ["Becoming.Naturals.add_left_cancel"]}
+{"name": "Becoming.GridFixedPoint.one_is_least", "uses": ["Becoming.GridFixedPoint.fixed_free_iff", "Becoming.GridFixedPoint.nearly_fixed_point"]}
+{"name": "Becoming.GridFixedPoint.one_le_signOf", "uses": []}
+{"name": "Becoming.GridFixedPoint.orNot_sound", "uses": []}
+{"name": "Becoming.GridFixedPoint.quadS_lt", "uses": ["Becoming.CircleAggregation.below_three"]}
+{"name": "Becoming.GridFixedPoint.quadrant_eq_band", "uses": ["Becoming.GridFixedPoint.signOf_eq_band"]}
+{"name": "Becoming.GridFixedPoint.right_avoids", "uses": ["Becoming.CircleAggregation.below_three"]}
+{"name": "Becoming.GridFixedPoint.rowSum_eq_at", "uses": []}
+{"name": "Becoming.GridFixedPoint.shift_ge", "uses": []}
+{"name": "Becoming.GridFixedPoint.shift_lt", "uses": []}
+{"name": "Becoming.GridFixedPoint.shift_no_fixed", "uses": ["Becoming.GridFixedPoint.shift_ge", "Becoming.GridFixedPoint.shift_lt"]}
+{"name": "Becoming.GridFixedPoint.side_turns", "uses": ["Becoming.GridFixedPoint.lift_step"]}
+{"name": "Becoming.GridFixedPoint.sides_same_of_flat", "uses": ["Becoming.CircleAggregation.colSum_eq", "Becoming.GridFixedPoint.boundary_same_of_flat", "Becoming.GridFixedPoint.rowSum_eq_at"]}
+{"name": "Becoming.GridFixedPoint.signOf_eq_band", "uses": []}
+{"name": "Becoming.GridFixedPoint.signOf_le_one", "uses": []}
+{"name": "Becoming.GridFixedPoint.signOf_lt", "uses": []}
+{"name": "Becoming.GridFixedPoint.sign_change_cell", "uses": ["Becoming.GridFixedPoint.bottom_avoids", "Becoming.GridFixedPoint.corner_lower_left", "Becoming.GridFixedPoint.corner_lower_right", "Becoming.GridFixedPoint.corner_upper_left", "Becoming.GridFixedPoint.corner_upper_right", "Becoming.GridFixedPoint.eq_of_signOf_one", "Becoming.GridFixedPoint.left_avoids", "Becoming.GridFixedPoint.not_same_shift", "Becoming.GridFixedPoint.one_le_signOf", "Becoming.GridFixedPoint.quadS_lt", "Becoming.GridFixedPoint.right_avoids", "Becoming.GridFixedPoint.side_turns", "Becoming.GridFixedPoint.signOf_le_one", "Becoming.GridFixedPoint.signOf_lt", "Becoming.GridFixedPoint.top_avoids", "Becoming.GridFixedPoint.unflat_cell_all_places", "Becoming.GridFixedPoint.unflat_cell_of_sides", "Becoming.GridFixedPoint.winding_once", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.GridFixedPoint.small_readings_point", "uses": ["Becoming.GridFixedPoint.band_lt", "Becoming.GridFixedPoint.band_near1_of", "Becoming.GridFixedPoint.band_up2_of", "Becoming.GridFixedPoint.cellFlat_of_bands", "Becoming.GridFixedPoint.far_of_not_near", "Becoming.GridFixedPoint.nearX_of_bands", "Becoming.GridFixedPoint.nearY_of_bands", "Becoming.GridFixedPoint.nearZero_of_eq", "Becoming.GridFixedPoint.quadrant_eq_band", "Becoming.GridFixedPoint.sign_change_cell"]}
+{"name": "Becoming.GridFixedPoint.stepOne_rise", "uses": []}
+{"name": "Becoming.GridFixedPoint.stepOne_within", "uses": []}
+{"name": "Becoming.GridFixedPoint.step_le", "uses": []}
+{"name": "Becoming.GridFixedPoint.top_avoids", "uses": ["Becoming.CircleAggregation.below_three"]}
+{"name": "Becoming.GridFixedPoint.turns_cons", "uses": ["Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.plus_comm"]}
+{"name": "Becoming.GridFixedPoint.turns_reverse", "uses": ["Becoming.CircleAggregation.move_reverse", "Becoming.CircleAggregation.plus_comm", "Becoming.CircleAggregation.swap_plus", "Becoming.CircleAggregation.turns_congr", "Becoming.GridFixedPoint.turns_cons", "Becoming.Integers.Same.add", "Becoming.Integers.Same.refl", "Becoming.Naturals.add_sub_cancel", "Becoming.Naturals.succ_sub_succ"]}
+{"name": "Becoming.GridFixedPoint.twoCorner_lt", "uses": []}
+{"name": "Becoming.GridFixedPoint.unflat_all_places", "uses": ["Becoming.CircleAggregation.below_four"]}
+{"name": "Becoming.GridFixedPoint.unflat_cell_all_places", "uses": ["Becoming.CircleAggregation.NearGrid.nearFirst", "Becoming.CircleAggregation.NearGrid.nearSecond", "Becoming.CircleAggregation.NearGrid.within", "Becoming.GridFixedPoint.unflat_all_places"]}
+{"name": "Becoming.GridFixedPoint.unflat_cell_of_boundary_turns", "uses": ["Becoming.GridFixedPoint.boundary_turns_zero_of_flat", "Becoming.GridFixedPoint.flat_or_unflat"]}
+{"name": "Becoming.GridFixedPoint.unflat_cell_of_sides", "uses": ["Becoming.GridFixedPoint.flat_or_unflat", "Becoming.GridFixedPoint.sides_same_of_flat"]}
+{"name": "Becoming.GridFixedPoint.unflat_cell_once", "uses": ["Becoming.CircleAggregation.Near.symm", "Becoming.CircleAggregation.NearGrid.nearFirst", "Becoming.CircleAggregation.NearGrid.nearSecond", "Becoming.CircleAggregation.closed_turns_whole", "Becoming.CircleAggregation.loop4_near", "Becoming.CircleAggregation.loop4_turns", "Becoming.CircleAggregation.move_reverse", "Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.plus_comm", "Becoming.CircleAggregation.plus_zero_left", "Becoming.CircleAggregation.same_of_loop", "Becoming.CircleAggregation.swap_plus", "Becoming.CircleAggregation.turns_le", "Becoming.GridFixedPoint.closed_turns_once", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.GridFixedPoint.upto_one", "uses": []}
+{"name": "Becoming.GridFixedPoint.winding_once", "uses": ["Becoming.Integers.Same.add", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.GridFixedPoint.zero_or_sign_change_cell", "uses": ["Becoming.GridFixedPoint.sign_change_cell"]}

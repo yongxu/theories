@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">Let what has not yet come into being arise, without severing that from which becoming arises.</span>  
   THEWAY.md, line 161, 27 November 2026; stored, verbatim; saying `s-lineage-theway-arise-without-severing`, independent line 25
   - **divergence**: Let what has not yet come into being arise, without severing that from which becoming arises. — Step 1: the saying is about new things arising with nothing lost of what they arise from, the law's matter (on a course's moments, keeping widening is generation under the one that loses nothing; loss is what parts them). Step 2: it names what the law states and puts it as a command ('Let'); the law carries no command, and the record says widening is more future, not a good. Step 3: adds a command, denies nothing: divergence. THEWAY gives the same line in a coined classical form (生其所未生，而不绝其所由生), which by the store's rule is a crest, not a saying. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
-  - not read by a second reader
+  - **checked** by a second reader

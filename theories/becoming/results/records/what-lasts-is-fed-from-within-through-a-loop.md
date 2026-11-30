@@ -26,6 +26,16 @@
    - *Shared laws, by Lean dependency:* closure and finite runs; its declarations reach the grammar.
 8. A formation whose needs at a horizon the starting levels already meet is supported at that horizon, where on every earlier step each condition it then requires balances and its giving covers its uptake: a finite-stretch generalization of Flow.supported_of_within and Flow.level_kept. (`Becoming.WhatLasts.members_supported_of_cover`)
    - *Shared laws, by Lean dependency:* balance; its declarations do not reach the grammar, which represents balance and cannot state it without amounts.
+9. A list closed under feeding in which a member requires a balanced condition throughout n steps of positive uptake, no member giving to it on those steps, leaves its level after them, plus n, at most its level at their start; the bound for a list of one that gives nothing back is its case, its proof now a call of it. (`Becoming.WhatLasts.list_stock_bound`)
+   - *Shared laws, by Lean dependency:* balance; its declarations reach the grammar's vocabulary only.
+10. In a list closed under feeding whose members each consume, beyond its starting stock, a balanced condition they require throughout their stretches, and for any map of formations to kinds: a member is fed by a member of another kind where no member of its own kind gives, on its stretch, to the condition it consumes. With each formation its own kind it is the law of a feeder other than itself, now its call. (`Becoming.WhatLasts.GivenFromWithin.other_kind_feeder`, `Becoming.WhatLasts.members_fed_by_other_kinds`)
+    - *Shared laws, by Lean dependency:* balance; its declarations reach the grammar's vocabulary only.
+11. Under the same premises every member is reached from a loop of feeding whose consecutive members are of different kinds, and every loop of such edges has members of two kinds; the loop of distinct formations is the case of each formation its own kind. (`Becoming.WhatLasts.lasting_composition_kinds_loop`, `Becoming.WhatLasts.kinds_feeding_loop_has_two_kinds`)
+    - *Shared laws, by Lean dependency:* closure, balance and finite runs; its declarations reach the grammar.
+12. Under the same premises, read with a member's kind as the condition it consumes: where no member gives to the condition it consumes on the stretch of a member consuming the same condition, a nonempty list has two members consuming different conditions. (`Becoming.WhatLasts.lasting_composition_two_needs`)
+    - *Shared laws, by Lean dependency:* balance; its declarations reach the grammar's vocabulary only.
+13. Witness (Trio): three formations, two consuming one condition and the third another, each taking a unit a step, the third giving two to the first condition and one of the two giving one to the second, both levels staying at one. The flow balances, the two are distinct and alike in what they consume, and each member is fed by one consuming a different condition. (`Becoming.WhatLasts.Trio.fed_across_kinds`)
+    - *Shared laws, by Lean dependency:* balance; its declarations reach the grammar's vocabulary only.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -47,6 +57,7 @@
 - Reading the plural loop as 和实生物，同则不继 is a reading on the map, not a theorem.
 - That an organism, an ecosystem or a training run meets the premises is a recognition, with what would count against it stated beforehand.
 - How parts first come to live as one composition is not shown.
+- A kind is any map of formations, here the condition a member consumes, not a form or role; two kinds is a lower bound under a premise barring same-kind giving. Harmony is not defined, and nothing new is shown to arise from difference.
 - **Counterexample:** One formation on one condition of stock one, closed under feeding and giving nothing back, is active for one step and never again: the singleton's stock bound is attained. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 - **Counterexample:** In one steady example, two formations each giving to the other's condition and neither to its own stay active at every step and form a two-member loop. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 
@@ -55,14 +66,14 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree receipt and source bindings are pending. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.
+The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report. That receipt binds the EV18 sources. Rows EV20 and EV21 have since extended Becoming.WhatLasts (59 theorems, 74 declarations) and Becoming.FiniteCycles; they were compiled by EV21's scratch build, and the receipt for the present source hashes is left to the next train.
 
 Canonical source: [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-Loops in time rather than with time collapsed; how parts first come to live as one composition; whether draining and renewing exhaust the courses at a horizon.
+Whether draining and renewing exhaust the courses at a horizon; loops of compositions, where a whole fed through a loop is itself a member of a larger one. Loops in time are in what-lasts-closes-loops-in-time.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -90,15 +101,18 @@ A composition is any finite list of formations on one flow: the members of a met
   - Output: Every vertex reaches one that everything it reaches reaches back.
   - Input: The finite cycle theorem on reach.
   - Preserved conditions: All formations listed and reach decided. [FiniteCycles.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean)
+- related, not a proved adapter: [what-lasts-closes-loops-in-time](what-lasts-closes-loops-in-time.md). The loop in time: where consumed conditions fall by less than w across w steps, every window of length·w steps of the stretch holds a loop of feeding at strictly increasing steps.
 - related, not a proved adapter: [a-certified-drain-lets-nothing-outlast-its-stock](a-certified-drain-lets-nothing-outlast-its-stock.md). The negative counterpart: on a condition a drain is certified on, no one's giving carries consumption beyond the stock.
 - related, not a proved adapter: [the-verdict-on-a-kind-at-the-horizon-and-in-the-system](the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md). What drains its condition ends with it, and the verdict on a kind changes with the horizon and the system.
+
+**Used by:** [loops-do-not-join-a-composition](loops-do-not-join-a-composition.md) · [what-lasts-closes-loops-in-time](what-lasts-closes-loops-in-time.md)
 
 <a id="sources--来源"></a>
 ### Sources
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) | `Becoming.WhatLasts.GivenFromWithin`, `Becoming.WhatLasts.Feeds`, `Becoming.WhatLasts.withinJoint_of_stock_lt`, `Becoming.WhatLasts.givenFromWithin_of_stock_lt`, `Becoming.WhatLasts.GivenFromWithin.fedFrom`, `Becoming.WhatLasts.GivenFromWithin.supported_giver`, `Becoming.WhatLasts.members_given_from_within`, `Becoming.WhatLasts.members_have_supported_givers`, `Becoming.WhatLasts.members_fed_by_others`, `Becoming.WhatLasts.GivenFromWithin.other_feeder`, `Becoming.WhatLasts.fed_iff_reached_from_feeding_loop`, `Becoming.WhatLasts.exists_feeding_loop_iff_nonempty`, `Becoming.WhatLasts.withinFeeding_of_path`, `Becoming.WhatLasts.fed_from_internal_loop`, `Becoming.WhatLasts.mutually_fed_on_loop`, `Becoming.WhatLasts.feeding_loop_plural`, `Becoming.WhatLasts.lasting_composition_fed_from_a_loop`, `Becoming.WhatLasts.lasting_composition_plural_loop`, `Becoming.WhatLasts.distinct_feeding_loop_has_two_members`, `Becoming.WhatLasts.singleton_stock_bound`, `Becoming.WhatLasts.singleton_attains_bound`, `Becoming.WhatLasts.pair_lasts_without_self_return`, `Becoming.WhatLasts.steady_pair_two_member_loop`, `Becoming.WhatLasts.members_supported_of_cover` |
+| proof | [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) | `Becoming.WhatLasts.GivenFromWithin`, `Becoming.WhatLasts.Feeds`, `Becoming.WhatLasts.withinJoint_of_stock_lt`, `Becoming.WhatLasts.givenFromWithin_of_stock_lt`, `Becoming.WhatLasts.GivenFromWithin.fedFrom`, `Becoming.WhatLasts.GivenFromWithin.supported_giver`, `Becoming.WhatLasts.members_given_from_within`, `Becoming.WhatLasts.members_have_supported_givers`, `Becoming.WhatLasts.members_fed_by_others`, `Becoming.WhatLasts.GivenFromWithin.other_feeder`, `Becoming.WhatLasts.fed_iff_reached_from_feeding_loop`, `Becoming.WhatLasts.exists_feeding_loop_iff_nonempty`, `Becoming.WhatLasts.withinFeeding_of_path`, `Becoming.WhatLasts.fed_from_internal_loop`, `Becoming.WhatLasts.mutually_fed_on_loop`, `Becoming.WhatLasts.feeding_loop_plural`, `Becoming.WhatLasts.lasting_composition_fed_from_a_loop`, `Becoming.WhatLasts.lasting_composition_plural_loop`, `Becoming.WhatLasts.distinct_feeding_loop_has_two_members`, `Becoming.WhatLasts.singleton_stock_bound`, `Becoming.WhatLasts.singleton_attains_bound`, `Becoming.WhatLasts.pair_lasts_without_self_return`, `Becoming.WhatLasts.steady_pair_two_member_loop`, `Becoming.WhatLasts.members_supported_of_cover`, `Becoming.WhatLasts.list_stock_bound`, `Becoming.WhatLasts.GivenFromWithin.other_kind_feeder`, `Becoming.WhatLasts.members_fed_by_other_kinds`, `Becoming.WhatLasts.lasting_composition_kinds_loop`, `Becoming.WhatLasts.kinds_feeding_loop_has_two_kinds`, `Becoming.WhatLasts.lasting_composition_two_needs`, `Becoming.WhatLasts.Trio.fed_across_kinds` |
 | proof | [FiniteCycles.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean) | `Becoming.FiniteCycles.StepIn`, `Becoming.FiniteCycles.PathIn`, `Becoming.FiniteCycles.HasPredecessors`, `Becoming.FiniteCycles.hasPredecessors_iff_reached_from_cycle`, `Becoming.FiniteCycles.exists_cycle_iff_nonempty`, `Becoming.FiniteCycles.cycle_has_distinct_predecessor`, `Becoming.FiniteCycles.singleton_hasPredecessors_iff`, `Becoming.FiniteCycles.exists_returnsAlong`, `Becoming.Flow.search` |
 | proof | [Centers.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Centers.lean) | `Becoming.Flow.exists_reachReturns` |
 | provenance | [2026-11-30-is-it-a-better-theory-of-evolution.md](../../../../sources/15-codex-theory-conversations/2026-11-30-is-it-a-better-theory-of-evolution.md) | — |
@@ -112,6 +126,9 @@ Aliases: `what lasts is fed from within`, `持续者由内供给`, `autocatalyti
 
 - 30 November 2026. At Ren's word after he asked whether the work is yet a better theory of evolution, EV18 proved the positive half of his point beside EV17's negative half: what consumes beyond its stocks is fed from within, through a loop, plural where none gives back what it takes. Built in three parallel lanes and one integration, with three independent reads folded in.
 - 30 November 2026. At Ren's word "no toy work … finish elegantly", the general finite cycle law moved from WhatLasts into Becoming.FiniteCycles below Centers, and Centers' returning reach became its case; declarations re-pointed.
+- 30 November 2026. Row EV20 answered this record's first next step, loops in time, in a record of its own; next steps and validation scope brought up to date.
+- 30 November 2026, row WAY2. At Ren's word "please address them elegantly", the list form of the stock bound and the kind forms of the feeder and loop laws were added in Becoming.WhatLasts, with a three-formation witness; singleton_stock_bound, GivenFromWithin.other_feeder, members_fed_by_others and distinct_feeding_loop_has_two_members became calls of them, their statements unchanged.
+- 30 November 2026. Row WAY2 withdrew these list and kind laws from its own payload and gave them to row EV22, since its kind is the grouping of the wholes row EV21 added; row EV22 placed them beside the wholes, unchanged.
 
 </details>
 

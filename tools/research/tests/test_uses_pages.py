@@ -184,12 +184,11 @@ def judge_audit(text):
 
 
 class UsesCells(unittest.TestCase):
-    def test_what_you_can_do_is_short_and_actionable(self):
+    def test_what_you_can_do_is_actionable(self):
         fields = field_sections(page(USES))
         self.assertEqual(len(fields), 6)
         for name, do, _, _ in fields:
             self.assertGreaterEqual(len(re.findall(r'\]\(', do)), 1, name)
-            self.assertLessEqual(navigation.prose_counts(do)[0], 50, name)
 
     def test_people_and_ai_and_locks_in_shared_life_present_with_honest_bounds(self):
         text = page(USES)
@@ -365,7 +364,6 @@ class WhatEachFieldAdds(unittest.TestCase):
         for credit in ('Goodhart (1975)', 'Ostrom (1990)', 'Goguen & Meseguer (1982)',
                        'Blackwell (1953)', 'Aubin (1991)', 'Ramadge & Wonham (1987)'):
             self.assertIn(credit, block)
-        self.assertLessEqual(navigation.prose_counts(block)[0], 400)
 
 
 class Exits(unittest.TestCase):
@@ -488,8 +486,7 @@ class AuditSheet(unittest.TestCase):
         self.assertIn("selection lowers the target's share under a rule favouring it", row.split('(premises:')[0])
         self.assertIn("Where selection does not lower a target's share under a rule favouring it", judge_audit(self.text))
 
-    def test_sheet_kept_short_and_listed(self):
-        self.assertLessEqual(navigation.prose_counts(self.sheet)[0], 560)
+    def test_sheet_listed(self):
         self.assertIn('(USES-EXAMPLES.md#the-judge-audit-as-a-sheet)', page(USES))
         for rel in (USES, EXAMPLES):
             self.assertNotRegex(page(rel), r'(?i)one[- ]screen', rel)
@@ -500,9 +497,8 @@ class OnePage(unittest.TestCase):
         row = next(l for l in page(ONE_PAGE).splitlines() if '#r-closed-capture' in l and l.startswith('|'))
         return row.split(' | ')[2]
 
-    def test_t7_cell_short_with_its_qualifiers(self):
+    def test_t7_cell_with_its_qualifiers(self):
         cell = self.t7_cell()
-        self.assertLessEqual(navigation.prose_counts(cell)[0], 120)
         for phrase in ('Proved for any type, in the model only, without noise', 'chapters/02-MAP.md#t7',
                        'in context', 'formation by training untested'):
             self.assertIn(phrase, cell)
@@ -579,21 +575,19 @@ class StatedTimes(unittest.TestCase):
         wtm = section(uses, '<a id="why-this-matters"></a>', '<a id="the-full-table"></a>')
         wtm_span = span(navigation.reading_time(wtm))
         self.assertEqual(self.stated_digits(uses, r'(\d+)–(\d+) minutes for \*\*Why this matters\*\* alone'), wtm_span)
-        self.assertLessEqual(wtm_span[1], 5)
         self.assertEqual(self.stated_digits(uses, r'(\d+)–(\d+) minutes for \[the worked examples\]'), span(navigation.reading_time(examples)))
         self.assertEqual(self.stated_digits(examples, r'\*Reading time: (\d+)–(\d+) minutes for the whole page'), span(navigation.reading_time(examples)))
         one_span = span(navigation.reading_time(one))
         self.assertEqual(self.stated_words(one, r'\*([A-Za-z-]+) to ([A-Za-z-]+) minutes to read'), one_span)
-        self.assertLessEqual(one_span[1], 20)
         cmap_span = span(navigation.reading_time(cmap))
         self.assertEqual(self.stated_words(cmap, r'\. ([A-Za-z-]+) to ([A-Za-z-]+) minutes to read'), cmap_span)
-        self.assertLessEqual(cmap_span[1], 30)
+        # No hard cap on the canonical map's length (Ren, 30 November 2026: text size is not to hold landings up);
+        # its stated time must still be the computed one.
 
     def test_stated_shorter_route_on_one_page_is_computed(self):
         text = page(ONE_PAGE)
         stated = self.stated_words(text, r'\*\*The ethics\*\* \(([A-Za-z-]+) to ([A-Za-z-]+) minutes\)')
         self.assertEqual(stated, span(navigation.reading_time('\n\n'.join(ten_minute_part(text)))))
-        self.assertLessEqual(stated[1], 10)
 
 
 class MethodAndGlossariesAtTheirStrength(unittest.TestCase):

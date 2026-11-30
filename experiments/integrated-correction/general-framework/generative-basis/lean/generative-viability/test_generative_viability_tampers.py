@@ -575,8 +575,8 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.lean_bin = resolve_lean_bin()
-        cls.cog_path = HERE / "GenerativeViability" / "CognitiveFlow.lean"
-        cls.bridge_path = HERE / "GenerativeViability" / "CognitiveBridges.lean"
+        cls.cog_path = HERE / "GenerativeViability" / "ReserveCoupledReading.lean"
+        cls.bridge_path = HERE / "GenerativeViability" / "ReserveCoupledReadingBridges.lean"
         cls.cog_source = cls.cog_path.read_text(encoding="utf-8")
         cls.bridge_source = cls.bridge_path.read_text(encoding="utf-8")
         cls._tmpdir = tempfile.TemporaryDirectory()
@@ -628,7 +628,7 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         )
 
     def _ensure_cog_olean(self) -> Path:
-        cog_olean = self.tmp_path / "GenerativeViability" / "CognitiveFlow.olean"
+        cog_olean = self.tmp_path / "GenerativeViability" / "ReserveCoupledReading.olean"
         if not cog_olean.exists():
             comp = self._run_lean(["-o", str(cog_olean), str(self.cog_path)])
             self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
@@ -636,7 +636,7 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
 
     def _compile_mutated_cog(self, mutated_src: str) -> subprocess.CompletedProcess:
         with tempfile.TemporaryDirectory() as sub:
-            p = Path(sub) / "CognitiveFlow.lean"
+            p = Path(sub) / "ReserveCoupledReading.lean"
             p.write_text(mutated_src, encoding="utf-8")
             return self._run_lean([str(p)])
 
@@ -652,10 +652,10 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         self.assertGreater(len(imports), 0)
         for imp in imports:
             mod = imp.strip()
-            self.assertFalse(mod.startswith("Mathlib"), f"Forbidden Mathlib import in L1 CognitiveFlow: {mod}")
+            self.assertFalse(mod.startswith("Mathlib"), f"Forbidden Mathlib import in L1 ReserveCoupledReading: {mod}")
             self.assertTrue(
                 mod.startswith("Becoming.") or mod == "GenerativeViability.Core" or mod == "Init",
-                f"Unexpected import in CognitiveFlow: {mod}",
+                f"Unexpected import in ReserveCoupledReading: {mod}",
             )
 
         hits = {
@@ -663,12 +663,12 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             for _, full in named
             if set(name_words(full)) & MARKET_WORDS
         }
-        self.assertEqual(hits, {}, f"CognitiveFlow MARKET_WORDS: {hits}")
+        self.assertEqual(hits, {}, f"ReserveCoupledReading MARKET_WORDS: {hits}")
 
         _assert_l1_env_zero_axioms(
             self,
             self._run_lean,
-            "GenerativeViability.CognitiveFlow",
+            "GenerativeViability.ReserveCoupledReading",
             self.cog_path,
             self.cog_source,
             self.tmp_path,
@@ -682,13 +682,13 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         self.assertNotIn(user_prefix, self.bridge_source)
 
         code, named, unnamed = scan_declarations(self.bridge_source)
-        self.assertEqual(unnamed, [], f"Unnamed instances in CognitiveBridges: {unnamed}")
+        self.assertEqual(unnamed, [], f"Unnamed instances in ReserveCoupledReadingBridges: {unnamed}")
         self.assertEqual(FORBIDDEN_CODE_RE.findall(code), [])
         self.assertIsNone(
             re.search(r"(?m)^[ \t]*(?:open|set_option|variable|universe|include|omit)\b[^\n]*?\bin[ \t]*\n", code),
             "Multi-line open ... in before declaration breaks check_generative_viability",
         )
-        self.assertIsNone(re.search(r"\blet\s+rec\b", code), "let rec forbidden in CognitiveBridges")
+        self.assertIsNone(re.search(r"\blet\s+rec\b", code), "let rec forbidden in ReserveCoupledReadingBridges")
         self.assertGreaterEqual(len(named), 4)
 
         hits = {
@@ -696,7 +696,7 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             for _, full in named
             if set(name_words(full)) & MARKET_WORDS
         }
-        self.assertEqual(hits, {}, f"CognitiveBridges MARKET_WORDS: {hits}")
+        self.assertEqual(hits, {}, f"ReserveCoupledReadingBridges MARKET_WORDS: {hits}")
 
         imports = re.findall(r"^import\s+(.+)$", code, re.M)
         self.assertGreater(len(imports), 0)
@@ -704,7 +704,7 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             mod = imp.strip()
             self.assertFalse(
                 any(mod == bad or mod.startswith(bad) for bad in cgv.FORBIDDEN_UNBUILT_MATHLIB),
-                f"Forbidden unbuilt Mathlib import in CognitiveBridges: {mod}",
+                f"Forbidden unbuilt Mathlib import in ReserveCoupledReadingBridges: {mod}",
             )
             if mod.startswith("Mathlib"):
                 rel = mod.replace(".", "/") + ".olean"
@@ -719,14 +719,14 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             pkg_dir.mkdir()
             for sibling in (
                 "Core.olean",
-                "CognitiveFlow.olean",
+                "ReserveCoupledReading.olean",
                 "ContinuousFEPBridge.olean",
                 "DynamicSubalgebraBoundary.olean",
             ):
                 src_olean = BECOMING_OLEAN_ROOT / "GenerativeViability" / sibling
                 self.assertTrue(src_olean.exists(), f"Missing prebuilt sibling {src_olean}")
                 shutil.copy2(src_olean, pkg_dir / sibling)
-            bridge_olean = pkg_dir / "CognitiveBridges.olean"
+            bridge_olean = pkg_dir / "ReserveCoupledReadingBridges.olean"
             comp = self._run_lean_with_mathlib(
                 ["-o", str(bridge_olean), str(self.bridge_path)],
                 extra_lean_paths=[bridge_tmp],
@@ -737,12 +737,12 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
 
             probe_src = (
                 "import Lean\n"
-                "import GenerativeViability.CognitiveBridges\n"
+                "import GenerativeViability.ReserveCoupledReadingBridges\n"
                 "open Lean in\n"
                 "#eval show MetaM Unit from do\n"
                 "  let env ← getEnv\n"
-                "  let some modIdx := env.getModuleIdx? `GenerativeViability.CognitiveBridges\n"
-                "    | throwError \"GenerativeViability.CognitiveBridges module missing\"\n"
+                "  let some modIdx := env.getModuleIdx? `GenerativeViability.ReserveCoupledReadingBridges\n"
+                "    | throwError \"GenerativeViability.ReserveCoupledReadingBridges module missing\"\n"
                 "  let stdAxioms : List Name := [`propext, `Classical.choice, `Quot.sound]\n"
                 "  let mut total : Nat := 0\n"
                 "  let mut badAxioms : List String := []\n"
@@ -786,15 +786,15 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
                 for cname in any_consts
                 if set(name_words(cname)) & MARKET_WORDS
             }
-            self.assertEqual(all_market_hits, {}, f"MARKET_WORDS in CognitiveBridges env: {all_market_hits}")
+            self.assertEqual(all_market_hits, {}, f"MARKET_WORDS in ReserveCoupledReadingBridges env: {all_market_hits}")
             parsed_names = [full for _, full in named]
             self.assertTrue(
                 set(parsed_names).issubset(set(env_consts)),
-                f"Parsed declarations missing from CognitiveBridges env: {set(parsed_names) - set(env_consts)}",
+                f"Parsed declarations missing from ReserveCoupledReadingBridges env: {set(parsed_names) - set(env_consts)}",
             )
 
             all_targets = sorted(set(parsed_names) | set(env_consts))
-            audit_src = "import GenerativeViability.CognitiveBridges\n" + "\n".join(
+            audit_src = "import GenerativeViability.ReserveCoupledReadingBridges\n" + "\n".join(
                 f"#print axioms {name}" for name in all_targets
             ) + "\n"
             audit_file = bridge_tmp / "BridgeAxiomAudit.lean"
@@ -957,7 +957,7 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
         self._ensure_cog_olean()
         probe_src = (
             "import Lean\n"
-            "import GenerativeViability.CognitiveFlow\n"
+            "import GenerativeViability.ReserveCoupledReading\n"
             "open Lean\n"
             "example : GenerativeViability.FlowParams = Becoming.PacedStock.ThreePhaseParams := rfl\n"
             "example : GenerativeViability.FlowState = Becoming.PacedStock.ThreePhaseState := rfl\n"
@@ -1038,7 +1038,7 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             bridge_tmp = Path(btmp)
             probe_src = (
                 "import Lean\n"
-                "import GenerativeViability.CognitiveBridges\n"
+                "import GenerativeViability.ReserveCoupledReadingBridges\n"
                 "open Lean\n"
                 "example : (GenerativeViability.l2EcologySpec 1 4 3 1).scale = UniversalKernel.realOrderedScale := rfl\n"
                 "example : (GenerativeViability.l2FlowSpec 1 3 3 1 1 1 1 0 0 0\n"
@@ -1076,8 +1076,8 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
                 "  return visited\n"
                 "#eval show MetaM Unit from do\n"
                 "  let env ← getEnv\n"
-                "  let some modIdx := env.getModuleIdx? `GenerativeViability.CognitiveBridges\n"
-                "    | throwError \"missing CognitiveBridges module\"\n"
+                "  let some modIdx := env.getModuleIdx? `GenerativeViability.ReserveCoupledReadingBridges\n"
+                "    | throwError \"missing ReserveCoupledReadingBridges module\"\n"
                 "  let mut ecoRealCount : Nat := 0\n"
                 "  let mut flowRealCount : Nat := 0\n"
                 "  for (n, ci) in env.constants.toList do\n"
@@ -1087,8 +1087,8 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
                 "        ecoRealCount := ecoRealCount + 1\n"
                 "      if used.contains `GenerativeViability.OrderedFlowSpec && used.contains `Real then\n"
                 "        flowRealCount := flowRealCount + 1\n"
-                "  if ecoRealCount == 0 then throwError \"No OrderedEcologySpec Real in CognitiveBridges\"\n"
-                "  if flowRealCount == 0 then throwError \"No OrderedFlowSpec Real in CognitiveBridges\"\n"
+                "  if ecoRealCount == 0 then throwError \"No OrderedEcologySpec Real in ReserveCoupledReadingBridges\"\n"
+                "  if flowRealCount == 0 then throwError \"No OrderedFlowSpec Real in ReserveCoupledReadingBridges\"\n"
                 "  let l2Used := collectBridge env [`GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability,\n"
                 "    `GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge]\n"
                 "  for req in [`UniversalKernel.realOrderedScale,\n"
@@ -1097,9 +1097,8 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
                 "      `GenerativeViability.scale_inhibitory_hold_widens_headroom,\n"
                 "      `GenerativeViability.scale_disturbance_breaks_headroom] do\n"
                 "    if !l2Used.contains req then throwError s!\"L2 bridge missing {req}\"\n"
-                "  for thm in [`GenerativeViability.l3_introspection_disturbance_vs_commuting_widening,\n"
-                "      `GenerativeViability.l3_parametric_commuting_vs_pauli_wall,\n"
-                "      `GenerativeViability.material_cognitive_metacognitive_periodic_table] do\n"
+                "  for thm in [`GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens,\n"
+                "      `GenerativeViability.l3_parametric_commuting_vs_pauli_wall] do\n"
                 "    let used := collectBridge env [thm]\n"
                 "    for req in [`QuantumOperatorLayer.luders_nondisturb_iff_commute,\n"
                 "        `GenerativeViability.maxDisturbDraw_eq_zero_of_commute,\n"
@@ -1131,7 +1130,7 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             neg_snippets = [
                 (
                     "NegConsumeRev.lean",
-                    "import GenerativeViability.CognitiveBridges\n"
+                    "import GenerativeViability.ReserveCoupledReadingBridges\n"
                     "open GenerativeViability\n"
                     "theorem bad_consumeRev (spec spec_alt : OrderedFlowSpec ℝ)\n"
                     "    (hSc : spec_alt.scale = spec.scale) (hFl : spec_alt.floor = spec.floor)\n"
@@ -1148,21 +1147,21 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
                 ),
                 (
                     "NegBernoulliRange.lean",
-                    "import GenerativeViability.CognitiveBridges\n"
+                    "import GenerativeViability.ReserveCoupledReadingBridges\n"
                     "example : ∀ ω : Fin 2 → Bool, 0 ≤ GenerativeViability.bernoulliProb 2 (-1 / 2 : ℝ) ω := by\n"
                     "  intro ω; exact GenerativeViability.bernoulliProb_nonneg 2 (-1 / 2) (by norm_num) (by norm_num) ω\n",
                     "Negative p = -1/2 must fail bernoulliProb_nonneg",
                 ),
                 (
                     "NegBernoulliSumTwo.lean",
-                    "import GenerativeViability.CognitiveBridges\n"
+                    "import GenerativeViability.ReserveCoupledReadingBridges\n"
                     "example : (∑ ω : Fin 2 → Bool, GenerativeViability.bernoulliProb 2 (9 / 20 : ℝ) ω) = 2 := by\n"
                     "  rw [GenerativeViability.sum_bernoulliProb_eq_one]; norm_num\n",
                     "PMF sum equal to 2 must fail",
                 ),
                 (
                     "NegLag2Burst.lean",
-                    "import GenerativeViability.CognitiveBridges\n"
+                    "import GenerativeViability.ReserveCoupledReadingBridges\n"
                     "example : (1 : ℝ) + GenerativeViability.hazardHoldDraw_2tick 2 3 1 1 ≤ 6 := by\n"
                     "  unfold GenerativeViability.hazardHoldDraw_2tick; norm_num\n",
                     "lag = 2 2-tick burst at res0 = 6 must fail",
@@ -1174,15 +1173,17 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
                 nres = self._run_lean_with_mathlib([str(nf)], extra_lean_paths=[bridge_tmp])
                 self.assertNotEqual(nres.returncode, 0, msg)
 
-            # Mutated-copy tamper check on CognitiveBridges.lean lag = 2 burst wall:
+            # Mutated-copy tamper check on ReserveCoupledReadingBridges.lean lag = 2 burst wall, in the
+            # statement of `cf2_precision_agility_tradeoff_l2` (its second copy left with the retired
+            # cross-layer witnesses, row NPC):
             old_wall = "(6 : ℝ) < 1 + hazardHoldDraw_2tick 2 3 1 1"
             new_wall = "1 + hazardHoldDraw_2tick 2 3 1 1 ≤ (6 : ℝ)"
-            self.assertEqual(self.bridge_source.count(old_wall), 2)
+            self.assertEqual(self.bridge_source.count(old_wall), 1)
             mutated_bridge = self.bridge_source.replace(old_wall, new_wall, 1)
             mut_file = bridge_tmp / "CognitiveBridgesMut.lean"
             mut_file.write_text(mutated_bridge, encoding="utf-8")
             mut_res = self._run_lean_with_mathlib([str(mut_file)], extra_lean_paths=[bridge_tmp])
-            self.assertNotEqual(mut_res.returncode, 0, "Falsifying lag = 2 burst wall in CognitiveBridges must fail")
+            self.assertNotEqual(mut_res.returncode, 0, "Falsifying lag = 2 burst wall in ReserveCoupledReadingBridges must fail")
 
     def test_tamper_drop_tripwire_balance_from_skill_compilation_fails(self) -> None:
         old = "(hTripwireBal : compiledUpkeep + tripwireUpkeep ≤ renewal)"

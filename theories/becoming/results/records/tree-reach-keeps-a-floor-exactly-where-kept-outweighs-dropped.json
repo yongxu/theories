@@ -1,0 +1,295 @@
+{
+  "schema_version": 2,
+  "id": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+  "title": {
+    "en": "Reach to depth n on the binary tree: a floor exactly where kept outweighs dropped"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T09:56:13+00:00",
+  "statement": {
+    "en": "On the binary tree whose links are kept with natural weight p or dropped with weight q, independently, with 0 < p + q, the share of configurations joining the root to depth n by kept links keeps a positive floor at every depth exactly when q < p; at p = q it lies between 3/(n+3) and 4/(n+4)."
+  },
+  "laws": [
+    {
+      "en": "Configurations of depth n are the binary trees of depth n whose links are each kept or dropped, listed each once; a kept link weighs p, a dropped one q, natural numbers. The whole weight T n, the weight S n of those joining the root to depth n by kept links and the rest U n obey T (n+1) = ((p+q)·T n)², U (n+1) = (p·U n + q·T n)², and S (n+1) + (p·S n)² = p·S n · 2·(p+q)·T n.",
+      "declarations": [
+        "Becoming.TreeThreshold.Tree",
+        "Becoming.TreeThreshold.weight",
+        "Becoming.TreeThreshold.joined",
+        "Becoming.TreeThreshold.confs",
+        "Becoming.TreeThreshold.whole",
+        "Becoming.TreeThreshold.reached",
+        "Becoming.TreeThreshold.cut",
+        "Becoming.TreeThreshold.Full",
+        "Becoming.TreeThreshold.mem_confs",
+        "Becoming.TreeThreshold.full_of_mem",
+        "Becoming.TreeThreshold.distinct_confs",
+        "Becoming.TreeThreshold.reached_add_cut",
+        "Becoming.TreeThreshold.whole_succ",
+        "Becoming.TreeThreshold.cut_succ",
+        "Becoming.TreeThreshold.reached_succ_eq",
+        "Becoming.TreeThreshold.reached_succ"
+      ]
+    },
+    {
+      "en": "On depth n + 1 the events that the left branch fails and that the right branch fails have mass (both) · T (n+1) = mass (left) · mass (right).",
+      "declarations": [
+        "Becoming.TreeThreshold.leftFails",
+        "Becoming.TreeThreshold.rightFails",
+        "Becoming.TreeThreshold.subtree_failures_independent"
+      ]
+    },
+    {
+      "en": "For all p, q and n, the configurations weighted by their number of kept lines from the root to depth n have total M n with M n · (p+q)^n = (2p)^n · T n, and S n ≤ M n; so S n · (p+q)^n ≤ (2p)^n · T n.",
+      "declarations": [
+        "Becoming.TreeThreshold.lines",
+        "Becoming.TreeThreshold.moment",
+        "Becoming.TreeThreshold.moment_closed",
+        "Becoming.TreeThreshold.reached_le_moment",
+        "Becoming.TreeThreshold.share_le_first_moment"
+      ]
+    },
+    {
+      "en": "Where c + q = p, for every n: c·(p+q)·T n ≤ p²·S n, and p²·S n·(p+q)^n ≤ (c·(p+q)·(p+q)^n + (2q)^n·q²)·T n; at n = 0 the two sides of the second are equal, since p² = (p+q)·c + q² (sq_gap). For all p, q and n, S (n+1) · T n ≤ S n · T (n+1).",
+      "declarations": [
+        "Becoming.TreeThreshold.share_floor",
+        "Becoming.TreeThreshold.floor_limit",
+        "Becoming.TreeThreshold.sq_gap",
+        "Becoming.TreeThreshold.share_nonrising"
+      ]
+    },
+    {
+      "en": "Where p ≤ q, (n+4)·S n ≤ 4·T n for every n; where q ≤ p, 3·T n ≤ (n+3)·S n for every n; at p = q both hold, and at p = q = 1, n = 1 the second is an equality (3·4 = 4·3).",
+      "declarations": [
+        "Becoming.TreeThreshold.share_le_four_over",
+        "Becoming.TreeThreshold.threshold_floor",
+        "Becoming.TreeThreshold.at_threshold",
+        "Becoming.TreeThreshold.Witness.three_sharp"
+      ]
+    },
+    {
+      "en": "With 0 < p + q: T n > 0; where p ≤ q, every a > 0 and every b give b·S (4b) < a·T (4b); and there are a > 0 and b with a·T n ≤ b·S n at every n exactly when q < p, equivalently p + q < p + p.",
+      "declarations": [
+        "Becoming.TreeThreshold.whole_pos",
+        "Becoming.TreeThreshold.share_falls",
+        "Becoming.TreeThreshold.floor_iff",
+        "Becoming.TreeThreshold.persists_iff_mean_above_one"
+      ]
+    },
+    {
+      "en": "Computed on the listing: T and S at depths 0, 1, 2 are 1, 4, 64 and 1, 3, 39 at (1, 1); 1, 9, 729 and 1, 8, 608 at (2, 1); 1, 9, 729 and 1, 5, 245 at (1, 2); the weight times the number of kept lines at depths 1 and 2 is 12 and 1296 at (2, 1), 6 and 324 at (1, 2); at depth 3, through the recursion, T is 16384, 4782969, 4782969 and S is 8463, 3840128, 1011605.",
+      "declarations": [
+        "Becoming.TreeThreshold.Witness.values_even",
+        "Becoming.TreeThreshold.Witness.values_above",
+        "Becoming.TreeThreshold.Witness.values_below",
+        "Becoming.TreeThreshold.Witness.moments",
+        "Becoming.TreeThreshold.Witness.depth_three_even",
+        "Becoming.TreeThreshold.Witness.depth_three_above",
+        "Becoming.TreeThreshold.Witness.depth_three_below"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Weights are natural numbers, one pair p : q for every link, a configuration weighing the product over its links; no weight is assumed positive, except 0 < p + q in the laws of the regimes' exclusion."
+    },
+    {
+      "en": "The configurations are the full binary trees of depth n with each link kept or dropped, listed by a product listing proved to hold each such tree once; joined means a line of kept links from the root to a leaf."
+    },
+    {
+      "en": "The floor and its approach take c + q = p (so c = p − q, possibly zero); the upper bound at and below the threshold takes p ≤ q, the lower bound q ≤ p."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "The share's limit as a real number and the extinction chance as the least fixed point of a generating function are not stated; the counts bracket the share between the floor and the floor plus (q/p)²·(2q/(p+q))^n.",
+      "kind": "scope"
+    },
+    {
+      "en": "The rate 2q/(p+q) is an upper bound on how fast the gap above the floor falls, not shown to be its exact rate; the depth 4b at which a floor a : b fails is not the least.",
+      "kind": "scope"
+    },
+    {
+      "en": "At p = q the lower bound 3/(n+3) has constant 3, while the share's asymptotic constant is 4 (4/n, by hand, not proved). The witness shows equality at p = q = 1, depth 1, so no bound c·T ≤ (n+c)·S with c > 3 holds there (arithmetic on the witness); a lower bound of the form 4/(n+k) is not stated.",
+      "kind": "scope",
+      "witness": "Becoming.TreeThreshold.Witness.three_sharp"
+    },
+    {
+      "en": "No threshold on a lattice, a whole web or a random graph, and no giant component, is stated: only the binary tree and the event of reaching depth n.",
+      "kind": "scope"
+    },
+    {
+      "en": "That the tree is a web of kept links whose connection event is reaching depth n, so that positive association of connection events applies, is a recognition: no coding into courses of independent steps is proved.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "That a lineage whose members each have two continuers kept independently with one share meets these premises, so that it persists exactly when its mean number of continuers exceeds one, is a reading.",
+      "kind": "correspondence",
+      "witness": "Becoming.TreeThreshold.persists_iff_mean_above_one"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Scratch builds of the core overlay through the lane queue: Becoming.TreeThreshold (78 theorems, 96 declarations) reports no unclean module and an empty axiom list at the hash bound here; the row's joint scratch build of the same bytes reports the same (payload-scratch-build.json in the row's study folder). The values at depths 0 to 2 were written before the build and are checked by decide on the listing. Two statement reads by a reader who did not write the Lean, the second of the revision; the core receipt is bound at landing."
+  },
+  "next_delta": {
+    "en": "Code each configuration as a course of 2^(n+1) − 2 independent steps, the coding listing the courses once each, so that reaching depth n is the connection event of a web of kept links and positive association and kept-share monotonicity apply to it by proof term."
+  },
+  "correspondence": {
+    "en": "Bond percolation on the binary tree, equivalently a Galton–Watson process with binomial(2, κ) offspring, κ = p/(p+q): survival with positive probability exactly when the mean 2κ exceeds one (Watson and Galton 1874; the criticality theorem as in T. E. Harris, The Theory of Branching Processes, 1963), p_c = 1/2 on the binary tree (Fisher and Essam, J. Math. Phys. 2, 1961). The floor (p − q)(p + q)/p² is the classical survival probability 1 − (q/p)²: the extinction probability ε solves ε = (κε + 1 − κ)², whose root below one is ((1 − κ)/κ)² = (q/p)². At criticality survival to generation n is asymptotically 2/(σ² n) = 4/n (Kolmogorov 1938; here σ² = 1/2, the variance of binomial(2, 1/2)). The bounds 3/(n+3) and 4/(n+4) are of that order; the upper one has the constant 4 and lies below 4/n, the lower one has the constant 3. Here the form is in counts: rational probabilities as natural weights, every statement finite at each n, the limits and the generating function not stated, the criterion as a positive floor at every depth. Locators unverified: from the AI's knowledge, not checked against the texts."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeThreshold.lean",
+  "aliases": [
+    "binary-tree bond percolation in counting form",
+    "binary branching survival criterion in counts",
+    "Becoming.TreeThreshold.floor_iff"
+  ],
+  "dependencies": [
+    {
+      "id": "conditioning-by-restriction",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses ConditionalWeights.mass_product and mass_first (independent parts multiply) for whole_succ, cut_succ, the failure masses and moment_succ; mass_split for reached_add_cut; mass_le_of_entries for reached_le_moment; mass_map, mass_append, mass_mul_left and mass_congr for the branch masses."
+      },
+      "interface": {
+        "output": {
+          "en": "Over the listing of pairs of two lists, with product weights and the conjunction of an event of each part, the mass is the product of the two masses."
+        },
+        "input": {
+          "en": "The configurations of depth n + 1 as pairs of branches, a branch a link with a configuration of depth n, under the weight of the pair's two branches."
+        },
+        "conditions": {
+          "en": "None beyond the pair listing; the map from pairs to trees is read through mass_map."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeThreshold.lean"
+      }
+    },
+    {
+      "id": "weights-count-situations",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses FinerTraces.of_mem_openSteps in full_of_mem: a listed pair's parts are listed."
+      }
+    },
+    {
+      "id": "counting-under-enclosure",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses distinct_map_on in distinct_confs (an injective map keeps a listing without repeats) and preimage_of_mem_map in full_of_mem (a member of a mapped list is an image)."
+      }
+    },
+    {
+      "id": "sum-over-histories-exact",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses mem_openSteps in mem_branches and mem_confs: listed parts give a listed pair."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "rising-events-hold-together",
+      "detail": {
+        "en": "Positive association and kept-share monotonicity of connection events on every finite web; this record states a threshold for one web family, the binary tree, and its failures of the two subtrees meet Harris's form with equality, read and not called."
+      }
+    },
+    {
+      "id": "mean-and-typical-growth-on-a-course",
+      "detail": {
+        "en": "One continuer: the all-win courses weigh p^n of (p+q)^n, a share falling for every q > 0; two continuers keep a floor exactly where q < p."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeThreshold.lean",
+      "role": "proof",
+      "sha256": "b9c99ed60d5e7fb1a9ae51fdcd7642ff1798826a4e4f686b91769ddf9a979acf",
+      "declarations": [
+        "Becoming.TreeThreshold.Tree",
+        "Becoming.TreeThreshold.weight",
+        "Becoming.TreeThreshold.joined",
+        "Becoming.TreeThreshold.confs",
+        "Becoming.TreeThreshold.whole",
+        "Becoming.TreeThreshold.reached",
+        "Becoming.TreeThreshold.cut",
+        "Becoming.TreeThreshold.Full",
+        "Becoming.TreeThreshold.mem_confs",
+        "Becoming.TreeThreshold.full_of_mem",
+        "Becoming.TreeThreshold.distinct_confs",
+        "Becoming.TreeThreshold.reached_add_cut",
+        "Becoming.TreeThreshold.whole_succ",
+        "Becoming.TreeThreshold.cut_succ",
+        "Becoming.TreeThreshold.reached_succ_eq",
+        "Becoming.TreeThreshold.reached_succ",
+        "Becoming.TreeThreshold.leftFails",
+        "Becoming.TreeThreshold.rightFails",
+        "Becoming.TreeThreshold.subtree_failures_independent",
+        "Becoming.TreeThreshold.lines",
+        "Becoming.TreeThreshold.moment",
+        "Becoming.TreeThreshold.moment_closed",
+        "Becoming.TreeThreshold.reached_le_moment",
+        "Becoming.TreeThreshold.share_le_first_moment",
+        "Becoming.TreeThreshold.share_floor",
+        "Becoming.TreeThreshold.floor_limit",
+        "Becoming.TreeThreshold.sq_gap",
+        "Becoming.TreeThreshold.share_nonrising",
+        "Becoming.TreeThreshold.share_le_four_over",
+        "Becoming.TreeThreshold.threshold_floor",
+        "Becoming.TreeThreshold.at_threshold",
+        "Becoming.TreeThreshold.Witness.three_sharp",
+        "Becoming.TreeThreshold.whole_pos",
+        "Becoming.TreeThreshold.share_falls",
+        "Becoming.TreeThreshold.floor_iff",
+        "Becoming.TreeThreshold.persists_iff_mean_above_one",
+        "Becoming.TreeThreshold.Witness.values_even",
+        "Becoming.TreeThreshold.Witness.values_above",
+        "Becoming.TreeThreshold.Witness.values_below",
+        "Becoming.TreeThreshold.Witness.moments",
+        "Becoming.TreeThreshold.Witness.depth_three_even",
+        "Becoming.TreeThreshold.Witness.depth_three_above",
+        "Becoming.TreeThreshold.Witness.depth_three_below"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeThreshold.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.TreeThreshold",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP2, lane tree: one of the six pieces row MP left unproved, which Ren asked to get down. The lane built TreeThreshold in the core overlay. An independent statement reader's nine items (a sharper lower bound, the share never rising, the floor's approach, the listing once, stock neighbours, wording) were handled in a revision; a second read of the revision found one stale docstring, fixed before the last clean build. SituationTraces.distinct_openSteps, called in distinct_branches, has no record."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/tree/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, at the integrator's ask): the statement (the bounds in counts stay in the laws) shortened to the record check's limit by a plain cut; no claim changed. AI-written."
+    }
+  ],
+  "text_versions": []
+}
