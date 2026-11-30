@@ -45,6 +45,7 @@
 {"name": "Becoming.Steps.along_noMerge", "uses": ["Becoming.GrammarLaws.pair_eq"]}
 {"name": "Becoming.Steps.family_occurrences", "uses": ["Becoming.ListTests.mem_map_of"]}
 {"name": "Becoming.Undominated.not_not_has", "uses": []}
+{"name": "Becoming.WeaklyDecided.decided_not_not", "uses": []}
 {"name": "Becoming.Web.unceasing_iff_decided", "uses": ["Becoming.coming_recurs_iff_decided"]}
 {"name": "Becoming.World.arising_iff_ceasing_covered", "uses": ["Becoming.coming_recurs_iff_decided"]}
 {"name": "Becoming.World.arising_iff_ceasing_decided", "uses": ["Becoming.coming_recurs_iff_decided"]}
@@ -52,6 +53,9 @@
 {"name": "Becoming.World.arising_not_stopping_covered", "uses": ["Becoming.Recurs.coming_not_stopping"]}
 {"name": "Becoming.World.ceasing_not_stopping", "uses": ["Becoming.Recurs.ceasing_not_stopping"]}
 {"name": "Becoming.World.ceasing_not_stopping_covered", "uses": ["Becoming.Recurs.ceasing_not_stopping"]}
+{"name": "Becoming.acyclic_of_transitive", "uses": ["Becoming.among_closed"]}
+{"name": "Becoming.among_closed", "uses": []}
+{"name": "Becoming.among_sub", "uses": []}
 {"name": "Becoming.bettered_of_undominated_has", "uses": ["Becoming.Decided.exists_mem"]}
 {"name": "Becoming.ceases_once_of", "uses": ["Becoming.le_dest", "Becoming.stays_failing_within"]}
 {"name": "Becoming.ceasing_steps_within", "uses": ["Becoming.Steps.along_family_back", "Becoming.Steps.along_noSplit", "Becoming.Steps.along_stage", "Becoming.Steps.family_occurrences", "Becoming.ceasesToBe_iff_wang_along", "Becoming.comesToBe_iff_sheng_along", "Becoming.distinct_of_map", "Becoming.exists_pairs_over", "Becoming.length_map", "Becoming.«间无生则间亡不过所覆»"]}
@@ -60,15 +64,19 @@
 {"name": "Becoming.coming_steps_within", "uses": ["Becoming.GrammarLaws.pair_eq", "Becoming.ListTests.mem_map_iff", "Becoming.Steps.along_family_on", "Becoming.Steps.along_noMerge", "Becoming.Steps.along_stage", "Becoming.Steps.family_occurrences", "Becoming.ceasesToBe_iff_wang_along", "Becoming.comesToBe_iff_sheng_along", "Becoming.distinct_map_on", "Becoming.distinct_of_map", "Becoming.exists_pairs_over", "Becoming.length_map", "Becoming.«间无亡则间生不过所覆»"]}
 {"name": "Becoming.counts_iff_decided", "uses": ["Becoming.Indicates.decided", "Becoming.indicates_iff_decided", "Becoming.mem_cons_cases"]}
 {"name": "Becoming.counts_total", "uses": ["Becoming.indicates_mark"]}
-{"name": "Becoming.exists_undominated", "uses": ["Becoming.mem_cons_cases"]}
+{"name": "Becoming.exists_undominated", "uses": ["Becoming.acyclic_of_transitive", "Becoming.exists_undominated_of_acyclic"]}
 {"name": "Becoming.exists_undominated_iff_weakly", "uses": ["Becoming.Opposed.irreflexive", "Becoming.Opposed.transitive", "Becoming.exists_undominated"]}
+{"name": "Becoming.exists_undominated_of_acyclic", "uses": ["Becoming.le_dest", "Becoming.reach_of_chain", "Becoming.revisits_within", "Becoming.undominated_or_chain"]}
 {"name": "Becoming.holds_on", "uses": []}
 {"name": "Becoming.indicates_iff_decided", "uses": []}
 {"name": "Becoming.indicates_mark", "uses": ["Becoming.mark_cases"]}
 {"name": "Becoming.length_eq_of_same", "uses": ["Becoming.length_le_of_sub"]}
 {"name": "Becoming.not_not_decided", "uses": []}
+{"name": "Becoming.reach_of_chain", "uses": []}
 {"name": "Becoming.shift_succ", "uses": []}
 {"name": "Becoming.steps_choice", "uses": ["Becoming.Naturals.ble_false_of_lt", "Becoming.between_of_mem_steps", "Becoming.mem_cons_cases"]}
 {"name": "Becoming.undominated_has", "uses": ["Becoming.Decided.of_not_not", "Becoming.Undominated.not_not_has"]}
 {"name": "Becoming.undominated_has_iff", "uses": ["Becoming.bettered_of_undominated_has", "Becoming.undominated_has"]}
 {"name": "Becoming.undominated_has_iff_em", "uses": ["Becoming.not_not_decided", "Becoming.undominated_has"]}
+{"name": "Becoming.undominated_or_bettered", "uses": ["Becoming.Decided.exists_mem", "Becoming.WeaklyDecided.decided_not_not"]}
+{"name": "Becoming.undominated_or_chain", "uses": ["Becoming.undominated_or_bettered"]}

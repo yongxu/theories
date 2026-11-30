@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1380" width="900" height="1380" role="img" aria-labelledby="cx-title cx-desc" font-family="Helvetica, Arial, &#x27;PingFang SC&#x27;, &#x27;Hiragino Sans GB&#x27;, &#x27;Noto Sans CJK SC&#x27;, sans-serif">
 <title id="cx-title">How the earlier folders and the domains of thought meet the live account</title>
-<desc id="cx-desc">What 16 earlier theory folders and 12 domains of thought, from Chinese and Buddhist thought to systems thinking, ecology, economics and AI alignment, claim in their own terms: 1,183 claims, each read against the live account. It states 491 in whole or in part and takes up 189 to say otherwise. 376 it does not state: a reader proposes the connection here. 105 it does not take up, and 22 stand only in its history. Each connection represents a reading of how the claims relate. Of 337 agreements, 130 are with a checked law, 67 with a thesis or method, and 140 rest on a reader’s join. A shared word is not a correspondence, and agreement is drawn no more prominently than divergence. 327 entries lack a check against the source text, which is unavailable here. A random check of 100 entries estimates that about 14.2% of all carry a wrong label or target role and 3.2% a wrong reading. Drawn as a matrix: a row per folder or domain, a column per part of the account, in each cell up to two dots per relation, filled for what the account takes up and, below it, a ring for what is proposed here. The relations count the claims drawn; 3 that stand only in history or are not carried also carry one, which the crosswalk’s table counts.</desc>
+<desc id="cx-desc">What 16 earlier theory folders and 12 domains of thought, from Chinese and Buddhist thought to systems thinking, ecology, economics and AI alignment, claim in their own terms: 1,183 claims, each read against the live account. It states 496 in whole or in part and takes up 189 to say otherwise. 375 it does not state: a reader proposes the connection here. 103 it does not take up, and 20 stand only in its history. Each connection represents a reading of how the claims relate. Of 341 agreements, 135 are with a checked law, 67 with a thesis or method, and 139 rest on a reader’s join. A shared word is not a correspondence, and agreement is drawn no more prominently than divergence. 327 entries lack a check against the source text, which is unavailable here. A random check of 100 entries estimates that about 14.2% of all carry a wrong label or target role and 3.2% a wrong reading. Drawn as a matrix: a row per folder or domain, a column per part of the account, in each cell up to two dots per relation, filled for what the account takes up and, below it, a ring for what is proposed here. The relations count the claims drawn; 3 that stand only in history or are not carried also carry one, which the crosswalk’s table counts.</desc>
 <rect x="0.5" y="0.5" width="899" height="1379" rx="10" fill="#fcfcfb" stroke="#d6d3d1"/>
 <text x="24" y="34" font-size="18" font-weight="bold" text-anchor="start" fill="#1e1a15">How the earlier folders and the domains of thought meet the live account</text>
 <text x="24" y="56" font-size="13" text-anchor="start" fill="#6d6355">Drawn by connection_map.py from the crosswalk’s 1,183 claims, each read against the live account. A row is an earlier</text>
 <text x="24" y="73" font-size="13" text-anchor="start" fill="#6d6355">folder or a domain of thought, a column the part of the account its claims are read against; read a row across.</text>
 <text x="24" y="96" font-size="13" font-weight="bold" text-anchor="start" fill="#1e1a15">Each dot represents a reading. The same scale shows agreement and divergence.</text>
 <text x="24" y="116" font-size="12.5" text-anchor="start" fill="#6d6355">A random check of 100 entries estimates that about 14.2% of all 1,183 carry a wrong label or target role and 3.2% a wrong reading.</text>
-<text x="24" y="156" font-size="13" fill="#1e1a15"><tspan font-weight="bold">3</tspan> carried<tspan fill="#6d6355"> · </tspan><tspan font-weight="bold">488</tspan> in part<tspan fill="#6d6355"> · </tspan><tspan font-weight="bold">189</tspan> changed<tspan fill="#6d6355"> · </tspan><tspan font-weight="bold">376</tspan> proposed here<tspan fill="#6d6355"> · </tspan><tspan font-weight="bold">22</tspan> only in history<tspan fill="#6d6355"> · </tspan><tspan font-weight="bold">105</tspan> not carried</text>
+<text x="24" y="156" font-size="13" fill="#1e1a15"><tspan font-weight="bold">5</tspan> carried<tspan fill="#6d6355"> · </tspan><tspan font-weight="bold">491</tspan> in part<tspan fill="#6d6355"> · </tspan><tspan font-weight="bold">189</tspan> changed<tspan fill="#6d6355"> · </tspan><tspan font-weight="bold">375</tspan> proposed here<tspan fill="#6d6355"> · </tspan><tspan font-weight="bold">20</tspan> only in history<tspan fill="#6d6355"> · </tspan><tspan font-weight="bold">103</tspan> not carried</text>
 <g stroke="#d6d3d1" stroke-width="0.6">
 <line x1="394.0" y1="414.5" x2="394.0" y2="1122.5"/>
 <line x1="422.0" y1="414.5" x2="422.0" y2="1122.5"/>
@@ -29,10 +29,10 @@
 <text transform="translate(412.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">The one page<tspan fill="#6d6355"> 29</tspan></text>
 <text transform="translate(440.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">The overview<tspan fill="#6d6355"> 1</tspan></text>
 <text transform="translate(468.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">01 The root<tspan fill="#6d6355"> 102</tspan></text>
-<text transform="translate(496.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">02 Generation, keeping, degeneration<tspan fill="#6d6355"> 268</tspan></text>
-<text transform="translate(524.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">03 Knowing, learning, testing<tspan fill="#6d6355"> 171</tspan></text>
+<text transform="translate(496.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">02 Generation, keeping, degeneration<tspan fill="#6d6355"> 269</tspan></text>
+<text transform="translate(524.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">03 Knowing, learning, testing<tspan fill="#6d6355"> 172</tspan></text>
 <text transform="translate(552.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">04 Life and evolution<tspan fill="#6d6355"> 70</tspan></text>
-<text transform="translate(580.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">05 Joint activity and selection<tspan fill="#6d6355"> 333</tspan></text>
+<text transform="translate(580.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">05 Joint activity and selection<tspan fill="#6d6355"> 336</tspan></text>
 <text transform="translate(608.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">06 The classical texts (in Chinese)<tspan fill="#6d6355"> 105</tspan></text>
 <text transform="translate(636.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">07 Significance, ethics, alignment<tspan fill="#6d6355"> 326</tspan></text>
 <text transform="translate(664.0,408.5) rotate(-55)" font-size="13" fill="#1e1a15">08 Method and the formal core<tspan fill="#6d6355"> 177</tspan></text>
@@ -218,7 +218,7 @@
 <circle class="thread" cx="523.0" cy="888.0" r="1.40" fill="#d1361b"><title>1 claim, divergence, read against 03 Knowing, learning, testing; the account takes it up</title></circle>
 <circle class="thread" cx="511.0" cy="1008.0" r="1.57" fill="#1f6fbf"><title>2 claims, agreement, read against 03 Knowing, learning, testing; the account takes it up</title></circle>
 <circle class="thread" cx="803.0" cy="422.0" r="1.40" fill="#d1361b"><title>1 claim, divergence, read against Review dossiers; the account takes it up</title></circle>
-<circle class="thread" cx="567.0" cy="984.0" r="1.40" fill="#1f6fbf"><title>1 claim, agreement, read against 05 Joint activity and selection; the account takes it up</title></circle>
+<circle class="thread" cx="567.0" cy="984.0" r="1.57" fill="#1f6fbf"><title>2 claims, agreement, read against 05 Joint activity and selection; the account takes it up</title></circle>
 <circle class="thread" cx="567.0" cy="518.0" r="2.06" fill="#1f6fbf"><title>7 claims, agreement, read against 05 Joint activity and selection; the account takes it up</title></circle>
 <circle class="thread" cx="579.0" cy="1008.0" r="1.40" fill="#d1361b"><title>1 claim, divergence, read against 05 Joint activity and selection; the account takes it up</title></circle>
 <circle class="thread" cx="623.0" cy="638.0" r="1.89" fill="#1f6fbf"><title>5 claims, agreement, read against 07 Significance, ethics, alignment; the account takes it up</title></circle>
@@ -333,7 +333,7 @@
 <circle class="thread" cx="573.0" cy="758.0" r="2.50" fill="#b58a00"><title>14 claims, scope, read against 05 Joint activity and selection; the account takes it up</title></circle>
 <circle class="thread" cx="623.0" cy="734.0" r="1.57" fill="#1f6fbf"><title>2 claims, agreement, read against 07 Significance, ethics, alignment; the account takes it up</title></circle>
 <circle class="thread" cx="607.0" cy="422.0" r="1.40" fill="#d1361b"><title>1 claim, divergence, read against 06 The classical texts (in Chinese); the account takes it up</title></circle>
-<circle class="thread" cx="511.0" cy="1104.0" r="1.40" fill="#1f6fbf"><title>1 claim, agreement, read against 03 Knowing, learning, testing; the account takes it up</title></circle>
+<circle class="thread" cx="511.0" cy="1104.0" r="1.57" fill="#1f6fbf"><title>2 claims, agreement, read against 03 Knowing, learning, testing; the account takes it up</title></circle>
 <circle class="thread" cx="663.0" cy="470.0" r="1.40" fill="#d1361b"><title>1 claim, divergence, read against 08 Method and the formal core; the account takes it up</title></circle>
 <circle class="thread" cx="567.0" cy="662.0" r="1.69" fill="#1f6fbf"><title>3 claims, agreement, read against 05 Joint activity and selection; the account takes it up</title></circle>
 <circle class="thread" cx="495.0" cy="614.0" r="1.40" fill="#d1361b"><title>1 claim, divergence, read against 02 Generation, keeping, degeneration; the account takes it up</title></circle>
@@ -363,8 +363,8 @@
 <circle class="thread" cx="635.0" cy="1008.0" r="1.40" fill="#d1361b"><title>1 claim, divergence, read against 07 Significance, ethics, alignment; the account takes it up</title></circle>
 <circle class="thread" cx="691.0" cy="638.0" r="1.57" fill="#d1361b"><title>2 claims, divergence, read against Collective direction; the account takes it up</title></circle>
 <circle class="thread" cx="399.0" cy="638.0" r="1.40" fill="#1f6fbf"><title>1 claim, agreement, read against The one page; the account takes it up</title></circle>
-<circle class="thread" cx="567.0" cy="1032.0" r="1.80" fill="#1f6fbf"><title>4 claims, agreement, read against 05 Joint activity and selection; the account takes it up</title></circle>
-<circle class="thread" cx="567.0" cy="1080.0" r="1.40" fill="#1f6fbf"><title>1 claim, agreement, read against 05 Joint activity and selection; the account takes it up</title></circle>
+<circle class="thread" cx="567.0" cy="1032.0" r="1.89" fill="#1f6fbf"><title>5 claims, agreement, read against 05 Joint activity and selection; the account takes it up</title></circle>
+<circle class="thread" cx="567.0" cy="1080.0" r="1.57" fill="#1f6fbf"><title>2 claims, agreement, read against 05 Joint activity and selection; the account takes it up</title></circle>
 <circle class="thread" cx="685.0" cy="614.0" r="1.57" fill="#b58a00"><title>2 claims, scope, read against Collective direction; the account takes it up</title></circle>
 <circle class="thread" cx="573.0" cy="782.0" r="2.33" fill="#b58a00"><title>11 claims, scope, read against 05 Joint activity and selection; the account takes it up</title></circle>
 <circle class="thread" cx="657.0" cy="1080.0" r="1.40" fill="#b58a00"><title>1 claim, scope, read against 08 Method and the formal core; the account takes it up</title></circle>
@@ -440,7 +440,7 @@
 <circle class="thread" cx="663.0" cy="566.0" r="1.89" fill="#d1361b"><title>5 claims, divergence, read against 08 Method and the formal core; the account takes it up</title></circle>
 <circle class="thread" cx="483.0" cy="494.0" r="1.40" fill="#1f6fbf"><title>1 claim, agreement, read against 02 Generation, keeping, degeneration; the account takes it up</title></circle>
 <circle class="thread" cx="791.0" cy="1056.0" r="1.40" fill="#1f6fbf"><title>1 claim, agreement, read against Review dossiers; the account takes it up</title></circle>
-<circle class="thread" cx="651.0" cy="1104.0" r="1.57" fill="#1f6fbf"><title>2 claims, agreement, read against 08 Method and the formal core; the account takes it up</title></circle>
+<circle class="thread" cx="651.0" cy="1104.0" r="1.69" fill="#1f6fbf"><title>3 claims, agreement, read against 08 Method and the formal core; the account takes it up</title></circle>
 <circle class="thread" cx="467.0" cy="710.0" r="1.57" fill="#d1361b"><title>2 claims, divergence, read against 01 The root; the account takes it up</title></circle>
 <circle class="thread" cx="539.0" cy="470.0" r="1.40" fill="#1f6fbf"><title>1 claim, agreement, read against 04 Life and evolution; the account takes it up</title></circle>
 <circle class="thread" cx="629.0" cy="1104.0" r="1.57" fill="#b58a00"><title>2 claims, scope, read against 07 Significance, ethics, alignment; the account takes it up</title></circle>
@@ -486,7 +486,7 @@
 <circle class="thread" cx="775.0" cy="782.0" r="1.57" fill="#d1361b"><title>2 claims, divergence, read against The glossary; the account takes it up</title></circle>
 <circle class="thread" cx="635.0" cy="782.0" r="2.50" fill="#d1361b"><title>14 claims, divergence, read against 07 Significance, ethics, alignment; the account takes it up</title></circle>
 <circle class="thread" cx="573.0" cy="614.0" r="1.57" fill="#b58a00"><title>2 claims, scope, read against 05 Joint activity and selection; the account takes it up</title></circle>
-<circle class="thread" cx="483.0" cy="1032.0" r="2.26" fill="#1f6fbf"><title>10 claims, agreement, read against 02 Generation, keeping, degeneration; the account takes it up</title></circle>
+<circle class="thread" cx="483.0" cy="1032.0" r="2.33" fill="#1f6fbf"><title>11 claims, agreement, read against 02 Generation, keeping, degeneration; the account takes it up</title></circle>
 <circle class="thread" cx="467.0" cy="662.0" r="1.40" fill="#d1361b"><title>1 claim, divergence, read against 01 The root; the account takes it up</title></circle>
 <circle class="thread" cx="651.0" cy="662.0" r="1.80" fill="#1f6fbf"><title>4 claims, agreement, read against 08 Method and the formal core; the account takes it up</title></circle>
 <circle class="thread" cx="595.0" cy="590.0" r="1.57" fill="#1f6fbf"><title>2 claims, agreement, read against 06 The classical texts (in Chinese); the account takes it up</title></circle>
@@ -761,7 +761,6 @@
 <circle class="thread" cx="567.0" cy="431.0" r="1.57" fill="#fcfcfb" stroke="#1f6fbf" stroke-width="1.2"><title>2 claims, agreement, read against 05 Joint activity and selection; proposed here, not stated by the account</title></circle>
 <circle class="thread" cx="483.0" cy="503.0" r="1.40" fill="#fcfcfb" stroke="#1f6fbf" stroke-width="1.2"><title>1 claim, agreement, read against 02 Generation, keeping, degeneration; proposed here, not stated by the account</title></circle>
 <circle class="thread" cx="501.0" cy="921.0" r="1.40" fill="#fcfcfb" stroke="#0f8a6e" stroke-width="1.2"><title>1 claim, contrary reading, read against 02 Generation, keeping, degeneration; proposed here, not stated by the account</title></circle>
-<circle class="thread" cx="651.0" cy="1113.0" r="1.40" fill="#fcfcfb" stroke="#1f6fbf" stroke-width="1.2"><title>1 claim, agreement, read against 08 Method and the formal core; proposed here, not stated by the account</title></circle>
 <circle class="thread" cx="473.0" cy="969.0" r="1.40" fill="#fcfcfb" stroke="#0f8a6e" stroke-width="1.2"><title>1 claim, contrary reading, read against 01 The root; proposed here, not stated by the account</title></circle>
 <circle class="thread" cx="763.0" cy="479.0" r="1.40" fill="#fcfcfb" stroke="#1f6fbf" stroke-width="1.2"><title>1 claim, agreement, read against The glossary; proposed here, not stated by the account</title></circle>
 <circle class="thread" cx="523.0" cy="551.0" r="1.40" fill="#fcfcfb" stroke="#d1361b" stroke-width="1.2"><title>1 claim, divergence, read against 03 Knowing, learning, testing; proposed here, not stated by the account</title></circle>
@@ -807,7 +806,7 @@
 <circle class="thread" cx="517.0" cy="431.0" r="1.40" fill="#fcfcfb" stroke="#b58a00" stroke-width="1.2"><title>1 claim, scope, read against 03 Knowing, learning, testing; proposed here, not stated by the account</title></circle>
 <circle class="thread" cx="483.0" cy="743.0" r="1.40" fill="#fcfcfb" stroke="#1f6fbf" stroke-width="1.2"><title>1 claim, agreement, read against 02 Generation, keeping, degeneration; proposed here, not stated by the account</title></circle>
 <circle cx="29" cy="1149.98" r="3.6" fill="#1f6fbf"/>
-<text x="38" y="1154.48" font-size="13" text-anchor="start" fill="#1e1a15">Agreement 337</text>
+<text x="38" y="1154.48" font-size="13" text-anchor="start" fill="#1e1a15">Agreement 341</text>
 <circle cx="154" cy="1149.98" r="3.6" fill="#b58a00"/>
 <text x="163" y="1154.48" font-size="13" text-anchor="start" fill="#1e1a15">Scope 370</text>
 <circle cx="251" cy="1149.98" r="3.6" fill="#d1361b"/>
@@ -825,7 +824,7 @@
 <circle cx="209" cy="1197.98" r="2.90" fill="#6d6355"/>
 <text x="218" y="1202.48" font-size="13" text-anchor="start" fill="#1e1a15">24 claims</text>
 <text x="24" y="1228.48" font-size="12.5" text-anchor="start" fill="#6d6355">In a cell, up to two dots per relation in the order above, its area growing with the claims; the dots the account takes up above, the proposed below.</text>
-<text x="24" y="1245.48" font-size="12.5" text-anchor="start" fill="#6d6355">The legend’s counts are drawn claims, by relation. The 127 claims only in history or not carried draw no dot</text>
+<text x="24" y="1245.48" font-size="12.5" text-anchor="start" fill="#6d6355">The legend’s counts are drawn claims, by relation. The 123 claims only in history or not carried draw no dot</text>
 <text x="24" y="1262.48" font-size="12.5" text-anchor="start" fill="#6d6355">(3 of them carry a relation, which the crosswalk’s table counts).</text>
 <text x="24" y="1279.48" font-size="12.5" text-anchor="start" fill="#6d6355">Beside a folder or domain the number counts all its claims; beside a part of the account, the drawn claims read against it,</text>
 <text x="24" y="1296.48" font-size="12.5" text-anchor="start" fill="#6d6355">a claim read against several parts counting at each.</text>

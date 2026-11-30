@@ -148,12 +148,12 @@
         "Becoming.Representation.RandomEnd.weight",
         "Becoming.Representation.expected_balance"
       ],
-      "sha256": "a00b61d45ecc98de5cbc095ee1fb3eea4a0463c67178119560bafff6d396f42a"
+      "sha256": "c55dceabfd41ac5f0a7db9644c4387498df043410ae8a523d3dda79563819955"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
-      "sha256": "f71d935aab4f2397b477c940986e499d1b61e1b1fea13177ea89cd31992cc2c9"
+      "sha256": "7fd2044e0a5b9f55509a0d6fe8aab0977b8636976287aabdaa39bf83794ea693"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -168,7 +168,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
       "declarations": []
     }
   ],

@@ -3310,6 +3310,131 @@
       "region": "root",
       "base": "general",
       "note": "promised withdrawals through a branching canal exactly where each channel carries what lies below (row WT, 02)"
+    },
+    "equilibria-of-composed-open-games": {
+      "region": "collective",
+      "base": "general",
+      "note": "OpenGames, OpenGamesOneShot: equilibria of sequential and parallel composites (row MP open-games, 05 §11)"
+    },
+    "falling-exactly-off-what-returns": {
+      "region": "map",
+      "base": "frame",
+      "note": "ConleySplit: a rank falling exactly off returning states exists exactly where every course meets one (row MP conley, 02 §2)"
+    },
+    "fold-rests-and-passage": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "FoldBifurcation (Mathlib side): the fold step's two rests, multipliers and passage times (row MP bifurcation, 03 §10)"
+    },
+    "fresh-search-sees-every-course-alike": {
+      "region": "knowing",
+      "base": "general",
+      "note": "NoFreeSearch: over fair Boolean tables every deterministic policy asking a listed key not yet asked sees each value sequence equally often (row MP nofreesearch, 03 §6)"
+    },
+    "gluing-by-dual-witnesses": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "DualGluing (Mathlib side): dual witnesses for gluing over fields and groups of prime exponent (row MP sheaf, 03 §6)"
+    },
+    "gluing-over-any-amounts": {
+      "region": "knowing",
+      "base": "general",
+      "note": "LinearGluing, FieldElimination: weighted contradicting selections exclude every context-free reading, and over a decided field are the only obstruction; Gluing's parity laws are calls (row MP sheaf, 03 §6)"
+    },
+    "lob-axiom-where-every-branch-ends": {
+      "region": "knowing",
+      "base": "grammar",
+      "note": "LobFrame: Löb's axiom for the kernel box at a point exactly where the relation is transitive on its triangles and the point ends on every branch (row MP lob, 03 §6)"
+    },
+    "meaningful-statements-by-scale-type": {
+      "region": "root",
+      "base": "general",
+      "note": "ScaleTypes: meaningfulness as a case of the firewall; finite whole-number representation and its walls (row MP measurement, 01 §8.6)"
+    },
+    "near-aggregation-on-a-cycle": {
+      "region": "collective",
+      "base": "general",
+      "note": "CircleAggregation: no near, anonymous, unanimous rule for two parties on a cycle of at least five places (row MP chichilnisky, 05 §8)"
+    },
+    "one-reading-whichever-model-holds": {
+      "region": "knowing",
+      "base": "general",
+      "note": "RobustReading: a reading exact whichever model holds, as the kernel's fibre law on models and worlds (row MP robustness, 03 §9)"
+    },
+    "pareto-and-two-spheres-cycle": {
+      "region": "collective",
+      "base": "general",
+      "note": "RightsAndUnanimity: Sen's Paretian liberal at an explicit profile; choice from a menu exactly where it has no cycle (row MP social-choice, 05 §8)"
+    },
+    "perfect-profiles-of-drawers-in-turn-exist": {
+      "region": "collective",
+      "base": "general",
+      "note": "PerfectInTurn: a perfect profile of drawers in turn exists exactly where every floor is at most what is given (row MP open-games, 05 §7)"
+    },
+    "rate-of-a-nonnegative-web-read-off-positive-profiles": {
+      "region": "method",
+      "base": "periphery",
+      "note": "Representation.Perron (Mathlib side): positive profiles bracket the rate of a nonnegative web (row MP perron, 08 §4)"
+    },
+    "requisite-variety-and-the-held-regulator": {
+      "region": "knowing",
+      "base": "general",
+      "note": "RequisiteVariety: disturbances at most outcomes times responses, a case of pigeonhole; the model a held regulator carries (row MP variety, 03 §12)"
+    },
+    "rising-events-hold-together": {
+      "region": "collective",
+      "base": "general",
+      "note": "Correlation, WebEnsembles: rising events correlate under every product weighting, on courses and on webs (row MP percolation, 05 §5)"
+    },
+    "selection-among-means-under-a-reversal-in-rates": {
+      "region": "life",
+      "base": "general",
+      "note": "PooledSelection: a reversal in mean offspring forces selection among groups' means for the trait (row MP simpson, 04 §5)"
+    },
+    "self-trust-only-for-what-is-proved": {
+      "region": "knowing",
+      "base": "general",
+      "note": "LobDerivability: Löb's theorem from six derivability conditions and a Löb sentence; Curry as the identity box (row MP lob, 03 §6)"
+    },
+    "short-descriptions-by-counting": {
+      "region": "knowing",
+      "base": "general",
+      "note": "ShortDescriptions: fewer than 2^k things have descriptions shorter than k bits where no word describes two; pointing past search is LLPO (row MP kolmogorov, 03 §6)"
+    },
+    "sperner-on-a-line": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Equilibria: Sperner's lemma in one dimension from Gluing's telescope (row MP equilibria, 03 §6)"
+    },
+    "strategy-proof-choice-has-a-dictator": {
+      "region": "collective",
+      "base": "general",
+      "note": "StrategyProof: Gibbard–Satterthwaite on strict ballots, derived from ArrowAggregation.arrow (row MP social-choice, 05 §8)"
+    },
+    "stratum-comparisons-kept-or-turned-by-pooling": {
+      "region": "knowing",
+      "base": "general",
+      "note": "PooledShares: Simpson's reversal; pooling keeps a stratum-wise comparison under common weights (row MP simpson, 03 §6)"
+    },
+    "two-kinds-breeding-into-each-other-forget-their-start": {
+      "region": "life",
+      "base": "general",
+      "note": "ShareMixing: two kinds breeding into each other forget their start uniformly exactly where the others leave carriers or none do (row MP perron, 04 §6)"
+    },
+    "two-person-rankings-under-comparability": {
+      "region": "significance",
+      "base": "general",
+      "note": "LevelComparability: leximin or leximax under ordinal comparability, the sum under unit comparability (row MP measurement, 07 §5)"
+    },
+    "two-thresholds-on-the-draw-axis": {
+      "region": "map",
+      "base": "frame",
+      "note": "Hysteresis: two computed thresholds on the draw axis and the band between them (row MP bifurcation, 02 §5)"
+    },
+    "where-unilateral-improvement-comes-to-rest": {
+      "region": "collective",
+      "base": "general",
+      "note": "Unilateral, Equilibria: better-response rules rest exactly at equilibria; potentials and acyclicity bring play to rest (row MP equilibria, 05 §7)"
     }
   },
   "modules": {
@@ -6018,6 +6143,156 @@
       "region": "map",
       "base": "general",
       "note": "promised withdrawals through a branching canal exactly where each channel carries what lies below (row WT, 02)"
+    },
+    "Becoming.LobFrame": {
+      "region": "knowing",
+      "base": "grammar",
+      "note": "where the kernel box obeys Löb's axiom: transitive on the triangles from a point and ending on every branch there; modalized self-readings settled exactly where the frame ends (row MP lob, 03)"
+    },
+    "Becoming.LobDerivability": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Löb's theorem from six derivability conditions and a Löb sentence; self-trust only for what is proved; Curry as the identity box (row MP lob, 03)"
+    },
+    "Becoming.ModalAgents": {
+      "region": "knowing",
+      "base": "general",
+      "note": "FairBot and PrudentBot on the frame of finite depths: mutual cooperation by Löb's rule, its one solution (row MP lob, 03)"
+    },
+    "Becoming.StrategyProof": {
+      "region": "collective",
+      "base": "general",
+      "note": "Gibbard–Satterthwaite on strict ballots, derived from Arrow's theorem; strategy-proof is Maskin-monotone; the two-alternative wall (row MP social-choice, 05)"
+    },
+    "Becoming.RightsAndUnanimity": {
+      "region": "collective",
+      "base": "general",
+      "note": "Sen's Paretian liberal: weak Pareto and two protected spheres cycle at an explicit profile; choice from a menu exactly where it has no cycle (row MP social-choice, 05)"
+    },
+    "Becoming.ScaleTypes": {
+      "region": "significance",
+      "base": "general",
+      "note": "scale types as monoids of moves; meaningfulness as a case of the firewall; finite representation and its walls (row MP measurement, 07)"
+    },
+    "Becoming.LevelComparability": {
+      "region": "significance",
+      "base": "general",
+      "note": "two people's values: ordinal comparability admits exactly leximin and leximax, translation invariance exactly the sum (row MP measurement, 07)"
+    },
+    "Becoming.PooledShares": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Simpson's reversal: a stratum-wise comparison kept under every positive weighting exactly under cross-stratum dominance; kept under alike wholes or independent assignment (row MP simpson, 03)"
+    },
+    "Becoming.PooledSelection": {
+      "region": "life",
+      "base": "general",
+      "note": "the reversal in rates read through the division of selection: selection against within groups and for in the whole forces selection among the means (row MP simpson, 04)"
+    },
+    "Becoming.Unilateral": {
+      "region": "collective",
+      "base": "general",
+      "note": "unilateral improvement below Training: a better-response rule rests exactly at the equilibria; local search its one-member case (row MP equilibria, 05)"
+    },
+    "Becoming.Equilibria": {
+      "region": "collective",
+      "base": "general",
+      "note": "where unilateral improvement comes to rest: potentials, no improvement cycle, WLPO and LPO calibrations, exact potentials on a grid, 2x2 mixed equilibria, Sperner on a line (row MP equilibria, 05)"
+    },
+    "Becoming.RequisiteVariety": {
+      "region": "knowing",
+      "base": "general",
+      "note": "Ashby's requisite variety as a case of the kernel's pigeonhole; a held regulator carries a model; an unreturning world needs unlisted values (row MP variety, 03)"
+    },
+    "Becoming.ShareMixing": {
+      "region": "life",
+      "base": "general",
+      "note": "two kinds breeding into each other forget their start uniformly where the others leave carriers; one-way mutation its case without return (row MP perron, 04)"
+    },
+    "Becoming.Hysteresis": {
+      "region": "map",
+      "base": "general",
+      "note": "two thresholds on the draw axis and the loop through the band between them; deciding the loss threshold is LPO (row MP bifurcation, 02)"
+    },
+    "Becoming.Correlation": {
+      "region": "collective",
+      "base": "general",
+      "note": "rising events hold together under every product weighting: the finite Harris inequality (row MP percolation, 05)"
+    },
+    "Becoming.WebEnsembles": {
+      "region": "collective",
+      "base": "general",
+      "note": "webs whose links are kept by independent steps: giving by a step is a rising event, its share rising with the kept share (row MP percolation, 05)"
+    },
+    "Becoming.OpenGames": {
+      "region": "collective",
+      "base": "general",
+      "note": "open games in sequence and in parallel: backward induction as composition, a threat Nash but not perfect, no certificate read off the play (row MP open-games, 05)"
+    },
+    "Becoming.OpenGamesOneShot": {
+      "region": "collective",
+      "base": "general",
+      "note": "the stock's one-shot pure Nash equilibrium as two decisions wired in parallel (row MP open-games, 05)"
+    },
+    "Becoming.PerfectInTurn": {
+      "region": "collective",
+      "base": "general",
+      "note": "drawers in turn: revision forgets its start; a perfect profile exists exactly where every floor is at most what is given (row MP open-games, 05)"
+    },
+    "Becoming.RobustReading": {
+      "region": "knowing",
+      "base": "general",
+      "note": "one reading whichever model holds: exactly where the target agrees across the fibers of every model; finite refutability of a robust reading of coded sequences is Markov's principle (row MP robustness, 03)"
+    },
+    "Becoming.ShortDescriptions": {
+      "region": "knowing",
+      "base": "general",
+      "note": "incompressibility by counting: fewer than 2^k things have descriptions shorter than k bits; pointing at an undescribed word by search is LLPO (row MP kolmogorov, 03)"
+    },
+    "Becoming.LinearGluing": {
+      "region": "knowing",
+      "base": "general",
+      "note": "gluing over any commutative amounts: separable witnesses exclude every context-free reading; the exchange law they cannot cross; Gluing's parity laws as its calls (row MP sheaf, 03)"
+    },
+    "Becoming.FieldElimination": {
+      "region": "knowing",
+      "base": "general",
+      "note": "over a decided field weighted selections are the only obstruction to a global reading (row MP sheaf, 03)"
+    },
+    "Becoming.LinearGluingCases": {
+      "region": "knowing",
+      "base": "general",
+      "note": "where separable gluing witnesses stop: the Klein four-group, a constant offset, a strongly contextual four-claim model (row MP sheaf, 03)"
+    },
+    "Becoming.CircleAggregation": {
+      "region": "collective",
+      "base": "general",
+      "note": "two parties on a cycle of at least five places: no near rule is both anonymous and unanimous, a discrete two-party analogue of Chichilnisky (row MP chichilnisky, 05)"
+    },
+    "Becoming.ConleySplit": {
+      "region": "map",
+      "base": "frame",
+      "note": "a finite split into what returns and a reading falling exactly off it; not Conley's theorem (row MP conley, 02)"
+    },
+    "Becoming.NoFreeSearch": {
+      "region": "knowing",
+      "base": "general",
+      "note": "no free lunch for search over fair label tables: every deterministic policy asking, at each history, a listed key not yet asked scores alike in total; FreeMass.unread_bit a case of half_given_blind (row MP nofreesearch, 03)"
+    },
+    "Representation.Perron": {
+      "region": "method",
+      "base": "periphery",
+      "note": "Mathlib ℝ periphery: positive profiles bracket the rate of a nonnegative web; positive and primitive matrices have a positive eigenvector at the rate (row MP perron, 08)"
+    },
+    "FoldBifurcation": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Mathlib ℝ periphery: the fold x + h(m − x²), its rests, multipliers and bottleneck passage, joined to SlowingDown (row MP bifurcation, 03)"
+    },
+    "DualGluing": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Mathlib periphery: dual (character) witnesses for gluing over fields and groups of prime exponent (row MP sheaf, 03)"
     }
   }
 }

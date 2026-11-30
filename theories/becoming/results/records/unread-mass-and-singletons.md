@@ -14,7 +14,7 @@
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 2. The expected number of lumps occurring exactly once in m+1 draws is (m+1) times the expected unread mass after m draws. (`Becoming.FreeMass.good_turing`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-3. Under product weights a total bit guess misses the opposite completion’s weight at each context, hence exactly half the total for a fair bit. Independent coins average these misses. On labelled lump records, misses on unread lumps average half the unread mass. (`Becoming.FreeMass.record_half`, `Becoming.FreeMass.fair_unread_error`, `Becoming.UnseenOnAverage.paired_misses`, `Becoming.UnseenOnAverage.fair_half`, `Becoming.UnseenOnAverage.independent_coins`)
+3. Under product weights a total bit guess misses the opposite completion’s weight at each context, hence exactly half the total for a fair bit. Independent coins average these misses. On labelled lump records, misses on unread lumps average half the unread mass. The lump count rests, through unread_bit, on one count: an event not reading a listed key holds with each label there on exactly half its tables. (`Becoming.FreeMass.record_half`, `Becoming.FreeMass.fair_unread_error`, `Becoming.FreeMass.half_given_blind`, `Becoming.UnseenOnAverage.paired_misses`, `Becoming.UnseenOnAverage.fair_half`, `Becoming.UnseenOnAverage.independent_coins`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 
 <a id="conditions--条件"></a>
@@ -58,14 +58,14 @@ Good (1953) credited Turing for the singleton estimator. The fair-label argument
 - **formal-reuse**: [generalization-through-lumping](generalization-through-lumping.md). The unread-lump characterization applies the criterion for a lumped class to determine a value and the agreement of lumped fits on seen lumps.
 - related, not a proved adapter: [batch-and-online-shattering](batch-and-online-shattering.md). The batch lower bound averages misses on unread points of a shattered set.
 
-**Used by:** [batch-and-online-shattering](batch-and-online-shattering.md)
+**Used by:** [batch-and-online-shattering](batch-and-online-shattering.md) · [fresh-search-sees-every-course-alike](fresh-search-sees-every-course-alike.md)
 
 <a id="sources--来源"></a>
 ### Sources
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [FreeMass.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean) | `Becoming.FreeMass.fit_error_le_free`, `Becoming.FreeMass.free_twin_error_eq`, `Becoming.FreeMass.worst_fit_expected`, `Becoming.FreeMass.expected_free_mass`, `Becoming.FreeMass.good_turing`, `Becoming.FreeMass.record_half`, `Becoming.FreeMass.fair_unread_error`, `Becoming.FreeMass.grouped_example`, `Becoming.FreeMass.shared_label_example` |
+| proof | [FreeMass.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean) | `Becoming.FreeMass.fit_error_le_free`, `Becoming.FreeMass.free_twin_error_eq`, `Becoming.FreeMass.worst_fit_expected`, `Becoming.FreeMass.expected_free_mass`, `Becoming.FreeMass.good_turing`, `Becoming.FreeMass.record_half`, `Becoming.FreeMass.fair_unread_error`, `Becoming.FreeMass.grouped_example`, `Becoming.FreeMass.shared_label_example`, `Becoming.FreeMass.half_given_blind` |
 | proof | [UnseenOnAverage.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnseenOnAverage.lean) | `Becoming.UnseenOnAverage.copied_below_floor`, `Becoming.UnseenOnAverage.paired_misses`, `Becoming.UnseenOnAverage.fair_half`, `Becoming.UnseenOnAverage.independent_coins` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 | integration | [README.md](../../../../experiments/free-mass-recognition/README.md) | — |
@@ -80,7 +80,8 @@ Aliases: `Becoming.FreeMass.fit_error_le_free`
 
 - 29 November 2026. Row PL registered the reviewed proofs and their home in chapter 3.
 - 29 November 2026 (UTC). Named the paired-completion and private-coin results and the covering premise for source inputs.
+- 30 November 2026 (UTC). FreeMass.unread_bit is now proved by two calls of the new FreeMass.half_given_blind (row MP's fold, at row PL's word); law 3 names that count and its declaration, and the FreeMass reference is read at the folded bytes.
 
 </details>
 
-Documentary review UTC: `2026-11-29T17:46:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T07:15:18+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

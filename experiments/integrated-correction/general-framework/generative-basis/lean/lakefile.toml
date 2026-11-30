@@ -196,12 +196,17 @@ roots = ["EntropyProduction"]
 [[lean_lib]]
 name = "Representation"
 srcDir = "representation"
-roots = ["Representation"]
+roots = ["Representation", "Representation.Perron"]
 
 [[lean_lib]]
 name = "SlowingDown"
 srcDir = "warning"
-roots = ["SlowingDown"]
+roots = ["SlowingDown", "FoldBifurcation"]
+
+[[lean_lib]]
+name = "DualGluing"
+srcDir = "consequence-duality"
+roots = ["DualGluing"]
 
 # --- Legacy Pre-Spine Bridges (No Mathlib) ---
 

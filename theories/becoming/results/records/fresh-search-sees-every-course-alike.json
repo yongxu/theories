@@ -1,0 +1,288 @@
+{
+  "schema_version": 2,
+  "id": "fresh-search-sees-every-course-alike",
+  "title": {
+    "en": "What a search sees over fair tables"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F11",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "statement": {
+    "en": "Over the 2ⁿ fair Boolean tables on n listed keys, a deterministic search sees each course of m ≤ n values on exactly 2ⁿ⁻ᵐ tables exactly where it asks an unasked listed key at every course's history shorter than n; every natural-number score of its first m values sums alike for all such searches."
+  },
+  "laws": [
+    {
+      "en": "For n listed keys and every m ≤ n, each course of m Boolean values is the course the first m queries show on exactly 2ⁿ⁻ᵐ of the 2ⁿ tables exactly where, at the history of every course shorter than n, the search asks a listed key it has not asked. The count is an induction on m whose step is a case of the half count at the key asked next.",
+      "declarations": [
+        "Becoming.NoFreeSearch.FreshOnRuns",
+        "Becoming.NoFreeSearch.run",
+        "Becoming.NoFreeSearch.history",
+        "Becoming.NoFreeSearch.run_history",
+        "Becoming.NoFreeSearch.values_stay",
+        "Becoming.NoFreeSearch.values_count",
+        "Becoming.NoFreeSearch.values_uniform",
+        "Becoming.NoFreeSearch.unlisted_unseen",
+        "Becoming.NoFreeSearch.asked_zero",
+        "Becoming.NoFreeSearch.values_uniform_iff"
+      ]
+    },
+    {
+      "en": "Under that condition, the sum over the tables of any natural-number score of the first m values is 2ⁿ⁻ᵐ times its sum over all courses of m values, so any two such searches give every score the same sum. Over the tables paired with an independent coin of natural weights that picks the search, the weighted sum is the coins' total weight times that sum.",
+      "declarations": [
+        "Becoming.NoFreeSearch.performance_eq",
+        "Becoming.NoFreeSearch.same_performance",
+        "Becoming.NoFreeSearch.mixed_performance"
+      ]
+    },
+    {
+      "en": "At a listed key, an event taking one value on any two tables that agree off the key holds with each label there on exactly half of its tables; at the first listed key, invariance under resetting that key's label suffices. The half-error of a guess blind at the key, as the unread-mass record states it on these tables, is its case at the guess and at its negation: FreeMass.unread_bit’s own proof makes the two calls.",
+      "declarations": [
+        "Becoming.FreeMass.half_given_blind",
+        "Becoming.FreeMass.half_given_unread_head",
+        "Becoming.FreeMass.unread_of_blind",
+        "Becoming.FreeMass.unread_bit"
+      ]
+    },
+    {
+      "en": "Asking a listed key not yet asked at every history shorter than n whose keys are listed implies the condition, and asking the first unasked key of any history-dependent reordering of a list without repetition meets it, adaptive searches included. The condition forces the list to have no repetition.",
+      "declarations": [
+        "Becoming.NoFreeSearch.Fresh",
+        "Becoming.NoFreeSearch.fresh_on_runs",
+        "Becoming.NoFreeSearch.history_keys",
+        "Becoming.NoFreeSearch.fresh_distinct",
+        "Becoming.NoFreeSearch.ordered",
+        "Becoming.NoFreeSearch.ordered_fresh_at",
+        "Becoming.NoFreeSearch.ordered_fresh",
+        "Becoming.NoFreeSearch.adaptive_fresh"
+      ]
+    },
+    {
+      "en": "On three keys the counts are computed from the definitions: each course of three values is seen on one table and each of two values on two, for the fixed order and for an adaptive search. The half count holds at the middle key for two events blind at it and fails for the event reading it.",
+      "declarations": [
+        "Becoming.NoFreeSearch.uniform_on_three",
+        "Becoming.NoFreeSearch.half_on_three",
+        "Becoming.NoFreeSearch.inOrder_fresh"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom. Keys of any type with equality decided, and a finite list of n keys. The tables are the 2ⁿ assignments of a Boolean label to each listed key, unlisted keys reading false, each assignment counted once when the list has no repetition."
+    },
+    {
+      "en": "A search is deterministic: it maps the history of keys asked and values seen, the latest first, to the next key. A score is any natural-number function of the values seen in the first m ≤ n queries."
+    },
+    {
+      "en": "For the half count, the event takes one value on any two tables that agree off the key, agreement read pointwise. For the mixture, coins are listed with natural weights, paired with every table, and every coin's search meets the condition."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Asking only listed keys does not give the counts: with two keys or more, the search asking one listed key every time sees true after false on no table.",
+      "kind": "non-implication",
+      "witness": "Becoming.NoFreeSearch.revisit_wall"
+    },
+    {
+      "en": "Never asking a key twice does not give them either: on a list of one key or more without repetition, a search that asks an unlisted key first and then the first unasked listed key asks no key twice at the history of any course shorter than n, and sees true first on no table.",
+      "kind": "non-implication",
+      "witness": "Becoming.NoFreeSearch.unlisted_wall"
+    },
+    {
+      "en": "Freshness at every listed history is not needed: on two keys, a search fresh at every history some course reaches asks a key again at a history no course reaches.",
+      "kind": "converse",
+      "witness": "Becoming.NoFreeSearch.reached_only"
+    },
+    {
+      "en": "The half count needs the key listed: at an unlisted key no table carries true, whatever the event.",
+      "kind": "non-implication",
+      "witness": "Becoming.NoFreeSearch.unlisted_zero"
+    },
+    {
+      "en": "The half count needs the event blind at the key: for the event that the key reads true, twice the number of its tables with true there is not their number.",
+      "kind": "non-implication",
+      "witness": "Becoming.NoFreeSearch.blind_needed"
+    },
+    {
+      "en": "Over tables whose labels depend on each other, searches differ: on two such tables an adaptive search finds a true value within two queries on both, the fixed order on one.",
+      "kind": "non-implication",
+      "witness": "Becoming.NoFreeSearch.dependence_wall"
+    },
+    {
+      "en": "With blindness stated as invariance under resetting the key's label, the half count at a later listed key is proved here only under extensionality of Boolean tables, taken as a premise; no proof without it was found.",
+      "kind": "scope",
+      "witness": "Becoming.NoFreeSearch.half_given_unread"
+    },
+    {
+      "en": "Values are Boolean, labels fair and independent, and searches deterministic, a stochastic search read as a mixture over an independent coin. The classical theorem allows any finite set of values.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "decidability",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "The payload’s scratch build from the worktree, after the folds (payload-scratch-build.json), audits the module at 39 theorems and 54 declarations, and FreeMass, which now holds the half count, each with an empty axiom report. Two independent reads and a confirming read checked each statement against its premises; the counts on three keys and on the dependent tables are computed from the definitions and check them, not the theorems. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+  },
+  "next_delta": {
+    "en": "State the uniform counts for any finite set of values."
+  },
+  "correspondence": {
+    "en": "Wolpert and Macready (1997), No free lunch theorems for optimization, IEEE Transactions on Evolutionary Computation 1(1), 67–82, Theorem 1: summed over all objective functions on a finite space, every deterministic search that does not revisit a point sees each sequence of values equally often, so no measure of those values favours one search. Here in counting form for Boolean values, with the exact condition, freshness at the histories some course reaches, which forces the listed keys to be distinct. The sharpened form, that the equality holds exactly over sets of functions closed under permutation (Schumacher, Vose and Whitley 2001), is not stated here. The fair-label half count continues the off-training-set form for prediction (Schaffer 1994; Wolpert 1996, Neural Computation 8(7)), which the record of unread mass carries. Locators are from the AI's knowledge, unverified against the texts."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NoFreeSearch.lean",
+  "aliases": [
+    "no free lunch for search",
+    "Wolpert and Macready, Theorem 1, counting form",
+    "Becoming.NoFreeSearch.values_uniform_iff",
+    "Becoming.NoFreeSearch.performance_eq"
+  ],
+  "dependencies": [
+    {
+      "id": "unread-mass-and-singletons",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Every count is over FreeMass.labelTables, built with FreeMass.setLabel, split by FreeMass.tables_cons and sized by FreeMass.tables_length. FreeMass.unread_bit, on which record_half rests, is proved by two calls of FreeMass.half_given_blind, which this lane built and which now sits in FreeMass with unread_of_blind and half_given_unread_head."
+      }
+    },
+    {
+      "id": "conditioning-by-restriction",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "performance_eq writes each table's score as a sum over the courses of m values through ConditionalWeights.mass_single and ConditionalWeights.mass_eq_total."
+      }
+    },
+    {
+      "id": "typicality-by-counting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "performance_eq sums over Typicality.courses m, the lists of m values, each listed once (TypicalRuns.distinct_courses), and places a run's values among them by Typicality.mem_courses_iff."
+      }
+    },
+    {
+      "id": "orders-as-a-sum-over-histories",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "mixed_performance splits the sum over tables paired with coins by Routes.total_joinMap and factors the coin weights out by Loops.total_mul_const."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "what-seeking-cannot-separate",
+      "detail": {
+        "en": "There each experiment is chosen from the course so far, and a pair every experiment ties keeps its prior order under every policy of choice. Here each key is chosen from the history, and over fair tables the choice leaves every count of value courses unchanged."
+      }
+    },
+    {
+      "id": "batch-and-online-shattering",
+      "detail": {
+        "en": "The batch lower bound averages misses on unread points of a shattered set over fair labellings; here a search reads the fair labels by queries it chooses."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NoFreeSearch.lean",
+      "role": "proof",
+      "sha256": "089de0b246533f01d90ebabc715e625020b9904e315d7d9fc6cee534afb7c19b",
+      "declarations": [
+        "Becoming.NoFreeSearch.FreshOnRuns",
+        "Becoming.NoFreeSearch.run",
+        "Becoming.NoFreeSearch.history",
+        "Becoming.NoFreeSearch.run_history",
+        "Becoming.NoFreeSearch.values_stay",
+        "Becoming.NoFreeSearch.values_count",
+        "Becoming.NoFreeSearch.values_uniform",
+        "Becoming.NoFreeSearch.unlisted_unseen",
+        "Becoming.NoFreeSearch.asked_zero",
+        "Becoming.NoFreeSearch.values_uniform_iff",
+        "Becoming.NoFreeSearch.performance_eq",
+        "Becoming.NoFreeSearch.same_performance",
+        "Becoming.NoFreeSearch.mixed_performance",
+        "Becoming.NoFreeSearch.Fresh",
+        "Becoming.NoFreeSearch.fresh_on_runs",
+        "Becoming.NoFreeSearch.history_keys",
+        "Becoming.NoFreeSearch.fresh_distinct",
+        "Becoming.NoFreeSearch.ordered",
+        "Becoming.NoFreeSearch.ordered_fresh_at",
+        "Becoming.NoFreeSearch.ordered_fresh",
+        "Becoming.NoFreeSearch.adaptive_fresh",
+        "Becoming.NoFreeSearch.uniform_on_three",
+        "Becoming.NoFreeSearch.half_on_three",
+        "Becoming.NoFreeSearch.inOrder_fresh",
+        "Becoming.NoFreeSearch.revisit_wall",
+        "Becoming.NoFreeSearch.unlisted_wall",
+        "Becoming.NoFreeSearch.reached_only",
+        "Becoming.NoFreeSearch.unlisted_zero",
+        "Becoming.NoFreeSearch.blind_needed",
+        "Becoming.NoFreeSearch.dependence_wall",
+        "Becoming.NoFreeSearch.half_given_unread",
+        "Becoming.NoFreeSearch.blind_of_unread",
+        "Becoming.NoFreeSearch.unlistedFirst",
+        "Becoming.NoFreeSearch.inOrder",
+        "Becoming.NoFreeSearch.adaptive",
+        "Becoming.NoFreeSearch.adaptiveOrder",
+        "Becoming.NoFreeSearch.foundTrue",
+        "Becoming.NoFreeSearch.dependentTables",
+        "Becoming.NoFreeSearch.reachedOnly"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean",
+      "role": "proof",
+      "sha256": "f084a8c059bee865bc05b8150d435241cd95ca81c85ca848cc172f26a6bdfba5",
+      "declarations": [
+        "Becoming.FreeMass.half_given_blind",
+        "Becoming.FreeMass.half_given_unread_head",
+        "Becoming.FreeMass.unread_of_blind",
+        "Becoming.FreeMass.unread_bit"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NoFreeSearch.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.NoFreeSearch",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeMass.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FreeMass",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP's lane nofreesearch, among the gaps in mathematics, logic and philosophy of science that Ren asked to add (“let's add them all”), built the module on row PL's FreeMass, copied unchanged from PL's branch at 20b15e84d. Two independent reads (findings F1 to F6, then N1 to N4) were fixed, pushed to their end or registered, and a confirming read left none unhandled; the joint scratch build of the row's overlay audits the module clean."
+    },
+    {
+      "en": "30 November 2026, payload fold: half_given_blind, half_given_unread_head and unread_of_blind moved into FreeMass, FreeMass.unread_bit was proved by two calls of half_given_blind, and unread_bit_from_half was deleted."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/nofreesearch/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    }
+  ],
+  "text_versions": []
+}

@@ -80,7 +80,7 @@ Following Ren's “move towards 100%” of 12 October 2026: the three-way equiva
 - related, not a proved adapter: [necessarily-drawn-is-not-returning](necessarily-drawn-is-not-returning.md). The same module: possibly and necessarily drawn.
 - related, not a proved adapter: [where-a-run-goes-on](where-a-run-goes-on.md). Answers its next step: within finitely many configurations a run is a course into a return, with no decision and no selection; the laws along runs hold for every configuration that can keep moving, with no run given (lossless_returns_iff, lossless_no_rise, lossless_unlisted); asked of every process, a run is exactly dependent choice.
 
-**Used by:** [every-loss-passes-a-juncture](every-loss-passes-a-juncture.md) · [hexagram-world-laws](hexagram-world-laws.md) · [hexagrams-on-the-spine](hexagrams-on-the-spine.md) · [necessarily-drawn-is-not-returning](necessarily-drawn-is-not-returning.md) · [what-a-commuting-law-keeps-apart](what-a-commuting-law-keeps-apart.md) · [where-a-run-goes-on](where-a-run-goes-on.md)
+**Used by:** [every-loss-passes-a-juncture](every-loss-passes-a-juncture.md) · [falling-exactly-off-what-returns](falling-exactly-off-what-returns.md) · [hexagram-world-laws](hexagram-world-laws.md) · [hexagrams-on-the-spine](hexagrams-on-the-spine.md) · [necessarily-drawn-is-not-returning](necessarily-drawn-is-not-returning.md) · [what-a-commuting-law-keeps-apart](what-a-commuting-law-keeps-apart.md) · [where-a-run-goes-on](where-a-run-goes-on.md)
 
 <a id="sources--来源"></a>
 ### Sources

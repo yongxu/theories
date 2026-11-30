@@ -1,0 +1,18 @@
+# Brief for the last fix-and-push round of row SY (30 November 2026)
+
+Read `BRIEF-8.md` in full: its purpose, its four ways of handling a finding (still short: push or record; wrong or overstated: correct, or prove the true sentence; citation: narrow; derive: make it a call), its rules and its report form bind you unchanged, with `joined-6/` in place of `joined-5/`. Ren's standing instruction still applies: "a wrong statement can be two things, it can also mean that the prove is not at the end - so if you see this situations, instead of just "correct the name", push to the end, or at least, record them for later improvements".
+
+The second independent read (`BRIEF-9.md`) is back: `review/READ-6-math.md`, `review/READ-6-core.md`, `review/READ-6-X.md`. The Lean is sound; the findings are fewer and smaller than in the first read. This is the last round before the page is retold, so leave nothing half done: each finding ends pushed, walled, fixed, derived or recorded with its obstacle.
+
+All paths are under `/Users/ren/theories/tmp/symmetry-ladder-2026-11-29/`. Work on your own copy: `cp -R joined-6 lanes/<lane>/joined`, edit only your files there. Lean only through `/Users/ren/theories/tmp/round-a-1129/leanq.sh`, one run at a time, at most about 15 runs.
+
+## Lane MQ4 (Mathlib side: `GeneratorExchange`, `KrausConserved`, `SchwarzGap`, `MarkovConserved`, `OpennessStorage`, `LocksAndSpread`, `TwoStateFlow`, `StorageExists`)
+
+- `review/READ-6-math.md`: all four findings and the "Not counted" list. For finding 1, build the three-state wall the reader computed (a conserved observable whose exponentials, or whose unitary conjugations, are not symmetries), and say plainly in the docstring what the walls now show. For finding 2, the `StorageExists` head is wrong by the coordinating session's instruction: the `Ramp` wall needs both the floor `0 ≤ φ` and an infinite state space (with finitely many states and actions, no gaining cycle gives a storage); say that.
+- `review/READ-6-X.md` items 1, 2 and 6. For item 1, generate by script an axiom file that prints `#print axioms` for every theorem of the eleven Mathlib-side files in your copy (not a selection), run it once, and report the exact count on the standard three axioms, on fewer, and any other. For item 2, state each of the two walls as one statement that names the premise it refutes. For item 6, put the other bound into `telescope_le_wall`'s statement.
+
+## Lane CP4 (core: `CoarserSteps`, `RecurrentCore`, `ReturnInReadings`, `WeightedCourses`, `SymmetryLadder`, `ConjugatePairing`; and `ConjugateDV` on the Mathlib side)
+
+- `review/READ-6-core.md`: all seven findings. In particular: push `returns_iff_reachable_of_period` to a uniform pre-period alone if that is its end, and say in `pred_no_uniform_period` what it shows; push `readings_iff_counted` to its end without `Distinct` (counting claims with an odd number of counted listings), or prove why it cannot drop it; finding 3 (the classical characterization through a map) push or record.
+- `review/READ-6-X.md` items 3, 4, 5 and 7. For item 5, try to remove `[DecidableEq C]` from `readings_iff_counted`; if it cannot be removed axiom-free, prove a wall or record it with the obstacle. For item 4, state `closure_symm_iff_dne` universe-polymorphic if that is axiom-free, else say why `Type` is the form.
+- Core builds end `unclean: []` and `with_axioms: {}`; include every core module in the build. Then rebuild, against your new core oleans, the Mathlib-side files that import core modules (`ConjugateDV`, `RealStorage`, `ReflectionPairing`), and report that they compile.

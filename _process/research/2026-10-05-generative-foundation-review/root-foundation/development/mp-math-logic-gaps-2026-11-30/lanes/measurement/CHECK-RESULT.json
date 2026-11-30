@@ -1,0 +1,95 @@
+{
+ "lane": "measurement",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "pushed-to-end",
+   "note": "sum_of_unit_comparability now takes any relation `le` with reflexivity, SwapInvariant, ParetoFor and TranslationInvariant. The proof is sum_key (one shift and one swap) plus unit_key, which uses reflexivity only at (0,0); I checked both by hand. unit_rung_total_preorder derives transitivity and totality. unit_reflexivity_needed (the strict sum) is the wall. only_permutations_indifferent now uses trans, anon, pareto and inv only. The frozen TotalPreorder form is the call at R.refl and is correctly not restated."
+  },
+  {
+   "id": "F2",
+   "status": "resolved",
+   "note": "rescaled_paramIndep is a real ParamIndep law with the parameter {g // OrdinalMove g}. Its proof needs both represents_rescale and Represents.of_rescale, so it is not paramIndep_of_dynamics. rescaled_not_entails_dep heads at ParamIndep.cannot_entail_dep (lister). The docstring now says the measurement firewall is a case of both Closed and ParamIndep, and that the converse is not settled. Small residue, recorded as a new nit: the _dep theorem is also an immediate corollary of rescaled_not_entails, so the join's content sits in rescaled_paramIndep."
+  },
+  {
+   "id": "F3",
+   "status": "pushed-to-end",
+   "note": "Added ordinal_rung_verdict (always strict; the verdict equals R's at (0,3)/(1,2), via NestedFour courseA courseB and an embed4 transfer) and ordinal_rung_both_verdicts (leximax gives A, leximin gives B). comparability_fixes_verdict is restated without a law. ordinal_level_not_entails_either is kept as a corollary through entails_iff_universal at paramIndep_of_dynamics. Its docstring and the report both say the law is idle and the join test is met by construction, as FREEZE rule 3 requires."
+  },
+  {
+   "id": "F4",
+   "status": "pushed-to-end",
+   "note": "ordinal_admissible_iff gives OrdinalAdmissible R ↔ R.le agrees pointwise with leximin.le or with leximax.le. It goes through weak_iff_not_lex, with the converse moved along pointwise iffs and no funext. unit_admissible_iff gives (refl ∧ anon ∧ ParetoFor ∧ TranslationInvariant) ↔ Represents le pairSum. Both directions checked."
+  },
+  {
+   "id": "F5",
+   "status": "pushed-to-end",
+   "note": "weak_pareto_not_enough at maximin = natPre pairMin. Maximin is anonymous, ordinally invariant and weakly Paretian (via le_pairMin), and its Better is exactly the stock FloorBetter. It fails strong Pareto at (0,3)/(0,2). It differs from leximin at (0,3)/(0,2) and from leximax at (1,2)/(0,3). All witnesses checked."
+  },
+  {
+   "id": "F6",
+   "status": "pushed-to-end",
+   "note": "OrdinalMove.le_self, undone_iff ((∃ ordinal h, h (g x) = x) ↔ g x = x) and inverse_iff are proved. successor_not_undone is now their case. This matches the inner clause on the right side of SY's MapFamily.reaches_symm_iff (joined-6 overlay, lines 373-377) exactly."
+  },
+  {
+   "id": "F7",
+   "status": "pushed-to-end",
+   "note": "DiffAgree is generalized to any carrier. difference_closed_meaningful proves Closed DiffAgree T → Meaningful IntervalMove T, and interval_meaningful_not_difference_closed proves the failure at ratioThree with (0,1,3)/(0,1,4); both checked. The surrounding telling now overclaims, and I record that as a new finding: 'finite data cannot certify an interval scale' is false for equally spaced data."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "The local tri and tri_mono are gone. Learning.tri, tri_mono, place_lt and pairAt_place are called (lister). leximax_score_place tells the Cantor-walk join by proof term. or_congr, and_congr and not_congr replace the local iff helpers. The cost is the import of Becoming.Learning, which adds 8 modules (doubt 3). New nit of the same kind: lt_of_add_lt_add_left' repeats Becoming.Naturals.lt_of_add_lt_add_left (Prelude.lean:934)."
+  },
+  {
+   "id": "F9",
+   "status": "resolved",
+   "note": "IntervalMove.id/comp and RatioMove.id/comp are proved through the core's mul_assoc_nat. The doc now says 'no interval move (whole-number slope and intercept)' and marks the rational case as argued. 'None is a group' for the interval and ratio families is a one-step consequence of inverse_iff plus IntervalMove.ordinal, and is told as such."
+  },
+  {
+   "id": "F10",
+   "status": "resolved",
+   "note": "The docstrings now say translation-scale invariance (common fixed unit, free origins), with the CUC case argued a fortiori. invariance_needed is rebuilt at the plain sumOrder, so the sum (ordinal wall) and leximin (unit wall, unit_invariance_needed) are literally each other's invariance walls. The name is kept per the freeze, and the docstring says what is proved."
+  },
+  {
+   "id": "F11",
+   "status": "resolved",
+   "note": "No Lean docstring claims a first user of total_safe_iff_nested; the module doc only says its forward direction is called. The 'first user' claim for BoundedRankChain.strict_ascent_length_le still holds: a bash grep of L outside .lake finds only its definition and its doc mention."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "Becoming.ScaleTypes.finite_difference_not_interval_unique (bold docstring headline) and the last bullet of the ScaleTypes module doc",
+   "kind": "docstring-overclaims",
+   "severity": "medium",
+   "detail": "The headline 'Finite data do not fix an interval scale' and the sentence 'Uniqueness up to the interval family belongs to richer (solvable, Archimedean) structures, not to finite data: finite data cannot certify an interval scale' are universal, and false. Counterexample, argued by hand and not built: take φ = (0,1,2) on Point. DiffAgree φ ψ at (x,y,z,w) = (a,b,b,c) and (b,c,a,b) forces ψ b + ψ b = ψ c + ψ a. At (a,b,a,a) it forces ψ a < ψ b. So every ψ that agrees on differences equals k·φ + ψ a with k = ψ b − ψ a ≥ 1, a whole-number IntervalMove. Over the rationals the map also runs back. The Lean proves one witness, (0,1,3)/(0,1,4), where uniqueness fails. Suggested end form: say 'need not fix'. Optionally pair the wall with equally_spaced_interval_unique : DiffAgree (0,1,2) ψ → ∃ g, IntervalMove g ∧ ∀ p, ψ p = g (φ p), so the telling states where finite difference data do and do not fix the scale."
+  },
+  {
+   "theorem": "Becoming.LevelComparability.comparability_fixes_verdict (name and docstring headline); module doc sentence 'So the verdict is fixed by what the reference's values admit'",
+   "kind": "name-mismatch",
+   "severity": "low",
+   "detail": "At the ordinal rung the statement shows the comparability family does not fix the verdict: both verdicts occur, and only strictness is fixed. Only at the unit rung is courseA forced. The body of the docstring is accurate; the headline and the name say more. The name is frozen. Suggested headline: 'What the reference's values admit decides whether the verdict is fixed: at the unit rung it is (courseA); at the ordinal rung it is always strict but left to the choice between leximin and leximax.'"
+  },
+  {
+   "theorem": "Becoming.LevelComparability.lt_of_add_lt_add_left'",
+   "kind": "already-in-stock",
+   "severity": "nit",
+   "detail": "It repeats Becoming.Naturals.lt_of_add_lt_add_left (Prelude.lean:934), the same statement {k a b} (k + a < k + b) → a < b. It is used in unit_reflexivity_needed. Call the stock lemma instead."
+  },
+  {
+   "theorem": "Becoming.ScaleTypes.rescaled_not_entails_dep",
+   "kind": "other",
+   "severity": "nit",
+   "detail": "The theorem also follows at once from rescaled_not_entails: specialize s' := s, using holds. The ParamIndep join is real, but its content is rescaled_paramIndep, the parameter-independence of representing under ordinal moves, not the _dep conclusion. One docstring clause saying so would keep a reader from taking the _dep form as a stronger result."
+  },
+  {
+   "theorem": "Becoming.ScaleTypes.OrdinalMove.undone_iff, Becoming.LevelComparability.transitivity_needed, leximax_whole_score (docstrings)",
+   "kind": "other",
+   "severity": "nit",
+   "detail": "Three wording points:\n- undone_iff says 'reach returns from x to g x'; it means reach from g x back to x.\n- transitivity_needed's 'its strict part is leximax at neither (1,2), (0,3) nor leximin at (0,2), (1,1)' should read 'differs from leximax at (1,2)/(0,3) and from leximin at (0,2)/(1,1)'.\n- leximax_whole_score's order types ω and ω² are argued, not proved, and the docstring does not mark them so."
+  }
+ ],
+ "telling": "On two-person outcome pairs, a weak order is anonymous, strongly Paretian and invariant under every common strictly increasing relabelling of the values exactly when it equals leximin's or leximax's weak order. Each of totality, transitivity, strong Pareto (weak Pareto is not enough), anonymity and invariance has a wall that meets the other premises and is neither rule, and at (4,0) against (2,1) every admissible order is strict, with both verdicts occurring. A reflexive, anonymous, strongly Paretian relation that is invariant under separate shifts of each person's values is exactly the sum order, so transitivity and totality follow and every such relation ranks (4,0) first; the strict sum shows reflexivity is needed. On whole-number values, the ordinal, interval and ratio moves are monoids whose only member with an inverse in its own family is the identity. On a listed carrier, a pointwise-extensional statement about scores keeps its truth under every ordinal move exactly when the induced order fixes it, the interval analogue fails at (0,1,3)/(0,1,4), and a decidable total preorder has a whole-number representation, which the unlisted lexical order on Nat lacks. Because ordinal moves keep and reflect representations, the measurement firewall is a case both of Kernel.Modal.Closed.cannot_entail and of ParamIndep.cannot_entail_dep with the move as the parameter.",
+ "verdict": "ready-with-register",
+ "summary": "The pushed files are ready, with five new items for the register: one medium and one low docstring problem, and three nits. I built nothing. I read /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/measurement/overlay/Becoming/ScaleTypes.lean and /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/measurement/overlay/Becoming/LevelComparability.lean in full and checked the proofs by hand. Both files are byte-identical to the copies in the final clean build (unclean [], with_axioms {}, 86 and 133 declarations). The lister's uses agree with the current proof terms. No proof is wrong.\n\nAll eleven findings are taken:\n- **Pushed to their end (F1, F3–F7):**\n  - The unit rung now holds for any reflexive relation, with transitivity and totality derived and the strict sum as the reflexivity wall.\n  - Both rungs are now iff characterizations.\n  - The verdict theorems are built: at the ordinal rung (4,0) against (2,1) is always strict and both verdicts occur; at the unit rung (4,0) always wins.\n  - Maximin is the weak-Pareto wall.\n  - undone_iff and inverse_iff are proved.\n  - The interval-meaningfulness failure is proved.\n- **Resolved (F2, F8–F11):**\n  - The measurement firewall is now a real ParamIndep case, rescaled_paramIndep, called through cannot_entail_dep.\n  - The Learning joins are made by proof term.\n  - Composition is proved for all three move families.\n  - The translation-scale wording is in the docstrings, and the sum order is the ordinal invariance wall.\n  - The \"first user\" wording is fixed.\n- **The Firewall 2 test of ordinal_level_not_entails_either** is still met only by construction. The docstring and the report both say so.\n\nNew items:\n1. **Medium.** The ScaleTypes telling \"finite data cannot certify an interval scale\" is false as a general claim. On the equally spaced scores (0,1,2), every score that agrees on all comparisons of differences is a whole-number interval move of it. The fix is to say \"need not fix\". The wall could also be paired with an equally_spaced_interval_unique contrast.\n2. **Low.** At the ordinal rung, comparability_fixes_verdict shows the verdict is not fixed, so its name and docstring headline say more than it proves. The docstring body is accurate.\n3. **Nit.** lt_of_add_lt_add_left' repeats Becoming.Naturals.lt_of_add_lt_add_left.\n4. **Nit.** rescaled_not_entails_dep also follows directly from rescaled_not_entails; the join's content is rescaled_paramIndep.\n5. **Nit.** Three docstring wordings: the direction of \"reach returns\" in undone_iff, the garbled sentence in transitivity_needed, and the order types ω and ω², which are argued but not marked as argued.\n\nLanding still needs these checks:\n- LevelComparability imports Becoming.Learning, which brings 8 more modules.\n- ScaleTypes imports UnreadStandings, which ends that module's leaf status.\n- The global Decidable instances for LexiMinBetter, LexiMaxBetter and SumBetter must not clash.\n- Docstrings cite row SY's MapFamily, which has not landed.\n- The welfarist attributions are unchecked.\n\nThe full suite was deliberately not run."
+}

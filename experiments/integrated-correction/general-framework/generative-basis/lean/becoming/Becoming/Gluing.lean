@@ -1,5 +1,7 @@
 import Becoming.Context
 import Becoming.Population
+import Becoming.LinearGluing
+import Becoming.FieldElimination
 
 /-!
 # Gluing: when readings in context glue, for parity
@@ -18,23 +20,37 @@ values on the counted claims is the required one (`ParitySystem.support`). A con
 claim an even number of times while the parities it requires add up to odd: its constraints,
 added together, say that nothing has odd parity.
 
+* **Parity is the two-valued case of separable constraints.** Parities form a field, adding by
+  parity and multiplying by conjunction (`boolField`, with amounts `boolAmounts`), and a parity
+  system is a linear system over it (`ParitySystem.toLinear`, `Becoming.LinearGluing`) with the
+  same values, possibilities and test of meeting (`ParitySystem.toLinear_value`,
+  `toLinear_support`, `toLinear_met`); a contradicting selection is a contradiction of it, each
+  context read as itself (`ParitySystem.toLinear_contradicts`). The laws below that hold of every
+  separable system, or of every system over a decided field, are proved as calls of those laws.
 * **The obstruction.** Every context-free assignment fails an odd number of the contexts of a
   contradiction (`ParitySystem.unmet_odd`), so at least one, found by checking each
   (`ParitySystem.unmet_of_contradicts`), and none lies within every context's possibilities
-  (`ParitySystem.contradicts_noGlobal`).
+  (`ParitySystem.contradicts_noGlobal`, a call of `LinearSystem.contradicts_noGlobal`).
 * **It is the only obstruction.** With equality of claims decided and the claims listed without
   repetition, for every list of contexts either a context-free assignment meets each of them or a
-  selection of them contradicts (`ParitySystem.global_or_contradicts`). The proof eliminates the
-  listed claims one at a time, as in solving linear equations over two values, and carries a
-  contradiction found after an elimination back to the contexts it came from
-  (`ParityConstraint.met_or_contradicts`). So with the contexts listed, no context-free reading
-  lies within every context's possibilities exactly where a selection contradicts
-  (`ParitySystem.noGlobal_iff`), and some world respecting the possibilities glues exactly where
-  none does (`ParitySystem.glues_iff`).
+  selection of them contradicts (`ParitySystem.global_or_contradicts`). It is a call of the
+  elimination law over a decided field (`DiscreteField.global_or_contradicts`,
+  `Becoming.FieldElimination`) at two values, keeping the contexts weighted `true`
+  (`ParitySystem.trueEntries`); the same alternative for a list of constraints
+  (`ParityConstraint.met_or_contradicts`) is its case at the system whose contexts are the
+  constraints. (No law outside them calls the elimination's steps at two values,
+  `ParityConstraint.add`, `value_add`, `eliminate`, `counts_after`, `eliminate_counts`,
+  `met_after`, `pulled` and `pull_back`, with `addParity_solve` and `addParity_cancel`; nor the
+  old bound's steps `count_le_length`, `met_step` and `even_le_of_odd`; nor
+  `ParitySystem.lift_selection`.) So with the contexts listed, no
+  context-free reading lies within every context's possibilities exactly where a selection
+  contradicts (`ParitySystem.noGlobal_iff`), and some world respecting the possibilities glues
+  exactly where none does (`ParitySystem.glues_iff`).
 * **A Bell-type bound.** A context-free assignment meets at most `m − 1` of the `m` contexts of a
   contradiction (`ParitySystem.met_le`), and so does a mixture of them on average, a mixture being
-  a list of assignments counted with repetition (`ParitySystem.mixture_le`). Readings indexed by
-  their context meet all `m` wherever each context can be met alone (`ParitySystem.indexed_met`):
+  a list of assignments counted with repetition (`ParitySystem.mixture_le`): calls of
+  `LinearSystem.met_le` and `LinearSystem.mixture_le`. Readings indexed by their context meet all
+  `m` wherever each context can be met alone (`ParitySystem.indexed_met`):
   the difference between `m − 1` and `m` is what the context carries.
 * **Instances.** Specker's three boxes are a parity system whose three openings contradict
   (`Specker.openings_contradict`): every mixture of placements meets at most two of the three on
@@ -292,49 +308,53 @@ theorem pull_back {rs : List (ParityConstraint C)} {x : C} {p : ParityConstraint
               oddOver ks₀ (fun r => r.odd) = oddOver (k :: rest) (fun r => r.odd))
           same (pulled pmem rmem ksub counts odd (r.counts x))
 
-/-- **One of the two, by elimination.** With equality of claims decided and the claims listed
-without repetition, for every list of constraints either one assignment meets each of them, or a
-selection of them, repetition allowed, contradicts. -/
-theorem met_or_contradicts [DecidableEq C] : ∀ (xs : List C), Distinct xs →
-    ∀ rs : List (ParityConstraint C),
-      (∃ v : C → Bool, ∀ r, r ∈ rs → r.value xs v = r.odd) ∨
-        ∃ ks, (∀ k, k ∈ ks → k ∈ rs) ∧ Contradicts xs ks
-  | [], _, rs => match search (p := fun r : ParityConstraint C => r.odd = false) rs with
-    | .inl ⟨r, mem, odd⟩ => .inr ⟨[r], (fun k found => match k, found with
-        | _, .head _ => mem
-        | _, .tail _ found => nomatch found),
-      (fun _ found => nomatch found), (addParity_false r.odd).trans (true_of_ne_false r.odd odd)⟩
-    | .inr even => .inl ⟨fun _ => false, fun r mem => (even r mem).symm⟩
-  | x :: xs, ⟨fresh, distinct⟩, rs =>
-    match search (p := fun r : ParityConstraint C => r.counts x = false) rs with
-    | .inr uncounted => match met_or_contradicts xs distinct rs with
-      | .inl ⟨v, met⟩ => .inl ⟨v, fun r mem =>
-          show addParity (r.counts x && v x) (r.value xs v) = r.odd from
-            Eq.subst (motive := fun b => addParity (b && v x) (r.value xs v) = r.odd)
-              (uncounted r mem).symm (met r mem)⟩
-      | .inr ⟨ks, sub, even, odd⟩ => .inr ⟨ks, sub, (fun c mem => match c, mem with
-          | _, .head _ => oddOver_false fun k found => uncounted k (sub k found)
-          | c, .tail _ mem => even c mem), odd⟩
-    | .inl ⟨p, pmem, counted⟩ =>
-      have pivot : p.counts x = true := true_of_ne_false _ counted
-      match met_or_contradicts xs distinct (rs.map (eliminate x p)) with
-      | .inl ⟨v', met⟩ =>
-        let v : C → Bool := fun c => if c = x then addParity p.odd (p.value xs v') else v' c
-        have vx : v x = addParity p.odd (p.value xs v') := if_pos rfl
-        have rest : ∀ r : ParityConstraint C, r.value xs v = r.value xs v' := fun r =>
-          oddOver_congr fun (c : C) found => congrArg (r.counts c && ·)
-            (if_neg fun same => fresh (Eq.subst (motive := fun d => d ∈ xs) same found))
-        .inl ⟨v, fun r mem => met_after vx (rest r) (r.counts x) rfl (met _ (mem_map_of mem))⟩
-      | .inr ⟨ks', sub', even', odd'⟩ => match pull_back pmem ks' sub' with
-        | ⟨ks, sub, counts, odd⟩ => .inr ⟨ks, sub, (fun c mem => match c, mem with
-            | _, .head _ => (counts x).trans (oddOver_false fun k found =>
-                match preimage_of_mem_map (sub' k found) with
-                | ⟨r, _, same⟩ => Eq.subst (motive := fun k => k.counts x = false) same
-                    (eliminate_counts pivot r))
-            | c, .tail _ mem => (counts c).trans (even' c mem)),
-          odd.trans odd'⟩
-
 end ParityConstraint
+
+/-! ## Parities as a field -/
+
+/-- **Parities form a field**: they add by parity and multiply by conjunction. -/
+def boolField : DiscreteField Bool where
+  zero := false
+  one := true
+  add := addParity
+  mul := and
+  add_assoc := addParity_assoc
+  zero_add := fun _ => rfl
+  add_zero := addParity_false
+  mul_assoc := fun a b c => by cases a <;> cases b <;> cases c <;> rfl
+  one_mul := fun _ => rfl
+  mul_one := fun a => by cases a <;> rfl
+  zero_mul := fun _ => rfl
+  mul_zero := fun a => by cases a <;> rfl
+  left_distrib := fun a b c => by cases a <;> cases b <;> cases c <;> rfl
+  right_distrib := addParity_and
+  add_comm := fun a b => by cases a <;> cases b <;> rfl
+  mul_comm := fun a b => by cases a <;> cases b <;> rfl
+  neg := fun a => a
+  add_neg := addParity_self
+  inv := fun a => a
+  mul_inv := fun a nz => match a, nz with
+    | true, _ => rfl
+    | false, nz => absurd rfl nz
+  nontrivial := fun h => Bool.noConfusion h
+
+/-- Parities as amounts. -/
+def boolAmounts : Amounts Bool := boolField.amounts
+
+/-- Their total is the parity of the list. -/
+theorem totalOf_bool {α : Type} (f : α → Bool) : ∀ l : List α, boolAmounts.totalOf l f = oddOver l f
+  | [] => rfl
+  | a :: l => congrArg (addParity (f a)) (totalOf_bool f l)
+
+theorem decide_eq_not_addParity : ∀ a b : Bool, decide (a = b) = !(addParity a b)
+  | false, false => rfl
+  | false, true => rfl
+  | true, false => rfl
+  | true, true => rfl
+
+theorem and_true_eq : ∀ b : Bool, (b && true) = b
+  | true => rfl
+  | false => rfl
 
 /-! ## Parity systems -/
 
@@ -384,7 +404,43 @@ theorem contradicts_iff (ks : List K) :
    fun ⟨even, odd⟩ => ⟨fun c mem => (oddOver_map S.constraint (fun r => r.counts c) ks).symm.trans
       (even c mem), (oddOver_map S.constraint (fun r => r.odd) ks).symm.trans odd⟩⟩
 
+/-- **A parity system is a linear system over parities**: a counted claim contributes its value,
+and each context requires its parity. -/
+def toLinear : LinearSystem K C Bool boolAmounts :=
+  ⟨S.claims, S.counts, fun k c g => S.counts k c && g, S.odd,
+   fun k c g counted => congrArg (fun b => b && g) (counted : S.counts k c = false)⟩
+
+theorem toLinear_value (k : K) (v : C → Bool) : S.toLinear.value k v = S.value k v :=
+  totalOf_bool (fun c => S.counts k c && v c) S.claims
+
+theorem toLinear_support (k : K) (v : C → Bool) : S.toLinear.support k v ↔ S.support k v :=
+  ⟨fun h => (S.toLinear_value k v).symm.trans h, fun h => (S.toLinear_value k v).trans h⟩
+
+theorem toLinear_met (k : K) (v : C → Bool) : S.toLinear.met k v = S.met k v :=
+  (congrArg (fun x => decide (x = S.odd k)) (S.toLinear_value k v)).trans
+    (decide_eq_not_addParity (S.value k v) (S.odd k))
+
+/-- A selection of contexts, each read as itself. -/
+def selection (ks : List K) : List (K × Amounts.Additive boolAmounts boolAmounts) :=
+  ks.map fun k => (k, Amounts.Additive.id boolAmounts)
+
 variable {S}
+
+/-- **A contradicting selection is a contradiction of the linear system**, each context read as
+itself. -/
+theorem toLinear_contradicts {ks : List K} (contra : S.Contradicts ks) :
+    S.toLinear.Contradicts (selection ks) :=
+  ⟨fun c mem g =>
+    (Amounts.totalOf_map (M := boolAmounts) (fun k : K => (k, Amounts.Additive.id boolAmounts))
+        (fun w : K × Amounts.Additive boolAmounts boolAmounts => w.2.map (S.toLinear.part w.1 c g))
+        ks).trans
+      ((totalOf_bool (fun k => S.counts k c && g) ks).trans
+        ((oddOver_and (fun k => S.counts k c) g ks).trans
+          (congrArg (fun b => b && g) (contra.1 c mem)))),
+   fun h => Bool.noConfusion (contra.2.symm.trans
+     (((Amounts.totalOf_map (M := boolAmounts) (fun k : K => (k, Amounts.Additive.id boolAmounts))
+        (fun w : K × Amounts.Additive boolAmounts boolAmounts => w.2.map (S.toLinear.target w.1))
+        ks).trans (totalOf_bool S.odd ks)).symm.trans h))⟩
 
 /-- **Every context-free assignment fails an odd number of the contexts of a contradiction.** -/
 theorem unmet_odd {ks : List K} (contra : S.Contradicts ks) (v : C → Bool) :
@@ -402,27 +458,38 @@ theorem unmet_of_contradicts {ks : List K} (contra : S.Contradicts ks) (v : C �
         (unmet_odd contra v))
 
 /-- **No context-free reading lies within the possibilities of every context of a
-contradiction.** -/
+contradiction**, by one call of `LinearSystem.contradicts_noGlobal` on the selection read as
+itself. -/
 theorem contradicts_noGlobal {ks : List K} (contra : S.Contradicts ks) : NoGlobal S.support :=
-  fun ⟨v, all⟩ => match unmet_of_contradicts contra v with
-    | ⟨k, _, unmet⟩ => unmet (all k)
+  fun ⟨v, all⟩ => LinearSystem.contradicts_noGlobal (toLinear_contradicts contra)
+    ⟨v, fun k => (S.toLinear_support k v).mpr (all k)⟩
 
 /-- **A Bell-type bound.** A context-free assignment meets at most `m − 1` of the `m` contexts of
-a contradiction. -/
+a contradiction, by one call of `LinearSystem.met_le`. -/
 theorem met_le {ks : List K} (contra : S.Contradicts ks) (v : C → Bool) :
     total ks (fun k => cond (S.met k v) 1 0) + 1 ≤ ks.length :=
-  even_le_of_odd (unmet_odd contra v)
+  Nat.le_trans (Nat.le_of_eq (congrArg (· + 1)
+      ((total_congr (fun k => congrArg (cond · 1 0) (S.toLinear_met k v).symm) ks).trans
+        (total_map (fun k : K => (k, Amounts.Additive.id boolAmounts))
+          (fun w : K × Amounts.Additive boolAmounts boolAmounts => cond (S.toLinear.met w.1 v) 1 0)
+          ks).symm)))
+    (Nat.le_trans (LinearSystem.met_le (toLinear_contradicts contra) v)
+      (Nat.le_of_eq (length_map _ ks)))
 
 /-- **So does every mixture, on average.** Over a list of context-free assignments counted with
 repetition, the contexts met, together with the number of assignments, are at most `m` for each
-assignment. -/
+assignment: one call of `LinearSystem.mixture_le`. -/
 theorem mixture_le {ks : List K} (contra : S.Contradicts ks) (mix : List (C → Bool)) :
     total mix (fun v => total ks (fun k => cond (S.met k v) 1 0)) + mix.length ≤
       total mix (fun _ => ks.length) :=
-  Nat.le_trans (Nat.le_of_eq
-    ((congrArg (total mix (fun v => total ks fun k => cond (S.met k v) 1 0) + ·)
-      (total_ones mix).symm).trans (total_add _ (fun _ => 1) mix).symm))
-    (total_le mix fun v _ => met_le contra v)
+  Nat.le_trans (Nat.le_of_eq (congrArg (· + mix.length)
+      (total_congr (fun v =>
+        (total_congr (fun k => congrArg (cond · 1 0) (S.toLinear_met k v).symm) ks).trans
+          (total_map (fun k : K => (k, Amounts.Additive.id boolAmounts))
+            (fun w : K × Amounts.Additive boolAmounts boolAmounts =>
+              cond (S.toLinear.met w.1 v) 1 0) ks).symm) mix)))
+    (Nat.le_trans (LinearSystem.mixture_le (toLinear_contradicts contra) mix)
+      (Nat.le_of_eq (total_congr (fun _ => length_map _ ks) mix)))
 
 /-- **Readings in context meet every context that can be met alone.** Where each context of a
 selection is given an assignment within its possibilities, reading each context by its own
@@ -449,17 +516,48 @@ theorem lift_selection {all : List K} : ∀ rs : List (ParityConstraint C),
         show S.constraint k :: ks.map S.constraint = r :: rest from
           congr (congrArg List.cons image) same⟩
 
+/-- The contexts of a weighted selection weighted `true`. -/
+def trueEntries : List (K × Bool) → List K
+  | [] => []
+  | (k, true) :: ws => k :: trueEntries ws
+  | (_, false) :: ws => trueEntries ws
+
+theorem trueEntries_sum (f : K → Bool) : ∀ ws : List (K × Bool),
+    boolAmounts.totalOf ws (fun w => w.2 && f w.1) = oddOver (trueEntries ws) f
+  | [] => rfl
+  | (k, true) :: ws => congrArg (addParity (f k)) (trueEntries_sum f ws)
+  | (_, false) :: ws => trueEntries_sum f ws
+
+theorem trueEntries_sub {P : K → Prop} :
+    ∀ {ws : List (K × Bool)}, (∀ w, w ∈ ws → P w.1) → ∀ k, k ∈ trueEntries ws → P k
+  | [], _, _, mem => nomatch mem
+  | (k, true) :: ws, sub, j, mem => match j, (show j ∈ k :: trueEntries ws from mem) with
+    | _, .head _ => sub (k, true) (.head ws)
+    | j, .tail _ found => trueEntries_sub (fun w found' => sub w (.tail _ found')) j found
+  | (_, false) :: _, sub, j, mem => trueEntries_sub (fun w found => sub w (.tail _ found)) j mem
+
 /-- **The parity law: a context-free reading or a contradiction.** With equality of claims
 decided and the claims listed without repetition, for every list of contexts either a
-context-free assignment meets every context in it, or a selection of its contexts contradicts. -/
+context-free assignment meets every context in it, or a selection of its contexts contradicts.
+It is one call of `DiscreteField.global_or_contradicts` at two values (`boolField`): the selection
+keeps the contexts weighted `true`. -/
 theorem global_or_contradicts [DecidableEq C] (distinct : Distinct S.claims) (all : List K) :
     (∃ v : C → Bool, ∀ k, k ∈ all → S.support k v) ∨
       ∃ ks, (∀ k, k ∈ ks → k ∈ all) ∧ S.Contradicts ks :=
-  match ParityConstraint.met_or_contradicts S.claims distinct (all.map S.constraint) with
-  | .inl ⟨v, met⟩ => .inl ⟨v, fun _ mem => met _ (mem_map_of mem)⟩
-  | .inr ⟨rs, sub, contra⟩ => match S.lift_selection rs sub with
-    | ⟨ks, ksub, same⟩ => .inr ⟨ks, ksub, (S.contradicts_iff ks).mpr
-        (Eq.subst (motive := fun l => ParityConstraint.Contradicts S.claims l) same.symm contra)⟩
+  match boolField.global_or_contradicts S.claims distinct S.counts S.odd all with
+  | .inl ⟨v, met⟩ => .inl ⟨v, fun k mem =>
+      (totalOf_bool (fun c => S.counts k c && v c) S.claims).symm.trans (met k mem)⟩
+  | .inr ⟨ws, sub, ann, nz⟩ => .inr ⟨trueEntries ws, trueEntries_sub sub,
+      fun c mem => (oddOver_congr fun k _ => (and_true_eq (S.counts k c)).symm).trans
+        ((trueEntries_sum (fun k => S.counts k c && true) ws).symm.trans
+          ((Amounts.totalOf_map (M := boolAmounts) (fun w : K × Bool => (w.1, boolField.scale w.2))
+              (fun w : K × Amounts.Additive boolAmounts boolAmounts =>
+                w.2.map ((boolField.system S.claims S.counts S.odd).part w.1 c true)) ws).symm.trans
+            (ann c mem true))),
+      true_of_ne_false _ fun h => nz
+        ((Amounts.totalOf_map (M := boolAmounts) (fun w : K × Bool => (w.1, boolField.scale w.2))
+            (fun w : K × Amounts.Additive boolAmounts boolAmounts => w.2.map (S.odd w.1)) ws).trans
+          ((trueEntries_sum S.odd ws).trans h))⟩
 
 /-- So, with the contexts listed, no context-free reading lies within every context's
 possibilities exactly where a selection of contexts contradicts. -/
@@ -486,6 +584,24 @@ theorem glues_iff [DecidableEq C] (distinct : Distinct S.claims) {all : List K}
     | .inr ⟨ks, _, contra⟩ => absurd ⟨ks, contra⟩ none⟩
 
 end ParitySystem
+
+namespace ParityConstraint
+
+variable {C : Type}
+
+/-- **One of the two, for a list of constraints.** With equality of claims decided and the claims
+listed without repetition, for every list of constraints either one assignment meets each of them,
+or a selection of them, repetition allowed, contradicts: `ParitySystem.global_or_contradicts` at
+the system whose contexts are the constraints themselves. -/
+theorem met_or_contradicts [DecidableEq C] : ∀ (xs : List C), Distinct xs →
+    ∀ rs : List (ParityConstraint C),
+      (∃ v : C → Bool, ∀ r, r ∈ rs → r.value xs v = r.odd) ∨
+        ∃ ks, (∀ k, k ∈ ks → k ∈ rs) ∧ Contradicts xs ks :=
+  fun xs distinct rs =>
+    ParitySystem.global_or_contradicts
+      (⟨xs, fun r => r.counts, fun r => r.odd⟩ : ParitySystem (ParityConstraint C) C) distinct rs
+
+end ParityConstraint
 
 /-! ## Specker's three boxes -/
 

@@ -1,0 +1,451 @@
+{
+ "lane": "lob",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/overlay/Becoming/LobFrame.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/overlay/Becoming/LobDerivability.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/overlay/Becoming/ModalAgents.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/build-r2.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/build-r2-1.log",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/lister/LobLister.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/lister/lister-out.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/lister/BelowCheck.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/lister/BelowCheck-out.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/lob/prev-round1/"
+ ],
+ "modules": [
+  "Becoming.LobFrame",
+  "Becoming.LobDerivability",
+  "Becoming.ModalAgents"
+ ],
+ "theorems": [
+  {
+   "name": "four_of_lobAt",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ P, LobAt R P x) → Box R Q x → Box R (Box R Q) x",
+   "calls": ""
+  },
+  {
+   "name": "lobAt_of_frame",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ y z, R x y → R y z → R x z) → «尽» R «一» x → ∀ P, LobAt R P x",
+   "calls": ""
+  },
+  {
+   "name": "lobAt_iff",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ P : S → Prop, LobAt R P x) ↔ ((∀ y z, R x y → R y z → R x z) ∧ «尽» R «一» x), where LobAt R P x := Box R (fun y => Box R P y → P y) x → Box R P x",
+   "calls": ""
+  },
+  {
+   "name": "lob_iff_frame",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ P x, LobAt R P x) ↔ ((∀ x y z, R x y → R y z → R x z) ∧ ∀ x, «尽» R «一» x)",
+   "calls": "Becoming.«诸承闭当且仅当传递» (a seating: lobAt_iff also gives it)"
+  },
+  {
+   "name": "yan_of_line",
+   "module": "Becoming.LobFrame",
+   "statement": "s 0 = x → (∀ n, «续» R L (s n) (s (n + 1))) → «延» R L x (Becoming.run_yan is its case, by recognition)",
+   "calls": ""
+  },
+  {
+   "name": "ends_no_line",
+   "module": "Becoming.LobFrame",
+   "statement": "«尽» R L x → s 0 = x → ¬ ∀ n, «续» R L (s n) (s (n + 1))",
+   "calls": "Becoming.«延尽不并»"
+  },
+  {
+   "name": "xi_no_line",
+   "module": "Becoming.LobFrame",
+   "statement": "«息» R E x → s 0 = x → ¬ ∀ n, «复生至» R E (s n) (s (n + 1))",
+   "calls": "Becoming.«生生不息», Becoming.«生生即延»"
+  },
+  {
+   "name": "lobAt_no_chain",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ P, LobAt R P x) → s 0 = x → ¬ ∀ n, R (s n) (s (n + 1))",
+   "calls": ""
+  },
+  {
+   "name": "lobAt_irrefl",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ P, LobAt R P x) → ¬ R x x",
+   "calls": ""
+  },
+  {
+   "name": "lob_fails_at_loop",
+   "module": "Becoming.LobFrame",
+   "statement": "¬ ∀ P : Unit → Prop, LobAt (fun _ _ => True) P ()",
+   "calls": ""
+  },
+  {
+   "name": "lob_excludes_reflexive",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ P, LobAt R P s) → (∀ P, Box R P s → P s) → False (pointwise; the global form is the stock T-correspondence at s)",
+   "calls": ""
+  },
+  {
+   "name": "ends_reach_of_ends",
+   "module": "Becoming.LobFrame",
+   "statement": "«尽» R L x → «尽» («相续» R L) «一» x",
+   "calls": ""
+  },
+  {
+   "name": "ends_reach_iff",
+   "module": "Becoming.LobFrame",
+   "statement": "«尽» («相续» R L) «一» x ↔ «尽» R L x",
+   "calls": "Becoming.«尽之拉回»"
+  },
+  {
+   "name": "lobAt_reach_iff_ends",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ P, LobAt («相续» R L) P x) ↔ «尽» R L x",
+   "calls": "Becoming.«及之传递»"
+  },
+  {
+   "name": "not_lobAt_of_goes_on",
+   "module": "Becoming.LobFrame",
+   "statement": "«延» R L x → ¬ ∀ P, LobAt («相续» R L) P x",
+   "calls": "Becoming.«延尽不并»"
+  },
+  {
+   "name": "xi_iff_lobAt",
+   "module": "Becoming.LobFrame",
+   "statement": "«息» R E x ↔ ∀ P, LobAt («相续» («复生至» R E) «一») P x",
+   "calls": "Becoming.«息即尽»"
+  },
+  {
+   "name": "lob_or_goes_on_iff_em",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ (β : Type) (R L : «际» β) (x : β), «延» R L x ∨ ∀ P, LobAt («相续» R L) P x) ↔ ∀ P : Prop, P ∨ ¬ P (corollary)",
+   "calls": "Becoming.«延尽之定当且仅当排中»"
+  },
+  {
+   "name": "lob_rule_iff",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ P : S → Prop, (∀ y, Box R P y → P y) → P x) ↔ «尽» R «一» x (helper: «尽» induction at x with its converse; now pointwise)",
+   "calls": ""
+  },
+  {
+   "name": "chain_ends_c",
+   "module": "Becoming.LobFrame",
+   "statement": "«尽» Chain «一» Three.c",
+   "calls": ""
+  },
+  {
+   "name": "chain_ends_b",
+   "module": "Becoming.LobFrame",
+   "statement": "«尽» Chain «一» Three.b",
+   "calls": ""
+  },
+  {
+   "name": "chain_ends_a",
+   "module": "Becoming.LobFrame",
+   "statement": "«尽» Chain «一» Three.a (Chain: a→b, b→c)",
+   "calls": ""
+  },
+  {
+   "name": "lob_fails_nontransitive",
+   "module": "Becoming.LobFrame",
+   "statement": "¬ ∀ P, LobAt Chain P Three.a",
+   "calls": ""
+  },
+  {
+   "name": "lob_rule_without_axiom",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ P : Three → Prop, (∀ y, Box Chain P y → P y) → ∀ y, P y) ∧ ¬ ∀ P, LobAt Chain P Three.a",
+   "calls": ""
+  },
+  {
+   "name": "fan_ends_d",
+   "module": "Becoming.LobFrame",
+   "statement": "«尽» Fan «一» Four.d",
+   "calls": ""
+  },
+  {
+   "name": "fan_ends_c",
+   "module": "Becoming.LobFrame",
+   "statement": "«尽» Fan «一» Four.c",
+   "calls": ""
+  },
+  {
+   "name": "fan_ends_b",
+   "module": "Becoming.LobFrame",
+   "statement": "«尽» Fan «一» Four.b",
+   "calls": ""
+  },
+  {
+   "name": "fan_ends_a",
+   "module": "Becoming.LobFrame",
+   "statement": "«尽» Fan «一» Four.a (Fan: ab, ac, ad, bc, cd)",
+   "calls": ""
+  },
+  {
+   "name": "lob_at_without_global_trans",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ P, LobAt Fan P Four.a) ∧ ¬ (∀ y z, Fan Four.b y → Fan y z → Fan Four.b z) ∧ ¬ ∀ P, LobAt Fan P Four.b",
+   "calls": ""
+  },
+  {
+   "name": "modalized_fixed_unique",
+   "module": "Becoming.LobFrame",
+   "statement": "Modalized R F → (∀ y, K y ↔ F K y) → (∀ y, K' y ↔ F K' y) → «尽» R «一» x → (K x ↔ K' x)",
+   "calls": ""
+  },
+  {
+   "name": "ends_box_fixed",
+   "module": "Becoming.LobFrame",
+   "statement": "«尽» R «一» y ↔ Box R («尽» R «一») y",
+   "calls": ""
+  },
+  {
+   "name": "fixed_unique_iff_ends",
+   "module": "Becoming.LobFrame",
+   "statement": "(∀ F, Modalized R F → ∀ K K', (∀ y, K y ↔ F K y) → (∀ y, K' y ↔ F K' y) → (K x ↔ K' x)) ↔ «尽» R «一» x (now pointwise)",
+   "calls": ""
+  },
+  {
+   "name": "ends_below",
+   "module": "Becoming.LobFrame",
+   "statement": "∀ n, «尽» Below «一» n, Below n m := m < n",
+   "calls": ""
+  },
+  {
+   "name": "ends_ranked",
+   "module": "Becoming.LobFrame",
+   "statement": "∀ (rank : S → Nat) x, «尽» (Ranked rank) «一» x, Ranked rank x y := rank y < rank x",
+   "calls": "Becoming.«尽之拉回»"
+  },
+  {
+   "name": "approx_settles",
+   "module": "Becoming.LobFrame",
+   "statement": "Modalized (Ranked rank) F → ∀ x j k, rank x < j → rank x < k → (approx F j x ↔ approx F k x)",
+   "calls": ""
+  },
+  {
+   "name": "modalized_fixed_exists",
+   "module": "Becoming.LobFrame",
+   "statement": "Modalized (Ranked rank) F → ∀ x, approx F (rank x + 1) x ↔ F (fun y => approx F (rank y + 1) y) x",
+   "calls": ""
+  },
+  {
+   "name": "modalized_fixed_iff_approx",
+   "module": "Becoming.LobFrame",
+   "statement": "Modalized (Ranked rank) F → ((∀ x, K x ↔ F K x) ↔ ∀ x, K x ↔ approx F (rank x + 1) x)",
+   "calls": ""
+  },
+  {
+   "name": "syl",
+   "module": "Becoming.LobDerivability",
+   "statement": "Derivability imp box Prov → Prov (imp a b) → Prov (imp b c) → Prov (imp a c)",
+   "calls": ""
+  },
+  {
+   "name": "lob_of_fixed",
+   "module": "Becoming.LobDerivability",
+   "statement": "Derivability imp box Prov → Prov (imp ψ (imp (box ψ) P)) → Prov (imp (imp (box ψ) P) ψ) → Prov (imp (box P) P) → Prov P",
+   "calls": ""
+  },
+  {
+   "name": "trust_iff_proved",
+   "module": "Becoming.LobDerivability",
+   "statement": "Derivability … → Prov (imp ψ (imp (box ψ) P)) → Prov (imp (imp (box ψ) P) ψ) → (Prov (imp (box P) P) ↔ Prov P)",
+   "calls": ""
+  },
+  {
+   "name": "lob_moves",
+   "module": "Becoming.LobDerivability",
+   "statement": "Derivability … → Prov (imp (box P) P) → ¬ Prov P → Kernel.Diagonal.Moves (ProvEq imp Prov) (fun s => imp (box s) P)",
+   "calls": ""
+  },
+  {
+   "name": "diagonal_unrepresentable",
+   "module": "Becoming.LobDerivability",
+   "statement": "Derivability … → Prov (imp (box P) P) → ¬ Prov P → ¬ Kernel.Diagonal.Says (ProvEq imp Prov) sub (Kernel.Diagonal.gap (fun s => imp (box s) P) sub)",
+   "calls": "Becoming.Kernel.Diagonal.gap_unsaid"
+  },
+  {
+   "name": "prop_derivability",
+   "module": "Becoming.LobDerivability",
+   "statement": "Derivability (fun a b : Prop => a → b) id id",
+   "calls": ""
+  },
+  {
+   "name": "curry_of_lob",
+   "module": "Becoming.LobDerivability",
+   "statement": "(C ↔ (C → Q)) → Q, as lob_of_fixed prop_derivability h.mp h.mpr id (statement of Generative.ReflectiveIdentity.curry_fixed_point, by recognition)",
+   "calls": ""
+  },
+  {
+   "name": "frame_derivability_iff",
+   "module": "Becoming.LobDerivability",
+   "statement": "Derivability (fun a b x => a x → b x) (Kernel.Modal.Box R) (fun a => ∀ x, a x) ↔ ∀ x y z, R x y → R y z → R x z",
+   "calls": "Becoming.«诸承闭当且仅当传递», Becoming.«传递则承闭»"
+  },
+  {
+   "name": "not_both",
+   "module": "Becoming.LobDerivability",
+   "statement": "∀ b : Bool, b = true → (!b) = true → False",
+   "calls": ""
+  },
+  {
+   "name": "of_not_next",
+   "module": "Becoming.LobDerivability",
+   "statement": "∀ b : Bool, ((!b) = true → False) → b = true",
+   "calls": ""
+  },
+  {
+   "name": "lob_needs_four",
+   "module": "Becoming.LobDerivability",
+   "statement": "successor frame, validity as Prov: mp, weaken, share, nec, dist hold; ∃ ψ Löb sentence for False; Prov (box False ⇒ False); ¬ Prov False; ¬ ∀ a, Prov (imp (bx a) (bx (bx a))) (last by lob_of_fixed)",
+   "calls": ""
+  },
+  {
+   "name": "trust_without_necessitation",
+   "module": "Becoming.LobDerivability",
+   "statement": "box := fun _ => False on Prop: mp, weaken, share, dist, four hold; every P has a Löb sentence and box P → P; ¬ False; ¬ ∀ a, a → box a",
+   "calls": ""
+  },
+  {
+   "name": "fairPair_cooperates",
+   "module": "Becoming.ModalAgents",
+   "statement": "FairPair a b → ∀ n, a n ∧ b n (FairPair' R a b: a n ↔ Box R b n, b n ↔ Box R a n; FairPair := FairPair' Below)",
+   "calls": ""
+  },
+  {
+   "name": "pairStep_modalized",
+   "module": "Becoming.ModalAgents",
+   "statement": "Modalized (Ranked Prod.snd) pairStep",
+   "calls": ""
+  },
+  {
+   "name": "pairPred_fixed",
+   "module": "Becoming.ModalAgents",
+   "statement": "FairPair a b → ∀ q, pairPred a b q ↔ pairStep (pairPred a b) q",
+   "calls": ""
+  },
+  {
+   "name": "fairPair_unique",
+   "module": "Becoming.ModalAgents",
+   "statement": "FairPair a b → FairPair a' b' → ∀ n, (a n ↔ a' n) ∧ (b n ↔ b' n)",
+   "calls": ""
+  },
+  {
+   "name": "fairPair_iff",
+   "module": "Becoming.ModalAgents",
+   "statement": "FairPair a b ↔ ∀ n, a n ∧ b n",
+   "calls": ""
+  },
+  {
+   "name": "fairBot_vs_defectBot",
+   "module": "Becoming.ModalAgents",
+   "statement": "(∀ n, a n ↔ Box Below (fun _ => False) n) → a 0 ∧ ∀ n, ¬ a (n + 1)",
+   "calls": ""
+  },
+  {
+   "name": "fairBot_vs_cooperateBot",
+   "module": "Becoming.ModalAgents",
+   "statement": "(∀ n, a n ↔ Box Below (fun _ => True) n) → ∀ n, a n",
+   "calls": ""
+  },
+  {
+   "name": "prudentBot_vs_defectBot",
+   "module": "Becoming.ModalAgents",
+   "statement": "(∀ n, d n ↔ (Box Below ⊥ n ∧ Box Below (fun m => ¬ Box Below ⊥ m → True) n)) → d 0 ∧ ∀ n, ¬ d (n + 1)",
+   "calls": ""
+  },
+  {
+   "name": "prudentBot_vs_cooperateBot",
+   "module": "Becoming.ModalAgents",
+   "statement": "(∀ n, p n ↔ (Box Below ⊤ n ∧ Box Below (fun m => ¬ Box Below ⊥ m → False) n)) → p 0 ∧ p 1 ∧ ∀ n, ¬ p (n + 2)",
+   "calls": ""
+  },
+  {
+   "name": "prudentBot_pair_cooperates",
+   "module": "Becoming.ModalAgents",
+   "statement": "(d: PrudentBot-vs-DefectBot equation) → ((∀ n, p n ↔ (Box Below p n ∧ Box Below (fun m => ¬ Box Below ⊥ m → ¬ d m) n)) ↔ ∀ n, p n)",
+   "calls": ""
+  },
+  {
+   "name": "prudentBot_fairBot_cooperate",
+   "module": "Becoming.ModalAgents",
+   "statement": "(∀ n, fd n ↔ Box Below ⊥ n) → (((∀ n, p n ↔ Box Below f n ∧ Box Below (fun m => ¬ Box Below ⊥ m → ¬ fd m) n) ∧ ∀ n, f n ↔ Box Below p n) ↔ ∀ n, p n ∧ f n)",
+   "calls": ""
+  },
+  {
+   "name": "reflexive_fairPair_two",
+   "module": "Becoming.ModalAgents",
+   "statement": "FairPair' (fun _ _ : Unit => True) (fun _ => True) (fun _ => True) ∧ FairPair' (fun _ _ : Unit => True) (fun _ => False) (fun _ => False)",
+   "calls": ""
+  }
+ ],
+ "build": {
+  "runs": 3,
+  "unclean": "[] for all three modules (one scratch build, clean the first time)",
+  "with_axioms": "{} for Becoming.LobFrame (36 theorems, 45 declarations), Becoming.LobDerivability (12, 16), Becoming.ModalAgents (12, 16)",
+  "theorem_count": 60,
+  "mathlib_clean": "n/a: no Mathlib-side file in this lane"
+ },
+ "tests": [
+  {
+   "test": "(1) lobAt_iff, exact frozen statement over Kernel.Modal.Box; unclean [], with_axioms {}",
+   "result": "passed",
+   "why": "The statement is unchanged and both directions are constructive."
+  },
+  {
+   "test": "(2) chain_ends_a with lob_fails_nontransitive; lobAt_irrefl and its Unit instance lob_fails_at_loop",
+   "result": "passed",
+   "why": "All compile. lob_rule_without_axiom adds that on Chain Löb's rule is sound while the axiom fails at a."
+  },
+  {
+   "test": "(3) joins by proof term: xi_iff_lobAt, lobAt_reach_iff_ends, lob_or_goes_on_iff_em, curry_of_lob, diagonal_unrepresentable, fairPair_cooperates via lob_rule_iff",
+   "result": "met-by-construction",
+   "why": "The lister confirms every call. Most are routes that cannot fail (the reader's point). lob_or_goes_on_iff_em is a genuine corollary."
+  },
+  {
+   "test": "(4) lob_needs_four (parity Löb sentence for False) and trust_without_necessitation",
+   "result": "passed",
+   "why": "Both compile. lob_needs_four now also proves ¬four, through lob_of_fixed."
+  },
+  {
+   "test": "(5) fixed_unique_iff_ends → with F := Box R, True and «尽» R «一»",
+   "result": "passed",
+   "why": "The same route as before, now pointwise at x. The lister shows it uses ends_box_fixed."
+  },
+  {
+   "test": "(6) lob_iff_frame calls «诸承闭当且仅当传递»; lob_excludes_reflexive calls «诸承在内当且仅当自反»",
+   "result": "narrowed",
+   "why": "The first call stands, and its docstring calls it a seating. The second was dropped: the pointwise form needs only lobAt_irrefl. The 4-correspondence join now does real work in frame_derivability_iff, which calls «诸承闭当且仅当传递» and «传递则承闭»."
+  },
+  {
+   "test": "(7) lob_at_without_global_trans on Fan",
+   "result": "passed",
+   "why": "Löb holds at a, and transitivity and Löb both fail at its successor b."
+  },
+  {
+   "test": "(8) ends_no_line calls «延尽不并»; lobAt_no_chain calls ends_no_line",
+   "result": "passed",
+   "why": "The lister confirms both, now through yan_of_line. The routing half is met by construction."
+  },
+  {
+   "test": "(9) PrudentBot theorems and the two premise witnesses as written",
+   "result": "passed",
+   "why": "The values are unchanged. The two cooperation theorems are now iffs, with the frozen forms as their → halves. lob_needs_four has one added conjunct."
+  },
+  {
+   "test": "(10) modalized_fixed_exists and modalized_fixed_iff_approx with with_axioms {}",
+   "result": "passed",
+   "why": "Both are now stated for any ranked frame, with modalized_fixed_iff_approx as an iff. lister/BelowCheck.lean compiles both at rank := id on Below."
+  },
+  {
+   "test": "(11) fairPair_unique calls modalized_fixed_unique",
+   "result": "met-by-construction",
+   "why": "The call is present, but the theorem also follows at once from fairPair_cooperates. The docstring says so."
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "F1 taken: fixed_unique_iff_ends and lob_rule_iff are now pointwise at x, with the same proof terms. Their global forms are ∀-lifts and are not written; this follows the critic's own reason for cutting trust_all_proves_all.\nF2 taken: the header is corrected to say PrudentBot does not reward unconditional cooperation. fairBot_vs_cooperateBot is added as the contrast.\nF3 taken: frame_derivability is replaced by frame_derivability_iff. Its → direction calls «诸承闭当且仅当传递», and its four field calls «传递则承闭».\nF4 taken in part: existence and uniqueness are generalized to every ranked frame (Ranked rank, ends_ranked through «尽之拉回»). Determinacy of every modalized pair is therefore modalized_fixed_iff_approx at rank := Prod.snd; a separate pair_fixed_unique would be a contentless instance. Depth2 and ends_depth2 are folded into this. fairPair_unique is kept with an honest docstring.\nF5 taken: lob_excludes_reflexive is now pointwise and proved by lobAt_irrefl. The stock T call was a seating and is dropped; the docstring names that stock law as the global form. lob_iff_frame keeps its call and is told as a seating.\nF6 taken in part: prudentBot_pair_cooperates and prudentBot_fairBot_cooperate are now iffs (exactly one solution, mutual cooperation). Decidable evaluation was left; the docstring says the values are proved by hand.\nF7 taken: modalized_fixed_iff_approx is now an iff.\nF8 taken: yan_of_line is extracted and ends_no_line goes through it. The docstring points to run_yan as its case and to «尽则不屡». Rewiring run_yan is owed in GrammarMap, which this lane may not edit. xi_no_line, through «生生不息», fills the 息 half of L-09.\nF9 taken: (a) lob_rule_without_axiom; (b) folded into lob_at_without_global_trans as a third conjunct.\nF10 taken: ¬four is added, proved by lob_of_fixed.\nF11: proves_consistency_proves_bot is removed (it was lob_of_fixed renamed); its reading now sits in lob_of_fixed's docstring. curry_of_lob, diagonal_unrepresentable and lob_or_goes_on_iff_em are kept, as the critic decided.",
+ "stacked_on": "",
+ "doubts": "- Several kept names now carry stronger statements:\n  - fixed_unique_iff_ends and lob_rule_iff are pointwise;\n  - the two PrudentBot cooperation theorems are iffs;\n  - lob_at_without_global_trans and lob_needs_four each have one more conjunct.\n  Any reference to these by name now points at the stronger form.\n- Test (6) is narrowed on purpose: lob_excludes_reflexive no longer calls the stock law.\n- Below as the rank := id case is checked only in a scratch file, not inside the module.\n- The run_yan rewiring is owed.\n- The converse, from no infinite chain to «尽», is not stated.\n- Scratch builds are not receipts.\n- The PA reading of ModalAgents rests on cited completeness results.\n- LobDerivability now imports CommonResponse.",
+ "report": "The push round covered all 11 findings. All three core leaf modules are Init-only with 0 axioms and 60 theorems. One scratch build came out clean on the first try: unclean [] and with_axioms {} for each module.\n\nPushed to their end forms:\n- fixed_unique_iff_ends and lob_rule_iff are now pointwise at x. Their global forms are ∀-lifts and are not written.\n- modalized_fixed_iff_approx is now an iff: a modalized self-reading has exactly one fixed point, the iterate.\n- Existence and uniqueness now hold on every ranked frame (Ranked rank; ends_ranked through «尽之拉回»). The depth frame and the Bool × Nat pair frame are both cases. So every modalized pair of agents has exactly one joint outcome.\n- frame_derivability_iff: the kernel box meets the derivability conditions exactly on transitive frames. Both directions call the stock 4-correspondence («诸承闭当且仅当传递», «传递则承闭»).\n- The two PrudentBot cooperation theorems are iffs: exactly one solution, mutual cooperation.\n- lob_needs_four now also proves that four fails, through lob_of_fixed.\n\nNew joins:\n- yan_of_line: a line gives «延», with run_yan as its case by recognition. ends_no_line now goes through it.\n- xi_no_line, through «生生不息» and «生生即延», fills the 息 half of LOGIC.md L-09.\n\nNew witnesses:\n- lob_rule_without_axiom: Löb's rule holds on Chain while the axiom fails.\n- On Fan, Löb holds at a but fails at its successor b: pointwise Löb is not inherited.\n\nCorrected or removed:\n- The ModalAgents header now says PrudentBot does not reward unconditional cooperation. fairBot_vs_cooperateBot is added as the contrast.\n- lob_excludes_reflexive is now pointwise and needs only lobAt_irrefl. Its stock call was a seating and is dropped.\n- proves_consistency_proves_bot was lob_of_fixed renamed and is removed; its reading is in lob_of_fixed's docstring.\n\nChecks run (3 Lean runs this round, 11 in the lane):\n- the scratch build of the three modules;\n- the lister on the final bytes, which confirms every call claimed;\n- a scratch file showing that Below is the rank := id case.\n\nThe overlay files' sha256 equals the built copies'. The first round's files are kept in prev-round1/.\n\nTest results:\n- Passed: (1), (2), (4), (5), (7), (8), (9) and (10).\n- Met by construction: (3) and (11).\n- Narrowed: (6).\n\nNo core run, gate or full suite was run; they are deferred, as the brief says. No statement was found false."
+}

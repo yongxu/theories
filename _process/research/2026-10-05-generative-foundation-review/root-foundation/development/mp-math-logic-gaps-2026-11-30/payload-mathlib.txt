@@ -1,0 +1,46 @@
+Row MP payload: the three placed Mathlib-side files, compiled from the main checkout by worktree path
+main checkout HEAD: 29ffac26335657a7965e28957cea2bd9fbdf689b
+worktree HEAD: f76e223f1470d78f672c6d7e6a35b6798547764a
+command: /Users/ren/theories/tmp/round-a-1129/leanq.sh lake +leanprover/lean4:v4.30.0-rc2 env lean <file>
+started: 2026-11-30T06:15:13Z
+
+== warning/FoldBifurcation.lean
+sha256: fe3c4de30a6731178aa47f0f51bec87b1e9656d8b04a7a738e5b27c85fafba8c
+exit: 0
+seconds: 19
+output lines: 0
+
+== representation/Representation/Perron.lean
+sha256: 4674c4b0f87f9eeaf275a02d4a8c26fa52eec37383e2c5e340259bf1edee6d0e
+exit: 0
+seconds: 15
+output lines: 0
+
+== consequence-duality/DualGluing.lean
+sha256: 6ce72a9de5de2343f68547fe0bbd14d3d2a71a1b8fe34e3939ef9a398f6852a6
+exit: 0
+seconds: 4
+output lines: 0
+
+finished: 2026-11-30T06:15:51Z
+
+Rerun after the readers' fixes (docstring edits only: Perron's rate_is_spectral_radius, and the stock
+docstring of Representation.rate), same command from the main checkout, at about 06:39Z (main checkout HEAD
+read just after the run: 3c9ffd7a24d6b5d8f3b771035d75df127a59d0ff):
+
+== representation/Representation/Perron.lean
+sha256: 63cdfcfef2ed95cc61e2619fc90aa00a89ba45925fc8d5dbc2d40595208d1827
+exit: 0
+seconds: 10
+output lines: 0
+
+== representation/Representation.lean
+sha256: c55dceabfd41ac5f0a7db9644c4387498df043410ae8a523d3dda79563819955
+exit: 0
+seconds: 5
+output lines: 0
+
+FoldBifurcation.lean and DualGluing.lean are unchanged since the first run (sha256 as above).
+Each file was compiled against the main checkout's built oleans, so Perron was checked against main's
+Representation olean, not the edited source; the edit to Representation.lean is in a docstring, and
+that file was compiled on its own.

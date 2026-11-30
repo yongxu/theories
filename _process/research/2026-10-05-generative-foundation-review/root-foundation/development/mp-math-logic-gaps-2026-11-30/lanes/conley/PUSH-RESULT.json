@@ -1,0 +1,197 @@
+{
+ "lane": "conley",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/conley/overlay/Becoming/ConleySplit.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/conley/build-ConleySplit.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/conley/Calls.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/conley/calls.out",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/conley/run11.out"
+ ],
+ "modules": [
+  "Becoming.ConleySplit"
+ ],
+ "theorems": [
+  {
+   "name": "level_where_undone",
+   "module": "Becoming.ConleySplit",
+   "statement": "For any process P and V : S → Nat never rising along steps, Reach P x y → Reach P y x → V y = V x; no list, no decision.",
+   "calls": "Invariant.reach"
+  },
+  {
+   "name": "level_where_returns",
+   "module": "Becoming.ConleySplit",
+   "statement": "(frozen) mono : ∀ x, V (T x) ≤ V x and Law.Returns T x give V (T x) = V x; case of level_where_undone at Law.process T.",
+   "calls": "level_where_undone, law_returns_iff_reach, Reach.of_step"
+  },
+  {
+   "name": "firstFrom / firstFrom_first / first_unique",
+   "module": "Becoming.ConleySplit",
+   "statement": "Search over Acc (Onward.Later p) start returns the first place ≥ start where p passes; two first places of one property are equal.",
+   "calls": "Onward.Later, ListTests.false_of_not_true"
+  },
+  {
+   "name": "entry_split",
+   "module": "Becoming.ConleySplit",
+   "statement": "Decided absorbing target met by every course within n steps: hitTime (n+1) is ≤ n, never rises, 0 exactly on the target, falls exactly off it.",
+   "calls": "Lasting.hitTime_of_reaches, hitTime_lowers, reaches_iff_orbit"
+  },
+  {
+   "name": "entry_split_iff",
+   "module": "Becoming.ConleySplit",
+   "statement": "Decided absorbing target: (∀ s, ∃ k ≤ n, target (orbit s k)) ↔ ∃ V, V ≤ n ∧ never rises ∧ (V x = 0 ↔ target x) ∧ (falls ↔ ¬ target x).",
+   "calls": "entry_split, Lasting.orbit_reaches_iff_variant"
+  },
+  {
+   "name": "meets_iff_falls",
+   "module": "Becoming.ConleySplit",
+   "statement": "Decided target, no absorbing, no bound: (∀ s, ∃ k, target (orbit next s k)) ↔ ∃ V : S → Nat, ∀ x, ¬ target x → V (next x) < V x.",
+   "calls": "entryAt_off, Lasting.orbit_reaches_iff_variant"
+  },
+  {
+   "name": "first_entry_split / entry_split_iff_eventually",
+   "module": "Becoming.ConleySplit",
+   "statement": "Decided absorbing target: every course meets it ↔ ∃ V never rising, 0 exactly on it, falling exactly off it; V is the first entry (entryAt).",
+   "calls": "entryAt_first, entryAt_zero_iff, entryAt_off, meets_iff_falls, Onward.acc_below (in entry_accessible)"
+  },
+  {
+   "name": "entry_descends / entry_time",
+   "module": "Becoming.ConleySplit",
+   "statement": "Off the target the bounded count falls by exactly one; a configuration counted m is in the target at step m and at no earlier step.",
+   "calls": "Lasting.hitTime_stable, Law.orbit_shift"
+  },
+  {
+   "name": "returning_split",
+   "module": "Becoming.ConleySplit",
+   "statement": "(frozen, verbatim) DecidableEq S, every x listed: returnRank ≤ |all|, never rises, = 0 ↔ Law.Returns T x, falls ↔ ¬ Law.Returns T x.",
+   "calls": "entry_split, Law.returning_absorbing, Law.enters_returning_within, Law.returns_iff_reachable_count (returnsDecided)"
+  },
+  {
+   "name": "returnRank_entry",
+   "module": "Becoming.ConleySplit",
+   "statement": "The course returns at step returnRank x and at no earlier step.",
+   "calls": "entry_time, returning_split"
+  },
+  {
+   "name": "returnRank_bound",
+   "module": "Becoming.ConleySplit",
+   "statement": "returnRank x ≤ #(listed z reached from x, not returning) ≤ #(listed z not returning) < |all|.",
+   "calls": "rank_le_unreturned, count_lt, entry_descends, Law.enters_returning_within, GrammarLaws.count_add_not, GrammarLaws.count_pos_of_mem"
+  },
+  {
+   "name": "split_iff_enters",
+   "module": "Becoming.ConleySplit",
+   "statement": "[DecidablePred (Law.Returns T)]: (∀ s, ∃ k, Law.Returns T (orbit T s k)) ↔ ∃ V, never rises ∧ (V x = 0 ↔ Returns) ∧ (falls ↔ ¬ Returns); no list.",
+   "calls": "entry_split_iff_eventually, Law.returning_absorbing"
+  },
+  {
+   "name": "no_fall_off_return",
+   "module": "Becoming.ConleySplit",
+   "statement": "If the course from s never meets a returning configuration, ¬ ∃ V : S → Nat, ∀ x, ¬ Law.Returns T x → V (T x) < V x.",
+   "calls": "falls_not_recurring"
+  },
+  {
+   "name": "succ_no_split",
+   "module": "Becoming.ConleySplit",
+   "statement": "(frozen) ¬ ∃ V : Nat → Nat, (∀ x, V (x+1) ≤ V x) ∧ ∀ x, (V (x+1) < V x ↔ ¬ Law.Returns Nat.succ x).",
+   "calls": "no_fall_off_return, Law.succ_open"
+  },
+  {
+   "name": "split_needs_wem",
+   "module": "Becoming.ConleySplit",
+   "statement": "If every law on S has V with ∀ x, (V (T x) < V x ↔ ¬ Law.Returns T x), then ∀ x y, ¬ x = y ∨ ¬¬ x = y (no mono clause in the premise; the frozen form is a case).",
+   "calls": "const_returns_iff (Law.returns_iff)"
+  },
+  {
+   "name": "zero_split_decides",
+   "module": "Becoming.ConleySplit",
+   "statement": "If every law on S has V with V x = 0 ↔ Law.Returns T x, then ∀ x y, x = y ∨ ¬ x = y.",
+   "calls": "const_returns_iff"
+  },
+  {
+   "name": "split_of_apartness",
+   "module": "Becoming.ConleySplit",
+   "statement": "[∀ a b, Decidable (¬ a = b)], every x listed: every law has V ≤ |all|, never rising, V x = 0 ↔ ¬¬ Returns T x, falling ↔ ¬ Returns T x.",
+   "calls": "entry_split, notReturnsDecided, Law.returning_absorbing, Law.enters_returning_within"
+  },
+  {
+   "name": "reachB_iff / reach_decided",
+   "module": "Becoming.ConleySplit",
+   "statement": "Listed S, DecidableEq, steps decided by edge: reachB x z = true ↔ Reach P x z; hence Reach P x z ∨ ¬ Reach P x z without a returns premise.",
+   "calls": "Branching.leadsWithin_sound, leadsWithin_complete, leads_bound"
+  },
+  {
+   "name": "reach_along / reach_split / reachCount_component",
+   "module": "Becoming.ConleySplit",
+   "statement": "reachCount never rises along Reach, falls exactly where ¬ Reach P y x, is ≤ |all|, and is equal on configurations that reach each other.",
+   "calls": "reachCount_le, level_where_undone, not_returns_iff_loses, count_lt, GrammarLaws.count_add_not"
+  },
+  {
+   "name": "law_split",
+   "module": "Becoming.ConleySplit",
+   "statement": "Listed S with DecidableEq: every law has V never rising with V (T x) < V x ↔ ¬ Law.Returns T x; case of reach_split at Law.process T.",
+   "calls": "reach_split, law_returns_iff_reach, lawEdge_decides"
+  },
+  {
+   "name": "no_zero_split_of_lost",
+   "module": "Becoming.ConleySplit",
+   "statement": "If Branching.Returns P x, P.step x a y and ¬ Reach P y x, no V falls along steps exactly where they cannot be undone and is 0 exactly on Branching.Returns.",
+   "calls": ""
+  },
+  {
+   "name": "count_mono / count_lt",
+   "module": "Becoming.ConleySplit",
+   "statement": "Continuity.count_le_count and count_lt_count for «计» at every universe (stock versions are for R : Type).",
+   "calls": "Continuity.cond_le_cond"
+  },
+  {
+   "name": "tests: Merge3, Cycle3, Chain4, Fork3, Pred",
+   "module": "Becoming.ConleySplit",
+   "statement": "returnRank (0,1,0), 0, (2,1,0,3) with fall patterns; Chain4.bound_attained (3 = 3 = 3); reachCount (3,2,1,4), (3,3,1); Fork3.falls_from_returning, Fork3.no_zero_split; Pred.split: Nat.pred has a split with no list.",
+   "calls": "decide; reach_split, no_zero_split_of_lost, split_iff_enters, level_where_returns"
+  }
+ ],
+ "build": {
+  "runs": 11,
+  "unclean": "[]",
+  "with_axioms": "{}",
+  "theorem_count": 61,
+  "mathlib_clean": "n/a: no Mathlib-side file in this lane"
+ },
+ "tests": [
+  {
+   "test": "(f) returnRank by decide: Merge3 (0,1,0), Cycle3 0, Chain4 (2,1,0,3), with the fall patterns",
+   "result": "passed",
+   "why": "Merge3.ranks, falls_only_at_b, Cycle3.ranks, Chain4.ranks, falls_off_two compile by decide. The values were fixed before the build. They check what the definition computes; the general proof is returning_split."
+  },
+  {
+   "test": "(f, extended) sharp bound attained: Chain4.bound_attained",
+   "result": "passed",
+   "why": "returnRank at s3 = 3. The non-returning configurations reached from s3 number 3, and the non-returning configurations in the list number 3. Checked by decide."
+  },
+  {
+   "test": "(f, extended) reachCount Chain4 (3,2,1,4), Fork3 (3,3,1); Fork3.falls_from_returning; Fork3.no_zero_split",
+   "result": "passed",
+   "why": "The counts are checked by decide. The other two are proved through reach_split and no_zero_split_of_lost."
+  },
+  {
+   "test": "(g) core build ends unclean [] and with_axioms {}",
+   "result": "passed",
+   "why": "Run 11 builds the final file (sha256 1440807f…): 61 theorems, 81 declarations, unclean [], with_axioms {}, no warnings, empty stderr."
+  },
+  {
+   "test": "proof-term calls listed mechanically",
+   "result": "passed",
+   "why": "Calls.lean, a small lister modelled on AllProofHeads.lean, was run once. Its output is in calls.out, and the calls fields above are taken from it."
+  },
+  {
+   "test": "(a)-(e) of the handover SCOUT",
+   "result": "not-run",
+   "why": "The lane line says to ignore every item except ConleySplit."
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "Each finding was taken.\n\n- **F1:** split_of_apartness and notReturnsDecided were added. The docstrings now say:\n  - with a list, decided apartness suffices and WEM is necessary;\n  - for the zero clause, decided equality suffices and x = y ∨ ¬ x = y is necessary;\n  - both are in numeric_needs_decision's Type/Prop sense;\n  - whether the Prop forms suffice is not settled;\n  - without a list neither decision suffices (Nat, succ_no_split).\n- **F2:**\n  - entry_split_iff (bounded, any absorbing target);\n  - meets_iff_falls (unbounded, no absorption);\n  - first_entry_split and entry_split_iff_eventually (an Acc search, firstFrom over Onward.acc_below);\n  - split_iff_enters, the Returns case;\n  - Pred.split, a split with no list.\n- **F3:** no_split_off_return was replaced by no_fall_off_return, which assumes only the fall. succ_no_split (frozen) calls it.\n- **F4:** split_needs_wem now drops the mono clause. The frozen form is a case of it and is not written separately.\n- **F5:** returnRank_bound gives returnRank ≤ #reached non-returning ≤ #non-returning < |all|. Chain4.bound_attained is the test. The frozen ≤ |all| clause is kept verbatim. Equality on duplicate-free lists is not proved.\n- **F6:** split_enters was removed. Its content is the backward direction of meets_iff_falls and entry_split_iff, which call Lasting.orbit_reaches_iff_variant. The RenewalBound import was dropped.\n- **F7:** level_where_undone was added, by Invariant.reach. level_where_returns, reachCount_component and the level half of reach_along are its cases by proof term. same_reach_iff_returns is no longer called.\n- **F8:** no_zero_split_of_lost (general, no mono) and Fork3.no_zero_split as its case.\n- **F9:** the local countTrue is gone. The module uses the core's «计», whose body is identical, with GrammarLaws.count_add_not, count_pos_of_mem and Continuity.cond_le_cond. count_mono and count_lt stay, because Continuity.count_le_count and count_lt_count are stated for R : Type; the docstrings point to them. Tolerance.countTrue has a different body and no mono lemma.\n- **F10:** the docstring claim is now limited to the core stock, and it names RealFeedback and WillemsDissipative.\n- **F11:** reachB_iff cites reach_iff_leads. reach_decided was added: reach_decided_listed without its returns premise, with DecidableEq instead.\n\nLeft:\n- separating chain components;\n- whether the Prop forms suffice;\n- the RecurrentCore restatement, which would stack on SY's unlanded work.",
+ "stacked_on": "",
+ "doubts": "1. firstFrom repeats the search pattern of Onward.searchFrom, but returns the first passing place rather than just a passing one. I proved its first-place property directly instead of reasoning through searchFrom's match.\n2. count_mono and count_lt are universe-lifted copies of the Continuity lemmas.\n3. split_needs_wem is stronger than the critic's frozen form. The frozen form is not written as a separate theorem.\n4. reach_decided is not a strict generalization: it trades `returns` for DecidableEq.\n5. The decide tests check the definitions' values. The general proofs are the evidence.\n6. The lister is my own script and has not been attacked.\n7. returnsDecided and Pred.returnsDecided are marked @[reducible], because Lean warns on a definition of class type without it.\n8. The full suite was deliberately not run: scratch builds only.",
+ "report": "Becoming.ConleySplit now closes each reader finding. The final build (run 11 of the lane, 7 of them mine) is clean: 61 theorems, unclean [], with_axioms {}, no warnings.\n\nWhat is proved, beyond the first implementer's frozen items:\n- **The exact condition for a split.** For a decided absorbing target, every course meets it within n steps exactly when some reading is at most n, never rises, is 0 exactly on the target and falls exactly off it (entry_split_iff). The backward direction is Lasting.orbit_reaches_iff_variant.\n- **The unbounded form.** Every course meets a decided target exactly when some reading falls at every step off it (meets_iff_falls, with no absorbing premise). With absorption, this is the full split by the first-entry time (entry_split_iff_eventually), found by an Acc search over Onward.acc_below.\n- **The Returns case** is split_iff_enters. A list is one way to meet its condition. Nat.pred meets it with no list (Pred.split), and Nat.succ fails it (succ_no_split).\n- **Tight calibration on a listed type.** Decided apartness gives a split of every law (split_of_apartness), and a split of every law gives WEM (split_needs_wem, now without the never-rising premise). For the zero clause, decided equality suffices and is necessary. Whether the Prop forms suffice is stated as not settled. The old 'open' sentence, which was false without a list, is gone.\n- **The level law.** For any process, a never-rising reading is equal on configurations that reach each other (level_where_undone, by Invariant.reach). level_where_returns and reachCount_component are now its cases by proof term.\n- **The sharp bound.** returnRank x ≤ #reached non-returning ≤ #non-returning < |all| (returnRank_bound), attained at Chain4.s3.\n- **The zero clause needs care on branching processes.** A returning configuration with a step that cannot be undone has no zero split (no_zero_split_of_lost; Fork3.no_zero_split).\n- **The wall** now assumes only the fall (no_fall_off_return). split_enters was removed as a re-packing.\n\nCounts now use the core's «计». The docstrings name the core-only scope of the Lyapunov sentence and cite Branching.reach_iff_leads. A one-run lister confirmed every listed call. No frozen statement was false.\n\nNot claimed: Conley's theorem. There is no topology and no chain recurrence, and components are not separated."
+}

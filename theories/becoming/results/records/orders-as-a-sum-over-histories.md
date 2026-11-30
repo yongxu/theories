@@ -67,7 +67,7 @@ Ren, 12 October 2026, asked about the integration for laws that are not determin
   - Preserved conditions: As in P118: strengths supplied; the conditions of the bound and the equivalence. [Loops.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Loops.lean)
 - related, not a proved adapter: [how-loops-form](how-loops-form.md). The other item of the same day: how loops form within the unfolding; "loops where both multiply" here gets its moment of formation there.
 
-**Used by:** [sums-over-histories-by-support-horizon-and-order](sums-over-histories-by-support-horizon-and-order.md) · [two-act-worlds-carry-the-difference](two-act-worlds-carry-the-difference.md)
+**Used by:** [fresh-search-sees-every-course-alike](fresh-search-sees-every-course-alike.md) · [sums-over-histories-by-support-horizon-and-order](sums-over-histories-by-support-horizon-and-order.md) · [two-act-worlds-carry-the-difference](two-act-worlds-carry-the-difference.md)
 
 **Law family:** Sums over histories (lead: [sum-over-histories-exact](sum-over-histories-exact.md)). For every weighting, the weighted sum over courses of n steps is n steps of the transfer. The members state it exactly, split it by support, horizon and order, say what a truncation or a reading of possibility alone loses, and read the orders of a carried difference as its partial sums. Members: [sum-over-histories-exact](sum-over-histories-exact.md) · [sums-over-histories-by-support-horizon-and-order](sums-over-histories-by-support-horizon-and-order.md) · [losses-of-the-sum-over-histories](losses-of-the-sum-over-histories.md).
 

@@ -1,0 +1,469 @@
+import Becoming.RecurrentCore
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Group.Action.Faithful
+import Mathlib.Data.Fintype.Card
+import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.GroupTheory.Perm.Cycle.Type
+
+/-!
+# The faithful residue group, classically (row SY, sixth part, item RES)
+
+AI-written draft, 30 November 2026. Not landed; nothing here is counted on any front.
+
+The core module `Becoming.RecurrentCore` proves with no axioms that a least period of a law on its
+core makes the residues act faithfully modulo it (`resAct_faithful_of_least`), that the least
+period exists exactly where the core's periods are decided (`resFaithful_iff`), and that, for
+every law of a universe, those decisions are a decision principle
+(`resFaithful_iff_agree_decided`). Here Mathlib's classical logic supplies the decisions:
+
+* **The group as `ZMod r`, for any map.** Where `r ≥ 1` steps of `f` fix every configuration,
+  `ZMod r` acts on the configurations, `a` by `a.val` steps (`periodAction`); where `r` is the
+  least period, two elements of `ZMod r` act alike exactly where they are equal
+  (`zmod_agree_iff`), so the action is faithful (`periodAction_faithful`). Classically, every map
+  with a positive period has a least period, which divides it
+  (`exists_leastPeriodOf_classical`).
+* **The least period is Mathlib's order.** The steps of `f` are the powers of `f` in the monoid
+  `Function.End X` (`orbit_eq_iterate`, `periodOf_iff_pow_eq_one`), and `r` is the least period of
+  `f` exactly where `r ≥ 1` is the order of `f` there (`leastPeriodOf_iff_orderOf`); the core's
+  law that the periods are the multiples of the least is then Mathlib's
+  `orderOf_dvd_iff_pow_eq_one` (`periodOf_iff_dvd_orderOf`). On the
+  core at scale `m + 1` the law is a permutation (`corePerm`, from the core's `coreLaw_inverse`), its
+  least period is its order as a permutation (`leastPeriodOf_iff_orderOf_corePerm`), and where the
+  core is a finite type that order is the least common multiple of its cycle lengths
+  (`leastPeriodOf_iff_lcm_cycleType`, by Mathlib's `Equiv.Perm.lcm_cycleType`): on a finite
+  configuration space the least period of what returns is the lcm of the lengths of its cycles
+  (`finite_residue_lcm`).
+* **Every law, every scale.** For every law on any configuration space and every scale `m + 1`,
+  the law on its core has a least period `j + 1 ≤ m + 1`, it divides `m + 1`, the residues modulo
+  `m + 1` act alike exactly where they agree modulo `j + 1`, and `ZMod (j + 1)` acts faithfully on
+  the core (`residue_period`). Its proof is the core's `leastPeriodOf_not_not` with the double
+  negation removed. No finiteness is used.
+* **A finite configuration space.** There some scale `m + 1` is idempotent
+  (`CoarserSteps.idempotent_scale_of_list`, with Mathlib's list of every configuration), the core
+  there is exactly what returns (`inCore_iff_returns`), and the same holds
+  (`finite_residue_period`). The order `j + 1` is the least period of the law on what returns,
+  and it is the period of the iterates of the law (the core's `leastPeriodOf_eventual`): `j + 1`
+  more steps return every configuration from `m + 1` steps on, and wherever `N + K` steps land
+  where `N` steps land everywhere, `j + 1` divides `K`. And, as maps, `ZMod (j + 1)` goes
+  one-to-one onto the iterates from the scale on: `a ↦` the `((m + 1) + a.val)`-th iterate of the
+  law (`iterKernel`) is one-to-one and sends `0` to the idempotent `(m + 1)`-fold step under the
+  least period alone (`kernel_faithful`), sends a sum to the composite, and has as range exactly
+  the iterates from the `(m + 1)`-th on, and exactly the iterates that recur, under the scale and
+  any period (`kernel_compose`, the core's pointwise `residue_iterates_compose` and
+  `kernel_iff_recurs` with function extensionality); `kernel_iso` bundles all but the recurrence.
+  And S14's form, with its index: some `i ≤ m + 1` has the `n`-th iterate recur exactly where
+  `i ≤ n`, and the range is exactly the `j + 1` distinct iterates `i, …, i + j` (`kernel_index`).
+  `finite_residue_period` carries all of these at its scale. With S14's definition of the index
+  (the least number of steps whose iterate recurs), we read this as S14's kernel
+  `{Tⁱ, …, T^{i+r−1}}` with `r = j + 1` (review/LITERATURE.md S14), a cyclic group of order the
+  least period on what returns, which acts faithfully there (`residue_period`).
+* **With `propext`, the faithful form for every law is excluded middle.** The core proves, with no
+  axiom, that the faithful form for every law of a universe is exactly the weak excluded middle
+  together with decided equality of every type (`resFaithful_iff_wem_deceq`). With `propext`,
+  decided equality of `ULift Prop` gives excluded middle (`resFaithful_all_iff_em`, which uses
+  `propext` and no choice).
+-/
+
+namespace SymmetryLadderResidue
+
+open Becoming Becoming.CoarserSteps Becoming.RecurrentCore
+
+universe u
+
+section AnyMap
+
+variable {X : Type u}
+
+/-- **`ZMod r` acting by steps.** Where `r ≥ 1` steps of `f` fix every configuration, `a : ZMod r`
+acts by `a.val` steps of `f`: zero acts as the identity, and a sum acts as the composite
+(`ZMod.val_add` and the core's `orbit_mod_period`). -/
+@[reducible] def periodAction {f : X → X} {r : ℕ} [NeZero r] (per : PeriodOf f r) :
+    AddAction (ZMod r) X where
+  vadd a z := Law.orbit f z a.val
+  zero_vadd z := by
+    show Law.orbit f z (0 : ZMod r).val = z
+    rw [ZMod.val_zero]
+    rfl
+  add_vadd a b z := by
+    show Law.orbit f z (a + b).val = Law.orbit f (Law.orbit f z b.val) a.val
+    rw [ZMod.val_add, ← orbit_mod_period (Nat.pos_of_ne_zero (NeZero.ne r)) per, Nat.add_comm,
+      Law.orbit_add]
+
+/-- **Where `r` is the least period, elements of `ZMod r` act alike exactly where they are
+equal**: the core's `orbits_agree_iff_mod`, with each value below `r`. -/
+theorem zmod_agree_iff {f : X → X} {r : ℕ} [NeZero r] (least : LeastPeriodOf f r)
+    (a b : ZMod r) : (∀ z, Law.orbit f z a.val = Law.orbit f z b.val) ↔ a = b :=
+  (orbits_agree_iff_mod least a.val b.val).trans
+    ⟨fun e => ZMod.val_injective r (by
+      rwa [Nat.mod_eq_of_lt (ZMod.val_lt a), Nat.mod_eq_of_lt (ZMod.val_lt b)] at e),
+     fun e => congrArg (fun c : ZMod r => c.val % r) e⟩
+
+/-- **The action of `ZMod r` by steps is faithful where `r` is the least period.** -/
+theorem periodAction_faithful {f : X → X} {r : ℕ} [NeZero r] (least : LeastPeriodOf f r) :
+    @FaithfulVAdd (ZMod r) X (periodAction least.2.1).toVAdd := by
+  letI := periodAction least.2.1
+  exact ⟨fun {a b} same => (zmod_agree_iff least a b).mp same⟩
+
+/-- **Classically, a map with a positive period has a least period, which divides it**: the
+core's `exists_leastPeriodOf_of_decided` with the decisions from `Classical.em`. -/
+theorem exists_leastPeriodOf_classical {f : X → X} {p : ℕ} (pos : 1 ≤ p) (per : PeriodOf f p) :
+    ∃ r, LeastPeriodOf f r ∧ r ∣ p :=
+  exists_leastPeriodOf_of_decided pos per (fun _ _ _ => Classical.em _)
+
+/-- The core's orbit is Mathlib's iterate: `n` steps of `f` from `z` are `f^[n] z`. -/
+theorem orbit_eq_iterate (f : X → X) (z : X) : ∀ n, Law.orbit f z n = f^[n] z
+  | 0 => rfl
+  | n + 1 => (congrArg f (orbit_eq_iterate f z n)).trans (Function.iterate_succ_apply' f n z).symm
+
+/-- **A period is a power equal to the identity**, in the monoid `Function.End X` of maps under
+composition, whose powers are iterates. -/
+theorem periodOf_iff_pow_eq_one {f : Function.End X} {s : ℕ} : PeriodOf f s ↔ f ^ s = 1 := by
+  constructor
+  · intro h
+    funext z
+    exact (orbit_eq_iterate f z s).symm.trans (h z)
+  · intro h z
+    exact (orbit_eq_iterate f z s).trans (congrFun h z)
+
+/-- **The least period is the order.** `r` is the least period of `f` exactly where `r ≥ 1` and
+`r` is the order of `f` in the monoid `Function.End X` (Mathlib's `orderOf`, through
+`orderOf_eq_iff`). Where `f` has no positive period its order is `0`, which no least period is. So
+the core's `leastPeriodOf_iff_periods` and Mathlib's `orderOf_dvd_iff_pow_eq_one` are one law. -/
+theorem leastPeriodOf_iff_orderOf {f : Function.End X} {r : ℕ} :
+    LeastPeriodOf f r ↔ 1 ≤ r ∧ orderOf f = r := by
+  constructor
+  · rintro ⟨pos, per, least⟩
+    exact ⟨pos, (orderOf_eq_iff pos).mpr ⟨periodOf_iff_pow_eq_one.mp per,
+      fun s lt spos h => least s spos lt (periodOf_iff_pow_eq_one.mpr h)⟩⟩
+  · rintro ⟨pos, h⟩
+    obtain ⟨per, least⟩ := (orderOf_eq_iff pos).mp h
+    exact ⟨pos, periodOf_iff_pow_eq_one.mpr per,
+      fun s spos lt hs => least s lt spos (periodOf_iff_pow_eq_one.mp hs)⟩
+
+/-- **The periods are the multiples of the least, as Mathlib's law.** Where `r` is the least
+period of `f`, `n` steps fix every configuration exactly where `r` divides `n`: Mathlib's
+`orderOf_dvd_iff_pow_eq_one` through `leastPeriodOf_iff_orderOf`. The core proves the same with no
+axiom and no Mathlib (`leastPeriodOf_iff_periods`). -/
+theorem periodOf_iff_dvd_orderOf {f : Function.End X} {r : ℕ} (least : LeastPeriodOf f r)
+    (n : ℕ) : PeriodOf f n ↔ r ∣ n := by
+  rw [periodOf_iff_pow_eq_one, ← orderOf_dvd_iff_pow_eq_one, (leastPeriodOf_iff_orderOf.mp least).2]
+
+end AnyMap
+
+variable {S : Type u}
+
+/-- **The faithful residue group, classically, for every law at every scale.** For every law `T`
+on any configuration space and every `m`, the law on its core at scale `m + 1` has a least period
+`j + 1` with `j ≤ m`; `j + 1` divides `m + 1`; two residues modulo `m + 1` act alike exactly where
+they agree modulo `j + 1`; and two elements of `ZMod (j + 1)` act alike on the core, by their
+values in steps, exactly where they are equal, so the action `periodAction` of `ZMod (j + 1)` on
+the core is faithful (`periodAction_faithful`). The proof removes the double negation of the core's
+`leastPeriodOf_not_not` and calls `resAct_faithful_of_least`. -/
+theorem residue_period (T : S → S) (m : ℕ) :
+    ∃ j, j ≤ m ∧ (j + 1) ∣ (m + 1) ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1) ∧
+      (∀ a b : Fin (m + 1),
+        (∀ z, resAct T m a z = resAct T m b z) ↔ a.val % (j + 1) = b.val % (j + 1)) ∧
+      ∀ a b : ZMod (j + 1),
+        (∀ z, Law.orbit (coreLaw T (m + 1)) z a.val = Law.orbit (coreLaw T (m + 1)) z b.val) ↔
+          a = b := by
+  obtain ⟨j, le, least⟩ := Classical.byContradiction fun h => leastPeriodOf_not_not T m h
+  have big := resAct_faithful_of_least least
+  exact ⟨j, le, big.1, least, big.2.2.1, zmod_agree_iff least⟩
+
+/-- **With `propext`, the faithful form for every law is exactly excluded middle.** Forward: the
+faithful form for every law gives decided equality of every type of the universe (the core's
+`resFaithful_gives_decisions`), and at `ULift Prop` the decision whether `Q` is `True` decides `Q`:
+equal, `Q` holds by casting `trivial`; not equal, `Q` fails, since a proof of `Q` would make `Q`
+equal to `True` by `propext`. Backward: excluded middle decides each period of the core
+(`resFaithful_iff`). Its only axiom is `propext`; with no axiom the forward direction gives the
+weak excluded middle and decided equality (`resFaithful_iff_wem_deceq`). -/
+theorem resFaithful_all_iff_em :
+    (∀ (S : Type u) (T : S → S) (m : ℕ), ResFaithful T m) ↔ ∀ Q : Prop, Q ∨ ¬ Q :=
+  ⟨fun h Q => match (resFaithful_gives_decisions h).2 (ULift.{u} Prop) ⟨Q⟩ ⟨True⟩ with
+    | .inl e => .inl ((congrArg ULift.down e).mpr trivial)
+    | .inr ne => .inr fun q => ne (congrArg ULift.up (propext ⟨fun _ => trivial, fun _ => q⟩)),
+   fun em _ _ _ => resFaithful_iff.2.mpr fun _ => em _⟩
+
+/-- The `((m + 1) + a.val)`-th iterate of `T`, for `a : ZMod (j + 1)`. -/
+def iterKernel (T : S → S) (m j : ℕ) (a : ZMod (j + 1)) : S → S :=
+  fun x => Law.orbit T x ((m + 1) + a.val)
+
+/-- **The kernel map is one-to-one, with the idempotent step at `0`: no scale asked.** Where
+`j + 1` is the least period of the law on its core at scale `m + 1`, `iterKernel T m j` is
+one-to-one (the core's `residue_iterates_faithful`, with function extensionality) and sends `0`
+to the `(m + 1)`-fold step `coarser T (m + 1)` (by `ZMod.val_zero`, with no premise). The
+minimality is needed for the first (the core's `kernel_needs_least`). -/
+theorem kernel_faithful {T : S → S} {m j : ℕ} (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) :
+    Function.Injective (iterKernel T m j) ∧ iterKernel T m j 0 = coarser T (m + 1) := by
+  refine ⟨fun a b h => ((residue_iterates_faithful least).2 a b).mp fun x => congrFun h x, ?_⟩
+  funext x
+  show Law.orbit T x ((m + 1) + (0 : ZMod (j + 1)).val) = Law.orbit T x (m + 1)
+  rw [ZMod.val_zero]
+
+/-- **The kernel map is a homomorphism onto the recurring iterates: no minimality asked.** At an
+idempotent scale `m + 1` of `T`, where `j + 1` steps of the law on its core fix it (a period, not
+necessarily the least), `iterKernel T m j` sends a sum to the composite, its range is exactly the
+iterates of `T` from the `(m + 1)`-th on, and its range is exactly the iterates of `T` that recur
+(some `K ≥ 1` more steps land where they land, everywhere): the core's `residue_iterates_compose`
+and `kernel_iff_recurs`, with function extensionality and `ZMod.val_add`. We read the recurring
+iterates as S14's kernel `{Tⁱ, …, T^{i+r−1}}`, `i` the index (review/LITERATURE.md S14), whose index
+and distinct iterates, under the least period, are `kernel_index`; this theorem states no index, and
+under a period that is not least its `j + 1` iterates need not be distinct (the core's
+`kernel_needs_least`). Both premises are needed.
+The scale: for the first two conjuncts and for the recurring iterates lying in the range (the core's
+`cycleFix_needs_scale`, whose recurring `2`-step iterate is not in the range), and for the range
+lying in the recurring iterates (the core's `chain_recurs_needs_scale`, whose `1`-step iterate is in
+the range and does not recur). That `j + 1` is a period: for all three (the core's
+`compose_needs_period`). -/
+theorem kernel_compose {T : S → S} {m j : ℕ} (scale : IdempotentScale T (m + 1))
+    (per : PeriodOf (coreLaw T (m + 1)) (j + 1)) :
+    (∀ a b, iterKernel T m j (a + b) = iterKernel T m j a ∘ iterKernel T m j b) ∧
+      Set.range (iterKernel T m j) = {g | ∃ n, m + 1 ≤ n ∧ g = fun x => Law.orbit T x n} ∧
+      Set.range (iterKernel T m j) = {g | ∃ n, g = (fun x => Law.orbit T x n) ∧
+        ∃ K, 1 ≤ K ∧ ∀ x, Law.orbit T x (n + K) = Law.orbit T x n} := by
+  have K := residue_iterates_compose scale per
+  refine ⟨fun a b => funext fun x => ?_, ?_, ?_⟩
+  · show Law.orbit T x ((m + 1) + (a + b).val) =
+      Law.orbit T (Law.orbit T x ((m + 1) + b.val)) ((m + 1) + a.val)
+    rw [ZMod.val_add]
+    exact K.1 a b x
+  · ext g
+    constructor
+    · rintro ⟨a, rfl⟩
+      exact ⟨(m + 1) + a.val, Nat.le_add_right _ _, rfl⟩
+    · rintro ⟨n, le, rfl⟩
+      obtain ⟨a, h⟩ := K.2 n le
+      exact ⟨a, funext fun x => (h x).symm⟩
+  · ext g
+    constructor
+    · rintro ⟨a, rfl⟩
+      exact ⟨(m + 1) + a.val, rfl,
+        (kernel_iff_recurs scale per ((m + 1) + a.val)).mp ⟨a, fun _ => rfl⟩⟩
+    · rintro ⟨n, rfl, recur⟩
+      obtain ⟨a, h⟩ := (kernel_iff_recurs scale per n).mpr recur
+      exact ⟨a, funext fun x => (h x).symm⟩
+
+/-- **The kernel of the iterates is `ZMod` of the least period, as maps.** At an idempotent scale
+`m + 1` of `T`, where `j + 1` is the least period of the law on its core, `iterKernel T m j` is
+one-to-one, sends a sum to the composite, sends `0` to the idempotent `(m + 1)`-fold step
+`coarser T (m + 1)`, and its range is exactly the iterates of `T` from the `(m + 1)`-th on. So the
+iterates from the scale on, under composition, are a cyclic group of order `j + 1` with the
+idempotent step as identity, and they are the iterates that recur (`kernel_compose`), which we read
+as the kernel of the monogenic semigroup of the iterates (review/LITERATURE.md S14), with its index
+in `kernel_index`. `kernel_faithful` (the least
+period alone) with `kernel_compose` (the scale and the period). The scale is needed for the second
+and fourth conjuncts (the core's `cycleFix_needs_scale`), and the minimality for the first (the
+core's `kernel_needs_least`). -/
+theorem kernel_iso {T : S → S} {m j : ℕ} (scale : IdempotentScale T (m + 1))
+    (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) :
+    Function.Injective (iterKernel T m j) ∧
+      (∀ a b, iterKernel T m j (a + b) = iterKernel T m j a ∘ iterKernel T m j b) ∧
+      iterKernel T m j 0 = coarser T (m + 1) ∧
+      Set.range (iterKernel T m j) = {g | ∃ n, m + 1 ≤ n ∧ g = fun x => Law.orbit T x n} :=
+  ⟨(kernel_faithful least).1, (kernel_compose scale least.2.1).1, (kernel_faithful least).2,
+   (kernel_compose scale least.2.1).2.1⟩
+
+/-- **The index of the kernel, and the kernel as `j + 1` distinct iterates.** At an idempotent
+scale `m + 1` of `T`, where `j + 1` is the least period of the law on its core, there is an
+`i ≤ m + 1` such that the `n`-th iterate of `T` recurs (some `K ≥ 1` more steps land where it
+lands, at every configuration) exactly where `i ≤ n`; the range of `iterKernel T m j` is exactly
+the iterates `i, …, i + j`; and these `j + 1` iterates are distinct. With S14's definitions (the
+index is the least number of steps whose iterate recurs), we read this as S14's kernel
+`{Tⁱ, …, T^{i+r−1}}` with `r = j + 1` (review/LITERATURE.md S14). Classical: `i` is found by
+`Nat.find` on recurrence, which holds at `m + 1` (the core's `kernel_iff_recurs`) and passes to
+every later iterate; from `i` on, `j + 1` more steps land where the iterate lands (the core's
+`kernel_iff_recurs` and `leastPeriodOf_eventual`); and two iterates between `i` and `i + j` that
+agree differ by a multiple of `j + 1` (the core's `least_period_dvd_uniform`). -/
+theorem kernel_index {T : S → S} {m j : ℕ} (scale : IdempotentScale T (m + 1))
+    (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) :
+    ∃ i, i ≤ m + 1 ∧
+      (∀ n, (∃ K, 1 ≤ K ∧ ∀ x, Law.orbit T x (n + K) = Law.orbit T x n) ↔ i ≤ n) ∧
+      Set.range (iterKernel T m j) = (fun n x => Law.orbit T x n) '' Set.Ico i (i + (j + 1)) ∧
+      Set.InjOn (fun n x => Law.orbit T x n) (Set.Ico i (i + (j + 1))) := by
+  classical
+  have hm : ∃ K, 1 ≤ K ∧ ∀ x, Law.orbit T x ((m + 1) + K) = Law.orbit T x (m + 1) :=
+    (kernel_iff_recurs scale least.2.1 (m + 1)).mp ⟨⟨0, Nat.succ_pos j⟩, fun _ => rfl⟩
+  have up : ∀ n, (∃ K, 1 ≤ K ∧ ∀ x, Law.orbit T x (n + K) = Law.orbit T x n) →
+      ∃ K, 1 ≤ K ∧ ∀ x, Law.orbit T x (n + 1 + K) = Law.orbit T x (n + 1) := by
+    rintro n ⟨K, pos, h⟩
+    refine ⟨K, pos, fun x => ?_⟩
+    rw [show n + 1 + K = n + K + 1 by omega]
+    exact congrArg T (h x)
+  have ex : ∃ n, ∃ K, 1 ≤ K ∧ ∀ x, Law.orbit T x (n + K) = Law.orbit T x n := ⟨m + 1, hm⟩
+  have recurs_iff : ∀ n, (∃ K, 1 ≤ K ∧ ∀ x, Law.orbit T x (n + K) = Law.orbit T x n) ↔
+      Nat.find ex ≤ n := by
+    intro n
+    refine ⟨fun h => Nat.find_min' ex h, fun le => ?_⟩
+    induction n, le using Nat.le_induction with
+    | base => exact Nat.find_spec ex
+    | succ n _ ih => exact up n ih
+  have ev := (leastPeriodOf_eventual scale least).1
+  have per : ∀ n, Nat.find ex ≤ n → ∀ x, Law.orbit T x (n + (j + 1)) = Law.orbit T x n := by
+    intro n hn x
+    obtain ⟨a, ha⟩ := (kernel_iff_recurs scale least.2.1 n).mpr ((recurs_iff n).mpr hn)
+    calc Law.orbit T x (n + (j + 1)) = Law.orbit T (Law.orbit T x n) (j + 1) :=
+          Law.orbit_add T x n (j + 1)
+      _ = Law.orbit T (Law.orbit T x ((m + 1) + a.val)) (j + 1) := by rw [ha x]
+      _ = Law.orbit T x ((m + 1) + a.val + (j + 1)) := (Law.orbit_add T x _ _).symm
+      _ = Law.orbit T x ((m + 1) + (j + 1) + a.val) := by
+          rw [show (m + 1) + a.val + (j + 1) = (m + 1) + (j + 1) + a.val by omega]
+      _ = Law.orbit T (Law.orbit T x ((m + 1) + (j + 1))) a.val := Law.orbit_add T x _ _
+      _ = Law.orbit T (Law.orbit T x (m + 1)) a.val := by rw [ev x]
+      _ = Law.orbit T x ((m + 1) + a.val) := (Law.orbit_add T x _ _).symm
+      _ = Law.orbit T x n := (ha x).symm
+  have perMul : ∀ c n, Nat.find ex ≤ n → ∀ x,
+      Law.orbit T x (n + (j + 1) * c) = Law.orbit T x n := by
+    intro c
+    induction c with
+    | zero => intro n _ x; rfl
+    | succ c ih =>
+      intro n hn x
+      rw [show n + (j + 1) * (c + 1) = n + (j + 1) * c + (j + 1) by
+          rw [Nat.mul_add_one, Nat.add_assoc],
+        per _ (Nat.le_trans hn (Nat.le_add_right _ _)) x]
+      exact ih n hn x
+  refine ⟨Nat.find ex, Nat.find_min' ex hm, recurs_iff, ?_, ?_⟩
+  · rw [(kernel_compose scale least.2.1).2.2]
+    ext g
+    constructor
+    · rintro ⟨n, rfl, hrec⟩
+      have hn := (recurs_iff n).mp hrec
+      refine ⟨Nat.find ex + (n - Nat.find ex) % (j + 1),
+        Set.mem_Ico.mpr ⟨Nat.le_add_right _ _,
+          Nat.add_lt_add_left (Nat.mod_lt _ (Nat.succ_pos j)) _⟩, ?_⟩
+      funext x
+      show Law.orbit T x (Nat.find ex + (n - Nat.find ex) % (j + 1)) = Law.orbit T x n
+      have e : n = Nat.find ex + (n - Nat.find ex) % (j + 1) +
+          (j + 1) * ((n - Nat.find ex) / (j + 1)) := by
+        rw [Nat.add_assoc, Nat.mod_add_div, Nat.add_sub_of_le hn]
+      conv_rhs => rw [e]
+      exact (perMul _ _ (Nat.le_add_right _ _) x).symm
+    · rintro ⟨n, ⟨h1, _⟩, rfl⟩
+      exact ⟨n, rfl, (recurs_iff n).mpr h1⟩
+  · intro p hp q hq hpq
+    have hpq' : ∀ x, Law.orbit T x p = Law.orbit T x q := fun x => congrFun hpq x
+    obtain ⟨hp1, hp2⟩ := hp
+    obtain ⟨hq1, hq2⟩ := hq
+    by_contra hne
+    rcases Nat.lt_or_gt_of_ne hne with h | h
+    · have d := least_period_dvd_uniform least p (q - p) fun x => by
+        rw [Nat.add_sub_of_le h.le]
+        exact (hpq' x).symm
+      have := Nat.le_of_dvd (by omega) d
+      omega
+    · have d := least_period_dvd_uniform least q (p - q) fun x => by
+        rw [Nat.add_sub_of_le h.le]
+        exact hpq' x
+      have := Nat.le_of_dvd (by omega) d
+      omega
+
+/-- **The law on its core as a permutation.** At scale `m + 1` the law on its core is a bijection
+of the core, with inverse `m` of its own steps (the core's `coreLaw_inverse`). -/
+def corePerm (T : S → S) (m : ℕ) : Equiv.Perm (Core T (m + 1)) where
+  toFun := coreLaw T (m + 1)
+  invFun z := Law.orbit (coreLaw T (m + 1)) z (m + 1 - 1)
+  left_inv z := (coreLaw_inverse (Nat.le_add_left 1 m) z).1
+  right_inv z := (coreLaw_inverse (Nat.le_add_left 1 m) z).2
+
+/-- A power of the core permutation is the identity exactly where it is a period of the core law. -/
+theorem corePerm_pow_eq_one {T : S → S} {m s : ℕ} :
+    corePerm T m ^ s = 1 ↔ PeriodOf (coreLaw T (m + 1)) s := by
+  constructor
+  · intro h z
+    have e := Equiv.congr_fun h z
+    rw [Equiv.Perm.coe_pow] at e
+    exact (orbit_eq_iterate (coreLaw T (m + 1)) z s).trans e
+  · intro h
+    apply Equiv.ext
+    intro z
+    rw [Equiv.Perm.coe_pow]
+    exact (orbit_eq_iterate (coreLaw T (m + 1)) z s).symm.trans (h z)
+
+/-- **The least period on the core is the order of the core permutation.** At scale `m + 1`, `r`
+is the least period of the law on its core exactly where `r ≥ 1` is the order of `corePerm T m` in
+the permutation group of the core (Mathlib's `orderOf_eq_iff`). -/
+theorem leastPeriodOf_iff_orderOf_corePerm {T : S → S} {m r : ℕ} :
+    LeastPeriodOf (coreLaw T (m + 1)) r ↔ 1 ≤ r ∧ orderOf (corePerm T m) = r := by
+  constructor
+  · rintro ⟨pos, per, least⟩
+    exact ⟨pos, (orderOf_eq_iff pos).mpr ⟨corePerm_pow_eq_one.mpr per,
+      fun s lt spos h => least s spos lt (corePerm_pow_eq_one.mp h)⟩⟩
+  · rintro ⟨pos, h⟩
+    obtain ⟨per, least⟩ := (orderOf_eq_iff pos).mp h
+    exact ⟨pos, corePerm_pow_eq_one.mp per,
+      fun s spos lt hs => least s lt spos (corePerm_pow_eq_one.mpr hs)⟩
+
+/-- **The least period of what returns is the lcm of its cycle lengths.** Where the core at scale
+`m + 1` is a finite type with decided equality, `r` is the least period of the law on its core
+exactly where `r ≥ 1` is the least common multiple of the cycle lengths of `corePerm T m`
+(`Equiv.Perm.cycleType`, by Mathlib's `Equiv.Perm.lcm_cycleType`). On a finite configuration
+space, with the scale of `finite_residue_period`, this is `finite_residue_lcm`. -/
+theorem leastPeriodOf_iff_lcm_cycleType {T : S → S} {m r : ℕ} [Fintype (Core T (m + 1))]
+    [DecidableEq (Core T (m + 1))] :
+    LeastPeriodOf (coreLaw T (m + 1)) r ↔ 1 ≤ r ∧ (corePerm T m).cycleType.lcm = r := by
+  rw [Equiv.Perm.lcm_cycleType]
+  exact leastPeriodOf_iff_orderOf_corePerm
+
+/-- **On a finite configuration space, at an idempotent scale.** For every law `T` on a finite
+configuration space there is an idempotent scale `m + 1` (`idempotent_scale_of_list`), at which
+the core is exactly what returns under `T` (`inCore_iff_returns`), and there the conclusions of
+`residue_period` hold: the least period `j + 1` of the law on what returns divides `m + 1`, the
+residues act alike exactly where they agree modulo `j + 1`, and `ZMod (j + 1)` acts faithfully.
+And `j + 1` is the period of the iterates of `T` (`leastPeriodOf_eventual`): from `m + 1` steps
+on, `j + 1` more steps return every configuration, and wherever `N + K` steps land where `N` steps
+land everywhere, `j + 1` divides `K`. Last, as maps, `a ↦` the `((m + 1) + a.val)`-th iterate of
+`T` (`iterKernel`) is one-to-one, sends a sum to the composite and `0` to the idempotent
+`(m + 1)`-fold step, and has as range exactly the iterates of `T` from the `(m + 1)`-th on
+(`kernel_iso`), which are exactly the iterates that recur (`kernel_compose`); and some
+`i ≤ m + 1` has the `n`-th iterate recur exactly where `i ≤ n`, the range being exactly the
+`j + 1` iterates `i, …, i + j`, which are distinct (`kernel_index`). With S14's definition of the
+index (the least number of steps whose iterate recurs), we read this as S14's kernel
+`{Tⁱ, …, T^{i+r−1}}` with `r = j + 1` (review/LITERATURE.md S14). -/
+theorem finite_residue_period [Finite S] (T : S → S) :
+    ∃ m j, IdempotentScale T (m + 1) ∧ (∀ x, InCore T (m + 1) x ↔ Law.Returns T x) ∧
+      j ≤ m ∧ (j + 1) ∣ (m + 1) ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1) ∧
+      (∀ x, Law.orbit T x ((m + 1) + (j + 1)) = Law.orbit T x (m + 1)) ∧
+      (∀ N K, (∀ x, Law.orbit T x (N + K) = Law.orbit T x N) → (j + 1) ∣ K) ∧
+      (∀ a b : Fin (m + 1),
+        (∀ z, resAct T m a z = resAct T m b z) ↔ a.val % (j + 1) = b.val % (j + 1)) ∧
+      (∀ a b : ZMod (j + 1),
+        (∀ z, Law.orbit (coreLaw T (m + 1)) z a.val = Law.orbit (coreLaw T (m + 1)) z b.val) ↔
+          a = b) ∧
+      Function.Injective (iterKernel T m j) ∧
+      (∀ a b, iterKernel T m j (a + b) = iterKernel T m j a ∘ iterKernel T m j b) ∧
+      iterKernel T m j 0 = coarser T (m + 1) ∧
+      Set.range (iterKernel T m j) = {g | ∃ n, m + 1 ≤ n ∧ g = fun x => Law.orbit T x n} ∧
+      Set.range (iterKernel T m j) = {g | ∃ n, g = (fun x => Law.orbit T x n) ∧
+        ∃ K, 1 ≤ K ∧ ∀ x, Law.orbit T x (n + K) = Law.orbit T x n} ∧
+      ∃ i, i ≤ m + 1 ∧
+        (∀ n, (∃ K, 1 ≤ K ∧ ∀ x, Law.orbit T x (n + K) = Law.orbit T x n) ↔ i ≤ n) ∧
+        Set.range (iterKernel T m j) = (fun n x => Law.orbit T x n) '' Set.Ico i (i + (j + 1)) ∧
+        Set.InjOn (fun n x => Law.orbit T x n) (Set.Ico i (i + (j + 1))) := by
+  obtain ⟨l, -, all⟩ := Finite.exists_univ_list S
+  obtain ⟨k, scale⟩ := idempotent_scale_of_list T l all
+  obtain _ | m := k
+  · exact absurd scale.1 (Nat.not_succ_le_zero 0)
+  · obtain ⟨j, le, dvd, least, res, zmod⟩ := residue_period T m
+    obtain ⟨kInj, kHom, kZero, kRange⟩ := kernel_iso scale least
+    exact ⟨m, j, scale, fun x => inCore_iff_returns scale, le, dvd, least,
+      (leastPeriodOf_eventual scale least).1, (leastPeriodOf_eventual scale least).2, res, zmod,
+      kInj, kHom, kZero, kRange, (kernel_compose scale least.2.1).2.2, kernel_index scale least⟩
+
+/-- **On a finite configuration space, the order of the faithful residue group is the lcm of the
+cycle lengths of what returns.** For every law `T` on a finite configuration space there is an
+idempotent scale `m + 1` (`finite_residue_period`) at which the least period `j + 1` of the law on
+its core, which is what returns, is the order of the core permutation `corePerm T m` and, for any
+finite-type structure and decided equality on the core, the least common multiple of its cycle
+lengths (`leastPeriodOf_iff_orderOf_corePerm`, `leastPeriodOf_iff_lcm_cycleType`). -/
+theorem finite_residue_lcm [Finite S] (T : S → S) :
+    ∃ m j, IdempotentScale T (m + 1) ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1) ∧
+      orderOf (corePerm T m) = j + 1 ∧
+      ∀ [Fintype (Core T (m + 1))] [DecidableEq (Core T (m + 1))],
+        (corePerm T m).cycleType.lcm = j + 1 := by
+  obtain ⟨m, j, scale, -, -, -, least, -⟩ := finite_residue_period T
+  refine ⟨m, j, scale, least, (leastPeriodOf_iff_orderOf_corePerm.mp least).2, ?_⟩
+  intro _ _
+  exact (leastPeriodOf_iff_lcm_cycleType.mp least).2
+
+
+end SymmetryLadderResidue

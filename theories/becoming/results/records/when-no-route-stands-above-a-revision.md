@@ -68,7 +68,7 @@ Corrigibility as an incentive (Soares, Fallenstein, Yudkowsky and Armstrong 2015
 - related, not a proved adapter: [becoming-spine-instances](becoming-spine-instances.md). Acceptance: a lift on accepting does not keep access up; matched in shape by the drain law, not proved as an instance.
 - related, not a proved adapter: [when-holding-for-a-reading-stands-above-a-route](when-holding-for-a-reading-stands-above-a-route.md). Its revision and routes are plans on one candidate there, ordered by each one's loss with the value of the weight it leaves unkept, and joined with holding for a reading (RevisionPlans.routes_above_iff).
 
-**Used by:** [non-possessive-generative-coupling-and-love-field](non-possessive-generative-coupling-and-love-field.md)
+**Used by:** [non-possessive-support](non-possessive-support.md)
 
 <a id="sources--来源"></a>
 ### Sources

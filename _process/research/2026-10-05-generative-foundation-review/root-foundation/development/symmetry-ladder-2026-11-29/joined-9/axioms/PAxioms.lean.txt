@@ -1,0 +1,9 @@
+import ConjugateDV
+import RealStorage
+import ReflectionPairing
+
+#print axioms Becoming.ConjugateDV.klCost_biconj
+#print axioms Becoming.ConjugateDV.logMoment_biconj
+#print axioms Becoming.ConjugatePairing.biconj_le_both
+#print axioms Becoming.SymmetryLadder.unseen_kept_unseen
+#print axioms Becoming.WeightedCourses.MerminPeres.line_not_edges

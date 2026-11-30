@@ -1,0 +1,32 @@
+{"name": "Becoming.Amounts.Additive.map_add", "uses": []}
+{"name": "Becoming.Amounts.Additive.map_zero", "uses": []}
+{"name": "Becoming.Amounts.Additive.totalOf", "uses": ["Becoming.Amounts.Additive.map_add", "Becoming.Amounts.Additive.map_zero"]}
+{"name": "Becoming.Amounts.cancel_of_invertible", "uses": ["Becoming.Amounts.add_assoc", "Becoming.Amounts.add_comm", "Becoming.Amounts.zero_add"]}
+{"name": "Becoming.Amounts.difunctional_of_exchange", "uses": ["Becoming.Amounts.add_comm"]}
+{"name": "Becoming.Amounts.exchange_of_left", "uses": ["Becoming.Amounts.add_comm"]}
+{"name": "Becoming.Amounts.exchange_of_sum", "uses": ["Becoming.Amounts.add_add_add_comm", "Becoming.Amounts.add_comm"]}
+{"name": "Becoming.Amounts.invertible_of_mem", "uses": ["Becoming.Amounts.summand_of_mem"]}
+{"name": "Becoming.Amounts.invertible_totalOf", "uses": ["Becoming.Amounts.add_add_add_comm", "Becoming.Amounts.zero_add"]}
+{"name": "Becoming.Amounts.summand_of_mem", "uses": ["Becoming.Amounts.add_assoc", "Becoming.Amounts.add_comm"]}
+{"name": "Becoming.Amounts.totalOf_const_length", "uses": []}
+{"name": "Becoming.Amounts.totalOf_map", "uses": []}
+{"name": "Becoming.Amounts.totalOf_perm", "uses": ["Becoming.Amounts.add_assoc", "Becoming.Amounts.add_comm"]}
+{"name": "Becoming.LinearSystem.contradicts_noGlobal", "uses": ["Becoming.LinearSystem.not_all_met"]}
+{"name": "Becoming.LinearSystem.contradicts_not_glues", "uses": ["Becoming.Contextual.not_glues", "Becoming.LinearSystem.contradicts_noGlobal", "Becoming.LinearSystem.local_"]}
+{"name": "Becoming.LinearSystem.local_", "uses": ["Becoming.Amounts.totalOf_congr", "Becoming.LinearSystem.part_congr"]}
+{"name": "Becoming.LinearSystem.met_le", "uses": ["Becoming.LinearSystem.unmet_of_contradicts", "Becoming.count_succ_le_of_false"]}
+{"name": "Becoming.LinearSystem.mixture_le", "uses": ["Becoming.LinearSystem.met_le", "Becoming.total_add", "Becoming.total_le", "Becoming.total_ones"]}
+{"name": "Becoming.LinearSystem.not_all_met", "uses": ["Becoming.Amounts.totalOf_congr", "Becoming.LinearSystem.witness_value"]}
+{"name": "Becoming.LinearSystem.not_contradicts_of_exchange", "uses": ["Becoming.Amounts.totalOf_congr", "Becoming.LinearSystem.read_support_exchange", "Becoming.LinearSystem.witness_value"]}
+{"name": "Becoming.LinearSystem.outside", "uses": []}
+{"name": "Becoming.LinearSystem.part_congr", "uses": ["Becoming.LinearSystem.outside"]}
+{"name": "Becoming.LinearSystem.read_support_exchange", "uses": ["Becoming.Amounts.Additive.map_add", "Becoming.Amounts.cancel_of_invertible", "Becoming.LinearSystem.read_value_invertible", "Becoming.LinearSystem.value_exchange"]}
+{"name": "Becoming.LinearSystem.read_value_invertible", "uses": ["Becoming.Amounts.Additive.totalOf", "Becoming.Amounts.invertible_of_mem", "Becoming.Amounts.invertible_totalOf"]}
+{"name": "Becoming.LinearSystem.support_exchange", "uses": ["Becoming.Amounts.add_comm", "Becoming.LinearSystem.value_exchange"]}
+{"name": "Becoming.LinearSystem.support_exchange_list", "uses": ["Becoming.Amounts.totalOf_congr", "Becoming.Amounts.totalOf_const_length", "Becoming.LinearSystem.value_exchange_list"]}
+{"name": "Becoming.LinearSystem.unmet_of_contradicts", "uses": ["Becoming.LinearSystem.not_all_met", "Becoming.search"]}
+{"name": "Becoming.LinearSystem.value_exchange", "uses": ["Becoming.Amounts.add_zero", "Becoming.LinearSystem.value_exchange_list"]}
+{"name": "Becoming.LinearSystem.value_exchange_list", "uses": ["Becoming.Amounts.totalOf_congr", "Becoming.Amounts.totalOf_map", "Becoming.Amounts.totalOf_perm", "Becoming.Amounts.totalOf_swap"]}
+{"name": "Becoming.LinearSystem.witness_value", "uses": ["Becoming.Amounts.Additive.totalOf", "Becoming.Amounts.totalOf_congr", "Becoming.Amounts.totalOf_swap", "Becoming.Amounts.totalOf_zero"]}
+{"name": "Becoming.Weights.totalOf_amounts", "uses": []}
+{"name": "Becoming.count_succ_le_of_false", "uses": ["Becoming.cond_le_one", "Becoming.total_le", "Becoming.total_ones"]}

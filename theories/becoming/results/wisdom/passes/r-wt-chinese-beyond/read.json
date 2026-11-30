@@ -1,0 +1,24 @@
+{
+ "id": "r-wt-chinese-beyond",
+ "reader": "Codex astra (ultra effort), one reading team per tradition, for row WT; checked by the row's session and by row WS's validator",
+ "date": "2026-11-29",
+ "scope": "Chinese thought beyond the canon read before: 孙子兵法, 管子, 史记 (货殖, 平准), 盐铁论, 吕氏春秋, 淮南子, 黄宗羲, 柳宗元, 顾炎武, 李贽, 龚自珍, 诗经, 左传 on published law.",
+ "method": "Each teaching's passage read online in its original, with edition, locator and URL; recognized by meaning in the theorem stock before a law was called missing. Basis as it stands: stored where the text is verbatim in a hashed file in sources/ (path and sha256, with a named decoder where needed, including the tier A import of 30 November), cited with edition and URL otherwise, recalled where unchecked; modern copyrighted originals withheld with work, locator and URL.",
+ "absent": [
+  "a law on the map for: 管子 (國蓄 73, V3M04:23)",
+  "a law on the map for: 明夷待訪錄 (田制三, Tang consolidation and Song reasses)",
+  "a law on the map for: 明夷待訪錄 (田制三, Single Whip and returning labor dut)",
+  "an open stored edition of 洪亮吉《治平篇》 (ctext refuses scripted requests; the Wikisource copy of the same text to be used instead ()",
+  "an open stored edition of 黃帝內經素問 (ctext refuses scripted requests; the Wikisource copy of the same text to be used instead ()",
+  "a stored text of 郡縣論 (a transclusion page: the text is on the subpages 郡縣論一 to 九, not fetched)"
+ ],
+ "summary": {
+  "en": "77 sayings in 1 languages and 1 system roots (73 stored, 4 cited, 0 recalled; 0 withheld for copyright), 47 links (3 agreement, 31 scope, 4 divergence, 6 contrary, 3 with no counterpart), 27 terms.",
+  "zh": "已读经典之外的中国思想：说法77条，1种语言、1个体系根（存档73、引据4、凭记忆0；因版权未录原文0）；链接47条（相合3、定域31、相分4、反读6、无对应3）；术语27条。"
+ },
+ "recheck": [
+  "s-chinese-hong-mouths-and-fields",
+  "s-chinese-suwen-four-seasons-anticipation",
+  "s-chinese-suwen-six-positions-restraint"
+ ]
+}

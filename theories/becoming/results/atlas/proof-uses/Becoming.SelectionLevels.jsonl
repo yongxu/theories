@@ -19,7 +19,8 @@
 {"name": "Becoming.SelectionLevels.among_by_one", "uses": ["Becoming.total_congr"]}
 {"name": "Becoming.SelectionLevels.among_for_iff", "uses": ["Becoming.SelectionLevels.among_returns", "Becoming.SelectionTerm.lt_iff_of_balance"]}
 {"name": "Becoming.SelectionLevels.among_for_of_raises", "uses": ["Becoming.SelectionLevels.rises_exact_iff_levels"]}
-{"name": "Becoming.SelectionLevels.among_for_of_rises", "uses": ["Becoming.SelectionLevels.rises_iff"]}
+{"name": "Becoming.SelectionLevels.among_for_of_rises", "uses": ["Becoming.SelectionLevels.among_for_of_rises_sized", "Becoming.SelectionLevels.means_lt_iff_among", "Becoming.SelectionLevels.whole_nil", "Becoming.SelectionLevels.within_by_one"]}
+{"name": "Becoming.SelectionLevels.among_for_of_rises_sized", "uses": ["Becoming.SelectionLevels.rises_iff_sized"]}
 {"name": "Becoming.SelectionLevels.among_kept", "uses": ["Becoming.Reproduction.discord_self", "Becoming.SelectionLevels.returns_balance", "Becoming.SelectionLevels.returns_total", "Becoming.add_mul_split", "Becoming.mul_assoc_nat"]}
 {"name": "Becoming.SelectionLevels.among_none_of_alike", "uses": ["Becoming.SelectionTerm.concord_alike", "Becoming.SelectionTerm.discord_alike"]}
 {"name": "Becoming.SelectionLevels.among_returns", "uses": ["Becoming.SelectionLevels.among_kept"]}
@@ -45,6 +46,8 @@
 {"name": "Becoming.SelectionLevels.lineages_uniform", "uses": ["Becoming.ListTests.mem_flatMap_iff", "Becoming.SelectionLevels.lineage_keeps", "Becoming.preimage_of_mem_map"]}
 {"name": "Becoming.SelectionLevels.lineages_whole", "uses": ["Becoming.SelectionLevels.lineages_family", "Becoming.SelectionLevels.whole_map"]}
 {"name": "Becoming.SelectionLevels.lineages_within_none", "uses": ["Becoming.SelectionLevels.lineages_uniform", "Becoming.SelectionLevels.within_none_of_uniform"]}
+{"name": "Becoming.SelectionLevels.means_by_one", "uses": ["Becoming.SelectionLevels.among_by_one", "Becoming.SelectionLevels.pairs_context"]}
+{"name": "Becoming.SelectionLevels.means_lt_iff_among", "uses": ["Becoming.SelectionLevels.means_by_one", "Becoming.SelectionLevels.square_lt_iff"]}
 {"name": "Becoming.SelectionLevels.means_none_of_alike", "uses": ["Becoming.SelectionLevels.mem_of_mem_context", "Becoming.SelectionTerm.concord_alike", "Becoming.SelectionTerm.discord_alike"]}
 {"name": "Becoming.SelectionLevels.means_shared", "uses": ["Becoming.SelectionLevels.kept_balance", "Becoming.SelectionLevels.mem_of_mem_context", "Becoming.SelectionLevels.returns_total", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
 {"name": "Becoming.SelectionLevels.meet", "uses": ["Becoming.Naturals.add_congr", "Becoming.SelectionLevels.shuffle_left", "Becoming.SelectionLevels.shuffle_right", "Becoming.add_right_cancel"]}

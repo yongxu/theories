@@ -1,0 +1,18 @@
+{"name": "Becoming.LobDerivability.Derivability.dist", "uses": []}
+{"name": "Becoming.LobDerivability.Derivability.four", "uses": []}
+{"name": "Becoming.LobDerivability.Derivability.mp", "uses": []}
+{"name": "Becoming.LobDerivability.Derivability.nec", "uses": []}
+{"name": "Becoming.LobDerivability.Derivability.share", "uses": []}
+{"name": "Becoming.LobDerivability.Derivability.weaken", "uses": []}
+{"name": "Becoming.LobDerivability.curry_of_lob", "uses": ["Becoming.LobDerivability.lob_of_fixed", "Becoming.LobDerivability.prop_derivability"]}
+{"name": "Becoming.LobDerivability.diagonal_unrepresentable", "uses": ["Becoming.Kernel.Diagonal.gap_unsaid", "Becoming.LobDerivability.lob_moves"]}
+{"name": "Becoming.LobDerivability.frame_derivability_iff", "uses": ["Becoming.LobDerivability.Derivability.four", "Becoming.«传递则承闭»", "Becoming.«诸承闭当且仅当传递»"]}
+{"name": "Becoming.LobDerivability.lob_moves", "uses": ["Becoming.LobDerivability.lob_of_fixed"]}
+{"name": "Becoming.LobDerivability.lob_needs_four", "uses": ["Becoming.LobDerivability.lob_of_fixed", "Becoming.LobDerivability.not_both", "Becoming.LobDerivability.of_not_next"]}
+{"name": "Becoming.LobDerivability.lob_of_fixed", "uses": ["Becoming.LobDerivability.Derivability.dist", "Becoming.LobDerivability.Derivability.four", "Becoming.LobDerivability.Derivability.mp", "Becoming.LobDerivability.Derivability.nec", "Becoming.LobDerivability.Derivability.share", "Becoming.LobDerivability.syl"]}
+{"name": "Becoming.LobDerivability.not_both", "uses": []}
+{"name": "Becoming.LobDerivability.of_not_next", "uses": []}
+{"name": "Becoming.LobDerivability.prop_derivability", "uses": []}
+{"name": "Becoming.LobDerivability.syl", "uses": ["Becoming.LobDerivability.Derivability.share", "Becoming.LobDerivability.Derivability.weaken"]}
+{"name": "Becoming.LobDerivability.trust_iff_proved", "uses": ["Becoming.LobDerivability.Derivability.weaken", "Becoming.LobDerivability.lob_of_fixed"]}
+{"name": "Becoming.LobDerivability.trust_without_necessitation", "uses": []}

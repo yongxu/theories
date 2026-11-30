@@ -15,33 +15,35 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-30",
-   "english": "884f95807498043d19afdd90e0eb96e462239883d224763c367e03a37a6398e0",
-   "chinese": "37408d78ccab398fbc733898867d4ff85f5b0715ae89bb2e8c442d89bcceed85",
-   "english_commit": "df01acb428"
+   "english": "d8cbd5996a0b1a946313ad8932daf3a1448e56fd697cf7a94377cd1dee3bd867",
+   "chinese": "5511110b10add5efb5b215a157200eea2b3b30782e0702f8b9fea709f382a70c",
+   "english_commit": "006cce0b49"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "3cb3f4d39729e136a9044da680da53ba59059f9ac3bfade68d7745f07d523e9d",
-   "chinese": "2eba94fb6004ca70b43922f2221e285083375d2fd50a86a0f2c07e8ff1a28111",
-   "english_commit": "df01acb428"
+   "english": "85e2e78463e74c46d459b9854034c76533835933ea8461a99f7cb22d77543485",
+   "chinese": "28f0a7f7a3e7c6c7c72b58c979ce599aabfa7a6ffecd5cf05054d25a1d0a1a7a",
+   "english_commit": "aae6f34bc9",
+   "unchanged": "the English shortened two record-link tags to 'non-possessive' for its reading cap; the Chinese tags 非占有扶持 stand as they are"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
-   "english": "b7ea7fee0a1a663fcf52ff4db9854a0eddc38b80414265cc640dbffb0b3bb82b",
-   "chinese": "ba666c8402092a6a35a0fa291df208ebc7102e78404fc9dd9a2ef150c3b23858",
-   "english_commit": "19a26dbdf1"
+   "english": "3ffb2348d69c462f9c3ff2d403bdafd8e1b62339d04aa423b19ec877b02e33ac",
+   "chinese": "0b7b30b34090e4f4c670d8463c7393838032e22f0bdf3d1a8c9ab4d1ae1b5259",
+   "english_commit": "006cce0b49"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-11-30",
-   "english": "f82b76150c5d6d1507f317db3a541c9442e941326b31f1ea180a758fb4ffb036",
-   "chinese": "0250e001bf13011ccafbaf6cccdb5599e4f93103561fc6d1719c00e92345e9dc",
-   "english_commit": "861836ef7c"
+   "english": "b6150371328c90cb4b1ab0d67c879265d8e76133c4b932243ef6373a8ea6393e",
+   "chinese": "6114bfa1baa234b3c67f9a5ca01adaf7ab38dcea7db986f770bb84b13cb66d58",
+   "english_commit": "741cca6d4"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
-   "revised": "2026-11-30",
-   "english": "50843d14572a9e2e4926ee56a3e287c28c326fb787fd6f6a7649126095f23846",
-   "chinese": "6828742c1967f78e9cb3537db6865cc26fda38eda4de8271a504e52c90188c2b",
-   "english_commit": "df01acb428"
+   "revised": "2026-11-29",
+   "english": "a6ab99ddd4f82c8791c72e0851ad2c79ceab1898d772ae77fc9cc50db2a08ea6",
+   "chinese": "b2baae9edc0227c6f4bb973984ccb449dc513fa84dc14b150b2f1dc59b321106",
+   "english_commit": "1865c048e",
+   "unchanged": "The English changed only 'law' to 'theorem' or 'statement' for the account's own proved statements (method section 10, at Ren's word of 29 November); section 10 already reads the Chinese editions' 律 of something proved as a theorem, so the Chinese needs no change for this."
   },
   "theories/becoming/OPENING.zh.md": {
    "revised": "2026-11-29",
@@ -50,10 +52,11 @@
    "english_commit": "0f11b3bbb"
   },
   "theories/becoming/THE-MAP-OF-WISDOM.zh.md": {
-   "revised": "2026-11-30",
-   "english": "fcbee5e97d19499e9d79ce2a7de95be3f0581e7cbc71f47c9062410d66b84cd3",
-   "chinese": "a27c601be9a7dee6642485105f32d34de7f8d6d8744d5ea6eb8e92a4fd0a013b",
-   "english_commit": "df01acb428"
+   "revised": "2026-11-29",
+   "english": "9e677a1e2d636a0f1ac68bf8222177d2f79e54984ea5cbdd27a0b1019d0e9f46",
+   "chinese": "fb37b90db9566b5b86c6b3561fbf3f35ae6d21270f903ad5a8ca3777cfae59c3",
+   "english_commit": "1865c048e",
+   "unchanged": "The English changed only 'law' to 'theorem' or 'statement' for the account's own proved statements (method section 10, at Ren's word of 29 November); section 10 already reads the Chinese editions' 律 of something proved as a theorem, so the Chinese needs no change for this."
   },
   "theories/becoming/THE-THEORY-OF-BECOMING.zh.md": {
    "revised": "2026-11-29",

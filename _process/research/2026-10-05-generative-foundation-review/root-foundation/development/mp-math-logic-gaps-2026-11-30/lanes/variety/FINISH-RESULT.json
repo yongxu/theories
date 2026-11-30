@@ -1,0 +1,56 @@
+{
+ "lane": "variety",
+ "handled": [
+  {
+   "finding": "N1 held_leaves_list_within docstring overclaims finite refutation of holding",
+   "action": "pushed",
+   "note": "Docstring now says holding is used at every later step through Detects, so a finite window refutes holding from then on. Pushed to its end on the other side: held_needs_actives now assumes holding only at t+1 and t+2 for t in ts (was HeldAt), so every premise about the course is finite; detects_needed passes ⟨held t, held (t+1)⟩. Lister: uses unchanged."
+  },
+  {
+   "finding": "N2 header bullet 2 lacks the column premise (and push report item 2)",
+   "action": "fixed",
+   "note": "Bullet heading now 'Where no column repeats an outcome, a held outcome makes the response a one-to-one copy'. The board/record wording is registered (owed item 8); the earlier PUSH-RESULT.json is left as it was."
+  },
+  {
+   "finding": "N3 'a function π' where only a functional relation is proved",
+   "action": "fixed",
+   "note": "Header, Readings, model_of_held title and model_steps docstring now say functional relation, read as a function on held configurations, none constructed."
+  },
+  {
+   "finding": "N4 'every law of section 3' in header and columns_needed",
+   "action": "fixed",
+   "note": "Now names held_needs_readings, held_responds_apart and held_reads_apart."
+  },
+  {
+   "finding": "N5 'join by recognition' for a call that is in the proof term",
+   "action": "fixed",
+   "note": "Standing now says held_responds_apart calls the covering law, a join by proof term that the conclusion does not need."
+  },
+  {
+   "finding": "N6 'no decision' while witnesses take DecidableEq",
+   "action": "fixed",
+   "note": "Header: the laws use no choice, decision or probability; the witness tables (mark, attain, attained, Ramp) use decidable equality."
+  },
+  {
+   "finding": "F6 generic product law in Kernel/FiniteCounting",
+   "action": "registered",
+   "note": "Kernel edit, owner integrator with row KP. The exact theorem, the move of pairsOf, and the re-proofs of outcomes_times_readings and Law.distinct_within are in REGISTER.md item 2."
+  },
+  {
+   "finding": "Landing-time edits outside the lane (ReadingLoop, crosswalk, REST-TR4-TR5, row SY)",
+   "action": "registered",
+   "note": "REGISTER.md items 3 to 6 give the exact replacement text and the owner of each."
+  }
+ ],
+ "build": "Core Becoming.RequisiteVariety: unclean [], with_axioms {}, 37 theorems, 48 declarations (run8.out, copied to build-RequisiteVariety.json; built clean on the first try). The lister was rerun on the final bytes, and every proof-term use is unchanged. This round used 2 Lean runs, 11 for the lane in all. No Mathlib-side file. I did not run the full suite, the core run or the gate, on purpose.",
+ "register": "See /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/REGISTER.md. In short:\n\nWhat it proves:\n- Ashby's count in list form, a case of the kernel's no_injective_into_shorter_list. It is attained at every pair of sizes, and one table without the column premise breaks it.\n- Under the same premise, a held outcome makes the response one-to-one.\n- On a blanketed law, a regulator holding what it senses needs as many active values as the worlds it meets. Holding is assumed only at the listed steps.\n- Under Detects, the regulator's parts at held steps determine the world's part, a relation carried by the step (model_of_held, model_steps).\n- Hence a listed regulator cannot last is.length·as.length+1 steps of a world that does not return. Against a world that never returns, no lists hold it (stock_unheld).\n\nModule: Becoming.RequisiteVariety, 663 lines, 37 theorems, sha256 1688378122ed6a92…c662eeee, clean.\n\nOwed:\n1. A second read of this round's held_needs_actives premise and docstring edits. Owner: the integrator's reader.\n2. The F6 kernel product law no_injective_into_shorter_product in Kernel/FiniteCounting. Move pairsOf first, then re-prove outcomes_times_readings and Law.distinct_within from it. Owner: the integrator with row KP.\n3. ReadingLoop.lean lines 101–103: replace 'no optimality or model necessity is proved' with a pointer to model_of_held/model_steps. Owner: the integrator; tell row RF.\n4. The crosswalk entries cx-syscyb-ashby-requisite-variety and cx-syscyb-good-regulator, edited in entries/correspondences.json and re-rendered. Owner: the integrator.\n5. REST-TR4-TR5.md lines 325 and 328: add a pointer. Owner: row RF.\n6. Row SY: after ReturnInReadings lands, re-prove unreturning_needs_unlisted_agent through not_injective_on_open_course.\n7. Forms not written:\n   - The cross-course count under Detects. It needs distinct_upto moved to Prelude or the kernel.\n   - A local held_responds_apart.\n   - Not proved, and no telling may claim them: Conant–Ashby optimality, the entropy form, and the internal model principle with an autonomous exosystem.\n8. Board and record wording carries the column premise, and 'refutes holding from then on'.",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/overlay/Becoming/RequisiteVariety.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/REGISTER.md",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/build-RequisiteVariety.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/run8.out",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/lister/lister.out",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/round2/RequisiteVariety.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/round2/lister.out"
+ ]
+}

@@ -60,6 +60,8 @@ States articulate relations within one unfolding. A return restores precisely th
 - none
 - related, not a proved adapter: [trace-law-equivalence](trace-law-equivalence.md). Both retain endpoint distinctions; no import adapter to DynamicConsequences is claimed.
 
+**Used by:** [falling-exactly-off-what-returns](falling-exactly-off-what-returns.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

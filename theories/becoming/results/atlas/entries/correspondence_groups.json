@@ -2491,7 +2491,7 @@
   },
   "kind": "domain",
   "summary": {
-   "en": "The account holds modern philosophy only for ethics, personal identity and environmental ethics (dossier P), plus one line of neighbours in 08 §9; Whitehead, Jonas, Spinoza, Hegel and ontic structural realism have one to three mentions each, Bergson, Marx and Simondon none. The entries are mostly fresh readings from AI knowledge, with no source text checked: for most of them the account does not state the connection. Agreement here is often with a thesis, a method section or a reader's join; where it is with a checked law it is with the form of a part (Whitehead's enduring object as a serial order, Parfit's fission without his claim that identity is not what matters, Sen's intersection in the finite two-valued case), and stops before the source's own point. Of Marx, only the boundless circuit and the rift have a law's form, and neither reads value. The sharpest refusals: élan, dialectical necessity, labour value, the wage relation read as a share, ought from being, Spinoza's necessity, Bergson's possible, a leap in place of widening."
+   "en": "The account holds modern philosophy only for ethics, personal identity and environmental ethics (dossier P), plus one line of neighbours in 08 §9; Whitehead, Jonas, Spinoza, Hegel and ontic structural realism have one to three mentions each, Bergson, Marx and Simondon none. The entries are mostly fresh readings from AI knowledge, with no source text checked: for most of them the account does not state the connection. Agreement here is often with a thesis, a method section or a reader's join; where it is with a checked law it is with the form of a part (Whitehead's enduring object as a serial order, Parfit's fission without his claim that identity is not what matters, Sen's intersection in the finite two-valued case), and stops before the source's own point, except Sen's Paretian liberal, proved in his own form (pareto-and-two-spheres-cycle). Of Marx, only the boundless circuit and the rift have a law's form, and neither reads value. The sharpest refusals: élan, dialectical necessity, labour value, the wage relation read as a share, ought from being, Spinoza's necessity, Bergson's possible, a leap in place of widening."
   },
   "read": [
    "cx-crosswalk/BRIEF.md, REPAIR.md, reads/CRITIC.md and check_entries.py",
@@ -2642,7 +2642,7 @@
      ]
     },
     {
-     "en": "Sen's capability approach, process freedom, adaptive preferences, positional objectivity, the Paretian liberal; 'capability' in 07 is reach, a different sense",
+     "en": "Sen's capability approach, process freedom, adaptive preferences, positional objectivity; 'capability' in 07 is reach, a different sense. The Paretian liberal is proved (pareto-and-two-spheres-cycle).",
      "searched": [
       "capabilit",
       "Sen",
@@ -2687,7 +2687,7 @@
   },
   "kind": "domain",
   "summary": {
-   "en": "Meadows's traps, Senge's archetypes, Forrester, Beer, Holling, Luhmann, second-order cybernetics, Ashby, Wiener and Ostrom, from AI knowledge with no source text checked. The live account itself names few of them: overshoot and the commons as restated in near-definitional arithmetic, requisite variety read on relations, the good regulator as not proved, Bateson's levels as a scheme with no law of possibility, autopoiesis as a neighbour its models lie below, Ostrom on boundary rules. Most other connections here are this crosswalk's proposals, labelled so. Agreement with a checked law's form is narrow: a count lock for success to the successful, delayed correction, qualitative requisite variety, and Ashby's recursion into basins. No law states burden-shifting, underinvestment, the adaptive cycle, viable-system structure, rival goals on one stock, a stock raised by reading the other's, evasion's learning or hysteresis. Divergence is kept as prominently: feedback as purpose; Beer's organs against constraints \"not survival axioms\"; a ranked list where no law ranks; \"more options are better\", where a ranking names the order its theorem takes, one meeting C or another, and no law gives one; constructivism; Luhmann, whose centrelessness stands as the contrary reading; self-governance."
+   "en": "Meadows's traps, Senge's archetypes, Forrester, Beer, Holling, Luhmann, second-order cybernetics, Ashby, Wiener and Ostrom, from AI knowledge with no source text checked. The live account itself names few of them: overshoot and the commons as restated in near-definitional arithmetic, requisite variety read on relations and proved in counting form, the good regulator's optimality as not proved beside a deterministic model necessity, Bateson's levels as a scheme with no law of possibility, autopoiesis as a neighbour its models lie below, Ostrom on boundary rules. Most other connections here are this crosswalk's proposals, labelled so. Agreement with a checked law's form is narrow: a count lock for success to the successful, delayed correction, requisite variety, qualitative and in counting form, and Ashby's recursion into basins. No law states burden-shifting, underinvestment, the adaptive cycle, viable-system structure, rival goals on one stock, a stock raised by reading the other's or evasion's learning; hysteresis has a band law on whole-number steps. Divergence is kept as prominently: feedback as purpose; Beer's organs against constraints \"not survival axioms\"; a ranked list where no law ranks; \"more options are better\", where a ranking names the order its theorem takes, one meeting C or another, and no law gives one; constructivism; Luhmann, whose centrelessness stands as the contrary reading; self-governance."
   },
   "read": [
    "cx-crosswalk/BRIEF.md, REPAIR.md and reads/CRITIC.md",
@@ -2753,14 +2753,14 @@
      "extent": "1 line in 05, 1 in review/SCIENCES.md, 1 record (own-count-misses-joint-excess); no system trap or later Meadows live. \"The leverage-point argument\" in target-capture's record is the meta-attractor's, of decisive nodes, not her list: a word match"
     },
     {
-     "what": "Ashby: requisite variety as a reading of the covering law and of regulation, verdict 'restates'; ultrastability once, in a record's correspondence",
+     "what": "Ashby: requisite variety as a reading of the covering law and of regulation, verdict 'restates', and its counting form proved; ultrastability once, in a record's correspondence",
      "where": "theories/becoming/chapters/03-KNOWING.md#r-a-response-common-over-a-reading",
-     "extent": "2 lines in 03, 2 in 08, 1 each in review/ALIGNMENT.md and review/SCIENCES.md, 4 records"
+     "extent": "3 lines in 03, 2 in 08, 1 each in review/ALIGNMENT.md and review/SCIENCES.md, 5 records"
     },
     {
-     "what": "Conant and Ashby 1970, as what is not proved",
+     "what": "Conant and Ashby 1970: optimality and simplicity as what is not proved, beside a deterministic model necessity for a regulator holding what it senses",
      "where": "theories/becoming/chapters/03-KNOWING.md#r-a-reading-kept-by-its-update",
-     "extent": "1 line in 03, 1 in 08, 1 record's does_not_show"
+     "extent": "2 lines in 03, 1 in 08, 2 records' does_not_show"
     },
     {
      "what": "Ostrom: a contrast to the entry-rule model, a name in one Open item, and record correspondences",
@@ -2832,7 +2832,7 @@
      ]
     },
     {
-     "en": "Holling's resilience, adaptive cycle and panarchy, and any law of hysteresis (the word appears only in two records' correspondence fields).",
+     "en": "Holling's resilience, adaptive cycle and panarchy. Hysteresis has a band law on whole-number steps with its loop on one witness (two-thresholds-on-the-draw-axis), joined to none of these.",
      "searched": [
       "Holling",
       "panarchy",
@@ -2897,7 +2897,7 @@
   },
   "kind": "domain",
   "summary": {
-   "en": "The account restates thresholds, rest, recurrence, merges and openness in discrete steps and whole amounts, by its own verdict restated, level or states less; where it agrees it is mostly with laws its records credit to the field. It states exact thresholds for the fold's form, a periphery fold and transcritical end, per-graph threshold laws, a critical-mass band in a constant, bounds on carried differences and cycle witnesses. It has no law of hysteresis or a path through a band, Hopf crossing, critical rate of a regime, escape time beyond geometric bounds, an absorbing-state transition, Turing's instability, self-organized criticality, percolation or dissipative structure; bounded chaos stands only in a history page. Compositions for hysteresis and rate stay here as proposals, not results. It diverges on the attractor, on a phase transition's word, on direction, and with a cycle under mutual support against Thomas's rule for flows. I looked for contrary reading and found none."
+   "en": "The account restates thresholds, rest, recurrence, merges and openness in discrete steps and whole amounts, by its own verdict restated, level or states less; where it agrees it is mostly with laws its records credit to the field. It states exact thresholds for the fold's form, a periphery fold and transcritical end, the fold's normal form with its two rests and the passage past it, per-graph threshold laws, positive association and kept-share monotonicity of connection events over ensembles of finite webs, a critical-mass band in a constant, a band between two exact thresholds on a draw axis with a path through it on whole-number steps, bounds on carried differences and cycle witnesses. It has no law of Hopf crossing, critical rate of a regime, escape time beyond geometric bounds, an absorbing-state transition, Turing's instability, self-organized criticality, a percolation threshold or dissipative structure; bounded chaos stands only in a history page. The stag-hunt composition for hysteresis and those for rate stay here as proposals, not results. It diverges on the attractor, on a phase transition's word, on direction, and with a cycle under mutual support against Thomas's rule for flows. I looked for contrary reading and found none."
   },
   "read": [
    "theories/becoming/review/SCIENCES.md S-04, S-05, S-06, S-12, S-16, S-23 (S-23's meaning and weaknesses)",
@@ -2965,7 +2965,7 @@
     {
      "what": "Thresholds on a given graph of waits",
      "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-thresholds-of-waiting",
-     "extent": "one record group with a triad witness and a web reading; tolerance-monotone beside it; no ensemble of graphs"
+     "extent": "one record group with a triad witness and a web reading; tolerance-monotone beside it; ensembles of webs with kept links and of starts beside them (rising-events-hold-together), with no threshold for a whole web"
     },
     {
      "what": "Critical slowing down and T6",
@@ -2980,7 +2980,7 @@
     {
      "what": "Named bifurcations",
      "where": "theories/becoming/chapters/03-KNOWING.md#r-slowing-down-before-an-own-end",
-     "extent": "fold and transcritical end in one periphery record; the word 'bifurcation' in 5 live lines and in 4 records, 3 of them saying none is stated or follows"
+     "extent": "fold and transcritical end in one periphery record, and the fold's two rests, their multipliers and the passage past it in a second (fold-rests-and-passage); the word 'bifurcation', counted before that record, in 5 live lines and in 4 records, 3 of them saying none is stated or follows"
     },
     {
      "what": "How much a difference grows, and whether a loop closes it",
@@ -3016,7 +3016,7 @@
      ]
     },
     {
-     "en": "Percolation: a sharp threshold of connection or tolerance over an ensemble of webs (per-graph threshold laws are present)",
+     "en": "Percolation's sharp threshold: a critical kept share for connection or tolerance over an ensemble of webs, the giant component and size scaling (per-graph threshold laws are present, and over ensembles of finite webs positive association and kept-share monotonicity of connection events, rising-events-hold-together)",
      "searched": [
       "percolat",
       "giant component",
@@ -3036,7 +3036,7 @@
      ]
     },
     {
-     "en": "A path through a hysteresis band in the live chapters. Two-way switching after a temporary parameter change is proved on the periphery (OpenConcern's bistable laws), and on a monotone law with two rests the least pushes down and up are exact (when-success-spends-its-reserve); no chapter law runs a parameter loop",
+     "en": "Hysteresis over the reals, from two folds' positions, and a draw moving through the band at a rate. A path through a band runs on whole-number steps (two-thresholds-on-the-draw-axis); two-way switching after a temporary parameter change is proved on the periphery (OpenConcern's bistable laws), and on a monotone law with two rests the least pushes down and up are exact (when-success-spends-its-reserve)",
      "searched": [
       "hysteres",
       "critical mass",
@@ -3139,7 +3139,7 @@
   },
   "kind": "domain",
   "summary": {
-   "en": "The account holds population genetics and harvested renewal as laws in counts, by its own verdict restated and adding no new population-genetic prediction; what the fields state with quantities (rates, folds over the reals, relaxation times, measured r, b, c) it mostly does not state. Where an entry agrees with a checked law, the law is a form in counts under premises, mostly crediting the field itself: a threshold stands in a premise, evolutionary suicide has its pattern only, the major transitions themselves are listed as not shown, and no law of hysteresis stands. Extinction debt, evolutionary traps and Fisher's loop are readings proposed here, not stated. The theses go further and stand mixed: T1's need passed on one yeast experiment's regimes, held out from the fit and not the analyst, while on values not read before no frozen test of it has passed and no field test of a need measured in advance has run; T2 narrowed after failing in the flour beetle; three seabird tests did not reject T6, EW2 at low power, EW4 at moderate. Three of the plan's seeds did not hold as written: Allee's critical mass, suicide's witness, runaway as closed capture. Divergences are kept: Red Queen, runaway's cost, debt against T1, stage structure against T2's former wording, a full taker ending with the rest, persistence through patch turnover, the maximand, Gaia."
+   "en": "The account holds population genetics and harvested renewal as laws in counts, by its own verdict restated and adding no new population-genetic prediction; what the fields state with quantities (rates, folds over the reals, relaxation times, measured r, b, c) it mostly does not state. Where an entry agrees with a checked law, the law is a form in counts under premises, mostly crediting the field itself: a threshold stands in a premise, evolutionary suicide has its pattern only, the major transitions themselves are listed as not shown, and hysteresis stands only as a band law on whole-number steps with its loop on one witness, with no ecological case run. Extinction debt, evolutionary traps and Fisher's loop are readings proposed here, not stated. The theses go further and stand mixed: T1's need passed on one yeast experiment's regimes, held out from the fit and not the analyst, while on values not read before no frozen test of it has passed and no field test of a need measured in advance has run; T2 narrowed after failing in the flour beetle; three seabird tests did not reject T6, EW2 at low power, EW4 at moderate. Three of the plan's seeds did not hold as written: Allee's critical mass, suicide's witness, runaway as closed capture. Divergences are kept: Red Queen, runaway's cost, debt against T1, stage structure against T2's former wording, a full taker ending with the rest, persistence through patch turnover, the maximand, Gaia."
   },
   "read": [
    "theories/becoming/review/SCIENCES.md S-07 to S-16, S-21 and S-22, each item whole",
@@ -3234,7 +3234,7 @@
    ],
    "absent": [
     {
-     "en": "Alternative stable states with a parameter loop. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of OpenConcern on the periphery, and the exact pushes between two rests (when-success-spends-its-reserve); no ecological parameter loop is run",
+     "en": "Alternative stable states with a parameter loop on an ecological case. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of OpenConcern on the periphery, the exact pushes between two rests (when-success-spends-its-reserve), and a parameter loop through a band on whole-number steps (two-thresholds-on-the-draw-axis); no ecological case is run",
      "searched": [
       "alternative stable",
       "stable state",
@@ -3396,7 +3396,7 @@
   },
   "kind": "domain",
   "summary": {
-   "en": "Mostly credits, and each narrower than its source. The capture and commons laws name Goodhart, Stigler, Olson, Acemoglu and Robinson, Collingridge, Schelling, Granovetter, Hardin and Ostrom as nearest prior work, on count models without noise, and 07 credits Sen's intersection on finite listings. Agreement with the form of a checked law stands only for Stigler's shaping and staffing, Collingridge's second horn, Schelling's critical mass, Ostrom's entry rule and Sen's intersection; the agreements on Lucas, the Matthew effect and Granovetter are readings proposed here. What the sources care about most is mostly not stated: substitution of power, institutions causing prosperity, a few staying few, coalitions slowing a society, declining returns on organization, the cycle of states, capabilities valued by reasons. Arrow's and Sen's impossibilities stand only in a process study. Lucas against the capture laws' constants and Schelling's commitment against C's form are kept as contrary readings; I looked for divergence in each. Michels, Soros, Lucas, Tainter and Ibn Khaldun are named nowhere live. Every source is from AI knowledge, and no credit was checked here against the work."
+   "en": "Mostly credits, and each narrower than its source. The capture and commons laws name Goodhart, Stigler, Olson, Acemoglu and Robinson, Collingridge, Schelling, Granovetter, Hardin and Ostrom as nearest prior work, on count models without noise, and 07 credits Sen's intersection on finite listings. Agreement with the form of a checked law stands only for Stigler's shaping and staffing, Collingridge's second horn, Schelling's critical mass, Ostrom's entry rule, Sen's intersection, and Arrow's and Sen's impossibilities; the agreements on Lucas, the Matthew effect and Granovetter are readings proposed here. What the sources care about most is mostly not stated: substitution of power, institutions causing prosperity, a few staying few, coalitions slowing a society, declining returns on organization, the cycle of states, capabilities valued by reasons. Arrow's impossibility, with Gibbard–Satterthwaite derived from it, is proved on a finite electorate, and Sen's Paretian liberal with no finiteness. Lucas against the capture laws' constants and Schelling's commitment against C's form are kept as contrary readings; I looked for divergence in each. Michels, Soros, Lucas, Tainter and Ibn Khaldun are named nowhere live. Every source is from AI knowledge, and no credit was checked here against the work."
   },
   "read": [
    "BRIEF.md, REPAIR.md, reads/CRITIC.md; aa-attractor-atlas/PLAN.md sections 6.3 and 6.4; aa-attractor-atlas/readers-2026-11-04/correspondences.md",
@@ -3566,7 +3566,7 @@
      ]
     },
     {
-     "en": "The Paretian liberal (Sen). Arrow's impossibility is proved for decidable weak orders, a finite electorate and three alternatives (arrow-aggregation).",
+     "en": "The infinite electorate, where a free ultrafilter gives a rule meeting Arrow's conditions with no dictator, beyond the zero-axiom core. Arrow's impossibility is proved for decidable weak orders, a finite electorate and three alternatives (arrow-aggregation), Gibbard–Satterthwaite is derived from it on strict ballots (strategy-proof-choice-has-a-dictator), and Sen's Paretian liberal is proved with no finiteness (pareto-and-two-spheres-cycle).",
      "searched": [
       "Arrow",
       "impossibilit (one live line, unrelated)",
@@ -3620,7 +3620,7 @@
   },
   "kind": "domain",
   "summary": {
-   "en": "Three fields in one row. Alignment and logic have their own dossiers and credits, and this row maps what those leave. Bostrom, Löb, Moloch and value lock-in go unnamed; natural selection among AIs, influence-seeking and gradual disempowerment are only asked about. Psychology is sparse by name: habit alone is credited, and the links offered for addiction, helplessness, confirmation bias and attachment are this crosswalk's proposals, not the account's. Agreement with a checked law's form stands only for habit's count, Lawvere's diagonal and the calibrations, none claimed as new mathematics; any other agreement is a reader's join. Divergences kept: Turner's theorem is a different question, helplessness's authors reversed the mechanism that fits, addiction's harm is no law's word, disempowerment's object is not ranked. No entry is a contrary reading; contrary evidence stays inside the entries: de Wit on human habit, Heyman, Franzén."
+   "en": "Three fields in one row. Alignment and logic have their own dossiers and credits, and this row maps what those leave. Bostrom, Moloch and value lock-in go unnamed; natural selection among AIs, influence-seeking and gradual disempowerment are only asked about. Psychology is sparse by name: habit alone is credited, and the links offered for addiction, helplessness, confirmation bias and attachment are this crosswalk's proposals, not the account's. Agreement with a checked law's form stands only for habit's count, Lawvere's diagonal, Löb's theorem in its derivability-condition form and the calibrations, none claimed as new mathematics; any other agreement is a reader's join. Divergences kept: Turner's theorem is a different question, helplessness's authors reversed the mechanism that fits, addiction's harm is no law's word, disempowerment's object is not ranked. No entry is a contrary reading; contrary evidence stays inside the entries: de Wit on human habit, Heyman, Franzén."
   },
   "read": [
    "No source text of this row: every source is from memory (ai-knowledge), unchecked against the text.",
@@ -3738,6 +3738,11 @@
      "what": "Self-reference and revision",
      "where": "theories/becoming/chapters/08-METHOD.md#describing-from-within",
      "extent": "Three laws: the diagonal, revision with an undecided value, self-reference does not certify itself"
+    },
+    {
+     "what": "Löb's theorem and the frame of provability logic",
+     "where": "theories/becoming/chapters/03-KNOWING.md#r-lob-axiom-where-every-branch-ends",
+     "extent": "Two records in 03 §6: Löb from six supplied derivability conditions, Curry its identity-box case; Löb's axiom on the kernel box where a point ends and transitivity holds from it, modalized fixed points, and FairBot and PrudentBot on the frame of finite depths"
     }
    ],
    "absent": [
@@ -3796,7 +3801,7 @@
      ]
     },
     {
-     "en": "Löb's theorem and tiling agents; Gödel only where one record says it lies outside its laws, and 03's note that coding and provability are not stated",
+     "en": "Tiling agents by name, and Löb's theorem in arithmetic: the derivability conditions and the Löb sentence are hypotheses (self-trust-only-for-what-is-proved), the successor obstacle a reading under the premises it names; Gödel only where one record says it lies outside its laws, and 03's note that coding and provability are not stated for the diagonal",
      "searched": [
       "Löb",
       "Gödel",
