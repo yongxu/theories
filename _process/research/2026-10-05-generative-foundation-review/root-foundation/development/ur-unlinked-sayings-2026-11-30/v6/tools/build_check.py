@@ -4,8 +4,8 @@
     python3 -B build_check.py      # writes check/packet-A.jsonl, check/packet-B.jsonl, check/keys.jsonl
 
 Checked: every link whose relation a re-reader changed, and every link a re-reader kept but marked unsure. A packet
-line carries the saying, its found passage, the part the link reads (the re-reader's where it rewrote it; never the
-relation, note, witness, situations or reason) and each record whole. AI-written, 1 December 2026, row UR2.
+line carries the saying, its found passage and each record whole; never the link's part, relation, note, witness,
+situations or reason (the parts, old and new, word their verdicts). AI-written, 1 December 2026, row UR2.
 """
 import json
 import os
@@ -33,7 +33,7 @@ def main():
     fk = open(os.path.join(V6, 'check', 'keys.jsonl'), 'w', encoding='utf-8')
     for k, (n, p, o) in enumerate(rows, 1):
         line = {'n': k, 'saying': p['saying'], 'found_passage': p['found_passage'],
-                'part_read': o.get('part') or p['link'].get('part'), 'records': p['records']}
+                'records': p['records']}   # no part: both the old part and the re-reader's word their verdict
         (fa if k % 2 else fb).write(json.dumps(line, ensure_ascii=False) + '\n')
         fk.write(json.dumps({'n': k, 'packet': n, 'line': p['line'], 'saying': o['saying'], 'wisdom': o['wisdom'],
                              'old_relation': o['old_relation'], 'new_relation': o['new_relation'], 'sure': o.get('sure')},
