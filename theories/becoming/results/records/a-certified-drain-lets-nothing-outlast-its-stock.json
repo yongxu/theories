@@ -222,7 +222,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "cdd8f0308b092ae9b31325253ce3b0621908f0a46607a04005480ea057cc669c",
+      "sha256": "430fa01a5683f707bfe9f25cf1ad17d46793d6960d6bf887b9ff1ab6fa12516c",
       "declarations": [
         "Becoming.WhatLasts.DrawGate",
         "Becoming.WhatLasts.DrawGate.deadline",
