@@ -299,6 +299,12 @@ class Situations(unittest.TestCase):
             self.assertTrue(any('its entries give contrary-reading' in e for e in rep.errors))   # a weak holding is no holds side
             rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [weak, self.FAILS]})
             self.assertEqual(rep.errors, [])                                                  # the truthful map of "always"
+            weighted = {**self.HOLDS, 'extent': 'every-weighted'}        # every course that carries weight: a holds side
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': [weighted, self.FAILS, self.DECIDES]})
+            self.assertEqual(rep.errors, [])
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS,
+                                    'situations': [{**self.HOLDS, 'extent': 'positive-share'}, self.FAILS, self.DECIDES]})
+            self.assertTrue(any('its entries give contrary-reading' in e for e in rep.errors))
             part = {'holds': 'part', 'where': 'the return alone', 'law': 'law-x', 'declarations': ['A.turns'],
                     'clause': {'en': 'the return is proved; the fixed order of six forms is not', 'zh': '复归得证；六体之定序未证'}}
             rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [part, self.FAILS]})

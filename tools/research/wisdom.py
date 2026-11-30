@@ -477,7 +477,8 @@ def _record_sources(rid, root):
     return [b.get('source') for b in _json(p).get('proof_bindings') or [] if isinstance(b, dict) and b.get('source')]
 
 
-EXTENTS = ('every', 'share-to-one', 'positive-weight', 'some')     # strongest first
+EXTENTS = ('every', 'every-weighted', 'share-to-one', 'positive-share', 'some')     # strongest first
+HOLDS_SIDE = ('every', 'every-weighted')   # a holds side for an always-claim: every course, or every course that carries weight
 ENTRY_BASES = ('class', 'example')
 FORMS = ('exactly-where', 'necessary', 'sufficient')
 MAP_KINDS = ('region', 'decides')
@@ -587,7 +588,7 @@ def map_relation(sits):
     situational; a fails side and no holds side, contrary-reading (weaker holdings may be placed); holds placements and
     no fails, scope or agreement; neither, divergence (or no-counterpart). A part is never a holds side."""
     kinds = [x.get('holds') for x in sits]
-    every = any(x.get('holds') == 'holds' and x.get('extent') == 'every' for x in sits)
+    every = any(x.get('holds') == 'holds' and x.get('extent') in HOLDS_SIDE for x in sits)
     f = 'fails' in kinds
     if f:
         return 'situational' if every else 'contrary-reading'
@@ -598,7 +599,7 @@ def check_situations(where, d, recs, rep, root=None, maps=None):
     """A link's map of where its saying holds and where it fails (Ren, 1 December 2026: "could be true in some situations,
     but the situationality need to be mapped"), from which version 7 reads the relation. Each entry: holds, fails or
     decides; where (en, zh); the law (a live record) and the Lean declarations that prove it there. A holds or fails
-    entry gives its extent (every, positive-weight, share-to-one, some), its basis (a class of situations meeting the
+    entry gives its extent (every, every-weighted, share-to-one, positive-share, some), its basis (a class of situations meeting the
     law's premises, or an example the record states) and a witness, Lean (named) or argued (detailed), with an optional
     existence. A decides entry names the entries it separates, and may be marked outside the saying's conditions."""
     rel = d.get('relation')
@@ -1124,7 +1125,8 @@ def _second(v, relation=None):
 SITUATION_HEADS = {'holds': 'Holds', 'fails': 'Fails', 'decides': 'What decides', 'outside': "Outside the saying's own conditions",
                    'part': 'Part of it proved'}
 FORM_WORDS = {'exactly-where': 'exactly where', 'necessary': 'only where', 'sufficient': 'wherever'}
-EXTENT_WORDS = {'every': 'on every course', 'positive-weight': 'on courses of positive weight',
+EXTENT_WORDS = {'every': 'on every course', 'every-weighted': 'on every course that carries weight',
+                'positive-share': 'on a share of positive weight',
                 'share-to-one': 'on a share tending to one', 'some': 'on some course'}
 
 
