@@ -1,0 +1,171 @@
+{
+  "schema_version": 2,
+  "id": "partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing",
+  "title": {
+    "en": "Partial recursive codes under the length-first pairing"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "statement": {
+    "en": "Some Mathlib partial recursive code is universal for the length-first pairing. For any such U, let K_U be its least description length. If every output x of s on input t has t < K_U(x), s is silent when size n + H ≤ n and from H + size H + 1 onward, with H = size s + 2·size(size s) + 1."
+  },
+  "laws": [
+    {
+      "en": "The core's word'' is primitive recursive in both arguments, and, being one to one, has a universal member among the codes by the general construction for primitive recursive one-to-one pairings.",
+      "declarations": [
+        "KolmogorovPairing.primrec_word''",
+        "KolmogorovPairing.exists_universal_word''"
+      ]
+    },
+    {
+      "en": "Under a code U universal under word'', a code s every output x of which on input t has t < K_U(x) under that same U is silent on every n with size n + size s + 2·size (size s) + 1 ≤ n, and, with H that overhead at s, on every n ≥ H + size H + 1.",
+      "declarations": [
+        "KolmogorovPairing.chaitin_K_word''",
+        "KolmogorovPairing.chaitin_K_word''_closed"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Periphery: Mathlib's Nat.Partrec.Code, its evaln and its Denumerable numbering of codes; Lean's three standard axioms."
+    },
+    {
+      "en": "K is the least description size under the chosen universal code, defined classically in KolmogorovCodes; a code's size is the bit length of its Denumerable number."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "The code number's bit length is one measure of a code's size among others; that K equals the classical plain complexity up to an additive constant is a reading, not proved.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "These are sufficient thresholds. The least threshold of silence and bounds for prefix-free complexity are outside the result.",
+      "kind": "scope"
+    },
+    {
+      "en": "The certifier is a code given n as input, not a formal theory whose theorems a code enumerates.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "The guarded Lean 4.30.0-rc2 check used the pinned Mathlib, the core scratch build and the earlier lane's compiled Computability imports. The row's payload compile of the bytes hashed here over the payload's core (payload-mathlib.txt) exited 0, warnings as errors, with propext, Classical.choice and Quot.sound only; the lane's mathlib.log lists the same three for each of the four theorems. An independent AI reader checked the statements and confirmed the revised files. The periphery receipt is pending at landing."
+  },
+  "next_delta": {
+    "en": "Register the module with a periphery checker beside KolmogorovCodes. For a formal-theory version, specify an enumeration of the theory's certified lower bounds, prove the required soundness implication and account for the enumerator's size."
+  },
+  "correspondence": {
+    "en": "Reading: this is the computable-certifier form of an information-theoretic limitation associated with Chaitin (1974; Li and Vitányi, An Introduction to Kolmogorov Complexity and Its Applications). The family is Mathlib's partial recursive codes (Carneiro 2019, Formalizing computability theory via partial recursive functions). Locators unverified. The code receives the threshold as input, and its output condition uses plain complexity relative to the same universal code. No formal system or enumeration of its theorems is supplied."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "exists_universal_word'' calls exists_universal_of; primrec_word'' calls primrec_word', primrec_size and primrec_pow; chaitin_K_word'' and chaitin_K_word''_closed call sound_of_K and are stated of K."
+      },
+      "interface": {
+        "output": {
+          "en": "For every primitive recursive jointly injective pairing some code is universal for it. For a chosen universal U, if every output x of s on t satisfies t < K_U(x), then s is sound for U."
+        },
+        "input": {
+          "en": "The pairing word'', primitive recursive and one to one."
+        },
+        "conditions": {
+          "en": "The existence proof needs primitive recursiveness and joint injectivity. The silence proofs take any universal U for this pairing and a certifier whose every output on t has complexity under U greater than t."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean"
+      }
+    },
+    {
+      "id": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The proofs use DescriptionPairing.word''_inj for universality, and specialize silent_where_room_word'' and chaitin_limit_word'' using KolmogorovCodes.sound_of_K."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean",
+      "role": "proof",
+      "sha256": "6397172ed41634cc697a820c6316168c6af43c8bcee4eb9e9f7cfb7758eb7aa6",
+      "declarations": [
+        "KolmogorovPairing.primrec_word''",
+        "KolmogorovPairing.exists_universal_word''",
+        "KolmogorovPairing.chaitin_K_word''",
+        "KolmogorovPairing.chaitin_K_word''_closed"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
+      "role": "proof",
+      "sha256": "9b6c23e49c5290092d4f494d9b9401af9c12e2a77978b64f39c82201911d625f",
+      "declarations": [
+        "KolmogorovCodes.codeRun",
+        "KolmogorovCodes.exists_universal_of",
+        "KolmogorovCodes.primrec_word'",
+        "KolmogorovCodes.primrec_size",
+        "KolmogorovCodes.primrec_pow",
+        "KolmogorovCodes.K",
+        "KolmogorovCodes.sound_of_K"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+      "role": "proof",
+      "sha256": "e4dc2a03c1eb0630e3c28de5df525bc764260f9ee7360b14c07724170417a4f3",
+      "declarations": [
+        "Becoming.DescriptionPairing.word''",
+        "Becoming.DescriptionPairing.word''_inj",
+        "Becoming.DescriptionPairing.silent_where_room_word''",
+        "Becoming.DescriptionPairing.chaitin_limit_word''"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
+      "role": "provenance",
+      "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DescriptionPairing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP4, lane pair, at Ren's word (the provenance source). Written by a GPT Astra implementer against the frozen target: a universal code under word'' through row MP2's exists_universal_of, and the limit for K under it. Compiled with private files in the lane folder, nothing written to the shared build. Read by an independent Opus statement reader, whose findings were taken: the closed threshold H + size H + 1 was added beside the room form. A confirm read of the revised bytes found them sound."
+    },
+    {
+      "en": "Independent draft check against the confirmed Lean sources. Kept formal dependencies to records already present on main. The same-batch core transfer remains explicit in related and in the proof references. Clarified the chosen universal code and the guarded build inputs."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the periphery receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/pair/record-draft-3.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

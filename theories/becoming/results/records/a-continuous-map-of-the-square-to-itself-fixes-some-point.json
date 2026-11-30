@@ -1,0 +1,224 @@
+{
+  "schema_version": 2,
+  "id": "a-continuous-map-of-the-square-to-itself-fixes-some-point",
+  "title": {
+    "en": "A continuous map of the square to itself fixes some point"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "statement": {
+    "en": "Two continuous real readings on the unit square, the first ≤ 0 on the left side and ≥ 0 on the right, the second ≤ 0 on the bottom and ≥ 0 on the top, have a common zero; so every continuous map of the square, or of a nonempty closed rectangle, to itself fixes some point."
+  },
+  "laws": [
+    {
+      "en": "Let u, v be continuous real functions on [0,1]² with u ≤ 0 on the left, u ≥ 0 on the right, v ≤ 0 on the bottom and v ≥ 0 on the top. For every ε > 0 some point has |u| < ε and |v| < ε. Otherwise a sufficiently fine grid has near quadrant labels across every cell from its lower-left corner. The grid law gives either a left-edge common zero or a cell carrying all four quadrants, ruling out this case.",
+      "declarations": [
+        "PlaneFixedPoint.Square",
+        "PlaneFixedPoint.SideSigns",
+        "PlaneFixedPoint.approximate_common_zero",
+        "PlaneFixedPoint.Grid.realSign",
+        "PlaneFixedPoint.Grid.reading",
+        "PlaneFixedPoint.Grid.reading_order",
+        "PlaneFixedPoint.Grid.stable_sign",
+        "PlaneFixedPoint.Grid.place",
+        "PlaneFixedPoint.Grid.near_of_shared_sign",
+        "PlaneFixedPoint.Grid.all_places_excludes_near",
+        "PlaneFixedPoint.Grid.coord",
+        "PlaneFixedPoint.Grid.coord_zero",
+        "PlaneFixedPoint.Grid.coord_last",
+        "PlaneFixedPoint.Grid.coord_dist"
+      ]
+    },
+    {
+      "en": "Continuous real functions u, v on the unit square with u ≤ 0 on the left, u ≥ 0 on the right, v ≤ 0 on the bottom and v ≥ 0 on the top have a common zero. The continuous function max(|u|, |v|) attains its minimum on the compact square, and the approximate common zeros force that minimum to be zero.",
+      "declarations": [
+        "PlaneFixedPoint.poincare_miranda_square"
+      ]
+    },
+    {
+      "en": "The left condition is needed: u = 1 and v = y − 1/2 are continuous, meet the right, bottom and top conditions, fail the left one, and have no common zero.",
+      "declarations": [
+        "PlaneFixedPoint.left_side_needed"
+      ]
+    },
+    {
+      "en": "Every continuous self-map of the unit square fixes a point where both coordinate displacements vanish. Every continuous self-map of [a,b] × [c,d] with a ≤ b and c ≤ d also fixes a point, including when a side length is zero. If b < a or d < c, the rectangle is empty and no self-map fixes a point.",
+      "declarations": [
+        "PlaneFixedPoint.brouwer_square",
+        "PlaneFixedPoint.brouwer_rectangle",
+        "PlaneFixedPoint.no_fixed_point_of_empty_rectangle"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The proof uses Mathlib’s reals and compact unit square, uniform continuity of continuous maps on that square, and attainment of the minimum of a continuous real function there. It reads real signs classically and proves the approximate conclusion by contradiction using Lean’s three standard axioms."
+    },
+    {
+      "en": "The square is the product of two copies of the unit interval with the product of the subspace topologies; continuity is on the whole square, and each side condition is a weak inequality at every point of that side, corners included."
+    },
+    {
+      "en": "The rectangle is [a,b] × [c,d] with real endpoints and the product topology. Fixed-point existence assumes a ≤ b, c ≤ d and a continuous self-map. The empty-rectangle obstruction assumes b < a or d < c and applies to every self-map."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Without the left condition a common zero can fail: u = 1 and v = y − 1/2 meet every other premise and u never vanishes.",
+      "kind": "non-implication",
+      "witness": "PlaneFixedPoint.left_side_needed"
+    },
+    {
+      "en": "Nonemptiness of the rectangle is needed: where b < a or d < c it has no point, so no map of it to itself has a fixed point.",
+      "kind": "non-implication",
+      "witness": "PlaneFixedPoint.no_fixed_point_of_empty_rectangle"
+    },
+    {
+      "en": "The file gives a counterexample for omission of the left condition only.",
+      "kind": "scope"
+    },
+    {
+      "en": "The real existence proofs compute no common zero or fixed point. Their finite core input gives a disjunction between a left-edge common zero and a cell carrying all four quadrants under the grid side and nearness premises.",
+      "kind": "scope"
+    },
+    {
+      "en": "Dimensions above two, other compact convex sets than products of two closed intervals, Kakutani's theorem and Nash equilibria in general are not stated.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "These bytes compiled with Lean 4.30.0-rc2 against the pinned Mathlib, warnings as errors, over the payload's core build of the referenced GridFixedPoint bytes (payload-mathlib.txt): exit 0, axioms propext, Classical.choice and Quot.sound only. The lane's build.log, over the earlier core, counts 20 theorem declarations (13 stated, four field projections, three defining equations). Read against the Lean by an independent AI statement reader at the earlier bytes and again at these; not reviewed by a person; its periphery checker is on the branch and has not run."
+  },
+  "next_delta": {
+    "en": "A grid law on the cube, by induction on its faces, and through it a fixed point for every continuous self-map of the unit cube."
+  },
+  "correspondence": {
+    "en": "Brouwer's fixed-point theorem (Brouwer 1911/1912, Über Abbildung von Mannigfaltigkeiten, Mathematische Annalen 71; Bohl 1904 for an earlier equivalent) and the Poincaré–Miranda theorem (Poincaré 1883, 1886; Miranda 1940, Bollettino dell'Unione Matematica Italiana; Kulpa 1997, American Mathematical Monthly 104). The classical results extend to higher finite dimensions. This module proves the common-zero theorem on the unit square for two continuous real functions with the stated weak side signs. It proves the fixed-point theorem for continuous self-maps of the square and every nonempty closed rectangle. The proof uses a discrete winding count. Reading: this resembles Gale’s route through Hex (Gale 1979, American Mathematical Monthly 86). The historical locators are unverified."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/fixed-point/PlaneFixedPoint.lean",
+  "aliases": [
+    "Brouwer's fixed point theorem on the square",
+    "Poincaré–Miranda on the square",
+    "PlaneFixedPoint.brouwer_square",
+    "PlaneFixedPoint.poincare_miranda_square"
+  ],
+  "dependencies": [
+    {
+      "id": "a-grid-map-nearly-fixes-some-point",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "approximate_common_zero calls GridFixedPoint.zero_or_sign_change_cell at N = n + 1 on the integer readings of the signs of u and v at the grid points, discharging its four side conditions from SideSigns and its two nearness premises by near_corner; it uses both of its cases, a common zero on the left side and a cell carrying all four quadrants. Grid.place is the core's quadS of signOf, bounded by quadS_lt and signOf_lt; all_places_excludes_near refutes the core's AllPlaces, and near_of_shared_sign is stated with CircleAggregation.Near."
+      },
+      "interface": {
+        "output": {
+          "en": "Under the four side conditions on integer readings and near quadrant labels at neighbours, some point of the left side has both readings zero, or some cell carries all four quadrants."
+        },
+        "input": {
+          "en": "For ε > 0, encode the signs of u and v by (0,1), (0,0), (1,0) at grid points (i/(n+1), j/(n+1)) for 0 ≤ i,j ≤ n+1. Choose the mesh 1/(n+1) below a uniform continuity radius for (u,v) at ε."
+        },
+        "conditions": {
+          "en": "Continuity and the four weak side signs hold on the unit square. If no grid point has both absolute readings below ε, then one reading at each corner has magnitude at least ε. Both readings vary by less than ε across a cell, so that reading keeps its strict sign."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/fixed-point/PlaneFixedPoint.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "sperner-on-a-line",
+      "detail": {
+        "en": "That record leaves Sperner beyond one dimension and Brouwer's fixed point through it unstated; this record gives Brouwer on the square by a winding count, not through Sperner's lemma."
+      }
+    },
+    {
+      "id": "near-aggregation-on-a-cycle",
+      "detail": {
+        "en": "Under the continuity and four side signs on the square, for ε > 0 the proof assumes no grid point has both absolute readings below ε. On a mesh where both readings vary by less than ε across a cell, the quadrant labels of neighbouring grid points are then near in the sense of CircleAggregation.Near."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/fixed-point/PlaneFixedPoint.lean",
+      "role": "proof",
+      "sha256": "8b09f8635d8c3025046a33191529df435fa2b7fc45b69b2a626b652d0ad2f1ec",
+      "declarations": [
+        "PlaneFixedPoint.Square",
+        "PlaneFixedPoint.SideSigns",
+        "PlaneFixedPoint.Grid.realSign",
+        "PlaneFixedPoint.Grid.reading",
+        "PlaneFixedPoint.Grid.reading_order",
+        "PlaneFixedPoint.Grid.stable_sign",
+        "PlaneFixedPoint.Grid.place",
+        "PlaneFixedPoint.Grid.near_of_shared_sign",
+        "PlaneFixedPoint.Grid.all_places_excludes_near",
+        "PlaneFixedPoint.Grid.coord",
+        "PlaneFixedPoint.Grid.coord_zero",
+        "PlaneFixedPoint.Grid.coord_last",
+        "PlaneFixedPoint.Grid.coord_dist",
+        "PlaneFixedPoint.approximate_common_zero",
+        "PlaneFixedPoint.poincare_miranda_square",
+        "PlaneFixedPoint.left_side_needed",
+        "PlaneFixedPoint.brouwer_square",
+        "PlaneFixedPoint.brouwer_rectangle",
+        "PlaneFixedPoint.no_fixed_point_of_empty_rectangle"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean",
+      "role": "proof",
+      "sha256": "67013606c7cd5a90f32b2c70070b95a0d3bde8b51f7c6d9fd76d2b249fdbcf08",
+      "declarations": [
+        "Becoming.GridFixedPoint.zero_or_sign_change_cell",
+        "Becoming.GridFixedPoint.quadrant",
+        "Becoming.GridFixedPoint.signOf",
+        "Becoming.GridFixedPoint.quadS",
+        "Becoming.GridFixedPoint.signOf_lt",
+        "Becoming.GridFixedPoint.quadS_lt",
+        "Becoming.GridFixedPoint.AllPlaces"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
+      "role": "provenance",
+      "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GridFixedPoint",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP4, lane brouwer2, at Ren's \"let's go on to the next step, what stays unproved\" (the provenance reference), for the piece row MP2 left as exact fixed points over the reals. Written by a GPT Astra implementer against frozen targets (a near common zero through the core's grid law, Poincaré–Miranda on the square, the fixed point, the rectangle). An independent Opus statement reader found it ready and suggested a wall for one side condition, the empty-rectangle fact in place of a sentence only in the report, a header naming Poincaré–Miranda on the square, the rectangle form and the wall, and uniform continuity at ε; all four were taken, and the reader read the changed bytes again."
+    },
+    {
+      "en": "30 November 2026. The implementer checked the draft against the module. The record now distinguishes the grid law’s two outcomes, the common-zero theorem on the square, and the fixed-point theorem on nonempty rectangles."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the periphery receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/brouwer2/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}
