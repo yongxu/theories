@@ -1,0 +1,324 @@
+import IteratedChannel
+import PeripheralSpectrum
+
+/-!
+# The two-sided stable set, joined with the peripheral spectrum (row SY, sixth part, CHI with RAH)
+
+Complex matrices on a finite type `n`; a `KrausChannel ι n n` of the operator layer, with Kraus
+operators `K i`, `∑ i, (K i)ᴴ * K i = 1`, and dual map `Φ.adjoint A = ∑ i, (K i)ᴴ * A * K i`.
+`IteratedChannel` defines the two-sided stable set `stableMultDomain Φ`, the meet of the
+multiplicative domains of all the iterated channels, with the dual map on it as a `*`-algebra map
+(`stableMultAdjoint`), a `*`-automorphism where the dual map is faithful (`stableMultAut`).
+`PeripheralSpectrum` defines the peripheral part `peripheral Φ` (the span of the eigenvectors of
+the dual map for eigenvalues of modulus one), the decaying part `decaying Φ` (the matrices whose
+iterates under the dual map tend to `0`) and the two-sided stable part `stableStar Φ` (the
+matrices that lie with their conjugate transpose in the stable set `stableZeroGap Φ`). Neither
+file imports the other. This module imports both and joins them.
+
+Proved:
+
+1. **The two readings of `M_{E^∞}` are one set**, for every channel, with no premise. The
+   two-sided stable part `stableStar Φ` is the subspace of `stableMultDomain Φ`
+   (`stableStar_eq_stableMultDomain`), and the dual map has the same eigenvalues and the same
+   spectrum on both (`stableMultAdjoint_hasEigenvalue_iff_stableStar`,
+   `spectrum_stableMultAdjoint_eq_stableStar`).
+2. **Where the dual map is faithful and the peripheral part is closed under products**, the dual
+   map is bijective on `stableMultDomain Φ`, the matrices split as
+   `stableMultDomain Φ ⊕ decaying Φ`, and the spectrum of the dual map on `stableMultDomain Φ` is
+   its spectrum on the unit circle (`stableMultDomain_split_of_dualFaithful_of_mul_closed`):
+   `PeripheralSpectrum`'s two-sided forms
+   (`isCompl_stableStar_decaying_iff_of_dualFaithful`,
+   `spectrum_stableStar_eq_of_dualFaithful_of_mul_closed`) carried across item 1, with
+   `IteratedChannel`'s `stableMultAdjoint_bijective`. The walls of those two-sided forms
+   (`drop_two_sided_wall` for `DualFaithful`, `flip_stableStar_spectrum_wall` for the product
+   premise) are stated for `stableStar`, which item 1 makes the same set; they are not restated
+   here. Amplitude damping, which is not unital and has no faithful invariant state
+   (`ampDamp_faithful_not_unital`, `ampDamp_faithful_without_faithful_state`), meets both premises
+   (`ampDamp_stableMultDomain_split`); there the inverse of the automorphism is
+   `B ↦ Φ.apply B * (Φ.apply 1)⁻¹` (`IteratedChannel`'s `stableMultAut_symm_apply`), not
+   `Φ.apply` (`ampDamp_inverse_wall`).
+3. **Under a faithful invariant state**, `Φ.apply ρ = ρ` with `ρ` positive definite:
+   - (a) the two-sided stable set is the stable set
+     (`stableMultDomain_toSubalgebra_of_faithful_state`: `PeripheralSpectrum`'s
+     `conjTranspose_mem_stable_of_faithful_state` in `IteratedChannel`'s
+     `stableMultDomain_toSubalgebra_eq_iff`), with its set and gap forms
+     (`coe_stableZeroGap_eq_iInter_mulDomainOf_of_faithful_state`,
+     `mem_stable_iff_iterate_gaps_of_faithful_state`). Amplitude damping, faithful with no
+     faithful invariant state (`ampDamp_faithful_without_faithful_state`), has a stable matrix
+     outside the two-sided stable set (`ampDamp_stableMultDomain_wall`). `stepBackChannel`, not
+     unital, meets the premise
+     (`stepBack_stableMultDomain_toSubalgebra`), so the unital form
+     `stableMultDomain_toSubalgebra_of_unital` does not reach every case;
+   - (b) its subspace is the peripheral part (`stableMultDomain_eq_peripheral_of_faithful_state`);
+   - (c) the dual map is bijective on `stableMultDomain Φ` and the inverse of the automorphism is
+     `B ↦ Φ.apply (B * ρ) * ρ⁻¹`, the matrices split as `stableMultDomain Φ ⊕ decaying Φ`, and the
+     spectrum of the dual map on `stableMultDomain Φ` is its spectrum on the unit circle
+     (`stableMultDomain_rahaman_of_faithful_state`). The state makes the dual map faithful
+     (`SchwarzGap`'s `dualFaithful_of_faithful_state`) and the peripheral part closed under
+     products (`peripheral_le_stable_of_faithful_state` with `peripheral_le_stable_iff_mul`), so
+     (c) is item 2 with the inverse formula, which holds for every invertible `ρ` with
+     `Φ.apply ρ = ρ` where the dual map is faithful (`stableMultAut_symm_apply_of_invariant`).
+   - The unital case, `ρ = 1`, has inverse `Φ.apply` (`stableMultDomain_rahaman_of_unital`).
+
+Which parts the literature states. M. Rahaman, arXiv:1701.06205 (2017), Thm 2.5, for unital
+trace-preserving channels, is cited as `review/LITERATURE.md` (S4) records it from the full text
+on ar5iv; it was not re-read here. Read with `E = Φ.adjoint`, the unital case of item 3(c) is its
+automorphism, splitting and spectral parts: `E` acts on `M_{E^∞}` as a `*`-automorphism with
+inverse `E*`, the matrices split as `M_{E^∞} ⊕ {x : Eⁿ x → 0}`, and the spectrum of `E` on
+`M_{E^∞}` is its peripheral spectrum. Its remaining clause, that `M_{E^∞}` is generated by the
+peripheral eigenoperators, sits with item 3(b) at `ρ = 1`, which states that their span is
+`stableMultDomain Φ` itself. His `M_{E^∞}`, the stabilised two-sided multiplicative domain
+(S1 and S4 of that file), is read here as `stableMultDomain Φ`; `Φ.apply 1 = 1` is `E`
+trace-preserving, and `Φ.apply` is `E*`. That under a faithful invariant state the stabilised
+multiplicative domain is the span of the peripheral eigenvectors and the decoherence-free algebra,
+the content of items 3(a) to 3(c), is known in substance by a reader's account: Carbone and
+Jenčová, arXiv:1905.00857, work under a faithful invariant state with the decoherence-free
+algebra, the multiplicative domain and the peripheral eigenvectors, as summarised in
+`review/SIX-CRITIC.md` at abstract level only. Which of their statements carry these, and in what
+form, was not checked, and no theorem number of theirs is checked here. Whether items 1 and 2, or
+the amplitude-damping case, are stated in the literature was not checked.
+-/
+
+namespace SymmetryLadderI.StableJoin
+
+open Matrix QuantumOperatorLayer
+open scoped Matrix
+open SymmetryLadderI.Iterated SymmetryLadderI.Peripheral
+
+attribute [local instance] SymmetryLadderI.instFDMatrix
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-! ## 1. The two readings of `M_{E^∞}` are one set -/
+
+/-- **`PeripheralSpectrum`'s two-sided stable part is `IteratedChannel`'s two-sided stable set.**
+For every channel, with no premise: `stableStar Φ`, the matrices that lie with their conjugate
+transpose in the stable set, is the subspace of `stableMultDomain Φ`, the meet of the
+multiplicative domains of the iterated channels (`mem_stableStar`, `mem_stableMultDomain_iff`). -/
+theorem stableStar_eq_stableMultDomain (Φ : KrausChannel ι n n) :
+    stableStar Φ = Subalgebra.toSubmodule (stableMultDomain Φ).toSubalgebra := by
+  ext A
+  rw [Subalgebra.mem_toSubmodule, StarSubalgebra.mem_toSubalgebra, mem_stableMultDomain_iff]
+  exact mem_stableStar Φ A
+
+/-- **The dual map has the same eigenvalues on the two readings.** For every channel and every
+`μ`, with no premise: `μ` is an eigenvalue of the dual map restricted to `stableMultDomain Φ`
+(`stableMultAdjoint`) exactly where it is one of the dual map restricted to `stableStar Φ`
+(`stableStarAdjoint`); both act as `Φ.adjoint` on the same matrices (`mem_stableStar`,
+`mem_stableMultDomain_iff`), and an eigenvector of one is carried to the other by these two
+membership lemmas. -/
+theorem stableMultAdjoint_hasEigenvalue_iff_stableStar (Φ : KrausChannel ι n n) (μ : ℂ) :
+    Module.End.HasEigenvalue (stableMultAdjoint Φ).toAlgHom.toLinearMap μ ↔
+      Module.End.HasEigenvalue (stableStarAdjoint Φ) μ := by
+  constructor
+  · intro he
+    obtain ⟨v, hv⟩ := he.exists_hasEigenvector
+    have hv' := Module.End.hasEigenvector_iff.mp hv
+    have hve : Φ.adjoint (v : Matrix n n ℂ) = μ • (v : Matrix n n ℂ) :=
+      congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hv'.1)
+    have hv0 : (v : Matrix n n ℂ) ≠ 0 := fun h0 => hv'.2 (Subtype.ext h0)
+    have hmem : (v : Matrix n n ℂ) ∈ stableStar Φ :=
+      (mem_stableStar Φ _).mpr ((mem_stableMultDomain_iff Φ _).mp v.2)
+    exact Module.End.hasEigenvalue_of_hasEigenvector (x := ⟨v, hmem⟩)
+      (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr (Subtype.ext hve),
+        fun h0 => hv0 (congrArg Subtype.val h0)⟩)
+  · intro he
+    obtain ⟨v, hv⟩ := he.exists_hasEigenvector
+    have hv' := Module.End.hasEigenvector_iff.mp hv
+    have hve : Φ.adjoint (v : Matrix n n ℂ) = μ • (v : Matrix n n ℂ) :=
+      congrArg Subtype.val (Module.End.mem_eigenspace_iff.mp hv'.1)
+    have hv0 : (v : Matrix n n ℂ) ≠ 0 := fun h0 => hv'.2 (Subtype.ext h0)
+    have hmem : (v : Matrix n n ℂ) ∈ stableMultDomain Φ :=
+      (mem_stableMultDomain_iff Φ _).mpr ((mem_stableStar Φ _).mp v.2)
+    exact Module.End.hasEigenvalue_of_hasEigenvector (x := ⟨v, hmem⟩)
+      (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr (Subtype.ext hve),
+        fun h0 => hv0 (congrArg Subtype.val h0)⟩)
+
+/-- **The dual map has the same spectrum on the two readings.** For every channel, with no
+premise: the spectrum of the dual map restricted to `stableMultDomain Φ` is that of the dual map
+restricted to `stableStar Φ` (`stableMultAdjoint_hasEigenvalue_iff_stableStar`; in finite dimension
+the spectrum is the set of eigenvalues). -/
+theorem spectrum_stableMultAdjoint_eq_stableStar (Φ : KrausChannel ι n n) :
+    spectrum ℂ (stableMultAdjoint Φ).toAlgHom.toLinearMap = spectrum ℂ (stableStarAdjoint Φ) := by
+  haveI : FiniteDimensional ℂ (stableMultDomain Φ) :=
+    inferInstanceAs (FiniteDimensional ℂ (stableMultDomain Φ).toSubalgebra)
+  ext μ
+  rw [← Module.End.hasEigenvalue_iff_mem_spectrum, ← Module.End.hasEigenvalue_iff_mem_spectrum]
+  exact stableMultAdjoint_hasEigenvalue_iff_stableStar Φ μ
+
+/-! ## 2. The analogues of Rahaman's three parts on `M_{E^∞}` under a faithful dual map -/
+
+/-- **The automorphism, the splitting and the spectrum on `stableMultDomain Φ`, where the dual map
+is faithful and the peripheral part is closed under products.** If `DualFaithful Φ` and the product
+of two peripheral matrices is peripheral: the dual map restricted to `stableMultDomain Φ` is
+bijective (`stableMultAdjoint_bijective`), `stableMultDomain Φ` and the decaying part are
+complementary subspaces (`isCompl_stableStar_decaying_iff_of_dualFaithful`), and the spectrum of the
+dual map restricted to `stableMultDomain Φ` is the set of points of its spectrum with modulus one
+(`spectrum_stableStar_eq_of_dualFaithful_of_mul_closed`); the last two carried across
+`stableStar_eq_stableMultDomain` and `spectrum_stableMultAdjoint_eq_stableStar`. The walls of the
+two-sided forms, `drop_two_sided_wall` and `flip_stableStar_spectrum_wall`, are stated for
+`stableStar Φ`, the same set. -/
+theorem stableMultDomain_split_of_dualFaithful_of_mul_closed (Φ : KrausChannel ι n n)
+    (hΦ : DualFaithful Φ)
+    (hm : ∀ A ∈ peripheral Φ, ∀ B ∈ peripheral Φ, A * B ∈ peripheral Φ) :
+    Function.Bijective (stableMultAdjoint Φ) ∧
+    IsCompl (Subalgebra.toSubmodule (stableMultDomain Φ).toSubalgebra) (decaying Φ) ∧
+    spectrum ℂ (stableMultAdjoint Φ).toAlgHom.toLinearMap =
+      {μ | μ ∈ spectrum ℂ (adjointLin Φ) ∧ ‖μ‖ = 1} := by
+  refine ⟨stableMultAdjoint_bijective Φ hΦ, ?_, ?_⟩
+  · rw [← stableStar_eq_stableMultDomain Φ]
+    exact (isCompl_stableStar_decaying_iff_of_dualFaithful Φ hΦ).mpr hm
+  · rw [spectrum_stableMultAdjoint_eq_stableStar Φ]
+    exact spectrum_stableStar_eq_of_dualFaithful_of_mul_closed Φ hΦ hm
+
+section AmpDamp
+
+open SymmetryLadderD (ampDamp)
+
+/-- **Amplitude damping on `stableMultDomain`.** Amplitude damping is not unital and has no
+faithful invariant state (`ampDamp_faithful_not_unital`, `ampDamp_faithful_without_faithful_state`),
+yet its dual map is faithful (`ampDamp_faithful`) and its peripheral part
+lies in its stable set (`ampDamp_peripheral_le_stable`), so is closed under products
+(`peripheral_le_stable_iff_mul`). So the dual map is bijective on `stableMultDomain ampDamp`, the
+matrices split as `stableMultDomain ampDamp ⊕ decaying ampDamp`, and the spectrum of the dual map on
+`stableMultDomain ampDamp` is its spectrum on the unit circle: the case of
+`stableMultDomain_split_of_dualFaithful_of_mul_closed`. These are the analogues of the automorphism,
+splitting and spectral parts of Rahaman's Thm 2.5, which he states for unital channels
+(`review/LITERATURE.md`, S4); the inverse here is `B ↦ Φ.apply B * (Φ.apply 1)⁻¹`
+(`stableMultAut_symm_apply`), not his `E* = Φ.apply` (`ampDamp_inverse_wall`). -/
+theorem ampDamp_stableMultDomain_split :
+    Function.Bijective (stableMultAdjoint ampDamp) ∧
+    IsCompl (Subalgebra.toSubmodule (stableMultDomain ampDamp).toSubalgebra) (decaying ampDamp) ∧
+    spectrum ℂ (stableMultAdjoint ampDamp).toAlgHom.toLinearMap =
+      {μ | μ ∈ spectrum ℂ (adjointLin ampDamp) ∧ ‖μ‖ = 1} :=
+  stableMultDomain_split_of_dualFaithful_of_mul_closed ampDamp ampDamp_faithful
+    ((peripheral_le_stable_iff_mul ampDamp).mp ampDamp_peripheral_le_stable)
+
+end AmpDamp
+
+/-! ## 3. Under a faithful invariant state -/
+
+/-- **(a) Under a faithful invariant state the two-sided stable set is the stable set.** If
+`Φ.apply ρ = ρ` for a positive definite `ρ`, the subalgebra under `stableMultDomain Φ` is
+`stableZeroGap Φ`: the stable set is closed under the conjugate transpose
+(`conjTranspose_mem_stable_of_faithful_state`), which is exactly the condition of
+`stableMultDomain_toSubalgebra_eq_iff`. The unital theorem `stableMultDomain_toSubalgebra_of_unital`
+is its case `ρ = 1` by statement. Without the state it can fail where the dual map is faithful:
+amplitude damping has a faithful dual map and no faithful invariant state
+(`ampDamp_faithful_without_faithful_state`), and a stable matrix outside its two-sided stable set
+(`ampDamp_stableMultDomain_wall`). -/
+theorem stableMultDomain_toSubalgebra_of_faithful_state (Φ : KrausChannel ι n n)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) :
+    (stableMultDomain Φ).toSubalgebra = stableZeroGap Φ :=
+  (stableMultDomain_toSubalgebra_eq_iff Φ).mpr fun _ hA =>
+    conjTranspose_mem_stable_of_faithful_state Φ hinv hρ hA
+
+/-- **(a), as sets: under a faithful invariant state the stable set is the meet of the
+multiplicative domains of the iterated dual maps.** If `Φ.apply ρ = ρ` for a positive definite `ρ`,
+`stableZeroGap Φ`, as a set, is `⋂ k, mulDomainOf (Φ.adjoint^[k])`
+(`coe_stableZeroGap_eq_iInter_mulDomainOf_iff` with
+`conjTranspose_mem_stable_of_faithful_state`). -/
+theorem coe_stableZeroGap_eq_iInter_mulDomainOf_of_faithful_state (Φ : KrausChannel ι n n)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) :
+    (stableZeroGap Φ : Set (Matrix n n ℂ)) = ⋂ k, mulDomainOf (Φ.adjoint^[k]) :=
+  (coe_stableZeroGap_eq_iInter_mulDomainOf_iff Φ).mpr fun _ hA =>
+    conjTranspose_mem_stable_of_faithful_state Φ hinv hρ hA
+
+/-- **(a), by gaps: under a faithful invariant state, stable is two zero gaps at every step.** If
+`Φ.apply ρ = ρ` for a positive definite `ρ`, then `A ∈ stableZeroGap Φ` exactly where, for every
+`k`, both `gapOf (Φ.adjoint^[k]) A` and `gapOf (Φ.adjoint^[k]) Aᴴ` are `0`
+(`mem_stable_iff_iterate_gaps` with `conjTranspose_mem_stable_of_faithful_state`). `SchwarzGap`'s
+`mem_stable_iff_iterate_gaps_of_unital` is its case `ρ = 1` by statement. -/
+theorem mem_stable_iff_iterate_gaps_of_faithful_state (Φ : KrausChannel ι n n)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) (A : Matrix n n ℂ) :
+    A ∈ stableZeroGap Φ ↔
+      ∀ k, gapOf (Φ.adjoint^[k]) A = 0 ∧ gapOf (Φ.adjoint^[k]) Aᴴ = 0 := by
+  rw [← mem_stable_iff_iterate_gaps]
+  exact ⟨fun h => ⟨h, conjTranspose_mem_stable_of_faithful_state Φ hinv hρ h⟩, fun h => h.1⟩
+
+/-- **(b) Under a faithful invariant state the two-sided stable set is the peripheral part.** If
+`Φ.apply ρ = ρ` for a positive definite `ρ`, the subspace of `stableMultDomain Φ` is `peripheral Φ`,
+the span of the eigenvectors of the dual map for eigenvalues of modulus one: (a) with
+`stable_eq_peripheral_of_faithful_state`. -/
+theorem stableMultDomain_eq_peripheral_of_faithful_state (Φ : KrausChannel ι n n)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) :
+    Subalgebra.toSubmodule (stableMultDomain Φ).toSubalgebra = peripheral Φ := by
+  rw [stableMultDomain_toSubalgebra_of_faithful_state Φ hinv hρ]
+  exact stable_eq_peripheral_of_faithful_state Φ hinv hρ
+
+/-- **The inverse of the automorphism of `stableMultDomain Φ` through an invertible invariant
+matrix.** Where the dual map is faithful (`DualFaithful Φ`) and `Φ.apply ρ = ρ` for an invertible
+`ρ`, the inverse of `stableMultAut` sends `B` to `Φ.apply (B * ρ) * ρ⁻¹`
+(`apply_adjoint_mul_of_gap_zero` at `X = ρ`): the two-sided twin of `PeripheralSpectrum`'s
+`stableAut_symm_apply_of_invariant`, proved by the same rewrite chain on `stableMultAut`, not as a
+call of it, since that theorem is stated on `stableAut` of the one-sided stable set. A faithful
+invariant state is such a `ρ` (`IsPosDef.isUnit`). -/
+theorem stableMultAut_symm_apply_of_invariant (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ)
+    {ρ : Matrix n n ℂ} (hinv : Φ.apply ρ = ρ) (hρ : IsUnit ρ) (B : stableMultDomain Φ) :
+    (((stableMultAut Φ hΦ).symm B : stableMultDomain Φ) : Matrix n n ℂ) =
+      Φ.apply ((B : Matrix n n ℂ) * ρ) * ρ⁻¹ := by
+  have hdet : IsUnit ρ.det := (Matrix.isUnit_iff_isUnit_det _).mp hρ
+  have key : ∀ A : stableMultDomain Φ, (A : Matrix n n ℂ) =
+      Φ.apply (((stableMultAut Φ hΦ A : stableMultDomain Φ) : Matrix n n ℂ) * ρ) * ρ⁻¹ :=
+    fun A => by
+      rw [stableMultAut_apply, apply_adjoint_mul_of_gap_zero Φ
+          (gap_zero_of_mem_stable Φ ((mem_stableMultDomain_iff Φ A).mp A.2).1), hinv,
+        Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hdet, Matrix.mul_one]
+  have h := key ((stableMultAut Φ hΦ).symm B)
+  rwa [StarAlgEquiv.apply_symm_apply] at h
+
+/-- **(c) The analogue of Rahaman's Thm 2.5 on `stableMultDomain Φ` under a faithful invariant
+state.** Rahaman states the theorem for unital channels, the case `ρ = 1`
+(`stableMultDomain_rahaman_of_unital`; `review/LITERATURE.md`, S4). If
+`Φ.apply ρ = ρ` for a positive definite `ρ`: the dual map restricted to `stableMultDomain Φ` is
+bijective; the inverse of the automorphism it gives (the dual map being faithful,
+`dualFaithful_of_faithful_state`) sends `B` to `Φ.apply (B * ρ) * ρ⁻¹`; `stableMultDomain Φ` and the
+decaying part are complementary subspaces; and the spectrum of the dual map restricted to
+`stableMultDomain Φ` is the set of points of its spectrum with modulus one. The state makes the
+peripheral part closed under products (`peripheral_le_stable_of_faithful_state`,
+`peripheral_le_stable_iff_mul`), so this is `stableMultDomain_split_of_dualFaithful_of_mul_closed`
+with `stableMultAut_symm_apply_of_invariant`. -/
+theorem stableMultDomain_rahaman_of_faithful_state (Φ : KrausChannel ι n n) {ρ : Matrix n n ℂ}
+    (hinv : Φ.apply ρ = ρ) (hρ : IsPosDef ρ) :
+    Function.Bijective (stableMultAdjoint Φ) ∧
+    (∀ B : stableMultDomain Φ,
+      (((stableMultAut Φ (dualFaithful_of_faithful_state Φ hinv hρ)).symm B :
+          stableMultDomain Φ) : Matrix n n ℂ) = Φ.apply ((B : Matrix n n ℂ) * ρ) * ρ⁻¹) ∧
+    IsCompl (Subalgebra.toSubmodule (stableMultDomain Φ).toSubalgebra) (decaying Φ) ∧
+    spectrum ℂ (stableMultAdjoint Φ).toAlgHom.toLinearMap =
+      {μ | μ ∈ spectrum ℂ (adjointLin Φ) ∧ ‖μ‖ = 1} := by
+  have hΦ := dualFaithful_of_faithful_state Φ hinv hρ
+  obtain ⟨h1, h3, h4⟩ := stableMultDomain_split_of_dualFaithful_of_mul_closed Φ hΦ
+    ((peripheral_le_stable_iff_mul Φ).mp (peripheral_le_stable_of_faithful_state Φ hinv hρ))
+  exact ⟨h1, stableMultAut_symm_apply_of_invariant Φ hΦ hinv hρ.isUnit, h3, h4⟩
+
+/-- **(c) for a unital channel, Rahaman's setting.** If `Φ.apply 1 = 1` (with `E = Φ.adjoint`, `E`
+trace-preserving): the dual map restricted to `stableMultDomain Φ` is bijective; the inverse of the
+automorphism it gives (the dual map being faithful, `faithful_of_unital`) is `Φ.apply`, Rahaman's
+`E*`; `stableMultDomain Φ` and the decaying part are complementary subspaces; and the spectrum of
+the dual map restricted to `stableMultDomain Φ` is the set of points of its spectrum with modulus
+one. The case `ρ = 1` of `stableMultDomain_rahaman_of_faithful_state`. -/
+theorem stableMultDomain_rahaman_of_unital (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1) :
+    Function.Bijective (stableMultAdjoint Φ) ∧
+    (∀ B : stableMultDomain Φ,
+      (((stableMultAut Φ (faithful_of_unital Φ hu)).symm B : stableMultDomain Φ) :
+          Matrix n n ℂ) = Φ.apply B) ∧
+    IsCompl (Subalgebra.toSubmodule (stableMultDomain Φ).toSubalgebra) (decaying Φ) ∧
+    spectrum ℂ (stableMultAdjoint Φ).toAlgHom.toLinearMap =
+      {μ | μ ∈ spectrum ℂ (adjointLin Φ) ∧ ‖μ‖ = 1} := by
+  obtain ⟨h1, -, h3, h4⟩ := stableMultDomain_rahaman_of_faithful_state Φ hu isPosDef_one
+  refine ⟨h1, fun B => ?_, h3, h4⟩
+  rw [stableMultAut_symm_apply_of_invariant Φ (faithful_of_unital Φ hu) hu isUnit_one B]
+  simp only [Matrix.mul_one, inv_one]
+
+/-- **A non-unital channel that (a) reaches.** `SchwarzGap`'s `stepBackChannel` is not unital and
+fixes the positive definite `stepBackState` (`faithful_state_not_unital`), so the unital form
+`stableMultDomain_toSubalgebra_of_unital` does not apply to it, while
+`stableMultDomain_toSubalgebra_of_faithful_state` does: its two-sided stable set is its stable
+set. -/
+theorem stepBack_stableMultDomain_toSubalgebra :
+    (stableMultDomain stepBackChannel).toSubalgebra = stableZeroGap stepBackChannel :=
+  stableMultDomain_toSubalgebra_of_faithful_state _ faithful_state_not_unital.1
+    faithful_state_not_unital.2.1
+
+end SymmetryLadderI.StableJoin

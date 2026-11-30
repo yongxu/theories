@@ -1,0 +1,9 @@
+{
+ "lane": "bifurcation",
+ "unhandled": [],
+ "new_problems": [
+  "Hysteresis module docstring, edge-law paragraph (overlay/Becoming/Hysteresis.lean, about lines 23-25) says the edge law's sufficiency 'is the certificate argument ... that EndogenousTurning.safe_regime_step_viable and OpenComposition ... make inline at their edge draws'. That is stated as fact, but REGISTER item 2 calls it 'the critic's reading' and says to check it against the proof terms first. For EndogenousTurning it does not hold on a read of the proof (EndogenousTurning.lean lines 269-297). That theorem's docstring says 'without requiring g monotone above hi'. Its lower bound comes from RegimeMargin.Meets by a case split on hi < (x-d)+H_safe, and its upper bound from Keeps g 0 hi by rewriting step g 0 (x-d) to step g d x. It never compares the step at d with the step at the edge H_safe, and it uses no order premise, so it is not a case of kept_below_iff or below_closed. The OpenComposition step (indexedStep_antitone_H, then indexedStep_mono) does match the pattern. Fix: drop EndogenousTurning from the sentence, or mark the whole sentence as a reading. Also narrow REGISTER item 2 so it does not plan to re-prove safe_regime_step_viable as a call.",
+  "Nit: the module docstring's band-law and loop summaries leave out a bound that the theorems need. band_low_iff and band_loop_low both need L <= hi. That is not implied: if L > hi, then lowKeptFrom <= L holds vacuously while a draw above hi can lift a. The REGISTER's 'What the lane proves' leaves out L <= U <= hi in the same way. The theorem docstrings state it correctly."
+ ],
+ "verdict": "not-ready"
+}

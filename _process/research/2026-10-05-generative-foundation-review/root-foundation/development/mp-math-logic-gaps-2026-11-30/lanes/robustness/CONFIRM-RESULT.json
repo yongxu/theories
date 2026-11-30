@@ -1,0 +1,8 @@
+{
+ "lane": "robustness",
+ "unhandled": [],
+ "new_problems": [
+  "Low, a residual of N2. The fixer says every claim that rested on the Lister.lean checks now reads 'a few lines; not stated', but one does not. RobustReading.lean lines 63-65 still say, with no marker, that 'at the coded family, exhibiting one is finding a negating model, which from ¬ ∀ n, s n = false is what Markov's principle gives'. That is Lister.lean example (e), which does not land, and the module states no theorem for it. robustExact_coded_iff gives only ¬ robust ↔ ¬ ∀ n, s n = false, and its docstring gives just one direction: a negating model yields a confused pair. Either add '(a few lines; not stated)' or state example (e); it is about 15 lines."
+ ],
+ "verdict": "ready"
+}

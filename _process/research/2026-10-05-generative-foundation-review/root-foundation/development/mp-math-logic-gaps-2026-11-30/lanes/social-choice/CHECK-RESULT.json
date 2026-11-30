@@ -1,0 +1,79 @@
+{
+ "lane": "social-choice",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "pushed-to-end",
+   "note": "`acyclic_iff_choosable` is the end form word for word. `acyclic_of_choosable` (the converse half) uses no decidedness, through `cycle_menu`/`reach_members`, which handle a general cycle of any length. `pareto_and_two_spheres_no_choice` is now derived from `pareto_and_two_spheres_cycle` by proof term (the lister shows it calls `pareto_and_two_spheres_cycle`, `cycle_menu` and `no_undominated_of_cover`). `SenCycle` and the 2-, 3- and 4-cycle menus are gone (grep: no hits)."
+  },
+  {
+   "id": "F2",
+   "status": "pushed-to-end",
+   "note": "The third conjunct of `range_two_wall` is now the reader's end form: no dictator on {a, b}, proved with `oneA`. T4 now tests dictatorship relative to the range (12 rules of range 2 at 2x3, 6 with no dictator on the range), and the old module-docstring claim about `pairChoice_strategyProof` is gone. A remaining gap, that the statement never gives the range exactly, is new finding N1."
+  },
+  {
+   "id": "F3",
+   "status": "resolved",
+   "note": "The conclusion now states the cycle among the menu's members, `∃ a, «及» (Among menu (F P)) a a`, and the docstring no longer claims the constructive disjunction. A milder leftover, the word 'exactly' read through the iff, is new finding N2."
+  },
+  {
+   "id": "F4",
+   "status": "unresolved",
+   "note": "Carried to the landing register. The end form needs an edit to the stock `Decidedness`, which this lane may not make. A named copy would restate a stock theorem, which FREEZE rule 4 forbids. In the lane the example is now typed `type_of% @Becoming.exists_undominated`, so the compiler checks the stock statement itself and the landing edit is one term. The lister still cannot see the join, and the two proofs still stand side by side until the owner lands it."
+  },
+  {
+   "id": "F5",
+   "status": "pushed-to-end",
+   "note": "`randomDictatorship_wall` at Place with Fin 3 is the end form. It shows every place gets the whole mass at some profile (via `topAt`), a split profile leaves no place the whole mass, and the SD bound holds for every P, Q and i. It calls the three lottery lemmas."
+  },
+  {
+   "id": "F6",
+   "status": "pushed-to-end",
+   "note": "`gibbard_satterthwaite_range` has the end-form statement. It calls `gibbard_satterthwaite` on `onRange` (lister: direct). I checked the transfer by hand: `extend_strict`, then `extend_restrict_choice` through monotonicity from the profile with S lifted, then the dictator read back through `restrictBallot`."
+  },
+  {
+   "id": "F7",
+   "status": "pushed-to-end",
+   "note": "`one_sphere_wall` now states `∀ x y, DecisiveOver byScore F i x y`, and its docstring says the premise i ≠ j is needed. One phrase of it is unclear: 'a single protected sphere is the case of one pair'."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "`StrategyProofOn` keeps the critic's frozen generality and now has a second user. `median_strategyProofOn : StrategyProofOn nearOrder median3` is the one-condition case of `median_between` through `Regulation.Between.gap_le`, and the implementer reports it honestly as a corollary-level theorem. The lottery still uses its own SD inequality."
+  },
+  {
+   "id": "F9",
+   "status": "resolved",
+   "note": "T5 is still met by construction, and the report and module docstring say so, as FREEZE rule 3 asks. The premise tests that can fail are `one_sphere_wall` and `no_pareto_wall` (through `acyclic_two_edges`), and both build."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "Becoming.StrategyProof.range_two_wall (and its citations in the module docstring and in gibbard_satterthwaite_range's docstring)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstrings say three things: the rule 'never chooses the third', 'range_two_wall shows that a range of two escapes', and 'the range form is exact'. The statement gives only ¬ Onto. It does not give the premise `range` of `gibbard_satterthwaite_range` at S = pairSet a b, that is, that a and b are each chosen and nothing else is. So as stated, the wall does not show that the three-member premise of the range form is needed; that rests on a true but unstated fact. End form: replace (or follow) ¬ Onto with ∀ u, pairSet Place.a Place.b u = true ↔ ∃ P, pairChoice Place.a Place.b P = u. The → half comes from the unanimous ballotABC and ballotBAC profiles, the ← half from pairChoice_cases. Keep the no-dictator-on-range conjunct."
+  },
+  {
+   "theorem": "Becoming.RightsAndUnanimity.pareto_and_two_spheres_no_choice (docstring)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says: 'By acyclic_iff_choosable, a cycle among a menu's members is exactly what leaves some nonempty part of it without an undominated member'. The iff is stated with «无环», so given weak decidedness it turns a part with no undominated member into ¬ «无环». That is only a double-negated cycle, not a cycle. The constructive direction (a cycle gives such a part) is `cycle_menu`, which needs no decidedness. Reword: a cycle leaves such a part (cycle_menu); conversely, with comparisons weakly decided, such a part refutes acyclicity (acyclic_iff_choosable)."
+  },
+  {
+   "theorem": "Becoming.StrategyProof module docstring (Gibbard–Satterthwaite bullet)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The bullet says 'Equivalently, an onto rule without a dictator is not strategy-proof'. Constructively the theorem implies that contrapositive, but the contrapositive gives back only ¬¬∃ dictator, not ∃ dictator. The two are not equivalent in this zero-axiom core, which calibrates such gaps elsewhere (LOGIC.md L-15 to L-18). Say 'In particular' or 'Hence'."
+  },
+  {
+   "theorem": "T4 (t4_enumeration.py, second round)",
+   "kind": "test-order",
+   "severity": "low",
+   "detail": "The script's header says the second-round checks were 'added before the second build was read'. The file times do not support that order: t4_enumeration.py is dated 03:07:00, after run9's build at 03:05:20 and the lister at 03:05:48. FREEZE's T4 is to be frozen before the build. No tuning is evident, because the asserted counts follow from the range form by hand: at 2x3 there are 17 = 3 + 12 + 2 rules, with 6 of the 12 free on their range; at 2x4 there are 38 = 4 + 24 + 8 + 2, and the 12 free range-2 rules are the six pairs times {and, or}. Even so, the record should not call these checks frozen before the build."
+  }
+ ],
+ "telling": "With decidable equality on alternatives and three distinct alternatives, every onto choice rule on all strict ballots of Fin (m+1) voters that is strategy-proof in the agree-off-one-voter form has a dictator (`gibbard_satterthwaite`). Its proof calls row WD's unlanded `ArrowAggregation.arrow` on the social weak order the rule induces by lifting pairs to the top, with weak ballots tie-broken by WD's `lexRule`. On the same ballots, strategy-proofness is exactly Maskin monotonicity, and a strategy-proof rule whose range is exactly a decidable set holding three distinct alternatives has a dictator on that range. Three things escape the theorem: majority between two alternatives over three voters, a random dictatorship at three voters and three places (SD-strategy-proof, onto, with a profile where no top is certain), and the three-voter median of reported set points under orders nearing each voter's point. With ballots holding chains of two to four distinct alternatives, a social relation meeting weak Pareto, with two distinct voters each decisive both ways over a pair of distinct alternatives, cycles at an explicit profile, and the cycle's members form a nonempty menu with no undominated member; no transitivity, completeness or independence is assumed, and walls show that distinct voters and Pareto are both needed. On a listed menu whose comparisons are weakly decided, every nonempty part has an undominated member exactly when the relation has no cycle among the menu's members (the way from choosing to acyclicity needs no decidedness), and the stock `exists_undominated` follows from this law at its own statement, so far only in an unnamed example.",
+ "verdict": "ready-with-register",
+ "summary": "The lane is ready, with a register for landing. No statement is false or trivially re-packed. F1, F2, F5, F6 and F7 were pushed to their end forms, F3, F8 and F9 are resolved, and F4 can only be done at landing. Four new low findings are all small corrections.\n\n**What I read:**\n- The frozen brief: BRIEF.md, FREEZE.md, the social-choice line of LANES.md, SCOUT.json and CRITIC.json.\n- Both overlay modules in full as they now stand: StrategyProof.lean (1097 lines) and RightsAndUnanimity.lean (555 lines).\n- The WD definitions used: Strict, WO, ranked, lexRule, arrow, Place.\n- Stock: Decidedness (WeaklyDecided, Undominated, exists_undominated), SetPointOptimum (Nearer, Nearing), Regulation (Between, gap_le, gap_falls, stays), Grammar («无环», «及之单调») and Prelude (revisits_within).\n- The evidence files: build-*.json, run8/9/10, ProofUses.lean, proof-uses.txt, the T4 log, and the T4 script diffed against round1.\n\n**Evidence checked:**\n- ArrowAggregation in the overlay has sha256 c923f9aa…, the same as `git show 521e0815b`.\n- The sources in the scratch build dir are byte-equal to the overlay.\n- The overlay files are dated 03:05:04, before run9 (03:05:20).\n- run9: `unclean: []` and `with_axioms: {}` for both modules (86 + 37 theorems).\n- The lister (03:05:48) shows the claimed calls:\n  - GS calls arrow, and reaches lexRule and lex_view;\n  - the range form calls GS;\n  - no_choice calls the cycle theorem and cycle_menu;\n  - acyclic_iff_choosable calls both halves;\n  - median_strategyProofOn calls Between.gap_le.\n- The critic's cuts are absent: manipulable_of_not_dictator, no_strict_order and the frontier_exists conjunct.\n\n**Proofs re-checked by hand:** strategyProof_of_monotone, the dictator transfer in gibbard_satterthwaite_range (through onRange, extendBallot and restrictBallot), median_nearer against Nearer's argument order, cycle_menu/reach_members, and acyclic_two_edges.\n\n**Per finding:**\n- F1, pushed to end: `acyclic_iff_choosable`, with its converse half free of decidedness, and no_choice derived from the cycle theorem.\n- F2, pushed to end: no dictator on the range, with T4 redone.\n- F3, resolved.\n- F4, registered for landing. Moving the law into Decidedness is the owner's edit. The example is now typed at the stock statement, so the landing edit is one term.\n- F5, F6 and F7, pushed to end.\n- F8, resolved: StrategyProofOn has a second user.\n- F9, resolved: T5 is reported as met by construction.\n\n**New findings, all low:**\n- N1: `range_two_wall` states ¬Onto, not that the range is exactly {a, b}. Yet the docstrings call the range boundary exact.\n- N2: no_choice's 'exactly' through the iff holds only up to double negation.\n- N3: the module docstring's 'Equivalently' for the GS contrapositive is not a constructive equivalence.\n- N4: the second-round T4 script is dated after run9, against its 'before the build' note. Its counts (17, 12/6, 38) agree with a hand count from the range form.\n\n**Register for landing:** F4 (the join of exists_undominated by proof term), N1–N4, and the existing doubts: GS lands only with or after WD2b, and Ballot, Members and pullOrder add order plumbing beside WD's WO.\n\n**Checks:** this second read ran no Lean. The implementer's focused scratch builds, one lister run and the Python T4 are the evidence. The full suite was deliberately not run.\n\nFiles: /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/social-choice/overlay/Becoming/StrategyProof.lean and /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/social-choice/overlay/Becoming/RightsAndUnanimity.lean."
+}

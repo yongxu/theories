@@ -117,16 +117,16 @@ TAMPER_SCRIPT = PACKAGE_DIR / "test_concern_emergence_tampers.py"
 REPO_ROOT = LEAN_ROOT.parents[4]
 FOUNDATION_FREEZE_FILE = REPO_ROOT / "_process" / "FOUNDATION-FREEZE-v1.json"
 FROZEN_CORE_RECEIPT = BECOMING_DIR / "becoming-verification.json"
-EXPECTED_CORE_RECEIPT_UTC = "20261130T063548.155827Z"
-EXPECTED_CORE_RECEIPT_SHA256 = "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430"
+EXPECTED_CORE_RECEIPT_UTC = "20261130T073411.538725Z"
+EXPECTED_CORE_RECEIPT_SHA256 = "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0"
 EXPECTED_FROZEN_CORE_RECEIPT_UTC = EXPECTED_CORE_RECEIPT_UTC
 EXPECTED_FROZEN_CORE_RECEIPT_SHA256 = EXPECTED_CORE_RECEIPT_SHA256
 # Only explicitly registered legacy bridge files living under `becoming/Becoming/`
 # outside Tier A `becoming-verification.json`, each required to be present on disk
 # and verified live against its pinned passed receipt (UTC + SHA-256 + live source hash).
-EXPECTED_FALLIBLE_INQUIRY_RECEIPT_UTC = "20261130T064036.288840Z"
-EXPECTED_FALLIBLE_INQUIRY_RECEIPT_SHA256 = "ee22e28efe85f7e4ec49bd9f4f27eb0832e1c18bd439fa2694a68ccf93a9059e"
-EXPECTED_FROZEN_CORE_BECOMING_TREE_AUDITED = 516
+EXPECTED_FALLIBLE_INQUIRY_RECEIPT_UTC = "20261130T074225.494057Z"
+EXPECTED_FALLIBLE_INQUIRY_RECEIPT_SHA256 = "2be4fd13e6bf2c643e521b91263c90219c989e9e0e21ee2f6bc50ed235560ea8"
+EXPECTED_FROZEN_CORE_BECOMING_TREE_AUDITED = 543
 FROZEN_CORE_LEGACY_BRIDGE_RECEIPTS: dict[str, tuple[str, Path]] = {
     "becoming/Becoming/FallibleInquiry.lean": (
         "Becoming.FallibleInquiry",
@@ -206,7 +206,7 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
     ("ConcernEmergence.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"):
         ("ConcernEmergence.Core", "OpenOntology.Core"),
     ("ConcernEmergence.greedy_multi_entity_concern_barrier", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"):
-        ("ConcernEmergence.Core", "GenerativeViability.LoveField"),
+        ("ConcernEmergence.Core", "GenerativeViability.NonPossessiveSupport"),
     ("ConcernEmergence.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"):
         ("ConcernEmergence.Core", "Becoming.EvaluativeIndependence"),
     ("ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable", "Becoming.«定后遍后则核为其内最粗同行之类»"):
@@ -222,7 +222,7 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
     ("ConcernEmergence.ScaleConcern.open_careFieldGate_coalition_phase_transition", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"):
         ("ConcernEmergence.ScaleConcern", "Becoming.ScopeDynamics"),
     ("ConcernEmergence.ScaleConcern.careField_concern_handoff_admits_vulnerable_and_rejects_predator", "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"):
-        ("ConcernEmergence.ScaleConcern", "GenerativeViability.LoveField"),
+        ("ConcernEmergence.ScaleConcern", "GenerativeViability.NonPossessiveSupport"),
     ("ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube", "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel"):
         ("ConcernEmergence.ContinuousPhase", "OpenOntology.ContinuousCondensation"),
     ("ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube", "ObservationalFidelity.viability_risk_transfer_bound"):

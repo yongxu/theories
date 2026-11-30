@@ -77,7 +77,10 @@ theorem effFloor_le_of_margin {ι : Type} {inScope : ι → Bool} {x_crit extra 
 
 /-- **Scoped countdown-margin step (`0` axioms).** Draw bounds, warning margin, and lag margin are
 required only on in-scope sites, while post-countdown recovery is read on the full effective floor
-`effFloor inScope x_crit`. -/
+`effFloor inScope x_crit`. At the end of the countdown, the one step at a draw within `H_safe` is the
+edge law's closure `Viability.below_closed` at the converse pointwise order: the substrate step keeps
+the order (`indexedStep_mono`), every draw within `H_safe` gives a step at least the step at
+`H_safe` (`indexedStep_antitone_H`), and one step at `H_safe` keeps the floor (`post_viable`). -/
 theorem scoped_substrate_margin_step {ι : Type}
     {G : ι → (ι → Nat) → Nat}
     (G_rises : ∀ j, RegimeMargin.Coupled.Indexed.Rises RegimeMargin.Drawn.whole (G j))
@@ -120,10 +123,14 @@ theorem scoped_substrate_margin_step {ι : Type}
         effFloor_le_of_margin (extra := fun k => curLag * preTotal k) margin
       have stepSafe : effFloor inScope x_crit j ≤
           RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G H x j :=
-        Nat.le_trans (post_viable j)
-          (Nat.le_trans
-            (indexedStep_antitone_H G_rises H_le_safe (effFloor inScope x_crit) j)
-            (indexedStep_mono G_rises H effAll j))
+        Viability.below_closed (rel := fun (u v : ι → Nat) => ∀ k, v k ≤ u k)
+          (fun (u v w : ι → Nat) (ab : ∀ k, v k ≤ u k) (bc : ∀ k, w k ≤ v k) k =>
+            Nat.le_trans (bc k) (ab k))
+          (f := fun (y D : ι → Nat) => RegimeMargin.Coupled.Indexed.step RegimeMargin.Drawn.whole G D y)
+          (adm := fun (D : ι → Nat) => ∀ k, D k ≤ H_safe k) (e := H_safe)
+          (fun (D u v : ι → Nat) (below : ∀ k, v k ≤ u k) k => indexedStep_mono G_rises D below k)
+          (fun (D y : ι → Nat) (hD : ∀ k, D k ≤ H_safe k) k => indexedStep_antitone_H G_rises hD y k)
+          (a := effFloor inScope x_crit) post_viable x H H_le_safe effAll j
       rw [effFloor_of_true hj] at stepSafe
       rw [hNext0, Nat.zero_mul, Nat.add_zero]
       exact stepSafe

@@ -509,11 +509,10 @@ theorem yan_iff_keepsMoving {P : Process S A} {x : S} :
    fun ⟨K, kx, moving⟩ => ⟨K, kx, fun s ks => match moving s ks with
       | ⟨a, t, step, kt⟩ => ⟨t, kt, ⟨a, step⟩, trivial⟩⟩⟩
 
-/-- **A run goes on along some branch** of the process's steps, from where it starts. -/
+/-- **A run goes on along some branch** of the process's steps, from where it starts: its states
+are a line of steps (`yan_of_line`). -/
 theorem run_yan {P : Process S A} (r : Run P) : «延» (Steps P) «一» (r.state 0) :=
-  ⟨fun y => ∃ n, r.state n = y, ⟨0, rfl⟩,
-   fun _ ⟨n, at_n⟩ => ⟨r.state (n + 1), ⟨n + 1, rfl⟩,
-     Eq.subst (motive := fun z => Steps P z (r.state (n + 1))) at_n ⟨r.act n, r.step n⟩, trivial⟩⟩
+  yan_of_line r.state rfl fun n => ⟨⟨r.act n, r.step n⟩, trivial⟩
 
 end GoingOn
 

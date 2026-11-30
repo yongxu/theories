@@ -118,6 +118,20 @@
       "record": "frequency-representation-bounds"
     },
     {
+      "module": "Representation.Perron",
+      "region": "method",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "representation/Representation/Perron.lean",
+      "receipt": "representation/perron-verification.json",
+      "checker": "representation/check_perron.py",
+      "record": "rate-of-a-nonnegative-web-read-off-positive-profiles"
+    },
+    {
       "module": "SlowingDown",
       "region": "map",
       "layer": "bridges-domain",
@@ -130,6 +144,34 @@
       "receipt": "warning/slowing-down-verification.json",
       "checker": "warning/check_slowing_down.py",
       "record": "slowing-down-before-an-own-end"
+    },
+    {
+      "module": "FoldBifurcation",
+      "region": "map",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "warning/FoldBifurcation.lean",
+      "receipt": "warning/fold-bifurcation-verification.json",
+      "checker": "warning/check_fold_bifurcation.py",
+      "record": "fold-rests-and-passage"
+    },
+    {
+      "module": "DualGluing",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "consequence-duality/DualGluing.lean",
+      "receipt": "consequence-duality/dual-gluing-verification.json",
+      "checker": "consequence-duality/check_dual_gluing.py",
+      "record": "gluing-by-dual-witnesses"
     },
     {
       "module": "Becoming.FallibleInquiry",

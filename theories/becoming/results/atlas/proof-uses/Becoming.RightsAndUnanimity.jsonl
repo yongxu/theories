@@ -1,0 +1,29 @@
+{"name": "Becoming.RightsAndUnanimity.DecisiveOver.swap", "uses": []}
+{"name": "Becoming.RightsAndUnanimity.acyclic_iff_choosable", "uses": ["Becoming.RightsAndUnanimity.acyclic_of_choosable", "Becoming.RightsAndUnanimity.choosable_of_acyclic"]}
+{"name": "Becoming.RightsAndUnanimity.acyclic_of_choosable", "uses": ["Becoming.RightsAndUnanimity.cycle_menu", "Becoming.RightsAndUnanimity.ne_nil_of_mem"]}
+{"name": "Becoming.RightsAndUnanimity.acyclic_two_edges", "uses": []}
+{"name": "Becoming.RightsAndUnanimity.at_i", "uses": ["Becoming.RightsAndUnanimity.duo_i"]}
+{"name": "Becoming.RightsAndUnanimity.at_j", "uses": ["Becoming.RightsAndUnanimity.duo_j"]}
+{"name": "Becoming.RightsAndUnanimity.choosable_of_acyclic", "uses": ["Becoming.among_sub", "Becoming.exists_undominated_of_acyclic", "Becoming.«及之单调»"]}
+{"name": "Becoming.RightsAndUnanimity.cycle_menu", "uses": ["Becoming.RightsAndUnanimity.reach_members", "Becoming.among_sub", "Becoming.mem_cons_cases", "Becoming.«及之单调»"]}
+{"name": "Becoming.RightsAndUnanimity.disjoint", "uses": ["Becoming.RightsAndUnanimity.at_i", "Becoming.RightsAndUnanimity.at_j", "Becoming.RightsAndUnanimity.duo_all"]}
+{"name": "Becoming.RightsAndUnanimity.duo_all", "uses": []}
+{"name": "Becoming.RightsAndUnanimity.duo_i", "uses": []}
+{"name": "Becoming.RightsAndUnanimity.duo_j", "uses": []}
+{"name": "Becoming.RightsAndUnanimity.lt_of_eqs", "uses": []}
+{"name": "Becoming.RightsAndUnanimity.ne_nil_of_mem", "uses": []}
+{"name": "Becoming.RightsAndUnanimity.no_pareto_wall", "uses": ["Becoming.RightsAndUnanimity.acyclic_two_edges", "Becoming.RightsAndUnanimity.sphereEdge_cross", "Becoming.RightsAndUnanimity.sphereEdge_irrefl", "Becoming.RightsAndUnanimity.sphereEdge_uniq"]}
+{"name": "Becoming.RightsAndUnanimity.no_undominated_of_cover", "uses": []}
+{"name": "Becoming.RightsAndUnanimity.one_sphere_wall", "uses": ["Becoming.RightsAndUnanimity.reach_falls"]}
+{"name": "Becoming.RightsAndUnanimity.pareto_and_two_spheres_cycle", "uses": ["Becoming.RightsAndUnanimity.sen_profile"]}
+{"name": "Becoming.RightsAndUnanimity.pareto_and_two_spheres_no_choice", "uses": ["Becoming.RightsAndUnanimity.cycle_menu", "Becoming.RightsAndUnanimity.ne_nil_of_mem", "Becoming.RightsAndUnanimity.no_undominated_of_cover", "Becoming.RightsAndUnanimity.pareto_and_two_spheres_cycle"]}
+{"name": "Becoming.RightsAndUnanimity.reach_falls", "uses": []}
+{"name": "Becoming.RightsAndUnanimity.reach_members", "uses": ["Becoming.among_sub", "Becoming.mem_cons_cases", "Becoming.«及之单调»"]}
+{"name": "Becoming.RightsAndUnanimity.same_pair", "uses": ["Becoming.RightsAndUnanimity.at_i", "Becoming.RightsAndUnanimity.at_j"]}
+{"name": "Becoming.RightsAndUnanimity.scores_chains", "uses": ["Becoming.RightsAndUnanimity.lt_of_eqs"]}
+{"name": "Becoming.RightsAndUnanimity.sen_premises_met", "uses": []}
+{"name": "Becoming.RightsAndUnanimity.sen_profile", "uses": ["Becoming.RightsAndUnanimity.DecisiveOver.swap", "Becoming.RightsAndUnanimity.disjoint", "Becoming.RightsAndUnanimity.same_pair", "Becoming.RightsAndUnanimity.shared"]}
+{"name": "Becoming.RightsAndUnanimity.shared", "uses": ["Becoming.RightsAndUnanimity.at_i", "Becoming.RightsAndUnanimity.at_j", "Becoming.RightsAndUnanimity.duo_all"]}
+{"name": "Becoming.RightsAndUnanimity.sphereEdge_cross", "uses": []}
+{"name": "Becoming.RightsAndUnanimity.sphereEdge_irrefl", "uses": []}
+{"name": "Becoming.RightsAndUnanimity.sphereEdge_uniq", "uses": []}

@@ -1,0 +1,91 @@
+{
+ "lane": "variety",
+ "read": "Lane files: BRIEF.md, FREEZE.md, the variety line of LANES.md, lanes/variety/SCOUT.json and CRITIC.json (in full), overlay/Becoming/RequisiteVariety.lean (all 516 lines, sha256 a675c388…, the same bytes as the scratch build copy in ~/.cache/becoming-lean/scratch/overlay-37785d846ef14b62), build-RequisiteVariety.json, run1/run2/run4 out and err, lister/ListRequisiteVariety.lean and lister.out (every AAROW parsed: heads, uses, binders). Stock opened under L/becoming/Becoming: Kernel/FiniteCounting.lean lines 1-160 (stock_unheld, indexed_stock_unheld, no_injective_into_shorter_list, card_lower_bound_of_pairwise_sep, nat_pigeonhole_bounded). Likeness.lean 456-492 (pairedWith, pairsOf, mem_pairedWith_left/right, mem_pairsOf, length_pairedWith, length_pairsOf). CommonResponse.lean header and lines 99-375 («共应», «共应当且仅当所闭之承遍», «自反传递则共应当且仅当承遍», «共应之细», «静之共应当且仅当遍», «一之共应当且仅当一应遍», «依读而应则共应», «遍定应共应当且仅当同读同应», «映应共应当且仅当同读同应»). Grammar.lean («际», «则», «一», «静») and GrammarLaws.lean («闭»). Blanket.lean lines 1-210 (congr3, Blanketed, Parts, step, course, agent_through_sensory, world_through_active, BlanketAlike, internal_through_blanket, external_through_blanket, through_reading). Recurrence.lean (orbit, orbit_add, unheld_of_new, unlisted_of_new). Prelude.lean (Distinct, DistinctUnder, length_le_of_matched). LeastLoss.lean distinct_within. Row SY's unlanded tmp/symmetry-ladder-2026-11-29/joined-6/overlay/Becoming/ReturnInReadings.lean (blind_from_every_step, blind_on_open_course, not_injective_on_open_course, two_readings_blind). stmts.jsonl (22957 lines), searched with python by shape: pairsOf and pairedWith, '.length * ' (104 hits, read), Blanketed and nextSensory (all hits), «共应» (18 hits), iff-injective shapes, ColumnsApart-like '∀ r d d'', Distinct of pairs, converse membership of pairs, orbit of succ, mark, and names revisits_*, unheld_of_new, orbit_add, ReadingLoop.*. In bash, grep over L for pairedWith, distinct_pairs, def Detects, def HeldAt, def ColumnsApart and def mark, and grep -i for requisite and ashby over the .lean files of every worktree. The only hits were ReadingLoop copies and the word 'prerequisite'. I built nothing and ran no Lean.",
+ "findings": [
+  {
+   "id": "F1",
+   "theorem": "unreturning_needs_unlisted_agent",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "The statement is right, but it stops at the infinite form: no lists hold the regulator's parts at every step t, under a world that never returns at any time. The real content is agent_new: the (internal, active) pair is new at every held step. The landed Becoming.revisits_within, which unheld_of_new rests on, is a finite-window pigeonhole that already gives a quantitative, refutable end form. Row SY's blind_from_every_step has exactly this shape: from every step N, within l.length steps. A regulator with is.length * as.length listed agent pairs cannot keep them listed for is.length * as.length + 1 consecutive held steps. Only non-return of the world on that window is needed, because model_of_held does not use unreturning. The present theorem then follows as a corollary at N := 0. As stated, the obstruction says nothing finite, so a finite monitor (Rule 2) cannot use it.",
+   "end_form": "theorem held_leaves_list_within (b) (detects : Detects b) {o x} (held : HeldAt b o x) (is : List I) (as : List A) (N : Nat) (unreturning : ∀ t t', t < t' → t' ≤ is.length * as.length → (b.course x (N + t + 1)).external ≠ (b.course x (N + t' + 1)).external) : ¬ ∀ t, t ≤ is.length * as.length → (b.course x (N + t + 1)).internal ∈ is ∧ (b.course x (N + t + 1)).active ∈ as. The proof uses held_from b held N and model_of_held at the window, then Becoming.revisits_within over pairsOf is as, with length_pairsOf and Nat.mul_comm. unreturning_needs_unlisted_agent then becomes its N := 0 corollary."
+  },
+  {
+   "id": "F2",
+   "theorem": "detects_of_apart / active_is_model (joining sections 1-3 to section 4)",
+   "kind": "join-not-by-proof-term",
+   "severity": "medium",
+   "detail": "The module has two islands. The table half (ColumnsApart, the count, held_responds_apart) and the blanket half (Detects, model_of_held, the obstruction) share no proof term, although the header presents one account of regulators. A literal join is available. detects_of_apart's premise, ∀ s a e e', b.nextSensory s a e = b.nextSensory s a e' → e = e', is exactly ∀ s, ColumnsApart (fun (e : E) (a : A) => b.nextSensory s a e): Ashby's column premise on the sensory step's table. HeldAt is the held outcome o of that table at s := o. active_is_model is then the column premise applied at the held steps, the dynamic case of held_responds_apart's step. Stated that way, the count of section 1 also bounds the world parts met at held steps. Without this join, the 'Ashby' and 'model' halves are joined only by the header's wording.",
+   "end_form": "Restate detects_of_apart with premise (apart : ∀ s, ColumnsApart (fun e a => b.nextSensory s a e)) and prove active_is_model from apart o. Add a dynamic count: for k held configurations p i := b.course (x i) (t i + 1) with HeldAt b o (x i), pairwise distinct external parts and active parts in as, ¬ as.length < k under the column premise, by Kernel.FiniteCounting.no_injective_into_shorter_list or outcomes_times_responses at an index carrier. Under Detects alone, ¬ is.length * as.length < k through model_of_held."
+  },
+  {
+   "id": "F3",
+   "theorem": "model_of_held",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The docstring reads model_of_held as a deterministic, possibilistic form of the internal model principle's necessity half. It correctly disclaims commutation with the steps. But the IMP's content is the commuting square, a copy of the exosystem's dynamics, and here it follows in a few lines from determinism once model_of_held fixes the full configuration. The module stops at a functional relation. Left as is, the IMP reading claims more than the Lean states, even though the docstring says so.",
+   "end_form": "theorem model_steps (b) (detects) (heldX : HeldAt b o x) (heldY : HeldAt b o y) (t t') (internal : …(t+1) = …(t'+1)) (active : …) : (b.course x (t+2)).internal = (b.course y (t'+2)).internal ∧ (b.course x (t+2)).active = (b.course y (t'+2)).active ∧ (b.course x (t+2)).external = b.nextExternal o (b.course y (t'+1)).active (b.course y (t'+1)).external. In words: the relation agent ↦ world on held configurations is carried by the step, so the world's step is read off the regulator's."
+  },
+  {
+   "id": "F4",
+   "theorem": "module header (lines 36-39), common_response_iff_apart docstring, and the implementer's report item 4",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "(a) The header says 'the regulator's internal and active parts never return either (agent_new)'. agent_new states only that the pair never returns, not each part; under general Detects either part alone may return. (b) common_response_iff_apart's docstring says 'each act is acceptable at one situation'. The premise `once` gives at most one situation, and held_responds_apart's docstring says 'at most' correctly. (c) The report's item 4, 'Against a world that never returns, no finitely listed regulator holds its sensed value', drops Detects. Without Detects it is false, and the module's own detects_needed is the counterexample. The theorem's own docstring carries Detects. The board and record telling must carry it too.",
+   "end_form": "(a) 'the pair of the regulator's internal and active parts never returns'. (b) 'acceptable at one situation at most'. (c) 'Where the blanket detects the world, against a world that never returns no finitely listed regulator holds its sensed value.'"
+  },
+  {
+   "id": "F5",
+   "theorem": "held_responds_apart / held_reads_apart / held_needs_readings",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "There is no witness that these are non-vacuous or that ColumnsApart does work in them. Both are cheap from what is already in the file. columns_needed's table, a constant outcome held at () with a constant response, is already a held regulator that is not one-to-one, but that is not stated. attained at bs := [b] gives a held instance with an injective response. A separate point: ColumnsApart is global, but the count's proof uses it only at the responses actually given to members of ds, so a local column premise suffices.",
+   "end_form": "theorem held_columns_needed : ∃ outcome ρ o, (∀ d, outcome d (ρ d) = o) ∧ ¬ ColumnsApart outcome ∧ ¬ ∀ d d', ρ d = ρ d' → d = d' (columns_needed's table). Optionally outcomes_times_readings with (apart : ∀ d d', d ∈ ds → d' ∈ ds → outcome d (respond (read d)) = outcome d' (respond (read d)) → d = d') in place of ColumnsApart."
+  },
+  {
+   "id": "F6",
+   "theorem": "outcomes_times_readings",
+   "kind": "join-not-by-proof-term",
+   "severity": "low",
+   "detail": "The list form via no_injective_into_shorter_list was the critic's allowed choice, and the docstring honestly says the union with Landauer's narrowing_spreads, through Law.distinct_within, is not made by proof term. So the scout's headline ('Ashby and Landauer two cases of one counting law') does not hold in this module. This is recorded so that no record or crosswalk entry claims it. It is not a defect in the Lean.",
+   "end_form": "Later fold, as in the scout's risk 8: a generic list-form product law (part, rest, tells, Distinct ds, ps, es ⊢ ¬ ps.length * es.length < ds.length) in Kernel/FiniteCounting, with outcomes_times_readings as its case at part := outcome∘response and rest := read. Law.distinct_within would follow from it, and narrowing_spreads through distinct_within."
+  }
+ ],
+ "sound": [
+  "outcomes_times_readings",
+  "outcomes_times_responses",
+  "held_needs_readings",
+  "markBy_self",
+  "mark_self",
+  "markBy_apart",
+  "mark_apart",
+  "attain_apart",
+  "mem_pairedWith_cases",
+  "mem_pairsOf_cases",
+  "distinct_pairedWith",
+  "distinct_pairsOf",
+  "attained",
+  "columns_needed",
+  "common_response_iff_apart",
+  "held_responds_apart",
+  "held_reads_apart",
+  "detects_of_apart",
+  "held_world_through_agent",
+  "held_from",
+  "model_of_held",
+  "active_is_model",
+  "agent_new",
+  "unreturning_needs_unlisted_agent",
+  "counting_external",
+  "counting_unreturning",
+  "detects_needed",
+  "held_needed",
+  "Ramp.course_eq",
+  "Ramp.detects",
+  "Ramp.held",
+  "Ramp.unreturning",
+  "Ramp.internal_is_external",
+  "Ramp.unlisted"
+ ],
+ "summary": "I read all 34 theorems and every docstring of Becoming.RequisiteVariety against the stock. I found nothing false. Every claimed call by proof term is in the proof text, as the lister shows:\n- outcomes_times_readings calls Kernel.FiniteCounting.no_injective_into_shorter_list with length_pairsOf.\n- common_response_iff_apart's backward direction calls «静之共应当且仅当遍» and «共应之细».\n- held_responds_apart calls «依读而应则共应» and common_response_iff_apart.\n- held_world_through_agent calls agent_through_sensory, and held_from calls Law.orbit_add.\n- agent_new calls model_of_held, and unreturning_needs_unlisted_agent calls stock_unheld at equality.\n\nNone of the new statements is in the stock in what was read: no ColumnsApart-type count, no converse membership or distinctness lemma for pairsOf, no Detects or HeldAt, and no injectivity iff for «共应».\n\nEach docstring says what its theorem proves. Only outcomes_times_readings and its response corollary carry Ashby's name. No claim of commutation and no mention of Q2 appear.\n\nThe frozen tests are real, and none was met only by construction:\n- attained instantiates every premise of the list-form count with equality, through distinct_pairsOf.\n- columns_needed is a connected witness with 1·1 < 2.\n- detects_needed and held_needed meet every other premise, and they derive ¬Detects and ¬HeldAt from the obstruction.\n- Ramp makes Detects, holding and an open world hold together.\n\nFindings:\n- F1 (medium): the obstruction stops at its infinite form. The landed revisits_within gives a finite window: within is.length·as.length + 1 held steps, from any step N, needing non-return of the world only on that window.\n- F2 (medium): the table half and the blanket half share no proof term. detects_of_apart's premise is literally ∀ s, ColumnsApart of the sensory step's table, so active_is_model and a dynamic count can be stated as Ashby's column premise at the held value.\n- F3 (low): the IMP reading stops before the commuting square, which follows by determinism.\n- F4 (low): three tellings overclaim. The header says the internal and active parts never return, where only the pair is proved. 'One situation' should be 'at most one'. The report's item 4 drops Detects, and detects_needed refutes it as worded.\n- F5 (low): the held_* theorems have no witness that ColumnsApart does work, and the column premise could be local.\n- F6 (low): by the critic's choice of the list form, no proof term joins Ashby's count and Landauer's. No record should say they are joined."
+}

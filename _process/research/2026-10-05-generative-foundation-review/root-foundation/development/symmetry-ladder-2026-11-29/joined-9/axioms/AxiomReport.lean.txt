@@ -1,0 +1,14 @@
+import ReflectionPairing
+import RealStorage
+import ConjugateDV
+
+#print axioms SymmetryLadderReflection.reflectionPairing
+#print axioms SymmetryLadderReflection.reflections_keep_each_other
+#print axioms SymmetryLadderRealStorage.isStorage_iff
+#print axioms SymmetryLadderRealStorage.toWeighted
+#print axioms SymmetryLadderRealStorage.course_by_weighted
+#print axioms SymmetryLadderRealStorage.cycle_nonneg_by_weighted
+#print axioms Becoming.ConjugateDV.logMoment_conj
+#print axioms Becoming.ConjugateDV.klCost_conj'
+#print axioms Becoming.SymmetryLadder.kept_unseen_kept
+#print axioms Becoming.SymmetryLadder.Conserving.same_net

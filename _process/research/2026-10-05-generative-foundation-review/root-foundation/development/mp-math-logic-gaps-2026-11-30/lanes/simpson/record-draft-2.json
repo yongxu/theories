@@ -1,0 +1,287 @@
+{
+  "schema_version": 2,
+  "id": "selection-among-means-under-a-reversal-in-rates",
+  "title": {
+    "en": "A reversal in mean offspring, read through selection among groups"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T21:17:17+00:00",
+  "statement": {
+    "en": "For an amount one at carriers and nothing at others, the whole selects for carrying exactly where the carriers' mean offspring lies above the others'. So where no group selects for it and the whole does, the term of the groups' means does; groups alike in carrier share keep the groups' verdict."
+  },
+  "claim": {
+    "en": "Read each member's offspring as its weight and the carriers' offspring over their number as their mean share, every member a carrier or an other. The whole selects for carrying, discordance below concordance, exactly where the others' mean share lies strictly below the carriers', and does not exactly where the carriers' is at most the others'; the whole's mean share is the pool of the groups'. For groups of any sizes, n a positive common multiple of the sizes and each group's factor n over its size: where the groups' own terms by their factors, summed, do not go for an amount and the whole selects for it, the term of the groups' means selects for it, for any amount; at factor one with groups of m > 0 members it selects exactly where the term among the groups does. So where in every group the carriers' mean offspring is at most the others' and in the whole it lies strictly above, the term of the groups' means selects for carrying. With the same sizes and factors, where each group's carriers times its factor are one number for every group, the carriers' mean at most the others' in every group is so in the whole."
+  },
+  "laws": [
+    {
+      "en": "Every member a carrier or an other, the carriers' mean share is their offspring over their number. The others' number times the carriers' offspring, with the discordance, is the others' offspring times the carriers' number, with the concordance. So the whole selects for carrying exactly where the others' mean lies strictly below the carriers', and not exactly where the carriers' is at most the others'.",
+      "declarations": [
+        "Becoming.PooledSelection.meanShare",
+        "Becoming.PooledSelection.size_split",
+        "Becoming.PooledSelection.meanShare_balance",
+        "Becoming.PooledSelection.balance_turned",
+        "Becoming.PooledSelection.selects_for_iff_above",
+        "Becoming.PooledSelection.not_for_iff_not_above"
+      ]
+    },
+    {
+      "en": "The whole's mean share is the pool of the groups' mean shares, and what holds of every member of every group holds of every member of the family listed by groups.",
+      "declarations": [
+        "Becoming.PooledSelection.meanShare_whole",
+        "Becoming.PooledSelection.of_mem_whole"
+      ]
+    },
+    {
+      "en": "For groups of any sizes, n a positive common multiple of the sizes and each group's factor n over its size: where the groups' own terms by their factors, summed, do not go for an amount and the whole selects for it, the term of the groups' means selects for it, for any amount.",
+      "declarations": [
+        "Becoming.SelectionLevels.among_for_of_rises_sized"
+      ]
+    },
+    {
+      "en": "At factor one with groups of m members each, the means' concordance and discordance are m times m times those among the groups, so with m positive the term of the means and the term among the groups select alike.",
+      "declarations": [
+        "Becoming.SelectionLevels.means_by_one",
+        "Becoming.SelectionLevels.means_lt_iff_among"
+      ]
+    },
+    {
+      "en": "For groups of any sizes with a positive common multiple, every member a carrier or an other: where in every group the carriers' mean offspring is at most the others' and in the whole the others' lies strictly below the carriers', the term of the groups' means selects for carrying.",
+      "declarations": [
+        "Becoming.PooledSelection.reversal_forces_among_means"
+      ]
+    },
+    {
+      "en": "With a positive common multiple, where each group's carriers times its factor are one number for every group, each group's carriers are to the whole's carriers as its others are to the whole's others, and the carriers' mean offspring at most the others' in every group is so in the whole.",
+      "declarations": [
+        "Becoming.PooledSelection.weighted_zero",
+        "Becoming.PooledSelection.alike_weights",
+        "Becoming.PooledSelection.pooled_not_above_of_alike"
+      ]
+    },
+    {
+      "en": "Witness: two groups of five, four carriers leaving two each beside one other leaving three, and one carrier leaving none beside four others leaving one each. The carriers' mean lies below the others' in each group and above in the whole, 8/5 against 7/5, so the means term selects for carrying. Not alike in carrier share, they break the alike law; without the positive multiple it fails only at factor zero.",
+      "declarations": [
+        "Becoming.PooledSelection.EveryGroupAgainst.Member",
+        "Becoming.PooledSelection.EveryGroupAgainst.holds",
+        "Becoming.PooledSelection.EveryGroupAgainst.others",
+        "Becoming.PooledSelection.EveryGroupAgainst.offspring",
+        "Becoming.PooledSelection.EveryGroupAgainst.groups",
+        "Becoming.PooledSelection.EveryGroupAgainst.binary",
+        "Becoming.PooledSelection.EveryGroupAgainst.sized",
+        "Becoming.PooledSelection.EveryGroupAgainst.each_against",
+        "Becoming.PooledSelection.EveryGroupAgainst.whole_for",
+        "Becoming.PooledSelection.EveryGroupAgainst.every_group_against_whole_for",
+        "Becoming.PooledSelection.EveryGroupAgainst.alike_needed",
+        "Becoming.PooledSelection.EveryGroupAgainst.positive_multiple_needed"
+      ]
+    },
+    {
+      "en": "The data of the equal-size witness where holding back wins among groups meet the premises: it loses in the first group, no member holds back in the second, and it wins in the whole, 2/1 against 3/3; so the term among its groups is forced to select for it.",
+      "declarations": [
+        "Becoming.PooledSelection.AmongWinsCase.others",
+        "Becoming.PooledSelection.AmongWinsCase.binary",
+        "Becoming.PooledSelection.AmongWinsCase.sized",
+        "Becoming.PooledSelection.AmongWinsCase.each_not_for",
+        "Becoming.PooledSelection.AmongWinsCase.among_forced"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom. A family listed as groups, with natural offspring numbers, read as each member's weight, and natural amounts; for the rate laws, every member a carrier or an other (the amount and its complement add to one at each member)."
+    },
+    {
+      "en": "For groups of any sizes: n a positive common multiple of the sizes and each group's factor n over its size; for the alike law, each group's carriers times its factor one number for every group."
+    },
+    {
+      "en": "At factor one: groups of m members each, m positive for the order of the two terms."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Groups not alike in carrier share do not pass the groups' verdict to the whole: carriers below the others in each of two groups of five, above them in the whole.",
+      "kind": "non-implication",
+      "witness": "Becoming.PooledSelection.EveryGroupAgainst.alike_needed"
+    },
+    {
+      "en": "Without a positive common multiple the alike law fails, but only at factor zero, where the alike premise says nothing.",
+      "kind": "non-implication",
+      "witness": "Becoming.PooledSelection.EveryGroupAgainst.positive_multiple_needed"
+    },
+    {
+      "en": "The rate form needs an amount that is one or nothing at each member; the law among the means holds for any amount.",
+      "kind": "scope"
+    },
+    {
+      "en": "The implication runs from a reversal to selection among the means; the rate reading and the division of selection are not shown to be one identity.",
+      "kind": "converse"
+    },
+    {
+      "en": "Which grouping is the right one to read, the grouping as confounder or as mediator, is not on this substrate.",
+      "kind": "scope"
+    },
+    {
+      "en": "That the counted offspring of an actual population meet the premises is a recognition: a measured case alike in carrier share, every group against and the whole for, refutes the counts or the alikeness, not the theorem.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The payload's scratch build from the worktree, after the folds (payload-scratch-build.json) builds Becoming.PooledSelection with nothing unclean and an empty axiom report for its 29 declarations, 22 of them theorems, and SelectionLevels, which now holds the sized law. A printed list of the constants each main proof uses agrees with the calls named here, and a lane receipt derives the equal-size law among groups from the sized law with no axiom. Two readers who did not write the module read it. No core run has bound a receipt yet."
+  },
+  "next_delta": {
+    "en": "Make the equal-size law among groups the factor-one case of the sized law by proof term: re-prove SelectionLevels.among_for_of_rises through among_for_of_rises_sized, means_lt_iff_among and within_by_one, placed in Becoming.SelectionLevels; then bind the integrated core receipt."
+  },
+  "correspondence": {
+    "en": "The multilevel Price equation (Price 1972, Annals of Human Genetics 35; Hamilton 1975) read for a binary trait: Simpson's reversal (Yule 1903; Simpson 1951) of the carriers' and the others' mean offspring across groups forces selection among the groups' means to go for the trait. The rate form is the pattern of the experiment of Chuang, Rivoire and Leibler, 'Simpson's Paradox in a Synthetic Microbial System', Science 323 (2009), 272-275, read in the repository and already read in covariance form as the equal-size witness where holding back wins among groups: a trait that wins in no group can rise in the whole, the Simpson's-paradox reading of selection among groups (Sober and Wilson, Unto Others, 1998). Groups alike in carrier share keep the verdict: no confounding, with the groups as strata. The covariance form of that conclusion, groups alike in mean, is pointed to and not called; it needs a positive multiple times the whole's size, this a positive multiple only."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PooledSelection.lean",
+  "aliases": [
+    "reversal in mean offspring across groups",
+    "Becoming.PooledSelection.reversal_forces_among_means",
+    "Becoming.SelectionLevels.among_for_of_rises_sized"
+  ],
+  "dependencies": [
+    {
+      "id": "stratum-comparisons-kept-or-turned-by-pooling",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "pooled_not_above_of_alike calls collapsibility under alike weights (poolAll_le_of_alike) on the groups' mean shares, and meanShare_whole the pool of a mapped list; the witnesses use the strict order and its checks by evaluation."
+      },
+      "interface": {
+        "output": {
+          "en": "Over listed strata, stratum comparisons pass to the pool under alike weights with the lower arm grounded."
+        },
+        "input": {
+          "en": "The carriers' mean offspring at most the others' in the whole, from the same in every group."
+        },
+        "conditions": {
+          "en": "Alike carrier shares read as alike weights of the two arms, carriers and others; no carrier, no carriers' offspring."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PooledSelection.lean"
+      }
+    },
+    {
+      "id": "selection-term-over-generations",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "meanShare_balance rewrites covariation for a binary amount, and selects_for_iff_above and not_for_iff_not_above read the order it fixes through lt_iff_of_balance."
+      },
+      "interface": {
+        "output": {
+          "en": "The selection term with its denominators cleared, and the order a balance of four counts fixes."
+        },
+        "input": {
+          "en": "The balance of a binary amount and the rate form of the whole's verdict."
+        },
+        "conditions": {
+          "en": "Every member a carrier or an other."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PooledSelection.lean"
+      }
+    },
+    {
+      "id": "selection-within-and-among-groups-of-any-sizes",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "among_for_of_rises_sized calls rises_iff_sized; means_by_one and means_lt_iff_among call pairs_context, among_by_one and square_lt_iff; meanShare_whole and alike_weights use the whole's totals and size by groups. Its alike-means law rises_iff_within_of_alike is pointed to, not called."
+      },
+      "interface": {
+        "output": {
+          "en": "The whole's verdict from the scaled within-group terms and the term of the means, for groups of any sizes; the factor-one reading of the means."
+        },
+        "input": {
+          "en": "Selection among the means forced by groups not for an amount and a whole for it."
+        },
+        "conditions": {
+          "en": "A positive common multiple of the groups' sizes; at factor one, groups of one positive size."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PooledSelection.lean"
+      }
+    },
+    {
+      "id": "selection-within-and-among-groups",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "AmongWinsCase.among_forced reads the equal-size witness AmongWins (its groups, amount, offspring and equal sizes) and forces its order among the groups, which that record evaluates."
+      },
+      "interface": {
+        "output": {
+          "en": "The witness where holding back wins among two groups of two, and the term among the groups."
+        },
+        "input": {
+          "en": "That witness as a case of the reversal law, its order among the groups derived."
+        },
+        "conditions": {
+          "en": "Groups of two, factor one."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PooledSelection.lean"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PooledSelection.lean",
+      "role": "proof",
+      "sha256": "b4466bd5fa48d6052e4840122dd32b9811ff2d02787db7c59b6e86fbdfdfa653",
+      "declarations": [
+        "Becoming.PooledSelection.meanShare",
+        "Becoming.PooledSelection.size_split",
+        "Becoming.PooledSelection.of_mem_whole",
+        "Becoming.PooledSelection.meanShare_balance",
+        "Becoming.PooledSelection.balance_turned",
+        "Becoming.PooledSelection.selects_for_iff_above",
+        "Becoming.PooledSelection.not_for_iff_not_above",
+        "Becoming.PooledSelection.meanShare_whole",
+        "Becoming.PooledSelection.reversal_forces_among_means",
+        "Becoming.PooledSelection.weighted_zero",
+        "Becoming.PooledSelection.alike_weights",
+        "Becoming.PooledSelection.pooled_not_above_of_alike",
+        "Becoming.PooledSelection.EveryGroupAgainst.Member",
+        "Becoming.PooledSelection.EveryGroupAgainst.holds",
+        "Becoming.PooledSelection.EveryGroupAgainst.others",
+        "Becoming.PooledSelection.EveryGroupAgainst.offspring",
+        "Becoming.PooledSelection.EveryGroupAgainst.groups",
+        "Becoming.PooledSelection.EveryGroupAgainst.binary",
+        "Becoming.PooledSelection.EveryGroupAgainst.sized",
+        "Becoming.PooledSelection.EveryGroupAgainst.each_against",
+        "Becoming.PooledSelection.EveryGroupAgainst.whole_for",
+        "Becoming.PooledSelection.EveryGroupAgainst.every_group_against_whole_for",
+        "Becoming.PooledSelection.EveryGroupAgainst.alike_needed",
+        "Becoming.PooledSelection.EveryGroupAgainst.positive_multiple_needed",
+        "Becoming.PooledSelection.AmongWinsCase.others",
+        "Becoming.PooledSelection.AmongWinsCase.binary",
+        "Becoming.PooledSelection.AmongWinsCase.sized",
+        "Becoming.PooledSelection.AmongWinsCase.each_not_for",
+        "Becoming.PooledSelection.AmongWinsCase.among_forced"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionLevels.lean",
+      "role": "proof",
+      "sha256": "2e473ccf1d4a4317e1748b691a28b0653f5948c3f85541b5eace46fc81b4eb55",
+      "declarations": [
+        "Becoming.SelectionLevels.among_for_of_rises_sized",
+        "Becoming.SelectionLevels.means_by_one",
+        "Becoming.SelectionLevels.means_lt_iff_among"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP, lane simpson, at Ren's word to add the pieces found missing from logic, topology, other mathematics and philosophy of science: built beside the share laws to join them to the division of selection by proof term; read twice by a reader and a checker who did not write it. A dynamic sibling, unlanded, is row EV17's selection horizon."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

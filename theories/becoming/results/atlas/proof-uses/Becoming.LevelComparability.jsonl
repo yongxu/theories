@@ -1,0 +1,95 @@
+{"name": "Becoming.LevelComparability.WeakPareto.of_strong", "uses": []}
+{"name": "Becoming.LevelComparability.anonymity_needed", "uses": ["Becoming.EvaluativeIndependence.componentMonotone_of_sortedMonotone", "Becoming.EvaluativeIndependence.lexiMinBetter_sortedMonotone", "Becoming.LevelComparability.first_commutes", "Becoming.LevelComparability.lexPre_invariant", "Becoming.LevelComparability.lexPre_strict", "Becoming.LevelComparability.natPre_invariant", "Becoming.LevelComparability.pairMax_commutes", "Becoming.LevelComparability.pairMin_commutes"]}
+{"name": "Becoming.LevelComparability.classify", "uses": ["Becoming.EvaluativeIndependence.pairMax_ge_left", "Becoming.EvaluativeIndependence.pairMin_le_left", "Becoming.LevelComparability.trich"]}
+{"name": "Becoming.LevelComparability.comparability_fixes_verdict", "uses": ["Becoming.LevelComparability.ordinal_rung_both_verdicts", "Becoming.LevelComparability.ordinal_rung_verdict", "Becoming.LevelComparability.sum_of_unit_comparability"]}
+{"name": "Becoming.LevelComparability.embed4_move", "uses": ["Becoming.ScaleTypes.ordinalMove_of_step"]}
+{"name": "Becoming.LevelComparability.first_commutes", "uses": []}
+{"name": "Becoming.LevelComparability.iff_of_forward", "uses": ["Becoming.LevelComparability.same_sorted_le"]}
+{"name": "Becoming.LevelComparability.invariance_needed", "uses": ["Becoming.LevelComparability.natPre_strict", "Becoming.LevelComparability.natPre_swap", "Becoming.LevelComparability.pairSum_lt_of_dominates", "Becoming.LevelComparability.pairSum_swap", "Becoming.ScaleTypes.lift_ordinal"]}
+{"name": "Becoming.LevelComparability.invariantUnder_of_iff", "uses": []}
+{"name": "Becoming.LevelComparability.le_sorted", "uses": ["Becoming.LevelComparability.sorted_left", "Becoming.LevelComparability.sorted_right"]}
+{"name": "Becoming.LevelComparability.lexMax_not_of_lt", "uses": ["Becoming.LevelComparability.lt_ne", "Becoming.LevelComparability.nlt_lt"]}
+{"name": "Becoming.LevelComparability.lexMin_not_of_lt", "uses": ["Becoming.LevelComparability.lt_ne", "Becoming.LevelComparability.nlt_lt"]}
+{"name": "Becoming.LevelComparability.lexPre_invariant", "uses": ["Becoming.UnreadStandings.eq_relabelled", "Becoming.UnreadStandings.lt_relabelled"]}
+{"name": "Becoming.LevelComparability.lexPre_strict", "uses": []}
+{"name": "Becoming.LevelComparability.lexPre_swap", "uses": []}
+{"name": "Becoming.LevelComparability.lexTrich", "uses": ["Becoming.LevelComparability.trich"]}
+{"name": "Becoming.LevelComparability.lexiMaxBetter_ordinal", "uses": ["Becoming.LevelComparability.pairMax_map", "Becoming.LevelComparability.pairMin_map", "Becoming.UnreadStandings.eq_relabelled", "Becoming.UnreadStandings.lt_relabelled"]}
+{"name": "Becoming.LevelComparability.lexiMaxBetter_sortedMonotone", "uses": []}
+{"name": "Becoming.LevelComparability.lexiMinBetter_ordinal", "uses": ["Becoming.LevelComparability.pairMax_map", "Becoming.LevelComparability.pairMin_map", "Becoming.UnreadStandings.eq_relabelled", "Becoming.UnreadStandings.lt_relabelled"]}
+{"name": "Becoming.LevelComparability.leximax_better", "uses": ["Becoming.LevelComparability.lexPre_strict", "Becoming.LevelComparability.natPre_strict"]}
+{"name": "Becoming.LevelComparability.leximax_forward", "uses": ["Becoming.LevelComparability.classify", "Becoming.LevelComparability.lexMax_not_of_lt", "Becoming.LevelComparability.lt_ne", "Becoming.LevelComparability.nestedFour_le", "Becoming.LevelComparability.nestedThree_le", "Becoming.LevelComparability.nlt_le", "Becoming.LevelComparability.pareto_sorted", "Becoming.LevelComparability.strict_of_le_iff", "Becoming.LevelComparability.strict_sorted"]}
+{"name": "Becoming.LevelComparability.leximax_meets", "uses": ["Becoming.EvaluativeIndependence.componentMonotone_of_sortedMonotone", "Becoming.EvaluativeIndependence.pairMax_swap", "Becoming.EvaluativeIndependence.pairMin_swap", "Becoming.LevelComparability.lexPre_invariant", "Becoming.LevelComparability.lexPre_swap", "Becoming.LevelComparability.lexiMaxBetter_sortedMonotone", "Becoming.LevelComparability.leximax_better", "Becoming.LevelComparability.natPre_invariant", "Becoming.LevelComparability.natPre_swap", "Becoming.LevelComparability.pairMax_commutes", "Becoming.LevelComparability.pairMin_commutes"]}
+{"name": "Becoming.LevelComparability.leximax_score_place", "uses": ["Becoming.EvaluativeIndependence.pairMax_ge_left", "Becoming.EvaluativeIndependence.pairMin_le_left", "Becoming.Learning.pairAt_place", "Becoming.le_dest"]}
+{"name": "Becoming.LevelComparability.leximax_whole_score", "uses": ["Becoming.EvaluativeIndependence.pairMax_ge_left", "Becoming.EvaluativeIndependence.pairMin_le_left", "Becoming.LevelComparability.tri_cross", "Becoming.LevelComparability.trich", "Becoming.Naturals.le_of_add_le_add_left"]}
+{"name": "Becoming.LevelComparability.leximin_better", "uses": ["Becoming.LevelComparability.lexPre_strict", "Becoming.LevelComparability.natPre_strict"]}
+{"name": "Becoming.LevelComparability.leximin_forward", "uses": ["Becoming.LevelComparability.classify", "Becoming.LevelComparability.lexMin_not_of_lt", "Becoming.LevelComparability.lt_ne", "Becoming.LevelComparability.nestedFour_le", "Becoming.LevelComparability.nestedThree_le", "Becoming.LevelComparability.nlt_le", "Becoming.LevelComparability.pareto_sorted", "Becoming.LevelComparability.strict_of_le_iff", "Becoming.LevelComparability.strict_sorted"]}
+{"name": "Becoming.LevelComparability.leximin_meets", "uses": ["Becoming.EvaluativeIndependence.componentMonotone_of_sortedMonotone", "Becoming.EvaluativeIndependence.lexiMinBetter_sortedMonotone", "Becoming.EvaluativeIndependence.pairMax_swap", "Becoming.EvaluativeIndependence.pairMin_swap", "Becoming.LevelComparability.lexPre_invariant", "Becoming.LevelComparability.lexPre_swap", "Becoming.LevelComparability.leximin_better", "Becoming.LevelComparability.natPre_invariant", "Becoming.LevelComparability.natPre_swap", "Becoming.LevelComparability.pairMax_commutes", "Becoming.LevelComparability.pairMin_commutes"]}
+{"name": "Becoming.LevelComparability.leximin_no_whole_score", "uses": ["Becoming.ScaleTypes.no_representation_above_ascent"]}
+{"name": "Becoming.LevelComparability.leximin_or_leximax", "uses": ["Becoming.Kernel.Enriched.TotalPreorder.refl", "Becoming.Kernel.Enriched.TotalPreorder.total", "Becoming.Kernel.Enriched.TotalPreorder.trans", "Becoming.LevelComparability.iff_of_forward", "Becoming.LevelComparability.leximax_forward", "Becoming.LevelComparability.leximin_forward", "Becoming.LevelComparability.maxTrich", "Becoming.LevelComparability.minTrich", "Becoming.LevelComparability.no_max_four_min_three", "Becoming.LevelComparability.no_min_four_max_three", "Becoming.LevelComparability.no_tie_four", "Becoming.LevelComparability.no_tie_three"]}
+{"name": "Becoming.LevelComparability.lt_ne", "uses": []}
+{"name": "Becoming.LevelComparability.lt_of_add_lt_add_right'", "uses": []}
+{"name": "Becoming.LevelComparability.maxTrich", "uses": ["Becoming.LevelComparability.lexTrich"]}
+{"name": "Becoming.LevelComparability.minTrich", "uses": ["Becoming.LevelComparability.lexTrich"]}
+{"name": "Becoming.LevelComparability.natPre_invariant", "uses": []}
+{"name": "Becoming.LevelComparability.natPre_strict", "uses": []}
+{"name": "Becoming.LevelComparability.natPre_swap", "uses": []}
+{"name": "Becoming.LevelComparability.nestedFour_le", "uses": ["Becoming.LevelComparability.embed4_move"]}
+{"name": "Becoming.LevelComparability.nestedThree_le", "uses": ["Becoming.LevelComparability.embed4_move"]}
+{"name": "Becoming.LevelComparability.nlt_le", "uses": []}
+{"name": "Becoming.LevelComparability.nlt_lt", "uses": []}
+{"name": "Becoming.LevelComparability.no_max_four_min_three", "uses": ["Becoming.LevelComparability.embed4_move"]}
+{"name": "Becoming.LevelComparability.no_min_four_max_three", "uses": ["Becoming.LevelComparability.embed4_move"]}
+{"name": "Becoming.LevelComparability.no_tie_four", "uses": ["Becoming.LevelComparability.embed4_move"]}
+{"name": "Becoming.LevelComparability.no_tie_three", "uses": ["Becoming.LevelComparability.embed4_move"]}
+{"name": "Becoming.LevelComparability.only_permutations_indifferent", "uses": ["Becoming.LevelComparability.classify", "Becoming.LevelComparability.le_sorted", "Becoming.LevelComparability.nestedFour_le", "Becoming.LevelComparability.nestedThree_le", "Becoming.LevelComparability.no_tie_four", "Becoming.LevelComparability.no_tie_three", "Becoming.LevelComparability.pareto_sorted"]}
+{"name": "Becoming.LevelComparability.ordinal_admissible_iff", "uses": ["Becoming.Kernel.Enriched.TotalPreorder.refl", "Becoming.LevelComparability.invariantUnder_of_iff", "Becoming.LevelComparability.leximax_better", "Becoming.LevelComparability.leximax_meets", "Becoming.LevelComparability.leximin_better", "Becoming.LevelComparability.leximin_meets", "Becoming.LevelComparability.leximin_or_leximax", "Becoming.LevelComparability.maxTrich", "Becoming.LevelComparability.minTrich", "Becoming.LevelComparability.paretoFor_of_iff", "Becoming.LevelComparability.swapInvariant_of_iff", "Becoming.LevelComparability.weak_iff_not_lex"]}
+{"name": "Becoming.LevelComparability.ordinal_level_not_entails_either", "uses": ["Becoming.Kernel.Modal.ParamIndep.entails_iff_universal", "Becoming.Kernel.Modal.paramIndep_of_dynamics", "Becoming.LevelComparability.ordinal_rung_both_verdicts"]}
+{"name": "Becoming.LevelComparability.ordinal_rung_both_verdicts", "uses": ["Becoming.LevelComparability.leximax_better", "Becoming.LevelComparability.leximax_meets", "Becoming.LevelComparability.leximin_better", "Becoming.LevelComparability.leximin_meets"]}
+{"name": "Becoming.LevelComparability.ordinal_rung_verdict", "uses": ["Becoming.Kernel.Enriched.TotalPreorder.total", "Becoming.Kernel.Enriched.TotalPreorder.trans", "Becoming.LevelComparability.nestedFour_le", "Becoming.LevelComparability.no_tie_four", "Becoming.LevelComparability.strict_of_le_iff", "Becoming.LevelComparability.strict_sorted"]}
+{"name": "Becoming.LevelComparability.pairMax_commutes", "uses": ["Becoming.LevelComparability.pairMax_map"]}
+{"name": "Becoming.LevelComparability.pairMax_map", "uses": []}
+{"name": "Becoming.LevelComparability.pairMin_commutes", "uses": ["Becoming.LevelComparability.pairMin_map"]}
+{"name": "Becoming.LevelComparability.pairMin_map", "uses": []}
+{"name": "Becoming.LevelComparability.pairSum_lt_of_dominates", "uses": []}
+{"name": "Becoming.LevelComparability.pairSum_shift", "uses": ["Becoming.ScaleTypes.add_swap_middle"]}
+{"name": "Becoming.LevelComparability.pairSum_swap", "uses": []}
+{"name": "Becoming.LevelComparability.paretoFor_of_iff", "uses": []}
+{"name": "Becoming.LevelComparability.pareto_needed", "uses": ["Becoming.LevelComparability.leximin_meets", "Becoming.LevelComparability.reversePre_invariant", "Becoming.LevelComparability.reversePre_swap"]}
+{"name": "Becoming.LevelComparability.pareto_sorted", "uses": ["Becoming.LevelComparability.strict_sorted"]}
+{"name": "Becoming.LevelComparability.reversePre_invariant", "uses": []}
+{"name": "Becoming.LevelComparability.reversePre_swap", "uses": []}
+{"name": "Becoming.LevelComparability.same_sorted_le", "uses": ["Becoming.LevelComparability.le_sorted", "Becoming.LevelComparability.sorted_congr"]}
+{"name": "Becoming.LevelComparability.shift_firstWeighted", "uses": ["Becoming.ScaleTypes.add_swap_middle"]}
+{"name": "Becoming.LevelComparability.sortedDom_of_dominates", "uses": ["Becoming.EvaluativeIndependence.componentMonotone_of_sortedMonotone"]}
+{"name": "Becoming.LevelComparability.sorted_congr", "uses": []}
+{"name": "Becoming.LevelComparability.sorted_eq_self", "uses": []}
+{"name": "Becoming.LevelComparability.sorted_eq_swap", "uses": []}
+{"name": "Becoming.LevelComparability.sorted_left", "uses": ["Becoming.LevelComparability.sorted_eq_self", "Becoming.LevelComparability.sorted_eq_swap"]}
+{"name": "Becoming.LevelComparability.sorted_right", "uses": ["Becoming.LevelComparability.sorted_eq_self", "Becoming.LevelComparability.sorted_eq_swap"]}
+{"name": "Becoming.LevelComparability.splitQ_asymm", "uses": ["Becoming.LevelComparability.lt_ne", "Becoming.LevelComparability.nlt_le", "Becoming.LevelComparability.nlt_lt"]}
+{"name": "Becoming.LevelComparability.splitQ_invariant", "uses": ["Becoming.UnreadStandings.eq_relabelled", "Becoming.UnreadStandings.lt_relabelled"]}
+{"name": "Becoming.LevelComparability.strict_of_le_iff", "uses": []}
+{"name": "Becoming.LevelComparability.strict_sorted", "uses": ["Becoming.LevelComparability.le_sorted"]}
+{"name": "Becoming.LevelComparability.sumBetter_interval", "uses": ["Becoming.EvaluativeIndependence.pairMin_add_pairMax", "Becoming.LevelComparability.lt_of_add_lt_add_right'", "Becoming.ScaleTypes.affine_pair", "Becoming.UnreadStandings.lt_scaled"]}
+{"name": "Becoming.LevelComparability.sumBetter_reversed", "uses": ["Becoming.ScaleTypes.lift_ordinal"]}
+{"name": "Becoming.LevelComparability.sum_key", "uses": []}
+{"name": "Becoming.LevelComparability.sum_meets_unit", "uses": ["Becoming.LevelComparability.natPre_strict", "Becoming.LevelComparability.natPre_swap", "Becoming.LevelComparability.pairSum_lt_of_dominates", "Becoming.LevelComparability.pairSum_shift", "Becoming.LevelComparability.pairSum_swap", "Becoming.Naturals.le_of_add_le_add_left"]}
+{"name": "Becoming.LevelComparability.sum_of_unit_comparability", "uses": ["Becoming.LevelComparability.sum_key", "Becoming.LevelComparability.unit_key"]}
+{"name": "Becoming.LevelComparability.swapInvariant_of_iff", "uses": []}
+{"name": "Becoming.LevelComparability.totality_needed", "uses": ["Becoming.EvaluativeIndependence.pairMax_swap", "Becoming.EvaluativeIndependence.pairMin_swap", "Becoming.LevelComparability.nlt_le", "Becoming.LevelComparability.pairMax_map", "Becoming.LevelComparability.pairMin_map", "Becoming.LevelComparability.sortedDom_of_dominates"]}
+{"name": "Becoming.LevelComparability.transitivity_needed", "uses": ["Becoming.EvaluativeIndependence.pairMax_swap", "Becoming.EvaluativeIndependence.pairMin_swap", "Becoming.LevelComparability.pairMax_map", "Becoming.LevelComparability.pairMin_map", "Becoming.LevelComparability.sortedDom_of_dominates", "Becoming.LevelComparability.splitQ_asymm", "Becoming.LevelComparability.splitQ_invariant"]}
+{"name": "Becoming.LevelComparability.translationInvariant_of_iff", "uses": []}
+{"name": "Becoming.LevelComparability.tri_cross", "uses": ["Becoming.Learning.place_lt", "Becoming.Learning.tri_mono", "Becoming.le_dest"]}
+{"name": "Becoming.LevelComparability.trich", "uses": []}
+{"name": "Becoming.LevelComparability.unit_admissible_iff", "uses": ["Becoming.LevelComparability.paretoFor_of_iff", "Becoming.LevelComparability.sum_meets_unit", "Becoming.LevelComparability.sum_of_unit_comparability", "Becoming.LevelComparability.swapInvariant_of_iff", "Becoming.LevelComparability.translationInvariant_of_iff", "Becoming.ScaleTypes.Represents.total_preorder"]}
+{"name": "Becoming.LevelComparability.unit_anonymity_needed", "uses": ["Becoming.LevelComparability.natPre_strict", "Becoming.LevelComparability.shift_firstWeighted", "Becoming.Naturals.le_of_add_le_add_left"]}
+{"name": "Becoming.LevelComparability.unit_invariance_needed", "uses": ["Becoming.LevelComparability.leximin_meets"]}
+{"name": "Becoming.LevelComparability.unit_key", "uses": ["Becoming.LevelComparability.unit_shift_down", "Becoming.LevelComparability.unit_shift_up", "Becoming.le_dest"]}
+{"name": "Becoming.LevelComparability.unit_pareto_needed", "uses": []}
+{"name": "Becoming.LevelComparability.unit_reflexivity_needed", "uses": ["Becoming.LevelComparability.pairSum_lt_of_dominates", "Becoming.LevelComparability.pairSum_shift", "Becoming.LevelComparability.pairSum_swap", "Becoming.Naturals.lt_of_add_lt_add_left"]}
+{"name": "Becoming.LevelComparability.unit_rung_total_preorder", "uses": ["Becoming.LevelComparability.sum_of_unit_comparability", "Becoming.ScaleTypes.Represents.total_preorder"]}
+{"name": "Becoming.LevelComparability.unit_shift_down", "uses": []}
+{"name": "Becoming.LevelComparability.unit_shift_up", "uses": []}
+{"name": "Becoming.LevelComparability.weak_iff_not_lex", "uses": ["Becoming.LevelComparability.same_sorted_le"]}
+{"name": "Becoming.LevelComparability.weak_pareto_not_enough", "uses": ["Becoming.EvaluativeIndependence.le_pairMin", "Becoming.EvaluativeIndependence.pairMin_le_left", "Becoming.EvaluativeIndependence.pairMin_le_right", "Becoming.EvaluativeIndependence.pairMin_swap", "Becoming.LevelComparability.natPre_invariant", "Becoming.LevelComparability.natPre_strict", "Becoming.LevelComparability.natPre_swap", "Becoming.LevelComparability.pairMin_commutes"]}

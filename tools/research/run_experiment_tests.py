@@ -27,7 +27,7 @@ ACTIVE_LABS = (
     "experiments/neural-alignment-stress-lab",
     "experiments/open-ontology-lab",
     "experiments/concern-emergence-lab",
-    "experiments/love-field-lab",
+    "experiments/non-possessive-support-lab",
     "experiments/generative-viability-lab",
     "experiments/cognitive-flow-lab",
     "experiments/empirical-closed-loop",

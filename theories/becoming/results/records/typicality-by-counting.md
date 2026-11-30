@@ -80,7 +80,7 @@ Ren, 15 October 2026: “"What this line doesn’t reach" is also worth doing”
 - related, not a proved adapter: [weights-count-situations](weights-count-situations.md). Weights are the numbers of situations taking each step; the law of large numbers counts situations.
 - related, not a proved adapter: [drift-offspring-sampled](drift-offspring-sampled.md). Its courses read as samplings of a next generation: drift (Becoming.Drift).
 
-**Used by:** [best-skill-under-independent-copying](best-skill-under-independent-copying.md) · [drift-offspring-sampled](drift-offspring-sampled.md) · [exit-from-a-margin](exit-from-a-margin.md) · [fixation-by-drift](fixation-by-drift.md) · [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md) · [mutual-giving-after-a-breach](mutual-giving-after-a-breach.md) · [odd-jury-error](odd-jury-error.md) · [weights-count-situations](weights-count-situations.md) · [when-an-older-reading-helps](when-an-older-reading-helps.md)
+**Used by:** [best-skill-under-independent-copying](best-skill-under-independent-copying.md) · [drift-offspring-sampled](drift-offspring-sampled.md) · [exit-from-a-margin](exit-from-a-margin.md) · [fixation-by-drift](fixation-by-drift.md) · [fresh-search-sees-every-course-alike](fresh-search-sees-every-course-alike.md) · [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md) · [mutual-giving-after-a-breach](mutual-giving-after-a-breach.md) · [odd-jury-error](odd-jury-error.md) · [rising-events-hold-together](rising-events-hold-together.md) · [short-descriptions-by-counting](short-descriptions-by-counting.md) · [weights-count-situations](weights-count-situations.md) · [when-an-older-reading-helps](when-an-older-reading-helps.md)
 
 <a id="sources--来源"></a>
 ### Sources

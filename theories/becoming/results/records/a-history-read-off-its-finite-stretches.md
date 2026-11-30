@@ -106,7 +106,7 @@ Decision D45 (4) joined IdealWarrant with CompletionRole and HistoryIdeals as on
 - related, not a proved adapter: [becoming-finite-horizon](becoming-finite-horizon.md). There no finite prefix decides the whole-run classification in Renewable; here what a finite stretch refutes in every process, as the closed classes of its histories.
 - related, not a proved adapter: [what-a-finite-stretch-verifies](what-a-finite-stretch-verifies.md). What a finite stretch verifies, the open classes dual to the closed classes here, and the split of every reading into its hull and a remainder no stretch refutes.
 
-**Used by:** [what-a-finite-stretch-verifies](what-a-finite-stretch-verifies.md)
+**Used by:** [one-reading-whichever-model-holds](one-reading-whichever-model-holds.md) · [what-a-finite-stretch-verifies](what-a-finite-stretch-verifies.md)
 
 <a id="sources--来源"></a>
 ### Sources

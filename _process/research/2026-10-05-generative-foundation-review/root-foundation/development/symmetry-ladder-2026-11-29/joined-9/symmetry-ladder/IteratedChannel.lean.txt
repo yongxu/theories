@@ -1,0 +1,2225 @@
+import SchwarzGap
+import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Dynamics.PeriodicPts.Defs
+
+/-!
+# The k-fold channel, and Choi's characterization at every step (row SY, sixth part, item CHI)
+
+Complex matrices on a finite type `n`; a `KrausChannel ι n n` of the operator layer, with Kraus
+operators `K i`, `∑ i, (K i)ᴴ * K i = 1`, dual map `Φ.adjoint A = ∑ i, (K i)ᴴ * A * K i`, and
+`SchwarzGap`'s square gap `gap Φ A = Φ.adjoint (Aᴴ * A) - (Φ.adjoint A)ᴴ * Φ.adjoint A`.
+`SchwarzGap` read the zero gaps of the iterated dual maps `Φ.adjoint^[k]` through the maps alone;
+the iterates were not channels, so Choi's characterization (proved there at `k = 1`,
+`mem_multDomain_iff_mul`) could not be applied to them. Here they are channels. "Choi 1974" is
+M.-D. Choi, Illinois J. Math. 18 (1974) 565–574, as stated in N. Johnston's note and in
+M. Rahaman, arXiv:1701.06205, §1 (`review/LITERATURE.md`, S1; the original was not opened).
+"Rahaman 2017" is arXiv:1701.06205 (`review/LITERATURE.md`, S4).
+
+Proved:
+
+1. **The k-fold channel.** `iterChannel Φ k : KrausChannel (Fin k → ι) n n`, built from the
+   operator layer's `KrausChannel.comp` and a reindexing of its index (`reindexChannel`,
+   `consConstEquiv`). Its Kraus operator at a word `g` is the product
+   `K (g 0) * K (g 1) * ⋯ * K (g (k-1))` (`iterChannel_kraus`, `krausWord`); it applies as the
+   `k`-fold channel (`iterChannel_apply`) and its dual map is the `k`-fold dual map
+   (`iterChannel_adjoint_eq`). The dual of a composite is the composite of the duals in the other
+   order (`comp_adjoint_apply`). No premise. The unital steps (`m` with `Φ.apply^[m] 1 = 1`) are
+   exactly the multiples of the minimal period of `1` under `Φ.apply`
+   (`iterChannel_apply_one_iff_minimalPeriod_dvd`), so `Φ.apply 1 = 1` exactly where two coprime
+   iterated channels are unital (`unital_iff_coprime_iterates`).
+2. **Choi's characterization at every step** (Choi 1974 applied to the `k`-fold channel). For every
+   channel, every `k` and every `A`: the gap of the `k`-fold channel is the gap of the `k`-fold
+   dual map (`gap_iterChannel`); its zero-gap set is exactly Choi's right multiplicative domain of
+   `Φ.adjoint^[k]`, `{A | ∀ X, D (X * A) = D X * D A}` (`coe_zeroGap_iterChannel`); its
+   multiplicative domain is exactly Choi's two-sided multiplicative domain of `Φ.adjoint^[k]`
+   (`coe_multDomain_iterChannel`), on which `Φ.adjoint^[k]` is a unital `*`-homomorphism
+   (`multDomainHom_iterChannel_apply`); and zero gap at step `k` is intertwining with every word of
+   `k` Kraus operators (`gapOf_iterate_eq_zero_iff_words`). Where the `k`-fold channel is unital,
+   zero gap at step `k` is closed under `ᴴ` (`gapOf_iterate_conjTranspose_of_iterate_unital`; a
+   unital `Φ` is not needed, `square_unital_wall`; walled at `k = 1` by
+   `ampDamp_iterate_conjTranspose_wall`).
+3. **The stable set, with no premise.** Zero gap at step `j + 1` gives zero gap of `Φ` at the
+   `j`-th iterate (`gap_iterate_eq_zero_of_gapOf_succ`: both summands of `gap_iterate_succ` are
+   positive semidefinite, no faithfulness), and the converse holds over all `j < k`
+   (`gapOf_iterate_eq_zero_of_forall_lt`). So `SchwarzGap`'s `iterZeroGap Φ k` is the meet of the
+   zero-gap sets of the `j`-fold channels for `j ≤ k` (`mem_iterZeroGap_iff_forall_le`), and the
+   stable set is the meet of the zero-gap sets of all the iterated channels
+   (`stableZeroGap_eq_iInf_zeroGap`), that is, of the right multiplicative domains of all the
+   iterated dual maps (`coe_stableZeroGap_eq_iInter`), reached by step `(card n)^2 - 1`
+   (`mem_stableZeroGap_iff_le_sq_sub_one`): every subspace of `SchwarzGap`'s chain holds `1`, so
+   the chain is constant from step `(card n)^2 - 1` on (`iterZeroGap_stable_from_sq_sub_one`, one
+   step sharper than `SchwarzGap`'s `iterZeroGap_stable_from_sq`). The stable set and
+   `iterZeroGap Φ k` lie in the zero-gap set of the `k`-fold channel
+   (`stableZeroGap_le_zeroGap_iterChannel`, `iterZeroGap_le_zeroGap_iterChannel`). With no premise
+   each `iterZeroGap Φ k` is the subspace of the subalgebra `⨅ j ≤ k, zeroGap (iterChannel Φ j)`
+   (`iterZeroGap_eq_toSubmodule_iInf`), so the chain is a chain of unital subalgebras. Whether a
+   channel ever needs step `(card n)^2 - 1` is not settled here.
+4. **The two-sided stable set.** `stableMultDomain Φ`, the meet of the multiplicative domains of
+   the iterated channels (Rahaman's `M_{E^∞}` with `E = Φ.adjoint`), is with no premise the set of
+   `A` with `A` and `Aᴴ` stable (`mem_stableMultDomain_iff`), the meet of the two-sided
+   multiplicative domains of the iterated dual maps (`coe_stableMultDomain_eq_iInter`), reached by
+   step `(card n)^2 - 1` (`mem_stableMultDomain_iff_le_sq_sub_one`). It equals the stable set
+   exactly where the stable set is `*`-closed, as subalgebras and as sets
+   (`stableMultDomain_toSubalgebra_eq_iff`, `coe_stableZeroGap_eq_iInter_mulDomainOf_iff`). One
+   unital positive iterate, `(iterChannel Φ (k + 1)).apply 1 = 1`, gives that `*`-closure
+   (`conjTranspose_mem_stable_of_iterate_unital`: the iterate is unital, so `Φ` is faithful and the
+   iterate has the stable set of `Φ`) and so the equality
+   (`stableMultDomain_toSubalgebra_of_iterate_unital`, with its set and gap forms); a unital
+   channel (`Φ.apply 1 = 1`, Rahaman's `E` trace-preserving) is its case `k = 0`
+   (`stableMultDomain_toSubalgebra_of_unital`), and `fork3`, not unital with a unital 2-fold
+   channel, meets the weaker premise (`square_unital_wall`). By statement, `SchwarzGap`'s
+   `mem_stable_iff_iterate_gaps_of_unital` is the case `k = 0` of
+   `mem_stable_iff_iterate_gaps_of_iterate_unital` (its proof there is unchanged). Amplitude
+   damping, faithful and not unital, has a stable set that is not `*`-closed, and its two-sided
+   stable set is the scalars (`ampDamp_stableMultDomain_wall`, `ampDamp_mem_stableMultDomain_iff`);
+   so none of its positive iterates is unital (`ampDamp_iterate_not_unital`), and the premise
+   cannot be dropped. A faithful invariant state (`Φ.apply ρ = ρ`, `ρ` positive definite) lies
+   strictly between unitality (`ρ = 1`) and `DualFaithful` (`SchwarzGap`'s
+   `dualFaithful_of_faithful_state`, `faithful_state_not_unital`,
+   `ampDamp_faithful_without_faithful_state`). That it also gives `*`-closure, and so the equality,
+   is not a theorem of this file: it needs `PeripheralSpectrum`'s
+   `conjTranspose_mem_stable_of_faithful_state`, and this file does not import `PeripheralSpectrum`.
+   With it the equality is one call of `stableMultDomain_toSubalgebra_eq_iff`. The module
+   `StableJoin`, which imports both files, makes that call
+   (`stableMultDomain_toSubalgebra_of_faithful_state`, with its set and gap forms
+   `coe_stableZeroGap_eq_iInter_mulDomainOf_of_faithful_state` and
+   `mem_stable_iff_iterate_gaps_of_faithful_state`), and proves on `stableMultDomain Φ`, under a
+   faithful invariant state, the analogues of the three parts of Rahaman 2017, Thm 2.5, which he
+   states for unital channels (`stableMultDomain_rahaman_of_faithful_state`); its head says which
+   of these the literature states, as far as was checked.
+5. **Rahaman 2017, Thm 2.5, first part, on `M_{E^∞}`.** For a unital channel the dual map maps
+   `stableMultDomain Φ` onto itself, multiplicatively, with inverse `Φ.apply`
+   (`stableMultDomain_star_automorphism_of_unital`); where only `DualFaithful Φ` holds it is still
+   a `*`-automorphism of `stableMultDomain Φ`, with inverse `B ↦ Φ.apply B * (Φ.apply 1)⁻¹`
+   (`stableMultAut`, `stableMultAut_symm_apply`). Unitality is exactly what makes `Φ.apply` the
+   inverse: for every channel, `Φ.apply (Φ.adjoint A) = A` on all of `stableMultDomain Φ` exactly
+   where `Φ.apply 1 = 1` (`apply_adjoint_eq_self_on_stableMultDomain_iff`). Faithfulness is
+   exactly what makes the restriction injective, for every channel, here and for `SchwarzGap`'s
+   one-sided `stableAdjoint` (`stableMultAdjoint_injective_iff`, `stableAdjoint_injective_iff`): a
+   positive semidefinite matrix the dual map sends to `0` lies in the two-sided stable set
+   (`mem_stableMultDomain_of_psd_adjoint_eq_zero`); the shift chain is an instance
+   (`stableMultAdjoint_faithful_wall`). Walls for the inverse: a faithful channel and a channel
+   with a faithful invariant state, neither unital, on whose two-sided stable sets `Φ.apply` is
+   not the inverse (`ampDamp_inverse_wall`, `stepBack_inverse_wall`).
+6. **Composites and faithfulness.** The gap of a composite (`gap_comp`), of a sum of steps
+   (`gapOf_iterate_add`) and of a first step and the rest (`gapOf_iterate_succ_first`), no premise.
+   With no premise, `gap (Ψ.comp Φ) A = 0` exactly where `Φ.adjoint (gap Ψ A) = 0` and
+   `gap Φ (Ψ.adjoint A) = 0` (`gap_comp_eq_zero_iff`), and zero gap for the `(k+1)`-fold channel
+   is `Φ.adjoint^[k] (gap Φ A) = 0` together with zero gap of `Φ.adjoint A` for the `k`-fold one
+   (`mem_zeroGap_iterChannel_succ_iff_split`). Reading the first conjunct as `gap Ψ A = 0` (resp.
+   `gap Φ A = 0`) needs the inner dual map faithful, and only there
+   (`gap_comp_eq_zero_iff_of_faithful`; `mem_zeroGap_iterChannel_succ_iff_of_faithful_iterate`,
+   under `DualFaithful (iterChannel Φ k)`, which holds at `k = 0` for every channel,
+   `mem_zeroGap_iterChannel_one_iff`, and is `DualFaithful Φ` for `k ≥ 1`,
+   `mem_zeroGap_iterChannel_succ_iff`; walled by `shift_iterChannel_wall`). Faithfulness of the
+   dual map (`DualFaithful`) composes (`dualFaithful_comp`, `dualFaithful_iterChannel`). The outer
+   factor of a faithful composite is faithful, no premise (`dualFaithful_of_comp`); the inner
+   factor need not be (`comp_faithful_without_inner`), yet its premise cannot be dropped from
+   `dualFaithful_comp` (`comp_faithful_inner_wall`). A positive power is faithful exactly where the
+   channel is (`dualFaithful_iterChannel_succ_iff`). A channel is unital exactly where two
+   coprime iterated channels are (`unital_iff_coprime_iterates`; two consecutive ones,
+   `unital_iff_iterChannel_apply_one_succ`); one unital iterate is not enough
+   (`square_unital_wall`, `fork_minimalPeriod`). Under `DualFaithful` the zero-gap sets and
+   multiplicative domains of the iterated channels are nested (`zeroGap_iterChannel_antitone`,
+   `multDomain_iterChannel_antitone`), satisfy the recursion `mem_zeroGap_iterChannel_succ_iff`,
+   are `SchwarzGap`'s `iterZeroGap` (`iterZeroGap_eq_zeroGap_iterChannel`; `≤` with no premise),
+   and are constant from step `(card n)^2 - 1` on (`stableZeroGap_eq_zeroGap_sq_sub_one`,
+   `stableMultDomain_eq_multDomain_sq_sub_one`, `multDomain_iterChannel_stable_from_sq_sub_one`;
+   the forms at `(card n)^2`, `stableZeroGap_eq_zeroGap_sq` and its two twins, are weaker). In the
+   first two equalities `≤` needs no premise; in the third neither inclusion holds without it
+   (`swing_multDomain_succ_incomparable`). Under `DualFaithful` the multiplicative domains also
+   satisfy the two-sided recursion `mem_multDomain_iterChannel_succ_iff_of_faithful` (its split
+   form needs no premise, `mem_multDomain_iterChannel_succ_iff_split`), so both chains are
+   constant from their first equal step, and that step's set is the stable set (for the
+   multiplicative domains, the two-sided stable set)
+   (`zeroGap_iterChannel_eq_of_succ_eq_of_faithful`,
+   `multDomain_iterChannel_eq_of_succ_eq_of_faithful`, `stableZeroGap_eq_of_succ_eq_of_faithful`,
+   `stableMultDomain_eq_of_succ_eq_of_faithful`). With no premise one equal step gives one
+   inclusion at the next (`zeroGap_iterChannel_succ_le_of_eq`,
+   `multDomain_iterChannel_succ_le_of_eq`); whether it gives the other without `DualFaithful` is
+   not settled here. That an equal step's set is the stable set (for the multiplicative domains,
+   the two-sided stable set) needs the premise (`shift_first_equal_step_wall`, at the equal step
+   `k = 2`; that it is the first equal step of the shift chain follows from
+   `shift_iterChannel_wall` and is not a conjunct of the wall). Every
+   power `iterChannel Φ (k + 1)` has the stable set of `Φ` (`stableZeroGap_iterChannel_succ`; one
+   inclusion with no premise, `stableZeroGap_le_iterChannel`). This is Rahaman 2017, Cor 2.4
+   (nesting and stabilization), with `DualFaithful` for Rahaman's unital trace-preserving premise
+   (`review/LITERATURE.md`, row 48).
+7. **Walls, one for each premise.** The shift chain `0 → 1 → 2 → 2` (not faithful): a matrix
+   outside the zero-gap set of the channel lies in the multiplicative domain of every `N`-fold
+   channel for `N ≥ 2`, so without faithfulness nesting fails, the zero-gap set of the 2-fold
+   channel is not `iterZeroGap Φ 2`, and the stable set of the square is not that of the channel
+   (`shift_iterChannel_wall`, `shift_square_stable_wall`). A unital chain `bounce3`: a matrix of
+   the multiplicative domain at step 1 is outside that at step 2 (which lies inside it,
+   `multDomain_iterChannel_antitone`, a unital channel being faithful), so the meet needs the
+   iterates even for a unital channel (`strict_nesting_wall`). A chain `swing4` that is not
+   faithful and whose dual map has `D^[3] = D`: the zero-gap sets and the multiplicative domains of
+   the iterated channels alternate and never become constant (`oscillation_wall`; against
+   `SchwarzGap`'s `zeroGap_iterates_stabilize` and `zeroGap_iterates_stabilize_by_sq`, and this
+   file's `multDomain_iterChannel_stable_from_sq`),
+   and each of the three equalities of item 6 fails at step `(card n)^2 - 1 = 15`
+   (`swing_stabilization_wall_sub_one`) and at step `(card n)^2 = 16`
+   (`swing_stabilization_wall`); from step 1 on, the multiplicative domains of consecutive
+   iterated channels are not nested either way (`swing_multDomain_succ_incomparable`). So the
+   stabilization of item 6 needs its premise.
+   For classical channels the gap of the `k`-fold dual map on a diagonal reading is the diagonal
+   of the `k`-step variance (`classical_gapOf_iterate_diagonal`).
+
+`SchwarzGap`'s head, item 9, says that reading two zero gaps of `Φ.adjoint^[k]` as its
+multiplicative domain "is not a theorem here"; items 2 and 4 make it one.
+-/
+
+namespace SymmetryLadderI.Iterated
+
+open Matrix QuantumOperatorLayer
+open scoped Matrix
+
+/-- Matrices over `ℂ` on a finite type are finite-dimensional (restated from `SchwarzGap`, where it
+is local). -/
+local instance instFDMatrix {n : Type*} [Fintype n] : FiniteDimensional ℂ (Matrix n n ℂ) :=
+  inferInstanceAs (FiniteDimensional ℂ (n → n → ℂ))
+
+/-- A first letter and a word of length `k` are a word of length `k + 1`:
+`(a, g) ↦ Fin.cons a g`, with inverse `g ↦ (g 0, Fin.tail g)`. -/
+def consConstEquiv (α : Type*) (k : ℕ) : α × (Fin k → α) ≃ (Fin (k + 1) → α) where
+  toFun q := Fin.cons q.1 q.2
+  invFun g := (g 0, Fin.tail g)
+  left_inv q := by simp
+  right_inv g := Fin.cons_self_tail g
+
+/-- The inverse of `consConstEquiv` splits a word into its first letter and the rest. -/
+theorem consConstEquiv_symm_apply (α : Type*) (k : ℕ) (g : Fin (k + 1) → α) :
+    (consConstEquiv α k).symm g = (g 0, Fin.tail g) := rfl
+
+section Channel
+
+variable {ι ι' κ m n p : Type*} [Fintype ι] [Fintype ι'] [Fintype κ] [Fintype m] [DecidableEq m]
+  [Fintype n] [DecidableEq n] [Fintype p] [DecidableEq p]
+
+/-! ## 1. Composites, reindexing and the k-fold channel -/
+
+/-- **The dual of a composite.** For channels `Φ : m → n` and `Ψ : n → p`, the dual map of
+`Ψ.comp Φ` (first `Φ`, then `Ψ`) is first `Ψ.adjoint`, then `Φ.adjoint`:
+`(Ψ.comp Φ).adjoint Y = Φ.adjoint (Ψ.adjoint Y)`. No premise. -/
+theorem comp_adjoint_apply (Ψ : KrausChannel ι' n p) (Φ : KrausChannel ι m n)
+    (Y : Matrix p p ℂ) : (Ψ.comp Φ).adjoint Y = Φ.adjoint (Ψ.adjoint Y) := by
+  simp only [KrausChannel.comp, KrausChannel.adjoint, Fintype.sum_prod_type]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Matrix.mul_sum, Matrix.sum_mul]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [Matrix.conjTranspose_mul]
+  simp only [Matrix.mul_assoc]
+
+/-- The dual of a composite, as maps: `(Ψ.comp Φ).adjoint = Φ.adjoint ∘ Ψ.adjoint`. -/
+theorem comp_adjoint_eq (Ψ : KrausChannel ι' n p) (Φ : KrausChannel ι m n) :
+    (Ψ.comp Φ).adjoint = Φ.adjoint ∘ Ψ.adjoint :=
+  funext (comp_adjoint_apply Ψ Φ)
+
+/-- The same channel with its Kraus operators indexed through a bijection `e : ι ≃ κ`:
+`kraus j = Φ.kraus (e.symm j)`. -/
+noncomputable def reindexChannel (Φ : KrausChannel ι m n) (e : ι ≃ κ) : KrausChannel κ m n where
+  kraus j := Φ.kraus (e.symm j)
+  tp := (e.symm.sum_comp fun i => (Φ.kraus i)ᴴ * Φ.kraus i).trans Φ.tp
+
+/-- The Kraus operators of a reindexed channel. -/
+theorem reindexChannel_kraus (Φ : KrausChannel ι m n) (e : ι ≃ κ) (j : κ) :
+    (reindexChannel Φ e).kraus j = Φ.kraus (e.symm j) := rfl
+
+/-- The Kraus operators of a composite are the products `Ψ.kraus j * Φ.kraus k`. -/
+theorem comp_kraus (Ψ : KrausChannel ι' n p) (Φ : KrausChannel ι m n) (jk : ι' × ι) :
+    (Ψ.comp Φ).kraus jk = Ψ.kraus jk.1 * Φ.kraus jk.2 := rfl
+
+/-- Reindexing does not change the channel. -/
+theorem reindexChannel_apply (Φ : KrausChannel ι m n) (e : ι ≃ κ) (X : Matrix m m ℂ) :
+    (reindexChannel Φ e).apply X = Φ.apply X :=
+  e.symm.sum_comp fun i => Φ.kraus i * X * (Φ.kraus i)ᴴ
+
+/-- Reindexing does not change the dual map. -/
+theorem reindexChannel_adjoint (Φ : KrausChannel ι m n) (e : ι ≃ κ) (Y : Matrix n n ℂ) :
+    (reindexChannel Φ e).adjoint Y = Φ.adjoint Y :=
+  e.symm.sum_comp fun i => (Φ.kraus i)ᴴ * Y * Φ.kraus i
+
+end Channel
+
+section Iterated
+
+variable {ι ι' n : Type*} [Fintype ι] [Fintype ι'] [Fintype n] [DecidableEq n]
+
+/-- **The k-fold channel.** `iterChannel Φ 0` is the identity, with the one Kraus operator `1`;
+`iterChannel Φ (k + 1)` is `Φ` after `iterChannel Φ k` (`KrausChannel.comp`), its index
+`ι × (Fin k → ι)` read as words `Fin (k + 1) → ι` (`consConstEquiv`). -/
+noncomputable def iterChannel (Φ : KrausChannel ι n n) : (k : ℕ) → KrausChannel (Fin k → ι) n n
+  | 0 => { kraus := fun _ => 1, tp := by rw [Fintype.sum_unique]; simp }
+  | k + 1 => reindexChannel (Φ.comp (iterChannel Φ k)) (consConstEquiv ι k)
+
+/-- One more step: the `(k+1)`-fold channel is `Φ` after the `k`-fold one, reindexed. -/
+theorem iterChannel_succ (Φ : KrausChannel ι n n) (k : ℕ) :
+    iterChannel Φ (k + 1) = reindexChannel (Φ.comp (iterChannel Φ k)) (consConstEquiv ι k) := rfl
+
+/-- The product of the Kraus operators along a word `g`, in order:
+`K (g 0) * K (g 1) * ⋯ * K (g (k-1))`. -/
+noncomputable def krausWord (Φ : KrausChannel ι n n) {k : ℕ} (g : Fin k → ι) : Matrix n n ℂ :=
+  (List.ofFn fun j => Φ.kraus (g j)).prod
+
+/-- The empty word is `1`. -/
+theorem krausWord_zero (Φ : KrausChannel ι n n) (g : Fin 0 → ι) : krausWord Φ g = 1 := by
+  show (List.ofFn fun j => Φ.kraus (g j)).prod = 1
+  rw [List.ofFn_zero, List.prod_nil]
+
+/-- A word of length `k + 1` is its first letter times the rest. -/
+theorem krausWord_succ (Φ : KrausChannel ι n n) {k : ℕ} (g : Fin (k + 1) → ι) :
+    krausWord Φ g = Φ.kraus (g 0) * krausWord Φ (Fin.tail g) := by
+  show (List.ofFn fun j => Φ.kraus (g j)).prod =
+    Φ.kraus (g 0) * (List.ofFn fun j => Φ.kraus (g j.succ)).prod
+  rw [List.ofFn_succ, List.prod_cons]
+
+/-- **The Kraus operators of the k-fold channel are the words.** For every `k` and every word
+`g : Fin k → ι`: `(iterChannel Φ k).kraus g = krausWord Φ g`. -/
+theorem iterChannel_kraus (Φ : KrausChannel ι n n) :
+    ∀ (k : ℕ) (g : Fin k → ι), (iterChannel Φ k).kraus g = krausWord Φ g
+  | 0, g => (krausWord_zero Φ g).symm
+  | k + 1, g => by
+      rw [krausWord_succ, ← iterChannel_kraus Φ k (Fin.tail g), iterChannel_succ,
+        reindexChannel_kraus, comp_kraus, consConstEquiv_symm_apply]
+
+/-- **The k-fold channel applies as the k-fold map.** `(iterChannel Φ k).apply X = Φ.apply^[k] X`,
+for every `k` and `X`. -/
+theorem iterChannel_apply (Φ : KrausChannel ι n n) :
+    ∀ (k : ℕ) (X : Matrix n n ℂ), (iterChannel Φ k).apply X = Φ.apply^[k] X
+  | 0, X => by
+      show ∑ _ : Fin 0 → ι, (1 : Matrix n n ℂ) * X * 1ᴴ = X
+      rw [Fintype.sum_unique, conjTranspose_one, Matrix.one_mul, Matrix.mul_one]
+  | k + 1, X => by
+      rw [iterChannel_succ, reindexChannel_apply, KrausChannel.comp_apply, iterChannel_apply Φ k,
+        Function.iterate_succ_apply']
+
+/-- **The dual of the k-fold channel is the k-fold dual map**, pointwise:
+`(iterChannel Φ k).adjoint A = Φ.adjoint^[k] A`. -/
+theorem iterChannel_adjoint (Φ : KrausChannel ι n n) :
+    ∀ (k : ℕ) (A : Matrix n n ℂ), (iterChannel Φ k).adjoint A = Φ.adjoint^[k] A
+  | 0, A => by
+      show ∑ _ : Fin 0 → ι, (1 : Matrix n n ℂ)ᴴ * A * 1 = A
+      rw [Fintype.sum_unique, conjTranspose_one, Matrix.one_mul, Matrix.mul_one]
+  | k + 1, A => by
+      rw [iterChannel_succ, reindexChannel_adjoint, comp_adjoint_apply, iterChannel_adjoint Φ k,
+        Function.iterate_succ_apply]
+
+/-- **The dual of the k-fold channel is the k-fold dual map**:
+`(iterChannel Φ k).adjoint = Φ.adjoint^[k]`. -/
+theorem iterChannel_adjoint_eq (Φ : KrausChannel ι n n) (k : ℕ) :
+    (iterChannel Φ k).adjoint = Φ.adjoint^[k] :=
+  funext (iterChannel_adjoint Φ k)
+
+/-- A unital channel (`Φ.apply 1 = 1`) has unital iterates. -/
+theorem iterChannel_apply_one (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1) (k : ℕ) :
+    (iterChannel Φ k).apply 1 = 1 := by
+  rw [iterChannel_apply]
+  exact Function.iterate_fixed hu k
+
+/-- **The unital steps are the multiples of one period.** For every channel and every `m`: the
+`m`-fold channel is unital exactly where the minimal period of `1` under `Φ.apply` divides `m`
+(`Function.minimalPeriod`; it is `0` where no positive iterate of `Φ.apply` fixes `1`, and then
+`m = 0` is the only unital step). No premise. -/
+theorem iterChannel_apply_one_iff_minimalPeriod_dvd (Φ : KrausChannel ι n n) (m : ℕ) :
+    (iterChannel Φ m).apply 1 = 1 ↔ Function.minimalPeriod Φ.apply 1 ∣ m := by
+  rw [iterChannel_apply]
+  exact Function.isPeriodicPt_iff_minimalPeriod_dvd
+
+/-- **Two unital steps give their gcd.** If the `a`-fold and the `b`-fold channels are unital, so
+is the `(gcd a b)`-fold one (`Function.IsPeriodicPt.gcd`). No premise. -/
+theorem iterChannel_apply_one_gcd (Φ : KrausChannel ι n n) {a b : ℕ}
+    (ha : (iterChannel Φ a).apply 1 = 1) (hb : (iterChannel Φ b).apply 1 = 1) :
+    (iterChannel Φ (Nat.gcd a b)).apply 1 = 1 := by
+  rw [iterChannel_apply] at ha hb ⊢
+  exact Function.IsPeriodicPt.gcd ha hb
+
+/-- **Unitality is unitality at two coprime steps.** For every channel: `Φ.apply 1 = 1` exactly
+where the `a`-fold and the `b`-fold channels are unital for some coprime `a` and `b`
+(`iterChannel_apply_one_gcd`). `unital_iff_iterChannel_apply_one_succ` is the case `(k, k + 1)`.
+One unital step is not enough: the unital steps of `fork3` are exactly the even ones
+(`fork_minimalPeriod`, `square_unital_wall`). No premise. -/
+theorem unital_iff_coprime_iterates (Φ : KrausChannel ι n n) :
+    Φ.apply 1 = 1 ↔ ∃ a b, Nat.Coprime a b ∧ (iterChannel Φ a).apply 1 = 1 ∧
+      (iterChannel Φ b).apply 1 = 1 := by
+  refine ⟨fun hu => ⟨0, 1, Nat.coprime_one_right 0, iterChannel_apply_one Φ hu 0,
+    iterChannel_apply_one Φ hu 1⟩, fun h => ?_⟩
+  obtain ⟨a, b, hab, ha, hb⟩ := h
+  have hg := iterChannel_apply_one_gcd Φ ha hb
+  rw [show Nat.gcd a b = 1 from hab, iterChannel_apply, Function.iterate_one] at hg
+  exact hg
+
+/-- **Unitality is unitality of two consecutive iterated channels.** For every channel and every
+`k`: `Φ.apply 1 = 1` exactly where `(iterChannel Φ k).apply 1 = 1` and
+`(iterChannel Φ (k + 1)).apply 1 = 1`: the case `(k, k + 1)` of `unital_iff_coprime_iterates`. One
+unital iterated channel is not enough: the chain `fork3` is not unital and its 2-fold channel is
+(`square_unital_wall`). -/
+theorem unital_iff_iterChannel_apply_one_succ (Φ : KrausChannel ι n n) (k : ℕ) :
+    Φ.apply 1 = 1 ↔
+      (iterChannel Φ k).apply 1 = 1 ∧ (iterChannel Φ (k + 1)).apply 1 = 1 :=
+  ⟨fun hu => ⟨iterChannel_apply_one Φ hu k, iterChannel_apply_one Φ hu (k + 1)⟩,
+    fun h => (unital_iff_coprime_iterates Φ).mpr
+      ⟨k, k + 1, Nat.coprime_self_add_right.mpr (Nat.coprime_one_right k), h.1, h.2⟩⟩
+
+/-- Every iterate of the dual map is subtractive. -/
+theorem iterate_adjoint_sub (Φ : KrausChannel ι n n) (k : ℕ) (X Y : Matrix n n ℂ) :
+    Φ.adjoint^[k] (X - Y) = Φ.adjoint^[k] X - Φ.adjoint^[k] Y := by
+  rw [iterate_adjoint_eq]
+  exact map_sub _ X Y
+
+/-- Every iterate of the dual map keeps positive semidefiniteness (it is the dual of the k-fold
+channel). -/
+theorem iterate_adjoint_psd (Φ : KrausChannel ι n n) (k : ℕ) {P : Matrix n n ℂ}
+    (hP : IsPosSemidef P) : IsPosSemidef (Φ.adjoint^[k] P) := by
+  rw [← iterChannel_adjoint]
+  exact (iterChannel Φ k).adjoint_psd hP
+
+/-! ## 2. Choi's characterization at every step -/
+
+/-- **The gap of the k-fold channel** is the gap of the k-fold dual map:
+`gap (iterChannel Φ k) A = gapOf (Φ.adjoint^[k]) A`. No premise. -/
+theorem gap_iterChannel (Φ : KrausChannel ι n n) (k : ℕ) (A : Matrix n n ℂ) :
+    gap (iterChannel Φ k) A = gapOf (Φ.adjoint^[k]) A := by
+  show gapOf (iterChannel Φ k).adjoint A = _
+  rw [iterChannel_adjoint_eq]
+
+/-- Zero gap for the k-fold channel is zero gap of the k-fold dual map. No premise. -/
+theorem mem_zeroGap_iterChannel (Φ : KrausChannel ι n n) (k : ℕ) (A : Matrix n n ℂ) :
+    A ∈ zeroGap (iterChannel Φ k) ↔ gapOf (Φ.adjoint^[k]) A = 0 := by
+  rw [mem_zeroGap, gap_iterChannel]
+
+/-- The multiplicative domain of the k-fold channel is where both gaps of the k-fold dual map
+vanish. No premise. -/
+theorem mem_multDomain_iterChannel (Φ : KrausChannel ι n n) (k : ℕ) (A : Matrix n n ℂ) :
+    A ∈ multDomain (iterChannel Φ k) ↔
+      gapOf (Φ.adjoint^[k]) A = 0 ∧ gapOf (Φ.adjoint^[k]) Aᴴ = 0 := by
+  rw [mem_multDomain, gap_iterChannel, gap_iterChannel]
+
+/-- **Zero gap at step k is intertwining with every word.** `gapOf (Φ.adjoint^[k]) A = 0` exactly
+where `A * W = W * Φ.adjoint^[k] A` for every product `W = K (g 0) * ⋯ * K (g (k-1))` of `k`
+Kraus operators (`gap_eq_zero_iff` at the k-fold channel). No premise. -/
+theorem gapOf_iterate_eq_zero_iff_words (Φ : KrausChannel ι n n) (k : ℕ) (A : Matrix n n ℂ) :
+    gapOf (Φ.adjoint^[k]) A = 0 ↔
+      ∀ g : Fin k → ι, A * krausWord Φ g = krausWord Φ g * Φ.adjoint^[k] A := by
+  rw [← gap_iterChannel Φ k A, gap_eq_zero_iff]
+  simp only [iterChannel_kraus, iterChannel_adjoint]
+
+/-- Choi's right multiplicative domain of a map `D` on matrices:
+`{A | ∀ X, D (X * A) = D X * D A}`. -/
+def rightMulDomainOf (D : Matrix n n ℂ → Matrix n n ℂ) : Set (Matrix n n ℂ) :=
+  {A | ∀ X, D (X * A) = D X * D A}
+
+/-- Choi's (two-sided) multiplicative domain of a map `D` on matrices:
+`{A | ∀ X, D (X * A) = D X * D A ∧ D (A * X) = D A * D X}`. -/
+def mulDomainOf (D : Matrix n n ℂ → Matrix n n ℂ) : Set (Matrix n n ℂ) :=
+  {A | ∀ X, D (X * A) = D X * D A ∧ D (A * X) = D A * D X}
+
+/-- **Choi's characterization at every step, one-sided** (Choi 1974 at the k-fold channel). For
+every channel and every `k`, the zero-gap set of the k-fold channel is exactly the right
+multiplicative domain of the k-fold dual map. No premise. -/
+theorem coe_zeroGap_iterChannel (Φ : KrausChannel ι n n) (k : ℕ) :
+    (zeroGap (iterChannel Φ k) : Set (Matrix n n ℂ)) = rightMulDomainOf (Φ.adjoint^[k]) := by
+  ext A
+  have h := gap_eq_zero_iff_mul_right (iterChannel Φ k) A
+  rw [iterChannel_adjoint_eq] at h
+  exact h
+
+/-- **Choi's characterization at every step** (Choi 1974 at the k-fold channel). For every
+channel and every `k`, the multiplicative domain of the k-fold channel (both gaps of the k-fold
+dual map zero) is exactly the multiplicative domain of the k-fold dual map: the `A` with
+`D (X * A) = D X * D A` and `D (A * X) = D A * D X` for every `X`, `D = Φ.adjoint^[k]`.
+No premise. -/
+theorem coe_multDomain_iterChannel (Φ : KrausChannel ι n n) (k : ℕ) :
+    (multDomain (iterChannel Φ k) : Set (Matrix n n ℂ)) = mulDomainOf (Φ.adjoint^[k]) := by
+  ext A
+  have h := mem_multDomain_iff_mul (iterChannel Φ k) A
+  rw [iterChannel_adjoint_eq] at h
+  exact h
+
+/-- On the multiplicative domain of the k-fold channel, its unital `*`-homomorphism
+`multDomainHom` is the k-fold dual map. -/
+theorem multDomainHom_iterChannel_apply (Φ : KrausChannel ι n n) (k : ℕ)
+    (A : multDomain (iterChannel Φ k)) : multDomainHom (iterChannel Φ k) A = Φ.adjoint^[k] A :=
+  iterChannel_adjoint Φ k A
+
+/-- **Zero gap at step k is closed under `ᴴ` where the k-fold channel is unital.** If
+`(iterChannel Φ k).apply 1 = 1` (that is, `Φ.apply^[k] 1 = 1`, `iterChannel_apply`), zero gap of
+the k-fold dual map at `A` gives zero gap at `Aᴴ` (`gap_conjTranspose_eq_zero_of_unital` at the
+k-fold channel). The premise is weaker than `Φ.apply 1 = 1`: the 2-fold channel of `fork3` is
+unital and `fork3`'s channel is not (`square_unital_wall`). It cannot be dropped: at `k = 1`,
+amplitude damping (faithful, not unital) has a zero-gap matrix whose conjugate transpose has
+nonzero gap (`ampDamp_iterate_conjTranspose_wall`, from `SchwarzGap`'s
+`ampDamp_zeroGap_not_star_closed`). -/
+theorem gapOf_iterate_conjTranspose_of_iterate_unital (Φ : KrausChannel ι n n) {k : ℕ}
+    (hk : (iterChannel Φ k).apply 1 = 1) {A : Matrix n n ℂ} (h : gapOf (Φ.adjoint^[k]) A = 0) :
+    gapOf (Φ.adjoint^[k]) Aᴴ = 0 := by
+  rw [← gap_iterChannel Φ k A] at h
+  rw [← gap_iterChannel Φ k Aᴴ]
+  exact gap_conjTranspose_eq_zero_of_unital (iterChannel Φ k) hk h
+
+/-- For a unital channel (`Φ.apply 1 = 1`), zero gap of the k-fold dual map at `A` gives zero gap
+at `Aᴴ`: the case of `gapOf_iterate_conjTranspose_of_iterate_unital` where every iterated channel
+is unital (`iterChannel_apply_one`). -/
+theorem gapOf_iterate_conjTranspose_of_unital (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1)
+    (k : ℕ) {A : Matrix n n ℂ} (h : gapOf (Φ.adjoint^[k]) A = 0) :
+    gapOf (Φ.adjoint^[k]) Aᴴ = 0 :=
+  gapOf_iterate_conjTranspose_of_iterate_unital Φ (iterChannel_apply_one Φ hu k) h
+
+/-! ## 3. The stable set is the meet of the right multiplicative domains, with no premise -/
+
+/-- **Zero gap at step `j + 1` gives zero gap of `Φ` at the `j`-th iterate.** For every channel:
+`gapOf (Φ.adjoint^[j+1]) A = Φ.adjoint (gapOf (Φ.adjoint^[j]) A) + gap Φ (Φ.adjoint^[j] A)`
+(`gap_iterate_succ`) with both summands positive semidefinite, so a zero sum makes the second
+zero. No faithfulness. -/
+theorem gap_iterate_eq_zero_of_gapOf_succ (Φ : KrausChannel ι n n) {j : ℕ} {A : Matrix n n ℂ}
+    (h : gapOf (Φ.adjoint^[j + 1]) A = 0) : gap Φ (Φ.adjoint^[j] A) = 0 := by
+  rw [gap_iterate_succ] at h
+  exact psd_eq_zero_of_add_eq_zero (gap_psd Φ _) (Φ.adjoint_psd (gap_iterate_psd Φ j A))
+    ((add_comm _ _).trans h)
+
+/-- **Zero gaps along the way give zero gap at step k.** If `gap Φ (Φ.adjoint^[j] A) = 0` for
+every `j < k`, then `gapOf (Φ.adjoint^[k]) A = 0`. No premise. -/
+theorem gapOf_iterate_eq_zero_of_forall_lt (Φ : KrausChannel ι n n) :
+    ∀ (k : ℕ) (A : Matrix n n ℂ), (∀ j, j < k → gap Φ (Φ.adjoint^[j] A) = 0) →
+      gapOf (Φ.adjoint^[k]) A = 0
+  | 0, _, _ => sub_self _
+  | k + 1, A, h => by
+      rw [gap_iterate_succ,
+        gapOf_iterate_eq_zero_of_forall_lt Φ k A fun j hj => h j (Nat.lt_succ_of_lt hj),
+        adjoint_zero, zero_add]
+      exact h k (Nat.lt_succ_self k)
+
+/-- **`iterZeroGap` is the meet of the zero-gap sets of the iterated channels.** For every channel,
+`A ∈ iterZeroGap Φ k` exactly where `A` has zero gap for the `j`-fold channel for every `j ≤ k`.
+No faithfulness. -/
+theorem mem_iterZeroGap_iff_forall_le (Φ : KrausChannel ι n n) (k : ℕ) (A : Matrix n n ℂ) :
+    A ∈ iterZeroGap Φ k ↔ ∀ j, j ≤ k → A ∈ zeroGap (iterChannel Φ j) := by
+  rw [mem_iterZeroGap_iff_forall]
+  constructor
+  · intro h j hj
+    rw [mem_zeroGap_iterChannel]
+    exact gapOf_iterate_eq_zero_of_forall_lt Φ j A fun i hi => h i (lt_of_lt_of_le hi hj)
+  · intro h j hj
+    exact gap_iterate_eq_zero_of_gapOf_succ Φ
+      ((mem_zeroGap_iterChannel Φ (j + 1) A).mp (h (j + 1) hj))
+
+/-- **The stable set is where every iterated dual map has zero gap.** For every channel:
+`A ∈ stableZeroGap Φ` exactly where `gapOf (Φ.adjoint^[k]) A = 0` for every `k`. No premise. -/
+theorem mem_stableZeroGap_iff_gapOf (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ stableZeroGap Φ ↔ ∀ k, gapOf (Φ.adjoint^[k]) A = 0 := by
+  rw [mem_stableZeroGap]
+  exact ⟨fun h k => gapOf_iterate_eq_zero_of_forall_lt Φ k A fun j _ => h j,
+    fun h j => gap_iterate_eq_zero_of_gapOf_succ Φ (h (j + 1))⟩
+
+/-- **The stable set is the meet of the zero-gap sets of all the iterated channels.** No premise. -/
+theorem stableZeroGap_eq_iInf_zeroGap (Φ : KrausChannel ι n n) :
+    stableZeroGap Φ = ⨅ k, zeroGap (iterChannel Φ k) := by
+  ext A
+  rw [Algebra.mem_iInf, mem_stableZeroGap_iff_gapOf]
+  simp only [mem_zeroGap_iterChannel]
+
+/-- **The stable set is the meet of the right multiplicative domains of the iterated dual maps**
+(Choi's characterization at every step, `coe_zeroGap_iterChannel`). No premise. -/
+theorem coe_stableZeroGap_eq_iInter (Φ : KrausChannel ι n n) :
+    (stableZeroGap Φ : Set (Matrix n n ℂ)) = ⋂ k, rightMulDomainOf (Φ.adjoint^[k]) := by
+  ext A
+  rw [Set.mem_iInter, SetLike.mem_coe, mem_stableZeroGap_iff_gapOf]
+  refine forall_congr' fun k => ?_
+  rw [← coe_zeroGap_iterChannel, SetLike.mem_coe, mem_zeroGap_iterChannel]
+
+/-- **The stable set lies in the zero-gap set of every iterated channel**, with no premise. The
+equality at step `(card n)^2 - 1` needs `DualFaithful Φ` (`stableZeroGap_eq_zeroGap_sq_sub_one`;
+`swing_stabilization_wall_sub_one`). -/
+theorem stableZeroGap_le_zeroGap_iterChannel (Φ : KrausChannel ι n n) (k : ℕ) :
+    stableZeroGap Φ ≤ zeroGap (iterChannel Φ k) := by
+  rw [stableZeroGap_eq_iInf_zeroGap]
+  exact iInf_le (fun k => zeroGap (iterChannel Φ k)) k
+
+/-- **The meet is reached by step `(card n)^2`.** For every channel, `A` is stable exactly where it
+has zero gap for the `k`-fold channel for every `k ≤ (card n)^2`. No premise. -/
+theorem mem_stableZeroGap_iff_le_sq (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ stableZeroGap Φ ↔ ∀ k, k ≤ Fintype.card n ^ 2 → A ∈ zeroGap (iterChannel Φ k) := by
+  rw [mem_stableZeroGap_iff_sq, mem_iterZeroGap_iff_forall_le]
+
+/-- `1` lies in every `iterZeroGap Φ k`. No premise. -/
+theorem one_mem_iterZeroGap (Φ : KrausChannel ι n n) (k : ℕ) :
+    (1 : Matrix n n ℂ) ∈ iterZeroGap Φ k :=
+  (mem_iterZeroGap_iff_forall Φ k 1).mpr fun j _ => by
+    rw [iterate_adjoint_one]
+    exact gap_one Φ
+
+/-- **The chain is constant from step `n² - 1` on**, with `n = card n` and no premise: for every
+`m ≥ (card n)^2 - 1`, `iterZeroGap Φ m = iterZeroGap Φ ((card n)^2 - 1)`. Every subspace of the
+chain holds `1` (`one_mem_iterZeroGap`), so for nonempty `n` the dimensions minus one form a
+descending chain of naturals from `(card n)^2 - 1`; the kernel's
+`Becoming.Kernel.Enriched.antitone_chain_stabilizes` gives an equal step at most
+`(card n)^2 - 1`, after which the chain is constant (`iterZeroGap_eq_of_succ_eq`). For empty `n`
+there is one matrix. One step sharper than `SchwarzGap`'s `iterZeroGap_stable_from_sq`. -/
+theorem iterZeroGap_stable_from_sq_sub_one (Φ : KrausChannel ι n n) :
+    ∀ m, Fintype.card n ^ 2 - 1 ≤ m →
+      iterZeroGap Φ m = iterZeroGap Φ (Fintype.card n ^ 2 - 1) := by
+  rcases isEmpty_or_nonempty n with hn | hn
+  · intro m _
+    ext A
+    have hA : A = 0 := by
+      ext i j
+      exact (IsEmpty.false i).elim
+    rw [hA]
+    exact ⟨fun _ => zero_mem _, fun _ => zero_mem _⟩
+  · have hpos : ∀ k, 1 ≤ Module.finrank ℂ (iterZeroGap Φ k) := fun k => by
+      rw [Nat.one_le_iff_ne_zero, Ne, Submodule.finrank_eq_zero]
+      intro h
+      have h1 := one_mem_iterZeroGap Φ k
+      rw [h, Submodule.mem_bot] at h1
+      exact one_ne_zero h1
+    obtain ⟨k, hk, hkeq⟩ := Becoming.Kernel.Enriched.antitone_chain_stabilizes
+      (fun k => Module.finrank ℂ (iterZeroGap Φ k) - 1)
+      (fun k => Nat.sub_le_sub_right
+        (Submodule.finrank_mono (iterZeroGap_antitone Φ (Nat.le_succ k))) 1)
+    have h0 : Module.finrank ℂ (iterZeroGap Φ 0) = Fintype.card n ^ 2 := by
+      show Module.finrank ℂ (⊤ : Submodule ℂ (Matrix n n ℂ)) = _
+      rw [finrank_top, Module.finrank_matrix, Module.finrank_self, mul_one, sq]
+    have hfin :
+        Module.finrank ℂ (iterZeroGap Φ (k + 1)) = Module.finrank ℂ (iterZeroGap Φ k) := by
+      have a := hpos (k + 1)
+      have b := hpos k
+      have c : Module.finrank ℂ (iterZeroGap Φ (k + 1)) - 1 =
+          Module.finrank ℂ (iterZeroGap Φ k) - 1 := hkeq
+      omega
+    have heq : iterZeroGap Φ (k + 1) = iterZeroGap Φ k :=
+      Submodule.eq_of_le_of_finrank_eq (iterZeroGap_antitone Φ (Nat.le_succ k)) hfin
+    have hall := iterZeroGap_eq_of_succ_eq Φ heq
+    have hk' : k ≤ Fintype.card n ^ 2 - 1 := by
+      have h' : k ≤ Module.finrank ℂ (iterZeroGap Φ 0) - 1 := hk
+      rw [h0] at h'
+      exact h'
+    intro m hm
+    rw [hall m (le_trans hk' hm), hall _ hk']
+
+/-- **The stable set is reached by step `n² - 1`.** For every channel, `A ∈ stableZeroGap Φ`
+exactly where `A ∈ iterZeroGap Φ ((card n)^2 - 1)`. No premise. -/
+theorem mem_stableZeroGap_iff_sq_sub_one (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ stableZeroGap Φ ↔ A ∈ iterZeroGap Φ (Fintype.card n ^ 2 - 1) := by
+  rw [mem_stableZeroGap, mem_iterZeroGap_iff_forall]
+  refine ⟨fun h j _ => h j, fun h j => ?_⟩
+  have hmem : A ∈ iterZeroGap Φ (max (j + 1) (Fintype.card n ^ 2 - 1)) := by
+    rw [iterZeroGap_stable_from_sq_sub_one Φ _ (le_max_right _ _), mem_iterZeroGap_iff_forall]
+    exact h
+  exact (mem_iterZeroGap_iff_forall Φ _ A).mp hmem j
+    (lt_of_lt_of_le (Nat.lt_succ_self j) (le_max_left _ _))
+
+/-- **The meet is reached by step `(card n)^2 - 1`.** For every channel, `A` is stable exactly
+where it has zero gap for the `k`-fold channel for every `k ≤ (card n)^2 - 1`. No premise.
+`mem_stableZeroGap_iff_le_sq` is the weaker form at `(card n)^2`. -/
+theorem mem_stableZeroGap_iff_le_sq_sub_one (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ stableZeroGap Φ ↔
+      ∀ k, k ≤ Fintype.card n ^ 2 - 1 → A ∈ zeroGap (iterChannel Φ k) := by
+  rw [mem_stableZeroGap_iff_sq_sub_one, mem_iterZeroGap_iff_forall_le]
+
+/-- **`iterZeroGap` lies in the zero-gap set of the k-fold channel**, with no premise
+(`mem_iterZeroGap_iff_forall_le` at `j = k`). The other inclusion needs `DualFaithful Φ`
+(`iterZeroGap_eq_zeroGap_iterChannel`; `shift_iterChannel_wall`). -/
+theorem iterZeroGap_le_zeroGap_iterChannel (Φ : KrausChannel ι n n) (k : ℕ) :
+    iterZeroGap Φ k ≤ Subalgebra.toSubmodule (zeroGap (iterChannel Φ k)) := fun A hA => by
+  rw [Subalgebra.mem_toSubmodule]
+  exact (mem_iterZeroGap_iff_forall_le Φ k A).mp hA k le_rfl
+
+/-- **`iterZeroGap Φ k` is a unital subalgebra**, with no premise: it is the subspace of the meet
+of the zero-gap subalgebras of the `j`-fold channels for `j ≤ k`
+(`mem_iterZeroGap_iff_forall_le`). -/
+theorem iterZeroGap_eq_toSubmodule_iInf (Φ : KrausChannel ι n n) (k : ℕ) :
+    iterZeroGap Φ k =
+      Subalgebra.toSubmodule (⨅ j, ⨅ (_ : j ≤ k), zeroGap (iterChannel Φ j)) := by
+  ext A
+  simp only [Subalgebra.mem_toSubmodule, Algebra.mem_iInf, mem_iterZeroGap_iff_forall_le]
+
+/-! ## 4. The two-sided stable set -/
+
+/-- **The stable multiplicative domain**: the meet of the multiplicative domains of all the
+iterated channels, a `*`-subalgebra (Rahaman 2017's `M_{E^∞}`, with `E = Φ.adjoint`). -/
+noncomputable def stableMultDomain (Φ : KrausChannel ι n n) : StarSubalgebra ℂ (Matrix n n ℂ) :=
+  ⨅ k, multDomain (iterChannel Φ k)
+
+/-- The two-sided stable set lies in the multiplicative domain of every iterated channel. -/
+theorem stableMultDomain_le (Φ : KrausChannel ι n n) (k : ℕ) :
+    stableMultDomain Φ ≤ multDomain (iterChannel Φ k) :=
+  iInf_le (fun k => multDomain (iterChannel Φ k)) k
+
+/-- **The two-sided stable set is stable ∩ stable\*.** For every channel, `A ∈ stableMultDomain Φ`
+exactly where `A` and `Aᴴ` are both in the stable set. No premise. -/
+theorem mem_stableMultDomain_iff (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ stableMultDomain Φ ↔ A ∈ stableZeroGap Φ ∧ Aᴴ ∈ stableZeroGap Φ := by
+  simp only [stableMultDomain, StarSubalgebra.mem_iInf, mem_multDomain_iterChannel,
+    mem_stableZeroGap_iff_gapOf, forall_and]
+
+/-- `A` and `Aᴴ` are stable exactly where both gaps of every iterated dual map vanish. No
+premise. -/
+theorem mem_stable_iff_iterate_gaps (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    (A ∈ stableZeroGap Φ ∧ Aᴴ ∈ stableZeroGap Φ) ↔
+      ∀ k, gapOf (Φ.adjoint^[k]) A = 0 ∧ gapOf (Φ.adjoint^[k]) Aᴴ = 0 := by
+  rw [mem_stableZeroGap_iff_gapOf, mem_stableZeroGap_iff_gapOf, forall_and]
+
+/-- **The two-sided stable set is the meet of the multiplicative domains of the iterated dual
+maps** (Choi's characterization at every step, `coe_multDomain_iterChannel`). No premise. -/
+theorem coe_stableMultDomain_eq_iInter (Φ : KrausChannel ι n n) :
+    (stableMultDomain Φ : Set (Matrix n n ℂ)) = ⋂ k, mulDomainOf (Φ.adjoint^[k]) := by
+  ext A
+  rw [Set.mem_iInter, SetLike.mem_coe, stableMultDomain, StarSubalgebra.mem_iInf]
+  refine forall_congr' fun k => ?_
+  rw [← coe_multDomain_iterChannel, SetLike.mem_coe]
+
+/-- **The two-sided meet is reached by step `(card n)^2`.** For every channel, `A` is in
+`stableMultDomain Φ` exactly where it is in the multiplicative domain of the `k`-fold channel for
+every `k ≤ (card n)^2`. No premise (`mem_stableZeroGap_iff_le_sq` at `A` and at `Aᴴ`). -/
+theorem mem_stableMultDomain_iff_le_sq (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ stableMultDomain Φ ↔
+      ∀ k, k ≤ Fintype.card n ^ 2 → A ∈ multDomain (iterChannel Φ k) := by
+  rw [mem_stableMultDomain_iff, mem_stableZeroGap_iff_le_sq, mem_stableZeroGap_iff_le_sq]
+  constructor
+  · intro h k hk
+    exact (mem_multDomain _ A).mpr
+      ⟨(mem_zeroGap _ A).mp (h.1 k hk), (mem_zeroGap _ Aᴴ).mp (h.2 k hk)⟩
+  · intro h
+    exact ⟨fun k hk => (mem_zeroGap _ A).mpr ((mem_multDomain _ A).mp (h k hk)).1,
+      fun k hk => (mem_zeroGap _ Aᴴ).mpr ((mem_multDomain _ A).mp (h k hk)).2⟩
+
+/-- **The two-sided meet is reached by step `(card n)^2 - 1`.** For every channel, `A` is in
+`stableMultDomain Φ` exactly where it is in the multiplicative domain of the `k`-fold channel for
+every `k ≤ (card n)^2 - 1`. No premise (`mem_stableZeroGap_iff_le_sq_sub_one` at `A` and at
+`Aᴴ`); `mem_stableMultDomain_iff_le_sq` is the weaker form at `(card n)^2`. -/
+theorem mem_stableMultDomain_iff_le_sq_sub_one (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ stableMultDomain Φ ↔
+      ∀ k, k ≤ Fintype.card n ^ 2 - 1 → A ∈ multDomain (iterChannel Φ k) := by
+  rw [mem_stableMultDomain_iff, mem_stableZeroGap_iff_le_sq_sub_one,
+    mem_stableZeroGap_iff_le_sq_sub_one]
+  constructor
+  · intro h k hk
+    exact (mem_multDomain _ A).mpr
+      ⟨(mem_zeroGap _ A).mp (h.1 k hk), (mem_zeroGap _ Aᴴ).mp (h.2 k hk)⟩
+  · intro h
+    exact ⟨fun k hk => (mem_zeroGap _ A).mpr ((mem_multDomain _ A).mp (h k hk)).1,
+      fun k hk => (mem_zeroGap _ Aᴴ).mpr ((mem_multDomain _ A).mp (h k hk)).2⟩
+
+/-- **The two-sided stable set is the stable set exactly at `*`-closure.** For every channel, the
+subalgebra under `stableMultDomain Φ` equals `stableZeroGap Φ` exactly where the stable set is
+closed under `ᴴ`. -/
+theorem stableMultDomain_toSubalgebra_eq_iff (Φ : KrausChannel ι n n) :
+    (stableMultDomain Φ).toSubalgebra = stableZeroGap Φ ↔
+      ∀ A ∈ stableZeroGap Φ, Aᴴ ∈ stableZeroGap Φ := by
+  constructor
+  · intro h A hA
+    have hA' : A ∈ (stableMultDomain Φ).toSubalgebra := by rw [h]; exact hA
+    exact ((mem_stableMultDomain_iff Φ A).mp (StarSubalgebra.mem_toSubalgebra.mp hA')).2
+  · intro h
+    ext A
+    rw [StarSubalgebra.mem_toSubalgebra, mem_stableMultDomain_iff]
+    exact ⟨fun hA => hA.1, fun hA => ⟨hA, h A hA⟩⟩
+
+/-- **The stable set is the meet of the multiplicative domains of the iterated dual maps exactly
+at `*`-closure**, as sets. For every channel: `stableZeroGap Φ`, as a set, is
+`⋂ k, mulDomainOf (Φ.adjoint^[k])` exactly where the stable set is closed under `ᴴ`
+(`coe_stableMultDomain_eq_iInter`, `mem_stableMultDomain_iff`). -/
+theorem coe_stableZeroGap_eq_iInter_mulDomainOf_iff (Φ : KrausChannel ι n n) :
+    (stableZeroGap Φ : Set (Matrix n n ℂ)) = ⋂ k, mulDomainOf (Φ.adjoint^[k]) ↔
+      ∀ A ∈ stableZeroGap Φ, Aᴴ ∈ stableZeroGap Φ := by
+  rw [← coe_stableMultDomain_eq_iInter]
+  constructor
+  · intro h A hA
+    have hA' : A ∈ (stableMultDomain Φ : Set (Matrix n n ℂ)) := by
+      rw [← h]
+      exact hA
+    exact ((mem_stableMultDomain_iff Φ A).mp (SetLike.mem_coe.mp hA')).2
+  · intro h
+    ext A
+    rw [SetLike.mem_coe, SetLike.mem_coe, mem_stableMultDomain_iff]
+    exact ⟨fun hA => ⟨hA, h A hA⟩, fun hA => hA.1⟩
+
+/-- The dual map maps the two-sided stable set into itself. No premise. -/
+theorem adjoint_mem_stableMultDomain (Φ : KrausChannel ι n n) {A : Matrix n n ℂ}
+    (hA : A ∈ stableMultDomain Φ) : Φ.adjoint A ∈ stableMultDomain Φ := by
+  rw [mem_stableMultDomain_iff] at hA ⊢
+  rw [← SymmetryLadderF.adjoint_conjTranspose]
+  exact ⟨adjoint_mem_stable Φ hA.1, adjoint_mem_stable Φ hA.2⟩
+
+/-! ## 5. Rahaman 2017, Thm 2.5, first part, on `M_{E^∞}` -/
+
+/-- **The dual map on `M_{E^∞}` for a unital channel** (Rahaman 2017, Thm 2.5, first part, stated
+there for unital trace-preserving channels; here `E = Φ.adjoint`, and `Φ.apply 1 = 1` is `E`
+trace-preserving). For `Φ.apply 1 = 1` and `A ∈ stableMultDomain Φ`: `Φ.adjoint A` and
+`Φ.apply A` are in it, `Φ.apply` undoes `Φ.adjoint` on both sides, and `Φ.adjoint` is
+multiplicative on it; with `adjoint_mem_stableMultDomain` and
+`SymmetryLadderF.adjoint_conjTranspose` this is a `*`-automorphism with inverse `Φ.apply`, the
+adjoint of `E`. Closes `SchwarzGap`'s head, item 9, "that reading is not a theorem here". -/
+theorem stableMultDomain_star_automorphism_of_unital (Φ : KrausChannel ι n n)
+    (hu : Φ.apply 1 = 1) :
+    (∀ A ∈ stableMultDomain Φ, Φ.adjoint A ∈ stableMultDomain Φ ∧
+      Φ.apply A ∈ stableMultDomain Φ ∧ Φ.apply (Φ.adjoint A) = A ∧ Φ.adjoint (Φ.apply A) = A) ∧
+    (∀ A ∈ stableMultDomain Φ, ∀ B ∈ stableMultDomain Φ,
+      Φ.adjoint (A * B) = Φ.adjoint A * Φ.adjoint B) := by
+  have hstar := stable_star_inverse_of_unital Φ hu
+  have hmem : ∀ A, A ∈ stableMultDomain Φ ↔ A ∈ stableZeroGap Φ := fun A => by
+    rw [mem_stableMultDomain_iff]
+    exact ⟨fun h => h.1, fun h => ⟨h, (hstar A h).1⟩⟩
+  refine ⟨fun A hA => ?_, fun A _ B hB =>
+    adjoint_mul_of_gap_zero Φ (gap_zero_of_mem_stable Φ ((hmem B).mp hB)) A⟩
+  rw [hmem] at hA
+  obtain ⟨A', hA', rfl⟩ := (stable_automorphism Φ (faithful_of_unital Φ hu)).2.2.1 A hA
+  have e : Φ.apply (Φ.adjoint A') = A' := (hstar A' hA').2.2
+  rw [hmem, hmem, e]
+  exact ⟨adjoint_mem_stable Φ (adjoint_mem_stable Φ hA'), hA',
+    (hstar _ (adjoint_mem_stable Φ hA')).2.2, rfl⟩
+
+/-- **`Φ.apply` inverts the dual map on the two-sided stable set exactly for a unital channel.**
+For every channel: `Φ.apply (Φ.adjoint A) = A` for every `A ∈ stableMultDomain Φ` exactly where
+`Φ.apply 1 = 1`. One way at `A = 1`, which is in every `stableMultDomain Φ` and has
+`Φ.adjoint 1 = 1`; the other by `stableMultDomain_star_automorphism_of_unital`. So the unital
+premise of its inverse clause is exact; `ampDamp_inverse_wall` (faithful) and
+`stepBack_inverse_wall` (a faithful invariant state) are instances. -/
+theorem apply_adjoint_eq_self_on_stableMultDomain_iff (Φ : KrausChannel ι n n) :
+    (∀ A ∈ stableMultDomain Φ, Φ.apply (Φ.adjoint A) = A) ↔ Φ.apply 1 = 1 := by
+  refine ⟨fun h => ?_, fun hu A hA =>
+    ((stableMultDomain_star_automorphism_of_unital Φ hu).1 A hA).2.2.1⟩
+  have h1 := h 1 (one_mem _)
+  rwa [Φ.adjoint_one] at h1
+
+/-- The dual map restricted to the two-sided stable set, as a unital `*`-algebra map. -/
+noncomputable def stableMultAdjoint (Φ : KrausChannel ι n n) :
+    stableMultDomain Φ →⋆ₐ[ℂ] stableMultDomain Φ where
+  toFun A := ⟨Φ.adjoint A, adjoint_mem_stableMultDomain Φ A.2⟩
+  map_one' := Subtype.ext Φ.adjoint_one
+  map_mul' A B := Subtype.ext (adjoint_mul_of_gap_zero Φ
+    (gap_zero_of_mem_stable Φ ((mem_stableMultDomain_iff Φ B).mp B.2).1) A)
+  map_zero' := Subtype.ext (adjoint_zero Φ)
+  map_add' A B := Subtype.ext (adjoint_add Φ A B)
+  commutes' c := Subtype.ext (by
+    show Φ.adjoint (algebraMap ℂ (Matrix n n ℂ) c) = algebraMap ℂ (Matrix n n ℂ) c
+    rw [Algebra.algebraMap_eq_smul_one, adjoint_smul, Φ.adjoint_one])
+  map_star' A := Subtype.ext (SymmetryLadderF.adjoint_conjTranspose Φ A)
+
+/-- Where the dual map is faithful, its restriction to the two-sided stable set is bijective:
+injective by `stable_automorphism`, onto by finite dimension. -/
+theorem stableMultAdjoint_bijective (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ) :
+    Function.Bijective (stableMultAdjoint Φ) := by
+  have hinj : Function.Injective (stableMultAdjoint Φ) := by
+    intro A B h
+    exact Subtype.ext ((stable_automorphism Φ hΦ).2.1 A ((mem_stableMultDomain_iff Φ A).mp A.2).1
+      B ((mem_stableMultDomain_iff Φ B).mp B.2).1 (congrArg Subtype.val h))
+  haveI : FiniteDimensional ℂ (stableMultDomain Φ) :=
+    inferInstanceAs (FiniteDimensional ℂ (stableMultDomain Φ).toSubalgebra)
+  refine ⟨hinj, ?_⟩
+  have hlin : Function.Injective (stableMultAdjoint Φ).toAlgHom.toLinearMap := hinj
+  exact LinearMap.injective_iff_surjective.mp hlin
+
+/-- **The `*`-automorphism of the two-sided stable set.** Where the dual map is faithful
+(`DualFaithful Φ`, which every unital channel and amplitude damping meet), it acts on
+`stableMultDomain Φ` as a `*`-algebra automorphism (Rahaman 2017, Thm 2.5, first part, there for
+unital trace-preserving channels). -/
+noncomputable def stableMultAut (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ) :
+    stableMultDomain Φ ≃⋆ₐ[ℂ] stableMultDomain Φ :=
+  StarAlgEquiv.ofBijective (stableMultAdjoint Φ) (stableMultAdjoint_bijective Φ hΦ)
+
+/-- `stableMultAut` is the dual map. -/
+theorem stableMultAut_apply (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ)
+    (A : stableMultDomain Φ) :
+    ((stableMultAut Φ hΦ A : stableMultDomain Φ) : Matrix n n ℂ) = Φ.adjoint A := rfl
+
+/-- **The inverse of the `*`-automorphism.** Where the dual map is faithful, the inverse of
+`stableMultAut` sends `B` to `Φ.apply B * (Φ.apply 1)⁻¹` (`apply_adjoint_of_gap_zero`); for a
+unital channel this is `Φ.apply B`. -/
+theorem stableMultAut_symm_apply (Φ : KrausChannel ι n n) (hΦ : DualFaithful Φ)
+    (B : stableMultDomain Φ) :
+    (((stableMultAut Φ hΦ).symm B : stableMultDomain Φ) : Matrix n n ℂ) =
+      Φ.apply B * (Φ.apply 1)⁻¹ := by
+  have hdet : IsUnit (Φ.apply 1).det :=
+    (Matrix.isUnit_iff_isUnit_det _).mp ((dualFaithful_iff_posDef Φ).mp hΦ).isUnit
+  have key : ∀ A : stableMultDomain Φ,
+      (A : Matrix n n ℂ) = Φ.apply (stableMultAut Φ hΦ A) * (Φ.apply 1)⁻¹ := fun A => by
+    rw [stableMultAut_apply, apply_adjoint_of_gap_zero Φ
+        (gap_zero_of_mem_stable Φ ((mem_stableMultDomain_iff Φ A).mp A.2).1),
+      Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hdet, Matrix.mul_one]
+  have h := key ((stableMultAut Φ hΦ).symm B)
+  rwa [StarAlgEquiv.apply_symm_apply] at h
+
+/-- **A positive semidefinite matrix sent to `0` lies in the two-sided stable set.** For every
+channel and every positive semidefinite `P` with `Φ.adjoint P = 0`: `P ∈ stableMultDomain Φ`.
+Write `P = L * Lᴴ` (`IsPosSemidef.exists_gram`); then `Φ.adjoint P = ∑ i, (Lᴴ * K i)ᴴ * (Lᴴ * K i)`
+is zero, so every `Lᴴ * K i` is zero (`SymmetryLadderF.eq_zero_of_sum_conjTranspose_mul_self`),
+`Φ.adjoint (P * P) = 0` and `gap Φ P = 0`; every later iterate of `P` is `0`, and `Pᴴ = P`. No
+premise. -/
+theorem mem_stableMultDomain_of_psd_adjoint_eq_zero (Φ : KrausChannel ι n n) {P : Matrix n n ℂ}
+    (hP : IsPosSemidef P) (h0 : Φ.adjoint P = 0) : P ∈ stableMultDomain Φ := by
+  obtain ⟨L, rfl⟩ := hP.exists_gram
+  have e : ∑ i, (Lᴴ * Φ.kraus i)ᴴ * (Lᴴ * Φ.kraus i) = Φ.adjoint (L * Lᴴ) := by
+    show _ = ∑ i, (Φ.kraus i)ᴴ * (L * Lᴴ) * Φ.kraus i
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc]
+  have hK : ∀ i, Lᴴ * Φ.kraus i = 0 :=
+    SymmetryLadderF.eq_zero_of_sum_conjTranspose_mul_self (M := fun i => Lᴴ * Φ.kraus i)
+      (e.trans h0)
+  have hsq : Φ.adjoint ((L * Lᴴ)ᴴ * (L * Lᴴ)) = 0 := by
+    show ∑ i, (Φ.kraus i)ᴴ * ((L * Lᴴ)ᴴ * (L * Lᴴ)) * Φ.kraus i = 0
+    refine Finset.sum_eq_zero fun i _ => ?_
+    have e2 : (Φ.kraus i)ᴴ * ((L * Lᴴ)ᴴ * (L * Lᴴ)) * Φ.kraus i =
+        (Lᴴ * Φ.kraus i)ᴴ * (Lᴴ * L) * (Lᴴ * Φ.kraus i) := by
+      simp only [conjTranspose_mul, conjTranspose_conjTranspose, Matrix.mul_assoc]
+    rw [e2, hK i, Matrix.mul_zero]
+  have hgap : gap Φ (L * Lᴴ) = 0 := by
+    rw [gap, gapOf, h0, conjTranspose_zero, Matrix.zero_mul, sub_zero, hsq]
+  have hH : (L * Lᴴ)ᴴ = L * Lᴴ := by
+    rw [conjTranspose_mul, conjTranspose_conjTranspose]
+  have hst : L * Lᴴ ∈ stableZeroGap Φ := by
+    rw [mem_stableZeroGap]
+    intro j
+    cases j with
+    | zero => exact hgap
+    | succ j =>
+        rw [Function.iterate_succ_apply, h0, iterate_adjoint_zero]
+        exact gap_zero Φ
+  rw [mem_stableMultDomain_iff, hH]
+  exact ⟨hst, hst⟩
+
+/-- **The restriction to the two-sided stable set is injective exactly where the dual map is
+faithful.** For every channel: `stableMultAdjoint Φ` is injective exactly where `DualFaithful Φ`.
+One way by `stableMultAdjoint_bijective`; the other because a positive semidefinite `P` with
+`Φ.adjoint P = 0` lies in `stableMultDomain Φ` (`mem_stableMultDomain_of_psd_adjoint_eq_zero`) and
+is sent to `0`. So the premise of `stableMultAut` is exact; `stableMultAdjoint_faithful_wall` is an
+instance. -/
+theorem stableMultAdjoint_injective_iff (Φ : KrausChannel ι n n) :
+    Function.Injective (stableMultAdjoint Φ) ↔ DualFaithful Φ := by
+  refine ⟨fun hinj P hP h0 => ?_, fun hΦ => (stableMultAdjoint_bijective Φ hΦ).1⟩
+  have hmem := mem_stableMultDomain_of_psd_adjoint_eq_zero Φ hP h0
+  have e : stableMultAdjoint Φ ⟨P, hmem⟩ = stableMultAdjoint Φ 0 := by
+    rw [map_zero]
+    exact Subtype.ext h0
+  exact congrArg Subtype.val (hinj e)
+
+/-- **The same for `SchwarzGap`'s one-sided restriction.** For every channel: `stableAdjoint Φ`,
+the dual map on `stableZeroGap Φ`, is injective exactly where `DualFaithful Φ` (one way
+`SchwarzGap`'s `stableAdjoint_bijective`; the other through
+`mem_stableMultDomain_of_psd_adjoint_eq_zero`). So the premise of `SchwarzGap`'s `stableAut` is
+exact; its `stable_faithful_wall` is an instance. -/
+theorem stableAdjoint_injective_iff (Φ : KrausChannel ι n n) :
+    Function.Injective (stableAdjoint Φ) ↔ DualFaithful Φ := by
+  refine ⟨fun hinj P hP h0 => ?_, fun hΦ => (stableAdjoint_bijective Φ hΦ).1⟩
+  have hmem := ((mem_stableMultDomain_iff Φ P).mp
+    (mem_stableMultDomain_of_psd_adjoint_eq_zero Φ hP h0)).1
+  have e : stableAdjoint Φ ⟨P, hmem⟩ = stableAdjoint Φ 0 := by
+    rw [map_zero]
+    exact Subtype.ext h0
+  exact congrArg Subtype.val (hinj e)
+
+/-! ## 6. Composites and faithfulness -/
+
+/-- **The gap of a composite.** For channels `Φ` and `Ψ` on the same matrices:
+`gap (Ψ.comp Φ) A = Φ.adjoint (gap Ψ A) + gap Φ (Ψ.adjoint A)`. No premise. -/
+theorem gap_comp (Ψ : KrausChannel ι' n n) (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    gap (Ψ.comp Φ) A = Φ.adjoint (gap Ψ A) + gap Φ (Ψ.adjoint A) := by
+  show gapOf (Ψ.comp Φ).adjoint A = _
+  rw [comp_adjoint_eq]
+  exact gapOf_comp _ _ (adjoint_sub Φ) A
+
+/-- **Zero gap of the factors gives zero gap of the composite**, with no premise: if
+`gap Ψ A = 0` and `gap Φ (Ψ.adjoint A) = 0`, then `gap (Ψ.comp Φ) A = 0` (`gap_comp`). -/
+theorem gap_comp_eq_zero_of_gap_eq_zero (Ψ : KrausChannel ι' n n) (Φ : KrausChannel ι n n)
+    {A : Matrix n n ℂ} (h1 : gap Ψ A = 0) (h2 : gap Φ (Ψ.adjoint A) = 0) :
+    gap (Ψ.comp Φ) A = 0 := by
+  rw [gap_comp, h1, h2, adjoint_zero, add_zero]
+
+/-- **Zero gap of a composite, split, with no premise.** For every `Ψ`, `Φ` and `A`:
+`gap (Ψ.comp Φ) A = 0` exactly where `Φ.adjoint (gap Ψ A) = 0` and `gap Φ (Ψ.adjoint A) = 0`
+(`gap_comp`, whose two summands are positive semidefinite). -/
+theorem gap_comp_eq_zero_iff (Ψ : KrausChannel ι' n n) (Φ : KrausChannel ι n n)
+    (A : Matrix n n ℂ) :
+    gap (Ψ.comp Φ) A = 0 ↔ Φ.adjoint (gap Ψ A) = 0 ∧ gap Φ (Ψ.adjoint A) = 0 := by
+  rw [gap_comp]
+  refine ⟨fun h => ?_, fun h => by rw [h.1, h.2, add_zero]⟩
+  have h1 := psd_eq_zero_of_add_eq_zero (Φ.adjoint_psd (gap_psd Ψ A)) (gap_psd Φ _) h
+  refine ⟨h1, ?_⟩
+  rw [h1, zero_add] at h
+  exact h
+
+/-- **The inner factor's half, with no premise.** If `gap (Ψ.comp Φ) A = 0`, then
+`gap Φ (Ψ.adjoint A) = 0` (`gap_comp_eq_zero_iff`). -/
+theorem gap_comp_eq_zero_right (Ψ : KrausChannel ι' n n) (Φ : KrausChannel ι n n)
+    {A : Matrix n n ℂ} (h : gap (Ψ.comp Φ) A = 0) : gap Φ (Ψ.adjoint A) = 0 :=
+  ((gap_comp_eq_zero_iff Ψ Φ A).mp h).2
+
+/-- **Zero gap of a composite, split, where the inner dual map is faithful.** If `DualFaithful Φ`,
+then `gap (Ψ.comp Φ) A = 0` exactly where `gap Ψ A = 0` and `gap Φ (Ψ.adjoint A) = 0`. The premise
+is used only for the first conjunct of the way from left to right (`gap_comp_eq_zero_iff` gives
+`Φ.adjoint (gap Ψ A) = 0` and the second conjunct with no premise; `gap_comp_eq_zero_right`); that
+conjunct fails without it (`shift_iterChannel_wall` with `SchwarzGap`'s `shift_wall`:
+`gap (shiftChannel.comp shiftChannel) |0⟩⟨1| = 0` and `gap shiftChannel |0⟩⟨1| ≠ 0`). The way
+from right to left needs no premise (`gap_comp_eq_zero_of_gap_eq_zero`). -/
+theorem gap_comp_eq_zero_iff_of_faithful (Ψ : KrausChannel ι' n n) {Φ : KrausChannel ι n n}
+    (hΦ : DualFaithful Φ) (A : Matrix n n ℂ) :
+    gap (Ψ.comp Φ) A = 0 ↔ gap Ψ A = 0 ∧ gap Φ (Ψ.adjoint A) = 0 := by
+  rw [gap_comp_eq_zero_iff]
+  exact ⟨fun h => ⟨hΦ _ (gap_psd Ψ A) h.1, h.2⟩,
+    fun h => ⟨by rw [h.1, adjoint_zero], h.2⟩⟩
+
+/-- **The gap of a sum of steps.** For every channel, `j`, `k` and `A`:
+`gapOf (Φ.adjoint^[j+k]) A = Φ.adjoint^[j] (gapOf (Φ.adjoint^[k]) A) +
+gapOf (Φ.adjoint^[j]) (Φ.adjoint^[k] A)`. By statement, `gap_iterate_succ` is its case `j = 1`
+(up to `1 + k = k + 1` and `Φ.adjoint^[1] = Φ.adjoint`). No premise. -/
+theorem gapOf_iterate_add (Φ : KrausChannel ι n n) (j k : ℕ) (A : Matrix n n ℂ) :
+    gapOf (Φ.adjoint^[j + k]) A =
+      Φ.adjoint^[j] (gapOf (Φ.adjoint^[k]) A) + gapOf (Φ.adjoint^[j]) (Φ.adjoint^[k] A) := by
+  rw [Function.iterate_add]
+  exact gapOf_comp _ _ (iterate_adjoint_sub Φ j) A
+
+/-- **The gap at step `k + 1`, first step split off.** For every channel, `k` and `A`:
+`gapOf (Φ.adjoint^[k+1]) A = Φ.adjoint^[k] (gap Φ A) + gapOf (Φ.adjoint^[k]) (Φ.adjoint A)`.
+(`SchwarzGap`'s `gap_iterate_succ` splits off the last step.) No premise. -/
+theorem gapOf_iterate_succ_first (Φ : KrausChannel ι n n) (k : ℕ) (A : Matrix n n ℂ) :
+    gapOf (Φ.adjoint^[k + 1]) A =
+      Φ.adjoint^[k] (gap Φ A) + gapOf (Φ.adjoint^[k]) (Φ.adjoint A) := by
+  rw [Function.iterate_succ]
+  exact gapOf_comp _ _ (iterate_adjoint_sub Φ k) A
+
+/-- **Faithfulness composes.** If the dual maps of `Ψ` and `Φ` are faithful, so is that of
+`Ψ.comp Φ`. The premise on `Ψ` is necessary for every `Φ` (`dualFaithful_of_comp`). The premise
+on `Φ` cannot be dropped (`comp_faithful_inner_wall`, with `Ψ` the identity), and it is not
+necessary for the conclusion: a faithful composite can have an inner factor that is not faithful
+(`comp_faithful_without_inner`). -/
+theorem dualFaithful_comp {Ψ : KrausChannel ι' n n} {Φ : KrausChannel ι n n}
+    (hΨ : DualFaithful Ψ) (hΦ : DualFaithful Φ) : DualFaithful (Ψ.comp Φ) := by
+  intro P hP h0
+  rw [comp_adjoint_apply] at h0
+  exact hΨ P hP (hΦ _ (Ψ.adjoint_psd hP) h0)
+
+/-- **The outer factor of a faithful composite is faithful.** For every `Ψ` and `Φ`: if the dual
+of `Ψ.comp Φ` is faithful, so is that of `Ψ`, since `Ψ.adjoint P = 0` gives
+`(Ψ.comp Φ).adjoint P = Φ.adjoint 0 = 0`. No premise. -/
+theorem dualFaithful_of_comp {Ψ : KrausChannel ι' n n} {Φ : KrausChannel ι n n}
+    (h : DualFaithful (Ψ.comp Φ)) : DualFaithful Ψ := by
+  intro P hP h0
+  refine h P hP ?_
+  rw [comp_adjoint_apply, h0, adjoint_zero]
+
+/-- If the dual map is faithful, so is the dual of every k-fold channel. -/
+theorem dualFaithful_iterChannel {Φ : KrausChannel ι n n} (hΦ : DualFaithful Φ) (k : ℕ) :
+    DualFaithful (iterChannel Φ k) := by
+  intro P hP h0
+  rw [iterChannel_adjoint] at h0
+  induction k generalizing P with
+  | zero => exact h0
+  | succ k ih =>
+      rw [Function.iterate_succ_apply] at h0
+      exact hΦ P hP (ih _ (Φ.adjoint_psd hP) h0)
+
+/-- **A positive power is faithful exactly where the channel is.** For every channel and every
+`k`: the dual of `iterChannel Φ (k + 1)` is faithful exactly where that of `Φ` is; a positive
+semidefinite `P` with `Φ.adjoint P = 0` has `Φ.adjoint^[k+1] P = Φ.adjoint^[k] 0 = 0`. (At step
+`0` the channel is the identity, always faithful.) -/
+theorem dualFaithful_iterChannel_succ_iff (Φ : KrausChannel ι n n) (k : ℕ) :
+    DualFaithful (iterChannel Φ (k + 1)) ↔ DualFaithful Φ := by
+  refine ⟨fun h P hP h0 => h P hP ?_, fun hΦ => dualFaithful_iterChannel hΦ (k + 1)⟩
+  rw [iterChannel_adjoint, Function.iterate_succ_apply, h0, iterate_adjoint_zero]
+
+/-- **Nested**, where the dual map is faithful: the zero-gap sets of the iterated channels
+decrease. -/
+theorem zeroGap_iterChannel_antitone {Φ : KrausChannel ι n n} (hΦ : DualFaithful Φ) :
+    Antitone fun k => zeroGap (iterChannel Φ k) :=
+  antitone_nat_of_succ_le fun k A hA =>
+    (mem_zeroGap_iterChannel Φ k A).mpr
+      (zeroGap_iterate_nested Φ hΦ k ((mem_zeroGap_iterChannel Φ (k + 1) A).mp hA))
+
+/-- **Nested**, where the dual map is faithful: the multiplicative domains of the iterated
+channels decrease (Rahaman 2017, Cor 2.4, there for unital trace-preserving channels). -/
+theorem multDomain_iterChannel_antitone {Φ : KrausChannel ι n n} (hΦ : DualFaithful Φ) :
+    Antitone fun k => multDomain (iterChannel Φ k) :=
+  antitone_nat_of_succ_le fun k A hA => by
+    have h := (mem_multDomain_iterChannel Φ (k + 1) A).mp hA
+    exact (mem_multDomain_iterChannel Φ k A).mpr
+      ⟨zeroGap_iterate_nested Φ hΦ k h.1, zeroGap_iterate_nested Φ hΦ k h.2⟩
+
+/-- **The recursion of the zero-gap sets, one way, with no premise**: if `A` has zero gap for `Φ`
+and `Φ.adjoint A` has zero gap for the `k`-fold channel, then `A` has zero gap for the
+`(k+1)`-fold channel (`gapOf_iterate_succ_first`). -/
+theorem mem_zeroGap_iterChannel_succ_of (Φ : KrausChannel ι n n) {k : ℕ} {A : Matrix n n ℂ}
+    (h1 : A ∈ zeroGap Φ) (h2 : Φ.adjoint A ∈ zeroGap (iterChannel Φ k)) :
+    A ∈ zeroGap (iterChannel Φ (k + 1)) := by
+  rw [mem_zeroGap] at h1
+  rw [mem_zeroGap_iterChannel] at h2 ⊢
+  rw [gapOf_iterate_succ_first, h1, h2, iterate_adjoint_zero, add_zero]
+
+/-- **The recursion of the zero-gap sets, split, with no premise.** For every channel, `k` and
+`A`: `A` has zero gap for the `(k+1)`-fold channel exactly where `Φ.adjoint^[k] (gap Φ A) = 0`
+and `Φ.adjoint A` has zero gap for the `k`-fold channel (`gapOf_iterate_succ_first`, whose two
+summands are positive semidefinite). -/
+theorem mem_zeroGap_iterChannel_succ_iff_split (Φ : KrausChannel ι n n) (k : ℕ)
+    (A : Matrix n n ℂ) :
+    A ∈ zeroGap (iterChannel Φ (k + 1)) ↔
+      Φ.adjoint^[k] (gap Φ A) = 0 ∧ Φ.adjoint A ∈ zeroGap (iterChannel Φ k) := by
+  rw [mem_zeroGap_iterChannel, mem_zeroGap_iterChannel, gapOf_iterate_succ_first]
+  refine ⟨fun h => ?_, fun h => by rw [h.1, h.2, add_zero]⟩
+  have h1 := psd_eq_zero_of_add_eq_zero (iterate_adjoint_psd Φ k (gap_psd Φ A))
+    (gap_iterate_psd Φ k _) h
+  refine ⟨h1, ?_⟩
+  rw [h1, zero_add] at h
+  exact h
+
+/-- **The second half of the recursion, with no premise.** Zero gap of `A` for the
+`(k+1)`-fold channel gives zero gap of `Φ.adjoint A` for the `k`-fold channel. -/
+theorem adjoint_mem_zeroGap_iterChannel_of_succ (Φ : KrausChannel ι n n) {k : ℕ}
+    {A : Matrix n n ℂ} (h : A ∈ zeroGap (iterChannel Φ (k + 1))) :
+    Φ.adjoint A ∈ zeroGap (iterChannel Φ k) :=
+  ((mem_zeroGap_iterChannel_succ_iff_split Φ k A).mp h).2
+
+/-- The identity channel `iterChannel Φ 0` has a faithful dual map. No premise. -/
+theorem dualFaithful_iterChannel_zero (Φ : KrausChannel ι n n) :
+    DualFaithful (iterChannel Φ 0) := fun P _ h0 => by
+  rwa [iterChannel_adjoint, Function.iterate_zero_apply] at h0
+
+/-- **The recursion of the zero-gap sets, where the k-fold dual map is faithful.** If
+`DualFaithful (iterChannel Φ k)`, then `A` has zero gap for the `(k+1)`-fold channel exactly where
+it has zero gap for `Φ` and `Φ.adjoint A` has zero gap for the `k`-fold channel. The premise is
+used only for the first conjunct of the way from left to right
+(`mem_zeroGap_iterChannel_succ_iff_split`; the second conjunct is
+`adjoint_mem_zeroGap_iterChannel_of_succ`, the other way `mem_zeroGap_iterChannel_succ_of`). At
+`k = 0` the premise always holds (`dualFaithful_iterChannel_zero`,
+`mem_zeroGap_iterChannel_one_iff`); for `k ≥ 1` it is `DualFaithful Φ`
+(`dualFaithful_iterChannel_succ_iff`). -/
+theorem mem_zeroGap_iterChannel_succ_iff_of_faithful_iterate {Φ : KrausChannel ι n n} {k : ℕ}
+    (hk : DualFaithful (iterChannel Φ k)) (A : Matrix n n ℂ) :
+    A ∈ zeroGap (iterChannel Φ (k + 1)) ↔
+      A ∈ zeroGap Φ ∧ Φ.adjoint A ∈ zeroGap (iterChannel Φ k) := by
+  rw [mem_zeroGap_iterChannel_succ_iff_split, mem_zeroGap Φ A]
+  exact ⟨fun h => ⟨hk _ (gap_psd Φ A) (by rw [iterChannel_adjoint]; exact h.1), h.2⟩,
+    fun h => ⟨by rw [h.1, iterate_adjoint_zero], h.2⟩⟩
+
+/-- **The recursion at step one, for every channel**: `A` has zero gap for the 1-fold channel
+exactly where it has zero gap for `Φ` and `Φ.adjoint A` has zero gap for the identity channel. -/
+theorem mem_zeroGap_iterChannel_one_iff (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) :
+    A ∈ zeroGap (iterChannel Φ 1) ↔ A ∈ zeroGap Φ ∧ Φ.adjoint A ∈ zeroGap (iterChannel Φ 0) :=
+  mem_zeroGap_iterChannel_succ_iff_of_faithful_iterate (dualFaithful_iterChannel_zero Φ) A
+
+/-- **The recursion of the zero-gap sets**, where the dual map is faithful: `A` has zero gap for
+the `(k+1)`-fold channel exactly where it has zero gap for `Φ` and `Φ.adjoint A` has zero gap for
+the `k`-fold channel. The case of `mem_zeroGap_iterChannel_succ_iff_of_faithful_iterate` through
+`dualFaithful_iterChannel`. Only the first conjunct of the way from left to right uses the
+premise; it fails without it (`shift_iterChannel_wall`: `|0⟩⟨1|` has zero gap for the 2-fold
+shift channel and not for the channel). -/
+theorem mem_zeroGap_iterChannel_succ_iff {Φ : KrausChannel ι n n} (hΦ : DualFaithful Φ) (k : ℕ)
+    (A : Matrix n n ℂ) :
+    A ∈ zeroGap (iterChannel Φ (k + 1)) ↔
+      A ∈ zeroGap Φ ∧ Φ.adjoint A ∈ zeroGap (iterChannel Φ k) :=
+  mem_zeroGap_iterChannel_succ_iff_of_faithful_iterate (dualFaithful_iterChannel hΦ k) A
+
+/-- **`iterZeroGap` is the zero-gap set of the k-fold channel**, where the dual map is
+faithful. The inclusion `≤` needs no premise (`iterZeroGap_le_zeroGap_iterChannel`); `≥` fails
+without it (`shift_iterChannel_wall`: `|0⟩⟨1|` has zero gap for the 2-fold shift channel and is
+not in `iterZeroGap shiftChannel 2`). -/
+theorem iterZeroGap_eq_zeroGap_iterChannel {Φ : KrausChannel ι n n} (hΦ : DualFaithful Φ)
+    (k : ℕ) : iterZeroGap Φ k = Subalgebra.toSubmodule (zeroGap (iterChannel Φ k)) := by
+  ext A
+  rw [Subalgebra.mem_toSubmodule, mem_zeroGap_iterChannel, mem_iterZeroGap_iff Φ hΦ]
+
+/-- **Stabilization by step `(card n)^2`**, where the dual map is faithful: the stable set is the
+zero-gap set of the `(card n)^2`-fold channel. The inclusion `≤` needs no premise
+(`stableZeroGap_le_zeroGap_iterChannel`); `≥` fails without it (`swing_stabilization_wall`). The
+same holds one step earlier (`stableZeroGap_eq_zeroGap_sq_sub_one`). -/
+theorem stableZeroGap_eq_zeroGap_sq {Φ : KrausChannel ι n n} (hΦ : DualFaithful Φ) :
+    stableZeroGap Φ = zeroGap (iterChannel Φ (Fintype.card n ^ 2)) := by
+  ext A
+  rw [mem_stableZeroGap_iff_sq, mem_iterZeroGap_iff Φ hΦ, mem_zeroGap_iterChannel]
+
+/-- **Stabilization by step `(card n)^2`**, where the dual map is faithful: the two-sided stable
+set is the multiplicative domain of the `(card n)^2`-fold channel (Rahaman 2017, Cor 2.4, with
+`DualFaithful` for Rahaman's unital trace-preserving premise). The inclusion `≤` needs no premise
+(`stableMultDomain_le`); `≥` fails without it (`swing_stabilization_wall`). The same holds one
+step earlier (`stableMultDomain_eq_multDomain_sq_sub_one`). -/
+theorem stableMultDomain_eq_multDomain_sq {Φ : KrausChannel ι n n} (hΦ : DualFaithful Φ) :
+    stableMultDomain Φ = multDomain (iterChannel Φ (Fintype.card n ^ 2)) := by
+  ext A
+  rw [mem_stableMultDomain_iff, mem_multDomain_iterChannel, stableZeroGap_eq_zeroGap_sq hΦ,
+    mem_zeroGap_iterChannel, mem_zeroGap_iterChannel]
+
+/-- **The multiplicative domains are constant from step `(card n)^2` on**, where the dual map is
+faithful (and from step `(card n)^2 - 1` on, `multDomain_iterChannel_stable_from_sq_sub_one`). -/
+theorem multDomain_iterChannel_stable_from_sq {Φ : KrausChannel ι n n} (hΦ : DualFaithful Φ) :
+    ∀ m, Fintype.card n ^ 2 ≤ m →
+      multDomain (iterChannel Φ m) = multDomain (iterChannel Φ (Fintype.card n ^ 2)) := by
+  intro m hm
+  ext A
+  rw [mem_multDomain_iterChannel, mem_multDomain_iterChannel,
+    zeroGap_iterates_stabilize_by_sq Φ hΦ m hm A, zeroGap_iterates_stabilize_by_sq Φ hΦ m hm Aᴴ]
+
+/-- **The zero-gap sets of the iterates stabilize by step `(card n)^2 - 1`.** Where the dual map
+is faithful, for every `m ≥ (card n)^2 - 1` a matrix has zero gap for the `m`-fold dual map
+exactly where it has zero gap for the `((card n)^2 - 1)`-fold one (`mem_iterZeroGap_iff` and
+`iterZeroGap_stable_from_sq_sub_one`). One step sharper than `SchwarzGap`'s
+`zeroGap_iterates_stabilize_by_sq`; walled without faithfulness by `oscillation_wall`. -/
+theorem zeroGap_iterates_stabilize_by_sq_sub_one {Φ : KrausChannel ι n n}
+    (hΦ : DualFaithful Φ) :
+    ∀ m, Fintype.card n ^ 2 - 1 ≤ m → ∀ A,
+      gapOf (Φ.adjoint^[m]) A = 0 ↔ gapOf (Φ.adjoint^[Fintype.card n ^ 2 - 1]) A = 0 := by
+  intro m hm A
+  rw [← mem_iterZeroGap_iff Φ hΦ, ← mem_iterZeroGap_iff Φ hΦ,
+    iterZeroGap_stable_from_sq_sub_one Φ m hm]
+
+/-- **Stabilization by step `(card n)^2 - 1`**, where the dual map is faithful: the stable set is
+the zero-gap set of the `((card n)^2 - 1)`-fold channel. `≤` needs no premise
+(`stableZeroGap_le_zeroGap_iterChannel`); `≥` fails without it
+(`swing_stabilization_wall_sub_one`). -/
+theorem stableZeroGap_eq_zeroGap_sq_sub_one {Φ : KrausChannel ι n n} (hΦ : DualFaithful Φ) :
+    stableZeroGap Φ = zeroGap (iterChannel Φ (Fintype.card n ^ 2 - 1)) := by
+  ext A
+  rw [mem_stableZeroGap_iff_sq_sub_one, mem_iterZeroGap_iff Φ hΦ, mem_zeroGap_iterChannel]
+
+/-- **Stabilization by step `(card n)^2 - 1`**, where the dual map is faithful: the two-sided
+stable set is the multiplicative domain of the `((card n)^2 - 1)`-fold channel. `≤` needs no
+premise (`stableMultDomain_le`); `≥` fails without it (`swing_stabilization_wall_sub_one`). -/
+theorem stableMultDomain_eq_multDomain_sq_sub_one {Φ : KrausChannel ι n n}
+    (hΦ : DualFaithful Φ) :
+    stableMultDomain Φ = multDomain (iterChannel Φ (Fintype.card n ^ 2 - 1)) := by
+  ext A
+  rw [mem_stableMultDomain_iff, mem_multDomain_iterChannel,
+    stableZeroGap_eq_zeroGap_sq_sub_one hΦ, mem_zeroGap_iterChannel, mem_zeroGap_iterChannel]
+
+/-- **The multiplicative domains are constant from step `(card n)^2 - 1` on**, where the dual map
+is faithful; without it they need not be (`swing_stabilization_wall_sub_one`). -/
+theorem multDomain_iterChannel_stable_from_sq_sub_one {Φ : KrausChannel ι n n}
+    (hΦ : DualFaithful Φ) :
+    ∀ m, Fintype.card n ^ 2 - 1 ≤ m →
+      multDomain (iterChannel Φ m) = multDomain (iterChannel Φ (Fintype.card n ^ 2 - 1)) := by
+  intro m hm
+  ext A
+  rw [mem_multDomain_iterChannel, mem_multDomain_iterChannel,
+    zeroGap_iterates_stabilize_by_sq_sub_one hΦ m hm A,
+    zeroGap_iterates_stabilize_by_sq_sub_one hΦ m hm Aᴴ]
+
+/-- **Every power keeps the stable set**, with no premise: a matrix stable for `Φ` is stable for
+the k-fold channel (its iterates are the `(k * j)`-th iterates of `Φ.adjoint`). -/
+theorem stableZeroGap_le_iterChannel (Φ : KrausChannel ι n n) (k : ℕ) :
+    stableZeroGap Φ ≤ stableZeroGap (iterChannel Φ k) := by
+  intro A hA
+  rw [mem_stableZeroGap_iff_gapOf] at hA
+  rw [mem_stableZeroGap_iff_gapOf]
+  intro j
+  rw [iterChannel_adjoint_eq, ← Function.iterate_mul]
+  exact hA (k * j)
+
+/-- **Every positive power has the same stable set**, where the dual map is faithful: the stable
+set of `iterChannel Φ (k + 1)` is that of `Φ`. Faithfulness gives the nesting of the zero-gap
+sets of the iterates (`zeroGap_iterates_stabilize`), so zero gap at step `(k+1) * j` gives zero
+gap at step `j`. -/
+theorem stableZeroGap_iterChannel_succ {Φ : KrausChannel ι n n} (hΦ : DualFaithful Φ) (k : ℕ) :
+    stableZeroGap (iterChannel Φ (k + 1)) = stableZeroGap Φ := by
+  refine le_antisymm (fun A hA => ?_) (stableZeroGap_le_iterChannel Φ (k + 1))
+  rw [mem_stableZeroGap_iff_gapOf] at hA
+  rw [mem_stableZeroGap_iff_gapOf]
+  intro j
+  have h := hA j
+  rw [iterChannel_adjoint_eq, ← Function.iterate_mul] at h
+  exact (zeroGap_iterates_stabilize Φ hΦ).1 j ((k + 1) * j)
+    (le_mul_of_one_le_left (Nat.zero_le j) (Nat.le_add_left 1 k)) A h
+
+/-! ### Stabilization from the first equal step -/
+
+/-- **A chain in which one equal step gives the next is constant from its first equal step.** For
+`f : ℕ → α` with `f (j + 1) = f j → f (j + 2) = f (j + 1)` for every `j`: if `f (k + 1) = f k`,
+then `f m = f k` for every `m ≥ k`. -/
+theorem eq_of_succ_eq_of_step {α : Type*} {f : ℕ → α}
+    (hstep : ∀ j, f (j + 1) = f j → f (j + 1 + 1) = f (j + 1)) {k : ℕ} (h : f (k + 1) = f k) :
+    ∀ m, k ≤ m → f m = f k := by
+  have step : ∀ d, f (k + d + 1) = f (k + d) := by
+    intro d
+    induction d with
+    | zero => exact h
+    | succ d ihd => exact hstep _ ihd
+  have all : ∀ d, f (k + d) = f k := by
+    intro d
+    induction d with
+    | zero => rfl
+    | succ d ihd => exact (step d).trans ihd
+  intro m hm
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hm
+  exact all d
+
+/-- **The two-sided recursion, split, with no premise.** For every channel, `k` and `A`: `A` is in
+the multiplicative domain of the `(k+1)`-fold channel exactly where `Φ.adjoint^[k]` sends
+`gap Φ A` and `gap Φ Aᴴ` to `0` and `Φ.adjoint A` is in the multiplicative domain of the
+`k`-fold channel (`mem_zeroGap_iterChannel_succ_iff_split` at `A` and at `Aᴴ`, with
+`Φ.adjoint Aᴴ = (Φ.adjoint A)ᴴ`). -/
+theorem mem_multDomain_iterChannel_succ_iff_split (Φ : KrausChannel ι n n) (k : ℕ)
+    (A : Matrix n n ℂ) :
+    A ∈ multDomain (iterChannel Φ (k + 1)) ↔
+      Φ.adjoint^[k] (gap Φ A) = 0 ∧ Φ.adjoint^[k] (gap Φ Aᴴ) = 0 ∧
+        Φ.adjoint A ∈ multDomain (iterChannel Φ k) := by
+  have e := SymmetryLadderF.adjoint_conjTranspose Φ A
+  constructor
+  · intro h
+    obtain ⟨hA, hAs⟩ := (mem_multDomain _ A).mp h
+    obtain ⟨g1, g2⟩ :=
+      (mem_zeroGap_iterChannel_succ_iff_split Φ k A).mp ((mem_zeroGap _ A).mpr hA)
+    obtain ⟨g1s, g2s⟩ :=
+      (mem_zeroGap_iterChannel_succ_iff_split Φ k Aᴴ).mp ((mem_zeroGap _ Aᴴ).mpr hAs)
+    rw [e] at g2s
+    exact ⟨g1, g1s, (mem_multDomain _ _).mpr ⟨(mem_zeroGap _ _).mp g2, (mem_zeroGap _ _).mp g2s⟩⟩
+  · rintro ⟨g1, g1s, h2⟩
+    obtain ⟨g2, g2s⟩ := (mem_multDomain _ _).mp h2
+    refine (mem_multDomain _ A).mpr ⟨(mem_zeroGap _ A).mp
+      ((mem_zeroGap_iterChannel_succ_iff_split Φ k A).mpr ⟨g1, (mem_zeroGap _ _).mpr g2⟩),
+      (mem_zeroGap _ Aᴴ).mp ((mem_zeroGap_iterChannel_succ_iff_split Φ k Aᴴ).mpr ⟨g1s, ?_⟩)⟩
+    rw [e]
+    exact (mem_zeroGap _ _).mpr g2s
+
+/-- **The two-sided recursion, one way, with no premise**: if `A` is in the multiplicative domain
+of `Φ` and `Φ.adjoint A` is in that of the `k`-fold channel, then `A` is in that of the
+`(k+1)`-fold channel (`mem_multDomain_iterChannel_succ_iff_split`). -/
+theorem mem_multDomain_iterChannel_succ_of (Φ : KrausChannel ι n n) {k : ℕ} {A : Matrix n n ℂ}
+    (h1 : A ∈ multDomain Φ) (h2 : Φ.adjoint A ∈ multDomain (iterChannel Φ k)) :
+    A ∈ multDomain (iterChannel Φ (k + 1)) := by
+  obtain ⟨g1, g1s⟩ := (mem_multDomain Φ A).mp h1
+  refine (mem_multDomain_iterChannel_succ_iff_split Φ k A).mpr ⟨?_, ?_, h2⟩
+  · rw [g1, iterate_adjoint_zero]
+  · rw [g1s, iterate_adjoint_zero]
+
+/-- **The two-sided recursion**, where the dual map is faithful: `A` is in the multiplicative
+domain of the `(k+1)`-fold channel exactly where it is in that of `Φ` and `Φ.adjoint A` is in that
+of the `k`-fold channel (`mem_zeroGap_iterChannel_succ_iff` at `A` and at `Aᴴ`, with
+`Φ.adjoint Aᴴ = (Φ.adjoint A)ᴴ`). The way from right to left needs no premise
+(`mem_multDomain_iterChannel_succ_of`). The way from left to right fails without it
+(`shift_iterChannel_wall`: `|0⟩⟨1|` is in the multiplicative domain of the 2-fold shift channel
+and outside the zero-gap set of the 1-fold one, so at `k = 1` it is not in `multDomain Φ`). -/
+theorem mem_multDomain_iterChannel_succ_iff_of_faithful {Φ : KrausChannel ι n n}
+    (hΦ : DualFaithful Φ) (k : ℕ) (A : Matrix n n ℂ) :
+    A ∈ multDomain (iterChannel Φ (k + 1)) ↔
+      A ∈ multDomain Φ ∧ Φ.adjoint A ∈ multDomain (iterChannel Φ k) := by
+  have e := SymmetryLadderF.adjoint_conjTranspose Φ A
+  constructor
+  · intro h
+    obtain ⟨hA, hAs⟩ := (mem_multDomain _ A).mp h
+    have h1 := (mem_zeroGap_iterChannel_succ_iff hΦ k A).mp ((mem_zeroGap _ A).mpr hA)
+    have h2 := (mem_zeroGap_iterChannel_succ_iff hΦ k Aᴴ).mp ((mem_zeroGap _ Aᴴ).mpr hAs)
+    rw [e] at h2
+    exact ⟨(mem_multDomain Φ A).mpr ⟨(mem_zeroGap Φ A).mp h1.1, (mem_zeroGap Φ Aᴴ).mp h2.1⟩,
+      (mem_multDomain _ _).mpr ⟨(mem_zeroGap _ _).mp h1.2, (mem_zeroGap _ _).mp h2.2⟩⟩
+  · rintro ⟨h1, h2⟩
+    exact mem_multDomain_iterChannel_succ_of Φ h1 h2
+
+/-- **One equal step of the zero-gap sets gives one inclusion at the next, with no premise.** For
+every channel and `k`: if the `(k+1)`-fold and the `k`-fold channels have the same zero-gap set,
+the zero-gap set of the `(k+1)`-fold channel lies in that of the `(k+2)`-fold one
+(`mem_zeroGap_iterChannel_succ_iff_split`). The reverse inclusion is where
+`zeroGap_iterChannel_succ_eq_of_eq_of_faithful` uses its premise. -/
+theorem zeroGap_iterChannel_succ_le_of_eq (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : zeroGap (iterChannel Φ (k + 1)) = zeroGap (iterChannel Φ k)) :
+    zeroGap (iterChannel Φ (k + 1)) ≤ zeroGap (iterChannel Φ (k + 1 + 1)) := by
+  intro A hA
+  obtain ⟨g1, g2⟩ := (mem_zeroGap_iterChannel_succ_iff_split Φ k A).mp hA
+  refine (mem_zeroGap_iterChannel_succ_iff_split Φ (k + 1) A).mpr ⟨?_, ?_⟩
+  · rw [Function.iterate_succ_apply', g1, adjoint_zero]
+  · rw [h]
+    exact g2
+
+/-- **One equal step of the multiplicative domains gives one inclusion at the next, with no
+premise.** For every channel and `k`: if the `(k+1)`-fold and the `k`-fold channels have the same
+multiplicative domain, that of the `(k+1)`-fold channel lies in that of the `(k+2)`-fold one
+(`mem_multDomain_iterChannel_succ_iff_split`). The reverse inclusion is where
+`multDomain_iterChannel_succ_eq_of_eq_of_faithful` uses its premise. -/
+theorem multDomain_iterChannel_succ_le_of_eq (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : multDomain (iterChannel Φ (k + 1)) = multDomain (iterChannel Φ k)) :
+    multDomain (iterChannel Φ (k + 1)) ≤ multDomain (iterChannel Φ (k + 1 + 1)) := by
+  intro A hA
+  obtain ⟨g1, g1s, g2⟩ := (mem_multDomain_iterChannel_succ_iff_split Φ k A).mp hA
+  refine (mem_multDomain_iterChannel_succ_iff_split Φ (k + 1) A).mpr ⟨?_, ?_, ?_⟩
+  · rw [Function.iterate_succ_apply', g1, adjoint_zero]
+  · rw [Function.iterate_succ_apply', g1s, adjoint_zero]
+  · rw [h]
+    exact g2
+
+/-- One equal step of the zero-gap sets gives the next, where the dual map is faithful
+(`mem_zeroGap_iterChannel_succ_iff`). The inclusion `≥` needs no premise
+(`zeroGap_iterChannel_succ_le_of_eq`); no wall for the premise of `≤` is known. -/
+theorem zeroGap_iterChannel_succ_eq_of_eq_of_faithful {Φ : KrausChannel ι n n}
+    (hΦ : DualFaithful Φ) {k : ℕ}
+    (h : zeroGap (iterChannel Φ (k + 1)) = zeroGap (iterChannel Φ k)) :
+    zeroGap (iterChannel Φ (k + 1 + 1)) = zeroGap (iterChannel Φ (k + 1)) := by
+  ext A
+  rw [mem_zeroGap_iterChannel_succ_iff hΦ (k + 1) A, mem_zeroGap_iterChannel_succ_iff hΦ k A, h]
+
+/-- One equal step of the multiplicative domains gives the next, where the dual map is faithful
+(`mem_multDomain_iterChannel_succ_iff_of_faithful`). The inclusion `≥` needs no premise
+(`multDomain_iterChannel_succ_le_of_eq`); no wall for the premise of `≤` is known. -/
+theorem multDomain_iterChannel_succ_eq_of_eq_of_faithful {Φ : KrausChannel ι n n}
+    (hΦ : DualFaithful Φ) {k : ℕ}
+    (h : multDomain (iterChannel Φ (k + 1)) = multDomain (iterChannel Φ k)) :
+    multDomain (iterChannel Φ (k + 1 + 1)) = multDomain (iterChannel Φ (k + 1)) := by
+  ext A
+  rw [mem_multDomain_iterChannel_succ_iff_of_faithful hΦ (k + 1) A,
+    mem_multDomain_iterChannel_succ_iff_of_faithful hΦ k A, h]
+
+/-- **The zero-gap sets are constant from their first equal step**, where the dual map is
+faithful: if the `(k+1)`-fold and the `k`-fold channels have the same zero-gap set, the `m`-fold
+one has it for every `m ≥ k`. No wall for the premise is known
+(`zeroGap_iterChannel_succ_eq_of_eq_of_faithful`). -/
+theorem zeroGap_iterChannel_eq_of_succ_eq_of_faithful {Φ : KrausChannel ι n n}
+    (hΦ : DualFaithful Φ) {k : ℕ}
+    (h : zeroGap (iterChannel Φ (k + 1)) = zeroGap (iterChannel Φ k)) :
+    ∀ m, k ≤ m → zeroGap (iterChannel Φ m) = zeroGap (iterChannel Φ k) :=
+  eq_of_succ_eq_of_step (f := fun j => zeroGap (iterChannel Φ j))
+    (fun _ hj => zeroGap_iterChannel_succ_eq_of_eq_of_faithful hΦ hj) h
+
+/-- **The multiplicative domains are constant from their first equal step**, where the dual map
+is faithful: if the `(k+1)`-fold and the `k`-fold channels have the same multiplicative domain, the
+`m`-fold one has it for every `m ≥ k`. No wall for the premise is known
+(`multDomain_iterChannel_succ_eq_of_eq_of_faithful`). -/
+theorem multDomain_iterChannel_eq_of_succ_eq_of_faithful {Φ : KrausChannel ι n n}
+    (hΦ : DualFaithful Φ) {k : ℕ}
+    (h : multDomain (iterChannel Φ (k + 1)) = multDomain (iterChannel Φ k)) :
+    ∀ m, k ≤ m → multDomain (iterChannel Φ m) = multDomain (iterChannel Φ k) :=
+  eq_of_succ_eq_of_step (f := fun j => multDomain (iterChannel Φ j))
+    (fun _ hj => multDomain_iterChannel_succ_eq_of_eq_of_faithful hΦ hj) h
+
+/-- **The stable set is the zero-gap set at the first equal step**, where the dual map is
+faithful: if the `(k+1)`-fold and the `k`-fold channels have the same zero-gap set, the stable set
+is the zero-gap set of the `k`-fold channel (the earlier steps contain it,
+`zeroGap_iterChannel_antitone`; the later ones equal it,
+`zeroGap_iterChannel_eq_of_succ_eq_of_faithful`). `≤` needs no premise
+(`stableZeroGap_le_zeroGap_iterChannel`); `≥` fails without it (`shift_first_equal_step_wall`). -/
+theorem stableZeroGap_eq_of_succ_eq_of_faithful {Φ : KrausChannel ι n n} (hΦ : DualFaithful Φ)
+    {k : ℕ} (h : zeroGap (iterChannel Φ (k + 1)) = zeroGap (iterChannel Φ k)) :
+    stableZeroGap Φ = zeroGap (iterChannel Φ k) := by
+  refine le_antisymm (stableZeroGap_le_zeroGap_iterChannel Φ k) fun A hA => ?_
+  rw [stableZeroGap_eq_iInf_zeroGap, Algebra.mem_iInf]
+  intro j
+  rcases le_total j k with hj | hj
+  · exact zeroGap_iterChannel_antitone hΦ hj hA
+  · rw [zeroGap_iterChannel_eq_of_succ_eq_of_faithful hΦ h j hj]
+    exact hA
+
+/-- **The two-sided stable set is the multiplicative domain at the first equal step**, where the
+dual map is faithful: if the `(k+1)`-fold and the `k`-fold channels have the same multiplicative
+domain, `stableMultDomain Φ` is the multiplicative domain of the `k`-fold channel (the
+stabilization of Rahaman 2017, Cor 2.4, read from the first equal step; `review/LITERATURE.md`, S4,
+also names a multiplicative index `κ`, whose definition was not checked here). `≤` needs no premise
+(`stableMultDomain_le`); `≥` fails without it (`shift_first_equal_step_wall`). -/
+theorem stableMultDomain_eq_of_succ_eq_of_faithful {Φ : KrausChannel ι n n} (hΦ : DualFaithful Φ)
+    {k : ℕ} (h : multDomain (iterChannel Φ (k + 1)) = multDomain (iterChannel Φ k)) :
+    stableMultDomain Φ = multDomain (iterChannel Φ k) := by
+  refine le_antisymm (stableMultDomain_le Φ k) fun A hA => ?_
+  rw [stableMultDomain, StarSubalgebra.mem_iInf]
+  intro j
+  rcases le_total j k with hj | hj
+  · exact multDomain_iterChannel_antitone hΦ hj hA
+  · rw [multDomain_iterChannel_eq_of_succ_eq_of_faithful hΦ h j hj]
+    exact hA
+
+/-! ### One unital positive iterate -/
+
+/-- **One unital positive iterate makes the stable set `*`-closed.** For every channel and `k`:
+if the `(k+1)`-fold channel is unital (`(iterChannel Φ (k + 1)).apply 1 = 1`), then
+`A ∈ stableZeroGap Φ` gives `Aᴴ ∈ stableZeroGap Φ`. The iterate is unital, so its dual map is
+faithful (`faithful_of_unital`) and so is that of `Φ` (`dualFaithful_iterChannel_succ_iff`); the
+iterate has the stable set of `Φ` (`stableZeroGap_iterChannel_succ`), and a unital channel's stable
+set is `*`-closed (`stable_star_inverse_of_unital`). The premise is weaker than `Φ.apply 1 = 1`:
+`fork3` is not unital and its 2-fold channel is (`square_unital_wall`). It cannot be dropped:
+amplitude damping, faithful, has a stable set that is not `*`-closed
+(`ampDamp_stableMultDomain_wall`, `ampDamp_iterate_not_unital`). -/
+theorem conjTranspose_mem_stable_of_iterate_unital (Φ : KrausChannel ι n n) {k : ℕ}
+    (hk : (iterChannel Φ (k + 1)).apply 1 = 1) {A : Matrix n n ℂ} (hA : A ∈ stableZeroGap Φ) :
+    Aᴴ ∈ stableZeroGap Φ := by
+  have hΦ : DualFaithful Φ :=
+    (dualFaithful_iterChannel_succ_iff Φ k).mp (faithful_of_unital _ hk)
+  have h := (stable_star_inverse_of_unital _ hk A (stableZeroGap_le_iterChannel Φ (k + 1) hA)).1
+  rwa [stableZeroGap_iterChannel_succ hΦ k] at h
+
+/-- **One unital positive iterate: the two-sided stable set is the stable set.** For every
+channel and `k` with `(iterChannel Φ (k + 1)).apply 1 = 1`, `stableMultDomain Φ` is
+`stableZeroGap Φ` (`stableMultDomain_toSubalgebra_eq_iff` with
+`conjTranspose_mem_stable_of_iterate_unital`). A unital channel is the case `k = 0`
+(`stableMultDomain_toSubalgebra_of_unital`); `fork3` meets the premise and is not unital
+(`square_unital_wall`); amplitude damping shows the premise cannot be dropped
+(`ampDamp_stableMultDomain_wall`, `ampDamp_iterate_not_unital`). -/
+theorem stableMultDomain_toSubalgebra_of_iterate_unital (Φ : KrausChannel ι n n) {k : ℕ}
+    (hk : (iterChannel Φ (k + 1)).apply 1 = 1) :
+    (stableMultDomain Φ).toSubalgebra = stableZeroGap Φ :=
+  (stableMultDomain_toSubalgebra_eq_iff Φ).mpr fun _ hA =>
+    conjTranspose_mem_stable_of_iterate_unital Φ hk hA
+
+/-- **One unital positive iterate: the stable set is the meet of the multiplicative domains of
+the iterated dual maps**, as sets (`coe_stableZeroGap_eq_iInter_mulDomainOf_iff`). -/
+theorem coe_stableZeroGap_eq_iInter_mulDomainOf_of_iterate_unital (Φ : KrausChannel ι n n)
+    {k : ℕ} (hk : (iterChannel Φ (k + 1)).apply 1 = 1) :
+    (stableZeroGap Φ : Set (Matrix n n ℂ)) = ⋂ j, mulDomainOf (Φ.adjoint^[j]) :=
+  (coe_stableZeroGap_eq_iInter_mulDomainOf_iff Φ).mpr fun _ hA =>
+    conjTranspose_mem_stable_of_iterate_unital Φ hk hA
+
+/-- **One unital positive iterate: the stable set is where both gaps of every iterated dual map
+vanish** (`mem_stable_iff_iterate_gaps` with `conjTranspose_mem_stable_of_iterate_unital`).
+`SchwarzGap`'s `mem_stable_iff_iterate_gaps_of_unital` is, by statement, its case `k = 0`. -/
+theorem mem_stable_iff_iterate_gaps_of_iterate_unital (Φ : KrausChannel ι n n) {k : ℕ}
+    (hk : (iterChannel Φ (k + 1)).apply 1 = 1) (A : Matrix n n ℂ) :
+    A ∈ stableZeroGap Φ ↔ ∀ j, gapOf (Φ.adjoint^[j]) A = 0 ∧ gapOf (Φ.adjoint^[j]) Aᴴ = 0 :=
+  ⟨fun hA => (mem_stable_iff_iterate_gaps Φ A).mp
+      ⟨hA, conjTranspose_mem_stable_of_iterate_unital Φ hk hA⟩,
+    fun h => ((mem_stable_iff_iterate_gaps Φ A).mpr h).1⟩
+
+/-- **For a unital channel the two sets agree.** If `Φ.apply 1 = 1` (Rahaman's `E = Φ.adjoint`
+trace-preserving), `stableMultDomain Φ` is the stable set: the case `k = 0` of
+`stableMultDomain_toSubalgebra_of_iterate_unital` (`iterChannel_apply_one`). The premise the
+equality needs is `*`-closure (`stableMultDomain_toSubalgebra_eq_iff`); amplitude damping, which is
+not unital, shows it can fail (`ampDamp_stableMultDomain_wall`). The faithful-invariant-state form
+is not a theorem of this file; it is `StableJoin`'s
+`stableMultDomain_toSubalgebra_of_faithful_state` (the head, item 4). -/
+theorem stableMultDomain_toSubalgebra_of_unital (Φ : KrausChannel ι n n) (hu : Φ.apply 1 = 1) :
+    (stableMultDomain Φ).toSubalgebra = stableZeroGap Φ :=
+  stableMultDomain_toSubalgebra_of_iterate_unital Φ (k := 0) (iterChannel_apply_one Φ hu 1)
+
+/-- **For a unital channel the stable set is the meet of the multiplicative domains of the
+iterated dual maps** (`Φ.apply 1 = 1`): the case `k = 0` of
+`coe_stableZeroGap_eq_iInter_mulDomainOf_of_iterate_unital`. -/
+theorem coe_stableZeroGap_eq_iInter_mulDomainOf_of_unital (Φ : KrausChannel ι n n)
+    (hu : Φ.apply 1 = 1) :
+    (stableZeroGap Φ : Set (Matrix n n ℂ)) = ⋂ k, mulDomainOf (Φ.adjoint^[k]) :=
+  coe_stableZeroGap_eq_iInter_mulDomainOf_of_iterate_unital Φ (k := 0)
+    (iterChannel_apply_one Φ hu 1)
+
+end Iterated
+
+/-! ## 7. Classical channels: the gap of the k-fold dual map is the k-step variance -/
+
+section Classical
+
+open SymmetryLadderD (avg Stochastic)
+
+variable {σ : Type*} [Fintype σ] [DecidableEq σ]
+
+/-- The k-fold dual map of lane F's classical channel on a real diagonal reading is the k-fold
+averaging: `Φ.adjoint^[k] (diag g) = diag ((avg P)^[k] g)`. -/
+theorem classical_iterate_adjoint_real {P : σ → σ → ℝ} (hP : Stochastic P) :
+    ∀ (k : ℕ) (g : σ → ℝ),
+      (SymmetryLadderF.classicalChannel hP).adjoint^[k] (diagonal fun i => (g i : ℂ)) =
+        diagonal fun i => (((avg P)^[k] g i : ℝ) : ℂ)
+  | 0, _ => rfl
+  | k + 1, g => by
+      rw [Function.iterate_succ_apply, Function.iterate_succ_apply, classical_adjoint_real,
+        classical_iterate_adjoint_real hP k]
+
+/-- **The gap of the k-fold dual map on a diagonal reading is the k-step variance.** For a
+stochastic `P` as lane F's channel, every `k` and every real reading `f`:
+`gapOf (Φ.adjoint^[k]) (diag f) = diag (P^k (f^2) - (P^k f)^2)`; `classical_gap_diagonal` is the
+case `k = 1`. -/
+theorem classical_gapOf_iterate_diagonal {P : σ → σ → ℝ} (hP : Stochastic P) (k : ℕ)
+    (f : σ → ℝ) :
+    gapOf ((SymmetryLadderF.classicalChannel hP).adjoint^[k]) (diagonal fun i => (f i : ℂ)) =
+      diagonal fun i => (((avg P)^[k] (fun j => f j ^ 2) i - (avg P)^[k] f i ^ 2 : ℝ) : ℂ) := by
+  rw [gapOf, real_diag_sq, classical_iterate_adjoint_real, classical_iterate_adjoint_real,
+    real_diag_sq, diagonal_sub]
+  congr 1
+  funext i
+  exact (Complex.ofReal_sub _ _).symm
+
+end Classical
+
+/-! ## 8. Walls -/
+
+section ShiftWall
+
+/-- The dual map of the shift chain sends `|1⟩⟨0|` to `0`. -/
+theorem shift_adjoint_E10 : shiftChannel.adjoint (single 1 0 1) = 0 := by
+  rw [classical_adjoint_apply]
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp [single_apply, Fin.sum_univ_three]
+
+/-- Every iterate of the shift chain's dual map from step 1 on sends `|0⟩⟨0|` to `0`. -/
+theorem shift_iterate_E00 (m : ℕ) : shiftChannel.adjoint^[m + 1] (single 0 0 1) = 0 := by
+  rw [Function.iterate_succ_apply, shift_adjoint_E00, iterate_adjoint_zero]
+
+/-- Every iterate of the shift chain's dual map from step 1 on sends `|0⟩⟨1|` to `0`. -/
+theorem shift_iterate_E01 (m : ℕ) : shiftChannel.adjoint^[m + 1] (single 0 1 1) = 0 := by
+  rw [Function.iterate_succ_apply, shift_adjoint_E01, iterate_adjoint_zero]
+
+/-- Every iterate of the shift chain's dual map from step 1 on sends `|1⟩⟨0|` to `0`. -/
+theorem shift_iterate_E10 (m : ℕ) : shiftChannel.adjoint^[m + 1] (single 1 0 1) = 0 := by
+  rw [Function.iterate_succ_apply, shift_adjoint_E10, iterate_adjoint_zero]
+
+/-- From step 2 on, the iterates of the shift chain's dual map send `|1⟩⟨1|` to `0`. -/
+theorem shift_iterate_E11 (m : ℕ) : shiftChannel.adjoint^[m + 1 + 1] (single 1 1 1) = 0 := by
+  rw [Function.iterate_succ_apply, shift_adjoint_E11, shift_iterate_E00]
+
+/-- From step 2 on, `|0⟩⟨1|` has zero gap for the iterated dual maps of the shift chain. -/
+theorem shift_gapOf_E01 (m : ℕ) :
+    gapOf (shiftChannel.adjoint^[m + 1 + 1]) (single 0 1 1) = 0 := by
+  have hsq : (single 0 1 1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ * single 0 1 1 = single 1 1 1 := by
+    rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+  rw [gapOf, hsq, shift_iterate_E11, shift_iterate_E01 (m + 1), conjTranspose_zero,
+    Matrix.zero_mul, sub_zero]
+
+/-- From step 2 on, `|1⟩⟨0|` has zero gap for the iterated dual maps of the shift chain. -/
+theorem shift_gapOf_E10 (m : ℕ) :
+    gapOf (shiftChannel.adjoint^[m + 1 + 1]) (single 1 0 1) = 0 := by
+  have hsq : (single 1 0 1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ * single 1 0 1 = single 0 0 1 := by
+    rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+  rw [gapOf, hsq, shift_iterate_E00 (m + 1), shift_iterate_E10 (m + 1), conjTranspose_zero,
+    Matrix.zero_mul, sub_zero]
+
+/-- **Wall for faithfulness, at the channels.** For the shift chain `0 → 1 → 2 → 2` as a channel
+(its dual map is not faithful, the premise refuted): `|0⟩⟨1|` is outside the zero-gap set of the
+channel, yet in the multiplicative domain of the `N`-fold channel for every `N ≥ 2`. So without
+faithfulness the zero-gap sets and the multiplicative domains of the iterated channels are not
+nested; `|0⟩⟨1|` is not in `iterZeroGap Φ 2` though it has zero gap for the 2-fold channel and
+for the composite `Φ.comp Φ` (so `iterZeroGap_eq_zeroGap_iterChannel` needs its premise), and it is
+not stable. -/
+theorem shift_iterChannel_wall :
+    ¬ DualFaithful shiftChannel ∧
+    (single 0 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∉ zeroGap (iterChannel shiftChannel 1) ∧
+    (∀ N, 2 ≤ N →
+      (single 0 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ multDomain (iterChannel shiftChannel N)) ∧
+    (single 0 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∉ iterZeroGap shiftChannel 2 ∧
+    gap (shiftChannel.comp shiftChannel) (single 0 1 1) = 0 ∧
+    (single 0 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∉ stableZeroGap shiftChannel := by
+  have hg : gap shiftChannel (single 0 1 1) ≠ 0 := shift_wall.1
+  have hgE : gap shiftChannel (single 0 1 1) = single 0 0 1 := by
+    have hsq : (single 0 1 1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ * single 0 1 1 = single 1 1 1 := by
+      rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+    rw [gap, gapOf, hsq, shift_adjoint_E11, shift_adjoint_E01, conjTranspose_zero, Matrix.zero_mul,
+      sub_zero]
+  have hstar : (single 0 1 1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ = single 1 0 1 := by
+    rw [conjTranspose_single, star_one]
+  refine ⟨stable_faithful_wall.1, fun h => hg ?_, fun N hN => ?_, fun h => hg ?_, ?_,
+    fun h => hg (gap_zero_of_mem_stable _ h)⟩
+  · rw [mem_zeroGap_iterChannel, Function.iterate_one] at h
+    exact h
+  · obtain ⟨m, rfl⟩ : ∃ m, N = m + 1 + 1 := ⟨N - 2, by omega⟩
+    rw [mem_multDomain_iterChannel, hstar]
+    exact ⟨shift_gapOf_E01 m, shift_gapOf_E10 m⟩
+  · exact (mem_iterZeroGap_iff_forall _ 2 _).mp h 0 (by norm_num)
+  · rw [gap_comp, hgE, shift_adjoint_E00, shift_adjoint_E01, gap_zero, add_zero]
+
+/-- **Wall for faithfulness, at the powers.** For the shift chain, `|0⟩⟨1|` is stable for the
+2-fold channel and not for the channel, so `stableZeroGap_iterChannel_succ` needs its premise
+(the dual map there is not faithful, `stable_faithful_wall`). -/
+theorem shift_square_stable_wall :
+    (single 0 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ stableZeroGap (iterChannel shiftChannel 2) ∧
+    (single 0 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∉ stableZeroGap shiftChannel := by
+  refine ⟨?_, fun h => shift_wall.1 (gap_zero_of_mem_stable _ h)⟩
+  rw [mem_stableZeroGap_iff_gapOf]
+  intro j
+  rw [iterChannel_adjoint_eq, ← Function.iterate_mul]
+  rcases j with _ | j
+  · rw [Nat.mul_zero]
+    exact sub_self _
+  · have e : 2 * (j + 1) = 2 * j + 1 + 1 := by omega
+    rw [e]
+    exact shift_gapOf_E01 (2 * j)
+
+/-- From step 2 on, the dual map of the shift chain is constant: `D^[3] = D^[2]` (both send `A`
+to `A 2 2 • 1`). -/
+theorem shift_adjoint_iterate_three : shiftChannel.adjoint^[3] = shiftChannel.adjoint^[2] := by
+  funext A
+  show shiftChannel.adjoint (shiftChannel.adjoint (shiftChannel.adjoint A)) =
+    shiftChannel.adjoint (shiftChannel.adjoint A)
+  simp only [classical_adjoint_apply]
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp [shift3, Fin.sum_univ_succ]
+
+/-- **Wall for faithfulness, at an equal step.** The wall is at `k = 2`. That `k = 2` is the first
+equal step of both chains is not a conjunct here: it follows from `shift_iterChannel_wall` (`|0⟩⟨1|`
+is outside the zero-gap set, so outside the multiplicative domain, of the 1-fold channel, and inside
+the multiplicative domain, so the zero-gap set, of the 2-fold one) together with the 0-fold channel,
+the identity, having every matrix in both (a one-line check, not stated here). For the shift chain
+(its dual map is not faithful, the premise refuted), the 3-fold and the 2-fold channels have the
+same dual map, so the same zero-gap set and the same multiplicative domain; yet the stable set is
+not the zero-gap set of the 2-fold channel, and the two-sided stable set is not its multiplicative
+domain (`|0⟩⟨1|` lies in both and is not stable, `shift_iterChannel_wall`). So
+`stableZeroGap_eq_of_succ_eq_of_faithful` and `stableMultDomain_eq_of_succ_eq_of_faithful` need
+their premise. -/
+theorem shift_first_equal_step_wall :
+    ¬ DualFaithful shiftChannel ∧
+    zeroGap (iterChannel shiftChannel 3) = zeroGap (iterChannel shiftChannel 2) ∧
+    multDomain (iterChannel shiftChannel 3) = multDomain (iterChannel shiftChannel 2) ∧
+    stableZeroGap shiftChannel ≠ zeroGap (iterChannel shiftChannel 2) ∧
+    stableMultDomain shiftChannel ≠ multDomain (iterChannel shiftChannel 2) := by
+  obtain ⟨hnf, -, hN, -, -, hns⟩ := shift_iterChannel_wall
+  have hmd : (single 0 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∈
+      multDomain (iterChannel shiftChannel 2) := hN 2 le_rfl
+  refine ⟨hnf, ?_, ?_, fun h => hns ?_, fun h => hns ?_⟩
+  · ext A
+    rw [mem_zeroGap_iterChannel, mem_zeroGap_iterChannel, shift_adjoint_iterate_three]
+  · ext A
+    rw [mem_multDomain_iterChannel, mem_multDomain_iterChannel, shift_adjoint_iterate_three]
+  · rw [h]
+    exact (mem_zeroGap _ _).mpr ((mem_multDomain _ _).mp hmd).1
+  · have hs : (single 0 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ stableMultDomain shiftChannel := by
+      rw [h]
+      exact hmd
+    exact ((mem_stableMultDomain_iff _ _).mp hs).1
+
+/-- **Wall for the faithfulness premise of `stableMultAut`.** For the shift chain (its dual map is
+not faithful, the premise refuted), `|0⟩⟨0|` is in the two-sided stable set and the dual map sends
+it to `0`, so the restriction of the dual map to the two-sided stable set is not injective. An
+instance of `stableMultAdjoint_injective_iff`. -/
+theorem stableMultAdjoint_faithful_wall :
+    ¬ DualFaithful shiftChannel ∧
+    (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ stableMultDomain shiftChannel ∧
+    ¬ Function.Injective (stableMultAdjoint shiftChannel) := by
+  have hstar : (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ = single 0 0 1 := by
+    rw [conjTranspose_single, star_one]
+  have hmem : (single 0 0 1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ stableMultDomain shiftChannel := by
+    rw [mem_stableMultDomain_iff, hstar]
+    exact ⟨stable_faithful_wall.2.1, stable_faithful_wall.2.1⟩
+  refine ⟨stable_faithful_wall.1, hmem, fun hinj => stable_faithful_wall.2.2.2.1 ?_⟩
+  have e : stableMultAdjoint shiftChannel ⟨single 0 0 1, hmem⟩ =
+      stableMultAdjoint shiftChannel 0 := by
+    rw [map_zero]
+    exact Subtype.ext shift_adjoint_E00
+  exact congrArg Subtype.val (hinj e)
+
+/-- **Wall for the inner premise of `dualFaithful_comp`.** The identity channel
+`iterChannel shiftChannel 0` has a faithful dual map (the outer premise kept), the shift chain
+does not (the inner premise refuted), and their composite does not: its dual map is the shift
+chain's. -/
+theorem comp_faithful_inner_wall :
+    DualFaithful (iterChannel shiftChannel 0) ∧ ¬ DualFaithful shiftChannel ∧
+    ¬ DualFaithful ((iterChannel shiftChannel 0).comp shiftChannel) := by
+  refine ⟨dualFaithful_iterChannel_zero shiftChannel, stable_faithful_wall.1,
+    fun h => stable_faithful_wall.1 ?_⟩
+  · intro P hP h0
+    refine h P hP ?_
+    rw [comp_adjoint_apply, iterChannel_adjoint, Function.iterate_zero_apply, h0]
+
+end ShiftWall
+
+section CompWall
+
+open SymmetryLadderD (Stochastic)
+
+/-- The chain on three states that moves to each state with probability `1/3`. -/
+noncomputable def uniform3 : Fin 3 → Fin 3 → ℝ := fun _ _ => 1 / 3
+
+/-- `uniform3` is stochastic. -/
+theorem uniform3_stochastic : Stochastic uniform3 where
+  nonneg := by
+    intro i j
+    norm_num [uniform3]
+  rows := by
+    intro i
+    norm_num [uniform3, Fin.sum_univ_succ]
+
+/-- The chain as lane F's channel. -/
+noncomputable abbrev uniformChannel : KrausChannel (Fin 3 × Fin 3) (Fin 3) (Fin 3) :=
+  SymmetryLadderF.classicalChannel uniform3_stochastic
+
+/-- **The inner premise of `dualFaithful_comp` is not necessary.** The shift chain's dual map is
+not faithful, yet the composite `uniformChannel.comp shiftChannel` (first the shift chain, then the
+uniform one) has a faithful dual map: the composite channel sends `1` to `1`, which is positive
+definite (`dualFaithful_iff_posDef`). So faithfulness of a composite does not give faithfulness of the
+inner factor, and `dualFaithful_comp` has no converse in its second premise. -/
+theorem comp_faithful_without_inner :
+    ¬ DualFaithful shiftChannel ∧ DualFaithful (uniformChannel.comp shiftChannel) := by
+  refine ⟨stable_faithful_wall.1, (dualFaithful_iff_posDef _).mpr ?_⟩
+  have h : (uniformChannel.comp shiftChannel).apply 1 = 1 := by
+    rw [KrausChannel.comp_apply, classical_apply_eq, classical_apply_eq]
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      norm_num [uniform3, shift3, Fin.sum_univ_succ, diagonal_apply, Matrix.one_apply]
+  rw [h]
+  exact isPosDef_one
+
+end CompWall
+
+section AmpDampWall
+
+open SymmetryLadderD (ampDamp)
+
+/-- **The two-sided stable set of amplitude damping is the scalars.** -/
+theorem ampDamp_mem_stableMultDomain_iff (Y : Matrix (Fin 2) (Fin 2) ℂ) :
+    Y ∈ stableMultDomain ampDamp ↔ ∃ c : ℂ, Y = c • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  constructor
+  · intro h
+    obtain ⟨h1, h2⟩ := (mem_stableMultDomain_iff ampDamp Y).mp h
+    exact (ampDamp_two_sided_iff Y).mp ⟨gap_zero_of_mem_stable _ h1, gap_zero_of_mem_stable _ h2⟩
+  · rintro ⟨c, rfl⟩
+    exact SMulMemClass.smul_mem c (one_mem _)
+
+/-- **Wall for `*`-closure.** Amplitude damping has a faithful dual map and is not unital; `|0⟩⟨1|`
+is in its stable set and not in its two-sided stable set. So the stable set and the meet of the
+multiplicative domains of the iterates differ (the `*`-closure of
+`stableMultDomain_toSubalgebra_eq_iff` fails), although the dual map is faithful. -/
+theorem ampDamp_stableMultDomain_wall :
+    DualFaithful ampDamp ∧ ampDamp.apply 1 ≠ 1 ∧
+    (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) ∈ stableZeroGap ampDamp ∧
+    (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) ∉ stableMultDomain ampDamp :=
+  ⟨ampDamp_faithful_not_unital.1, ampDamp_faithful_not_unital.2,
+    ampDamp_stable_not_star_closed.1,
+    fun h => ampDamp_stable_not_star_closed.2 ((mem_stableMultDomain_iff _ _).mp h).2⟩
+
+/-- **No positive iterate of amplitude damping is unital**: for every `k`,
+`(iterChannel ampDamp (k + 1)).apply 1 ≠ 1`, since a unital one would make the stable set
+`*`-closed (`conjTranspose_mem_stable_of_iterate_unital`), while `|0⟩⟨1|` is stable and not in the
+two-sided stable set (`ampDamp_stableMultDomain_wall`). So amplitude damping refutes the premise of
+`stableMultDomain_toSubalgebra_of_iterate_unital`, keeps `DualFaithful`, and fails its conclusion:
+the premise cannot be dropped. -/
+theorem ampDamp_iterate_not_unital (k : ℕ) : (iterChannel ampDamp (k + 1)).apply 1 ≠ 1 :=
+  fun hk => ampDamp_stableMultDomain_wall.2.2.2 ((mem_stableMultDomain_iff _ _).mpr
+    ⟨ampDamp_stableMultDomain_wall.2.2.1,
+      conjTranspose_mem_stable_of_iterate_unital ampDamp hk ampDamp_stableMultDomain_wall.2.2.1⟩)
+
+/-- **Wall for the unital premise of `stableMultDomain_star_automorphism_of_unital`.** Amplitude
+damping has a faithful dual map and is not unital (the premise refuted); `1` is in its two-sided
+stable set, and `Φ.apply (Φ.adjoint 1) = Φ.apply 1 ≠ 1`, so `Φ.apply` does not invert the dual map
+there (the inverse is `B ↦ Φ.apply B * (Φ.apply 1)⁻¹`, `stableMultAut_symm_apply`). An instance of
+`apply_adjoint_eq_self_on_stableMultDomain_iff`. -/
+theorem ampDamp_inverse_wall :
+    DualFaithful ampDamp ∧ ampDamp.apply 1 ≠ 1 ∧
+    (1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ stableMultDomain ampDamp ∧
+    ampDamp.apply (ampDamp.adjoint 1) ≠ 1 := by
+  refine ⟨ampDamp_faithful_not_unital.1, ampDamp_faithful_not_unital.2, one_mem _, ?_⟩
+  rw [ampDamp.adjoint_one]
+  exact ampDamp_faithful_not_unital.2
+
+/-- **Wall for the premise of `gapOf_iterate_conjTranspose_of_iterate_unital`, at `k = 1`.**
+Amplitude damping's 1-fold channel is not unital (the premise refuted); `|0⟩⟨1|` has zero gap for
+its 1-fold dual map and `|1⟩⟨0|` does not (`SchwarzGap`'s `ampDamp_zeroGap_not_star_closed`). -/
+theorem ampDamp_iterate_conjTranspose_wall :
+    (iterChannel ampDamp 1).apply 1 ≠ 1 ∧
+    gapOf (ampDamp.adjoint^[1]) (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) = 0 ∧
+    gapOf (ampDamp.adjoint^[1]) (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ)ᴴ ≠ 0 := by
+  rw [iterChannel_apply, Function.iterate_one, Function.iterate_one]
+  exact ⟨ampDamp_faithful_not_unital.2, ampDamp_zeroGap_not_star_closed.1,
+    ampDamp_zeroGap_not_star_closed.2⟩
+
+end AmpDampWall
+
+section StepBackWall
+
+/-- **Wall for the unital premise, under a faithful invariant state.** `SchwarzGap`'s
+`stepBackChannel` (the chain `!![1/2, 1/2; 1, 0]`) fixes the positive definite `stepBackState`
+(the premise between unitality and faithfulness kept) and is not unital (the unital premise
+refuted, `faithful_state_not_unital`); `1` is in its two-sided stable set, and
+`Φ.apply (Φ.adjoint 1) = Φ.apply 1 ≠ 1`. So even a faithful invariant state does not make
+`Φ.apply` the inverse of the dual map on `stableMultDomain Φ`. An instance of
+`apply_adjoint_eq_self_on_stableMultDomain_iff`. -/
+theorem stepBack_inverse_wall :
+    stepBackChannel.apply stepBackState = stepBackState ∧ IsPosDef stepBackState ∧
+    (1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ stableMultDomain stepBackChannel ∧
+    stepBackChannel.apply (stepBackChannel.adjoint 1) ≠ 1 := by
+  refine ⟨faithful_state_not_unital.1, faithful_state_not_unital.2.1, one_mem _, ?_⟩
+  rw [stepBackChannel.adjoint_one]
+  exact faithful_state_not_unital.2.2.1
+
+end StepBackWall
+
+section ForkWall
+
+open SymmetryLadderD (Stochastic)
+
+/-- The chain `0 → 1` or `2` (each with probability `1/2`), `1 → 0`, `2 → 0`. -/
+noncomputable def fork3 : Fin 3 → Fin 3 → ℝ :=
+  ![![0, 1 / 2, 1 / 2], ![1, 0, 0], ![1, 0, 0]]
+
+/-- `fork3` is stochastic. -/
+theorem fork3_stochastic : Stochastic fork3 where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [fork3]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [fork3, Fin.sum_univ_succ]
+
+/-- The chain as lane F's channel. -/
+noncomputable abbrev forkChannel : KrausChannel (Fin 3 × Fin 3) (Fin 3) (Fin 3) :=
+  SymmetryLadderF.classicalChannel fork3_stochastic
+
+/-- **Wall: a unital 2-fold channel of a channel that is not unital.** For the chain `fork3` as a
+channel: `Φ.apply 1 = diag(2, 1/2, 1/2) ≠ 1`, and `Φ.apply (diag(2, 1/2, 1/2)) = 1`, so the
+2-fold channel is unital. Its dual map is faithful (`Φ.apply 1` is positive definite). So
+`(iterChannel Φ (k + 1)).apply 1 = 1` does not give `Φ.apply 1 = 1` (here `k = 1`), and
+`unital_iff_iterChannel_apply_one_succ` needs both of its consecutive iterates. -/
+theorem square_unital_wall :
+    forkChannel.apply 1 ≠ 1 ∧ (iterChannel forkChannel 2).apply 1 = 1 ∧
+    DualFaithful forkChannel := by
+  have h1 : forkChannel.apply 1 =
+      diagonal fun i => (((![2, 1 / 2, 1 / 2] : Fin 3 → ℝ) i : ℝ) : ℂ) := by
+    rw [classical_apply_eq]
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      norm_num [fork3, Fin.sum_univ_succ, diagonal_apply, Matrix.one_apply]
+  refine ⟨fun h => ?_, ?_, (dualFaithful_iff_posDef _).mpr ?_⟩
+  · rw [h1] at h
+    have h00 := congrFun (congrFun h 0) 0
+    norm_num [diagonal_apply] at h00
+  · rw [iterChannel_apply]
+    show forkChannel.apply (forkChannel.apply 1) = 1
+    rw [h1, classical_apply_eq]
+    ext a b
+    fin_cases a <;> fin_cases b <;>
+      norm_num [fork3, Fin.sum_univ_succ, diagonal_apply, Matrix.one_apply]
+  · rw [h1]
+    exact IsPosDef.diagonal fun i => by fin_cases i <;> norm_num
+
+/-- **The unital steps of `fork3` are exactly the even ones.** The minimal period of `1` under
+its channel is `2`, so by `iterChannel_apply_one_iff_minimalPeriod_dvd` its `m`-fold channel is
+unital exactly for even `m`. -/
+theorem fork_minimalPeriod : Function.minimalPeriod forkChannel.apply 1 = 2 := by
+  have h2 : Function.IsPeriodicPt forkChannel.apply 2 1 := by
+    have h := square_unital_wall.2.1
+    rw [iterChannel_apply] at h
+    exact h
+  have hd := h2.minimalPeriod_dvd
+  have hpos := h2.minimalPeriod_pos (by norm_num)
+  have hle := Nat.le_of_dvd (by norm_num) hd
+  have hne : Function.minimalPeriod forkChannel.apply 1 ≠ 1 := fun h1 =>
+    square_unital_wall.1 (Function.minimalPeriod_eq_one_iff_isFixedPt.mp h1)
+  omega
+
+end ForkWall
+
+section BounceWall
+
+open SymmetryLadderD (avg Stochastic)
+
+/-- The chain `0 → 1`; `1 → 0` or `2`; `2 → 0` or `2` (each with probability `1/2`). Its columns
+also sum to `1`. -/
+noncomputable def bounce3 : Fin 3 → Fin 3 → ℝ :=
+  ![![0, 1, 0], ![1 / 2, 0, 1 / 2], ![1 / 2, 0, 1 / 2]]
+
+/-- `bounce3` is stochastic. -/
+theorem bounce3_stochastic : Stochastic bounce3 where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [bounce3]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [bounce3, Fin.sum_univ_succ]
+
+/-- The chain as lane F's channel. -/
+noncomputable abbrev bounceChannel : KrausChannel (Fin 3 × Fin 3) (Fin 3) (Fin 3) :=
+  SymmetryLadderF.classicalChannel bounce3_stochastic
+
+/-- The channel of `bounce3` is unital: `Φ.apply 1 = 1` (the columns sum to `1`). -/
+theorem bounce_apply_one : bounceChannel.apply 1 = 1 := by
+  rw [classical_apply_eq]
+  ext a b
+  fin_cases a <;> fin_cases b <;>
+    norm_num [bounce3, Fin.sum_univ_succ, diagonal_apply, Matrix.one_apply]
+
+/-- `|1⟩⟨1|` on three states as a real diagonal reading. -/
+theorem single_one_one_eq_diag :
+    (single 1 1 1 : Matrix (Fin 3) (Fin 3) ℂ) =
+      diagonal fun i => (((![0, 1, 0] : Fin 3 → ℝ) i : ℝ) : ℂ) := by
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp
+
+/-- **Wall: the multiplicative domains of the iterates can strictly decrease.** For the chain
+`bounce3` as a channel, which is unital: `|1⟩⟨1|` is in the multiplicative domain of the channel
+and not in that of the 2-fold channel, so not in the two-sided stable set. The meet needs the
+iterates even for a unital channel. -/
+theorem strict_nesting_wall :
+    bounceChannel.apply 1 = 1 ∧
+    (single 1 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ multDomain (iterChannel bounceChannel 1) ∧
+    (single 1 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∉ multDomain (iterChannel bounceChannel 2) ∧
+    (single 1 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∉ stableMultDomain bounceChannel := by
+  have hs : (single 1 1 1 : Matrix (Fin 3) (Fin 3) ℂ)ᴴ = single 1 1 1 := by
+    rw [conjTranspose_single, star_one]
+  have h1 : gapOf (bounceChannel.adjoint^[1]) (single 1 1 1) = 0 := by
+    rw [single_one_one_eq_diag, classical_gapOf_iterate_diagonal, Function.iterate_one]
+    ext a b
+    fin_cases a <;> fin_cases b <;> norm_num [diagonal_apply, avg, bounce3, Fin.sum_univ_succ]
+  have h2 : gapOf (bounceChannel.adjoint^[2]) (single 1 1 1) ≠ 0 := by
+    rw [single_one_one_eq_diag, classical_gapOf_iterate_diagonal]
+    intro h
+    have h11 := congrFun (congrFun h 1) 1
+    simp only [diagonal_apply_eq, Matrix.zero_apply, Complex.ofReal_eq_zero] at h11
+    change avg bounce3 (avg bounce3 fun j => (![0, 1, 0] : Fin 3 → ℝ) j ^ 2) 1 -
+      avg bounce3 (avg bounce3 (![0, 1, 0] : Fin 3 → ℝ)) 1 ^ 2 = 0 at h11
+    norm_num [avg, bounce3, Fin.sum_univ_succ] at h11
+  have hnot2 :
+      (single 1 1 1 : Matrix (Fin 3) (Fin 3) ℂ) ∉ multDomain (iterChannel bounceChannel 2) :=
+    fun h => h2 ((mem_multDomain_iterChannel _ _ _).mp h).1
+  refine ⟨bounce_apply_one, (mem_multDomain_iterChannel _ _ _).mpr ⟨h1, ?_⟩, hnot2,
+    fun h => hnot2 (stableMultDomain_le _ 2 h)⟩
+  rw [hs]
+  exact h1
+
+end BounceWall
+
+section SwingWall
+
+open SymmetryLadderD (avg Stochastic)
+
+/-- The chain `0 → 1` or `3` (each with probability `1/2`), `1 ↔ 2`, `3` resting. No chain moves
+into `0`. -/
+noncomputable def swing4 : Fin 4 → Fin 4 → ℝ :=
+  ![![0, 1 / 2, 0, 1 / 2], ![0, 0, 1, 0], ![0, 1, 0, 0], ![0, 0, 0, 1]]
+
+/-- `swing4` is stochastic. -/
+theorem swing4_stochastic : Stochastic swing4 where
+  nonneg := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> norm_num [swing4]
+  rows := by
+    intro i
+    fin_cases i <;> norm_num [swing4, Fin.sum_univ_succ]
+
+/-- The chain as lane F's channel. -/
+noncomputable abbrev swingChannel : KrausChannel (Fin 4 × Fin 4) (Fin 4) (Fin 4) :=
+  SymmetryLadderF.classicalChannel swing4_stochastic
+
+/-- The dual map of `swing4` has period two from step one: `D^[3] = D`. -/
+theorem swing_adjoint_iterate_three : swingChannel.adjoint^[3] = swingChannel.adjoint := by
+  funext A
+  show swingChannel.adjoint (swingChannel.adjoint (swingChannel.adjoint A)) =
+    swingChannel.adjoint A
+  simp only [classical_adjoint_apply]
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp [swing4, Fin.sum_univ_succ]
+
+/-- Every odd iterate of the dual map of `swing4` is the dual map. -/
+theorem swing_adjoint_iterate_odd :
+    ∀ m, swingChannel.adjoint^[2 * m + 1] = swingChannel.adjoint
+  | 0 => Function.iterate_one _
+  | m + 1 => by
+      have e : 2 * (m + 1) + 1 = (2 * m + 1) + 2 := by omega
+      rw [e, Function.iterate_add, swing_adjoint_iterate_odd m]
+      exact (Function.iterate_succ' _ 2).symm.trans swing_adjoint_iterate_three
+
+/-- Every even iterate of the dual map of `swing4`, from step 2 on, is its square. -/
+theorem swing_adjoint_iterate_even (m : ℕ) (hm : 1 ≤ m) :
+    swingChannel.adjoint^[2 * m] = swingChannel.adjoint^[2] := by
+  obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
+  have e : 2 * (k + 1) = (2 * k + 1) + 1 := by omega
+  rw [e, Function.iterate_succ swingChannel.adjoint (2 * k + 1), swing_adjoint_iterate_odd k]
+  funext A
+  rfl
+
+/-- The dual map of `swing4` sends `|0⟩⟨0|` to `0` (no state moves into `0`). -/
+theorem swing_adjoint_E00 : swingChannel.adjoint (single 0 0 1) = 0 := by
+  rw [classical_adjoint_apply]
+  ext a b
+  fin_cases a <;> fin_cases b <;> simp [single_apply, swing4]
+
+/-- The dual map of `swing4` is not faithful: it sends the positive semidefinite `|0⟩⟨0|` to
+`0`. -/
+theorem swing_not_faithful : ¬ DualFaithful swingChannel := by
+  intro hΦ
+  have hpsd : IsPosSemidef (single 0 0 1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+    have e : (single 0 0 1 : Matrix (Fin 4) (Fin 4) ℂ) * (single 0 0 1)ᴴ = single 0 0 1 := by
+      rw [conjTranspose_single, single_mul_single_same, star_one, mul_one]
+    rw [← e]
+    exact IsPosSemidef.gram_left _
+  have h := hΦ _ hpsd swing_adjoint_E00
+  have h00 := congrFun (congrFun h 0) 0
+  simp at h00
+
+/-- `diag(0, 1, 0, 1)` as a real diagonal reading. -/
+theorem swing_A4_eq :
+    (diagonal ![0, 1, 0, 1] : Matrix (Fin 4) (Fin 4) ℂ) =
+      diagonal fun i => (((![0, 1, 0, 1] : Fin 4 → ℝ) i : ℝ) : ℂ) := by
+  congr 1
+  funext i
+  fin_cases i <;> simp
+
+/-- `diag(0, 1, 0, 1)` is Hermitian. -/
+theorem swing_A4_conjTranspose :
+    (diagonal ![0, 1, 0, 1] : Matrix (Fin 4) (Fin 4) ℂ)ᴴ = diagonal ![0, 1, 0, 1] := by
+  rw [swing_A4_eq, diagonal_conjTranspose]
+  congr 1
+  funext i
+  simp
+
+/-- `diag(0, 1, 0, 1)` has zero gap for the dual map of `swing4`. -/
+theorem swing_gap_A4 : gap swingChannel (diagonal ![0, 1, 0, 1]) = 0 := by
+  rw [swing_A4_eq, classical_gap_diagonal]
+  ext a b
+  fin_cases a <;> fin_cases b <;> norm_num [diagonal_apply, avg, swing4, Fin.sum_univ_succ]
+
+/-- `diag(0, 1, 0, 1)` has nonzero gap for the square of the dual map of `swing4` (its `(0, 0)`
+entry is `1/2 - 1/4`). -/
+theorem swing_gapOf_two_A4 : gapOf (swingChannel.adjoint^[2]) (diagonal ![0, 1, 0, 1]) ≠ 0 := by
+  rw [swing_A4_eq, classical_gapOf_iterate_diagonal]
+  intro h
+  have h00 := congrFun (congrFun h 0) 0
+  simp only [diagonal_apply_eq, Matrix.zero_apply, Complex.ofReal_eq_zero] at h00
+  change avg swing4 (avg swing4 fun j => (![0, 1, 0, 1] : Fin 4 → ℝ) j ^ 2) 0 -
+    avg swing4 (avg swing4 (![0, 1, 0, 1] : Fin 4 → ℝ)) 0 ^ 2 = 0 at h00
+  norm_num [avg, swing4, Fin.sum_univ_succ] at h00
+
+/-- **Wall: without faithfulness the zero-gap sets and the multiplicative domains of the iterated
+channels need not stabilize.** For the chain `swing4` as a channel (its dual map is not faithful,
+the premise refuted, and `D^[3] = D`): `diag(0, 1, 0, 1)` is in the multiplicative domain of every
+odd-fold channel and outside the zero-gap set of every even-fold channel from step 2 on, so both
+the zero-gap sets and the multiplicative domains alternate and no step has them constant from
+there on. This walls `SchwarzGap`'s `zeroGap_iterates_stabilize` and
+`zeroGap_iterates_stabilize_by_sq` (in their `gapOf` form) and
+`multDomain_iterChannel_stable_from_sq`. (The shift chain cannot show this: its dual map has
+`D^[3] = D^[2]` (`shift_adjoint_iterate_three`), so its iterated dual maps are constant from
+step 2 on.) -/
+theorem oscillation_wall :
+    ¬ DualFaithful swingChannel ∧
+    (∀ m, (diagonal ![0, 1, 0, 1] : Matrix (Fin 4) (Fin 4) ℂ) ∈
+      multDomain (iterChannel swingChannel (2 * m + 1))) ∧
+    (∀ m, 1 ≤ m → (diagonal ![0, 1, 0, 1] : Matrix (Fin 4) (Fin 4) ℂ) ∉
+      zeroGap (iterChannel swingChannel (2 * m))) ∧
+    (¬ ∃ N, ∀ m, N ≤ m →
+      zeroGap (iterChannel swingChannel m) = zeroGap (iterChannel swingChannel N)) ∧
+    ¬ ∃ N, ∀ m, N ≤ m →
+      multDomain (iterChannel swingChannel m) = multDomain (iterChannel swingChannel N) := by
+  have hodd : ∀ m, (diagonal ![0, 1, 0, 1] : Matrix (Fin 4) (Fin 4) ℂ) ∈
+      multDomain (iterChannel swingChannel (2 * m + 1)) := fun m => by
+    rw [mem_multDomain_iterChannel, swing_adjoint_iterate_odd m, swing_A4_conjTranspose]
+    exact ⟨swing_gap_A4, swing_gap_A4⟩
+  have heven : ∀ m, 1 ≤ m → (diagonal ![0, 1, 0, 1] : Matrix (Fin 4) (Fin 4) ℂ) ∉
+      zeroGap (iterChannel swingChannel (2 * m)) := fun m hm => by
+    rw [mem_zeroGap_iterChannel, swing_adjoint_iterate_even m hm]
+    exact swing_gapOf_two_A4
+  refine ⟨swing_not_faithful, hodd, heven, ?_, ?_⟩
+  · rintro ⟨N, hN⟩
+    have h1 := hN (2 * N + 1) (by omega)
+    have h2 := hN (2 * (N + 1)) (by omega)
+    apply heven (N + 1) (Nat.le_add_left 1 N)
+    rw [h2, ← h1]
+    exact ((mem_multDomain _ _).mp (hodd N)).1
+  · rintro ⟨N, hN⟩
+    have h1 := hN (2 * N + 1) (by omega)
+    have h2 := hN (2 * (N + 1)) (by omega)
+    apply heven (N + 1) (Nat.le_add_left 1 N)
+    have h := hodd N
+    rw [h1, ← h2] at h
+    exact ((mem_multDomain _ _).mp h).1
+
+/-- `diag(0, 0, 1, 1)` as a real diagonal reading. -/
+theorem swing_B4_eq :
+    (diagonal ![0, 0, 1, 1] : Matrix (Fin 4) (Fin 4) ℂ) =
+      diagonal fun i => (((![0, 0, 1, 1] : Fin 4 → ℝ) i : ℝ) : ℂ) := by
+  congr 1
+  funext i
+  fin_cases i <;> simp
+
+/-- `diag(0, 0, 1, 1)` is Hermitian. -/
+theorem swing_B4_conjTranspose :
+    (diagonal ![0, 0, 1, 1] : Matrix (Fin 4) (Fin 4) ℂ)ᴴ = diagonal ![0, 0, 1, 1] := by
+  rw [swing_B4_eq, diagonal_conjTranspose]
+  congr 1
+  funext i
+  simp
+
+/-- `diag(0, 0, 1, 1)` has nonzero gap for the dual map of `swing4` (its `(0, 0)` entry is
+`1/2 - 1/4`). -/
+theorem swing_gap_B4 : gap swingChannel (diagonal ![0, 0, 1, 1]) ≠ 0 := by
+  rw [swing_B4_eq, classical_gap_diagonal]
+  intro h
+  have h00 := congrFun (congrFun h 0) 0
+  simp only [diagonal_apply_eq, Matrix.zero_apply, Complex.ofReal_eq_zero] at h00
+  norm_num [avg, swing4, Fin.sum_univ_succ] at h00
+
+/-- `diag(0, 0, 1, 1)` has zero gap for the square of the dual map of `swing4` (from `0` the
+2-step chain moves to `2` or `3`, where the reading is `1`). -/
+theorem swing_gapOf_two_B4 : gapOf (swingChannel.adjoint^[2]) (diagonal ![0, 0, 1, 1]) = 0 := by
+  rw [swing_B4_eq, classical_gapOf_iterate_diagonal]
+  have e : ∀ g : Fin 4 → ℝ, (avg swing4)^[2] g = avg swing4 (avg swing4 g) := fun _ => rfl
+  rw [e, e]
+  ext a b
+  fin_cases a <;> fin_cases b <;> norm_num [diagonal_apply, avg, swing4, Fin.sum_univ_succ]
+
+/-- **Wall: each stabilization equality of item 6 fails at step `(card n)^2` without
+faithfulness.** For the chain `swing4` as a channel (its dual map is not faithful, the premise
+refuted; `(card (Fin 4))^2 = 16`): `diag(0, 0, 1, 1)` is in the multiplicative domain of the
+16-fold channel and not stable, so `stableZeroGap_eq_zeroGap_sq` and
+`stableMultDomain_eq_multDomain_sq` fail; and `diag(0, 1, 0, 1)` is in the multiplicative domain
+of the 17-fold channel and not in that of the 16-fold one, so
+`multDomain_iterChannel_stable_from_sq` fails at `m = 17`. -/
+theorem swing_stabilization_wall :
+    ¬ DualFaithful swingChannel ∧
+    stableZeroGap swingChannel ≠
+      zeroGap (iterChannel swingChannel (Fintype.card (Fin 4) ^ 2)) ∧
+    stableMultDomain swingChannel ≠
+      multDomain (iterChannel swingChannel (Fintype.card (Fin 4) ^ 2)) ∧
+    multDomain (iterChannel swingChannel (Fintype.card (Fin 4) ^ 2 + 1)) ≠
+      multDomain (iterChannel swingChannel (Fintype.card (Fin 4) ^ 2)) := by
+  have e16 : Fintype.card (Fin 4) ^ 2 = 2 * 8 := by
+    rw [Fintype.card_fin]
+    norm_num
+  rw [e16]
+  have hB16 : (diagonal ![0, 0, 1, 1] : Matrix (Fin 4) (Fin 4) ℂ) ∈
+      multDomain (iterChannel swingChannel (2 * 8)) := by
+    rw [mem_multDomain_iterChannel, swing_adjoint_iterate_even 8 (by norm_num),
+      swing_B4_conjTranspose]
+    exact ⟨swing_gapOf_two_B4, swing_gapOf_two_B4⟩
+  have hBnot : (diagonal ![0, 0, 1, 1] : Matrix (Fin 4) (Fin 4) ℂ) ∉ stableZeroGap swingChannel :=
+    fun h => swing_gap_B4 (gap_zero_of_mem_stable _ h)
+  refine ⟨swing_not_faithful, fun h => hBnot ?_, fun h => hBnot ?_, fun h => ?_⟩
+  · rw [h]
+    exact ((mem_multDomain _ _).mp hB16).1
+  · rw [← h] at hB16
+    exact ((mem_stableMultDomain_iff _ _).mp hB16).1
+  · have hA := oscillation_wall.2.1 8
+    rw [h] at hA
+    exact oscillation_wall.2.2.1 8 (by norm_num) ((mem_multDomain _ _).mp hA).1
+
+/-- **Wall: each stabilization equality at step `(card n)^2 - 1` fails without faithfulness.**
+For the chain `swing4` as a channel (its dual map is not faithful, the premise refuted;
+`(card (Fin 4))^2 - 1 = 15`): `diag(0, 1, 0, 1)` is in the multiplicative domain of the 15-fold
+channel and not stable (it is outside the zero-gap set of the 2-fold channel), so
+`stableZeroGap_eq_zeroGap_sq_sub_one` and `stableMultDomain_eq_multDomain_sq_sub_one` fail; and it
+is not in the zero-gap set of the 16-fold channel, so
+`multDomain_iterChannel_stable_from_sq_sub_one` fails at `m = 16`. -/
+theorem swing_stabilization_wall_sub_one :
+    ¬ DualFaithful swingChannel ∧
+    stableZeroGap swingChannel ≠
+      zeroGap (iterChannel swingChannel (Fintype.card (Fin 4) ^ 2 - 1)) ∧
+    stableMultDomain swingChannel ≠
+      multDomain (iterChannel swingChannel (Fintype.card (Fin 4) ^ 2 - 1)) ∧
+    multDomain (iterChannel swingChannel (Fintype.card (Fin 4) ^ 2 - 1 + 1)) ≠
+      multDomain (iterChannel swingChannel (Fintype.card (Fin 4) ^ 2 - 1)) := by
+  have e15 : Fintype.card (Fin 4) ^ 2 - 1 = 2 * 7 + 1 := by
+    rw [Fintype.card_fin]
+    norm_num
+  rw [e15]
+  have hA15 := oscillation_wall.2.1 7
+  have hAnot : (diagonal ![0, 1, 0, 1] : Matrix (Fin 4) (Fin 4) ℂ) ∉ stableZeroGap swingChannel :=
+    fun h => oscillation_wall.2.2.1 1 le_rfl (stableZeroGap_le_zeroGap_iterChannel _ (2 * 1) h)
+  refine ⟨swing_not_faithful, fun h => hAnot ?_, fun h => hAnot ?_, fun h => ?_⟩
+  · rw [h]
+    exact ((mem_multDomain _ _).mp hA15).1
+  · rw [← h] at hA15
+    exact ((mem_stableMultDomain_iff _ _).mp hA15).1
+  · have e : 2 * 7 + 1 + 1 = 2 * 8 := by norm_num
+    rw [e] at h
+    rw [← h] at hA15
+    exact oscillation_wall.2.2.1 8 (by norm_num) ((mem_multDomain _ _).mp hA15).1
+
+/-- **Wall: without faithfulness consecutive multiplicative domains are not nested either way.**
+For the chain `swing4` as a channel (its dual map is not faithful, the premise refuted), for every
+`k ≥ 1` neither of the multiplicative domains of the `k`-fold and the `(k+1)`-fold channels lies in
+the other: `diag(0, 1, 0, 1)` is in that of every odd-fold channel and in that of no even-fold one
+from step 2 on, and `diag(0, 0, 1, 1)` is in that of every even-fold one from step 2 on and in that
+of no odd-fold one. So in `multDomain_iterChannel_stable_from_sq_sub_one` (at `m = 16`) and in
+`multDomain_iterChannel_stable_from_sq` (at `m = 17`) neither inclusion holds without
+`DualFaithful Φ`, and the nesting of `multDomain_iterChannel_antitone` fails at every step from 1. -/
+theorem swing_multDomain_succ_incomparable :
+    ¬ DualFaithful swingChannel ∧
+    ∀ k, 1 ≤ k →
+      ¬ multDomain (iterChannel swingChannel (k + 1)) ≤ multDomain (iterChannel swingChannel k) ∧
+      ¬ multDomain (iterChannel swingChannel k) ≤
+        multDomain (iterChannel swingChannel (k + 1)) := by
+  have hBeven : ∀ m, 1 ≤ m → (diagonal ![0, 0, 1, 1] : Matrix (Fin 4) (Fin 4) ℂ) ∈
+      multDomain (iterChannel swingChannel (2 * m)) := fun m hm => by
+    rw [mem_multDomain_iterChannel, swing_adjoint_iterate_even m hm, swing_B4_conjTranspose]
+    exact ⟨swing_gapOf_two_B4, swing_gapOf_two_B4⟩
+  have hBodd : ∀ m, (diagonal ![0, 0, 1, 1] : Matrix (Fin 4) (Fin 4) ℂ) ∉
+      multDomain (iterChannel swingChannel (2 * m + 1)) := fun m h => by
+    rw [mem_multDomain_iterChannel, swing_adjoint_iterate_odd m] at h
+    exact swing_gap_B4 h.1
+  have hAeven : ∀ m, 1 ≤ m → (diagonal ![0, 1, 0, 1] : Matrix (Fin 4) (Fin 4) ℂ) ∉
+      multDomain (iterChannel swingChannel (2 * m)) := fun m hm h =>
+    oscillation_wall.2.2.1 m hm ((mem_multDomain _ _).mp h).1
+  refine ⟨swing_not_faithful, fun k hk => ?_⟩
+  obtain ⟨m, hm | hm⟩ : ∃ m, k = 2 * m ∨ k = 2 * m + 1 := ⟨k / 2, by omega⟩
+  · subst hm
+    have hm1 : 1 ≤ m := by omega
+    exact ⟨fun h => hAeven m hm1 (h (oscillation_wall.2.1 m)),
+      fun h => hBodd m (h (hBeven m hm1))⟩
+  · subst hm
+    have e : 2 * m + 1 + 1 = 2 * (m + 1) := by omega
+    rw [e]
+    exact ⟨fun h => hBodd m (h (hBeven (m + 1) (Nat.le_add_left 1 m))),
+      fun h => hAeven (m + 1) (Nat.le_add_left 1 m) (h (oscillation_wall.2.1 m))⟩
+
+end SwingWall
+
+end SymmetryLadderI.Iterated

@@ -1,0 +1,198 @@
+{
+ "lane": "equilibria",
+ "read": "I read BRIEF.md in full and lane 5 of FINDINGS.md (tmp/math-philosophy-gaps-2026-11-30/FINDINGS.md). I swept stmts.jsonl (22,957 statements) by name and by shape for: Nash, MutualBest, BestAt, Perfect, Revises, potential, Improving, Settles, LocalSearch, parity, oddOver, telescope, crossing, max/argmax over lists, orbit, LPO, LLPO and WLPO. In the records I read several-optimizers-drain-by-their-joint-capacity, revision-comes-to-drawing-everything, drawers-in-turn-draw-everything, re-optimizing-above-a-renewal-ends-it, horizon-optima-hold-the-greatest-renewal and endogenous-order-scope-coevolution-and-nash. I also read crosswalk entry cx-econ-best-response-frame, which quotes 05's Not shown: \"That a mutual best response exists in general (no existence is shown, and none is shown to fail), or which of several self-consistent outcomes learners come to.\" I read LOGIC.md L-15 to L-17 and grepped the workboard: only row MP holds this subject.\n\nLean opened, under L/becoming/Becoming:\n- Training.lean 582-710 (Improving, rested_or_risen, comes_to_rest, settled_stays, LocalSearch, LocalSearch.rests_iff)\n- Kernel/Enriched.lean 388-485 (BoundedRankChain, stabilizes_within_slack, strict_ascent_length_le)\n- Kernel/FiniteCounting.lean (nat_pigeonhole_bounded, no_injective_into_shorter_list)\n- Kernel/DissipativeOpen.lean, head\n- Prelude.lean 1100-1112 (revisits_within) and 760 (total)\n- EndogenousOrder.lean 2478-2495 (PureNash, sym_pureNash_iff_mutualBest)\n- RoutesToC.lean 480-605 (Weighting.MutualBest, Weighting.Restraint)\n- Optimum.lean 1846-1870 (Optimum.MutualBest, MutualBest.full)\n- Frontier.lean 60-75 (Requirement.Frontier)\n- Gluing.lean 85-95 and 680-730 (addParity, oddOver, Gluing.Cycle.down, telescope, shift)\n- Recurrence.lean 230-250 (Law.orbit)\n- Change.lean 359-362 (LPO)\n- GrammarCrossing, by statement only\n\nMathlib side and other rows:\n- constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean: head and declaration list.\n- consequence-duality/ConsequenceDuality.lean: minimax statements.\n- The pinned Mathlib (rev ea11ccc0) has Topology/Sion.lean, Order/SaddlePoint.lean and Analysis/Convex/StdSimplex.lean. I checked which oleans are built: Sion, SaddlePoint and Quasiconvex are not.\n- Row PL's branch: Hedge.lean, head.\n- Row SY's study folder: StorageExists.lean.\n- Branch diffs main...SY, WD and PL: none adds equilibrium, potential-game or Sperner work.\n\nNot found in what was read: any potential-game, finite-improvement or Sperner-lemma theorem; any matching pennies, stag hunt or hawk-dove witness; any mixed strategy in the core; any Brouwer or Kakutani in the pinned Mathlib. The pinned Mathlib's \"Sperner\" hit is LYM, Sperner's theorem on antichains, not the lemma.",
+ "existing": [
+  {
+   "decl": "Becoming.Training.Improving, Becoming.Training.rested_or_risen, Becoming.Training.comes_to_rest, Becoming.Training.settled_stays",
+   "file": "L/becoming/Becoming/Training.lean:640-710",
+   "what": "A search that only stays or moves to something rewarded strictly more, under a Nat reward bounded by B, rests at step B+1 from every start. A start already settled stays, so which settled point is reached is fixed by the start and the steps. This is the one-searcher skeleton of finite improvement."
+  },
+  {
+   "decl": "Becoming.Training.LocalSearch, Becoming.Training.LocalSearch.rests_iff, Becoming.Training.LocalSearch.rests_iff_settles",
+   "file": "L/becoming/Becoming/Training.lean:662-690",
+   "what": "A local search over a neighbourhood relation rests exactly where no neighbour is rewarded more. Read with the neighbours as one member's improving moves, this is 'rest iff pure equilibrium'."
+  },
+  {
+   "decl": "Becoming.Kernel.Enriched.BoundedRankChain, .stabilizes_within_slack, .stabilizes, .strict_ascent_length_le, .strict_ascent_lower_bound",
+   "file": "L/becoming/Becoming/Kernel/Enriched.lean:388-485",
+   "what": "Kernel item 8. A weakly ascending N-bounded Nat chain has an adjacent equality at some k ≤ N - rank 0. A strictly ascending prefix has length at most N. A potential along a better-response course is such a chain."
+  },
+  {
+   "decl": "Becoming.revisits_within; Becoming.Kernel.FiniteCounting.nat_pigeonhole_bounded",
+   "file": "L/becoming/Becoming/Prelude.lean:1111; L/becoming/Becoming/Kernel/FiniteCounting.lean:147",
+   "what": "Pigeonhole with no decidability: a list holding the first length+1 values of a sequence holds two of them at one place. This is what turns 'no improvement cycle' into a bound on the length of improvement paths."
+  },
+  {
+   "decl": "Becoming.EndogenousOrder.PureNash, Becoming.EndogenousOrder.sym_pureNash_iff_mutualBest, .course_menu_widening_nash_obstruction, .reciprocal_gate_restores_viable_nash",
+   "file": "L/becoming/Becoming/EndogenousOrder.lean:2484-2495",
+   "what": "Two-chooser pure Nash on menus, with Nat ranks. Its symmetric case is Weighting.MutualBest, by Iff.rfl. Pure Nash is defined and checked for witnesses only; no existence theorem."
+  },
+  {
+   "decl": "Becoming.Weighting.MutualBest, Becoming.Weighting.not_lowered_of_no_bearing, Becoming.Weighting.Restraint.ownScore, .wide_best_iff, .each_falls, .narrow_best",
+   "file": "L/becoming/Becoming/RoutesToC.lean:530-605",
+   "what": "A symmetric mutual best response on one menu. The prisoner's dilemma as a menu: on the wide menu the only mutual best response is both taking, and each gets less than under mutual restraint."
+  },
+  {
+   "decl": "Becoming.Optimum.MutualBest, Becoming.Optimum.MutualBest.full, Becoming.Optimum.mutual_beyond, Becoming.Optimum.InTurn.Revises, .revisions_end, .Perfect",
+   "file": "L/becoming/Becoming/Optimum.lean:1846-1870 and the InTurn section",
+   "what": "A mutual best response of several optimizers in one step: each step's outcome is on the frontier (Requirement.Frontier) of the outcomes open to each optimizer alone. Existence is assumed, never shown (records' Next: 'existence of a mutual best response'). Best-response revision is shown only for drawers in turn (perfect information, backward from the horizon)."
+  },
+  {
+   "decl": "Becoming.Requirement.Frontier",
+   "file": "L/becoming/Becoming/Frontier.lean:72",
+   "what": "Eligible alternatives that no eligible alternative betters. A pure equilibrium is each member at the frontier of its own alternatives."
+  },
+  {
+   "decl": "Becoming.addParity, Becoming.oddOver, Becoming.oddOver_swap, Becoming.Gluing.Cycle.down, Becoming.Gluing.Cycle.telescope, Becoming.Gluing.Cycle.shift",
+   "file": "L/becoming/Becoming/Gluing.lean:85-95, 680-730",
+   "what": "Parity over lists. telescope is one-dimensional Sperner for the single label Nat.beq c, and its proof uses only shift, so it works for any label. oddOver_swap is the double count a two-dimensional Sperner would need."
+  },
+  {
+   "decl": "Becoming.«定则内至外之线有出步», Becoming.«内至外之线有出步»",
+   "file": "L/becoming/Becoming/GrammarCrossing.lean",
+   "what": "A decided line from inside to outside has an exit step: a discrete intermediate-value theorem on lines of a relation. The 1D 'door' lemma stands beside it."
+  },
+  {
+   "decl": "Becoming.Law.orbit, Becoming.Law.Returns, Becoming.Law.returns_iff",
+   "file": "L/becoming/Becoming/Recurrence.lean:240ff",
+   "what": "The orbit of a determined law, and returning. A better-response rule is such a law."
+  },
+  {
+   "decl": "Becoming.LPO, Becoming.LastChange.lpo_iff_settles, Becoming.Settling.OneWay.lpo_of_settles",
+   "file": "L/becoming/Becoming/Change.lean:361; LastChange.lean; Settling.lean",
+   "what": "The house form of an LPO calibration, which the proposed best-choice calibration follows."
+  },
+  {
+   "decl": "ConstructiveSynthesis.APSSelfGeneration.PublicGame, .UnilateralIC, .static_nash_in_selfGenSet",
+   "file": "L/constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean:93-320",
+   "what": "Mathlib side: n-player repeated games with Function.update deviations. Every static pure Nash payoff is self-generating. Mixed stage strategies are listed as not shown, and no existence is given."
+  },
+  {
+   "decl": "ConsequenceDuality.consequence_minimax_duality, .decision_margin_minimax",
+   "file": "L/consequence-duality/ConsequenceDuality.lean:411, 1465",
+   "what": "Mathlib side: attained LP-type minimax over FinDist, by Hahn-Banach. It is not a matrix-game theorem."
+  },
+  {
+   "decl": "Sion.exists_isSaddlePointOn, Sion.minimax', IsSaddlePointOn",
+   "file": "L/.lake/packages/mathlib/Mathlib/Topology/Sion.lean:539; Mathlib/Order/SaddlePoint.lean",
+   "what": "Mathlib at the pin: Sion's minimax, of which von Neumann's finite zero-sum theorem is a corollary (Mathlib's own TODO). The oleans for Sion, SaddlePoint and Analysis/Convex/Quasiconvex are NOT built in .lake."
+  },
+  {
+   "decl": "ProbabilisticLearning.Hedge.mixed_regret_le, .mixed_regret_le_sqrt",
+   "file": "branch claude/probabilistic-learning-20261129: L/probabilistic-learning/ProbabilisticLearning/Hedge.lean (unlanded)",
+   "what": "Hedge regret bounds. Regret implying approximate minimax in zero-sum games (Freund-Schapire) is a later join on row PL's side."
+  },
+  {
+   "decl": "SymmetryLadderLaneE.storage_exists_iff, .cycle_nonneg_of_storage_exists",
+   "file": "/Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined-5/symmetry-ladder/StorageExists.lean (row SY, unlanded)",
+   "what": "Willems storage exists exactly where extraction is bounded. With supply u_i q - u_i p on the symmetric deviation graph, Monderer-Shapley's 'exact potential iff zero cycle sums' would be a case of this. It is SY's to land."
+  }
+ ],
+ "held_by_other_row": "No other row holds equilibria; the board shows only MP. Two later joins touch rows that have not landed, and neither blocks this lane:\n- Row SY: exact potential as a storage (Monderer–Shapley Thm 2.8 as a case of `SymmetryLadderLaneE.storage_exists_iff`). Tell SY.\n- Row PL: approximate minimax from Hedge regret (`ProbabilisticLearning.Hedge.mixed_regret_le`). Tell PL.\n\nLane 10 (open-games) holds subgame perfection and backward induction (Kuhn), so this lane does not take them. Row WD's three-voter cycle is cited, not reproved.",
+ "proposals": [
+  {
+   "name": "Becoming.Equilibria.{Improves, Equilibrium, OrdinalPotential, BetterResponse, byPay}; BetterResponse.localSearch; rests_iff_equilibrium; equilibrium_iff_frontier",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Equilibria (lanes/equilibria/overlay/Becoming/Equilibria.lean)",
+   "statement": "variable {I P : Type} (dev : I → P → P → Prop) (better : I → P → P → Prop)\ndef Improves (p q : P) : Prop := ∃ i, dev i p q ∧ better i q p\ndef Equilibrium (p : P) : Prop := ∀ i q, dev i p q → ¬ better i q p\ndef OrdinalPotential (Φ : P → Nat) : Prop := ∀ p q, Improves dev better p q → Φ p < Φ q\ndef BetterResponse (next : P → P) : Prop := (∀ p, next p = p ∨ Improves dev better p (next p)) ∧ ∀ p q, Improves dev better p q → next p ≠ p\ndef byPay (pay : I → P → Nat) : I → P → P → Prop := fun i q p => pay i p < pay i q\ntheorem BetterResponse.localSearch (pot : OrdinalPotential dev better Φ) (br : BetterResponse dev better next) : Training.LocalSearch (Improves dev better) Φ next\ntheorem rests_iff_equilibrium (pot : OrdinalPotential dev better Φ) (br : BetterResponse dev better next) {p : P} : next p = p ↔ Equilibrium dev better p\ntheorem equilibrium_iff_frontier (refl : ∀ i p, dev i p p) {p : P} : Equilibrium dev better p ↔ ∀ i, Requirement.Frontier (dev i p) (better i) p",
+   "joins": "rests_iff_equilibrium calls Becoming.Training.LocalSearch.rests_iff on BetterResponse.localSearch. equilibrium_iff_frontier unfolds Becoming.Requirement.Frontier.",
+   "advances": "A join. It gives one relational notion of a pure equilibrium (alternatives each member can reach alone, each member's own order, Ren's 'with respect to something'). Training's one-searcher local search becomes the many-member case: the course rests exactly at an equilibrium.",
+   "classical_remainder": "none",
+   "est_lines": 40
+  },
+  {
+   "name": "Becoming.Equilibria.comes_to_equilibrium_within_slack; comes_to_equilibrium; improvements_le",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Equilibria",
+   "statement": "theorem comes_to_equilibrium_within_slack (pot : OrdinalPotential dev better Φ) (br : BetterResponse dev better next) {B : Nat} (bounded : ∀ p, Φ p ≤ B) (p : P) : ∃ k, k ≤ B - Φ p ∧ Equilibrium dev better (Law.orbit next p k) ∧ ∀ j, Law.orbit next p (k + j) = Law.orbit next p k\ntheorem comes_to_equilibrium (pot) (br) (bounded : ∀ p, Φ p ≤ B) (p : P) : Equilibrium dev better (Law.orbit next p (B + 1))\ntheorem improvements_le (pot : OrdinalPotential dev better Φ) (bounded : ∀ p, Φ p ≤ B) (path : Nat → P) (course : ∀ k, path (k + 1) = path k ∨ Improves dev better (path k) (path (k + 1))) {L : Nat} (strict : ∀ k, k < L → Improves dev better (path k) (path (k + 1))) : L ≤ B",
+   "joins": "The slack form builds `⟨fun n => Φ (Law.orbit next p n), mono, bound⟩ : Kernel.Enriched.BoundedRankChain B` and calls `BoundedRankChain.stabilizes_within_slack`. At the index of no change the potential forbids an improving step, so the rule rests there; persistence then follows by induction on Law.orbit. The B+1 form calls `Training.comes_to_rest` on `(br.localSearch pot).improving`, then rests_iff_equilibrium. improvements_le calls `BoundedRankChain.strict_ascent_length_le`.",
+   "advances": "A constructive theorem and a join. It is the finite improvement property of generalized ordinal potential games (Monderer–Shapley 1996, Lemma 2.3), with the sharp step count B − Φ(start): every better-response rule, from every start, reaches a pure equilibrium within that many steps and stays. Kernel item 8, now stated for Krylov and partition refinement, gains a game-theoretic case.",
+   "classical_remainder": "none",
+   "est_lines": 60
+  },
+  {
+   "name": "Becoming.Equilibria.exists_equilibrium_of_listed; ImprovementCycle; no_potential_of_cycle; steps_lt_of_acyclic; acyclic_comes_to_equilibrium",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Equilibria",
+   "statement": "theorem exists_equilibrium_of_listed (pot : OrdinalPotential dev better Φ) (l : List P) (every : ∀ p, p ∈ l) {p₀ : P} (mem : p₀ ∈ l) : ∃ p, Equilibrium dev better p\ndef ImprovementCycle : Prop := ∃ (path : Nat → P) (L : Nat), 0 < L ∧ path L = path 0 ∧ ∀ k, k < L → Improves dev better (path k) (path (k + 1))\ntheorem no_potential_of_cycle (cyc : ImprovementCycle dev better) (Φ : P → Nat) : ¬ OrdinalPotential dev better Φ\ntheorem steps_lt_of_acyclic (l : List P) (every : ∀ p, p ∈ l) (acyclic : ¬ ImprovementCycle dev better) (path : Nat → P) {L : Nat} (steps : ∀ k, k < L → Improves dev better (path k) (path (k + 1))) : L < l.length\ntheorem acyclic_comes_to_equilibrium (l : List P) (every : ∀ p, p ∈ l) (acyclic : ¬ ImprovementCycle dev better) (br : BetterResponse dev better next) (p : P) : Equilibrium dev better (Law.orbit next p l.length)",
+   "joins": "steps_lt_of_acyclic calls Becoming.revisits_within (the pigeonhole under Kernel.FiniteCounting.nat_pigeonhole_bounded). acyclic_comes_to_equilibrium uses it on the orbit. exists_equilibrium_of_listed is a constructive list argmax of Φ (a small induction using Nat.lt_or_ge), told beside CoreHelpers.le_foldNatMax_of_mem.",
+   "advances": "Constructive existence, plus the exact role of the premise. A finite game needs no potential to come to rest: having no improvement cycle is enough, and that is the kernel's pigeonhole. Monderer–Shapley 1996 and Young 1993 are credited. This answers 05's 'no existence is shown' for pure equilibria in these classes.",
+   "classical_remainder": "none for listed games. For countably many profiles see the LPO calibration below. The converse 'acyclic finite ⇒ a generalized ordinal potential exists' (MS96 Lemma 2.5) is not proposed: it needs decidable reachability and many lines.",
+   "est_lines": 80
+  },
+  {
+   "name": "Becoming.Equilibria.twoDev, twoPay, two_equilibrium_iff_pureNash, symm_equilibrium_iff_mutualBest, optimum_mutualBest_equilibrium",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Equilibria",
+   "statement": "def twoDev {Act : Type} (menu₁ menu₂ : Act → Bool) : Bool → Act × Act → Act × Act → Prop | true, (_, y), (x', y') => menu₁ x' = true ∧ y' = y | false, (x, _), (x', y') => menu₂ y' = true ∧ x' = x\ndef twoPay (rank₁ rank₂ : Act → Act → Nat) : Bool → Act × Act → Nat | true, (x, y) => rank₁ x y | false, (x, y) => rank₂ x y\ntheorem two_equilibrium_iff_pureNash (h₁ : menu₁ x = true) (h₂ : menu₂ y = true) : Equilibrium (twoDev menu₁ menu₂) (byPay (twoPay rank₁ rank₂)) (x, y) ↔ EndogenousOrder.PureNash rank₁ rank₂ menu₁ menu₂ x y\ntheorem symm_equilibrium_iff_mutualBest (hx : menu x = true) (hy : menu y = true) : Equilibrium (twoDev menu menu) (byPay (twoPay yield (fun a b => yield b a))) (x, y) ↔ Weighting.MutualBest yield menu x y\ntheorem optimum_mutualBest_equilibrium [DecidableEq F] (mb : Optimum.MutualBest L optimizer l cap ds rest better t o) : Equilibrium (fun h (_ : C → Nat) o' => h ∈ L.present t ∧ optimizer h = true ∧ L.Outcome (Optimum.alone h) l cap (ds h ++ rest h) t o') better o",
+   "joins": "symm_equilibrium_iff_mutualBest is `(two_equilibrium_iff_pureNash hx hy).trans (EndogenousOrder.sym_pureNash_iff_mutualBest yield menu x y)`. optimum_mutualBest_equilibrium reads `.2` of each optimizer's Requirement.Frontier in Becoming.Optimum.MutualBest.",
+   "advances": "A join (Rule 4). The three mutual-best notions in the stock (EndogenousOrder.PureNash, Weighting.MutualBest, and one-way Optimum.MutualBest) become cases of one Equilibrium, so the existence and rest theorems apply to the first two directly.",
+   "classical_remainder": "none. The bridge needs ¬(a<b) ↔ b ≤ a on Nat, via Nat.le_of_not_lt and Nat.not_lt_of_le, which are constructive.",
+   "est_lines": 60
+  },
+  {
+   "name": "Becoming.Equilibria.Restraint.{potential, course_takes, slack_attained}; StagHunt.{two_equilibria, rule_decides, potential_top_ranked_lower}",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Equilibria",
+   "statement": "def takers : Bool × Bool → Nat := fun p => cond p.1 1 0 + cond p.2 1 0\ntheorem Restraint.potential : OrdinalPotential (twoDev Weighting.Restraint.wide Weighting.Restraint.wide) (byPay (twoPay Weighting.Restraint.ownScore (fun a b => Weighting.Restraint.ownScore b a))) takers\ntheorem Restraint.course_takes (br : BetterResponse (twoDev wide wide) (byPay (twoPay ownScore (fun a b => ownScore b a))) next) (p : Bool × Bool) : Law.orbit next p 2 = (true, true)\ntheorem Restraint.slack_attained (br : …) : Law.orbit next (false, false) 1 ≠ (true, true)\n-- StagHunt, true = stag: hunt true true = 3, hunt true false = 0, hunt false true = 2, hunt false false = 2; huntPot (true,true) = 1, (false,false) = 2, else 0\ntheorem StagHunt.two_equilibria : Equilibrium G (true, true) ∧ Equilibrium G (false, false)\ntheorem StagHunt.rule_decides : BetterResponse G toHare ∧ BetterResponse G toStag ∧ Law.orbit toHare (true, false) 1 = (false, false) ∧ Law.orbit toStag (true, false) 1 = (true, true)\ntheorem StagHunt.potential_top_ranked_lower : OrdinalPotential G huntPot ∧ (∀ p, huntPot p ≤ huntPot (false, false)) ∧ hunt false false < hunt true true",
+   "joins": "course_takes calls comes_to_equilibrium_within_slack (B = 2), then symm_equilibrium_iff_mutualBest, then Becoming.Weighting.Restraint.wide_best_iff. It is told with Weighting.Restraint.each_falls. StagHunt is the many-member case of Training.settled_stays' telling: which settled point is reached is fixed by the rule and the start, not by the payoffs.",
+   "advances": "A sharp witness for the meta-attractor. In the restraint dilemma every better-response course, from every start and under every rule, locks at both taking within 2 steps, and 2 is attained. What the course climbs is the potential 'number taking', which is no member's good: each gets less (each_falls). Stag hunt answers 05's 'which of several self-consistent outcomes learners come to': not fixed by the payoffs. The potential's maximum, which the existence proof picks, is the equilibrium each ranks lower.",
+   "classical_remainder": "none",
+   "est_lines": 90
+  },
+  {
+   "name": "Becoming.Equilibria.MatchingPennies.{cycle, no_equilibrium, no_potential, never_rests, half_mix}",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Equilibria",
+   "statement": "-- mpPay true (x, y) = cond (x == y) 1 0; mpPay false (x, y) = cond (x == y) 0 1; G := (twoDev all all, byPay mpPay)\ntheorem cycle : ImprovementCycle G.1 G.2\ntheorem no_equilibrium : ∀ p, ¬ Equilibrium G.1 G.2 p\ntheorem no_potential : ∀ Φ, ¬ OrdinalPotential G.1 G.2 Φ\ntheorem never_rests : BetterResponse G.1 G.2 chase ∧ (∀ p n, chase (Law.orbit chase p n) ≠ Law.orbit chase p n) ∧ Law.Returns chase (false, false)\n-- mixed extension on weights (w₀, w₁) of total 2: mixRank r w v := w.1 * (v.1 * r true true + v.2 * r true false) + w.2 * (v.1 * r false true + v.2 * r false false)\ntheorem half_mix : EndogenousOrder.PureNash (mixRank r₁) (mixRank r₂) (ofTotal 2) (ofTotal 2) (1, 1) (1, 1)",
+   "joins": "no_potential is no_potential_of_cycle cycle. never_rests uses Becoming.Law.returns_iff with period 4. half_mix is stated in EndogenousOrder.PureNash itself, on the mixed extension.",
+   "advances": "A sharp obstruction: the witness that the potential premise is needed. It meets every other premise, including a better-response rule, and that rule cycles and returns forever. Pure equilibria fail while the half-half mix is an exact equilibrium of the mixed extension. This answers 05's 'none is shown to fail'.",
+   "classical_remainder": "none",
+   "est_lines": 70
+  },
+  {
+   "name": "Becoming.Equilibria.mixPays, ofTotal, symmetric_two_act_equilibrium, HawkDove.mixed_only",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Equilibria",
+   "statement": "def mixPays (pays : Bool → Bool → Nat) : Nat × Nat → Nat × Nat → Nat := fun w v => w.1 * (v.1 * pays true true + v.2 * pays true false) + w.2 * (v.1 * pays false true + v.2 * pays false false)\ndef ofTotal (n : Nat) : Nat × Nat → Bool := fun w => Nat.beq (w.1 + w.2) n\ntheorem symmetric_two_act_equilibrium (pays : Bool → Bool → Nat) : Weighting.MutualBest pays (fun _ => true) true true ∨ Weighting.MutualBest pays (fun _ => true) false false ∨ ∃ k m, 0 < k ∧ 0 < m ∧ Weighting.MutualBest (mixPays pays) (ofTotal (k + m)) (k, m) (k, m)\n-- hd true true = 0, hd true false = 3, hd false true = 1, hd false false = 2\ntheorem HawkDove.mixed_only : ¬ Weighting.MutualBest hd (fun _ => true) true true ∧ ¬ Weighting.MutualBest hd (fun _ => true) false false ∧ Weighting.MutualBest (mixPays hd) (ofTotal 2) (1, 1) (1, 1) ∧ ¬ Weighting.MutualBest (mixPays hd) (ofTotal 2) (2, 0) (2, 0)",
+   "joins": "Stated in Becoming.Weighting.MutualBest on both the pure game and its mixed extension. At Weighting.Restraint.ownScore the first disjunct holds, which agrees with wide_best_iff. Proof: case split by Nat.lt_or_ge on c ≤ a and on b ≤ d. In the remaining case take k = b − d, m = c − a; the earnings equation is closed by rw with Nat.mul_add, Nat.mul_comm and Nat.add_assoc (no omega).",
+   "advances": "Constructive existence without Brouwer, exact. Every symmetric two-act game has a symmetric mutual best response: pure, or a mixed share at which both acts earn the same. Hawk–dove shows the mixed case is needed.",
+   "classical_remainder": "none, for Nat payoffs. With real payoffs, deciding the two signs is the classical step (LLPO-type; credited, not checked).",
+   "est_lines": 80
+  },
+  {
+   "name": "Becoming.Equilibria.sperner_one; telescope_case; door",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Equilibria",
+   "statement": "theorem sperner_one (ℓ : Nat → Bool) : ∀ n, oddOver (Gluing.Cycle.down n) (fun k => addParity (ℓ k) (ℓ (k + 1))) = addParity (ℓ 0) (ℓ n)\ntheorem telescope_case : ∀ c n, oddOver (Gluing.Cycle.down n) (fun k => addParity (Nat.beq c k) (Nat.beq c (k + 1))) = addParity (Nat.beq c 0) (Nat.beq c n) := fun c => sperner_one (Nat.beq c)\ntheorem door (ℓ : Nat → Bool) : ∀ n, ℓ 0 = false → ℓ n = true → ∃ k, k < n ∧ ℓ k = false ∧ ℓ (k + 1) = true",
+   "joins": "Becoming.Gluing.Cycle.telescope becomes a case: telescope_case's type must be syntactically telescope's. The proof calls Becoming.Gluing.Cycle.shift. door is told beside Becoming.«定则内至外之线有出步».",
+   "advances": "A join: Sperner's lemma in one dimension, with ends labelled differently the number of edges whose ends differ is odd. Gluing's telescope is its case. Only dimension one is proposed. Dimension two (needed for approximate equilibria beyond 2-action games) is a 300–500-line double count over a triangulation using Becoming.oddOver_swap, and it is not linked to games here.",
+   "classical_remainder": "none on finite grids. The limit point of nested doors (the IVT) is LLPO in BISH (Bridges–Richman); credited, not checked, not proposed.",
+   "est_lines": 35
+  },
+  {
+   "name": "Becoming.Equilibria.best_choice_iff_lpo; rule_iff_lpo",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Equilibria",
+   "statement": "theorem best_choice_iff_lpo : (∀ s : Nat → Bool, ∃ n, Equilibrium (fun (_ : Unit) (_ _ : Nat) => True) (fun _ q p => s q = true ∧ s p = false) n) ↔ LPO\ntheorem rule_iff_lpo : (∀ s : Nat → Bool, ∃ next, BetterResponse (fun (_ : Unit) (_ _ : Nat) => True) (fun _ q p => s q = true ∧ s p = false) next) ↔ LPO\n-- beside: fun n => cond (s n) 1 0 is an OrdinalPotential bounded by 1 for each such game",
+   "joins": "rule_iff_lpo (→) calls comes_to_equilibrium on the bound-1 potential, then best_choice_iff_lpo. (←) builds next := fun n => cond (s n) n m, or id. LPO is Becoming.LPO (Change.lean). The form follows LastChange.lpo_iff_settles.",
+   "advances": "A calibration (L-15 style). Over countably many profiles with a potential bounded by 1, a course under a given rule rests within one step, constructively. A pure equilibrium, or a better-response rule, exists for every such game exactly under LPO. The classical remainder of pure existence sits in the rule's seeing, not in the rest.",
+   "classical_remainder": "LPO, stated as an exact equivalence",
+   "est_lines": 50
+  },
+  {
+   "name": "MatrixGameSaddle.matrix_game_saddle (deferred)",
+   "placement": "mathlib (consequence-duality/ beside the minimax duality)",
+   "module": "MatrixGameSaddle (L/consequence-duality/MatrixGameSaddle.lean)",
+   "statement": "theorem matrix_game_saddle {m n : ℕ} [NeZero m] [NeZero n] (A : Fin m → Fin n → ℝ) : ∃ p ∈ stdSimplex ℝ (Fin m), ∃ q ∈ stdSimplex ℝ (Fin n), ∀ p' ∈ stdSimplex ℝ (Fin m), ∀ q' ∈ stdSimplex ℝ (Fin n), ∑ i, ∑ j, p i * A i j * q' j ≤ ∑ i, ∑ j, p' i * A i j * q j",
+   "joins": "Calls Mathlib's Sion.exists_isSaddlePointOn with convex_stdSimplex and isCompact_stdSimplex; bilinear means continuous and linear in each argument. After Becoming.Equilibria lands, it is told at matching pennies beside MatchingPennies.no_equilibrium.",
+   "advances": "Calibration. Exact mixed existence for finite two-player zero-sum games (von Neumann 1928) is classical-side, a corollary of Sion. For general-sum games (Nash 1951) the pinned Mathlib has no Brouwer or Kakutani, so it is not in reach.",
+   "classical_remainder": "The standard three axioms, through Sion and compactness",
+   "est_lines": 90
+  }
+ ],
+ "test_that_could_fail": "Frozen before any build.\n\n(1) scratch_build of Becoming.Equilibria prints `unclean: []` and `with_axioms: {}`, with no warnings.\n\n(2) The lister (aaRow or proof_uses) shows these calls by proof term:\n- comes_to_equilibrium_within_slack calls Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack.\n- comes_to_equilibrium calls Becoming.Training.comes_to_rest.\n- rests_iff_equilibrium calls Becoming.Training.LocalSearch.rests_iff.\n- improvements_le calls BoundedRankChain.strict_ascent_length_le.\n- steps_lt_of_acyclic calls Becoming.revisits_within.\n- symm_equilibrium_iff_mutualBest calls Becoming.EndogenousOrder.sym_pureNash_iff_mutualBest.\n- Restraint.course_takes calls Becoming.Weighting.Restraint.wide_best_iff.\n- telescope_case compiles with exactly the type of Becoming.Gluing.Cycle.telescope (`theorem telescope_case : type_of% @Gluing.Cycle.telescope := fun c => sperner_one (Nat.beq c)`).\n\n(3) Sharpness checks, each able to fail:\n- (a) Restraint.course_takes holds at step 2 for EVERY better-response rule, and Restraint.slack_attained shows step 1 from (false,false) is not (true,true). So the bound B − Φ(start) = 2 is attained. The test fails if the slack form were off by one or the potential wrong.\n- (b) In MatchingPennies, `chase` is a BetterResponse, never rests, and returns (`Law.Returns`, period 4). Both no_equilibrium and no_potential hold, and half_mix is a PureNash of the mixed extension. This fails if the deviation relation or the cycle were misdefined.\n- (c) StagHunt: two rules from (true,false) reach different equilibria in one step, and huntPot's maximum is (false,false), with hunt false false < hunt true true.\n- (d) HawkDove.mixed_only: neither pure symmetric profile is a MutualBest, (1,1) is a MutualBest of the mixed extension, and (2,0) is not.\n- (e) best_choice_iff_lpo and rule_iff_lpo both close in both directions with empty axioms. This fails if the remainder were Markov, LLPO or choice rather than LPO.\n\n(4) Reading test, against Rule 2: no docstring calls anything 'Nash's theorem' or 'Sperner's lemma' beyond the one-dimensional statement, and the potential theorem is credited as the finite improvement property (Monderer–Shapley 1996, Lemma 2.3).",
+ "verdict": "build",
+ "verdict_reason": "05 says \"no existence is shown, and none is shown to fail\" for a mutual best response. That is still open in the stock: three notions of mutual best response (EndogenousOrder.PureNash, Weighting.MutualBest, Optimum.MutualBest) and no existence theorem for any of them.\n\nThe pieces that would prove existence are already in the core and need joining, not reproving:\n- Training.LocalSearch, comes_to_rest and settled_stays: one searcher climbing a bounded Nat reward.\n- The kernel's bounded-rank stabilization with the slack bound.\n- The Prelude pigeonhole `revisits_within`.\n- Gluing's parity telescope.\n\nThe proposed module makes Training's search the many-member case. Better-response courses under a bounded ordinal potential, or in a finite game without improvement cycles, rest at a pure equilibrium within B − Φ(start) steps, or within |P| steps. This holds by proof term through those theorems, with Init only and 0 axioms. The module also bridges the three stock notions into one Equilibrium.\n\nIt gives sharp witnesses:\n- the restraint dilemma locks at both taking, the meta-attractor as a potential ascent no member values;\n- the stag hunt, where the rule decides which equilibrium is reached;\n- matching pennies, where pure equilibria and every potential fail and a rule cycles forever, while the half-half mix is exact;\n- symmetric two-act games, with constructive exact existence, mixed where needed (hawk–dove).\n\nIt also places the classical remainder exactly: LPO for best choice over countably many profiles. One-dimensional Sperner costs about 35 lines and makes Gluing's telescope its case.\n\nExact mixed existence for zero-sum games is a Mathlib corollary of Sion, but it is deferred: its oleans are not built at the pin. General-sum Nash existence is out of reach, since the pin has no Brouwer or Kakutani.",
+ "risks": "Axioms:\n- propext can enter through `decide`, `simp` or `omega` in the witnesses and the Nat arithmetic.\n- Use match-based case proofs over Bool × Bool and `rw` with Nat.mul_add, Nat.mul_comm, Nat.add_assoc and Nat.add_left_comm.\n- Check the axioms of `Nat.exists_eq_add_of_lt`, `Nat.le_of_not_lt` and `Nat.lt_of_not_le` on the first build. Training already uses `Nat.le_of_not_lt` with empty axioms.\n\nSize and build:\n- The core module is about 550–650 lines. It may need splitting into Becoming.Equilibria and a small Becoming.EquilibriaWitnesses if the 25-run cap binds.\n- Imports are Training, EndogenousOrder, Optimum, Gluing, Kernel.Enriched, Frontier and Change. All are already built; scratch_build time should stay near 10 s, but check it.\n- Training's Θ lives in `Type`, so profiles must be in `Type` (universe 0).\n\nTelling:\n- sperner_one is a light generalization of Gluing.Cycle.telescope. It must be told as one-dimensional Sperner only.\n- The mixed extension in symmetric_two_act_equilibrium is restricted to weights of one total k+m; say so plainly.\n- optimum_mutualBest_equilibrium is a one-way adapter. It does not make the potential theorems say anything about Optimum's drawers unless a potential on outcomes is supplied.\n\nDeferred and outside this lane:\n- The Mathlib-side matrix_game_saddle cannot run under the lane rules. The oleans for Mathlib.Topology.Sion, Mathlib.Order.SaddlePoint and Mathlib.Analysis.Convex.Quasiconvex are unbuilt, and the rules forbid lake build. Whether to permit a one-off build of those three is the coordinator's call.\n- Any Mathlib-side telling with the core witnesses must wait until Becoming.Equilibria lands.\n- Not proposed:\n  - MS96 Lemma 2.5 (acyclic finite implies an ordinal potential exists), because it is long and needs decidable reachability.\n  - Two-dimensional Sperner, because it has no game link in reach.\n  - Kuhn and backward induction, which belong to lane 10.\n  - The exact-potential-as-storage join, which is row SY's.\n  - The regret-implies-approximate-minimax join, which is row PL's."
+}
