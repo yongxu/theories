@@ -120,5 +120,39 @@ class PruneTests(Case):
         self.assertEqual((code, out['scratch']['remove'], out['steps']['remove']), (0, 0, 0))
 
 
+class WorktreeStatusTests(Case):
+    def test_ignored_paths_a_run_does_not_make_again_are_named_and_do_not_make_it_unclean(self):
+        status = '!! tmp/\n!! experiments/lean/.lake/\n!! tools/research/__pycache__/\n!! _process/BECOMING-WORKBOARD.md\n!! output/draft.png\n'
+        self.assertEqual(self.disk.split_status(status), (True, ['tmp/', 'output/draft.png']))
+        self.assertEqual(self.disk.split_status(''), (True, []))
+
+    def test_a_changed_or_untracked_file_makes_it_unclean(self):
+        self.assertEqual(self.disk.split_status(' M a.txt\n!! tmp/\n'), (False, ['tmp/']))
+        self.assertEqual(self.disk.split_status('?? new.txt\n'), (False, []))
+
+    def test_git_removes_a_worktrees_ignored_files_without_refusing(self):
+        """What the report warns of, seen on a throwaway repository: the removal succeeds and the ignored file is gone."""
+        import subprocess
+        import tempfile
+        env = {**{k: v for k, v in os.environ.items() if not k.startswith('GIT_')}, 'GIT_AUTHOR_NAME': 'Test',
+               'GIT_AUTHOR_EMAIL': 'test@example.invalid', 'GIT_COMMITTER_NAME': 'Test',
+               'GIT_COMMITTER_EMAIL': 'test@example.invalid', 'GIT_CONFIG_GLOBAL': os.devnull, 'GIT_CONFIG_NOSYSTEM': '1'}
+        with tempfile.TemporaryDirectory() as folder:
+            main, tree = Path(folder).resolve() / 'main', Path(folder).resolve() / 'tree'
+            main.mkdir()
+            run = lambda *a, cwd=main: subprocess.run(['git', *a], cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            run('init', '-q', '-b', 'main')
+            (main / '.gitignore').write_text('tmp/\n')
+            run('add', '-A')
+            run('commit', '-q', '-m', 'first')
+            run('worktree', 'add', '-q', '-b', 'side', str(tree))
+            (tree / 'tmp').mkdir()
+            (tree / 'tmp/sketch.lean').write_text('-- exists only here\n')
+            clean, ignored = self.disk.split_status(run('status', '--porcelain', '--untracked-files=normal', '--ignored', cwd=tree).stdout)
+            self.assertEqual((clean, ignored), (True, ['tmp/']))
+            self.assertEqual(run('worktree', 'remove', str(tree)).returncode, 0)
+            self.assertFalse((tree / 'tmp/sketch.lean').exists())
+
+
 if __name__ == '__main__':
     unittest.main()
