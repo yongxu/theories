@@ -195,6 +195,12 @@
       "role": "receipt",
       "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/fixed-point/plane-fixed-point-verification.json",
+      "role": "receipt",
+      "sha256": "d857b95da10962fb393350ca42c7eb721e94e5271a10b8a328b6388edc84925e",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -202,6 +208,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.GridFixedPoint",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/fixed-point/PlaneFixedPoint.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/fixed-point/plane-fixed-point-verification.json",
+      "sha256_pointer": "/source_sha256/PlaneFixedPoint",
       "success_pointer": "/status",
       "success_value": "passed"
     }

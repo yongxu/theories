@@ -142,6 +142,18 @@
       "role": "receipt",
       "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-pairing-verification.json",
+      "role": "receipt",
+      "sha256": "415c69794725f662fde921d86624585a5ba71645668fa2a63d26caa31f70ca98",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
+      "role": "receipt",
+      "sha256": "00bf6b49a8519c73ddafe16afbf39ad50a638643ca3f9413ce840e88b69bcf2d",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -149,6 +161,20 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.DescriptionPairing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-pairing-verification.json",
+      "sha256_pointer": "/source_sha256/KolmogorovPairing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
+      "sha256_pointer": "/source_sha256/KolmogorovCodes",
       "success_pointer": "/status",
       "success_value": "passed"
     }

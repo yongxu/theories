@@ -203,13 +203,21 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "role": "receipt",
-      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "sha256": "3fcad26077651ed883e6d38a5e2e2203fc442c03d3639215a9f270b12057e732",
       "declarations": []
     }
   ],
-  "proof_bindings": [],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
+      "sha256_pointer": "/source_sha256/LinearInternalModel",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
   "history": [
     {
       "en": "30 November 2026. Row MP4, lane lin, at Ren's word to go on to what stays unproved: a GPT Astra implementer wrote the Mathlib-side file against frozen targets; an independent Opus statement reader read it (walls stopping short of the conclusions they drop, missing docstrings, two statements to push), then the revision (two docstrings to reword); every finding was taken. The frozen wording about every controller generating a silent signal was corrected: zero start suffices, and a prescribed start works exactly when its entire output course vanishes."
