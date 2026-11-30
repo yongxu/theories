@@ -1,0 +1,416 @@
+{
+  "schema_version": 2,
+  "id": "rising-events-hold-together",
+  "title": {
+    "en": "Rising events hold together, on courses and on webs"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T21:22:34+00:00",
+  "statement": {
+    "en": "Over courses of independent true/false steps, each with its own natural weights, two events that keep holding when more steps are true hold together at least as often as independence predicts. On every finite web whose links the steps keep, connection to a start is such an event."
+  },
+  "laws": [
+    {
+      "en": "Under every product weighting of the courses of n steps, step i weighing P i where it is true and Q i where it is false and the whole T n, two rising events A and B have mass A · mass B ≤ mass (A ∧ B) · T n, with no weight assumed positive. With one weight p : q for every step the whole is (p + q)^n.",
+      "declarations": [
+        "Becoming.Correlation.Below",
+        "Becoming.Correlation.Rising",
+        "Becoming.Correlation.ProductWeighting",
+        "Becoming.Correlation.weight_product",
+        "Becoming.Correlation.stepWeights",
+        "Becoming.Correlation.steps_product",
+        "Becoming.Correlation.ProductWeighting.mass_step",
+        "Becoming.Correlation.ProductWeighting.whole",
+        "Becoming.Correlation.Rising.slice_le",
+        "Becoming.Correlation.ProductWeighting.harris",
+        "Becoming.Correlation.harris"
+      ]
+    },
+    {
+      "en": "Under every product weighting two falling events have mass A · mass B ≤ mass (A ∧ B) · T n, and a rising A with a falling B has mass (A ∧ B) · T n ≤ mass A · mass B. Complements exchange rising and falling, and each kind is closed under conjunction.",
+      "declarations": [
+        "Becoming.Correlation.Falling",
+        "Becoming.Correlation.Rising.not",
+        "Becoming.Correlation.Falling.not",
+        "Becoming.Correlation.Rising.and",
+        "Becoming.Correlation.Falling.and",
+        "Becoming.Correlation.ProductWeighting.harris_falling",
+        "Becoming.Correlation.ProductWeighting.rising_falling_anticorrelate",
+        "Becoming.Correlation.harris_falling",
+        "Becoming.Correlation.rising_falling_anticorrelate"
+      ]
+    },
+    {
+      "en": "With one weight for every step, for every list of rising events, or of falling events, the product of their masses times the whole is at most the mass of all of them holding times the whole to the number of events, an iteration of the pairwise inequality over any class containing the sure event, closed under conjunction, whose pairs obey it. Restricted to where one rising event holds, the weighting gives another no smaller share.",
+      "declarations": [
+        "Becoming.Correlation.joint_of_pairwise",
+        "Becoming.Correlation.joint_at_least_product",
+        "Becoming.Correlation.joint_failure_at_least_product",
+        "Becoming.Correlation.record_never_lowers"
+      ]
+    },
+    {
+      "en": "Where p · q' ≤ p' · q, a rising event has mass_{p,q} A · (p' + q')^n ≤ mass_{p',q'} A · (p + q)^n for every n, with no weight assumed positive. Every rising event's share is nondecreasing from p : q to p' : q' exactly where p · q' ≤ p' · q.",
+      "declarations": [
+        "Becoming.Correlation.rising_share_mono",
+        "Becoming.Correlation.entry",
+        "Becoming.Correlation.entry_rising",
+        "Becoming.Correlation.mass_entry_zero",
+        "Becoming.Correlation.rising_share_mono_iff"
+      ]
+    },
+    {
+      "en": "Let each course's law keep a transitive order on configurations, a higher course's law give at least what a lower one's gives from each configuration, and starts rise with the course. Then an upward reading at any step is a rising event; two such readings, and their withholdings, are positively correlated under every product weighting, and with one weight each one's share is nondecreasing in the kept share.",
+      "declarations": [
+        "Becoming.WebEnsembles.orbit_event_rising",
+        "Becoming.WebEnsembles.fixed_web_event_rising",
+        "Becoming.WebEnsembles.ensemble_correlate",
+        "Becoming.WebEnsembles.ensemble_share_mono"
+      ]
+    },
+    {
+      "en": "On a web whose waits each name the step that keeps the link, a formation gives where it gave or where at least its threshold of waits gave through kept links. With every threshold 1, giving at step t is reach from the start along at most t kept links; where a list holds every formation, reach along a chain of any length is giving at the step equal to the list's length.",
+      "declarations": [
+        "Becoming.WebEnsembles.keptThreshold",
+        "Becoming.WebEnsembles.keptThreshold_mono",
+        "Becoming.WebEnsembles.keptThreshold_more",
+        "Becoming.WebEnsembles.KeptReach",
+        "Becoming.WebEnsembles.reach_gives",
+        "Becoming.WebEnsembles.kept_reach",
+        "Becoming.WebEnsembles.keptStep",
+        "Becoming.WebEnsembles.keptReach_iter",
+        "Becoming.WebEnsembles.iter_keptReach",
+        "Becoming.WebEnsembles.kept_reach_within",
+        "Becoming.WebEnsembles.kept_connected"
+      ]
+    },
+    {
+      "en": "For all thresholds, every start and every product weighting, the events that formation b gives at step t₁ and formation c at step t₂ have mass (b) · mass (c) ≤ mass (b ∧ c) · T n, and with one weight each such event's share is nondecreasing in the kept share. On a star whose two leaves share one link, each link kept by a step at p = q = 1, reaching each leaf by step 2 is strictly correlated: 2 · 2 < 1 · 8.",
+      "declarations": [
+        "Becoming.WebEnsembles.kept_correlate",
+        "Becoming.WebEnsembles.kept_share_mono",
+        "Becoming.WebEnsembles.Star",
+        "Becoming.WebEnsembles.Star.links",
+        "Becoming.WebEnsembles.Star.atSource",
+        "Becoming.WebEnsembles.Witness.shared_link_correlates"
+      ]
+    },
+    {
+      "en": "A formation waiting once on each of n formations whose starts are the n steps, tolerating f withholdings, gives at the next step exactly where the course has at most f zeros. With one weight p : q its withholding weighs, times m², at most n·p·q·(p + q)^n where q·n + m ≤ (p + q)·(f + 1), and its giving does where (p + q)·f + m ≤ q·n; for every u ≥ v the tilted exponential tails hold for every tolerance, the giving side's at k ones where k + f ≤ n.",
+      "declarations": [
+        "Becoming.WebEnsembles.toleratingB",
+        "Becoming.WebEnsembles.toleratingB_iff",
+        "Becoming.WebEnsembles.toleratingB_course",
+        "Becoming.WebEnsembles.toleratingB_mono",
+        "Becoming.WebEnsembles.hubGives",
+        "Becoming.WebEnsembles.hub_count",
+        "Becoming.WebEnsembles.hubGives_eq",
+        "Becoming.WebEnsembles.threshold_above",
+        "Becoming.WebEnsembles.threshold_below",
+        "Becoming.WebEnsembles.gives_tail",
+        "Becoming.WebEnsembles.mass_flip",
+        "Becoming.WebEnsembles.withholds_tail"
+      ]
+    },
+    {
+      "en": "In the triad under tolerance 0, the three starts independent steps at p = q = 1, the first two formations are independent at the start (16 = 16) and strictly positively correlated one step later (4 < 8). Their Boolean course is the tolerating law's course, and at step 2 their two events coincide on every course.",
+      "declarations": [
+        "Becoming.WebEnsembles.triadStart",
+        "Becoming.WebEnsembles.triadStart_rises",
+        "Becoming.WebEnsembles.triadGives",
+        "Becoming.WebEnsembles.triadGives_rising",
+        "Becoming.WebEnsembles.Witness.cascade_manufactures_correlation"
+      ]
+    },
+    {
+      "en": "A weighting of two steps on only the two courses where they disagree makes the steps' rising readings negatively correlated (0 · 2 < 1 · 1), and one step's reading and its complement are not positively correlated. Weight 2 on the agreeing courses and 1 on the others agrees with no product weighting on two steps, since a product weighting crosses evenly there, yet every pair of rising events correlates under it there.",
+      "declarations": [
+        "Becoming.Correlation.ProductWeighting.cross",
+        "Becoming.Correlation.Witness.anti",
+        "Becoming.Correlation.Witness.agree",
+        "Becoming.Correlation.Witness.premises_needed",
+        "Becoming.Correlation.Witness.agree_table",
+        "Becoming.Correlation.Witness.product_not_needed"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Courses are lists of truth values of one length; weights are natural numbers, none assumed positive. A product weighting gives the course of no steps weight 1 and multiplies by step i's weight P i where it is true and Q i where it is false; one weight p : q for every step is its case."
+    },
+    {
+      "en": "Rising and falling are monotonicity in the order of courses of equal length that keeps every true step of the lower course true in the higher. The ensemble laws take a transitive order on configurations, laws keeping it, a higher course's law giving at least what a lower one's gives, rising starts and an upward reading."
+    },
+    {
+      "en": "On a web with kept links, each formation's waits are a given list of pairs of a formation and a position of the course, a link kept where the course is true there; thresholds and the start are given. Connection takes a list holding every formation, and the window one formation waiting once on each of n formations whose starts are the n steps."
+    },
+    {
+      "en": "The share laws, the windows, the tails, the laws of many events and the record law use one weight p : q for every step, and the pairwise correlation laws every product weighting. The witnesses use p = q = 1 or the two named weightings of two steps."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Rising alone does not give positive correlation: under a weighting of two steps only on the courses where they disagree, the two steps' rising readings are negatively correlated.",
+      "kind": "non-implication",
+      "witness": "Becoming.Correlation.Witness.premises_needed"
+    },
+    {
+      "en": "Product weights are not necessary: a weighting agreeing with no product weighting on two steps keeps every pair of rising events positively correlated there. The FKG inequality for every log-supermodular weighting is not stated.",
+      "kind": "converse",
+      "witness": "Becoming.Correlation.Witness.product_not_needed"
+    },
+    {
+      "en": "Independent starts do not give independent later states: under the tolerating law with tolerance 0 the triad's first two formations, independent at the start, are strictly correlated one step later.",
+      "kind": "non-implication",
+      "witness": "Becoming.WebEnsembles.Witness.cascade_manufactures_correlation"
+    },
+    {
+      "en": "No threshold for a whole web, giant component, critical kept share, narrowing window of every symmetric monotone property or limit in the number of steps is stated; the window is for one formation.",
+      "kind": "scope"
+    },
+    {
+      "en": "Share monotonicity is stated for one weight at every step; a share rising when one link alone becomes more reliable is not stated.",
+      "kind": "scope"
+    },
+    {
+      "en": "That an actual network's links fail independently, or that faults, links or starts are the steps of a product weighting, is a correspondence the theorems do not show.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Scratch builds of the core overlay through the lane queue, and the joint overlay build of row MP: Becoming.Correlation (44 theorems) and Becoming.WebEnsembles (42 theorems) report no unclean module and empty axiom lists at the hashes bound here. A lister run shows the calls named in the dependencies. A checker and a confirming reader who did not write the Lean read both files in full. The core receipt is bound at landing."
+  },
+  "next_delta": {
+    "en": "Share monotonicity with a weight for each step: where P i · Q' i ≤ P' i · Q i at every step, a rising event's share under the second product weighting is at least its share under the first, by the same rearrangement step; raising one link's reliability alone needs it."
+  },
+  "correspondence": {
+    "en": "Harris's inequality (T. E. Harris, A lower bound for the critical probability in a certain percolation process, Proc. Cambridge Philos. Soc. 56, 1960): increasing events of independent bits are positively correlated under a product measure, here with natural weights (rational probabilities) in counting form, which Harris used for bond percolation. At p = q = 1 it is Kleitman's inequality for up-closed families (J. Combin. Theory 1, 1966), whose Finset form is Mathlib's IsUpperSet.le_card_inter_finset. The FKG inequality (Fortuin, Kasteleyn and Ginibre, Comm. Math. Phys. 22, 1971) for log-supermodular weightings is Mathlib's fkg, cited and not proved. That an increasing event's probability rises with the open share is the monotonicity of percolation, usually shown by coupling and proved here by induction. Kept links are bond percolation on a finite graph with each bond open with its own weight, and a connection event is a formation lying in the start's open cluster. Locators unverified: from the AI's knowledge, not checked against the texts."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Correlation.lean",
+  "aliases": [
+    "Harris's inequality in counting form",
+    "Harris–Kleitman inequality for product weights",
+    "positive association of rising events",
+    "connection events on webs with kept links",
+    "Becoming.Correlation.ProductWeighting.harris",
+    "Becoming.WebEnsembles.kept_connected"
+  ],
+  "dependencies": [
+    {
+      "id": "free-energy-bound-in-counts",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses FreeEnergyCounting.rearrange, the two-point rearrangement, as the one-step inequality of the inductions of ProductWeighting.harris and rising_share_mono."
+      },
+      "interface": {
+        "output": {
+          "en": "Ordered pairs a ≤ b and c ≤ d give a·d + b·c ≤ a·c + b·d."
+        },
+        "input": {
+          "en": "The two slices of a rising event, after a first step false and true, ordered under any weighting; for the share order, the two weight products ordered."
+        },
+        "conditions": {
+          "en": "None beyond the order of the slices or of the weight products."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Correlation.lean"
+      }
+    },
+    {
+      "id": "typicality-by-counting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Typicality.courses, weight, total_extend, mem_courses_iff, ones_add_zeros and total_le_mem for the courses and their masses, and concentrated, the tilted tail, for gives_tail and withholds_tail."
+      }
+    },
+    {
+      "id": "conditioning-by-restriction",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses mass_eq_total, mass_split, mass_and_comm, restrict, mass_restrict, whole_restrict and share: the law of total weight for the complements, and restriction for record_never_lowers."
+      }
+    },
+    {
+      "id": "exit-from-a-margin",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses whole_typical and the bounds at the horizon fallsTo_bound and deviates_bound, read on one tolerating formation's event through one inclusion each in threshold_above and threshold_below."
+      }
+    },
+    {
+      "id": "market-finite-support-obstruction",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Lasting.below_orbit, the comparison of a growth bounded by a monotone map with that map's orbit, in orbit_event_rising."
+      },
+      "interface": {
+        "output": {
+          "en": "A sequence starting at or below v whose growth a monotone map bounds stays below the orbit of v."
+        },
+        "input": {
+          "en": "The orbit of a lower course's law, compared step by step with the higher course's law."
+        },
+        "conditions": {
+          "en": "A transitive order kept by each course's law."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebEnsembles.lean"
+      }
+    },
+    {
+      "id": "kept-at-the-length-of-a-list",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Iteration.iter, MonotoneStep, CommutesWithImplication, commutes_false and iter_within_length in kept_reach_within: reach along kept links is an iterate of a monotone step, shortened to the list's length."
+      },
+      "interface": {
+        "output": {
+          "en": "Where the step commutes with the proposition and a list holds every state, a state in any iterate is in the iterate at the list's length."
+        },
+        "input": {
+          "en": "Reach along kept links within t links as the t-th iterate of keptStep."
+        },
+        "conditions": {
+          "en": "Every formation listed; the proposition decided through the Boolean law, which gives commutation by commutes_false."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebEnsembles.lean"
+      }
+    },
+    {
+      "id": "thresholds-of-waiting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Tolerance.countTrue, allBut_iff_count, AllBut.mono_set, tolerating and the triad Tolerance.Triad: the tolerating law read in truth values (toleratingB_iff, toleratingB_course) and the cascade witness."
+      }
+    },
+    {
+      "id": "restoring-giving-from-the-worst-start",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Tolerance.tolerating_keeps, that the tolerating law keeps inclusion, in toleratingB_mono."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "tolerance-monotone-across-laws",
+      "detail": {
+        "en": "Monotone in the tolerance on one web; this record is monotone in the kept share across an ensemble of webs."
+      }
+    },
+    {
+      "id": "errors-by-chance-in-a-pair-keeping-mutual-withholding",
+      "detail": {
+        "en": "One fixed pair read over courses of errors drawn by chance; this record reads ensembles of webs and of starts."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Correlation.lean",
+      "role": "proof",
+      "sha256": "c6146b704049c2a823289ca31f1cf961292d38c210ef1f1a33e4ba71982596f7",
+      "declarations": [
+        "Becoming.Correlation.Below",
+        "Becoming.Correlation.Rising",
+        "Becoming.Correlation.ProductWeighting",
+        "Becoming.Correlation.weight_product",
+        "Becoming.Correlation.stepWeights",
+        "Becoming.Correlation.steps_product",
+        "Becoming.Correlation.ProductWeighting.mass_step",
+        "Becoming.Correlation.ProductWeighting.whole",
+        "Becoming.Correlation.Rising.slice_le",
+        "Becoming.Correlation.ProductWeighting.harris",
+        "Becoming.Correlation.harris",
+        "Becoming.Correlation.Falling",
+        "Becoming.Correlation.Rising.not",
+        "Becoming.Correlation.Falling.not",
+        "Becoming.Correlation.Rising.and",
+        "Becoming.Correlation.Falling.and",
+        "Becoming.Correlation.ProductWeighting.harris_falling",
+        "Becoming.Correlation.ProductWeighting.rising_falling_anticorrelate",
+        "Becoming.Correlation.harris_falling",
+        "Becoming.Correlation.rising_falling_anticorrelate",
+        "Becoming.Correlation.joint_of_pairwise",
+        "Becoming.Correlation.joint_at_least_product",
+        "Becoming.Correlation.joint_failure_at_least_product",
+        "Becoming.Correlation.record_never_lowers",
+        "Becoming.Correlation.rising_share_mono",
+        "Becoming.Correlation.entry",
+        "Becoming.Correlation.entry_rising",
+        "Becoming.Correlation.mass_entry_zero",
+        "Becoming.Correlation.rising_share_mono_iff",
+        "Becoming.Correlation.ProductWeighting.cross",
+        "Becoming.Correlation.Witness.anti",
+        "Becoming.Correlation.Witness.agree",
+        "Becoming.Correlation.Witness.premises_needed",
+        "Becoming.Correlation.Witness.agree_table",
+        "Becoming.Correlation.Witness.product_not_needed"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebEnsembles.lean",
+      "role": "proof",
+      "sha256": "dcf30779de8b1bc4f05905cded0d65cd5eefc1b8d66bc485f16c4ff9758d4f3a",
+      "declarations": [
+        "Becoming.WebEnsembles.orbit_event_rising",
+        "Becoming.WebEnsembles.fixed_web_event_rising",
+        "Becoming.WebEnsembles.ensemble_correlate",
+        "Becoming.WebEnsembles.ensemble_share_mono",
+        "Becoming.WebEnsembles.keptThreshold",
+        "Becoming.WebEnsembles.keptThreshold_mono",
+        "Becoming.WebEnsembles.keptThreshold_more",
+        "Becoming.WebEnsembles.KeptReach",
+        "Becoming.WebEnsembles.reach_gives",
+        "Becoming.WebEnsembles.kept_reach",
+        "Becoming.WebEnsembles.keptStep",
+        "Becoming.WebEnsembles.keptReach_iter",
+        "Becoming.WebEnsembles.iter_keptReach",
+        "Becoming.WebEnsembles.kept_reach_within",
+        "Becoming.WebEnsembles.kept_connected",
+        "Becoming.WebEnsembles.kept_correlate",
+        "Becoming.WebEnsembles.kept_share_mono",
+        "Becoming.WebEnsembles.Star",
+        "Becoming.WebEnsembles.Star.links",
+        "Becoming.WebEnsembles.Star.atSource",
+        "Becoming.WebEnsembles.Witness.shared_link_correlates",
+        "Becoming.WebEnsembles.toleratingB",
+        "Becoming.WebEnsembles.toleratingB_iff",
+        "Becoming.WebEnsembles.toleratingB_course",
+        "Becoming.WebEnsembles.toleratingB_mono",
+        "Becoming.WebEnsembles.hubGives",
+        "Becoming.WebEnsembles.hub_count",
+        "Becoming.WebEnsembles.hubGives_eq",
+        "Becoming.WebEnsembles.threshold_above",
+        "Becoming.WebEnsembles.threshold_below",
+        "Becoming.WebEnsembles.gives_tail",
+        "Becoming.WebEnsembles.mass_flip",
+        "Becoming.WebEnsembles.withholds_tail",
+        "Becoming.WebEnsembles.triadStart",
+        "Becoming.WebEnsembles.triadStart_rises",
+        "Becoming.WebEnsembles.triadGives",
+        "Becoming.WebEnsembles.triadGives_rising",
+        "Becoming.WebEnsembles.Witness.cascade_manufactures_correlation"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026, row MP, lane percolation, among the gaps of topology, logic, mathematics and philosophy of science Ren asked to add. The lane built Correlation and WebEnsembles in the core overlay. A checker's eight findings were resolved or pushed to their ends, and its four new ones were closed by a finishing pass, which proved connection at a list's length through Iteration.iter_within_length; a confirming read found nothing unhandled."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

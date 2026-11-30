@@ -1,0 +1,70 @@
+{
+ "lane": "robustness",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "resolved",
+   "note": "The lane's part of the end form is done. `refutable_passes_at_sequences_iff_markov` states the plain fixed-process calibration once. Its (→) is the six-line argument, and the lister shows it calling refutable_passes, false_below_or_true, splice_agree and splice_after. `refutable_robust_iff_markov` is a two-step transport through refutable_iff_refutableBy, Ideals.RefutableBy.congr and robustExact_coded_iff, which I checked against Ideals.lean:291. The docstrings now say the robust run reading is Passes, or equivalently ¬Eventually, pointwise (that equivalence is constructive by Bool cases), and that the strength is Horizon's. What remains is a landing handover (N3): Horizon's two stock proofs still carry their own copies of the argument."
+  },
+  {
+   "id": "F2",
+   "status": "resolved",
+   "note": "The claim is now scoped to 'of what was read, on landed main, in Horizon's Refutable'. I checked the EV17 citation. b5eb20825 exists, is not an ancestor of main, and is contained in the ev17, ev18 and train-20261130 branches. The statement at SelectionHorizon.lean:740 is an iff with Markov at threshold down up, quantified over all schedules `reads`, about locating a band failure. The docstring's description of it is accurate. The unstated instances inside refutable_passes_iff_markov.mp and verifiable_compl_refutable_markov are credited. I re-swept: Horizon.lean and Verification.lean are byte-identical to main in all 16 worktrees, and the only new '↔ Markov' file is SelectionHorizon."
+  },
+  {
+   "id": "F3",
+   "status": "resolved",
+   "note": "`adheres_not_robust` holds at every run with no robust premise. It is stronger than the reader's end form, and its proof checks: the splice at h takes true from h on, so robustExact_coded_iff at h gives false = true. No stock declaration states that Eventually is adhered to at every run; I searched stmts.jsonl and grepped the source. `robust_not_verifiable` remains the transport of never_not_verifiable, as frozen test (2) requires. Its derivation through not_verifiable_of_adheres is told in the docstring (but see N2)."
+  },
+  {
+   "id": "F4",
+   "status": "resolved",
+   "note": "`sound_withholds_iff` and `complete_grants_iff` are the reader's end-form iffs, and both proofs check by hand. two_sided_erases still goes through agree_refutes_closed_cert at U := I × W. Its docstring now says clause 1 needs only w', clause 2 only w, and clause 3 both. I checked that clause 3 really does need both worlds. The sound side still stops at a negated form (N1)."
+  },
+  {
+   "id": "F5",
+   "status": "resolved",
+   "note": "(a) now matches Readout:\n- judges_iff_lumpedOn needs only [DecidableEq K] and a V-valued target with Eq.\n- It gives existence through firstJudge, not a decision.\n- no_judge_of_merged is the merged-pair side.\n- Deciding over the lists is said to be not stated.\n\n(b) has its pointer: 'by restriction, not stated', and SoundWithin.mono is described accurately as soundness on smaller domains."
+  },
+  {
+   "id": "F6",
+   "status": "resolved",
+   "note": "The paragraph no longer implies that a failure yields a witness pair. At the coded family, a confused pair exists exactly where some s n = true; that is example (e) in Lister.lean, and from ¬∀ n, s n = false that is exactly Markov's principle. The wording 'its failure exhibits no such pair' could read as 'there is none'. 'Does not by itself exhibit one' would be exact. The paragraph also leans on checks that do not land (N2)."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "Becoming.RobustReading.sound_withholds_iff",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The module docstring (line 26) and the theorem docstring say the fiber box is 'the greatest sound certificate' and that 'every sound certificate lies below it'. The statement does not give that. It is the negated form (∀ c sound, ¬ c o) ↔ ¬ box o, and constructively it yields only c o → ¬¬ box o, not c o → box o. Box o is a ∀, so the double negation cannot be removed without a classical step. The proof's (←) branch already contains the positive law. The complete side has no such gap: complete_grants_iff's (←) states diamond o → c o positively. End form: state the positive law, (∀ i w, box (obs i w) → R w) ∧ ∀ c, (∀ i w, c (obs i w) → R w) → ∀ o, c o → ∀ j w', obs j w' = o → R w', and obtain sound_withholds_iff as its corollary. Alternatively, keep the iff and drop 'greatest' and 'lies below it' from the telling."
+  },
+  {
+   "theorem": "Becoming.RobustReading (module docstring, lines 55–57, 61 and 100; EV17 citation, lines 65–69)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring rests three claims on 'checked in Lean for row MP; not restated here':\n- the two stock proofs reduce to the plain calibration;\n- a family reads robustly exactly where each two of its models do;\n- at the coded family, a confused pair is a negating model.\n\nThe checks live in tmp/…/lanes/robustness/Lister.lean, which does not land, so a reader of the landed module cannot run or find them. Either:\n- state the short ones (the pairwise reduction is a few lines on robustExact_iff_cross_fibers and would turn the 'contrast, told' into a theorem);\n- make the reduction claim true by proof term, by moving the calibration (N3);\n- or reword to 'follows in a few lines (not stated)'.\n\nThe citation of EV17's theorem by unlanded branch and SHA will also go stale whichever lands first, and the integrator must update it at landing."
+  },
+  {
+   "theorem": "Becoming.RobustReading.refutable_passes_at_sequences_iff_markov",
+   "kind": "placement-redundancy",
+   "severity": "medium",
+   "detail": "This theorem has no robustness content: it is Horizon's calibration at Sequences.process Bool. If it lands in a robustness leaf while Horizon.refutable_passes_iff_markov.mp and Verification.verifiable_compl_refutable_markov keep their own copies (both unchanged on main and in every worktree), the core carries the same six-line (→) argument three times. Also, a reader looking for L-17 Q47's fixed-process answer would not look in RobustReading. Landing condition: move it into Horizon (for example as a Sequences lemma), and have both stock proofs call it, as Lister.lean examples (a) and (b) show they can. RobustReading then keeps only the transport. Lane rules forbade the edit, so this is a handover to Horizon's owner or the integrator, not a defect of the lane's work."
+  },
+  {
+   "theorem": "Becoming.RobustReading.robust_not_verifiable / refutable_robust_iff_markov / adheres_not_robust",
+   "kind": "name-says-more",
+   "severity": "low",
+   "detail": "All three are stated only for the coded family `coded r.act` over Sequences.process Bool. Their names read as general laws of robust reading. robust_not_verifiable in particular reads as 'a robust reading is never verifiable', which is false for, say, a finite listed family. The plain theorem is scoped in its name (`_at_sequences_`), but these are not. Names that state the scope, such as coded_not_verifiable, refutable_coded_iff_markov and adheres_not_coded_robust, would say exactly what is proved."
+  },
+  {
+   "theorem": "Becoming.RobustReading (whole module)",
+   "kind": "size",
+   "severity": "low",
+   "detail": "The module is 291 lines against the about-120-line leaf in LANES.md. About 105 lines are the module docstring, mostly pointer lists. The code (about 185 lines) also exceeds the target, because of the reader's added end forms. Once N3 moves the calibration out, the 'In the stock' list and the Rule 2 paragraph can be compressed. each_model_exact_pool_erases is PartialReadout's channel model recast with Prop certificates, as the docstring says, and the critic's 'modify' keeps it; I do not press that point."
+  }
+ ],
+ "telling": "Becoming.RobustReading takes a target R of worlds, read through observations obs i w under a family of models i. With no axioms, it proves that one model-free decoder reads R exactly iff R agrees at any two (model, world) pairs sharing an observation; this is Kernel I's exactSummary_iff_fibers on models × worlds. For certificates of observations, every certificate sound for R under all models withholds o exactly where not every world sent to o lies in R, and every complete one grants o exactly where some world sent to o lies in R. Through the kernel bus, an observation reached from inside R under one model and from outside it under another is withheld by every sound certificate, granted by every complete one, and certified by no exact one; under two models of one bit (observation = world, or its negation) each model reads exactly, yet no sound certificate of the target or of its failure grants any observation. For the family coded by a Boolean sequence (model n negates the world where move n is true), robust reading holds iff the sequence is false throughout. So, on runs of Boolean sequences, it is Horizon's 'every test passes' reading: refutable at finite stages exactly under Markov's principle, never verifiable, and every run is approached by runs that do not read robustly. That an actual family of models meets these premises, or contains the true model, no proof gives.",
+ "verdict": "ready-with-register",
+ "summary": "I read the frozen brief and all 291 lines of RobustReading.lean as it now stands, with build-RobustReading.json (built 02:25, after the last edit at 02:24: 10 theorems, with_axioms {}, unclean []), the lister output and Lister.lean. I checked every proof by hand against the stock it calls: Kernel/Modal 100–215, Horizon 225–475, Ideals.RefutableBy.congr, Verification's verifiable_compl_refutable_markov, Readout's Judges section, and PartialReadout's laws and channel model. I confirmed that all 35 cited names exist, in stmts.jsonl or in the source. I checked EV17's theorem at b5eb20825; it is not on main. I hashed Horizon and Verification in all 16 worktrees, and they match main. A grep found no simp, decide, omega, funext, sorry, Classical or propext. I built nothing.\n\nAll six reader findings are resolved. F1 is resolved within the lane; moving the calibration into Horizon remains a landing handover. All ten statements are true as stated, with their premises visible.\n\nNew findings:\n- **N3 (medium, a landing condition).** The plain fixed-process calibration belongs in Horizon, with the two stock proofs calling it. Otherwise the core carries the (→) argument three times, and L-17 Q47's answer sits in a robustness leaf.\n- **N1 (low).** sound_withholds_iff stops at the negated form, while the telling says 'greatest sound certificate'. The positive law is the end form.\n- **N2 (low).** The docstrings cite Lean checks in tmp/Lister.lean that will not land, and an unlanded EV17 SHA that the integrator must update.\n- **N4 (low).** robust_not_verifiable, refutable_robust_iff_markov and adheres_not_robust name general laws but are stated only for the coded family.\n- **N5 (low).** The module is 291 lines against the target of about 120.\n\nTest (2) is met by proof term, one step removed, for the Markov iff; the implementer reported this as a narrowing. The full suite was not run, deliberately.\n\nVerdict: ready-with-register, provided N3 is carried to the landing."
+}

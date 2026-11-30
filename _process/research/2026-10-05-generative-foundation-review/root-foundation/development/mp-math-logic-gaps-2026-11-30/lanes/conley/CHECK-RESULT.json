@@ -1,0 +1,107 @@
+{
+ "lane": "conley",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "resolved",
+   "note": "split_of_apartness is entry_split at the target ¬¬Returns T, decided by notReturnsDecided. Its strict clause goes through ¬¬¬R ↔ ¬R. The old 'open' sentence is gone. The docstring now says that decided apartness suffices on a listed type, that WEM is necessary, that whether the Prop forms suffice is not settled, and that without a list neither decision suffices (Nat, succ_no_split)."
+  },
+  {
+   "id": "F2",
+   "status": "resolved",
+   "note": "The bounded form is entry_split_iff, for any decided absorbing target. Its backward direction calls orbit_reaches_iff_variant. The unbounded form is meets_iff_falls (no absorbing premise) and entry_split_iff_eventually (the first entry, found by firstFrom over Onward.acc_below). The Returns case is split_iff_enters, with no list. Pred.split shows a split with no list."
+  },
+  {
+   "id": "F3",
+   "status": "resolved",
+   "note": "no_fall_off_return assumes only the fall and calls falls_not_recurring. succ_no_split, in its frozen form, calls it."
+  },
+  {
+   "id": "F4",
+   "status": "resolved",
+   "note": "split_needs_wem drops the never-rising clause. The frozen form follows from it in one line but is not written out."
+  },
+  {
+   "id": "F5",
+   "status": "resolved",
+   "note": "returnRank_bound chains: returnRank ≤ the number of reached non-returning configurations ≤ the number of non-returning configurations < |all|. So < |all| follows by transitivity. Chain4.bound_attained checks this by decide (3 = 3 = 3). The frozen clause ≤ |all| is kept verbatim."
+  },
+  {
+   "id": "F6",
+   "status": "resolved",
+   "note": "split_enters was removed. Its content is the backward direction of entry_split_iff and meets_iff_falls, which call orbit_reaches_iff_variant. The RenewalBound import was dropped."
+  },
+  {
+   "id": "F7",
+   "status": "resolved",
+   "note": "level_where_undone holds for any Process with no list and no decision, by Invariant.reach. level_where_returns, reachCount_component and the level half of reach_along call it, as calls.out confirms."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "no_zero_split_of_lost is the general witness, with no mono, no list and no decision. Fork3.no_zero_split is its case at q. See the new findings for its heading and its iff."
+  },
+  {
+   "id": "F9",
+   "status": "resolved",
+   "note": "The local countTrue is gone and the core «计» is used instead. The universe-lifted copies count_mono and count_lt remain; see the new findings."
+  },
+  {
+   "id": "F10",
+   "status": "resolved",
+   "note": "The sentence is now limited to the core stock (stmts.jsonl). It names RealFeedback (lyapunov_step, lyapunov_contraction, lyapunov_geometric_bound, under L/systems-complexity/analysis) and the Lyapunov weight in WillemsDissipative. I checked that both exist."
+  },
+  {
+   "id": "F11",
+   "status": "resolved",
+   "note": "reachB_iff cites Branching.reach_iff_leads. reach_decided is reach_decided_listed without its returns premise, with the DecidableEq trade stated. The 'generalizes' wording in reachB_iff's own docstring still leaves out that trade; see the new findings."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "section heading 'On a branching process the zero clause needs determinism' (above no_zero_split_of_lost)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The theorem needs only one returning configuration with a step that cannot be undone. Determinism rules such a step out, but determinism is not needed for the zero clause. A branching process in which every step from a returning configuration can be undone has a zero split (next finding). The module bullet itself is worded correctly ('does not carry over to every branching process'). Retitle the heading, for example: 'Where a returning configuration has a step that cannot be undone'."
+  },
+  {
+   "theorem": "no_zero_split_of_lost",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The exact condition is in reach, argued on paper and not built. Take listed S with decided equality and decided steps. A reading V exists that falls along each step exactly where ¬Reach P y x and is 0 exactly on Branching.Returns, exactly when every step from a returning configuration can be undone. The 'only if' direction is no_zero_split_of_lost, with reach decided. For 'if', take V x := «计» of the listed z with Reach P x z ∧ ¬(Reach P z x ∧ Returns z). Zero clause: under the premise, every configuration reached from a returning x returns and reaches back to x (induction along the path), so the set is empty; a non-returning x is in its own set. Fall: the set at y is contained in the set at x, and x is in its set but not in y's, which gives count_lt. Level: x and y that reach each other have the same set. At Law.process T the premise holds, because a returning configuration's only step can be undone. That would make returning_split's ∃-form, with its zero clause, a case of the relational split. This finishes the join the critic asked for ('returning_split as its case'), which law_split makes only without the zero clause."
+  },
+  {
+   "theorem": "reachB_iff (docstring)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says reachB_iff 'generalizes Branching.reach_iff_leads'. But reachB_iff carries the section's [DecidableEq S] (reachB uses decide (x = z)), and reach_iff_leads does not: leadsWithin uses only edge (Junctures.lean:190). So it drops `returns` in exchange for decided equality, as reach_decided's docstring already says. The two docstrings should use the same wording."
+  },
+  {
+   "theorem": "firstFrom / firstFrom_first",
+   "kind": "other",
+   "severity": "low",
+   "detail": "firstFrom is a second definition of Onward.searchFrom's search, with `if` in place of `match`. The first-place property could be proved of (Onward.searchFrom p acc).1, leaving one search in the core under rule 4. The implementer discloses this (doubt 1). It is a fold for landing, not an error."
+  },
+  {
+   "theorem": "count_mono / count_lt (and returnRank_bound's docstring)",
+   "kind": "already-in-stock",
+   "severity": "low",
+   "detail": "Their bodies are Continuity.count_le_count and count_lt_count (BalanceRegions.lean:157,164, variable {R : Type}), lifted to S : Type u. Since a lane may not edit stock, the copies are the lighter choice there. At landing, generalize BalanceRegions' R to Type u if its other theorems allow, then drop the copies. Also, returnRank_bound's docstring cites Continuity.count_lt_count, but the proof calls the local count_lt (see calls.out)."
+  },
+  {
+   "theorem": "split_iff_enters (docstring) and the module bullet 'A determined law splits exactly where every course comes back'",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "'Every course comes back' and 'every course returns within n steps' read as a course coming back to its own start. The statement is that every course meets a returning configuration (within n steps). The next sentence of each docstring says this correctly; the bolded lead and the bounded-form clause should say it too."
+  },
+  {
+   "theorem": "zero_split_decides",
+   "kind": "other",
+   "severity": "low",
+   "detail": "The name says 'split', but the premise is the zero clause alone (∀ T, ∃ V, V x = 0 ↔ Returns T x), with no fall clause. The docstring says this ('the third clause of returning_split alone'). A name such as zero_level_decides would match the statement."
+  }
+ ],
+ "telling": "Under a determined law T, any reading into Nat that never rises along steps is level wherever a step can be undone. This holds for any process, with no list and no decision (level_where_undone; level_where_returns is its case). With returning decided, T has a reading that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration (split_iff_enters). With decided equality and every configuration listed, that reading is returnRank, the first step to a returning configuration, and it is at most the number of reached non-returning configurations (returning_split, returnRank_bound). Counting on (Nat.succ) has no such reading, although Nat has decided equality (succ_no_split, by falls_not_recurring). A split of every law on a type implies weak excluded middle on equality, and on a listed type decided apartness suffices (split_needs_wem, split_of_apartness). For a process on listed configurations with decided equality and decided steps, the number of configurations reached never rises and falls exactly on the steps that cannot be undone (reach_split), and the deterministic ∃-split is its case (law_split). There is no topology, no chain recurrence and no separation of components, so this is not Conley's theorem.",
+ "verdict": "ready-with-register",
+ "summary": "All eleven of the first reader's findings are resolved, the module holds as read, and nothing I found blocks landing. The new findings are six docstring and naming points plus one result left one step short.\n\nWhat I read: all 973 lines of overlay/Becoming/ConleySplit.lean, the frozen brief (BRIEF.md, FREEZE.md, the conley line of LANES.md, and the Conley items of SCOUT.json and CRITIC.json), Calls.lean with calls.out, and the build files. I built and ran no Lean.\n\nBuild evidence:\n- The file's sha256 is 1440807f…, the same file that run 11 built.\n- build-ConleySplit.json and run11.out agree: 61 theorems, `unclean: []`, `with_axioms: {}`.\n- Calls: every 'calls' entry in the implementer's report matches calls.out. So does each stock law a docstring says a proof calls, except returnRank_bound's citation of Continuity.count_lt_count (new finding 5).\n- Imports: all imported modules are tracked on main.\n- Forbidden content: no sorry, axiom or Co-Authored line.\n\nStock checks:\n- I read the stock statements the proofs rely on: hitTime and its lemmas, orbit_reaches_iff_variant, returning_absorbing, enters_returning_within, returns_iff_reachable_count, falls_not_recurring, reach_iff_leads, leadsWithin, not_returns_iff_loses, Onward.Later, acc_below and searchFrom, Continuity.count_le_count and count_lt_count, «计», count_add_not and count_pos_of_mem.\n- Grepping stmts.jsonl by shape found no stock copy of meets_iff_falls or law_returns_iff_reach.\n\nFrozen items: returning_split, level_where_returns, succ_no_split and returnRank match the critic's amended statements. split_needs_wem is a strict strengthening of it; the frozen form follows in one line but is not written out. Test (f) is a decide check whose values were fixed before the build.\n\nNew findings, all low:\n1. The heading 'the zero clause needs determinism' overclaims. The obstruction needs only a returning configuration with a step that cannot be undone.\n2. The exact condition for that obstruction is in reach, argued on paper but not built. A relational zero split exists exactly when every step from a returning configuration can be undone. The witness is the count of reached configurations that do not both lead back and return. This would also make returning_split's ∃-form a case of the relational split.\n3. reachB_iff's docstring says it 'generalizes' reach_iff_leads without naming the DecidableEq it adds.\n4. firstFrom repeats Onward.searchFrom's search; fold it at landing.\n5. count_mono and count_lt are universe-lifted copies of the Continuity lemmas, and returnRank_bound cites the stock lemma while the proof calls the copy.\n6. The wording 'every course comes back' should say 'meets a returning configuration'.\n7. zero_split_decides is named as if its premise were a split; it is the zero clause alone.\n\nPoints 1, 3, 6 and 7 change only words and can be fixed in the landing edit. Points 2, 4 and 5 go in the register. The full suite was deliberately not run, and this read is not a full pass."
+}

@@ -48,9 +48,9 @@
       "mathlib": false,
       "axiom_policy": "zero-axiom",
       "freeze_policy": "health-audited-refactorable",
-      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (498 closure modules, 477 core).",
-      "closure_count": 498,
-      "core_count": 477
+      "description": "Full 0-axiom Init-only discrete relational spine and instance/application ring (525 closure modules, 504 core).",
+      "closure_count": 525,
+      "core_count": 504
     },
     "L0-universal": {
       "package": "BecomingUniversal",
@@ -120,12 +120,13 @@
         "FreeEnergy",
         "EntropyProduction",
         "Representation",
-        "SlowingDown"
+        "SlowingDown",
+        "DualGluing"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "additive-bridge",
-      "description": "Applied domain translations (free energy, linear blankets, entropy production, frequency representation, slowing down).",
+      "description": "Applied domain translations (free energy, linear blankets, entropy production, frequency representation and Perron certificates, slowing down and the fold, gluing by dual witnesses).",
       "modules": [
         "FreeEnergyReals",
         "ExpectedFreeEnergyReals",
@@ -133,7 +134,10 @@
         "LinearBlankets",
         "EntropyProduction",
         "Representation",
-        "SlowingDown"
+        "Representation.Perron",
+        "SlowingDown",
+        "FoldBifurcation",
+        "DualGluing"
       ]
     },
     "bridges-legacy": {

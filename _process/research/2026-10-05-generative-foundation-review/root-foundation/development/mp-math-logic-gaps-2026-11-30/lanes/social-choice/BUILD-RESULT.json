@@ -1,0 +1,220 @@
+{
+ "lane": "social-choice",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/social-choice/overlay/Becoming/StrategyProof.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/social-choice/overlay/Becoming/RightsAndUnanimity.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/social-choice/overlay/Becoming/ArrowAggregation.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/social-choice/build-StrategyProof.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/social-choice/build-RightsAndUnanimity.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/social-choice/t4_enumeration.py",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/social-choice/t4_enumeration.log",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/social-choice/ProofUses.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/social-choice/proof-uses.txt"
+ ],
+ "modules": [
+  "Becoming.StrategyProof",
+  "Becoming.RightsAndUnanimity"
+ ],
+ "theorems": [
+  {
+   "name": "Becoming.StrategyProof.gibbard_satterthwaite",
+   "module": "Becoming.StrategyProof",
+   "statement": "[DecidableEq A], x y z pairwise distinct, f : Choice (Fin (m+1)) A onto and StrategyProof (agree-off-one-voter form) → ∃ v, Dictator f v",
+   "calls": "Becoming.ArrowAggregation.arrow (direct); ArrowAggregation.lexRule via refine, lex_view via refine_view/refine_views"
+  },
+  {
+   "name": "Becoming.StrategyProof.strategyProof_iff_byUpdate",
+   "module": "Becoming.StrategyProof",
+   "statement": "[DecidableEq V] (v₀ : V) f : StrategyProof f ↔ StrategyProofByUpdate f ∧ Extensional f",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.StrategyProof.strategyProof_iff_monotone",
+   "module": "Becoming.StrategyProof",
+   "statement": "[DecidableEq A] f : Choice (Fin (m+1)) A : StrategyProof f ↔ Monotone f (Maskin monotonicity)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.StrategyProof.monotone_of_strategyProof",
+   "module": "Becoming.StrategyProof",
+   "statement": "StrategyProof f → Monotone f, on Fin (m+1) voters, one voter at a time",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.StrategyProof.strategyProof_of_monotone",
+   "module": "Becoming.StrategyProof",
+   "statement": "[DecidableEq A] [DecidableEq V] Monotone f → StrategyProof f",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.StrategyProof.choice_congr_views",
+   "module": "Becoming.StrategyProof",
+   "statement": "StrategyProof f, profiles with equal view per voter on every pair → f P = f Q",
+   "calls": "ArrowAggregation.view_gt"
+  },
+  {
+   "name": "Becoming.StrategyProof.pareto_of_onto",
+   "module": "Becoming.StrategyProof",
+   "statement": "StrategyProof f, Onto f, every voter ranks s strictly above t at P → f P ≠ t",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.StrategyProof.welfare_pareto",
+   "module": "Becoming.StrategyProof",
+   "statement": "the welfare rule induced by an onto strategy-proof rule meets ArrowAggregation.Pareto",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.StrategyProof.welfare_iia",
+   "module": "Becoming.StrategyProof",
+   "statement": "the induced welfare rule meets ArrowAggregation.IIA",
+   "calls": "ArrowAggregation.lex_view (via refine_view), view_swap"
+  },
+  {
+   "name": "Becoming.StrategyProof.pairChoice_strategyProof",
+   "module": "Becoming.StrategyProof",
+   "statement": "∀ x y, StrategyProof (pairChoice x y) (three-voter majority between x and y)",
+   "calls": "Becoming.total_le"
+  },
+  {
+   "name": "Becoming.StrategyProof.two_outcomes_wall",
+   "module": "Becoming.StrategyProof",
+   "statement": "on Bool: Onto ∧ StrategyProof ∧ ∀ v, ¬ Dictator for pairChoice true false",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.StrategyProof.range_two_wall",
+   "module": "Becoming.StrategyProof",
+   "statement": "on Place: StrategyProof ∧ ¬ Onto ∧ ∀ v, ¬ Dictator for pairChoice a b",
+   "calls": "ArrowAggregation.scores"
+  },
+  {
+   "name": "Becoming.StrategyProof.randomDictatorship_sd_strategyProof",
+   "module": "Becoming.StrategyProof",
+   "statement": "P, Q agreeing off i: rdMass m Q (upper (P i).ballot c) ≤ rdMass m P (upper (P i).ballot c)",
+   "calls": "Becoming.total_le, Becoming.finBelow"
+  },
+  {
+   "name": "Becoming.StrategyProof.randomDictatorship_unanimous",
+   "module": "Becoming.StrategyProof",
+   "statement": "all tops equal a → rdMass m P {a} = m + 1",
+   "calls": "Becoming.total_congr, total_ones, length_finBelow"
+  },
+  {
+   "name": "Becoming.StrategyProof.randomDictatorship_shared",
+   "module": "Becoming.StrategyProof",
+   "statement": "two voters with different tops → ∀ a, rdMass m P {a} < m + 1",
+   "calls": "Becoming.total_lt_of_mem, mem_finBelow, total_ones"
+  },
+  {
+   "name": "Becoming.StrategyProof.median_nearer",
+   "module": "Becoming.StrategyProof",
+   "statement": "3 voters, set points on ds, s and s' agree off v → medianAt unchanged on ds ∨ Optimum.Nearer ds (s v) (medianAt s) (medianAt s')",
+   "calls": "Becoming.Regulation.Between.gap_falls, Between.stays, Becoming.Decided.exists_mem"
+  },
+  {
+   "name": "Becoming.StrategyProof.median_strategyProof",
+   "module": "Becoming.StrategyProof",
+   "statement": "same premises → unchanged ∨ ∀ better, Optimum.Nearing ds (s v) better → better (medianAt s) (medianAt s')",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.StrategyProof.median_unanimous / median_outvoted",
+   "module": "Becoming.StrategyProof",
+   "statement": "three equal reports give that report; each voter is outvoted at some profile at every condition",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.RightsAndUnanimity.pareto_and_two_spheres_cycle",
+   "module": "Becoming.RightsAndUnanimity",
+   "statement": "Chains prefers, WeakPareto F, i ≠ j, x ≠ y, z ≠ w, DecisiveOver F i x y, DecisiveOver F j z w → ∃ P a, «及» (F P) a a",
+   "calls": "Becoming.«及», Becoming.mem_cons_cases"
+  },
+  {
+   "name": "Becoming.RightsAndUnanimity.pareto_and_two_spheres_no_choice",
+   "module": "Becoming.RightsAndUnanimity",
+   "statement": "same premises → ∃ P menu, menu ≠ [] ∧ ∀ a, ¬ Undominated menu (F P) a",
+   "calls": "Becoming.Undominated"
+  },
+  {
+   "name": "Becoming.RightsAndUnanimity.exists_undominated_of_acyclic",
+   "module": "Becoming.RightsAndUnanimity",
+   "statement": "nonempty listed menu, better weakly decided on it, «无环» (Among menu better) → ∃ a, Undominated menu better a; Becoming.exists_undominated is its case (example, via acyclic_of_transitive)",
+   "calls": "Becoming.Decided.exists_mem, Becoming.revisits_within, Becoming.le_dest"
+  },
+  {
+   "name": "Becoming.RightsAndUnanimity.scores_chains",
+   "module": "Becoming.RightsAndUnanimity",
+   "statement": "[DecidableEq A] Chains byScore (score ballots hold chains of 2–4 distinct alternatives)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.RightsAndUnanimity.one_sphere_wall",
+   "module": "Becoming.RightsAndUnanimity",
+   "statement": "copying i's scores: WeakPareto ∧ DecisiveOver i x y ∧ ∀ P, «无环» (F P)",
+   "calls": "Becoming.«无环»"
+  },
+  {
+   "name": "Becoming.RightsAndUnanimity.no_pareto_wall",
+   "module": "Becoming.RightsAndUnanimity",
+   "statement": "¬(same unordered pair) → spheres-only rule: DecisiveOver i x y ∧ DecisiveOver j z w ∧ ∀ P, «无环» (F P)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.RightsAndUnanimity.acyclic_two_edges",
+   "module": "Becoming.RightsAndUnanimity",
+   "statement": "two relations each relating at most one ordered pair, irreflexive, never reversed by the other → «无环» of their union",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.RightsAndUnanimity.sen_premises_met",
+   "module": "Becoming.RightsAndUnanimity",
+   "statement": "Pareto ∪ i's sphere ∪ j's sphere on score ballots meets WeakPareto and both DecisiveOver",
+   "calls": ""
+  }
+ ],
+ "build": {
+  "runs": 7,
+  "unclean": "[] for Becoming.StrategyProof and Becoming.RightsAndUnanimity (last build: build-*.json)",
+  "with_axioms": "{} for both modules (StrategyProof 114 declarations, RightsAndUnanimity 41)",
+  "theorem_count": 108,
+  "mathlib_clean": "n/a: no Mathlib-side file in this lane"
+ },
+ "tests": [
+  {
+   "test": "T1 scratch build of both modules",
+   "result": "passed",
+   "why": "unclean [] and with_axioms {} for Becoming.StrategyProof (75 theorems) and Becoming.RightsAndUnanimity (33 theorems)"
+  },
+  {
+   "test": "T2 proof terms (lister proof-uses.txt)",
+   "result": "passed",
+   "why": "gibbard_satterthwaite's term calls ArrowAggregation.arrow directly; lexRule and lex_view are reached one level down through refine and refine_view/refine_views, not in GS's own term. Sen as amended: no Frontier or ShownOrder call demanded; one explicit profile and cycle. exists_undominated_of_acyclic reaches Decided.exists_mem and revisits_within; exists_undominated's transitive form is derived from it in a compiled example"
+  },
+  {
+   "test": "T3 frozen statements and both-way iffs",
+   "result": "passed",
+   "why": "strategyProof_iff_byUpdate and strategyProof_iff_monotone proved both ways with empty axiom report; GS docstring names the agree-off form; definitions as frozen"
+  },
+  {
+   "test": "T4 independent Python enumeration",
+   "result": "passed",
+   "why": "2 voters x 3: 17 SP rules = 17 Monotone rules, exactly 2 onto SP, both dictatorships, 12 SP non-dictatorial of range 2; pairChoice walls; random dictatorship SD bound, 2 and 3 voters; median_nearer exhaustive on 1 and 2 conditions; Sen walls. Before any build, the Sen ballot range was widened: scores 0..2 cannot hold a four-chain"
+  },
+  {
+   "test": "T5 Sen premises not vacuous",
+   "result": "met-by-construction",
+   "why": "sen_premises_met and a Fin 4 example apply the theorem; the critic called it hygiene"
+  },
+  {
+   "test": "Walls: one_sphere_wall, no_pareto_wall",
+   "result": "passed",
+   "why": "both built: each premise of Sen is needed"
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "Taken:\n- The acyclic-menu law (exists_undominated_of_acyclic). Becoming.exists_undominated is its case.\n- The median restated on SetPointOptimum's Nearing/Nearer, through Regulation.Between.gap_falls, for several conditions.\n- The Muller–Satterthwaite converse (strategyProof_iff_monotone).\n- total_le as the whole random-dictatorship bound.\n- The second wall, no_pareto_wall.\n\nLeft:\n- «相由则俱有» is cited, not called. It refutes acyclicity but does not give the explicit cycle the existential needs.\n- PersistingChoices.accorded_containing_iff, a wrap the critic said not to build.\n- Telling row WD before the build. This lane may write only in its folder, so the coordinator must tell WD.\n\nCut, as the critic decided: manipulable_of_not_dictator (now said in GS's docstring), pareto_and_two_spheres_no_strict_order and the frontier_exists conjunct. Gibbard 1977's full characterization stays a telling.",
+ "stacked_on": "overlay/Becoming/ArrowAggregation.lean = git show 521e0815b:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ArrowAggregation.lean, unedited, sha256 c923f9aad0a38d5c233bcc3fa54d41f583bb1fe6c7cb3be38a3467650247571c. Only Becoming.StrategyProof imports it; RightsAndUnanimity imports main modules only.",
+ "doubts": "- GS can land only with or after row WD's batch. It adds Ballot, one more order type beside WD's WO.\n- T2 for GS holds directly for arrow only. lexRule and lex_view are one level down.\n- exists_undominated as a case is shown by an unnamed example (FREEZE rule 4), so no lister sees it.\n- Small departures from the frozen text:\n  - pairChoice counts through `tally` over an explicit voter list, the same as `total [0,1,2]`.\n  - scores_chains uses `byScore`, a reducible abbreviation of the frozen lambda.\n  - no_pareto_wall drops the unused [DecidableEq A], which makes it stronger.\n  - The median uses CoreHelpers natMax/natMin, definitionally Nat's max/min.\n- The median covers three voters only.\n- Checks run: scratch builds, one lister run, the Python T4. The full suite was deliberately not run.",
+ "report": "Both modules build clean in the core: unclean [] and with_axioms {} (75 + 33 theorems). No frozen statement turned out false.\n\n**Becoming.StrategyProof** (stacked on WD's ArrowAggregation at 521e0815b):\n- `gibbard_satterthwaite`: with three distinct alternatives in A, every onto rule on strict ballots of Fin (m+1) voters that is strategy-proof in the agree-off-one-voter form has a dictator.\n- How it is derived from Arrow: the rule induces a weak order, `a` at least `b` when the rule picks `a` once `a` and `b` are lifted to the top of every ballot. Weak ballots are made strict by WD's `lexRule` with one fixed ballot. The induced rule meets Pareto and IIA, so `arrow` (called directly) gives a voter who also dictates the choice rule.\n- On the way:\n  - `strategyProof_iff_byUpdate`: the agree-off form is the single-update form plus extensionality.\n  - `strategyProof_iff_monotone`: strategy-proof exactly when Maskin-monotone.\n  - `choice_congr_views` and `pareto_of_onto`.\n- Walls: majority between two alternatives shows both premises are needed (`two_outcomes_wall`, `range_two_wall`).\n- Random dictatorship: no voter gains in stochastic dominance by misreporting, by one `total_le`.\n- Median of three reported set points: a report that changes the outcome leaves an outcome every `Optimum.Nearing` order of the voter's set point ranks below the sincere one (`median_nearer` / `median_strategyProof`, through `Regulation.Between.gap_falls`). It is onto and no voter dictates.\n\n**Becoming.RightsAndUnanimity** (imports only main modules, so it can land on its own):\n- Sen (`pareto_and_two_spheres_cycle`, `_no_choice`): weak Pareto plus two voters each decisive over a pair give, at an explicit profile, a 2-, 3- or 4-cycle and a nonempty menu with no undominated member. No transitivity or IIA is assumed; ballots need only chains of 2–4 alternatives (`scores_chains`).\n- Walls: `one_sphere_wall`, and `no_pareto_wall` through `acyclic_two_edges`, show each premise is needed.\n- `exists_undominated_of_acyclic`: a weakly decided relation with no cycle among the menu's members has an undominated member, by `Decided.exists_mem` and `revisits_within`. Becoming.exists_undominated is its case (compiled example), so Sen's menu is exactly where that law's acyclicity fails.\n\n**Tests:**\n- T1–T4 passed. T2 holds by the lister in proof-uses.txt: arrow is direct in GS's term, lexRule and lex_view one level down.\n- T5 is met by construction.\n- The Python T4 matches the counts: 2 onto strategy-proof rules, both dictatorships; 17 strategy-proof rules = 17 monotone rules.\n\n**Cost:** 7 Lean runs (6 scratch builds, 1 lister run). The full suite was deliberately not run.\n\n**For the coordinator:** tell row WD that GS is stacked on WD2b, and that `RightsAndUnanimity` closes the \"Paretian liberal (Sen)\" absent line its crosswalk edit leaves."
+}

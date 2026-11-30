@@ -1,0 +1,67 @@
+import Lean
+import Becoming.StrategyProof
+import Becoming.RightsAndUnanimity
+
+/-! T2 of lane social-choice (row MP): the constants each named proof term uses. `direct` follows only
+Lean's auxiliary declarations under the theorem's own name (as `AllProofHeads.lean` of row DJ does);
+`within` also follows every declaration of the lane's two modules, so it shows which stock or row-WD
+law the proof reaches through the lane's own lemmas and definitions. -/
+
+open Lean
+
+def valueOf (ci : ConstantInfo) : Option Expr :=
+  match ci with
+  | .thmInfo t => some t.value
+  | .defnInfo d => some d.value
+  | .opaqueInfo o => some o.value
+  | _ => none
+
+partial def usedBy (env : Environment) (n : Name) (follow : Name → Bool) : NameSet :=
+  let rec go (todo : List Name) (seen out : NameSet) : NameSet :=
+    match todo with
+    | [] => out
+    | c :: rest =>
+      if seen.contains c then go rest seen out else
+      let seen := seen.insert c
+      match (env.find? c).bind valueOf with
+      | none => go rest seen out
+      | some v =>
+        let (more, out) := v.getUsedConstants.foldl (init := (rest, out))
+          fun (acc : List Name × NameSet) u =>
+            if u != n && (n.isPrefixOf u || follow u) then (u :: acc.1, acc.2.insert u)
+            else (acc.1, acc.2.insert u)
+        go more seen out
+  go [n] {} {}
+
+def lane (u : Name) : Bool :=
+  (`Becoming.StrategyProof).isPrefixOf u || (`Becoming.RightsAndUnanimity).isPrefixOf u
+
+def stock (u : Name) : Bool := (`Becoming).isPrefixOf u && !lane u
+
+#eval show CoreM Unit from do
+  let env ← getEnv
+  let names := [`Becoming.StrategyProof.gibbard_satterthwaite,
+    `Becoming.StrategyProof.gibbard_satterthwaite_range,
+    `Becoming.StrategyProof.onRange_strategyProof, `Becoming.StrategyProof.onRange_onto,
+    `Becoming.StrategyProof.welfare_iia, `Becoming.StrategyProof.refine_view,
+    `Becoming.StrategyProof.refine, `Becoming.StrategyProof.strategyProof_iff_monotone,
+    `Becoming.StrategyProof.strategyProof_iff_byUpdate,
+    `Becoming.StrategyProof.randomDictatorship_sd_strategyProof,
+    `Becoming.StrategyProof.randomDictatorship_wall,
+    `Becoming.StrategyProof.pairChoice_strategyProof,
+    `Becoming.StrategyProof.range_two_wall,
+    `Becoming.StrategyProof.median_nearer,
+    `Becoming.StrategyProof.median_strategyProofOn,
+    `Becoming.RightsAndUnanimity.pareto_and_two_spheres_cycle,
+    `Becoming.RightsAndUnanimity.pareto_and_two_spheres_no_choice,
+    `Becoming.RightsAndUnanimity.cycle_menu,
+    `Becoming.RightsAndUnanimity.exists_undominated_of_acyclic,
+    `Becoming.RightsAndUnanimity.acyclic_of_choosable,
+    `Becoming.RightsAndUnanimity.choosable_of_acyclic,
+    `Becoming.RightsAndUnanimity.acyclic_iff_choosable,
+    `Becoming.RightsAndUnanimity.one_sphere_wall,
+    `Becoming.RightsAndUnanimity.no_pareto_wall]
+  for n in names do
+    let direct := (usedBy env n (fun _ => false)).toList.filter (fun u => (`Becoming).isPrefixOf u)
+    let within := (usedBy env n lane).toList.filter stock
+    IO.println s!"{n}\n  direct: {direct.map toString}\n  stock reached: {within.map toString}"

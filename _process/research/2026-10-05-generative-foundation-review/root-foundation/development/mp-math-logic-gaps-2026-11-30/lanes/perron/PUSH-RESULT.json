@@ -1,0 +1,280 @@
+{
+ "lane": "perron",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/perron/overlay/Becoming/ShareMixing.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/perron/PerronCertificate.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/perron/build-ShareMixing.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/perron/build-PerronCertificate.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/perron/ListerShareMixing.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/perron/lister-ShareMixing.txt"
+ ],
+ "modules": [
+  "Becoming.ShareMixing (core, overlay)",
+  "Becoming.Representation.Perron (Mathlib side, PerronCertificate.lean)"
+ ],
+ "theorems": [
+  {
+   "name": "pool_gap",
+   "module": "Becoming.ShareMixing",
+   "statement": "Gap (u.c*v.o)(v.c*u.o) e → Gap (x.c*y.o)(y.c*x.o) g → the cross products of pool x, pool y differ by exactly e*g",
+   "calls": "ClosedCapture.Drawn.cross (via pool_cross_left/right); Drawn.rearrange_eq (via gap_mul → cross_kept)"
+  },
+  {
+   "name": "pool_kept / pool_spread_eq / course_gap",
+   "module": "Becoming.ShareMixing",
+   "statement": "signed determinant law; exact spread identity spread(pool x,pool y) = 2*(alike part) + crossSum*spread x y; along courses gap e^t*g and g*crossSum^t ≤ spread_t",
+   "calls": "Drawn.cross, Drawn.rearrange_eq; pool_gap"
+  },
+  {
+   "name": "factor_lt_one_iff / one_step_factor_sharp",
+   "module": "Becoming.ShareMixing",
+   "statement": "e < crossSum ↔ 0 < u.c ∧ 0 < v.c; for every c/d below e/crossSum some pair ⟨0,1⟩,⟨n,1⟩ has one-step gap over spread above c/d",
+   "calls": "pool_gap"
+  },
+  {
+   "name": "pool_pool / two_step_factor / uniform_forgetting",
+   "module": "Becoming.ShareMixing",
+   "statement": "two steps are one step of (pool u v u, pool u v v), factor e*e below its cross sum where 0 < v.c; then ∀ N x y g, Gap → N*(e^T*g) ≤ spread at T = 2N(e*e+1)",
+   "calls": "FreeEnergyCounting.bernoulli (via bernoulli_floor), pool_gap, factor_lt_one_iff, course_gap"
+  },
+  {
+   "name": "no_return_keeps_gap / forgets_iff",
+   "module": "Becoming.ShareMixing",
+   "statement": "(∀ N ∃ T, every pair has N*gap_T ≤ spread_T) ↔ (0 < v.carrier ∨ u.carrier = 0); at v.c = 0 < u.c the courses from ⟨1,1⟩,⟨0,1⟩ keep gap = spread > 0",
+   "calls": "uniform_forgetting, course_gap, Gap.unique"
+  },
+  {
+   "name": "bracketed",
+   "module": "Becoming.ShareMixing",
+   "statement": "order.le v u → course v t ≤ course x (t+1) ≤ course u t in share",
+   "calls": "Drawn.pool_mono (via course_mono), Law.orbit_shift"
+  },
+  {
+   "name": "bracket_width (was bracket_closes)",
+   "module": "Becoming.ShareMixing",
+   "statement": "the bracket (course u t, course v t) has gap e^(t+1) and spread ≥ crossSum^(t+1)",
+   "calls": "gap_along (→ pool_gap), course_spread"
+  },
+  {
+   "name": "bracket_factor_lt_one_iff (new)",
+   "module": "Becoming.ShareMixing",
+   "statement": "order.le v u → Gap rule e → (e < crossSum u v ↔ 0 < v.carrier)",
+   "calls": "factor_lt_one_iff"
+  },
+  {
+   "name": "run_eq_course / balance_eigen / balance_course",
+   "module": "Becoming.ShareMixing",
+   "statement": "0<m,w,d → Mutation.run k m w c d t = course ⟨k,m⟩⟨0,w⟩⟨c,d⟩ t; ⟨s,m⟩ is carried to (w+s)·⟨s,m⟩",
+   "calls": "Reproduction.Mutation.run (by definition)"
+  },
+  {
+   "name": "mutation_below / mutation_above / mutation_deviation (new, unrestricted)",
+   "module": "Becoming.ShareMixing",
+   "statement": "k = w+s, any counts: s*d = c*m+g (resp. c*m = s*d+g, resp. Gap) gives the same at t with w^t*g",
+   "calls": "induction on Reproduction.Mutation.run"
+  },
+  {
+   "name": "mutation_deviation_through_pool (join witness)",
+   "module": "Becoming.ShareMixing",
+   "statement": "mutation_deviation at 0<m,w,d, derived through the pool",
+   "calls": "run_eq_course, course_gap (→ pool_gap), balance_course"
+  },
+  {
+   "name": "mutation_below_through_pool / below_always_through_pool (join witnesses)",
+   "module": "Becoming.ShareMixing",
+   "statement": "signed form through pool_kept; the stock Mutation.below_always statement at k=w+s, 0<m,w,d",
+   "calls": "course_kept → pool_kept, run_parts"
+  },
+  {
+   "name": "mutation_converges (restated)",
+   "module": "Becoming.ShareMixing",
+   "statement": "k=w+s, 0<s, 0<w, c*m+s*d ≤ q*(c*m) → ∀ t ≥ w*N*q, ∀ g', Gap (run.1*m)(s*run.2) g' → N*g' ≤ run.1*m + s*run.2",
+   "calls": "mutation_deviation, Gap.unique, deviation_floor (FreeEnergyCounting.bernoulli via pow_floor)"
+  },
+  {
+   "name": "mutation_not_uniform (new)",
+   "module": "Becoming.ShareMixing",
+   "statement": "k=w+s, 0<s,w,m → ∀ T ∃ d g', Gap at T from ⟨1,d⟩ is g' and run.1*m + s*run.2 < 2*g'",
+   "calls": "mutation_below, run_fst"
+  },
+  {
+   "name": "select_keeps_gap",
+   "module": "Becoming.ShareMixing",
+   "statement": "selection by g multiplies both cross products by g.c*g.o (near-definitional)",
+   "calls": ""
+  },
+  {
+   "name": "selectThenMix_up / selectThenMix_down (new)",
+   "module": "Becoming.ShareMixing",
+   "statement": "∀ x, 2*x.o ≤ x.c → ∀ t, 2*(orbit (selectThenMix 4) x t).o ≤ (…).c; and the mirror",
+   "calls": ""
+  },
+  {
+   "name": "selectThenMix_keeps_apart / selectThenMix_cross",
+   "module": "Becoming.ShareMixing",
+   "statement": "corollaries at ⟨2,1⟩ and ⟨1,2⟩: sides kept, cross ratio ≥ 4 for ever",
+   "calls": "selectThenMix_up, selectThenMix_down"
+  },
+  {
+   "name": "mixing_alone_forgets / fixed_symmetric_keeps_side_and_forgets",
+   "module": "Becoming.ShareMixing",
+   "statement": "pool ⟨4,1⟩⟨1,4⟩ forgets uniformly and drops below cross ratio 4 in one step; pool ⟨2,1⟩⟨1,2⟩ keeps xo<xc for ever, forgets, ⟨3,1⟩↦⟨7,5⟩, ⟨2,1⟩↦⟨5,4⟩",
+   "calls": "uniform_forgetting"
+  },
+  {
+   "name": "no_share_kept_golden",
+   "module": "Becoming.ShareMixing",
+   "statement": "under pool ⟨2,1⟩⟨1,1⟩ no population keeps its share",
+   "calls": ""
+  },
+  {
+   "name": "le_rate_of_profile (generalized) / eigen_le_rate (new)",
+   "module": "Becoming.Representation.Perron",
+   "statement": "nonneg M, v ≥ 0, v ≠ 0, any lo, lo*v ≤ Mv → lo ≤ rate (step M); so Mv = ρv with v ≥ 0, v ≠ 0 gives ρ ≤ rate",
+   "calls": "Representation.rate_nonneg, rate (le_ciInf)"
+  },
+  {
+   "name": "rate_between / rate_rowsum_between",
+   "module": "Becoming.Representation.Perron",
+   "statement": "nonneg M, v > 0, lo*v ≤ Mv ≤ hi*v → lo ≤ rate ≤ hi (no 0 ≤ lo); row sums bound the rate",
+   "calls": "Representation.rate_le (via rate_le_of_profile), le_rate_of_profile"
+  },
+  {
+   "name": "rate_eq_of_eigen / vanishes_iff_eigen / runaway_of_profile",
+   "module": "Becoming.Representation.Perron",
+   "statement": "v > 0, Mv = ρv → rate = ρ; corollaries: vanishing iff ρ < 1; a nonneg nonzero profile growing by lo > 1 runs away",
+   "calls": "Representation.vanishes_iff, Representation.unbounded_of_one_lt, eigen_le_rate"
+  },
+  {
+   "name": "rate_lt_one_iff_profile / rate_lt_one_iff_left_profile / rate_transpose",
+   "module": "Becoming.Representation.Perron",
+   "statement": "nonneg M: rate < 1 ↔ ∃ v > 0, Mv < v ↔ ∃ w > 0, wᵀM < wᵀ; rate (step Mᵀ) = rate (step M) for every real M",
+   "calls": "rate_lt_one_iff_transpose (Representation.vanishes_iff, rate_smul, rate_nonneg)"
+  },
+  {
+   "name": "storage_of_left_profile / falling_storage_of_rate_lt_one",
+   "module": "Becoming.Representation.Perron",
+   "statement": "wᵀM ≤ wᵀ makes the weighted total a Willems storage whose sublevels are viability kernels; rate < 1 gives a strictly falling such w > 0",
+   "calls": "OperationalSpace.Willems.RelDissipative.ofDet, RelDissipative.sublevel_certifies_kernel"
+  },
+  {
+   "name": "rate_mono",
+   "module": "Becoming.Representation.Perron",
+   "statement": "0 ≤ M ≤ N entrywise → rate (step M) ≤ rate (step N)",
+   "calls": "Representation.rate_bdd"
+  },
+  {
+   "name": "exists_pos_eigen_of_pos / pos_eigen_unique",
+   "module": "Becoming.Representation.Perron",
+   "statement": "B > 0 → ∃ ρ > 0, ∃ v > 0, Bv = ρv; any w ≥ 0, w ≠ 0 eigen at σ has σ = ρ and w = c v, c > 0",
+   "calls": "isCompact_stdSimplex, IsCompact.exists_isMaxOn; rate_eq_of_eigen"
+  },
+  {
+   "name": "exists_pos_eigen_of_primitive / pos_eigen_unique_of_primitive (new) / primitive_rate_is_root",
+   "module": "Becoming.Representation.Perron",
+   "statement": "nonneg M, M^k > 0: (0<k) positive eigenvector at positive ρ; (any k) every nonneg nonzero eigenvector has σ = ρ and is c v, c > 0; rate is that root",
+   "calls": "pos_eigen_unique, pow_mulVec_eigen, rate_eq_of_eigen, exists_pos_eigen_of_pos"
+  },
+  {
+   "name": "primitive_needs_positive_power / primitive_needs_nonneg (new)",
+   "module": "Becoming.Representation.Perron",
+   "statement": "1×1 zero matrix at power 0, and 1×1 matrix −1 at power 2: positive power, no positive eigenvector at positive eigenvalue",
+   "calls": ""
+  },
+  {
+   "name": "leslie_rate / neumann_rate / golden_rate",
+   "module": "Becoming.Representation.Perron",
+   "statement": "rate !![0,2;1,1] = 2; rate !![1/2,1/4;1/4,1/2] = 3/4; rate !![2,1;1,1] = (3+√5)/2",
+   "calls": "rate_eq_of_eigen"
+  }
+ ],
+ "build": {
+  "runs": 17,
+  "unclean": "[] (Becoming.ShareMixing, scratch_build, last run after the final edit)",
+  "with_axioms": "{} (94 theorems, 99 declarations audited)",
+  "theorem_count": 143,
+  "mathlib_clean": "PerronCertificate.lean: lake +leanprover/lean4:v4.30.0-rc2 env lean, exit 0, empty output (no errors, no warnings), no sorry, no private, 49 theorems; sha256 ea637843280ce7cf4f4e46b245372dbd650778043510ecb567fd6976f39f3c27"
+ },
+ "tests": [
+  {
+   "test": "Core module unclean [] and with_axioms {}",
+   "result": "passed",
+   "why": "build-ShareMixing.json, second core run, after the final (docstring-only) edit; file sha256 18981efd17cd7f71815739a413733fa766faa9e5baf51726ba6ac23ebc90d672"
+  },
+  {
+   "test": "Mathlib side compiles with no errors, warnings, sorry or private",
+   "result": "passed",
+   "why": "build-PerronCertificate.txt: exit 0 and empty output on the final file, with the named toolchain"
+  },
+  {
+   "test": "(b) lister: pool_gap calls Drawn.cross and Drawn.rearrange_eq",
+   "result": "passed",
+   "why": "pool_gap uses pool_cross_left/right, which use Drawn.cross. It also uses gap_mul, which uses cross_kept, which uses Drawn.rearrange_eq."
+  },
+  {
+   "test": "(b) lister: bracketed calls Drawn.pool_mono",
+   "result": "passed",
+   "why": "bracketed uses course_mono, which uses Drawn.pool_mono"
+  },
+  {
+   "test": "(b) lister: positive-parameter mutation_deviation calls run_eq_course and pool_gap",
+   "result": "passed",
+   "why": "mutation_deviation_through_pool uses run_eq_course and course_gap; course_gap → gap_along → pool_gap"
+  },
+  {
+   "test": "(b) one of Mutation.below_always / above_always re-derived from it",
+   "result": "narrowed",
+   "why": "below_always_through_pool is re-derived from the signed pool law (mutation_below_through_pool → course_kept → pool_kept), not from the unsigned deviation, which loses the sign. It holds at k = w+s and 0<m,w,d only, and is labelled a join witness."
+  },
+  {
+   "test": "(a) fixed symmetric pool ⟨2,1⟩⟨1,2⟩ keeps a side and forgets; the lock wall is false of it",
+   "result": "passed",
+   "why": "fixed_symmetric_keeps_side_and_forgets: ⟨2,1⟩ ↦ ⟨5,4⟩ breaks the 2:1 invariant that selectThenMix_up keeps from every start"
+  },
+  {
+   "test": "(c) forgets_iff forward at v.carrier = 0, from ⟨1,1⟩ and ⟨0,1⟩: gap equals spread at every step",
+   "result": "passed",
+   "why": "no_return_keeps_gap for every u with 0 < u.carrier"
+  },
+  {
+   "test": "Scout: mutation convergence is not uniform in the start",
+   "result": "passed",
+   "why": "mutation_not_uniform: for every T, the start ⟨1, m(2k^T+1)+m⟩ is more than half its spread from the balance at T"
+  },
+  {
+   "test": "Scout: mutation_converges needs 0 < c",
+   "result": "narrowed",
+   "why": "Under the critic's ratio premise c*m + s*d ≤ q*(c*m), c = 0 forces s*d = 0. Then the deviation is 0 and the bound holds, so 0 < c is not a premise."
+  },
+  {
+   "test": "Primitive premises each needed",
+   "result": "passed",
+   "why": "primitive_needs_positive_power (zero matrix, power 0) and primitive_needs_nonneg (−1, power 2) compile as stated"
+  },
+  {
+   "test": "Mathlib numerics: golden (3+√5)/2, Neumann 3/4, Leslie 2",
+   "result": "met-by-construction",
+   "why": "A hand-computed eigenpair is fed to rate_eq_of_eigen. These can fail only on the arithmetic, so they are calibrations (F11)."
+  },
+  {
+   "test": "Scout Lean predictions (factor e/crossSum, sharpness, no one-step contraction without carriers from carriers, two steps contract)",
+   "result": "met-by-construction",
+   "why": "Formalization checks of true mathematics, as the critic said; they hold as course_gap, one_step_factor_sharp, factor_lt_one_iff and two_step_factor"
+  },
+  {
+   "test": "Scout's Python checks",
+   "result": "not-run",
+   "why": "They passed before freezing and cannot fail now"
+  },
+  {
+   "test": "Recognition test (measured two-way switching or migration closes normalized gaps by e/crossSum)",
+   "result": "not-run",
+   "why": "Empirical (Rule 2); this lane handles no data"
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "F1 taken: mutation_converges now bounds the run's own deviation (∀ g', Gap … g' → N*g' ≤ spread) through mutation_deviation and Gap.unique. The start's gap is obtained inside the proof, and 0<m is no longer needed. The old arithmetic is kept as the helper deviation_floor. Added mutation_not_uniform, the non-uniformity witness. Kept the frozen linear time bound w*N*q. The docstring says the law itself is geometric (mutation_deviation with run_fst). Left: a logarithmic modulus, which would be a second modulus of the same exact law.\n\nF2 taken: mutation_below, mutation_above and mutation_deviation now hold for all counts, by induction on Mutation.run. The pool forms are renamed mutation_deviation_through_pool and mutation_below_through_pool. They and below_always_through_pool are docstring-labelled join witnesses.\n\nF3 taken: the docstrings say the bound is the one-step factor, an upper bound and not |λ2|/λ1 (1/3 against about 0.146 for ⟨2,1⟩,⟨1,1⟩), and vacuous at v.carrier = 0. bracket_closes is renamed bracket_width. Added bracket_factor_lt_one_iff. Left: the optional 'width tends to 0 iff' corollary. It is uniform_forgetting at the pair (u, v) and would need forgets_iff's extra disjunct.\n\nF4 taken: the heading is fixed.\n\nF5 taken: the header names CarrierCounts.other_pos for both kinds and says no pool rule is exact transmission.\n\nF6 taken: le_rate_of_profile now holds for v ≥ 0, v ≠ 0 and every lo. rate_between and rate_rowsum_between drop 0 ≤ lo. runaway_of_profile is generalized the same way. Added eigen_le_rate.\n\nF7 taken: added pos_eigen_unique_of_primitive. It needs no 0<k, so that premise is dropped. Added primitive_needs_nonneg.\n\nF8 taken: added selectThenMix_up and selectThenMix_down for every start. The two-start forms are now corollaries.\n\nF9 taken: the module docstring now says 'through rate_lt_one_iff_transpose'.\n\nF10 left: the oleans of Mathlib's Analysis.Matrix.Normed and LinearAlgebra.Matrix.Irreducible are absent at the pin (I checked: only Hermitian is built under Analysis/Matrix, and nothing under Irreducible), so neither bridge can be stated. Both are named in the module docstring as owed at landing.\n\nF11 accepted: no code change; these tests are reported as met-by-construction.\n\nStill left from the first pass: eigen_abs_le_rate, countReinforced_rises, the K = 3 threshold, the reducible case beyond eigen_le_rate, and the n-kind settling.\n\nStill cut as the critic decided: pool_order_iff, select_order_iff, the corner one-liners, square_contracts, P4.\n\nFor row SY's owner: pool_gap is the count face of TwoStateFlow's tv_gen.",
+ "stacked_on": "",
+ "doubts": "The lister ran on the build before the last edit. That edit changed docstrings only: three line wraps and one phrase. The proof terms did not change, and the core was rebuilt clean after it.\n\nThe Mathlib side takes the rate of step M, the sup-norm operator. The frozen statements used the linfty matrix ring. The bridge between the two is not proved at the pin (F10).\n\nSome statements now differ from their frozen forms, each stronger:\n- rate_between drops 0 ≤ lo;\n- pos_eigen_unique_of_primitive drops 0 < k;\n- mutation_converges drops 0 < m and the dev premise;\n- storage_of_left_profile (first pass) drops w ≥ 0.\n\nbelow_always_through_pool is a narrowed copy of the stock Mutation.below_always. It is kept only as the frozen test (b) join witness.\n\nTwo things are readings, not proved: that gap over spread is the tanh of half the Hilbert distance, and the golden-ratio limit of shares.\n\nNo independent reader has checked this pass's new statements:\n- the mutation_* inductions;\n- mutation_not_uniform;\n- selectThenMix_up/down;\n- bracket_factor_lt_one_iff;\n- eigen_le_rate;\n- pos_eigen_unique_of_primitive;\n- primitive_needs_nonneg.",
+ "report": "I took every reader finding except F10. F10 needs Mathlib oleans that are not built at the pin. Both files build clean:\n- Core Becoming.ShareMixing: 94 theorems, unclean [], with_axioms {} (two scratch builds, the second after docstring-only edits).\n- PerronCertificate.lean: 49 theorems, exit 0, empty output, with the named toolchain.\n\nOne lister run rechecked the proof-term joins. I used 4 Lean runs (2 core, 1 Mathlib, 1 lister), so the lane has used 17 in all. I deliberately did not run the full suite.\n\nCore:\n- The mutation deviation law now holds for all counts, with its sign: mutation_below, mutation_above and mutation_deviation, by induction on Mutation.run. The pool forms are kept as labelled join witnesses:\n  - mutation_deviation_through_pool, through run_eq_course and pool_gap;\n  - mutation_below_through_pool, through pool_kept;\n  - below_always_through_pool, from mutation_below_through_pool.\n- mutation_converges now bounds the run's own deviation, through mutation_deviation and Gap.unique.\n- mutation_not_uniform: for every number of generations T, some start with one carrier is still more than half its spread from the balance at T.\n- selectThenMix_up/down: the region where carriers are at least twice the others is kept for ever from every start, and so is its mirror. The two-start wall follows from them.\n- bracket_closes is now bracket_width. bracket_factor_lt_one_iff proves the factor is below one exactly where 0 < v.carrier. The docstrings now say e/crossSum is a one-step upper bound, not |λ2|/λ1, and says nothing at mutation.\n- The header names other_pos as the premise that excludes exact transmission. The heading now reads \"primitive or carriers vanish at once\".\n\nMathlib side:\n- le_rate_of_profile holds for every nonnegative nonzero profile and every lo. rate_between and rate_rowsum_between drop 0 ≤ lo, and runaway_of_profile is generalized the same way.\n- eigen_le_rate (new): every nonnegative nonzero eigenvector's eigenvalue is at most the rate.\n- pos_eigen_unique_of_primitive (new): uniqueness up to scale for primitive matrices, with no 0 < k.\n- primitive_needs_nonneg (new): the 1×1 matrix −1 at power 2.\n- The F9 docstring is corrected, and the two landing bridges (F10) are named.\n\nTests that could fail, and passed: the lister joins, wall (a), converse (c), the two primitive-premise witnesses, and mutation_not_uniform. The numerical rates and the scout's Lean predictions are calibrations met by construction (F11). Test (b)'s \"re-derived\" stays narrowed to the signed pool law.\n\nNo frozen statement turned out false."
+}

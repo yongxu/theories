@@ -1,0 +1,245 @@
+{
+ "lane": "kolmogorov",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/overlay/Becoming/ShortDescriptions.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/build-ShortDescriptions.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/Lister.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/lister-ShortDescriptions.txt"
+ ],
+ "modules": [
+  "Becoming.ShortDescriptions"
+ ],
+ "theorems": [
+  {
+   "name": "shorter_length (with mem_shorter_iff, distinct_shorter, shorter_lt)",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "∀ k, (shorter k).length + 1 = 2 ^ k; p ∈ shorter k ↔ p.length < k; shorter k has no repetition",
+   "calls": ""
+  },
+  {
+   "name": "few_short_descriptions",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Distinct xs, every member has some p with p.length < k and S x p, no p describes two members ⇒ xs.length < 2 ^ k",
+   "calls": "Becoming.length_le_of_matched"
+  },
+  {
+   "name": "codable_of_lt / codable_iff",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "xs.length < 2^k ⇒ ∃ decoder d giving each member a p with p.length < k; for distinct xs that decoder exists ↔ xs.length < 2^k",
+   "calls": ""
+  },
+  {
+   "name": "uncodable_iff",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Any X, distinct xs: (∀ functional S : List Bool → X → Prop, ¬ every member has an S-description shorter than k) ↔ 2^k ≤ xs.length",
+   "calls": ""
+  },
+  {
+   "name": "words_uncodable_iff",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "uncodable_iff at X := List Bool, proved through forced_iff_more with shorter k as the earlier list",
+   "calls": "Becoming.forced_iff_more"
+  },
+  {
+   "name": "exists_unmatched",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Any X D, S weakly decided on members, Distinct xs, no c ∈ ds relates two members, ds.length < xs.length ⇒ ∃ x ∈ xs, ∀ c ∈ ds, ¬ S x c (no principle)",
+   "calls": "Becoming.Decided.exists_not_in, Becoming.Decided.exists_mem, Becoming.not_not_all, Becoming.length_le_of_matched"
+  },
+  {
+   "name": "exists_undescribed",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "S weakly decided, Distinct xs, once on members, 2^k ≤ xs.length ⇒ ∃ x ∈ xs, ∀ p, p.length < k → ¬ S x p",
+   "calls": ""
+  },
+  {
+   "name": "undescribed_iff_weakly",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "(∀ X S xs k, Distinct xs → once → 2^k ≤ xs.length → ∃ x ∈ xs undescribed below k) ↔ ∀ p : Prop, WeaklyDecided p",
+   "calls": ""
+  },
+  {
+   "name": "incompressible_exists / incompressible_record",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "∀ d : List Bool → Option (List Bool), ∀ n, ∃ x, x.length = n ∧ ∀ p, p.length < n → d p ≠ some x; likewise some run of Parting.free Bool has an n-step record so",
+   "calls": "Becoming.Frame.exists_fresh; Becoming.TypicalRuns.mem_courses_iff"
+  },
+  {
+   "name": "most_incompressible",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "2 ^ n < ((courses n).filter fun x => !describedBelow d k x).length + 2 ^ k",
+   "calls": ""
+  },
+  {
+   "name": "most_incompressible_attained",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "k ≤ n ⇒ ∃ d, ((courses n).filter fun x => !describedBelow d k x).length + 2 ^ k = 2 ^ n + 1",
+   "calls": "Becoming.length_le_of_matched"
+  },
+  {
+   "name": "search_not_all_described",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Out deterministic ⇒ ¬ ∀ x, x.length = n → ∃ p, p.length < n ∧ ∃ t, Out p t x (no principle)",
+   "calls": ""
+  },
+  {
+   "name": "undescribedBySearchAt_zero / UndescribedBySearchAt.lower / UndescribedBySearchAt.at_one",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "UndescribedBySearchAt 0 holds outright; UndescribedBySearchAt (n+1) → UndescribedBySearchAt n (via the raised search); hence any positive length gives length 1",
+   "calls": ""
+  },
+  {
+   "name": "UndescribedBySearchAt.of_llpo",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "LLPOForDecided → ∀ n, UndescribedBySearchAt n",
+   "calls": "Becoming.EitherThroughout.list, Becoming.eitherThroughout_iff_llpoForDecided, Becoming.Decided.exists_below"
+  },
+  {
+   "name": "undescribedBySearchAt_succ_iff",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "∀ n, UndescribedBySearchAt (n + 1) ↔ LLPOForDecided",
+   "calls": "Becoming.eitherNever_iff_llpoForDecided"
+  },
+  {
+   "name": "undescribedBySearch_iff_llpoForDecided / UndescribedBySearch.llpo",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "(∀ n, UndescribedBySearchAt n) ↔ LLPOForDecided; it gives standard LLPO",
+   "calls": "Becoming.LLPO.of_forDecided"
+  },
+  {
+   "name": "determinism_needed",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "∀ n, without determinism the pointing at length n + 1 is refuted (Out p t x := p = [])",
+   "calls": ""
+  },
+  {
+   "name": "gaps_need_long_codes",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Diagonal.Unfolds same f φ, Moves, symm, trans, any read ⇒ ¬ ∀ i < 2^k, ∃ p, p.length < k ∧ ∀ x, same (read p x) (gap f (φ i) x)",
+   "calls": "Becoming.PacedStock.diagonal_covering_stock_le"
+  },
+  {
+   "name": "far_ahead_codable",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "4^n < 3^k * 2^j ⇒ ∃ d, ∀ w, w.length = n → k ≤ ones w → ∃ p, p.length < j ∧ d p = some w",
+   "calls": "Becoming.Typicality.few_far_ahead"
+  },
+  {
+   "name": "replay_rightMarks / rightMarks_replay",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "∀ pred w, replay pred (rightMarks pred w) = w and ∀ pred c, rightMarks pred (replay pred c) = c",
+   "calls": ""
+  },
+  {
+   "name": "well_predicted_count",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "∀ pred n k, #{w ∈ courses n | k ≤ ones (rightMarks pred w)} = #{w ∈ courses n | k ≤ ones w}",
+   "calls": "Becoming.length_le_of_matched"
+  },
+  {
+   "name": "few_well_predicted",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "∀ pred n k, #{w ∈ courses n | k ≤ ones (rightMarks pred w)} * 3 ^ k ≤ 4 ^ n",
+   "calls": "Becoming.Typicality.few_far_ahead"
+  },
+  {
+   "name": "predicted_codable",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "4^n < 3^k * 2^j ⇒ ∃ d, ∀ w, w.length = n → k ≤ ones (rightMarks pred w) → ∃ p, p.length < j ∧ d p = some w",
+   "calls": ""
+  },
+  {
+   "name": "once_not_necessary",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Over Bool with S x p := p = [true]: the count's conclusion holds for every distinct described xs and k, while once fails on [true, false]",
+   "calls": ""
+  },
+  {
+   "name": "repeated_member_breaks_count / shared_description_breaks_count / peeking_breaks_count",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Premise tests: a repeated member or a shared description breaks the count at k = 1; a predictor that peeks at the guessed bit gives 2 ≠ 1 at n = k = 1",
+   "calls": ""
+  },
+  {
+   "name": "four_not_codable / three_codable / first_two_gaps_need_a_bit / unfolding_gaps_codable / repeatLast_round_trip",
+   "module": "Becoming.ShortDescriptions",
+   "statement": "Non-vacuity checks and one labelled example: instances of forced_iff_more, codable_of_lt, gaps_need_long_codes and replay_rightMarks",
+   "calls": "Becoming.forced_iff_more (four_not_codable); Becoming.Diagonal.unfolding_unfolds, Becoming.Diagonal.flip_moves"
+  }
+ ],
+ "build": {
+  "runs": 3,
+  "unclean": "[]",
+  "with_axioms": "{}",
+  "theorem_count": 65,
+  "mathlib_clean": "n/a (no Mathlib-side file)"
+ },
+ "tests": [
+  {
+   "test": "T1 shorter_length for every k",
+   "result": "passed",
+   "why": "Proved for all k by recursion, with mem_shorter_iff and distinct_shorter."
+  },
+  {
+   "test": "T2 sharp at k = 2",
+   "result": "met-by-construction",
+   "why": "four_not_codable and three_codable instantiate laws already proved for every k: codable_iff and uncodable_iff. They are kept only as non-vacuity checks. four_not_codable still calls forced_iff_more."
+  },
+  {
+   "test": "T3 calibration both ways",
+   "result": "passed",
+   "why": "Sharpened to undescribedBySearchAt_succ_iff: pointing at any single length n + 1 is exactly LLPOForDecided. UndescribedBySearchAt.lower brings n + 1 down to 1, and length 0 holds outright. UndescribedBySearch.llpo gives standard LLPO."
+  },
+  {
+   "test": "T3a backward calls EitherThroughout.list and eitherThroughout_iff_llpoForDecided",
+   "result": "passed",
+   "why": "The lister shows both in UndescribedBySearchAt.of_llpo, which is the backward proof."
+  },
+  {
+   "test": "T3b determinism premise and count premises",
+   "result": "passed",
+   "why": "determinism_needed refutes the pointing at every positive length. repeated_member_breaks_count and shared_description_breaks_count meet every other premise."
+  },
+  {
+   "test": "T4 Berry/Chaitin threshold",
+   "result": "not-run",
+   "why": "The critic cut it."
+  },
+  {
+   "test": "T5 diagonal at k = 1",
+   "result": "met-by-construction",
+   "why": "first_two_gaps_need_a_bit is gaps_need_long_codes applied to the stock unfolding, so it is a non-vacuity check. unfolding_gaps_codable is a labelled codable_of_lt example."
+  },
+  {
+   "test": "T5b predictor recoding",
+   "result": "passed",
+   "why": "repeatLast_round_trip is only a check. The part that could fail is the new well_predicted_count equality for every predictor, proved both ways. peeking_breaks_count is a computed counterexample (rfl at n = k = 1) showing its premise, that the guess reads only earlier bits, is used."
+  },
+  {
+   "test": "F1/F7 premise tests",
+   "result": "passed",
+   "why": "once_not_necessary is proved for every list and k. undescribed_iff_weakly shows that dropping the weak decision costs exactly weak excluded middle."
+  },
+  {
+   "test": "T6 unclean [] and with_axioms {}",
+   "result": "passed",
+   "why": "Final scratch build: unclean [], 65 theorems / 79 declarations, with_axioms {}, no warnings."
+  },
+  {
+   "test": "T7 proof-term calls",
+   "result": "passed",
+   "why": "The aaRow lister confirms every required call. One is indirect: exists_undescribed reaches Decided.exists_not_in through exists_unmatched."
+  }
+ ],
+ "failed_statements": [
+  {
+   "original": "First-draft header and few_short_descriptions docstring (not a frozen statement): 'forces_iff_noSplit already shows that the premise that no description describes two things is exactly what the count needs'.",
+   "counterexample": "Over Bool with S x p := p = [true]. Every distinct described list has length ≤ 2 < 2^k, because k ≥ 2 is forced, yet [true] describes both true and false. Checked in Lean as once_not_necessary.",
+   "end_form": "once is sufficient and cannot be dropped (shared_description_breaks_count, k = 1), but at the words shorter than k it is not necessary. forces_iff_noSplit says 'exactly' only over every list of descriptions. Both docstrings now say this."
+  }
+ ],
+ "taken_and_left": "F1 taken: the header and the few_short_descriptions docstring are corrected. The counterexample is now a theorem, once_not_necessary.\nF2 taken, and pushed past the reader's end form:\n- well_predicted_count proves an equality, not only a bound. rightMarks is a bijection on courses n, with rightMarks_replay and replay_length added.\n- few_well_predicted is the reader's count, through few_far_ahead.\n- peeking_breaks_count tests the premise.\n- predicted_codable keeps its frozen route through far_ahead_codable and replay_rightMarks (T7) rather than being re-derived from the count. Its docstring states the contrapositive reading.\nF3 taken:\n- exists_unmatched is the general law over any description list, under a weakly decided relation.\n- exists_undescribed is its case.\n- The docstrings say Frame.exists_fresh is its functional case and Web.arisesFrom_of_more its web form.\n- incompressible_exists now calls Frame.exists_fresh by proof term, and decodes_decided is removed.\nF4 taken: uncodable_iff is now stated over any X. The List Bool case is kept as words_uncodable_iff only for the forced_iff_more join, and its docstring says it is that case.\nF5: the docstrings say paired_covers, paired_noSplit and forces_iff_noSplit are cited, not called. words_uncodable_iff reaches the first two through forced_iff_more. Generalising Identity.paired to two types is left to Identity's owner, outside this lane.\nF6 taken, and pushed further:\n- UndescribedBySearchAt n, with lower, at_one and zero.\n- undescribedBySearchAt_succ_iff covers every positive length, not only length 1. The all-n iff is its corollary.\nF7 taken:\n- exists_undescribed's premise is weakened from Decided to WeaklyDecided.\n- undescribed_iff_weakly proves that the premise-free form ↔ ∀ p, WeaklyDecided p, in the stock pattern of exists_undominated_iff_weakly. De Morgan is cited through Presence.weakly_of_deMorgan.\nF8 taken: T2, T5 and T5b are relabelled as non-vacuity checks, and the tests section says which tests could fail. far_ahead_of_predicted, an identical re-proof, is removed.\nF9 taken: most_incompressible_attained, with exists_distinct_part, lookup_mem and pick_some.\nAlso sharpened: determinism_needed now holds at every positive length.\nLeft as before: Berry–Chaitin (cut by the critic) and the PL Occam corollaries (they wait on row PL).",
+ "stacked_on": "",
+ "doubts": "- **Changed frozen premise.** exists_undescribed now takes WeaklyDecided instead of Decided. This strengthens the theorem, but T7's call to Decided.exists_not_in is now made through exists_unmatched.\n- **One duplication.** words_uncodable_iff is uncodable_iff at X := List Bool with a different proof. It is kept only for the forced_iff_more join, and a reader may count it as duplication.\n- **predicted_codable route.** It is not derived from few_well_predicted as the reader suggested, because the frozen T7 fixes its calls. Both readings are stated in its docstring.\n- **peeking_breaks_count.** It is an rfl computation at one instance: a checked counterexample, not a test of a general theorem.\n- **Lister limitation.** The lister shows no uses for structurally recursive theorems (at_one, shorter_length). This was already so in the first round.\n- **Thinness.** few_short_descriptions, codable_iff, uncodable_iff and exists_unmatched are stock pigeonhole laws in new readings, and their docstrings say so.\n- **Receipt.** The build receipt is a scratch build. No core run or full suite was made, deliberately.",
+ "report": "The one core module, Becoming.ShortDescriptions, is now 985 lines (sha256 3dbdff21…9697) and lives in the lane overlay. The final scratch build reports unclean [] and with_axioms {}, with 65 theorems and 79 declarations and no warnings. This push used three Lean runs: two builds and one lister. No core run or full suite was made, deliberately.\n\nWhat changed, by finding:\n- **Prediction (F2), pushed past the reader's end form.** well_predicted_count: for every predictor that reads only the earlier bits, the n-bit records it guesses right at least k times are exactly as many as the n-bit words with at least k ones. Right-marks and replay invert each other both ways. The reader's bound (count · 3^k ≤ 4^n) follows as few_well_predicted, through few_far_ahead. peeking_breaks_count shows the earlier-bits premise is used.\n- **Calibration (F6), pushed further.** UndescribedBySearchAt (n+1) ↔ LLPOForDecided holds at every single positive length. UndescribedBySearchAt.lower raises a search so that pointing at n+1 bits gives pointing at n bits. At length 0 the pointing holds outright. determinism_needed now refutes the pointing without determinism at every positive length.\n- **Decidedness (F7).** exists_undescribed's premise is weakened from decided to weakly decided. undescribed_iff_weakly: with the premise dropped, the statement over all types is exactly ∀ p, WeaklyDecided p.\n- **General witness (F3).** exists_unmatched holds over any list of descriptions. exists_undescribed is its case, and Frame.exists_fresh its functional case. incompressible_exists now calls Frame.exists_fresh by proof term.\n- **General iff (F4).** uncodable_iff is now stated over any type of things. words_uncodable_iff keeps the forced_iff_more join.\n- **Attainment (F9).** most_incompressible_attained: some decoder attains the bound.\n- **Docstrings (F1, F5).** The premise that no description describes two things is sufficient but not necessary at the words shorter than k; once_not_necessary proves this for every list and k. paired_covers, paired_noSplit and forces_iff_noSplit are cited, not called.\n- **Tests (F8).** The T2, T5 and T5b instances are relabelled as non-vacuity checks. far_ahead_of_predicted re-proved an identical statement and is removed.\n\nThe lister confirms these calls by proof term:\n- few_short_descriptions → length_le_of_matched\n- words_uncodable_iff and four_not_codable → forced_iff_more\n- exists_unmatched → Decided.exists_not_in\n- incompressible_exists → Frame.exists_fresh\n- UndescribedBySearchAt.of_llpo → EitherThroughout.list and eitherThroughout_iff_llpoForDecided\n- undescribedBySearchAt_succ_iff → eitherNever_iff_llpoForDecided\n- gaps_need_long_codes → diagonal_covering_stock_le\n- far_ahead_codable and few_well_predicted → few_far_ahead\n- predicted_codable → far_ahead_codable and replay_rightMarks\n\nNo frozen statement turned out false. One claim in the first draft's docstrings did (F1), and its counterexample is now the theorem once_not_necessary, checked in Lean."
+}

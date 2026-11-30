@@ -492,6 +492,33 @@ import Becoming.Measure
 import Becoming.PairForgiveness
 import Becoming.PassingOn
 import Becoming.Soundness
+import Becoming.LobFrame
+import Becoming.LobDerivability
+import Becoming.ModalAgents
+import Becoming.StrategyProof
+import Becoming.RightsAndUnanimity
+import Becoming.ScaleTypes
+import Becoming.LevelComparability
+import Becoming.PooledShares
+import Becoming.PooledSelection
+import Becoming.Unilateral
+import Becoming.Equilibria
+import Becoming.RequisiteVariety
+import Becoming.ShareMixing
+import Becoming.Hysteresis
+import Becoming.Correlation
+import Becoming.WebEnsembles
+import Becoming.OpenGames
+import Becoming.OpenGamesOneShot
+import Becoming.PerfectInTurn
+import Becoming.RobustReading
+import Becoming.ShortDescriptions
+import Becoming.LinearGluing
+import Becoming.FieldElimination
+import Becoming.LinearGluingCases
+import Becoming.CircleAggregation
+import Becoming.ConleySplit
+import Becoming.NoFreeSearch
 
 /-!
 # The Theory of Becoming: the formal core

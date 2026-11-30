@@ -1,0 +1,8 @@
+{
+ "lane": "measurement",
+ "unhandled": [],
+ "new_problems": [
+  "Nit, ScaleTypes module doc, last bullet (overlay/Becoming/ScaleTypes.lean lines 84-86): 'What separates the two is whether the data contain equal differences that tie each value to the others' explains the general case from only two proved cases. The same sentence then says the general case is not characterized. Mark the explanation as argued, or drop it."
+ ],
+ "verdict": "ready"
+}

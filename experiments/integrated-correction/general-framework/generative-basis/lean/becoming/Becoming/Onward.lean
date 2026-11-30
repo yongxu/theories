@@ -36,8 +36,9 @@ with nothing selected, and what a run takes where nothing else gives one.
   every configuration from which the process can keep moving.
 * **Searched moves.** Where a test recognizes, among enumerated moves, a step that stays in the
   family wherever there is one (`Finds`), a run is built as data, with no selection: the test is
-  searched until it passes (`search`, through accessibility, `searchFrom`), each step is taken
-  that way (`searchedStep`), and the run starts at the member and stays in the family
+  searched until it passes (`search`, through accessibility, `searchFrom`, which returns the first
+  place from its start that passes, `searchFrom_first`), each step is taken that way
+  (`searchedStep`), and the run starts at the member and stays in the family
   (`searchedRun`, `searchedRun_start`, `searchedRun_within`). Where the steps and the family
   are decided and the steps' moves are enumerated, testing each enumerated move is such a test
   (`decidedTest`, `decidedTest_finds`).
@@ -291,6 +292,25 @@ def searchFrom (p : Nat → Bool) {start : Nat} (acc : Acc (Later p) start) :
       match passes : p n with
       | true => ⟨n, passes⟩
       | false => next (n + 1) ⟨rfl, passes⟩) acc
+
+/-- **The search returns the first place.** From where the search is accessible, the place that
+`searchFrom` returns is at or after the start, and the test fails at every place from the start
+before it. The subtype says that the test passes there; this adds that no earlier place from the
+start passes. -/
+theorem searchFrom_first (p : Nat → Bool) {start : Nat} (acc : Acc (Onward.Later p) start) :
+    start ≤ (Onward.searchFrom p acc).1 ∧
+      ∀ k, start ≤ k → k < (Onward.searchFrom p acc).1 → p k = false := by
+  induction acc with
+  | intro n h ih =>
+    dsimp only [Onward.searchFrom]
+    split
+    · exact ⟨Nat.le_refl n, fun _ le lt => absurd (Nat.lt_of_le_of_lt le lt) (Nat.lt_irrefl n)⟩
+    · rename_i fails
+      exact match ih (n + 1) ⟨rfl, fails⟩ with
+        | ⟨after, before⟩ => ⟨Nat.le_of_succ_le after, fun k le lt =>
+            match Nat.lt_or_ge n k with
+            | .inl later => before k later lt
+            | .inr ge => Eq.subst (motive := fun j => p j = false) (Nat.le_antisymm le ge) fails⟩
 
 /-- Below a place that passes, the search is accessible. -/
 theorem acc_below (p : Nat → Bool) {k : Nat} (passes : p k = true) :

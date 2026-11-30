@@ -1,0 +1,138 @@
+{
+ "lane": "percolation",
+ "read": "I read BRIEF.md in full, then:\n- Grepped the core statement stock (tmp/theorem-stock-survey-2026-11-29/map/stmts.jsonl) by name and by shape: percolat, Harris, Kleitman, FKG, correlat, upset, sharp threshold, ensemble, Russo, influence, hypercube, rising events on List Bool, weight-pair monotonicity, rearrange.\n- Grepped all Lean on main, in every worktree under .claude/worktrees, and in tmp/ (bash, excluding .lake). Apart from this brief and the gaps FINDINGS.md, the only hits were unrelated \"sharp threshold\" docstrings in CausalConeDownstream and WillemsDissipative.\n- Read the crosswalk entries cx-dpc-percolation (not-carried) and cx-dpc-threshold-contagion, and the records coupled-webs, rest-on-coupled-webs, tolerance-monotone-across-laws, thresholds-of-waiting and a-pair-tolerates-only-within-a-window. I also checked the chapters and LOGIC.md for correlation: nothing relevant.\n- Opened the Lean of Typicality (courses, weight, total_extend, total_weight, ones_add_zeros), ConditionalWeights (mass_restrict, whole_restrict, mass_split, share, Share.le, whole_typical, deviates_bound, fallsTo_bound, share_meetsEach, restrict_independent) and Weighted (mass, mass_mono).\n- Opened Tolerance (KeepsInclusion, KeepsInclusionInto.course, tolerating, tolerating_keeps, tolerating_into, allBut_iff_count, web_tolerating, Triad), Lasting.orbit_mono, RegimeMargin.Coupled.Indexed.step_mono and run_below, FreeEnergyCounting.rearrange, ClosedCapture.Drawn.rearrange, Kernel/FiniteCounting, RisingIteration and Weightings.Increasing (the last two unrelated).\n- Other rows: WD's branch (JudgingTogether, Cascade, Reversal, ArrowAggregation, Measure), PL's branch Lean list, SY's joined-6 overlay and lanes. None has correlation inequalities or percolation.\n- Mathlib in the pinned .lake: SetFamily/HarrisKleitman.lean, FourFunctions.lean (fkg, holley, four_functions_theorem) and Probability/Combinatorics/BinomialRandomGraph/Defs.lean (G(V,p) definition only). I found no percolation, KKL, Friedgut, Russo or giant-component results.\n- Ran a Python brute force (scratchpad check.py, not a proof) of every frozen inequality below. It covered all monotone families on courses of up to 3 steps (Dedekind count 20 at n=3), weights 0..3, the list form, the threshold window for n ≤ 6, and the triad witness values.",
+ "existing": [
+  {
+   "decl": "IsUpperSet.le_card_inter_finset, IsLowerSet.le_card_inter_finset, IsUpperSet.card_inter_le_finset",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/.lake/packages/mathlib/Mathlib/Combinatorics/SetFamily/HarrisKleitman.lean",
+   "what": "Uniform Harris–Kleitman on Finset families (classical, Fintype). This is the Mathlib-side form, so it is a pointer and is not reproved."
+  },
+  {
+   "decl": "fkg, holley, four_functions_theorem",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/.lake/packages/mathlib/Mathlib/Combinatorics/SetFamily/FourFunctions.lean",
+   "what": "FKG for log-supermodular weights on a finite distributive lattice, plus Holley and Ahlswede–Daykin. Product Bernoulli weights are a case. This is the classical, real-coefficient form."
+  },
+  {
+   "decl": "SimpleGraph.binomialRandom (G(V,p))",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/.lake/packages/mathlib/Mathlib/Probability/Combinatorics/BinomialRandomGraph/Defs.lean",
+   "what": "Definition of the binomial random graph only. It has no connectivity threshold, giant component or monotonicity."
+  },
+  {
+   "decl": "Typicality.courses, weight, total_extend, total_weight, ones_add_zeros, mem_courses_iff",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean",
+   "what": "The core's product-weight ensemble on {0,1}^n with natural weights p:q. This is the carrier every new statement uses."
+  },
+  {
+   "decl": "ConditionalWeights.mass_restrict, whole_restrict, mass_split, share, Share.le, whole_typical, deviates_bound, fallsTo_bound, share_meetsEach, restrict_independent",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConditionalWeights.lean",
+   "what": "Conditioning as restriction, shares compared by cross-multiplication, Chebyshev windows at a margin, and the equality (independence) cases. Positive association is not stated."
+  },
+  {
+   "decl": "FreeEnergyCounting.rearrange (dup: ClosedCapture.Drawn.rearrange)",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeEnergyCounting.lean",
+   "what": "Two-point rearrangement a*d + b*c ≤ a*c + b*d for a ≤ b, c ≤ d. This is exactly the one-coordinate step of Harris."
+  },
+  {
+   "decl": "Tolerance.KeepsInclusion, KeepsInclusionInto.course, tolerating, tolerating_keeps, tolerating_into, tolerating_mono, allBut_iff_count, web_tolerating, kept_set, Triad",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Tolerance.lean",
+   "what": "Per-graph monotone threshold laws: more giving or more tolerance never gives less, along courses. These are per graph, not over an ensemble."
+  },
+  {
+   "decl": "RegimeMargin.Coupled.Indexed.step_mono, run_below",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RegimeMargin.lean",
+   "what": "Coupled webs under mutual support: ordered starts give ordered runs. This is per graph."
+  },
+  {
+   "decl": "Lasting.orbit_mono",
+   "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lasting.lean",
+   "what": "A monotone map keeps any relation along its orbits, through Invariant.reach (the closure law). It is the universal monotone-course lemma."
+  },
+  {
+   "decl": "cx-dpc-percolation (not-carried), cx-dpc-threshold-contagion",
+   "file": "theories/becoming/results/atlas/crosswalk/dynamics-physics-complexity.md",
+   "what": "The entry says 'No law here reads an ensemble of webs' and that per-graph threshold laws are present."
+  },
+  {
+   "decl": "JudgingTogether.jury_vanishes, fair_stays_half, jury_tail, jury_improves (unlanded)",
+   "file": ".claude/worktrees/wisdom-domains-20261129/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean",
+   "what": "Row WD's Condorcet jury, on top of Typicality: the sharp threshold of the majority event at p = q, with an exponential tail. This is the one sharp threshold over an ensemble already in flight."
+  }
+ ],
+ "held_by_other_row": "Row WD holds the Condorcet jury: JudgingTogether.lean on claude/wisdom-domains-20261129 at 521e0815b (jury_vanishes, fair_stays_half, jury_tail), which is the majority event's sharp threshold at p = q. Cite it and do not reprove it. Proposal P7 below is the general tolerance-ratio window and leaves the majority's exponential form to WD. No row holds percolation, Harris–Kleitman, FKG or monotone coupling (board, worktrees and tmp were swept).",
+ "proposals": [
+  {
+   "name": "Correlation.harris (with Below, Rising, Falling, mass_succ, harris_falling, rising_falling_anticorrelate)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Correlation (lanes/percolation/overlay/Becoming/Correlation.lean; imports Becoming.FreeEnergyCounting; open Typicality ConditionalWeights)",
+   "statement": "inductive Below : List Bool → List Bool → Prop | nil : Below [] [] | cons {b b' w w'} : (b = true → b' = true) → Below w w' → Below (b :: w) (b' :: w').\ndef Rising (e : List Bool → Bool) : Prop := ∀ w w', Below w w' → e w = true → e w' = true.\ndef Falling (e : List Bool → Bool) : Prop := ∀ w w', Below w w' → e w' = true → e w = true.\ntheorem mass_succ (p q n) (e) : mass (courses (n+1)) (weight p q) e = p * mass (courses n) (weight p q) (fun w => e (true :: w)) + q * mass (courses n) (weight p q) (fun w => e (false :: w)).\ntheorem harris (p q : Nat) {A B : List Bool → Bool} (hA : Rising A) (hB : Rising B) : ∀ n, mass (courses n) (weight p q) A * mass (courses n) (weight p q) B ≤ mass (courses n) (weight p q) (fun w => A w && B w) * (p + q) ^ n.\ntheorem harris_falling (p q) {A B} (hA : Falling A) (hB : Falling B) : ∀ n, (the same inequality).\ntheorem rising_falling_anticorrelate (p q) {A B} (hA : Rising A) (hB : Falling B) : ∀ n, mass (courses n) (weight p q) (fun w => A w && B w) * (p + q) ^ n ≤ mass (courses n) (weight p q) A * mass (courses n) (weight p q) B.\nThere is no positivity premise on p or q.",
+   "joins": "Each step is FreeEnergyCounting.rearrange: two-point Chebyshev on the slices A(false::·) ≤ A(true::·), so the existing rearrangement is Harris at one coordinate. The proof also uses Typicality.total_extend, total_add and total_mul (inside mass_succ via ConditionalWeights.mass_eq_total) and ConditionalWeights.whole_typical. rising_falling_anticorrelate calls harris on !B and ConditionalWeights.mass_split. ConditionalWeights.share_meetsEach and restrict_independent are the equality boundary (independent coordinates), joined by recognition only.",
+   "advances": "A constructive theorem: the core's first positive-association law, the finite Harris–Kleitman inequality with product weights p:q. In this ensemble, two properties that more holding never undoes co-occur at least as often as independence predicts. It is the probabilistic floor under every later percolation-type statement, and it puts the core's per-graph monotone laws and its counting layer on one carrier.",
+   "classical_remainder": "None for these finite statements. The real-weight, lattice-general form is Mathlib's fkg / IsUpperSet.le_card_inter_finset: a pointer, not a calibration, and no LPO/WLPO enters.",
+   "est_lines": 170
+  },
+  {
+   "name": "Correlation.record_never_lowers (with falling_record_never_raises, kleitman, joint_at_least_product, joint_failure_at_least_product)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Correlation",
+   "statement": "theorem record_never_lowers (p q n) {A B} (hA : Rising A) (hB : Rising B) : (share (courses n) (weight p q) A).le (share (courses n) (restrict B (weight p q)) A).\ntheorem falling_record_never_raises (p q n) {A B} (hA : Rising A) (hB : Falling B) : (share (courses n) (restrict B (weight p q)) A).le (share (courses n) (weight p q) A).\ntheorem kleitman {A B} (hA : Rising A) (hB : Rising B) (n) : mass (courses n) (weight 1 1) A * mass (courses n) (weight 1 1) B ≤ mass (courses n) (weight 1 1) (fun w => A w && B w) * 2 ^ n.\ntheorem joint_at_least_product (p q n) : ∀ As : List (List Bool → Bool), (∀ A, A ∈ As → Rising A) → (As.map (mass (courses n) (weight p q))).foldr (· * ·) 1 * (p + q) ^ n ≤ mass (courses n) (weight p q) (fun w => As.all (fun A => A w)) * ((p + q) ^ n) ^ As.length.\njoint_failure_at_least_product is the same statement with Falling.",
+   "joins": "record_never_lowers is harris rewritten by ConditionalWeights.mass_restrict, whole_restrict and whole_typical, as a statement about the existing Share.le and conditioning-as-restriction (Bayes in counting form). kleitman is harris at p = q = 1. joint_at_least_product is harris iterated, with List.all of rising events rising.",
+   "advances": "A constructive design principle. A record that one rising property holds never lowers another's share. The independence product is a lower bound on joint holding. For falling properties (failures) it is also a lower bound, so joint failure is at least the product: the independent-fault estimate under-counts. This joins by recognition with FaultEnvelopes and Reconfiguration.correlated_faults_break_envelope_channel.",
+   "classical_remainder": "None.",
+   "est_lines": 70
+  },
+  {
+   "name": "Correlation.rising_share_mono (monotone coupling in the kept share)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Correlation",
+   "statement": "theorem rising_share_mono {p q p' q' : Nat} (order : p * q' ≤ p' * q) {A} (hA : Rising A) : ∀ n, mass (courses n) (weight p q) A * (p' + q') ^ n ≤ mass (courses n) (weight p' q') A * (p + q) ^ n.\ntheorem rising_share_mono_share (order) (hA) (n) : (share (courses n) (weight p q) A).le (share (courses n) (weight p' q') A).",
+   "joins": "Induction through mass_succ, using the slice order of a rising event and the cross term (p'q − pq')·(a1' − a0') ≥ 0. The share form goes through ConditionalWeights.whole_typical. Reading counterpart, by recognition: Tolerance.tolerating_mono and RegimeMargin.Coupled.Indexed.run_below are its per-graph forms.",
+   "advances": "A constructive theorem, the ensemble form of the per-graph monotone laws. Where each link or formation is kept with share p/(p+q), every rising property's share is nondecreasing in the kept share. It is the precondition for any threshold in a share of links, and the core lacks it.",
+   "classical_remainder": "None. Continuity and derivatives in real p (Russo–Margulis) are not proposed.",
+   "est_lines": 80
+  },
+  {
+   "name": "Correlation.Witness.{product_weights_needed, rising_needed, order_needed}",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.Correlation",
+   "statement": "def entry : List Bool → Nat → Bool | [], _ => false | b :: _, 0 => b | _ :: w, i+1 => entry w i.\ntheorem Witness.product_weights_needed : let anti : List Bool → Nat := fun | [true, false] => 1 | [false, true] => 1 | _ => 0; Rising (entry · 0) ∧ Rising (entry · 1) ∧ mass (courses 2) anti (fun w => entry w 0 && entry w 1) * mass (courses 2) anti (fun _ => true) < mass (courses 2) anti (entry · 0) * mass (courses 2) anti (entry · 1) (values 0·2 < 1·1).\ntheorem Witness.rising_needed : ¬ (mass (courses 1) (weight 1 1) (entry · 0) * mass (courses 1) (weight 1 1) (fun w => !entry w 0) ≤ mass (courses 1) (weight 1 1) (fun w => entry w 0 && !entry w 0) * 2 ^ 1).\ntheorem Witness.order_needed : ¬ (mass (courses 1) (weight 2 1) (entry · 0) * (1 + 2) ^ 1 ≤ mass (courses 1) (weight 1 2) (entry · 0) * (2 + 1) ^ 1) (values 6 vs 3).",
+   "joins": "Evaluated by the kernel on Typicality.courses and Weighted.mass; Rising (entry · i) by induction on Below.",
+   "advances": "Sharp obstructions. Harris is a law of independent (product) steps, not of every weighting: a non-product weighting, which breaks FKG's lattice condition, anticorrelates two rising events. It also needs both events rising, and the coupling needs the order premise.",
+   "classical_remainder": "None.",
+   "est_lines": 40
+  },
+  {
+   "name": "WebEnsembles.orbit_event_rising (with ensemble_correlate, ensemble_share_mono)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.WebEnsembles (lanes/percolation/overlay/Becoming/WebEnsembles.lean; imports Becoming.Correlation, Becoming.Tolerance, Becoming.Lasting; Becoming.RegimeMargin if the coupled-webs case is kept)",
+   "statement": "theorem orbit_event_rising {V : Type} {rel : V → V → Prop} {g : V → V} (mono : ∀ a b, rel a b → rel (g a) (g b)) {start : List Bool → V} (starts : ∀ w w', Below w w' → rel (start w) (start w')) {read : V → Bool} (upward : ∀ a b, rel a b → read a = true → read b = true) (t : Nat) : Rising (fun w => read (Law.orbit g (start w) t)).\ntheorem ensemble_correlate (mono) (starts) {read₁ read₂} (up₁ up₂) (t₁ t₂ p q n) : mass (courses n) (weight p q) (fun w => read₁ (Law.orbit g (start w) t₁)) * mass (courses n) (weight p q) (fun w => read₂ (Law.orbit g (start w) t₂)) ≤ mass (courses n) (weight p q) (fun w => read₁ (Law.orbit g (start w) t₁) && read₂ (Law.orbit g (start w) t₂)) * (p + q) ^ n. The same holds for the withholding pair (!read₁, !read₂).\ntheorem ensemble_share_mono (order : p * q' ≤ p' * q) (mono starts up t n) : (share (courses n) (weight p q) E).le (share (courses n) (weight p' q') E) with E := fun w => read (Law.orbit g (start w) t).\nOptional coupled-webs case: coupled_ensemble_correlate. With rises : ∀ i, Rises D (G i) over the core's natural amounts, lo ≤ hi, and start w k := bif entry w (idx k) then hi k else lo k, the events Nat.ble c (level of i at step t) are pairwise positively correlated.",
+   "joins": "orbit_event_rising calls Lasting.orbit_mono (and through it Invariant.reach, the closure law), then Correlation.harris and rising_share_mono. The optional case calls RegimeMargin.Coupled.Indexed.step_mono (or run_below) for mono. The Tolerance laws enter through P6.",
+   "advances": "The join the crosswalk says is missing, laws reading an ensemble of webs. For every per-graph law that keeps an order (waitsAll, answers, givesFirst, tolerating, coupled webs under mutual support), independent starts give positively correlated outcomes at any steps. Withholdings cluster, and every holding's share rises with the kept share. Read as: coupling makes correlation out of independent starts.",
+   "classical_remainder": "None. The read is Bool-valued, so no decidability premise is needed.",
+   "est_lines": 90
+  },
+  {
+   "name": "WebEnsembles.toleratingB (bridge) and Witness.cascade_manufactures_correlation",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.WebEnsembles",
+   "statement": "def toleratingB (tol : α → Nat) (ups : α → List α) (s : α → Bool) (a : α) : Bool := Nat.ble (Tolerance.countTrue (fun b => !s b) (ups a)) (tol a).\ntheorem toleratingB_iff : toleratingB tol ups s a = true ↔ Tolerance.tolerating tol ups (fun b => s b = true) a.\ntheorem toleratingB_course (tol ups s) : ∀ t a, (Law.run (Tolerance.tolerating tol ups) (fun b => s b = true)).state t a ↔ Law.orbit (toleratingB tol ups) s t a = true.\ntheorem toleratingB_mono (tol ups) : ∀ s s' : α → Bool, (∀ a, s a = true → s' a = true) → ∀ a, toleratingB tol ups s a = true → toleratingB tol ups s' a = true.\ntheorem Witness.cascade_manufactures_correlation : let gives t a w := Law.orbit (toleratingB Tolerance.Triad.tol0 Tolerance.Triad.ups) (fun x => match x with | .first => entry w 0 | .second => entry w 1 | .third => entry w 2) t a; mass (courses 3) (weight 1 1) (fun w => gives 0 .first w && gives 0 .second w) * 2 ^ 3 = mass (courses 3) (weight 1 1) (gives 0 .first) * mass (courses 3) (weight 1 1) (gives 0 .second) ∧ mass (courses 3) (weight 1 1) (gives 2 .first) * mass (courses 3) (weight 1 1) (gives 2 .second) < mass (courses 3) (weight 1 1) (fun w => gives 2 .first w && gives 2 .second w) * 2 ^ 3. Values: 16 = 16 at step 0 and 1 < 8 at step 2.",
+   "joins": "toleratingB_iff calls Tolerance.allBut_iff_count. toleratingB_mono goes through toleratingB_iff and Tolerance.tolerating_keeps (or AllBut.mono_set). toleratingB_course runs by induction on Law.run. The witness uses Tolerance.Triad.ups and tol0, the triad of the thresholds-of-waiting record, as an instance of orbit_event_rising.",
+   "advances": "Makes the triad of the thresholds-of-waiting record a strict case of the ensemble law. Two formations independent at the start are strictly correlated two steps later, because the cascade couples them, so Harris is not just equality at the start.",
+   "classical_remainder": "None.",
+   "est_lines": 70
+  },
+  {
+   "name": "WebEnsembles.threshold_above / threshold_below (window of a tolerating formation over independent waits)",
+   "placement": "core (Init-only, 0 axioms)",
+   "module": "Becoming.WebEnsembles",
+   "statement": "def exceeds (f : Nat) (w : List Bool) : Bool := Nat.blt f (zeros w).\ntheorem threshold_above (p q f m n : Nat) (above : q * n + m ≤ (p + q) * (f + 1)) : mass (courses n) (weight p q) (exceeds f) * (m * m) ≤ n * (p * q * (p + q) ^ n).\ntheorem threshold_below (p q f m n : Nat) (below : (p + q) * f + m ≤ q * n) : mass (courses n) (weight p q) (fun w => !exceeds f w) * (m * m) ≤ n * (p * q * (p + q) ^ n).\nBridge: for a hub waiting once on each of formations 0..n−1 whose start is entry w, toleratingB (fun _ => f) ups (entry w) hub = !exceeds f w for w of length n.",
+   "joins": "threshold_above calls ConditionalWeights.fallsTo_bound through mass_mono. threshold_below calls ConditionalWeights.deviates_bound (its second disjunct). Both use Typicality.ones_add_zeros and mem_courses_iff. The bridge calls Tolerance.allBut_iff_count and countTrue. Row WD's JudgingTogether.jury_vanishes is the majority case (f = k, n = 2k+1), with a sharper exponential tail. It is cited, not reproved.",
+   "advances": "A calibrated, finite threshold in a share. A formation that tolerates f of n independently giving waits gives on all but npq/m² of the weight once f/n is above q/(p+q) by a margin. Below the ratio by the same margin it withholds on all but that share, so the window narrows like 1/√n. Its honest name is the one-node (k-of-n) piece of the tolerance-on-webs gap, not a giant component.",
+   "classical_remainder": "None in counting form. The n → ∞ limit with real p belongs on the Mathlib side and is not proposed.",
+   "est_lines": 70
+  }
+ ],
+ "test_that_could_fail": "Frozen now, before any build.\n(1) Both modules build through the queue with `unclean: []` and `with_axioms: {}`, with no sorry and no warnings. Init plus core only, no propext, Classical.choice or Quot.sound. Lean's Nat.add_mul and Nat.mul_assoc may pull in propext, so the Prelude forms (add_mul_split, mul_assoc_nat, mul_turn, pow_add) must be used.\n(2) The kernel evaluates each witness exactly as stated, and any wrong value fails the build:\n- triad at p = q = 1: 16 = 16 at step 0 and 1 < 8 at step 2;\n- product_weights_needed: 0·2 < 1·1;\n- rising_needed: 1·1 ≤ 0·2 is refuted;\n- order_needed: 6 ≤ 3 is refuted.\n(3) harris, rising_share_mono and joint_at_least_product carry no premise beyond those frozen: any naturals p, q and every n.\n(4) The lister (aaRow, or tools/research/proof_uses.py) must show these calls; if a proof reproves instead of calling, that join claim is withdrawn and the theorem is reported as an island:\n- harris calls FreeEnergyCounting.rearrange (or ClosedCapture.Drawn.rearrange) and Typicality.total_extend;\n- record_never_lowers calls ConditionalWeights.mass_restrict and whole_restrict;\n- orbit_event_rising calls Lasting.orbit_mono;\n- toleratingB_iff calls Tolerance.allBut_iff_count;\n- toleratingB_mono calls Tolerance.tolerating_keeps (or AllBut.mono_set);\n- threshold_above and threshold_below call ConditionalWeights.fallsTo_bound and deviates_bound.\n(5) Pre-check already run, a script and not a proof: Python brute force over all monotone families of courses of up to 3 steps with weights 0..3. It covered harris, the falling pair, the anticorrelation, the list form (lists of up to 3 events) and the coupling order. It also covered the threshold window for n ≤ 6 and every f, m, and the triad values. No counterexample was found.",
+ "verdict": "build",
+ "verdict_reason": "Positive association (Harris–Kleitman) and monotone coupling over an ensemble are absent from the core in everything read. Mathlib has the uniform and FKG forms, which are pointers, and no thresholds. The core already has the carrier (Typicality's product-weight courses), conditioning and shares (ConditionalWeights), the two-point rearrangement (FreeEnergyCounting.rearrange) and the per-graph monotone laws (Tolerance, coupled webs, Lasting.orbit_mono). The new statements join these by proof term rather than adding an island. They give the map its first laws that read an ensemble of webs:\n- two properties that more holding never undoes co-occur at least as often as independence predicts;\n- failures cluster;\n- a cascade makes correlation out of independent starts (strict witness);\n- the share of every such property rises with the kept share;\n- a one-node tolerance threshold has a 1/√n window.\nThe sharp obstructions (product weights needed, both events rising, the order premise) are in reach and frozen. Out of reach, and to be recorded as a telling in the crosswalk: a giant component, a critical probability on a lattice (Kesten's 1/2), the sharp threshold of every symmetric monotone property (Friedgut–Kalai and KKL need hypercontractivity and the reals), and size scaling. The entry cx-dpc-percolation would move from not-carried to carried in part, not to carried. The majority's sharp threshold is row WD's Condorcet jury and is cited.",
+ "risks": "- **Arithmetic and propext.** The arithmetic is by hand in Nat; the induction step for harris and rising_share_mono each needs a four-term expansion. Lean's prelude forms of right-distributivity and associativity may bring in propext. JudgingTogether and Typicality show the Prelude workarounds. Budget about 10 to 15 queue runs.\n- **Length of the falling form.** harris_falling may be as long as harris if proved directly. Deriving it from complements needs mass_split algebra in Nat without subtraction. Either route is acceptable, but the frozen statement must not be narrowed.\n- **The Below encoding.** `Below` as an inductive Prop relates only lists of equal length. Rising over all lists is therefore per-length monotonicity, which is the intended meaning, but the docstring must say it.\n- **Naming.** `kleitman` is Kleitman's 1966 inequality for up-closed families of an n-set, stated on courses; the docstring should say so and should not claim the lattice FKG. Calling P7 a 'sharp threshold' would overclaim: call it a threshold window for one tolerating formation.\n- **Bridges.** The Triad witness needs the Bool bridge toleratingB because Tolerance's laws are Prop-valued. The hub bridge in P7 needs a list of the indices 0..n−1 (for example Undecided.upto); check its definition before freezing the bridge line.\n- **Overlaps.** The core has two copies of the rearrangement lemma (FreeEnergyCounting.rearrange and ClosedCapture.Drawn.rearrange). Pick one and say which in the record (rule 4). WD's JudgingTogether is unlanded, so cite it by pointer only, with no board link to branch-only files. The simpson lane also uses shares and conditioning, but record_never_lowers is a different law (association, not reversal under pooling). Tell that lane to avoid a duplicate reading.\n- **Module size.** Two modules of about 600 lines in all. If the cap binds, P7 and the coupled-webs case are the first to drop, and P1 to P6 carry the join."
+}

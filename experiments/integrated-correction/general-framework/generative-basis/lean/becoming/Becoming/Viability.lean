@@ -34,6 +34,12 @@ laws of change driven by admissible disturbances.
   some set containing the start lies within the guard and is closed under every admissible
   disturbance (`never_leaves_iff_certificate`). Without an admissible disturbance the histories
   constrain nothing and the law fails (`needs_admissible`).
+* **Draws dominated by an edge.** Where the law keeps a transitive relation `rel` at every
+  disturbance, and every admissible disturbance gives a step related to the step at an
+  admissible edge `e`: once one step at the edge keeps `a` related to `a`, every admissible
+  disturbance keeps the set `{x | rel x a}` (`below_closed`), and `a` is in the kernel of that
+  set exactly when `rel a a` and `rel (f a e) a` (`kept_below_iff`). No reflexivity is assumed.
+  The mirror, for the set `{x | rel a x}`, is the same theorem at the converse relation.
 * **Guarded histories.** A guarded law stops (`none`) at the first step beginning or ending
   outside the guard, and a stopped history stays stopped (`guardedStep_none`). A guarded
   history agrees with the history at every time exactly when the history stays within the guard
@@ -276,6 +282,39 @@ theorem certificate_never_leaves {f : S → A → S} {adm : A → Prop} {guard K
     (d : Nat → A) (admissible : ∀ n, adm (d n)) : ∀ n, guard (history f s d n) :=
   fun n => (Certificate.kernel (certificate_disturbed_iff.mpr ⟨within, closed⟩) held) _
     (history_reach admissible n)
+
+/-! ## Draws dominated by an edge -/
+
+/-- **Under the edge's one step, the set below `a` is closed under every admissible disturbance.**
+Where the law keeps a transitive relation `rel` at every disturbance (`mono`), every admissible
+disturbance gives a step related to the step at the edge `e` (`dominated`), and one step at the
+edge keeps `a` related to `a` (`rel (f a e) a`): every admissible disturbance takes every `x` with
+`rel x a` to a configuration related to `a`. The one-step certificate at the safe draw of
+`OpenComposition.scoped_substrate_margin_step` is this law at the converse pointwise order. -/
+theorem below_closed {rel : S → S → Prop} (trans : ∀ a b c, rel a b → rel b c → rel a c)
+    {f : S → A → S} {adm : A → Prop} {e : A} (mono : ∀ p a b, rel a b → rel (f a p) (f b p))
+    (dominated : ∀ p x, adm p → rel (f x p) (f x e)) {a : S} (edgeStep : rel (f a e) a) :
+    ∀ x p, adm p → rel x a → rel (f x p) a :=
+  fun x p hp below => trans _ _ _ (dominated p x hp) (trans _ _ _ (mono e x a below) edgeStep)
+
+/-- **A set below a level is kept under every admissible disturbance exactly when the level is in
+it and one step at the edge keeps it.** Where the law keeps a transitive relation `rel` at every
+disturbance and every admissible disturbance gives a step related to the step at an admissible edge
+`e`: `a` is in the invariance kernel of `{x | rel x a}` under the disturbed law exactly when
+`rel a a` and `rel (f a e) a`. Necessity is the start and one step at the edge; sufficiency is the
+certificate `{x | rel x a}` (`below_closed`, `certificate_disturbed_iff`, `Certificate.kernel`). No
+reflexivity is assumed. The mirror, for the set `{x | rel a x}`, is this theorem at the converse
+relation. -/
+theorem kept_below_iff {rel : S → S → Prop}
+    (trans : ∀ a b c, rel a b → rel b c → rel a c) {f : S → A → S} {adm : A → Prop} {e : A}
+    (edge : adm e) (mono : ∀ p a b, rel a b → rel (f a p) (f b p))
+    (dominated : ∀ p x, adm p → rel (f x p) (f x e)) {a : S} :
+    Kernel (disturbed f adm) (fun x => rel x a) a ↔ rel a a ∧ rel (f a e) a :=
+  ⟨fun kept => ⟨kept a (Reach.refl _ a), kept (f a e) (Reach.of_step (a := e) ⟨edge, rfl⟩)⟩,
+   fun ⟨home, edgeStep⟩ => Certificate.kernel
+    (certificate_disturbed_iff.mpr
+      ⟨fun _ held => held, fun x p hp held => below_closed trans mono dominated edgeStep x p hp held⟩)
+    home⟩
 
 /-- **The admissible disturbance is needed**: with none, every history condition holds
 vacuously, while no set within an empty guard contains the start. -/

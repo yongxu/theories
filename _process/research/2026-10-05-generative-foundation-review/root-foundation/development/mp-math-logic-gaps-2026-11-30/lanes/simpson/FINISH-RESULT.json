@@ -1,0 +1,61 @@
+{
+ "lane": "simpson",
+ "handled": [
+  {
+   "finding": "F1 (still open: the stock among_for_of_rises proof does not call among_for_of_rises_sized)",
+   "action": "registered",
+   "note": "This is an edit to SelectionLevels at landing, so it is registered as item 1 with the exact edit: move among_for_of_rises_sized, means_by_one and means_lt_iff_among into SelectionLevels, and re-prove among_for_of_rises with the StockCase term. In the meantime the case check stays in uses/PrintUses.lean, where it depends on no axioms."
+  },
+  {
+   "finding": "N1: the PooledSelection sized-law bullet claims a case relation 'checked outside the core'",
+   "action": "fixed",
+   "note": "Reworded to say the stock law 'follows from it at factor one, the size zero being vacuous'. It also says that step is not stated in the core: the stock proof does not call the sized law, and the stock statement is not restated. The landing edit is REGISTER item 1."
+  },
+  {
+   "finding": "N2: among_forced docstring says 'holding back losing in each group'",
+   "action": "fixed",
+   "note": "It now reads 'not winning in any group (it loses in the first, and no member holds back in the second)'. The each_not_for docstring now gives the data: 2/1 against 3/1 in the first group, and ⟨0,0⟩ against ⟨0,2⟩ in the second. The Correspondence paragraph says 'wins in no group'."
+  },
+  {
+   "finding": "N3: module title '… are one law' and the 'A reversal in every group' titles overclaim",
+   "action": "fixed",
+   "note": "The module title is now 'the reversal in rates, read through the division of selection'. The bullet, section and theorem titles are now 'Every group not for, the whole for: the means term for', and the bullet adds that the reversal lies between each group and the whole. The bullet also says the proof is an implication with bridges, not an identity. The theorem name reversal_forces_among_means is kept."
+  },
+  {
+   "finding": "N4: 'Randomized assignment supplies the common weights' names a recognition; 'every cell positive' is ambiguous",
+   "action": "fixed",
+   "note": "The theorem title is now 'A product weighting with the arm on one coordinate supplies the common weights'. Its docstring and the module bullet say that reading an actual assignment as such a weighting is a recognition. 'Every cell' is now 'each stratum of each arm has a positive whole', with a note that two of the eight Cells count nothing."
+  },
+  {
+   "finding": "N5: Firewall-2 sentence calls the iff's left side its right side",
+   "action": "fixed",
+   "note": "It now reads: 'over positive weightings that is the left side of kept_every_positive_weighting_list_iff, equivalent by it to cross-stratum dominance'."
+  },
+  {
+   "finding": "N6: Distinct σ is a premise of the proof route, not of the truth (kept_every_positive_weighting_list_iff)",
+   "action": "pushed",
+   "note": "Distinct is dropped, so the iff now holds over any listed strata. It rests on four new lemmas and one generalization:\n- listed (how often a stratum is listed) and listed_pos (via stock le_total_of_mem);\n- total_extra (via total_congr and total_mul);\n- turned_with, which puts the common weight H·listed i·listed j on the pair;\n- heavy_weight_at_least_decides, so that any weight ≥ heavyWeight decides; heavy_weight_decides is now its case at the threshold.\nbig_enough is generalized to k ≥ A+B+1. two_strata is removed. The import is now Becoming.Flow in place of Dissipation."
+  },
+  {
+   "finding": "N7: own_mix_beats_iff covers two contexts while its reading is general",
+   "action": "pushed",
+   "note": "New own_mix_beats_list_iff: an arm has a positive weighting of its listed contexts strictly above r exactly when some context lies strictly above r. ⇒ goes through above_or_all_le, poolAll_le and scale_le. ⇐ goes through bumpAt at the threshold, pool_bumped and below_of_scaled. own_mix_beats_iff is re-proved as its case at [true,false], and own_mix_above now cancels its weight through below_of_scaled."
+  },
+  {
+   "finding": "N8: helper restatements, stock homes, missing docstrings, placement",
+   "action": "fixed",
+   "note": "Each helper:\n- zero_of_sum_zero is removed; core Nat.eq_zero_of_add_eq_zero is used instead.\n- le_iff_of_balance is removed; not_for_iff_not_above now calls SelectionTerm.lt_iff_of_balance by proof term. Optimum.le_iff_of_add_eq is outside the import closure.\n- of_mem_whole now calls Reproduction.mem_flatMap_cases.\n- bump_pos and both witnesses' binary and sized now have docstrings.\n- Placement: moving Share.Same.trans into ConditionalWeights is REGISTER item 2. Moving the sized law into SelectionLevels is item 1."
+  }
+ ],
+ "build": "Core: both modules come from one joint scratch build through the queue.\n- Becoming.PooledShares: unclean [], with_axioms {}, 51 theorems, 61 declarations.\n- Becoming.PooledSelection: unclean [], with_axioms {}, 25 theorems, 32 declarations.\n- Total: 76 theorems.\n\nThis pass used 3 Lean runs:\n- one build that flagged an unused-variable warning;\n- one clean rebuild;\n- one receipt print. uses/uses.txt was regenerated, and StockCase.among_for_of_rises_is_case depends on no axioms.\n\nThe lane total is 15 runs. There is no Mathlib-side file in this lane. The full suite, core run and gate were deferred, as the brief requires.",
+ "register": "# Lane simpson (row MP): register, 30 November 2026\n\n## What the lane proves\n\nShares are compared by cross-multiplication and pooled as mediants. Over any listed strata, one arm's pool is at most the other's under every positive weighting exactly when every stratum of the one arm is at most every stratum of the other. This needs no premise on the shares, because any weight at least an explicit natural threshold on a strictly ordered pair decides the pool. An arm can mix its own contexts strictly above a fixed share exactly where one of them lies above it. Collapsibility holds where the strata are alike in weight across the arms and the lower arm is grounded, and a product weighting with the arm on one coordinate supplies those weights. Lean-checked counterexamples show that the alike premise cannot be dropped. For a binary amount, the selection term is the comparison of mean offspring. So groups that do not select for an amount, and a whole that does, force the term of the groups' means to select for it (through `SelectionLevels.rises_iff_sized`, for any amount and any group sizes).\n\n## Modules and count\n\n- `overlay/Becoming/PooledShares.lean`: 51 theorems, 61 declarations.\n- `overlay/Becoming/PooledSelection.lean`: 25 theorems, 32 declarations.\n- In all: 76 theorems. The final joint scratch build gives `unclean: []` and `with_axioms: {}` for both modules (`build-*.json`).\n- Receipts: `uses/uses.txt`, reprinted after the final build. `StockCase.among_for_of_rises_is_case` depends on no axioms.\n- sha256:\n  - PooledShares `f2603f67…224c`\n  - PooledSelection `47ff27af…2618`\n- Lean runs: 3 in this pass, 15 in the lane. The full suite, core run and gate were deferred, as the brief requires.\n\n## Owed\n\n1. **The stock proof should call the sized law** (F1/N1, a landing edit). Owner: the integrator, for `SelectionLevels`.\n   - Move `among_for_of_rises_sized`, `means_by_one` and `means_lt_iff_among` from `PooledSelection` into `Becoming/SelectionLevels.lean`, after `rises_iff_sized` and `among_by_one`.\n   - Replace the proof of `SelectionLevels.among_for_of_rises` with the term of `StockCase.among_for_of_rises_is_case` (`uses/PrintUses.lean`): at `m = 0`, `whole_nil`; at `m + 1`, `means_lt_iff_among ∘ among_for_of_rises_sized` with `within_by_one`.\n   - Then the PooledSelection bullet \"follows from it at factor one … not stated in the core\" becomes \"is its case at factor one\".\n2. **Move `ConditionalWeights.Share.Same.trans`** from `PooledShares.lean` (top `namespace ConditionalWeights` block) into `Becoming/ConditionalWeights.lean`, beside `Share.le_trans`. It uses only `Naturals.mul_right_comm`. Owner: the integrator.\n3. **Landing steps.** Owner: the integrator.\n   - The core run.\n   - `tools/research/proof_uses.py`, before the render.\n   - Result records for the two modules, and a crosswalk entry for reversal and collapsibility.\n4. **Attribution of the cross-dominance iff.** Whose result it is has not been checked. Owner: the reader who writes the record.\n5. **Test (c) is met only by construction.** `Witness.reversal_on_records` evaluates its stratum shares by `rfl`. Its work is done in `Witness.alike_needed`. Nothing more can be done in this lane.\n",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/overlay/Becoming/PooledShares.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/overlay/Becoming/PooledSelection.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/build-PooledShares.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/build-PooledSelection.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/uses/PrintUses.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/uses/uses.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/simpson/REGISTER.md"
+ ]
+}

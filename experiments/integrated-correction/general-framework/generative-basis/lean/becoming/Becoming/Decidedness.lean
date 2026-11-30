@@ -69,9 +69,13 @@ and across a list of steps the counts at each step sum (`CountsAcross`).
   The forms here that use no decidedness state that something is not refuted, or never stops
   for good, rather than at which step it happens.
 
-* **Undominated members of a listed menu.** A nonempty listed menu under a relation that is
-  irreflexive and transitive on it has a member no member betters, where whether one member
-  betters another is weakly decided, its failure decided or refuted (`exists_undominated`). Every
+* **Undominated members of a listed menu.** A nonempty listed menu has a member no member betters
+  where the relation has no cycle among its members (`Among`) and whether one member betters
+  another is weakly decided, its failure decided or refuted (`exists_undominated_of_acyclic`): a
+  search stepping to a member whose bettering is not refuted revisits one within as many steps as
+  the menu has members (`revisits_within`), and the steps between are an unrefuted cycle, which
+  the acyclicity refutes. A relation irreflexive and transitive on the menu has no cycle there
+  (`acyclic_of_transitive`), so such a menu has an undominated member (`exists_undominated`). Every
   undominated member has a determination exactly where every member lacking it is bettered by some
   member (`undominated_has_iff`): one direction asks only that the relation be decided, the other
   only that the determination be, and without that gives it unrefuted (`Undominated.not_not_has`).
@@ -922,30 +926,118 @@ theorem Decided.weakly {p : Prop} (decided : Decided p) : WeaklyDecided p :=
 def Undominated (menu : List β) (better : β → β → Prop) (a : β) : Prop :=
   a ∈ menu ∧ ∀ b, b ∈ menu → ¬ better b a
 
+/-- The relation among the members of a menu. -/
+def Among (menu : List β) (better : β → β → Prop) : «际» β :=
+  fun a b => a ∈ menu ∧ b ∈ menu ∧ better a b
+
+/-- Among a menu is among every menu holding its members. -/
+theorem among_sub {menu menu' : List β} {R : «际» β} (sub : ∀ a, a ∈ menu → a ∈ menu') :
+    «则» (Among menu R) (Among menu' R) :=
+  fun _ _ k => ⟨sub _ k.1, sub _ k.2.1, k.2.2⟩
+
+/-- Where a proposition is weakly decided, its double negation is decided. -/
+theorem WeaklyDecided.decided_not_not {p : Prop} (weakly : WeaklyDecided p) : Decided (¬ ¬ p) :=
+  match weakly with
+  | .inl fails => .inr fun unrefuted => unrefuted fails
+  | .inr unrefuted => .inl unrefuted
+
+/-- A member is undominated, or some member's bettering it is not refuted: one search along the
+menu (`Becoming.Decided.exists_mem`). -/
+theorem undominated_or_bettered {menu : List β}
+    (weakly : ∀ a b, a ∈ menu → b ∈ menu → WeaklyDecided (better a b)) {a : β} (mem : a ∈ menu) :
+    Undominated menu better a ∨ ∃ b, b ∈ menu ∧ ¬ ¬ better b a :=
+  match Decided.exists_mem (l := menu) (P := fun b => ¬ ¬ better b a)
+      (fun b mb => (weakly b a mb mem).decided_not_not) with
+  | .inl found => .inr found
+  | .inr absent => .inl ⟨mem, fun b mb beats => absent ⟨b, mb, fun fails => fails beats⟩⟩
+
+/-- An undominated member, or a chain of `n` steps each bettering the last, unrefuted, through
+members of the menu. -/
+theorem undominated_or_chain {x : β} {rest : List β}
+    (weakly : ∀ a b, a ∈ x :: rest → b ∈ x :: rest → WeaklyDecided (better a b)) :
+    ∀ n, (∃ a, Undominated (x :: rest) better a) ∨ ∃ c : Nat → β,
+      (∀ k, k ≤ n → c k ∈ x :: rest) ∧ ∀ k, k < n → ¬ ¬ better (c (k + 1)) (c k)
+  | 0 => .inr ⟨fun _ => x, fun _ _ => .head _, fun k lt => absurd lt (Nat.not_lt_zero k)⟩
+  | n + 1 => match undominated_or_chain weakly n with
+    | .inl found => .inl found
+    | .inr ⟨c, mem, links⟩ => match undominated_or_bettered weakly (mem n (Nat.le_refl n)) with
+      | .inl undominated => .inl ⟨c n, undominated⟩
+      | .inr ⟨b, mb, unrefuted⟩ => .inr ⟨fun k => if k ≤ n then c k else b,
+          fun k _ => if h : k ≤ n then
+              Eq.subst (motive := fun u => u ∈ x :: rest) (if_pos h).symm (mem k h)
+            else Eq.subst (motive := fun u => u ∈ x :: rest) (if_neg h).symm mb,
+          fun k lt => by
+            show ¬ ¬ better (if k + 1 ≤ n then c (k + 1) else b) (if k ≤ n then c k else b)
+            rw [if_pos (Nat.le_of_lt_succ lt)]
+            by_cases h : k + 1 ≤ n
+            · rw [if_pos h]; exact links k h
+            · rw [if_neg h]
+              have e : k = n := Nat.le_antisymm (Nat.le_of_lt_succ lt)
+                (match Nat.lt_or_ge n (k + 1) with
+                  | .inl l => Nat.le_of_lt_succ l
+                  | .inr g => absurd g h)
+              rw [e]; exact unrefuted⟩
+
+/-- Along a chain of unrefuted steps through the menu, each later member reaches each earlier one
+among the menu, unrefuted. -/
+theorem reach_of_chain {menu : List β} {c : Nat → β} {L : Nat} (mem : ∀ k, k ≤ L → c k ∈ menu)
+    (links : ∀ k, k < L → ¬ ¬ better (c (k + 1)) (c k)) (i : Nat) :
+    ∀ d, i + (d + 1) ≤ L → ¬ ¬ «及» (Among menu better) (c (i + (d + 1))) (c i)
+  | 0, le => fun no => links i le (fun beats =>
+      no (.one ⟨mem (i + 1) le, mem i (Nat.le_of_lt le), beats⟩))
+  | d + 1, le => fun no => reach_of_chain mem links i d (Nat.le_of_succ_le le) (fun earlier =>
+      links (i + (d + 1)) le (fun beats =>
+        no (.more ⟨mem _ le, mem _ (Nat.le_of_succ_le le), beats⟩ earlier)))
+
+/-- **A nonempty listed menu has an undominated member where the relation has no cycle among its
+members and whether one member betters another is weakly decided.** The search moves from a member
+to one whose bettering it is not refuted; after as many steps as the menu has members it revisits
+one (`Becoming.revisits_within`), and the steps between are an unrefuted cycle, which the
+acyclicity refutes. `exists_undominated`, with the relation irreflexive and transitive on the
+menu, is its case through `acyclic_of_transitive`. Every nonempty part of a menu choosing exactly
+where it has no cycle is `Becoming.RightsAndUnanimity.acyclic_iff_choosable`. -/
+theorem exists_undominated_of_acyclic (x : β) (rest : List β)
+    (weakly : ∀ a b, a ∈ x :: rest → b ∈ x :: rest → WeaklyDecided (better a b))
+    (acyclic : «无环» (Among (x :: rest) better)) : ∃ a, Undominated (x :: rest) better a :=
+  match undominated_or_chain weakly (x :: rest).length with
+  | .inl found => found
+  | .inr ⟨c, mem, links⟩ =>
+    match revisits_within (x :: rest) c mem with
+    | ⟨i, j, lt, le, same⟩ => match le_dest lt with
+      | ⟨d, hd⟩ =>
+        have ej : j = i + (d + 1) := hd.trans (Nat.succ_add i d)
+        absurd (Eq.subst (motive := fun u => ¬ ¬ «及» (Among (x :: rest) better) (c j) u) same
+            (Eq.subst (motive := fun u => ¬ ¬ «及» (Among (x :: rest) better) (c u) (c i)) ej.symm
+              (reach_of_chain mem links i d
+                (Eq.subst (motive := fun u => u ≤ (x :: rest).length) ej le))))
+          (fun unrefuted => unrefuted (acyclic (c j)))
+
+/-- Within the menu, a reach of a transitive relation is a step of it. -/
+theorem among_closed {menu : List β}
+    (transitive : ∀ a b c, a ∈ menu → b ∈ menu → c ∈ menu → better a b → better b c → better a c)
+    {a b : β} (reach : «及» (Among menu better) a b) : Among menu better a b := by
+  induction reach with
+  | one h => exact h
+  | more h _ ih => exact ⟨h.1, ih.2.1, transitive _ _ _ h.1 h.2.1 ih.2.1 h.2.2 ih.2.2⟩
+
+/-- An irreflexive transitive relation on the menu has no cycle among its members. -/
+theorem acyclic_of_transitive {menu : List β} (irreflexive : ∀ a, a ∈ menu → ¬ better a a)
+    (transitive : ∀ a b c, a ∈ menu → b ∈ menu → c ∈ menu → better a b → better b c → better a c) :
+    «无环» (Among menu better) :=
+  fun a cycle => match among_closed transitive cycle with
+    | ⟨mem, _, beats⟩ => irreflexive a mem beats
+
 /-- **A nonempty listed menu has an undominated member** where the relation is irreflexive and
-transitive on it and whether one member betters another is weakly decided. The member is found
-by one pass along the list, keeping the member no later one is known to better. -/
+transitive on it and whether one member betters another is weakly decided. It is the case of
+`exists_undominated_of_acyclic` where the relation, being irreflexive and transitive on the menu,
+has no cycle among its members (`acyclic_of_transitive`). -/
 theorem exists_undominated : ∀ (x : β) (rest : List β),
     (∀ a b, a ∈ x :: rest → b ∈ x :: rest → WeaklyDecided (better a b)) →
     (∀ a, a ∈ x :: rest → ¬ better a a) →
     (∀ a b c, a ∈ x :: rest → b ∈ x :: rest → c ∈ x :: rest → better a b → better b c → better a c) →
-    ∃ a, Undominated (x :: rest) better a
-  | x, [], _, irreflexive, _ =>
-    ⟨x, .head [], fun _ mem => match mem_cons_cases mem with
-      | .inl same => Eq.subst (motive := fun c => ¬ better c x) same.symm (irreflexive x (.head []))
-      | .inr never => nomatch never⟩
-  | x, y :: rest, weakly, irreflexive, transitive =>
-    match exists_undominated y rest (fun a b ma mb => weakly a b (.tail x ma) (.tail x mb))
-        (fun a ma => irreflexive a (.tail x ma))
-        (fun a b c ma mb mc => transitive a b c (.tail x ma) (.tail x mb) (.tail x mc)) with
-    | ⟨u, mem, unbeaten⟩ => match weakly x u (.head _) (.tail x mem) with
-      | .inl loses => ⟨u, .tail x mem, fun b mb => match mem_cons_cases mb with
-        | .inl same => Eq.subst (motive := fun c => ¬ better c u) same.symm loses
-        | .inr later => unbeaten b later⟩
-      | .inr unrefuted => ⟨x, .head _, fun b mb => match mem_cons_cases mb with
-        | .inl same => Eq.subst (motive := fun c => ¬ better c x) same.symm (irreflexive x (.head _))
-        | .inr later => fun beats => unrefuted fun wins =>
-            unbeaten b later (transitive b x u (.tail x later) (.head _) (.tail x mem) beats wins)⟩
+    ∃ a, Undominated (x :: rest) better a :=
+  fun x rest weakly irreflexive transitive =>
+    exists_undominated_of_acyclic x rest weakly (acyclic_of_transitive irreflexive transitive)
 
 /-- An undominated member has `P` unrefuted wherever every member lacking `P` is bettered by
 some member. No decidedness is used. -/
