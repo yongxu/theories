@@ -12,7 +12,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 | Topic | Entries | theorem/lemma occurrences |
 |---|---:|---:|
-| [Becoming pure core](lean-declarations/becoming-core.md) | 558 | 26,017 |
+| [Becoming pure core](lean-declarations/becoming-core.md) | 559 | 26,020 |
 | [Becoming instances and applications](lean-declarations/becoming-ring.md) | 19 | 1,090 |
 | [Becoming active periphery](lean-declarations/becoming-periphery.md) | 117 | 3,387 |
 | [The ethics and the generative direction](lean-declarations/ethics.md) | 139 | 2,533 |
@@ -698,6 +698,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [LinearGluingCases.lean](lean-declarations/becoming-core-part-5.md#module-f34db9395f02) | Becoming pure core |
 | [LinearInternalModel.lean](lean-declarations/becoming-periphery-part-1.md#module-162002c10e80) | Becoming active periphery |
 | [ListFootprints.lean](lean-declarations/becoming-core-part-5.md#module-a533b5c5cf26) | Becoming pure core |
+| [ListedReadings.lean](lean-declarations/becoming-core-part-5.md#module-54594033ba02) | Becoming pure core |
 | [ListedWebs.lean](lean-declarations/becoming-core-part-5.md#module-aea2194ee2b8) | Becoming pure core |
 | [Listing.lean](lean-declarations/becoming-core-part-5.md#module-2e6ce31fc904) | Becoming pure core |
 | [ListingRefutations.lean](lean-declarations/becoming-core-part-5.md#module-486a3b3f0c33) | Becoming pure core |

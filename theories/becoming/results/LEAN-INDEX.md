@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **2,492 `.lean` paths and 2,110 distinct byte contents**, including 116 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **2,493 `.lean` paths and 2,111 distinct byte contents**, including 116 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **2,492 `.lean` paths and 2,110 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 1,303 |
+| Working source | 1,304 |
 
-The working-source and audit entries contain **42,129 explicit theorem/lemma occurrences** and 62,751 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **42,132 explicit theorem/lemma occurrences** and 62,754 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -40,7 +40,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 
 | Direction | Working sources and audit entries |
 |---|---:|
-| [Becoming pure core](#group-becoming-core) | 558 |
+| [Becoming pure core](#group-becoming-core) | 559 |
 | [Becoming instances and applications](#group-becoming-ring) | 19 |
 | [Becoming active periphery](#group-becoming-periphery) | 117 |
 | [The ethics and the generative direction](#group-ethics) | 139 |
@@ -333,6 +333,7 @@ Conceptual entry: [08-METHOD §pure](../chapters/08-METHOD.md#pure-core-and-peri
 | [LinearGluing](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LinearGluing.lean) · [Names](lean-declarations/becoming-core-part-5.md#module-8fd7d7940265) | 29 | 15 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked |
 | [LinearGluingCases](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LinearGluingCases.lean) · [Names](lean-declarations/becoming-core-part-5.md#module-f34db9395f02) | 45 | 43 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked |
 | [ListFootprints](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListFootprints.lean) · [Names](lean-declarations/becoming-core-part-5.md#module-a533b5c5cf26) | 9 | 2 | [Theory](../history/THE-THEORY-OF-BECOMING-REFERENCE.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked |
+| [ListedReadings](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedReadings.lean) · [Names](lean-declarations/becoming-core-part-5.md#module-54594033ba02) | 3 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked |
 | [ListedWebs](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedWebs.lean) · [Names](lean-declarations/becoming-core-part-5.md#module-aea2194ee2b8) | 6 | 0 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked |
 | [Listing](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Listing.lean) · [Names](lean-declarations/becoming-core-part-5.md#module-2e6ce31fc904) | 89 | 17 | [Theory](../chapters/08-METHOD.md) · [Study](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/english-summary.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked |
 | [ListingRefutations](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListingRefutations.lean) · [Names](lean-declarations/becoming-core-part-5.md#module-486a3b3f0c33) | 27 | 0 | [Theory](../history/THE-THEORY-OF-BECOMING-2026-10-20.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked |

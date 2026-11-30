@@ -1183,6 +1183,25 @@ Definitions and types:
 
 </details>
 
+<a id="module-54594033ba02"></a>
+
+<details>
+<summary>ListedReadings.lean — 3 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedReadings.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedReadings.lean`
+
+Imports: `Becoming.Identification`, `Becoming.InternalModel`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.ListedReadings.agree_of_listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedReadings.lean#L31) | 31 |
+| [Becoming.ListedReadings.frozen_orbit_listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedReadings.lean#L49) | 49 |
+| [Becoming.ListedReadings.held_readings_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedReadings.lean#L63) | 63 |
+
+</details>
+
 <a id="module-aea2194ee2b8"></a>
 
 <details>

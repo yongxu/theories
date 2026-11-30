@@ -11,7 +11,7 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming pure core
 
-This group's 558 modules are listed on 9 parts of about equal size, the largest 797,092 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 559 modules are listed on 9 parts of about equal size, the largest 797,092 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
@@ -19,7 +19,7 @@ This group's 558 modules are listed on 9 parts of about equal size, the largest 
 | [Part 2 of 9](../lean-declarations/becoming-core-part-2.md) | 62, from ContactCourses.lean to Entropy.lean | 2,815 |
 | [Part 3 of 9](../lean-declarations/becoming-core-part-3.md) | 64, from Equilibria.lean to HeldForReading.lean | 2,912 |
 | [Part 4 of 9](../lean-declarations/becoming-core-part-4.md) | 70, from HeldPossible.lean to Lifting.lean | 3,010 |
-| [Part 5 of 9](../lean-declarations/becoming-core-part-5.md) | 57, from Likeness.lean to Openness.lean | 2,813 |
+| [Part 5 of 9](../lean-declarations/becoming-core-part-5.md) | 58, from Likeness.lean to Openness.lean | 2,816 |
 | [Part 6 of 9](../lean-declarations/becoming-core-part-6.md) | 51, from OplaxHistory.lean to PulseSiteCapDiscovery.lean | 2,947 |
 | [Part 7 of 9](../lean-declarations/becoming-core-part-7.md) | 61, from Quantum.lean to RouteFormation.lean | 3,006 |
 | [Part 8 of 9](../lean-declarations/becoming-core-part-8.md) | 69, from RouteTraces.lean to SummaryFutures.lean | 2,782 |
@@ -296,6 +296,7 @@ This group's 558 modules are listed on 9 parts of about equal size, the largest 
 | <a id="module-8fd7d7940265"></a>[LinearGluing.lean](../lean-declarations/becoming-core-part-5.md#module-8fd7d7940265) | part 5 | 29 |
 | <a id="module-f34db9395f02"></a>[LinearGluingCases.lean](../lean-declarations/becoming-core-part-5.md#module-f34db9395f02) | part 5 | 45 |
 | <a id="module-a533b5c5cf26"></a>[ListFootprints.lean](../lean-declarations/becoming-core-part-5.md#module-a533b5c5cf26) | part 5 | 9 |
+| <a id="module-54594033ba02"></a>[ListedReadings.lean](../lean-declarations/becoming-core-part-5.md#module-54594033ba02) | part 5 | 3 |
 | <a id="module-aea2194ee2b8"></a>[ListedWebs.lean](../lean-declarations/becoming-core-part-5.md#module-aea2194ee2b8) | part 5 | 6 |
 | <a id="module-2e6ce31fc904"></a>[Listing.lean](../lean-declarations/becoming-core-part-5.md#module-2e6ce31fc904) | part 5 | 89 |
 | <a id="module-486a3b3f0c33"></a>[ListingRefutations.lean](../lean-declarations/becoming-core-part-5.md#module-486a3b3f0c33) | part 5 | 27 |

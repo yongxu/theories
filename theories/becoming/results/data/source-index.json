@@ -315,6 +315,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageRegimes.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageRegions.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LinearGluing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListedReadings.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Listing.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ListingValuation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LobDerivability.lean",

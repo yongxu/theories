@@ -86,7 +86,7 @@ A deterministic, possibilistic form of the necessity half of the internal model 
 - related, not a proved adapter: [projection-carrying-a-law](projection-carrying-a-law.md). listed_model_factors is stated through its FactorsThrough, on the regulator's map restricted to its orbit; none of that record's laws is called.
 - related, not a proved adapter: [a-formations-couplings-as-its-blanket](a-formations-couplings-as-its-blanket.md). The regulator's parts are read with its BlanketCouplings.agentParts; none of that record's laws is called.
 
-**Used by:** [a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle](a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle.md) · [a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses](a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses.md)
+**Used by:** [a-finite-record-fixes-the-readings-of-a-held-regulator-with-listed-parts](a-finite-record-fixes-the-readings-of-a-held-regulator-with-listed-parts.md) · [a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle](a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle.md) · [a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses](a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses.md)
 
 <a id="sources--来源"></a>
 ### Sources
