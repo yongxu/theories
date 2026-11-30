@@ -1,0 +1,35 @@
+{"name": "Becoming.ReadingsSelected.Inverted.counted_alike_reads_opposite", "uses": ["Becoming.ListTests.not_ne_self", "Becoming.ListTests.not_not", "Becoming.ReadingsSelected.counts_eq_of_does_alike", "Becoming.ReadingsSelected.favouring_bounds", "Becoming.ReadingsSelected.favouring_enforces", "Becoming.ReadingsSelected.not_outgrows_of_does_alike"]}
+{"name": "Becoming.ReadingsSelected.Inverted.merged_counted_alike", "uses": ["Becoming.ListTests.not_ne_self", "Becoming.ReadingsSelected.counts_eq_of_does_alike", "Becoming.ReadingsSelected.favouring_bounds", "Becoming.ReadingsSelected.favouring_enforces", "Becoming.ReadingsSelected.not_outgrows_of_does_alike"]}
+{"name": "Becoming.ReadingsSelected.MetOnce.departing_keeps_half", "uses": ["Becoming.ReadingsSelected.MetOnce.leaves_bounds", "Becoming.ReadingsSelected.MetOnce.tracker_twice_departing", "Becoming.ReadingsSelected.follower_outgrows_iff_departures_recur"]}
+{"name": "Becoming.ReadingsSelected.MetOnce.leaves_bounds", "uses": []}
+{"name": "Becoming.ReadingsSelected.MetOnce.tracker_twice_departing", "uses": ["Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ReadingsSelected.OppositeAhead.opposite_outgrows_tracker", "uses": ["Becoming.ReadingsSelected.tracker_outgrown_iff_reference_departs"]}
+{"name": "Becoming.ReadingsSelected.ThreeVerdicts.middle_outgrows_last", "uses": ["Becoming.ReadingsSelected.counts_multiplies", "Becoming.StepsAhead.Multiplies.atLeast", "Becoming.StepsAhead.Multiplies.atMost", "Becoming.StepsAhead.outgrows_of_ahead_without_end"]}
+{"name": "Becoming.ReadingsSelected.ahead_iff_departs", "uses": ["Becoming.ReadingsSelected.ahead_iff_does_otherwise", "Becoming.ReadingsSelected.does_otherwise_iff_departs", "Becoming.ReadingsSelected.leavesMost_of_enforces"]}
+{"name": "Becoming.ReadingsSelected.ahead_iff_does_otherwise", "uses": []}
+{"name": "Becoming.ReadingsSelected.carrying_step_at_least", "uses": ["Becoming.SelectionTerm.Generations.carrying_family", "Becoming.StepsAhead.kind_step_at_least"]}
+{"name": "Becoming.ReadingsSelected.carrying_step_at_most", "uses": ["Becoming.SelectionTerm.Generations.carrying_family", "Becoming.StepsAhead.kind_step_at_most"]}
+{"name": "Becoming.ReadingsSelected.counted_alike_iff", "uses": ["Becoming.ReadingsSelected.counts_eq_of_does_alike", "Becoming.ReadingsSelected.favouring_other", "Becoming.ReadingsSelected.favouring_target"]}
+{"name": "Becoming.ReadingsSelected.counts_eq_of_does_alike", "uses": []}
+{"name": "Becoming.ReadingsSelected.counts_multiplies", "uses": []}
+{"name": "Becoming.ReadingsSelected.departing_keepsShare_iff_departures_bounded", "uses": ["Becoming.ReadingsSelected.does_otherwise_iff_departs", "Becoming.ReadingsSelected.keepsShare_iff_does_otherwise_bounded", "Becoming.ReadingsSelected.leavesMost_of_enforces"]}
+{"name": "Becoming.ReadingsSelected.does_alike_of_follows", "uses": []}
+{"name": "Becoming.ReadingsSelected.does_otherwise_iff_departs", "uses": ["Becoming.ReadingsSelected.does_alike_of_follows"]}
+{"name": "Becoming.ReadingsSelected.favouring_bounds", "uses": ["Becoming.ReadingsSelected.favouring_other", "Becoming.ReadingsSelected.favouring_target"]}
+{"name": "Becoming.ReadingsSelected.favouring_enforces", "uses": ["Becoming.ReadingsSelected.favouring_other", "Becoming.ReadingsSelected.favouring_target"]}
+{"name": "Becoming.ReadingsSelected.favouring_other", "uses": []}
+{"name": "Becoming.ReadingsSelected.favouring_target", "uses": []}
+{"name": "Becoming.ReadingsSelected.follower_outgrows_iff_departures_recur", "uses": ["Becoming.ReadingsSelected.does_otherwise_iff_departs", "Becoming.ReadingsSelected.leavesMost_of_enforces", "Becoming.ReadingsSelected.outgrows_iff_does_otherwise_recurs", "Becoming.StepsAhead.without_end_congr"]}
+{"name": "Becoming.ReadingsSelected.keepsShare_iff_does_otherwise_bounded", "uses": ["Becoming.ReadingsSelected.ahead_iff_does_otherwise", "Becoming.ReadingsSelected.counts_multiplies", "Becoming.ReadingsSelected.never_behind_of_leavesMost", "Becoming.StepsAhead.keepsShare_iff_ahead_bounded"]}
+{"name": "Becoming.ReadingsSelected.kind_eq_counts", "uses": ["Becoming.StepsAhead.kind_step_at_least", "Becoming.StepsAhead.kind_step_at_most"]}
+{"name": "Becoming.ReadingsSelected.leavesMost_of_enforces", "uses": []}
+{"name": "Becoming.ReadingsSelected.never_behind_of_leavesMost", "uses": []}
+{"name": "Becoming.ReadingsSelected.no_count_certificate_of_tracking", "uses": ["Becoming.Kernel.Modal.agree_refutes_closed_cert", "Becoming.ReadingsSelected.Inverted.counted_alike_reads_opposite"]}
+{"name": "Becoming.ReadingsSelected.not_outgrows_of_does_alike", "uses": ["Becoming.ReadingsSelected.counts_eq_of_does_alike", "Becoming.StepsAhead.not_outgrows_of_keepsShare"]}
+{"name": "Becoming.ReadingsSelected.outgrows_iff_does_otherwise_recurs", "uses": ["Becoming.ReadingsSelected.ahead_iff_does_otherwise", "Becoming.ReadingsSelected.counts_multiplies", "Becoming.ReadingsSelected.never_behind_of_leavesMost", "Becoming.StepsAhead.outgrows_iff_ahead_without_end", "Becoming.StepsAhead.without_end_congr"]}
+{"name": "Becoming.ReadingsSelected.paced_ahead_without_end_of_outgrows", "uses": ["Becoming.Pace.paced_fast_succ", "Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.StepsAhead.Multiplies.atLeast", "Becoming.StepsAhead.Multiplies.atMost", "Becoming.StepsAhead.ahead_without_end_of_outgrows"]}
+{"name": "Becoming.ReadingsSelected.paced_outgrows_iff_ahead_without_end", "uses": ["Becoming.ReadingsSelected.paced_ahead_without_end_of_outgrows", "Becoming.ReadingsSelected.paced_outgrows_of_ahead_without_end", "Becoming.le_dest"]}
+{"name": "Becoming.ReadingsSelected.paced_outgrows_of_ahead_without_end", "uses": ["Becoming.Pace.paced_fast_succ", "Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.StepsAhead.Multiplies.atLeast", "Becoming.StepsAhead.Multiplies.atMost", "Becoming.StepsAhead.outgrows_of_ahead_without_end", "Becoming.le_dest"]}
+{"name": "Becoming.ReadingsSelected.tracker_departs_iff", "uses": []}
+{"name": "Becoming.ReadingsSelected.tracker_keepsShare_iff_reference_departs_bounded", "uses": ["Becoming.ReadingsSelected.departing_keepsShare_iff_departures_bounded", "Becoming.ReadingsSelected.tracker_departs_iff"]}
+{"name": "Becoming.ReadingsSelected.tracker_outgrown_iff_reference_departs", "uses": ["Becoming.ReadingsSelected.follower_outgrows_iff_departures_recur", "Becoming.ReadingsSelected.tracker_departs_iff", "Becoming.StepsAhead.without_end_congr"]}

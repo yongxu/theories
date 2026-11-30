@@ -1,0 +1,6 @@
+{"name": "Becoming.Flow.ends_after_stock", "uses": ["Becoming.Flow.family_excess_bounded_at", "Becoming.kept_onward", "Becoming.le_dest"]}
+{"name": "Becoming.Flow.restored_from_beyond", "uses": ["Becoming.Web.rises_or_still", "Becoming.first_of_decided", "_private.Becoming.FoundedWholesEnding.0.Becoming.outside_donor_of_rise"]}
+{"name": "Becoming.Flow.shut_stays", "uses": ["_private.Becoming.FoundedWholesEnding.0.Becoming.outside_donor_of_rise"]}
+{"name": "Becoming.FoundedWholes.ends_along_chain", "uses": ["Becoming.Flow.ends_after_stock", "Becoming.FoundedWholes.amounts_by_part", "Becoming.total_eq_zero"]}
+{"name": "Becoming.FoundedWholes.whole_ends_by_last_deadline", "uses": []}
+{"name": "_private.Becoming.FoundedWholesEnding.0.Becoming.outside_donor_of_rise", "uses": ["Becoming.Flow.BalancesOn.rise_given", "Becoming.total_pos"]}

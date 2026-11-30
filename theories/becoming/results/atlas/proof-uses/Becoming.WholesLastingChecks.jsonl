@@ -1,0 +1,2 @@
+{"name": "Becoming.WholesLastingChecks.premises", "uses": ["Becoming.Flow.wholes_balancesOn_iff", "Becoming.WholesLasting.wholes_consuming_premises"]}
+{"name": "Becoming.WholesLastingChecks.unfed_iff", "uses": ["Becoming.eq_zero_of_not_pos"]}

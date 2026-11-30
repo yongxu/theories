@@ -1,0 +1,43 @@
+{"name": "Becoming.LineageInflowCases.Doubling.attains", "uses": ["Becoming.Flow.Balances.on", "Becoming.LineageInflow.exact_growth_within_inflow", "Becoming.LineageInflowCases.Doubling.balances", "Becoming.LineageInflowCases.Doubling.distinct_two", "Becoming.LineageInflowCases.Doubling.number", "Becoming.LineageInflowCases.Doubling.stands_two", "Becoming.LineageInflowCases.Doubling.unlowered"]}
+{"name": "Becoming.LineageInflowCases.Doubling.balances", "uses": []}
+{"name": "Becoming.LineageInflowCases.Doubling.child_facts", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.mem_singleton_iff", "Becoming.ListTests.not_mem_nil"]}
+{"name": "Becoming.LineageInflowCases.Doubling.compared_founders", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.mem_filter_iff", "Becoming.ListTests.mem_singleton_iff"]}
+{"name": "Becoming.LineageInflowCases.Doubling.distinct_three", "uses": []}
+{"name": "Becoming.LineageInflowCases.Doubling.distinct_two", "uses": ["Becoming.distinct_of_map", "Becoming.steps_distinct"]}
+{"name": "Becoming.LineageInflowCases.Doubling.exactness_fails_while_met", "uses": ["Becoming.LineageInflow.exact_number_not_kept_while_met", "Becoming.LineageInflowCases.Doubling.balances", "Becoming.LineageInflowCases.Doubling.child_facts", "Becoming.LineageInflowCases.Doubling.number", "Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.mem_singleton_iff", "Becoming.ListTests.not_mem_nil", "Becoming.distinct_of_map", "Becoming.steps_distinct"]}
+{"name": "Becoming.LineageInflowCases.Doubling.founder_gated", "uses": []}
+{"name": "Becoming.LineageInflowCases.Doubling.founder_met", "uses": []}
+{"name": "Becoming.LineageInflowCases.Doubling.lowered_by_three", "uses": ["Becoming.Flow.Balances.on", "Becoming.LineageInflow.open_lineage_lowered", "Becoming.LineageInflowCases.Doubling.balances", "Becoming.LineageInflowCases.Doubling.distinct_three", "Becoming.LineageInflowCases.Doubling.number", "Becoming.LineageInflowCases.Doubling.stands_three"]}
+{"name": "Becoming.LineageInflowCases.Doubling.mixed_course", "uses": ["Becoming.LineageInflow.drawingCourse_of_exact_kind", "Becoming.LineageInflowCases.Doubling.balances", "Becoming.LineageInflowCases.Doubling.child_facts", "Becoming.LineageInflowCases.Doubling.founder_gated", "Becoming.LineageInflowCases.Doubling.founder_met", "Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.mem_singleton_iff", "Becoming.ListTests.not_mem_nil", "Becoming.distinct_of_map", "Becoming.steps_distinct"]}
+{"name": "Becoming.LineageInflowCases.Doubling.number", "uses": []}
+{"name": "Becoming.LineageInflowCases.Doubling.selected_and_drained", "uses": ["Becoming.LineageInflowCases.Doubling.balances", "Becoming.LineageInflowCases.Doubling.compared_founders", "Becoming.LineageInflowCases.Doubling.founder_gated", "Becoming.LineageInflowCases.Doubling.founder_met", "Becoming.LineageInflowCases.Doubling.mixed_course", "Becoming.SelectionHorizon.selected_draw_ends", "Becoming.WhatLasts.drainedBy_of_drawingCourse"]}
+{"name": "Becoming.LineageInflowCases.Doubling.stands_three", "uses": []}
+{"name": "Becoming.LineageInflowCases.Doubling.stands_two", "uses": []}
+{"name": "Becoming.LineageInflowCases.Doubling.unlowered", "uses": []}
+{"name": "Becoming.LineageInflowCases.Lossless.family_eq", "uses": ["Becoming.SelectionShift.flatMap_singleton"]}
+{"name": "Becoming.LineageInflowCases.Lossless.needs_upkeep", "uses": ["Becoming.LineageInflowCases.Lossless.family_eq"]}
+{"name": "Becoming.LineageInflowCases.Pool.attains", "uses": ["Becoming.LineageInflowCases.Pool.distinct", "Becoming.LineageInflowCases.Pool.drains", "Becoming.LineageInflowCases.Pool.inflow_eq", "Becoming.LineageInflowCases.Pool.size_eq", "Becoming.LineageInflowCases.Pool.upkeep", "Becoming.LineageInflowCases.excess_zero_right", "Becoming.excess_self"]}
+{"name": "Becoming.LineageInflowCases.Pool.distinct", "uses": ["Becoming.LineageInflowCases.Pool.family_eq", "Becoming.steps_distinct"]}
+{"name": "Becoming.LineageInflowCases.Pool.drains", "uses": ["Becoming.LineageInflowCases.Pool.given_eq", "Becoming.LineageInflowCases.Pool.taken_eq", "Becoming.LineageInflowCases.excess_step"]}
+{"name": "Becoming.LineageInflowCases.Pool.family_eq", "uses": ["Becoming.SelectionShift.flatMap_singleton"]}
+{"name": "Becoming.LineageInflowCases.Pool.given_eq", "uses": ["Becoming.LineageInflowCases.total_from_succ"]}
+{"name": "Becoming.LineageInflowCases.Pool.inflow_eq", "uses": ["Becoming.LineageInflowCases.excess_zero_right", "Becoming.LineageInflowCases.total_from_succ"]}
+{"name": "Becoming.LineageInflowCases.Pool.lasts", "uses": ["Becoming.LineageInflowCases.Pool.distinct", "Becoming.LineageInflowCases.Pool.given_eq", "Becoming.LineageInflowCases.Pool.inflow_eq", "Becoming.LineageInflowCases.Pool.size_eq", "Becoming.LineageInflowCases.Pool.taken_eq", "Becoming.LineageInflowCases.Pool.upkeep", "Becoming.total_congr"]}
+{"name": "Becoming.LineageInflowCases.Pool.mixed_family", "uses": []}
+{"name": "Becoming.LineageInflowCases.Pool.outnumbering_applies", "uses": ["Becoming.LineageInflow.outnumbering_within_stock", "Becoming.LineageInflowCases.Pool.distinct", "Becoming.LineageInflowCases.Pool.drains", "Becoming.LineageInflowCases.Pool.inflow_eq", "Becoming.LineageInflowCases.Pool.size_eq", "Becoming.LineageInflowCases.Pool.upkeep"]}
+{"name": "Becoming.LineageInflowCases.Pool.selection_on_draining_source", "uses": ["Becoming.Flow.excess_zero_of_le", "Becoming.LineageInflowCases.Pool.mixed_family", "Becoming.LineageInflowCases.excess_step", "Becoming.LineageInflowCases.excess_zero_right", "Becoming.excess_self"]}
+{"name": "Becoming.LineageInflowCases.Pool.size_eq", "uses": ["Becoming.LineageInflowCases.Pool.family_eq", "Becoming.steps_length"]}
+{"name": "Becoming.LineageInflowCases.Pool.taken_eq", "uses": ["Becoming.LineageInflowCases.total_from_succ"]}
+{"name": "Becoming.LineageInflowCases.Pool.upkeep", "uses": ["Becoming.LineageInflowCases.Pool.family_eq", "Becoming.between_of_mem_steps"]}
+{"name": "Becoming.LineageInflowCases.Recycling.balances", "uses": []}
+{"name": "Becoming.LineageInflowCases.Recycling.closed", "uses": []}
+{"name": "Becoming.LineageInflowCases.Recycling.distinct", "uses": ["Becoming.LineageInflowCases.Recycling.family_eq"]}
+{"name": "Becoming.LineageInflowCases.Recycling.family_eq", "uses": ["Becoming.SelectionShift.flatMap_singleton"]}
+{"name": "Becoming.LineageInflowCases.Recycling.loop_reaches_member", "uses": ["Becoming.LineageInflowCases.Recycling.balances", "Becoming.WhatLasts.renew_or_store"]}
+{"name": "Becoming.LineageInflowCases.Recycling.needs_oneWay", "uses": ["Becoming.LineageInflowCases.Recycling.balances", "Becoming.LineageInflowCases.Recycling.closed", "Becoming.LineageInflowCases.Recycling.distinct", "Becoming.LineageInflowCases.Recycling.upkeep"]}
+{"name": "Becoming.LineageInflowCases.Recycling.returns", "uses": ["Becoming.LineageInflow.return_of_outlasting", "Becoming.LineageInflowCases.Recycling.balances", "Becoming.LineageInflowCases.Recycling.closed", "Becoming.LineageInflowCases.Recycling.distinct", "Becoming.LineageInflowCases.Recycling.upkeep"]}
+{"name": "Becoming.LineageInflowCases.Recycling.returns_without_loop", "uses": ["Becoming.LineageInflowCases.Recycling.balances", "Becoming.LineageInflowCases.Recycling.closed", "Becoming.LineageInflowCases.Recycling.distinct", "Becoming.LineageInflowCases.Recycling.returns", "Becoming.LineageInflowCases.Recycling.upkeep", "Becoming.«及之首步»"]}
+{"name": "Becoming.LineageInflowCases.Recycling.upkeep", "uses": ["Becoming.LineageInflowCases.Recycling.family_eq"]}
+{"name": "Becoming.LineageInflowCases.excess_step", "uses": ["Becoming.LineageInflowCases.excess_zero_right"]}
+{"name": "Becoming.LineageInflowCases.excess_zero_right", "uses": []}
+{"name": "Becoming.LineageInflowCases.total_from_succ", "uses": ["Becoming.Regulation.total_steps_congr", "Becoming.Regulation.total_steps_const"]}
