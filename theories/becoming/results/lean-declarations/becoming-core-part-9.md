@@ -1598,6 +1598,31 @@ Definitions and types:
 
 </details>
 
+<a id="module-af6ddae36d65"></a>
+
+<details>
+<summary>TurnsBothWays.lean — 9 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean`
+
+Imports: `Becoming.RunTurns`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.TurnsBothWays.StrictReversal.reflection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean#L32) | 32 |
+| [Becoming.TurnsBothWays.StrictReversal.involution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean#L51) | 51 |
+| [Becoming.TurnsBothWays.StrictReversal.fixed_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean#L56) | 56 |
+| [Becoming.TurnsBothWays.StrictReversal.crosses_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean#L68) | 68 |
+| [Becoming.TurnsBothWays.StrictReversal.alternates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean#L78) | 78 |
+| [Becoming.TurnsBothWays.StrictReversal.orbit_even_odd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean#L86) | 86 |
+| [Becoming.TurnsBothWays.StrictReversal.three_levels](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean#L93) | 93 |
+| [Becoming.TurnsBothWays.FallThenRise.names_levels](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean#L109) | 109 |
+| [Becoming.TurnsBothWays.FallThenRise.regime_overcompensates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean#L121) | 121 |
+
+</details>
+
 <a id="module-a657a9b2fe2a"></a>
 
 <details>

@@ -2513,7 +2513,7 @@ Definitions and types:
 <a id="module-2531c8134b5b"></a>
 
 <details>
-<summary>JudgingTogether.lean — 30 explicit declarations</summary>
+<summary>JudgingTogether.lean — 38 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wisdom-domains-2026-11-29/lanes/WD2/RESULT.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -2523,39 +2523,47 @@ Imports: `Becoming.ConditionalWeights`, `Becoming.Cascade`, `Becoming.GrammarLaw
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.JudgingTogether.tally_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L62) | 62 |
-| [Becoming.JudgingTogether.tally_indicator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L72) | 72 |
-| [Becoming.JudgingTogether.tail_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L92) | 92 |
-| [Becoming.JudgingTogether.tail_cut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L110) | 110 |
-| [Becoming.JudgingTogether.jury_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L139) | 139 |
-| [Becoming.JudgingTogether.jury_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L174) | 174 |
-| [Becoming.JudgingTogether.binom_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L181) | 181 |
-| [Becoming.JudgingTogether.jury_improves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L187) | 187 |
-| [Becoming.JudgingTogether.fair_stays_half](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L197) | 197 |
-| [Becoming.JudgingTogether.jury_vs_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L208) | 208 |
-| [Becoming.JudgingTogether.jury_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L222) | 222 |
-| [Becoming.JudgingTogether.jury_vanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L245) | 245 |
-| [Becoming.JudgingTogether.jury_share](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L281) | 281 |
-| [Becoming.JudgingTogether.copied_acts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L301) | 301 |
-| [Becoming.JudgingTogether.maj_copies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L310) | 310 |
-| [Becoming.JudgingTogether.copy_share](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L322) | 322 |
-| [Becoming.JudgingTogether.mixture_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L339) | 339 |
-| [Becoming.JudgingTogether.tail_bound_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L357) | 357 |
-| [Becoming.JudgingTogether.competence_and_tie_walls](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L360) | 360 |
-| [Becoming.JudgingTogether.majority_cycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L380) | 380 |
+| [Becoming.JudgingTogether.tally_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L67) | 67 |
+| [Becoming.JudgingTogether.tally_indicator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L77) | 77 |
+| [Becoming.JudgingTogether.tail_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L97) | 97 |
+| [Becoming.JudgingTogether.tail_cut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L115) | 115 |
+| [Becoming.JudgingTogether.jury_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L144) | 144 |
+| [Becoming.JudgingTogether.jury_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L179) | 179 |
+| [Becoming.JudgingTogether.binom_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L186) | 186 |
+| [Becoming.JudgingTogether.jury_improves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L192) | 192 |
+| [Becoming.JudgingTogether.jury_worsens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L203) | 203 |
+| [Becoming.JudgingTogether.jury_complement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L218) | 218 |
+| [Becoming.JudgingTogether.fair_stays_half](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L237) | 237 |
+| [Becoming.JudgingTogether.jury_vs_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L248) | 248 |
+| [Becoming.JudgingTogether.jury_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L262) | 262 |
+| [Becoming.JudgingTogether.jury_vanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L285) | 285 |
+| [Becoming.JudgingTogether.jury_error_tends_to_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L317) | 317 |
+| [Becoming.JudgingTogether.jury_share](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L330) | 330 |
+| [Becoming.JudgingTogether.copied_acts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L350) | 350 |
+| [Becoming.JudgingTogether.maj_copies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L359) | 359 |
+| [Becoming.JudgingTogether.unanimous_course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L372) | 372 |
+| [Becoming.JudgingTogether.unanimous_error_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L383) | 383 |
+| [Becoming.JudgingTogether.jury_error_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L395) | 395 |
+| [Becoming.JudgingTogether.unanimous_correct_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L408) | 408 |
+| [Becoming.JudgingTogether.jury_correct_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L413) | 413 |
+| [Becoming.JudgingTogether.copy_share](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L418) | 418 |
+| [Becoming.JudgingTogether.mixture_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L435) | 435 |
+| [Becoming.JudgingTogether.tail_bound_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L453) | 453 |
+| [Becoming.JudgingTogether.competence_and_tie_walls](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L456) | 456 |
+| [Becoming.JudgingTogether.majority_cycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L476) | 476 |
 
 Definitions and types:
 
-- `def` [Becoming.JudgingTogether.tailMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L51) (L51)
-- `def` [Becoming.JudgingTogether.errorMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L54) (L54)
-- `def` [Becoming.JudgingTogether.indicator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L56) (L56)
-- `def` [Becoming.JudgingTogether.tally](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L59) (L59)
-- `def` [Becoming.JudgingTogether.maj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L277) (L277)
-- `def` [Becoming.JudgingTogether.copiedReports](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L334) (L334)
-- `def` [Becoming.JudgingTogether.copiedError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L337) (L337)
-- `inductive` [Becoming.JudgingTogether.Option3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L368) (L368)
-- `def` [Becoming.JudgingTogether.cycleProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L371) (L371)
-- `abbrev` [Becoming.JudgingTogether.beats](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L376) (L376)
+- `def` [Becoming.JudgingTogether.tailMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L56) (L56)
+- `def` [Becoming.JudgingTogether.errorMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L59) (L59)
+- `def` [Becoming.JudgingTogether.indicator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L61) (L61)
+- `def` [Becoming.JudgingTogether.tally](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L64) (L64)
+- `def` [Becoming.JudgingTogether.maj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L326) (L326)
+- `def` [Becoming.JudgingTogether.copiedReports](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L430) (L430)
+- `def` [Becoming.JudgingTogether.copiedError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L433) (L433)
+- `inductive` [Becoming.JudgingTogether.Option3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L464) (L464)
+- `def` [Becoming.JudgingTogether.cycleProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L467) (L467)
+- `abbrev` [Becoming.JudgingTogether.beats](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/JudgingTogether.lean#L472) (L472)
 
 </details>
 

@@ -71,6 +71,8 @@ Kochen and Specker (1967) for the theorem; Mermin (1990) and Peres (1990) for th
 - **formal-reuse**: [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md). Positive semidefinite matrices, density states, orthogonal projection families with their outcome distribution, and the diagonal embedding are the operator layer's.
 - **formal-reuse**: [claims-shown-in-context](claims-shown-in-context.md). The square, its lines, its supports and the absence of a global assignment are the core's, as are the integer observables with their line products and commutation laws.
 
+**Used by:** [pairwise-tables-and-independent-generating-points](pairwise-tables-and-independent-generating-points.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
