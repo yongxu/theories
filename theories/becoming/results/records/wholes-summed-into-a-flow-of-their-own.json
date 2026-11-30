@@ -174,7 +174,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "430fa01a5683f707bfe9f25cf1ad17d46793d6960d6bf887b9ff1ab6fa12516c",
+      "sha256": "c257ec3d7f629b2ceda57cc2e988c6506fc44115ce67a74dd08d78febdffa6dc",
       "declarations": [
         "Becoming.WhatLasts.WholeLoopInTime.flow",
         "Becoming.WhatLasts.wholes_flow_premises",

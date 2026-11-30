@@ -92,17 +92,18 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   of such links are joined by a chain of members, each feeding or fed by the next, passing through the
   givers (`shared_given_join`). In a list closed under feeding a shared need is such a link
   (`SharesNeed.given`), so chains of shared needs join the list's members read either way
-  (`shared_needs_join`). Read forward, where every member lies within every other's feeding closure
-  (`Flow.MutuallyFed` on the list), joining is bracketed. Sufficient: both linked members give to their
-  shared condition, so chains of links lie within the feeding closure both ways
-  (`sharers_giving_join_forward`). Necessary, where equality of formations is decidable and the list
-  has two distinct members: every member feeds another member and is fed by another, the last and the
-  first link of the chains that reach it (`reached_feeds_another`, `reaching_fed_by_another`, through
+  (`shared_needs_join`). Read forward, where every member lies within every other member's feeding
+  closure (where the list holds every formation, `Flow.MutuallyFed`), joining is bracketed.
+  Sufficient: both linked members give to their shared condition, so chains of links lie within the
+  feeding closure both ways (`sharers_giving_join_forward`). Necessary, in a list closed under feeding
+  with two distinct members, where equality of formations is decidable: every member feeds another
+  member and is fed by another (`one_forward_feeds_and_fed`, from `reached_feeds_another` and
+  `reaching_fed_by_another`, the last and the first link of the chains that reach it, through
   `last_from_other`, `first_to_other`); two distinct linked members both giving meet it on sight. The
   necessary condition is not sufficient: two pairs, each renewing its own condition, sharing a third
-  that one member renews for all, meet the premises of `shared_need_common_feeder`, and every member
-  feeds another and is fed by another, yet the common feeder's closure holds only its own pair
-  (`one_need_not_one_forward`). In a list closed
+  that one member renews for all, meet the premises of `shared_need_common_feeder` and are joined read
+  either way, and every member feeds another and is fed by another, yet the common feeder's closure
+  holds only its own pair (`one_need_not_one_forward`). In a list closed
   under feeding, every present giver to a condition a member requires is a member feeding it
   (`giver_within`); so at a step where a balanced condition a member requires loses less than is taken
   from it, as wherever it rises, something is given to it, all by members (`given_from_within_at`). A
@@ -137,18 +138,19 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   `2 · cap + 1` steps, so at two members the capacity form's stretch cannot be one step shorter; from
   empty conditions it is `gift` steps for any `gift`, from which it follows that without a capacity
   no bound in the members and their starting stocks holds. The bound is exact at every positive
-  number of members: `n` formations round a circle, each giving `cap + 1` to the next one's condition
+  number of members, the capacity form's stretch cannot be one step shorter: `n` formations round a circle, each giving `cap + 1` to the next one's condition
   at every `(cap + 1)`-th step, all at the same steps, `n - 1` times in all, meet every premise of the
   capacity form but its length on `n · (cap + 1) - 1` steps with no loop in time
   (`rotation_without_loop_in_time`, the case of the wholes' rotation below where each whole is one
-  member). No loop closes before the bound, however many refills are made, so on a stretch at least
-  that long the first loop can close exactly at it (`loops_not_sooner`, `whole_loops_not_sooner`, with
-  `whole_loop_in_time_within` by the two statements). Lasting does not bound the levels, but it trades
-  renewal against storage: for any level `M`, every member at every step `t` from
-  `T + length · (M + 1)` on is reached from a loop in time begun within the `length · (M + 1)` steps
-  before `t`, or some member's consumed condition is given nothing across `M + 1` of those steps and
-  falls by `M + 1`, having stood above `M` (`renew_or_store`, the case of `unfed_or_renewed` on that
-  window; a starting stock counts). Under a non-decreasing capacity `cap` bounding every consumed level,
+  member). However many refills the rotation makes, no loop closes before the bound
+  (`loops_not_sooner`, `whole_loops_not_sooner`); with as many refills as places a loop closes exactly
+  at it (`loop_at_the_bound`, `whole_loop_at_the_bound`), so a longer stretch need not bring the first
+  loop sooner. Lasting does not bound the levels; it is renewal or the running down of a store: for any
+  level `M`, every member at every step `t` from `T + length · (M + 1)` through `T + N` is reached from
+  a loop in time begun within the `length · (M + 1)` steps before `t`, or some member's consumed
+  condition is given nothing across `M + 1` consecutive steps of them and falls by at least `M + 1`,
+  having stood above `M` (`renew_or_store`, the case of `unfed_or_renewed` on that window; a starting
+  stock counts). Under a non-decreasing capacity `cap` bounding every consumed level,
   every member at every step `t` with `T + length · (cap t + 1) ≤ t ≤ T + N` is reached from a loop in
   time begun within the `length · (cap t + 1)` steps before `t`
   (`loops_in_time_under_rising_capacity`). A loop need keep no capacity:
@@ -188,7 +190,8 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   (`keeps_of_capped`) but its length, one step short, on `k · (cap + 1) - 1` steps, with no loop of
   wholes at any steps; wholes feed one another only
   by steps round their circle (`rotation_wholes_without_loop_in_time`, `Rotation.whole_link`; one place
-  per refill on the core's Euclidean clock, `Rotation.chain`, `Rotation.no_return`). Summed into a flow
+  per refill on the core's Euclidean clock, `Rotation.chain`, `Rotation.no_return`); with `k` refills
+  the first loop of wholes closes exactly at step `k · (cap + 1)` (`whole_loop_at_the_bound`). Summed into a flow
   of their own (`Becoming.WholeFlows`) over
   wholes listed without repeats that hold every formation taking part, where a member of each whole
   meets the members' premises, the wholes' flow meets them too (`wholes_flow_premises`) and closes
@@ -866,6 +869,25 @@ theorem reaching_fed_by_another [DecidableEq F] {L : Flow F C} {W : Web F C} {me
     match first_to_other reach apart with
     | ⟨x, fed, other, _⟩ => ⟨x, closed g x member fed, other, fed⟩
 
+/-- **In a closed list one piece read forward, every member feeds another and is fed by another.** Where
+equality of formations is decidable, in a list closed under feeding with two distinct members, where
+every member lies within every other member's feeding closure, every member feeds another member and
+is fed by another (`reached_feeds_another` and `reaching_fed_by_another` at another member). Where the
+list holds every formation this is `Flow.MutuallyFed`. Not sufficient (`one_need_not_one_forward`). -/
+theorem one_forward_feeds_and_fed [DecidableEq F] {L : Flow F C} {W : Web F C} {members : List F}
+    (closed : L.FedClosed W (fun f => f ∈ members))
+    (one : ∀ g, g ∈ members → ∀ f, f ∈ members → L.WithinFeeding W g f)
+    {a b : F} (inA : a ∈ members) (inB : b ∈ members) (apart : a ≠ b) :
+    ∀ f, f ∈ members →
+      (∃ x, x ∈ members ∧ x ≠ f ∧ Feeds L W f x) ∧ (∃ x, x ∈ members ∧ x ≠ f ∧ Feeds L W x f) :=
+  fun f member =>
+    have other : ∃ g, g ∈ members ∧ g ≠ f :=
+      if same : a = f then ⟨b, inB, fun bf => apart (same.trans bf.symm)⟩ else ⟨a, inA, same⟩
+    match other with
+    | ⟨g, listed, apartG⟩ =>
+      ⟨reached_feeds_another closed listed (one g listed f member) apartG,
+        reaching_fed_by_another closed member (one f member g listed) (fun fg => apartG fg.symm)⟩
+
 namespace PairsSharing
 
 /-- Two pairs, `a` with `b` and `c` with `d`. -/
@@ -902,9 +924,10 @@ def flow : Flow Member Cond :=
       | .b => (match x with | .p => 1 | .q => 0 | .s => 0)
       | .c | .d => (match x with | .p => 0 | .q => 1 | .s => 0)⟩
 
-/-- Each member requires its pair's condition and `s`; every condition stands at one. -/
+/-- Each member requires its pair's condition and `s`; the pairs' conditions stand at two, `s` at
+four, never below what is taken from them in a step. -/
 def web : Web Member Cond :=
-  ⟨fun _ _ => 1, fun _ _ => True,
+  ⟨fun _ x => match x with | .p => 2 | .q => 2 | .s => 4, fun _ _ => True,
     fun _ f x => match f with
       | .a | .b => (match x with | .p => True | .q => False | .s => True)
       | .c | .d => (match x with | .p => False | .q => True | .s => True),
@@ -928,13 +951,13 @@ end PairsSharing
 /-- **One shared need, every member feeding and fed by another, and still not one piece read forward.**
 Two pairs, `a` with `b` and `c` with `d`, each pair renewing its own condition; all four also require
 and take from one shared condition `s`, which `a` renews for all. The list is closed under feeding and
-balances; every member requires `s` at every step, its uptake is positive and its level stands at one,
-so the premises of `shared_need_common_feeder` hold, and `a` feeds every member. Every member feeds
-another member and is fed by another. Yet `a`'s feeding closure holds only `a` and `b`: the common
-feeder is not fed back by `c`, even at a remove, and the four are not mutually fed. The necessary
-conditions of `reached_feeds_another` and `reaching_fed_by_another` are not sufficient. Beside
-`two_pairs_last_apart`: two pairs given one shared need and a common feeder are joined read either way
-(`shared_needs_join`), not read forward. -/
+balances; every member requires `s` at every step, its uptake is positive and its level stands at four,
+so the premises of `shared_need_common_feeder` hold, and `a` feeds every member; every two members share
+the need, so all four are joined read either way (`shared_needs_join`). Every member feeds another
+member and is fed by another. Yet `a`'s feeding closure holds only `a` and `b`: the common feeder is not
+fed back by `c`, even at a remove, and the four are not mutually fed. The necessary condition of
+`one_forward_feeds_and_fed` is not sufficient. Beside `two_pairs_last_apart`: two pairs given one shared
+need and a common feeder are joined read either way, not read forward. -/
 theorem one_need_not_one_forward :
     PairsSharing.flow.FedClosed PairsSharing.web (fun f => f ∈ PairsSharing.members) ∧
     PairsSharing.flow.Balances PairsSharing.web ∧
@@ -942,6 +965,8 @@ theorem one_need_not_one_forward :
     (∀ t, 0 < PairsSharing.flow.taken t .s) ∧
     (∀ T n, 0 < n → PairsSharing.web.level T .s < PairsSharing.web.level (T + n) .s + n) ∧
     (∀ f, f ∈ PairsSharing.members → Feeds PairsSharing.flow PairsSharing.web .a f) ∧
+    (∀ f g, f ∈ PairsSharing.members → g ∈ PairsSharing.members →
+      «所闭» (Joined PairsSharing.flow PairsSharing.web PairsSharing.members) f g) ∧
     (∀ f, f ∈ PairsSharing.members →
       (∃ x, x ∈ PairsSharing.members ∧ x ≠ f ∧ Feeds PairsSharing.flow PairsSharing.web f x) ∧
       (∃ x, x ∈ PairsSharing.members ∧ x ≠ f ∧ Feeds PairsSharing.flow PairsSharing.web x f)) ∧
@@ -950,13 +975,18 @@ theorem one_need_not_one_forward :
   have closure : ∀ y, PairsSharing.flow.WithinFeeding PairsSharing.web .a y → y = .a ∨ y = .b :=
     fun _ within => within (fun z => z = .a ∨ z = .b)
       (fun _ _ inside fed => PairsSharing.feeders_stay inside fed) (.inl rfl)
-  refine ⟨fun _ y _ _ => PairsSharing.listed y, PairsSharing.balances, ?_, fun _ => Nat.succ_pos 3,
-    fun _ _ positive => Nat.lt_add_of_pos_right positive, ?_, ?_, closure, fun everyone =>
+  have needs : ∀ f t, PairsSharing.web.requires t f .s := fun f _ => by cases f <;> exact trivial
+  have closed : PairsSharing.flow.FedClosed PairsSharing.web (fun f => f ∈ PairsSharing.members) :=
+    fun _ y _ _ => PairsSharing.listed y
+  refine ⟨closed, PairsSharing.balances, fun f _ t => needs f t, fun _ => Nat.succ_pos 3,
+    fun _ _ positive => Nat.lt_add_of_pos_right positive, ?_,
+    fun f g _ _ => shared_needs_join closed f g («缘在所闭»
+      ⟨PairsSharing.listed f, PairsSharing.listed g, .s, 0, 1,
+        fun k _ c _ => PairsSharing.balances (0 + k) c, fun k _ => ⟨needs f (0 + k), needs g (0 + k)⟩,
+        fun _ _ => Nat.succ_pos 3, by decide⟩), ?_, closure, fun everyone =>
       match closure .c (everyone .a .c) with
       | .inl wrong => nomatch wrong
       | .inr wrong => nomatch wrong⟩
-  · intro f _ _
-    cases f <;> exact trivial
   · intro f _
     cases f <;> exact ⟨0, rfl, .s, trivial, PairsSharing.listed _, Nat.succ_pos 3⟩
   · intro f _
@@ -1523,8 +1553,8 @@ stretch of `N` steps, a required condition that balances there, take any level `
 every step `t` from `T + length · (M + 1)` through `T + N` is the end of, or is reached by feeding
 before from the end of, a loop in time that starts at most `length · (M + 1)` steps before `t` and
 ends by `t`; or some member's consumed condition is given nothing across `M + 1` steps of the
-`length · (M + 1)` steps before `t`, and so falls by `M + 1` across them, having stood above `M` at
-their start (a starting stock counts; no rise is proved). No capacity is assumed. It is the case of
+`length · (M + 1)` steps before `t` (consecutive), and so falls by at least `M + 1` across them,
+having stood above `M` at their start (a starting stock counts; no rise is proved). No capacity is assumed. It is the case of
 `unfed_or_renewed` on that window, its unfed side read in levels by `unfed_runs_down`. -/
 theorem renew_or_store {T N : Nat} (need : F → C) (closed : L.FedClosed W (fun f => f ∈ members))
     (balances : ∀ f ∈ members, ∀ k, k < N → L.BalancesOn W [need f] (T + k))
@@ -1571,14 +1601,15 @@ theorem renew_or_store {T N : Nat} (need : F → C) (closed : L.FedClosed W (fun
     · rw [← Nat.add_assoc T d k]; exact fall
   | .inr renewed => exact .inr (renewed f member t (Nat.le_of_eq ending) (Nat.le_of_eq ending.symm))
 
-/-- **Under a capacity that rises, the window at each step is set by the capacity at that step.** Where
-every member's consumed condition stands at each step at most a rising `cap` of that step, every member
-at every step `t` from `T + length · (cap t + 1)` through `T + N` is the end of, or is reached by
-feeding before from the end of, a loop in time that starts at most `length · (cap t + 1)` steps before
-`t` and ends by `t`: the storing side of `renew_or_store` at `M = cap t` cannot hold. Where
-`T + length · (cap t + 1) ≤ t` holds from some step on, loops keep closing at every later step of the
-stretch (argued; no growth-rate theorem). At a constant `cap` and `t = T + length · (cap + 1)` it is
-`loop_in_time_within_capacity`, up to the loop's place. -/
+/-- **Under a capacity that rises, the window at each step is set by the capacity at that step.** In a
+list closed under feeding whose members each require, are present at and take from a balanced condition
+at every step of the stretch, where each consumed level at each step is at most a non-decreasing `cap`
+of that step, every member at every step `t` with `T + length · (cap t + 1) ≤ t ≤ T + N` is the end of,
+or is reached by feeding before from the end of, a loop in time that starts at most
+`length · (cap t + 1)` steps before `t` and ends by `t`: the unfed side of `renew_or_store` at
+`M = cap t` would put a level above `cap t`. So loops close at each such step; which growth of `cap`
+keeps that inequality from some step on is not stated as a theorem. At a constant `cap` and
+`t = T + length · (cap + 1)` it gives `loop_in_time_within_capacity`. -/
 theorem loops_in_time_under_rising_capacity {T N : Nat} (need : F → C)
     (closed : L.FedClosed W (fun f => f ∈ members))
     (balances : ∀ f ∈ members, ∀ k, k < N → L.BalancesOn W [need f] (T + k))
@@ -2284,7 +2315,7 @@ theorem link {n k E cap : Nat} {q head : Nat → Nat} {a b : Nat × Nat}
 /-- **A rotation meets the capacity form's premises while its gifts last.** Where `q` sends each of
 the `n` formations into the circle of `k` and each whole's head is one of them, the `n` form a list
 closed under feeding; at every step `t` with `t + 1 < E · (cap + 1)` each balances; at every step each
-requires, holds and takes its own condition, which stands at most `cap`. -/
+requires, is present at and takes its own condition, which stands at most `cap`. -/
 theorem premises (n k : Nat) {q head : Nat → Nat} (E cap : Nat) (low : ∀ j, j < n → q j < k)
     (heads : ∀ d, d < k → head d < n) :
     (flow n k q head E cap).FedClosed (web cap) (fun f => f ∈ Undecided.upto n) ∧
@@ -2338,17 +2369,10 @@ theorem whole_link {n k E cap : Nat} {q head : Nat → Nat} (low : ∀ j, j < n 
   show prev k (q y.1) = q x.1
   rw [fromHead, (heads _ (prev_lt (low _ fedIn))).2]
 
-/-- **Along a chain whose links run forward in time, every link ends by the chain's end.** -/
-theorem within_end {R : Nat × Nat → Nat × Nat → Prop} (rises : ∀ x y, R x y → x.2 < y.2) :
-    ∀ {a b : Nat × Nat}, «及» R a b → a.2 < b.2 ∧ «及» (fun x y => R x y ∧ y.2 ≤ b.2) a b
-  | _, _, .one r => ⟨rises _ _ r, .one ⟨r, Nat.le_refl _⟩⟩
-  | _, _, .more r rest => match within_end rises rest with
-    | ⟨later, path⟩ => ⟨Nat.lt_trans (rises _ _ r) later, .more ⟨r, Nat.le_of_lt later⟩ path⟩
-
 end Rotation
 
 open Rotation in
-/-- **The wholes' bound is attained for every grouping, whatever the wholes' sizes.** Take `n`
+/-- **The wholes' stretch cannot be one step shorter, for every grouping, whatever the wholes' sizes.** Take `n`
 formations and any grouping `q` of them onto `k` wholes in which each whole has a member, its head
 (`head`). Round the circle of wholes, each formation takes one unit of its own condition at every step,
 and each head gives `cap + 1` to the condition of every formation of the next whole at every
@@ -2384,12 +2408,12 @@ theorem rotation_wholes_without_loop_in_time {n k : Nat} {q head : Nat → Nat} 
       fun ⟨_, _, _, loop⟩ => no_return (Nat.le_refl k) («及之单调» (whole_link low heads) _ _ loop)⟩
 
 open Rotation in
-/-- **The bound is attained at every positive number of members**: the case of
+/-- **The capacity form's stretch cannot be one step shorter at any positive number of members**: the case of
 `rotation_wholes_without_loop_in_time` where each whole is one member (`q` and `head` the identity).
 For every `n` and every `cap`, `n` formations round a circle, each giving `cap + 1` to the next one's
 condition at every `(cap + 1)`-th step, all at the same steps, `n - 1` times in all, form a list of `n`
 closed under feeding that, at every step `t` with `t + 1 < n · (cap + 1)`, balances, and at every step
-requires, holds and takes its conditions, each at most `cap`; and no loop in time exists at any steps,
+requires, is present at and takes its conditions, each at most `cap`; and no loop in time exists at any steps,
 since a loop of members is a loop of their wholes (`LoopInTime.whole`). For `0 < n` the list has a
 member, so they meet every premise of `loop_in_time_within_capacity` but `room`, on a stretch of
 `n · (cap + 1) - 1` steps, one fewer than it asks: its bound cannot be shortened at any positive number
@@ -2412,28 +2436,55 @@ theorem rotation_without_loop_in_time (n cap : Nat) :
 
 open Rotation in
 /-- **No loop of wholes closes before the bound, however many refills are made.** In the rotation of
-any grouping onto `k` wholes with a head in each, at any number `E` of refills, every loop of wholes in
-time ends at step `k · (cap + 1)` or later: its links before that step start at refill steps with fewer
-than `k - 1` refills done (`Rotation.refills_bound`), so they are steps of the rotation with `E = k`,
-which never returns (`Rotation.no_return`). At `E = k + 1` the premises hold for
-`(k + 1) · (cap + 1) - 1` steps (`Rotation.premises`), at least `k · (cap + 1)`, so for `0 < k`
-`whole_loop_in_time_within` closes a loop of wholes by step `k · (cap + 1)`, and none closes sooner: on
-a stretch at least as long as the bound, the first loop of wholes can close exactly at it (by the two
-statements). -/
+any grouping onto `k` wholes with a head in each, for any `E` (`E - 1` refills are made), every loop of
+wholes in time ends at step `k · (cap + 1)` or later, so its last giving is at step `k · (cap + 1) - 1`
+or later: its links before that step start at refill steps with fewer than `k - 1` refills done
+(`Rotation.refills_bound`), so they are steps of the rotation with `E = k`, which never returns
+(`Rotation.no_return`; `FiniteCycles.within_end` keeps every link by the loop's end). At `E = k + 1` a
+loop closes exactly at the bound (`whole_loop_at_the_bound`). -/
 theorem whole_loops_not_sooner {n k : Nat} {q head : Nat → Nat} (E cap : Nat)
     (low : ∀ j, j < n → q j < k) (heads : ∀ d, d < k → head d < n ∧ q (head d) = d) {d s s' : Nat}
     (loop : WholeLoopInTime (flow n k q head E cap) (web cap) (Undecided.upto n) q d s s') :
     k * (cap + 1) ≤ s' :=
   Nat.le_of_not_lt fun early =>
-    have rises : ∀ x y, WholesFeedBefore (flow n k q head E cap) (web cap) (Undecided.upto n) q x y →
-        x.2 < y.2 := fun _ _ image => match image with
-      | ⟨_, _, named, step, named'⟩ => by subst named; subst named'; exact step.2.2.1
-    no_return (Nat.le_refl k) («及之单调» (fun x y ⟨linked, ending⟩ =>
-      match whole_link (E := E) low heads x y linked with
-      | ⟨fromLow, toLow, back, before, atRefill, _⟩ =>
-        ⟨fromLow, toLow, back, before, atRefill,
-          refills_bound (Nat.lt_of_le_of_lt (Nat.le_trans before ending) early) atRefill⟩)
-      _ _ (within_end rises loop).2)
+    match within_end (R := Step k E cap) (fun _ _ step => step.2.2.2.1)
+        («及之单调» (whole_link low heads) _ _ loop) with
+    | ⟨_, path⟩ => no_return (Nat.le_refl k) («及之单调»
+        (fun _ _ ⟨⟨fromLow, toLow, back, before, atRefill, _⟩, ending⟩ =>
+          ⟨fromLow, toLow, back, before, atRefill,
+            refills_bound (Nat.lt_of_le_of_lt (Nat.le_trans before ending) early) atRefill⟩)
+        _ _ path)
+
+open Rotation in
+/-- **The first loop of wholes closes exactly at the bound.** For `k ≥ 1` wholes of any grouping with
+a head in each, the rotation with `k` refills (`E = k + 1`) meets every premise of
+`whole_loop_in_time_within` under a capacity (`need := id`, `T = 0`, `w = cap + 1`) on a stretch of
+exactly `k · (cap + 1)` steps (`Rotation.premises`), so a loop of wholes closes by step
+`k · (cap + 1)`; none closes sooner (`whole_loops_not_sooner`). So some loop of wholes ends exactly at
+step `k · (cap + 1)`: the bound is attained, whatever the wholes' sizes. -/
+theorem whole_loop_at_the_bound {n k : Nat} {q head : Nat → Nat} (cap : Nat) (wholes : 0 < k)
+    (low : ∀ j, j < n → q j < k) (heads : ∀ d, d < k → head d < n ∧ q (head d) = d) :
+    ∃ d s, WholeLoopInTime (flow n k q head (k + 1) cap) (web cap) (Undecided.upto n) q d s
+      (k * (cap + 1)) :=
+  have enough : ∀ t, t < k * (cap + 1) → t + 1 < (k + 1) * (cap + 1) := fun _ below => by
+    rw [Nat.succ_mul]
+    exact Nat.lt_of_le_of_lt below (Nat.lt_add_of_pos_right (Nat.succ_pos cap))
+  match premises n k (k + 1) cap low (fun d below => (heads d below).1) with
+  | ⟨closed, balances, consumes, capped⟩ =>
+    match whole_loop_in_time_within (T := 0) (N := k * (cap + 1)) (w := cap + 1) (fun f => f) closed
+        (fun f inside t below => balances f inside t (enough t below))
+        (fun f inside t _ => consumes f inside t)
+        (keeps_of_capped fun f inside t _ => capped f inside t)
+        q (fun f inside => Undecided.mem_upto (low f (PacedStock.upto_lt inside)))
+        (fun d listed => have named := heads d (PacedStock.upto_lt listed)
+          ⟨head d, Undecided.mem_upto named.1, named.2⟩)
+        (Undecided.mem_upto wholes) (by rw [Undecided.upto_length]; exact Nat.le_refl _) with
+    | ⟨e, s, s', _, ending, loop⟩ =>
+      have by_ : s' ≤ k * (cap + 1) := by
+        rw [Undecided.upto_length, Nat.zero_add] at ending; exact ending
+      have same : s' = k * (cap + 1) :=
+        Nat.le_antisymm by_ (whole_loops_not_sooner (k + 1) cap low heads loop)
+      ⟨e, s, same ▸ loop⟩
 
 open Rotation in
 /-- **No loop of members closes before the bound**: the case of `whole_loops_not_sooner` where each
@@ -2444,6 +2495,28 @@ theorem loops_not_sooner {n : Nat} (E cap : Nat) {g s s' : Nat}
     (loop : LoopInTime (flow n n id id E cap) (web cap) (Undecided.upto n) g s s') :
     n * (cap + 1) ≤ s' :=
   whole_loops_not_sooner E cap (fun _ below => below) (fun _ below => ⟨below, rfl⟩) (loop.whole id)
+
+open Rotation in
+/-- **The first loop of members closes exactly at the bound.** For `n ≥ 1`, the members' rotation with
+`n` refills (`E = n + 1`) meets every premise of `loop_in_time_within_capacity` on a stretch of exactly
+`n · (cap + 1)` steps, so a loop in time closes by step `n · (cap + 1)`; none closes sooner
+(`loops_not_sooner`). So some loop in time ends exactly at step `n · (cap + 1)`. -/
+theorem loop_at_the_bound {n : Nat} (cap : Nat) (pos : 0 < n) :
+    ∃ g s, LoopInTime (flow n n id id (n + 1) cap) (web cap) (Undecided.upto n) g s (n * (cap + 1)) :=
+  have enough : ∀ t, t < n * (cap + 1) → t + 1 < (n + 1) * (cap + 1) := fun _ below => by
+    rw [Nat.succ_mul]
+    exact Nat.lt_of_le_of_lt below (Nat.lt_add_of_pos_right (Nat.succ_pos cap))
+  match premises n n (q := id) (head := id) (n + 1) cap (fun _ below => below) (fun _ below => below) with
+  | ⟨closed, balances, consumes, capped⟩ =>
+    match loop_in_time_within_capacity (T := 0) (N := n * (cap + 1)) (fun f => f) cap closed
+        (fun f inside t below => balances f inside t (enough t below))
+        (fun f inside t _ => consumes f inside t) (fun f inside t _ => capped f inside t)
+        (Undecided.mem_upto pos) (by rw [Undecided.upto_length]; exact Nat.le_refl _) with
+    | ⟨g, s, s', _, ending, loop⟩ =>
+      have by_ : s' ≤ n * (cap + 1) := by
+        rw [Undecided.upto_length, Nat.zero_add] at ending; exact ending
+      have same : s' = n * (cap + 1) := Nat.le_antisymm by_ (loops_not_sooner (n + 1) cap loop)
+      ⟨g, s, same ▸ loop⟩
 
 end InTime
 

@@ -289,6 +289,16 @@ theorem PredecessorsWithin.regroup {β : Type v} {ys : List β} (q : α → β)
         ⟨q x', s, into x' member', before, near,
           ⟨(x', s), (x, t), rfl, edge, congrArg (fun z => (z, t)) named⟩⟩
 
+
+/-- **Along a chain whose links run forward in time, every link ends by the chain's end.** Where each
+link of `R` ends at a later step than it starts, a chain from `a` to `b` ends later than it starts,
+and it is a chain of links each ending by `b`'s step. -/
+theorem within_end {D : Type} {R : D × Nat → D × Nat → Prop} (rises : ∀ x y, R x y → x.2 < y.2) :
+    ∀ {a b : D × Nat}, «及» R a b → a.2 < b.2 ∧ «及» (fun x y => R x y ∧ y.2 ≤ b.2) a b
+  | _, _, .one r => ⟨rises _ _ r, .one ⟨r, Nat.le_refl _⟩⟩
+  | _, _, .more r rest => match within_end rises rest with
+    | ⟨later, path⟩ => ⟨Nat.lt_trans (rises _ _ r) later, .more ⟨r, Nat.le_of_lt later⟩ path⟩
+
 end InTime
 
 /-! ## Returning reach as another case of the finite cycle theorem -/
