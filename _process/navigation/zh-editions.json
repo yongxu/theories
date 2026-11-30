@@ -15,16 +15,15 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-30",
-   "english": "c7fc454ef8f8c447289dbb9b881338cf85799f012a5574358044b23e43d10eb1",
-   "chinese": "4682c4cc068815b81fca859250f35e79f52755b00723ce3f064cb0d05c6d8b3a",
-   "english_commit": "5ccd8f27b"
+   "english": "c7c2241747bb131cd627b7b13407126c25e22b9182972318e2fac217fc5f6ce3",
+   "chinese": "bed775e482d9bf66e2976f1bda5b85142e9648e0b1ccf8d7daff9058d7431485",
+   "english_commit": "1f2d41f396"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "70bab49c7a93c309f67d25c1e70097bce85a68228c19f81bb2f2aeffd57de4a3",
-   "chinese": "0285e7426b5c6a4a0564d41595d1cfdda82769d8787a6fdc09b5e8d3e6a8da0f",
-   "english_commit": "a8af0ca623",
-   "unchanged": "the English's Tier B parenthesis was shortened to the same content; the Chinese already says it (four modules of the ProbabilisticLearning library, one checker entry each)"
+   "english": "a6e6de939e80a86c8c13e6ac75535506d05806a587292184d916f45503e8bd3f",
+   "chinese": "3b7a233359a9c6016b8ad52fa84082e0be3834142a04e22a04a78522899530be",
+   "english_commit": "1f2d41f396"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
