@@ -53,6 +53,17 @@ Branch `claude/finish-names-folds-20261130`. A study note, not a live page. AI-w
   `OpenConcern.NetworkHandoffs`. `UniversalKernel.UniversalLaws` imports only
   `UniversalKernel.Base` and keeps it.
 
+- **Two names brought to what they state (done).** `reversed_efficacy_twin_not_entails` is now
+  `same_act_twins_opposite_downstream` (same acts in both twins, opposite downstream outcomes, no
+  mechanism keeping `d` in both), and
+  `tripartite_epistemic_plus_selfConcern_not_entails_unrestricted` is now
+  `tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked` (its conjuncts no longer
+  include a non-entailment of `Unrestricted`). The Lean, the record's non-history fields and the
+  atlas entry follow; history notes and generated files keep the old names.
+- **The architecture diagram (done).** `tools/research/architecture_map.py` says "eleven CE
+  counter-models" and "separate failure modes of the spine's premises" in place of "CE01–CE10,
+  CE14" and "dropping individual safeguards"; the render rebuilds the two SVGs.
+
 ## Open
 
 - **Each safeguard necessary on one fixed implication.** The stronger statement than the eleven
@@ -63,11 +74,6 @@ Branch `claude/finish-names-folds-20261130`. A study note, not a live page. AI-w
   (a law holding at the witness does not entail that every significance is unrestricted), which
   says nothing about the system; MasterSpine's `AlignmentPanoramaProp` now carries it through
   `type_of%`.
-- **Two names no longer at what they state.** `reversed_efficacy_twin_not_entails` now ends in a
-  universal disjunction, not a non-entailment, and
-  `tripartite_epistemic_plus_selfConcern_not_entails_unrestricted` no longer ends in a
-  non-entailment of `Unrestricted`. Renaming them touches the record, its aliases and the atlas
-  exit; left for a decision.
 - **Two pure assemblies remain**: `AlignmentSpine.alignment_spine_end_to_end` (a slice of projections)
   and `MasterSpine.full_obstruction_and_sharpness_panorama` (which says of itself that it adds no
   cross-module inference). Both have callers or pages that cite them; not retired here.
