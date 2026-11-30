@@ -30,7 +30,7 @@ Limits to keep with it: the result on the premised class need not rest on exchan
 2. **`tools/research/proof_uses.py`** after the core run and before the render (the gate's proof-uses check fails without it), and **`tools/research/shared_laws.py`** before the render.
 3. **The counts** the core run gives (closure, core, theorems, declarations), wherever the fronts and `lean-architecture.json` state them.
 4. **The record:** apply [`RECORD-draft.md`](RECORD-draft.md) to `theories/becoming/results/records/standings-not-read-off-the-occurrence-model.json`, write its Chinese fields, bind the receipt, re-hash this record's sources after reading their diffs. No other record cites `Becoming/UnreadStandings.lean` or the anchor `#r-standings-not-read-off-the-occurrence-model`; `meaningful-statements-by-scale-type` and `two-person-rankings-under-comparability` name `UnreadStandings` lemmas in prose only, and those lemmas are unchanged.
-5. **The home:** apply [`HOME-draft.md`](HOME-draft.md) to 01 §8.6 and 08 §7, and, with row AM's owner, its proposed wording for the sentence that points to the scale-type theorem.
+5. **The home:** apply [`HOME-draft.md`](HOME-draft.md) to 01 §8.6 and 08 §7, including the new wording of the sentence that points to the scale-type theorem, which row AM's owner has taken and left to this batch.
 6. **Render, then the gate.** Someone other than this row's author reads the gate's `restated` list.
 
 Done by the row itself on main, not by the batch: Ren's word "Yes, register it" filed in `sources/`, and the board row brought to the branch's tip.
