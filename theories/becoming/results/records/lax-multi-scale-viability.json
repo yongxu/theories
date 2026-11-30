@@ -35,7 +35,7 @@
       ]
     },
     {
-      "en": "Two levels and the tower: LaxSim.comp and LaxSim.compAdditive compose sim₁ : LaxSim P R₁ and sim₂ : LaxSim R₁ R₂ under explicit epoch_compat and monotone μ₂; towerSim is LaxSim.chain at T.refine (TowerSimPack is ChainPack there); tower_kernel_transfer carries the kernel down a Tower by one direct simulation; the composed stock-tower simulation has boundary slack 0 and excursion slack the summed uptake bounds.",
+      "en": "Two levels and the tower: LaxSim.comp and LaxSim.compAdditive compose sim₁ : LaxSim P R₁ and sim₂ : LaxSim R₁ R₂ under explicit epoch_compat and monotone μ₂; towerSim is LaxSim.chain at T.refine (TowerSimPack is ChainPack there); tower_kernel_transfer carries the kernel down a Tower by one direct simulation; the composed stock-tower simulation has boundary slack 0 and excursion slack the summed uptake bounds. Vertical composition of path simulations: an upper path lax simulation and a fine process tracked by traces of the middle level, measured in the upper reading at block ends and inside blocks, give a path lax simulation onto the top by the triangle inequality alone (PathLaxSim.compOf); a block-start lower level under a path upper level, under comp's premises and a placement premise relating the upper path to a given path mid within ρ for every macro state, is LaxSim.compPath, and LaxSim.comp is its case at the constant path with ρ = 0 (LaxSim.comp_toPath, by rfl); comp and compAdditive run through compOf. Placement is a premise of this formulation, not of vertical path composition as such. A two-level tower whose upper level is a coarsening closes at stride 4 at Δ = 0 (PathTowerWitness.tower_certifies); it does not show that a tower is needed.",
       "declarations": [
         "Becoming.SlackDist.drop",
         "Becoming.coarsenIndex",
@@ -52,7 +52,12 @@
         "Becoming.towerFlowSimPack_eps",
         "Becoming.towerFlowSimPack_eta",
         "Becoming.towerDirectLaxSim",
-        "Becoming.tower_kernel_transfer"
+        "Becoming.tower_kernel_transfer",
+        "Becoming.PathLaxSim.compOf",
+        "Becoming.LaxSim.compPath",
+        "Becoming.LaxSim.comp_toPath",
+        "Becoming.PathTowerWitness.tower",
+        "Becoming.PathTowerWitness.tower_certifies"
       ]
     },
     {
@@ -226,7 +231,7 @@
       ]
     },
     {
-      "en": "One lax certificate for a family of fine processes (FamilyLaxViability). A fine set serves the whole family when it is a certificate of the pooled law, in which the member may change at every step (Viability.certificate_pooled_iff). 'Needed for a family' is a proposition that can fail (LaxSim.FamilyNeeded, LaxSim.LaxNeededForFamily): the shared macro data certify every member with common epochs, and no set of a given shape containing the start is a certificate of the pooled law. Against every set this is the pooled law having no kernel at the start (familyNeeded_iff, a call of Viability.kernel_iff_certificate). At unit stride, with common epochs and a member, it never holds (unit_stride_not_needed): the union of the members' certified sets is a certificate of the pooled law (family_unit_stride_certificate, which calls unit_stride_certificate and certifiedSet_invariant). A JoinClosed family needs nothing (JoinClosed.pooled_kernel). At stride two, SwitchedDrainWitness is a family that one identity macro with σ k = 2k, K = {40} and Δ = 0 certifies at floor 39 for each member, while the pooled law reaches (40 − n, n) for every n (needed, lax_needed). That family is not JoinClosed, and no unit-stride family with common epochs certifies its members (stride_needed). Under the dwell law, where a member may change only at block starts, the same data keep the floor (dwell_kernel, a case of LaxSim.dwell_lax_kernel). Switching only at block starts keeps what one certificate with common bounds keeps: dwellLaw P σ carries a clock and the active member, whose step is always the one taken and which may change only on arriving at a block start; a dwell trace with no block start inside is one member's trace (dwell_held_trace, no_start_inside); the members' lax simulations with common epochs and common bounds give one of the dwell law (LaxSim.dwellSim), and one macro certificate keeps the guard under every choice of members at the block starts (LaxSim.dwell_lax_kernel). With epochs specific to each member, the weaker Certifies holds together with FamilyNeeded (orbit_weak_needed, orbit_not_common), which is why common epochs are in the definition. The dwell law holds for path simulations that share one macro path too (PathLaxSim.dwell_lax_kernel, premise hmid); the step, block and excursion fields of LaxSim.dwellSim are those of PathLaxSim.dwellSim at constant paths, and no family with non-constant paths is exhibited. A kernel of the dwell law at (s, n, m) is a kernel of member m at s (kernel_of_dwell), and a kernel of the dwell law moves to every coarser schedule of block starts (dwell_kernel_of_starts, through the pullback Viability.kernel_of_stepMap). On SwitchedDrainWitness, under a minimum dwell τ whose switches are not tied to the block starts (minDwellLaw), the guard is not kept from first member true, for every τ (min_dwell_leaves, aligned_not_duration): alignment, not duration, shown on this family. For member true alone, with the identity macro, reading and drop metric held, a unit-stride lax simulation whose fine epoch at 0 holds (1, 0) and whose macro epoch at 0 holds every value absorbs no radius (unit_wide_epochs_never_absorb), the same wide epochs certify at stride two (sim, uniform), and epochs narrowed to the member's orbit certify the same guard at unit stride and Δ = 1 (narrow_unit_certifies): there the stride is needed only relative to the epoch domain.",
+      "en": "One lax certificate for a family of fine processes (FamilyLaxViability). A fine set serves the whole family when it is a certificate of the pooled law, in which the member may change at every step (Viability.certificate_pooled_iff). 'Needed for a family' is a proposition that can fail (LaxSim.FamilyNeeded, LaxSim.LaxNeededForFamily): the shared macro data certify every member with common epochs, and no set of a given shape containing the start is a certificate of the pooled law. Against every set this is the pooled law having no kernel at the start (familyNeeded_iff, a call of Viability.kernel_iff_certificate). At unit stride, with common epochs and a member, it never holds (unit_stride_not_needed): the union of the members' certified sets is a certificate of the pooled law (family_unit_stride_certificate, which calls unit_stride_certificate and certifiedSet_invariant). A JoinClosed family needs nothing (JoinClosed.pooled_kernel). At stride two, SwitchedDrainWitness is a family that one identity macro with σ k = 2k, K = {40} and Δ = 0 certifies at floor 39 for each member, while the pooled law reaches (40 − n, n) for every n (needed, lax_needed). That family is not JoinClosed, and no unit-stride family with common epochs certifies its members (stride_needed). Under the dwell law, where a member may change only at block starts, the same data keep the floor (dwell_kernel, a case of LaxSim.dwell_lax_kernel). Switching only at block starts keeps what one certificate with common bounds keeps: dwellLaw P σ carries a clock and the active member, whose step is always the one taken and which may change only on arriving at a block start; a dwell trace with no block start inside is one member's trace (dwell_held_trace, no_start_inside); the members' lax simulations with common epochs and common bounds give one of the dwell law (LaxSim.dwellSim), and one macro certificate keeps the guard under every choice of members at the block starts (LaxSim.dwell_lax_kernel). With epochs specific to each member, the weaker Certifies holds together with FamilyNeeded (orbit_weak_needed, orbit_not_common), which is why common epochs are in the definition. The dwell law holds for path simulations that share one macro path too (PathLaxSim.dwell_lax_kernel, premise hmid); the step, block and excursion fields of LaxSim.dwellSim are those of PathLaxSim.dwellSim at constant paths, and no family with non-constant paths is exhibited. A kernel of the dwell law at (s, n, m) is a kernel of member m at s (kernel_of_dwell), and a kernel of the dwell law moves to every coarser schedule of block starts (dwell_kernel_of_starts, through the pullback Viability.kernel_of_stepMap). On SwitchedDrainWitness, under a minimum dwell τ whose switches are not tied to the block starts (minDwellLaw), the guard is not kept from first member true, for every τ (min_dwell_leaves, aligned_not_duration): alignment, not duration, shown on this family. For member true alone, with the identity macro, reading and drop metric held, a unit-stride lax simulation whose fine epoch at 0 holds (1, 0) and whose macro epoch at 0 holds every value absorbs no radius (unit_wide_epochs_never_absorb), the same wide epochs certify at stride two (sim, uniform), and epochs narrowed to the member's orbit certify the same guard at unit stride and Δ = 1 (narrow_unit_certifies): there the stride is needed only relative to the epoch domain. For a lax causal abstraction and a menu of interventions, one certificate of the pooled menu macro, with absorption, the margin and the start in the fine epoch at σ 0, keeps every controller whose steps map to the menu's dwell law at a schedule whose block starts are starts of σ (LaxCausalAbs.aligned_kernel, one call each of LaxSim.dwell_lax_kernel, dwell_kernel_of_starts and Viability.kernel_of_stepMap); the sample-and-hold controller and, under Strict, the open-loop schedule map so (sampled_kernel, scheduled_kernel). laxCausal_sampledFeedback_kernel_transfer and laxCausal_openLoop_kernel_transfer keep their own premises and are not cases. On SwitchedDrainWitness read as one interventional system (lcW, whose macro is the same under every intervention), on-grid sampling keeps the floor and off-grid sampling with blocks no shorter can leave the guard (on_grid_not_off_grid).",
       "declarations": [
         "Becoming.Viability.certificate_pooled_iff",
         "Becoming.JoinClosed.pooled_kernel",
@@ -274,7 +279,24 @@
         "Becoming.SwitchedDrainWitness.unit_absorb_forced",
         "Becoming.SwitchedDrainWitness.unit_wide_epochs_never_absorb",
         "Becoming.SwitchedDrainWitness.narrowSim",
-        "Becoming.SwitchedDrainWitness.narrow_unit_certifies"
+        "Becoming.SwitchedDrainWitness.narrow_unit_certifies",
+        "Becoming.coarsenIndex_succ",
+        "Becoming.scheduledProcess_dwell_step",
+        "Becoming.sampledFeedbackProcess_dwell_step",
+        "Becoming.LaxSim.widen",
+        "Becoming.LaxCausalAbs.aligned_kernel",
+        "Becoming.LaxCausalAbs.sampled_kernel",
+        "Becoming.LaxCausalAbs.scheduled_kernel",
+        "Becoming.SwitchedDrainWitness.Csys",
+        "Becoming.SwitchedDrainWitness.Cmacro",
+        "Becoming.SwitchedDrainWitness.lcW",
+        "Becoming.SwitchedDrainWitness.pooled_kcert",
+        "Becoming.SwitchedDrainWitness.σ₃",
+        "Becoming.SwitchedDrainWitness.κ₃",
+        "Becoming.SwitchedDrainWitness.σ₃_long",
+        "Becoming.SwitchedDrainWitness.off_grid_leaves",
+        "Becoming.SwitchedDrainWitness.dwell_off_grid_leaves",
+        "Becoming.SwitchedDrainWitness.on_grid_not_off_grid"
       ]
     },
     {
@@ -297,6 +319,33 @@
         "Becoming.LaxSim.coarsen_certifiesAt_unit",
         "Becoming.LaxSim.coarsen_closes",
         "Becoming.LaxSim.coarsen_certifiesAt_iff"
+      ]
+    },
+    {
+      "en": "The stride question in the class of path closings along the iterates of a held macro step (StrideTube). IterCertifies holds the path closings at block stride n + 1 onto stepQ iterated n + 1 times whose in-block path is the iterates of stepQ; the epochs, gains, certificate and radius are free. A closing in the class at some radius exists exactly when, at some D, every fine course stays time for time within D in reading of the orbit of stepQ from the start's reading (ReadingTube) and every state within D of that orbit meets the guard (OrbitMargin) (iterCertifies_iff_tube); neither condition mentions the stride, so closability in the class does not depend on it (iterCertifies_stride_iff). The converse is built with constant gains (tubeSim), which make absorption vacuous, so this closing notion measures no contraction. A path closing along the orbit gives the tube at its margin radius, with every premise asked only on the orbit (PathLaxSim.certifiesAt_tube). A unit-stride lax simulation onto a deterministic step must restart from every fine reading (LaxSim.unit_step, a call of unit_chain; unit_restart_defect; UnitCertifiesAt.restart_defect). On SwitchedDrainWitness, for member true and the held fine step swapQ (whose square is the macro there), stride two certifies and no unit-stride lax simulation onto a process stepping by swapQ closes in the sense of UnitCertifiesAt at any radius with any epochs and gains (swap_unit_never_closes, stride_needed_for_swap_step): in the lax class a coarser stride is needed for that step; with the identity as the fine step the unit stride closes (narrow_unit_certifies).",
+      "declarations": [
+        "Becoming.ReadingTube",
+        "Becoming.OrbitMargin",
+        "Becoming.IterCertifies",
+        "Becoming.PathLaxSim.tiedSet",
+        "Becoming.PathLaxSim.tiedSet_start",
+        "Becoming.PathLaxSim.tiedSet_step",
+        "Becoming.PathLaxSim.tiedSet_tube",
+        "Becoming.PathLaxSim.certifiesAt_tube",
+        "Becoming.tubeSim",
+        "Becoming.tubeSim_certifiesAt",
+        "Becoming.iterCertifies_of_tube",
+        "Becoming.iterCertifies_iff_tube",
+        "Becoming.iterCertifies_stride_iff",
+        "Becoming.PathLaxSim.certifiesAt_every_stride",
+        "Becoming.LaxSim.unit_step",
+        "Becoming.LaxSim.unit_restart_defect",
+        "Becoming.LaxSim.UnitCertifiesAt.restart_defect",
+        "Becoming.SwitchedDrainWitness.swapQ",
+        "Becoming.SwitchedDrainWitness.R_square",
+        "Becoming.SwitchedDrainWitness.swap_unit_never_closes",
+        "Becoming.SwitchedDrainWitness.stride_needed_for_swap_step",
+        "Becoming.SwitchedDrainWitness.swap_unit_path"
       ]
     }
   ],
@@ -347,7 +396,11 @@
       "kind": "scope"
     },
     {
-      "en": "LaxSim.coarsen_certifiesAt_iff is about this coarsening of a unit-stride source with a deterministic, live macro step at a fixed radius; it says nothing about simulations given directly at a coarser stride. Whether a coarser stride is ever needed for one process and one guard, with the epochs and gains free, is not settled; on SwitchedDrainWitness's member true, with the macro, reading and metric held, it is needed only relative to the epoch domain.",
+      "en": "LaxSim.coarsen_certifiesAt_iff is about this coarsening of a unit-stride source with a deterministic, live macro step at a fixed radius; it says nothing about simulations given directly at a coarser stride. Whether a coarser stride is ever needed for one process and one guard, with the epochs and gains free, is settled only in two classes: in the class of path closings along the iterates of a held step closability does not depend on the stride (iterCertifies_stride_iff, a closing notion that measures no contraction), and in the lax class it is needed for SwitchedDrainWitness's held fine step swapQ (swap_unit_never_closes); an iff for lax closings in general is not proved; on SwitchedDrainWitness's member true, with the macro, reading and metric held, it is needed only relative to the epoch domain.",
+      "kind": "scope"
+    },
+    {
+      "en": "LaxCausalAbs.aligned_kernel has no instance whose macros depend on the intervention at stride 2 or more (lcW's macro family is constant); that on-grid starts are necessary in general is not claimed. No family with non-constant shared paths meeting the path dwell law, and no lower path simulation under an upper one (a second route of vertical composition), is exhibited.",
       "kind": "scope"
     }
   ],
@@ -364,7 +417,7 @@
     "en": "Core run receipt 20261129T151032.225585Z (becoming-verification.json, status passed, 483 modules) binds the five cited Lean sources by hash: MultiScaleViability (82 declarations, 41 theorems), MultiScaleTowerBridge (20, 11), Tower (9, 6), LaxChain (12, 8) and LaxChainWitness (91, 57), every declaration with an empty axiom report."
   },
   "next_delta": {
-    "en": "comp for PathLaxSim; a family with non-constant shared paths meeting the path dwell law, and a coupled needed-instance at stride 2 or more; whether a coarser stride is ever needed for one process with epochs and gains free; real or stochastic contraction bounds in a Mathlib periphery module."
+    "en": "An instance of aligned_kernel with intervention-dependent macros; vertical composition with a lower path simulation (a drift premise, or a block-indexed path); an iff for lax closings across strides; real or stochastic contraction bounds in a Mathlib periphery module."
   },
   "correspondence": {
     "en": "Reading: coarse oversight need not satisfy exact state lumping so long as block boundaries track a contractive macro model within slack Δ and inter-sample excursion stays inside the margin β Δ + η."
@@ -497,7 +550,10 @@
         "Becoming.PathLaxSim.certifiedSet_within",
         "Becoming.PathLaxSim.certifiedSet_invariant",
         "Becoming.PathLaxSim.unit_stride_certificate",
-        "Becoming.LaxSim.certifiedSet_toPath"
+        "Becoming.LaxSim.certifiedSet_toPath",
+        "Becoming.PathLaxSim.compOf",
+        "Becoming.LaxSim.compPath",
+        "Becoming.LaxSim.comp_toPath"
       ],
       "sha256": "79f71720264dd2de2ff5254c09d7b5af0d2312cfba53f8acd2d24570e4722386"
     },
@@ -527,9 +583,53 @@
         "Becoming.LaxSim.coarsen",
         "Becoming.LaxSim.coarsen_certifiesAt_unit",
         "Becoming.LaxSim.coarsen_closes",
-        "Becoming.LaxSim.coarsen_certifiesAt_iff"
+        "Becoming.LaxSim.coarsen_certifiesAt_iff",
+        "Becoming.iterMap_eq_peakIter",
+        "Becoming.PathTowerWitness.P",
+        "Becoming.PathTowerWitness.R₁",
+        "Becoming.PathTowerWitness.G",
+        "Becoming.PathTowerWitness.lower",
+        "Becoming.PathTowerWitness.unitUpper",
+        "Becoming.PathTowerWitness.upper",
+        "Becoming.PathTowerWitness.half",
+        "Becoming.PathTowerWitness.place",
+        "Becoming.PathTowerWitness.tower",
+        "Becoming.PathTowerWitness.tower_certifies"
       ],
       "sha256": "32def3c53f69ad9fe3725c0dc0083ffa2defefb947c89f53a76e52e55e75c02e"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrideTube.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.iterMap_add",
+        "Becoming.block_decompose",
+        "Becoming.ReadingTube",
+        "Becoming.OrbitMargin",
+        "Becoming.IterCertifies",
+        "Becoming.PathLaxSim.tiedSet",
+        "Becoming.PathLaxSim.tiedSet_start",
+        "Becoming.PathLaxSim.tiedSet_step",
+        "Becoming.PathLaxSim.tiedSet_tube",
+        "Becoming.PathLaxSim.certifiesAt_tube",
+        "Becoming.tubeSim",
+        "Becoming.tubeSim_certifiesAt",
+        "Becoming.iterCertifies_of_tube",
+        "Becoming.iterCertifies_iff_tube",
+        "Becoming.iterCertifies_stride_iff",
+        "Becoming.PathLaxSim.certifiesAt_every_stride",
+        "Becoming.LaxSim.unit_step",
+        "Becoming.LaxSim.unit_restart_defect",
+        "Becoming.LaxSim.UnitCertifiesAt.restart_defect",
+        "Becoming.SwitchedDrainWitness.swapQ",
+        "Becoming.SwitchedDrainWitness.swapQ_swapQ",
+        "Becoming.SwitchedDrainWitness.R_square",
+        "Becoming.SwitchedDrainWitness.orbit_swap",
+        "Becoming.SwitchedDrainWitness.swap_unit_never_closes",
+        "Becoming.SwitchedDrainWitness.stride_needed_for_swap_step",
+        "Becoming.SwitchedDrainWitness.swap_unit_path"
+      ],
+      "sha256": "9aa1a086833af61b7581c857729766d8ac55ad9d8ad9c639936851af58791da4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MultiScaleTowerBridge.lean",
@@ -734,7 +834,24 @@
         "Becoming.SwitchedDrainWitness.unit_absorb_forced",
         "Becoming.SwitchedDrainWitness.unit_wide_epochs_never_absorb",
         "Becoming.SwitchedDrainWitness.narrowSim",
-        "Becoming.SwitchedDrainWitness.narrow_unit_certifies"
+        "Becoming.SwitchedDrainWitness.narrow_unit_certifies",
+        "Becoming.coarsenIndex_succ",
+        "Becoming.scheduledProcess_dwell_step",
+        "Becoming.sampledFeedbackProcess_dwell_step",
+        "Becoming.LaxSim.widen",
+        "Becoming.LaxCausalAbs.aligned_kernel",
+        "Becoming.LaxCausalAbs.sampled_kernel",
+        "Becoming.LaxCausalAbs.scheduled_kernel",
+        "Becoming.SwitchedDrainWitness.Csys",
+        "Becoming.SwitchedDrainWitness.Cmacro",
+        "Becoming.SwitchedDrainWitness.lcW",
+        "Becoming.SwitchedDrainWitness.pooled_kcert",
+        "Becoming.SwitchedDrainWitness.σ₃",
+        "Becoming.SwitchedDrainWitness.κ₃",
+        "Becoming.SwitchedDrainWitness.σ₃_long",
+        "Becoming.SwitchedDrainWitness.off_grid_leaves",
+        "Becoming.SwitchedDrainWitness.dwell_off_grid_leaves",
+        "Becoming.SwitchedDrainWitness.on_grid_not_off_grid"
       ]
     }
   ],
@@ -750,6 +867,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.LaxCoarsening",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrideTube.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.StrideTube",
       "success_pointer": "/status",
       "success_value": "passed"
     },
@@ -816,6 +940,9 @@
     },
     {
       "en": "30 November 2026 (row CL2): reading a unit-stride lax simulation in blocks loses no radius (new module LaxCoarsening, coarsen_certifiesAt_iff); the block set is a fine certificate at every stride, with path_lax_kernel_of_certificate its kernel and the unit-stride theorems its calls; the dwell law for path simulations; alignment, not duration; the stride needed only relative to the epoch domain on SwitchedDrainWitness. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row CL3): vertical composition of path simulations (PathLaxSim.compOf, LaxSim.compPath, comp its case) and a tower whose upper level is a coarsening; block-aligned controllers kept by one pooled menu certificate (LaxCausalAbs.aligned_kernel); the stride question settled in the class of path closings along the iterates of a held step (new module StrideTube) and, for one held fine step, a coarser stride needed in the lax class. AI-written."
     }
   ]
 }
