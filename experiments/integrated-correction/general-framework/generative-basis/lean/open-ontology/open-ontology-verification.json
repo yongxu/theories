@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261130T104812.454342Z",
+  "utc": "20261130T123751.835252Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "python_optimize": false,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261130T104812.454342Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261130T123751.835252Z",
   "target_module": "OpenOntology",
   "bridge_module": "OpenOntology",
   "package_modules": [
@@ -211,21 +211,6 @@
     "Becoming.Composition",
     "Becoming.AdaptiveLoops",
     "AlignmentReals",
-    "Becoming.FreeEnergyCounting",
-    "FreeEnergyReals",
-    "Becoming.LumpedSeeking",
-    "ExpectedFreeEnergyReals",
-    "CellsUnderNoise",
-    "LinearBlankets",
-    "EntropyProduction",
-    "RegimeReals",
-    "Becoming.Loops",
-    "Becoming.Remainder",
-    "Becoming.Closing",
-    "Becoming.Frequency",
-    "Representation",
-    "SlowingDown",
-    "BecomingReals",
     "Becoming.ContingentPlans",
     "Becoming.Actuation",
     "Becoming.TreeSearch",
@@ -236,6 +221,10 @@
     "Becoming.OplaxHistoryBridges",
     "ObservationalFidelity",
     "ScaleIrreducibility.ContinuousMargin",
+    "Becoming.FreeEnergyCounting",
+    "FreeEnergyReals",
+    "Becoming.LumpedSeeking",
+    "ExpectedFreeEnergyReals",
     "OperationalSpace.DonskerVaradhan",
     "GenerativeViability.ContinuousFEPBridge",
     "OpenOntology.ContinuousCondensation",
@@ -259,7 +248,6 @@
     "GenerativeViability.DynamicSubalgebraBoundary",
     "ScaleIrreducibility.OperatorBoundary",
     "OpenOntology.OperatorTower",
-    "ScaleIrreducibility.FourQuadrants",
     "OpenOntology.CrossLayerCondensation",
     "OpenOntology"
   ],
@@ -459,21 +447,6 @@
     "Becoming.Composition": "becoming/Becoming/Composition.lean",
     "Becoming.AdaptiveLoops": "becoming/Becoming/AdaptiveLoops.lean",
     "AlignmentReals": "alignment-reals/AlignmentReals.lean",
-    "Becoming.FreeEnergyCounting": "becoming/Becoming/FreeEnergyCounting.lean",
-    "FreeEnergyReals": "free-energy/FreeEnergyReals.lean",
-    "Becoming.LumpedSeeking": "becoming/Becoming/LumpedSeeking.lean",
-    "ExpectedFreeEnergyReals": "free-energy/ExpectedFreeEnergyReals.lean",
-    "CellsUnderNoise": "free-energy/CellsUnderNoise.lean",
-    "LinearBlankets": "free-energy/LinearBlankets.lean",
-    "EntropyProduction": "physics/EntropyProduction.lean",
-    "RegimeReals": "regime/RegimeReals.lean",
-    "Becoming.Loops": "becoming/Becoming/Loops.lean",
-    "Becoming.Remainder": "becoming/Becoming/Remainder.lean",
-    "Becoming.Closing": "becoming/Becoming/Closing.lean",
-    "Becoming.Frequency": "becoming/Becoming/Frequency.lean",
-    "Representation": "representation/Representation.lean",
-    "SlowingDown": "warning/SlowingDown.lean",
-    "BecomingReals": "becoming-reals/BecomingReals.lean",
     "Becoming.ContingentPlans": "becoming/Becoming/ContingentPlans.lean",
     "Becoming.Actuation": "becoming/Becoming/Actuation.lean",
     "Becoming.TreeSearch": "becoming/Becoming/TreeSearch.lean",
@@ -484,6 +457,10 @@
     "Becoming.OplaxHistoryBridges": "becoming/Becoming/OplaxHistoryBridges.lean",
     "ObservationalFidelity": "observational-fidelity/ObservationalFidelity.lean",
     "ScaleIrreducibility.ContinuousMargin": "scale-irreducibility/ScaleIrreducibility/ContinuousMargin.lean",
+    "Becoming.FreeEnergyCounting": "becoming/Becoming/FreeEnergyCounting.lean",
+    "FreeEnergyReals": "free-energy/FreeEnergyReals.lean",
+    "Becoming.LumpedSeeking": "becoming/Becoming/LumpedSeeking.lean",
+    "ExpectedFreeEnergyReals": "free-energy/ExpectedFreeEnergyReals.lean",
     "OperationalSpace.DonskerVaradhan": "operational-space/OperationalSpace/DonskerVaradhan.lean",
     "GenerativeViability.ContinuousFEPBridge": "generative-viability/GenerativeViability/ContinuousFEPBridge.lean",
     "OpenOntology.ContinuousCondensation": "open-ontology/OpenOntology/ContinuousCondensation.lean",
@@ -507,7 +484,6 @@
     "GenerativeViability.DynamicSubalgebraBoundary": "generative-viability/GenerativeViability/DynamicSubalgebraBoundary.lean",
     "ScaleIrreducibility.OperatorBoundary": "scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
     "OpenOntology.OperatorTower": "open-ontology/OpenOntology/OperatorTower.lean",
-    "ScaleIrreducibility.FourQuadrants": "scale-irreducibility/ScaleIrreducibility/FourQuadrants.lean",
     "OpenOntology.CrossLayerCondensation": "open-ontology/OpenOntology/CrossLayerCondensation.lean",
     "OpenOntology": "open-ontology/OpenOntology.lean"
   },
@@ -707,21 +683,6 @@
     "Becoming.Composition": "76a04a19cd0b43eacdac5c8444b6f85b89c50c286088f694197cf48ebc7673e0",
     "Becoming.AdaptiveLoops": "91c4e7d166c1d12c2ee905fc559b82158b652918de5dcef8cbd01bbb2fef2a33",
     "AlignmentReals": "f09da1e172b18545cebb5535a136563b2ec4501b4c70777168e747f62a246f97",
-    "Becoming.FreeEnergyCounting": "0e73703e239e2bb2a11d256b13aefe9fc2c3eb06f3be7f3041fddc8aefcf2f77",
-    "FreeEnergyReals": "829be4a72850ec218e919547c2bec124b8d13a78b14a0c34c891a4a0903f16d5",
-    "Becoming.LumpedSeeking": "2dd8f4c21db56595f934b8939bc58cd2921e08bcce54cdceae9d6e31dcb3aced",
-    "ExpectedFreeEnergyReals": "c0f9c343586af9d6b379a53eaecd870836a6aa4448894d5fc46e45666b96f54b",
-    "CellsUnderNoise": "7d34111181f8b8a4d8458e67137a3b3c22926db46d3bc79e7c307e0992d9902d",
-    "LinearBlankets": "3bd9ed3d3a7a55cc92c1682939aefac1146656d1bf558d3c4f83eda942fc9a98",
-    "EntropyProduction": "0088cf4ea491d8896abf8b2be827495c0a03f6e60883e43390f4a6189a847a40",
-    "RegimeReals": "521a9885263580e5ee78d49a1e76d0f7d5c102cd66dbe6a7564a86e09cf19683",
-    "Becoming.Loops": "93b46ef4b6b3669777af345a065e6dd032573ef652b01a606cb704e28d906a27",
-    "Becoming.Remainder": "918e9e187be87ba671728282400ea19fdc045c4c0cf2a5b3a2a56c6c56c031ad",
-    "Becoming.Closing": "41aada26368910822e4a09ba5693ff47cf8bf1dfd591259508dc2d5177c66b5e",
-    "Becoming.Frequency": "c35012ea7493797b8054eb7f4fffeca3d3284d64fcd99e11fd46b72f09879816",
-    "Representation": "c55dceabfd41ac5f0a7db9644c4387498df043410ae8a523d3dda79563819955",
-    "SlowingDown": "f1305abe3b8cf360b2ca0f05fb022f29d925838c3e8f77004a5ff8d9bac0fa57",
-    "BecomingReals": "16115589ef864c5b2659a5c746028baae41a3641876a40696a8ec83d67628288",
     "Becoming.ContingentPlans": "b1f7a48bec27f34bbb075a990a20f84482aaaccdccc412b94fb94e4eb5f8ac8d",
     "Becoming.Actuation": "a35c1c3d8b0dbfe367c43059b6ee940e4348f08202de6be1fcec90ebb7922d59",
     "Becoming.TreeSearch": "1284ab5364913a8d655b70d52d9d35c67f1861576cd0288ae1339e6969253f6a",
@@ -730,18 +691,22 @@
     "Becoming.Reconfiguration": "9a68931724c282ee7ffdc1c0f9ccea4edc313f4ea6eea374d3737a481be84e23",
     "Becoming.PolyComposition": "04cdb6ca1ead48c97ea272fc574d3f6aaa82108f8b5eb4b309780c7bbb597b3a",
     "Becoming.OplaxHistoryBridges": "a59e4b7c81f8c8a58f8630c8f7f3d3681ea372a164d37166286c235d58da0c72",
-    "ObservationalFidelity": "794ccbb9f96c4bf11878ec8d9a8943d0433dde9da1c3c071d55d3b3534e79cef",
+    "ObservationalFidelity": "42fd70d26977c45ef5164cc68f10c6c0c6f65c9c06f5fa399748caab7f0000ea",
     "ScaleIrreducibility.ContinuousMargin": "92fdcf43009268e1976394f1822b1a671b634f384340e84f929c09dec7ec085f",
+    "Becoming.FreeEnergyCounting": "0e73703e239e2bb2a11d256b13aefe9fc2c3eb06f3be7f3041fddc8aefcf2f77",
+    "FreeEnergyReals": "829be4a72850ec218e919547c2bec124b8d13a78b14a0c34c891a4a0903f16d5",
+    "Becoming.LumpedSeeking": "2dd8f4c21db56595f934b8939bc58cd2921e08bcce54cdceae9d6e31dcb3aced",
+    "ExpectedFreeEnergyReals": "c0f9c343586af9d6b379a53eaecd870836a6aa4448894d5fc46e45666b96f54b",
     "OperationalSpace.DonskerVaradhan": "2ed8eaeff74649ec3b0d12b11a8d0fb637cc0e75ae1adeaea2fb33318ff9c0e9",
     "GenerativeViability.ContinuousFEPBridge": "82a4cd9f3cf4781cd89933d1f2ebd012af450d1f613b8d5e5011c59871434573",
     "OpenOntology.ContinuousCondensation": "5befb33e4f261631b66144b8318b84a8ff77b267d4bcf2df85da0655152688e9",
     "QuantumOperatorLayer.QuantumOperatorBase": "af90efe3c7b7baf0c7ca23abd90d2e2f381e8314351d4e9d8afa617f0e1e0b36",
     "QuantumOperatorLayer.IncompatibleObservables": "e39bed577d5d4c7b68ea946aa670cdb6782369c24aace0d118000286f0f55282",
     "QuantumOperatorLayer.SubalgebraBoundary": "540787972462b244afadae068fe1c26ef56cfeb8295a268211d049c9cc2cdfb1",
-    "QuantumOperatorLayer.BellBlindness": "cf567366ecec6a843755ee14f3aacc104f71afd8af3e5d815f0d2d260baca1c0",
-    "QuantumOperatorLayer.PetzRecovery": "68fda497da697475aa37deebad9f68521b59c3f7f2be4418466430ca0efc3cf3",
-    "QuantumOperatorLayer.QuantumCommutativeBridge": "ef14a8417dbb8e1d0ddcf131a80beeb30fea0ed1c39c9c394b4a2d8202d877ce",
-    "QuantumOperatorLayer.EvaluativeFirewallBridge": "7616a118accb5428df7859d9bd6ebdedaece41c8233f1772722b9a08fd8c4af6",
+    "QuantumOperatorLayer.BellBlindness": "cfebecf027c0f1749af159e29c9980a377a5ea21413f4ba485578e45b6fea097",
+    "QuantumOperatorLayer.PetzRecovery": "df4e7cfbb8e42fd70a0ca64a09b816cd16a6437eaa9f404f304192fc5b2f08ed",
+    "QuantumOperatorLayer.QuantumCommutativeBridge": "596e902d6f43b0afe5177176140487940f9f5d600149d113df4457054b04ccc2",
+    "QuantumOperatorLayer.EvaluativeFirewallBridge": "601b38fbb073214a28bc87aafed68f7dd3eebd68987277b5aad181f87c0a6ace",
     "QuantumOperatorLayer": "9456a672e7d59f7c83a3cc094d05df7cb5c2cf8355be4f90518f59d5b2b3d2f0",
     "OperationalSpace.Classicality": "86b6d01d9c8a3fd2eac35bbbe9d1f1e8282c959ecacb56ea48cecc2f1ad91fbe",
     "OperationalSpace.PureMarginalFactorization": "41c098507dc5d89795a0024c5f55c1b7552c5c83190629eb472f77730879c985",
@@ -751,22 +716,21 @@
     "Becoming.PerformativeRecognition": "b5252c79b4a9bf95f7d2c73e6c47a35245d8ddb5260ef3805238a34a9dece687",
     "Becoming.SeamLoop": "f7d6c2d214eb249a815c64e6061f82421fa16b1c142c69233a46b25adbe4f18d",
     "UniversalKernel.Instances": "efbe40ca24a4f30f201f9224f85dcfa101dad865cf1009e98ba5016bc15cd636",
-    "UniversalKernel": "c92bf24296742fdb5f54b3f11551de6b4a62205d246cbf5f7d54417c2b6749a5",
+    "UniversalKernel": "6e339f4fde4774e02aa77293deeb01e1342e48547a89358c215e881fcb0b3462",
     "GenerativeViability.DynamicSubalgebraBoundary": "67b201b5cde2ad5909412b6e520e380d7d285ca4dd77fbba01d495ae4143affb",
     "ScaleIrreducibility.OperatorBoundary": "f1aa3073d7da69622aae707e15c7a6b2a7e375610e2a9a38f1dd0507d5f26bb1",
     "OpenOntology.OperatorTower": "7939db16a49780857dd1d349904249a48c6c19129f45fe4a7c6bb483a4e44110",
-    "ScaleIrreducibility.FourQuadrants": "9b22f7c8a65d255a694bcea122fa99986a0298058acfc86cae5b8080c94169ec",
-    "OpenOntology.CrossLayerCondensation": "df2fcd5d8d29c167bd2317ce6091f7626608b31c2f310b863234b2cf4bf2948c",
-    "OpenOntology": "4932bfc36e558d217040ba54dd87f326511b044cf77d18939be26c3a3ba57f1f"
+    "OpenOntology.CrossLayerCondensation": "879c3ba4afbc844bcfa05aca7e18ccaf41f9441891272688de3654cdbf527741",
+    "OpenOntology": "693f2365df1188f865183932e476f7079885fcd307ea92b82558ba3b6706e257"
   },
-  "checker_sha256": "db0b37a16185b2391413688027da1d2325dda47f386fa286b6e9605e7895734c",
-  "tamper_script_sha256": "4c9e88659047afffd228ca132101a677a4adca75023390922152620645781eca",
-  "frozen_core_receipt_utc": "20261130T103157.364240Z",
-  "frozen_core_receipt_expected_utc": "20261130T103157.364240Z",
-  "frozen_core_receipt_expected_sha256": "e2bd59c7587fc6584d012f27320a4074cc2a2a60c07eca00990c6d6526675a56",
+  "checker_sha256": "2444a1a7ccda08d2c601d51c2e4a1afcc384564fb93aff7857b6120eefb37fa8",
+  "tamper_script_sha256": "95bc3d2a2832ddc10848ff0e29b6708acca7bcc84ebd1a9762036cc68a55d67f",
+  "frozen_core_receipt_utc": "20261130T122854.873128Z",
+  "frozen_core_receipt_expected_utc": "20261130T122854.873128Z",
+  "frozen_core_receipt_expected_sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
   "frozen_core_receipt_verified": true,
-  "frozen_core_receipt_sha256": "e2bd59c7587fc6584d012f27320a4074cc2a2a60c07eca00990c6d6526675a56",
-  "source_commit": "d820abfb04e4301d56bd2fdbe47a5d27f0114b02",
+  "frozen_core_receipt_sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+  "source_commit": "a73552c21bbe3fe10a5de6b78c6328ec7e6099e2",
   "scope": "L1-L3-constructive (Core & ScaleCondensation strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ContinuousCondensation/OperatorTower/CrossLayerCondensation standard Mathlib axioms)",
   "lean_steps": [
     {
@@ -2432,21 +2396,25 @@
     },
     {
       "module": "ScaleIrreducibility.Core",
-      "seconds": 3.4,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T104812.454342Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "OpenOntology.Core",
-      "seconds": 4.462,
+      "seconds": 1.12,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": true
     },
     {
       "module": "OpenOntology.ScaleCondensation",
-      "seconds": 3.787,
+      "seconds": 1.131,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": true
@@ -2903,171 +2871,6 @@
       }
     },
     {
-      "module": "Becoming.FreeEnergyCounting",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "FreeEnergyReals",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "Becoming.LumpedSeeking",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "ExpectedFreeEnergyReals",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "CellsUnderNoise",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "LinearBlankets",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "EntropyProduction",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "RegimeReals",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "Becoming.Loops",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "Becoming.Remainder",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "Becoming.Closing",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "Becoming.Frequency",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "Representation",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "SlowingDown",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
-      "module": "BecomingReals",
-      "seconds": 0.0,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false,
-      "reused_from": {
-        "utc": "20261130T104553.788925Z",
-        "checker": "scale-irreducibility"
-      }
-    },
-    {
       "module": "Becoming.ContingentPlans",
       "seconds": 0.0,
       "exit": 0,
@@ -3162,34 +2965,82 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T104553.788925Z",
+        "utc": "20261130T123553.726359Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "ScaleIrreducibility.ContinuousMargin",
-      "seconds": 11.257,
+      "seconds": 3.927,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
+    },
+    {
+      "module": "Becoming.FreeEnergyCounting",
+      "seconds": 0.0,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T104553.788925Z",
+        "checker": "scale-irreducibility"
+      }
+    },
+    {
+      "module": "FreeEnergyReals",
+      "seconds": 0.0,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T104553.788925Z",
+        "checker": "scale-irreducibility"
+      }
+    },
+    {
+      "module": "Becoming.LumpedSeeking",
+      "seconds": 0.0,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T104553.788925Z",
+        "checker": "scale-irreducibility"
+      }
+    },
+    {
+      "module": "ExpectedFreeEnergyReals",
+      "seconds": 0.0,
+      "exit": 0,
+      "clean_output": true,
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T104553.788925Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "OperationalSpace.DonskerVaradhan",
-      "seconds": 14.146,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T104812.454342Z",
+        "checker": "open-ontology"
+      }
     },
     {
       "module": "GenerativeViability.ContinuousFEPBridge",
-      "seconds": 18.171,
+      "seconds": 6.008,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology.ContinuousCondensation",
-      "seconds": 9.754,
+      "seconds": 4.293,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
@@ -3207,52 +3058,80 @@
     },
     {
       "module": "QuantumOperatorLayer.IncompatibleObservables",
-      "seconds": 17.625,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T123553.726359Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "QuantumOperatorLayer.SubalgebraBoundary",
-      "seconds": 40.072,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T123553.726359Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "QuantumOperatorLayer.BellBlindness",
-      "seconds": 24.264,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T123553.726359Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "QuantumOperatorLayer.PetzRecovery",
-      "seconds": 40.134,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T123553.726359Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "QuantumOperatorLayer.QuantumCommutativeBridge",
-      "seconds": 7.344,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T123553.726359Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "QuantumOperatorLayer.EvaluativeFirewallBridge",
-      "seconds": 11.006,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T123553.726359Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "QuantumOperatorLayer",
-      "seconds": 7.414,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T123553.726359Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "OperationalSpace.Classicality",
@@ -3267,31 +3146,47 @@
     },
     {
       "module": "OperationalSpace.PureMarginalFactorization",
-      "seconds": 14.911,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T123553.726359Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "OperationalSpace.Models.ClassicalL2",
-      "seconds": 16.227,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T123553.726359Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "OperationalSpace.Models.QuantumL3",
-      "seconds": 12.841,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T123553.726359Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "UniversalKernel.ClassicalitySeparations",
-      "seconds": 16.266,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T123553.726359Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.PerformativeRecognition",
@@ -3317,56 +3212,49 @@
     },
     {
       "module": "UniversalKernel.Instances",
-      "seconds": 12.023,
+      "seconds": 4.007,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "UniversalKernel",
-      "seconds": 7.19,
+      "seconds": 2.863,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "GenerativeViability.DynamicSubalgebraBoundary",
-      "seconds": 13.713,
+      "seconds": 6.198,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "ScaleIrreducibility.OperatorBoundary",
-      "seconds": 13.013,
+      "seconds": 4.04,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology.OperatorTower",
-      "seconds": 19.579,
-      "exit": 0,
-      "clean_output": true,
-      "mathlib_isolated": false
-    },
-    {
-      "module": "ScaleIrreducibility.FourQuadrants",
-      "seconds": 8.449,
+      "seconds": 6.692,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology.CrossLayerCondensation",
-      "seconds": 8.285,
+      "seconds": 3.353,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology",
-      "seconds": 4.637,
+      "seconds": 2.46,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
@@ -3374,21 +3262,14 @@
   ],
   "inherited_receipts": [
     "alignment-reals/alignment-reals-verification.json",
-    "becoming-reals/becoming-reals-verification.json",
     "becoming/becoming-verification.json",
     "finite-prob-krylov/finite-prob-krylov-verification.json",
-    "free-energy/cells-under-noise-verification.json",
     "free-energy/expected-free-energy-reals-verification.json",
     "free-energy/free-energy-reals-verification.json",
-    "free-energy/linear-blankets-verification.json",
     "observational-fidelity/observational-fidelity-verification.json",
     "open-ontology/open-ontology-verification.json",
-    "physics/entropy-production-verification.json",
     "quantum-operator-layer/quantum-operator-layer-verification.json",
-    "regime/regime-reals-verification.json",
-    "representation/representation-verification.json",
-    "universal-kernel/universal-kernel-verification.json",
-    "warning/slowing-down-verification.json"
+    "universal-kernel/universal-kernel-verification.json"
   ],
   "mathlib_imports": [
     "Mathlib.Algebra.BigOperators.Field",
@@ -3405,27 +3286,17 @@
     "Mathlib.Algebra.Star.Subalgebra",
     "Mathlib.Analysis.Calculus.Deriv.Add",
     "Mathlib.Analysis.Calculus.Deriv.Mul",
-    "Mathlib.Analysis.Calculus.Deriv.Pow",
     "Mathlib.Analysis.Calculus.Deriv.Slope",
-    "Mathlib.Analysis.Complex.Exponential",
-    "Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt",
-    "Mathlib.Analysis.Normed.Lp.PiLp",
-    "Mathlib.Analysis.SpecialFunctions.Exp",
     "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
     "Mathlib.Analysis.SpecialFunctions.Log.Basic",
     "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
     "Mathlib.Analysis.SpecialFunctions.Log.NegMulLog",
-    "Mathlib.Analysis.SpecialFunctions.Sqrt",
-    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
     "Mathlib.Analysis.SpecificLimits.Basic",
-    "Mathlib.Analysis.SpecificLimits.Normed",
     "Mathlib.Data.Finset.Basic",
     "Mathlib.Data.Fintype.BigOperators",
-    "Mathlib.Data.Fintype.Pi",
     "Mathlib.Data.Matrix.Mul",
     "Mathlib.Data.Real.Archimedean",
     "Mathlib.Data.Real.Basic",
-    "Mathlib.GroupTheory.Perm.Sign",
     "Mathlib.LinearAlgebra.Dimension.Constructions",
     "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
     "Mathlib.LinearAlgebra.Matrix.Block",
@@ -3438,19 +3309,11 @@
     "Mathlib.LinearAlgebra.Matrix.ToLin",
     "Mathlib.LinearAlgebra.Matrix.ToLinearEquiv",
     "Mathlib.LinearAlgebra.Matrix.Trace",
-    "Mathlib.MeasureTheory.Integral.Bochner.Basic",
-    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
-    "Mathlib.MeasureTheory.OuterMeasure.BorelCantelli",
     "Mathlib.Order.ConditionallyCompleteLattice.Basic",
     "Mathlib.Order.Filter.AtTopBot.Basic",
-    "Mathlib.Probability.Independence.Basic",
-    "Mathlib.Probability.Moments.Variance",
     "Mathlib.Tactic",
-    "Mathlib.Topology.Algebra.Order.Field",
-    "Mathlib.Topology.Instances.NNReal.Lemmas",
     "Mathlib.Topology.MetricSpace.Pseudo.Defs",
-    "Mathlib.Topology.Order.Basic",
-    "Mathlib.Topology.Order.MonotoneConvergence"
+    "Mathlib.Topology.Order.Basic"
   ],
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
@@ -5083,7 +4946,7 @@
           "UniversalKernel.Base",
           "UniversalKernel.UniversalLaws"
         ],
-        "kernel_transitive_import_count": 5699,
+        "kernel_transitive_import_count": 5643,
         "kernel_mathlib_direct_imports": [
           "Mathlib.Data.Real.Archimedean",
           "Mathlib.Data.Real.Basic",
@@ -5091,7 +4954,7 @@
           "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
           "Mathlib.Tactic"
         ],
-        "kernel_mathlib_transitive_count": 3070,
+        "kernel_mathlib_transitive_count": 3025,
         "authored_axioms": [
           "Classical.choice",
           "Quot.sound",
@@ -5639,14 +5502,14 @@
           "ScaleIrreducibility.OperatorBoundary",
           "UniversalKernel"
         ],
-        "kernel_transitive_import_count": 5724,
+        "kernel_transitive_import_count": 5668,
         "kernel_mathlib_direct_imports": [
           "Mathlib.Algebra.Star.Subalgebra",
           "Mathlib.LinearAlgebra.Matrix.Kronecker",
           "Mathlib.LinearAlgebra.Matrix.Trace",
           "Mathlib.Tactic"
         ],
-        "kernel_mathlib_transitive_count": 3075,
+        "kernel_mathlib_transitive_count": 3030,
         "authored_axioms": [
           "Classical.choice",
           "Quot.sound",
@@ -5690,8 +5553,8 @@
         "Quot.sound",
         "propext"
       ],
-      "theorems": 10,
-      "declaration_count": 21,
+      "theorems": 8,
+      "declaration_count": 19,
       "declarations": [
         {
           "name": "OpenOntology.CrossLayerCondensation.w1MacroBlockEquiv",
@@ -5841,28 +5704,10 @@
           "name": "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent",
           "kind": "theorem",
           "axioms": []
-        },
-        {
-          "name": "OpenOntology.CrossLayerCondensation.openOntology_canonical_three_layer_firewall",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
-        },
-        {
-          "name": "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction",
-          "kind": "theorem",
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ]
         }
       ],
       "environment_audit": {
-        "module_constants": 75,
+        "module_constants": 72,
         "source_private_declarations": 0,
         "compiler_private_constants": 0,
         "axioms": [
@@ -5878,12 +5723,11 @@
           "OpenOntology.OperatorTower",
           "OpenOntology.ScaleCondensation",
           "QuantumOperatorLayer.EvaluativeFirewallBridge",
-          "ScaleIrreducibility.FourQuadrants",
           "UniversalKernel"
         ],
-        "kernel_transitive_import_count": 5728,
+        "kernel_transitive_import_count": 5671,
         "kernel_mathlib_direct_imports": [],
-        "kernel_mathlib_transitive_count": 3075,
+        "kernel_mathlib_transitive_count": 3030,
         "authored_axioms": [
           "Classical.choice",
           "Quot.sound",
@@ -5931,9 +5775,9 @@
           "OpenOntology.OperatorTower",
           "OpenOntology.ScaleCondensation"
         ],
-        "kernel_transitive_import_count": 5729,
+        "kernel_transitive_import_count": 5672,
         "kernel_mathlib_direct_imports": [],
-        "kernel_mathlib_transitive_count": 3075,
+        "kernel_mathlib_transitive_count": 3030,
         "authored_axioms": [],
         "compiler_generated_axioms": [],
         "struct_inj_eq_propext": []
@@ -6255,11 +6099,11 @@
         "mode": "replace",
         "mutation_summary": "Drop (hInhab : ∃ w, law w) in openOntology_multi_dim_firewall",
         "target_line_span": [
-          668,
-          786
+          665,
+          783
         ],
-        "first_error_line": 755,
-        "first_diagnostic": "CrossLayerCondensation.lean:755:56: error(lean.unknownIdentifier): Unknown identifier `hw₀`",
+        "first_error_line": 752,
+        "first_diagnostic": "CrossLayerCondensation.lean:752:56: error(lean.unknownIdentifier): Unknown identifier `hw₀`",
         "exit": 1,
         "passed": true
       },
@@ -6270,11 +6114,11 @@
         "mode": "replace",
         "mutation_summary": "Drop (hInd : EvaluativeIndependence.Independent law) in openOntology_coupled_firewall_of_independent",
         "target_line_span": [
-          787,
-          812
+          784,
+          804
         ],
-        "first_error_line": 800,
-        "first_diagnostic": "CrossLayerCondensation.lean:800:29: error(lean.invalidField): Invalid field `entails_iff_universal`: The environment does not contain `True.entails_iff_universal`, so it is not possible to project the field `entails_iff_universal` from an expression",
+        "first_error_line": 797,
+        "first_diagnostic": "CrossLayerCondensation.lean:797:29: error(lean.invalidField): Invalid field `entails_iff_universal`: The environment does not contain `True.entails_iff_universal`, so it is not possible to project the field `entails_iff_universal` from an expression",
         "exit": 1,
         "passed": true
       },
@@ -6339,8 +6183,8 @@
         "passed": true
       }
     ],
-    "rule9_joins_passed": 18,
-    "rule9_joins_total": 18,
+    "rule9_joins_passed": 15,
+    "rule9_joins_total": 15,
     "rule9_joins": [
       {
         "target": "OpenOntology.diagonal_context_extension_escapes_any_fixed_vocabulary",
@@ -6476,65 +6320,38 @@
         "in_proof_body": true,
         "in_type": false,
         "passed": true
-      },
-      {
-        "target": "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction",
-        "target_module": "OpenOntology.CrossLayerCondensation",
-        "dependency": "QuantumOperatorLayer.luders_nondisturb_iff_commute",
-        "dependency_module": "QuantumOperatorLayer.IncompatibleObservables",
-        "in_proof_body": true,
-        "in_type": false,
-        "passed": true
-      },
-      {
-        "target": "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction",
-        "target_module": "OpenOntology.CrossLayerCondensation",
-        "dependency": "UniversalKernel.universalKernel_root_conjunction",
-        "dependency_module": "UniversalKernel",
-        "in_proof_body": true,
-        "in_type": false,
-        "passed": true
-      },
-      {
-        "target": "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction",
-        "target_module": "OpenOntology.CrossLayerCondensation",
-        "dependency": "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold",
-        "dependency_module": "ScaleIrreducibility.FourQuadrants",
-        "in_proof_body": true,
-        "in_type": false,
-        "passed": true
       }
     ]
   },
-  "elapsed_seconds": 283.764,
+  "elapsed_seconds": 65.929,
   "artifact_sha256": {
     "OpenOntology.ContinuousCondensation.lean": "5befb33e4f261631b66144b8318b84a8ff77b267d4bcf2df85da0655152688e9",
     "OpenOntology.ContinuousCondensation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenOntology.Core.lean": "ab2d4aaf2c3772fd684b486f015998455c9e452f7bb7802c57b76b3173da0a6b",
     "OpenOntology.Core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "OpenOntology.CrossLayerCondensation.lean": "df2fcd5d8d29c167bd2317ce6091f7626608b31c2f310b863234b2cf4bf2948c",
+    "OpenOntology.CrossLayerCondensation.lean": "879c3ba4afbc844bcfa05aca7e18ccaf41f9441891272688de3654cdbf527741",
     "OpenOntology.CrossLayerCondensation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenOntology.OperatorTower.lean": "7939db16a49780857dd1d349904249a48c6c19129f45fe4a7c6bb483a4e44110",
     "OpenOntology.OperatorTower.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenOntology.ScaleCondensation.lean": "757800d8b0f140f5916e4ac7cc9f530576f562c29212da9efb2ccc42722ba8de",
     "OpenOntology.ScaleCondensation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "OpenOntology.lean": "4932bfc36e558d217040ba54dd87f326511b044cf77d18939be26c3a3ba57f1f",
+    "OpenOntology.lean": "693f2365df1188f865183932e476f7079885fcd307ea92b82558ba3b6706e257",
     "OpenOntology.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenOntologyAudit.lean": "865929f010a0cb3ed06d22e16f37e4cb2ac888d5f35c3f7af54f76d98819495a",
-    "OpenOntologyAudit.log": "0a9aa0c753d0e25f6111cac453311b47f2326f51a3fe135de78b25f9635d8e75",
+    "OpenOntologyAudit.log": "a48e2b4798d7425757da1a308d447a045e12168abddbc8368f481005c87b22b5",
     "OpenOntologyContinuousCondensationAudit.lean": "85a6a757c68aef801e0ab9b3082b32386a7c2c935cfae909a320e2eb4310fc86",
-    "OpenOntologyContinuousCondensationAudit.log": "78a9cdfcfaa8f75bf161c5aa1ce28efedc1be796687929a6806408026108a43b",
+    "OpenOntologyContinuousCondensationAudit.log": "9ed57c541538c79810f685ff769db1a82dcf84e4a4271cd7143399146a65ee0e",
     "OpenOntologyCoreAudit.lean": "66d99b8c4ac27bd09e120df8ae607037463ba8e4f87da8b23ee650577a416c37",
     "OpenOntologyCoreAudit.log": "561df9cb2cca1102dbb5d4239242973c84d7032b71f6d7af664409f292aa42a0",
     "OpenOntologyCrossLayerCondensationAudit.lean": "0c6f1eb0823f931a7bd6841aaa461250463f3616e2f6b617fe657007a9283e86",
-    "OpenOntologyCrossLayerCondensationAudit.log": "968daf1d7222a7dd9e780e73da8ddfcd653afb61ea225c712d96fd777f5e29ad",
+    "OpenOntologyCrossLayerCondensationAudit.log": "7fd5209a07cb2e3517fe8ff347ba6a44ce855087a3e0f9cd20797a463dc30a62",
     "OpenOntologyOperatorTowerAudit.lean": "950bb4974e421ec857fe7bc18651c0ba0ed41fd30849c2e3490eea9769dc7329",
-    "OpenOntologyOperatorTowerAudit.log": "d2926e0c320dcbad906b9424ebc8d29597b7d892ba8a5b76b9eadc3f06d35bb4",
+    "OpenOntologyOperatorTowerAudit.log": "259baef6f02d3cf02e2cc1b20315def86768a1e6b31f868d54413fe706402f91",
     "OpenOntologyScaleCondensationAudit.lean": "3b7765cfefff446f4d3d29e3ea198e96affee940af6e2233863e5873c1f643c2",
     "OpenOntologyScaleCondensationAudit.log": "67fb5c41c26f5a7b8612c78b5749fc56c0e3bd5dda5f292ca4ad9bc3b8de580e",
-    "check_open_ontology.py": "db0b37a16185b2391413688027da1d2325dda47f386fa286b6e9605e7895734c",
-    "tamper-report.json": "6c3831a4d6bebe9fa1b27d19c1a5765bc35b46282e40937a84ba2adf7209a82b",
-    "test_open_ontology_tampers.py": "4c9e88659047afffd228ca132101a677a4adca75023390922152620645781eca",
+    "check_open_ontology.py": "2444a1a7ccda08d2c601d51c2e4a1afcc384564fb93aff7857b6120eefb37fa8",
+    "tamper-report.json": "f5f669cbcdd1dafcbf3583dd68f835f621cfed40dadbb08dd864c9252a2a980f",
+    "test_open_ontology_tampers.py": "95bc3d2a2832ddc10848ff0e29b6708acca7bcc84ebd1a9762036cc68a55d67f",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }
