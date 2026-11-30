@@ -3521,6 +3521,11 @@
       "base": "periphery",
       "note": "RobustInternalModel (Mathlib side): a nonresonant loop regulates every coupling exactly when its controller carries the internal model (row MP9, 03)"
     },
+    "a-controller-comes-to-carry-the-model-by-growing-an-error-driven-copy-learned-within-a-bound": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "LearnedInternalModel (Mathlib side): a controller comes to carry the model by growing an error-driven copy, learned from a finite record within a bound (row MP10, 03)"
+    },
     "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step": {
       "region": "method",
       "base": "periphery",
@@ -6583,6 +6588,11 @@
       "region": "knowing",
       "base": "periphery",
       "note": "Over a field, in discrete time: where plant and exosystem are nonresonant, regulation under every coupling of the exosystem into the error forces the exosystem into the controller; where the loop is nonresonant, regulation under every coupling holds exactly when the controller carries the internal model (row MP9, 03)"
+    },
+    "LearnedInternalModel": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Over a field, in discrete time: any controller augmented by an error-driven copy of the exosystem carries the internal model; a recurrence of order at most d checked on the first 2d samples of the output holds for the whole signal, and on an observable orbit that spans the world it kills the exosystem step, so its companion is such a copy; without a bound no finite window certifies (row MP10, 03)"
     },
     "Representation.PerronPrimitive": {
       "region": "method",
