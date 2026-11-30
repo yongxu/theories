@@ -4,7 +4,7 @@
 {"name": "Becoming.Flow.MutuallyDependentFrom.returning_unrestricted", "uses": ["Becoming.Flow.MutuallyDependentFrom.mutuallyDependent", "Becoming.Flow.returning_unrestricted_iff_mutuallyDependent"]}
 {"name": "Becoming.Flow.WithinTime.later", "uses": ["Becoming.Flow.withinTime_onward", "Becoming.WithinClosure.trans"]}
 {"name": "Becoming.Flow.WithinTime.le", "uses": ["Becoming.Flow.stepInTime_advances", "Becoming.«及则后»", "Becoming.«所闭当且仅当同一或及»"]}
-{"name": "Becoming.Flow.WithinTime.withinReach", "uses": []}
+{"name": "Becoming.Flow.WithinTime.withinReach", "uses": ["Becoming.«保之所闭»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.Flow.affectsBefore_acyclic", "uses": ["Becoming.«后则无环»"]}
 {"name": "Becoming.Flow.not_returnsAlong_stepInTime", "uses": ["Becoming.Flow.stepInTime_acyclic", "Becoming.returnsAlong_iff_sink"]}
 {"name": "Becoming.Flow.not_unrestricted_inTime", "uses": ["Becoming.Flow.WithinTime.le"]}
