@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 1 | 2 | 0 | 1 of 3 |
+| 3 | 3 | 2 | 3 | 0 | 1 | 2 | 0 | 2 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,7 +23,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">An executing agent is temporary.</span>  
   theories/evolving-community-swarms/next-vision/ARCHITECTURE.md, The organizing model; README The maintained module · crosswalk cx-ecs-durable-module-temporary-worker, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-ecs-durable-module-temporary-worker`, independent line 92
   - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): The maintained module outlasts the agents who work on it. — An identity held in records through stretches when no worker is active. Then the maintenance dossier as a design, wake conditions, and that durable context lets a new worker resume cheaply: not stated. That persistence is relative to a chosen pair of classes, and that a kept rule still needs continuing participation. Re-read under the defined relations (registry at 2fabada680): A module can retain its identity across temporary workers, carrying the handoff's distinction between a continuing rule and changing participants without claiming how the rule is amended. Version 2 re-read: step 1, rejudged from step 2 at step 4 — Temporary agents can carry a module that endures through their replacement, without stating the law’s necessity of recurring new parts; case changed from organizational-rule-inheritance to whole-persists-through-generation. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - second reader reads it as **divergence** (disagree): Read in its sentence, 'an executing agent is temporary' asserts only the law's premise that parts are brief, as a design of the organizing model, and states none of the law's conclusion that a persisting whole needs its parts to keep arising (that is closer to the neighbouring sentences on a durable module served by several workers over time).
 
 ## Where they diverge from it or read it contrary
 
@@ -43,4 +43,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="cmn-Hans">文明不是自然发生的，而是一代代人解决问题的结果</span>  
   theories/human-solutions-museum/README.md, The theory in one paragraph; Claims 19, 26-28, 83 · crosswalk cx-hsm-stock-of-methods, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-hsm-stock-of-methods`, independent line 129
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Civilization as an accumulated stock of methods. — Civilization as the unit; methods as what accumulates; that what exists results from problem-solving, where 04's reading would tell apart other origins; tangible and intangible creations on equal terms. No law says cooperation good or a shared code worth keeping. Where a rule is kept, it can be kept and be the wrong rule [AI reading]. Re-read under the defined relations (registry at 2fabada680): Across successive generations, the saying credits civilization itself to people's work of solving problems, an origin claim beyond the inheritance of particular procedures and rules. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Civilization continues through successive generations and is credited specifically to their work of solving problems; case changed from learned-procedure-transmission, organizational-rule-inheritance to whole-persists-through-generation. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader

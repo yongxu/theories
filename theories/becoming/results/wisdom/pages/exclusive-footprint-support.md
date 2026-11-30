@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">interface forks do not accidentally duplicate shared entitlements</span>  
   theories/evolving-community-swarms/next-vision/VISION.md, Three demanding worlds; README Several structures; ARCHITECTURE section 5 · crosswalk cx-ecs-fork-does-not-duplicate, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-ecs-fork-does-not-duplicate`, independent line 93
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): A fork of an interface must not copy what is shared. — The design distinction of definition, instance and authoritative state, and shared records beneath alternative views. That being read alike and being supported are separate obligations, and a position present on both branches of a fork. Re-read under the defined relations (registry at 2fabada680): A fork can retain shared positions, but the requirement that forking an interface never duplicate an entitlement adds a constraint on the rights those positions hold. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The fork must leave shared entitlements unduplicated, an accounting requirement beyond the law for combining draws on disjoint footprints; case changed from organizational-rule-inheritance to exclusive-footprint-support. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader

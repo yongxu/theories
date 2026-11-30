@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 2 | 0 | 2 | 1 | 0 | 1 of 3 |
+| 3 | 3 | 2 | 2 | 0 | 2 | 1 | 0 | 3 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,7 +23,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Jpan">今年衣食在昨年産業</span>  
   Hōtokukun (報徳訓), teaching of Ninomiya Sontoku, No. 39, line on this year’s food and clothing, 19th century, scroll dated 1893; cited; saying `s-japanese-hotoku-last-years-work`, independent line 750
   - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): Food and clothing available this year come from earlier labor. — The inherited provision comes before any act of repayment. Re-read under the defined relations (registry at 2fabada680): This year's food and clothing coming from last year's labor carries the temporal dependence of a recipient on an earlier giver, with no claim about a bound on the recipient's needs. Version 2 re-read: step 1, rejudged from step 2 at step 4 — Last year’s labor supplies this year’s food and clothing, one instance of support passed forward without a bound on the interval between givers; case changed from transmission-is-inheritance-and-need, support-passed-on to support-passed-on. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader
 - <span lang="lzh-Jpan">来年衣食在今年艱難</span>  
   Hōtokukun (報徳訓), teaching of Ninomiya Sontoku, No. 39, line on next year’s food and clothing, also read in the Odawara shrine edition, 19th century, scroll dated 1893; cited; saying `s-japanese-hotoku-next-years-provisions`, independent line 751
   - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): Those who need next year’s provisions depend on work undertaken now. — The temporal dependency gives this year’s workers a duty to later people. The lineage bound tracks what a receiving generation can need in turn. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree))
@@ -38,4 +38,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">Something worthwhile leaves conditions from which further worthwhile things can arise</span>  
   theories/architecture-for-a-living-earth/chiang-mai-2025/README.md, When a question grows into a place; 大同 as the character of daily relations; What to develop next · crosswalk cx-archearth-worthwhile-chain, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-science-archearth-worthwhile-chain`, independent line 152
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): 生生不息 as worthwhile things leaving conditions for more. — A lived, positive-sum image of further things arising, including culture and play, which the account neither states nor ranks. The separation of 生生 from generation and from renewal, and rankings that state the hypotheses their theorems take, most often the continuation condition and an order meeting C, in place of an assumed worth. The account gives the change of sense as argued in 07; it does not discuss this folder's reading. Re-read under the defined relations (registry at 2fabada680): Calling both what supplies the conditions and what may later arise worthwhile adds a judgment of value to the chain of support. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - not read by a second reader
+  - **checked** by a second reader

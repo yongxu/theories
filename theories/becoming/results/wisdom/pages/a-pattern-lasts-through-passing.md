@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 3 | 3 | 0 | 0 | 3 | 0 | 0 of 3 |
+| 3 | 3 | 3 | 3 | 0 | 0 | 3 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,7 +23,7 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   National Museum of Australia and Western Desert custodians, Songlines: Tracking the Seven Sisters, Exhibition overview, custodians’ purpose of passing on the connection between stories and Country., early 21st century; withheld (copyright), National Museum of Australia, exhibition’s public English overview; saying `s-indigenous-western-desert-seven-sisters`, independent line 700
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Elders chose what to bring to later generations through the public exhibition. — The people, artworks and Country matter to that act of transmission. Re-read under the defined relations (registry at 2fabada680): With the text absent, the Seven Sisters exhibition overview locates transmission in custodians' decision to share connections between story and Country, a purpose beyond passing on a procedure or material support. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The exhibition’s stated purpose gives custodians a role in passing connections between story and Country to new carriers and identifies what they wish to preserve; case changed from learned-procedure-transmission, support-passed-on to a-pattern-lasts-through-passing. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### Literary Chinese (`lzh`)
 

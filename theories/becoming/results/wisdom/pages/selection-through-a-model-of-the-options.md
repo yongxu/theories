@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="cmn-Hans">当只诸于物，则instrumental convergence，此乃西方现状</span>  
   theories/alignment-selection-on-cognition/README.md, Root, codification, timescale; claims 95, 100 · crosswalk cx-asc-instrumental-convergence-a-frame, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-instrumental-convergence-a-frame`, independent line 43
   - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): Instrumental convergence is what a dualist frame looks like at scale, not a theorem. — The derivation from 只诸于物, its cultural attribution, and observed self-preservation as evidence of mesa-objectives. When keeping options disempowers others, as a margin, needing no diagnosis of the optimizer's frame. Re-read under the defined relations (registry at 2fabada680): The claim grounds convergent instrumental aims in a particular way of viewing objects and attributes that frame to the West, beyond what optimizing a given draw over a horizon entails. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Treating the options as objects limits what selection can distinguish, and the passage attributes convergent aims to that framing and identifies it with the contemporary West; case changed from horizon-optima-hold-the-greatest-renewal to selection-through-a-model-of-the-options. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader

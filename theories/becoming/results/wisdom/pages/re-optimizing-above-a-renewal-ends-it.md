@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 2 | 4 | 0 | 2 | 2 | 0 | 1 of 4 |
+| 4 | 4 | 2 | 4 | 0 | 2 | 2 | 0 | 2 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -41,7 +41,7 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   Robin Wall Kimmerer, Braiding Sweetgrass, “The Honorable Harvest,” p. 183, guidance on permission, amount, use and return., 2013; withheld (copyright), Milkweed Editions, 2013; saying `s-indigenous-kimmerer-honorable-harvest`, independent line 683
   - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Permission, quantity, use and return shape what can be taken. — The intake bound singles out only the quantity. Re-read under the defined relations (registry at 2fabada680): With the text absent, Kimmerer's The Honorable Harvest, p. 183, adds permission, use and return to the question of how much can be taken. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The cited harvest guidance limits taking from a renewing source and adds duties to ask permission and return a gift; case changed from stopping-at-a-peak-of-intake, a-need-with-a-cap to re-optimizing-above-a-renewal-ends-it. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### Literary Chinese (`lzh`)
 

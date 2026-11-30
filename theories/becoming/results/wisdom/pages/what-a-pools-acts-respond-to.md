@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 0 | 3 | 0 | 0 of 3 |
+| 3 | 3 | 2 | 3 | 0 | 0 | 3 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -39,4 +39,4 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   Sukarno, Lahirnya Panca Sila, Passage introducing the third principle, on deliberation and political representation, 1 June 1945; withheld (copyright), National Library of Indonesia, speech transcript; saying `s-southeast-asian-sukarno-deliberation`, independent line 761
   - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): The proposal makes public decisions through representatives’ acts and prescribes deliberation as the way they should govern. — Agreement on every opinion is unnecessary. Re-read under the defined relations (registry at 2fabada680): With the text absent, Sukarno's Lahirnya Panca Sila, passage introducing the third principle, proposes representation and deliberation as the way to govern, a constitutional choice beyond either aggregation result. Version 3 re-read: step 1, Representatives contribute to a public decision, while the proposal for deliberation supplies a constitutional principle and specifies neither majority reports nor an ordering of preference profiles; law a-pool-read-by-its-majority, arrow-aggregation → what-a-pools-acts-respond-to. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v3 re-read r-wd-v3-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader

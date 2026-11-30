@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 14 | 11 | 2 | 10 | 0 | 14 | 1 | 0 | 2 of 15 |
+| 14 | 11 | 2 | 10 | 0 | 14 | 1 | 0 | 3 of 15 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -112,4 +112,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">the speed of the governing organizations&#x27; understanding reality only grows in a sub-linear speed</span>  
   theories/keep-the-possibility-space-open/README.md, The argument, Model lag; claims 52-54 · crosswalk cx-kpso-model-lag, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-kpso-model-lag`, independent line 133
   - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Model lag: acting faster than a model can be kept true. — The empirical claim of exponential against sub-linear growth, and that continuing is madness. No test of it is reported. Bounds in place of 'faster': what a lag costs and what stretch suffices. Re-read under the defined relations (registry at 2fabada680): A late observation constrains regulation, but the stated sublinear growth of institutional understanding relative to exponential social complexity remains an empirical rate claim. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - not read by a second reader
+  - **checked** by a second reader

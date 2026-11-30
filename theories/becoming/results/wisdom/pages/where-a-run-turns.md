@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 18 | 14 | 4 | 14 | 0 | 4 | 11 | 4 | 3 of 19 |
+| 18 | 14 | 4 | 14 | 0 | 4 | 11 | 4 | 5 of 19 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,14 +23,14 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hans">天下之生久矣，一治一乱</span>  
   《孟子》, 《孟子·滕文公下》, the 好辩 passage; period claim at 《公孙丑下》 (五百年必有王者兴) and the close of 《尽心下》 · cx-cc-mengzi-yizhi-yiluan, 4th–3rd c. BCE; stored, verbatim; saying `s-chinese-mencius-order-disorder`, independent line 81
   - **scope** (read under the wisdom `w-reversal`, of which this law is a case): The alternation of order and disorder includes a turn in the course of government. A course initially moving in an order can turn against it only across a step that breaks that order. — Version 3 re-read: several laws, Mencius describes changes of direction between order and disorder as well as recurrence, which the turn law and the basin law address separately. (read by v3 re-read r-wd-v3-2026-11-30 (astra))
-  - not read by a second reader
+  - second reader reads it as **divergence** (disagree): The world's course alternating between order and disorder is a run the law speaks to, but the saying states none of the law's conditionals (a kept relation never turns; a turn shows the step breaking it; an order-reversing step ends at rest or period two) and adds the historical claim that this run does keep turning, which the law leaves unshown and does not deny.
 
 #### chinese/daoist/laozi
 
 - <span lang="lzh-Hans">反者道之动</span>  
   《老子》, 四十，王弼本正文, late Warring States; stored, verbatim; saying `s-chinese-return`, independent line 84
   - **scope** (read under the wisdom `w-reversal`, of which this law is a case): Return characterizes the movement of the Way. — The case locates a turn in an ordered course under stated premises. Re-read under the defined relations (registry at 2fabada680): Return is made characteristic of the movement of the Way itself, a ground and generality beyond either a particular drawing regime or an observed reversal. Version 2 re-read: step 1, rejudged from step 2 at step 4 — The Way names that of which returning is a movement, giving the turning case without the conditions for a step to preserve or reverse order; case changed from when-success-spends-its-reserve, where-a-run-turns to where-a-run-turns. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - second reader reads it as **contrary-reading** (disagree): Read plainly as 'turning back is how the Way moves', with the Way naming the course of all that moves, the saying asserts that motion turns back, a claim about every course rather than a can-claim, while the law proves within its premises that a step keeping a relation never turns a run starting in it; read instead as return to the root, it would be a further claim, but that is not its plain reading.
 
 #### chinese/historiography/hanshu
 
@@ -58,7 +58,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hans">上帝既命，侯于周服。侯服于周，天命靡常。</span>  
   孟子, 離婁上 4A7, quotation from 文王 (R02:478), 4th–3rd century BCE; stored, verbatim; saying `s-chinese-mengzi-cites-wenwang`, independent line 353
   - **divergence** (read under the wisdom `w-reversal`, of which this law is a case): Shang’s submission to Zhou marks a break in the former order. The turn law locates an order-breaking step on such a course, while the ode assigns the change to Heaven’s command. — Version 3 re-read: several laws, The quoted ode speaks both to who gains standing when Shang submits to Zhou and to the change of political course, which it attributes to Heaven. (read by v3 re-read r-wd-v3-2026-11-30 (astra))
-  - second reader reads it as **no-counterpart** (disagree): 'Heaven's mandate is not constant' says rule passed from Shang to Zhou by Heaven's decree and speaks nothing of take, reserve or depletion under capped inflow; I searched for laws on whether a leading position lasts, on lineage, succession and position, and relative-position-is-zero-sum speaks to its matter (those ahead end through their dependence, not their position).
+  - **checked** by a second reader
 
 #### chinese/correlative/five-powers
 
@@ -123,7 +123,7 @@ An independent line counts sayings that come from one another (translation, comm
   Plato, Republic, VIII 562b–c, 4th century BCE; text owed; saying `s-greek-plato-democracy-liberty`, independent line 424
   - rendering (eng, Benjamin Jowett): <span lang="eng">the insatiable desire brings her to dissolution</span>
   - **divergence** (read under the wisdom `w-reversal`, of which this law is a case): Socrates asks whether an insatiable appetite for the good democracy names, freedom, can undo that polity. — The object pursued differs from oligarchic wealth. Re-read under the defined relations (registry at 2fabada680): With the text absent, Republic VIII 562b–c identifies democracy's appetite for its own freedom as the source of its undoing, a political mechanism beyond an increasing draw or the loss of corrective readers. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The constitution turns against its founding pursuit, and Plato identifies insatiable desire for freedom as the cause of that political reversal; case changed from when-success-spends-its-reserve, the-lock-draws-its-readers-out to where-a-run-turns. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader
 - *the original text is owed*  
   Plato, Republic, VIII 555b, 4th century BCE; text owed; saying `s-greek-plato-oligarchy-wealth`, independent line 423
   - rendering (eng, Benjamin Jowett): <span lang="eng">to become as rich as possible</span>
