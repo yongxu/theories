@@ -15,28 +15,27 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-30",
-   "english": "0d900675a421ca9ec0c5841800e250de783c4ca07013e971fd4f233842a2d724",
-   "chinese": "ad26620bf30678cb8969f9e2af42df30a652aa3c40733b75b85c2a4b871013b3",
-   "english_commit": "23ccb01586"
+   "english": "ca43379923ce1b1e537ebafab9f96110a6eb8749df55beb1cd9921b6f0693cca",
+   "chinese": "1d8ee9fb458947ad9a140425f039e785c7459cdc60334e75b3d709aaf7c38c98",
+   "english_commit": "80deca32b2"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "ff2495380b969a4ee2fa1e723e9a722aa9818ca2fd2bf731fcf1d323cdcf9562",
-   "chinese": "53fae52c04b0de100cf9957a1cc85bfd17c26ce2eb2080cb74c44c87813a7fc7",
-   "english_commit": "a0b874163f",
-   "unchanged": "the English states its computed reading time, 23 to 31 minutes; the Chinese edition states its own"
+   "english": "ef941f3908cf47971c3195456b4700ba4b78ea7cb75c34bf4eaa3688d5d434ec",
+   "chinese": "cddc119726f762e86265da1d06357c4bf3e62f4ad3246644c7ffa1ae98905e1c",
+   "english_commit": "80deca32b2"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
-   "english": "d30ec7b32cd9dbefe37c97d09e3454c42fc01b34468a0cae81e7efbd721705d6",
-   "chinese": "c1b2bb709baeca3617560938756120c4adb6d0801099cf3c1711fe6893187c65",
-   "english_commit": "23ccb01586"
+   "english": "0081f49eaa9cc03b2a29c8c36230a0e32bdd4246b015a55d5bf65608d2212c5c",
+   "chinese": "3972a05a5895a8c840dc5aeb87dfa102ffc56734bfb45c87635da5944dddcc94",
+   "english_commit": "80deca32b2"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-11-30",
-   "english": "cae1bde453bb2a05d02b244b452039c821bc32d65b48fc457cfb64de078897f9",
-   "chinese": "2d062d0262cf3931ef325c6363bb40f3bbb28743d34d763baa6c95c54c7d052a",
-   "english_commit": "570fe25f61"
+   "english": "64794ad177a29394274b8b6828f99918a7a14d52d755994cbb35feabbb8e0503",
+   "chinese": "0fc68566caa23ed4b259a6e90d52b485f43a45ae7aaa3efd9e17d4818d347e68",
+   "english_commit": "af120257d3"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-30",

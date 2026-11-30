@@ -1,0 +1,214 @@
+{
+  "schema_version": 2,
+  "id": "wholes-summed-into-a-flow-of-their-own",
+  "title": {
+    "en": "Wholes summed into a flow of their own: what passes and what does not",
+    "zh": "整体汇成自身之流：何者传递，何者不传"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T14:00:00+00:00",
+  "statement": {
+    "en": "Summed along a grouping into wholes listed once each, holding every formation taking part, a flow keeps balance exactly and feeds as the image of its formations' feeding; where a member of each whole meets their premises, the loops-in-time law passes. Support and the absence of self-feeding do not.",
+    "zh": "沿分组汇成整体之流，整体不重复列出且含每个参与形成时，平衡恰好保持，供给作为形成供给之像；若每个整体有一成员满足前提，时间之环律传递。“受支持”与“无自我供给”不传递。"
+  },
+  "laws": [
+    {
+      "en": "Over wholes listed without repeats that hold the whole of every listed formation, the wholes' totals of their members' amounts are the formations' total; so what the wholes take and give is what the formations take and give, and the wholes' flow balances on a family exactly where the members' flow does.",
+      "zh": "整体不重复列出且含每个列出形成之整体时，各整体对其成员数量的总和即形成的总和；故整体所取所给即形成所取所给，整体之流在某族条件上平衡当且仅当成员之流平衡。",
+      "declarations": [
+        "Becoming.total_single",
+        "Becoming.total_regroup",
+        "Becoming.Flow.wholes",
+        "Becoming.Web.wholes",
+        "Becoming.Flow.wholes_taken",
+        "Becoming.Flow.wholes_given",
+        "Becoming.Flow.wholes_balancesOn_iff"
+      ]
+    },
+    {
+      "en": "A whole is fed by another at a step exactly where some member of the first is fed there by some member of the second; every loop of wholes read off the members is a loop of the wholes' flow. Where each listed whole has a member meeting the members' premises, every listed whole is reached from loops in time of that flow, between distinct wholes where no formation of a whole gives to its representative's condition.",
+      "zh": "一个整体在某步受另一整体供给，当且仅当前者某成员在该步受后者某成员供给（给予者所在整体已列出）；由成员读出的整体之环都是整体之流的环。若每个列出的整体有一成员满足成员的前提，则每个列出的整体都由整体自身之流的时间之环所达及；若无一整体中的形成在区间上给予该整体代表成员所消耗的条件，环在不同整体之间。",
+      "declarations": [
+        "Becoming.Flow.wholes_fedBy_iff",
+        "Becoming.Flow.wholes_fedClosed",
+        "Becoming.WhatLasts.WholeLoopInTime.flow",
+        "Becoming.WhatLasts.wholes_flow_premises",
+        "Becoming.WhatLasts.wholes_flow_loops_in_time",
+        "Becoming.WhatLasts.wholes_flow_plural_loops_in_time"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Natural-number amounts, discrete steps, and a decided equality of wholes.",
+      "zh": "自然数数量、离散的步，以及整体之间可判定的相等。"
+    },
+    {
+      "en": "The wholes are listed without repeats and hold the whole of every formation taking part at the steps considered.",
+      "zh": "整体不重复列出，并含所考虑各步中每个参与形成的整体。"
+    },
+    {
+      "en": "For the loops: for each listed whole, one member that at every step of the stretch requires and takes a condition that balances there and falls by less than w across any w steps; every formation taking part is in a listed whole. The members' closure is not needed.",
+      "zh": "就环而言：每个列出的整体有一成员，在区间每一步都以某条件为所需并汲取之，该条件在该处平衡，且在任意 w 步间下降不足 w；每个参与的形成都在某列出的整体中。无需成员的闭合。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "A whole's need is read as the summed need of a listed set of its members, whether or not each requires the condition; no law shown to pass uses need, drawing or activity. Other readings are not compared.",
+      "zh": "整体的需量被读作所列成员需量之和（不论该成员是否以该条件为所需）；已证传递的定律均未用到需量、汲取与活跃。其他读法未作比较。",
+      "kind": "scope"
+    },
+    {
+      "en": "A flow netting each whole's takes against its gives would also balance but hide feeding within a whole; it is not built.",
+      "zh": "把每个整体的所取与所给相抵的流同样平衡，但会隐去整体内部的供给；此流未构建。",
+      "kind": "scope"
+    },
+    {
+      "en": "Which further laws of the members pass is not settled: balance, feeding, closure and the loops in time are shown to; the absence of self-feeding and support are shown not to.",
+      "zh": "成员的其他定律是否传递未定：平衡、供给、闭合与时间之环已证传递；“无自我供给”与“受支持”已证不传递。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeFlows.lean",
+      "detail": {
+        "en": "Two formations each giving to the other's condition and neither to its own make one whole that is fed by itself: a premise that no member gives to its own condition does not pass to the whole.",
+        "zh": "两个形成各给对方条件而不给自身条件，合成一个由自身供给的整体：没有成员给予自身条件的前提不传至整体。"
+      },
+      "declarations": [
+        "Becoming.exchange_feeds_whole_itself"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeFlows.lean",
+      "detail": {
+        "en": "Two formations sharing one condition standing at one, each needing one unit of it, are each supported; the whole they make is active and, needing two, is not: support does not pass.",
+        "zh": "两个形成共用一个水平为一的条件，各需一单位，各自受支持；它们合成的整体活跃而需要二，不受支持：支持不传递。"
+      },
+      "declarations": [
+        "Becoming.support_does_not_pass"
+      ]
+    }
+  ],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "Scratch builds compiled Becoming.WholeFlows (9 theorems) and Becoming.WhatLasts (79 theorems) with Becoming.Grammar, GrammarTransport, ContinuedClasses and FiniteCycles, all with empty axiom lists; the environment audit of the six modules' generated constants admitted only the earlier structure injEq lemmas on propext. An independent read is folded in. Receipts and source bindings are left to the next train. Row EV23 has since extended Becoming.WhatLasts (104 theorems), compiled with an empty axiom list by its scratch build.",
+    "zh": "暂存构建已编译 Becoming.WholeFlows（9 项定理）与 Becoming.WhatLasts（79 项定理），连同 Becoming.Grammar、GrammarTransport、ContinuedClasses 与 FiniteCycles，公理列表均为空；六个模块生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。一次独立审读已采纳。回执与源码绑定留待下一班列车。此后 EV23 扩展 WhatLasts 至 104 项定理，公理列表为空。"
+  },
+  "next_delta": {
+    "en": "Which other laws of the members pass to the wholes' flow, and under what readings of a whole's need; a netted flow beside the summed one.",
+    "zh": "成员的哪些其他定律传至整体之流，在整体需要的何种读法下传递；在汇总之流旁的相抵之流。"
+  },
+  "correspondence": {
+    "en": "Reading organs as sums of cells, or firms as sums of their units, a reader must recognise a grouping that lists each whole once and holds every part, and a sum of the parts' exchanges, not their balance. Then, as a reading, a whole's books balance where its parts' do, and a whole is fed where some part is fed, so the loops-in-time law holds of the wholes where one part of each whole meets its premises; but a whole may feed itself where no part does, and parts each provided for may leave the whole short. Against the reading: a whole recognised so whose summed exchanges do not balance where its parts' do would show the grouping or the sum misrecognised.",
+    "zh": "把器官读作细胞之和、把企业读作其单位之和时，须认定一个把每个整体列一次并含每个部分的分组，以及部分交换之和而非其差额。此时作为解读：部分账目平衡处整体账目也平衡，部分受供给处整体也受供给，故只要每个整体有一部分满足其前提，时间中之环律即对整体成立；但整体可在无部分自我供给处自我供给，部分各得其所而整体可能不足。反证此解读者：如此认定的整体，其汇总的交换在部分平衡处却不平衡，说明分组或汇总被误认。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeFlows.lean",
+  "aliases": [
+    "the flow of the wholes",
+    "整体之流",
+    "what passes to a whole",
+    "Becoming.Flow.wholes",
+    "Becoming.Flow.wholes_balancesOn_iff",
+    "Becoming.Flow.wholes_fedBy_iff"
+  ],
+  "dependencies": [
+    {
+      "id": "what-lasts-closes-loops-in-time",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "wholes_flow_loops_in_time is lasting_composition_loops_in_time applied to the wholes' own flow.",
+        "zh": "wholes_flow_loops_in_time 是把 lasting_composition_loops_in_time 应用于整体自身之流。"
+      },
+      "interface": {
+        "output": {
+          "en": "Loops in time of a list meeting the members' premises.",
+          "zh": "满足成员前提的列表的时间之环。"
+        },
+        "input": {
+          "en": "The wholes' flow meets those premises with the wholes as its list.",
+          "zh": "整体之流以整体为列表满足这些前提。"
+        },
+        "conditions": {
+          "en": "Wholes listed without repeats holding every formation taking part; a member for each whole.",
+          "zh": "整体不重复列出且含每个参与的形成；每个整体有一成员。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "wholes-close-loops-in-time-at-their-own-scale",
+      "detail": {
+        "en": "Loops of wholes read off the members, each a loop of the wholes' own flow (WholeLoopInTime.flow).",
+        "zh": "由成员读出的整体之环，每个都是整体自身之流的环（WholeLoopInTime.flow）。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeFlows.lean",
+      "role": "proof",
+      "sha256": "cfc33532f4c758932a8eedcb21290c5589d09b2e0134736fd1d88fda70af9805",
+      "declarations": [
+        "Becoming.total_single",
+        "Becoming.total_regroup",
+        "Becoming.Flow.wholes",
+        "Becoming.Web.wholes",
+        "Becoming.Flow.wholes_taken",
+        "Becoming.Flow.wholes_given",
+        "Becoming.Flow.wholes_balancesOn_iff",
+        "Becoming.Flow.wholes_fedBy_iff",
+        "Becoming.Flow.wholes_fedClosed",
+        "Becoming.exchange_feeds_whole_itself",
+        "Becoming.support_does_not_pass"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "role": "proof",
+      "sha256": "1bb99dcfb2331b71becd4b45c7a7b0c65c89232e5c208baed410dc08c3b8db54",
+      "declarations": [
+        "Becoming.WhatLasts.WholeLoopInTime.flow",
+        "Becoming.WhatLasts.wholes_flow_premises",
+        "Becoming.WhatLasts.wholes_flow_loops_in_time",
+        "Becoming.WhatLasts.wholes_flow_plural_loops_in_time"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeFlows.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.WholeFlows",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.WhatLasts",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. At Ren's word \"finish still open and all named but not built\", row EV22 built the wholes' own flow left open by EV21: balance, feeding, closure and the loops in time pass to it, the loops between distinct wholes where no formation of a whole gives to its representative's consumed condition; the absence of self-feeding and support do not.",
+      "zh": "2026年11月30日，依 Ren“完成仍开放的与所有已命名而未建的”之言，EV22 构建了 EV21 留下的整体自身之流：平衡、供给、闭合与时间之环传至此流，无一整体中的形成给予其代表成员所消耗的条件时，环在不同整体之间；“无自我供给”与“受支持”不传递。"
+    }
+  ]
+}

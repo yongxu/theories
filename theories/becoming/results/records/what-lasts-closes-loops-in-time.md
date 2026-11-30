@@ -5,7 +5,7 @@
 
 `what-lasts-closes-loops-in-time` · **recorded-checked** · theorem · F01 · [record](what-lasts-closes-loops-in-time.json) · [register](../../../../RESULTS.md)
 
-> In a list with a member, closed under feeding, each member consuming at every step of a stretch a required condition that balances and falls by less than w across any w steps, every window of length·w steps of the stretch holds a loop of feeding in time. At two members the stretch cannot be shorter.
+> In a list with a member, closed under feeding, each member consuming at every step a condition that balances and falls by less than w across any w steps, every length·w-step window of the stretch holds a loop of feeding in time. At any positive number of members it cannot be one step shorter.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -16,6 +16,10 @@
    - *Shared laws, by Lean dependency:* closure, balance and finite runs; its declarations reach the grammar.
 3. Where no member gives to the condition it consumes, every member at each such step is, or is reached from the end of, a loop in time each of whose links joins two distinct formations. The steady pair closes a loop in time within every four steps. (`Becoming.WhatLasts.lasting_composition_plural_loops_in_time`, `Becoming.WhatLasts.steady_pair_loops_in_time`)
    - *Shared laws, by Lean dependency:* closure, balance and finite runs; its declarations reach the grammar.
+4. Where a condition balances and is given no more than is taken from it at each step, its level never rises above its start; so in a closed list with a member, where the consumed conditions have no net gain and each start at most at S, a loop in time closes within the first length·(S+1) steps of a stretch at least that long. (`Becoming.WhatLasts.levels_kept_of_no_gain`, `Becoming.WhatLasts.loop_in_time_within_of_no_gain`)
+   - *Shared laws, by Lean dependency:* closure, balance and finite runs; its declarations reach the grammar.
+5. In a list closed under feeding, every present giver to a condition a member requires is a member feeding it; so at a step where a balanced condition a member requires loses less than is taken from it, as wherever it rises, something is given to it, all by members. (`Becoming.WhatLasts.giver_within`, `Becoming.WhatLasts.given_from_within_at`)
+   - *Shared laws, by Lean dependency:* balance; its declarations reach the grammar's vocabulary only.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -34,25 +38,28 @@
 - A loop in time ending at step s' says only that its last giving feeds the member before s'; nothing is asserted of the member at s'.
 - That an actual condition has a capacity, or falls by less than w across w steps, is a recognition, not a theorem.
 - A loop is found within each window; which loop comes first is not decided, and nothing says the same loop recurs.
-- At two members the required stretch length·(cap+1) cannot be one step shorter; for more members this is not shown, nor that a longer stretch meeting the premises has a shorter window without a loop.
+- In the capacity form length·(cap+1) cannot be one step shorter at any positive number of members, and so length·w at every w ≥ 1 (argued, through keeps_of_capped); a longer stretch is not shown to have a shorter loop-free window.
 - Support is not among the premises: in the exchange-once pair both conditions stand at zero at step stock, and that pair's steps are not shown to be supported ones.
 - Reading a loop in time as how parts first come to live as one is a reading on the map, not a theorem.
+- A capacity that rises across a stretch enters the bound as the largest level reached there, or on any sub-stretch as that sub-stretch's own largest (instances of loop_in_time_within_capacity; that a largest level exists is argued); where levels only rise, the window premise holds at w = 1 (argued). The every-late-step form with a window growing as the capacity rises is not shown.
 - **Counterexample:** Two formations, each starting with stock units of its own condition and giving gift to the other's once, across step stock, meet every premise of the capacity form but the stretch's length for stock+gift steps, both conditions at most cap where stock ≤ cap and gift ≤ cap+1, with no loop in time, though where gift is positive they feed each other with time collapsed. At stock = cap, gift = cap+1 that is 2·cap+1 steps, one fewer than the capacity form asks at two members. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 - **Counterexample:** From empty conditions the same pair meets the other premises for gift steps with no loop in time, for any gift (the theorem at stock = 0); choosing gift above any proposed bound, it follows that without a capacity no bound in the members and their starting stocks holds. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
+- **Counterexample:** n formations round a circle, each giving cap+1 to the next one's condition at every (cap+1)-th step, all at the same steps, n−1 times in all, meet every premise of the capacity form but its length for n·(cap+1)−1 steps with no loop in time: the bound is attained at every positive number of members. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
+- **Counterexample:** Two formations each giving two units to the other's condition and taking one of their own close a loop in time from every step while both conditions rise past every bound: a loop need keep no capacity. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 
 **Standard boundaries:** Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation.
 
 <a id="evidence--证据"></a>
 ## Evidence
 
-The scratch build compiled Becoming.FiniteCycles (8 theorems, 12 declarations) and Becoming.WhatLasts (50 theorems, 63 declarations) with empty axiom lists; the environment audit of their generated constants admitted only the earlier DrawGate.mk.injEq on propext. Two independent reads checked each statement against its telling; their findings are folded in. Receipts and source bindings are left to the next train. Row EV21 has since extended both modules (13 and 59 theorems), compiled with empty axiom lists by its scratch build.
+Scratch builds compiled Becoming.FiniteCycles and Becoming.WhatLasts, the latter extended since by rows EV21 to EV24 (126 theorems), all with empty axiom lists; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads of each row are folded in. Receipts and source bindings are left to the next train.
 
 Canonical source: [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-Whether draining and renewing exhaust the courses at a horizon; how a loop in time, once closed, keeps the capacity it lives within. Loops of compositions across scales are in wholes-close-loops-in-time-at-their-own-scale.
+Whether the premises of lasting yield a bound on levels, so that a capacity or window need not be assumed; whether a stretch longer than the bound has its loops sooner; the every-late-step form for a capacity that rises. Draining or renewing is in a-composition-runs-down-or-renews-in-time.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -68,19 +75,20 @@ To read the theorem on a living composition (the members of a metabolic network,
   - Output: A stretch across which a required, consumed condition falls by less than its number of steps forces a give from within to it.
   - Input: A condition falling by less than w across w steps makes every window of w steps such a stretch.
   - Preserved conditions: Balance, closure under feeding, and positive uptake on the window. [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
+- related, not a proved adapter: [a-composition-runs-down-or-renews-in-time](a-composition-runs-down-or-renews-in-time.md). With amounts set aside: fed within every window, loops in time; else some member goes unfed.
 - related, not a proved adapter: [wholes-close-loops-in-time-at-their-own-scale](wholes-close-loops-in-time-at-their-own-scale.md). The same law at the scale of wholes: grouped into wholes, a loop of wholes in time within every wholes·w steps, from the members' premises alone.
 - related, not a proved adapter: [what-lasts-is-fed-from-within-through-a-loop](what-lasts-is-fed-from-within-through-a-loop.md). The loop of feeding with time collapsed, which a loop in time refines.
 - related, not a proved adapter: [where-a-formations-acts-return](where-a-formations-acts-return.md). The other case of the finite cycle law, at affecting.
 - related, not a proved adapter: [a-certified-drain-lets-nothing-outlast-its-stock](a-certified-drain-lets-nothing-outlast-its-stock.md). The negative counterpart: on a drained condition nothing outlasts the stock.
 
-**Used by:** [wholes-close-loops-in-time-at-their-own-scale](wholes-close-loops-in-time-at-their-own-scale.md)
+**Used by:** [a-composition-runs-down-or-renews-in-time](a-composition-runs-down-or-renews-in-time.md) · [wholes-close-loops-in-time-at-their-own-scale](wholes-close-loops-in-time-at-their-own-scale.md) · [wholes-summed-into-a-flow-of-their-own](wholes-summed-into-a-flow-of-their-own.md)
 
 <a id="sources--来源"></a>
 ### Sources
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) | `Becoming.WhatLasts.FeedsBefore`, `Becoming.WhatLasts.LoopInTime`, `Becoming.WhatLasts.feedsBefore_reach`, `Becoming.WhatLasts.fed_within_window`, `Becoming.WhatLasts.lasting_composition_loops_in_time`, `Becoming.WhatLasts.loop_in_time_within`, `Becoming.WhatLasts.lasting_composition_plural_loops_in_time`, `Becoming.WhatLasts.keeps_of_capped`, `Becoming.WhatLasts.loop_in_time_within_capacity`, `Becoming.WhatLasts.steady_pair_loops_in_time`, `Becoming.WhatLasts.ExchangeOnce.level`, `Becoming.WhatLasts.ExchangeOnce.pulse`, `Becoming.WhatLasts.ExchangeOnce.flow`, `Becoming.WhatLasts.ExchangeOnce.web`, `Becoming.WhatLasts.ExchangeOnce.level_step`, `Becoming.WhatLasts.ExchangeOnce.level_le`, `Becoming.WhatLasts.ExchangeOnce.balances`, `Becoming.WhatLasts.ExchangeOnce.feedsBefore_at`, `Becoming.WhatLasts.exchange_once_without_loop_in_time` |
+| proof | [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) | `Becoming.WhatLasts.FeedsBefore`, `Becoming.WhatLasts.LoopInTime`, `Becoming.WhatLasts.feedsBefore_reach`, `Becoming.WhatLasts.fed_within_window`, `Becoming.WhatLasts.lasting_composition_loops_in_time`, `Becoming.WhatLasts.loop_in_time_within`, `Becoming.WhatLasts.lasting_composition_plural_loops_in_time`, `Becoming.WhatLasts.keeps_of_capped`, `Becoming.WhatLasts.loop_in_time_within_capacity`, `Becoming.WhatLasts.steady_pair_loops_in_time`, `Becoming.WhatLasts.ExchangeOnce.level`, `Becoming.WhatLasts.ExchangeOnce.pulse`, `Becoming.WhatLasts.ExchangeOnce.flow`, `Becoming.WhatLasts.ExchangeOnce.web`, `Becoming.WhatLasts.ExchangeOnce.level_step`, `Becoming.WhatLasts.ExchangeOnce.level_le`, `Becoming.WhatLasts.ExchangeOnce.balances`, `Becoming.WhatLasts.ExchangeOnce.feedsBefore_at`, `Becoming.WhatLasts.exchange_once_without_loop_in_time`, `Becoming.WhatLasts.rotation_without_loop_in_time`, `Becoming.WhatLasts.Rotation.chain`, `Becoming.WhatLasts.Rotation.clock`, `Becoming.WhatLasts.Rotation.flow`, `Becoming.WhatLasts.Rotation.web`, `Becoming.WhatLasts.loop_without_capacity`, `Becoming.WhatLasts.levels_kept_of_no_gain`, `Becoming.WhatLasts.loop_in_time_within_of_no_gain`, `Becoming.WhatLasts.Growing.flow`, `Becoming.WhatLasts.Growing.web`, `Becoming.WhatLasts.Rotation.premises`, `Becoming.WhatLasts.Rotation.link`, `Becoming.WhatLasts.Rotation.no_return`, `Becoming.WhatLasts.given_from_within_at`, `Becoming.WhatLasts.giver_within` |
 | proof | [FiniteCycles.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean) | `Becoming.FiniteCycles.PredecessorsWithin`, `Becoming.FiniteCycles.trace_back`, `Becoming.FiniteCycles.returns_in_time` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
@@ -91,6 +99,9 @@ Aliases: `loops of feeding in time`, `时间中的供给之环`, `how parts firs
 
 - 30 November 2026. At Ren's word "Please keep pushing the frontier", after EV18 landed, row EV20 built the loop in time EV18 left open: where consumed conditions fall by less than w across w steps, as under a capacity, every window of length·w steps holds one, from a timed form of the finite cycle law; at two members the stretch cannot be shorter. Two independent reads folded in.
 - 30 November 2026. Row EV21 answered this record's step across scales in a record of its own; next steps brought up to date.
+- 30 November 2026. Row EV22 showed, in a record of its own, that the loops need only closure, each member's requiring its condition throughout, and its being fed within every window, and that otherwise some member goes unfed; for certified drains the question stays open.
+- 30 November 2026. At Ren's word "Yes, please claim them. Keep pushing frontier.", row EV23 showed the bound exact at every positive number of members by a rotation round a circle, that a loop need keep no capacity, and that no net gain keeps the starting stock as one.
+- 30 November 2026. At Ren's word "Yeah, let's figure out all that's still open.", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, a giving by one that does not require it blocks every certificate, and without that gating a drawn-down window can be followed by the condition's return; at every number of wholes and every common size, a rotation grouped by place modulo the number of wholes attains the wholes' bound; chains of shared needs join a closed list read either way, and read forward where the linked members all give; the common feeder of a shared need gives to it, and need not be fed back; in a closed list every giver to a required condition is a member.
 
 </details>
 

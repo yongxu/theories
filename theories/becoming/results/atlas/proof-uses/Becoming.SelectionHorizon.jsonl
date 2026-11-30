@@ -41,6 +41,7 @@
 {"name": "Becoming.SelectionHorizon.deadline_budget", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.Naturals.sub_add_cancel"]}
 {"name": "Becoming.SelectionHorizon.deficit_of_memberDraw", "uses": ["Becoming.total_split"]}
 {"name": "Becoming.SelectionHorizon.deficit_while_met_ends", "uses": ["Becoming.Flow.Acting.giversSupported", "Becoming.Flow.Balances.on", "Becoming.Flow.family_deficit_while_met_below", "Becoming.Flow.gate_single", "Becoming.SelectionHorizon.deadline_budget"]}
+{"name": "Becoming.SelectionHorizon.drawDeadline_le_iff", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.lt_of_add_lt_add_left", "Becoming.SelectionHorizon.deadline_budget"]}
 {"name": "Becoming.SelectionHorizon.firstDrawStep_spec", "uses": ["Becoming.Naturals.lt_two_pow", "Becoming.firstWhere_before", "Becoming.firstWhere_found"]}
 {"name": "Becoming.SelectionHorizon.held_band", "uses": ["Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.RuleShaping.orbit_held", "Becoming.RuleShaping.pow_pos_of_pos"]}
 {"name": "Becoming.SelectionHorizon.held_band_after_reading", "uses": ["Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.RuleCapture.CarrierCounts.threshold_above", "Becoming.RuleCapture.CarrierCounts.threshold_below", "Becoming.RuleShaping.orbit_held", "Becoming.SelectionHorizon.side_after_reading", "Becoming.SelectionHorizon.threshold_property"]}
@@ -50,6 +51,7 @@
 {"name": "Becoming.SelectionHorizon.locked_threshold_exceeds_iff", "uses": ["Becoming.Pace.stays_turned", "Becoming.RuleCapture.CarrierCounts.lower", "Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.RuleCapture.CarrierCounts.threshold_above", "Becoming.RuleCapture.CarrierCounts.threshold_below", "_private.Becoming.SelectionHorizon.0.Becoming.SelectionHorizon.locked_threshold_exceeds"]}
 {"name": "Becoming.SelectionHorizon.long_gap_leaves_band", "uses": ["Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.RuleCapture.favours_throughout", "Becoming.SelectionHorizon.carriers_gain_in_gap", "Becoming.SelectionHorizon.others_gain_in_gap", "Becoming.SelectionHorizon.threshold_property", "_private.Becoming.SelectionHorizon.0.Becoming.SelectionHorizon.offspring_bounds", "_private.Becoming.SelectionHorizon.0.Becoming.SelectionHorizon.past_factor", "_private.Becoming.SelectionHorizon.0.Becoming.SelectionHorizon.powers_outgrow_factor", "_private.Becoming.SelectionHorizon.0.Becoming.SelectionHorizon.present_in_band"]}
 {"name": "Becoming.SelectionHorizon.markov_of_locating_band_failure", "uses": ["Becoming.ListTests.any_true_iff", "Becoming.Pace.paced_succ", "Becoming.Undecided.mem_upto"]}
+{"name": "Becoming.SelectionHorizon.memberDraw_all", "uses": []}
 {"name": "Becoming.SelectionHorizon.met_before", "uses": ["Becoming.Flow.stays_below", "Becoming.le_dest"]}
 {"name": "Becoming.SelectionHorizon.met_without_draw", "uses": []}
 {"name": "Becoming.SelectionHorizon.others_gain", "uses": ["Becoming.Pace.paced_fast_succ", "_private.Becoming.SelectionHorizon.0.Becoming.SelectionHorizon.growth_from_steps", "_private.Becoming.SelectionHorizon.0.Becoming.SelectionHorizon.step_factor"]}

@@ -38,14 +38,9 @@ added together, say that nothing has odd parity.
   `Becoming.FieldElimination`) at two values, keeping the contexts weighted `true`
   (`ParitySystem.trueEntries`); the same alternative for a list of constraints
   (`ParityConstraint.met_or_contradicts`) is its case at the system whose contexts are the
-  constraints. (No law outside them calls the elimination's steps at two values,
-  `ParityConstraint.add`, `value_add`, `eliminate`, `counts_after`, `eliminate_counts`,
-  `met_after`, `pulled` and `pull_back`, with `addParity_solve` and `addParity_cancel`; nor the
-  old bound's steps `count_le_length`, `met_step` and `even_le_of_odd`; nor
-  `ParitySystem.lift_selection`.) So with the contexts listed, no
-  context-free reading lies within every context's possibilities exactly where a selection
-  contradicts (`ParitySystem.noGlobal_iff`), and some world respecting the possibilities glues
-  exactly where none does (`ParitySystem.glues_iff`).
+  constraints. So with the contexts listed, no context-free reading lies within every context's
+  possibilities exactly where a selection contradicts (`ParitySystem.noGlobal_iff`), and some
+  world respecting the possibilities glues exactly where none does (`ParitySystem.glues_iff`).
 * **A Bell-type bound.** A context-free assignment meets at most `m − 1` of the `m` contexts of a
   contradiction (`ParitySystem.met_le`), and so does a mixture of them on average, a mixture being
   a list of assignments counted with repetition (`ParitySystem.mixture_le`): calls of
@@ -115,10 +110,6 @@ theorem addParity_swap : ∀ a b c d,
     addParity (addParity a b) (addParity c d) = addParity (addParity a c) (addParity b d) := by
   decide
 theorem addParity_and : ∀ a b c, (addParity a b && c) = addParity (a && c) (b && c) := by decide
-theorem addParity_solve : ∀ a b c, addParity a b = c → a = addParity c b := by decide
-theorem addParity_cancel : ∀ a b c,
-    addParity (addParity b c) (addParity (addParity a b) c) = a := by
-  decide
 theorem true_of_ne_false : ∀ b : Bool, ¬ b = false → b = true := by decide
 /-- Conjunctions with one value agree where the other two do whenever the first is `true`. -/
 theorem and_congr_of : ∀ (b x y : Bool), (b = true → x = y) → (b && x) = (b && y)
@@ -167,12 +158,7 @@ theorem oddOver_map (g : α → β) (q : β → Bool) : ∀ l : List α,
   | [] => rfl
   | a :: l => congrArg (addParity (q (g a))) (oddOver_map g q l)
 
-/-! ### Counting what is odd -/
-
-theorem count_le_length (q : α → Bool) : ∀ l : List α, total l (fun a => cond (q a) 1 0) ≤ l.length
-  | [] => Nat.le_refl 0
-  | a :: l => Nat.le_trans (Nat.add_le_add (cond_le_one (q a)) (count_le_length q l))
-      (Nat.le_of_eq (Nat.add_comm 1 l.length))
+/-! ### Counting -/
 
 theorem count_all {q : α → Bool} :
     ∀ {l : List α}, (∀ a, a ∈ l → q a = true) → total l (fun a => cond (q a) 1 0) = l.length
@@ -180,20 +166,6 @@ theorem count_all {q : α → Bool} :
   | a :: l, all => show cond (q a) 1 0 + total l (fun a => cond (q a) 1 0) = l.length + 1 from
       (congr (congrArg Nat.add (congrArg (cond · 1 0) (all a (.head l))))
         (count_all fun b mem => all b (.tail a mem))).trans (Nat.add_comm 1 l.length)
-
-theorem met_step : ∀ (b x : Bool) (n y : Nat), y ≤ n → (x = true → y + 1 ≤ n) →
-    addParity b x = true → cond (!b) 1 0 + y + 1 ≤ n + 1
-  | true, _, _, y, le, _, _ => Nat.succ_le_succ (Nat.le_trans (Nat.le_of_eq (Nat.zero_add y)) le)
-  | false, _, _, y, _, odd, holds =>
-    Nat.succ_le_succ (Nat.le_trans (Nat.le_of_eq (Nat.add_comm 1 y)) (odd holds))
-
-/-- Where the parity of a quantity's values over a list is odd, the members at which it is even
-number at most one fewer than the list. -/
-theorem even_le_of_odd {q : α → Bool} :
-    ∀ {l : List α}, oddOver l q = true → total l (fun a => cond (!(q a)) 1 0) + 1 ≤ l.length
-  | [], odd => Bool.noConfusion odd
-  | a :: l, odd => met_step (q a) (oddOver l q) l.length _ (count_le_length (fun a => !(q a)) l)
-      even_le_of_odd odd
 
 end Lists
 
@@ -213,15 +185,6 @@ counts. -/
 def value (xs : List C) (r : ParityConstraint C) (v : C → Bool) : Bool :=
   oddOver xs fun c => r.counts c && v c
 
-/-- Two constraints added. -/
-def add (r p : ParityConstraint C) : ParityConstraint C :=
-  ⟨fun c => addParity (r.counts c) (p.counts c), addParity r.odd p.odd⟩
-
-theorem value_add (xs : List C) (r p : ParityConstraint C) (v : C → Bool) :
-    (r.add p).value xs v = addParity (r.value xs v) (p.value xs v) :=
-  (oddOver_congr fun c _ => addParity_and (r.counts c) (p.counts c) (v c)).trans
-    (oddOver_add (fun c => r.counts c && v c) (fun c => p.counts c && v c) xs)
-
 /-- Added together, the constraints `ks` count no listed claim and require odd parity. -/
 def Contradicts (xs : List C) (ks : List (ParityConstraint C)) : Prop :=
   (∀ c, c ∈ xs → oddOver ks (fun r => r.counts c) = false) ∧ oddOver ks (fun r => r.odd) = true
@@ -240,73 +203,6 @@ theorem unmet_odd {xs : List C} {ks : List (ParityConstraint C)} (contra : Contr
     (v : C → Bool) : oddOver ks (fun r => addParity (r.value xs v) r.odd) = true :=
   (oddOver_add (fun r => r.value xs v) (fun r => r.odd) ks).trans
     ((congrArg (addParity · (oddOver ks fun r => r.odd)) (value_even contra.1 v)).trans contra.2)
-
-/-- Eliminating `x` with the pivot `p`: a constraint counting `x` has `p` added to it. -/
-def eliminate (x : C) (p r : ParityConstraint C) : ParityConstraint C :=
-  cond (r.counts x) (r.add p) r
-
-theorem counts_after {x : C} {p r : ParityConstraint C} (pivot : p.counts x = true) :
-    ∀ b, r.counts x = b → (cond b (r.add p) r).counts x = false
-  | false, counted => counted
-  | true, counted => (congr (congrArg addParity counted) pivot : _ = addParity true true)
-
-/-- After eliminating `x` with a pivot counting it, no constraint counts `x`. -/
-theorem eliminate_counts {x : C} {p : ParityConstraint C} (pivot : p.counts x = true)
-    (r : ParityConstraint C) : (eliminate x p r).counts x = false :=
-  counts_after pivot (r.counts x) rfl
-
-/-- A constraint is met at the assignment built after an elimination. -/
-theorem met_after {xs : List C} {x : C} {p r : ParityConstraint C} {v v' : C → Bool}
-    (vx : v x = addParity p.odd (p.value xs v')) (rest : r.value xs v = r.value xs v') :
-    ∀ b, r.counts x = b → (cond b (r.add p) r).value xs v' = (cond b (r.add p) r).odd →
-      addParity (r.counts x && v x) (r.value xs v) = r.odd
-  | false, counted, met =>
-    (congrArg (fun b => addParity (b && v x) (r.value xs v)) counted).trans (rest.trans met)
-  | true, counted, met =>
-    (congrArg (fun b => addParity (b && v x) (r.value xs v)) counted).trans
-      ((congr (congrArg addParity vx)
-        (rest.trans (addParity_solve _ _ _ ((value_add xs r p v').symm.trans met)))).trans
-        (addParity_cancel r.odd p.odd (p.value xs v')))
-
-/-- A selection after an elimination comes from a selection before it, with the same counts and
-parities together. -/
-theorem pulled {rs : List (ParityConstraint C)} {p r : ParityConstraint C}
-    (pmem : p ∈ rs) (rmem : r ∈ rs) {rest ks : List (ParityConstraint C)}
-    (ksub : ∀ k, k ∈ ks → k ∈ rs)
-    (counts : ∀ c, oddOver ks (fun r => r.counts c) = oddOver rest (fun r => r.counts c))
-    (odd : oddOver ks (fun r => r.odd) = oddOver rest (fun r => r.odd)) :
-    ∀ b, ∃ ks₀, (∀ k, k ∈ ks₀ → k ∈ rs) ∧
-      (∀ c, oddOver ks₀ (fun r => r.counts c) =
-        oddOver (cond b (r.add p) r :: rest) (fun r => r.counts c)) ∧
-        oddOver ks₀ (fun r => r.odd) = oddOver (cond b (r.add p) r :: rest) (fun r => r.odd)
-  | false => ⟨r :: ks, (fun k mem => match k, mem with
-      | _, .head _ => rmem
-      | k, .tail _ mem => ksub k mem),
-    fun c => congrArg (addParity (r.counts c)) (counts c), congrArg (addParity r.odd) odd⟩
-  | true => ⟨r :: p :: ks, (fun k mem => match k, mem with
-      | _, .head _ => rmem
-      | _, .tail _ (.head _) => pmem
-      | k, .tail _ (.tail _ mem) => ksub k mem),
-    fun c => (addParity_assoc (r.counts c) (p.counts c) (oddOver ks fun r => r.counts c)).symm.trans
-      (congrArg (addParity (addParity (r.counts c) (p.counts c))) (counts c)),
-    (addParity_assoc r.odd p.odd (oddOver ks fun r => r.odd)).symm.trans
-      (congrArg (addParity (addParity r.odd p.odd)) odd)⟩
-
-theorem pull_back {rs : List (ParityConstraint C)} {x : C} {p : ParityConstraint C}
-    (pmem : p ∈ rs) :
-    ∀ ks' : List (ParityConstraint C), (∀ k, k ∈ ks' → k ∈ rs.map (eliminate x p)) →
-      ∃ ks, (∀ k, k ∈ ks → k ∈ rs) ∧
-        (∀ c, oddOver ks (fun r => r.counts c) = oddOver ks' (fun r => r.counts c)) ∧
-          oddOver ks (fun r => r.odd) = oddOver ks' (fun r => r.odd)
-  | [], _ => ⟨[], (fun _ mem => nomatch mem), (fun _ => rfl), rfl⟩
-  | k' :: rest, sub =>
-    match pull_back pmem rest (fun k mem => sub k (.tail k' mem)) with
-    | ⟨_, ksub, counts, odd⟩ => match preimage_of_mem_map (sub k' (.head rest)) with
-      | ⟨r, rmem, same⟩ =>
-        Eq.subst (motive := fun k => ∃ ks₀, (∀ k, k ∈ ks₀ → k ∈ rs) ∧
-            (∀ c, oddOver ks₀ (fun r => r.counts c) = oddOver (k :: rest) (fun r => r.counts c)) ∧
-              oddOver ks₀ (fun r => r.odd) = oddOver (k :: rest) (fun r => r.odd))
-          same (pulled pmem rmem ksub counts odd (r.counts x))
 
 end ParityConstraint
 
@@ -502,19 +398,6 @@ theorem indexed_met {ks : List K} (choose : K → C → Bool)
       (congrArg (!·) (addParity_self (S.odd k)))
 
 variable (S)
-
-/-- A selection of constraints of listed contexts is the constraints of a selection of them. -/
-theorem lift_selection {all : List K} : ∀ rs : List (ParityConstraint C),
-    (∀ r, r ∈ rs → r ∈ all.map S.constraint) →
-      ∃ ks : List K, (∀ k, k ∈ ks → k ∈ all) ∧ ks.map S.constraint = rs
-  | [], _ => ⟨[], (fun _ mem => nomatch mem), rfl⟩
-  | r :: rest, sub => match lift_selection rest (fun r' mem => sub r' (.tail r mem)) with
-    | ⟨ks, ksub, same⟩ => match preimage_of_mem_map (sub r (.head rest)) with
-      | ⟨k, kmem, image⟩ => ⟨k :: ks, (fun k' mem => match k', mem with
-          | _, .head _ => kmem
-          | k', .tail _ mem => ksub k' mem),
-        show S.constraint k :: ks.map S.constraint = r :: rest from
-          congr (congrArg List.cons image) same⟩
 
 /-- The contexts of a weighted selection weighted `true`. -/
 def trueEntries : List (K × Bool) → List K

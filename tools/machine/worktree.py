@@ -13,8 +13,14 @@ differ. Measured that day at load 35: 41,637 files in 36 seconds, 0.05 GiB.
 The result is an ordinary worktree, clean at REV (the main checkout's HEAD by default), whatever the main
 checkout held uncommitted: an edit another session left there is cloned and then put back to the commit, in
 the new worktree only, and an untracked file is never cloned. With --lake the Lean folder's `.lake/packages`
-is linked to the main checkout's and its `.lake/build` cloned, so `lake +<toolchain> -d <Lean folder> build`
-only brings it up to date. Where files cannot be cloned (another file system), it is `git worktree add` as before.
+and `.lake/build` are cloned too, so `lake +<toolchain> -d <Lean folder> build` only brings them up to date.
+Where files cannot be cloned (another file system), it is `git worktree add` as before, and --lake clones nothing.
+
+The packages are cloned, never linked. On 30 November 2026 a worktree's `.lake/packages` was made a link to the
+main checkout's while a leftover `git clone` was still writing under the old folder; when that clone failed it
+removed its target by path, through the link, and the shared Mathlib with its compiled files was gone for
+every worktree linked there. A clone shares the blocks and nothing else: whatever removes or rebuilds a package
+in one worktree leaves every other as it was. A main checkout whose Mathlib is not whole is not cloned.
 """
 from __future__ import annotations
 
@@ -23,6 +29,7 @@ import ctypes
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -112,20 +119,56 @@ def new(path: Path, branch: str | None, start: str | None, lake: bool, here: Pat
     return out
 
 
+def clone_tree(origin: Path, copy: Path, clone) -> int:
+    """Clone a folder file by file, keeping its links as links, and return how many files were cloned. Nothing is
+    ever copied: a file that will not clone raises, and the caller removes what was begun."""
+    cloned = 0
+    for folder, names, files in os.walk(origin):
+        target = copy / os.path.relpath(folder, origin)
+        target.mkdir(parents=True, exist_ok=True)
+        for name in list(names):
+            inner = os.path.join(folder, name)
+            if os.path.islink(inner):  # a link to a folder: kept as a link, not walked
+                os.symlink(os.readlink(inner), target / name)
+                names.remove(name)
+        for name in files:
+            inner = os.path.join(folder, name)
+            if clone(os.fsencode(inner), os.fsencode(target / name), CLONE_NOFOLLOW) != 0:
+                raise OSError(ctypes.get_errno(), f'will not clone: {inner}')
+            cloned += 1
+    return cloned
+
+
+# What shows that the main checkout's Mathlib is whole enough to clone: its first compiled module.
+MATHLIB_BUILT = 'mathlib/.lake/build/lib/lean/Mathlib/Init.olean'
+
+
 def lake_ready(source: Path, path: Path) -> dict:
-    """Link the Lean folder's packages to the main checkout's and clone its build, where the main checkout has
-    them. The build is then as old as the main checkout's: `lake build` brings it to this worktree's sources."""
+    """Clone the Lean folder's packages and build from the main checkout, where it has them. Both are then as old
+    as the main checkout's: `lake build` brings the build to this worktree's sources. Neither is ever a link, so
+    nothing done in this worktree reaches the main checkout's packages."""
     theirs, mine = source / LEAN / '.lake', path / LEAN / '.lake'
-    said = {'packages': 'none in the main checkout', 'build': 'none in the main checkout'}
     if not (path / LEAN).is_dir():
         return {'packages': 'no Lean folder at this commit', 'build': 'no Lean folder at this commit'}
-    mine.mkdir(exist_ok=True)
-    if (theirs / 'packages').is_dir() and not (mine / 'packages').exists():
-        (mine / 'packages').symlink_to((theirs / 'packages').resolve())
-        said['packages'] = 'linked'
-    if (theirs / 'build').is_dir() and not (mine / 'build').exists():
-        done = subprocess.run(['cp', '-c', '-R', str(theirs / 'build'), str(mine / 'build')], stderr=subprocess.PIPE, text=True)
-        said['build'] = 'cloned' if done.returncode == 0 else f'not cloned: {done.stderr.strip()[:200]}'
+    clone = cloner()
+    said = {}
+    for part in ('packages', 'build'):
+        origin, copy = theirs / part, mine / part
+        if not origin.is_dir():
+            said[part] = 'none in the main checkout'
+        elif copy.exists() or copy.is_symlink():
+            said[part] = 'already there, left as it is'
+        elif clone is None:
+            said[part] = 'not cloned: files cannot be cloned here'
+        elif part == 'packages' and (origin / 'mathlib').is_dir() and not (origin / MATHLIB_BUILT).is_file():
+            said[part] = f"not cloned: the main checkout's Mathlib has no {MATHLIB_BUILT.split('/', 1)[1]} (not built, or being repaired)"
+        else:
+            mine.mkdir(exist_ok=True)
+            try:
+                said[part] = f'cloned ({clone_tree(origin, copy, clone)} files)'
+            except OSError as exc:
+                shutil.rmtree(copy, ignore_errors=True)  # a real folder this call made; rmtree follows no link
+                said[part] = f'not cloned: {exc}'
     return said
 
 
@@ -138,7 +181,7 @@ def main(argv=None) -> int:
     naming.add_argument('--branch', help='the new branch to make and check out')
     naming.add_argument('--detach', action='store_true', help='no branch: a detached HEAD')
     p.add_argument('--start', help="the commit to start from (default: the main checkout's HEAD)")
-    p.add_argument('--lake', action='store_true', help="link the Lean packages and clone the Lean build from the main checkout")
+    p.add_argument('--lake', action='store_true', help="clone the Lean packages and the Lean build from the main checkout (never a link)")
     args = parser.parse_args(argv)
     try:
         result = new(Path(args.path), args.branch, args.start, args.lake)
