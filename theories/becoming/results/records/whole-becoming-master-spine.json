@@ -118,7 +118,7 @@
       "id": "master-alignment-spine-and-sharpness",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Incorporates AlignmentSpine master_alignment_dichotomy and the eleven hypothesis-dropping counter-models (CE01a, CE01b, CE02-CE04, CE05b, CE08a, CE08b, CE09, CE10, CE14), read directly from their witnesses: witnesses of separate failure modes, not premise-by-premise necessity on one fixed implication."
+        "en": "Incorporates AlignmentSpine master_alignment_dichotomy and the eleven counter-models (CE01a, CE01b, CE02-CE04, CE05b, CE08a, CE08b, CE09, CE10, CE14), each a failure mode of a premise the spine's theorems take, read directly from their witnesses: witnesses of separate failure modes, not premise-by-premise necessity on one fixed implication."
       }
     },
     {
@@ -264,7 +264,7 @@
       "en": "25 November 2026 (core-surgery-2026-11-25): compressed WholeArchitecture from 214 to 136 fields via EndogenousOrder sub-structures and type_of% panoramas (-1,147L), de-stubbed WholeBecomingWitness.reproduces_when_viable onto substrate-gated wWideKids + wWideKids_below, added WholeArchitectureViableProp-specialized firewall wholeArchitecture_cannot_entail_unrestricted while keeping masterSpine_cannot_entail_unrestricted generic (196 declarations, 63 theorems, receipt 20261125T134442.125070Z). AI-written."
     },
     {
-      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): AlignmentSpine's master_sharpness_suite_complete, which only projected named witnesses, is retired, and the panorama's AlignmentPanoramaProp now reads the eleven counter-models, their companions and the spine's firewall directly with type_of%; the dependency on master-alignment-spine-and-sharpness names eleven counter-models of separate failure modes, not CE01-CE15. AI-written."
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): AlignmentSpine's master_sharpness_suite_complete, which only projected named witnesses, is retired, and the panorama's AlignmentPanoramaProp now reads the eleven counter-models, their companions and the spine's firewall directly with type_of%; the dependency on master-alignment-spine-and-sharpness names eleven counter-models of separate failure modes, not CE01-CE15. The dependency says eleven counter-models, each a failure mode of a premise the spine's theorems take, in place of 'hypothesis-dropping', since CE14 drops no premise. AI-written."
     }
   ]
 }

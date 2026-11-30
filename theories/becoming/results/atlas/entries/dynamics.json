@@ -48260,7 +48260,7 @@
     },
     "family": "B",
     "mechanism": {
-      "en": "Subsuming TransferredConcernChain Part 1 under Rule 4 / Board Rule 9: characterizes exact terminal feature acquisition on ChainTemplateSpec and costly sacrifice crossover, proves that no mechanism keeps d in both reversed-efficacy twins (acts agree across the downstream parameter, which reverses their effect) and that every tripartite system, epistemic detection and self-concern with the downstream item uncoupled, leaves cFull and cSafe unranked, gives minimal conditional normative bridges, and separates L-hop mediated return (K + 1 <= 2h) from true one-way drain indifference."
+      "en": "Subsuming TransferredConcernChain Part 1 under Rule 4 / Board Rule 9: characterizes exact terminal feature acquisition on ChainTemplateSpec and costly sacrifice crossover, proves that no mechanism keeps d in both reversed-efficacy twins (the first act, the same in both, sets d to 0 in one, and d = 0 is absorbing, so one twin has d = 0 at every step after the first) and that every tripartite system whose updater runs over the emergence items, epistemic detection and self-concern with the downstream item uncoupled, leaves cFull and cSafe unranked, gives minimal conditional normative bridges, and separates L-hop mediated return (K + 1 <= 2h) from true one-way drain indifference."
     },
     "records": [
       "downstream-concern-and-mediated-return"
@@ -48272,7 +48272,8 @@
       "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal",
       "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
       "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
-      "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_no_mechanism_keeps_both",
+      "Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt_zero_absorbing",
+      "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_one_twin_zero_after_first",
       "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream",
       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked",
       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked",
@@ -48317,7 +48318,7 @@
     "tests": [],
     "open": [
       {
-        "en": "Does not derive downstream protection from protective action: no mechanism keeps d in both twins (reversed_efficacy_no_mechanism_keeps_both).",
+        "en": "Does not derive downstream protection from protective action: no mechanism keeps d in both twins; one has d = 0 at every step after the first (reversed_efficacy_one_twin_zero_after_first).",
         "source": "theories/becoming/results/records/downstream-concern-and-mediated-return.md#does-not-show--未表明"
       }
     ],
