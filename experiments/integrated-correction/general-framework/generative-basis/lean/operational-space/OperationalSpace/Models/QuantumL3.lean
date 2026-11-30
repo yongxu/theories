@@ -26,8 +26,11 @@ operator algebra (`QuantumOperatorLayer`) directly as Model B of `OperationalSpa
    decomposition, instantiating `BipartiteComposite` with `partialTraceRightChannel`,
    `partialTraceLeftChannel`, `prodDensity`, and bilinear Kronecker pairing `rieszHerm φ ⊗ₖ rieszHerm ψ`.
 4. **All Four Intrinsic Matrix-Free Tier +1 Separations on `quantumBaseNormSpace (Fin 2)`:**
+   - `jointEffectCompatible_iff_psd_table`: two effects have a joint table iff four positive
+     semidefinite matrices sum to their Riesz matrices and complements (`traceForm` reads a
+     matrix as a functional; `rieszHerm_unit_sub`).
    - `l3_pauli_not_joint_effect_compatible`: `¬ JointEffectCompatible` for `projZ0Effect`, `projXPlusEffect`
-     (reduced directly to `pauli_xz_no_joint_povm`).
+     (through the iff, the matrix statement `pauli_xz_no_joint_povm`).
    - `l3_pauliZ_instrument_disturbs` & `l3_pauliZ_instrument_disturbs_plusState`:
      `¬ InstrumentNonDisturbing` for `pauliZLudersInstrument`, derived via
      `incompatible_implies_instrument_disturbs` and witnessed explicitly on `plusState`.
@@ -453,6 +456,15 @@ theorem rieszHerm_quantumUnit (n : Type*) [Fintype n] [DecidableEq n] :
   rw [Matrix.one_mul]
   rfl
 
+/-- The Riesz matrix of `unit - φ` is `1 - rieszHerm φ`. -/
+theorem rieszHerm_unit_sub {n : Type*} [Fintype n] [DecidableEq n]
+    (φ : HermMat n →ₗ[ℝ] ℝ) :
+    rieszHerm ((quantumBaseNormSpace n).unit - φ) = 1 - rieszHerm φ :=
+  rieszHerm_eq_of_trace_re _ (isHermitian_one.sub (rieszHerm_isHermitian φ)) fun X => by
+    rw [Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Complex.sub_re, ← rieszHerm_eval,
+      LinearMap.sub_apply]
+    rfl
+
 theorem kronecker_add_left_mat {m n : Type*} (A₁ A₂ : Matrix m m ℂ) (B : Matrix n n ℂ) :
     (A₁ + A₂) ⊗ₖ B = A₁ ⊗ₖ B + A₂ ⊗ₖ B := by
   ext p q
@@ -548,19 +560,35 @@ noncomputable def quantumBipartiteComposite (m n : Type*) [Fintype m] [Decidable
 
 /-! ## Section 4: All Four Intrinsic Matrix-Free Tier +1 Separations on `L3` -/
 
+/-- The trace functional `X ↦ Re Tr (M * X)` on `HermMat n`. -/
+noncomputable def traceForm {n : Type*} [Fintype n] (M : Matrix n n ℂ) :
+    HermMat n →ₗ[ℝ] ℝ where
+  toFun X := (M * X.1).trace.re
+  map_add' X Y := by
+    change (M * (X.1 + Y.1)).trace.re = (M * X.1).trace.re + (M * Y.1).trace.re
+    rw [Matrix.mul_add, Matrix.trace_add, Complex.add_re]
+  map_smul' r X := by
+    change (M * (r • X).1).trace.re = r * (M * X.1).trace.re
+    rw [herm_smul_val, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, Complex.re_ofReal_mul]
+
+/-- Two trace functionals add as their matrices do. -/
+theorem traceForm_add_apply {n : Type*} [Fintype n] (M N : Matrix n n ℂ) (X : HermMat n) :
+    traceForm M X + traceForm N X = traceForm (M + N) X := by
+  change (M * X.1).trace.re + (N * X.1).trace.re = ((M + N) * X.1).trace.re
+  rw [Matrix.add_mul, Matrix.trace_add, Complex.add_re]
+
+/-- `Re Tr ((1 - M) X) = Re Tr X - Re Tr (M X)`. -/
+theorem traceForm_one_sub_apply {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n ℂ)
+    (X : HermMat n) :
+    traceForm (1 - M) X = X.1.trace.re - traceForm M X := by
+  change ((1 - M) * X.1).trace.re = X.1.trace.re - (M * X.1).trace.re
+  rw [Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Complex.sub_re]
+
 /-- Build an operational `Effect (quantumBaseNormSpace n)` from any POVM matrix `0 ≤ E ≤ 1`. -/
 noncomputable def effectOfMatrix {n : Type*} [Fintype n] [DecidableEq n]
     (E : Matrix n n ℂ) (hE : IsPosSemidef E) (h1E : IsPosSemidef (1 - E)) :
     Effect (quantumBaseNormSpace n) where
-  form :=
-    { toFun := fun X => (E * X.1).trace.re
-      map_add' := fun X Y => by
-        change (E * (X.1 + Y.1)).trace.re = (E * X.1).trace.re + (E * Y.1).trace.re
-        rw [Matrix.mul_add, Matrix.trace_add, Complex.add_re]
-      map_smul' := fun r X => by
-        change (E * (r • X).1).trace.re = r * (E * X.1).trace.re
-        rw [herm_smul_val, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul,
-          Complex.re_ofReal_mul] }
+  form := traceForm E
   nonneg_on_pos := fun {X} hX => hE.trace_mul_nonneg hX
   le_unit_on_pos := fun {X} hX => by
     have hnonneg : 0 ≤ ((1 - E) * X.1).trace.re := h1E.trace_mul_nonneg hX
@@ -573,63 +601,80 @@ theorem rieszHerm_effectOfMatrix {n : Type*} [Fintype n] [DecidableEq n]
     rieszHerm (effectOfMatrix E hE h1E).form = E :=
   rieszHerm_eq_of_trace_re (effectOfMatrix E hE h1E).form hE.1 fun _ => rfl
 
+/-- **Joint compatibility is a table of positive semidefinite matrices
+(`jointEffectCompatible_iff_psd_table`):** two effects on `quantumBaseNormSpace n` have a joint
+table (`JointEffectCompatible`) iff four positive semidefinite matrices sum, along each outcome,
+to their Riesz matrices and the complements. Forward by `rieszHerm` of the table's functionals;
+backward by reading the matrices through `traceForm`. -/
+theorem jointEffectCompatible_iff_psd_table {n : Type*} [Fintype n] [DecidableEq n]
+    (e f : Effect (quantumBaseNormSpace n)) :
+    JointEffectCompatible (quantumBaseNormSpace n) e f ↔
+      ∃ G : Bool × Bool → Matrix n n ℂ, (∀ ab, IsPosSemidef (G ab)) ∧
+        G (true, true) + G (true, false) = rieszHerm e.form ∧
+        G (false, true) + G (false, false) = 1 - rieszHerm e.form ∧
+        G (true, true) + G (false, true) = rieszHerm f.form ∧
+        G (true, false) + G (false, false) = 1 - rieszHerm f.form := by
+  constructor
+  · rintro ⟨g, hpos, he1, he0, hf1, hf0⟩
+    refine ⟨fun ab => rieszHerm (g ab), fun ab => rieszHerm_psd_of_nonneg (hpos ab), ?_, ?_, ?_, ?_⟩
+    · rw [← rieszHerm_add]
+      exact congrArg rieszHerm (LinearMap.ext he1)
+    · rw [← rieszHerm_add, ← rieszHerm_unit_sub]
+      exact congrArg rieszHerm (LinearMap.ext he0)
+    · rw [← rieszHerm_add]
+      exact congrArg rieszHerm (LinearMap.ext hf1)
+    · rw [← rieszHerm_add, ← rieszHerm_unit_sub]
+      exact congrArg rieszHerm (LinearMap.ext hf0)
+  · rintro ⟨G, hG, he1, he0, hf1, hf0⟩
+    refine ⟨fun ab => traceForm (G ab), fun ab x hx => (hG ab).trace_mul_nonneg hx,
+      fun x => ?_, fun x => ?_, fun x => ?_, fun x => ?_⟩
+    · change traceForm (G (true, true)) x + traceForm (G (true, false)) x = e.form x
+      rw [traceForm_add_apply, he1, rieszHerm_eval e.form x]
+      rfl
+    · change traceForm (G (false, true)) x + traceForm (G (false, false)) x =
+        (quantumBaseNormSpace n).unit x - e.form x
+      rw [traceForm_add_apply, he0, traceForm_one_sub_apply, rieszHerm_eval e.form x]
+      rfl
+    · change traceForm (G (true, true)) x + traceForm (G (false, true)) x = f.form x
+      rw [traceForm_add_apply, hf1, rieszHerm_eval f.form x]
+      rfl
+    · change traceForm (G (true, false)) x + traceForm (G (false, false)) x =
+        (quantumBaseNormSpace n).unit x - f.form x
+      rw [traceForm_add_apply, hf0, traceForm_one_sub_apply, rieszHerm_eval f.form x]
+      rfl
+
+/-- `1 - |0⟩⟨0| = |1⟩⟨1|`. -/
+theorem one_sub_projZ0 : (1 : Matrix (Fin 2) (Fin 2) ℂ) - projZ0 = projZ1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [projZ0, projZ1]
+
+/-- `1 - |+⟩⟨+| = |-⟩⟨-|`. -/
+theorem one_sub_projXPlus : (1 : Matrix (Fin 2) (Fin 2) ℂ) - projXPlus = projXMinus := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [projXPlus, projXMinus] <;> norm_num
+
 /-- Pauli-Z `+1` projector effect `|0⟩⟨0|` on `quantumBaseNormSpace (Fin 2)`. -/
 noncomputable def projZ0Effect : Effect (quantumBaseNormSpace (Fin 2)) :=
   effectOfMatrix projZ0
     (isPosSemidef_of_starProjection (pauliZProj_isOrthoProjFamily.1 true))
-    (by
-      have hsub : (1 : Matrix (Fin 2) (Fin 2) ℂ) - projZ0 = projZ1 := by
-        ext i j
-        fin_cases i <;> fin_cases j <;> simp [projZ0, projZ1]
-      rw [hsub]
-      exact isPosSemidef_of_starProjection (pauliZProj_isOrthoProjFamily.1 false))
+    (one_sub_projZ0 ▸ isPosSemidef_of_starProjection (pauliZProj_isOrthoProjFamily.1 false))
 
 /-- Pauli-X `+1` projector effect `|+⟩⟨+|` on `quantumBaseNormSpace (Fin 2)`. -/
 noncomputable def projXPlusEffect : Effect (quantumBaseNormSpace (Fin 2)) :=
   effectOfMatrix projXPlus
     (isPosSemidef_of_starProjection (pauliXProj_isOrthoProjFamily.1 true))
-    (by
-      have hsub : (1 : Matrix (Fin 2) (Fin 2) ℂ) - projXPlus = projXMinus := by
-        ext i j
-        fin_cases i <;> fin_cases j <;> simp [projXPlus, projXMinus] <;> norm_num
-      rw [hsub]
-      exact isPosSemidef_of_starProjection (pauliXProj_isOrthoProjFamily.1 false))
+    (one_sub_projXPlus ▸ isPosSemidef_of_starProjection (pauliXProj_isOrthoProjFamily.1 false))
 
 /-- **Tier +1 Break 1 (`l3_pauli_not_joint_effect_compatible`):**
-The Pauli `Z` and `X` binary effects are intrinsically incompatible in `quantumBaseNormSpace (Fin 2)`,
-reducing directly to `QuantumOperatorLayer.pauli_xz_no_joint_povm`. -/
+The Pauli `Z` and `X` binary effects are intrinsically incompatible in `quantumBaseNormSpace (Fin 2)`:
+through `jointEffectCompatible_iff_psd_table`, the matrix statement
+`QuantumOperatorLayer.pauli_xz_no_joint_povm`. -/
 theorem l3_pauli_not_joint_effect_compatible :
     ¬ JointEffectCompatible (quantumBaseNormSpace (Fin 2)) projZ0Effect projXPlusEffect := by
-  rintro ⟨g, hpos, he1, he0, hf1, hf0⟩
-  apply pauli_xz_no_joint_povm
-  refine ⟨fun ab => rieszHerm (g ab), fun ab => rieszHerm_psd_of_nonneg (hpos ab),
-    ?_, ?_, ?_, ?_⟩
-  · rw [← rieszHerm_add]
-    exact rieszHerm_eq_of_trace_re (g (true, true) + g (true, false))
-      (isHermitian_of_starProjection (pauliZProj_isOrthoProjFamily.1 true))
-      fun X => he1 X
-  · rw [← rieszHerm_add]
-    refine rieszHerm_eq_of_trace_re (g (false, true) + g (false, false))
-      (isHermitian_of_starProjection (pauliZProj_isOrthoProjFamily.1 false))
-      fun X => ?_
-    have hsum : projZ1 = (1 : Matrix (Fin 2) (Fin 2) ℂ) - projZ0 := by
-      ext i j
-      fin_cases i <;> fin_cases j <;> simp [projZ0, projZ1]
-    rw [hsum, Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Complex.sub_re]
-    exact he0 X
-  · rw [← rieszHerm_add]
-    exact rieszHerm_eq_of_trace_re (g (true, true) + g (false, true))
-      (isHermitian_of_starProjection (pauliXProj_isOrthoProjFamily.1 true))
-      fun X => hf1 X
-  · rw [← rieszHerm_add]
-    refine rieszHerm_eq_of_trace_re (g (true, false) + g (false, false))
-      (isHermitian_of_starProjection (pauliXProj_isOrthoProjFamily.1 false))
-      fun X => ?_
-    have hsum : projXMinus = (1 : Matrix (Fin 2) (Fin 2) ℂ) - projXPlus := by
-      ext i j
-      fin_cases i <;> fin_cases j <;> simp [projXPlus, projXMinus] <;> norm_num
-    rw [hsum, Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Complex.sub_re]
-    exact hf0 X
+  have hZ : rieszHerm projZ0Effect.form = projZ0 := rieszHerm_effectOfMatrix _ _ _
+  have hX : rieszHerm projXPlusEffect.form = projXPlus := rieszHerm_effectOfMatrix _ _ _
+  rw [jointEffectCompatible_iff_psd_table, hZ, hX, one_sub_projZ0, one_sub_projXPlus]
+  exact pauli_xz_no_joint_povm
 
 /-- Pauli-Z projective Lüders measurement packaged as a binary `OperationalInstrument`. -/
 noncomputable def pauliZLudersInstrument :

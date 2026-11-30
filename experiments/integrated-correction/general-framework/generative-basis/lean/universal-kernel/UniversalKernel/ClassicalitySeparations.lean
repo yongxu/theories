@@ -12,7 +12,8 @@ already satisfy `CHSH ≤ 2` and single-state marginals admit product couplings)
 
 1. **`JointPOVMCompatiblePair`:** Joint positive operator-valued measurement realizing two
    prescribed projective measurements cleanly (`commuting_observables_joint_dist` holds vs.
-   `pauli_xz_no_joint_povm` fails for `[X, Z] ≠ 0`).
+   `pauli_xz_no_joint_povm` fails for `[X, Z] ≠ 0`). For effect matrices it is the matrix-free
+   `OperationalSpace.JointEffectCompatible` (`jointPOVMCompatiblePair_iff_jointEffectCompatible`).
 2. **`ProjectiveNonDisturbing`:** Lüders projective instrument preserves all Hermitian observable
    expectations (`luders_nondisturb_iff_commute` characterizes commutation iff non-disturbance,
    refuted by `pauli_luders_disturbs_x`).
@@ -58,6 +59,25 @@ theorem l3_commuting_joint_compatible {n ι κ : Type*} [Fintype n] [DecidableEq
       orthoProjDist Q hQ ρ :=
   let h := commuting_observables_joint_dist P hP Q hQ hcomm ρ
   ⟨h.1, h.2.1⟩
+
+/-- **Joint POVM table is joint effect compatibility
+(`jointPOVMCompatiblePair_iff_jointEffectCompatible`):** for effect matrices `E` and `F`,
+`JointPOVMCompatiblePair E (1 - E) F (1 - F)` is `OperationalSpace.JointEffectCompatible` of
+their effects on `quantumBaseNormSpace n`: a case of
+`OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table` through
+`rieszHerm_effectOfMatrix`. -/
+theorem jointPOVMCompatiblePair_iff_jointEffectCompatible {n : Type*} [Fintype n] [DecidableEq n]
+    {E F : Matrix n n ℂ} (hE : IsPosSemidef E) (h1E : IsPosSemidef (1 - E))
+    (hF : IsPosSemidef F) (h1F : IsPosSemidef (1 - F)) :
+    JointPOVMCompatiblePair E (1 - E) F (1 - F) ↔
+      OperationalSpace.JointEffectCompatible
+        (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace n)
+        (OperationalSpace.Models.QuantumL3.effectOfMatrix E hE h1E)
+        (OperationalSpace.Models.QuantumL3.effectOfMatrix F hF h1F) := by
+  rw [OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table,
+    OperationalSpace.Models.QuantumL3.rieszHerm_effectOfMatrix,
+    OperationalSpace.Models.QuantumL3.rieszHerm_effectOfMatrix]
+  rfl
 
 /-- **Tier +1 Separation 1 (`l3_pauli_not_joint_povm_compatible`):**
 Non-commuting Pauli observables `Z` and `X` violate `JointPOVMCompatiblePair`. -/
