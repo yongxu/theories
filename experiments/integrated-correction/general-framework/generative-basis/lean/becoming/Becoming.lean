@@ -541,6 +541,11 @@ import Becoming.LinearGluingCases
 import Becoming.CircleAggregation
 import Becoming.ConleySplit
 import Becoming.NoFreeSearch
+import Becoming.InternalModel
+import Becoming.ConleyResolution
+import Becoming.TreeThreshold
+import Becoming.GridFixedPoint
+import Becoming.DescriptionComplexity
 
 /-!
 # The Theory of Becoming: the formal core

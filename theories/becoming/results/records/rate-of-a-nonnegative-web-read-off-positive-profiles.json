@@ -109,7 +109,7 @@
       "witness": "Becoming.Representation.Perron.primitive_needs_positive_power"
     },
     {
-      "en": "The simplicity of the Perron root and its strict dominance over the other eigenvalues of a primitive web are not stated; only that every complex eigenvalue's modulus is at most the rate.",
+      "en": "The simplicity of the Perron root and its strict dominance over the other eigenvalues of a primitive web are not stated here; only that every complex eigenvalue's modulus is at most the rate. In part in the record every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root: strict dominance for a nonnegative matrix with a positive power, and, for a matrix with positive entries, a gap below the root and a generalized eigenspace at the root that is one line. Simplicity as a root of the characteristic polynomial, and the irreducible but imprimitive case, are not shown there either.",
       "kind": "scope",
       "witness": "Becoming.Representation.Perron.eigen_abs_le_rate"
     },
@@ -123,7 +123,7 @@
       "kind": "scope"
     },
     {
-      "en": "Strict monotonicity of the rate in the entries is not stated; the settling of proportions under a primitive web is not stated.",
+      "en": "Strict monotonicity of the rate in the entries is not stated; the settling of proportions under a primitive web is not stated here. In part in the same record: for a matrix with positive entries the proportions settle at a geometric rate; for a primitive web whose entries are not all positive, settling is not stated there.",
       "kind": "scope",
       "witness": "Becoming.Representation.Perron.rate_mono"
     },
@@ -301,6 +301,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/perron/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP2, at row MP's owner's yes): the not-shown items on the Perron root's simplicity and strict dominance, and on the settling of proportions, now say that row MP2's Representation.PerronGap answers them in part (record every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root). Nothing else in the record changed. AI-written."
     }
   ],
   "text_versions": []

@@ -3445,6 +3445,41 @@
       "region": "collective",
       "base": "general",
       "note": "Unilateral, Equilibria: better-response rules rest exactly at equilibria; potentials and acyclicity bring play to rest (row MP equilibria, 05 §7)"
+    },
+    "a-held-regulator-runs-by-itself-and-the-world-is-read-off-it": {
+      "region": "knowing",
+      "base": "general",
+      "note": "InternalModel: with the sensed value fixed the regulator runs by itself and the world is read off that run (row MP2 imp, 03 §12)"
+    },
+    "mutual-reach-told-apart-at-a-resolution": {
+      "region": "map",
+      "base": "frame",
+      "note": "ConleyResolution: a reading equal exactly at configurations that reach each other, and the split along chains at a fixed resolution (row MP2 conley, 02 §2)"
+    },
+    "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped": {
+      "region": "collective",
+      "base": "general",
+      "note": "TreeThreshold: the share joined to depth n keeps a positive floor exactly where the kept weight exceeds the dropped (row MP2 tree, 05 §5)"
+    },
+    "a-grid-map-nearly-fixes-some-point": {
+      "region": "knowing",
+      "base": "general",
+      "note": "GridFixedPoint: a near grid map of the square moves some point by at most one in each coordinate (row MP2 brouwer, 03 §6)"
+    },
+    "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead": {
+      "region": "knowing",
+      "base": "general",
+      "note": "DescriptionComplexity: under a universal member with an overhead, a sound certifier of no short description is silent beyond twice its overhead (row MP2 complexity, 03 §6)"
+    },
+    "partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "KolmogorovCodes (Mathlib side): the universality premise met for Mathlib's partial recursive codes (row MP2 complexity, 03 §6)"
+    },
+    "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root": {
+      "region": "method",
+      "base": "periphery",
+      "note": "Representation.PerronGap (Mathlib side): settling, a gap below the root and simplicity for positive matrices; dominance for primitive ones (row MP2 perron, 08 §4)"
     }
   },
   "modules": {
@@ -6313,6 +6348,41 @@
       "region": "map",
       "base": "general",
       "note": "a lax certificate for a family over a parameter: needed as a proposition that can fail; never needed at unit stride with common epochs; needed at stride two (switched drain)"
+    },
+    "Becoming.InternalModel": {
+      "region": "knowing",
+      "base": "general",
+      "note": "a regulator whose sensed value stays fixed runs by one map of its own; where the blanket detects the world its course is read off that run, and a listed regulator holding its sensed value has only an eventually periodic world (row MP2 imp, 03)"
+    },
+    "Becoming.ConleyResolution": {
+      "region": "map",
+      "base": "frame",
+      "note": "mutual reach told apart by a reading on listed configurations, and the split along chains at a fixed resolution; not Conley's theorem (row MP2 conley, 02)"
+    },
+    "Becoming.TreeThreshold": {
+      "region": "collective",
+      "base": "general",
+      "note": "kept links on the binary tree: the share joined to depth n falls geometrically, keeps a floor, or falls like 1/n, by whether kept outweighs dropped (row MP2 tree, 05)"
+    },
+    "Becoming.GridFixedPoint": {
+      "region": "knowing",
+      "base": "general",
+      "note": "a grid map of the square that moves neighbours to neighbours moves some point by at most one in each coordinate; a grid form of Poincaré–Miranda (row MP2 brouwer, 03)"
+    },
+    "Becoming.DescriptionComplexity": {
+      "region": "knowing",
+      "base": "general",
+      "note": "descriptions under a universal member with an overhead: invariance, and a sound certifier of no short description falls silent beyond twice its overhead (row MP2 complexity, 03)"
+    },
+    "Representation.PerronGap": {
+      "region": "method",
+      "base": "periphery",
+      "note": "Mathlib ℝ periphery: a positive matrix settles at a geometric rate, with a gap below the Perron root and a one-line generalized eigenspace; strict dominance for a primitive one (row MP2 perron, 08)"
+    },
+    "KolmogorovCodes": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Mathlib periphery: partial recursive codes have a universal member under the self-delimiting pairing, overhead linear in the index's bit length; a classical complexity function and its limit (row MP2 complexity, 03)"
     }
   }
 }
