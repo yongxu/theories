@@ -1,0 +1,72 @@
+'SymmetryLadderI.ChannelJoins.adjointLin_eq_of_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.peripheral_decaying_eq_of_apply_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChannelJoins.adjointLin_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.iterate_adjoint_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.mem_decaying_iff_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.peripheral_le_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.decaying_le_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.eq_of_le_of_isCompl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.peripheral_decaying_iterChannel_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChannelJoins.peripheral_iterChannel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.spectrum_adjointLin_iterChannel_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChannelJoins.peripheral_spectrum_iterChannel_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChannelJoins.stableZeroGap_eq_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.adjoint_eq_of_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.energy_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.continuous_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.decaying_eq_bot_of_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.peripheral_eq_top_iff_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.decaying_eq_bot_iff_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.spectrum_norm_eq_one_iff_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.conj_iff_iterChannel_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.zeroGap_iterChannel_succ_eq_top_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChannelJoins.peripheral_iterChannel_zero_eq_iff_conj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChannelJoins.peripheral_decaying_iterChannel_zero_iff_conj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChannelJoins.conjLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.conjLin_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.conj_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.conj_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.conj_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.covariant_conjTranspose_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.covariant_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.adjoint_conj_of_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.iterate_adjoint_conj_of_covariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChannelJoins.gap_conj_of_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.conj_mem_zeroGap_of_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.conj_mem_stable_of_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.conj_mem_multDomain_of_covariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChannelJoins.conj_mem_eigenspace_of_covariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChannelJoins.conj_mem_peripheral_of_covariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChannelJoins.conj_mem_decaying_of_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.conj_mem_iff_of_into' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.covariant_keeps_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.unitary_conjTranspose_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.symmetryGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.mem_symmetryGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.conjRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.conjRep_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.adjointLin_comp_conjRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.conjRep_mem_eigenspace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChannelJoins.symmetryGroup_keeps_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
