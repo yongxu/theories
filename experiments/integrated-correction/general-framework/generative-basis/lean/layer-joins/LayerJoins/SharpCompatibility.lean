@@ -1,4 +1,5 @@
 import OperationalSpace.Models.QuantumL3
+import Mathlib.Analysis.Matrix.Order
 
 /-!
 # Layer joins, lane B: a joint table exactly where a sharp reading commutes
@@ -13,8 +14,8 @@ holds for any effect on the other side (`sharp_effect_joint_iff_commute_all`).
 The hard direction turns a joint table of positive functionals into positive semidefinite
 matrices by `jointEffectCompatible_iff_psd_table` (in `OperationalSpace.Models.QuantumL3`) and then
 uses the matrix core `below_sharp_absorbed`: `0 ≤ G` and `0 ≤ R - G` with `R` a Hermitian
-idempotent give `G * R = G` and `R * G = G`. The easy direction gives the commuting table
-`sharpTable` to the same iff's backward half. `projZ0_mul_projXPlus_ne` is the non-commuting
+idempotent give `G * R = G` and `R * G = G`. The easy direction specializes the product table of
+`commuting_effects_joint`. `projZ0_mul_projXPlus_ne` is the non-commuting
 Pauli pair; the Pauli statement itself is `l3_pauli_not_joint_effect_compatible` in `QuantumL3`.
 -/
 
@@ -182,24 +183,70 @@ theorem sandwich_split {n : Type*} [Fintype n] [DecidableEq n] {R A : Matrix n n
   have hsplit : A + (1 - A) = 1 := by simp
   rw [← add_mul, ← mul_add, hsplit, mul_one, hRR]
 
-/-- **Easy direction.** For an effect matrix `E` (`0 ≤ E`, `0 ≤ 1 - E`) and a Hermitian `Q` with
-`Q * Q = Q` (with any positivity proofs `hQ0`, `hQ1`), `E * Q = Q * E` gives a joint table:
-`sharpTable E Q`, by the backward half of `jointEffectCompatible_iff_psd_table`. -/
+/-- The Riesz matrix of an effect on `quantumBaseNormSpace n` is positive semidefinite. -/
+theorem rieszHerm_effect_isPosSemidef {n : Type*} [Fintype n] [DecidableEq n]
+    (e : Effect (quantumBaseNormSpace n)) : IsPosSemidef (rieszHerm e.form) :=
+  rieszHerm_psd_of_nonneg fun _ hX => e.nonneg_on_pos hX
+
+/-- `1` minus the Riesz matrix of an effect on `quantumBaseNormSpace n` is positive
+semidefinite. -/
+theorem one_sub_rieszHerm_effect_isPosSemidef {n : Type*} [Fintype n] [DecidableEq n]
+    (e : Effect (quantumBaseNormSpace n)) : IsPosSemidef (1 - rieszHerm e.form) :=
+  rieszHerm_unit_sub e.form ▸ rieszHerm_psd_of_nonneg fun X hX => by
+    rw [LinearMap.sub_apply]
+    linarith [e.le_unit_on_pos hX]
+
+/-- Four positive semidefinite matrices `G ab` whose sums along each outcome are the Riesz
+matrices `rieszHerm e.form`, `1 - rieszHerm e.form`, `rieszHerm f.form`, `1 - rieszHerm f.form`
+give a joint table of `e` and `f`: the backward half of `jointEffectCompatible_iff_psd_table`. -/
+theorem joint_of_psd_table {n : Type*} [Fintype n] [DecidableEq n]
+    (e f : Effect (quantumBaseNormSpace n)) (G : Bool × Bool → Matrix n n ℂ)
+    (hG : ∀ ab, IsPosSemidef (G ab))
+    (he1 : G (true, true) + G (true, false) = rieszHerm e.form)
+    (he0 : G (false, true) + G (false, false) = 1 - rieszHerm e.form)
+    (hf1 : G (true, true) + G (false, true) = rieszHerm f.form)
+    (hf0 : G (true, false) + G (false, false) = 1 - rieszHerm f.form) :
+    JointEffectCompatible (quantumBaseNormSpace n) e f :=
+  (jointEffectCompatible_iff_psd_table e f).mpr ⟨G, hG, he1, he0, hf1, hf0⟩
+
+open scoped MatrixOrder ComplexOrder in
+private theorem psd_mul_of_commute {n : Type*} [Fintype n] [DecidableEq n]
+    {A B : Matrix n n ℂ} (hA : IsPosSemidef A) (hB : IsPosSemidef B) (hc : Commute A B) :
+    IsPosSemidef (A * B) := by
+  have nonneg {M : Matrix n n ℂ} (h : IsPosSemidef M) : 0 ≤ M := by
+    obtain ⟨L, rfl⟩ := h.exists_gram
+    exact (Matrix.posSemidef_self_mul_conjTranspose L).nonneg
+  have hp := Matrix.nonneg_iff_posSemidef.mp (Commute.mul_nonneg (nonneg hA) (nonneg hB) hc)
+  exact ⟨hp.isHermitian, fun v => (Complex.nonneg_iff.mp (hp.dotProduct_mulVec_nonneg v)).1⟩
+
+/-- Two effects with commuting Riesz matrices admit a joint table in any finite dimension.
+Each cell is the product of the two corresponding outcome matrices. -/
+theorem commuting_effects_joint {n : Type*} [Fintype n] [DecidableEq n]
+    {e f : Effect (quantumBaseNormSpace n)} (hc : Commute (rieszHerm e.form) (rieszHerm f.form)) :
+    JointEffectCompatible (quantumBaseNormSpace n) e f := by
+  let outcome (g : Effect (quantumBaseNormSpace n)) (b : Bool) :=
+    cond b (rieszHerm g.form) (1 - rieszHerm g.form)
+  have pos g b : IsPosSemidef (outcome g b) := by
+    cases b
+    · exact one_sub_rieszHerm_effect_isPosSemidef g
+    · exact rieszHerm_effect_isPosSemidef g
+  have comm a b : Commute (outcome e a) (outcome f b) := by
+    cases a <;> cases b <;> simp only [outcome, cond_false, cond_true] <;>
+      simp [Commute.sub_left, Commute.sub_right, hc]
+  refine joint_of_psd_table e f (fun ab => outcome e ab.1 * outcome f ab.2)
+    (fun ab => psd_mul_of_commute (pos e _) (pos f _) (comm _ _)) ?_ ?_ ?_ ?_ <;>
+    simp [outcome, ← mul_add, ← add_mul]
+
+set_option linter.unusedVariables false in -- Keep the sharp specialization’s original signature.
+/-- Commuting effect matrices have a joint table, in particular when the right matrix is sharp. -/
 theorem joint_of_commute_sharp_right {n : Type*} [Fintype n] [DecidableEq n]
     {E Q : Matrix n n ℂ} (hE : IsPosSemidef E) (h1E : IsPosSemidef (1 - E))
     (hQ0 : IsPosSemidef Q) (hQ1 : IsPosSemidef (1 - Q)) (hQQ : Q * Q = Q)
     (hc : E * Q = Q * E) :
     JointEffectCompatible (quantumBaseNormSpace n)
       (effectOfMatrix E hE h1E) (effectOfMatrix Q hQ0 hQ1) := by
-  have hc' : (1 - E) * Q = Q * (1 - E) := by
-    rw [sub_mul, mul_sub, one_mul, mul_one, hc]
-  refine (jointEffectCompatible_iff_psd_table _ _).mpr
-    ⟨sharpTable E Q, sharpTable_isPosSemidef hE h1E hQ0.1, ?_, ?_, ?_, ?_⟩ <;>
-    rw [rieszHerm_effectOfMatrix]
-  · exact pinch_of_commute hQQ hc
-  · exact pinch_of_commute hQQ hc'
-  · exact sandwich_split hQQ
-  · exact sandwich_split (one_sub_idempotent hQQ)
+  apply commuting_effects_joint
+  simpa only [rieszHerm_effectOfMatrix] using (show Commute E Q from hc)
 
 /-! ## Section 4: Hard direction and the iff -/
 
@@ -247,19 +294,6 @@ theorem sharp_joint_iff_commute {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ## Section 5: Every effect is an effect matrix -/
 
-/-- The Riesz matrix of an effect on `quantumBaseNormSpace n` is positive semidefinite. -/
-theorem rieszHerm_effect_isPosSemidef {n : Type*} [Fintype n] [DecidableEq n]
-    (e : Effect (quantumBaseNormSpace n)) : IsPosSemidef (rieszHerm e.form) :=
-  rieszHerm_psd_of_nonneg fun _ hX => e.nonneg_on_pos hX
-
-/-- `1` minus the Riesz matrix of an effect on `quantumBaseNormSpace n` is positive
-semidefinite. -/
-theorem one_sub_rieszHerm_effect_isPosSemidef {n : Type*} [Fintype n] [DecidableEq n]
-    (e : Effect (quantumBaseNormSpace n)) : IsPosSemidef (1 - rieszHerm e.form) :=
-  rieszHerm_unit_sub e.form ▸ rieszHerm_psd_of_nonneg fun X hX => by
-    rw [LinearMap.sub_apply]
-    linarith [e.le_unit_on_pos hX]
-
 /-- Every effect `e` on `quantumBaseNormSpace n` equals `effectOfMatrix` of its Riesz matrix
 `rieszHerm e.form`. -/
 theorem effect_eq_effectOfMatrix {n : Type*} [Fintype n] [DecidableEq n]
@@ -299,3 +333,5 @@ end LayerJoins
 #print axioms LayerJoins.sharp_effect_joint_iff_commute
 #print axioms LayerJoins.sharp_joint_iff_commute
 #print axioms LayerJoins.sharp_effect_joint_iff_commute_all
+
+#print axioms LayerJoins.commuting_effects_joint
