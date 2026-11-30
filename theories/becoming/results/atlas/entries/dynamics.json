@@ -42991,7 +42991,6 @@
       "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim",
       "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted",
       "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
-      "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
       "Becoming.AlignmentSpine.alignment_spine_end_to_end"
     ],
     "base": "any type",
