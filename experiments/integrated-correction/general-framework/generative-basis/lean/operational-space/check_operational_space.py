@@ -11,7 +11,7 @@ alongside continuous Donsker-Varadhan risk-sensitive variational duality
 (`OperationalSpace.DonskerVaradhan`), Willems dissipative cyclic feedback networks
 (`OperationalSpace.WillemsDissipative`), arbitrary-dimension pure-marginal factorization
 and a faithful mixed-pair obstruction (`OperationalSpace.PureMarginalFactorization`),
-commuting mixed-state broadcasting (`OperationalSpace.CommutingBroadcast`), and the unified cross-layer conjunction
+commuting mixed-state broadcasting (`OperationalSpace.CommutingBroadcast`), and the four-quadrant conjunction
 (`OperationalSpace.FourQuadrants`, root `OperationalSpace`) under `leanprover/lean4:v4.30.0-rc2`
 and pinned Mathlib.
 

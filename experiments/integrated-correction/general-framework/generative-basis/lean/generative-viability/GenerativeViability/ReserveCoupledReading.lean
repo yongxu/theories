@@ -8,7 +8,7 @@ import Becoming.Prelude
 import GenerativeViability.Core
 
 /-!
-# Reserve-coupled reading, Inhibitory Steering & Meta-Cognition (`GenerativeViability.ReserveCoupledReading`)
+# Reserve-Coupled Reading: the Hold Before Steering & Refined Partitions (`GenerativeViability.ReserveCoupledReading`)
 
 27 November 2026 on branch `feat/cognitive-flow-20261127`.
 Zero Mathlib imports (`Init` + frozen `Becoming.*` + `GenerativeViability.Core` only),

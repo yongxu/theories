@@ -5,7 +5,7 @@ import UniversalKernel.ClassicalitySeparations
 import UniversalKernel.Instances
 
 /-!
-# Unified `L0–L3` cross-layer conjunction of Scale Irreducibility & Constructive Hierarchy (`FourQuadrants`)
+# The Four Quadrants of Scale Irreducibility & the Constructive Hierarchy (`ScaleIrreducibility.FourQuadrants`)
 
 27 November 2026; unified across `#22 ScaleIrreducibility` and `#20 UniversalKernel`.
 Single canonical cross-layer conjunction uniting `L0`/`L1` (`Becoming.Viability`, `ScaleIrreducibility.Core`,

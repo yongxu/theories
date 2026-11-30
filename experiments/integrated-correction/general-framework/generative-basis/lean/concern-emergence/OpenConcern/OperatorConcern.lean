@@ -18,7 +18,7 @@ import Mathlib.Tactic
 # Non-Commutative Operator Concern, Disturbance Walls, & Entangled Relational Concern (`OpenConcern.OperatorConcern`)
 
 Deep-Water Track B `#26 OpenConcern`, 28 November 2026. Layer 3 (`L3`) Mathlib
-module lifting concern emergence to finite-dimensional non-commutative operator algebras.
+module lifting concern-preserving handoffs to finite-dimensional non-commutative operator algebras.
 
 ## Structure & Transparent Provenance (New `L3` Concern Model vs. Upstream Cross-Package Joins)
 

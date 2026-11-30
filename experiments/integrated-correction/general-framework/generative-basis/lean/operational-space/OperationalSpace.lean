@@ -12,7 +12,7 @@ import OperationalSpace.DPIAsDissipation
 import OperationalSpace.RelativeEntropyDPI
 
 /-!
-# Core Kernel II — Operational State-Effect Space, Sister Models & Unified cross-layer conjunction (`OperationalSpace`)
+# Core Kernel II — Operational State-Effect Space, Sister Models & four-quadrant conjunction (`OperationalSpace`)
 
 Core Kernel II, 29 November 2026. Root umbrella module importing all twelve modules of
 Core Kernel II (`OperationalSpace.*`) with zero upward imports into `UniversalKernel.*`: the nine

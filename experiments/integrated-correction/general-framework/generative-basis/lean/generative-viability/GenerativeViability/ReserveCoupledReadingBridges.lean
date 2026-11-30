@@ -5,7 +5,7 @@ import GenerativeViability.DynamicSubalgebraBoundary
 import UniversalKernel.Base
 
 /-!
-# Continuous FEP, Non-Commutative Introspection & Cross-Layer cross-layer conjunction (`GenerativeViability.ReserveCoupledReadingBridges`)
+# Reserve-Coupled Reading over ℝ and Operators: Real Instances & Cross-Layer Witnesses (`GenerativeViability.ReserveCoupledReadingBridges`)
 
 27 November 2026 on branch `feat/cognitive-flow-10-10-20261127`.
 Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.ReserveCoupledReading` (`L1`),

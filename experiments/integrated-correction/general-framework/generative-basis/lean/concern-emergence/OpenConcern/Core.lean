@@ -6,7 +6,7 @@ import Becoming.ScopeDynamics
 import GenerativeViability.NonPossessiveSupport
 
 /-!
-# Open-Ontology Endogenous Concern-Order Emergence (`OpenConcern.Core`)
+# Concern Kept Along Open Handoffs, Never Sealed (`OpenConcern.Core`)
 
 Deep-Water Track B `#26 OpenConcern`, 28 November 2026. Pure `0`-authored-axiom `L1`
 core compiled from Lean's prelude and frozen `Becoming.*`, `OpenOntology.Core`, and
@@ -15,7 +15,7 @@ compiler-generated `*.injEq` helpers on `propext` are audited separately and nev
 authored proofs — `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`, `0` `sorry`, `0` `admit`,
 `0` `native_decide`, `0` warnings, `0` market-word declaration names).
 
-Implements unindexed open-ontology concern-order emergence across six parts:
+Proves, in six parts, that concern is kept along unindexed open-ontology handoffs and that no fixed circle seals it (preservation is a field of the pullback; widening is declared by the stage):
 1. **Unindexed `ConcernStage.{u}`, contravariant `ConcernPullback` (with `embed_inj` anti-aliasing,
    `concern_monotone`, `entity_floor_le`, `entity_reserve_le`, and `harm_pullback`),
    `NonConstantHarmPredicate`, `OpenLoopHarmableEntity`, `ConcernHandoff`,

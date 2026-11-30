@@ -13,7 +13,7 @@ import QuantumOperatorLayer.EvaluativeFirewallBridge
 import GenerativeViability.NonPossessiveSupportWitnesses
 
 /-!
-# Unified `L0–L3` Concern-Emergence cross-layer conjunction & Multi-Dimensional Firewall (`OpenConcern.CrossLayerCondensation`)
+# The W3 Harm-Aware Cross-Layer Condensation & Multi-Dimensional Firewall (`OpenConcern.CrossLayerCondensation`)
 
 Deep-Water Track B `#26 OpenConcern`, 28 November 2026. Master cross-layer
 synthesis uniting:
@@ -996,7 +996,7 @@ theorem openConcern_three_layer_combined_firewall
 
 /-- **Parametric 4-Dimension Evaluative Firewall Across `L1`–`L3` (`openConcern_multi_dim_firewall`):**
 Explicitly instantiates the house generic `ParamIndep` / `not_entails` schema on four concrete
-evaluative targets for any inhabited predicate `law` on concern-emergence witnesses
+evaluative targets for any inhabited predicate `law` on open-concern witnesses
 (`hInhab : ∃ w, law w`) and inhabited tower predicate `towerLaw` (`hTowerInhab : ∃ B, towerLaw B`):
 1. `Unrestricted` significance;
 2. `NonWindowMyopic` in `Nat`, in `ℝ`, and external-evaluator discount threshold
@@ -1122,7 +1122,7 @@ theorem openConcern_multi_dim_firewall
 
 /-- **Coupled Evaluative Firewall Under `EvaluativeIndependence.Independent`
 (`openConcern_coupled_firewall_of_independent`):**
-Any inhabited predicate `law` on concern-emergence witnesses and significances satisfying
+Any inhabited predicate `law` on open-concern witnesses and significances satisfying
 `EvaluativeIndependence.Independent law` entails `Target` iff `Target` holds universally, cannot
 entail `Unrestricted`, and remains
 
@@ -1148,7 +1148,7 @@ theorem openConcern_coupled_firewall_of_independent
     have hRiv := Becoming.dynamicsLaw_admits_rival (law := fun _ : Unit => True) (d := ()) trivial hOut
     exact ⟨w₀, hHoldB, hRiv.2.1, hRiv.2.2⟩
 
-/-- **Canonical 3-Layer Concern-Emergence Evaluative Firewall (`openConcern_canonical_three_layer_firewall`):**
+/-- **Canonical 3-Layer Open-Concern Evaluative Firewall (`openConcern_canonical_three_layer_firewall`):**
 Instantiates all firewalls on the canonical inhabited witnesses (`canonicalConcernWitness`,
 `canonicalScaleConcernWitness`, `ConcernTowerKeptNoSummaryWithinB 1`, `canonicalCoupledThreeLayerCoreWitness`,
 `canonicalConcernPhaseRegimeBundle`) and joins `QuantumOperatorLayer.three_layer_evaluative_independence_synthesis`. -/
@@ -1239,9 +1239,9 @@ theorem openConcern_canonical_three_layer_firewall
     hCoup.1, hSynth.1.2.2.2.2.2,
     ⟨hSynth.2.2.2.2.1, hSynth.2.2.2.2.2.1, hSynth.2.2.2.2.2.2.2⟩⟩
 
-/-! ## Section 4: Master `L0–L3` Concern-Emergence cross-layer conjunction -/
+/-! ## Section 4: The `L0–L3` cross-layer conjunction of open concern -/
 
-/-- **Master `L0–L3` cross-layer conjunction of Concern Emergence (`openConcern_cross_layer_conjunction`):**
+/-- **The `L0–L3` cross-layer conjunction of open concern (`openConcern_cross_layer_conjunction`):**
 Unites all four tiers in one kernel-checked theorem with explicit per-layer attribution and direct
 proof-body joins onto `OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction`,
 `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold`,

@@ -8,7 +8,7 @@ import GenerativeViability.Core
 import QuantumOperatorLayer.EvaluativeFirewallBridge
 
 /-!
-# Unified `L0–L3` cross-layer conjunction & Multi-Dimensional Firewall (`OpenOntology.CrossLayerCondensation`)
+# The W1 Cross-Layer Condensation & Multi-Dimensional Firewall (`OpenOntology.CrossLayerCondensation`)
 
 Track A `#23 OpenOntology`, 28 November 2026. Master cross-layer synthesis joining
 `OpenOntology.Core` (`L1`, `0` authored axioms), `OpenOntology.ScaleCondensation` (`L1`, `0`

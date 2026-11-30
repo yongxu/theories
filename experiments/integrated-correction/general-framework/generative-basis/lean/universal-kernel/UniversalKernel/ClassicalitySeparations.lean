@@ -4,7 +4,7 @@ import QuantumOperatorLayer
 import OperationalSpace.Models.QuantumL3
 
 /-!
-# cross-layer conjunction — Tier +1 Classical/Commutative Separation (`UniversalKernel.ClassicalitySeparations`)
+# Four Classicality Separations — Tier +1 Classical/Commutative Separation (`UniversalKernel.ClassicalitySeparations`)
 
 Phase C2 + Wave 1 Core Kernel II Downward Inversion, 27–28 November 2026. Separates
 **four distinct Tier +1 predicates** (never conflated via `OR`, since separable quantum states

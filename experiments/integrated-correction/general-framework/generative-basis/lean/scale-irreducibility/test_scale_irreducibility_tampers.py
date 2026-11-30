@@ -298,7 +298,7 @@ open Lean in
         res.returncode == 0 and "PERIODIC_TABLE_RULE9_OK" in res.stdout,
         f"cross-layer conjunction Rule 9 join check failed:\n{res.stdout}\n{res.stderr}",
     )
-    print("[PASS] Unified cross-layer conjunction Rule 9 downward dependencies verified.")
+    print("[PASS] cross-layer conjunction Rule 9 downward dependencies verified.")
 
 
 def run_all_tampers(build_dir: Path, lean_command: list[str], ml_libs: list[Path]) -> None:

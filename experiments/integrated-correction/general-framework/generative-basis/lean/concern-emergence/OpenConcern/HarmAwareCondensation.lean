@@ -2,7 +2,7 @@ import OpenConcern.Core
 import OpenOntology.ScaleCondensation
 
 /-!
-# Harm-Aware Scale Condensation, Minority Erasure, & Coalition Phase Transitions (`OpenConcern.HarmAwareCondensation`)
+# Harm-Aware Scale Condensation, Minority Erasure, & Coalition Regimes (`OpenConcern.HarmAwareCondensation`)
 
 Deep-Water Track B `#26 OpenConcern`, 28 November 2026. Pure `0`-authored-axiom `L1`
 module compiled without Mathlib (`0` Mathlib imports, `0` authored axioms across every authored
