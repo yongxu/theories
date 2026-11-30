@@ -38,5 +38,6 @@
 {"name": "Becoming.Flow.share_moved_rises", "uses": ["Becoming.Flow.share_not_against", "Becoming.SelectionTerm.Generations.moved_by_selection", "Becoming.SelectionTerm.Generations.not_lower", "Becoming.SelectionTerm.Generations.not_lower_step", "Becoming.SelectionTerm.lowered_exact"]}
 {"name": "Becoming.Flow.share_not_against", "uses": ["Becoming.Flow.RaisesOn.reaches", "Becoming.Flow.reach_of_pos", "Becoming.SelectionTerm.discord_zero_of_below", "Becoming.sign_le_one"]}
 {"name": "Becoming.Flow.share_not_lower", "uses": ["Becoming.Flow.lowered_none", "Becoming.Flow.share_not_against", "Becoming.SelectionTerm.Generations.not_lower", "Becoming.SelectionTerm.Generations.not_lower_step"]}
-{"name": "Becoming.Web.MetOn.breaks_of_falls", "uses": ["Becoming.Web.MetOn.stock_eq", "Becoming.le_of_add_le_add_right", "Becoming.search", "Becoming.total_le"]}
+{"name": "Becoming.Web.MetOn.breaks_of_falls", "uses": ["Becoming.Web.MetOn.short_of_falls"]}
+{"name": "Becoming.Web.MetOn.short_of_falls", "uses": ["Becoming.Web.MetOn.stock_eq", "Becoming.le_of_add_le_add_right", "Becoming.search", "Becoming.total_le"]}
 {"name": "Becoming.Web.MetOn.stock_eq", "uses": ["Becoming.add_sub_of_le", "Becoming.total_add", "Becoming.total_congr_on"]}

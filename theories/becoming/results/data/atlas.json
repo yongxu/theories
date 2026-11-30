@@ -64186,7 +64186,7 @@
      "record": "polynomial-dynamic-interfaces-and-coupled-laxity",
      "index": 2,
      "text": {
-      "en": "Serialized reconfiguration requires Transactions.fresh gating, reserve headroom ≥ slack, mode lag/silence/warning bounds, and non-expansive stepBoth transitions; the closing law requires SubstrateLaxSim/OpenSubLaxSim moduli with α Δ + ε ≤ Δ of closed_laxSim (for two parts coupledBlockGain Δ + max ε ≤ Δ); N parts are indexed by one type with common state types; the sealed closing requires observations that split through wireObs (obs_split), outer tolerances that lift (tol_lifts), a kept-site draw modulus, one sampling schedule for every level, and no environment draw on the hidden sites."
+      "en": "Serialized reconfiguration requires Transactions.fresh gating, reserve headroom ≥ slack, mode lag/silence/warning bounds, and non-expansive stepBoth transitions; the closing law requires SubstrateLaxSim/OpenSubLaxSim moduli with α Δ + ε ≤ Δ of closed_laxSim (for two parts coupledBlockGain Δ + max ε ≤ Δ); N parts are indexed by one type with common state types; the sealed closing requires observations that split through wireObs (obs_split), outer tolerances that lift (tol_lifts), a kept-site draw modulus, one common sampling schedule, and zero hidden environment draw for hideWith. The hideEnv variant admits hidden environment draws when outer tolerance implies hidden admissibility and the supplied draw bounds hold."
      }
     }
    ],
@@ -126325,23 +126325,23 @@
     "compare"
    ],
    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/ecology-evolution.6-final.json",
-   "entries": 32,
+   "entries": 33,
    "by_carried": {
     "carried": 0,
-    "carried-in-part": 22,
+    "carried-in-part": 23,
     "changed": 1,
     "history-only": 0,
     "not-carried": 1,
     "fresh-reading": 8
    },
    "by_relation": {
-    "agreement": 22,
+    "agreement": 23,
     "scope": 2,
     "divergence": 7,
     "contrary-reading": 0
    },
    "by_agreement_of": {
-    "law": 16,
+    "law": 17,
     "thesis-or-method": 1,
     "reading": 5
    }
@@ -214767,6 +214767,62 @@
    ]
   },
   {
+   "id": "cx-ecoevo-simpson-reversal-and-collapsibility",
+   "name": {
+    "en": "Simpson's reversal and collapsibility under pooling"
+   },
+   "domain": "ecology-evolution",
+   "group": "cxg-ecology-evolution",
+   "source": {
+    "work": "Yule (1903), Simpson (1951), Fisher (1935), Greenland, Robins and Pearl (1999), Bishop, Fienberg and Holland (1975), and Whittemore (1978)",
+    "locator": "as cited in the pooling record's correspondence field",
+    "basis": "unverified-recollection"
+   },
+   "sense": {
+    "en": "Read as rates, Simpson's reversal occurs when one arm has a lower rate in every stratum yet a higher pooled rate because the strata contribute in different proportions to the two arms (Yule 1903, Simpson 1951). With the same stratum proportions in both arms, the pooled rate difference is a weighted mean of the within-stratum differences."
+   },
+   "quote": null,
+   "carried": "carried-in-part",
+   "relation": "agreement",
+   "agreement_of": "law",
+   "reading": {
+    "en": "The record reads equal stratum proportions across arms as no confounding by the stratum (Fisher 1935, Greenland, Robins and Pearl 1999). Its product weighting realizes this condition by assigning one coordinate to the stratum and the other to the arm."
+   },
+   "targets": [
+    {
+     "record": "stratum-comparisons-kept-or-turned-by-pooling",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-stratum-comparisons-kept-or-turned-by-pooling",
+     "says": {
+      "en": "In the witness, 0/1 < 1/5 and 4/5 < 1/1 within strata, yet 4/6 > 2/6 after pooling. Over any listed strata, pooling preserves a stratum-wise weak inequality if each stratum's whole stands in the same ratio to its arm's whole in both arms (by cross-multiplication) and a zero whole in the lower arm has zero part."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "stratum-comparisons-kept-or-turned-by-pooling",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "For listed strata of a type with decidable equality, one arm's pool is at most the other's under every pair of natural-number arm weightings that are positive on every listed stratum exactly when every listed share in the first arm is at most every listed share in the second."
+   },
+   "source_adds": {
+    "en": "Collapsibility in the sense of Bishop, Fienberg and Holland (1975) and Whittemore (1978) concerns odds ratios. Whether an odds ratio is preserved on pooling lies outside this rate comparison."
+   },
+   "absence": null,
+   "same_as": null,
+   "labels": [
+    "AI reading"
+   ],
+   "reads": [
+    "map",
+    "revise",
+    "check",
+    "repair",
+    "compare"
+   ]
+  },
+  {
    "id": "cx-ecoevo-fisher-fundamental-theorem",
    "name": {
     "en": "Fisher's fundamental theorem"
@@ -219769,18 +219825,18 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "9803b07a89722049d5348a122a6995acdfaec6ce",
-   "core_run": "20261130T204237.477855Z"
+   "commit": "cdd14ebb634eee67a487e28a8ee4cc8418ba4f0e",
+   "core_run": "20261130T214724.501900Z"
   },
-  "core_sources_sha256": "188322546545998c2bbf7c873641a42f8912bf886189edbfedd31ce7a0e18ddd",
+  "core_sources_sha256": "69fce85184f4b25ea2a03aa0923e1d5c2ff484d961eb887afdbaa04130ddf165",
   "counts": {
-   "modules": 570,
-   "theorems": 27471,
+   "modules": 577,
+   "theorems": 27952,
    "uses_without_row": 122
   },
   "counted": {
-   "modules": 570,
-   "theorems": 27471,
+   "modules": 577,
+   "theorems": 27952,
    "uses_without_row": 122
   },
   "binds_receipt": true,

@@ -286,6 +286,20 @@
       "record": "regulation-under-every-coupling-forces-the-exosystem-into-the-controller"
     },
     {
+      "module": "LearnedInternalModel",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "internal-model/LearnedInternalModel.lean",
+      "receipt": "internal-model/learned-internal-model-verification.json",
+      "checker": "internal-model/check_learned_internal_model.py",
+      "record": "a-controller-comes-to-carry-the-model-by-growing-an-error-driven-copy-learned-within-a-bound"
+    },
+    {
       "module": "PlaneFixedPoint",
       "region": "knowing",
       "layer": "bridges-domain",
@@ -648,6 +662,48 @@
       "receipt": "layer-joins/quantum-cone-verification.json",
       "checker": "layer-joins/check_quantum_cone.py",
       "record": "pairwise-tables-and-independent-generating-points"
+    },
+    {
+      "module": "LayerJoins.PauliCompatibility",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/PauliCompatibility.lean",
+      "receipt": "layer-joins/pauli-compatibility-verification.json",
+      "checker": "layer-joins/check_pauli_compatibility.py",
+      "record": "dephasing-image-and-effect-compatibility"
+    },
+    {
+      "module": "LayerJoins.Dephasing",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/Dephasing.lean",
+      "receipt": "layer-joins/dephasing-verification.json",
+      "checker": "layer-joins/check_dephasing.py",
+      "record": "dephasing-image-and-effect-compatibility"
+    },
+    {
+      "module": "LayerJoins.GlobalTables",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/GlobalTables.lean",
+      "receipt": "layer-joins/global-tables-verification.json",
+      "checker": "layer-joins/check_global_tables.py",
+      "record": "one-picture-across-contexts"
     },
     {
       "module": "GenerativeViability",

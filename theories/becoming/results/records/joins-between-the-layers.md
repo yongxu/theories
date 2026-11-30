@@ -5,14 +5,14 @@
 
 `joins-between-the-layers` · **recorded-checked** · theorem · F01 · [record](joins-between-the-layers.json) · [register](../../../../RESULTS.md)
 
-> What a finite stochastic system surely keeps is fixed by the relational kernel of its support. A sharp effect has a joint table with another exactly where they commute. The integer square's lines are its jointly measurable pairs. The classical model is the diagonal states.
+> What a finite stochastic system surely keeps is fixed by the relational kernel of its support. A sharp effect has a joint table with another exactly where they commute. The integer square's lines are its jointly measurable pairs. In the chosen basis the diagonal density states are exactly the embedded finite distributions.
 
 <a id="laws--规律"></a>
 ## Laws
 
 1. For a finite Markov kernel and a decidable guard, the law at every step puts zero mass outside the guard, from a point, exactly when the point lies in the invariance kernel of the support process; from any initial law, exactly when every point of positive weight does. A certificate of the support process gives this, and kernels with one support agree on it. (`LayerJoins.sure_iff_kernel`, `LayerJoins.sure_from_law`, `LayerJoins.support_iterKernel_law`, `LayerJoins.certificate_gives_sure`, `LayerJoins.same_support_same_sure`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
-2. On the finite-dimensional quantum base-norm space, a Hermitian idempotent effect and any effect have a joint table exactly when the matrix of the first commutes with the matrix representing the second. A positive matrix below a Hermitian idempotent is absorbed by it on both sides. Both directions read a joint table as four positive semidefinite matrices summing to the two Riesz matrices and their complements, the finite-dimensional model's equivalence. (`LayerJoins.sharp_effect_joint_iff_commute_all`, `LayerJoins.sharp_effect_joint_iff_commute`, `LayerJoins.sharp_joint_iff_commute`, `LayerJoins.below_sharp_absorbed`, `LayerJoins.effect_eq_effectOfMatrix`, `OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table`)
+2. On the finite-dimensional quantum base-norm space, a Hermitian idempotent effect and any effect have a joint table exactly when the matrix of the first commutes with the matrix representing the second. A positive matrix below a Hermitian idempotent is absorbed by it on both sides. Commuting matrices give a positive product table. Conversely, absorption applied to the cells of any positive joint table gives commutation with the sharp effect. (`LayerJoins.sharp_effect_joint_iff_commute_all`, `LayerJoins.sharp_effect_joint_iff_commute`, `LayerJoins.sharp_joint_iff_commute`, `LayerJoins.below_sharp_absorbed`, `LayerJoins.effect_eq_effectOfMatrix`, `OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table`, `LayerJoins.commuting_effects_joint`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 3. For the integer Mermin–Peres observables cast to complex matrices, the eigenprojector effects of two cells have a joint table exactly when one line holds both cells, for either sign of each. The cast carries the integer product to the matrix product, so each line's product keeps its sign. (`LayerJoins.square_joint_iff_same_line`, `LayerJoins.square_joint_iff_commute_obs`, `LayerJoins.toComplex_mul`, `LayerJoins.quantum_square_lines`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
@@ -20,7 +20,7 @@
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 5. A density state is the diagonal embedding of a finite distribution exactly when its off-diagonal entries vanish, and exactly when it commutes with every diagonal projector of the computational basis. The embedding is injective. (`LayerJoins.diagonal_iff_classical`, `LayerJoins.commutes_with_diagonals_iff_classical`, `LayerJoins.diagState_injective`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
-6. In the finite-dimensional quantum model, an effect has a joint table with every computational-basis projector exactly when its matrix is diagonal. Two diagonal effects have a joint table, so a family holding the basis projectors is pairwise compatible exactly when every member is diagonal. Every pair of effects is compatible exactly when the index type has at most one element. (`LayerJoins.joint_with_basis_iff_diagonal`, `LayerJoins.diagonal_effects_joint`, `LayerJoins.family_with_basis_pairwise_iff_diagonal`, `LayerJoins.all_pairs_joint_iff_subsingleton`, `LayerJoins.commute_basisProj_iff_offDiag_zero`)
+6. In the finite-dimensional quantum model, an effect has a joint table with every computational-basis projector exactly when its matrix is diagonal. Diagonal effects commute and therefore have a joint table, so a family holding the basis projectors is pairwise compatible exactly when every member is diagonal. Every pair of effects is compatible exactly when the index type has at most one element. (`LayerJoins.joint_with_basis_iff_diagonal`, `LayerJoins.diagonal_effects_joint`, `LayerJoins.family_with_basis_pairwise_iff_diagonal`, `LayerJoins.all_pairs_joint_iff_subsingleton`, `LayerJoins.commute_basisProj_iff_offDiag_zero`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 
 <a id="conditions--条件"></a>
@@ -35,7 +35,8 @@
 
 - Sure keeping is zero mass outside the guard in the law at each step. No measure on paths is built, and nothing is said of what must eventually happen, where probability one and every course differ.
 - The joint-table law of the square is proved on this model. No general theorem takes a family without a global assignment to a pair of effects without a joint table.
-- On a general base-norm space it is not shown that pairwise compatible effects make the state space a simplex. The statement on pairwise compatibility is proved in the quantum model and in one basis.
+- In the finite quantum model, every pair of effects has a joint table if and only if the index type has at most one element. For a family containing every computational-basis projector, every pair in the family has a joint table if and only if every member is diagonal in that basis. The record pairwise-tables-and-independent-generating-points characterizes when every pair of effects has a joint table on a finite-dimensional real base-norm space with a dual-closed positive cone and bounded states. Its characterization by equivalence to a finite classical model covers only finite dimension.
+- The basis-family criterion concerns a specified family of quantum effects. The whole-space equivalence with a finite classical model assumes finite dimension, a dual-closed cone and bounded states.
 - Classical models whose outcomes are random given the point are outside the statement: the readouts are deterministic and the same in every context.
 - **Counterexample:** Two kernels on two states with one support leave the guard in one step with probability one half and three quarters. (LayerJoins.support_forgets_amounts) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean)
 - **Counterexample:** The projectors onto the first basis vector and onto the plus vector do not commute (LayerJoins.projZ0_mul_projXPlus_ne), and their effects have no joint table (OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean)
@@ -54,7 +55,7 @@ Canonical source: [LayerJoins.lean](../../../../experiments/integrated-correctio
 <a id="next--下一步"></a>
 ## Next
 
-Prove on a general base-norm space that pairwise compatible effects make the state space a simplex, and derive the two-level incompatibility theorem of the operator model from the commutation law.
+Extend the whole-space classification beyond its finite-dimensional hypotheses, and derive the two-level incompatibility theorem of the operator model from the sharp commutation law.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -70,8 +71,9 @@ Kochen and Specker (1967) for the theorem; Mermin (1990) and Peres (1990) for th
 - **formal-reuse**: [universal-process-kernel-and-classicality-separations](universal-process-kernel-and-classicality-separations.md). The joint-table predicate, the quantum base-norm space and the effect of a matrix are the operational package's.
 - **formal-reuse**: [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md). Positive semidefinite matrices, density states, orthogonal projection families with their outcome distribution, and the diagonal embedding are the operator layer's.
 - **formal-reuse**: [claims-shown-in-context](claims-shown-in-context.md). The square, its lines, its supports and the absence of a global assignment are the core's, as are the integer observables with their line products and commutation laws.
+- related, not a proved adapter: [pairwise-tables-and-independent-generating-points](pairwise-tables-and-independent-generating-points.md). The whole-space equivalence has explicit cone and unit hypotheses.
 
-**Used by:** [pairwise-tables-and-independent-generating-points](pairwise-tables-and-independent-generating-points.md)
+**Used by:** [dephasing-image-and-effect-compatibility](dephasing-image-and-effect-compatibility.md) · [one-picture-across-contexts](one-picture-across-contexts.md) · [pairwise-tables-and-independent-generating-points](pairwise-tables-and-independent-generating-points.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -80,7 +82,7 @@ Kochen and Specker (1967) for the theorem; Mermin (1990) and Peres (1990) for th
 |---|---|---|
 | proof | [LayerJoins.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean) | — |
 | proof | [SureSafety.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean) | `LayerJoins.supportProcess`, `LayerJoins.massOff`, `LayerJoins.support_iterKernel_law`, `LayerJoins.support_iterKernel`, `LayerJoins.sure_iff_kernel`, `LayerJoins.sure_from_law`, `LayerJoins.certificate_gives_sure`, `LayerJoins.same_support_same_sure`, `LayerJoins.support_forgets_amounts` |
-| proof | [SharpCompatibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean) | `LayerJoins.below_sharp_absorbed`, `LayerJoins.sharp_effect_joint_iff_commute`, `LayerJoins.sharp_joint_iff_commute`, `LayerJoins.effect_eq_effectOfMatrix`, `LayerJoins.sharp_effect_joint_iff_commute_all`, `LayerJoins.projZ0_mul_projXPlus_ne` |
+| proof | [SharpCompatibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean) | `LayerJoins.below_sharp_absorbed`, `LayerJoins.sharp_effect_joint_iff_commute`, `LayerJoins.sharp_joint_iff_commute`, `LayerJoins.effect_eq_effectOfMatrix`, `LayerJoins.sharp_effect_joint_iff_commute_all`, `LayerJoins.projZ0_mul_projXPlus_ne`, `LayerJoins.commuting_effects_joint` |
 | proof | [ContextJoin.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean) | `LayerJoins.classical_respects_none`, `LayerJoins.classical_some_context_unsure`, `LayerJoins.classical_no_square`, `LayerJoins.toComplex_mul`, `LayerJoins.quantum_square_lines`, `LayerJoins.lineProj_isOrthoProjFamily`, `LayerJoins.lineDist_eq_orthoProjDist`, `LayerJoins.quantum_line_sure`, `LayerJoins.lineDist_agree`, `LayerJoins.square_joint_iff_commute_obs`, `LayerJoins.square_off_line_not_joint`, `LayerJoins.square_joint_iff_same_line`, `LayerJoins.square_not_classical` |
 | proof | [DiagonalImage.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean) | `LayerJoins.diagonal_iff_classical`, `LayerJoins.commute_basisProj_iff_offDiag_zero`, `LayerJoins.commutes_with_diagonals_iff_classical`, `LayerJoins.diagState_injective` |
 | proof | [ClassicalFamilies.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean) | `LayerJoins.diagonal_effects_joint`, `LayerJoins.joint_with_basis_iff_diagonal`, `LayerJoins.family_with_basis_pairwise_iff_diagonal`, `LayerJoins.all_pairs_joint_iff_subsingleton`, `LayerJoins.unsharp_joint_without_commuting` |
@@ -110,4 +112,4 @@ Aliases: `LayerJoins.sure_iff_kernel`, `LayerJoins.sharp_effect_joint_iff_commut
 
 </details>
 
-Documentary review UTC: `2026-11-30T12:06:16+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T21:32:51+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -73,13 +73,13 @@
       "kind": "non-implication"
     },
     {
-      "en": "A position that depends on the world (a stopping time, the first member that stops reading its coupling at the history the world gives it), with or without persistence after it.",
-      "zh": "随世界而变之位（停时，即于世界所予之历首个不复读其耦合之员），其后持续与否。",
+      "en": "A position that depends on the world (a stopping time, the first member that stops reading its coupling at the history the world gives it), with or without persistence after it; for one hearing rule a case is proved (verdicts-heard-in-turn-leave-a-floor-of-error, CascadeError.locked_wrong), not the general law.",
+      "zh": "随世界而变之位（停时，即于世界所予之历首个不复读其耦合之员），其后持续与否；对一种听闻之规则，已证一例（verdicts-heard-in-turn-leave-a-floor-of-error，CascadeError.locked_wrong），一般之律未证。",
       "kind": "scope"
     },
     {
-      "en": "A probabilistic or total-variation form, a member's dependence on its coupling weighted over the histories reached.",
-      "zh": "概率或全变差之形，一员对其耦合之依赖于所至之历上加权。",
+      "en": "A probabilistic or total-variation form, a member's dependence on its coupling weighted over the histories reached; for one hearing rule a counting form of the error is proved (verdicts-heard-in-turn-leave-a-floor-of-error).",
+      "zh": "概率或全变差之形，一员对其耦合之依赖于所至之历上加权；对一种听闻之规则，已证其误之计数之形（verdicts-heard-in-turn-leave-a-floor-of-error）。",
       "kind": "scope"
     },
     {
@@ -157,7 +157,15 @@
       }
     }
   ],
-  "related": [],
+  "related": [
+    {
+      "id": "verdicts-heard-in-turn-leave-a-floor-of-error",
+      "detail": {
+        "en": "Members acting on a lead of two over the earlier acts: the premise here holds from the member at which a world's lead reaches two (CascadeError.locked_wrong, locked_right), a world-dependent position for that rule; some worlds never reach it.",
+        "zh": "依前诸行领先二者而行之诸员：此处之前提自某世界之领先达二之员起成立（CascadeError.locked_wrong、locked_right），为该规则随世界而变之位；有世界从未达之。"
+      }
+    }
+  ],
   "references": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachedCascade.lean",
@@ -196,7 +204,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
+      "sha256": "edd16d29c314973f9a085cd7ae49f3366d0ade5d89d978916e1dc152336d76d9",
       "declarations": []
     }
   ],
@@ -217,6 +225,10 @@
     {
       "en": "4 November 2026, board item RFZ: TR3 frozen on this premise before any call to a model (experiments/formations-that-read/FREEZE-3.md); not run. REST-TR3-TR6.md re-pointed after reading against this record: it now says TR3 is frozen and this lemma proved, and nothing this record says changed. The statement and declarations are unchanged; next_delta's step is now TR3's run, which waits on Ren's yes.",
       "zh": "2026年11月4日，看板项 RFZ：TR3 于任一模型调用之前依此前提冻结（experiments/formations-that-read/FREEZE-3.md）；未运行。REST-TR3-TR6.md 对本记录读后重新指向：其今言 TR3 已冻结、此引理已证，本记录所言无一改变。陈述与声明未变；next_delta 之步今为 TR3 之运行，待 Ren 之可。"
+    },
+    {
+      "en": "1 December 2026, row FW2: two does_not_show lines note that, for one hearing rule, a case of the world-dependent position and a counting form of the error are proved in verdicts-heard-in-turn-leave-a-floor-of-error; the general law is still not proved. Related link added. The statement and laws are unchanged.",
+      "zh": "2026年12月1日，FW2 行：两条 does_not_show 注明，对一种听闻之规则，随世界而变之位之一例与其误之计数之形已证于 verdicts-heard-in-turn-leave-a-floor-of-error；一般之律仍未证。加 related。陈述与律不变。"
     }
   ]
 }

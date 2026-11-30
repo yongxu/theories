@@ -15,10 +15,8 @@ decides vanishing and runaway (`Representation.vanishes_iff`, `Representation.un
 Here the step is a real square matrix `M` with nonnegative entries, acting on profiles `ι → ℝ` with
 the sup norm (`step M`, a continuous linear map). Its operator norm is the greatest absolute row sum
 (`norm_step_le_iff`, for every real square matrix), which is how `Matrix.linfty_opNorm_def` writes
-the matrix's `∞`-operator norm.
-Mathlib's own `Matrix.linftyOpNormedRing` and `Matrix.IsPrimitive` are not compiled at this pin, so
-the step is taken as an operator and primitivity is spelled out as its premise (a positive power with
-positive entries).
+the matrix's `∞`-operator norm. Both Mathlib modules, `Mathlib.Analysis.Matrix.Normed` and
+`Mathlib.LinearAlgebra.Matrix.Irreducible.Defs`, are compiled at this pin.
 
 * **Collatz-Wielandt bounds** (`rate_between`): where a positive profile `v` has
   `lo * v ≤ M v ≤ hi * v` entrywise, the rate lies between `lo` and `hi`. The lower half holds for
@@ -80,10 +78,8 @@ other than `ρ` has modulus at most `(1 - n δ) ρ`, for a `δ > 0` read off the
 other than the rate is strictly smaller in modulus (`primitive_dominance`).
 Simplicity as a root of the characteristic polynomial, and the irreducible but imprimitive case,
 are not proved there either. The existence proof is classical
-(compactness, choice). At landing, once Mathlib's `Analysis.Matrix.Normed` and
-`LinearAlgebra.Matrix.Irreducible.Defs` are compiled at the pin, two bridges are owed:
-`rate (step M)` equals `rate M` in `Matrix.linftyOpNormedRing` (`Matrix.linfty_opNorm_eq_opNorm`),
-and `Matrix.IsPrimitive M` is the premise spelled out here (nonnegative, with a positive power).
+(compactness, choice). The next Lean step is to use `Matrix.linfty_opNorm_eq_opNorm` to prove that
+`rate (step M)` equals `rate M` computed in `Matrix.linftyOpNormedRing`.
 -/
 
 open Matrix Filter Topology
@@ -815,10 +811,12 @@ theorem pos_eigen_unique {B : Matrix ι ι ℝ} (hB : ∀ i j, 0 < B i j) {v w :
     rw [div_mul_eq_mul_div, div_eq_iff (hv i₁).ne']; ring
   linarith
 
-/-- **Perron's theorem, existence, for primitive matrices**: a nonnegative matrix some positive power
-of which has positive entries has a positive eigenvector at a positive eigenvalue (the positive
-power's Perron vector, through `pos_eigen_unique`). Mathlib's `Matrix.IsPrimitive` is this premise;
-its module is not compiled at the pin, so the premise is spelled out. -/
+/-- **Perron's existence theorem for primitive matrices.** For a real square matrix on a nonempty
+finite index type, entrywise nonnegativity and a strictly positive power with positive exponent
+give a positive eigenvector at a positive eigenvalue (the power's Perron vector, through
+`pos_eigen_unique`). By Mathlib's `Matrix.isPrimitive_iff`,
+`Matrix.IsPrimitive M` means that the entries of `M` are nonnegative and some `k > 0` makes every
+entry of `M ^ k` positive. Here `hM`, `hk` and `hpos` supply those hypotheses for the given `k`. -/
 theorem exists_pos_eigen_of_primitive {M : Matrix ι ι ℝ} (hM : ∀ i j, 0 ≤ M i j) {k : ℕ} (hk : 0 < k)
     (hpos : ∀ i j, 0 < (M ^ k) i j) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∃ v : ι → ℝ, (∀ i, 0 < v i) ∧ M *ᵥ v = ρ • v := by

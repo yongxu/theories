@@ -1,0 +1,32 @@
+# OE3 recheck
+
+Both headline theorems retain their original scope. **The axiom log now covers all 78 named declarations.** I compared the current module and literature report with their pre-fix backups, checked the 12 added theorems and the changed declarations, and read the existing run receipts. I found one substantive premise missing from the prose and four smaller docstring issues. I did not compile.
+
+## Remaining findings
+
+| Severity | Current Lean lines | Finding and exact edit |
+|---|---|---|
+| Medium | 699–704, 714–717 | “The intersection with ker π grows strictly in complex dimension” requires the stated finite-dimensionality hypothesis on the source algebra. Take evaluation at zero on ℂ[x] and the strict inclusion ℂ[x²] ⊊ ℂ[x]. Their images agree, and both intersections with the kernel have countably infinite dimension. At 699 write “For unital complex subalgebras B < C of a finite-dimensional complex algebra R and a complex algebra homomorphism π with π(B) = π(C), dim(B ∩ ker π) < dim(C ∩ ker π).” The refactored theorem at 715 has the same premise. At 714 write “For an increasing chain in finite-dimensional R, the number of changes in a prefix is at most the image-chain changes plus dim ker π.” |
+| Low | 562–570 | “A faithful representation of the upper algebra” omits the increasing input chain and the prefix endpoint. Use “For an increasing chain f of unital complex star subalgebras and an injective star-algebra representation of f(i) in A × B, there are increasing chains in A and B whose change counts through i, plus one, bound the change count of f through i.” The scalar-fiber description is correct. |
+| Low | 179–182, 215–234 | In the iff, “it fixes I” can refer to the dual power, which always fixes I. At 179 write “iff the **state-map power** fixes I.” At 215 and 224 replace “domain” of the state power with “two-sided multiplicative domain”. At 232 the signature literally compares the two cumulative steps. Use “For a bistochastic Φ, the kth cumulative steps of Φ and its reverse have equal complex dimension.” Lines 108–113 and 224–230 justify the power-domain interpretation. |
+| Low | 782–787, 810–815, 819–823 | State invariance and dimension explicitly across the three joint-kernel comments. At 782 use “If B preserves W, the kernel of its actions on W and V/W embeds complex-linearly in Hom(V/W,W), in arbitrary dimension.” At 810 start “For finite-dimensional complex V and B-invariant W”. At 819 use “If V = W ⊕ U and B preserves both W and U, the joint kernel is zero.” Only the numerical estimate requires finite dimension. |
+| Low | 662–666 | “First equal adjacent pair” is correct, but the witness theorem exports the full iff for every k. Use “For each N ≥ 2 there is a bistochastic channel on Fin N with Kraus index Fin 2 such that, for every k, Zₖ₊₁ = Zₖ iff 2N−2 ≤ k.” |
+
+## Disposition of the first review
+
+| READ-1 | Result |
+|---|---|
+| M1 | **Closed.** Source names, print commands and multiline log entries agree in order, 78 distinct names in each, with all 66 earlier names retained. Every entry lists exactly `propext`, `Classical.choice` and `Quot.sound`. `changes_zero` now prints at printer line 27 and log line 29. Printer lines 82–94 also compare against the imported namespace. The module log is zero bytes and the final exits for both targets are zero at `runs.log` 19 and 21. |
+| M2 | **Bistochastic premise restored.** Lean 156–159 and 191–194 state it. Lines 180–189 prove the arbitrary-channel left-inverse iff, 216–249 give both inverse identities, equal dimensions and the adjacent-equality iff, and 252–261 give the counterexample at I for every positive power. Literature 19 correctly distinguishes the index conventions. Jaques–Rahaman Corollary 5.2 is on PDF p. 29. [Rahaman, Lemma 2.1](https://arxiv.org/pdf/1701.06205#page=8) · [Jaques–Rahaman, Corollary 5.2](https://arxiv.org/pdf/1710.00427#page=29) |
+| L1 | **Closed.** The head, Literature 3 and the revised threshold comments at 618, 635, 645, 654, 687, 881, 900 and 1051 carry the appropriate size ranges. The uniform faithful lower-bound signature uses finite Kraus indices in `Type`. Line 1090 gives L(1) = 0. |
+| L2 | **Original correction made.** Head lines 46–49 specify properness and an increasing chain. The new standalone strict-growth result needs the medium docstring edit above. |
+| L3 | **Closed.** Lines 672–680 state the uniform iff with its index universe and obtain minimality from the explicit two-Kraus witness. The witness comment can state its stronger conclusion as above. |
+| L4 | **Original correction made.** Lines 362–366 name the scalar fiber and projection membership, 538–540 give the subtype-comap iff, and 399–403 prove the ordinary-projection counterexample. Exclusion from the larger algebra also excludes the projection from the smaller one. |
+| L5 | **Original conclusions corrected.** Lines 947–949 require only a proper subspace. Lines 977–981 state the two strict inclusions and distinguish the proof's choice of stabilizer. The remaining kernel-comment premises are listed above. |
+| L6 | **Closed.** Head 59–63 and Literature 55 leave both one-sided maxima open for N ≥ 4. Lines 783–808 give the embedding in arbitrary dimension, and 820–839 prove vanishing for an invariant complement. |
+| L7 | **Closed.** Literature 37–43 supplies a paper construction with (N−1) + N(N−1)/2 + (N−1) strict steps. The flag conditions are independent, deletion in increasing superdiagonal distance preserves multiplication, and the final diagonal identifications retain I. Lean proves the upper bound. The cited corollary counts inclusions down to zero. [Sercombe–Shalev, Corollary 1.3](https://arxiv.org/pdf/2004.06920#page=2) |
+| L8 | **Closed.** Literature 29 correctly gives the scalar endpoint, counts algebras, and requires equal matrix sizes for identification, with representation multiplicities added. [Jaques–Rahaman, Lemmas 3.4–3.5 and Theorem 3.6](https://arxiv.org/pdf/1710.00427#page=12) |
+| L9 | **Closed.** Literature 31 now matches the byline “Juan I. Cirac”. [Sanz et al., title page](https://arxiv.org/pdf/0909.5347#page=1) |
+| L10 | **Closed.** Literature 33 correctly assigns the two norm equalities to Eq. (3.3) in Lemma 3.1, nesting to Corollary 3.2, adjacent equality to Lemma 3.7, the positivity estimate to Corollary 3.6, and the two-sided index bound to the proof of Theorem A. I checked the changed citations in full text. [Ekblad, §3](https://arxiv.org/pdf/2504.21638#page=3) |
+
+**Severity counts — Critical 0 · High 0 · Medium 1 · Low 4.**

@@ -11,56 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 2
 
-<a id="module-d4f59359cb6b"></a>
-
-<details>
-<summary>ClosedCones.lean — 29 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean`
-
-Imports: `LayerJoins.DualClosed`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LayerJoins.pos_sum_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L52) | 52 |
-| [LayerJoins.IsAtom.smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L60) | 60 |
-| [LayerJoins.exists_normalized_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L87) | 87 |
-| [LayerJoins.pos_sub_smul_of_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L128) | 128 |
-| [LayerJoins.exists_apex_of_allPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L181) | 181 |
-| [LayerJoins.kerProj_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L201) | 201 |
-| [LayerJoins.kerProj_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L206) | 206 |
-| [LayerJoins.kerProj_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L234) | 234 |
-| [LayerJoins.dualClosed_faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L243) | 243 |
-| [LayerJoins.boundedStates_faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L250) | 250 |
-| [LayerJoins.allPairs_faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L275) | 275 |
-| [LayerJoins.exists_independent_presentation_of_finrank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L309) | 309 |
-| [LayerJoins.exists_independent_presentation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L369) | 369 |
-| [LayerJoins.all_pairs_joint_iff_classical_of_dualClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L380) | 380 |
-| [LayerJoins.allPairs_iff_exists_independent_presentation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L399) | 399 |
-| [LayerJoins.finitelyGenerated_of_allPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L410) | 410 |
-| [LayerJoins.exists_incompatible_pair_of_not_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L419) | 419 |
-| [LayerJoins.dualClosed_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L430) | 430 |
-| [LayerJoins.boundedStates_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L448) | 448 |
-| [LayerJoins.finiteDimensional_of_finitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L466) | 466 |
-| [LayerJoins.dualClosed_of_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L485) | 485 |
-| [LayerJoins.nonneg_of_nonneg_on_openQuadrant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L529) | 529 |
-| [LayerJoins.dualClosed_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L556) | 556 |
-| [LayerJoins.quadrant_not_boundedStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L617) | 617 |
-| [LayerJoins.boundedStates_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L625) | 625 |
-
-Definitions and types:
-
-- `def` [LayerJoins.kerProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L194) (L194)
-- `def` [LayerJoins.faceSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L214) (L214)
-- `def` [LayerJoins.extendEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L261) (L261)
-- `def` [LayerJoins.openQuadrantBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClosedCones.lean#L492) (L492)
-
-Contains 17 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
 <a id="module-bf924997fdb5"></a>
 
 <details>
@@ -151,6 +101,41 @@ Definitions and types:
 - `def` [LayerJoins.cprojEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean#L547) (L547)
 
 Contains 28 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-8f6489c900eb"></a>
+
+<details>
+<summary>Dephasing.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean`
+
+Imports: `Becoming.Dephasing`, `LayerJoins.ClassicalFamilies`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.pinch_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L27) | 27 |
+| [LayerJoins.pinch_state](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L37) | 37 |
+| [LayerJoins.pinch_range](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L47) | 47 |
+| [LayerJoins.pinch_traceDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L59) | 59 |
+| [LayerJoins.riesz_pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L66) | 66 |
+| [LayerJoins.pinch_pullback_matrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L76) | 76 |
+| [LayerJoins.pinched_effects_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L84) | 84 |
+| [LayerJoins.recording_reduces_to_pinch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L97) | 97 |
+| [LayerJoins.partial_same_diag_distance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L120) | 120 |
+| [LayerJoins.partialPinch_pullback_matrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L131) | 131 |
+| [LayerJoins.partialPinch_zx_joint_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L143) | 143 |
+
+Definitions and types:
+
+- `def` [LayerJoins.pinch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L23) (L23)
+- `def` [LayerJoins.controlMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L91) (L91)
+- `def` [LayerJoins.partialPinch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/Dephasing.lean#L105) (L105)
+
+Contains 11 textual `#print axioms` commands; their results belong to the original verification records.
 
 </details>
 
@@ -380,6 +365,62 @@ Contains 12 textual `#print axioms` commands; their results belong to the origin
 
 </details>
 
+<a id="module-8d8729ac0dba"></a>
+
+<details>
+<summary>GlobalTables.lean — 35 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean`
+
+Imports: `LayerJoins.ContextJoin`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.GlobalTables.tableSupport_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L41) | 41 |
+| [LayerJoins.GlobalTables.exists_positive_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L46) | 46 |
+| [LayerJoins.GlobalTables.weight_le_pushforward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L50) | 50 |
+| [LayerJoins.GlobalTables.not_hasGlobalTable_of_noGlobal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L59) | 59 |
+| [LayerJoins.GlobalTables.weight_zero_off_unit_atom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L80) | 80 |
+| [LayerJoins.GlobalTables.hasGlobalTable_of_sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L91) | 91 |
+| [LayerJoins.GlobalTables.not_noGlobal_of_sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L127) | 127 |
+| [LayerJoins.GlobalTables.second_ne_first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L148) | 148 |
+| [LayerJoins.GlobalTables.sum_pair_coords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L164) | 164 |
+| [LayerJoins.GlobalTables.pushforward_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L186) | 186 |
+| [LayerJoins.GlobalTables.triangle_fair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L193) | 193 |
+| [LayerJoins.GlobalTables.sharp_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L206) | 206 |
+| [LayerJoins.GlobalTables.triangle_agreement_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L228) | 228 |
+| [LayerJoins.GlobalTables.noisy_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L250) | 250 |
+| [LayerJoins.GlobalTables.rankings_weights_reproduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L298) | 298 |
+| [LayerJoins.GlobalTables.rankings_mixture_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L312) | 312 |
+| [LayerJoins.GlobalTables.rankings_two_thirds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L324) | 324 |
+| [LayerJoins.GlobalTables.rankings_nine_tenths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L334) | 334 |
+
+Definitions and types:
+
+- `abbrev` [LayerJoins.GlobalTables.Readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L14) (L14)
+- `def` [LayerJoins.GlobalTables.restrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L17) (L17)
+- `def` [LayerJoins.GlobalTables.Sharp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L21) (L21)
+- `abbrev` [LayerJoins.GlobalTables.ContextTables](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L26) (L26)
+- `def` [LayerJoins.GlobalTables.tableSupport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L32) (L32)
+- `def` [LayerJoins.GlobalTables.HasGlobalTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L36) (L36)
+- `def` [LayerJoins.GlobalTables.Marginals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L69) (L69)
+- `def` [LayerJoins.GlobalTables.averagedTables](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L76) (L76)
+- `abbrev` [LayerJoins.GlobalTables.PairReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L146) (L146)
+- `def` [LayerJoins.GlobalTables.pairCoords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L151) (L151)
+- `def` [LayerJoins.GlobalTables.pairWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L171) (L171)
+- `def` [LayerJoins.GlobalTables.triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L175) (L175)
+- `def` [LayerJoins.GlobalTables.fairTest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L182) (L182)
+- `def` [LayerJoins.GlobalTables.agreement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L223) (L223)
+- `inductive` [LayerJoins.GlobalTables.Order3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L270) (L270)
+- `def` [LayerJoins.GlobalTables.Reproduces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L275) (L275)
+- `def` [LayerJoins.GlobalTables.rankings_weights](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GlobalTables.lean#L283) (L283)
+
+Contains 9 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
 <a id="module-698ec068aa5e"></a>
 
 <details>
@@ -420,6 +461,38 @@ Contains 6 textual `#print axioms` commands; their results belong to the origina
 
 </details>
 
+<a id="module-6bbb37765dcb"></a>
+
+<details>
+<summary>PauliCompatibility.lean — 11 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean) · [Theory](../../BREAKAGE-ATLAS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean`
+
+Imports: `LayerJoins.SharpCompatibility`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.fin2_real_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean#L19) | 19 |
+| [LayerJoins.pauliPlane_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean#L66) | 66 |
+| [LayerJoins.unsharpTableAt_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean#L73) | 73 |
+| [LayerJoins.unsharpTableAt_row](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean#L84) | 84 |
+| [LayerJoins.unsharpTableAt_col](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean#L90) | 90 |
+| [LayerJoins.cell_trace_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean#L96) | 96 |
+| [LayerJoins.unsharp_xz_joint_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean#L115) | 115 |
+
+Definitions and types:
+
+- `def` [LayerJoins.boolSign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean#L36) (L36)
+- `def` [LayerJoins.unsharpMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean#L41) (L41)
+- `def` [LayerJoins.unsharpEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean#L45) (L45)
+- `def` [LayerJoins.unsharpTableAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PauliCompatibility.lean#L62) (L62)
+
+Contains 2 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
 <a id="module-e5a190e02eda"></a>
 
 <details>
@@ -445,43 +518,38 @@ Contains 3 textual `#print axioms` commands; their results belong to the origina
 <a id="module-99775b1539c6"></a>
 
 <details>
-<summary>SharpCompatibility.lean — 22 explicit declarations</summary>
+<summary>SharpCompatibility.lean — 20 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean`
 
-Imports: `OperationalSpace.Models.QuantumL3`
+Imports: `OperationalSpace.Models.QuantumL3`, `Mathlib.Analysis.Matrix.Order`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [LayerJoins.sharp_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L31) | 31 |
-| [LayerJoins.one_sub_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L37) | 37 |
-| [LayerJoins.sharp_one_sub_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L42) | 42 |
-| [LayerJoins.psd_eq_zero_of_add_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L50) | 50 |
-| [LayerJoins.eq_zero_of_conjTranspose_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L60) | 60 |
-| [LayerJoins.psd_mul_eq_zero_of_conj_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L86) | 86 |
-| [LayerJoins.below_sharp_absorbed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L98) | 98 |
-| [LayerJoins.commute_of_table_sharp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L122) | 122 |
-| [LayerJoins.conj_hermitian_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L151) | 151 |
-| [LayerJoins.sharpTable_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L158) | 158 |
-| [LayerJoins.pinch_of_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L169) | 169 |
-| [LayerJoins.sandwich_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L180) | 180 |
-| [LayerJoins.joint_of_commute_sharp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L188) | 188 |
-| [LayerJoins.commute_of_joint_sharp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L210) | 210 |
-| [LayerJoins.sharp_effect_joint_iff_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L223) | 223 |
-| [LayerJoins.sharp_joint_iff_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L239) | 239 |
-| [LayerJoins.rieszHerm_effect_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L251) | 251 |
-| [LayerJoins.one_sub_rieszHerm_effect_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L257) | 257 |
-| [LayerJoins.effect_eq_effectOfMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L265) | 265 |
-| [LayerJoins.sharp_effect_joint_iff_commute_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L277) | 277 |
-| [LayerJoins.projZ0_mul_projXPlus_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L291) | 291 |
+| [LayerJoins.sharp_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L32) | 32 |
+| [LayerJoins.one_sub_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L38) | 38 |
+| [LayerJoins.sharp_one_sub_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L43) | 43 |
+| [LayerJoins.psd_eq_zero_of_add_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L51) | 51 |
+| [LayerJoins.eq_zero_of_conjTranspose_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L61) | 61 |
+| [LayerJoins.psd_mul_eq_zero_of_conj_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L87) | 87 |
+| [LayerJoins.below_sharp_absorbed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L99) | 99 |
+| [LayerJoins.commute_of_table_sharp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L123) | 123 |
+| [LayerJoins.rieszHerm_effect_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L143) | 143 |
+| [LayerJoins.one_sub_rieszHerm_effect_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L149) | 149 |
+| [LayerJoins.joint_of_psd_table](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L158) | 158 |
+| [LayerJoins.psd_mul_of_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L170) | 170 |
+| [LayerJoins.commuting_effects_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L181) | 181 |
+| [LayerJoins.joint_of_commute_sharp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L199) | 199 |
+| [LayerJoins.commute_of_joint_sharp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L214) | 214 |
+| [LayerJoins.sharp_effect_joint_iff_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L227) | 227 |
+| [LayerJoins.sharp_joint_iff_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L243) | 243 |
+| [LayerJoins.effect_eq_effectOfMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L256) | 256 |
+| [LayerJoins.sharp_effect_joint_iff_commute_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L268) | 268 |
+| [LayerJoins.projZ0_mul_projXPlus_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L282) | 282 |
 
-Definitions and types:
-
-- `def` [LayerJoins.sharpTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean#L143) (L143)
-
-Contains 4 textual `#print axioms` commands; their results belong to the original verification records.
+Contains 5 textual `#print axioms` commands; their results belong to the original verification records.
 
 </details>
 
@@ -2967,7 +3035,7 @@ Definitions and types:
 <details>
 <summary>Perron.lean — 58 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean) · [Theory](../../chapters/08-METHOD.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean) · [Theory](../../chapters/08-METHOD.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp11-owed-2026-12-01/READ-CONFIRM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean`
 
@@ -2975,67 +3043,67 @@ Imports: `Representation`, `OperationalSpace.WillemsDissipative`, `Mathlib.Topol
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.Representation.Perron.step_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L100) | 100 |
-| [Becoming.Representation.Perron.step_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L103) | 103 |
-| [Becoming.Representation.Perron.step_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L107) | 107 |
-| [Becoming.Representation.Perron.step_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L110) | 110 |
-| [Becoming.Representation.Perron.step_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L116) | 116 |
-| [Becoming.Representation.Perron.mulVec_nonneg'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L127) | 127 |
-| [Becoming.Representation.Perron.mulVec_mono'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L132) | 132 |
-| [Becoming.Representation.Perron.pow_entry_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L136) | 136 |
-| [Becoming.Representation.Perron.pow_mulVec_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L148) | 148 |
-| [Becoming.Representation.Perron.pow_mulVec_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L164) | 164 |
-| [Becoming.Representation.Perron.pow_mulVec_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L181) | 181 |
-| [Becoming.Representation.Perron.norm_step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L191) | 191 |
-| [Becoming.Representation.Perron.one_div_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L219) | 219 |
-| [Becoming.Representation.Perron.rate_le_of_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L223) | 223 |
-| [Becoming.Representation.Perron.le_rate_of_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L257) | 257 |
-| [Becoming.Representation.Perron.rate_between](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L289) | 289 |
-| [Becoming.Representation.Perron.rate_rowsum_between](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L297) | 297 |
-| [Becoming.Representation.Perron.eigen_le_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L311) | 311 |
-| [Becoming.Representation.Perron.rate_eq_of_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L316) | 316 |
-| [Becoming.Representation.Perron.vanishes_iff_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L324) | 324 |
-| [Becoming.Representation.Perron.runaway_of_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L330) | 330 |
-| [Becoming.Representation.Perron.rate_lt_one_iff_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L335) | 335 |
-| [Becoming.Representation.Perron.abs_entry_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L385) | 385 |
-| [Becoming.Representation.Perron.norm_step_le_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L396) | 396 |
-| [Becoming.Representation.Perron.norm_transpose_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L412) | 412 |
-| [Becoming.Representation.Perron.tendsto_transpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L422) | 422 |
-| [Becoming.Representation.Perron.rate_lt_one_iff_transpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L431) | 431 |
-| [Becoming.Representation.Perron.scale_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L437) | 437 |
-| [Becoming.Representation.Perron.lt_of_transpose_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L448) | 448 |
-| [Becoming.Representation.Perron.rate_transpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L455) | 455 |
-| [Becoming.Representation.Perron.norm_step_eq_ones](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L462) | 462 |
-| [Becoming.Representation.Perron.pow_entry_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L483) | 483 |
-| [Becoming.Representation.Perron.rate_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L496) | 496 |
-| [Becoming.Representation.Perron.rate_lt_one_iff_left_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L515) | 515 |
-| [Becoming.Representation.Perron.weighted_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L532) | 532 |
-| [Becoming.Representation.Perron.storage_of_left_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L553) | 553 |
-| [Becoming.Representation.Perron.falling_storage_of_rate_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L561) | 561 |
-| [Becoming.Representation.Perron.abs_rowsum_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L578) | 578 |
-| [Becoming.Representation.Perron.norm_step_le_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L601) | 601 |
-| [Becoming.Representation.Perron.norm_complex_mulVec_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L619) | 619 |
-| [Becoming.Representation.Perron.complex_pow_mulVec_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L631) | 631 |
-| [Becoming.Representation.Perron.eigen_abs_le_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L642) | 642 |
-| [Becoming.Representation.Perron.rate_is_spectral_radius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L667) | 667 |
-| [Becoming.Representation.Perron.mulVec_pos_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L683) | 683 |
-| [Becoming.Representation.Perron.bound_of_simplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L696) | 696 |
-| [Becoming.Representation.Perron.exists_pos_eigen_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L711) | 711 |
-| [Becoming.Representation.Perron.pos_eigen_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L783) | 783 |
-| [Becoming.Representation.Perron.exists_pos_eigen_of_primitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L822) | 822 |
-| [Becoming.Representation.Perron.pos_eigen_unique_of_primitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L844) | 844 |
-| [Becoming.Representation.Perron.primitive_needs_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L856) | 856 |
-| [Becoming.Representation.Perron.primitive_needs_positive_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L868) | 868 |
-| [Becoming.Representation.Perron.primitive_rate_is_root](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L878) | 878 |
-| [Becoming.Representation.Perron.leslie_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L890) | 890 |
-| [Becoming.Representation.Perron.neumann_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L896) | 896 |
-| [Becoming.Representation.Perron.golden_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L902) | 902 |
+| [Becoming.Representation.Perron.step_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L96) | 96 |
+| [Becoming.Representation.Perron.step_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L99) | 99 |
+| [Becoming.Representation.Perron.step_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L103) | 103 |
+| [Becoming.Representation.Perron.step_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L106) | 106 |
+| [Becoming.Representation.Perron.step_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L112) | 112 |
+| [Becoming.Representation.Perron.mulVec_nonneg'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L123) | 123 |
+| [Becoming.Representation.Perron.mulVec_mono'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L128) | 128 |
+| [Becoming.Representation.Perron.pow_entry_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L132) | 132 |
+| [Becoming.Representation.Perron.pow_mulVec_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L144) | 144 |
+| [Becoming.Representation.Perron.pow_mulVec_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L160) | 160 |
+| [Becoming.Representation.Perron.pow_mulVec_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L177) | 177 |
+| [Becoming.Representation.Perron.norm_step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L187) | 187 |
+| [Becoming.Representation.Perron.one_div_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L215) | 215 |
+| [Becoming.Representation.Perron.rate_le_of_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L219) | 219 |
+| [Becoming.Representation.Perron.le_rate_of_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L253) | 253 |
+| [Becoming.Representation.Perron.rate_between](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L285) | 285 |
+| [Becoming.Representation.Perron.rate_rowsum_between](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L293) | 293 |
+| [Becoming.Representation.Perron.eigen_le_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L307) | 307 |
+| [Becoming.Representation.Perron.rate_eq_of_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L312) | 312 |
+| [Becoming.Representation.Perron.vanishes_iff_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L320) | 320 |
+| [Becoming.Representation.Perron.runaway_of_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L326) | 326 |
+| [Becoming.Representation.Perron.rate_lt_one_iff_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L331) | 331 |
+| [Becoming.Representation.Perron.abs_entry_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L381) | 381 |
+| [Becoming.Representation.Perron.norm_step_le_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L392) | 392 |
+| [Becoming.Representation.Perron.norm_transpose_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L408) | 408 |
+| [Becoming.Representation.Perron.tendsto_transpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L418) | 418 |
+| [Becoming.Representation.Perron.rate_lt_one_iff_transpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L427) | 427 |
+| [Becoming.Representation.Perron.scale_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L433) | 433 |
+| [Becoming.Representation.Perron.lt_of_transpose_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L444) | 444 |
+| [Becoming.Representation.Perron.rate_transpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L451) | 451 |
+| [Becoming.Representation.Perron.norm_step_eq_ones](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L458) | 458 |
+| [Becoming.Representation.Perron.pow_entry_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L479) | 479 |
+| [Becoming.Representation.Perron.rate_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L492) | 492 |
+| [Becoming.Representation.Perron.rate_lt_one_iff_left_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L511) | 511 |
+| [Becoming.Representation.Perron.weighted_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L528) | 528 |
+| [Becoming.Representation.Perron.storage_of_left_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L549) | 549 |
+| [Becoming.Representation.Perron.falling_storage_of_rate_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L557) | 557 |
+| [Becoming.Representation.Perron.abs_rowsum_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L574) | 574 |
+| [Becoming.Representation.Perron.norm_step_le_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L597) | 597 |
+| [Becoming.Representation.Perron.norm_complex_mulVec_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L615) | 615 |
+| [Becoming.Representation.Perron.complex_pow_mulVec_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L627) | 627 |
+| [Becoming.Representation.Perron.eigen_abs_le_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L638) | 638 |
+| [Becoming.Representation.Perron.rate_is_spectral_radius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L663) | 663 |
+| [Becoming.Representation.Perron.mulVec_pos_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L679) | 679 |
+| [Becoming.Representation.Perron.bound_of_simplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L692) | 692 |
+| [Becoming.Representation.Perron.exists_pos_eigen_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L707) | 707 |
+| [Becoming.Representation.Perron.pos_eigen_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L779) | 779 |
+| [Becoming.Representation.Perron.exists_pos_eigen_of_primitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L820) | 820 |
+| [Becoming.Representation.Perron.pos_eigen_unique_of_primitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L842) | 842 |
+| [Becoming.Representation.Perron.primitive_needs_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L854) | 854 |
+| [Becoming.Representation.Perron.primitive_needs_positive_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L866) | 866 |
+| [Becoming.Representation.Perron.primitive_rate_is_root](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L876) | 876 |
+| [Becoming.Representation.Perron.leslie_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L888) | 888 |
+| [Becoming.Representation.Perron.neumann_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L894) | 894 |
+| [Becoming.Representation.Perron.golden_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L900) | 900 |
 
 Definitions and types:
 
-- `def` [Becoming.Representation.Perron.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L96) (L96)
-- `abbrev` [Becoming.Representation.Perron.Profiles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L529) (L529)
-- `def` [Becoming.Representation.Perron.linearComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L542) (L542)
+- `def` [Becoming.Representation.Perron.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L92) (L92)
+- `abbrev` [Becoming.Representation.Perron.Profiles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L525) (L525)
+- `def` [Becoming.Representation.Perron.linearComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L538) (L538)
 
 </details>
 

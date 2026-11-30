@@ -82,7 +82,7 @@
     ```lean
     theorem fed_from_beyond [DecidableEq C] (balances : L.Balances W) (dissipative : L.Dissipative) {ds : List C} (distinct : Distinct ds) {T₀ : Nat} (around : ∀ t, T₀ ≤ t → L.Around ds t) (recurs : ∀ N, ∃ t, N ≤ t ∧ 0 < L.takers ds t) (N : Nat) : ¬ ∀ t, N ≤ t → ¬ L.FedFromBeyond ds t
     ```
-  - `Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean` L2174-L2188)
+  - `Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean` L2176-L2190)
     ```lean
     theorem concurrent_serial_dichotomy : (csProc.step st₀ (.reconfigA reqA) stA ∧ Viability.Kernel csProc csGuard stA) ∧ (csProc.step st₀ (.reconfigB reqB) stB ∧ Viability.Kernel csProc csGuard stB) ∧ ((concurrentOrbit 0).1 () = 4 ∧ (concurrentOrbit 1).1 () = 3 ∧ (concurrentOrbit 2).1 () = 1 ∧ (concurrentOrbit 3).1 () = 0 ∧ ¬ Viability.Kernel concurrentUnguardedProcess (fun st => 3 ≤ st.1 ()) (concurrentOrbit 0)) ∧ (Transactions.fresh w₁.installation reqB.req = false ∧ Reconfiguration.reconfigure reqB'.opened reqB'.amount reqB'.depth reqB'.candidate w₁ = none ∧ (∀ st', ¬ csProc.step stA (.reconfigB reqB') st') ∧ Viability.Kernel csProc csGuard st₀)
     ```

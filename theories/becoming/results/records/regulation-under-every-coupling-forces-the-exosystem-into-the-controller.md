@@ -80,7 +80,7 @@ Reading [AI]. This is an algebraic, discrete-time form of the necessity half of 
 - none
 - related, not a proved adapter: [a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes](a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes.md). Reading [AI]. That record transfers annihilators from one generating controller under observability of one excited span; here the transfer is forced by regulation of every error coupling with a nonresonant plant, with no observability premise for annihilators. On every regulated course the controller generates the signal in that record's sense (RegulatedCourse.generates), and the copies theorem uses its ObservableOnOrbit and cyclicSpan.
 
-**Used by:** [a-nonresonant-loop-regulates-every-coupling-exactly-when-its-controller-carries-the-model](a-nonresonant-loop-regulates-every-coupling-exactly-when-its-controller-carries-the-model.md)
+**Used by:** [a-controller-comes-to-carry-the-model-by-growing-an-error-driven-copy-learned-within-a-bound](a-controller-comes-to-carry-the-model-by-growing-an-error-driven-copy-learned-within-a-bound.md) · [a-nonresonant-loop-regulates-every-coupling-exactly-when-its-controller-carries-the-model](a-nonresonant-loop-regulates-every-coupling-exactly-when-its-controller-carries-the-model.md)
 
 <a id="sources--来源"></a>
 ### Sources

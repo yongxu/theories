@@ -42,7 +42,9 @@ This module (Wave U3, `L1`, `0`-axiom `Init`-only core) extends
   `closed_path_lax_kernel`; `closed_excursion_bound`, `closed_laxSim`'s block step and
   excursion, and `closed_lax_kernel_with` are their cases at the constant paths and drift `0`.
 
-All declarations compile from Lean's prelude alone with empty axiom reports (`0` axioms, complete proofs).
+With its project imports, this module passes the prelude-only build. All 225 declarations in its
+source audit have empty axiom reports. The environment audit reports `propext` on nine generated
+`.injEq` declarations in this module.
 -- 24 November 2026
 -/
 
@@ -2932,11 +2934,15 @@ theorem closed_path_excursion_bound
           exact h
 
 /-- Excursion and action-perturbation bound along any closed trace of one component `C` under
-contract `c` with the substrate, by structural `Trace` induction and `ListTests.mem_cons_iff`:
-the trace splits into a substrate port trace and a component port trace, the distance to the
-block-start macro state `q` after `n` steps is at most the `n`-th iterate of
-`closeOneStepGain`, and every action before the last step is within the previous iterate.
-Proved as `closed_path_excursion_bound` at the constant paths (`toPath`), `δ = 0`, offset `0`. -/
+contract `c` with the substrate. Assume both macro epochs at `q`, both initial fine epochs,
+membership of the initial component state in `c.K`, and initial projected distance at most `r`.
+A closed trace of length `n` splits into substrate and component port traces of the same length.
+The final projected distance to `q` is bounded by the `n`-th iterate of `closeOneStepGain` from `r`.
+Let `rPrev` be the preceding iterate for a nonempty trace and `r` for an empty trace. At every
+substrate letter and site `j`, the draw differs from `drawQ q.2 j` by at most `simC.drawMod rPrev`.
+At every component letter, the substrate value belongs to a fine substrate epoch at some time and
+its projection is within `rPrev` of `q.1`. This is `closed_path_excursion_bound` at the constant
+paths (`toPath`), drift `0` and offset `0`. -/
 theorem closed_excursion_bound
     {Ext Env QX BX S Obs Dist Int QC BC : Type}
     {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
@@ -3164,13 +3170,6 @@ def closed_laxSim
         (fun _ => True) (fun _ _ _ _ _ => trivial) 0
         (fun q _ _ _ => ⟨Nat.le_of_eq (MX.refl q.1), Nat.le_of_eq (MC.refl q.2)⟩)).excursion
       k st q r w₁ u epS ⟨epQ.1, epQ.2, trivial⟩ d_le w₁_lt tr
-
-theorem laxSim_trace_epoch {S A Q B : Type}
-    {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
-    (sim : LaxSim P R π σ M) :
-    ∀ {t : Nat} {s u : S} {w : List A},
-      sim.Epoch t s → Trace P s w u → sim.Epoch (t + w.length) u :=
-  sim.epoch_trace
 
 /-- **Closing one open component, the excursion measured against macro paths, with any floor
 predicate** (`closed_path_lax_kernel_with`): from a macro certificate `certQ` of

@@ -2,13 +2,14 @@ import Becoming.LaxCoarsening
 import Becoming.FamilyLaxViability
 
 /-!
-# The reading tube and the restart tube: path closings at every stride, unit lax closings onto a deterministic step
+# The reading tube for path closings and restart closure for lax closings at every strict schedule
 
 Fix a fine process `P`, a start `s₀`, a guard `G`, a reading `π`, a slack distance `M` and a macro
 step `stepQ : Q → Q`. The class `IterCertifies P π M stepQ n G s₀ Δ` holds the path closings
 (`PathLaxSim.CertifiesAt`) at block stride `σ k = (n + 1) k` onto `stepQ` iterated `n + 1` times
 (`detProcess`), whose path inside a block is the iterates of `stepQ` (`sim.mid q i =
-iterMap stepQ i q` for `i ≤ n`); the epochs, the gains, the certificate and the radius are free.
+iterMap stepQ i q` for `i ≤ n`). The epochs, gains and certificate are free. `IterCertifies` fixes
+`Δ`, and `iterCertifies_iff_tube` asks whether such a radius exists.
 
 * **The characterization** (`iterCertifies_iff_tube`): a closing in this class at some radius
   exists exactly when, at some `D`, every fine course from `s₀` stays, time for time, within `D` in
@@ -28,14 +29,15 @@ iterMap stepQ i q` for `i ≤ n`); the epochs, the gains, the certificate and th
   `PathLaxSim.blockSet` along a deterministic orbit (that relation is said here, not proved as an
   equality): it holds at the start (`tiedSet_start`), every fine step keeps it under absorption
   at `Δ` (`tiedSet_step`, on the pattern of `PathLaxSim.blockSet_invariant`), and each of its states
-  lies within `β Δ + η` of the orbit at its own time (`tiedSet_tube`). Under transfer to every
-  stride (`PathLaxSim.certifiesAt_every_stride`) the guard-facing margin radius `β Δ + η` is
-  unchanged: the closing built at stride `m + 1` has radius `D = β Δ + η` and margin radius
-  `D + 0`. The block-start radius becomes `β Δ + η`. It rises when `Δ ≤ β Δ + η`, as for every
-  `LaxSim.toPath` by `β_ge_id`; a `PathLaxSim` has no such field, so in general it may fall. On
-  the witness below that rise cannot be avoided at `0` (`SwitchedDrainWitness.swap_unit_path`,
-  second half).
-* **The class is not empty:** every coarsening `LaxSim.coarsen stepQ det n` has `σ k = (n + 1) k`,
+  lies within `β Δ + η` of the orbit at its own time (`tiedSet_tube`).
+  `PathLaxSim.certifiesAt_every_stride` gives the transferred closing at block-start radius
+  `D = β Δ + η`, with guard margin at `D + 0`. For `LaxSim.toPath`, `β_ge_id` gives `Δ ≤ D`.
+  For a general `PathLaxSim`, comparing `D` with `Δ` requires a separate argument.
+  `SwitchedDrainWitness.swap_unit_path` gives a unit path closing at radius one and excludes
+  radius zero on that witness.
+* **A concrete member** is the unit-stride path closing at radius `1` in
+  `SwitchedDrainWitness.swap_unit_path`. More generally, every coarsening `LaxSim.coarsen stepQ det n`
+  has `σ k = (n + 1) k`,
   the macro `detProcess (iterMap stepQ (n + 1))` and `mid q i := iterMap stepQ i q`, so a closing of
   it meets `IterCertifies`' mid clause by `rfl` (said here, not stated as a theorem).
 * **The restart law** (`LaxSim.unit_step`, one call of `LaxSim.unit_chain` at a one-letter trace):
@@ -49,15 +51,15 @@ iterMap stepQ i q` for `i ≤ n`); the epochs, the gains, the certificate and th
   `epoch_proj`, which a path simulation lacks. On the witness a path closing is not bound by it:
   `SwitchedDrainWitness.swap_unit_path` gives a unit-stride path closing at `1`, while the course
   from `(40, 0)` passes the step `(39, 1) → (40, 2)`, whose restart defect is `2`.
-* **The witness** (`SwitchedDrainWitness`, member `true`, with the held fine step `swapQ` exchanging
-  `39` and `42`, whose square is the macro `R` there (`R_square`)): at stride two `sim true`
-  certifies (`stride_needed_for_swap_step`); no unit-stride lax simulation onto any process
+* **The witness** (`SwitchedDrainWitness`, member `true`). The held fine step `swapQ` exchanges
+  `39` and `42`. Every step of `R` agrees with two iterates of `swapQ` (`R_square`). At stride two
+  `sim true` certifies (`stride_needed_for_swap_step`). No unit-stride lax simulation onto any process
   stepping by `swapQ` closes, in the sense of `LaxSim.UnitCertifiesAt`, at any radius and with any
   epochs and gains
   (`swap_unit_never_closes`: restarting from the reading `39` at time `1` sends the macro to `42`,
   two above the next reading `40`). So for the held fine step `swapQ` a coarser stride is needed
-  in the lax class. Beside it, with the identity as the fine step (the other square root of `R`),
-  the unit stride closes (`narrow_unit_certifies`, the third conjunct of
+  in the lax class. Beside it, with the identity as the fine step (another square root of the
+  identity update), the unit stride closes (`narrow_unit_certifies`, the third conjunct of
   `stride_needed_for_swap_step`): with the coarse macro `R` held, the stride is not needed on this
   witness. In the path class `swapQ` closes at unit stride at block-start radius `1`, and no unit
   path closing onto `swapQ` has radius `0` (`swap_unit_path`). The swap witness separates the
@@ -70,20 +72,23 @@ iterMap stepQ i q` for `i ≤ n`); the epochs, the gains, the certificate and th
   `swap_unit_never_closes` and `root_unit_never_closes` are each one call of it, and
   `root_relational_never_closes` goes through `LaxSim.restart_relational`. For a relational unit macro, `LaxSim.restart_relational`
   (through `LaxSim.advance_blocks`) gives from every reached `s` a macro trace of length
-  `v.length` from `π s` ending within `Δ` of `π s'`.
-* **The iff for unit lax closings** (`unitCertifiesAt_iff_crossRestart`), at unit stride, onto a
-  deterministic step (`detProcess stepQ`), for a fine process in which every state reached from
-  `s₀` has a step (`live`): a closing in the sense of `LaxSim.UnitCertifiesAt`, with epochs, gains,
-  slacks and certificate free, exists exactly when there are a monotone `α` and numbers `ε`, `Δ`
-  with `α Δ + ε ≤ Δ`, the cross-restart bound `CrossRestart` and the orbit margin at `Δ`. `CrossRestart`
-  asks of every cross pair (the orbit restarted at a reached `u`, `j` steps on, against any state
-  `s` reached at that time, `u ≠ s` at `j = 0` included) that one fine step keeps the `Δ`-ball, and
-  bounds by a monotone `α` the one-step growth from pairs farther than `Δ`. It does not measure
-  contraction (argued, not proved here: from any witness `(α, ε, Δ)`,
-  `α' x := max (α x + ε) (min x Δ)` with `ε' := 0` is one with `α' Δ = Δ`). Necessity is
-  `LaxSim.crossRestart` and `LaxSim.UnitCertifiesAt.orbitMargin`; the converse builds the closing
-  (`restartSim`, `restartSim_certifiesAt`). It is the unit, deterministic lax counterpart of
-  `iterCertifies_iff_tube`.
+  `v.length` from `π s` ending at a macro state `q` with `M.d (π s') q ≤ Δ`.
+* **Lax closings at a strict schedule** (`laxCertifies_iff_blockRestartClosed`). A closing exists
+  exactly when monotone gains `α`, `β` with `r ≤ β r`, slacks `ε`, `η` and a radius `Δ` give a
+  restart-closed family, absorption `α Δ + ε ≤ Δ`, and a reach margin at `β Δ + η`. The fine epochs
+  can be the time-exact reach and the macro certificate can be reach from the initial reading.
+  The greatest fixed point of `BlockRestartOp` gives the canonical macro epochs
+  (`blockRestartClosed_gfp_iff`). At unit stride, `unitCertifiesAt_iff_restartGfp` fixes the radius
+  and uses one absorbing gain. `BranchWitness.choice_needed` gives a radius-zero closing for which
+  the all-traces restart bound and reach margin are incompatible at every absorbing radius.
+* **Deterministic and unit cases**. For `detProcess stepQ`, at fixed gains and slacks, a
+  restart-closed family exists exactly when the full-block and excursion bounds hold along restarted
+  orbits (`blockCross_iff_blockRestartClosed`). Combining this with absorption and the orbit margin
+  gives `laxCertifies_iff_blockCross`.
+  At unit stride the excursion covers the empty trace, leaving the one-step cross-restart bound,
+  absorption and the orbit margin at `Δ` (`unitCertifiesAt_iff_crossRestart`). For a partial macro
+  whose steps agree with `stepQ`, liveness of the fine reach suffices to extend a unit closing's
+  margin to the whole orbit (`LaxSim.UnitCertifiesAt.orbitMargin`).
 * **With the macro free the question is trivial for floors** (`LaxSim.floorSim`,
   `LaxSim.floor_unitCertifies`): under the drop distance, a floor `g` of a reading in `Nat` that
   the fine process keeps is a unit-stride closing at radius `0` onto the constant step `g`, for
@@ -103,12 +108,8 @@ iterMap stepQ i q` for `i ≤ n`); the epochs, the gains, the certificate and th
   class pinned to its iterates closes (`root_iter_never_closes`), so by `iterCertifies_iff_tube`
   its orbit from `π s₀` has no reading tube with orbit margin at any radius.
 
-Of the two routes row CL2 left open, the path-margin route is settled by the characterization; the
-reachable-set route is settled in the path class (`tiedSet`, the time-exact reach epochs of
-`tubeSim`) and, at unit stride onto a deterministic step with every state reached from `s₀` live,
-in the lax class (`restartSim`, whose fine epochs are the time-exact reach from `s₀`). In the lax
-class this module also gives the restart tube and the two witnesses; the stride-`(n + 1)` lax iff,
-with an excursion gain, and an iff for relational unit macros stay open.
+The stride-two instance `PhaseWitness.grid_restart` reconstructs a closing from the restarted
+orbits of the grid simulation with boundary radius zero and orbit margin one.
 
 All declarations have empty axiom reports.
 -/
@@ -212,9 +213,9 @@ theorem PathLaxSim.tiedSet_start (sim : PathLaxSim P R π σ M) (stepQ : Q → Q
 /-- **Every fine step keeps the time-tied set, one time later** (`PathLaxSim.tiedSet_step`), under
 `σ k = (n + 1) k`, a macro deterministic on the orbit from `π s₀` (`det`, asked only at the orbit's
 block starts) and absorption `α Δ + ε ≤ Δ`. Inside a block the trace grows by one letter; at the
-block's end `sim_block` gives a macro step, which `det` sends to the next orbit point, within
-`α Δ + ε ≤ Δ` of the fine state, which is in its epoch at `σ (k + 1)`: a new block start. The proof
-follows `PathLaxSim.blockSet_invariant`. -/
+block's end `sim_block` gives a macro step, which `det` sends to the next orbit point `q'`, with
+`M.d (π s') q' ≤ α Δ + ε ≤ Δ`. The fine state `s'` is in its epoch at the new block start
+`σ (k + 1)`. The proof follows `PathLaxSim.blockSet_invariant`. -/
 theorem PathLaxSim.tiedSet_step (sim : PathLaxSim P R π σ M) (stepQ : Q → Q) (n : Nat)
     (hσ : ∀ k, σ k = (n + 1) * k) {s₀ : S}
     (det : ∀ k b q', R.step (Viability.iterMap stepQ ((n + 1) * k) (π s₀)) b q' →
@@ -425,8 +426,8 @@ theorem iterCertifies_stride_iff (P : Process S A) (π : S → Q) (M : SlackDist
 `Δ` meeting the premises of `PathLaxSim.certifiesAt_tube` gives a closing in the class at every
 stride `m + 1` at the radius `β Δ + η` of its path margin. The built closing's own margin radius is
 `β Δ + η` again (constant gains, `η = 0`): the guard-facing radius is unchanged. The block-start
-radius becomes `β Δ + η`; it rises when `Δ ≤ β Δ + η`, as for every `LaxSim.toPath` by `β_ge_id`,
-and `PathLaxSim` has no such field. The witness shows this rise cannot be avoided at `0`
+radius becomes `β Δ + η`. It does not decrease when `Δ ≤ β Δ + η`, as for every `LaxSim.toPath` by
+`β_ge_id`, and `PathLaxSim` has no such field. The witness shows this rise cannot be avoided at `0`
 (`SwitchedDrainWitness.swap_unit_path`). `certifiesAt_tube`, then `iterCertifies_of_tube` at
 `m`. -/
 theorem PathLaxSim.certifiesAt_every_stride (sim : PathLaxSim P R π σ M) (stepQ : Q → Q) (n : Nat)
@@ -455,9 +456,9 @@ theorem LaxSim.unit_step (sim : LaxSim P R π id M) (stepQ : Q → Q)
   (sim.unit_chain stepQ det ep epQ d (.cons step (.nil s'))).2
 
 /-- **The macro restarts from every fine reading at unit stride** (`LaxSim.unit_restart_defect`):
-the one-step restart defect `M.d (π s') (stepQ (π s))` of a fine step from `s` in its epoch is at
-most `α 0 + ε`. `LaxSim.unit_step` at `q := π s` (in the macro epoch by `epoch_proj`) and
-`r := 0`. -/
+when every macro step from `q` ends at `stepQ q`, the one-step restart defect
+`M.d (π s') (stepQ (π s))` of a fine step from `s` in its epoch is at most `α 0 + ε`.
+`LaxSim.unit_step` at `q := π s` (in the macro epoch by `epoch_proj`) and `r := 0`. -/
 theorem LaxSim.unit_restart_defect (sim : LaxSim P R π id M) (stepQ : Q → Q)
     (det : ∀ q b q', R.step q b q' → q' = stepQ q) {t : Nat} {s s' : S} {a : A}
     (ep : sim.Epoch t s) (step : P.step s a s') : M.d (π s') (stepQ (π s)) ≤ sim.α 0 + sim.ε :=
@@ -500,8 +501,9 @@ theorem LaxSim.UnitCertifiesAt.restart_margin (sim : LaxSim P R π id M) (stepQ 
       (Nat.le_trans near (LaxSim.restart_tube sim stepQ det epoch₀ absorb w s reach v s' tr))
 
 /-- **Along the reach of a unit-stride closing at `Δ` the restart defect is at most `Δ`**
-(`LaxSim.UnitCertifiesAt.restart_defect`): a fine step from a state reached from `s₀` has
-`M.d (π s') (stepQ (π s)) ≤ Δ`. One call of `LaxSim.restart_tube` at the one-letter course
+(`LaxSim.UnitCertifiesAt.restart_defect`): when every macro step from `q` ends at `stepQ q`,
+a fine step from a state reached from `s₀` has `M.d (π s') (stepQ (π s)) ≤ Δ`. One call of
+`LaxSim.restart_tube` at the one-letter course
 `[a]`, where `iterMap stepQ 1 (π s)` is `stepQ (π s)`. -/
 theorem LaxSim.UnitCertifiesAt.restart_defect (sim : LaxSim P R π id M) (stepQ : Q → Q)
     (det : ∀ q b q', R.step q b q' → q' = stepQ q) {G : S → Prop} {s₀ : S} {Δ : Nat}
@@ -516,10 +518,20 @@ end Tube
 
 section Restart
 
+section
+
 variable {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
   {P : Process S A} {R : Process Q B} {π : S → Q} {M : SlackDist Q}
 
-/-! ## The unit iff: cross restarts -/
+/-! ## Restart closure at block boundaries -/
+
+/-- A course of one letter is one step. -/
+private theorem single_step {P : Process S A} :
+    ∀ {s s' : S} {w : List A}, w.length = 1 → Trace P s w s' → ∃ a, P.step s a s'
+  | _, _, [_], _, .cons st (.nil _) => ⟨_, st⟩
+  | _, _, [], len, _ => absurd len (Nat.ne_of_lt Nat.zero_lt_one)
+  | _, _, _ :: _ :: _, len, _ =>
+    absurd len (Nat.ne_of_gt (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le _))))
 
 /-- **The cross-restart bound** (`CrossRestart`): restart the macro step `stepQ` at the reading of
 a state `u` reached from `s₀` by `w₁`, and follow its orbit for `j` steps; every state `s` reached
@@ -527,8 +539,8 @@ from `s₀` by a course `w₂` of length `w₁.length + j` (related to `u` or no
 `u ≠ s` included) has, after any one fine step to `s'`, `π s'` within
 `α (M.d (π s) (iterMap stepQ j (π u))) + ε` of the next orbit point. With a monotone `α`
 absorbing `Δ` (`α Δ + ε ≤ Δ`) it says that the `Δ`-ball about each restarted orbit point is kept
-over one step by every such pair, and it bounds by `α` the one-step growth from pairs farther
-than `Δ`. Its case `u = s`, `j = 0` bounds the one-step restart defect by `α 0 + ε` (as
+over one step by every such pair. For a cross pair at distance `r > Δ`, it bounds the next distance
+by `α r + ε`. Its case `u = s`, `j = 0` bounds the one-step restart defect by `α 0 + ε` (as
 `LaxSim.unit_restart_defect`). -/
 def CrossRestart (P : Process S A) (π : S → Q) (M : SlackDist Q) (stepQ : Q → Q) (s₀ : S)
     (α : Nat → Nat) (ε : Nat) : Prop :=
@@ -537,9 +549,391 @@ def CrossRestart (P : Process S A) (π : S → Q) (M : SlackDist Q) (stepQ : Q �
     M.d (π s') (stepQ (Viability.iterMap stepQ j (π u))) ≤
       α (M.d (π s) (Viability.iterMap stepQ j (π u))) + ε
 
+/-- At a reached block start, a full fine block must have a bounded macro successor in `X`. Every
+shorter course must satisfy the excursion bound at the current macro state. -/
+def BlockRestartOp (P : Process S A) (π : S → Q) (M : SlackDist Q) (R : Process Q B)
+    (σ : Nat → Nat) (s₀ : S) (α β : Nat → Nat) (ε η : Nat) (X : Nat × Q → Prop) :
+    Nat × Q → Prop :=
+  fun p => ∀ (w : List A) (s : S), Trace P s₀ w s → σ 0 + w.length = σ p.1 →
+    (∀ (v : List A) (s' : S), v.length = σ (p.1 + 1) - σ p.1 → Trace P s v s' →
+      ∃ (b : B) (q' : Q), R.step p.2 b q' ∧ X (p.1 + 1, q') ∧
+        M.d (π s') q' ≤ α (M.d (π s) p.2) + ε) ∧
+    (∀ (v : List A) (u' : S), v.length < σ (p.1 + 1) - σ p.1 → Trace P s v u' →
+      M.d (π u') p.2 ≤ β (M.d (π s) p.2) + η)
+
+/-- Enlarging the successor family preserves both clauses of `BlockRestartOp`. -/
+theorem blockRestartOp_mono (P : Process S A) (π : S → Q) (M : SlackDist Q) (R : Process Q B)
+    (σ : Nat → Nat) (s₀ : S) (α β : Nat → Nat) (ε η : Nat) :
+    Becoming.Kernel.Modal.MonotoneOp (BlockRestartOp P π M R σ s₀ α β ε η) := by
+  intro X Y incl p hx w s tr time
+  obtain ⟨block, excursion⟩ := hx w s tr time
+  refine ⟨?_, excursion⟩
+  intro v s' len course
+  obtain ⟨b, q', step, next, bound⟩ := block v s' len course
+  exact ⟨b, q', step, incl _ next, bound⟩
+
+/-- A restart-closed family contains the reading of every reached block start and is post-fixed
+under `BlockRestartOp`. -/
+def BlockRestartClosed (P : Process S A) (π : S → Q) (M : SlackDist Q) (R : Process Q B)
+    (σ : Nat → Nat) (s₀ : S) (α β : Nat → Nat) (ε η : Nat) (E : Nat × Q → Prop) : Prop :=
+  (∀ (w : List A) (s : S) (k : Nat), Trace P s₀ w s → σ 0 + w.length = σ k → E (k, π s)) ∧
+    Becoming.Kernel.Modal.PostFixed (BlockRestartOp P π M R σ s₀ α β ε η) E
+
+/-- Every fine state within radius `D` of a macro state reachable from the initial reading satisfies
+`G`. -/
+def ReachMargin (π : S → Q) (M : SlackDist Q) (R : Process Q B) (G : S → Prop) (s₀ : S)
+    (D : Nat) : Prop :=
+  ∀ (q : Q) (u : S), Reach R (π s₀) q → M.d (π u) q ≤ D → G u
+
+/-- When the start lies in its fine epoch at `σ 0`, the macro epochs of a lax simulation form a
+restart-closed family for its gains and slacks. -/
+theorem LaxSim.blockRestartClosed {σ : Nat → Nat} (sim : LaxSim P R π σ M) {s₀ : S}
+    (epoch₀ : sim.Epoch (σ 0) s₀) :
+    BlockRestartClosed P π M R σ s₀ sim.α sim.β sim.ε sim.η (fun p => sim.EpochQ p.1 p.2) := by
+  have fine : ∀ {w : List A} {s : S} {k : Nat}, Trace P s₀ w s → σ 0 + w.length = σ k →
+      sim.Epoch (σ k) s := fun tr time =>
+    Eq.subst (motive := fun t => sim.Epoch t _) time (sim.epoch_trace epoch₀ tr)
+  refine ⟨fun _ s k tr time => sim.epoch_proj k s (fine tr time), ?_⟩
+  intro ⟨k, q⟩ epQ w s tr time
+  have ep := fine tr time
+  exact ⟨fun v s' => sim.sim_block k s q _ v s' ep epQ (Nat.le_refl _),
+    fun v u' => sim.excursion k s q _ v u' ep epQ (Nat.le_refl _)⟩
+
+/-- A unit closing at `Δ` gives the reach margin at `Δ` because its certificate contains the start
+and is closed under every macro step. -/
+theorem LaxSim.UnitCertifiesAt.reachMargin {sim : LaxSim P R π id M} {G : S → Prop} {s₀ : S}
+    {Δ : Nat} (h : sim.UnitCertifiesAt G s₀ Δ) : ReachMargin π M R G s₀ Δ :=
+  match h with
+  | ⟨_, _, cert, init, _, margin, _⟩ =>
+    fun q u reach => margin q u (cert.kernel init q reach)
+
+/-- At a strict schedule, a restart-closed family with monotone gains and `r ≤ β r` gives a lax
+simulation. Its fine epoch at `t` consists of the states `s` reached by a trace `w` from `s₀` with
+`σ 0 + w.length = t`. Its macro epoch at `k` consists of the `q` with `E (k, q)`. -/
+def restartClosedSim (P : Process S A) (π : S → Q) (M : SlackDist Q) (R : Process Q B)
+    {σ : Nat → Nat} (strict : Strict σ) (s₀ : S) (α β : Nat → Nat)
+    (α_mono : ∀ {a b : Nat}, a ≤ b → α a ≤ α b) (β_mono : ∀ {a b : Nat}, a ≤ b → β a ≤ β b)
+    (β_ge_id : ∀ r, r ≤ β r) (ε η : Nat) (E : Nat × Q → Prop)
+    (closed : BlockRestartClosed P π M R σ s₀ α β ε η E) : LaxSim P R π σ M where
+  strict := strict
+  Epoch t s := ∃ w : List A, σ 0 + w.length = t ∧ Trace P s₀ w s
+  EpochQ k q := E (k, q)
+  epoch_step _ s a s' ep step :=
+    match ep with
+    | ⟨w, time, tr⟩ =>
+      ⟨w ++ [a], (congrArg (σ 0 + ·) (ListTests.length_append w [a])).trans (congrArg (· + 1) time),
+        trace_append_iff.mpr ⟨s, tr, .cons step (.nil s')⟩⟩
+  epoch_proj k s ep :=
+    match ep with
+    | ⟨w, time, tr⟩ => closed.1 w s k tr time
+  α := α
+  β := β
+  α_mono h := α_mono h
+  β_mono h := β_mono h
+  β_ge_id := β_ge_id
+  ε := ε
+  η := η
+  sim_block k s q _ v s' ep epQ d len course :=
+    match ep with
+    | ⟨w, time, tr⟩ =>
+      match (closed.2 (k, q) epQ w s tr time).1 v s' len course with
+      | ⟨b, q', step, next, bound⟩ =>
+        ⟨b, q', step, next, Nat.le_trans bound (Nat.add_le_add_right (α_mono d) ε)⟩
+  excursion k s q _ v u' ep epQ d len course :=
+    match ep with
+    | ⟨w, time, tr⟩ =>
+      Nat.le_trans ((closed.2 (k, q) epQ w s tr time).2 v u' len course)
+        (Nat.add_le_add_right (β_mono d) η)
+
+/-- Absorption at `Δ` and a reach margin at `β Δ + η` certify the simulation built from the
+restart-closed family. Its certificate is macro reach from the initial reading. -/
+theorem restartClosedSim_certifies (P : Process S A) (π : S → Q) (M : SlackDist Q) (R : Process Q B)
+    {σ : Nat → Nat} (strict : Strict σ) {s₀ : S} (α β : Nat → Nat)
+    (α_mono : ∀ {a b : Nat}, a ≤ b → α a ≤ α b) (β_mono : ∀ {a b : Nat}, a ≤ b → β a ≤ β b)
+    (β_ge_id : ∀ r, r ≤ β r) (ε η : Nat) (E : Nat × Q → Prop)
+    (closed : BlockRestartClosed P π M R σ s₀ α β ε η E) {G : S → Prop} {Δ : Nat}
+    (absorb : α Δ + ε ≤ Δ) (margin : ReachMargin π M R G s₀ (β Δ + η)) :
+    LaxSim.Certifies (fun _ : Unit =>
+      restartClosedSim P π M R strict s₀ α β α_mono β_mono β_ge_id ε η E closed) G s₀ :=
+  ⟨Reach R (π s₀), Reach R (π s₀), Δ,
+    ⟨fun _ held => held, fun _ _ _ step reach => reach.trans (Reach.of_step step)⟩,
+    Reach.refl R (π s₀), fun _ => ⟨absorb, margin, ⟨[], rfl, .nil s₀⟩⟩⟩
+
+/-- At a strict schedule, a lax closing exists exactly when there exist monotone gains `α`, `β`,
+slacks `ε`, `η`, and a radius `Δ` with `∀ r, r ≤ β r` and `α Δ + ε ≤ Δ`, a restart-closed family
+for those gains and slacks, and a reach margin at `β Δ + η`. The constructed simulation uses
+time-exact fine epochs. -/
+theorem laxCertifies_iff_blockRestartClosed (P : Process S A) (R : Process Q B) (π : S → Q)
+    (M : SlackDist Q) {σ : Nat → Nat} (strict : Strict σ) (G : S → Prop) (s₀ : S) :
+    (∃ sim : LaxSim P R π σ M, LaxSim.Certifies (fun _ : Unit => sim) G s₀) ↔
+      ∃ (α β : Nat → Nat) (ε η Δ : Nat) (E : Nat × Q → Prop),
+        (∀ {a b : Nat}, a ≤ b → α a ≤ α b) ∧ (∀ {a b : Nat}, a ≤ b → β a ≤ β b) ∧
+        (∀ r, r ≤ β r) ∧ α Δ + ε ≤ Δ ∧
+        BlockRestartClosed P π M R σ s₀ α β ε η E ∧ ReachMargin π M R G s₀ (β Δ + η) := by
+  constructor
+  · intro ⟨sim, _, _, Δ, cert, init, family⟩
+    obtain ⟨absorb, margin, epoch₀⟩ := family ()
+    exact ⟨sim.α, sim.β, sim.ε, sim.η, Δ, _, fun h => sim.α_mono h, fun h => sim.β_mono h,
+      sim.β_ge_id, absorb, sim.blockRestartClosed epoch₀,
+      fun q u reach => margin q u (cert.kernel init q reach)⟩
+  · intro ⟨α, β, ε, η, Δ, E, am, bm, ge, absorb, closed, margin⟩
+    exact ⟨_, restartClosedSim_certifies P π M R strict α β (fun h => am h) (fun h => bm h)
+      ge ε η E closed (Δ := Δ) absorb margin⟩
+
+/-- A restart-closed family exists exactly when the greatest fixed point of `BlockRestartOp` is
+restart-closed. -/
+theorem blockRestartClosed_gfp_iff (P : Process S A) (π : S → Q) (M : SlackDist Q) (R : Process Q B)
+    (σ : Nat → Nat) (s₀ : S) (α β : Nat → Nat) (ε η : Nat) :
+    (∃ E : Nat × Q → Prop, BlockRestartClosed P π M R σ s₀ α β ε η E) ↔
+      BlockRestartClosed P π M R σ s₀ α β ε η
+        (Becoming.Kernel.Modal.Gfp (BlockRestartOp P π M R σ s₀ α β ε η)) :=
+  ⟨fun ⟨_, closed⟩ =>
+    ⟨fun w s k tr time => Becoming.Kernel.Modal.gfp_greatest closed.2 _ (closed.1 w s k tr time),
+      Becoming.Kernel.Modal.gfp_postfixed (blockRestartOp_mono P π M R σ s₀ α β ε η)⟩,
+    fun closed => ⟨_, closed⟩⟩
+
+/-- Compare the macro orbit restarted at any reached block reading with every fine state reached `j`
+blocks later. A full block bounds distance to the next orbit point, and each shorter course bounds
+distance to the current point. -/
+def BlockCross (P : Process S A) (π : S → Q) (M : SlackDist Q) (σ : Nat → Nat) (stepR : Q → Q)
+    (s₀ : S) (α β : Nat → Nat) (ε η : Nat) : Prop :=
+  ∀ (k j : Nat) (w₁ w₂ : List A) (u s : S),
+    σ 0 + w₁.length = σ k → σ 0 + w₂.length = σ (k + j) →
+    Trace P s₀ w₁ u → Trace P s₀ w₂ s →
+    (∀ (w : List A) (s' : S), w.length = σ (k + j + 1) - σ (k + j) → Trace P s w s' →
+      M.d (π s') (stepR (Viability.iterMap stepR j (π u))) ≤
+        α (M.d (π s) (Viability.iterMap stepR j (π u))) + ε) ∧
+    (∀ (w : List A) (u' : S), w.length < σ (k + j + 1) - σ (k + j) → Trace P s w u' →
+      M.d (π u') (Viability.iterMap stepR j (π u)) ≤
+        β (M.d (π s) (Viability.iterMap stepR j (π u))) + η)
+
+/-- For a restart-closed family at a strict schedule whose macro steps agree with `stepR`, the orbit
+from `π u`, where a trace from `s₀` reaches `u` at block boundary `k`, lies in `E` at block `k + j`
+whenever a trace from `s₀` reaches that boundary. The latter trace may follow a different course. -/
+theorem BlockRestartClosed.orbit {σ : Nat → Nat} (strict : Strict σ) {stepR : Q → Q}
+    (det : ∀ q b q', R.step q b q' → q' = stepR q) {s₀ : S} {α β : Nat → Nat} {ε η : Nat}
+    {E : Nat × Q → Prop} (hE : BlockRestartClosed P π M R σ s₀ α β ε η E)
+    {k : Nat} {w₁ : List A} {u : S} (h₁ : σ 0 + w₁.length = σ k) (tr₁ : Trace P s₀ w₁ u) :
+    ∀ (j : Nat) (w₂ : List A) (s : S), σ 0 + w₂.length = σ (k + j) → Trace P s₀ w₂ s →
+      E (k + j, Viability.iterMap stepR j (π u)) := by
+  intro j
+  induction j with
+  | zero => exact fun _ _ _ _ => hE.1 w₁ u k tr₁ h₁
+  | succ j ih =>
+    intro w₂ s time tr₂
+    let t := σ (k + j)
+    have fits : t - σ 0 ≤ w₂.length :=
+      Naturals.sub_le_of_le_add (Nat.le_trans (Nat.le_of_lt (strict (k + j))) (Nat.le_of_eq time.symm))
+    obtain ⟨p, v, y, hp, total, trp, trv⟩ := trace_split (t - σ 0) fits tr₂
+    have start : σ 0 + p.length = t :=
+      (congrArg (σ 0 + ·) hp).trans (Naturals.add_sub_of_le (strict_mono_le strict (Nat.zero_le _)))
+    have finish : t + v.length = σ (k + j + 1) := calc
+      t + v.length = (σ 0 + p.length) + v.length := congrArg (· + v.length) start.symm
+      _ = σ 0 + (p.length + v.length) := Nat.add_assoc _ _ _
+      _ = σ (k + j + 1) := (congrArg (σ 0 + ·) total).trans time
+    have blockLen : v.length = σ (k + j + 1) - t :=
+      (Naturals.add_sub_cancel_left t v.length).symm.trans (congrArg (· - t) finish)
+    have held := ih p y start trp
+    obtain ⟨b, q', step, next, _⟩ :=
+      (hE.2 (k + j, Viability.iterMap stepR j (π u)) held p y trp start).1 v s blockLen trv
+    exact Eq.subst (motive := fun q => E (k + j + 1, q))
+      ((det _ b q' step).trans (Viability.iterMap_succ_apply stepR j (π u)).symm) next
+
+/-- At a strict schedule, a restart-closed family for a macro whose steps agree with `stepR` gives
+both cross bounds. -/
+theorem BlockRestartClosed.blockCross {σ : Nat → Nat} (strict : Strict σ) {stepR : Q → Q}
+    (det : ∀ q b q', R.step q b q' → q' = stepR q) {s₀ : S} {α β : Nat → Nat} {ε η : Nat}
+    {E : Nat × Q → Prop} (hE : BlockRestartClosed P π M R σ s₀ α β ε η E) :
+    BlockCross P π M σ stepR s₀ α β ε η := by
+  intro k j w₁ w₂ u s h₁ h₂ tr₁ tr₂
+  have held := hE.orbit strict det h₁ tr₁ j w₂ s h₂ tr₂
+  obtain ⟨block, excursion⟩ := hE.2 _ held w₂ s tr₂ h₂
+  refine ⟨?_, excursion⟩
+  intro w s' len course
+  obtain ⟨b, q', step, _, bound⟩ := block w s' len course
+  exact Eq.subst (motive := fun q => M.d (π s') q ≤ _) (det _ b q' step) bound
+
+/-- Orbits of `stepR` restarted at readings reached at a block start, indexed by the start block
+plus the number of iterates. -/
+def blockOrbits (P : Process S A) (π : S → Q) (σ : Nat → Nat) (stepR : Q → Q) (s₀ : S) :
+    Nat × Q → Prop :=
+  fun p => ∃ (k₁ j : Nat) (w : List A) (u : S), k₁ + j = p.1 ∧ σ 0 + w.length = σ k₁ ∧
+    Trace P s₀ w u ∧ p.2 = Viability.iterMap stepR j (π u)
+
+/-- The full-block and excursion cross bounds make the restarted orbits a restart-closed family for
+`detProcess stepR`. -/
+theorem BlockCross.blockRestartClosed {σ : Nat → Nat} {stepR : Q → Q} {s₀ : S}
+    {α β : Nat → Nat} {ε η : Nat} (cross : BlockCross P π M σ stepR s₀ α β ε η) :
+    BlockRestartClosed P π M (detProcess stepR) σ s₀ α β ε η (blockOrbits P π σ stepR s₀) := by
+  refine ⟨fun w s k tr time => ⟨k, 0, w, s, rfl, time, tr, rfl⟩, ?_⟩
+  intro ⟨k, q⟩ ⟨k₁, j, w₁, u, clock, h₁, tr₁, orbit⟩ w₂ s tr₂ h₂
+  change k₁ + j = k at clock
+  change q = Viability.iterMap stepR j (π u) at orbit
+  subst k
+  subst q
+  obtain ⟨block, excursion⟩ := cross k₁ j w₁ w₂ u s h₁ h₂ tr₁ tr₂
+  refine ⟨?_, excursion⟩
+  intro v s' len course
+  exact ⟨(), _, rfl, ⟨k₁, j + 1, w₁, u, rfl, h₁, tr₁,
+    (Viability.iterMap_succ_apply stepR j (π u)).symm⟩, block v s' len course⟩
+
+/-- At a strict schedule, the deterministic cross bounds hold exactly when some restart-closed
+family exists for `detProcess stepR` with the same gains and slacks. -/
+theorem blockCross_iff_blockRestartClosed (P : Process S A) (π : S → Q) (M : SlackDist Q)
+    {σ : Nat → Nat} (strict : Strict σ) (stepR : Q → Q) (s₀ : S) (α β : Nat → Nat) (ε η : Nat) :
+    BlockCross P π M σ stepR s₀ α β ε η ↔
+      ∃ E : Nat × Q → Prop, BlockRestartClosed P π M (detProcess stepR) σ s₀ α β ε η E :=
+  ⟨fun cross => ⟨_, cross.blockRestartClosed⟩,
+    fun ⟨_, closed⟩ => closed.blockCross strict (fun _ _ _ step => step)⟩
+
+/-- For `detProcess stepQ`, the reach margin and the orbit margin coincide at the same radius. -/
+theorem reachMargin_detProcess_iff (π : S → Q) (M : SlackDist Q) (stepQ : Q → Q) (G : S → Prop)
+    (s₀ : S) (Δ : Nat) :
+    ReachMargin π M (detProcess stepQ) G s₀ Δ ↔ OrbitMargin π M stepQ G s₀ Δ :=
+  ⟨fun margin t u => margin _ u (Viability.reach_detProcess_iterMap stepQ t (π s₀)),
+    fun margin _ u ⟨w, tr⟩ near => margin w.length u
+      (Eq.subst (motive := fun q => M.d (π u) q ≤ Δ) (Viability.trace_detProcess_eq_iterMap stepQ tr) near)⟩
+
+/-- At a strict schedule, a lax simulation whose macro steps agree with `stepR` satisfies both cross
+bounds with its own gains and slacks if the start lies in its fine epoch. -/
+theorem LaxSim.blockCross {σ : Nat → Nat} (sim : LaxSim P R π σ M) (stepR : Q → Q)
+    (det : ∀ q b q', R.step q b q' → q' = stepR q) {s₀ : S} (epoch₀ : sim.Epoch (σ 0) s₀) :
+    BlockCross P π M σ stepR s₀ sim.α sim.β sim.ε sim.η :=
+  (sim.blockRestartClosed epoch₀).blockCross sim.strict det
+
+/-- At a strict schedule, a lax closing onto `detProcess stepR` exists exactly when there exist
+monotone gains `α`, `β`, slacks `ε`, `η`, and a radius `Δ` with `∀ r, r ≤ β r` and `α Δ + ε ≤ Δ`,
+both cross bounds for those gains and slacks, and the orbit margin at `β Δ + η`. -/
+theorem laxCertifies_iff_blockCross (P : Process S A) (π : S → Q) (M : SlackDist Q)
+    {σ : Nat → Nat} (strict : Strict σ) (stepR : Q → Q) (G : S → Prop) (s₀ : S) :
+    (∃ sim : LaxSim P (detProcess stepR) π σ M, LaxSim.Certifies (fun _ : Unit => sim) G s₀) ↔
+      ∃ (α β : Nat → Nat) (ε η Δ : Nat),
+        (∀ {a b : Nat}, a ≤ b → α a ≤ α b) ∧ (∀ {a b : Nat}, a ≤ b → β a ≤ β b) ∧
+        (∀ r, r ≤ β r) ∧ α Δ + ε ≤ Δ ∧
+        BlockCross P π M σ stepR s₀ α β ε η ∧ OrbitMargin π M stepR G s₀ (β Δ + η) := by
+  apply Iff.trans (laxCertifies_iff_blockRestartClosed P (detProcess stepR) π M strict G s₀)
+  constructor
+  · intro ⟨α, β, ε, η, Δ, E, am, bm, ge, absorb, closed, margin⟩
+    exact ⟨α, β, ε, η, Δ, fun h => am h, fun h => bm h, ge, absorb,
+      (blockCross_iff_blockRestartClosed P π M strict stepR s₀ α β ε η).mpr ⟨E, closed⟩,
+      (reachMargin_detProcess_iff π M stepR G s₀ _).mp margin⟩
+  · intro ⟨α, β, ε, η, Δ, am, bm, ge, absorb, cross, margin⟩
+    obtain ⟨E, closed⟩ := (blockCross_iff_blockRestartClosed P π M strict stepR s₀ α β ε η).mp cross
+    exact ⟨α, β, ε, η, Δ, E, fun h => am h, fun h => bm h, ge, absorb, closed,
+      (reachMargin_detProcess_iff π M stepR G s₀ _).mpr margin⟩
+
+/-- At unit stride the full-block cross bound implies the one-step cross-restart bound. -/
+theorem BlockCross.crossRestart_id {α β : Nat → Nat} {ε η : Nat} {stepQ : Q → Q} {s₀ : S}
+    (h : BlockCross P π M id stepQ s₀ α β ε η) : CrossRestart P π M stepQ s₀ α ε :=
+  fun w₁ w₂ j u s s' a tr₁ tr₂ len step =>
+    (h w₁.length j w₁ w₂ u s (Nat.zero_add _) ((Nat.zero_add _).trans len) tr₁ tr₂).1
+      [a] s' (succ_sub_self _).symm (.cons step (.nil s'))
+
+/-- The one-step cross-restart bound gives the unit block cross bounds with excursion gain `id` and
+excursion slack `0`. -/
+theorem CrossRestart.blockCross_id {α : Nat → Nat} {ε : Nat} {stepQ : Q → Q} {s₀ : S}
+    (h : CrossRestart P π M stepQ s₀ α ε) : BlockCross P π M id stepQ s₀ α id ε 0 := by
+  intro k j w₁ w₂ u s h₁ h₂ tr₁ tr₂
+  have firstTime : w₁.length = k := (Nat.zero_add _).symm.trans h₁
+  have len : w₂.length = w₁.length + j :=
+    ((Nat.zero_add _).symm.trans h₂).trans (congrArg (· + j) firstTime.symm)
+  constructor
+  · intro w s' blockLen course
+    obtain ⟨a, step⟩ := single_step (blockLen.trans (succ_sub_self _)) course
+    exact h w₁ w₂ j u s s' a tr₁ tr₂ len step
+  · intro w u' short course
+    cases course with
+    | nil => exact Nat.le_refl _
+    | cons _ _ =>
+      exact absurd (Nat.lt_of_lt_of_le short (Nat.le_of_eq (succ_sub_self _)))
+        (fun lt => Nat.not_succ_le_zero _ (Nat.le_of_succ_le_succ lt))
+
+/-- A unit closing at some radius exists exactly when a singleton-family closing exists at unit
+stride. Composing with `laxCertifies_iff_blockRestartClosed` at `id` gives a relational criterion
+for existence at some radius. `unitCertifiesAt_iff_restartGfp` gives the criterion at a prescribed
+radius using the greatest fixed point of `BlockRestartOp P π M R id s₀ γ id 0 0`. -/
+theorem unitCertifiesAt_iff_certifies (P : Process S A) (R : Process Q B) (π : S → Q)
+    (M : SlackDist Q) (G : S → Prop) (s₀ : S) :
+    (∃ (sim : LaxSim P R π id M) (Δ : Nat), sim.UnitCertifiesAt G s₀ Δ) ↔
+      ∃ sim : LaxSim P R π id M, LaxSim.Certifies (fun _ : Unit => sim) G s₀ :=
+  ⟨fun ⟨sim, Δ, guardQ, K, cert, init, absorb, margin, epoch₀⟩ =>
+    ⟨sim.unitTight, guardQ, K, Δ, cert, init, fun _ => ⟨absorb, margin, epoch₀⟩⟩,
+    fun ⟨sim, _, _, Δ, cert, init, family⟩ =>
+      ⟨sim, Δ, sim.unitCertifiesAt_of_closing cert Δ (family ()).1 (family ()).2.1 (family ()).2.2 init⟩⟩
+
+/-- At unit stride and prescribed radius `Δ`, a closing exists exactly when macro reach has the guard margin
+at that radius and some monotone gain absorbs it, with every reached reading in the greatest
+fixed point of the unit block operator at its trace length. -/
+theorem unitCertifiesAt_iff_restartGfp (P : Process S A) (R : Process Q B) (π : S → Q)
+    (M : SlackDist Q) (G : S → Prop) (s₀ : S) (Δ : Nat) :
+    (∃ sim : LaxSim P R π id M, sim.UnitCertifiesAt G s₀ Δ) ↔
+      ReachMargin π M R G s₀ Δ ∧ ∃ γ : Nat → Nat,
+        (∀ {a b : Nat}, a ≤ b → γ a ≤ γ b) ∧ γ Δ ≤ Δ ∧
+        ∀ (w : List A) (s : S), Trace P s₀ w s →
+          Becoming.Kernel.Modal.Gfp (BlockRestartOp P π M R id s₀ γ id 0 0) (w.length, π s) := by
+  constructor
+  · intro ⟨sim, h⟩
+    refine ⟨h.reachMargin, fun r => sim.α r + sim.ε,
+      fun le => Nat.add_le_add_right (sim.α_mono le) sim.ε, ?_⟩
+    obtain ⟨_, _, _, _, absorb, _, epoch₀⟩ := h
+    have closed := sim.unitTight.blockRestartClosed epoch₀
+    exact ⟨absorb, fun w s tr => Becoming.Kernel.Modal.gfp_greatest closed.2 _
+      (closed.1 w s w.length tr (Nat.zero_add _))⟩
+  · intro ⟨margin, γ, mono, absorb, reached⟩
+    let E := Becoming.Kernel.Modal.Gfp (BlockRestartOp P π M R id s₀ γ id 0 0)
+    have closed : BlockRestartClosed P π M R id s₀ γ id 0 0 E := by
+      refine ⟨?_, Becoming.Kernel.Modal.gfp_postfixed (blockRestartOp_mono P π M R id s₀ γ id 0 0)⟩
+      intro w s k tr time
+      exact Eq.subst (motive := fun t => E (t, π s)) ((Nat.zero_add _).symm.trans time) (reached w s tr)
+    let sim := restartClosedSim P π M R (σ := id) (fun k => Nat.lt_succ_self k) s₀ γ id
+      (fun h => mono h) (fun h => h) (fun r => Nat.le_refl r) 0 0 E closed
+    exact ⟨sim, Reach R (π s₀), Reach R (π s₀),
+      ⟨fun _ h => h, fun _ _ _ step h => h.trans (.of_step step)⟩, .refl R _, absorb, margin,
+      ⟨[], rfl, .nil s₀⟩⟩
+
+/-- A macro trace may restart at `π u` when a fine trace `w` from `s₀` reaches `u` at block
+boundary `k`, with `σ 0 + w.length = σ k`. A macro trace `v` from that reading contributes its
+endpoint at block index `k + v.length`. -/
+def restartTraceEnds (P : Process S A) (π : S → Q) (R : Process Q B) (σ : Nat → Nat)
+    (s₀ : S) (p : Nat × Q) : Prop :=
+  ∃ (k : Nat) (w : List A) (u : S) (v : List B), σ 0 + w.length = σ k ∧
+    Trace P s₀ w u ∧ Trace R (π u) v p.2 ∧ k + v.length = p.1
+
+/-- At every restarted macro endpoint `(k, q)`, compare `q` with each fine state `s` reached
+at boundary `k`. For each full-block course from `s` to `s'`, some step from `q` ends at `q'` with
+`M.d (π s') q' ≤ α (M.d (π s) q) + ε`. Each shorter course from `s` to `u` satisfies
+`M.d (π u) q ≤ β (M.d (π s) q) + η`. -/
+def AllTraceRestart (P : Process S A) (π : S → Q) (M : SlackDist Q) (R : Process Q B)
+    (σ : Nat → Nat) (s₀ : S) (α β : Nat → Nat) (ε η : Nat) : Prop :=
+  ∀ p, restartTraceEnds P π R σ s₀ p →
+    BlockRestartOp P π M R σ s₀ α β ε η (fun _ => True) p
+
+/-- At any schedule, the all-traces bounds hold exactly when the family of all restarted macro
+trace endpoints is restart-closed for the same gains and slacks. -/
+theorem allTraceRestart_iff_blockRestartClosed {σ : Nat → Nat} {s₀ : S}
+    {α β : Nat → Nat} {ε η : Nat} :
+    AllTraceRestart P π M R σ s₀ α β ε η ↔
+      BlockRestartClosed P π M R σ s₀ α β ε η (restartTraceEnds P π R σ s₀) := by
+  constructor
+  · intro all
+    refine ⟨fun w s k tr time => ⟨k, w, s, [], time, tr, .nil _, rfl⟩, ?_⟩
+    intro ⟨k, q⟩ endpoint w s tr time
+    obtain ⟨block, excursion⟩ := all (k, q) endpoint w s tr time
+    refine ⟨?_, excursion⟩
+    intro v s' len course
+    obtain ⟨b, q', step, _, bound⟩ := block v s' len course
+    obtain ⟨j, start, u, path, clock, fine, macroTrace, index⟩ := endpoint
+    exact ⟨b, q', step, ⟨j, start, u, path ++ [b], clock, fine,
+      trace_append_iff.mpr ⟨q, macroTrace, .cons step (.nil q')⟩,
+      (congrArg (j + ·) (ListTests.length_append path [b])).trans (congrArg Nat.succ index)⟩, bound⟩
+  · intro closed
+    intro p endpoint
+    exact blockRestartOp_mono P π M R σ s₀ α β ε η _ _ (fun _ _ => trivial) p (closed.2 p endpoint)
+
 /-- **Live reach has courses of every length** (`traces_of_live`): if every state reached from
 `s₀` has a step (`live`), every reached state `u` has a course of every length `j`. By induction
-on `j`, extending the course by the step `live` gives at its end. -/
+on `j`, extending the course by the step `live` gives at its end. This supplies the fine courses
+used by `LaxSim.UnitCertifiesAt.orbitMargin` for a partial deterministic macro. -/
 theorem traces_of_live {P : Process S A} {s₀ : S}
     (live : ∀ (w : List A) (s : S), Trace P s₀ w s → ∃ (a : A) (s' : S), P.step s a s') :
     ∀ (j : Nat) (w : List A) (u : S), Trace P s₀ w u →
@@ -553,35 +947,12 @@ theorem traces_of_live {P : Process S A} {s₀ : S}
         ⟨v ++ [a], z', (ListTests.length_append v [a]).trans (congrArg (· + 1) hv),
           trace_append_iff.mpr ⟨z, trv, .cons st (.nil z')⟩⟩
 
-/-- **Every unit-stride lax simulation onto a deterministic step meets the cross-restart bound
-with its own gain and slack** (`LaxSim.crossRestart`), when its start is in its fine epoch at `0`
-(`epoch₀`) and every state reached from `s₀` has a step (`live`). No closing is used. A course of
-length `j` from `u` (`traces_of_live`) and `LaxSim.unit_chain` from `q := π u`, `r := 0` put
-`iterMap stepQ j (π u)` in the macro epoch at the time of `s`; `sim_block` at the one-letter
-course from `s`, at `r := M.d (π s) (iterMap stepQ j (π u))`, and `det` give the bound. -/
+/-- At unit stride, a lax simulation whose macro steps agree with `stepQ` satisfies the
+cross-restart bound with its own gain and slack if the start lies in its fine epoch. -/
 theorem LaxSim.crossRestart (sim : LaxSim P R π id M) (stepQ : Q → Q)
-    (det : ∀ q b q', R.step q b q' → q' = stepQ q) {s₀ : S} (epoch₀ : sim.Epoch 0 s₀)
-    (live : ∀ (w : List A) (s : S), Trace P s₀ w s → ∃ (a : A) (s' : S), P.step s a s') :
+    (det : ∀ q b q', R.step q b q' → q' = stepQ q) {s₀ : S} (epoch₀ : sim.Epoch 0 s₀) :
     CrossRestart P π M stepQ s₀ sim.α sim.ε :=
-  fun w₁ w₂ j u s s' a tr₁ tr₂ hlen step =>
-    match traces_of_live live j w₁ u tr₁ with
-    | ⟨v, _, hv, trv⟩ =>
-      have epU : sim.Epoch (0 + w₁.length) u := sim.epoch_trace epoch₀ tr₁
-      have c := sim.unit_chain stepQ det epU (sim.epoch_proj (0 + w₁.length) u epU)
-        (Nat.le_of_eq (M.refl (π u))) trv
-      have epQ : sim.EpochQ (0 + w₂.length) (Viability.iterMap stepQ j (π u)) :=
-        Eq.subst (motive := fun i => sim.EpochQ (0 + w₂.length) (Viability.iterMap stepQ i (π u))) hv
-          (Eq.subst (motive := fun t => sim.EpochQ t (Viability.iterMap stepQ v.length (π u)))
-            ((Nat.add_assoc 0 w₁.length v.length).trans
-              (congrArg (0 + ·) ((congrArg (w₁.length + ·) hv).trans hlen.symm)))
-            c.1)
-      match sim.sim_block (0 + w₂.length) s (Viability.iterMap stepQ j (π u))
-          (M.d (π s) (Viability.iterMap stepQ j (π u))) [a] s' (sim.epoch_trace epoch₀ tr₂) epQ
-          (Nat.le_refl _) (succ_sub_self (0 + w₂.length)).symm (.cons step (.nil s')) with
-      | ⟨b, q', st, _, d⟩ =>
-        Eq.subst
-          (motive := fun x => M.d (π s') x ≤ sim.α (M.d (π s) (Viability.iterMap stepQ j (π u))) + sim.ε)
-          (det _ b q' st) d
+  (sim.blockCross stepQ det epoch₀).crossRestart_id
 
 /-- **A unit-stride closing's margin covers the whole macro orbit** (`LaxSim.UnitCertifiesAt.orbitMargin`):
 for a unit-stride closing at `Δ` onto a process stepping deterministically by `stepQ` (`det`),
@@ -589,7 +960,8 @@ when every state reached from `s₀` has a step (`live`), every fine state withi
 `iterMap stepQ t (π s₀)` meets `G`. By induction on `t` the orbit point is in the certificate:
 a course of length `t` from `s₀` (`traces_of_live`) and `LaxSim.unit_chain` put it in the macro
 epoch at `t`, the step `live` gives at the course's end makes `sim_block` give a macro step from
-it, which `det` sends to the next orbit point, and the certificate keeps it. -/
+it, which `det` sends to the next orbit point, and the certificate keeps it. This covers a partial
+deterministic macro. For the total `detProcess stepQ`, the unit iff uses the reach margin directly. -/
 theorem LaxSim.UnitCertifiesAt.orbitMargin (sim : LaxSim P R π id M) (stepQ : Q → Q)
     (det : ∀ q b q', R.step q b q' → q' = stepQ q) {G : S → Prop} {s₀ : S} {Δ : Nat}
     (live : ∀ (w : List A) (s : S), Trace P s₀ w s → ∃ (a : A) (s' : S), P.step s a s')
@@ -621,92 +993,11 @@ theorem LaxSim.UnitCertifiesAt.orbitMargin (sim : LaxSim P R π id M) (stepQ : Q
               (cert.closed _ b _ st ih)) t
     fun t u hd => margin _ u (cert.within _ (orbitK t)) hd
 
-/-- A course of one letter is one step. -/
-private theorem single_step {P : Process S A} :
-    ∀ {s s' : S} {w : List A}, w.length = 1 → Trace P s w s' → ∃ a, P.step s a s'
-  | _, _, [_], _, .cons st (.nil _) => ⟨_, st⟩
-  | _, _, [], len, _ => absurd len (Nat.ne_of_lt Nat.zero_lt_one)
-  | _, _, _ :: _ :: _, len, _ =>
-    absurd len (Nat.ne_of_gt (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le _))))
-
-/-- **A unit-stride lax simulation built from cross-restart data** (`restartSim`): fine epochs the
-time-exact reach from `s₀` (`Epoch t s`: a course of length `t` from `s₀` to `s`); the macro epoch
-at `t` the orbits of `stepQ` restarted at earlier reached readings (`q = iterMap stepQ j (π u)`
-for `u` reached by `w` with `w.length + j = t`); the macro `detProcess stepQ`; gains `α`, `β := id`,
-slacks `ε`, `η := 0`. Its block field is `cross` at the one step of the block, with `α_mono`; its
-excursion is asked only of the empty course, as in `LaxSim.unitTight`. -/
-def restartSim (P : Process S A) (π : S → Q) (M : SlackDist Q) (stepQ : Q → Q) (s₀ : S)
-    (α : Nat → Nat) (α_mono : ∀ {a b : Nat}, a ≤ b → α a ≤ α b) (ε : Nat)
-    (cross : CrossRestart P π M stepQ s₀ α ε) : LaxSim P (detProcess stepQ) π id M where
-  strict k := Nat.lt_succ_self k
-  Epoch t s := ∃ w : List A, w.length = t ∧ Trace P s₀ w s
-  EpochQ t q := ∃ (w : List A) (j : Nat) (u : S), w.length + j = t ∧ Trace P s₀ w u ∧
-    q = Viability.iterMap stepQ j (π u)
-  epoch_step _ s a s' ep step :=
-    match ep with
-    | ⟨w, hw, tr⟩ =>
-      ⟨w ++ [a], (ListTests.length_append w [a]).trans (congrArg (· + 1) hw),
-        trace_append_iff.mpr ⟨s, tr, .cons step (.nil s')⟩⟩
-  epoch_proj _ s ep :=
-    match ep with
-    | ⟨w, hw, tr⟩ => ⟨w, 0, s, hw, tr, rfl⟩
-  α := α
-  β := id
-  α_mono h := α_mono h
-  β_mono h := h
-  β_ge_id r := Nat.le_refl r
-  ε := ε
-  η := 0
-  sim_block k s q r w s' ep epQ d hlen tr :=
-    match ep, epQ, single_step (hlen.trans (succ_sub_self k)) tr with
-    | ⟨w₂, hw₂, tr₂⟩, ⟨w₁, j, u, hj, tr₁, e⟩, ⟨a, step⟩ =>
-      ⟨(), stepQ q, rfl,
-        ⟨w₁, j + 1, u, congrArg (· + 1) hj, tr₁,
-          (congrArg stepQ e).trans (Viability.iterMap_succ_apply stepQ j (π u)).symm⟩,
-        Nat.le_trans
-          (Eq.subst (motive := fun x => M.d (π s') (stepQ x) ≤ α (M.d (π s) x) + ε) e.symm
-            (cross w₁ w₂ j u s s' a tr₁ tr₂ (hw₂.trans hj.symm) step))
-          (Nat.add_le_add_right (α_mono d) ε)⟩
-  excursion k s q r w₁ u _ _ d lt tr := by
-    cases w₁ with
-    | nil =>
-      cases tr with
-      | nil _ => exact d
-    | cons a rest =>
-      exact absurd (Nat.lt_of_lt_of_le lt (Nat.le_of_eq (succ_sub_self k)))
-        (fun h => Nat.not_succ_le_zero rest.length (Nat.le_of_succ_le_succ h))
-
-/-- **The built simulation closes** (`restartSim_certifiesAt`): from the cross-restart bound,
-absorption `α Δ + ε ≤ Δ` and the orbit margin at `Δ`, `restartSim` closes at `Δ`. The guard and
-the certificate are both the orbit of `stepQ` from `π s₀`, closed under `detProcess stepQ` by
-`iterMap_succ_apply`; the start is in its epoch by the empty course. -/
-theorem restartSim_certifiesAt (P : Process S A) (π : S → Q) (M : SlackDist Q) (stepQ : Q → Q)
-    {s₀ : S} (α : Nat → Nat) (α_mono : ∀ {a b : Nat}, a ≤ b → α a ≤ α b) (ε : Nat)
-    (cross : CrossRestart P π M stepQ s₀ α ε) {G : S → Prop} {Δ : Nat}
-    (absorb : α Δ + ε ≤ Δ) (margin : OrbitMargin π M stepQ G s₀ Δ) :
-    (restartSim P π M stepQ s₀ α α_mono ε cross).UnitCertifiesAt G s₀ Δ :=
-  ⟨fun q => ∃ t, q = Viability.iterMap stepQ t (π s₀),
-   fun q => ∃ t, q = Viability.iterMap stepQ t (π s₀),
-   ⟨fun _ held => held,
-    fun _ _ _ st ⟨t, e⟩ =>
-      ⟨t + 1, st.trans
-        ((congrArg stepQ e).trans (Viability.iterMap_succ_apply stepQ t (π s₀)).symm)⟩⟩,
-   ⟨0, rfl⟩,
-   absorb,
-   fun _ u ⟨t, e⟩ hd => margin t u (Eq.subst (motive := fun x => M.d (π u) x ≤ Δ) e hd),
-   ⟨[], rfl, .nil s₀⟩⟩
-
-/-- **The iff for unit lax closings onto a deterministic step** (`unitCertifiesAt_iff_crossRestart`),
-at unit stride, for the deterministic macro step `stepQ` (`detProcess stepQ`) and a fine process in
-which every state reached from `s₀` has a step (`live`): some unit-stride lax simulation onto
-`detProcess stepQ` closes at some `Δ` (`LaxSim.UnitCertifiesAt`), with epochs, gains, slacks and
-certificate free, exactly when there are a monotone `α`, an `ε` and a `Δ` with `α Δ + ε ≤ Δ`, the
-cross-restart bound (`CrossRestart`) and the orbit margin at `Δ` (`OrbitMargin`). `mp` is
-`LaxSim.crossRestart` and `LaxSim.UnitCertifiesAt.orbitMargin`; `mpr` is `restartSim` and
-`restartSim_certifiesAt`. -/
+/-- A unit-stride closing onto `detProcess stepQ` exists exactly when some monotone gain
+absorbs a radius `Δ` with slack `ε`, the one-step cross-restart bound holds, and the orbit
+margin holds at `Δ`. This is the unit-stride case of the deterministic block characterization. -/
 theorem unitCertifiesAt_iff_crossRestart (P : Process S A) (π : S → Q) (M : SlackDist Q)
-    (stepQ : Q → Q) (G : S → Prop) (s₀ : S)
-    (live : ∀ (w : List A) (s : S), Trace P s₀ w s → ∃ (a : A) (s' : S), P.step s a s') :
+    (stepQ : Q → Q) (G : S → Prop) (s₀ : S) :
     (∃ (sim : LaxSim P (detProcess stepQ) π id M) (Δ : Nat), sim.UnitCertifiesAt G s₀ Δ) ↔
       ∃ (α : Nat → Nat) (ε Δ : Nat), (∀ {a b : Nat}, a ≤ b → α a ≤ α b) ∧ α Δ + ε ≤ Δ ∧
         CrossRestart P π M stepQ s₀ α ε ∧ OrbitMargin π M stepQ G s₀ Δ :=
@@ -714,11 +1005,16 @@ theorem unitCertifiesAt_iff_crossRestart (P : Process S A) (π : S → Q) (M : S
     match h with
     | ⟨_, _, _, _, absorb, _, epoch₀⟩ =>
       ⟨sim.α, sim.ε, Δ, fun le => sim.α_mono le, absorb,
-        sim.crossRestart stepQ (fun _ _ _ st => st) epoch₀ live,
-        LaxSim.UnitCertifiesAt.orbitMargin sim stepQ (fun _ _ _ st => st) live h⟩,
-   fun ⟨α, ε, Δ, α_mono, absorb, cross, margin⟩ =>
-    ⟨restartSim P π M stepQ s₀ α α_mono ε cross, Δ,
-      restartSim_certifiesAt P π M stepQ α α_mono ε cross absorb margin⟩⟩
+        sim.crossRestart stepQ (fun _ _ _ st => st) epoch₀,
+        (reachMargin_detProcess_iff π M stepQ G s₀ Δ).mp h.reachMargin⟩,
+   fun ⟨α, ε, Δ, α_mono, absorb, cross, margin⟩ => by
+     have closed := cross.blockCross_id.blockRestartClosed
+     obtain ⟨sim, h⟩ := (unitCertifiesAt_iff_restartGfp P (detProcess stepQ) π M G s₀ Δ).mpr
+       ⟨(reachMargin_detProcess_iff π M stepQ G s₀ Δ).mpr margin, fun r => α r + ε,
+        fun le => Nat.add_le_add_right (α_mono le) ε, absorb,
+        fun w s tr => Becoming.Kernel.Modal.gfp_greatest closed.2 _
+          (closed.1 w s w.length tr (Nat.zero_add _))⟩
+     exact ⟨sim, Δ, h⟩⟩
 
 /-! ## With the macro free: the floor macro -/
 
@@ -726,8 +1022,8 @@ theorem unitCertifiesAt_iff_crossRestart (P : Process S A) (π : S → Q) (M : S
 the fine process keeps from `s₀` (`kept`), a unit-stride lax simulation onto the constant step
 `g` (`detProcess (fun _ => g)`) under the drop distance (`SlackDist.drop`, `d x y = y - x`):
 fine epochs the reach from `s₀`, macro epochs `g ≤ q`, gains `α _ := 0`, `β := id`, slacks
-`ε = η = 0`. Every fine step ends at a reached state, whose reading is at least `g`, so its drop
-below `g` is `0`. -/
+`ε = η = 0`. Every fine step from a state reachable from `s₀` ends at another reachable state,
+whose reading is at least `g`, so its drop below `g` is `0`. -/
 def LaxSim.floorSim (P : Process S A) (π : S → Nat) (g : Nat) (s₀ : S)
     (kept : Viability.Kernel P (fun s => g ≤ π s) s₀) :
     LaxSim P (detProcess (fun _ : Nat => g)) π id SlackDist.drop where
@@ -777,7 +1073,8 @@ theorem LaxSim.floor_unitCertifies (P : Process S A) (π : S → Nat) (g : Nat) 
 /-- **The restart law, relational** (`LaxSim.restart_relational`): for a lax simulation at unit
 stride onto any macro process `R` (deterministic or not), with the start in its fine epoch at `0`
 (`epoch₀`) and absorption `α Δ + ε ≤ Δ`, from every state `s` reached from `s₀` every course `v`
-to `s'` has a macro trace of length `v.length` from `π s` ending within `Δ` of `π s'`.
+to `s'` has a macro trace of length `v.length` from `π s` ending at a macro state `q` with
+`M.d (π s') q ≤ Δ`.
 `LaxSim.advance_blocks` at `σ = id` over `v.length` blocks from the epoch of `s`, at `q := π s`
 (`epoch_proj`) and `r := 0`; the remaining course is empty, and the iterated slack from `0` is
 at most `Δ` (`LaxSim.slack_le_of_absorb`). -/
@@ -800,6 +1097,109 @@ theorem LaxSim.restart_relational (sim : LaxSim P R π id M) {s₀ : S} (epoch�
     match w_rem, u, hz, trP, bound with
     | [], _, _, .nil _, bound => ⟨wR, q, hwR, trR, bound⟩
     | _ :: _, _, hz, _, _ => absurd hz (Naturals.succ_ne_zero _)
+
+end
+
+namespace LiveWitness
+
+/-- The process on natural numbers with no steps. -/
+def P : Process Nat Unit := ⟨fun _ _ _ => False⟩
+
+/-- Every macro step agrees with successor and the unit simulation closes for equality to zero
+at radius zero, yet the successor orbit violates the guard at time one. -/
+theorem live_needed :
+    (∀ q b q', P.step q b q' → q' = Nat.succ q) ∧
+    (∃ sim : LaxSim P P id id SlackDist.nat, sim.UnitCertifiesAt (fun u => u = 0) 0 0) ∧
+    ¬ OrbitMargin id SlackDist.nat Nat.succ (fun u => u = 0) 0 0 := by
+  have closed : BlockRestartClosed P id SlackDist.nat P id 0 id id 0 0 (fun _ => True) := by
+    refine ⟨fun _ _ _ _ _ => trivial, ?_⟩
+    intro ⟨k, q⟩ _ w s _ _
+    constructor
+    · intro v s' len course
+      obtain ⟨_, step⟩ := single_step (len.trans (succ_sub_self k)) course
+      exact False.elim step
+    · intro v u' _ course
+      cases course with
+      | nil => exact Nat.le_refl _
+      | cons step _ => exact False.elim step
+  let sim := restartClosedSim P id SlackDist.nat P (σ := id) (fun k => Nat.lt_succ_self k)
+    0 id id (fun h => h) (fun h => h) (fun r => Nat.le_refl r) 0 0 _ closed
+  have cert : Viability.Certificate P (fun q => q = 0) (fun q => q = 0) :=
+    ⟨fun _ held => held, fun _ _ _ step _ => False.elim step⟩
+  refine ⟨fun _ _ _ step => False.elim step, ⟨sim, _, _, cert, rfl, Nat.le_refl 0, ?_,
+    ⟨[], rfl, .nil 0⟩⟩, fun margin => Nat.noConfusion (margin 1 1 (Nat.le_refl 0))⟩
+  intro q u eq near
+  subst q
+  exact Nat.le_antisymm (Nat.le_trans (Nat.le_add_right u (0 - u)) near) (Nat.zero_le u)
+
+end LiveWitness
+
+namespace BranchWitness
+
+/-- Every fine step ends at seven. -/
+def P : Process Nat Unit := detProcess (fun _ => 7)
+
+/-- Five branches to six or seven. Six steps to ten, and seven and ten each step to themselves. -/
+def R : Process Nat Unit :=
+  ⟨fun q _ q' => ((q = 5 ∨ q = 7) ∧ q' = 7) ∨ (q = 5 ∧ q' = 6) ∨
+    ((q = 6 ∨ q = 10) ∧ q' = 10)⟩
+
+/-- The fine reading is at least five. -/
+def G (u : Nat) : Prop := 5 ≤ u
+
+/-- Starting from `5`, the fine process `P` has a unit-stride closing onto `R` at radius zero
+under `SlackDist.drop` for the guard `5 ≤ u`. No gains, slacks and radius jointly satisfy
+the all-traces bounds, absorption and the reach margin at that radius for this start and guard. -/
+theorem choice_needed :
+    (∃ sim : LaxSim P R id id SlackDist.drop, sim.UnitCertifiesAt G 5 0) ∧
+    ¬ ∃ (α β : Nat → Nat) (ε η Δ : Nat), α Δ + ε ≤ Δ ∧
+      AllTraceRestart P id SlackDist.drop R id 5 α β ε η ∧ ReachMargin id SlackDist.drop R G 5 Δ := by
+  let selected := fun q : Nat => q = 5 ∨ q = 7
+  have fine : Invariant P selected := fun _ _ _ step _ => .inr step
+  have floor : Invariant R G := by
+    intro q a q' step _
+    change 5 ≤ q'
+    rcases step with ⟨_, rfl⟩ | ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> decide
+  constructor
+  · apply (unitCertifiesAt_iff_restartGfp P R id SlackDist.drop G 5 0).mpr
+    refine ⟨?_, id, fun h => h, Nat.le_refl _, ?_⟩
+    · intro q u reach near
+      have held := floor.reach reach (Nat.le_refl 5)
+      exact Nat.le_trans held (le_of_sub_eq_zero (Nat.le_antisymm near (Nat.zero_le _)))
+    · intro w s tr
+      refine ⟨fun p => selected p.2, ?_, fine.trace tr (.inl rfl)⟩
+      intro ⟨k, q⟩ sel v y _ _
+      constructor
+      · intro path z len course
+        obtain ⟨_, step⟩ := single_step (len.trans (succ_sub_self k)) course
+        change z = 7 at step
+        subst z
+        exact ⟨(), 7, .inl ⟨sel, rfl⟩, .inr rfl, Nat.zero_le _⟩
+      · intro path z short course
+        cases course with
+        | nil => exact Nat.le_refl _
+        | cons _ _ =>
+          exact absurd (Nat.lt_of_lt_of_le short (Nat.le_of_eq (succ_sub_self k)))
+            (fun lt => Nat.not_succ_le_zero _ (Nat.le_of_succ_le_succ lt))
+  · intro ⟨α, β, ε, η, Δ, absorb, all, margin⟩
+    cases Δ with
+    | succ d =>
+      exact (by decide : ¬ 5 ≤ 4) (margin 5 4 (.refl R 5) (Nat.succ_le_succ (Nat.zero_le d)))
+    | zero =>
+      have endpoint : restartTraceEnds P id R id 5 (1, 6) :=
+        ⟨0, [], 5, [()], rfl, .nil _, .cons (.inr (.inl ⟨rfl, rfl⟩)) (.nil _), rfl⟩
+      have block := (all (1, 6) endpoint [()] 7 (.cons rfl (.nil _)) rfl).1
+      obtain ⟨_, q', step, _, bound⟩ := block [()] 7 rfl (.cons rfl (.nil _))
+      have forced : q' = 10 := by
+        rcases step with ⟨h | h, _⟩ | ⟨h, _⟩ | ⟨_, h⟩
+        · exact absurd h (by decide : (6 : Nat) ≠ 5)
+        · exact absurd h (by decide : (6 : Nat) ≠ 7)
+        · exact absurd h (by decide : (6 : Nat) ≠ 5)
+        · exact h
+      subst q'
+      exact (by decide : ¬ 3 ≤ 0) (Nat.le_trans bound absorb)
+
+end BranchWitness
 
 end Restart
 
@@ -830,7 +1230,7 @@ theorem swapQ_swapQ : ∀ c, swapQ (swapQ c) = c := by
           (congrArg (fun b => cond b 39 c) h₂)
       exact (congrArg swapQ hs).trans hs
 
-/-- **The macro `R` is `swapQ` squared**, everywhere (`R_square`). -/
+/-- Every step `R.step c b c'` ends at `c' = Viability.iterMap swapQ 2 c`. -/
 theorem R_square : ∀ c b c', R.step c b c' → c' = Viability.iterMap swapQ 2 c :=
   fun c _ _ st => st.2.trans (swapQ_swapQ c).symm
 
@@ -853,11 +1253,9 @@ theorem swap_unit_never_closes {B₁ : Type z} (R₁ : Process Nat B₁)
       (38, 0)
       (by decide : M.d (π₀ (38, 0)) (π₀ s₀) ≤ M.d (π₀ (40, 2)) (Viability.iterMap swapQ 1 (π₀ (39, 1)))))
 
-/-- **For the held fine step `swapQ`, stride two closes in the lax class; with the identity, the
-other square root of `R`, the unit stride closes** (`stride_needed_for_swap_step`): `R` is `swapQ`
-squared (`R_square`); `sim true` certifies at stride two with the data of `uniform`; and
-`narrowSim` certifies at unit stride (`narrow_unit_certifies`). With `swap_unit_never_closes`: a
-coarser stride is needed for the held fine step `swapQ`, and not for the coarse macro `R` held. -/
+/-- Every step of `R` agrees with two iterates of `swapQ` (`R_square`). For member `true`, the data
+of `uniform` certify `sim true` at stride two, and `narrowSim` certifies at unit stride for the
+identity step (`narrow_unit_certifies`). Both closings use `guardS` and start at `s₀`. -/
 theorem stride_needed_for_swap_step :
     (∀ c b c', R.step c b c' → c' = Viability.iterMap swapQ 2 c) ∧
     LaxSim.Certifies (fun _ : Unit => sim true) guardS s₀ ∧
@@ -943,7 +1341,7 @@ theorem cyc_trace : ∀ {t : Nat} {s s' : Nat × Nat} {w : List Unit},
     Viability.epochTrace (E := fun t s => s = cyc t)
       (fun ep step => (And.right step).trans (congrArg (fun v => next v ()) ep)) ep tr
 
-/-- The cycle has four points. -/
+/-- At every time `t`, `cyc t` is one of `(40, 0)`, `(39, 1)`, `(41, 2)` and `(40, 3)`. -/
 theorem cyc_cases : ∀ t, cyc t = (40, 0) ∨ cyc t = (39, 1) ∨ cyc t = (41, 2) ∨ cyc t = (40, 3)
   | 0 => .inl rfl
   | t + 1 =>
@@ -1049,6 +1447,23 @@ def gridSim : LaxSim P (detProcess stepR) π₀ σ₂ M where
 theorem grid_certifies : LaxSim.Certifies (fun _ : Unit => gridSim) guardS s₀ :=
   ⟨guardQ, Kg, 0, kgcert, .inl rfl, fun _ => ⟨Nat.le_refl 0, fun q u gq hd => floor q u.1 gq hd, rfl⟩⟩
 
+/-- At stride two, `gridSim` gives both cross bounds. The invariant `Kg` and the floor bound give
+the reach margin at `1`, hence the orbit margin at `1`. The cross bounds and reach margin certify
+the simulation rebuilt from the restarted orbits, using `Δ = 0`. -/
+theorem grid_restart :
+    ∃ c : BlockCross P π₀ M σ₂ stepR s₀ id id 0 1,
+      OrbitMargin π₀ M stepR guardS s₀ 1 ∧
+      LaxSim.Certifies (fun _ : Unit =>
+        restartClosedSim P π₀ M (detProcess stepR) gridSim.strict s₀ id id (fun h => h) (fun h => h)
+          (fun r => Nat.le_refl r) 0 1 (blockOrbits P π₀ σ₂ stepR s₀) c.blockRestartClosed) guardS s₀ := by
+  have cross := gridSim.blockCross stepR (fun _ _ _ step => step) (s₀ := s₀) rfl
+  have reach : ReachMargin π₀ M (detProcess stepR) guardS s₀ 1 :=
+    fun q u reached near => floor q u.1 (kgcert.kernel (.inl rfl : Kg (π₀ s₀)) q reached) near
+  exact ⟨cross, (reachMargin_detProcess_iff π₀ M stepR guardS s₀ 1).mp reach,
+    restartClosedSim_certifies P π₀ M (detProcess stepR) gridSim.strict id id
+      (fun h => h) (fun h => h) (fun r => Nat.le_refl r) 0 1 _ cross.blockRestartClosed
+      (Δ := 0) (Nat.le_refl 0) reach⟩
+
 /-- **No unit step agreeing with the held coarse macro at the start closes**
 (`root_unit_never_closes`): for every process `R₁` stepping deterministically by `stepQ`
 (`det₁`) with `iterMap stepQ 2 40 = stepR 40 = 41` (`root`, agreement at the start's reading only),
@@ -1076,9 +1491,9 @@ theorem root_unit_never_closes {B₁ : Type z} (R₁ : Process Nat B₁) (stepQ 
 traces of length `2` from `π₀ s₀ = 40` all end at `stepR 40 = 41` (`root`), no unit-stride lax
 simulation onto `R₁` closes in the sense of `LaxSim.UnitCertifiesAt`, at any radius and with any
 epochs, gains, slacks and certificate. `LaxSim.restart_relational` at the two-step course from
-`(40, 3)` to `(39, 1)` gives a macro trace of length `2` from `40` ending within `Δ` of `39`; by
-`root` it ends at `41`, so `2 ≤ Δ`, and the start's margin at that radius reaches `(38, 0)`, where
-`39 ≤ 38` fails. -/
+`(40, 3)` to `(39, 1)` gives a macro trace of length `2` from `40` ending at a macro state `c`
+with `M.d 39 c ≤ Δ`. By `root` it ends at `41`, so `2 ≤ Δ`, and the start's margin at that radius
+reaches `(38, 0)`, where `39 ≤ 38` fails. -/
 theorem root_relational_never_closes {B₁ : Type z} (R₁ : Process Nat B₁)
     (root : ∀ (wR : List B₁) (c : Nat), wR.length = 2 → Trace R₁ (π₀ s₀) wR c → c = stepR (π₀ s₀))
     (sim₁ : LaxSim P R₁ π₀ id M) (Δ : Nat) : ¬ sim₁.UnitCertifiesAt guardS s₀ Δ :=
@@ -1167,8 +1582,8 @@ theorem root_iter_never_closes (stepQ : Nat → Nat) (root : Viability.iterMap s
         absurd (o1.symm.trans ((congrArg stepQ o1).symm.trans root)) (by decide : (40 : Nat) ≠ 41)
       | D + 2, _, margin => Nat.lt_irrefl 38 (margin 0 (38, 0) (Nat.le_add_left 2 D))
 
-/-- **For the held coarse macro value at the start, stride two closes and no unit step agreeing
-with it does; with the macro free the unit stride closes** (`stride_needed_for_macro`): `gridSim`
+/-- **Stride two closes onto `detProcess stepR`, unit stride cannot close onto `detProcess rootQ`,
+and unit stride closes onto the constant floor step `39`** (`stride_needed_for_macro`): `gridSim`
 certifies at stride two onto `detProcess stepR` (`grid_certifies`); no unit-stride lax simulation
 onto `detProcess rootQ`, whose step iterated twice is `stepR` by definition, closes at any radius
 (`root_unit_never_closes`, which needs agreement with `stepR` only at `40`); and the constant

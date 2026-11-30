@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 0 | 0 | 3 | 0 | 1 of 3 |
+| 2 | 2 | 2 | 2 | 0 | 0 | 0 | 2 | 0 | 2 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -22,15 +22,8 @@ An independent line counts sayings that come from one another (translation, comm
 
 - *the original text is owed*  
   Isaiah, 43:18–19, 6th century BCE; text owed; saying `s-abrahamic-isa-new`, independent line 196
-  - **divergence**: "Behold, I am doing a new thing; now it springs forth ... I will make a way in the wilderness, rivers in the desert" (43:19): a new thing that comes with water given into a desert. It meets the law's consequence that a family new at every step rises, and under the first law each rise comes from the rest or across the family's boundary. — Isaiah names the giver: the LORD makes the new thing and puts rivers in the dry land, an agent the saying adds as causing the matter; and it commands not remembering the former things (43:18), a practice justified by that purpose. The law proves only where newness's gain must come from (no finite family closes over endless novelty); it names no giver and ranks old and new not at all. Read beside Qoheleth's "nothing new", the law says what each needs: a whole given nothing net returns and is not new at every step. (read by UR-L02 (Claude Opus))
-  - not read by a second reader
-
-#### abrahamic/hebrew-bible/wisdom
-
-- *the original text is owed*  
-  Ecclesiastes, 1:4–11, c. 4th–3rd century BCE; text owed; saying `s-abrahamic-eccl-recurring`, independent line 195
-  - **divergence**: Ecclesiastes 1:9-11: what has been is what will be and what has been done is what will be done; there is nothing new under the sun; of a thing said to be new, it already was in ages before us; there is no remembrance of those before, nor will there be of those to come among those who come after. It meets the record's fourth law, a consequence: for a whole that lists every condition once and that the rest gives nothing net from a step on, the whole stays within its stock, has two equal configurations from every step on, does not carry the count of its endless exchanges, and is not new at every step. — Read as plain general claims, the verses say that everything recurs, that nothing ever is new and that no one earlier is remembered. The account proves weaker forms under its premises: some configuration of such a whole returns from every step on, the whole is not new at every step, and it carries no unbounded record of its past; it leaves open that some configurations are visited for the first time and that some past is still carried, so the stronger claims are neither proved nor denied. The account adds why: novelty without end needs gain from the rest or across a boundary (fifth and sixth laws), so a whole given nothing cannot be new at every step. The verses before (1:4-8: generations going and coming, the sun, the wind and the rivers returning to their place, the sea not full) are other claims of the passage; the record does not read them. (read by UR-L03 (Claude Opus))
-  - not read by a second reader
+  - **divergence**: In Isaiah 43:19 the LORD announces one new thing and promises rivers in a dry place; insofar as this is read as a gain of water, the law identifies a net contribution to the rise, including the residual when the rest is counted. — Isaiah names the giver: the LORD makes the new thing and puts rivers in the dry land, an agent the saying adds as causing the matter; and it commands not remembering the former things (43:18), a practice justified by that purpose. The law proves only where newness's gain must come from (no finite family closes over endless novelty); it names no giver and ranks old and new not at all. Read beside Qoheleth's "nothing new", the law says what each needs: a whole given nothing net returns and is not new at every step. Version 7 re-read r-ur3-02: The speaker announces a particular new work and names the source of the desert rivers, while the stock law identifies a net giver when a level rises and requires no succession of unprecedented events for that conclusion. (read by UR-L02 (Claude Opus))
+  - **checked** by a second reader
 
 ### Sanskrit (`san`)
 

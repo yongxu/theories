@@ -104,6 +104,8 @@ Read with Henrich (2004), below the first rising cohort size the best tends to e
   - Preserved conditions: There are 2k+1 independent steps with fixed weights. Vanishing requires strict bias, and the half-share reading requires equal positive weights. [PassingOn.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean)
 - related, not a proved adapter: [mutation-and-the-balance-it-sets](mutation-and-the-balance-it-sets.md). The observable there is the share of carriers after reproduction. Here it is the maximum level among the learners.
 
+**Used by:** [a-holding-kept-all-along-a-line](a-holding-kept-all-along-a-line.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

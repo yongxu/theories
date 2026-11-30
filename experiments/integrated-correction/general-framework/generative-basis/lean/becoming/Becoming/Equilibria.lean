@@ -381,10 +381,10 @@ theorem acyclic_comes_to_equilibrium {next : P → P} (x : P) (rest : List P)
 /-- Where a list holds every profile and there is no improvement cycle, no path of as many improving
 steps as the list is long exists: its points would revisit one (`revisits_within`, the Prelude
 pigeonhole `LastChange.changes_lt` is built on), and the steps between would be a cycle.
-`changes_lt` counts the changes of an infinite run of any process; a finite path would first have to
-be clamped into such a run, so the pigeonhole is called directly here. The acyclic bound is thus
-reached twice, through `changes_lt` for courses (`acyclic_comes_to_equilibrium`) and through
-`revisits_within` for free paths. -/
+`LastChange.changes_lt` bounds a run's selected changes when the list holds every state of the run
+and no loop contains a change, as in `acyclic_comes_to_equilibrium`. Here only the first
+`l.length` steps of `path` are assumed improving, so the proof applies `revisits_within` to that
+prefix. -/
 theorem no_long_path {l : List P} (every : ∀ p, p ∈ l) (acyclic : ¬ ImprovementCycle dev better)
     (path : Nat → P) : ¬ ∀ k, k < l.length → Improves dev better (path k) (path (k + 1)) :=
   fun strict => match revisits_within l path (fun _ _ => every _) with
@@ -616,8 +616,9 @@ theorem unbounded_no_equilibrium :
       ∀ n, ¬ Equilibrium (fun (_ : Unit) (_ _ : Nat) => True) (byUtility fun _ n => n) n :=
   ⟨fun _ _ ⟨_, _, up⟩ => up, fun n eq => eq () (n + 1) trivial (Nat.lt_succ_self n)⟩
 
-/-- **Asked of every finite game with no improvement cycle, an equilibrium exists exactly under weak
-excluded middle.** One way is `exists_equilibrium_of_acyclic`. The other is the one-member game on
+/-- **That every game whose profiles are covered by a nonempty list and whose improvements have
+no cycle has an equilibrium is equivalent to weak excluded middle.** One way is
+`exists_equilibrium_of_acyclic`. The other is the one-member game on
 `Bool` ordered by the stock's witness `Opposed p` (as in `exists_undominated_iff_weakly`): the order is
 irreflexive and transitive, so there is no improvement cycle (`acyclic_of_order`), and `false` is an
 equilibrium exactly where `p` fails, `true` exactly where its failure is refuted. This repeats the
@@ -1156,7 +1157,8 @@ theorem takers_exact : ExactPotential dev utility takers := by
 /-- **Every exact potential is the number taking, up to a constant.** So every exact potential
 measures the number taking. Among generalized ordinal potentials this fails (`ordinal_not_takers`);
 what holds of the game itself is that every improving move adds exactly one taker
-(`improves_adds_taker`). The number taking is no member's good (`Weighting.Restraint.each_falls`). -/
+(`improves_adds_taker`). Both members receive less when both take than when both restrain
+(`Weighting.Restraint.each_falls`), although the number taking rises from zero to two. -/
 theorem every_exact_is_takers (Φ : Bool × Bool → Nat) (ex : ExactPotential dev utility Φ) :
     ∀ p, Φ p = takers p + Φ (false, false) :=
   have e1 : 3 + Φ (false, false) = 2 + Φ (true, false) := ex true (false, false) (true, false) ⟨rfl, rfl⟩
@@ -1174,8 +1176,9 @@ theorem every_exact_is_takers (Φ : Bool × Bool → Nat) (ex : ExactPotential d
   | (true, true) => ((Nat.zero_add _).symm.trans e3.symm).trans
       ((congrArg (1 + ·) htf).trans (Nat.add_assoc 1 1 _).symm)
 
-/-- **Every improving move adds exactly one taker**, with no potential chosen: taking raises each
-member's utility by one whatever the other does, and restraining lowers it by one. -/
+/-- **Every improving unilateral move adds exactly one taker.** For either member, switching from
+restraint to taking raises that member's own utility by one with the other act fixed. Switching
+back lowers it by one. -/
 theorem improves_adds_taker : ∀ p q, Improves dev (byUtility utility) p q → takers q = takers p + 1 := by
   intro p q imp
   rcases imp with ⟨i, d, up⟩
@@ -1192,8 +1195,9 @@ def skewPot : Bool × Bool → Nat
   | (false, true) => 5
   | (true, true) => 6
 
-/-- **A generalized ordinal potential need not be the number taking up to a constant**: `skewPot`
-rises along every improving move, yet differs from `takers` plus its value at both restraining.
+/-- **A generalized ordinal potential need not be the number taking up to a constant.** `skewPot`
+rises along every improving move. At `(false, true)` its value is `5`, while
+`takers (false, true) + skewPot (false, false)` is `1 + 0`.
 So the uniqueness of `every_exact_is_takers` holds among exact potentials only. -/
 theorem ordinal_not_takers : GenOrdinalPotential dev (byUtility utility) skewPot ∧
     skewPot (false, true) ≠ takers (false, true) + skewPot (false, false) := by

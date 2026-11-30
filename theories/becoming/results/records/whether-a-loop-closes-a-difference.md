@@ -87,6 +87,8 @@ An account of social viability Ren brought on 19 October 2026 lists eight constr
 - related, not a proved adapter: [where-two-courses-rejoin](where-two-courses-rejoin.md). There a difference closes only through a response; here which return laws close, keep or widen it.
 - related, not a proved adapter: [how-often-couplings-act](how-often-couplings-act.md). Parallel to Frequency's doubling at every return, with no instance theorem; here the count is of turns.
 
+**Used by:** [the-sign-of-a-loop-bounds-a-rings-return](the-sign-of-a-loop-bounds-a-rings-return.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

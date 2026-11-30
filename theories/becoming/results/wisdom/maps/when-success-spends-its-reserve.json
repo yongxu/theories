@@ -1,8 +1,8 @@
 {
  "record": "when-success-spends-its-reserve",
  "owner": "WD",
- "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
- "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md); updated by Codex for row WD after train TR-30M",
+ "checked_by": "Opus sessions for row WD, 1 December 2026, entry by entry against the Lean (tmp/wisdom-domains-2026-11-29/maps/SECOND-READ-1.md, SECOND-READ-2.md; for row WDL's laws, tmp/wisdom-domains-2026-11-29/wdl/SECOND-READ-MAPS.md); their fixes applied by row WD's session",
  "entries": [
   {
    "id": "capped-inflow-empties",
@@ -268,15 +268,16 @@
     "zh": "高度 H > 0 以下的自然数水平，以及一个步 g：它保持其中的次序（a ≤ b ≤ H 推出 g a ≤ g b），固定 0 与 H（g 0 = 0，g H = H），且不固定 H 以下的其他水平。阈值 θ 是 H 以下其运行在第 H 步不处于 0 的最小起点。起点 x 满足 x < θ。"
    },
    "proves": {
-    "en": "0 < θ ≤ H, and every start below θ is at 0 at step H. Where θ > 1, the starts 1 and θ − 1 are among them.",
-    "zh": "0 < θ ≤ H，且每个低于 θ 的起点在第 H 步处于 0。若 θ > 1，起点 1 与 θ − 1 都在其中。"
+    "en": "The threshold satisfies 0 < θ ≤ H. From every start below θ, the level is 0 at every step n ≥ H. If θ > 1 this includes the starts 1 and θ − 1.",
+    "zh": "阈值满足 0 < θ ≤ H。从每个低于 θ 的起点出发，每一步 n ≥ H 的水平均为 0。若 θ > 1，这包括起点 1 与 θ − 1。"
    },
    "extent": "every",
    "basis": "class",
    "declarations": [
     "Becoming.Reversal.two_rest_cost",
     "Becoming.Reversal.threshold",
-    "Becoming.Reversal.TwoRests"
+    "Becoming.Reversal.TwoRests",
+    "Becoming.Reversal.two_rest_stays"
    ],
    "witness": {
     "kind": "lean",
@@ -291,15 +292,16 @@
     "zh": "如 two-rests-low 中 H > 0 以下自然数水平上的步 g（保持次序，固定 0 与 H，无其他固定水平）、其阈值 θ，以及满足 θ ≤ x ≤ H 的起点 x。"
    },
    "proves": {
-    "en": "Every start from θ up to H is at H at step H; θ is the least such start.",
-    "zh": "自 θ 到 H 的每个起点在第 H 步处于 H；θ 是这样的最小起点。"
+    "en": "From every start θ ≤ x ≤ H the level is H at every step n ≥ H. The threshold θ is the least band start reaching H.",
+    "zh": "从每个满足 θ ≤ x ≤ H 的起点出发，每一步 n ≥ H 的水平均为 H。阈值 θ 是带内能达到 H 的最小起点。"
    },
    "extent": "every",
    "basis": "class",
    "declarations": [
     "Becoming.Reversal.two_rest_cost",
     "Becoming.Reversal.threshold",
-    "Becoming.Reversal.TwoRests"
+    "Becoming.Reversal.TwoRests",
+    "Becoming.Reversal.two_rest_stays"
    ],
    "witness": {
     "kind": "lean",
@@ -464,8 +466,8 @@
    "id": "threshold",
    "kind": "decides",
    "where": {
-    "en": "On a step with only two rests on its band (order kept, 0 and H fixed, no other fixed level, H > 0), a start up to H is at 0 at step H exactly where it is below the threshold θ, and at H otherwise.",
-    "zh": "在其带上只有两个静止处的步上（保持次序，固定 0 与 H，无其他固定水平，H > 0），H 以下的起点在第 H 步处于 0，恰当它低于阈值 θ；否则处于 H。"
+    "en": "For a step preserving order on 0 through H with H > 0 and exactly the two endpoints fixed, take any band start x and any time n ≥ H. The level is 0 exactly when x < θ and H exactly when θ ≤ x, where θ is the least band start reaching H.",
+    "zh": "设 H > 0，步在从 0 到 H 的带内保持次序，且恰以两端点为不动水平。任取带内起点 x 与时刻 n ≥ H，水平为 0 当且仅当 x < θ，为 H 当且仅当 θ ≤ x，其中 θ 是带内能达到 H 的最小起点。"
    },
    "form": "exactly-where",
    "separates": [
@@ -474,7 +476,8 @@
    ],
    "declarations": [
     "Becoming.Reversal.two_rest_cost",
-    "Becoming.Reversal.threshold"
+    "Becoming.Reversal.threshold",
+    "Becoming.Reversal.two_rest_stays"
    ]
   },
   {

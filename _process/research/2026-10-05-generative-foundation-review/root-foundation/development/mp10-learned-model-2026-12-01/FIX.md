@@ -1,0 +1,10 @@
+# Row MP10, round two: what the independent read found
+
+A separate reader found every statement right and nothing vacuous. Its findings (full text in `READ-1.log`, findings 2–5) ask for the following. Same folder, file, rules and build commands. The 21 statements stay as they are unless an item says otherwise; report any change exactly.
+
+1. **The wall says more at no cost.** In `delayed_impulse_wall`, add to the conclusion that the residual `(b ⋆ o) N` equals `1` (the proof already shows it). Its docstring: "for every monic `b` and every `N`, passing the first `N` residual checks alone does not give that `b` annihilates the sequence".
+2. **Join the two meanings of "least".** Add a corollary: under the signal bound of degree `d`, there is a monic `b` with `natDegree ≤ d`, passing the `d` residual checks of the record of the first `2d` samples, such that for every `p`, `b ∣ p ↔ p ⋆ o = 0` (so the record determines the generator of the signal's annihilator ideal). Route: `exists_least_passing`, `annihilates_of_check`, `recordResidual_eq`, `least_dvd_iff_annihilates` (a global monic annihilator of degree greater than `d` has degree greater than the witness). If `least_dvd_iff_annihilates` uses `b.Monic` only through `b ≠ 0`, leave its statement unless weakening the premise is free; say what you did.
+3. **A proper orbit span.** Add: with `ObservableOnOrbit S Γ w` only (no spanning premise), `p ⋆ o = 0 ↔ aeval (S.restrict (cyclicSpan_invariant S w)) p = 0` (through `orbit_annihilates_iff_start` and `aeval_cyclic_restrict_eq_zero_iff`). Also state the directions that need no premise: `aeval S p w = 0 → p ⋆ o = 0` and `aeval S p = 0 → p ⋆ o = 0`.
+4. **The header.** "If the passing candidate is monic and has positive degree, adding its error-driven companion makes the augmented controller carry the model"; and say the check is `d` residuals computed from the first `2d` samples. Mention items 1–3.
+
+Append "Round two" to `lane/REPORT.md` and give it as your final answer: new or changed declarations with full statements and one line on each proof; items 1–4 done / done differently / not done; the last `./build.sh l --audit`; doubts.

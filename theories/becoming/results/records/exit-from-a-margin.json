@@ -84,18 +84,18 @@
       "kind": "non-implication"
     },
     {
-      "en": "That a level leaves every margin in time: a balanced walk recurs, which is not proved here.",
-      "zh": "水平终将离开每一边距：平衡之游走复返，此处未证。",
+      "en": "That a level with balanced steps of unequal size (+q weighted p, −p weighted q) leaves every margin in time: a balanced walk recurs, which is not proved here; at unit steps of equal weight it is a-balanced-margin-runs-out-in-time (BalancedRuin.ruin_in_time).",
+      "zh": "步长不等而平衡之水平（+q 权 p，−p 权 q）终将离开每一边距：平衡之游走复返，此处未证；单位等权之步，见 a-balanced-margin-runs-out-in-time（BalancedRuin.ruin_in_time）。",
       "kind": "correspondence"
     },
     {
-      "en": "A level whose rises and falls do not balance, more than two values, or steps that are not independent.",
-      "zh": "升降不平衡之水平、多于二值，或不独立之步。",
+      "en": "A level whose rises and falls do not balance, more than two values, or steps that are not independent; for unit steps weighted p and q, the share ever reaching the need is at most (q/p)^m at every horizon (a-balanced-margin-runs-out-in-time, BalancedRuin.drift_bound).",
+      "zh": "升降不平衡之水平、多于二值，或不独立之步；以 p、q 加权之单位步，任何时域内曾达需要之份额至多 (q/p)^m（a-balanced-margin-runs-out-in-time，BalancedRuin.drift_bound）。",
       "kind": "scope"
     },
     {
-      "en": "Exponential exit bounds: one on ending fallen follows from concentrated; one within the horizon needs its maximal form.",
-      "zh": "指数之离开界：终于降者由 concentrated 得之；其内者须其极大形式。",
+      "en": "Exponential exit bounds: one on ending fallen follows from concentrated; one within the horizon needs its maximal form, which for unit steps under drift is (q/p)^m (BalancedRuin.drift_bound).",
+      "zh": "指数之离开界：终于降者由 concentrated 得之；其内者须其极大形式，对漂移下之单位步即 (q/p)^m（BalancedRuin.drift_bound）。",
       "kind": "scope"
     },
     {
@@ -198,6 +198,20 @@
         "en": "T6's seen half for a condition's own end, in the periphery; here, a dependent's need, given the weighting.",
         "zh": "T6 可见之半于条件自身之终，在外围；此处为依赖者之需要，给定权重。"
       }
+    },
+    {
+      "id": "a-balanced-margin-runs-out-in-time",
+      "detail": {
+        "en": "At unit steps of equal weight, the lower side this record's bound lacks: the share never reaching the need tends to zero, counted exactly by reflection (the complement of what fallsWithin_bound bounds, a reading).",
+        "zh": "单位等权之步，此记录之界所缺之下侧：从未达需要之份额趋于零，由反射精确计数（即 fallsWithin_bound 所界者之补，为一种读法）。"
+      }
+    },
+    {
+      "id": "a-holding-kept-all-along-a-line",
+      "detail": {
+        "en": "At the unit tie, keeping a holding all along is the negation of fallsWithin on the course with its steps swapped (KeptAllAlong.kept_iff_not_falls), so fallsWithin_bound gives a finite-horizon floor on keeping.",
+        "zh": "单位平局之时，始终保有一份所持，即步互换之历程上 fallsWithin 之否定（KeptAllAlong.kept_iff_not_falls），故 fallsWithin_bound 给出保有之有限时域下界。"
+      }
     }
   ],
   "references": [
@@ -273,7 +287,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
+      "sha256": "edd16d29c314973f9a085cd7ae49f3366d0ade5d89d978916e1dc152336d76d9",
       "declarations": []
     }
   ],
@@ -297,6 +311,10 @@
     {
       "en": "26 October 2026: added (UE2), the exit from a margin and the record law; study section 412.",
       "zh": "2026年10月26日：新增（UE2），离开边距与记录之律；研究第 412 节。"
+    },
+    {
+      "en": "1 December 2026, rows FW6 and FW8: three does_not_show lines narrowed to what is still not proved, after a-balanced-margin-runs-out-in-time proved ruin in time at unit steps of equal weight and the drift bound (q/p)^m; related links to it and to a-holding-kept-all-along-a-line. The statement and laws are unchanged.",
+      "zh": "2026年12月1日，FW6 与 FW8 行：a-balanced-margin-runs-out-in-time 证明单位等权之步终将破产及漂移界 (q/p)^m 之后，三条 does_not_show 收窄为仍未证者；加与之及 a-holding-kept-all-along-a-line 之 related。陈述与律不变。"
     }
   ]
 }

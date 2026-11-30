@@ -125,4 +125,4 @@ Aliases: `LayerJoins.all_pairs_joint_iff_linearIndependent`, `LayerJoins.allPair
 
 </details>
 
-Documentary review UTC: `2026-11-30T20:13:32+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T21:32:51+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

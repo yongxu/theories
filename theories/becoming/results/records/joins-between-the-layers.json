@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T12:06:16+00:00",
+  "reviewed_at_utc": "2026-11-30T21:32:51+00:00",
   "statement": {
-    "en": "What a finite stochastic system surely keeps is fixed by the relational kernel of its support. A sharp effect has a joint table with another exactly where they commute. The integer square's lines are its jointly measurable pairs. The classical model is the diagonal states."
+    "en": "What a finite stochastic system surely keeps is fixed by the relational kernel of its support. A sharp effect has a joint table with another exactly where they commute. The integer square's lines are its jointly measurable pairs. In the chosen basis the diagonal density states are exactly the embedded finite distributions."
   },
   "laws": [
     {
@@ -23,14 +23,15 @@
       ]
     },
     {
-      "en": "On the finite-dimensional quantum base-norm space, a Hermitian idempotent effect and any effect have a joint table exactly when the matrix of the first commutes with the matrix representing the second. A positive matrix below a Hermitian idempotent is absorbed by it on both sides. Both directions read a joint table as four positive semidefinite matrices summing to the two Riesz matrices and their complements, the finite-dimensional model's equivalence.",
+      "en": "On the finite-dimensional quantum base-norm space, a Hermitian idempotent effect and any effect have a joint table exactly when the matrix of the first commutes with the matrix representing the second. A positive matrix below a Hermitian idempotent is absorbed by it on both sides. Commuting matrices give a positive product table. Conversely, absorption applied to the cells of any positive joint table gives commutation with the sharp effect.",
       "declarations": [
         "LayerJoins.sharp_effect_joint_iff_commute_all",
         "LayerJoins.sharp_effect_joint_iff_commute",
         "LayerJoins.sharp_joint_iff_commute",
         "LayerJoins.below_sharp_absorbed",
         "LayerJoins.effect_eq_effectOfMatrix",
-        "OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table"
+        "OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table",
+        "LayerJoins.commuting_effects_joint"
       ]
     },
     {
@@ -64,7 +65,7 @@
       ]
     },
     {
-      "en": "In the finite-dimensional quantum model, an effect has a joint table with every computational-basis projector exactly when its matrix is diagonal. Two diagonal effects have a joint table, so a family holding the basis projectors is pairwise compatible exactly when every member is diagonal. Every pair of effects is compatible exactly when the index type has at most one element.",
+      "en": "In the finite-dimensional quantum model, an effect has a joint table with every computational-basis projector exactly when its matrix is diagonal. Diagonal effects commute and therefore have a joint table, so a family holding the basis projectors is pairwise compatible exactly when every member is diagonal. Every pair of effects is compatible exactly when the index type has at most one element.",
       "declarations": [
         "LayerJoins.joint_with_basis_iff_diagonal",
         "LayerJoins.diagonal_effects_joint",
@@ -95,7 +96,11 @@
       "kind": "non-implication"
     },
     {
-      "en": "On a general base-norm space it is not shown that pairwise compatible effects make the state space a simplex. The statement on pairwise compatibility is proved in the quantum model and in one basis.",
+      "en": "In the finite quantum model, every pair of effects has a joint table if and only if the index type has at most one element. For a family containing every computational-basis projector, every pair in the family has a joint table if and only if every member is diagonal in that basis. The record pairwise-tables-and-independent-generating-points characterizes when every pair of effects has a joint table on a finite-dimensional real base-norm space with a dual-closed positive cone and bounded states. Its characterization by equivalence to a finite classical model covers only finite dimension.",
+      "kind": "scope"
+    },
+    {
+      "en": "The basis-family criterion concerns a specified family of quantum effects. The whole-space equivalence with a finite classical model assumes finite dimension, a dual-closed cone and bounded states.",
       "kind": "scope"
     },
     {
@@ -138,7 +143,7 @@
     "en": "Each of the five modules has a verification receipt recording its compiled declarations, source hash and axiom dependencies: Lean's three standard axioms, and none for the classical statement at a point. One independent reader, who wrote none of the modules, read every headline statement against the definitions it rests on."
   },
   "next_delta": {
-    "en": "Prove on a general base-norm space that pairwise compatible effects make the state space a simplex, and derive the two-level incompatibility theorem of the operator model from the commutation law."
+    "en": "Extend the whole-space classification beyond its finite-dimensional hypotheses, and derive the two-level incompatibility theorem of the operator model from the sharp commutation law."
   },
   "correspondence": {
     "en": "Kochen and Specker (1967) for the theorem; Mermin (1990) and Peres (1990) for the square. That a projection and an effect are jointly measurable exactly under commutation, and that almost-sure invariance of a finite Markov chain depends on its support graph alone, are standard results, cited here from recollection with no source read in the repository. The fronts call the three sides L1, L2 and L3. The statement at a point of a classical model is a recognition: respecting the possibilities there is a global assignment."
@@ -182,12 +187,19 @@
       }
     }
   ],
-  "related": [],
+  "related": [
+    {
+      "id": "pairwise-tables-and-independent-generating-points",
+      "detail": {
+        "en": "The whole-space equivalence has explicit cone and unit hypotheses."
+      }
+    }
+  ],
   "references": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
       "role": "proof",
-      "sha256": "49367aa7afb98bc4f695dfc0da423df724498a1ff613fbfa8ebb40a68b2803b9"
+      "sha256": "af7f7ee7864d884701ef3f81daf06805451cbace9464c4b83cb09d16637ae2a0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
@@ -208,14 +220,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
       "role": "proof",
-      "sha256": "247b77d800a65713864d70e59fc54d4381a309bfa13739db51a8e3e30434e88c",
+      "sha256": "db1a4785d77b948f2e27389333a76b39f9cd19036a6f49c002bda1d96c354897",
       "declarations": [
         "LayerJoins.below_sharp_absorbed",
         "LayerJoins.sharp_effect_joint_iff_commute",
         "LayerJoins.sharp_joint_iff_commute",
         "LayerJoins.effect_eq_effectOfMatrix",
         "LayerJoins.sharp_effect_joint_iff_commute_all",
-        "LayerJoins.projZ0_mul_projXPlus_ne"
+        "LayerJoins.projZ0_mul_projXPlus_ne",
+        "LayerJoins.commuting_effects_joint"
       ]
     },
     {
@@ -252,7 +265,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
       "role": "proof",
-      "sha256": "1a9b3af55eba6ff134a9bfced633ce263cda91b1b55099c070aeeff05b43673a",
+      "sha256": "95e4fd84469f5c6886d7a3228f42aee3d31cc7d23e85835f7da3215763155379",
       "declarations": [
         "LayerJoins.diagonal_effects_joint",
         "LayerJoins.joint_with_basis_iff_diagonal",
@@ -298,33 +311,33 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
       "role": "receipt",
-      "sha256": "e3a43758419875f20afc1c42fdb3c1811cba54b577220e65036632f31f5f58e6"
+      "sha256": "8ff887ed36b5ef5666bdb070031c9451acb81960c4ed830f0d4b314e47d19451"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
       "role": "receipt",
-      "sha256": "f6b10261beeb2a1cf3e6b2a8d3bccc9b6bec91cc260db58ba09fb130cd667bb2"
+      "sha256": "05de00346b4fd4683eb29390908c1fd6f571a32d32a568bf986e1055b88e35c5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
       "role": "receipt",
-      "sha256": "d22ae308632f88c69e2e53b3d676e3c64fd2ae14bd638d97836e235faa92ac0b"
+      "sha256": "72441eedd47b8ce0572e8387d3f7d5c95b125961e470df63c69fcb2c85a0b84d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
       "role": "receipt",
-      "sha256": "2694e757db562da8994b4f51ab92e3c32862d1410e904823a20f7eecebff1da4"
+      "sha256": "ade14ba6cf6163c9d23435960bfecdf1d9214671e7d815349f010b84a5af527e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
       "role": "receipt",
-      "sha256": "5bd4101cb6e09da93793f0400124c339d93fb2521dd8b774931d293be55001bf"
+      "sha256": "e66786eda13bfc0a749f1ebf1e3485657653f48416689b9fbe8f11f83f6ee31f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "a0eec41d093d60c9a2758092e4fff5dbd33bed3982e5e2bb2eb8404e4d00e59b"
+      "sha256": "d0126412d2c455e940deb4c4ad7a6d0cfe7a52ca5c1ebe682f5282d1fee85215"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/layer-joins-2026-11-30/README.md",

@@ -1,0 +1,52 @@
+{
+  "tree": "/Users/ren/theories/.claude/worktrees/mp11-owed-20261201/tmp/mp11/read-c-overlay",
+  "build_dir": "/Users/ren/theories/.claude/worktrees/mp11-owed-20261201/tmp/mp11/read-c-build",
+  "modules": 71,
+  "ran": [
+    "Becoming.Hysteresis",
+    "BecomingHysteresisAxiomAudit",
+    "BecomingHysteresisSignatures",
+    "Becoming.Correlation",
+    "BecomingCorrelationAxiomAudit",
+    "BecomingCorrelationSignatures",
+    "Becoming.WebEnsembles",
+    "BecomingWebEnsemblesAxiomAudit",
+    "BecomingWebEnsemblesSignatures",
+    "Becoming.Hysteresis.PreludeOnly",
+    "Becoming.Correlation.PreludeOnly",
+    "Becoming.WebEnsembles.PreludeOnly"
+  ],
+  "reused": 136,
+  "unclean": [],
+  "audits": {
+    "Becoming.Hysteresis": {
+      "theorems": 69,
+      "declarations": 88,
+      "with_axioms": {}
+    },
+    "Becoming.Correlation": {
+      "theorems": 44,
+      "declarations": 53,
+      "with_axioms": {}
+    },
+    "Becoming.WebEnsembles": {
+      "theorems": 42,
+      "declarations": 52,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.Hysteresis": 1.238,
+    "BecomingHysteresisAxiomAudit": 0.857,
+    "BecomingHysteresisSignatures": 1.072,
+    "Becoming.Correlation": 4.492,
+    "BecomingCorrelationAxiomAudit": 1.338,
+    "BecomingCorrelationSignatures": 3.221,
+    "Becoming.WebEnsembles": 1.016,
+    "BecomingWebEnsemblesAxiomAudit": 1.034,
+    "BecomingWebEnsemblesSignatures": 1.195,
+    "Becoming.Hysteresis.PreludeOnly": 1.714,
+    "Becoming.Correlation.PreludeOnly": 0.932,
+    "Becoming.WebEnsembles.PreludeOnly": 0.926
+  }
+}

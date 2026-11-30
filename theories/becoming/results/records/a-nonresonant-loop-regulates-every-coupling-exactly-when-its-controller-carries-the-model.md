@@ -80,6 +80,8 @@ Reading [AI]. Francis and Wonham (1975, Applied Mathematics and Optimization 2; 
 - **formal-reuse**: [regulation-under-every-coupling-forces-the-exosystem-into-the-controller](regulation-under-every-coupling-forces-the-exosystem-into-the-controller.md). The proof of RobustInternalModel.annihilator_of_run_errors applies RobustInternalModel.annihilator_transfer to regulation obtained from regulates_iff_run_errors.
 - related, not a proved adapter: [a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes](a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes.md). Reading [AI]. The run characterization uses that record's shift on output sequences and its generation lemma; that record's single course is replaced here by the unique invariant course that nonresonance gives for every coupling.
 
+**Used by:** [a-controller-comes-to-carry-the-model-by-growing-an-error-driven-copy-learned-within-a-bound](a-controller-comes-to-carry-the-model-by-growing-an-error-driven-copy-learned-within-a-bound.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

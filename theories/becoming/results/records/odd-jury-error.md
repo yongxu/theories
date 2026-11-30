@@ -83,7 +83,7 @@ Condorcet’s jury theorem in counting weights, alongside the three-voter prefer
 - related, not a proved adapter: [copied-witnesses-change-nothing](copied-witnesses-change-nothing.md). The deterministic witness result also requires the same support and fault memberships.
 - related, not a proved adapter: [reviewers-count-by-independent-causes](reviewers-count-by-independent-causes.md). A common cause can defeat a ready roster. The copy and mixture witnesses distinguish two forms of dependence.
 
-**Used by:** [best-skill-under-independent-copying](best-skill-under-independent-copying.md)
+**Used by:** [best-skill-under-independent-copying](best-skill-under-independent-copying.md) · [verdicts-heard-in-turn-leave-a-floor-of-error](verdicts-heard-in-turn-leave-a-floor-of-error.md)
 
 <a id="sources--来源"></a>
 ### Sources

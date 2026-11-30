@@ -31,3 +31,7 @@ and, while the round's claim waited on the landing queue:
 *What the session did (AI-written).* It proved that statement for a finite-dimensional base-norm space whose cone is its own double dual and whose states are bounded, with the cone over a disc as a case, and reported that the positive semidefinite cone of a quantum system had not been checked against the two premises. On 1 December 2026 Ren said:
 
 > Now prove it for the quantum positive semidefinite cone, but token is a bit low - use gpt astra for most of the work
+
+*What the session did (AI-written).* It proved the statement for the quantum positive semidefinite cone (row SX's fourth round, landed in train TR-30M) and closed row SX. Asked whether this part of the map was at its end, it answered that the finite-dimensional question is closed and named what is not: infinite dimension, families beyond pairs and how much incompatibility, and the join of the core's absence of a global assignment with joint tables; and that the canonical map's §3.3 note still said the general statement was not proved. Ren answered:
+
+> Yes, update §3.3

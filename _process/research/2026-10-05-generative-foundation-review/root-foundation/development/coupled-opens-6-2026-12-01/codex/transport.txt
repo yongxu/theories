@@ -1,0 +1,33 @@
+**Done.** `PathLaxSim.compTransport` composes two path simulations when the projected lower path satisfies the transport inequality. The composite has boundary slack `sim₂.ε + μ₂ Δ₁` and excursion slack `sim₂.η + (μ₂ (sim₁.β Δ₁ + sim₁.η) + ρ)`.
+
+The design includes an evaluated instance beyond coarsen-after-comp. Its stride-six macro step flips a Boolean, and its excursion error is zero at every offset from a matched start. Exhausting all four Boolean unit maps shows that none has this flip as its sixth iterate. The finite example is documented in the design. Lean verifies the general construction. [DESIGN.md](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/DESIGN.md)
+
+**Declaration changes.** Added three public declarations under `PathLaxSim` — `advance_blocks`, `compBound`, and `compTransport`. A byte comparison found identical signatures for all **104 original public declarations** and all **33 retained private declarations**. All seven new public and private signatures match the design verbatim. [MultiScaleViability.lean](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/becoming/Becoming/MultiScaleViability.lean)
+
+| Existing declaration | Body change |
+|---|---|
+| `LaxSim.advance_blocks` | Calls `PathLaxSim.advance_blocks` at `sim.toPath`. |
+| `PathLaxSim.compOf` | Calls `compBound` using the projected grid point as its pivot. |
+| `LaxSim.compPath` | Calls `compTransport` with a constant lower path. |
+| `LaxSim.comp` | Calls `compPath` with a constant upper path. `comp_toPath` remains byte-identical, including `rfl`. |
+| `LaxSim.compAdditive` | Uses the shared block and excursion decompositions with its original tight bounds. |
+| Private `LaxSim.compOf` | Absorbs the former `compOfPath` body and uses `PathLaxSim.toLax`. |
+
+The other private replacements were `path_comp_excursion_sum` → `path_comp_distance`, `LaxSim.macro_block_bound` → `PathLaxSim.macro_block_bound`, and the two `LaxSim.macro_excursion_{place,split}` helpers → one `PathLaxSim.macro_excursion_split` that retains the exact remainder equation.
+
+**Build and audit.** The first queued build compiled all six requested targets with the five importers unchanged. Its JSON reports `modules: 84`, 28 steps run, `reused: 152`, and `unclean: []`. All six targets report `with_axioms: {}` across 388 declarations, including 107 in `MultiScaleViability`. [build-1.log](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/build-1.log)
+
+The environment audit inspected 340 constants. Its only `AXIOMS` lines were the three admitted generated cases. [EnvAudit.lean](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/EnvAudit.lean) · [envaudit.log](/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/envaudit.log)
+
+```text
+AXIOMS Becoming.SlackDist.mk.injEq [propext]
+AXIOMS Becoming.LaxSim.mk.injEq [propext]
+AXIOMS Becoming.PathLaxSim.mk.injEq [propext]
+```
+
+No design falsifier fired. I followed the final CL6 transport assignment where it conflicted with the earlier CL5 stride template. The five linked files are the complete overlay deliverables.
+
+── cx · ok · session 01a22e3b-bdfd-74a0-b589-a65176b54ddf · gpt-6.2-astra/high · bypass (mirrors Claude) · 426s · 2213.2k tokens · 34 cmds
+changed: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl6/transport/DESIGN.md
+continue: cx -r 01a22e3b-bdfd-74a0-b589-a65176b54ddf "…"
+log: /Users/ren/.cache/cx/runs/20261201-035316-82832

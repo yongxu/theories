@@ -192,7 +192,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
       "role": "proof",
-      "sha256": "89f802df085c8ded706b2baf8fa69b92e66435b3e4a08eb0366294761aadaafb",
+      "sha256": "fbd33db5a450c4c9c8fe3eedc2aa78a99b184a51b4a90f08a575e4e6dd96927f",
       "declarations": [
         "Becoming.Representation.Perron.step",
         "Becoming.Representation.Perron.step_pow",
@@ -260,7 +260,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
       "role": "receipt",
-      "sha256": "990220ca9d36d6995221886e525f31edaaf2bcba1b12a5ff400498502a740828",
+      "sha256": "3e6516b8096903dedd4cef55360c7a9d66e11e2a5ebe9f6f60efae381b1ee8e5",
       "declarations": []
     },
     {

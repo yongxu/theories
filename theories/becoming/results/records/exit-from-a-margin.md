@@ -28,9 +28,9 @@
 ## Does not show
 
 - That the exit bound is the free-energy principle's quantity: it is the unregulated case a reading of persisting is measured against, void from n = m·m/(p·q), and gives that principle's containment no third part.
-- That a level leaves every margin in time: a balanced walk recurs, which is not proved here.
-- A level whose rises and falls do not balance, more than two values, or steps that are not independent.
-- Exponential exit bounds: one on ending fallen follows from concentrated; one within the horizon needs its maximal form.
+- That a level with balanced steps of unequal size (+q weighted p, −p weighted q) leaves every margin in time: a balanced walk recurs, which is not proved here; at unit steps of equal weight it is a-balanced-margin-runs-out-in-time (BalancedRuin.ruin_in_time).
+- A level whose rises and falls do not balance, more than two values, or steps that are not independent; for unit steps weighted p and q, the share ever reaching the need is at most (q/p)^m at every horizon (a-balanced-margin-runs-out-in-time, BalancedRuin.drift_bound).
+- Exponential exit bounds: one on ending fallen follows from concentrated; one within the horizon needs its maximal form, which for unit steps under drift is (q/p)^m (BalancedRuin.drift_bound).
 - The surprisal bound where m·m ≤ n·p·q, where it says nothing.
 - A break at margin m: standing at the need is supported, and a break is reaching it from m + 1.
 - T6's invisible half: that a record not holding the level bounds nothing.
@@ -66,8 +66,10 @@ Kolmogorov's maximal inequality (1928), restated in counting form for a balanced
 - related, not a proved adapter: [drift-offspring-sampled](drift-offspring-sampled.md). The binomial means, from which the level's balance is arithmetic; not an inference edge.
 - related, not a proved adapter: [margin-of-a-regime](margin-of-a-regime.md). The margin vocabulary; the regime's point of no return, where giving reads the level, is a different distance.
 - related, not a proved adapter: [slowing-down-before-an-own-end](slowing-down-before-an-own-end.md). T6's seen half for a condition's own end, in the periphery; here, a dependent's need, given the weighting.
+- related, not a proved adapter: [a-balanced-margin-runs-out-in-time](a-balanced-margin-runs-out-in-time.md). At unit steps of equal weight, the lower side this record's bound lacks: the share never reaching the need tends to zero, counted exactly by reflection (the complement of what fallsWithin_bound bounds, a reading).
+- related, not a proved adapter: [a-holding-kept-all-along-a-line](a-holding-kept-all-along-a-line.md). At the unit tie, keeping a holding all along is the negation of fallsWithin on the course with its steps swapped (KeptAllAlong.kept_iff_not_falls), so fallsWithin_bound gives a finite-horizon floor on keeping.
 
-**Used by:** [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md) · [rising-events-hold-together](rising-events-hold-together.md) · [tree-reach-is-root-reach-on-a-web-of-kept-links](tree-reach-is-root-reach-on-a-web-of-kept-links.md)
+**Used by:** [a-balanced-margin-runs-out-in-time](a-balanced-margin-runs-out-in-time.md) · [a-holding-kept-all-along-a-line](a-holding-kept-all-along-a-line.md) · [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md) · [pooling-across-independent-draws](pooling-across-independent-draws.md) · [rising-events-hold-together](rising-events-hold-together.md) · [tree-reach-is-root-reach-on-a-web-of-kept-links](tree-reach-is-root-reach-on-a-web-of-kept-links.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -89,6 +91,7 @@ Aliases: `The exit from a margin, and what a record of the course says of it`, `
 ### History
 
 - 26 October 2026: added (UE2), the exit from a margin and the record law; study section 412.
+- 1 December 2026, rows FW6 and FW8: three does_not_show lines narrowed to what is still not proved, after a-balanced-margin-runs-out-in-time proved ruin in time at unit steps of equal weight and the drift bound (q/p)^m; related links to it and to a-holding-kept-all-along-a-line. The statement and laws are unchanged.
 
 </details>
 

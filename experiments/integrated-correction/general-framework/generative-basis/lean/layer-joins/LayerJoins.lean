@@ -2,7 +2,9 @@ import LayerJoins.SureSafety
 import LayerJoins.SharpCompatibility
 import LayerJoins.ContextJoin
 import LayerJoins.DiagonalImage
+import LayerJoins.PauliCompatibility
 import LayerJoins.ClassicalFamilies
+import LayerJoins.Dephasing
 import LayerJoins.PairwiseTables
 import LayerJoins.GeneratedCones
 import LayerJoins.FiniteSeparation
@@ -11,6 +13,7 @@ import LayerJoins.DualClosed
 import LayerJoins.ClosedCones
 import LayerJoins.DiscCone
 import LayerJoins.QuantumCone
+import LayerJoins.GlobalTables
 
 /-!
 # Joins between the layers
@@ -25,4 +28,5 @@ points, and with it the same statement for every finitely generated cone with a 
 for every dual-closed cone with bounded states in finite dimension, with the cone over a disc as
 a case that is not finitely generated. The quantum cone satisfies both premises, so it is carried
 onto a finite classical model exactly where its finite index type has at most one element.
+Sharp tests on a finite classical model give a global table for context tables with those marginals.
 -/

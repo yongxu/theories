@@ -178,11 +178,11 @@ A term replaced by another for the same thing: the nine to September 2026 carrie
 
 ## What became of the earlier folders
 
-The crosswalk proposes 1183 connections between the current account, sixteen earlier theory folders and twelve domains of thought. A stratified random sample gave weighted estimates of "82.6% sound, 14.2% with a label or role error and 3.2% with a reading error" ([how it was checked](becoming/results/atlas/CROSSWALK.md)). [The index of the folders](README.md) gives each folder's counts, and [the crosswalk](becoming/results/atlas/CROSSWALK.md) each entry. *Fresh-reading* means the account does not state the connection and a reader proposes it there.
+The crosswalk proposes 1184 connections between the current account, sixteen earlier theory folders and twelve domains of thought. A stratified random sample gave weighted estimates of "82.6% sound, 14.2% with a label or role error and 3.2% with a reading error" ([how it was checked](becoming/results/atlas/CROSSWALK.md)). [The index of the folders](README.md) gives each folder's counts, and [the crosswalk](becoming/results/atlas/CROSSWALK.md) each entry. *Fresh-reading* means the account does not state the connection and a reader proposes it there.
 
 | carried | carried-in-part | changed | history-only | not-carried | fresh-reading |
 |---:|---:|---:|---:|---:|---:|
-| 5 | 491 | 189 | 20 | 103 | 375 |
+| 5 | 492 | 189 | 20 | 103 | 375 |
 
 Each earlier folder, by the dated span of the material it draws on, as dated in the folder's own text (one gathered the ends and later readers found eleven of them wrong, since corrected: [the read](../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rw-spine/reads/folder-dates.json)), each end linked to its line (where a line gives only a source's window, its end); its kind and claims in the crosswalk; and the two parts of the account its drawn claims are most read against (a claim read against several parts counting at each, a tie going to the lower chapter number), as the map counts them:
 

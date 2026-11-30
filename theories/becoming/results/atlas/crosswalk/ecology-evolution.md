@@ -51,7 +51,7 @@ The account holds population genetics and harvested renewal as laws in counts, b
 
 ## Its entries
 
-32 entries.
+33 entries.
 
 <a id="cx-ecoevo-alternative-stable-states"></a>
 - **Alternative stable states** (carried-in-part, agreement of a law). May, Thresholds and breakpoints in ecosystems with a multiplicity of stable states (1977); Scheffer et al., Catastrophic shifts in ecosystems (2001), locator unverified; the papers' central argument (paraphrase awaiting verification against the text).
@@ -236,6 +236,13 @@ The account holds population genetics and harvested renewal as laws in counts, b
   - Beside it, not carrying it: [SCIENCES.md#s-08](../../../review/SCIENCES.md#s-08): In a family closed, balanced and dissipated on, a lineage that reproduced at first has a step at which transmission lowered offspring number by more than selection and what transmission raised. Whether actual lineages lie within such families is an application question.
   - The account adds: The flow beside the identity: only the supported leave descendants, and Price's transmission term must at some step outweigh selection in a closed, dissipating family. The audit calls that third part known as the Malthusian bound.
   - The source adds: Real-valued traits, expected transmission as a term of a statistical population, and Price's later general frame for selection, which I recall only thinly.
+<a id="cx-ecoevo-simpson-reversal-and-collapsibility"></a>
+- **Simpson's reversal and collapsibility under pooling** (carried-in-part, agreement of a law). Yule (1903), Simpson (1951), Fisher (1935), Greenland, Robins and Pearl (1999), Bishop, Fienberg and Holland (1975), and Whittemore (1978), as cited in the pooling record's correspondence field (paraphrase awaiting verification against the text).
+  - Its own sense: Read as rates, Simpson's reversal occurs when one arm has a lower rate in every stratum yet a higher pooled rate because the strata contribute in different proportions to the two arms (Yule 1903, Simpson 1951). With the same stratum proportions in both arms, the pooled rate difference is a weighted mean of the within-stratum differences.
+  - Reading: The record reads equal stratum proportions across arms as no confounding by the stratum (Fisher 1935, Greenland, Robins and Pearl 1999). Its product weighting realizes this condition by assigning one coordinate to the stratum and the other to the arm.
+  - Read against [03-KNOWING.md#r-stratum-comparisons-kept-or-turned-by-pooling](../../../chapters/03-KNOWING.md#r-stratum-comparisons-kept-or-turned-by-pooling); [stratum-comparisons-kept-or-turned-by-pooling](../../records/stratum-comparisons-kept-or-turned-by-pooling.md) recorded-checked (theorem): In the witness, 0/1 < 1/5 and 4/5 < 1/1 within strata, yet 4/6 > 2/6 after pooling. Over any listed strata, pooling preserves a stratum-wise weak inequality if each stratum's whole stands in the same ratio to its arm's whole in both arms (by cross-multiplication) and a zero whole in the lower arm has zero part.
+  - The account adds: For listed strata of a type with decidable equality, one arm's pool is at most the other's under every pair of natural-number arm weightings that are positive on every listed stratum exactly when every listed share in the first arm is at most every listed share in the second.
+  - The source adds: Collapsibility in the sense of Bishop, Fienberg and Holland (1975) and Whittemore (1978) concerns odds ratios. Whether an odds ratio is preserved on pooling lies outside this rate comparison.
 <a id="cx-ecoevo-fisher-fundamental-theorem"></a>
 - **Fisher's fundamental theorem** (carried-in-part, agreement of a law). Fisher, The Genetical Theory of Natural Selection (1930); Price, Fisher's 'fundamental theorem' made clear (1972), locator unverified (paraphrase awaiting verification against the text).
   - Its own sense: The rate of increase of mean fitness due to natural selection equals the additive genetic variance in fitness. As Price clarified, this is the partial change only; the environment's own change, which can fully offset it, stands apart. So total mean fitness need not rise.

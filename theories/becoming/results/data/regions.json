@@ -2909,7 +2909,7 @@
     "lax-multi-scale-viability": {
       "region": "map",
       "base": "general",
-      "note": "MultiScaleViability P1C: lax (π, σ) viability simulation, kernel transfer, vertical tower composition with epoch_compat + Lipschitz modulus, and non-lumping 2-scale witness"
+      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical path composition from lower restart at upper block starts, epoch compatibility, a monotone projection modulus, lower absorption and directed path transport, and non-lumping 2-scale witness; at unit stride a macro certificate, boundary absorption and the excursion guard margin make the certified set a fine certificate. At unit stride a relational macro closes at Δ iff its reach margin holds at Δ and some monotone γ with γ Δ ≤ Δ places every reached pair of fine trace length and final reading in the restart greatest fixed point for gains (γ, id) and zero slacks."
     },
     "open-interface-composition-and-replacement": {
       "region": "map",
@@ -2919,7 +2919,7 @@
     "polynomial-dynamic-interfaces-and-coupled-laxity": {
       "region": "map",
       "base": "general",
-      "note": "PolyComposition L1 (Wave U3): mode-dependent polynomial interfaces embedding OpenComposition, PoolFromCourse anchored self-modification vs. self-blinding, epoch- and reserve-serialized concurrent reconfig, and coupled-substrate LaxSim small-gain"
+      "note": "PolyComposition L1 (Wave U3): mode-dependent polynomial interfaces embedding OpenComposition, PoolFromCourse anchored self-modification vs. self-blinding, epoch- and reserve-serialized concurrent reconfig, and coupled-substrate LaxSim small-gain. Held-step witnesses supply path coarsening of a unit substrate or open part, with time-independent outer fine and macro epochs for the open part."
     },
     "interventional-causal-abstraction-and-goodhart": {
       "region": "knowing",
@@ -3119,7 +3119,12 @@
     "joins-between-the-layers": {
       "region": "knowing",
       "base": "periphery",
-      "note": "What a finite stochastic system surely keeps is the relational kernel of its support; a sharp effect has a joint table exactly under commutation; the integer square's lines are its jointly measurable pairs; the classical model is the diagonal states."
+      "note": "What a finite stochastic system surely keeps is the relational kernel of its support; a sharp effect has a joint table exactly under commutation; the integer square's lines are its jointly measurable pairs; the diagonal density states in the chosen basis are exactly the embedded finite distributions."
+    },
+    "one-picture-across-contexts": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Sharp normalized tests with shared pointwise marginals give a global table on a finite classical model. The noisy triangle shows how full support can coexist with incompatible probabilities."
     },
     "pairwise-tables-and-independent-generating-points": {
       "region": "knowing",
@@ -3521,6 +3526,11 @@
       "base": "periphery",
       "note": "RobustInternalModel (Mathlib side): a nonresonant loop regulates every coupling exactly when its controller carries the internal model (row MP9, 03)"
     },
+    "a-controller-comes-to-carry-the-model-by-growing-an-error-driven-copy-learned-within-a-bound": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "LearnedInternalModel (Mathlib side): a controller comes to carry the model by growing an error-driven copy, learned from a finite record within a bound (row MP10, 03)"
+    },
     "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step": {
       "region": "method",
       "base": "periphery",
@@ -3620,6 +3630,46 @@
       "region": "map",
       "base": "general",
       "note": "LeftOfRenewal (row SA): what demand leaves of renewal; home 02"
+    },
+    "dephasing-image-and-effect-compatibility": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Finite basis dephasing recovers the diagonal distributions. Joint measurement of equally noisy qubit X and Z effects has an exact visibility threshold."
+    },
+    "a-balanced-margin-runs-out-in-time": {
+      "region": "knowing",
+      "base": "general",
+      "note": "FW6: a balanced margin is ruined in time while its mean is kept; reflection, ruin_in_time, drift_bound (03)"
+    },
+    "a-holding-kept-all-along-a-line": {
+      "region": "life",
+      "base": "general",
+      "note": "FW8: a holding kept all along a line, not at its endpoint; kept_floor, kept_bounded_iff (04)"
+    },
+    "an-answered-breach-does-not-end": {
+      "region": "collective",
+      "base": "general",
+      "note": "FW3: an answered breach does not end; pair_never_returns, return_leaves_unanswered (05)"
+    },
+    "going-past-brings-a-shortfall-elsewhere": {
+      "region": "map",
+      "base": "old-base",
+      "note": "FW5: going past is falling short elsewhere; the cap of FitsBand derived in a closed whole; excess_falls_short, active_fitsBand"
+    },
+    "pooling-across-independent-draws": {
+      "region": "knowing",
+      "base": "general",
+      "note": "FW7: pooling across independent draws defers ruin and raises typical growth; ruin_deferred, block_raised, sign_turns (03)"
+    },
+    "the-sign-of-a-loop-bounds-a-rings-return": {
+      "region": "map",
+      "base": "general",
+      "note": "FW1: a ring answers itself through its loop: the sign of a loop bounds its return; even_returns, odd_returns, one_link"
+    },
+    "verdicts-heard-in-turn-leave-a-floor-of-error": {
+      "region": "collective",
+      "base": "general",
+      "note": "FW2: verdicts heard in turn leave the majority a floor of error; heard_floor, heard_ge_counted (05)"
     }
   },
   "modules": {
@@ -5776,7 +5826,7 @@
     "Becoming.MultiScaleViability": {
       "region": "map",
       "base": "general",
-      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical tower composition, and non-lumping 2-scale witness; at unit stride the certified set is a fine certificate"
+      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical path composition from lower restart at upper block starts, epoch compatibility, a monotone projection modulus, lower absorption and directed path transport, and non-lumping 2-scale witness; at unit stride a macro certificate, boundary absorption and the excursion guard margin make the certified set a fine certificate"
     },
     "Becoming.OpenComposition": {
       "region": "map",
@@ -5816,7 +5866,7 @@
     "Becoming.PolyComposition": {
       "region": "map",
       "base": "general",
-      "note": "L1 (Wave U3): mode-dependent polynomial interfaces embedding OpenComposition, PoolFromCourse anchored self-modification, serialized concurrent reconfiguration, and coupled-substrate LaxSim small-gain"
+      "note": "L1 (Wave U3): mode-dependent polynomial interfaces embedding OpenComposition, PoolFromCourse anchored self-modification, serialized concurrent reconfiguration, and coupled-substrate LaxSim small-gain. Fine epochs propagate along traces from the initial epoch by LaxSim.epoch_trace."
     },
     "Becoming.CausalAbstraction": {
       "region": "knowing",
@@ -6098,6 +6148,11 @@
       "base": "periphery",
       "note": "For a finite index type, a real-linear equivalence carries the quantum positive semidefinite cone and trace unit onto the cone and unit of a finite classical model exactly where the index type has at most one element."
     },
+    "LayerJoins.GlobalTables": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Sharp single-claim marginals on a finite classical model give a global table for the averaged context tables. Specker’s triangle separates support from probability. A separate result gives explicit weights for three cyclic ranking rates whose sum lies in [1, 2], with each rate in [0, 1]."
+    },
     "GenerativeViability": {
       "region": "knowing",
       "base": "periphery",
@@ -6202,7 +6257,7 @@
     "Becoming.LaxChain": {
       "region": "map",
       "base": "general",
-      "note": "N-level chain of lax simulations along a refinement family: accumulated slack in per-link data for every depth and kernel transfer through the chain; sufficient, not attained; contractive links only"
+      "note": "N-level chain of lax simulations along a refinement family: accumulated slack in per-link data for every depth and kernel transfer through the chain; sufficient, with attainment of the margin unproved and an absorbing radius required for each finer link"
     },
     "Becoming.LaxChainWitness": {
       "region": "map",
@@ -6222,7 +6277,7 @@
     "Becoming.StridedLaxComposition": {
       "region": "map",
       "base": "general",
-      "note": "obstruction at stride bound 2 or more under the block-start excursion: every closing's margin contains one drawn substrate step, so the three-part composite certifies no floor above 120; measured along a path within the block the same system closes at stride 2 with floor 191"
+      "note": "The block-start excursion bounds the three-part floor by 120 at stride bound ≥ 2. Its stride-two path closing certifies 191. For a nonempty list of contracted parts on the common block schedule of length n + 1, at stride bound n + 1 and every drift δ, parts-first absorption at Δ is equivalent to the unit bound at coupling radius Δ + δ under both member comparisons and slack gaps ≤ 1 for the substrate and each member. The substrate and open coarsenPath constructors use held-step witnesses at unit stride for each positive block length. The open path also takes time-independent outer fine and macro epochs and satisfies both coarsening comparisons. At every block length the sealed pair absorbs at 11 through drift 8 and fails there at 9."
     },
     "Becoming.LockedReserve": {
       "region": "map",
@@ -6572,7 +6627,7 @@
     "Becoming.StrideTube": {
       "region": "map",
       "base": "general",
-      "note": "path closings along the iterates of a held macro step exist exactly when the fine courses stay in a reading tube around the orbit and every state within that radius of the orbit meets the guard; neither condition mentions the stride, so closability in this class is the same at every stride; on SwitchedDrainWitness, for the held fine step swapQ no unit-stride lax simulation closes (LaxSim.UnitCertifiesAt) while stride two certifies (row CL3); when every reached state has a step, a unit lax closing onto a deterministic step exists exactly when a cross-restart bound with a monotone absorbing gain and the orbit margin hold; on PhaseWitness stride two closes onto a held coarse macro, no unit step whose second iterate agrees with it at the start's reading gives a unit lax closing, and the process closes at unit stride onto a floor (row CL4)"
+      "note": "At every strict schedule, monotone gains with β ≥ id and α Δ + ε ≤ Δ, a restart-closed family and a reach margin at β Δ + η characterize lax closings. At unit stride, a relational macro closes at prescribed Δ iff its reach margin holds and some monotone γ absorbing Δ puts every reached time and reading in the unit restart greatest fixed point. A branching example closes at zero while the all-traces bounds, absorption and reach margin cannot hold together at any radius. For a total deterministic step the criterion uses full-block and excursion bounds along restarted orbits and an orbit margin. Unit stride needs only a monotone absorbing gain, the one-step cross-restart bound and the orbit margin at Δ. The phase witness rebuilds a stride-two closing at boundary radius 0 and margin 1."
     },
     "Becoming.LaxCoarsening": {
       "region": "map",
@@ -6659,6 +6714,11 @@
       "base": "periphery",
       "note": "Over a field, in discrete time: where plant and exosystem are nonresonant, regulation under every coupling of the exosystem into the error forces the exosystem into the controller; where the loop is nonresonant, regulation under every coupling holds exactly when the controller carries the internal model (row MP9, 03)"
     },
+    "LearnedInternalModel": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Over a field, in discrete time: any controller augmented by an error-driven copy of the exosystem carries the internal model; a recurrence of order at most d checked on the first 2d samples of the output holds for the whole signal, and on an observable orbit that spans the world it kills the exosystem step, so its companion is such a copy; without a bound no finite window certifies (row MP10, 03)"
+    },
     "Representation.PerronPrimitive": {
       "region": "method",
       "base": "periphery",
@@ -6713,6 +6773,51 @@
       "region": "collective",
       "base": "general",
       "note": "a perfect profile for position in the two-drawer, two-step Stopping world (WDL)"
+    },
+    "LayerJoins.PauliCompatibility": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For qubit X and Z effects with equal visibility η in [0,1], a joint table exists exactly when 2η² ≤ 1."
+    },
+    "LayerJoins.Dephasing": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Complete basis dephasing has the diagonal distributions as its image and makes every pair of pulled-back effects compatible. Partial basis dephasing scales the trace distance of states with equal diagonals by the retained fraction."
+    },
+    "Becoming.RingTurns": {
+      "region": "map",
+      "base": "general",
+      "note": "FW1: a ring answers itself through its loop: the sign of a loop bounds its return; even_returns, odd_returns, one_link"
+    },
+    "Becoming.CascadeError": {
+      "region": "collective",
+      "base": "general",
+      "note": "FW2: verdicts heard in turn leave the majority a floor of error; heard_floor, heard_ge_counted (05)"
+    },
+    "Becoming.AnsweredBreach": {
+      "region": "collective",
+      "base": "general",
+      "note": "FW3: an answered breach does not end; pair_never_returns, return_leaves_unanswered (05)"
+    },
+    "Becoming.ExcessElsewhere": {
+      "region": "map",
+      "base": "old-base",
+      "note": "FW5: going past is falling short elsewhere; the cap of FitsBand derived in a closed whole; excess_falls_short, active_fitsBand"
+    },
+    "Becoming.BalancedRuin": {
+      "region": "knowing",
+      "base": "general",
+      "note": "FW6: a balanced margin is ruined in time while its mean is kept; reflection, ruin_in_time, drift_bound (03)"
+    },
+    "Becoming.PooledDraws": {
+      "region": "knowing",
+      "base": "general",
+      "note": "FW7: pooling across independent draws defers ruin and raises typical growth; ruin_deferred, block_raised, sign_turns (03)"
+    },
+    "Becoming.KeptAllAlong": {
+      "region": "life",
+      "base": "general",
+      "note": "FW8: a holding kept all along a line, not at its endpoint; kept_floor, kept_bounded_iff (04)"
     },
     "Becoming.MovingWholes": {
       "region": "life",
