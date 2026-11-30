@@ -235,13 +235,13 @@ At Ren's word "push the frontier further finish the still open" ([his words](../
 
 `ParityChoice` (P1) is core-side: it imports only the core `Becoming.WeightedCourses` and uses no axiom.
 
-**How they were built.** Each was compiled against this tree's oleans, and against the lanes of rows RS and CJ, in a lane of its own (git-ignored `tmp/symmetry-ladder-2026-11-29/lanes/oe-*/`, scripts `scripts/run-oe-*.sh`). The runs went through the shared queue with the pinned toolchain `leanprover/lean4:v4.30.0-rc2`, and no script calls `lake`. Every final run exited 0 with an empty log. The register's entries say what each file proves, entry by entry.
+**How they were built.** Each was compiled against this tree's oleans, and against the lanes of rows RS and CJ, in six lanes (git-ignored `tmp/symmetry-ladder-2026-11-29/lanes/oe-*/`, scripts `scripts/run-oe-*.sh`; `oe-ideal` holds `DecayIdeal`, `LazyScalarWall` and `GramEquiv`). The runs went through the shared queue with the pinned toolchain `leanprover/lean4:v4.30.0-rc2`, and no script calls `lake`. Every final run exited 0 with an empty log. The register's entries say what each file proves, entry by entry.
 
 **What changed in the tree.**
 - `IteratedChannel` and `LocksAndSpread` had sentences that these results supersede: that C3 was open, that no wall for the faithfulness premise was known, and that there was no rate and no path measure. Those sentences now point to the new files.
 - The change is to comments only. With comments stripped, both files' code is identical to before. Both were recompiled with `scripts/run-pinned.sh`, which calls neither `lake` nor `elan`.
 - `run-mathlib.sh` calls `lake env` and an unpinned `lean`, which later sessions on this row do not use.
-- `IteratedChannel`'s log is empty. `LocksAndSpread`'s log holds only the output of its own `#check` lines.
+- `IteratedChannel`'s log is empty. `LocksAndSpread`'s log holds only the output of its own `#check` lines. Both logs are stored beside the files in `symmetry-ladder/`. `LocksAndSpread` was compiled once more after a last comment edit, which says that the martingale is for `f` conserved on average.
 
 **Axioms.** Every declaration was printed, in `axioms/<File>Axioms.lean.txt` with its `.log`.
 

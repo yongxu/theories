@@ -70,8 +70,8 @@ so it converges (`tendsto_of_super`, `tendsto_of_sub`); its limit is conserved o
 (`limit_conserved`). No contraction rate is proved here, and no path measure is formalised
 here. Row OE (30 November 2026) added both in study files: geometric rates for these limits
 (`GeometricRate`: `mass_off_geometric`, `mass_off_card_rate`, `gaps_sum_geometric`) and the
-path measure of the chain, on which `f(Xₙ)` is a martingale and the summed gaps are the
-variance of its final value (`PathMeasure`).
+path measure of the chain, on which, for `f` conserved on average, `f(Xₙ)` is a martingale and
+the summed gaps are the variance of its final value (`PathMeasure`).
 
 Literature (`review/LITERATURE.md`): that the harmonic functions of a finite chain are the
 assignments of a value to each closed class, with the entrance probabilities as basis, and that

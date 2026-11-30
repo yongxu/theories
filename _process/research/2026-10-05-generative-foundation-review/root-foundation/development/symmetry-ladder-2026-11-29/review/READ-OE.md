@@ -121,3 +121,28 @@ No reader found anything stated beyond the Lean.
   - a garbled sentence about the shift chain.
   
   All were applied. The same reader found the scout note's C2 count inexact: 20,000 was the number of draws, and 16,865 were checked. The note now gives the exact counts from a rerun.
+
+## Third round: the prose read against the Lean
+
+One more independent reader on Sonnet read the study's prose on row OE, at commit `6a4a45afe8`, against the stored Lean. The prose it read was in five places:
+- `FRONT.md`;
+- the new `INDEX.md` lines;
+- the register's row OE paragraphs;
+- `RESULT.md`'s section "Row OE";
+- this page and `SCOUT-OE.md`.
+
+It found no sentence that contradicts a Lean statement. Its checks all held:
+- **Index lines.** All 71 `ml/<File>.lean:<line>` numbers in the new `INDEX.md` lines match their declarations.
+- **Counts.** The theorem and axiom counts are right (255 new, 1,226 in all; 1,207, 12, 5, 2), and the "32 files" count holds.
+- **Statements.** The C3, H1, H2, K2, rate and path-measure sentences are no wider than the Lean.
+
+It found fifteen places where the prose was wider than the Lean or dropped a premise. All were fixed by wording:
+- **Front.** Premises restored to the sentences on Doob's predictable part (`f` conserved), the mass off the absorbing states (reachability), and P1 (both `fe` and unique choice, as hypotheses).
+- **Front, the boundary rate.** The "Still short" item said it was "needed at one" modulus. It now says this is shown for chains only, with no wall for channels.
+- **Front, the reads.** It now says one reader per group of files, and that the fix rounds of five files were rechecked. `ParityChoice`, `LazyScalarWall` and `GramEquiv` have a first-round fix but no recorded recheck.
+- **Register, P1.** "Exactly a question about models" is narrowed: a proof could still close P1 positively. The model needed is now described as in `ParityChoice`'s head.
+- **Index and register, C1.** `replacement_of_line` needs a proper zero-gap set. `eq_top_of_hyperplane` concerns zero-gap sets containing a hyperplane's stabilizer, not ones that merely keep a hyperplane. The step-1 claim needs `N ≥ 2`.
+- **Index lines.** `ae_limit_of_enter` gets its premises. `ae_enter_unique` gets its own line. `channel_rate` names the decaying part. `ParityChoice`'s location is explained.
+- **Register header.** The rate and path measure are rows G6 and G32 of `REGISTER.md`, not entries of this register.
+- **`RESULT.md`.** "In a lane of its own" now says six lanes. The two tree logs it cites are now stored.
+- **`LocksAndSpread`'s comment.** It now says the martingale is for `f` conserved on average. The code is unchanged, and the file was compiled again with exit 0.

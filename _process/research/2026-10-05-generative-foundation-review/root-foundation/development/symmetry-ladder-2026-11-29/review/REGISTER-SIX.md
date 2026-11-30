@@ -14,7 +14,7 @@
 - *Closed under a stated premise, unique choice into `Bool`: P1 (`ParityChoice`).*
 - *Unchanged: P2, P3, P4 and R1, which are statements about models of Lean's logic. A note under section C says why.*
 
-*Each entry has a "Built" or "Settled" paragraph. The front's "rate of convergence" and "path measure", which are not register entries, are built in `GeometricRate` and `PathMeasure` (`joined-9/RESULT.md`, section "Row OE").*
+*Each entry has a "Built", "Settled", "Proved" or "Closed" paragraph, except P2 to P4 and R1, which have the note. The front's "rate of convergence" and "path measure", which are not entries of this register (they are rows G6 and G32 of `review/REGISTER.md`), are built in `GeometricRate` and `PathMeasure` (`joined-9/RESULT.md`, section "Row OE").*
 
 This register holds what the close of the sixth part left unbuilt: the CHI–RAH join of the brief's aim 3, the critic's cross-item joins 2, 3, 5 and 6, every register entry of the close reports, and every finding the close reports left open. There is one entry for each, and duplicates are merged: KRA's two entries for join 3 are parts of J3, KRA's entry for join 5 is J5, RES's entry for join 6 is J6, and CHI's reader note on its step bound is in C1.
 
@@ -78,7 +78,7 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
 - **Why not built.** The → half is open. From two different inseparable points the form gives only WEM, and in Lean's logic WEM gives no `Bool`-valued separating map: there is no elimination of a `Prop` disjunction into `Bool`, and no unique choice. No route to `False` is known, so the half may be independent; showing that needs a model where the form holds and separation fails. With unique choice as an extra premise the variant is in reach, but it is not this statement.
 - **Closed under unique choice into `Bool`, by row OE** (`joined-9/symmetry-ladder/ParityChoice.lean`, a core-side file, no axiom). Under `fe` and `UniqueChoiceBool` (a relation to `Bool` holding of exactly one value at each point is a function's graph), the form is exactly the separation principle (`distinct_form_iff_separated_of_uniqueChoice`). That is the end form with that premise added. The → half goes through `separating_of_wem_of_uniqueChoice`: weak excluded middle at the propositions `z = x` alone, with unique choice into `Bool`, tells two different points apart.
   - *Still open:* P1 in the choice-free fragment without unique choice. With `Classical.choice` both principles are theorems and the question is trivial.
-  - *What would settle it:* showing the form does not give the principle there needs a model of the choice-free fragment in which the form holds and unique choice into `Bool` fails. That is the same kind of gap as P2 to P4 and R1.
+  - *What would settle it:* a proof in the choice-free fragment would close it positively. Showing the form does not give the principle there needs a model of the choice-free fragment in which the form holds and some two different points are inseparable (for example, one with weak excluded middle but no unique choice into `Bool`). That is the same kind of gap as P2 to P4 and R1.
 
 ### P2. ¬¬WEM has no proof from propext and funext (PAR, argued)
 
@@ -101,7 +101,7 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
 *Row OE's note on P2, P3, P4 and R1 (30 November 2026, AI-written).* These four are unchanged, and for one reason. Each is a statement about a model of Lean's logic: sheaves on the real line, finite Kripke models, or a non-Boolean topos.
 - *What a proof would need.* Each needs a semantics of the type theory together with a soundness theorem for it, so that what fails in the model has no proof. Neither exists in this tree.
 - *What a cheaper version would give.* A finite Kripke computation for a propositional fragment, without soundness, would show nothing about unprovability in Lean. Row OE did not build one.
-- *What row OE did instead.* It closed P1 under unique choice into `Bool`. What stays open of P1 is now exactly a question about such models.
+- *What row OE did instead.* It closed P1 under unique choice into `Bool`. What stays open of P1 is whether the form gives the principle without unique choice; a negative answer would need such a model.
 
 ### R1. WEM does not give decided equality of every type (RES, a model fact)
 
@@ -135,7 +135,7 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
   - Burnside's theorem: `eq_top_of_no_invariant`, through Mathlib's `jacobson_density` and Schur's lemma over `ℂ`. It is not in the pinned Mathlib, whose "Burnside" results are group theory.
   - The dimension bound: `finrank_le_of_ne_top_matrix`. A proper subalgebra keeps a subspace, and the stabilizer's dimension is `N² − d(N − d)` (`finrank_ker_offBlock_add`).
   - The end form, with exactly this statement: `iterZeroGap_stable_from_sq_sub_card_add_one`.
-  - Pushed one step further, with no premise: the chain is constant from step `N² − N` (`iterZeroGap_stable_from_sq_sub_card`). A zero-gap set of dimension `N² − N + 1` stops the chain at step 1. If it keeps a line, the channel is a replacement channel (`replacement_of_line`). For `N ≥ 3` it keeps no hyperplane, by a trace count ending in `N = r(N − 1)` (`eq_top_of_hyperplane`).
+  - Pushed one step further, with no premise: the chain is constant from step `N² − N` (`iterZeroGap_stable_from_sq_sub_card`). For `N ≥ 2`, a zero-gap set of dimension `N² − N + 1` stops the chain at step 1 (`iterZeroGap_two_eq_one_of_finrank`). If a proper zero-gap set of that dimension keeps a line, the channel is a replacement channel (`replacement_of_line`). For `N ≥ 3` no proper zero-gap set contains the stabilizer of a hyperplane, by a trace count ending in `N = r(N − 1)` (`eq_top_of_hyperplane`).
   - *Open:* the least step for `N ≥ 3`, and the longest chain.
 
 ### C2. `iterZeroGap_bound_attained_fin_two`: whether the bound is attained at `n = 2` (CHI; **settled**: the end form is refuted, row OE)
