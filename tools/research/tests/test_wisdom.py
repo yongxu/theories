@@ -319,6 +319,23 @@ class Situations(unittest.TestCase):
             rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [self.FAILS, outside]})
             self.assertEqual(rep.errors, [])
 
+    def test_the_index_takes_every_kind_of_situation_the_check_takes(self):
+        # Row UR2, 1 December 2026: the index's constraint once allowed holds, fails and decides only, so a pass
+        # with an outside or part entry passed the check and then stopped `check` and `pages` in index_tables.
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            outside = {'holds': 'outside', 'where': 'an inflow matching every request', 'law': 'law-x', 'declarations': ['A.turns']}
+            part = {'holds': 'part', 'where': 'the return alone', 'law': 'law-x', 'declarations': ['A.turns'],
+                    'clause': {'en': 'the return is proved; the fixed order of six forms is not', 'zh': '复归得证；六体之定序未证'}}
+            rep, rows_by = self.check(d, {'relation': 'contrary-reading', 'situations': [part, self.FAILS, outside]})
+            self.assertEqual(rep.errors, [])
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'}, checks={})
+            kinds = [k for (k,) in conn.execute('SELECT holds FROM wisdom_situation ORDER BY n')]
+            self.assertEqual(kinds, ['part', 'fails', 'outside'])
+            self.assertEqual(conn.execute("SELECT outside FROM wisdom_situation WHERE holds = 'outside'").fetchone(), (1,))
+            self.assertEqual(set(wisdom.SITUATION_KINDS) >= {'holds', 'fails', 'decides', 'outside', 'part'}, True)
+
     def test_each_situation_has_a_live_law_declarations_extent_basis_and_a_witness(self):
         with tempfile.TemporaryDirectory() as d:
             self.root(d)

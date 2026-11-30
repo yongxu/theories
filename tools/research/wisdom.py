@@ -878,7 +878,7 @@ CREATE TABLE wisdom_link (saying TEXT NOT NULL, wisdom TEXT, pass TEXT NOT NULL,
   second TEXT, second_relation TEXT, second_reason TEXT, origin TEXT NOT NULL, link_id INTEGER NOT NULL,
   CHECK (wisdom IS NOT NULL OR relation = 'no-counterpart'));
 CREATE TABLE wisdom_situation (link_id INTEGER NOT NULL, n INTEGER NOT NULL,
-  holds TEXT NOT NULL CHECK (holds IN ('holds', 'fails', 'decides')), where_en TEXT, where_zh TEXT, law TEXT,
+  holds TEXT NOT NULL CHECK (holds IN ({situation_kinds})), where_en TEXT, where_zh TEXT, law TEXT,
   declarations TEXT, witness_kind TEXT, witness TEXT, extent TEXT, basis TEXT, outside INTEGER, existence TEXT,
   at TEXT, clause_en TEXT, clause_zh TEXT, form TEXT);
 CREATE TABLE wisdom_map_entry (record TEXT NOT NULL, id TEXT NOT NULL, kind TEXT NOT NULL, where_en TEXT, where_zh TEXT,
@@ -961,7 +961,7 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None):
     """Fill the wisdom tables into an open SQLite connection (the map's index, or a file of its own)."""
     conn.executescript(SCHEMA.format(forms=_q(reg['forms']), bases=_q(reg['bases']), withheld=_q(reg['withheld']),
                                      kinds=_q(reg['derive_kinds']), relations=_q(reg['relations']),
-                                     nrel=_q(reg['notion_relations'])))
+                                     nrel=_q(reg['notion_relations']), situation_kinds=_q(SITUATION_KINDS)))
     checks = second_reads() if checks is None else checks
     maps = maps or {}
     for rec, (_, m) in maps.items():

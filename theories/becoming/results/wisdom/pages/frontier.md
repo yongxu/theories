@@ -12,8 +12,9 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 |---|---:|---:|
 | agreement | 46 | 5% |
 | scope | 205 | 20% |
-| divergence | 526 | 52% |
-| contrary-reading | 105 | 10% |
+| situational | 5 | 0% |
+| divergence | 524 | 52% |
+| contrary-reading | 102 | 10% |
 | no-counterpart | 128 | 13% |
 
 ## Each wisdom node: how much of it the laws prove
@@ -44,7 +45,7 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 28 | 5 | 16 | 7 |
 | [self-concern-through-dependence](../../records/self-concern-through-dependence.md) | 23 | 9 | 14 | 0 |
 | [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 13 | 6 |
-| [seeking-boundary](../../records/seeking-boundary.md) | 14 | 0 | 12 | 2 |
+| [seeking-boundary](../../records/seeking-boundary.md) | 14 | 1 | 11 | 0 |
 | [selection-through-couplings](../../records/selection-through-couplings.md) | 15 | 5 | 10 | 0 |
 | [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 20 | 0 | 10 | 10 |
 | [a-need-with-a-cap](../../records/a-need-with-a-cap.md) | 15 | 6 | 9 | 0 |
@@ -63,6 +64,18 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [what-taking-all-excludes](../../records/what-taking-all-excludes.md) | 8 | 1 | 7 | 0 |
 | [unceasing-generation-needs-renewal](../../records/unceasing-generation-needs-renewal.md) | 7 | 1 | 6 | 0 |
 | [a-loss-read-before-its-point-of-no-return](../../records/a-loss-read-before-its-point-of-no-return.md) | 10 | 5 | 5 | 0 |
+
+## What sayings credit, beside what the laws show decides
+
+Credited, not yet judged: what each saying says brings its outcome. Where its link maps what decides, the laws are the judge; a credited condition may be a law to prove, a value, a recognition, or simply wrong.
+
+- `s-chinese-hanshu-han-fire` ([evaluative-independence-universal](evaluative-independence-universal.md)): The generative order of the phases: wood generates fire, and Han follows Zhou, whose power was wood; therefore (故) Han holds the power of fire.
+- `s-greek-aristotle-slavery` ([evaluative-independence-universal](evaluative-independence-universal.md)): Nature, in the capacities: one who can belong to another and shares in reason so far as to perceive it but not to have it therefore (διό) belongs to another.
+- `s-greek-aristotle-empedocles-oxen` ([evolution-on-descent](evolution-on-descent.md)): How a thing is constituted: those not suitably constituted perished and still perish.
+- `s-indian-manu-desire-fire` ([seeking-boundary](seeking-boundary.md)): Enjoying what is desired: the verse says enjoyment never stills desire (its second half, that desire grows by it like fire fed with ghee, is another claim, a mechanism the record leaves unmodelled).
+- `s-indian-yayati-fire` ([seeking-boundary](seeking-boundary.md)): Enjoying what is desired: Yayāti's line says enjoyment never stills desire (that desire grows by it like fire fed with ghee is the verse's second half, another claim; that he found it so after a thousand years is his recognition).
+- `s-abrahamic-deut-prophecy` ([what-a-finite-history-refutes](what-a-finite-history-refutes.md)): The thing's not happening and not coming: the saying gives that as what shows the word is one the LORD has not spoken.
+- `s-chinese-guoyu-zhengyu-harmony` ([what-lasts-is-fed-from-within-through-a-loop](what-lasts-is-fed-from-within-through-a-loop.md)): Sameness itself: adding the same to the same (以同裨同), which Shi Bo's next sentence says is used up and cast aside (若以同裨同，盡乃棄矣).
 
 ## Sayings no law speaks to, by system
 
