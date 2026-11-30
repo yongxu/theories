@@ -1,0 +1,319 @@
+[
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "statement",
+      "en"
+    ],
+    "op": "replace",
+    "old": "Where a real square matrix has a positive eigenvector v at ρ > 0 and its division by v has every entry at least δ, every complex eigenvalue other than ρ has modulus at most (1 − nδ)ρ, and, where δ > 0, the ratios of its powers to ρ^t v settle at the rate (1 − nδ)^t.",
+    "new": "Every complex eigenpair Au = λu with u ≠ 0 satisfies either λ = ρ with u a complex multiple of v, or |λ| ≤ (1−nδ)ρ, under the following premises. A is the complexification of a real square matrix M on a finite type of n kinds, v is real and positive, Mv = ρv, ρ > 0, and δ is any real lower bound on all entries Bᵢⱼ = Mᵢⱼvⱼ/(ρvᵢ). On a nonempty index type, if M is entrywise positive and Mv = ρv with v > 0, then ρ > 0 and there exists δ > 0 with δ ≤ Bᵢⱼ for every i,j and 1−nδ < 1. For this same δ, every complex λ and every nonzero complex u with Au = λu satisfy the alternative: either λ = ρ and u is a complex multiple of v, or |λ| ≤ (1−nδ)ρ. Matrix powers below use decidable equality on the index type and natural exponents.\n\nFor the same right eigenpair with ρ > 0, B has row sums one. For v > 0 and ρ > 0 alone, (Bᵗ)ᵢⱼ = (Mᵗ)ᵢⱼvⱼ/(ρᵗvᵢ). For every real x, Bᵗ applied to x/v has coordinates Rᵢ(t) = (Mᵗx)ᵢ/(ρᵗvᵢ). On any index type, v > 0, ρ > 0 and entrywise M ≥ 0 give B ≥ 0. If ρ > 0, Mᵢⱼ ≥ μ ≥ 0 and 0 < a ≤ vᵢ ≤ b throughout, every Bᵢⱼ is at least μa/(ρb). For n > 0, v > 0 and ρ > 0, B has a positive lower bound exactly when M has positive entries, in which case the least entry is attained.\n\nOn a nonempty index type with decidable equality, if Mv = ρv with v > 0 and ρ > 0, Bᵢⱼ ≥ δ ≥ 0, and real lo ≤ xᵢ/vᵢ ≤ hi throughout, one c in [lo,hi] satisfies |Rᵢ(t)−c| ≤ (1−nδ)ᵗ(hi−lo) for every t and i. If δ > 0, every real x has a common limit across coordinates. Independently, if v > 0, ρ > 0, Mᵀw = ρw for real w with w·v ≠ 0, and all Rᵢ(t) for this x converge to c, then c = (w·x)/(w·v). For M entrywise positive on a nonempty finite type with decidable equality, any positive right eigenvector has a positive left eigenvector at its eigenvalue. Such M admits ρ > 0, positive v,w at that eigenvalue and a lower bound δ > 0 on B such that, for every x,lo,hi with lo ≤ xᵢ/vᵢ ≤ hi throughout, the ratios satisfy the estimate with c = (w·x)/(w·v) and converge to c.\n\nIf v > 0, Mv = ρv, ρ > 0, Au = λu, u ≠ 0 and λ ≠ ρ, every lower bound δ on (Mᵏ)ᵢⱼvⱼ/(ρᵏvᵢ) gives |λ|ᵏ ≤ (1−nδ)ρᵏ. If Mᵏ is entrywise positive, one can take its divided matrix’s attained positive minimum and |λ| < ρ. If n > 0, M ≥ 0 and Mᵏ is entrywise positive at k > 0, every complex eigenvalue different from the rate of M acting on real profiles has strictly smaller modulus than that rate.\n\nFor v > 0, Mv = ρv, ρ > 0 and Bᵢⱼ ≥ δ > 0, every nonzero complex eigenvector at ρ is a multiple of v. If also w > 0 and Mᵀw = ρw, then for every natural m, including m = 2, (A−ρI)ᵐu = 0 implies u is a complex multiple of v. On a nonempty finite type, v,w > 0 and Mᵀw = ρw alone rule out a real solution of Mu−ρu = v and a complex solution of Au−ρu = v. For entrywise positive M on a nonempty finite type with decidable equality, a given v > 0 with Mv = ρv suffices for all of these conclusions.\n\nFor a finite real square matrix P on n kinds with row sums one and Pᵢⱼ ≥ δ, write s = 1−nδ. If lo ≤ fᵢ ≤ hi for a real profile f, every ordered coordinate difference of Pf is at most s(hi−lo), and of Pᵗf at most sᵗ(hi−lo). On a nonempty type nδ ≤ 1, and if |zⱼ−zₗ| ≤ D for all pairs of complex coordinates, all pairwise distances after one step are at most sD. On a nonempty type with decidable equality and δ ≥ 0, some c in [lo,hi] satisfies |(Pᵗf)ᵢ−c| ≤ sᵗ(hi−lo) for every t and i.\n\nFor two probability distributions p,q with nonnegative weights summing to one on a finite target Y, total variation equals 1−Σᵧ min(pᵧ,qᵧ). For a kernel from any type to such distributions, a real lower bound δ on every row weight bounds the distance between any two rows by 1−|Y|δ. A nonnegative square P with row sums one on a finite type of n kinds defines a kernel by its rows. If Pᵢⱼ ≥ δ throughout, pushing any two distributions through it gives total variation at most (1−nδ) times their original distance.",
+    "why": "Give the whole claim of the named laws with their separate premises."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "laws",
+      0,
+      "en"
+    ],
+    "op": "replace",
+    "old": "For a real matrix P whose rows sum to one and whose entries are all at least δ, n the number of kinds: where m ≤ f ≤ M', any two values of Pf differ by at most (1 − nδ)(M' − m), and of P^t f by at most (1 − nδ)^t (M' − m); nδ ≤ 1 follows. For complex readings, any two values of Pz are within (1 − nδ)D where any two of z are within D.",
+    "new": "On a finite index type of size n, let P be a real square matrix with row sums one and Pᵢⱼ ≥ δ for a real δ. For real lo ≤ fᵢ ≤ hi throughout, (Pf)ᵢ−(Pf)ⱼ ≤ (1−nδ)(hi−lo) for all i,j. With decidable equality, (Pᵗf)ᵢ−(Pᵗf)ⱼ ≤ (1−nδ)ᵗ(hi−lo) for every natural t and all i,j. On a nonempty type nδ ≤ 1. For any complex z and real D with |zⱼ−zₗ| ≤ D for all j,l on that nonempty type, |(Pz)ᵢ−(Pz)ⱼ| ≤ (1−nδ)D for all i,j, using the complexification of P.",
+    "why": "State the premises and conclusions of this law’s named declarations."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "laws",
+      1,
+      "en"
+    ],
+    "op": "replace",
+    "old": "Where Mv = ρv with v positive and ρ > 0, the matrix of entries M_ij v_j / (ρ v_i) has rows summing to one, its t-th power is the same division of M^t at ρ^t, and (M^t x)_i / (ρ^t v_i) is that power applied to x / v. Some δ > 0 bounds its entries exactly when every entry of M is positive; where μ ≤ M with μ ≥ 0 and 0 < a ≤ v ≤ b, μa / (ρb) bounds them.",
+    "new": "Write Bᵢⱼ = Mᵢⱼvⱼ/(ρvᵢ). For v > 0 and ρ > 0, entrywise M ≥ 0 gives B ≥ 0 on any index type. If ρ > 0, Mᵢⱼ ≥ μ ≥ 0 and 0 < a ≤ vᵢ ≤ b throughout, Bᵢⱼ ≥ μa/(ρb). On a finite type, v > 0, ρ > 0 and Mv = ρv give B row sums one. With decidable equality, v > 0 and ρ > 0 give (Bᵗ)ᵢⱼ = (Mᵗ)ᵢⱼvⱼ/(ρᵗvᵢ) and (Mᵗx)ᵢ/ρᵗ = vᵢ(Bᵗ(x/v))ᵢ for every real x and natural t, hence Rᵢ(t) = (Bᵗ(x/v))ᵢ. On a nonempty finite type, for v > 0 and ρ > 0, some strictly positive lower bound on B exists exactly when M is entrywise positive. In that case a positive minimum is attained at a pair of indices.",
+    "why": "State the premises and conclusions of this law’s named declarations."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "laws",
+      2,
+      "en"
+    ],
+    "op": "replace",
+    "old": "Under those premises, with δ ≥ 0 bounding the divided entries and m ≤ x / v ≤ M', the ratios (M^t x)_i / (ρ^t v_i) are within (1 − nδ)^t (M' − m) of one common c between m and M'; where δ > 0 they converge to one common limit. Where Mᵀw = ρw and w·v ≠ 0, a common limit is (w·x)/(w·v); a matrix with positive entries has positive v and w at one ρ > 0.",
+    "new": "Use a finite type of size n with decidable equality. On a nonempty type, a real P with row sums one and Pᵢⱼ ≥ δ ≥ 0 sends a real g with lo ≤ gᵢ ≤ hi to iterates with |(Pᵗg)ᵢ−c| ≤ (1−nδ)ᵗ(hi−lo) for one c in [lo,hi], all i and all natural t. For v > 0, ρ > 0, Mv = ρv and Bᵢⱼ ≥ δ ≥ 0 on a nonempty type, the same bound holds for |Rᵢ(t)−c| if lo ≤ xᵢ/vᵢ ≤ hi throughout. With δ > 0 every real x has a common coordinate limit. Independently, given v > 0, ρ > 0, real w with Mᵀw = ρw and w·v ≠ 0, and convergence of every Rᵢ(t) to c, c = (w·x)/(w·v). For entrywise positive M on a nonempty type, any given positive v with Mv = ρv admits a positive left eigenvector at ρ. Such M admits ρ > 0, positive v,w at ρ and a positive lower bound δ on B for which every x,lo,hi with lo ≤ xᵢ/vᵢ ≤ hi satisfies the estimate and convergence to (w·x)/(w·v).",
+    "why": "State the premises and conclusions of this law’s named declarations."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "laws",
+      3,
+      "en"
+    ],
+    "op": "replace",
+    "old": "Where Mv = ρv with v positive and ρ > 0, and δ bounds every divided entry: every complex eigenvalue λ of M with a nonzero eigenvector u has λ = ρ with u a multiple of v, or |λ| ≤ (1 − nδ)ρ. No sign is asked of M. For a matrix with positive entries the least divided entry is such a δ > 0, and 1 − nδ < 1.",
+    "new": "For a finite real square matrix M, v > 0, ρ > 0, Mv = ρv, any real δ ≤ Bᵢⱼ throughout, and Au = λu with complex u ≠ 0, either λ = ρ and u is a complex multiple of v, or |λ| ≤ (1−nδ)ρ. If M is entrywise positive on a nonempty type, a positive v with Mv = ρv implies ρ > 0. There is then a positive lower bound δ on B with 1−nδ < 1 for which this alternative holds for every complex eigenpair.",
+    "why": "State the premises and conclusions of this law’s named declarations."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "laws",
+      4,
+      "en"
+    ],
+    "op": "replace",
+    "old": "Where Mv = ρv with v positive and ρ > 0, and δ bounds every entry of the division of M^k by v at ρ^k: every complex eigenvalue λ ≠ ρ with a nonzero eigenvector has |λ|^k ≤ (1 − nδ)ρ^k. Where M^k has positive entries its least such entry is positive, so |λ| < ρ. For nonnegative M with M^k positive, k > 0, every complex eigenvalue other than the rate has smaller modulus.",
+    "new": "On a finite type with decidable equality take any natural k, v > 0, ρ > 0, Mv = ρv, and Au = λu with u ≠ 0 and λ ≠ ρ. If (Mᵏ)ᵢⱼvⱼ/(ρᵏvᵢ) ≥ δ throughout, |λ|ᵏ ≤ (1−nδ)ρᵏ. If Mᵏ is entrywise positive, its divided entries attain a positive minimum δ for which the bound holds, and |λ| < ρ. On a nonempty type, if M ≥ 0 and Mᵏ is entrywise positive for k > 0, Au = λu with u ≠ 0 and λ different from the rate of M implies |λ| is strictly smaller than the rate.",
+    "why": "State the premises and conclusions of this law’s named declarations."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "laws",
+      5,
+      "en"
+    ],
+    "op": "replace",
+    "old": "Where Mv = ρv and Mᵀw = ρw with v, w positive, ρ > 0 and some δ > 0 bounding every divided entry: every complex eigenvector at ρ is a multiple of v, Mu − ρu = v has no real and no complex solution, and every complex u with (M − ρ)^k u = 0 for some k is a multiple of v. A matrix with positive entries meets these premises.",
+    "new": "For v > 0, ρ > 0, Mv = ρv and Bᵢⱼ ≥ δ > 0 throughout, Au = ρu with complex u ≠ 0 implies u ∈ ℂv. On a nonempty finite type, v,w > 0 and Mᵀw = ρw already exclude solutions of Mu−ρu = v over ℝ and Au−ρu = v over ℂ. With decidable equality, the positive right and left eigenvectors at ρ > 0 and Bᵢⱼ ≥ δ > 0 imply (A−ρI)ᵐu = 0 ⇒ u ∈ ℂv, at m = 2 and for every natural m. For positive M on a nonempty finite type with decidable equality, a given positive v with Mv = ρv yields all these conclusions.",
+    "why": "State the premises and conclusions of this law’s named declarations."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "laws",
+      6,
+      "en"
+    ],
+    "op": "replace",
+    "old": "The total-variation distance of two distributions on a finite set is one minus their overlap, the sum of the smaller weights. So where every weight of a finite kernel is at least δ, any two rows are within 1 − nδ, n the target's size, and pushing two distributions forward along a stochastic matrix with entries at least δ multiplies their distance by at most 1 − nδ.",
+    "new": "For probability distributions p,q on finite Y, TV(p,q) = 1−Σᵧ min(pᵧ,qᵧ). For any source type X, any kernel K assigning a distribution on Y to each x, and any real δ ≤ K(x)ᵧ for all x,y, TV(K(x),K(x′)) ≤ 1−|Y|δ for every x,x′. On a finite type of n kinds, a real square matrix P ≥ 0 with row sums one defines the kernel with rows Pᵢ. If Pᵢⱼ ≥ δ throughout, the pushforwards of any two distributions p,q through this kernel have total variation at most (1−nδ)TV(p,q).",
+    "why": "State the premises and conclusions of this law’s named declarations."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "hypotheses",
+      0,
+      "en"
+    ],
+    "op": "replace",
+    "old": "A finite index type of n members, with decidable equality where powers are taken, and nonempty where a law needs it (nδ ≤ 1, a least or greatest value, a positive sum, ρ > 0 from positive entries); the eigenvalue laws take it from the nonzero eigenvector. Real square matrices; a complex eigenvalue is one of the matrix read on complex profiles.",
+    "new": "Matrix and profile entries are real unless complexification is specified. On a finite index type of size n, the power and normalized-iterate statements use decidable equality, as does the construction of the positive left eigenvector for positive M. Explicit nonemptiness is used for nδ ≤ 1, the complex spread bound, the attained minimum and its positive-bound criterion, existence of a common settling value, positive eigenvalue and left-eigenvector existence for positive matrices, chain exclusion, strict dominance at the rate for a nonnegative matrix with a positive power at k > 0, and the positive-matrix corollaries. The spectral bound for a given nonzero complex eigenvector can obtain an index from that vector.",
+    "why": "Specify the domains, notation and premises used by the laws."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "hypotheses",
+      1,
+      "en"
+    ],
+    "op": "replace",
+    "old": "The divided matrix is M_ij v_j / (ρ v_i) for a positive eigenvector v at ρ > 0; δ is any lower bound on its entries. The gap law holds for every such δ and the settling bound for δ ≥ 0; convergence, the line of eigenvectors and a strict gap take δ > 0, which some δ does exactly when M has positive entries.",
+    "new": "Write A for the complexification of M, Bᵢⱼ = Mᵢⱼvⱼ/(ρvᵢ), and Rᵢ(t) = (Mᵗx)ᵢ/(ρᵗvᵢ). Superscript t is a natural power and Mᵀ is the transpose. Inequalities on vectors or matrices hold entrywise. A complex eigenpair has u ≠ 0 and Au = λu. An arbitrary real lower bound δ suffices for the spread and spectral inequalities. The common-value estimate requires δ ≥ 0 and convergence from that estimate uses δ > 0. For powers, δ bounds the entries divided using Mᵏ and ρᵏ.",
+    "why": "Specify the domains, notation and premises used by the laws."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "hypotheses",
+      2,
+      "en"
+    ],
+    "op": "replace",
+    "old": "The rate in the dominance law is Representation's rate of the matrix's step on sup-norm profiles. Total variation is ObservationalFidelity's, on finite distributions whose weights are nonnegative and sum to one.",
+    "new": "The rate in primitive dominance is the rate of the step acting on real profiles with the sup norm. Finite probability distributions have nonnegative real weights summing to one. The kernel row bound requires a finite target and allows any source type. The pushforward bound uses two distributions on the same finite index type and a nonnegative square matrix with row sums one.",
+    "why": "Specify the domains, notation and premises used by the laws."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "does_not_show",
+      4,
+      "en"
+    ],
+    "op": "replace",
+    "old": "Settling and the line of eigenvectors are stated for positive matrices, not for a primitive one through its positive power; irreducible webs no power of which is positive are not treated. In part in the record every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step: for a nonnegative matrix with an entrywise positive power M^k, k > 0, positive right and left eigenvectors exist at one positive eigenvalue ρ, every ratio settles at every step, and every complex vector killed by a power of M − ρ is a multiple of the right eigenvector.",
+    "new": "This record proves settling and the generalized Perron line for positive matrices and uses the swap as an imprimitive example. Record every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step treats finite nonempty nonnegative real matrices M with an entrywise positive power at k > 0. Positive right and left eigenvectors v and w exist at one positive eigenvalue ρ. For a real profile x with x/v bounded above and below, the normalized coordinates converge along the full sequence to (w · x)/(w · v). Every complex vector killed by some power of M − ρI is a multiple of v. Record irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one gives the peripheral spectrum under irreducibility. For a finite nonempty irreducible nonnegative real matrix of period h, its rate ρ is positive with a positive eigenvector, the eigenvalues of modulus ρ are exactly the values ρω with ω^h = 1, and some M^k with k > 0 is entrywise positive iff h = 1.",
+    "why": "The earlier record uses a particular imprimitive example. The new one classifies the peripheral eigenvalues for finite nonempty irreducible nonnegative real matrices."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "validation_scope",
+      "en"
+    ],
+    "op": "replace",
+    "old": "Compiled by lean v4.30.0-rc2 from the worktree at the hash bound here, after Representation.Perron with its docstring pointer: exit 0 with no output, and the axiom listing reports Lean's three standard axioms and no other (payload-mathlib.txt in the row's study folder). 45 theorems and 3 definitions by declaration keyword; no sorry, axiom or private. A statement reader who did not write the file read it after each revision and found the last ready. Bound at landing to the package receipt `20261130T093831.004299Z`.",
+    "new": "MP2 compiled Representation.PerronGap with Lean 4.30.0-rc2, with exit 0. Its source count was 45 theorems and three definitions, and its audit found only propext, Classical.choice and Quot.sound. An independent reader checked each revision and found the last ready. MP2 landed on TR-30E with core receipt 20261130T092030.410040Z. The landed record binds PerronGap to the passed perron-gap-verification.json package receipt. MP6 changed only one header paragraph of PerronGap.lean to point to Representation.PerronIrreducible. No theorem statement or proof changed. The MP6 study log payload-mathlib.txt records exit 0 with warnings as errors for the placed PerronGap.lean. These bytes differ from the source currently pinned by this record. The MP6 landing train repins the reference to the compiled bytes and binds it to the refreshed perron-gap-verification.json periphery receipt.",
+    "why": "Identify the header-only source change, the compiled bytes and the receipt binding to be refreshed at landing."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "next_delta",
+      "en"
+    ],
+    "op": "replace",
+    "old": "The simple root of the characteristic polynomial through Mathlib's charpoly; the primitivity premise as Mathlib's Matrix.IsPrimitive; an irreducible web no power of which is positive.",
+    "new": "Prove that the positive Perron root of a finite nonempty entrywise positive real matrix is a simple root of its characteristic polynomial. The divided-entry bound also leaves the exact second-largest eigenvalue modulus open when a second eigenvalue is present.",
+    "why": "The primitivity premise is now read as Mathlib's Matrix.IsPrimitive (primitive_iff_positive_power) and the peripheral spectrum is classified under irreducibility, both in the new record."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+    "path": [
+      "history"
+    ],
+    "op": "append",
+    "new": {
+      "en": "Row MP6, lane perron3, 30 November 2026. Restored the full statement from PerronGap’s declarations and checked the premises of the seven laws, including the three uses of δ, the left-limit condition and the kernel domain. Recorded the landed proof binding and MP6 scratch-build evidence. The scope item now points to the peripheral spectrum for finite nonempty irreducible nonnegative real matrices in Representation.PerronIrreducible. The next step retains characteristic-polynomial simplicity and the exact subdominant modulus. AI-written."
+    },
+    "why": "One history entry for the scope pointer, restored whole claim and validation evidence."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step",
+    "path": [
+      "statement",
+      "en"
+    ],
+    "op": "replace",
+    "old": "For real M ≥ 0 on n > 0 kinds, entrywise M^k > 0 for k > 0 gives positive right and left eigenvectors v,w at ρ > 0. Each (M^t x)_i/(ρ^t v_i) tends to (w·x)/(w·v) within (1−nδ)^⌊t/k⌋ times the spread of x/v, δ the least divided entry of M^k. Every complex generalized eigenvector at ρ lies on ℂv.",
+    "new": "The normalized coordinates of every bounded ratio profile converge along the full sequence for a nonnegative real square matrix M on a finite nonempty type of n kinds with decidable equality, provided Mᵏ is entrywise positive for a natural k > 0. There exist ρ > 0 and positive real vectors v,w with Mv = ρv and Mᵀw = ρw. For any given positive right eigenvector v at real ρ, there is a positive left eigenvector at that same ρ. For any positive v,w satisfying both equations, the entries (Mᵏ)ᵢⱼvⱼ/(ρᵏvᵢ) attain a minimum δ > 0. For every real profile x and real lo,hi with lo ≤ xᵢ/vᵢ ≤ hi for all i, put L = (w·x)/(w·v). For every natural t and every i, |(Mᵗx)ᵢ/(ρᵗvᵢ)−L| ≤ (1−nδ)^⌊t/k⌋(hi−lo), and each coordinate ratio converges to L as t tends to infinity.\n\nOn the same finite nonempty type with decidable equality, let M be any real square matrix with Mᵏ entrywise positive for some natural k, and let v > 0 satisfy Mv = ρv for real ρ. Writing A for the complexification, every complex vector u with (A−ρI)ᵐu = 0 at any natural m is a complex multiple of v.\n\nOn any finite index type, if P is a nonnegative real square matrix with row sums one and lo ≤ fᵢ ≤ hi throughout for a real profile f, then lo ≤ (Pf)ᵢ ≤ hi for each i and (Pf)ᵢ−(Pf)ⱼ ≤ hi−lo for every i,j.",
+    "why": "Give the whole claim of the named laws with their separate premises."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step",
+    "path": [
+      "laws",
+      1,
+      "en"
+    ],
+    "op": "replace",
+    "old": "On a finite nonempty set, where M is nonnegative, M^k has positive entries for some k > 0, v is positive and Mv = ρv: some positive w has Mᵀw = ρw.",
+    "new": "On a finite nonempty type with decidable equality, let M be a nonnegative real square matrix and Mᵏ entrywise positive for a natural k > 0. Given any positive real v and real ρ with Mv = ρv, some positive real w satisfies Mᵀw = ρw.",
+    "why": "State the premises and conclusions of this law’s named declarations."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step",
+    "path": [
+      "laws",
+      2,
+      "en"
+    ],
+    "op": "replace",
+    "old": "On n > 0 kinds, let M ≥ 0 and M^k be entrywise positive for k > 0. Positive right and left eigenvectors v,w exist at some ρ > 0. For any positive v,w at the same ρ, the divided power has an attained minimum δ > 0. For lo ≤ x/v ≤ hi, every (M^t x)_i/(ρ^t v_i) converges to (w·x)/(w·v) and differs from it by at most (1−nδ)^⌊t/k⌋(hi−lo) at each t.",
+    "new": "On a finite nonempty type of n kinds with decidable equality, suppose real M ≥ 0 and Mᵏ is entrywise positive for a natural k > 0. There exist ρ > 0 and positive real v,w with Mv = ρv and Mᵀw = ρw. For any positive v,w satisfying those equations at the same real ρ, there is an attained minimum δ > 0 of (Mᵏ)ᵢⱼvⱼ/(ρᵏvᵢ). For every real x,lo,hi with lo ≤ xⱼ/vⱼ ≤ hi for all j, each ratio (Mᵗx)ᵢ/(ρᵗvᵢ) converges to L = (w·x)/(w·v), and its absolute error at each natural t and each i is at most (1−nδ)^⌊t/k⌋(hi−lo).",
+    "why": "State the premises and conclusions of this law’s named declarations."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step",
+    "path": [
+      "laws",
+      3,
+      "en"
+    ],
+    "op": "replace",
+    "old": "On a finite nonempty index set, let M be a real square matrix with M^k entrywise positive for some natural k. If v > 0 and Mv = ρv, every complex u killed by (M − ρI)^m for some natural m is a complex multiple of v.",
+    "new": "On a finite nonempty type with decidable equality take any real square matrix M, any natural k for which Mᵏ is entrywise positive, and real v > 0 and ρ with Mv = ρv. For each natural m and complex vector u, if (A−ρI)ᵐu = 0 for A the complexification of M, then u = cv for some complex c.",
+    "why": "State the premises and conclusions of this law’s named declarations."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step",
+    "path": [
+      "hypotheses",
+      0,
+      "en"
+    ],
+    "op": "replace",
+    "old": "The index type has n members. The matrix-power results use decidable equality and a nonempty index type. The matrices and ratio profiles are real, and M acts by complexification on generalized eigenvectors. The quotient ⌊t/k⌋ is natural-number division.",
+    "new": "The one-step range and difference bounds use a finite index type. The power laws use a finite nonempty type with decidable equality. Right and left eigenvectors and ratio profiles are real. Mᵀ denotes the transpose, t,k,m are natural numbers, and ⌊t/k⌋ is natural-number division. For the generalized line, M acts by its complexification.",
+    "why": "Specify the domains, notation and premises used by the laws."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step",
+    "path": [
+      "does_not_show",
+      5,
+      "en"
+    ],
+    "op": "replace",
+    "old": "The two-kind swap exhibits cycling. The general cyclic behavior of irreducible matrices with no entrywise positive power remains outside the result.",
+    "new": "The two-kind swap exhibits cycling. The general cyclic behavior of irreducible matrices with no entrywise positive power remains outside the result. The peripheral eigenvalues and cyclic labels are described in the record irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one. For a finite nonempty irreducible nonnegative real matrix of period h, its rate ρ is positive with a positive eigenvector, the eigenvalues of modulus ρ are exactly the values ρω with ω^h = 1, and some M^k with k > 0 is entrywise positive iff h = 1. Every positive entry advances an onto labelling of the vertices modulo h by one.",
+    "why": "The new record supplies the cyclic labelling and peripheral spectrum under irreducibility. The swap remains the witness of cycling in the earlier record."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step",
+    "path": [
+      "validation_scope",
+      "en"
+    ],
+    "op": "replace",
+    "old": "The guarded Lean v4.30.0-rc2 build used lane-local oleans of the worktree’s Representation.Perron and Representation.PerronGap. It exited 0 with warnings as errors. The axiom audit lists only propext, Classical.choice and Quot.sound for each of the nine theorems. The independent confirmation read requested two wording or layout fixes. The lane build predates a header edit. The row's payload compile of the bytes hashed here (payload-mathlib.txt) exited 0, warnings as errors, with the same three axioms. The package receipt is pending at landing.",
+    "new": "MP4’s guarded Lean 4.30.0-rc2 compile of Representation.PerronPrimitive against the stock Perron modules exited 0 with warnings as errors. Its axiom audit of nine theorems found only propext, Classical.choice and Quot.sound. An independent reader checked the revisions and confirmed readiness. MP4 also compiled the placed source after the header edit. TR-30H installed the record with core receipt 20261130T122854.873128Z. Its proof bindings name the passed perron-primitive-verification.json, perron-gap-verification.json and perron-verification.json package receipts. MP6 changed only one header paragraph of PerronPrimitive.lean to point to Representation.PerronIrreducible. No theorem statement or proof changed. Its dependency PerronGap.lean likewise gained only a header pointer. Perron.lean is unchanged. The MP6 study log payload-mathlib.txt records exit 0 with warnings as errors for the placed PerronPrimitive.lean and both dependencies. The placed PerronPrimitive.lean and PerronGap.lean bytes differ from this record’s current pins. The MP6 landing train repins those references and binds them to the refreshed perron-primitive-verification.json and perron-gap-verification.json periphery receipts, respectively.",
+    "why": "Identify the header-only source change, the compiled bytes and the receipt binding to be refreshed at landing."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step",
+    "path": [
+      "next_delta",
+      "en"
+    ],
+    "op": "replace",
+    "old": "The simple root of the characteristic polynomial through Mathlib's charpoly; the primitivity premise as Mathlib's Matrix.IsPrimitive; the cycle of an irreducible web no power of which is positive.",
+    "new": "Prove characteristic-polynomial simplicity of the positive Perron root for a finite nonempty nonnegative real matrix with an entrywise positive power at k > 0. For normalized ratios the optimal decay rate, and the exact second-largest eigenvalue modulus when present, also remain open.",
+    "why": "The new record identifies Mathlib primitivity with the positive-power premise and proves the cyclic labelling under irreducibility."
+  },
+  {
+    "record": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step",
+    "path": [
+      "history"
+    ],
+    "op": "append",
+    "new": {
+      "en": "Row MP6, lane perron3, 30 November 2026. Restored the full statement from PerronPrimitive’s declarations, including the bounded initial ratios, both eigenvector equations, the attained positive minimum and the weaker hypotheses for the generalized line. Recorded the completed MP4 proof bindings and MP6 scratch-build evidence. The scope item points to the periodic labelling under irreducibility in Representation.PerronIrreducible, which also identifies Mathlib primitivity with the nonnegative positive-power premise. Characteristic-polynomial simplicity, the optimal decay rate and the exact subdominant modulus remain open. AI-written."
+    },
+    "why": "One history entry for the scope pointer, restored whole claim and validation evidence."
+  },
+  {
+    "record": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+    "path": [
+      "does_not_show",
+      2,
+      "en"
+    ],
+    "op": "replace",
+    "old": "The simplicity of the Perron root and its strict dominance over the other eigenvalues of a primitive web are not stated here; only that every complex eigenvalue's modulus is at most the rate. In part in the record every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root: strict dominance for a nonnegative matrix with a positive power, and, for a matrix with positive entries, a gap below the root and a generalized eigenspace at the root that is one line. Simplicity as a root of the characteristic polynomial, and the irreducible but imprimitive case, are not shown there either.",
+    "new": "This record bounds every complex eigenvalue’s modulus by the rate. For finite nonempty nonnegative real matrices with an entrywise positive power at k > 0, record every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root proves that every eigenvalue other than the rate has strictly smaller modulus. For positive matrices it also gives a quantitative gap and a one-dimensional complex generalized eigenspace at the rate. Characteristic-polynomial simplicity remains open. Record irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one gives the peripheral spectrum under irreducibility. For a finite nonempty irreducible nonnegative real matrix of period h, its rate ρ is positive with a positive eigenvector, the eigenvalues of modulus ρ are exactly the values ρω with ω^h = 1, and some M^k with k > 0 is entrywise positive iff h = 1.",
+    "why": "The new record covers the peripheral spectrum of irreducible imprimitive matrices. The characteristic-polynomial multiplicity remains open.",
+    "offered_to_owner": true
+  },
+  {
+    "record": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+    "path": [
+      "next_delta",
+      "en"
+    ],
+    "op": "replace",
+    "old": "Identify this rate with the rate of the matrix in Mathlib's Matrix.linftyOpNormedRing and the primitivity premise with Matrix.IsPrimitive, once those modules are compiled at the pin; then the Perron root's strict dominance over the other eigenvalues of a primitive web.",
+    "new": "Identify this rate with the rate of the matrix in Mathlib's Matrix.linftyOpNormedRing, through Matrix.linfty_opNorm_eq_opNorm.",
+    "why": "The primitivity premise is read as Matrix.IsPrimitive in the new record (primitive_iff_positive_power), and the strict dominance over the other eigenvalues of a primitive web is in record every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root (primitive_dominance); the linfty bridge stays.",
+    "offered_to_owner": true
+  },
+  {
+    "record": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+    "path": [
+      "history"
+    ],
+    "op": "append",
+    "new": {
+      "en": "30 November 2026 (row MP6, lane perron3, offered to this record's owner): the peripheral spectrum under irreducibility is stated in Representation.PerronIrreducible (record irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one), and the primitivity premise is read there as Mathlib's Matrix.IsPrimitive; the not-shown item and the next step say so. AI-written."
+    },
+    "why": "the history entry for the edits above",
+    "offered_to_owner": true
+  }
+]

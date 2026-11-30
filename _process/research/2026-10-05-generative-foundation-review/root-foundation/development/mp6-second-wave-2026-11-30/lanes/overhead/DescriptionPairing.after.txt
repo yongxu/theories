@@ -1,0 +1,101 @@
+### word''
+def word'' (e w : Nat) : Nat
+
+### word''_overhead
+theorem word''_overhead : Overhead word'' (fun e => size e + 2 * size (size e) + 1)
+
+### readBlock
+def readBlock (width v : Nat) : Nat × Nat
+
+### readBlock_pack
+theorem readBlock_pack {width e : Nat} (fits : e < 2 ^ width) (w : Nat) :
+    readBlock width (w * 2 ^ width + e) = (e, w)
+
+### readWord'
+def readWord' (v : Nat) : Nat × Nat
+
+### readWord'_word'
+theorem readWord'_word' (e w : Nat) : readWord' (word' e w) = (e, w)
+
+### readWord''
+def readWord'' (v : Nat) : Nat × Nat
+
+### readWord''_word''
+theorem readWord''_word'' (e w : Nat) : readWord'' (word'' e w) = (e, w)
+
+### word''_inj
+theorem word''_inj {e w e' w' : Nat} (h : word'' e w = word'' e' w') :
+    e = e' ∧ w = w'
+
+### silent_where_room_word''
+theorem silent_where_room_word'' {run : Family} {U s n : Nat} (univ : Universal run U word'')
+    (sound : Sound run U s) (room : size n + size s + 2 * size (size s) + 1 ≤ n) (x : Nat) :
+    ¬ Computes run s n x
+
+### threshold_lt_pow
+theorem threshold_lt_pow (m : Nat) : m + size m + 1 < 2 ^ (size m + 1)
+
+### size_add_le
+theorem size_add_le (n : Nat) : ∀ d, size (n + d) ≤ size n + d
+
+### room_of_ge_size
+theorem room_of_ge_size {m n : Nat} (big : m + size m + 1 ≤ n) : size n + m ≤ n
+
+### chaitin_limit_word''
+theorem chaitin_limit_word'' {run : Family} {U s n : Nat} (univ : Universal run U word'')
+    (sound : Sound run U s)
+    (big : let h
+
+### chaitin_limit_word''_double
+theorem chaitin_limit_word''_double {run : Family} {U s n : Nat} (univ : Universal run U word'')
+    (sound : Sound run U s) (big : 2 * (size s + 2 * size (size s) + 1) + 1 ≤ n) (x : Nat) :
+    ¬ Computes run s n x
+
+### completions
+def completions (L : Nat) : List (List Bool) → List (List Bool)
+
+### completions_length
+theorem completions_length (L : Nat) : ∀ ps,
+    (completions L ps).length = total ps (fun p => 2 ^ (L - p.length))
+
+### completion_parts
+theorem completion_parts {L : Nat} : ∀ {ps v}, v ∈ completions L ps →
+    ∃ p ∈ ps, ∃ t : List Bool, p ++ t = v ∧ t.length = L - p.length
+
+### PrefixFree
+def PrefixFree (ps : List (List Bool)) : Prop
+
+### completions_distinct
+theorem completions_distinct (L : Nat) : ∀ {ps}, PrefixFree ps → Distinct (completions L ps)
+
+### kraft_of_prefix_free
+theorem kraft_of_prefix_free {ps : List (List Bool)} {L : Nat} (free : PrefixFree ps)
+    (fits : ∀ p, p ∈ ps → p.length ≤ L) : total ps (fun p => 2 ^ (L - p.length)) ≤ 2 ^ L
+
+### prefix_free_reads
+theorem prefix_free_reads {ps : List (List Bool)} {L : Nat} (free : PrefixFree ps)
+    (fits : ∀ p, p ∈ ps → p.length ≤ L) (p : List Bool) (listed : p ∈ ps) :
+    ReadingSchedule.Within (ReadingSchedule.ofItems (ps.map fun q => (q, q.length)) L).reader
+      (some p) (2 ^ p.length)
+
+### kraft_depth_needed
+theorem kraft_depth_needed :
+    ∃ ps : List (List Bool), PrefixFree ps ∧
+      (∀ p, p ∈ ps → 0 < p.length) ∧ 2 ^ 0 < total ps (fun p => 2 ^ (0 - p.length))
+
+### kraft_of_injective_overhead
+theorem kraft_of_injective_overhead {pair : Nat → Nat → Nat} {o : Nat → Nat}
+    (inj : ∀ {e w e' w'}, pair e w = pair e' w' → e = e' ∧ w = w')
+    (over : Overhead pair o) {es : List Nat} (distinct : Distinct es) {N : Nat}
+    (fits : ∀ e, e ∈ es → o e ≤ N) : total es (fun e => 2 ^ (N - o e)) ≤ 2 ^ N
+
+### index_size_weight
+theorem index_size_weight (D : Nat) : ∀ k, k ≤ D + 1 →
+    total (steps 0 (2 ^ k)) (fun e => 2 ^ ((D + 1) - size e)) =
+      2 ^ (D + 1) + k * 2 ^ D
+
+### no_constant_index_allowance
+theorem no_constant_index_allowance {pair : Nat → Nat → Nat}
+    (inj : ∀ {e w e' w'}, pair e w = pair e' w' → e = e' ∧ w = w') (c : Nat) :
+    ¬ Overhead pair (fun e => size e + c)
+

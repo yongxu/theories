@@ -1,0 +1,115 @@
+{
+  "tree": "tmp/mp-wave2-2026-11-30/empty-overlay",
+  "build_dir": "~/.cache/becoming-lean/scratch/empty-overlay-b1ec8bb751f182a0",
+  "modules": 126,
+  "ran": [
+    "Becoming.DescriptionComplexity",
+    "BecomingDescriptionComplexityAxiomAudit",
+    "BecomingDescriptionComplexitySignatures",
+    "Becoming.HaltingGap",
+    "BecomingHaltingGapAxiomAudit",
+    "BecomingHaltingGapSignatures",
+    "Becoming.DescriptionPairing",
+    "BecomingDescriptionPairingAxiomAudit",
+    "BecomingDescriptionPairingSignatures",
+    "Becoming.SchemeFamily",
+    "BecomingSchemeFamilyAxiomAudit",
+    "BecomingSchemeFamilySignatures",
+    "Becoming.SchemeUniversal",
+    "BecomingSchemeUniversalAxiomAudit",
+    "BecomingSchemeUniversalSignatures",
+    "Becoming.WebSubcritical",
+    "BecomingWebSubcriticalAxiomAudit",
+    "BecomingWebSubcriticalSignatures",
+    "Becoming.TreeWeb",
+    "BecomingTreeWebAxiomAudit",
+    "BecomingTreeWebSignatures",
+    "Becoming.DescriptionComplexity.PreludeOnly",
+    "Becoming.HaltingGap.PreludeOnly",
+    "Becoming.DescriptionPairing.PreludeOnly",
+    "Becoming.SchemeFamily.PreludeOnly",
+    "Becoming.SchemeUniversal.PreludeOnly",
+    "Becoming.WebSubcritical.PreludeOnly",
+    "Becoming.TreeWeb.PreludeOnly"
+  ],
+  "reused": 242,
+  "unclean": [],
+  "audits": {
+    "Becoming.HaltingGap": {
+      "theorems": 13,
+      "declarations": 17,
+      "with_axioms": {}
+    },
+    "Becoming.SchemeFamily": {
+      "theorems": 34,
+      "declarations": 64,
+      "with_axioms": {}
+    },
+    "Becoming.SchemeUniversal": {
+      "theorems": 41,
+      "declarations": 83,
+      "with_axioms": {}
+    },
+    "Becoming.WebSubcritical": {
+      "theorems": 43,
+      "declarations": 57,
+      "with_axioms": {}
+    },
+    "Becoming.TreeThreshold": {
+      "theorems": 78,
+      "declarations": 96,
+      "with_axioms": {}
+    },
+    "Becoming.TreeWeb": {
+      "theorems": 37,
+      "declarations": 59,
+      "with_axioms": {}
+    },
+    "Becoming.TreeSubcritical": {
+      "theorems": 7,
+      "declarations": 7,
+      "with_axioms": {}
+    },
+    "Becoming.DescriptionComplexity": {
+      "theorems": 47,
+      "declarations": 70,
+      "with_axioms": {}
+    },
+    "Becoming.DescriptionPairing": {
+      "theorems": 20,
+      "declarations": 26,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.DescriptionComplexity": 1.979,
+    "BecomingDescriptionComplexityAxiomAudit": 1.268,
+    "BecomingDescriptionComplexitySignatures": 0.868,
+    "Becoming.HaltingGap": 1.01,
+    "BecomingHaltingGapAxiomAudit": 0.842,
+    "BecomingHaltingGapSignatures": 0.785,
+    "Becoming.DescriptionPairing": 1.514,
+    "BecomingDescriptionPairingAxiomAudit": 0.855,
+    "BecomingDescriptionPairingSignatures": 1.163,
+    "Becoming.SchemeFamily": 2.036,
+    "BecomingSchemeFamilyAxiomAudit": 0.839,
+    "BecomingSchemeFamilySignatures": 1.292,
+    "Becoming.SchemeUniversal": 19.12,
+    "BecomingSchemeUniversalAxiomAudit": 1.459,
+    "BecomingSchemeUniversalSignatures": 1.415,
+    "Becoming.WebSubcritical": 3.306,
+    "BecomingWebSubcriticalAxiomAudit": 0.986,
+    "BecomingWebSubcriticalSignatures": 0.868,
+    "Becoming.TreeWeb": 4.634,
+    "BecomingTreeWebAxiomAudit": 0.981,
+    "BecomingTreeWebSignatures": 1.009,
+    "Becoming.DescriptionComplexity.PreludeOnly": 1.833,
+    "Becoming.HaltingGap.PreludeOnly": 0.952,
+    "Becoming.DescriptionPairing.PreludeOnly": 1.309,
+    "Becoming.SchemeFamily.PreludeOnly": 1.493,
+    "Becoming.SchemeUniversal.PreludeOnly": 15.588,
+    "Becoming.WebSubcritical.PreludeOnly": 2.149,
+    "Becoming.TreeWeb.PreludeOnly": 4.596
+  },
+  "scratch_folders_removed": 0
+}

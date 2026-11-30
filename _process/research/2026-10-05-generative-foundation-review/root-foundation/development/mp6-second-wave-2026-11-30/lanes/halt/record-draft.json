@@ -1,0 +1,236 @@
+{
+  "schema_version": 2,
+  "id": "the-unhalted-diagonal-is-the-halting-set-of-no-member",
+  "title": {
+    "en": "Halting as a case of the diagonal gap"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T15:10:00+00:00",
+  "statement": {
+    "en": "In every numbered family of fuelled partial functions (a member computes y on input w where some fuel gives y, and halts on w where it computes some value), no member has the set of all x on which member x fails to halt on x as its halting set. If a member U is universal under a pairing pair (on pair e w, U computes y exactly where member e computes y on w) and a member g computes on every x exactly what U computes on pair x x, then g halts on x exactly where x halts on x; so under that universality and diagonal precomposition (every member d has a member computing on every x exactly what d computes on pair x x), the diagonal halting set is a member's halting set while its complement is the halting set of none. For a member d, if some member's halting set is the set of inputs where d computes 0, that set is not the set of x on which x does not halt on x; if every member has such a gate member, no member's zero set is. If every member has such a gate and every returned value persists on the same input at the next fuel, no member decides diagonal halting, where d decides a predicate when on every input it computes 0 or 1 and computes 1 exactly where the predicate holds; adding universality of U under pair and diagonal precomposition, no member decides the halting of U. If outputs persist, every value member e computes on w is computed by U on pair e w, and a member g computes y + 1 on x whenever U computes y on pair x x, then U computes nothing on pair g g, and no function T of two numbers has U computing T e x on pair e x for every e and x. The family returning each member’s own number shows why the gate is needed for the zero-set and diagonal-decision obstructions. Outputs persist, every diagonal halts, member 1 decides diagonal halting and its empty zero set equals the diagonal complement. The gate fails. The constant-zero family witnesses the need for the successor-after member in the divergence and table obstructions. Outputs persist and, under every pairing, member 0 is universal, halts everywhere and has a total output table, while no successor-after member exists for it."
+  },
+  "laws": [
+    {
+      "en": "For every numbered family of fuelled partial functions, no member g has, for every x, g halting on x exactly where x does not halt on x. This is Kernel.Diagonal.claims_gap at the relation 'e halts on x'; it uses no property of halting and holds for every relation on the numbers.",
+      "declarations": [
+        "Becoming.HaltingGap.Halts",
+        "Becoming.HaltingGap.halts_gap"
+      ]
+    },
+    {
+      "en": "Where U is universal under a pairing and every member d has a member computing on x exactly what d computes on pair x x, some member halts on x exactly where x halts on x. Joined with the law above: the diagonal halting set is a member's halting set and its complement is the halting set of none.",
+      "declarations": [
+        "Becoming.HaltingGap.DiagonalPrecomp",
+        "Becoming.HaltingGap.halts_diagonal_precomp_iff",
+        "Becoming.HaltingGap.diagonal_halting_is_halting_set",
+        "Becoming.HaltingGap.diagonal_halting_boundary"
+      ]
+    },
+    {
+      "en": "If some member's halting set is the set where d gives 0, then the set where d gives 0 is not the complement of diagonal halting; where every member has such a gate (ZeroGate), no member's zero set is. A member decides a predicate where it gives 0 or 1 on every input and 1 exactly where the predicate holds (a function to {0, 1} when more fuel never changes an answer). With that persistence and the gate, no member decides diagonal halting; with universality of U under a pairing and diagonal precomposition added, no member decides the halting of U.",
+      "declarations": [
+        "Becoming.HaltingGap.ZeroGate",
+        "Becoming.HaltingGap.Decides",
+        "Becoming.HaltingGap.no_zero_set_of_unhalted_at",
+        "Becoming.HaltingGap.no_zero_set_of_unhalted",
+        "Becoming.HaltingGap.no_halting_decider",
+        "Becoming.HaltingGap.no_universal_halting_decider"
+      ]
+    },
+    {
+      "en": "With persistent outputs, the lift of every member's outputs to U on paired words (e computes y on w implies U computes y on pair e w), and a member g giving y + 1 on x wherever U gives y on pair x x: U computes nothing on pair g g, Kernel.Diagonal.Moves Eq Nat.succ at one point; and no table T : ℕ → ℕ → ℕ has U computing T e x on pair e x for all e and x, Kernel.Diagonal.gap_unsaid at the successor (also a one-step consequence of the divergence).",
+      "declarations": [
+        "Becoming.HaltingGap.succ_moves",
+        "Becoming.HaltingGap.universal_diverges_at",
+        "Becoming.HaltingGap.universal_no_total_table"
+      ]
+    },
+    {
+      "en": "Walls. In the family where every member returns its own number at every fuel, outputs persist, member 1 decides diagonal halting, its zero set (empty) equals the complement of diagonal halting (empty), and the zero gate fails. In the constant-zero family, outputs persist, member 0 is universal under every pairing, halts everywhere and has a total table, and no member g gives y + 1 on x wherever member 0 gives y on pair x x.",
+      "declarations": [
+        "Becoming.HaltingGap.gate_needed",
+        "Becoming.HaltingGap.succ_after_needed"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "A numbered family is a map from member, input and fuel to an optional number (DescriptionComplexity.Family); a member computes y on w where some fuel gives y, and halts on w where it computes some value. FuelMonotone means that for every member, input, fuel f and value, if the member returns that value at f it returns the same value on the same input at f + 1."
+    },
+    {
+      "en": "The complement law takes no premise. For a specified g, universality of U under the pairing and agreement of g on x with U on pair x x for every input and output suffice. Closure under diagonal precomposition supplies such a g for the existential positive half and the joined boundary. The decision forms take persistent outputs (FuelMonotone) and the zero gate, and for the universal member also universality and diagonal precomposition. The divergence and table forms take persistent outputs, the lift half of universality and the successor-after member g. The per-member zero-set form needs only a member whose halting set is the given zero set."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "That persistent outputs or the lift are needed: no wall drops either.",
+      "kind": "non-implication"
+    },
+    {
+      "en": "The conclusion that no member decides diagonal halting, or has the unhalted diagonal as its zero set, from persistence alone.",
+      "kind": "non-implication",
+      "witness": "Becoming.HaltingGap.gate_needed"
+    },
+    {
+      "en": "Divergence at a diagonal word or failure of a total output table from persistence and full universality alone, without a successor-after member.",
+      "kind": "non-implication",
+      "witness": "Becoming.HaltingGap.succ_after_needed"
+    },
+    {
+      "en": "That Decides alone guarantees unique binary outputs. The decision theorems use persistence to obtain uniqueness.",
+      "kind": "scope"
+    },
+    {
+      "en": "The construction of an interpreter for a family of schemes or for Mathlib codes is outside this module: a core family with a member built from its own indices meets all of them, and so do Mathlib's partial recursive codes, in the records that depend on this one.",
+      "kind": "scope"
+    },
+    {
+      "en": "Halting at a fixed input, Rice's theorem and the recursion theorem are not stated; the forms here are diagonal.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "A derivation of Gödel's incompleteness theorem. Arithmetic coding and provability are outside the statements.",
+      "kind": "scope"
+    },
+    {
+      "en": "That assembling pointwise outputs into a table needs choice in general is a reading, not proved.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Core, Init-only, no Lean axiom. The row's joint scratch builds from the worktree with an empty overlay, payload-scratch-build.json and fold-scratch-build.json (nine core modules each, among them HaltingGap, SchemeFamily, SchemeUniversal, DescriptionComplexity and DescriptionPairing), report unclean empty and every axiom report empty, with HaltingGap at 13 theorems and 17 declarations; env-audit.log finds no constant of HaltingGap, generated or stated, that depends on an axiom. The lane's own guarded builds (lanes/halt/build.json) agree. Read against the Lean by an independent AI statement reader in two reads, a confirm read of the fix pass and a final confirm of the placed files (lanes/halt/READ-1.md, READ-2.md), whose findings were taken; the implementer checked the record drafts against its Lean; not reviewed by a person. The train that lands the row runs the core run and binds the proofs to its receipt."
+  },
+  "next_delta": {
+    "en": "Determine whether persistence and the lift are necessary in the forms that assume them. Relate the diagonal form to fixed-input halting under explicit closure premises."
+  },
+  "correspondence": {
+    "en": "Reading: the diagonal argument behind the halting problem (Turing 1936, On computable numbers; the halting formulation is usually credited to later writers, e.g. Davis 1958) and Lawvere's fixed-point theorem (Lawvere 1969, Diagonal arguments and cartesian closed categories), of which Kernel.Diagonal states a form. Locators unverified. Here the family is any numbered family of fuelled partial functions, halting is an output at some fuel, and a decision is a member's 0/1 outputs; the complement form needs no premise, and the decision forms take the zero gate, persistence and, for a universal member, universality and diagonal precomposition as premises. No machine model is fixed."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HaltingGap.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The forms are stated on DescriptionComplexity's Family, Computes, FuelMonotone and Universal; the decision and divergence forms call computes_unique (one input, one value under persistent outputs)."
+      },
+      "interface": {
+        "output": {
+          "en": "Where more fuel never changes an answer, a member computes at most one value on each input."
+        },
+        "input": {
+          "en": "The 0/1 clash of a decider, and y = y + 1 at the exhibited word."
+        },
+        "conditions": {
+          "en": "FuelMonotone run."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HaltingGap.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing",
+      "detail": {
+        "en": "A family whose step calls only its own children and itself, with a member built from its own indices universal under word'', meets every premise here; the instances are stated there."
+      }
+    },
+    {
+      "id": "no-partial-recursive-code-decides-diagonal-halting",
+      "detail": {
+        "en": "Mathlib's partial recursive codes meet the premises, and the decision form is restated there in Mathlib's own terms."
+      }
+    },
+    {
+      "id": "readings-within-what-they-read",
+      "detail": {
+        "en": "Both modules call Kernel.Diagonal.claims_gap and Kernel.Diagonal.gap_unsaid. HaltingGap uses the kernel declarations directly. The linked record states their reading in Becoming.Diagonal."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HaltingGap.lean",
+      "role": "proof",
+      "sha256": "7702554aa5c76226616c947f8b1f8ca5450b0bba59ffecce1d0183ce420dba6d",
+      "declarations": [
+        "Becoming.HaltingGap.Halts",
+        "Becoming.HaltingGap.ZeroGate",
+        "Becoming.HaltingGap.Decides",
+        "Becoming.HaltingGap.DiagonalPrecomp",
+        "Becoming.HaltingGap.halts_gap",
+        "Becoming.HaltingGap.halts_diagonal_precomp_iff",
+        "Becoming.HaltingGap.diagonal_halting_is_halting_set",
+        "Becoming.HaltingGap.diagonal_halting_boundary",
+        "Becoming.HaltingGap.no_zero_set_of_unhalted_at",
+        "Becoming.HaltingGap.no_zero_set_of_unhalted",
+        "Becoming.HaltingGap.no_halting_decider",
+        "Becoming.HaltingGap.no_universal_halting_decider",
+        "Becoming.HaltingGap.succ_moves",
+        "Becoming.HaltingGap.universal_no_total_table",
+        "Becoming.HaltingGap.universal_diverges_at",
+        "Becoming.HaltingGap.gate_needed",
+        "Becoming.HaltingGap.succ_after_needed"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+      "role": "proof",
+      "sha256": "dfc54d7c774d201f0d90fd8bee87537693878b12bf6b39307c6419acd0df9d91",
+      "declarations": [
+        "Becoming.Kernel.Diagonal.Says",
+        "Becoming.Kernel.Diagonal.Moves",
+        "Becoming.Kernel.Diagonal.gap_unsaid",
+        "Becoming.Kernel.Diagonal.claims_gap"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+      "role": "proof",
+      "sha256": "c6a9183edbd06a7df1b34f6c78e3c91294ba41fa159d9397b6729f0794e67360",
+      "declarations": [
+        "Becoming.DescriptionComplexity.Family",
+        "Becoming.DescriptionComplexity.FuelMonotone",
+        "Becoming.DescriptionComplexity.Computes",
+        "Becoming.DescriptionComplexity.Universal",
+        "Becoming.DescriptionComplexity.computes_unique"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "role": "proof",
+      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "declarations": [
+        "Becoming.Naturals.succ_ne_self"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
+      "role": "provenance",
+      "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026, row MP6, lane halt, at Ren's word to go on to what stays unproved (the provenance source). Written by a GPT Astra implementer against frozen targets set after a read-only scout; in a second stage the scout's primitive universal member was replaced by one built from the family's own indices, and a Mathlib-side stage followed. Read by an independent Opus statement reader in two reads and a confirm read; its findings were taken (the positive half and the joined boundary, tagStep_local as the theorem behind 'no reflection primitive', the per-member gate, the walls' docstrings, the scope of the search and recursion laws). AI-written."
+    },
+    {
+      "en": "30 November 2026, row MP6, at the owner of rows MP2 and MP4's records' ask after the caps on record fields were lifted (board row NW): the statement written out with every premise of every theorem it tells, read from the placed Lean, and the validation scope brought to the final state (the row's joint scratch builds, env-audit.log and Mathlib-side compiles, and the reader's final confirm). Written by the lane's reader; checked by the implementer. AI-written."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

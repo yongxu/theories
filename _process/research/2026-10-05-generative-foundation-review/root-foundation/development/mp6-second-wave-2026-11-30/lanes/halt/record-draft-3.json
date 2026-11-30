@@ -1,0 +1,256 @@
+{
+  "schema_version": 2,
+  "id": "no-partial-recursive-code-decides-diagonal-halting",
+  "title": {
+    "en": "Diagonal halting at Mathlib's partial recursive codes"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T15:10:00+00:00",
+  "statement": {
+    "en": "For Mathlib's partial recursive codes, numbered by their Denumerable encoding and run with fuel by evaln (the family codeRun), a code halts on x at some fuel exactly where its evaluation at x is defined. No code d has, at every x, 0 or 1 in d.eval x with 1 in d.eval x exactly where (ofNat Code x).eval x is defined; in the family's terms no code decides diagonal halting. The predicate on codes that c.eval (encode c) is defined is not a ComputablePred. Every code’s zero set is a code’s halting set. Choose one code for x ↦ word'' x x through Code.exists_code. For every code number d and input x, (onDiagonal d).eval x equals (ofNat Code d).eval (word'' x x) as a partial value. For every code number U, succAfter U computes y + 1 on x whenever U computes y on word'' x x. For every code number U universal under word'' (on word'' e w, U computes y exactly where code e computes y on w): the member numbered encode (onDiagonal U) halts on x exactly where code number x halts on x, and no code's halting set is the set where code x does not halt on x; no code decides the halting of U; U computes nothing on word'' (succAfter U) (succAfter U), where succAfter U is the number of Code.comp .succ (onDiagonal U) and the definitions onDiagonal and succAfter use the noncomputable choice of diagonal code; and no function T has U computing T e w on word'' e w for every e and w. Some U is universal under word'', diverges on that named word, has no total output table on paired inputs, and has no code deciding its halting."
+  },
+  "laws": [
+    {
+      "en": "A code halts on x at some fuel exactly where its evaluation at x is defined. Every code's zero set is a code's halting set; every code d can be precomposed with a code for x ↦ word'' x x, one chosen through Code.exists_code; and for every code U, a code gives y + 1 on x wherever U gives y on word'' x x.",
+      "declarations": [
+        "KolmogorovHalting.halts_iff_dom",
+        "KolmogorovHalting.codeRun_gate",
+        "KolmogorovHalting.exists_diagonal_code",
+        "KolmogorovHalting.onDiagonal",
+        "KolmogorovHalting.eval_onDiagonal",
+        "KolmogorovHalting.codeRun_diagonal",
+        "KolmogorovHalting.succAfter",
+        "KolmogorovHalting.codeRun_succ_after"
+      ]
+    },
+    {
+      "en": "No code decides diagonal halting in the core's sense; in Mathlib's terms, no code d has, at every x, 0 or 1 in d.eval x, with 1 in d.eval x exactly where (ofNat Code x).eval x is defined. In particular, the predicate that c.eval (encode c) is defined is not computable.",
+      "declarations": [
+        "KolmogorovHalting.diagonal_halting_undecided",
+        "KolmogorovHalting.diagonal_eval_undecided",
+        "KolmogorovHalting.diagonal_not_computablePred"
+      ]
+    },
+    {
+      "en": "For every code U universal under word'': its diagonal precomposition halts on x exactly where code x halts on x, and no code's halting set is its complement; no code decides the halting of U; U computes nothing on word'' (succAfter U) (succAfter U); and no total table picks an output of U on every paired word. Such a U exists with all three obstructions together. Its divergence word uses a code for diagonal pairing chosen via Code.exists_code.",
+      "declarations": [
+        "KolmogorovHalting.codeRun_diagonal_halts",
+        "KolmogorovHalting.codeRun_diagonal_boundary",
+        "KolmogorovHalting.universal_halting_undecided",
+        "KolmogorovHalting.universal_diverges",
+        "KolmogorovHalting.universal_no_table",
+        "KolmogorovHalting.exists_universal_halting_gap"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Periphery: Mathlib's Nat.Partrec.Code, its eval and evaln and its Denumerable numbering of codes; Lean's three standard axioms."
+    },
+    {
+      "en": "The conclusions for a specified universal U take Universal codeRun U word'' as a premise. The successor-after implication holds for every U. The joint existence theorem obtains a universal U from KolmogorovPairing.exists_universal_word'' and takes no universality premise."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "A reduction between the diagonal predicate here and Mathlib's ComputablePred.halting_problem, which fixes the input and uses Rice's theorem.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "An effective construction of the displayed divergence word for U universal under word''. The definitions onDiagonal and succAfter use a code for diagonal pairing chosen through Code.exists_code.",
+      "kind": "scope"
+    },
+    {
+      "en": "Rice's theorem and the recursion theorem are not stated, and the core family of the related record is not shown to compute the partial recursive functions in either direction.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Periphery, Lean's three standard axioms. The row's Mathlib-side compiles (payload-mathlib.txt), from the worktree's paths against private objects with warnings as errors, compiled KolmogorovCodes, KolmogorovPairing and KolmogorovHalting with exit 0; the axiom scan of KolmogorovHalting reports 21 constants and 15 theorems, depending on Quot.sound, Classical.choice and propext only; the lane's own guarded chain, file and axioms runs agree. An independent AI statement reader read the file in a confirm read and, in a final confirm of the placed file, the boundary instance, diagonal_not_computablePred and exists_universal_halting_gap (lanes/halt/READ-2.md); the implementer checked the record drafts against its Lean; not reviewed by a person. The train that lands the row runs the periphery checker and binds the proofs to its receipt."
+  },
+  "next_delta": {
+    "en": "Give an explicit reduction relating the diagonal predicate on codes to fixed-input halting."
+  },
+  "correspondence": {
+    "en": "Reading: the halting problem for partial recursive functions (Turing 1936; Kleene 1936) and Mathlib's formalization of computability (Carneiro 2019, Formalizing computability theory via partial recursive functions). Locators unverified. Here the statement is diagonal, x ↦ (ofNat Code x).eval x defined, which no total {0, 1}-valued code decides. This follows from the core diagonal with the zero gate and persistence for codeRun; Mathlib's own theorem fixes the input and goes through Rice's theorem."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "the-unhalted-diagonal-is-the-halting-set-of-no-member",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "With codeRun_mono and codeRun_gate the diagonal decision obstruction applies. For U universal under word'', diagonal precomposition also gives the positive witness, the joined boundary and the universal decision obstruction. Persistence, the output lift and codeRun_succ_after give divergence and the absence of a total output table."
+      },
+      "interface": {
+        "output": {
+          "en": "The halting forms for any numbered family under their named premises."
+        },
+        "input": {
+          "en": "codeRun_mono, codeRun_gate, codeRun_diagonal, codeRun_succ_after and a code U universal under word''."
+        },
+        "conditions": {
+          "en": "Universal codeRun U word'' for the forms at U."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean"
+      }
+    },
+    {
+      "id": "partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "exists_diagonal_code uses primrec_word''. The joint existence theorem takes U from exists_universal_word'' and applies the three obstructions at its universality proof."
+      },
+      "interface": {
+        "output": {
+          "en": "word'' is primitive recursive, and some code is universal under it."
+        },
+        "input": {
+          "en": "The total diagonal word for precomposition and a witness of universality for the joint existence theorem."
+        },
+        "conditions": {
+          "en": "None."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean"
+      }
+    },
+    {
+      "id": "partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The family is codeRun with codeRun_mono; halts_iff_dom and the instances use computes_iff_eval; codeRun_gate uses index_partrec and every_partrec_has_index."
+      },
+      "interface": {
+        "output": {
+          "en": "codeRun is a persistent numbered family whose computations are Code.eval's values, and every partial recursive function has a code."
+        },
+        "input": {
+          "en": "The gate x ↦ (d's value is 0 ? 0 : undefined) as a partial recursive function."
+        },
+        "conditions": {
+          "en": "None."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing",
+      "detail": {
+        "en": "The core family instantiates the same abstract results. No translation between the two families is proved."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean",
+      "role": "proof",
+      "sha256": "3618c7d4915be2f3e8cc9f973e5fb350d6a8c9c2755fa63b916c56e5a532ebfd",
+      "declarations": [
+        "KolmogorovHalting.halts_iff_dom",
+        "KolmogorovHalting.codeRun_gate",
+        "KolmogorovHalting.exists_diagonal_code",
+        "KolmogorovHalting.onDiagonal",
+        "KolmogorovHalting.eval_onDiagonal",
+        "KolmogorovHalting.codeRun_diagonal",
+        "KolmogorovHalting.codeRun_diagonal_halts",
+        "KolmogorovHalting.codeRun_diagonal_boundary",
+        "KolmogorovHalting.succAfter",
+        "KolmogorovHalting.codeRun_succ_after",
+        "KolmogorovHalting.diagonal_halting_undecided",
+        "KolmogorovHalting.diagonal_eval_undecided",
+        "KolmogorovHalting.diagonal_not_computablePred",
+        "KolmogorovHalting.universal_halting_undecided",
+        "KolmogorovHalting.universal_diverges",
+        "KolmogorovHalting.universal_no_table",
+        "KolmogorovHalting.exists_universal_halting_gap"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HaltingGap.lean",
+      "role": "proof",
+      "sha256": "7702554aa5c76226616c947f8b1f8ca5450b0bba59ffecce1d0183ce420dba6d",
+      "declarations": [
+        "Becoming.HaltingGap.Halts",
+        "Becoming.HaltingGap.ZeroGate",
+        "Becoming.HaltingGap.Decides",
+        "Becoming.HaltingGap.DiagonalPrecomp",
+        "Becoming.HaltingGap.halts_diagonal_precomp_iff",
+        "Becoming.HaltingGap.diagonal_halting_boundary",
+        "Becoming.HaltingGap.no_halting_decider",
+        "Becoming.HaltingGap.no_universal_halting_decider",
+        "Becoming.HaltingGap.universal_diverges_at",
+        "Becoming.HaltingGap.universal_no_total_table"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
+      "role": "proof",
+      "sha256": "fc55bb01a0b29a557354618df23777cf219808f92b32f4db4d3f0a32129f8bb8",
+      "declarations": [
+        "KolmogorovCodes.codeRun",
+        "KolmogorovCodes.codeRun_mono",
+        "KolmogorovCodes.computes_iff_eval",
+        "KolmogorovCodes.index_partrec",
+        "KolmogorovCodes.every_partrec_has_index"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean",
+      "role": "proof",
+      "sha256": "05ffd3708291ee3743c4ad9ec9760d892da34f1882c879d3ccefce2cf201c771",
+      "declarations": [
+        "KolmogorovPairing.primrec_word''",
+        "KolmogorovPairing.exists_universal_word''"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+      "role": "proof",
+      "sha256": "bcaa6639b0351139e2197b0edbed2d1a049a8c4257972b3e7fa8615f6a9d1d11",
+      "declarations": [
+        "Becoming.DescriptionPairing.word''"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+      "role": "proof",
+      "sha256": "c6a9183edbd06a7df1b34f6c78e3c91294ba41fa159d9397b6729f0794e67360",
+      "declarations": [
+        "Becoming.DescriptionComplexity.Family",
+        "Becoming.DescriptionComplexity.FuelMonotone",
+        "Becoming.DescriptionComplexity.Computes",
+        "Becoming.DescriptionComplexity.Universal"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
+      "role": "provenance",
+      "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026, row MP6, lane halt, at Ren's word to go on to what stays unproved (the provenance source). Written by a GPT Astra implementer against frozen targets set after a read-only scout; in a second stage the scout's primitive universal member was replaced by one built from the family's own indices, and a Mathlib-side stage followed. Read by an independent Opus statement reader in two reads and a confirm read; its findings were taken (the positive half and the joined boundary, tagStep_local as the theorem behind 'no reflection primitive', the per-member gate, the walls' docstrings, the scope of the search and recursion laws). AI-written."
+    },
+    {
+      "en": "30 November 2026, row MP6, at the owner of rows MP2 and MP4's records' ask after the caps on record fields were lifted (board row NW): the statement written out with every premise of every theorem it tells, read from the placed Lean, and the validation scope brought to the final state (the row's joint scratch builds, env-audit.log and Mathlib-side compiles, and the reader's final confirm). Written by the lane's reader; checked by the implementer. AI-written."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the periphery receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

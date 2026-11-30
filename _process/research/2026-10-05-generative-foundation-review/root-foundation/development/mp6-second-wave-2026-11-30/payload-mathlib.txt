@@ -1,0 +1,22 @@
+Row MP6, Mathlib side, on the payload's placed bytes: compiled with lean (leanprover/lean4:v4.30.0-rc2, warnings as errors) from the worktree's paths against the main checkout's Mathlib and library objects, private objects of the Representation and Kolmogorov modules, and the fold tip's scratch build's core objects. No output from a compile means no error and no warning.
+
+== Representation.Perron
+exit 0
+== Representation.PerronGap (header pointer)
+exit 0
+== Representation.PerronPrimitive (header pointer)
+exit 0
+== Representation.PerronIrreducible
+exit 0
+== KolmogorovCodes (its core imports changed)
+exit 0
+== KolmogorovPairing (its core imports changed)
+exit 0
+== KolmogorovHalting
+exit 0
+== axioms, Representation.PerronIrreducible
+MODULE Representation.PerronIrreducible constants 112 theorems 61 axioms [Quot.sound, Classical.choice, propext]
+exit 0
+== axioms, KolmogorovHalting
+MODULE KolmogorovHalting constants 21 theorems 15 axioms [Quot.sound, Classical.choice, propext]
+exit 0

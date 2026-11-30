@@ -1,0 +1,82 @@
+{
+ "row": "MP6",
+ "lane": "web",
+ "made": "30 November 2026",
+ "apply_after": "the installation of this lane’s record reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree. The old values are those in the worktree claude/mp6-second-wave-20261130.",
+ "edits": [
+  {
+   "n": 1,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "What is carried are the finite laws the threshold arguments rest on. On every finite web whose links independent steps keep, each with its own weight, connection to a start is a rising event of the course, so connection events are positively correlated (Harris's inequality), and with one weight each one's share rises with the kept share. One tolerating formation over independent starts has a finite window in its tolerance. On the binary tree the share joined to depth n keeps a positive floor at every depth exactly where a link's kept weight exceeds its dropped weight, with bounds of order 1/n at equal weights, the counting form of the tree's critical share one half. No law gives a critical kept share for a lattice or a whole web, or a cluster's size; the per-graph neighbours, a kept set and cascades down chains of total dependence, stand beside it.",
+   "new": "Reading the finite results as bond percolation, a complete list identifies threshold-one reach at its length with connection to a start. Under product weights on the positions, two such connection events satisfy the Harris mass inequality. With common weights p:q the cross-multiplied share increases weakly when p·q′ ≤ p′·q. Independent starts also give finite counting bounds for one formation’s tolerance window. On the full binary tree with p+q>0 the joined share has a positive floor at every depth exactly when p>q, and at equal positive weights it has bounds of order 1/n. For threshold-one reach with common product weights p:q, D=p+q>0, one link up to reversal per position and in-degree at most Δ, the chance of first arrival at a fixed formation at n is at most (Δp/D)^n. With threshold one, the same weights and single-link premise, covering out-lists of length at most Δ, a list of S entries containing every start, and Δp<D, the expected number reached at any time in any repetition-free formation list is at most S D/(D−Δp). A general critical kept share, giant component, realized cluster-size distribution and infinite-size scaling remain open. The per-graph results on a kept set and on cascades along chains of total dependence remain neighbouring comparisons.",
+   "why": "Distinguish a first arrival at a fixed formation from the expected count reached, with the degree direction and normalization for each. The latter gives partial information about cluster size."
+  },
+  {
+   "n": 2,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The sharp threshold itself: a critical kept share for a whole web, its dependence on degree distribution, the giant component and size scaling, statements about limits in the web's size. Over ensembles the account states only finite laws: positive association, monotonicity in a kept share of one weight, one formation's window, and on the binary tree the three regimes of reaching depth n, each at every finite depth, with no limit stated.",
+   "new": "The source adds a critical kept share for a whole web, its dependence on degree distribution, a giant component and size scaling in the limit. The finite comparisons include positive association, kept-share monotonicity, one formation’s window and the full binary tree’s three regimes. For threshold-one reach on independent positions with common weights p:q, one link up to reversal per position and in-degree at most Δ, the new fixed-target first-arrival upper bound decays geometrically with distance when Δp<p+q.",
+   "why": "Include the finite upper bound among the comparisons. A sharp transition and infinite-size scaling remain open."
+  },
+  {
+   "n": 3,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-percolation",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "new": {
+    "record": "reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree",
+    "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree",
+    "says": {
+     "en": "Use threshold-one reach on N product-weighted positions p:q, D=p+q, with one link up to reversal per position. For in-degree at most Δ, the mass of first arrival at a fixed formation at n, times D^n, is at most (Δp)^n D^N. For out-lists of length at most Δ covering every in-link with its position, a list of S entries containing every start and c+Δp=D, c times reach mass summed over any repetition-free formation list at any time is at most S D^(N+1). At p=q=1 the fixed-target estimate for Δ=1 fails on a two-link path sharing one position from one end to the other, and at a hub receiving three links on distinct positions from three starting leaves."
+    },
+    "role": "carries"
+   },
+   "why": "The new record carries the finite path-counting upper bound in the percolation reading."
+  },
+  {
+   "n": 4,
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-dynamics-physics-complexity",
+   "path": [
+    "coverage",
+    "absent",
+    1,
+    "en"
+   ],
+   "op": "replace",
+   "old": "Percolation's sharp threshold: a critical kept share for connection or tolerance over an ensemble of webs, the giant component and size scaling on a lattice or a whole web (per-graph threshold laws are present, over ensembles of finite webs positive association and kept-share monotonicity of connection events, rising-events-hold-together, and on the binary tree the threshold of reaching depth n at equal kept and dropped weights, tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped)",
+   "new": "A general critical kept share for connection or tolerance on a lattice or web, a giant component and infinite-size scaling remain open. Neighbouring records treat per-graph thresholds, finite connection events (rising-events-hold-together) and the finite-depth regimes of the full binary tree (tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped). In the bounded-degree record, for threshold-one reach on common product weights p:q, at most Δ in-links per formation and one link up to reversal per position give a geometrically decaying upper bound on first arrival at a fixed formation when Δp<p+q (reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree).",
+   "why": "Distinguish the new finite estimate from the open general threshold."
+  },
+  {
+   "n": 5,
+   "file": "theories/becoming/results/atlas/entries/correspondence_groups.json",
+   "id": "cxg-dynamics-physics-complexity",
+   "path": [
+    "coverage",
+    "present",
+    4,
+    "extent"
+   ],
+   "op": "replace",
+   "old": "one record group with a triad witness and a web reading; tolerance-monotone beside it; ensembles of webs with kept links and of starts beside them (rising-events-hold-together), with no threshold for a whole web",
+   "new": "one record group with a triad witness and a web reading; tolerance-monotone beside it; ensembles of webs with kept links and of starts beside them (rising-events-hold-together), with no threshold for a whole web. Alongside these results, for threshold-one reach on common product weights p:q, at most Δ in-links per formation and one link up to reversal per position give a geometrically decaying upper bound on first arrival at a fixed formation when Δp<p+q (reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree).",
+   "why": "Place the fixed-target upper bound beside the finite web ensembles."
+  }
+ ]
+}

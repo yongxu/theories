@@ -1,0 +1,4 @@
+58a59,61
+> ### size_pack_le
+> theorem size_pack_le (e w : Nat) : size (w * 2 ^ size e + e) ≤ size w + size e
+> 

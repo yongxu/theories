@@ -1,0 +1,23 @@
+{
+  "tree": "tmp/mp-wave2-2026-11-30/lanes/web/overlay",
+  "build_dir": "~/.cache/becoming-lean/scratch/overlay-d3ae874ef2a7d5b0",
+  "modules": 80,
+  "ran": [
+    "Becoming.WebSubcritical",
+    "BecomingWebSubcriticalAxiomAudit"
+  ],
+  "reused": 79,
+  "unclean": [],
+  "audits": {
+    "Becoming.WebSubcritical": {
+      "theorems": 43,
+      "declarations": 57,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.WebSubcritical": 0.786,
+    "BecomingWebSubcriticalAxiomAudit": 0.386
+  },
+  "scratch_folders_removed": 0
+}

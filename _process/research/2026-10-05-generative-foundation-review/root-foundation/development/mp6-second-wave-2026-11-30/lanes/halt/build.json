@@ -1,0 +1,37 @@
+{
+  "tree": "tmp/mp-wave2-2026-11-30/lanes/halt/overlay",
+  "build_dir": "~/.cache/becoming-lean/scratch/overlay-083da1340fc34d98",
+  "modules": 103,
+  "ran": [
+    "Becoming.SchemeFamily",
+    "BecomingSchemeFamilyAxiomAudit",
+    "Becoming.SchemeUniversal",
+    "BecomingSchemeUniversalAxiomAudit"
+  ],
+  "reused": 102,
+  "unclean": [],
+  "audits": {
+    "Becoming.HaltingGap": {
+      "theorems": 13,
+      "declarations": 17,
+      "with_axioms": {}
+    },
+    "Becoming.SchemeFamily": {
+      "theorems": 34,
+      "declarations": 64,
+      "with_axioms": {}
+    },
+    "Becoming.SchemeUniversal": {
+      "theorems": 41,
+      "declarations": 83,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.SchemeFamily": 1.229,
+    "BecomingSchemeFamilyAxiomAudit": 0.378,
+    "Becoming.SchemeUniversal": 4.279,
+    "BecomingSchemeUniversalAxiomAudit": 0.42
+  },
+  "scratch_folders_removed": 0
+}

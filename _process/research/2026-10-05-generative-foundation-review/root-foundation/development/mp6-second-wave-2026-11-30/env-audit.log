@@ -1,0 +1,16 @@
+CONSTANTS Becoming.HaltingGap 28
+CONSTANTS Becoming.SchemeFamily 93
+AXIOMS Becoming.SchemeUniversal.Term.test.injEq [propext]
+AXIOMS Becoming.SchemeUniversal.Term.ask.injEq [propext]
+AXIOMS Becoming.SchemeUniversal.Term.unary.injEq [propext]
+AXIOMS Becoming.SchemeUniversal.Term.pair.injEq [propext]
+AXIOMS Becoming.SchemeUniversal.Program.mk.injEq [propext]
+CONSTANTS Becoming.SchemeUniversal 284
+CONSTANTS Becoming.WebSubcritical 121
+AXIOMS Becoming.TreeThreshold.Tree.node.injEq [propext]
+CONSTANTS Becoming.TreeThreshold 173
+CONSTANTS Becoming.TreeWeb 147
+CONSTANTS Becoming.TreeSubcritical 7
+CONSTANTS Becoming.DescriptionComplexity 142
+CONSTANTS Becoming.DescriptionPairing 44
+exit 0

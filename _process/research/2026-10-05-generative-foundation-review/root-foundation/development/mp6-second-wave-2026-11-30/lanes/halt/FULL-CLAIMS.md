@@ -1,0 +1,40 @@
+# MP6 halt · Landed records at their whole claims
+
+## MP2 · sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead
+
+**Old statement**
+
+In a numbered family of fuelled partial functions with a member U universal under a pairing of overhead o, what member e describes within k bits U describes within k + o e, and a member s outputting on n only values U does not describe within n bits is silent from 2·o s + 1.
+
+**New statement**
+
+A universal member preserves every member’s descriptions up to the overhead of the pairing. In any numbered family with natural indices, inputs, fuel and outputs, e describes x within k bits when some input w of bit length size w ≤ k yields x at some fuel. If U computes x on pair(e,w) exactly when e computes x on w for all e,w,x, and size(pair(e,w)) ≤ size w + o(e) for all e,w, then every x described by e within k bits is described by U within k + o(e) bits. For any member, a description within k bits also counts within k′ whenever k ≤ k′. If every returned answer in the family persists at the next fuel, two outputs on the same member and input are equal. For each fixed e and k, any finite list of distinct values all described by e within k bits then has length at most 2^k, so e cannot describe every x < 2^k + 1 within k bits. Under the universality and overhead premises, suppose every value s computes on any n lacks a U-description within n bits. Then s gives no output whenever size n + o(s) ≤ n, in particular for every n ≥ 2·o(s) + 1. Indeed, 2m + 1 ≤ n implies size n + m ≤ n for all natural m,n. Every output of s is therefore on an input below 2·o(s) + 1, so it is impossible that for every bound c some n ≥ c and x satisfy that s computes x on n. For all natural w,k, size w ≤ k exactly when w < 2^k, and w < 2^(size w) ≤ 2w + 1. If v ≤ w then size v ≤ size w. The encoding word(e,w) = (2w + 1)·2^e has length size w + 1 + e and overhead e + 1. Put p = w·2^(size e) + e. Its length is at most size w + size e. The delimiter of L one-bits satisfies ones(L) + 1 = 2^L for every L, and word'(e,w) + 1 = word(size e,p), giving word' overhead 2·size e + 1. For a sound s under U universal for the respective pairing, silence follows for n ≥ 2s + 3 under word and n ≥ 4·size s + 3 under word'. On word(e,w) the splitter recovers (e,w) with any fuel f > e. The fuel-monotone toy family has member 0 universal under word, member 1 the identity, and member e + 2 returning e. Member 1 describes 5 within 3 bits and member 0 describes 5 within 5 bits.
+
+**Premises recovered from the Lean**
+
+- `Described.mono` needs a description within k and k ≤ k′. `invariance` needs universality for every e,w,x and an overhead bound for every e,w. The old statement named both concepts without spelling out their quantifiers.
+- `computes_unique`, `few_described` and `not_all_described` assume persistence for the entire family. The list bound fixes one member and one budget and requires a finite list of distinct values, each described within that budget.
+- `silent_where_room` uses soundness under the same U and the inequality size n + o(s) ≤ n. `room_of_ge` supplies the arithmetic implication from 2m + 1 ≤ n. `certifies_only_below` assumes an actual output, while `no_certifier_without_bound` rules out outputs at or above every proposed bound. `chaitin_limit_word` and `chaitin_limit_word'` each use universality for their own pairing.
+- `size_mono` assumes v ≤ w, and `split_word` needs e < f. The statement also gives the unconditional size, delimiter and packing identities and the concrete witnesses in `toy_mono`, `toy_universal` and `toy_describes`.
+
+**Other fields.** Completed all five English laws and the family hypothesis. The validation scope records MP2’s passed receipt `20261130T092030.410040Z`, its two independent AI reads and the change from 46/69 to 47/70 theorems/declarations after extracting `size_pack_le`. The next step asks for a prefix-free description-system certifier bound and a transfer to the theorems of an enumerated formal theory. The finite prefix-free word-list results already stand.
+
+## MP4 · sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms
+
+**Old statement**
+
+The length-first pairing adds at most H(e) = size e + 2·size(size e) + 1 bits. Under a universal member for this pairing, a sound certifier s is silent from H(s) + size(H(s)) + 1 onward. No injective pairing on all natural indices and inputs can always add at most size e + c bits for fixed c.
+
+**New statement**
+
+The length-first pairing adds at most H(e) = size e + 2·size(size e) + 1 bits to an input’s bit length. For all natural e,w it is word''(e,w) = word'(size e, w·2^(size e) + e), where size is bit length. At any natural width b, if e < 2^b then readBlock b (w·2^b + e) recovers (e,w). The total decoders recover (e,w) on every word'(e,w) and word''(e,w) respectively. Equal word'' encodings therefore have equal indices and equal inputs. In any numbered family of fuelled partial functions on naturals, suppose U computes y on word''(e,w) exactly when e computes y on w, for all e,w,y, where computing means returning y at some fuel. Suppose also that whenever member s outputs x on n, no input of size at most n yields x under U. Then s gives no output on any n with size n + H(s) ≤ n, in particular on every n ≥ H(s) + size(H(s)) + 1 and on every n ≥ 2·H(s) + 1. For natural m,n,d, m + size m + 1 < 2^(size m + 1), size(n + d) ≤ size n + d, and m + size m + 1 ≤ n implies size n + m ≤ n. For any pairing of natural indices and inputs whose equal encodings force equality of both arguments, assume size(pair(e,w)) ≤ size w + o(e) for every e,w. For every natural N and every finite list E of distinct indices satisfying o(e) ≤ N for each listed e, the sum over E of 2^(N − o(e)) is at most 2^N. For natural D,k with k ≤ D + 1, the sum of 2^(D + 1 − size e) over all e < 2^k equals 2^(D + 1) + k·2^D. For every jointly injective pairing on all natural indices and inputs and every natural constant c, the bound with o(e) = size e + c fails.
+
+**Premises recovered from the Lean**
+
+- `readBlock_pack` needs e < 2^b for the chosen width b. The two word-decoder theorems apply to every encoded input. `word''_inj` starts from equality of the encodings and gives equality of both components.
+- `silent_where_room_word''`, `chaitin_limit_word''` and `chaitin_limit_word''_double` require universality under word'' and soundness under that same U. Their respective input conditions are size n + H(s) ≤ n, H(s) + size(H(s)) + 1 ≤ n and 2·H(s) + 1 ≤ n. `room_of_ge_size` uses m + size m + 1 ≤ n. The statement includes the inequalities from `threshold_lt_pow` and `size_add_le`.
+- `kraft_of_injective_overhead` needs joint injectivity, an overhead bound on every natural pair, a finite list without repetition, and o(e) ≤ N for each listed index. `index_size_weight` needs k ≤ D + 1. `no_constant_index_allowance` assumes joint injectivity and rules out each fixed natural c without assuming an overhead in advance.
+
+**Other fields.** Completed the English decoder law and the two hypotheses concerning silence and counting. The other three laws already gave their numerical conditions. The validation scope records MP4’s passed receipt `20261130T122854.873128Z`, the independent reads and the completed use of `size_pack_le` in `word''_overhead`. The counts remain 20/26. The next step retains the least silence threshold and the slowest possible extra overhead above the index bit length.
+
+Both validation scopes distinguish the original bindings from MP6’s evidence. In the row’s study folder, `payload-scratch-build.json` and `fold-scratch-build.json` cover nine core modules each, with empty `unclean` and empty declaration axiom reports. `env-audit.log` reports no axiom dependency for any generated constant in either description module. `payload-mathlib.txt` records warnings-as-errors compiles and only the three standard axioms for the two new periphery modules. The train landing MP6 runs the integrated core check and binds the revised proofs to its receipt. Each parent record has one merged MP6 history note.

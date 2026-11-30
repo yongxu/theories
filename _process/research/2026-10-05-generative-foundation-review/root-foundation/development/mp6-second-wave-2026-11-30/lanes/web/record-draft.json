@@ -1,0 +1,285 @@
+{
+  "schema_version": 2,
+  "id": "reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree",
+  "title": {
+    "en": "Reach on a web of bounded degree, below the kept share one over the degree"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T14:51:48+00:00",
+  "statement": {
+    "en": "For threshold-one reach, the mass of first arrival at a fixed formation at distance n has a geometric upper bound under two link premises. Take any type of formations, a Boolean starting configuration, and for each formation a finite list of incoming links, each given by a predecessor and a natural-number position. For natural N, n and Δ, a course is a list of N Boolean steps, with product weight given by natural weights p for true and q for false. A link is kept when its position reads true. Put D = p + q. A formation first arrives at distance 0 when it is a start, and at distance n+1 when it is reached by step n+1 and has not been reached by step n. (1) Suppose any two in-list entries using the same position have the same endpoints up to reversal (OneLink), and every in-list has length at most Δ. For every formation b and distance n, its first-arrival mass multiplied by D^n is at most (Δp)^n·D^N. When Δp < D, the corresponding share is at most (Δp/D)^n. (2) For the source bounds, assume OneLink, out-lists of length at most Δ that list every in-link at its source with the same position, and a list of S entries containing every start. The mass of courses on which some formation first arrives at distance n, multiplied by D^n, is at most S·(Δp)^n·D^N. For any repetition-free list of formations, the sum of their first-arrival masses at n, also multiplied by D^n, is at most S·(Δp)^n·D^N. (3) Under these source premises, for any repetition-free formation list and natural c with c + Δp = D, the sum of reach masses over the list at every time t, multiplied by c, is at most S·D·D^N. The inequality bounds this sum when c > 0, equivalently Δp < D. On any complete formation list, threshold-one reach at the list's length is equivalent, for each course and formation, to connection from a start by a kept chain of some finite length. Thus for a complete repetition-free list under the source premises and the gap equation of (3), the same scaled bound holds for the sum of connection masses. For any course and starting configuration, first arrival at b at distance n gives a kept chain ending at b through n+1 distinct formations. For each k ≤ n the formation k links from the starting end first arrives at k. Under OneLink the n recorded positions are distinct. For any k distinct positions on length-N product-weighted courses, the mass keeping all k multiplied by D^k is at most p^k·D^N, with equality if every position is below N. For any finite outcome and candidate lists, natural outcome weights and a Boolean test of a candidate on an outcome, the weighted count of passing candidate occurrences equals the sum over candidate occurrences of their passing masses. On the length-N courses with product weights p:q, if each candidate lists n distinct positions below N, the weighted count of candidates whose positions are all kept, multiplied by D^n, equals the candidate list's length times p^n·D^N. Each of the two link premises in (1) can fail separately at Δ = 1 and p = q = 1. On the directed path from 0 through 1 to 2 with only 0 starting, both links read position 0 of a one-step course. Every in-list has length at most one, but first arrival at 2 at distance 2 has mass 1 and violates (1) by 4 > 2. With three leaves as starts and three distinct positions on a three-step course for their links into a hub, OneLink holds. First arrival at the hub at distance 1 has mass 7 and violates the degree-one estimate by 14 > 8."
+  },
+  "laws": [
+    {
+      "en": "For length-N courses with natural product weights p:q, take k distinct positions. The mass keeping all k, multiplied by (p+q)^k, is at most p^k·(p+q)^N, with equality if every position is below N. For N=1 and positions [0], this equality is Correlation.mass_entry_zero multiplied by p+q, a connection by statement. The proof uses the mass recursion.",
+      "declarations": [
+        "Becoming.WebSubcritical.cylinder_eq",
+        "Becoming.WebSubcritical.cylinder_le",
+        "Becoming.WebSubcritical.entry_lt"
+      ]
+    },
+    {
+      "en": "Fix any web, Boolean course and Boolean starting configuration. First arrival for threshold-one reach means being a start at distance 0, or being reached by step n+1 and unreached by step n at distance n+1. If b first arrives at n, it ends a kept chain of n links through n+1 distinct formations. For each k ≤ n the formation k links from the starting end first arrives at distance k, and each consecutive pair is joined in the direction of the chain by a listed link kept at its recorded position. If any two in-list entries on one position have the same endpoints up to reversal, the recorded positions are distinct.",
+      "declarations": [
+        "Becoming.WebSubcritical.exactly",
+        "Becoming.WebSubcritical.reached",
+        "Becoming.WebSubcritical.Shortest",
+        "Becoming.WebSubcritical.chain_exists",
+        "Becoming.WebSubcritical.chain_vertex_at",
+        "Becoming.WebSubcritical.chain_link_at",
+        "Becoming.WebSubcritical.chain_facts",
+        "Becoming.WebSubcritical.shortest_chain",
+        "Becoming.WebSubcritical.OneLink"
+      ]
+    },
+    {
+      "en": "For N Boolean steps with natural product weights p:q, fix any Boolean starting configuration and use threshold-one reach. If each position names at most one link up to reversal and every incoming list has length at most Δ, then for every formation b and distance n its first-arrival mass satisfies mass·(p+q)^n ≤ (Δp)^n·(p+q)^N.",
+      "declarations": [
+        "Becoming.WebSubcritical.OneLink",
+        "Becoming.WebSubcritical.exactly",
+        "Becoming.WebSubcritical.target_bound",
+        "Becoming.WebSubcritical.backward",
+        "Becoming.WebSubcritical.backward_length",
+        "Becoming.WebSubcritical.backward_mem",
+        "Becoming.WebSubcritical.covered_mass_le"
+      ]
+    },
+    {
+      "en": "For threshold-one reach with arbitrary out-lists and a list of candidate starts, if some listed forward walk of length n ends at a formation first reached at n, then some formation first arrives at n. The converse holds if the out-lists cover all in-links with their positions and every start is listed in srcs. With that coverage, every start listed, at most Δ entries per out-list, and each step naming at most one link, up to reversal, this event's mass on N product-weighted steps p:q satisfies mass·(p+q)^n ≤ srcs.length·(Δp)^n·(p+q)^N.",
+      "declarations": [
+        "Becoming.WebSubcritical.Covers",
+        "Becoming.WebSubcritical.forward",
+        "Becoming.WebSubcritical.sourceEvent",
+        "Becoming.WebSubcritical.exists_exactly_of_sourceEvent",
+        "Becoming.WebSubcritical.sourceEvent_iff",
+        "Becoming.WebSubcritical.forward_length",
+        "Becoming.WebSubcritical.forward_mem",
+        "Becoming.WebSubcritical.source_bound"
+      ]
+    },
+    {
+      "en": "For any finite naturally weighted list of outcomes and any list of candidates with a Boolean test, the weighted count of passing candidates equals the sum over candidates of each one's passing mass. Where every listed chain has n distinct positions below N, the weighted count of kept chains on courses of N steps with product weights p:q, times (p+q)^n, equals the list's length times p^n·(p+q)^N, each listed occurrence counted.",
+      "declarations": [
+        "Becoming.WebSubcritical.weighted_count",
+        "Becoming.WebSubcritical.first_moment",
+        "Becoming.WebSubcritical.kept_chains_moment"
+      ]
+    },
+    {
+      "en": "For N Boolean steps with natural product weights p:q and threshold-one reach, the reach mass of each formation at t+1 is its reach mass at t plus its first-arrival mass at t+1. For the sums, assume each position names at most one link up to reversal, the out-lists cover every in-link with its position and have length at most Δ, srcs contains every start, and all is a repetition-free list of formations. The sum over all of first-arrival masses at n, multiplied by (p+q)^n, is at most srcs.length·(Δp)^n·(p+q)^N. Under these same premises, if a natural number c satisfies c+Δp=p+q, then at every t the sum over all of reach masses at t, multiplied by c, is at most srcs.length·(p+q)^(N+1). This bounds the sum when c>0, equivalently Δp<p+q under the gap equation.",
+      "declarations": [
+        "Becoming.WebSubcritical.shell_count_le",
+        "Becoming.WebSubcritical.shell_mass_le",
+        "Becoming.WebSubcritical.reached_mass_step",
+        "Becoming.WebSubcritical.reached_total_bound"
+      ]
+    },
+    {
+      "en": "Where c + r = D, A 0 ≤ K, A (t+1) = A t + E (t+1) and E (t+1)·D^(t+1) ≤ K·r^(t+1) at every t, then c·A t·D^t + K·r^(t+1) ≤ K·D·D^t at every t, in natural numbers.",
+      "declarations": [
+        "Becoming.WebSubcritical.geometric_remainder"
+      ]
+    },
+    {
+      "en": "For threshold-one reach, if all lists every formation, then for every course and formation, reach at time all.length is equivalent to connection from a start by a kept chain of some finite length (WebEnsembles.kept_connected). For N product-weighted steps p:q, suppose each position names at most one link up to reversal, the out-lists cover every in-link with its position and have length at most Δ, srcs contains every start, all is repetition-free, and a natural c satisfies c+Δp=p+q. Then c times the sum over all of the reach masses at all.length is at most srcs.length·(p+q)^(N+1). If all is also complete, the equivalence identifies this as the summed connection bound.",
+      "declarations": [
+        "Becoming.WebSubcritical.reached_total_bound",
+        "Becoming.WebSubcritical.connected_total_bound"
+      ]
+    },
+    {
+      "en": "The degree-one fixed-target estimate can fail if either link premise is dropped. A hub with three leaves linked in on three positions has each step naming at most one link but three links in; from the leaves at p = q = 1 on courses of 3 steps, first arrival at the hub at distance 1 weighs 7, and 7·2 = 14 > 8 = (1·1)^1·2^3. A path of two links both on position 0 has at most one link into each formation but a step keeping two links; from its first formation at p = q = 1 on courses of 1 step, first arrival at its last at distance 2 weighs 1, and 1·4 = 4 > 2 = (1·1)^2·2^1.",
+      "declarations": [
+        "Becoming.WebSubcritical.Walls.spokes",
+        "Becoming.WebSubcritical.Walls.spoke_endpoints",
+        "Becoming.WebSubcritical.Walls.degree_wall",
+        "Becoming.WebSubcritical.Walls.shared",
+        "Becoming.WebSubcritical.Walls.shared_wall"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Each in-list entry gives a predecessor and a natural-number course position. A course of length N keeps the link when that position reads true. A position outside the course reads false. Course weights are products of natural weights p for true and q for false, including zero weights. Threshold-one reach starts from any Boolean configuration."
+    },
+    {
+      "en": "OneLink requires that any two listed links at the same position have the same endpoints up to reversal. It allows unused positions and allows the same endpoints to appear at different positions. The fixed-target estimate assumes OneLink and length at most Δ for each in-list. The source estimates assume OneLink, out-lists of length at most Δ covering each in-link at its source with its position, and a list srcs containing every start. Its length counts all entries, including repetitions. Sums over formations use a repetition-free list all. To identify reach at all.length with connection, completeness of all suffices. A first arrival alone gives the kept chain with distinct formations. OneLink also gives distinct chain positions. The general first-moment equality takes arbitrary finite outcome and candidate lists, natural outcome weights and a Boolean test. The cylinder upper bound takes distinct positions, and the equality additionally requires each position below N. For the kept-chain first-moment equality, every listed candidate must have n distinct positions below N."
+    },
+    {
+      "en": "The reached and connected totals use natural c with c+Δp=p+q. Under that equation c>0 exactly when Δp<p+q. At c=0 these two inequalities reduce to 0 ≤ srcs.length·(p+q)^(N+1). The first-arrival estimates require no gap."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "In-degree at most one alone does not give the fixed-target estimate. With p=q=1 on one step, the two successive links of the path read the same position. From vertex zero, the distance-two mass at vertex two violates the Δ=1 bound (4 > 2).",
+      "kind": "non-implication",
+      "witness": "Becoming.WebSubcritical.Walls.shared_wall"
+    },
+    {
+      "en": "At most one link up to reversal per position alone does not give the degree-one estimate. With p=q=1 on three steps, the three leaves start and each has its own position for its link into the hub. The hub's distance-one mass violates the Δ=1 bound (14 > 8).",
+      "kind": "non-implication",
+      "witness": "Becoming.WebSubcritical.Walls.degree_wall"
+    },
+    {
+      "en": "The estimates bound first-arrival mass and the summed mass of reached formations at finite N. A sharp transition, a lattice critical share, a giant component, a realized cluster-size law and an infinite-size or infinite-time limit remain outside their scope.",
+      "kind": "scope"
+    },
+    {
+      "en": "The estimates give no positive reach floor uniform in distance on general webs above a kept share of 1/Δ. Long paths with independent links of kept share strictly between one half and one are an argued obstruction for Δ=2.",
+      "kind": "scope"
+    },
+    {
+      "en": "The backward walk listing has length at most Δ^n under the in-degree bound. A sharper nonbacktracking upper bound for symmetric webs and a coupling with a tree remain open here. For the full binary tree, see the sibling tree record for the degree-two specialization.",
+      "kind": "scope"
+    },
+    {
+      "en": "Reading an actual network as independent product-weighted positions with at most one link up to reversal per position requires evidence about that network.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "The last guarded lane build, after the connection docstring change, reports 43 theorems, 57 declarations, an empty unclean list and an empty axiom report (lanes/web/build.json). The placed file adds the header wording “at most one link”. The assembly's payload run compiled the placed WebSubcritical, and the fold run reused it by hash. Both joint scratch receipts (assembly/payload-scratch-build.json and assembly/fold-scratch-build.json) audit nine core modules. Both report 43 theorems and 57 declarations for WebSubcritical, an empty unclean list and empty axiom reports for all nine. The fold-tip environment audit (assembly/audit/env-audit.log) counted 121 WebSubcritical constants and reported no axiom dependencies for them. The four direct imports are WebEnsembles, SurvivingDraws, Flow and ConditionalWeights. The reader checked that they are outside the instance and application lists. The two wall masses are computed by decide. An independent Opus reader checked all six frozen targets, confirmed the fixes to ten findings, then checked the placed file's two wording changes against the earlier confirm read and reviewed its package-table row (lanes/web/READ-2.md). The implementer checked the record drafts against the Lean. Assembly reader A checked the placed files and registration text, and reader B checked the draft references, pins and dependencies (assembly/INSTALL.md, Checked). The draft reference still pins the earlier confirm-read file. At landing the train updates the reference, runs the core run and binds the proofs to its receipt."
+  },
+  "next_delta": {
+    "en": "On simple undirected webs of maximum degree Δ≥2, bound the number of length-n walks that never immediately reverse a link by Δ·(Δ−1)^(n−1) for n≥1. Use that upper bound to extend the strict decay range to (Δ−1)p < p+q."
+  },
+  "correspondence": {
+    "en": "Reading: finite path counting in independent bond percolation (Broadbent and Hammersley, 1957). A shortest kept path witnesses first arrival, and the first moment bounds the mass of the union over candidate paths. For threshold-one reach with common natural product weights p:q, p+q>0, at most one link up to reversal per position, and in-degree at most Δ, the fixed-target share at distance n is at most (Δp/(p+q))^n. The finite bound uses Δ^n candidate walks as an upper bound. On a simple undirected graph the usual nonbacktracking count omits the immediately reversed link after the first step. The classical comparison is a reading, and the historical locator is unverified."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebSubcritical.lean",
+  "aliases": [
+    "first-moment bound for bond reach on webs of bounded degree",
+    "path-counting bound below one over the degree",
+    "Becoming.WebSubcritical.target_bound",
+    "Becoming.WebSubcritical.reached_total_bound",
+    "Becoming.WebSubcritical.cylinder_eq",
+    "Becoming.WebSubcritical.first_moment",
+    "Becoming.WebSubcritical.kept_chains_moment"
+  ],
+  "dependencies": [
+    {
+      "id": "rising-events-hold-together",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses WebEnsembles.keptThreshold, KeptReach, reach_gives, kept_reach and exists_of_countTrue to read first arrival and build the kept chain, Correlation.entry and Correlation.mass_succ (the one-weight case of ProductWeighting.mass_step) in the cylinder law, and WebEnsembles.kept_connected in connected_total_bound."
+      }
+    },
+    {
+      "id": "conditioning-by-restriction",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses ConditionalWeights.mass_congr, mass_congr_mem, mass_none, mass_eq_total and mass_split for equal events, empty events, the swap of first_moment and the split of reached_mass_step."
+      }
+    },
+    {
+      "id": "typicality-by-counting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Typicality.courses, weight and mem_courses_iff for the courses of N steps and their weights."
+      }
+    },
+    {
+      "id": "more-needs-renewers",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses total_swap, totals over two finite lists taken in either order, in first_moment."
+      }
+    },
+    {
+      "id": "shared-laws-on-the-grammar",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses GrammarLaws.keep, mem_keep and distinct_keep for the counts of passing candidates and of first arrivals among distinct formations."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "survival-under-independent-draws",
+      "detail": {
+        "en": "VotedElimination.survivors_first_moment swaps the same sums over an indicator on independent draws; first_moment states that swap for any weighted list and any test. Neither calls the other. The union bound SurvivingDraws.mass_any_le is called in covered_mass_le."
+      }
+    },
+    {
+      "id": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+      "detail": {
+        "en": "For the full binary tree of depth n with common natural kept and dropped weights p,q, TreeThreshold.share_le_first_moment gives reached·(p+q)^n ≤ (2p)^n·whole. The sibling tree lane derives this from the fixed-target bound on the child-to-parent web, which has in-degree at most two and one link per position."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebSubcritical.lean",
+      "role": "proof",
+      "sha256": "98926b36accb25a7172d5d25d1f526430ffc32a4566964c3b97a2f0d3bcbca62",
+      "declarations": [
+        "Becoming.WebSubcritical.cylinder_eq",
+        "Becoming.WebSubcritical.cylinder_le",
+        "Becoming.WebSubcritical.entry_lt",
+        "Becoming.WebSubcritical.exactly",
+        "Becoming.WebSubcritical.reached",
+        "Becoming.WebSubcritical.Shortest",
+        "Becoming.WebSubcritical.chain_exists",
+        "Becoming.WebSubcritical.chain_vertex_at",
+        "Becoming.WebSubcritical.chain_link_at",
+        "Becoming.WebSubcritical.chain_facts",
+        "Becoming.WebSubcritical.shortest_chain",
+        "Becoming.WebSubcritical.OneLink",
+        "Becoming.WebSubcritical.target_bound",
+        "Becoming.WebSubcritical.backward",
+        "Becoming.WebSubcritical.backward_length",
+        "Becoming.WebSubcritical.backward_mem",
+        "Becoming.WebSubcritical.covered_mass_le",
+        "Becoming.WebSubcritical.Covers",
+        "Becoming.WebSubcritical.forward",
+        "Becoming.WebSubcritical.sourceEvent",
+        "Becoming.WebSubcritical.exists_exactly_of_sourceEvent",
+        "Becoming.WebSubcritical.sourceEvent_iff",
+        "Becoming.WebSubcritical.forward_length",
+        "Becoming.WebSubcritical.forward_mem",
+        "Becoming.WebSubcritical.source_bound",
+        "Becoming.WebSubcritical.weighted_count",
+        "Becoming.WebSubcritical.first_moment",
+        "Becoming.WebSubcritical.kept_chains_moment",
+        "Becoming.WebSubcritical.shell_count_le",
+        "Becoming.WebSubcritical.shell_mass_le",
+        "Becoming.WebSubcritical.reached_mass_step",
+        "Becoming.WebSubcritical.reached_total_bound",
+        "Becoming.WebSubcritical.geometric_remainder",
+        "Becoming.WebSubcritical.connected_total_bound",
+        "Becoming.WebSubcritical.Walls.spokes",
+        "Becoming.WebSubcritical.Walls.spoke_endpoints",
+        "Becoming.WebSubcritical.Walls.degree_wall",
+        "Becoming.WebSubcritical.Walls.shared",
+        "Becoming.WebSubcritical.Walls.shared_wall"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026, row MP6, lane web: the finite first-arrival and summed reach bounds, which row MP4 named among what stayed unproved. Written by a GPT Astra implementer against frozen targets set after a read-only scout; read by an independent Opus reader, who found no false statement and ten findings, chiefly a header sentence that dropped the single-link premise; the findings were taken and a second read confirmed them."
+    },
+    {
+      "en": "30 November 2026, row MP6 web. The implementer checked the independent reader's drafts against the confirmed module, separated the complete-list characterization from the summed bound, and corrected the degree directions, normalization and scope of the walk count."
+    },
+    {
+      "en": "30 November 2026, row MP6, lane web: the statement written out at the whole claim, with every premise of each theorem it tells, after the caps on length were lifted (board row NW); the single-link premise worded as at most one link per step; laws, hypotheses and validation scope completed to the placed file. Written by the lane's reader; checked against the placed Lean and the assembly receipts by the implementer, who corrected the premise wording, scaled shell estimate, wall descriptions and validation scope."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}
