@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T11:32:14+00:00",
+  "reviewed_at_utc": "2026-11-30T12:06:16+00:00",
   "statement": {
-    "en": "What a finite stochastic system surely keeps is fixed by the relational kernel of its support. A sharp effect has a joint table with another exactly where they commute. The integer square's lines are its jointly measurable pairs, and the classical model is the diagonal states."
+    "en": "What a finite stochastic system surely keeps is fixed by the relational kernel of its support. A sharp effect has a joint table with another exactly where they commute. The integer square's lines are its jointly measurable pairs. The classical model is the diagonal states."
   },
   "laws": [
     {
@@ -61,6 +61,16 @@
         "LayerJoins.commutes_with_diagonals_iff_classical",
         "LayerJoins.diagState_injective"
       ]
+    },
+    {
+      "en": "In the finite-dimensional quantum model, an effect has a joint table with every computational-basis projector exactly when its matrix is diagonal. Two diagonal effects have a joint table, so a family holding the basis projectors is pairwise compatible exactly when every member is diagonal. Every pair of effects is compatible exactly when the index type has at most one element.",
+      "declarations": [
+        "LayerJoins.joint_with_basis_iff_diagonal",
+        "LayerJoins.diagonal_effects_joint",
+        "LayerJoins.family_with_basis_pairwise_iff_diagonal",
+        "LayerJoins.all_pairs_joint_iff_subsingleton",
+        "LayerJoins.commute_basisProj_iff_offDiag_zero"
+      ]
     }
   ],
   "hypotheses": [
@@ -84,8 +94,8 @@
       "kind": "non-implication"
     },
     {
-      "en": "It is not shown that a base-norm space whose effects are pairwise compatible is classical.",
-      "kind": "converse"
+      "en": "On a general base-norm space it is not shown that pairwise compatible effects make the state space a simplex. The statement on pairwise compatibility is proved in the quantum model and in one basis.",
+      "kind": "scope"
     },
     {
       "en": "Classical models whose outcomes are random given the point are outside the statement: the readouts are deterministic and the same in every context.",
@@ -110,6 +120,12 @@
       "detail": {
         "en": "Two cells sharing no row and no column have no joint table, for either sign of each. (LayerJoins.square_off_line_not_joint)"
       }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
+      "detail": {
+        "en": "Two unsharp effects on two levels have a joint table while their matrices do not commute. (LayerJoins.unsharp_joint_without_commuting)"
+      }
     }
   ],
   "standard_boundaries": [
@@ -118,10 +134,10 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Each of the four modules has a verification receipt recording its compiled declarations, source hash and axiom dependencies: Lean's three standard axioms, and none for the classical statement at a point. One independent reader, who wrote none of the modules, read every headline statement against the definitions it rests on."
+    "en": "Each of the five modules has a verification receipt recording its compiled declarations, source hash and axiom dependencies: Lean's three standard axioms, and none for the classical statement at a point. One independent reader, who wrote none of the modules, read every headline statement against the definitions it rests on."
   },
   "next_delta": {
-    "en": "Prove that a base-norm space whose effects are pairwise compatible is classical, and derive the two-level incompatibility theorem of the operator model from the commutation law."
+    "en": "Prove on a general base-norm space that pairwise compatible effects make the state space a simplex, and derive the two-level incompatibility theorem of the operator model from the commutation law."
   },
   "correspondence": {
     "en": "Kochen and Specker (1967) for the theorem; Mermin (1990) and Peres (1990) for the square. That a projection and an effect are jointly measurable exactly under commutation, and that almost-sure invariance of a finite Markov chain depends on its support graph alone, are standard results, cited here from recollection with no source read in the repository. The fronts call the three sides L1, L2 and L3. The statement at a point of a classical model is a recognition: respecting the possibilities there is a global assignment."
@@ -132,7 +148,8 @@
     "LayerJoins.sharp_effect_joint_iff_commute",
     "LayerJoins.square_joint_iff_same_line",
     "LayerJoins.square_not_classical",
-    "LayerJoins.diagonal_iff_classical"
+    "LayerJoins.diagonal_iff_classical",
+    "LayerJoins.joint_with_basis_iff_diagonal"
   ],
   "dependencies": [
     {
@@ -169,7 +186,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
       "role": "proof",
-      "sha256": "c6a2ac1dd08c6ed49c7d0d03ecd1b332c79f08705fd4d8a433e5386d9c4594c6"
+      "sha256": "0cebde17b484e4e04e12c517842891e0f0a2f7978c13199d52f3521e5c1bd5ff"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",
@@ -223,11 +240,24 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
       "role": "proof",
-      "sha256": "be85ae1c50d216a78f62c0c45e6877dde1924c34147133095f3994c8f39c4881",
+      "sha256": "9538c4733644198e0562220810b4e0a264ca693966ff2701be288b3184d9fce3",
       "declarations": [
         "LayerJoins.diagonal_iff_classical",
+        "LayerJoins.commute_basisProj_iff_offDiag_zero",
         "LayerJoins.commutes_with_diagonals_iff_classical",
         "LayerJoins.diagState_injective"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
+      "role": "proof",
+      "sha256": "692b36cf1ae5a7206770615771de958f85747b9ca18ca5be08d9cbe1079e9b00",
+      "declarations": [
+        "LayerJoins.diagonal_effects_joint",
+        "LayerJoins.joint_with_basis_iff_diagonal",
+        "LayerJoins.family_with_basis_pairwise_iff_diagonal",
+        "LayerJoins.all_pairs_joint_iff_subsingleton",
+        "LayerJoins.unsharp_joint_without_commuting"
       ]
     },
     {
@@ -251,29 +281,39 @@
       "sha256": "97b0db3ab3915adeabaf60fc3ddc7b7dfb0c752ca47d0366f69de1bdfed43a5b"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py",
+      "role": "integration",
+      "sha256": "46a39d72aacb8286d13d80f9d278eaae2722f86a079625c59f7b4b88bfb685ec"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
       "role": "receipt",
-      "sha256": "216dc15b5aea4d16ceadaedfc6d4b2c3705f89adb41d17b3232823224b06e822"
+      "sha256": "9d18629e71c1f2f279ccfee9afe79e149187024aceb86a477d820a58f4e68e79"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
       "role": "receipt",
-      "sha256": "a850e20bc54e2d5aa68d378d1ccc712fc55b9fa90e9580cfa78e9c3113e48f15"
+      "sha256": "1a47bb654bd80544481397401d0abbea9880bfbc7e31f2d9d51a3e58269fc707"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
       "role": "receipt",
-      "sha256": "a7423e1de4cbda280c308b6ed04cfaff9d76f223d41916699efd4a1dcef5eab3"
+      "sha256": "0c56e4b69c601de60195914689a94723100f04b9322e530b6f11ba7163b355dd"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
       "role": "receipt",
-      "sha256": "5b87d2c6bd293cecda99e73f910e31caa7b4627b74d004c9e2d240594b41e663"
+      "sha256": "3b588f2da271e8ed83630020103e8a06e3f01cd0f3225fb1fcdb42732c704ff5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
+      "role": "receipt",
+      "sha256": "a866ee1decfd33da7f7637959e311d11582a57a0e39ed00956411f7119e70a45"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/layer-joins-2026-11-30/README.md",
       "role": "review",
-      "sha256": "0ed333459bbbfa6b19ec334985f69fdc1b93f1489adba5c4a2ff70fdfe677118"
+      "sha256": "6e8bff6be256be2b6c81d9ad24672af6f3a158962b3ee55d88af3bfc05158a92"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-11-30-why-are-there-layers.md",
@@ -309,11 +349,21 @@
       "sha256_pointer": "/source_sha256/LayerJoins.DiagonalImage",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
+      "sha256_pointer": "/source_sha256/LayerJoins.ClassicalFamilies",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
     {
       "en": "30 November 2026. Row LJ registered four joins between the layers at Ren's word, after his question why there are layers. A first form of the square's statistics, a trace identity that used only the unit trace of the state, was withdrawn after an independent read and replaced before registration."
+    },
+    {
+      "en": "30 November 2026. A sixth law added at Ren's word: the diagonal effects as the effects with a joint table with every basis projector, and pairwise compatibility of the whole model. The matrix-level commutation lemma was placed below the earlier theorem on density states, which became its call."
     }
   ]
 }

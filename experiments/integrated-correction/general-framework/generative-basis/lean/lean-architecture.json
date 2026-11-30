@@ -69,7 +69,8 @@
         "LayerJoins.SureSafety",
         "LayerJoins.SharpCompatibility",
         "LayerJoins.ContextJoin",
-        "LayerJoins.DiagonalImage"
+        "LayerJoins.DiagonalImage",
+        "LayerJoins.ClassicalFamilies"
       ]
     },
     "L2-continuous": {

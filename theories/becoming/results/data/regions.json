@@ -5918,6 +5918,11 @@
       "base": "periphery",
       "note": "A density state is the diagonal embedding of a finite distribution exactly where its off-diagonal entries vanish."
     },
+    "LayerJoins.ClassicalFamilies": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "An effect of the quantum model has a joint table with every computational-basis projector exactly where its matrix is diagonal; all pairs are compatible exactly where the index type has at most one element."
+    },
     "GenerativeViability": {
       "region": "knowing",
       "base": "periphery",
