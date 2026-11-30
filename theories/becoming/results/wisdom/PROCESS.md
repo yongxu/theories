@@ -53,9 +53,9 @@ Where the first passes stand:
 - **Row WT** qualifies on 1–4 and 9 (88.6%, an upper bound, since its relations were visible to the reader), and on 10 through the page Ren read.
 - **Row DT's pass as drawn** did not qualify on 9.
 - **Row WD's pass** qualifies on 1–4, and not on 9: agree or near 42.3% of judged, agree 30.8%, cannot judge 3.7% (27 links, read blind).
-- **Rows DT and WD re-read their passes under the definitions below** (`c8e924912`, `9b715e1a7`). A reader new to the links and to round 1 read fresh samples blind, under a second rule frozen before reading (row WS's PLAN.md, round 2). Neither re-read pass qualifies on 9:
-  - row DT: agree or near 54.5% of judged, agree 50.0% (22 links);
-  - row WD: agree or near 53.6% of judged, agree 46.4%, cannot judge 3.4% (29 links).
+- **Rows DT and WD re-read their passes under the definitions below**, and readers new to each round read them blind, each round under a rule frozen before reading (row WS's PLAN.md):
+  - round 2, under version 1 of the definitions: row DT agree or near 54.5% of judged, agree 50.0%; row WD 53.6%, 46.4%;
+  - round 3, under version 2, only links no reader had judged against their present law: **row DT qualifies on 9**, with all 5 of its unread links agreed (the whole unread population, fewer than 25). Every other link carries a second reader's relation but one: Mencius 4A17, kept as divergence against round 2's scope. When round 2's reader checked version 2, it read that link as divergence too, though that check is not a recorded verdict; row WD does not yet, at agree or near 75.9% of judged, agree 69.0% (29 links), with 3 of its 7 disagreements naming the wrong law.
 
 Round 2 moved the failure. 15 of its 23 disagreements fall at the first step: the link names a law whose statement does not speak to the saying, mostly where a saying was linked by a theme's or wisdom's name to that theme's law. For several, the reader names the law that does speak to the saying. 恕, for example, goes to `what-the-step-across-standpoints-reaches`. Where it finds none, the saying is a wisdom the laws do not yet reach: just weight (Qur'an 55:9), renunciation, reverence as the beginning of knowledge. That list is the queue for new Lean. Version 2 of the definitions answers the five places where round 2's reader was unsure. No pass has yet been read under version 2.
 
