@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261130T122956.012604Z",
+  "utc": "20261130T133231.782456Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "BecomingBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T133231.782456Z",
   "bridge_module": "KolmogorovPairing",
   "compile_order": [
     "RelationalRenewal",
@@ -303,7 +303,7 @@
     "Becoming.Settling": "f6fe0bc4461279f43b1435b1bec0e568b0fb34e687a8e7e04bb73676163ed774",
     "Becoming.LastChange": "10dba41694fce6662e2eff1d86828bf7d52273426ef2460fd7e7289a1a9ff537",
     "Becoming.BandRest": "80ae380b566152611eeb7993a85ab3a78d4e1841e8dda7498f2c2be57c818850",
-    "Becoming.RegimeMargin": "3e17a59141cc40d393186a41dd79c790736d1e3dc0ab9316a2d8596f1d74335c",
+    "Becoming.RegimeMargin": "6282ca8176071e7ede6eefb26b8e36cde9d21cb439c9e237cd84509a052008ad",
     "Becoming.WayStepCore": "418c8f9a8584e6cd996f0342a35529898268a3bc1137132d4ac2fee934f817ed",
     "Becoming.MultiScaleViability": "79f71720264dd2de2ff5254c09d7b5af0d2312cfba53f8acd2d24570e4722386",
     "Becoming.PacedStock": "0b14f831060e163bb226c790ca1695ba2483fdfa322b55a71e8905cc3c63613c",
@@ -322,18 +322,15 @@
   "checker_sha256": {
     "check_kolmogorov_pairing.py": "a2a57b3b8a6ca5c50cdbc94f07712529a2869461e2a261d605660b7625a0cd50",
     "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
-    "check_becoming.py": "62af0d24fb43b57f658904f8e36809e004b963fef0df71be393b834be43a8f96",
+    "check_becoming.py": "dd29e8ed10613eacb7f9084014b522521644bf5152401cbbe4df66b2399f9975",
     "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
   },
-  "runner_sha256": "910d15d936795a3dbf508d022c90a4ba2b276d13431826452dd086b7f0db37b6",
+  "runner_sha256": "f5d2dcb8c4090dd96e9d6db7971e69f7bdfa1a53c63fd57e07a2371ea64378bc",
   "source_commit": {
-    "main": "56509c0a75e875e60a99bcbffaa749c85c8b3ea2",
+    "main": "de8fea06ef784fb053b7b4496f6a56a8cae51634",
     "copied": [
-      "Becoming.DescriptionComplexity.lean",
-      "Becoming.DescriptionPairing.lean",
-      "KolmogorovPairing.lean",
-      "check_becoming.py",
-      "check_kolmogorov_pairing.py"
+      "Becoming.RegimeMargin.lean",
+      "check_becoming.py"
     ]
   },
   "scope": "For Mathlib's partial recursive codes numbered by Denumerable, size is the bit length of a natural number. The length-first pairing word'' is primitive recursive in its two arguments. Together with the core proof of joint injectivity, primitive recursiveness gives a code U such that U computes x on the paired input word'' e w exactly when code e computes x on w. For any U universal under this pairing, let K_U(x) be the least size of a description of x under U. Suppose every output x of code s on every input t satisfies t < K_U(x). Put H = size(s) + 2 * size(size(s)) + 1. Then s has no output on any n with size(n) + H <= n, in particular on every n >= H + size(H) + 1. These sufficient bounds leave open the least threshold. The file does not prove a bound for prefix-free complexity or for the theorems of an enumerated formal system.",
@@ -342,112 +339,410 @@
     "fresh": false,
     "ran": [
       "version.log",
-      "RelationalRenewal.log",
-      "Becoming.Prelude.log",
-      "Becoming.Grammar.log",
-      "Becoming.GrammarMap.log",
-      "Becoming.GrammarLaws.log",
-      "Becoming.Amounts.log",
-      "Becoming.Renewal.log",
-      "GenerativeCore.log",
-      "Becoming.Kernel.Modal.log",
-      "Becoming.Frame.log",
-      "Becoming.World.log",
-      "Becoming.Witnesses.log",
-      "Becoming.Dependence.log",
-      "Becoming.Restoration.log",
-      "Becoming.Arising.log",
-      "Becoming.Flow.log",
-      "Becoming.Change.log",
-      "Becoming.Population.log",
-      "Becoming.Identity.log",
-      "Becoming.Evolution.log",
-      "Becoming.Dissipation.log",
-      "Becoming.Locality.log",
-      "Becoming.Roles.log",
-      "Becoming.Reserve.log",
-      "Becoming.InAmounts.log",
-      "Becoming.Space.log",
-      "Becoming.Admission.log",
-      "Becoming.Regions.log",
-      "Becoming.Extension.log",
-      "Becoming.LossMatching.log",
-      "Becoming.Weighted.log",
-      "Becoming.Typicality.log",
-      "Becoming.Recurrence.log",
-      "Becoming.Labelled.log",
-      "Becoming.Laws.log",
-      "Becoming.Joint.log",
-      "Becoming.Experiment.log",
-      "Becoming.Mechanism.log",
-      "Becoming.Unfolding.log",
-      "Becoming.PredicateIteration.log",
-      "Becoming.Attraction.log",
-      "Becoming.Capture.log",
-      "Becoming.Branching.log",
-      "Becoming.Kernel.Diagonal.log",
-      "Becoming.CoreHelpers.log",
-      "Becoming.Kernel.FiniteCounting.log",
-      "Becoming.Diagonal.log",
-      "Becoming.Context.log",
-      "Becoming.LevelsRelated.log",
-      "Becoming.Retaining.log",
-      "Becoming.Continuation.log",
-      "Becoming.Clearing.log",
-      "Becoming.Interdependence.log",
-      "Becoming.Feedback.log",
-      "Becoming.Testing.log",
-      "Becoming.Selection.log",
-      "Becoming.Learning.log",
-      "Becoming.Description.log",
-      "Becoming.Decidedness.log",
-      "Becoming.Kernel.DissipativeOpen.log",
-      "Becoming.Kernel.Enriched.log",
-      "Becoming.Refinement.log",
-      "Becoming.Identification.log",
-      "Becoming.Histories.log",
-      "Becoming.Likeness.log",
-      "Becoming.Distinguishing.log",
-      "Becoming.CommonResponse.log",
-      "Becoming.Viability.log",
-      "Becoming.Lasting.log",
-      "Becoming.Parting.log",
-      "Becoming.TypicalRuns.log",
-      "Becoming.PaceCore.log",
-      "Becoming.Pace.log",
-      "Becoming.Premises.log",
-      "Becoming.Sampling.log",
-      "Becoming.Joining.log",
-      "Becoming.Segmentation.log",
-      "Becoming.Granularity.log",
-      "InquirySufficiency.log",
-      "Becoming.Keeping.log",
-      "Becoming.JointKeeping.log",
-      "Becoming.Seeking.log",
-      "Becoming.SeekingRuns.log",
-      "Becoming.Enough.log",
-      "Becoming.Settling.log",
-      "Becoming.LastChange.log",
-      "Becoming.BandRest.log",
-      "Becoming.RegimeMargin.log",
-      "Becoming.WayStepCore.log",
-      "Becoming.MultiScaleViability.log",
-      "Becoming.PacedStock.log",
-      "Becoming.ShortDescriptions.log",
-      "Becoming.DescriptionComplexity.log",
-      "KolmogorovCodes.log",
-      "Becoming.Response.log",
-      "Becoming.Counterfactual.log",
-      "Becoming.TimedResponse.log",
-      "Becoming.Propagation.log",
-      "Becoming.Regulation.log",
       "Becoming.ReadingSchedule.log",
       "Becoming.DescriptionPairing.log",
       "KolmogorovPairing.log",
       "KolmogorovPairingAxiomAudit.log",
       "KolmogorovPairingSignatures.log"
     ],
-    "reused": {},
+    "reused": {
+      "RelationalRenewal.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Prelude.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Grammar.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.GrammarMap.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.GrammarLaws.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Amounts.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Renewal.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "GenerativeCore.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Kernel.Modal.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Frame.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.World.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Witnesses.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Dependence.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Restoration.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Arising.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Flow.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Change.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Population.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Identity.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Evolution.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Dissipation.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Locality.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Roles.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Reserve.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.InAmounts.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Space.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Admission.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Regions.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Extension.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.LossMatching.log": {
+        "utc": "20261130T133230.349299Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-codes-checks/20261130T133230.349299Z"
+      },
+      "Becoming.Weighted.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Typicality.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Recurrence.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Labelled.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Laws.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Joint.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Experiment.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Mechanism.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Unfolding.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.PredicateIteration.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Attraction.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Capture.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Branching.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Kernel.Diagonal.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.CoreHelpers.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Kernel.FiniteCounting.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Diagonal.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Context.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.LevelsRelated.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Retaining.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Continuation.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Clearing.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Interdependence.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Feedback.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Testing.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Selection.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Learning.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Description.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Decidedness.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Kernel.DissipativeOpen.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Kernel.Enriched.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Refinement.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Identification.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Histories.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Likeness.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Distinguishing.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.CommonResponse.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Viability.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Lasting.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Parting.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.TypicalRuns.log": {
+        "utc": "20261130T133230.349299Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-codes-checks/20261130T133230.349299Z"
+      },
+      "Becoming.PaceCore.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Pace.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Premises.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Sampling.log": {
+        "utc": "20261130T133106.702163Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261130T133106.702163Z"
+      },
+      "Becoming.Joining.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Segmentation.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Granularity.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "InquirySufficiency.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Keeping.log": {
+        "utc": "20261130T133106.702163Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261130T133106.702163Z"
+      },
+      "Becoming.JointKeeping.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Seeking.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.SeekingRuns.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Enough.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.Settling.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.LastChange.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.BandRest.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.RegimeMargin.log": {
+        "utc": "20261130T133106.701987Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/regime-reals-checks/20261130T133106.701987Z"
+      },
+      "Becoming.WayStepCore.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.MultiScaleViability.log": {
+        "utc": "20261130T133106.702163Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/perron-gap-checks/20261130T133106.702163Z"
+      },
+      "Becoming.PacedStock.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.ShortDescriptions.log": {
+        "utc": "20261130T133230.349299Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-codes-checks/20261130T133230.349299Z"
+      },
+      "Becoming.DescriptionComplexity.log": {
+        "utc": "20261130T133230.349299Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-codes-checks/20261130T133230.349299Z"
+      },
+      "KolmogorovCodes.log": {
+        "utc": "20261130T133230.349299Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-codes-checks/20261130T133230.349299Z"
+      },
+      "Becoming.Response.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Counterfactual.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.TimedResponse.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Propagation.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      },
+      "Becoming.Regulation.log": {
+        "utc": "20261130T133106.701156Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T133106.701156Z"
+      }
+    },
     "keys": {
       "RelationalRenewal.log": "736444dfc1a1b9686f7aae5ddc6ee6b8c39c5a2b3bf0c88d7ae6c31eab999a60",
       "Becoming.Prelude.log": "48c266e99d518bec9d06d7428a95af97a00d887994dede7b4c04d0c7a76602b5",
@@ -536,132 +831,33 @@
       "Becoming.Settling.log": "f9f95f5f927848dfcc8b62ea6002483eba9f7778c016367de2fa2a6386ccac5e",
       "Becoming.LastChange.log": "09874778872c843801e1d542068ab17372f5eda3273e7aa6ade1758528ec4b6d",
       "Becoming.BandRest.log": "941ac7f7a8cb822457fd202002fbfa34311e95803739224c0c5bdc2116c38d04",
-      "Becoming.RegimeMargin.log": "ed928121d0edf6ecf30554a5c766561282a506fe13cb33054eb914c80d44fdf3",
-      "Becoming.WayStepCore.log": "f70f4b0aa7899bfb4d6db675895f176d42f4661b5aea761b56ce98446eabc972",
+      "Becoming.RegimeMargin.log": "47c069cbb084b40f4db69588e873539457a6507965b9f3f477b5b9710c183ff3",
+      "Becoming.WayStepCore.log": "553df8b082d1ae83b9bb1f56054ca724d9d840de74cba8e89058db250fea0778",
       "Becoming.MultiScaleViability.log": "77c3036f12cf269570e20484f506b0c02f542e8063b45fb30e04594da5ff8956",
-      "Becoming.PacedStock.log": "9f2f48d477974ae5e28c3218231b57cd55b1f2af0bc75a70e01f0a340e4b5196",
-      "Becoming.ShortDescriptions.log": "b103e69d209ef6732438687bb6a0d34e64f3b35e646df3b1bbd7973355c10afe",
-      "Becoming.DescriptionComplexity.log": "2e0e223f687a29bbc4ae3c4b630059cc706d079d58bc577f0190535c0b7cf2b9",
-      "KolmogorovCodes.log": "7207c4ba84e240e01acfb440086101a809a5b16b05cc5c35928baf52b34ae870",
+      "Becoming.PacedStock.log": "aea3e90d083a6cd64bfde0155cd616e2e91bedf30ab1257c4192020f4eb8b9f1",
+      "Becoming.ShortDescriptions.log": "2fcb1c0e5951db1a50dc9a00d297651abdce179861c42782f6e89b8ea7300c36",
+      "Becoming.DescriptionComplexity.log": "73c12d2b24f735e08affd82feaa3e1652d4777ff422d63fcafa8352b52afd906",
+      "KolmogorovCodes.log": "0023054436c218974f4b726fb6a78eddbcdbb9b51e7a3cb8a0314f9ac7bed028",
       "Becoming.Response.log": "a81f8a92e59f025e24f8110436d8edd0ea1d68d53e5f76a3dfa795329269cd8e",
       "Becoming.Counterfactual.log": "db645626707f64cdd13d070e78cd2f6766e3816c8f11bf3981313dbef362d33d",
       "Becoming.TimedResponse.log": "4da2ddac7b6fb978cec3073cce421eb90a228ff86071c15deebb5c4e2d249e9f",
       "Becoming.Propagation.log": "09f0c6c1493f0a57cda457e9854dfe8087ed01b16d2d69f014189d488b09bf1c",
       "Becoming.Regulation.log": "a685512a624017e01d4015565b25932fa00f494f6e0db6898099f90207679cc1",
       "Becoming.ReadingSchedule.log": "8644441c4e57b7a81e0a3c96753ea0c7e02b0bf5cd092adf54b5a473198bb853",
-      "Becoming.DescriptionPairing.log": "91c7bc398016d57beb9bf5b3cb8b511c490958923f69d75530b75f71b3e7ae53",
-      "KolmogorovPairing.log": "ae35466a7f9fae2178b0b4652403e717c04e0ee5b70cad0d4cc00200cd2be354",
-      "KolmogorovPairingAxiomAudit.log": "fd2589cf192ea84bf71dda0b71785e9d2ecb47a411bd905348ed304bfd1074bf",
-      "KolmogorovPairingSignatures.log": "ff886df38da3b270ec4050b3534e0d3b07210a428dfd9333f86f151de1859ebd"
+      "Becoming.DescriptionPairing.log": "d7aa77ffe4ccec46c92f7515cf09eac233028f3ce810c36aa96059ded9a1dba3",
+      "KolmogorovPairing.log": "5e84e1b75585efd82d3c5204e54483bf5bbb8e7ea8311194b5e0a066421f3d68",
+      "KolmogorovPairingAxiomAudit.log": "b122e8c0462ab9a806186b426f56f8b2f846e455badacf1a1e0480b7da9a61d6",
+      "KolmogorovPairingSignatures.log": "1ba165eaf32d95a8dbbaa68251be2b0224e09d5ce3561a43932c9add0a779bf4"
     },
     "seconds": {
-      "version.log": 0.049,
-      "RelationalRenewal.log": 0.788,
-      "Becoming.Prelude.log": 1.235,
-      "Becoming.Grammar.log": 0.932,
-      "Becoming.GrammarMap.log": 0.559,
-      "Becoming.GrammarLaws.log": 1.198,
-      "Becoming.Amounts.log": 0.413,
-      "Becoming.Renewal.log": 0.312,
-      "GenerativeCore.log": 0.878,
-      "Becoming.Kernel.Modal.log": 0.493,
-      "Becoming.Frame.log": 0.709,
-      "Becoming.World.log": 0.664,
-      "Becoming.Witnesses.log": 0.584,
-      "Becoming.Dependence.log": 1.401,
-      "Becoming.Restoration.log": 0.645,
-      "Becoming.Arising.log": 0.802,
-      "Becoming.Flow.log": 0.993,
-      "Becoming.Change.log": 0.943,
-      "Becoming.Population.log": 1.319,
-      "Becoming.Identity.log": 1.656,
-      "Becoming.Evolution.log": 0.976,
-      "Becoming.Dissipation.log": 1.046,
-      "Becoming.Locality.log": 0.622,
-      "Becoming.Roles.log": 1.197,
-      "Becoming.Reserve.log": 1.103,
-      "Becoming.InAmounts.log": 1.102,
-      "Becoming.Space.log": 0.87,
-      "Becoming.Admission.log": 1.285,
-      "Becoming.Regions.log": 0.945,
-      "Becoming.Extension.log": 0.85,
-      "Becoming.LossMatching.log": 0.796,
-      "Becoming.Weighted.log": 1.133,
-      "Becoming.Typicality.log": 0.931,
-      "Becoming.Recurrence.log": 1.027,
-      "Becoming.Labelled.log": 0.922,
-      "Becoming.Laws.log": 0.679,
-      "Becoming.Joint.log": 0.969,
-      "Becoming.Experiment.log": 0.624,
-      "Becoming.Mechanism.log": 0.759,
-      "Becoming.Unfolding.log": 0.953,
-      "Becoming.PredicateIteration.log": 0.549,
-      "Becoming.Attraction.log": 0.939,
-      "Becoming.Capture.log": 0.569,
-      "Becoming.Branching.log": 1.23,
-      "Becoming.Kernel.Diagonal.log": 0.425,
-      "Becoming.CoreHelpers.log": 0.599,
-      "Becoming.Kernel.FiniteCounting.log": 0.36,
-      "Becoming.Diagonal.log": 1.017,
-      "Becoming.Context.log": 0.598,
-      "Becoming.LevelsRelated.log": 0.656,
-      "Becoming.Retaining.log": 1.197,
-      "Becoming.Continuation.log": 1.166,
-      "Becoming.Clearing.log": 0.654,
-      "Becoming.Interdependence.log": 0.695,
-      "Becoming.Feedback.log": 1.016,
-      "Becoming.Testing.log": 1.202,
-      "Becoming.Selection.log": 1.011,
-      "Becoming.Learning.log": 1.136,
-      "Becoming.Description.log": 0.659,
-      "Becoming.Decidedness.log": 1.321,
-      "Becoming.Kernel.DissipativeOpen.log": 0.968,
-      "Becoming.Kernel.Enriched.log": 0.986,
-      "Becoming.Refinement.log": 0.907,
-      "Becoming.Identification.log": 9.593,
-      "Becoming.Histories.log": 1.152,
-      "Becoming.Likeness.log": 3.054,
-      "Becoming.Distinguishing.log": 1.263,
-      "Becoming.CommonResponse.log": 0.794,
-      "Becoming.Viability.log": 1.109,
-      "Becoming.Lasting.log": 1.303,
-      "Becoming.Parting.log": 0.997,
-      "Becoming.TypicalRuns.log": 0.893,
-      "Becoming.PaceCore.log": 0.509,
-      "Becoming.Pace.log": 1.309,
-      "Becoming.Premises.log": 1.653,
-      "Becoming.Sampling.log": 1.237,
-      "Becoming.Joining.log": 1.452,
-      "Becoming.Segmentation.log": 0.725,
-      "Becoming.Granularity.log": 1.298,
-      "InquirySufficiency.log": 0.663,
-      "Becoming.Keeping.log": 1.099,
-      "Becoming.JointKeeping.log": 0.763,
-      "Becoming.Seeking.log": 0.569,
-      "Becoming.SeekingRuns.log": 0.873,
-      "Becoming.Enough.log": 0.633,
-      "Becoming.Settling.log": 0.801,
-      "Becoming.LastChange.log": 0.586,
-      "Becoming.BandRest.log": 0.44,
-      "Becoming.RegimeMargin.log": 2.113,
-      "Becoming.WayStepCore.log": 0.701,
-      "Becoming.MultiScaleViability.log": 1.848,
-      "Becoming.PacedStock.log": 2.277,
-      "Becoming.ShortDescriptions.log": 0.928,
-      "Becoming.DescriptionComplexity.log": 0.781,
-      "KolmogorovCodes.log": 4.689,
-      "Becoming.Response.log": 0.778,
-      "Becoming.Counterfactual.log": 0.795,
-      "Becoming.TimedResponse.log": 0.685,
-      "Becoming.Propagation.log": 0.842,
-      "Becoming.Regulation.log": 1.519,
-      "Becoming.ReadingSchedule.log": 1.352,
-      "Becoming.DescriptionPairing.log": 0.83,
-      "KolmogorovPairing.log": 2.197,
-      "KolmogorovPairingAxiomAudit.log": 2.241,
-      "KolmogorovPairingSignatures.log": 2.207
+      "version.log": 0.047,
+      "Becoming.ReadingSchedule.log": 0.857,
+      "Becoming.DescriptionPairing.log": 0.61,
+      "KolmogorovPairing.log": 2.059,
+      "KolmogorovPairingAxiomAudit.log": 1.717,
+      "KolmogorovPairingSignatures.log": 1.694
     },
-    "wall_seconds": 50.144
+    "wall_seconds": 6.708
   },
   "inherited_receipts": {
     "RelationalRenewal": [
@@ -677,6 +873,7 @@
       "deeper/renewal-recovery-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -734,6 +931,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -759,6 +957,7 @@
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "encounter-entry/relspan-encounter-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -787,6 +986,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -804,12 +1004,15 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
       "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
       "layer-joins/sharp-compatibility-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
@@ -825,6 +1028,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -842,6 +1046,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -865,6 +1070,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -882,6 +1088,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -905,6 +1112,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -922,6 +1130,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -949,6 +1158,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -965,6 +1175,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -992,6 +1203,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1024,6 +1236,7 @@
       "deeper/verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "encounter-entry/relspan-encounter-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -1167,6 +1380,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1241,6 +1455,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -1264,6 +1479,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1281,6 +1497,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -1304,6 +1521,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1321,6 +1539,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -1348,6 +1567,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1364,6 +1584,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -1387,6 +1608,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1403,6 +1625,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -1430,6 +1653,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1446,6 +1670,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -1473,6 +1698,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1489,6 +1715,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -1516,6 +1743,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1532,6 +1760,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
@@ -1559,6 +1788,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1575,6 +1805,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -1600,6 +1831,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1616,6 +1848,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -1641,6 +1874,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1655,6 +1889,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -1676,6 +1911,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -1690,6 +1926,7 @@
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -1717,6 +1954,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1739,6 +1977,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -1764,6 +2003,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1780,6 +2020,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -1805,6 +2046,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1821,6 +2063,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -1846,6 +2089,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1862,6 +2106,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -1887,6 +2132,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1903,6 +2149,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -1924,6 +2171,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1940,6 +2188,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -1965,6 +2214,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -1983,6 +2233,7 @@
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2008,6 +2259,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -2026,6 +2278,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2049,6 +2302,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -2061,6 +2315,7 @@
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -2082,6 +2337,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -2126,6 +2382,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -2159,6 +2416,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -2171,6 +2429,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2192,6 +2451,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -2207,6 +2467,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2230,6 +2491,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2243,6 +2505,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2262,6 +2525,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -2276,6 +2540,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2299,6 +2564,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2314,6 +2580,7 @@
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2339,6 +2606,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -2356,6 +2624,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2375,6 +2644,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2388,6 +2658,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2413,6 +2684,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -2427,6 +2699,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2446,6 +2719,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
@@ -2461,6 +2735,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2480,6 +2755,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2495,6 +2771,7 @@
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2521,6 +2798,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -2538,6 +2816,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2563,6 +2842,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -2577,6 +2857,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2595,6 +2876,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -2606,6 +2888,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2625,6 +2908,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
@@ -2640,6 +2924,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2659,6 +2944,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -2672,6 +2958,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2690,6 +2977,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -2702,6 +2990,7 @@
       "consequence-duality/dual-gluing-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2726,6 +3015,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -2739,6 +3029,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2758,6 +3049,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -2772,6 +3064,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2791,6 +3084,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -2805,6 +3099,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2824,6 +3119,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -2838,6 +3134,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2861,6 +3158,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -2875,6 +3173,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2898,6 +3197,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -2912,6 +3212,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2931,6 +3232,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -2945,6 +3247,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -2964,6 +3267,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -2979,6 +3283,7 @@
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -3004,6 +3309,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -3019,6 +3325,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -3038,6 +3345,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3049,6 +3357,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
@@ -3067,6 +3376,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3078,6 +3388,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -3096,6 +3407,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3109,6 +3421,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -3127,6 +3440,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
@@ -3142,6 +3456,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -3160,6 +3475,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
@@ -3175,6 +3491,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -3193,6 +3510,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3206,6 +3524,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -3227,6 +3546,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3238,6 +3558,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
@@ -3262,6 +3583,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -3276,6 +3598,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -3294,6 +3617,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3307,6 +3631,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
@@ -3330,6 +3655,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json"
@@ -3342,6 +3668,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -3360,6 +3687,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
@@ -3375,6 +3703,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -3393,6 +3722,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
@@ -3408,6 +3738,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -3430,6 +3761,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3443,6 +3775,7 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -3460,6 +3793,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3497,6 +3831,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3525,6 +3860,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3560,6 +3896,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/transmission-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -3592,6 +3929,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/evolution-connectionism/transmission-correspondence-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
@@ -3624,6 +3962,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3663,6 +4002,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-ethics/generative-capacity/machine-instances-verification.json",
@@ -3691,6 +4031,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3786,6 +4127,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "systems-complexity/analysis/continuation-correspondence-verification.json",
       "universal-ethics/generative-capacity/copying-instances-verification.json",
@@ -3819,6 +4161,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3850,6 +4193,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -3884,6 +4228,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -3915,6 +4260,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -3951,6 +4297,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -3987,6 +4334,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-ethics/generative-capacity/correction-inquiry-verification.json",
       "universal-kernel/universal-kernel-verification.json",
@@ -4021,6 +4369,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -4050,6 +4399,7 @@
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json",
       "warning/fold-bifurcation-verification.json",
@@ -4057,29 +4407,10 @@
     ],
     "Becoming.RegimeMargin": [
       "alignment-reals/alignment-reals-verification.json",
-      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
-      "concern-emergence/concern-emergence-verification.json",
-      "constructive-synthesis/constructive-synthesis-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "generative-viability/generative-viability-verification.json",
-      "layer-joins/context-join-verification.json",
-      "layer-joins/sharp-compatibility-verification.json",
-      "layer-joins/sure-safety-verification.json",
-      "moving-feature-cone/moving-feature-cone-verification.json",
-      "observational-fidelity/observational-fidelity-verification.json",
-      "open-ontology/open-ontology-verification.json",
-      "operational-space/operational-space-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
-      "quantitative-transfer/quantitative-transfer-verification.json",
-      "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
       "representation/perron-gap-verification.json",
-      "scale-irreducibility/scale-irreducibility-verification.json",
-      "universal-kernel/universal-kernel-verification.json",
-      "warning/fold-bifurcation-verification.json",
+      "representation/perron-primitive-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.WayStepCore": [
@@ -4105,6 +4436,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4131,6 +4463,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4157,6 +4490,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4165,7 +4499,8 @@
       "description-complexity/kolmogorov-codes-verification.json"
     ],
     "Becoming.DescriptionComplexity": [
-      "becoming/becoming-verification.json"
+      "becoming/becoming-verification.json",
+      "description-complexity/kolmogorov-codes-verification.json"
     ],
     "KolmogorovCodes": [
       "description-complexity/kolmogorov-codes-verification.json"
@@ -4177,6 +4512,7 @@
       "becoming/fallible-inquiry-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
@@ -4198,6 +4534,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -4232,6 +4569,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -4244,6 +4582,7 @@
       "becoming/fallible-inquiry-verification.json",
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
       "layer-joins/classical-families-verification.json",
@@ -4261,6 +4600,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -4293,6 +4633,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -4325,6 +4666,7 @@
       "quantitative-transfer/quantitative-transfer-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
       "representation/perron-gap-verification.json",
+      "representation/perron-primitive-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
       "universal-kernel/universal-kernel-verification.json"
     ],
@@ -4410,9 +4752,7 @@
     "Becoming.Decidedness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Dependence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Description.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.DescriptionComplexity.lean": "0aa7a6437f124c0c37b2dfc7ab1d907de1125b6924bd6caa80482e9740b81bd9",
     "Becoming.DescriptionComplexity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.DescriptionPairing.lean": "e4dc2a03c1eb0630e3c28de5df525bc764260f9ee7360b14c07724170417a4f3",
     "Becoming.DescriptionPairing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Diagonal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Dissipation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4465,6 +4805,7 @@
     "Becoming.ReadingSchedule.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Recurrence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Refinement.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.RegimeMargin.lean": "6282ca8176071e7ede6eefb26b8e36cde9d21cb439c9e237cd84509a052008ad",
     "Becoming.RegimeMargin.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Regions.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Regulation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4495,15 +4836,13 @@
     "GenerativeCore.log": "eae342f61e22744208cddbc5144ff1f5b58b3849a5a827563fb58e65833a3257",
     "InquirySufficiency.log": "34c3b77a268784c2e82a9b368559c1a5ac2ee7c1f32f776b6d03110dbeb4ddf0",
     "KolmogorovCodes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "KolmogorovPairing.lean": "6397172ed41634cc697a820c6316168c6af43c8bcee4eb9e9f7cfb7758eb7aa6",
     "KolmogorovPairing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "KolmogorovPairingAxiomAudit.lean": "b9b1776620618bd8c73c8ea3be56b97bdc3e24700618df7181e7e618074091e4",
     "KolmogorovPairingAxiomAudit.log": "01a2ef9276b406b0a74ce85ba1523ae2a51c9d4239d22f239fbfbb1fe638df6e",
     "KolmogorovPairingSignatures.lean": "f3f79687d27a6b3902a7a587a6225f22374b50a3ab3195cc269d26d72d426bc2",
     "KolmogorovPairingSignatures.log": "cf7ac3d201b6f0bd30a3c454f1a805b85800d4e4a2a92320d1d659a4eaef7441",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_becoming.py": "62af0d24fb43b57f658904f8e36809e004b963fef0df71be393b834be43a8f96",
-    "check_kolmogorov_pairing.py": "a2a57b3b8a6ca5c50cdbc94f07712529a2869461e2a261d605660b7625a0cd50",
+    "check_becoming.py": "dd29e8ed10613eacb7f9084014b522521644bf5152401cbbe4df66b2399f9975",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

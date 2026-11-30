@@ -203,6 +203,8 @@ A *whole of parts* is coincidence of activity, not constitution: a formation is 
 <a id="r-a-whole-of-every-part"></a>
 **Theorem** (World). A whole of every part ends once one part ends, with no listing (`Web.AllWhole.ends_of_part`). Between it and the whole of some part lies the grade, the count of listed parts active, existing where their activity is decided, changing only as a part arises or ceases (`Web.Grade`); a whole of at least `j` parts arises and ceases only through a part, and is *diminished* where some parts are active and not all (`Web.diminished_iff`): of three rafters with one taken, two stand and the house does not ([record](../results/records/a-whole-of-every-part.md)).
 
+Two wholes at one step compare by the parts they require. The whole of every part of a larger family is active only where that of a smaller family is (`Web.AllWhole.active_of_more_parts`). The whole of at least `j` of a longer listing is active wherever the whole of at least `j` of a sublist is (`Web.AtLeastWhole.active_of_sublist`). And with `k` listed parts inactive at a step, the whole of at least `j` is active there exactly where `j + k` is at most the number listed (`Web.AtLeastWhole.active_iff_inactive`): of three rafters with one taken, what is left, needing one, stands, and the house, needing three, does not (`Rafters.tolerance`). Nothing here is about a whole growing over time.
+
 A whole whose parts arise only through a family drawn beyond its renewal ends ([05](05-COLLECTIVES.md#r-whole-drawing-beyond-renewal-ends)); a pattern whose carriers are brief lasts only while carriers keep beginning, and under a premise of passing (`Web.ByPassing`) only while carriers pass it on ([04](04-LIFE.md#r-a-pattern-lasts-through-passing)).
 
 <a id="rest"></a>
