@@ -357,19 +357,19 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "e9f3323655a81a39da66f2be3353694f618c67dd214d46264652d7241045114f"
+      "sha256": "d3a9f8a500a2056ad96e66e18668e272380ed703ccd0b31579463de7038e4187"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "f169cd21c1af873a521acf8a5905de0d250f93a38bb5709d2785f005f813dc0f"
+      "sha256": "9dcca9b1caa28753ee43e9d4354ff990f76b2d51f55dacfa3711b29d5bf23de9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "7883b157f92cceb63b2cfd5d587a21448577d053f2b84131f5ea95648fc8cc20"
+      "sha256": "9b6a84bdee6c9dcd177f33ec5363ab098b736f4b94d6b65d2d81a798696c553d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
@@ -394,7 +394,7 @@
         "OpenConcern.concernKeptNonSealingEntitiesGrow_towerStep",
         "OpenConcern.openConcern_evaluative_firewall"
       ],
-      "sha256": "a689c0e065626b1d3bd826bd53fae05231af1ba93b0a6700b0b1f883eb015d3c"
+      "sha256": "25697f5b0ea1569f1567a7a4efce0e0bbbd6533d387a3b55a5bbd21b98efffc9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean",
@@ -421,7 +421,7 @@
         "OpenConcern.HarmAwareCondensation.outcome_lifts_agree_on_singletons",
         "OpenConcern.HarmAwareCondensation.mixed_high_separates_outcome_lifts"
       ],
-      "sha256": "66c37faf92f8505c33e827724d7d42b23d2652ab70bb329deda8712d47a421df"
+      "sha256": "d5763f8213b5d09d69168fdfb92dbb8f0c80732b95d170a19950bc5924e192b4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean",
@@ -455,7 +455,7 @@
         "OpenConcern.ReplicatorThresholds.replicatorODE_local_exists",
         "OpenConcern.ReplicatorThresholds.assortmentODE_drift"
       ],
-      "sha256": "93ed9804a311b1b926a015f6a9b72a6a6cf140db34a2eb02eaaa53f0a3d38691"
+      "sha256": "0dd7528af8beafbdf8cc49c05a65e38ea654ec6d1b3937cc74a14d62fc9e899e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcern.lean",
@@ -472,7 +472,7 @@
         "OpenConcern.OperatorConcern.l3_entangled_relational_concern_wall",
         "OpenConcern.OperatorConcern.l3_concern_commutative_recovers_classical"
       ],
-      "sha256": "3f8b61afa9986abb1535e7d77e24e1e1745597da2fe8cd776334775066a17b9c"
+      "sha256": "350dfc0df5208c102fc1a8ceaca4df6a1195abf403869f9671a6bd154821d4c1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean",
@@ -495,19 +495,19 @@
         "OpenConcern.CrossLayerCondensation.w3_merge_ff_ft_breaks_trace",
         "OpenConcern.CrossLayerCondensation.w3_tower_unused_mass"
       ],
-      "sha256": "44b8fe640714c71534ad438223aaf54111d9abc7538650fb4461a3be7df0d752"
+      "sha256": "783e8192cde2024d7461ad314e082a1e21398ded26c33e76d012b5c615f495a0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "841f90a9ef725eb83c7ac02c0c42b0a3c3210c9ccb8181ac72ed8b7470883424"
+      "sha256": "4990209e2414caa1e546d23805030b781a9d8247d8d456dfb22925143a9f3fb5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "ddf9d171d3f9ee035212614694a660bbb411a1c7ceb5df76859e156cce627e67"
+      "sha256": "2e2d93f9cc6340c59c06efa3f9779b5e38ad95a3a4e220854e4bc8d705162f97"
     },
     {
       "path": "experiments/concern-emergence-lab/RESULTS.md",
@@ -527,7 +527,7 @@
         "OpenConcern.NetworkHandoffs.quadratic_handoff_certifies_kernel",
         "OpenConcern.NetworkHandoffs.asynchronous_boundary_step"
       ],
-      "sha256": "986602b32d6cbdfd6d1c7f8a8424724ce72032f8cf691312a726133b2e8ec9ab"
+      "sha256": "be8fcc08a9dc3fff2c9f1db796ff28ca05f46fbd9202dd527d1a74ed769da5b6"
     }
   ],
   "proof_bindings": [

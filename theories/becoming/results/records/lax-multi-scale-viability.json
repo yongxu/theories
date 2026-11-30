@@ -427,7 +427,7 @@
         "Becoming.LaxSim.toPath",
         "Becoming.path_lax_kernel_of_certificate"
       ],
-      "sha256": "b1eefc65059b47a68beddd71f8b430157e06aa0fe30e4409e414395406c4af78"
+      "sha256": "79f71720264dd2de2ff5254c09d7b5af0d2312cfba53f8acd2d24570e4722386"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MultiScaleTowerBridge.lean",
@@ -570,13 +570,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c2cc742b67f53c604c2d38c4af7bd1d628ac6d7ad09e88f6350f326a4bc3b29c",
+      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenLaxComposition.lean",
       "role": "proof",
-      "sha256": "8c4947385a8fa41420d7d4e037a3c8d71ae5b21518ff1705ea26212822be92f4",
+      "sha256": "c2d29bd837b855e10d094abdbf00d2426c299922ddcd132e620286a81a7f5c6a",
       "declarations": [
         "Becoming.PolyComposition.ThreePartWitness.three_part_fine_certificate"
       ]

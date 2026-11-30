@@ -271,13 +271,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "09865f40768b69e98d48457073c9b8c8231bf406a68d7c8a8e46599d3adb96ee"
+      "sha256": "79afbf300ab8390b15623f2fe2579eacb08565734905193744cee3f242b4d20b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "fc58c067c7d963d7a9380f2b5c9ad4d006eb918d2f64746f21221626f1278d73"
+      "sha256": "4932bfc36e558d217040ba54dd87f326511b044cf77d18939be26c3a3ba57f1f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean",
@@ -381,19 +381,19 @@
         "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent",
         "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
       ],
-      "sha256": "f91599ea8c3ac06fb0027ce4d95aa46a76459e9e8409a7b9299b9d80506f6d3b"
+      "sha256": "df2fcd5d8d29c167bd2317ce6091f7626608b31c2f310b863234b2cf4bf2948c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "7c525a4fee82e497a615a039aeb885ceb555e9e843ec74a543c41b11ff476b2d"
+      "sha256": "036735095cf0306437bf18dcb93d42900502d7fd6341b3432d956959f13d4417"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "c15d91af09d6e89a0d2d2591c05ab5b27b4528df3e478b84c247f4f5aec531bc"
+      "sha256": "4c9e88659047afffd228ca132101a677a4adca75023390922152620645781eca"
     },
     {
       "path": "experiments/open-ontology-lab/RESULTS.md",

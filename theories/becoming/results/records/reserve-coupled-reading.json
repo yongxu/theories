@@ -255,7 +255,7 @@
         "GenerativeViability.nat_ecology_via_ordered_spec",
         "GenerativeViability.nat_flow_via_ordered_spec"
       ],
-      "sha256": "20f9b4813da98a49ac467a5264e95f59bf62c2329f20d33d1ae52f4a0dbaa43b"
+      "sha256": "bc05ab0cfd0d4b26dc44863c8603b4a9b52d63f7615a589a9182492bba52fed5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridges.lean",
@@ -274,27 +274,27 @@
         "GenerativeViability.cf2_precision_agility_tradeoff_l2",
         "GenerativeViability.cf2_calibration_iff_alignment"
       ],
-      "sha256": "a075c13dfebf1bd4c713307a05899f49b0adba4c2eb15e80c340eb23c34eef2a"
+      "sha256": "59defeed6ffe46296770f1f58a9465baa574666b6537223c6e26a752de1ea4f4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "012fa5583b6fcba98ee0e1130edd9f4dbc4b718b9047968a55fc5202cfd42b2f"
+      "sha256": "d29c8879bdcc5c7fe298dbd86627c93d3e59367ae3d24f3b6b4c80ee83b62d39"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "6ae3408e495f7560cd465234436a543b5aba72d0eaba53738690241c24e24e72"
+      "sha256": "df47a74668c6a067de4141e9da02f96bc75190fd91f45c6aa33088a2c146effc"
     },
     {
       "path": "experiments/reserve-coupled-reading-lab/run_reserve_coupled_reading_lab.py",
       "role": "integration",
-      "sha256": "78d080d100bfb6a7e40efb0c26e6304041b91da0bba18766da826910fd0be800"
+      "sha256": "817b82eae3782cca224805db56d241442da5edbfebb2f4cd04e064189964e219"
     },
     {
       "path": "experiments/reserve-coupled-reading-lab/test_reserve_coupled_reading_lab.py",
       "role": "provenance",
-      "sha256": "4900ad7db62b93d37dfe317bfbb93512c050f7e2eb8c7407bf1e6298c985914a"
+      "sha256": "cdd942614fa7c1d158335e31948e0e246bf5e44fe0e8c0b74d1f26dfa9d131a9"
     },
     {
       "path": "experiments/reserve-coupled-reading-lab/prospective_runtime_controller.py",
@@ -304,12 +304,12 @@
     {
       "path": "experiments/reserve-coupled-reading-lab/RESULTS.md",
       "role": "review",
-      "sha256": "bc339da70753c5d2045ffdc0f17ae2e165d75c94dd135b7320102bb8b2bfef9a"
+      "sha256": "ea2386be10a622049bd572970557255b516f0e4530095da3cb0507d2f1a56e6a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "877c14b143b938de9b70ebb4b294ce543c3ab19b571ffd3e62b7b46ef94d0710",
+      "sha256": "29d82b292f6e22a3e44662205e319dbd2d57284545e7eadc63e36f1c019bba23",
       "declarations": []
     }
   ],

@@ -262,7 +262,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConleySplit.lean",
       "role": "proof",
-      "sha256": "2e8053000ca5a4f7e14308fe0f826322093d097d842d3f15b87628b9ecd542c1",
+      "sha256": "70d8ecfbf0f3a6137fcca387c3a9ee4aa06c08fdd63d30f466ab1ab2a4ce4580",
       "declarations": [
         "Becoming.ConleySplit.level_where_undone",
         "Becoming.ConleySplit.law_returns_iff_reach",
@@ -323,7 +323,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c2cc742b67f53c604c2d38c4af7bd1d628ac6d7ad09e88f6350f326a4bc3b29c",
+      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
       "declarations": []
     }
   ],

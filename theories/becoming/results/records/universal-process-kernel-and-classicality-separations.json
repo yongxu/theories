@@ -207,7 +207,7 @@
       "declarations": [
         "UniversalKernel.universalKernel_root_conjunction"
       ],
-      "sha256": "a59dcc1bc14e39f7151a802d08725891ac8e56a69407569ceb9db5bc5e5cd207"
+      "sha256": "c92bf24296742fdb5f54b3f11551de6b4a62205d246cbf5f7d54417c2b6749a5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Base.lean",
@@ -262,7 +262,7 @@
         "UniversalKernel.l2_classical_universal_broadcastable",
         "UniversalKernel.l3_no_universal_quantum_cloning"
       ],
-      "sha256": "e243b939fff636e1977b2ad285307cbec98a9ffc6aa9d2710358f1e6cdb2e690"
+      "sha256": "cd570cbd90decf1ea010960a891da65f65a7918ade628501baf2a7d439666be0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean",
@@ -288,7 +288,7 @@
         "UniversalKernel.l3_commutant_drain_viability_split",
         "UniversalKernel.l3_commutant_widening_heals"
       ],
-      "sha256": "903f6045cb303ac428d3d35c3a0dd1d30c6205c3cca54ab7763f3889bfdf4a80"
+      "sha256": "efbe40ca24a4f30f201f9224f85dcfa101dad865cf1009e98ba5016bc15cd636"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
@@ -314,7 +314,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/check_universal_kernel.py",
       "role": "integration",
-      "sha256": "703250390b050e8acb979432f67798fbb1b400de5dfebeae74564dffa3525c5d"
+      "sha256": "ed0858ec26658e43edb116dfa44cbc1b07cad10c1c8b604af3f5d24559f8be14"
     },
     {
       "path": "tools/research/tests/test_universal_kernel_tampers.py",
@@ -324,7 +324,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
       "role": "receipt",
-      "sha256": "13b21b722ab4566e8aee4e3d0d38b698f43646229e2c20e43ade092c06775d28",
+      "sha256": "9e9762df0ceb90663fce30b7e1fe96bb9edc9131895c48f2b2748fedfe420adb",
       "declarations": []
     },
     {
@@ -349,7 +349,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "44be70357104831b38196a131ee0b23cd8b47feb4c5d9a914dd257b7ded9833b"
+      "sha256": "6b95fa302f50246f44f52e4976fe29de8e1f1983bc6dc876b6417b4b16be18b8"
     }
   ],
   "proof_bindings": [
