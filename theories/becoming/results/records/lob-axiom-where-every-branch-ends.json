@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "The box over a relation obeys Löb’s axiom at a point, for every predicate, exactly where the relation is transitive on the triangles from the point and the point ends on every branch; every self-reading reading only successors has at most one fixed-point value there exactly where the point so ends."
+    "en": "For any type, any relation R on it and any point x, where the box of a predicate P holds at a point when P holds at every successor of that point: Löb’s axiom at x (if at every successor of x the box of P gives P, then the box of P holds at x) holds for every predicate exactly where R is transitive on the triangles from x (x R y and y R z give x R z) and x ends on every branch of R, that is, x lies in the least progressive predicate (one that holds at each point where it holds at every successor); both directions are proved with no axiom. Löb’s axiom holds at every point for every predicate exactly when R is transitive and every point ends on every branch, and Löb’s rule at x, that every progressive predicate holds at x, holds exactly where x ends on every branch. Löb’s axiom at x for every predicate excludes every infinite sequence starting at x in which each point is related to the next, and so a loop at x, and it never holds at a point together with the T-schema there (the box of P gives P, for every predicate). Read on the grammar, where a pattern L picks which steps of R continue (a continuation is a step of both R and L) and a line is a chain of one or more continuations: what ends on every branch of continuation has no infinite sequence from it continued at every step, and what ceases (everything it renews into ceases, inductively, x renewing into w when a successor of x into which nothing continues reaches w along a line) has no infinite sequence from it renewing into the next point at every step. For the box over the lines, Löb’s axiom holds at x for every predicate exactly where x ends on every branch of continuation, and does not hold for every predicate where the pattern goes on along some branch from x (x lies in a family each member of which continues to a member); for the box over the lines of renewing-into, it holds exactly where x ceases; and that, for every relation and pattern on every type of the first universe, every point goes on along some branch or obeys Löb’s axiom for every predicate for the box over its lines is exactly excluded middle. A self-reading, a map from predicates to predicates, is modalized over R when its value at each point x is unchanged by changing its argument off the successors of x. At x, every modalized self-reading has at most one fixed-point value (any two predicates each equivalent at every point to the self-reading applied to it are equivalent at x) exactly where x ends on every branch. For any map rank from the points to the natural numbers, on the frame where x sees y exactly when the rank of y is below that of x, every point ends on every branch, and every modalized self-reading has a fixed point, unique up to pointwise equivalence: its iterates from truth agree at x from the (rank x + 1)-th on, and a predicate is a fixed point exactly when at every point x it is equivalent to the (rank x + 1)-th iterate. On the frame of finite depths, where each depth sees every smaller depth, agents are predicates on depths, and each theorem takes the agents’ equations as hypotheses or states exactly when they hold. Two agents solve the FairBot equations (each cooperates at a depth exactly where the other cooperates at every smaller depth) exactly when both cooperate at every depth, and any two solutions agree at every depth. PrudentBot cooperates at a depth exactly where, at every smaller depth, the opponent cooperates and, at every smaller depth where the box of falsehood (which holds only at depth 0) fails, the opponent defects against DefectBot; given a predicate solving the opponent’s equation against DefectBot, PrudentBot against itself, its two copies taken as one predicate, solves its equation exactly when it cooperates at every depth, and PrudentBot and FairBot solve their equations against each other exactly when both cooperate at every depth. Against DefectBot, FairBot and PrudentBot cooperate at depth 0 only; against CooperateBot, FairBot cooperates at every depth, while PrudentBot cooperates at depths 0 and 1 only."
   },
   "laws": [
     {
-      "en": "Löb’s axiom at a point x for the box over a relation R (if at every successor of x the box of P gives P, the box of P holds at x) holds for every predicate exactly where R is transitive on the triangles starting at x and x ends on every branch of R. It holds at every point exactly where R is transitive and every point ends.",
+      "en": "Löb’s axiom at a point x for the box over a relation R (if at every successor of x the box of P gives P, the box of P holds at x) holds for every predicate exactly where R is transitive on the triangles starting at x and x ends on every branch of R. It holds at every point for every predicate exactly when R is transitive and every point ends on every branch.",
       "declarations": [
         "Becoming.LobFrame.LobAt",
         "Becoming.LobFrame.four_of_lobAt",
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "en": "A line of continuations goes on along some branch, so what ends on every branch has no infinite line of continuations, and what ceases has no infinite line of renewals. Ending on every branch is the same along a relation and along its lines.",
+      "en": "A sequence starting at x and continued at every step (an infinite line of continuations) goes on along some branch from x, so what ends on every branch has no infinite line of continuations, and what ceases has no infinite line of renewals. Ending on every branch of continuation under a pattern is the same as ending on every branch of its lines.",
       "declarations": [
         "Becoming.yan_of_line",
         "Becoming.LobFrame.ends_no_line",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "en": "For the box over the lines of a pattern, Löb’s axiom holds at x for every predicate exactly where the pattern ends on every branch at x, and fails wherever it goes on along some branch; for the box over the lines of renewing into, exactly where x ceases. That every point of every model goes on along some branch or obeys it is exactly excluded middle.",
+      "en": "For the box over the lines of a pattern, Löb’s axiom holds at x for every predicate exactly where the pattern ends on every branch at x, and does not hold for every predicate wherever it goes on along some branch; for the box over the lines of renewing-into, exactly where x ceases. That, for every relation and pattern on every type of the first universe, every point goes on along some branch or obeys the axiom for every predicate for the box over its lines is exactly excluded middle.",
       "declarations": [
         "Becoming.LobFrame.lobAt_reach_iff_ends",
         "Becoming.LobFrame.not_lobAt_of_goes_on",
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "en": "Where each point sees exactly the points of smaller natural rank, every point ends on every branch, and a modalized self-reading has a fixed point, unique up to pointwise equivalence: a predicate is a fixed point exactly where it agrees at every point x with the iterate from truth taken rank x + 1 times.",
+      "en": "For any map rank into the natural numbers, where each point sees exactly the points of smaller rank, every point ends on every branch (the depths, each seeing every smaller depth, are the case of the identity), and for a modalized self-reading the iterates from truth agree at each point x from the (rank x + 1)-th on and give a fixed point, unique up to pointwise equivalence: a predicate is a fixed point exactly when it agrees at every point x with the iterate from truth taken rank x + 1 times.",
       "declarations": [
         "Becoming.LobFrame.Below",
         "Becoming.LobFrame.ends_below",
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "en": "On the frame of finite depths, where an agent sees the other cooperate at a depth exactly where the other cooperates at every smaller depth, two FairBots solve their equations exactly where both cooperate at every depth, and so do PrudentBot with itself, the two copies taken as one predicate, and PrudentBot with FairBot, given the opponent’s value against DefectBot. The FairBot pair is one modalized self-reading on pairs ranked by depth.",
+      "en": "On the frame of finite depths, where an agent sees the other cooperate at a depth exactly where the other cooperates at every smaller depth, two agents solve the FairBot equations (each cooperates at a depth exactly where it sees the other cooperate) exactly when both cooperate at every depth, and so do PrudentBot with itself, the two copies taken as one predicate, and PrudentBot with FairBot, given a predicate solving the opponent’s equation against DefectBot. The FairBot pair is one modalized self-reading on pairs ranked by depth, so any two solutions of the FairBot equations agree at every depth.",
       "declarations": [
         "Becoming.ModalAgents.FairPair'",
         "Becoming.ModalAgents.FairPair",
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "en": "Against DefectBot, FairBot and PrudentBot cooperate at depth 0 only. Against CooperateBot, FairBot cooperates at every depth, while PrudentBot cooperates at depths 0 and 1 and defects from depth 2.",
+      "en": "For any predicate on depths solving the agent’s equation: against DefectBot, FairBot and PrudentBot cooperate at depth 0 only; against CooperateBot, FairBot cooperates at every depth, while PrudentBot cooperates at depths 0 and 1 and defects from depth 2.",
       "declarations": [
         "Becoming.ModalAgents.fairBot_vs_defectBot",
         "Becoming.ModalAgents.prudentBot_vs_defectBot",
@@ -111,12 +111,12 @@
       "en": "A self-reading is a map from predicates to predicates. Fixed points and their uniqueness are up to pointwise equivalence, with no propositional or function extensionality; a ranked frame takes a rank into the naturals."
     },
     {
-      "en": "The agents are predicates on depths (on one reflexive point for the two-solution witness) whose equations are supplied as hypotheses, the opponents’ values against DefectBot included where a theorem uses them; PrudentBot against itself is one predicate, so only a solution in which both copies act alike is stated."
+      "en": "The agents are predicates on depths (on one reflexive point for the two-solution witness). A theorem takes their equations as hypotheses or states exactly when they hold. Where it uses the play of a FairBot or PrudentBot opponent against DefectBot, it takes a predicate solving that equation as a hypothesis; the play of DefectBot and CooperateBot against DefectBot enters the equation as a constant. PrudentBot against itself is one predicate, so only a solution in which both copies act alike is stated."
     }
   ],
   "does_not_show": [
     {
-      "en": "That no infinite chain from a point makes it end on every branch: that converse depends on branching, decidability and bar induction or the fan theorem.",
+      "en": "That no infinite chain from a point makes it end on every branch: constructively that converse depends on branching, decidability and bar induction or the fan theorem; with excluded middle and dependent choice it follows on types of the first universe by composing two landed laws (named in the next step), a composition not yet written as a theorem.",
       "kind": "converse"
     },
     {
@@ -130,7 +130,7 @@
       "witness": "Becoming.LobFrame.lob_at_without_global_trans"
     },
     {
-      "en": "That a transitive frame obeys Löb’s axiom: at one reflexive point it fails for some predicate.",
+      "en": "That a transitive frame obeys Löb’s axiom: at one reflexive point, a transitive frame, it does not hold for every predicate.",
       "kind": "non-implication",
       "witness": "Becoming.LobFrame.lob_fails_at_loop"
     },
@@ -156,10 +156,10 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Pure core, Init-only: the payload’s scratch build from the worktree, after the folds (payload-scratch-build.json), reports no unclean module and empty axiom lists for LobFrame (35 theorems, 44 declarations), ModalAgents (12 theorems, 16 declarations) and GrammarMap, which now holds yan_of_line, and a lister run on the final bytes shows the stock laws each proof calls. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the sources at landing."
+    "en": "Pure core, Init-only, with no axiom: every landed theorem the record cites is in the passed core receipt, bound by source hash, where its module is marked kernel-checked and each of the module’s declarations is listed with an empty axiom list. The laws are in LobFrame (35 theorems among 44 declarations), ModalAgents (12 among 16) and GrammarMap, which holds yan_of_line; yan_line_iff_dependentChoice, named in the next step, is in ProcessRepresentation, and the stock laws the dependencies name are in their own modules of the same receipt. Before landing, the payload’s scratch build after the folds (payload-scratch-build.json) reported no unclean module and empty axiom lists for the three modules, and a lister run on the lane’s final bytes showed the stock laws each proof called; row MP5 has since made ends_ranked a call of Amounts.falls_end, told under the dependency on shared-laws-on-the-grammar. The Lean was read by two AI readers and an AI confirmer at the lane, and this record’s text, as rewritten in row MP7, by an independent AI reader and a final AI reader, whose findings were checked against the Lean. No person has reviewed it."
   },
   "next_delta": {
-    "en": "State the converse of ending, from no infinite chain, under its exact premises (finite branching with decided continuation, or bar induction), and give the PrudentBot values as cases of the ranked fixed-point law, toward deciding modalized agents’ values on finite frames."
+    "en": "State the converse of ending, from no infinite chain to ending on every branch. Classically it is two landed laws away: on a type of the first universe, excluded middle gives going on along some branch or ending on every branch («延尽之定当且仅当排中»), and dependent choice turns going on into an infinite chain (yan_line_iff_dependentChoice), so with both it holds for every relation on such a type. The constructive form, under the hypotheses LOGIC.md Q23 leaves open (finite or decided branching, decidable bars, bar induction or the fan theorem), is open; lifting-where-branching-is-finite, a run from every unbounded configuration of a finitely branching process given EitherThroughout and a choice, is the piece on main beside it. Give the PrudentBot values as cases of the ranked fixed-point law, toward deciding modalized agents’ values on finite frames."
   },
   "correspondence": {
     "en": "Löb’s axiom □(□p → p) → □p is valid on a Kripke frame exactly where the frame is transitive and its converse well-founded (Segerberg 1971; Boolos 1993, The Logic of Provability; locators unverified). The pointwise form, at s exactly where the relation is transitive at s and upward well-founded from s, is van Benthem's (Modal Logic and Classical Logic, 1983; Studia Logica 83, 2006). Here both directions are constructive, with transitivity only on the triangles from the point and well-foundedness as inductive accessibility. Uniqueness of the fixed points of modalized formulas was proved by Bernardi (1976, 'The uniqueness of the fixed-point in every diagonalizable algebra', Studia Logica 35, 335–343), and independently by Sambin and by de Jongh (see Smoryński 1985); the explicit fixed points are the de Jongh–Sambin theorem; locators unverified. FairBot and PrudentBot are the modal agents of Barasz, Christiano, Fallenstein, Herreshoff, LaVictoire and Yudkowsky (2014) and LaVictoire and others (2014), program equilibrium after Tennenholtz (2004); reading their values on the frame of finite depths as outcomes of proof search rests on Solovay (1976), cited only; for agents with bounded proof search, cooperation follows from Critch's resource-bounded Löb theorem (Journal of Symbolic Logic, 2019), cited, not proved (locators unverified). Read with the relation as the future of a course, induction over the future is sound exactly where every branch ahead ends, a reading of Löb’s rule; the frame relation of provability logic is not time."
@@ -362,6 +362,9 @@
     },
     {
       "en": "30 November 2026, row MP5 (board rule 9): ends_ranked derived from the amounts’ falls law Amounts.falls_end at whole numbers, pulled back along the rank, and ends_below made its case at the identity; ends_below’s own induction went. Statements unchanged; shared-laws-on-the-grammar moved from related to a formal-reuse dependency. The offered kernel meeting (paying_storage_ends, checked in a scratch build) was withdrawn as Lean and is told as a recognition under a-network-of-dissipative-parts-is-one-part. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren’s word \"make claims complete\"): the statement brought to the whole claim. Beside the pointwise frame law and the uniqueness of modalized fixed points it kept, it now states the global frame law, Löb’s rule, the exclusion of infinite chains, of loops and of the T-schema, the readings over a pattern’s lines and over renewing-into with their excluded-middle form, existence on ranked frames by the iterate, and the agents’ values, each with its premises: any type, relation and point; the box, ending on every branch (the least progressive predicate, so that Löb’s rule, every progressive predicate holding at x, is said once through it), renewing into and modalized self-readings glossed, a line as a chain of one or more continuations; going on along some branch glossed (a family each member of which continues to a member), with its consequence worded as the axiom over the lines not holding for every predicate; the box of falsehood glossed as holding only at depth 0; any rank into the naturals; the agents’ equations as hypotheses or stated exactly when they hold, and the opponent’s equation against DefectBot as a hypothesis; the first universe in the excluded-middle form. An iff between two statements about every point is worded “exactly when”, keeping “exactly where” for an iff at a point. Laws 1, 4, 5, 7, 8 and 9 completed (law 1: the global form for every predicate, exactly when every point ends on every branch; law 4: a line from x as a sequence continued at every step, and ending under a pattern; law 5: the first universe, the axiom for every predicate in the excluded-middle form, and not every predicate where the pattern goes on; law 7: the iterates settling and the identity case; law 8: the FairBot equations named before when they hold, any two solutions agreeing, and the opponent’s equation against DefectBot as a hypothesis; law 9: the agents’ equations as hypotheses); hypothesis 4 worded in separate sentences so the equations are hypotheses or stated exactly when they hold, a FairBot or PrudentBot opponent’s play against DefectBot a hypothesis and DefectBot’s and CooperateBot’s a constant in the equation. The converse wall now says the converse of ending depends on branching, decidability and bar induction or the fan theorem constructively, and follows on types of the first universe with excluded middle and dependent choice by composing two landed laws, named in the next step, not yet written as a theorem. The reflexive-point witness is worded as not every predicate, as its Lean states. Scope and next step brought to what is true after trains TR-30C to TR-30J: the core receipt binds every landed theorem the record cites by source hash, each module marked kernel-checked and each declaration listed with an empty axiom list, the counts rechecked against the current modules and ProcessRepresentation named for yan_line_iff_dependentChoice; the scope tells row MP5’s call of Amounts.falls_end in ends_ranked and that the reads were by AI readers, no person having reviewed the record; the converse of ending named by its classical route through «延尽之定当且仅当排中» and yan_line_iff_dependentChoice and, for its constructive form, under the hypotheses LOGIC.md Q23 leaves open (finite or decided branching, decidable bars, bar induction or the fan theorem), in place of “finite branching with decided continuation, or bar induction”, with lifting-where-branching-is-finite pointed to as the piece on main beside it. AI-written."
     }
   ],
   "text_versions": []

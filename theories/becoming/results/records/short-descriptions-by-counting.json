@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "A list without repetition whose members each have a description shorter than k bits, no word describing two, has fewer than 2ᵏ members, and such a code exists exactly below 2ᵏ; where description is weakly decided, of at least 2ᵏ members one with no short description is exhibited with no principle."
+    "en": "There are 2ᵏ − 1 words of bits shorter than k bits; so, for things of any type (every type quantified in this record lies in the lowest universe), a list without repetition each member of which has a description shorter than k bits under a relation between things and words, no word describing two members, has fewer than 2ᵏ members. Every list of fewer than 2ᵏ things, with or without repetition, has a decoder (a partial map from words to things) under which each member is the reading of some word shorter than k bits; so a list without repetition has such a decoder exactly when it has fewer than 2ᵏ members, and that every relation in which no word describes two things fails to give every member of such a list a description shorter than k bits holds exactly when the list has at least 2ᵏ members. Of a list without repetition longer than a second list, under a relation that is weakly decided at each pair of their members (its failure holds or is refuted) and relates no member of the second list to two members of the first, some member of the first is related to no member of the second, exhibited with no principle of reasoning. Its case at the words shorter than k: where whether a word describes a thing is weakly decided at every thing and word, a list without repetition of at least 2ᵏ members, no word describing two of them, has a member with no description shorter than k bits, exhibited likewise. Without the weak decision, that such a member exists for every type, relation, list without repetition and k, wherever no word describes two members and the list has at least 2ᵏ members, is exactly weak excluded middle: every proposition is weakly decided. Under every decoder from words to words: for every n, some word of n bits, and so the n-step record of some run of free branching on two values, is the reading of no word shorter than n bits, exhibited with no principle of reasoning; and for every n and k, the words of n bits that are the reading of no word shorter than k bits number U with 2ⁿ < U + 2ᵏ. For k ≤ n, some decoder attains U + 2ᵏ = 2ⁿ + 1. Where descriptions are searches, given by any relation saying that the search from a word has output a word by a step, under which each search outputs at most one word over all its steps, not every word of n bits is output by the search from some word shorter than n bits, with neither a principle of reasoning nor a decision of the relation. Where moreover the relation is decided at every word, step and output, pointing at n + 1 bits (every such search leaves some word of n + 1 bits that the search from no word shorter than n + 1 bits ever outputs) is, at each n, exactly LLPO for decided families: every family of propositions on the natural numbers, decided at each place and holding at most once, fails at every even place or at every odd place. Pointing at every length is exactly the same principle and gives LLPO for Boolean sequences; at length zero the pointing holds outright. For types A and B, a symmetric and transitive sameness on B, a map f on B leaving no value alike with its image, and a family unfolding under f (a sequence of stages, each a family of readings A → B indexed by A, each stage after the first saying, alike at every point, all that the stage before it says and the gap of the stage before it, which takes x to f applied to that earlier stage's reading of x at x), under every reading of words as readings A → B the gaps of the first 2ᵏ stages are not all readings, alike at every point, of words shorter than k bits. On the stock unfolding of Boolean readings of the natural numbers under negation, with equality as sameness, one reading reads the gaps of the first 2ᵏ − 1 stages off words shorter than k bits. For every predictor that guesses the next bit from the earlier bits, marking at each step whether its guess was right recodes the words of bits one to one, keeping lengths, with replaying the predictor as its inverse; so the records of n bits it guesses right at least k times are exactly as many as the words of n bits with at least k ones, and number, times 3ᵏ, at most 4ⁿ. Where 4ⁿ < 3ᵏ·2ʲ, one decoder gives every word of n bits with at least k ones a description shorter than j bits, and, for every such predictor, one decoder gives every record of n bits that the predictor guesses right at least k times a description shorter than j bits."
   },
   "laws": [
     {
-      "en": "There are 2ᵏ − 1 words shorter than k bits, each listed once. A list without repetition each member of which has a description shorter than k, no description describing two members, has fewer than 2ᵏ members.",
+      "en": "There are 2ᵏ − 1 words shorter than k bits, each listed once. A list without repetition each member of which has a description shorter than k, no word describing two members, has fewer than 2ᵏ members.",
       "declarations": [
         "Becoming.ShortDescriptions.shorter",
         "Becoming.ShortDescriptions.mem_shorter_iff",
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "en": "For things of any type, a decoder from words giving each member of a list without repetition a description shorter than k exists exactly when the list has fewer than 2ᵏ members. So every relation in which no description describes two things fails to give each member a description shorter than k exactly when the list has at least 2ᵏ members.",
+      "en": "For things of any type, every list of fewer than 2ᵏ members, with or without repetition, has a decoder from words giving each member a description shorter than k; so a list without repetition has such a decoder exactly when it has fewer than 2ᵏ members, and the statement that every relation in which no word describes two things fails to give each member of such a list a description shorter than k holds exactly when the list has at least 2ᵏ members.",
       "declarations": [
         "Becoming.ShortDescriptions.lookup",
         "Becoming.ShortDescriptions.lookup_covers",
@@ -35,14 +35,14 @@
       ]
     },
     {
-      "en": "Of a list without repetition longer than a list ds, under a relation weakly decided on their members (its failure holds or is refuted) that relates no member of ds to two members, some member is related to no member of ds, with no principle of reasoning. Read at the words shorter than k: of at least 2ᵏ members, one with no description shorter than k is exhibited.",
+      "en": "Of a list without repetition longer than a list ds, under a relation weakly decided on their members (its failure holds or is refuted) that relates no member of ds to two members, some member is related to no member of ds, with no principle of reasoning. Read at the words shorter than k, where whether a word describes a thing is weakly decided at every thing and word: of a list without repetition of at least 2ᵏ members, no word describing two of them, one with no description shorter than k is exhibited.",
       "declarations": [
         "Becoming.ShortDescriptions.exists_unmatched",
         "Becoming.ShortDescriptions.exists_undescribed"
       ]
     },
     {
-      "en": "Without the weak decision: that every list without repetition of at least 2ᵏ things, under every relation in which no description describes two members, has a member with no description shorter than k holds for every type, relation, list and k exactly where every proposition is weakly decided, which is weak excluded middle.",
+      "en": "Without the weak decision: that every list without repetition of at least 2ᵏ things, under every relation in which no word describes two members, has a member with no description shorter than k holds for every type, relation, list and k exactly where every proposition is weakly decided, which is weak excluded middle.",
       "declarations": [
         "Becoming.ShortDescriptions.undescribed_iff_weakly"
       ]
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "en": "Where the search from each description outputs at most one word at any steps, not every word of n bits is output from a description shorter than n, with no principle. Where moreover output by a step is decided, pointing for every such search, at any one length n + 1, at a word no search from a shorter description ever outputs is exactly LLPO for decided families; at length zero it holds outright.",
+      "en": "Where the search from each description outputs at most one word over all its steps, not every word of n bits is output by the search from some description shorter than n, with no principle of reasoning. Where moreover output by a step is decided, pointing for every such search, at any one length n + 1, at a word no search from a shorter description ever outputs is exactly LLPO for decided families; at length zero it holds outright. Pointing at every length is exactly the same principle and gives LLPO for Boolean sequences.",
       "declarations": [
         "Becoming.ShortDescriptions.UndescribedBySearchAt",
         "Becoming.ShortDescriptions.UndescribedBySearch",
@@ -95,7 +95,7 @@
       ]
     },
     {
-      "en": "Where 4ⁿ < 3ᵏ·2ʲ, the words of n bits with at least k ones have a code shorter than j bits, and so has every record of n bits that a given predictor guesses right at least k times: code its right-marks and decode by replaying the predictor.",
+      "en": "Where 4ⁿ < 3ᵏ·2ʲ, one decoder gives every word of n bits with at least k ones a description shorter than j bits, and, for every predictor of the next bit from the earlier bits, one decoder gives every record of n bits that the predictor guesses right at least k times a description shorter than j bits: it reads the record's right-marks off the first decoder and replays the predictor over them.",
       "declarations": [
         "Becoming.ShortDescriptions.far_ahead_codable",
         "Becoming.ShortDescriptions.predicted_codable",
@@ -106,13 +106,13 @@
   ],
   "hypotheses": [
     {
-      "en": "Descriptions are words of bits; things are of any type, listed without repetition. A description relation is any relation between words and things; the count and its witness ask that no word describe two listed members."
+      "en": "Descriptions are words of bits; things are of any type, listed without repetition, except that the decoder built for fewer than 2ᵏ things needs no such list. A description relation is any relation between words and things; the count and its witness ask that no word describe two listed members, and the exact law over every relation ranges over the relations in which no word describes two things."
     },
     {
       "en": "For the witness, whether a word describes a thing is weakly decided: its failure holds or is refuted. The two calibrations state weak excluded middle and LLPO for decided families as what their statements are equivalent to; neither is assumed."
     },
     {
-      "en": "For the search: a relation saying that the search from a description has output a word by a step, decided at every description, step and word, under which a description outputs at most one word at any steps."
+      "en": "For the search: a relation saying that the search from a description has output a word by a step, under which the search from each description outputs at most one word over all its steps. The pointing asks moreover that the relation be decided at every description, step and word; that not every word is output from a shorter description asks no decision."
     },
     {
       "en": "For the diagonal: a reading of words as readings, a sameness on values that is symmetric and transitive, a map moving every value under it, and a family unfolding under the map."
@@ -123,7 +123,7 @@
   ],
   "does_not_show": [
     {
-      "en": "The count needs that no description describes two members: two different truth values both described by the empty word form a list without repetition, described below one bit, of two members.",
+      "en": "The count needs that no word describes two members: two different truth values both described by the empty word form a list without repetition of two members, each with a description shorter than one bit.",
       "kind": "non-implication",
       "witness": "Becoming.ShortDescriptions.shared_description_breaks_count"
     },
@@ -133,7 +133,7 @@
       "witness": "Becoming.ShortDescriptions.once_not_necessary"
     },
     {
-      "en": "The count needs the list without repetition: a member listed twice, described by the empty word with no word describing two things, makes a list of two described below one bit.",
+      "en": "The count needs the list without repetition: a member listed twice, described by the empty word with no word describing two things, makes a list of two members, each with a description shorter than one bit.",
       "kind": "non-implication",
       "witness": "Becoming.ShortDescriptions.repeated_member_breaks_count"
     },
@@ -148,15 +148,15 @@
       "witness": "Becoming.ShortDescriptions.peeking_breaks_count"
     },
     {
-      "en": "That a short code gives a predictor that guesses well, the converse of the prediction law, is not stated.",
+      "en": "That short descriptions give a predictor that guesses well, the converse of the prediction law, is not stated.",
       "kind": "converse"
     },
     {
-      "en": "No universal machine is built here, so no complexity function, invariance theorem, or Berry or Chaitin limit is stated in this record, and nothing here is Kolmogorov's or Chaitin's theorem. In part in two records. The record sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead states invariance and the limit of a sound certifier in the core, under the premise of a member that runs every member of a numbered family with an overhead; it defines no complexity function and builds no such member for all computable functions. The record partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead meets that premise for Mathlib's partial recursive codes, outside the core and on the three standard axioms, with the least description length defined classically. The limit there is linear in the certifier's bit length, not the classical own size plus a constant.",
+      "en": "No universal machine is built here, so no complexity function, invariance theorem, or Berry or Chaitin limit is stated in this record, and nothing here is Kolmogorov's or Chaitin's theorem. Four other records state these in part. The record sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead states invariance and the limit of a sound certifier in the core, under the premise of a member that runs every member of a numbered family with an overhead; it defines no complexity function and builds no such member for all computable functions. The record partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead meets that premise for Mathlib's partial recursive codes, outside the core and on the three standard axioms, with the least description length defined classically; the limit there is linear in the certifier's bit length. The record sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms states, in the core, a pairing of an index e with an input that adds at most H(e) = size e + 2·size(size e) + 1 bits to the input's, size being bit length; that under any member universal for that pairing (a premise; the core builds none for it) a sound certifier s is silent from H(s) + size(H(s)) + 1 on; and that no one-to-one pairing of all natural indices and inputs adds at most size e + c bits for a fixed c. The record partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing meets that premise for Mathlib's partial recursive codes, outside the core.",
       "kind": "scope"
     },
     {
-      "en": "Which gap of an unfolding needs a long code is not exhibited, only that the first 2ᵏ are not all read off words shorter than k; under one reading on Bool the first 2ᵏ − 1 are.",
+      "en": "Which gap of an unfolding needs a long description is not exhibited, only that the first 2ᵏ are not all read off words shorter than k; under one reading on Bool the first 2ᵏ − 1 are.",
       "kind": "scope",
       "witness": "Becoming.ShortDescriptions.unfolding_gaps_codable"
     }
@@ -169,13 +169,13 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Pure core, Init-only: the joint scratch build of row MP's modules over the core reports no unclean module and an empty axiom list for ShortDescriptions (64 theorems, 78 declarations). A call lister run on the lane's bytes before the join shows the stock laws each proof calls; the join removed one restating theorem and changed no remaining proof. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the source at landing."
+    "en": "Pure core, Init-only: every cited theorem is in its module's passed core receipt, bound by source hash; the receipt holds ShortDescriptions at its current bytes with 64 theorems and 78 declarations, each with an empty axiom list. The joint scratch build of row MP's modules over the core reported the same counts for it, no unclean module and an empty axiom list; row MP2's two later edits to the module (c2394c7a00, dbfd5174a9) changed only its header comment. A call lister run on the lane's bytes before the join shows the stock laws each proof calls; the join removed one restating theorem and changed no remaining proof. Read against the Lean in the lane by two AI readers and an AI confirmer. In row MP7 the whole statement was read against the Lean of every theorem it states by the AI that wrote it, then by an independent AI reader and a final AI reader, whose findings were checked against the Lean and applied. No person has reviewed it."
   },
   "next_delta": {
-    "en": "State Identity's pairing and forcing laws for two types, so that the exact law for things of any type calls them; then the Occam bounds for the rules describable below k bits, by halving and by surviving draws, once those laws are in the core."
+    "en": "State Identity's pairing and forcing laws for two types, so that the exact law for things of any type calls them where it now cites them. Then the Occam bounds for the rules with a description shorter than k bits, at most 2ᵏ − 1 of them: the halving law of voted elimination and the surviving-draws bound, both now in the core, applied to that list of rules. At the next edit of the module, its header's line that the Occam corollaries wait on row PL's landing is brought to what is true: both laws are in the core."
   },
   "correspondence": {
-    "en": "The counting argument for incompressibility (Solomonoff 1964; Kolmogorov 1965, Three approaches to the quantitative definition of information; Chaitin 1966; Li and Vitányi, An Introduction to Kolmogorov Complexity and Its Applications, the incompressibility theorem; locators unverified), stated for any description relation in which no word describes two things and any decoder, with no universal machine: the pigeonhole principle read at the 2ᵏ − 1 words shorter than k. Classically, under a universal machine, no procedure exhibits an incompressible word of each length, Berry's paradox in Chaitin's form (Chaitin 1974; locator unverified); with no machine built, only the constructive strength of pointing is stated, LLPO for decided families in the sense of constructive reverse mathematics (Ishihara 2006; with Bishop 1967 and Bridges and Richman 1987 for the principles). Marking where a predictor was right is the binary form of Shannon's guessing-game recoding (Shannon 1951, Prediction and entropy of printed English; locator unverified), by which good prediction gives compression. The diagonal in bits reads Lawvere's diagonal (1969) through a count of codes."
+    "en": "The counting argument for incompressibility (Solomonoff 1964; Kolmogorov 1965, Three approaches to the quantitative definition of information; Chaitin 1966; Li and Vitányi, An Introduction to Kolmogorov Complexity and Its Applications, the incompressibility theorem; locators unverified), stated for any description relation in which no word describes two things and any decoder, with no universal machine: the pigeonhole principle read at the 2ᵏ − 1 words shorter than k. Classically, under a universal machine, no procedure exhibits an incompressible word of each length, Berry's paradox in Chaitin's form (Chaitin 1974; locator unverified); with no machine built, only the constructive strength of pointing is stated, LLPO for decided families in the sense of constructive reverse mathematics (Ishihara 2006; with Bishop 1967 and Bridges and Richman 1987 for the principles). Marking where a predictor was right is the binary form of Shannon's guessing-game recoding (Shannon 1951, Prediction and entropy of printed English; locator unverified), by which good prediction gives compression. The diagonal in bits reads Lawvere's diagonal (1969) through a count of words."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShortDescriptions.lean",
   "aliases": [],
@@ -194,7 +194,7 @@
           "en": "The words shorter than k bits, 2ᵏ − 1 of them listed once, as the second or earlier list, and the description relation as the matching."
         },
         "conditions": {
-          "en": "No description describes two members, and the members are listed without repetition."
+          "en": "No word describes two members, and the members are listed without repetition."
         },
         "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShortDescriptions.lean"
       }
@@ -545,6 +545,9 @@
     },
     {
       "en": "30 November 2026 (row MP2, at row MP's owner's yes): the not-shown item on a universal machine, invariance and the Berry and Chaitin limit now says that row MP2's DescriptionComplexity and, outside the core, KolmogorovCodes answer it in part (records sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead and partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead). Nothing else in the record changed. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement now states each law's theorems with their premises, leaving out only steps of their proofs and checks at one instance (among them the lookup's laws, total_atLeast_one, UndescribedBySearchAt.lower and at_one, first_two_gaps_need_a_bit and rightMarks_true). Restored or added: things of any type, those of the lowest universe; the decoder for fewer than 2ᵏ things, with or without repetition, and the exact law over every relation in which no word describes two things; the general law for any shorter list, with its weak decision at each pair of members, told first, and the witness as its case at the words shorter than k, with the weak decision at every thing and word, the list without repetition and no word describing two members; weak excluded middle without the decision; under every decoder, the word and run record of n bits with no shorter description and the count 2ⁿ < U + 2ᵏ, attained for k ≤ n; the search laws, with the one-output premise, the decision asked only by the pointing, LLPO for decided families glossed and at every length, and the pointing at length zero; the diagonal, with its symmetric, transitive sameness, moving map and unfolding family glossed (each stage after the first saying the gap of the stage before it), and the 2ᵏ − 1 gaps read off short words on the stock unfolding; and the prediction recoding, count and decoders under 4ⁿ < 3ᵏ·2ʲ. Law 2 now also says that every list of fewer than 2ᵏ things, with or without repetition, has a decoder, and its exact law over every relation is read as one equivalence, not one per relation; law 3's reading at the words shorter than k now carries its premises; law 6 now also says that pointing at every length is LLPO for decided families and gives LLPO for Boolean sequences; hypothesis 1 now says the decoder below 2ᵏ needs no list without repetition and that the exact law over every relation ranges over the relations in which no word describes two things, and hypothesis 3 that the search's decision is asked only by the pointing. Law 9 now says that one decoder gives every word of n bits with at least k ones a description shorter than j bits, and one, for each predictor, every record of n bits it guesses right at least k times. One wording for each notion throughout: no word describes two, a decoder (not a code), a description shorter than k bits (not described below k), at most one word over all its steps. The not-shown item on a universal machine now names the four records that state it in part, row MP4's two among them, and says that a member universal for the length-first pairing is a premise, one the core does not build; its clause that the limit by Mathlib's codes is not the classical own size plus a constant is dropped, the item stating instead the law that no one-to-one pairing of all natural indices and inputs adds at most size e + c bits for a fixed c. Scope and next step brought to what is true after trains TR-30C to TR-30J: the core receipt binds every cited theorem by source hash (64 theorems, 78 declarations, empty axiom lists); row MP2's two later edits to the module touched only its header comment; the halving and surviving-draws laws the Occam bounds wait on are now in the core, and the module header's line that they wait on row PL is to be corrected at its next edit; the independent and final AI readers of this pass are recorded, and the scope ends that no person has reviewed it. AI-written."
     }
   ],
   "text_versions": []

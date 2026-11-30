@@ -7,16 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "For an amount one at carriers and nothing at others, the whole selects for carrying exactly where the carriers' mean offspring lies above the others'. So where no group selects for it and the whole does, the term of the groups' means does; groups alike in carrier share keep the groups' verdict."
-  },
-  "claim": {
-    "en": "Read each member's offspring as its weight and the carriers' offspring over their number as their mean share, every member a carrier or an other. The whole selects for carrying, discordance below concordance, exactly where the others' mean share lies strictly below the carriers', and does not exactly where the carriers' is at most the others'; the whole's mean share is the pool of the groups'. For groups of any sizes, n a positive common multiple of the sizes and each group's factor n over its size: where the groups' own terms by their factors, summed, do not go for an amount and the whole selects for it, the term of the groups' means selects for it, for any amount; at factor one with groups of m > 0 members it selects exactly where the term among the groups does. So where in every group the carriers' mean offspring is at most the others' and in the whole it lies strictly above, the term of the groups' means selects for carrying. With the same sizes and factors, where each group's carriers times its factor are one number for every group, the carriers' mean at most the others' in every group is so in the whole."
+    "en": "Read each member's offspring as its weight. Over a family of members of any type (a member listed twice counts twice), with natural offspring numbers and natural amounts, the family selects for an amount where its concordance exceeds its discordance: summed over ordered pairs of members, the first's excess in offspring times its excess in amount outweighs the first's excess in offspring times its shortfall in amount (a positive covariance, its denominator cleared). The carriers' mean offspring, their mean share, is their offspring over their number, kept as two naturals, compared by cross-multiplication and never divided. Where the amount totals nothing (no carriers), the carriers leave no offspring; so, by the comparison's definition, a group with no carriers, or with no others, has its carriers' mean offspring at most the others' (a consequence no theorem states; the second group of the equal-size witness below evaluates one case). Where every member is a carrier or an other (the amount and the others' amount, both natural, add to one at each member), the members number the carriers and the others, and the others' number times the carriers' offspring, plus the discordance, equals the others' offspring times the carriers' number, plus the concordance; so the family selects for carrying exactly where the others' mean offspring lies strictly below the carriers', and does not select for it exactly where the carriers' mean offspring is at most the others'. For groups of any sizes, with n a positive common multiple of the sizes and each group's factor n over its size, and every member of every group a carrier or an other: where in every group the carriers' mean offspring is at most the others' and in the whole the others' mean offspring lies strictly below the carriers', the term of the groups' means selects for carrying. That term takes its concordance and discordance over ordered pairs of the family's members, each member read as its group, carrying the group's total offspring and total amount each times the group's factor (n times the group's mean offspring and mean amount per member). With the same n and factors, every member of every group a carrier or an other, and each group's number of carriers times its factor one number for every group (the groups alike in carrier share): each group's carriers times the whole's others equals its others times the whole's carriers, and where in every group the carriers' mean offspring is at most the others', so it is in the whole. The reversal follows, for an amount one or nothing at each member, from the sized law, which holds for any natural amount: for groups of any sizes with such n and factors, where the groups' own concordances, each times its factor and summed, are at most their discordances so taken, and the whole selects for the amount, the term of the groups' means selects for it. The reversal takes that summed premise group by group: each group's carriers' mean offspring at most the others' is that group's own concordance at most its discordance. At factor one with every group of m members, the concordance and discordance of the term of the groups' means are m times m times those of the term among the groups, which reads each group once by its total offspring and total amount; so, for m positive, the term of the groups' means selects for an amount exactly where the term among the groups does. For a family listed by groups and any natural amount, with no other premise, the whole's mean share (its offspring weighted by the amount, over its total amount) is the pool of the groups' mean shares, their parts added and their wholes added. Two cases are proved. Two groups of five, four carriers leaving two offspring each beside one other leaving three, and one carrier leaving none beside four others leaving one each: the carriers' mean offspring lies strictly below the others' in each group and strictly above in the whole (8/5 against 7/5), so, at factor one (n five), the term of the groups' means selects for carrying. The equal-size witness where holding back wins among groups, two groups of two whose carriers are the members holding back, the second group without any: holding back loses in the first group and wins in the whole (2/1 against 3/3), so the reversal at factor one, read through the factor-one law, forces the term among its groups to select for it."
   },
   "laws": [
     {
-      "en": "Every member a carrier or an other, the carriers' mean share is their offspring over their number. The others' number times the carriers' offspring, with the discordance, is the others' offspring times the carriers' number, with the concordance. So the whole selects for carrying exactly where the others' mean lies strictly below the carriers', and not exactly where the carriers' is at most the others'.",
+      "en": "The carriers' mean share is their offspring over their number, compared by cross-multiplication. Every member a carrier or an other, the members number the carriers and the others, and the others' number times the carriers' offspring, plus the discordance, equals the others' offspring times the carriers' number, plus the concordance. So the whole selects for carrying exactly where the others' mean offspring lies strictly below the carriers', and does not select for it exactly where the carriers' is at most the others'.",
       "declarations": [
         "Becoming.PooledSelection.meanShare",
         "Becoming.PooledSelection.size_split",
@@ -34,26 +31,26 @@
       ]
     },
     {
-      "en": "For groups of any sizes, n a positive common multiple of the sizes and each group's factor n over its size: where the groups' own terms by their factors, summed, do not go for an amount and the whole selects for it, the term of the groups' means selects for it, for any amount.",
+      "en": "For groups of any sizes, n a positive common multiple of the sizes and each group's factor n over its size, and any amount: where the groups' own concordances, each times its factor and summed, are at most their discordances so taken, and the whole selects for the amount, the term of the groups' means selects for it.",
       "declarations": [
         "Becoming.SelectionLevels.among_for_of_rises_sized"
       ]
     },
     {
-      "en": "At factor one with groups of m members each, the means' concordance and discordance are m times m times those among the groups, so with m positive the term of the means and the term among the groups select alike.",
+      "en": "At factor one with groups of m members each, the concordance and discordance of the term of the groups' means are m times m times those of the term among the groups, so with m positive the two terms select alike.",
       "declarations": [
         "Becoming.SelectionLevels.means_by_one",
         "Becoming.SelectionLevels.means_lt_iff_among"
       ]
     },
     {
-      "en": "For groups of any sizes with a positive common multiple, every member a carrier or an other: where in every group the carriers' mean offspring is at most the others' and in the whole the others' lies strictly below the carriers', the term of the groups' means selects for carrying.",
+      "en": "For groups of any sizes, n a positive common multiple of the sizes and each group's factor n over its size, every member a carrier or an other: where in every group the carriers' mean offspring is at most the others' and in the whole the others' lies strictly below the carriers', the term of the groups' means selects for carrying.",
       "declarations": [
         "Becoming.PooledSelection.reversal_forces_among_means"
       ]
     },
     {
-      "en": "With a positive common multiple, where each group's carriers times its factor are one number for every group, each group's carriers are to the whole's carriers as its others are to the whole's others, and the carriers' mean offspring at most the others' in every group is so in the whole.",
+      "en": "For groups of any sizes, n a positive common multiple of the sizes and each group's factor n over its size, every member a carrier or an other: where each group's number of carriers times its factor is one number for every group, each group's carriers are to the whole's carriers as its others are to the whole's others (by cross-multiplication), and the carriers' mean offspring at most the others' in every group is so in the whole. Where the amount totals nothing, the carriers leave no offspring.",
       "declarations": [
         "Becoming.PooledSelection.weighted_zero",
         "Becoming.PooledSelection.alike_weights",
@@ -61,7 +58,7 @@
       ]
     },
     {
-      "en": "Witness: two groups of five, four carriers leaving two each beside one other leaving three, and one carrier leaving none beside four others leaving one each. The carriers' mean lies below the others' in each group and above in the whole, 8/5 against 7/5, so the means term selects for carrying. Not alike in carrier share, they break the alike law; without the positive multiple it fails only at factor zero.",
+      "en": "Witness: two groups of five, four carriers leaving two each beside one other leaving three, and one carrier leaving none beside four others leaving one each. The carriers' mean lies below the others' in each group and above in the whole, 8/5 against 7/5, so at factor one the term of the groups' means selects for carrying. Not alike in carrier share, they refute the alike law with its alike premise dropped; with the positive multiple dropped instead, the law fails only at factor zero.",
       "declarations": [
         "Becoming.PooledSelection.EveryGroupAgainst.Member",
         "Becoming.PooledSelection.EveryGroupAgainst.holds",
@@ -90,10 +87,10 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. A family listed as groups, with natural offspring numbers, read as each member's weight, and natural amounts; for the rate laws, every member a carrier or an other (the amount and its complement add to one at each member)."
+      "en": "No axiom. A family listed as groups, with natural offspring numbers, read as each member's weight, and natural amounts; for the rate laws, every member a carrier or an other (the amount and the others' amount add to one at each member)."
     },
     {
-      "en": "For groups of any sizes: n a positive common multiple of the sizes and each group's factor n over its size; for the alike law, each group's carriers times its factor one number for every group."
+      "en": "For groups of any sizes: n a positive common multiple of the sizes and each group's factor n over its size; for the alike law, each group's number of carriers times its factor one number for every group."
     },
     {
       "en": "At factor one: groups of m members each, m positive for the order of the two terms."
@@ -111,11 +108,11 @@
       "witness": "Becoming.PooledSelection.EveryGroupAgainst.positive_multiple_needed"
     },
     {
-      "en": "The rate form needs an amount that is one or nothing at each member; the law among the means holds for any amount.",
+      "en": "The rate form needs an amount that is one or nothing at each member; the sized law, on the term of the groups' means, holds for any amount.",
       "kind": "scope"
     },
     {
-      "en": "The implication runs from a reversal to selection among the means; the rate reading and the division of selection are not shown to be one identity.",
+      "en": "The implication runs from a reversal to the term of the groups' means selecting for carrying; the rate reading and the division of selection are not shown to be one identity.",
       "kind": "converse"
     },
     {
@@ -133,13 +130,13 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "The payload's scratch build from the worktree, after the folds (payload-scratch-build.json) builds Becoming.PooledSelection with nothing unclean and an empty axiom report for its 29 declarations, 22 of them theorems, and SelectionLevels, which now holds the sized law. A printed list of the constants each main proof uses agrees with the calls named here, and a lane receipt derives the equal-size law among groups from the sized law with no axiom. Two readers who did not write the module read it. No core run has bound a receipt yet."
+    "en": "The core receipt (becoming-verification.json) passed and binds Becoming.PooledSelection and Becoming.SelectionLevels by source hash at their current bytes, so every cited theorem is in it; its audit reports PooledSelection's 29 declarations, 22 of them theorems, and SelectionLevels' 130, 96 of them theorems, both modules kernel-checked and no declaration with an axiom dependency, and it lists no generated lemma of either module with an axiom. Before the core run, the payload's scratch build after the folds (payload-scratch-build.json in row MP's study folder, mp-math-logic-gaps-2026-11-30/) built both modules with nothing unclean and an empty axiom report at the same counts. In SelectionLevels the equal-size law among groups, among_for_of_rises, is proved as the factor-one case of the sized law through means_lt_iff_among, among_for_of_rises_sized and within_by_one, groups of size zero leaving an empty family (whole_nil); the lane's earlier check of that derivation, outside the core, is superseded by the core proof. The proof-uses atlas (theories/becoming/results/atlas/proof-uses/, printed at these source hashes) shows the calls named here. Two AI readers who did not write the module, a reader and a checker, read it in the lane, before among_for_of_rises_sized, means_by_one and means_lt_iff_among moved with the same statements and proofs into SelectionLevels and among_for_of_rises took the term the lane had checked; an AI confirming pass found nothing unhandled. In row MP7 this record's text was read against the Lean by an independent AI reader and then by a final AI reader. No person has reviewed it."
   },
   "next_delta": {
-    "en": "Make the equal-size law among groups the factor-one case of the sized law by proof term: re-prove SelectionLevels.among_for_of_rises through among_for_of_rises_sized, means_lt_iff_among and within_by_one, placed in Becoming.SelectionLevels; then bind the integrated core receipt."
+    "en": "Say the alike law once: its rate form here (a positive multiple suffices, by collapsibility on the groups' mean shares) and its covariance form, SelectionLevels.rises_iff_within_of_alike (a positive multiple times the whole's size, by the division), are proved by two routes; the rate form appears to follow from the covariance form through not_for_iff_not_above, the empty whole apart (argued, not built). State the division itself in rates, so that the rate reading and the division of selection meet as one identity and the reversal law is one implication of it: from the balance, each group's own term is its carriers times its others times the gap between their mean offspring, cleared of denominators. Join the reversal by proof to its dynamic sibling, the-verdict-on-a-kind-at-the-horizon-and-in-the-system (a kind favoured within its group with the whole against it at a horizon), which the module names and does not import."
   },
   "correspondence": {
-    "en": "The multilevel Price equation (Price 1972, Annals of Human Genetics 35; Hamilton 1975) read for a binary trait: Simpson's reversal (Yule 1903; Simpson 1951) of the carriers' and the others' mean offspring across groups forces selection among the groups' means to go for the trait. The rate form is the pattern of the experiment of Chuang, Rivoire and Leibler, 'Simpson's Paradox in a Synthetic Microbial System', Science 323 (2009), 272-275, read in the repository and already read in covariance form as the equal-size witness where holding back wins among groups: a trait that wins in no group can rise in the whole, the Simpson's-paradox reading of selection among groups (Sober and Wilson, Unto Others, 1998). Groups alike in carrier share keep the verdict: no confounding, with the groups as strata. The covariance form of that conclusion, groups alike in mean, is pointed to and not called; it needs a positive multiple times the whole's size, this a positive multiple only."
+    "en": "The multilevel Price equation (Price 1972, Annals of Human Genetics 35; Hamilton 1975) read for a binary trait: Simpson's reversal (Yule 1903; Simpson 1951) of the carriers' and the others' mean offspring across groups forces the term of the groups' means to select for the trait. The rate form is the pattern of the experiment of Chuang, Rivoire and Leibler, 'Simpson's Paradox in a Synthetic Microbial System', Science 323 (2009), 272-275, read in the repository and already read in covariance form as the equal-size witness where holding back wins among groups: a trait that wins in no group can rise in the whole, the Simpson's-paradox reading of selection among groups (Sober and Wilson, Unto Others, 1998). Groups alike in carrier share keep the verdict: no confounding, with the groups as strata. The covariance form of that conclusion, groups alike in mean, is pointed to and not called; it needs a positive multiple times the whole's size, this a positive multiple only."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PooledSelection.lean",
   "aliases": [
@@ -305,6 +302,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/simpson/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement brought to the record's whole claim, and the claim field, which it now carries in full, retired. The statement leads with the rate reading, then the reversal and alike laws, then the sized law, its factor-one reading, the pooling of mean shares and the two proved cases. Restored: for the reversal and alike laws, groups of any sizes with n a positive common multiple of the sizes and each group's factor n over its size; every member of every group a carrier or an other; members of any type with natural offspring and amounts; the alike premise as each group's number of carriers times its factor one number for every group, and the direction of the verdict it keeps (carriers' mean at most the others'). Glossed: selection for an amount as concordance above discordance over ordered pairs; mean shares compared by cross-multiplication, so a group without carriers or without others has the carriers' mean at most the others', told as a consequence, which no theorem states, of the comparison's definition and the no-carrier law; the term of the groups' means and the term among the groups. Stated: the balance of a binary amount, the alike carrier shares as cross-multiplied proportions of carriers and others, the sized law for any amount, the reversal following from it with that law's summed premise taken group by group, the sized law's factor-one reading among groups of m members, the whole's mean share as the pool of the groups', and the two cases. Laws 1, 5 and 6 completed (the members numbering carriers and others and the cross-multiplied comparison; each group's factor; every member a carrier or an other; no carrier, no offspring); laws 1, 3, 4, 6 and 7, hypotheses 1 and 2, two scope limits and the correspondence brought to the statement's words, law 7 saying the witness refutes the alike law with its premise dropped. Scope and next step brought to what is true after trains TR-30C to TR-30J: both modules in the passed core receipt by source hash, with its audit's counts and no axiom; the scratch build's place named; the repository's proof-uses atlas in place of the lane's print outside the repository; the module's reads placed in the lane, before three laws moved into SelectionLevels, and named as AI reads, with row MP7's reads, and that no person has reviewed it; SelectionLevels.among_for_of_rises now the factor-one case of the sized law in the core, so the fold and the binding leave the next step; the open joins named. AI-written."
     }
   ],
   "text_versions": []

@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "Over the 2ⁿ fair Boolean tables on n listed keys, a deterministic search sees each course of m ≤ n values on exactly 2ⁿ⁻ᵐ tables exactly where it asks an unasked listed key at every course's history shorter than n; every natural-number score of its first m values sums alike for all such searches."
+    "en": "Over the 2ⁿ tables of a list of n keys, a deterministic search sees, for every m ≤ n, each list of m Boolean values as its course after m queries on exactly 2ⁿ⁻ᵐ of the tables if and only if it is fresh on its courses: for every list of fewer than n Boolean values, at the history it builds from those values (the history it would hold had it read them, whether or not any table shows them), it asks a listed key not yet asked in that history. Here the keys are of any type with decidable equality, and a labelling gives each key the label true or false. The tables are the labellings built by giving each listed key in turn the label true or the label false, every unlisted key reading false; when the list has no repetition, they are the labellings of the listed keys, each once, a reading of the construction that no theorem here states. A deterministic search maps each history, the keys asked so far with the values read, the latest first, to the next key it asks; on a table, its course after m queries is the list of the m values it reads, the latest first. For a search fresh on its courses, every m ≤ n and every score giving a natural number to each list of Boolean values, the score of its course after m queries, summed over the tables, is 2ⁿ⁻ᵐ times the score summed over all lists of m Boolean values, each once; so any two searches fresh on their courses give every such score the same sum. Given a list of coins of any type, a natural-number weight for each coin and a search for each coin, with the search of every listed coin fresh on its courses, the coin's weight times the score of its search's course after m ≤ n queries, summed over every pair of a table and a listed coin, is the coins' total weight times that same sum. A search that, at every history of fewer than n entries whose keys are all listed, asks a listed key not yet asked there is fresh on its courses; for a list without repetition, the search that asks the first key not yet asked of a list that may depend on the history and holds every listed key and only listed keys (a fixed key asked when none is left) is such a search, adaptive searches included; and a search fresh on its courses forces the list to have no repetition. The count rests on a half count over the same tables: at a listed key k, for every event on labellings that takes the same value on any two labellings agreeing at every key but k, and for either label, twice the number of tables on which the event holds and k carries that label is the number of tables on which the event holds; when k is the first key of the list, it suffices that setting the label at k, to either value, leaves the event unchanged on every labelling."
   },
   "laws": [
     {
-      "en": "For n listed keys and every m ≤ n, each course of m Boolean values is the course the first m queries show on exactly 2ⁿ⁻ᵐ of the 2ⁿ tables exactly where, at the history of every course shorter than n, the search asks a listed key it has not asked. The count is an induction on m whose step is a case of the half count at the key asked next.",
+      "en": "For a list of n keys, a search's first m queries show each list of m Boolean values on exactly 2ⁿ⁻ᵐ of the 2ⁿ tables, for every m ≤ n, if and only if, at the history it builds from every list of fewer than n Boolean values, the search asks a listed key it has not asked. The count is an induction on m whose step is a case of the half count at the key asked next.",
       "declarations": [
         "Becoming.NoFreeSearch.FreshOnRuns",
         "Becoming.NoFreeSearch.run",
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "en": "Under that condition, the sum over the tables of any natural-number score of the first m values is 2ⁿ⁻ᵐ times its sum over all courses of m values, so any two such searches give every score the same sum. Over the tables paired with an independent coin of natural weights that picks the search, the weighted sum is the coins' total weight times that sum.",
+      "en": "Under that condition, for m ≤ n, the sum over the tables of any natural-number score of the first m values is 2ⁿ⁻ᵐ times its sum over all lists of m values, so any two such searches give every score the same sum. Over the tables paired with each coin of a list of coins with natural weights, each coin picking a search that meets the condition, the weighted sum is the coins' total weight times that sum.",
       "declarations": [
         "Becoming.NoFreeSearch.performance_eq",
         "Becoming.NoFreeSearch.same_performance",
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "en": "At a listed key, an event taking one value on any two tables that agree off the key holds with each label there on exactly half of its tables; at the first listed key, invariance under resetting that key's label suffices. The half-error of a guess blind at the key, as the unread-mass record states it on these tables, is its case at the guess and at its negation: FreeMass.unread_bit’s own proof makes the two calls.",
+      "en": "At a listed key, an event taking one value on any two labellings that agree off the key (all Boolean functions on the keys, not only the tables) holds with each label there on exactly half of its tables; at the first listed key, invariance under resetting that key's label on every labelling suffices. The half-error of a guess blind at the key, as the unread-mass record states it on these tables, is its case at the guess and at its negation: FreeMass.unread_bit’s own proof makes the two calls.",
       "declarations": [
         "Becoming.FreeMass.half_given_blind",
         "Becoming.FreeMass.half_given_unread_head",
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "en": "On three keys the counts are computed from the definitions: each course of three values is seen on one table and each of two values on two, for the fixed order and for an adaptive search. The half count holds at the middle key for two events blind at it and fails for the event reading it.",
+      "en": "On three keys the counts are computed from the definitions: each list of three values is seen on one table and each of two values on two, for the fixed order and for an adaptive search. The half count holds at the middle key for two events blind at it and fails for the event reading it.",
       "declarations": [
         "Becoming.NoFreeSearch.uniform_on_three",
         "Becoming.NoFreeSearch.half_on_three",
@@ -68,13 +68,13 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom. Keys of any type with equality decided, and a finite list of n keys. The tables are the 2ⁿ assignments of a Boolean label to each listed key, unlisted keys reading false, each assignment counted once when the list has no repetition."
+      "en": "No axiom. Keys of any type with decidable equality, and a finite list of n keys. The tables are the 2ⁿ labellings built by giving each listed key in turn the label true or false, unlisted keys reading false; when the list has no repetition, each labelling of the listed keys appears once, a reading of the construction that no theorem states."
     },
     {
       "en": "A search is deterministic: it maps the history of keys asked and values seen, the latest first, to the next key. A score is any natural-number function of the values seen in the first m ≤ n queries."
     },
     {
-      "en": "For the half count, the event takes one value on any two tables that agree off the key, agreement read pointwise. For the mixture, coins are listed with natural weights, paired with every table, and every coin's search meets the condition."
+      "en": "For the half count, the event takes one value on any two labellings of the keys that agree off the key, agreement read pointwise, over all Boolean functions on the keys, not only the tables. For the mixture, coins of any type are listed with natural weights, paired with every table, and every listed coin's search meets the condition."
     }
   ],
   "does_not_show": [
@@ -84,12 +84,12 @@
       "witness": "Becoming.NoFreeSearch.revisit_wall"
     },
     {
-      "en": "Never asking a key twice does not give them either: on a list of one key or more without repetition, a search that asks an unlisted key first and then the first unasked listed key asks no key twice at the history of any course shorter than n, and sees true first on no table.",
+      "en": "Never asking a key twice does not give them either: on a list of one key or more without repetition, a search that asks an unlisted key first and then the first unasked listed key asks no key twice at the history it builds from any list of fewer than n values, and sees true first on no table.",
       "kind": "non-implication",
       "witness": "Becoming.NoFreeSearch.unlisted_wall"
     },
     {
-      "en": "Freshness at every listed history is not needed: on two keys, a search fresh at every history some course reaches asks a key again at a history no course reaches.",
+      "en": "Freshness at every listed history is not needed: on the list of keys 0 and 1, a search fresh on its courses asks a key again at a listed history of one entry that it builds from no list of values.",
       "kind": "converse",
       "witness": "Becoming.NoFreeSearch.reached_only"
     },
@@ -109,7 +109,7 @@
       "witness": "Becoming.NoFreeSearch.dependence_wall"
     },
     {
-      "en": "With blindness stated as invariance under resetting the key's label, the half count at a later listed key is proved here only under extensionality of Boolean tables, taken as a premise; no proof without it was found.",
+      "en": "With blindness stated as invariance under resetting the key's label, the half count at a later listed key is proved here only under extensionality of labellings (two labellings that agree at every key are equal), taken as a premise; no proof without it was found.",
       "kind": "scope",
       "witness": "Becoming.NoFreeSearch.half_given_unread"
     },
@@ -127,13 +127,13 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "The payload’s scratch build from the worktree, after the folds (payload-scratch-build.json), audits the module at 39 theorems and 54 declarations, and FreeMass, which now holds the half count, each with an empty axiom report. Two independent reads and a confirming read checked each statement against its premises; the counts on three keys and on the dependent tables are computed from the definitions and check them, not the theorems. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "Every cited theorem is in its module's passed core receipt (Becoming.NoFreeSearch, Becoming.FreeMass), bound by source hash, with an empty axiom report. Before that, the payload's scratch build after the folds (payload-scratch-build.json in row MP's study folder) audited NoFreeSearch at 39 theorems and 54 declarations, the module's count now, and FreeMass, which holds the half count, each with an empty axiom report; neither module has changed since. Two reads by AI readers who did not write the module (findings F1 to F6, then N1 to N4) and a confirming read, all of the module before the fold moved three of its theorems, unchanged, into FreeMass, checked each statement against its premises and left no finding unhandled. The counts on three keys and on the dependent tables are computed from the definitions by evaluation: they check the definitions, not the theorems. In row MP7 this record's text, rewritten to carry the whole claim, was read against the Lean by AI readers who did not write it, whose findings were checked against the Lean and answered. No person has reviewed it."
   },
   "next_delta": {
-    "en": "State the uniform counts for any finite set of values."
+    "en": "State the uniform counts for any finite set of values. Prove the per-length form, in which the count for lists of m values asks freshness only at the histories built from lists shorter than m, and from it the condition asked only at the histories some table reaches (argued, not proved). State the sharpening of Schumacher, Vose and Whitley (2001): equal counts for every such search exactly over sets of tables closed under permutation of the keys."
   },
   "correspondence": {
-    "en": "Wolpert and Macready (1997), No free lunch theorems for optimization, IEEE Transactions on Evolutionary Computation 1(1), 67–82, Theorem 1: summed over all objective functions on a finite space, every deterministic search that does not revisit a point sees each sequence of values equally often, so no measure of those values favours one search. Here in counting form for Boolean values, with the exact condition, freshness at the histories some course reaches, which forces the listed keys to be distinct. The sharpened form, that the equality holds exactly over sets of functions closed under permutation (Schumacher, Vose and Whitley 2001), is not stated here. The fair-label half count continues the off-training-set form for prediction (Schaffer 1994; Wolpert 1996, Neural Computation 8(7)), which the record of unread mass carries. Locators are from the AI's knowledge, unverified against the texts."
+    "en": "Wolpert and Macready (1997), No free lunch theorems for optimization, IEEE Transactions on Evolutionary Computation 1(1), 67–82, Theorem 1: summed over all objective functions on a finite space, every deterministic search that does not revisit a point sees each sequence of values equally often, so no measure of those values favours one search. Here in counting form for Boolean values, with the exact condition, freshness at the history built from every list of fewer than n values, which forces the list of keys to have no repetition. The sharpened form, that the equality holds exactly over sets of functions closed under permutation (Schumacher, Vose and Whitley 2001), is not stated here. The fair-label half count continues the off-training-set form for prediction (Schaffer 1994; Wolpert 1996, Neural Computation 8(7)), which the record of unread mass carries. Locators are from the AI's knowledge, unverified against the texts."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NoFreeSearch.lean",
   "aliases": [
@@ -282,6 +282,9 @@
     },
     {
       "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement now leads with the exact condition, an if-and-only-if over every m ≤ n, and states every result with its premises: keys of any type with decidable equality, a list of n keys and its 2ⁿ tables with unlisted keys reading false (that they are each labelling of the listed keys once when the list has no repetition marked as a reading of the construction), histories and courses read latest first, and the condition as freshness at the history the search builds from every list of fewer than n values, whether or not a table shows it; the score sum as 2ⁿ⁻ᵐ times the sum over all lists of m values, for m ≤ n, and its equality for any two such searches; the coin mixture, which the old statement had left out with its premises (a list of coins of any type with natural weights, every listed coin's search meeting the condition); that freshness at every listed history implies the condition, that for a list without repetition the search asking the first unasked key of a history-dependent list of exactly the listed keys meets it, and that the condition forces no repetition; and the half count with its two premises (the key listed, the event blind at it over all labellings) and its first-key form. Law 1's 'for every m ≤ n' moved inside the if-and-only-if (read per m it was false at m = 0), and its condition is now worded over lists of values, not courses; law 2 gained m ≤ n and the coins' condition; law 3 and the third hypothesis now say the blindness premise ranges over all labellings of the keys, not only the tables, and the third hypothesis's mixture now says coins of any type and every listed coin's search; laws 2 and 5 count over lists of values; the first hypothesis says decidable equality and marks the each-once reading. The second and third does_not_show items name the histories a search builds from lists of values, and the scope item on extensionality names labellings, not tables; the correspondence words the condition the same way. Scope: the receipt's date replaced by the timeless binding (both modules in their passed core receipt, bound by source hash, axiom reports empty); the scratch build's counts rechecked against the module (39 theorems, 54 declarations); the reads named as reads by AI readers of the module before the fold moved three theorems, unchanged, into FreeMass; this pass's reads added; and that no person has reviewed it. Next step: the per-length and reached-histories form of the condition and the permutation-closed sharpening added beside any finite set of values. AI-written."
     }
   ],
   "text_versions": []

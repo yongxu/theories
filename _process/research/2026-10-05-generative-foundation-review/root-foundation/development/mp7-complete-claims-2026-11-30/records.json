@@ -1,0 +1,530 @@
+[
+ {
+  "id": "equilibria-of-composed-open-games",
+  "row": "MP",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 300,
+  "statement_chars_after": 7996
+ },
+ {
+  "id": "falling-exactly-off-what-returns",
+  "row": "MP",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 299,
+  "statement_chars_after": 4329
+ },
+ {
+  "id": "fold-rests-and-passage",
+  "row": "MP",
+  "draft_and_read_rounds": 2,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "laws[4].en (last sentence)",
+   "history[3].en"
+  ],
+  "left_other": [],
+  "statement_chars_before": 295,
+  "statement_chars_after": 1364
+ },
+ {
+  "id": "fresh-search-sees-every-course-alike",
+  "row": "MP",
+  "draft_and_read_rounds": 1,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "statement.en (and hypotheses[0].en)"
+  ],
+  "left_other": [],
+  "statement_chars_before": 297,
+  "statement_chars_after": 2687
+ },
+ {
+  "id": "gluing-by-dual-witnesses",
+  "row": "MP",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 299,
+  "statement_chars_after": 2166
+ },
+ {
+  "id": "gluing-over-any-amounts",
+  "row": "MP",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready after fixes",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 290,
+  "statement_chars_after": 7319
+ },
+ {
+  "id": "lob-axiom-where-every-branch-ends",
+  "row": "MP",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "validation_scope.en"
+  ],
+  "left_other": [],
+  "statement_chars_before": 299,
+  "statement_chars_after": 4039
+ },
+ {
+  "id": "meaningful-statements-by-scale-type",
+  "row": "MP",
+  "draft_and_read_rounds": 1,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "laws[6].en"
+  ],
+  "left_other": [],
+  "statement_chars_before": 297,
+  "statement_chars_after": 4369
+ },
+ {
+  "id": "near-aggregation-on-a-cycle",
+  "row": "MP",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 293,
+  "statement_chars_after": 4799
+ },
+ {
+  "id": "one-reading-whichever-model-holds",
+  "row": "MP",
+  "draft_and_read_rounds": 2,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 276,
+  "statement_chars_after": 2992
+ },
+ {
+  "id": "pareto-and-two-spheres-cycle",
+  "row": "MP",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready after fixes",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "statement.en",
+   "history[4].en"
+  ],
+  "left_other": [],
+  "statement_chars_before": 294,
+  "statement_chars_after": 3994
+ },
+ {
+  "id": "perfect-profiles-of-drawers-in-turn-exist",
+  "row": "MP",
+  "draft_and_read_rounds": 2,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 290,
+  "statement_chars_after": 3936
+ },
+ {
+  "id": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+  "row": "MP",
+  "draft_and_read_rounds": 2,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready after fixes",
+  "left_small": [
+   "does_not_show[2].en",
+   "next_delta.en"
+  ],
+  "left_other": [
+   [
+    "incomplete",
+    "next_delta.en"
+   ]
+  ],
+  "statement_chars_before": 286,
+  "statement_chars_after": 3515
+ },
+ {
+  "id": "requisite-variety-and-the-held-regulator",
+  "row": "MP",
+  "draft_and_read_rounds": 2,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "validation_scope.en"
+  ],
+  "left_other": [],
+  "statement_chars_before": 293,
+  "statement_chars_after": 6336
+ },
+ {
+  "id": "rising-events-hold-together",
+  "row": "MP",
+  "draft_and_read_rounds": 2,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 280,
+  "statement_chars_after": 6306
+ },
+ {
+  "id": "selection-among-means-under-a-reversal-in-rates",
+  "row": "MP",
+  "draft_and_read_rounds": 1,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready after fixes",
+  "left_small": [
+   "statement.en (first proved case) and laws[6].en"
+  ],
+  "left_other": [],
+  "statement_chars_before": 295,
+  "statement_chars_after": 4381
+ },
+ {
+  "id": "self-trust-only-for-what-is-proved",
+  "row": "MP",
+  "draft_and_read_rounds": 1,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 238,
+  "statement_chars_after": 1767
+ },
+ {
+  "id": "short-descriptions-by-counting",
+  "row": "MP",
+  "draft_and_read_rounds": 2,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 298,
+  "statement_chars_after": 4372
+ },
+ {
+  "id": "sperner-on-a-line",
+  "row": "MP",
+  "draft_and_read_rounds": 1,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "next_delta.en (and the matching clause in history[5])"
+  ],
+  "left_other": [],
+  "statement_chars_before": 176,
+  "statement_chars_after": 387
+ },
+ {
+  "id": "strategy-proof-choice-has-a-dictator",
+  "row": "MP",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 298,
+  "statement_chars_after": 6530
+ },
+ {
+  "id": "stratum-comparisons-kept-or-turned-by-pooling",
+  "row": "MP",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "statement.en",
+   "statement.en",
+   "statement.en",
+   "validation_scope.en",
+   "history[4].en"
+  ],
+  "left_other": [],
+  "statement_chars_before": 296,
+  "statement_chars_after": 4861
+ },
+ {
+  "id": "two-kinds-breeding-into-each-other-forget-their-start",
+  "row": "MP",
+  "draft_and_read_rounds": 1,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready after fixes",
+  "left_small": [
+   "file format (end of file)",
+   "statement.en (unchanged this round)"
+  ],
+  "left_other": [],
+  "statement_chars_before": 293,
+  "statement_chars_after": 6070
+ },
+ {
+  "id": "two-person-rankings-under-comparability",
+  "row": "MP",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 296,
+  "statement_chars_after": 6058
+ },
+ {
+  "id": "two-thresholds-on-the-draw-axis",
+  "row": "MP",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready after fixes",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready after fixes",
+  "left_small": [
+   "validation_scope.en",
+   "hypotheses[2].en"
+  ],
+  "left_other": [
+   [
+    "incomplete",
+    "hypotheses (the passage's premises; append to hypotheses[4].en, since a new entry would be a forbidden change)"
+   ]
+  ],
+  "statement_chars_before": 296,
+  "statement_chars_after": 8038
+ },
+ {
+  "id": "where-unilateral-improvement-comes-to-rest",
+  "row": "MP",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "statement.en (the symmetric two-act sentence)"
+  ],
+  "left_other": [],
+  "statement_chars_before": 299,
+  "statement_chars_after": 8427
+ },
+ {
+  "id": "a-continuous-map-of-the-square-to-itself-fixes-some-point",
+  "row": "MP2/MP4",
+  "draft_and_read_rounds": 2,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 272,
+  "statement_chars_after": 942
+ },
+ {
+  "id": "a-grid-map-nearly-fixes-some-point",
+  "row": "MP2/MP4",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "statement.en"
+  ],
+  "left_other": [],
+  "statement_chars_before": 231,
+  "statement_chars_after": 5467
+ },
+ {
+  "id": "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns",
+  "row": "MP2/MP4",
+  "draft_and_read_rounds": 1,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "laws[1].en"
+  ],
+  "left_other": [],
+  "statement_chars_before": 227,
+  "statement_chars_after": 1993
+ },
+ {
+  "id": "a-held-regulator-runs-by-itself-and-the-world-is-read-off-it",
+  "row": "MP2/MP4",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready after fixes",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 289,
+  "statement_chars_after": 5906
+ },
+ {
+  "id": "a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes",
+  "row": "MP2/MP4",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "history[3].en (Next step clause)"
+  ],
+  "left_other": [],
+  "statement_chars_before": 293,
+  "statement_chars_after": 3544
+ },
+ {
+  "id": "a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle",
+  "row": "MP2/MP4",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 299,
+  "statement_chars_after": 5198
+ },
+ {
+  "id": "a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses",
+  "row": "MP2/MP4",
+  "draft_and_read_rounds": 1,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 299,
+  "statement_chars_after": 4413
+ },
+ {
+  "id": "mutual-reach-told-apart-at-a-resolution",
+  "row": "MP2/MP4",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 300,
+  "statement_chars_after": 3921
+ },
+ {
+  "id": "separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice",
+  "row": "MP2/MP4",
+  "draft_and_read_rounds": 2,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 283,
+  "statement_chars_after": 1196
+ },
+ {
+  "id": "strict-chain-recurrence-is-return-on-listed-configurations",
+  "row": "MP2/MP4",
+  "draft_and_read_rounds": 2,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "history (row MP7 entry)"
+  ],
+  "left_other": [],
+  "statement_chars_before": 291,
+  "statement_chars_after": 3752
+ },
+ {
+  "id": "tricolored-triangles-count-the-boundary-rounds-on-three-places",
+  "row": "MP2/MP4",
+  "draft_and_read_rounds": 1,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "does_not_show[2].en (also next_delta.en 'each needed alone')"
+  ],
+  "left_other": [],
+  "statement_chars_before": 295,
+  "statement_chars_after": 3437
+ },
+ {
+  "id": "partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing",
+  "row": "MP2/MP4 (left by MP6)",
+  "draft_and_read_rounds": 3,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 1,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "laws[1].en",
+   "history[4].en"
+  ],
+  "left_other": [],
+  "statement_chars_before": 287,
+  "statement_chars_after": 1553
+ },
+ {
+  "id": "partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead",
+  "row": "MP2/MP4 (left by MP6)",
+  "draft_and_read_rounds": 2,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready",
+  "left_small": [],
+  "left_other": [],
+  "statement_chars_before": 286,
+  "statement_chars_after": 4734
+ },
+ {
+  "id": "prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them",
+  "row": "MP2/MP4 (left by MP6)",
+  "draft_and_read_rounds": 1,
+  "verdict_after_reads": "ready",
+  "last_round_confirms": 2,
+  "last_round_verdict": "ready",
+  "left_small": [
+   "validation_scope.en"
+  ],
+  "left_other": [],
+  "statement_chars_before": 265,
+  "statement_chars_after": 2015
+ }
+]

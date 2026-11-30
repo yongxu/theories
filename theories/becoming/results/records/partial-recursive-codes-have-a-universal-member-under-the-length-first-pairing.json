@@ -7,20 +7,20 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "Some Mathlib partial recursive code is universal for the length-first pairing. For any such U, let K_U be its least description length. If every output x of s on input t has t < K_U(x), s is silent when size n + H ≤ n and from H + size H + 1 onward, with H = size s + 2·size(size s) + 1."
+    "en": "Among Mathlib's partial recursive codes there is one universal under the length-first pairing. Each code is numbered by Mathlib's enumeration of codes, one to one onto the natural numbers, and a code outputs x on input t when, for some amount of fuel, Mathlib's fuelled evaluation of the code at t returns x. The size of a natural number is its bit length: 0 for 0, otherwise the least k with the number below 2ᵏ; the size of a code is the size of its number. The length-first pairing sends an index e and an input w to the natural number whose binary digits, read from the low end, are size(size e) ones, a zero, the size(size e) digits of size e, the size e digits of e, and then the digits of w. This pairing is primitive recursive as a function of its two natural-number arguments. A code U is universal under it when, for all natural numbers e, w and x, U outputs x on the paired input of e and w exactly when the code numbered e outputs x on w. For any code U universal under this pairing, each x is output by U on some input, and K_U(x), defined classically, is the least k such that U outputs x on some input of size at most k. Let s be a certifier for U: a code each output x of which, on any input t, satisfies t < K_U(x) for that same U; and put H = size s + 2·size(size s) + 1. Then s is silent, with no output at all, on every input n with size n + H ≤ n, and in particular on every n ≥ H + size H + 1. All of this is proved classically, on Lean's three standard axioms (propositional extensionality, choice and the soundness of quotients)."
   },
   "laws": [
     {
-      "en": "The core's word'' is primitive recursive in both arguments, and, being one to one, has a universal member among the codes by the general construction for primitive recursive one-to-one pairings.",
+      "en": "The core's length-first pairing word'' is primitive recursive as a function of its two arguments, and, being one to one on pairs (equal words only from equal index and input), has a code universal under it by the general construction for primitive recursive one-to-one pairings.",
       "declarations": [
         "KolmogorovPairing.primrec_word''",
         "KolmogorovPairing.exists_universal_word''"
       ]
     },
     {
-      "en": "Under a code U universal under word'', a code s every output x of which on input t has t < K_U(x) under that same U is silent on every n with size n + size s + 2·size (size s) + 1 ≤ n, and, with H that overhead at s, on every n ≥ H + size H + 1.",
+      "en": "Under a code U universal under word'', a code s every output x of which on input t has t < K_U(x) under that same U is silent on every n with size n + size s + 2·size (size s) + 1 ≤ n, and, with H = size s + 2·size (size s) + 1, on every n ≥ H + size H + 1.",
       "declarations": [
         "KolmogorovPairing.chaitin_K_word''",
         "KolmogorovPairing.chaitin_K_word''_closed"
@@ -32,12 +32,12 @@
       "en": "Periphery: Mathlib's Nat.Partrec.Code, its evaln and its Denumerable numbering of codes; Lean's three standard axioms."
     },
     {
-      "en": "K is the least description size under the chosen universal code, defined classically in KolmogorovCodes; a code's size is the bit length of its Denumerable number."
+      "en": "K_U is the least description size under a given code U universal under word'' (any such U, not only the one constructed), defined classically in KolmogorovCodes; a code's size is the bit length of its Denumerable number."
     }
   ],
   "does_not_show": [
     {
-      "en": "The code number's bit length is one measure of a code's size among others; that K equals the classical plain complexity up to an additive constant is a reading, not proved.",
+      "en": "The code number's bit length is one measure of a code's size among others; that K_U equals the classical plain complexity up to an additive constant is a reading, not proved.",
       "kind": "correspondence"
     },
     {
@@ -56,10 +56,10 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "The guarded Lean 4.30.0-rc2 check used the pinned Mathlib, the core scratch build and the earlier lane's compiled Computability imports. The row's payload compile of the bytes hashed here over the payload's core (payload-mathlib.txt) exited 0, warnings as errors, with propext, Classical.choice and Quot.sound only; the lane's mathlib.log lists the same three for each of the four theorems. An independent AI reader checked the statements and confirmed the revised files. The periphery receipt is pending at landing."
+    "en": "Every cited theorem of KolmogorovPairing is in its periphery receipt, bound by source hash to these bytes and to the bytes of every project file it imports, KolmogorovCodes, DescriptionPairing and DescriptionComplexity among them: its status is passed, and its run, under Lean 4.30.0-rc2 with the pinned Mathlib, kernel-checked the module and audited each of its four theorems as using no axiom beyond propext, Classical.choice and Quot.sound. The cited declarations of KolmogorovCodes are in its passed periphery receipt, bound by source hash to its bytes, each audited with the same three axioms. The cited core declarations of DescriptionPairing (the pairing, that it is one to one on pairs, and the two silence laws specialized here) are in its passed core receipt, bound by source hash, each with an empty axiom report. Before those runs, the lane's guarded check under Lean 4.30.0-rc2, against the pinned Mathlib over the core's scratch build and the earlier lane's compiled Computability imports, listed the same three axioms for each of the four theorems (lanes/pair/mathlib.log in row MP4's study folder), and the row's payload compile of these bytes over the payload's core, warnings as errors (payload-mathlib.txt in row MP4's study folder), exited 0 with those three axioms only. An independent AI statement reader read the lane's Lean against its frozen targets, and an AI confirm read found the revised files sound (lanes/pair/READ-1.md and READ-2.md in row MP4's study folder). In row MP7 this record's text, rewritten to carry the whole claim, was read against the Lean by an independent AI reader and then by a final AI reader, whose findings were checked against the Lean and applied or answered. No person has reviewed it."
   },
   "next_delta": {
-    "en": "Register the module with a periphery checker beside KolmogorovCodes. For a formal-theory version, specify an enumeration of the theory's certified lower bounds, prove the required soundness implication and account for the enumerator's size."
+    "en": "The least threshold of silence for a given code, or how far above its size that threshold must lie. Prefix-free complexity and the halting probability. The overhead route used here cannot give a constant above size e: the core proves (Becoming.DescriptionPairing.no_constant_index_allowance) that, for every constant c, no pairing one to one on pairs of all natural indices and inputs adds at most size e + c bits to the bit length of every input at every index e. Inside the axiom-free core, a family that computes exactly the partial recursive functions, in both directions, with a member universal under this same pairing. For a formal-theory version, specify an enumeration of the theory's certified lower bounds, prove the required soundness implication and account for the enumerator's size."
   },
   "correspondence": {
     "en": "Reading: this is the computable-certifier form of an information-theoretic limitation associated with Chaitin (1974; Li and Vitányi, An Introduction to Kolmogorov Complexity and Its Applications). The family is Mathlib's partial recursive codes (Carneiro 2019, Formalizing computability theory via partial recursive functions). Locators unverified. The code receives the threshold as input, and its output condition uses plain complexity relative to the same universal code. No formal system or enumeration of its theorems is supplied."
@@ -191,6 +191,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/pair/record-draft-3.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\", with the yes of rows MP2 and MP4's owner): the statement now carries the whole claim with its premises: what a code and its number are, and that a code outputs x on t when some fuel makes Mathlib's fuelled evaluation return x; size as bit length, for numbers and for codes; the length-first pairing spelled out digit by digit; its primitive recursiveness as a function of two natural numbers; what universal means, both directions for every index, input and value, stated as a definition so that the existence of a universal code is said once; that K_U is defined, classically, for any universal U, not only the one constructed, as the least k with an input of size at most k; the certifier named, with its premise at every input and for that same U, so that the not-shown item on the certifier refers to the statement; silence as no output at all; the closed threshold as a case of the room condition; and the classical basis, Lean's three standard axioms. The first law's \"primitive recursive in both arguments, and, being one to one\" brought to the Lean: primitive recursive as a function of its two arguments, and one to one on pairs (equal words only from equal index and input); there word'' is named as the length-first pairing, and its universal member called a code universal under it. The other law's \"H that overhead at s\", an overhead the record does not define, written out as H = size s + 2·size (size s) + 1. The second hypothesis's \"the chosen universal code\", which could be read as the code the existence proof builds, brought to the Lean: K_U under a given code U universal under word'', any such U, not only the one constructed; K written K_U there and in the first not-shown item. The first hypothesis, the other not-shown items and the correspondence read against the Lean and unchanged. Scope: the stale \"the periphery receipt is pending at landing\" replaced by the timeless binding (KolmogorovPairing's periphery receipt passed, bound by source hash to these bytes and every project file they import, four theorems, no axiom beyond the three; the cited KolmogorovCodes declarations in its passed periphery receipt; the cited DescriptionPairing declarations, the pairing being one to one on pairs worded as in the laws, in the passed core receipt with empty axiom reports); the lane's check (lanes/pair/mathlib.log), the payload compile and the independent reads kept and placed before those runs, the confirm read named as an AI read; row MP7's reads of this text by an independent AI reader and a final AI reader added, with the closing sentence that no person has reviewed it. Next step: the done item, a periphery checker for the module, dropped; the least threshold; prefix-free complexity with the halting probability, with the core's no_constant_index_allowance named as the reason the overhead route used here cannot give a constant above size e (for every constant c, no pairing one to one on pairs has overhead size e + c); and, inside the axiom-free core, a family that computes exactly the partial recursive functions, in both directions, with a member universal under this same pairing, added beside the formal-theory version. AI-written."
     }
   ],
   "text_versions": []

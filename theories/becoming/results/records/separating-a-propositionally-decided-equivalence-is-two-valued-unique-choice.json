@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "In each universe, the principle that every propositionally decided equivalence on every listed type has natural-number labels equal exactly on related pairs is equivalent to the principle that every total, single-valued Boolean relation on every listed type has a selecting function."
+    "en": "Fix a universe, and call a type in it listed when some list contains every one of its elements; equality of the elements need not be decidable. Two principles, each a single proposition about all listed types of that universe at once, are equivalent: the first implies the second and the second implies the first. Both implications are proved without any axiom, the axiom of choice included. The first, separation, says: on every listed type, every equivalence relation (reflexive, symmetric and transitive) that is decided as a proposition, meaning that for all x and y either x is related to y or it is not, with no procedure given that tells which, has a separating labelling, that is, there exists a map v from the type to the natural numbers with v x = v y exactly when x is related to y. The second, two-valued unique choice on listed types, says: on every listed type, every relation G between its elements and the Booleans that relates each element to exactly one Boolean has a selector, that is, there exists a map f from the type to the Booleans with G relating every x to f x. Both principles assert existence as a proposition; neither hands over the labelling or the selector as data."
   },
   "laws": [
     {
-      "en": "In each universe the following principles are equivalent over all types S with a covering list. Every equivalence R with ∀ x y, R x y ∨ ¬ R x y has some v : S → Nat with ∀ x y, v x = v y ↔ R x y. Every G : S → Bool → Prop with exactly one Boolean value at each x has some f : S → Bool with ∀ x, G x (f x).",
+      "en": "In each universe the following two principles, each taken at once over all listed types S of that universe (types with a list containing every element), are equivalent, each implying the other. Separation: every equivalence R on S with ∀ x y, R x y ∨ ¬ R x y has some v : S → Nat with ∀ x y, v x = v y ↔ R x y. Two-valued unique choice: every G : S → Bool → Prop relating each x to exactly one Boolean has some f : S → Bool with ∀ x, G x (f x).",
       "declarations": [
         "Becoming.ConleyListed.ListedSeparation",
         "Becoming.ConleyListed.ListedBoolChoice",
@@ -25,15 +25,15 @@
   ],
   "hypotheses": [
     {
-      "en": "Both principles quantify over every S : Type u with a list all and every : ∀ x, x ∈ all, in the same universe u; no decided equality of S. Both conclusions are existence statements in Prop."
+      "en": "Both principles quantify over every S : Type u with a list all and every : ∀ x, x ∈ all, in the same universe u; no decidable equality on S is assumed. Both conclusions are existence statements in Prop."
     },
     {
-      "en": "Given separation, use the equivalence of sharing a G-value. The empty list gives a vacuous selector. For a nonempty list, compare each point’s code to the head’s and use the head’s Boolean or its opposite. Conversely, two-valued unique choice on the listed pairs gives decisions as data, and ConleyResolution.separating_iff_decided supplies the labels."
+      "en": "Given separation, use the equivalence of sharing a G-value, which is decided as a proposition because each point has exactly one G-value and Booleans have decidable equality. The empty list gives a vacuous selector. For a nonempty list, compare each point’s label to the head’s and use the head’s Boolean or its opposite. Conversely, two-valued unique choice applied to the listed pairs (the type S × S, in the same universe) gives decisions as data, and ConleyResolution.separating_iff_decided supplies the labels."
     }
   ],
   "does_not_show": [
     {
-      "en": "Whether either listed principle holds without Classical.choice remains open here. The equivalence supplies neither principle unconditionally and proves no unprovability result.",
+      "en": "The equivalence does not settle whether either listed principle holds without Classical.choice: it proves neither principle, from Classical.choice or otherwise, and proves no unprovability result.",
       "kind": "scope"
     },
     {
@@ -47,10 +47,10 @@
     "no-evaluation"
   ],
   "validation_scope": {
-    "en": "The guarded lane build of Becoming.ConleyListed reported 18 theorems, 27 declarations, no warnings and empty axiom reports (build.json). The reader checked both implications and the universe-wide quantifiers and confirmed the revised proofs. The header and calibration docstring were edited after confirmation; this draft review compared the current source with the claims. The row's joint scratch build (payload-scratch-build.json) built the bytes hashed here: the same counts, no unclean module, empty axiom reports."
+    "en": "Every cited declaration (the two principles, both implications and the equivalence) is in Becoming.ConleyListed's passed core receipt, bound by source hash, each kernel-checked there with an empty axiom report, so neither implication uses Classical.choice, propext or Quot.sound. The core run reused the logs of row MP4's joint scratch build of these bytes (payload-scratch-build.json): 18 theorems and 27 declarations in the module, no unclean module, empty axiom reports; the lane's guarded build (build.json) reported the same counts before the last docstring edits. Read against the Lean by AI readers who did not write it: the lane's read checked both implications, the quantification over all listed types of one universe and the absence of decidable equality; its confirm read found the revised module ready after docstring fixes, and the calibration docstring and the header's sentence on the closed cutoff were then reworded as it asked; a read of the row's assembled sentences found the record's statement as installed (its shorter form, before this pass) matching the Lean. No person has reviewed it."
   },
   "next_delta": {
-    "en": "Bind the integrated core receipt to the checked source. Then place the listed principle among the core's other calibrations, against weak excluded middle on equality and the limited principles LPO and LLPO."
+    "en": "Settle whether two-valued unique choice on listed types, and so separation, can be proved without Classical.choice (with it, it holds, though that is not proved here either): prove it, or show that it cannot be proved. Place the principle among the core's other calibrations: against weak excluded middle on equality, the limited principles LPO and LLPO, the unique choice on one carrier that the process-representation module lists as not shown, and the likeness module's open question whether LLPO for Boolean sequences gives its family form with the decisions only as propositions, which would turn decided propositions into Boolean values in the same way. Close the converse that the record mutual-reach-told-apart-at-a-resolution leaves open for mutual reach alone: every equivalence is mutual reach under the process that steps along it, so separating propositionally decided mutual reach for every process on every listed type should be this same principle (argued here, not proved)."
   },
   "correspondence": {
     "en": "The general unique-choice principle takes a total relation with a unique value at each input to a function selecting those values. Here the inputs have a covering list and the output is Boolean. The theorem characterizes this restricted principle by the existence of natural-number class labels for every propositionally decided equivalence on every listed type in the same universe."
@@ -138,6 +138,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/conley2/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\", with the yes of rows MP2 and MP4's owner): the statement now says what a listed type is (a list holding every element, its equality not required to be decidable), that each principle is one proposition over all listed types of the universe at once, that the equivalence runs both ways, what being decided as a proposition means (related or not, with no procedure that tells which), the equivalence relation's three laws, both existence conclusions in full (labels v with v x = v y exactly for related pairs; a selector f with G relating every x to f x) and that existence is propositional; that both implications are proved without any axiom, the axiom of choice included; law 1 now says each principle is taken at once over all listed types of the universe, so it cannot be read type by type, and names the two principles; the hypotheses, checked against the Lean, now say 'decidable equality' as the statement does and 'label' (not also 'code') for its labelling, why sharing a G-value is decided as a proposition, and that choice is applied to the listed pairs in the same universe. The first does_not_show item now says that the equivalence does not settle whether either principle holds without Classical.choice, and that it proves neither principle even from Classical.choice. Scope: the draft review's sentence replaced by the core receipt bound by source hash, each cited declaration there with an empty axiom report (so neither implication uses Classical.choice, propext or Quot.sound), with the joint scratch build of these bytes that the core run reused; the lane build (its 'no warnings' dropped) kept; the lane's read (both implications, the quantification, no decidable equality) told apart from its confirm read (the revised module ready after docstring fixes); the two docstrings reworded after the confirm read named (the calibration's, and the header's sentence on the closed cutoff); the assembly read of the installed statement (its shorter form) and 'No person has reviewed it.' added. Next step: the done binding dropped; the placement against weak excluded middle on equality, LPO and LLPO kept; the open question whether the principle can be proved without Classical.choice, the core's two open unique-choice notes (the process-representation and likeness modules) and the argued join for mutual reach alone added. AI-written."
     }
   ],
   "text_versions": []

@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "A statement about scores is meaningful at a scale when every admissible move keeps its truth. Ordinal moves keep and reflect representations; on a listed carrier, ordinal meaningfulness is fixedness by the induced order, and a decidable relation is represented exactly when it is a total preorder."
+    "en": "A statement about whole-number scores on any carrier is meaningful for a family of maps of the whole numbers when moving any score by any map of the family keeps the statement's truth, and a statement meaningful for a family is meaningful for every narrower family. The ordinal moves (maps g with g a ≤ g b exactly when a ≤ b, which are exactly the maps with g n < g (n + 1) for every n), the interval moves x ↦ k·x + c and the ratio moves x ↦ k·x, for whole numbers k > 0 and c, each contain the identity and are closed under composition; every ratio move is an interval move and every interval move an ordinal move, and the ladder of meaningfulness is strict at each rung: for scores whose carrier is the whole numbers, that φ(1) − φ(0) ≤ φ(2) − φ(1) (read as φ(1) + φ(1) ≤ φ(2) + φ(0)) is meaningful for interval moves and not for ordinal moves, that φ(1) is at least twice φ(0) is meaningful for ratio moves and not for interval moves, and that φ(0) = 1 is not meaningful for ratio moves. An ordinal move g never lowers a value; some ordinal move brings g x back to x exactly when g x = x, so some ordinal move h has h (g x) = x for every x exactly when g is the identity, and the successor map is an ordinal move that no ordinal move undoes at 0; g fixes 0 exactly when, for every a, g a is positive exactly when a is. A score φ represents a relation R on its carrier when R a b holds exactly when φ a ≤ φ b, and every relation a score represents is reflexive, transitive and total. If φ represents R, so does every score that is φ moved by an ordinal move, and if φ moved by an ordinal move represents R, so does φ. Hence, where φ represents R and an ordinal move of φ falsifies a statement about scores, not every representation of R satisfies that statement. For any type of situations, any law on situations and any relation at each situation, the condition that the law holds at s and φ moved by g represents the relation at s does not vary with the ordinal move g taken as its parameter; so where the law holds at s, φ represents the relation at s and an ordinal move of φ falsifies a statement, it is not the case that, at every situation meeting the law, every representation of that situation's relation satisfies the statement. On a carrier whose every element lies in one given finite list, a statement about scores that does not tell pointwise-equal scores apart is meaningful for ordinal moves exactly when its truth passes between any two scores that induce the same order (φ a ≤ φ b exactly when ψ a ≤ ψ b, for all a and b); under those two premises, any two representations of one relation agree on every statement meaningful for ordinal moves. For any two scores φ and ψ on one carrier and any list of its elements, with m(x) the largest ψ b over listed b with φ b ≤ x, or 0 where there is none, the map x ↦ x + m(x) is an ordinal move, and where φ and ψ induce the same order and every element is listed, m(φ a) = ψ a for every a, so that move takes φ a to φ a + ψ a. On such a listed carrier, a relation decidable at each pair has a whole-number representation exactly when it is reflexive, transitive and total, and a decidable relation with these three properties is represented by counting, at each element, the entries of the list at or below it. For any contexts, any liveness relation between contexts and states, and states listed by one finite list with contextual dominance (every context where s is live has t live) decidable at each pair, a whole-number score on the states under which moving to a state of at least the same score loses liveness in no context exists exactly when the liveness profiles are nested (of any two states, one dominates the other). Where a whole-number score represents a relation on any carrier, no sequence in which each term is not at or below the one before has every term at or below one element. On any carrier, every interval move keeps every comparison of differences (φ y − φ x ≤ φ w − φ z, read as φ y + φ z ≤ φ w + φ x), and a statement whose truth passes between any two scores agreeing on all of these comparisons is meaningful for interval moves. On three points, a score agrees with (0, 1, 2) on every comparison of differences exactly when it is (0, 1, 2) moved by an interval move, and whole numbers u < v and w with w + u = v + v are the values at 0, 1 and 2 of x ↦ k·x + u for some k > 0."
   },
   "laws": [
     {
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "en": "Meaningfulness at a family of moves gives meaningfulness at every narrower family, and the ladder is strict: a comparison of differences is meaningful at the interval rung and not the ordinal, a comparison of ratios at the ratio rung and not the interval, and a value equation not even at the ratio rung.",
+      "en": "Meaningfulness for a family of moves gives meaningfulness for every narrower family, and the ladder is strict: a comparison of differences is meaningful for interval moves and not for ordinal moves, a comparison of ratios for ratio moves and not for interval moves, and a value equation not even for ratio moves.",
       "declarations": [
         "Becoming.ScaleTypes.Meaningful",
         "Becoming.ScaleTypes.Meaningful.of_wider",
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "en": "Ordinal moves keep and reflect representations of an order, scores with le a b exactly when φ a ≤ φ b. So where φ represents an order and an ordinal move of φ falsifies a statement, not every representation of the order satisfies it; with the move as parameter, representing is parameter independent, and the dynamics-indexed form is the firewall's cannot-entail law at that law.",
+      "en": "Ordinal moves keep and reflect representations of a relation, scores φ with R a b exactly when φ a ≤ φ b. So where φ represents a relation and an ordinal move of φ falsifies a statement, not every representation of the relation satisfies it; with the move as parameter, representing is parameter independent, and the dynamics-indexed form is the firewall's cannot-entail law at that law.",
       "declarations": [
         "Becoming.ScaleTypes.Represents",
         "Becoming.ScaleTypes.rescale",
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "en": "On a carrier listed by a finite list, a statement about scores that does not tell pointwise-equal scores apart keeps its truth under every ordinal move exactly when it is closed under inducing the same order; so two representations of one order agree on every such statement.",
+      "en": "On a carrier listed by a finite list, a statement about scores that does not tell pointwise-equal scores apart is meaningful for ordinal moves exactly when it is closed under inducing the same order; so, under the same two premises, two representations of one relation agree on every such statement that is meaningful for ordinal moves. The forward direction moves φ by the ordinal move x ↦ x + (the largest ψ b over listed b with φ b ≤ x, or 0 where there is none), which takes φ a to φ a + ψ a where φ and ψ induce the same order.",
       "declarations": [
         "Becoming.ScaleTypes.SameOrder",
         "Becoming.ScaleTypes.Extensional",
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "en": "A statement fixed by the comparisons of differences is meaningful at the interval rung, but not conversely: on three listed points, that one difference is three times another is interval-meaningful and extensional, holds at (0, 1, 3) and fails at (0, 1, 4), which agree on every comparison of differences.",
+      "en": "A statement fixed by the comparisons of differences is meaningful for interval moves, but not conversely: on three points, that the first value is below the second and the difference from the first to the third is three times the difference from the first to the second is meaningful for interval moves, does not tell pointwise-equal scores apart, holds at (0, 1, 3) and fails at (0, 1, 4), which agree on every comparison of differences.",
       "declarations": [
         "Becoming.ScaleTypes.DiffAgree",
         "Becoming.ScaleTypes.IntervalMove.diffAgree",
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "en": "A decidable relation on a listed carrier has a whole-number representation exactly when it is a total preorder, the count of listed elements at or below representing it. With decidable contextual dominance, a whole-number score that never loses liveness in any context when moving up exists exactly where the liveness profiles are nested.",
+      "en": "A decidable relation on a listed carrier has a whole-number representation exactly when it is a total preorder, the count of the list's entries at or below it representing it. On a listed set of states with decidable contextual dominance, a whole-number score that never loses liveness in any context when moving to a state of at least the same score exists exactly where the liveness profiles are nested.",
       "declarations": [
         "Becoming.ScaleTypes.Represents.total_preorder",
         "Becoming.ScaleTypes.below",
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "en": "Off a listing, the lexical order with protection above any number of gains is a decidable total preorder on the whole numbers that no whole-number score represents; above an endless strict ascent bounded by one element, no score represents the order.",
+      "en": "Off a listing, the lexical order with protection above any number of gains is a decidable total preorder on the whole numbers that no whole-number score represents; above an endless strict ascent bounded by one element, no score represents the relation.",
       "declarations": [
         "Becoming.ScaleTypes.notAbove_decidable",
         "Becoming.ScaleTypes.listing_needed",
@@ -120,13 +120,13 @@
   ],
   "hypotheses": [
     {
-      "en": "Scores take whole-number values on any carrier; a family of moves is any predicate on maps of the whole numbers; a statement is meaningful at a family when every move in it keeps the statement's truth at every score."
+      "en": "Scores take whole-number values on any carrier; a family of moves is any predicate on maps of the whole numbers; a statement is meaningful for a family when every move in it keeps the statement's truth at every score."
     },
     {
       "en": "For order-dependence and finite representation: a list containing every element of the carrier, statements that do not tell pointwise-equal scores apart, and a decidable relation or decidable contextual dominance."
     },
     {
-      "en": "For the dynamics-indexed firewall: a satisfiable law over any type, with the ordinal move as the parameter, the identity at the witness and the falsifying move as the rival."
+      "en": "For the firewall: a score representing the relation and an ordinal move of it that falsifies the statement; for its dynamics-indexed form, also a law over any type of situations holding at the situation whose relation is represented, with the ordinal move as the parameter, the identity at the witness and the falsifying move as the rival."
     }
   ],
   "does_not_show": [
@@ -135,7 +135,7 @@
       "kind": "scope"
     },
     {
-      "en": "A statement meaningful at the interval rung need not be fixed by the comparisons of differences, even on a listed carrier.",
+      "en": "A statement meaningful for interval moves need not be fixed by the comparisons of differences, even on a listed carrier.",
       "kind": "converse",
       "witness": "Becoming.ScaleTypes.interval_meaningful_not_difference_closed"
     },
@@ -172,13 +172,13 @@
     "decidability"
   ],
   "validation_scope": {
-    "en": "A focused scratch build of the joint overlay (273 modules) audits this module, 63 theorems in 89 declarations, with an empty axiom report; Init and core modules only. The lister's proof heads show the calls named in the dependencies, among them the kernel's Closed.cannot_entail, ParamIndep.cannot_entail_dep, total_safe_iff_nested and BoundedRankChain.strict_ascent_length_le. An independent AI checker read the file in full and checked the proofs by hand; a confirming pass found nothing unhandled. The core run, the full suite and a person's review are not yet done."
+    "en": "Every cited theorem is in its module's passed core receipt, bound by source hash; that run lists the module at 63 theorems in 89 declarations, each kernel-checked with no axiom dependency, Init and core modules only. Row MP's focused scratch builds, the joint build (a 273-module closure around the overlay's 30 modules) and the payload build (a 280-module closure), audit the module at the same counts with empty axiom reports. The lister shows the calls named in the dependencies: Closed.cannot_entail and ParamIndep.cannot_entail_dep as the proof heads of rescaled_not_entails and rescaled_not_entails_dep, and UnreadStandings.lt_relabelled and le_scaled, ScoreRepresentation.no_nat_score_represents and Lexical.Above.irrefl among the uses. It also shows the kernel's total_safe_iff_nested and BoundedRankChain.strict_ascent_length_le among the uses of nat_score_safe_iff_nested and no_representation_above_ascent. The reads were by AI readers: an independent checker read the file in full before its finish round and checked the proofs by hand; the finish round added spaced_fit and equally_spaced_interval_unique at the checker's suggestion; a confirming pass of the finished file found nothing unhandled, and its one docstring nit (the general finite-difference case now marked as argued from the two proved cases) is taken; row MP7's readers read this record's text against the Lean. No person has reviewed it."
   },
   "next_delta": {
     "en": "Characterize which finite difference data fix an interval scale, and state additive and difference representations under cancellation conditions on the Mathlib side, through a theorem of the alternative."
   },
   "correspondence": {
-    "en": "Stevens's scale types (1946) and the meaningfulness criterion of representational measurement theory (Suppes and Zinnes 1963; Krantz, Luce, Suppes and Tversky, Foundations of Measurement, 1971; Roberts 1979, as recalled): a statement about measured values is meaningful when every admissible transformation of the scale keeps its truth. The finite ordinal representation theorem, a weak order on a finite set represented by a numerical score, is stated here with whole-number scores counted from a list; Cantor's countable case into the rationals is Mathlib's Order.embedding_from_countable_to_dense, cited, not restated. On whole numbers the admissible moves form monoids, not Stevens's groups. The still-world relabelling and the finer unit of the standings record are the ordinal rung fixing 0 and the ratio rung. Locators unverified."
+    "en": "Stevens's scale types (1946) and the meaningfulness criterion of representational measurement theory (Suppes and Zinnes 1963; Krantz, Luce, Suppes and Tversky, Foundations of Measurement, 1971; Roberts 1979, as recalled): a statement about measured values is meaningful when every admissible transformation of the scale keeps its truth. The finite ordinal representation theorem, a weak order on a finite set represented by a numerical score, is stated here with whole-number scores counted from a list; Cantor's countable case into the rationals is Mathlib's Order.embedding_from_countable_to_dense, cited, not restated. On whole numbers the admissible moves form monoids, not Stevens's groups. The still-world relabelling and the finer unit of the standings record are the ordinal moves fixing 0 and the ratio moves. Locators unverified."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScaleTypes.lean",
   "aliases": [
@@ -319,6 +319,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/measurement/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement now states every theorem the laws carry that is not a wall in what this does not show, each with its premises: the definitions of meaningfulness and of the three move families with whole-number k > 0 and c, their monoid laws, inclusions and strict ladder, the undoing and sign laws of ordinal moves, representation and its total-preorder consequence, both firewall forms with their law, representation and falsifying move, the premise that the statement does not tell pointwise-equal scores apart (dropped from the order-dependence clause before) and the listing for order-dependence and for the two representations agreeing, the ordinal move that takes a score φ to φ + ψ where ψ induces the same order, the counting representation, the nested-profiles law with its listing and decidable dominance, the bounded-ascent law, the difference law, the equally spaced iff and the fit of three equally spaced values. The order-dependence law regains the ordinal-meaningfulness premise of its last clause and names that move; the difference law states the three-times statement as the Lean defines it, with the first value below the second; the finite-representation law regains the listing for the nested-profiles clause, counts the list's entries and moves to a state of at least the same score; the firewall hypothesis gains the representation and the falsifying move; the laws, hypotheses, what this does not show and the correspondence now say meaningful for a family of moves and call what a score represents a relation throughout. The scope now reads the passed core receipt by source hash after trains TR-30C to TR-30J, not a core run still owed, gives the two scratch builds' closures, tells the lister's proof heads from its uses, places the checker's hand read before the finish round that added the equally spaced iff, and ends that no person has reviewed it. AI-written."
     }
   ],
   "text_versions": []

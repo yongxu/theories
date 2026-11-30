@@ -7,12 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "Where contexts require sums of per-claim contributions in commutative amounts, additive readings annihilating every claim's contributions but not the totals exclude every context-free reading; over a decided field, contributions a coefficient times the value, they are the only obstruction."
-  },
-  "claim": {
-    "en": "Let the claims be listed and each context require that the contributions of the claims it counts, one per listed claim at its value and nothing for a claim it does not count, total a required amount in a commutative monoid. A witness is a list of contexts, repetition allowed, each read through an additive map into a commutative monoid, whose readings of every listed claim's contributions total nothing at every value; it contradicts where its readings of the required totals do not total nothing. No reading meets every context of a contradiction, so none lies within every context's possibilities and no world showing what each context counts and respecting them glues; with equality of totals decided, a context-free reading meets at most m − 1 of the m contexts, and every mixture does on average. Over a field with equality of weights and of claims decided, the claims listed without repetition and each contribution a coefficient times the value, for every list of contexts a context-free reading meets each or a weighted selection of them, read through scalings, contradicts; with the contexts listed, no context-free reading exists exactly where such a selection contradicts. Over any commutative amounts, a reading that every context of a witness allows, or reaches from three readings it allows by one exchange, defeats the witness."
+    "en": "Let a system list claims and give each context the claims it counts, for each claim and value a contribution in a commutative monoid of amounts (any function of the value, nothing for an uncounted claim), and a required total; a reading of the claims meets a context where its contributions, summed over the listed claims, give the required total. A witness is a list of contexts, repetition allowed, each read through its own additive map (keeping nothing and addition) into one commutative monoid, the system's own or another; it annihilates where, for every listed claim and every value, the readings of that claim's contributions at that value total nothing, and contradicts where it annihilates while the readings of the required totals do not total nothing. No reading meets every context of a contradicting witness; so no reading meets every context of the system, and no world whose contexts hold exactly the claims they count, showing at some configuration a reading within each context's possibilities, glues there (has one reading agreeing with every context on the claims it holds). With equality of the system's amounts decided, every reading fails some entry of a contradicting witness, found by checking each, so it meets at most m − 1 of the witness's m entries counted with repetition, and over any list of readings counted with repetition the entries met total at most m − 1 times the number of readings. Call four readings crossed where at each listed claim the first agrees with the second and the third with the fourth, or the first with the fourth and the third with the second. Each context's value obeys the exchange law at every arity, with no cancellation assumed: two lists of readings whose values at each listed claim rearrange each other give the context the same sum of values, so the values of the first and third of four crossed readings add to those of the second and fourth. Where addition in the system's amounts cancels, a context met by every reading of a list and by every reading of a second list one reading shorter is met by every further reading whose values, joined to the second list's, rearrange the first list's at each listed claim; so a context met by the first three of four crossed readings is met by the fourth. In any commutative monoid whose addition cancels, an equation between two functions F and G of two arguments that each obey the exchange law in two arguments, F(x, y) + F(x′, y′) = F(x′, y) + F(x, y′) (as every sum of a function of each argument does, and every function of the first argument alone), holding at three corners of a rectangle, holds at the fourth (the three-corner law). With no cancellation, over any commutative monoids, every read value of an entry of an annihilating witness has an opposite, so read through that entry, the entry's own context's possibilities are closed under exchange, and a witness does not contradict wherever some reading, at each entry, meets the entry's context or is the fourth of four crossed readings whose first three meet it. Over a field (a commutative ring in which one is not nothing and every element but nothing has an inverse) with equality of its elements and of the claims decided, the claims listed without repetition, and each context giving each claim a coefficient and requiring a total, a claim contributing its coefficient times its value and a context counting the claims whose coefficient is not nothing: for every list of contexts, either some reading meets each of them, or a weighted selection of them, each read through multiplication by its weight, contradicts; the same alternative holds for every list of rows (coefficients and a required total), the selection's weighted coefficients totalling nothing on every listed claim while its weighted required totals do not. With every context listed, no reading meets every context exactly where such a weighted selection contradicts, and some world on one configuration whose contexts hold exactly the claims with a coefficient not nothing, showing readings within their possibilities, glues exactly where none contradicts. Parities are the two-valued field, adding by parity and multiplying by conjunction. Every parity system is a system as above over parities, each counted claim contributing its value and each context requiring its parity, with the same values, possibilities and checks, and a contradicting selection of its contexts is a contradicting witness of it with each context read as itself; so the parity obstruction and its m − 1 and mixture bounds are cases of the laws above, and the parity alternative is the field law's case at two values, the coefficients being the counts and the selection keeping the contexts weighted true. The difunctionality of conservation in the World is the three-corner law's case at whole numbers. The named cases are these. On pairs of parities added coordinatewise, take one claim, a context pinning it to (false, true), and a context whose contribution is the value's second coordinate moved to the first place, required to be nothing: each context is met alone, and reading the pinning context's second coordinate and the other context's first into two values contradicts, so no reading meets both, while no selection of the contexts read as themselves contradicts. One claim counted twice and required to total one, x + x = 1, over the integers, a group, and over whole numbers: the parity reading into two values contradicts, so no reading exists, while no selection of the context read as itself contradicts. One claim over whole numbers contributing one at every value and required to total two, 1 = 2: no reading exists, and no witness through any additive readings into any commutative monoid contradicts. Four claims a, b, c and d, each true or false, with the five contexts a = b, b = c, c = d, d ∨ a and not both a and c, each holding its two claims, have local possibilities, no context forcing a claim, and no reading within them all; yet for every system over any commutative monoid whose claims are these four, valued true or false, and each of whose contexts allows everything one of the five allows, no witness into any commutative monoid contradicts, and no parity system so relaxing the five has a contradicting selection. Where such a system's addition cancels, the reading all false meets each of its contexts, and no context of any system on these four claims over amounts that cancel has exactly the possibilities of d ∨ a; over parities joined by or, which does not cancel, d and a each contributing their value and required to give true make one constraint whose possibilities are exactly d ∨ a and which the reading all false does not meet. On the field of three values, take nine cells and the six lines of their square, each line with coefficient one on its own three cells and nothing elsewhere, the rows required to total nothing and the columns nothing, nothing and one: each line is met alone, the rows once and the columns twice, read as themselves, contradict, as do the rows weighted one and the columns weighted two, read through scalings, so no reading exists; and with the six lines listed and the nine cells listed without repetition, no reading exists exactly where a weighted selection of the lines contradicts, the field law's case at three values."
   },
   "laws": [
     {
@@ -31,7 +28,7 @@
       ]
     },
     {
-      "en": "A linear system lists claims and gives each context the claims it counts, each claim's contribution at each value, nothing where uncounted, and a required total; its possibilities are local. A witness is a list of contexts with repetition, each read through an additive map; it annihilates where every listed claim's read contributions total nothing at every value, and contradicts where the read required totals do not.",
+      "en": "A linear system lists claims and gives each context the claims it counts, each claim's contribution at each value, nothing where uncounted, and a required total; its possibilities are local. A witness is a list of contexts with repetition, each read through its own additive map into one common commutative monoid; it annihilates where every listed claim's read contributions total nothing at every value, and contradicts where it annihilates and the read required totals do not.",
       "declarations": [
         "Becoming.LinearSystem",
         "Becoming.LinearSystem.within",
@@ -53,7 +50,7 @@
       ]
     },
     {
-      "en": "With equality of totals decided, every reading fails some context of a contradiction, found by checking each. A context-free reading meets at most m − 1 of its m contexts, and so does every mixture, readings counted with repetition, on average.",
+      "en": "With equality of the system's amounts decided, every reading fails some context of a contradiction, found by checking each. A context-free reading meets at most m − 1 of its m contexts, and so does every mixture, readings counted with repetition, on average.",
       "declarations": [
         "Becoming.LinearSystem.decSupport",
         "Becoming.LinearSystem.met",
@@ -81,14 +78,14 @@
       ]
     },
     {
-      "en": "Where addition cancels, a context met by every reading of one list and of another one reading shorter is met by that reading, where the longer list and the shorter with it agree claim by claim up to order. Two and two, a context met by three readings crossed with a fourth is met by the fourth.",
+      "en": "Where addition cancels, a context met by every reading of one list and by every reading of a second list one reading shorter is met by every further reading that, joined to the second list, agrees with the first claim by claim up to order on the listed claims. Two and two, a context met by three readings crossed with a fourth is met by the fourth.",
       "declarations": [
         "Becoming.LinearSystem.support_exchange_list",
         "Becoming.LinearSystem.support_exchange"
       ]
     },
     {
-      "en": "A summand of a total of nothing has an opposite, and an amount with an opposite cancels; so every read value of an entry of an annihilating witness has an opposite, and read through that entry a context's possibilities are closed under exchange. Hence a reading that every context of a witness allows, or reaches from three readings it allows by one exchange, defeats the witness.",
+      "en": "A summand of a total of nothing has an opposite, and an amount with an opposite cancels; so every read value of an entry of an annihilating witness has an opposite, and read through that entry, the entry's own context's possibilities are closed under exchange. Hence a reading that every context of a witness allows, or reaches from three readings it allows by one exchange, defeats the witness.",
       "declarations": [
         "Becoming.Amounts.Invertible",
         "Becoming.Amounts.summand_of_mem",
@@ -118,7 +115,7 @@
       ]
     },
     {
-      "en": "With equality of claims and of weights decided and the claims listed without repetition, the claims are eliminated one at a time: for every list of rows either one reading meets each, or a weighted selection of them has coefficients totalling nothing on every listed claim and a required total not, a selection after an elimination carried back to the rows it came from.",
+      "en": "With equality of claims and of the field's elements decided and the claims listed without repetition, the claims are eliminated one at a time: for every list of rows either one reading meets each, or a weighted selection of them has coefficients totalling nothing on every listed claim and a required total not, a selection after an elimination carried back to the rows it came from.",
       "declarations": [
         "Becoming.DiscreteField.wsum",
         "Becoming.DiscreteField.Linear",
@@ -133,7 +130,7 @@
       ]
     },
     {
-      "en": "A system over a decided field gives each context coefficients and a required total. With equality of claims decided and the claims listed without repetition, for every list of contexts a context-free reading meets each or a weighted selection of them, read through scalings, contradicts; with the contexts listed, no context-free reading exists exactly where one contradicts, and some world showing what each context counts and respecting the possibilities glues exactly where none does.",
+      "en": "A system over a field with equality of its elements decided gives each context a coefficient for each claim and a required total, counting the claims whose coefficient is not nothing, each contributing its coefficient times the value. With equality of claims decided and the claims listed without repetition, for every list of contexts a context-free reading meets each or a weighted selection of them, read through scalings, contradicts; with the contexts listed, no context-free reading exists exactly where one contradicts, and some world on one configuration showing what each context counts and respecting the possibilities glues exactly where none does.",
       "declarations": [
         "Becoming.DiscreteField.row",
         "Becoming.DiscreteField.system",
@@ -144,7 +141,7 @@
       ]
     },
     {
-      "en": "Parities form a field, and a parity system is a linear system over it with the same values, possibilities and checks, a contradicting selection being a contradiction with each context read as itself. Gluing's obstruction, m − 1 and mixture bounds and elimination alternative are restated and proved as calls of these laws, and the World's difunctional conservation as one call of the exchange law at whole numbers.",
+      "en": "Parities form a field, and a parity system is a linear system over it with the same values, possibilities and checks, a contradicting selection being a contradiction with each context read as itself. Gluing's obstruction, m − 1 and mixture bounds and elimination alternative keep their statements and are proved as calls of these laws, the alternative keeping the contexts weighted true, and the World's difunctional conservation is one call, at whole numbers, of the law that, where addition cancels (as on whole numbers), an equation between sides obeying the exchange law, holding at three corners of a rectangle, holds at the fourth.",
       "declarations": [
         "Becoming.boolField",
         "Becoming.boolAmounts",
@@ -168,7 +165,7 @@
       ]
     },
     {
-      "en": "On pairs of parities added coordinatewise, take one claim, a context pinning it to (false, true), and a context whose contribution moves the value's second coordinate to the first place, required to be nothing. Each context can be met alone and reading their coordinates into two values contradicts, so no context-free reading exists, while no selection of contexts read as themselves contradicts.",
+      "en": "On pairs of parities added coordinatewise, take one claim, a context pinning it to (false, true), and a context whose contribution moves the value's second coordinate to the first place, required to be nothing. Each context can be met alone, and reading the pinning context's second coordinate and the other context's first into two values contradicts, so no context-free reading exists, while no selection of contexts read as themselves contradicts.",
       "declarations": [
         "Becoming.Klein.add",
         "Becoming.Klein.pair_congr",
@@ -216,7 +213,7 @@
       ]
     },
     {
-      "en": "One claim contributing one at every value and required to total two, 1 = 2: no reading exists, yet no witness through any additive readings into any commutative amounts contradicts, since one that reads one to a total of nothing reads two, one and one, to a total of nothing too.",
+      "en": "One claim contributing one at every value and required to total two, 1 = 2: no reading exists, yet no witness through any additive readings into any commutative monoid contradicts, since one that reads one to a total of nothing reads two, one and one, to a total of nothing too.",
       "declarations": [
         "Becoming.Offset.system",
         "Becoming.Offset.noGlobal",
@@ -224,7 +221,7 @@
       ]
     },
     {
-      "en": "Four claims with a = b, b = c, c = d, d ∨ a and not both a and c have local possibilities, no context forcing a claim and no context-free reading. For every linear system over any commutative amounts whose contexts each allow what one of these five allows, no witness into any commutative amounts contradicts, and no parity system so relaxing them has a contradicting selection.",
+      "en": "Four claims with a = b, b = c, c = d, d ∨ a and not both a and c have local possibilities, no context forcing a claim and no context-free reading. For every linear system over any commutative monoid whose contexts each allow what one of these five allows, no witness into any commutative monoid contradicts, and no parity system so relaxing them has a contradicting selection.",
       "declarations": [
         "Becoming.FourCycle.Q",
         "Becoming.FourCycle.Ctx",
@@ -288,19 +285,19 @@
   ],
   "hypotheses": [
     {
-      "en": "No axiom; amounts are a commutative monoid read without its order, and readings are additive maps into any commutative amounts. Contributions are any function of the value; nothing assumes them additive."
+      "en": "No axiom; amounts are a commutative monoid read without its order, and readings are additive maps into any commutative monoid. Contributions are any function of the value; nothing assumes them additive."
     },
     {
-      "en": "The claims are listed; the obstruction and the gluing law need nothing more. The m − 1 and mixture bounds take equality of totals decided; a mixture is a list of readings counted with repetition."
+      "en": "The claims are listed; the obstruction and the gluing law need nothing more. The m − 1 and mixture bounds take equality of the system's amounts decided; a mixture is a list of readings counted with repetition."
     },
     {
       "en": "Closure under exchange of a context's own possibilities takes cancellation in the system's amounts; closure as read through an entry of an annihilating witness takes none."
     },
     {
-      "en": "Elimination takes a field's operations with equality of weights and of claims decided, the claims listed without repetition and each contribution a coefficient times the value; the iff-laws take every context listed."
+      "en": "Elimination takes a field's operations with equality of the field's elements and of claims decided, the claims listed without repetition and each contribution a coefficient times the value; the iff-laws take every context listed."
     },
     {
-      "en": "The cases are named models: parities as the two-valued field, pairs of parities added coordinatewise, whole numbers and the stock's integers, three values, and the four claims and five contexts of the four-cycle."
+      "en": "The cases are named models: parities as the two-valued field, pairs of parities added coordinatewise, parities joined by or, whole numbers and the stock's integers, three values, and the four claims and five contexts of the four-cycle."
     }
   ],
   "does_not_show": [
@@ -320,7 +317,7 @@
       "witness": "Becoming.DoubleOne.int_no_selection_witness"
     },
     {
-      "en": "That no context-free reading exists does not give a separable witness: the four-cycle model has neither, for every separable relaxation over any commutative amounts.",
+      "en": "That no context-free reading exists does not give a separable witness: the four-cycle model has neither, for every separable relaxation over any commutative monoid.",
       "kind": "converse",
       "witness": "Becoming.FourCycle.no_witness"
     },
@@ -351,10 +348,10 @@
     "decidability"
   ],
   "validation_scope": {
-    "en": "Pure core, Init-only: the payload's scratch build from the worktree, after the folds (payload-scratch-build.json) reports no unclean module and empty axiom lists for LinearGluing (29 theorems), FieldElimination (15) and LinearGluingCases (45), and for Gluing and WorldRepresentation, whose parity and conservation laws keep their statements and are proved as calls of the general law. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the sources at landing."
+    "en": "Pure core, Init-only, with no authored axiom: every cited theorem is in its module's passed core receipt (becoming-verification.json), bound by source hash: LinearGluing (29 theorems), FieldElimination (15), LinearGluingCases (45), and Gluing and WorldRepresentation, where Gluing's parity laws and World.conserves_difunctional keep their statements and are proved as calls of the general laws. Before the core run, the payload's scratch build from the worktree after the folds (payload-scratch-build.json, in row MP's study folder) reported no unclean module and empty axiom reports for the five modules at their bytes then. The lane's Lean was read against its statements by two AI readers and an AI confirmer, whose findings were taken or registered; in row MP7 this record's text was read against the Lean by an independent AI reader and then by a final AI reader, whose findings were checked against the Lean. No person has reviewed it."
   },
   "next_delta": {
-    "en": "Make Gluing's parity laws and the World's conservation these proofs; give completeness in the core for contributions that are linear maps, vector-valued rows; and bridge the core's listed systems to the dual witnesses, making the Klein system an instance of the two-valued completeness."
+    "en": "Extend the elimination law in the core to contributions that are linear maps rather than coefficients (rows with vector values), as the Mathlib side states over every field for finitely many contexts and claims; carry completeness in the core beyond fields, which the Mathlib side states for groups of prime exponent (both in gluing-by-dual-witnesses); bridge the core's listed systems to those dual witnesses, making the Klein system an instance of completeness over pairs of parities; take totals over lists in every universe, so that commuting weighted sums is a case of exchanging totals; and build the Čech cohomology of the support presheaf, to see whether its invariant detects the four-cycle model."
   },
   "correspondence": {
     "en": "The obstruction is the linear form of the all-versus-nothing argument for contextuality (Greenberger, Horne and Zeilinger 1989; Mermin 1990, 'Simple unified form for the major no-hidden-variables theorems'; Abramsky, Mansfield and Barbosa 2012, 'The cohomology of non-locality and contextuality', EPTCS 95, where the Čech-cohomological obstruction was introduced; Abramsky, Barbosa, Kishida, Lal and Mansfield 2015, 'Contextuality, cohomology and paradox', where all-versus-nothing witnesses are taken over a ring and set beside a Čech-cohomological obstruction; locators unverified). Field elimination is Gaussian elimination with the finite form of the Fredholm alternative: a linear system over a field has a solution exactly where no combination of its equations reads 0 = c with c not zero. The exchange law at many readings has the form of the finite cancellation conditions of additive conjoint measurement (Scott 1964; Krantz, Luce, Suppes and Tversky 1971, Foundations of Measurement, volume 1; locators unverified), and an equation of two sides obeying it is difunctional in Riguet's sense (1948; locator unverified). That cohomological witnesses can miss models with no global section is discussed in that literature (for example Carù 2017, 'On the cohomology of contextuality'; locator unverified); whether the four-cycle model is among its cases is not checked."
@@ -380,7 +377,7 @@
       "id": "gluing-under-parity",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Uses ParitySystem with its values, possibilities, checks and contradictions, and addParity, oddOver and their laws, to read a parity system as a linear system over the two-valued field (ParitySystem.toLinear, toLinear_contradicts); FourCycle.no_parity_witness calls ParitySystem.contradicts_noGlobal. Gluing's contradicts_noGlobal, met_le, mixture_le and global_or_contradicts are restated verbatim and proved as calls of this record's laws, their own proofs standing until Gluing is rewired."
+        "en": "Uses ParitySystem with its values, possibilities, checks and contradictions, and addParity, oddOver and their laws, to read a parity system as a linear system over the two-valued field (ParitySystem.toLinear, toLinear_contradicts); FourCycle.no_parity_witness calls ParitySystem.contradicts_noGlobal. Gluing imports LinearGluing and FieldElimination: its contradicts_noGlobal, met_le, mixture_le and global_or_contradicts keep their statements and are proved as calls of this record's laws."
       }
     },
     {
@@ -402,7 +399,7 @@
     {
       "id": "the-world-represented-both-ways",
       "detail": {
-        "en": "Its World.conserves_difunctional is the whole-number case of the exchange law here: restated verbatim and proved as one call of Amounts.difunctional_of_exchange, its own proof standing until WorldRepresentation is rewired."
+        "en": "Its World.conserves_difunctional is the whole-number case of the three-corner law here: it keeps its statement and is proved as one call of Amounts.difunctional_of_exchange."
       }
     },
     {
@@ -707,6 +704,9 @@
     },
     {
       "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement brought to the record's whole claim, and the claim field, which it now carries in full, retired. The statement restores the premises it had dropped: the listed claims and contributions of any form, nothing where uncounted; the witness's repeated contexts read into one commutative monoid, the system's own or another, annihilating at every listed claim and value; the gluing world whose contexts hold exactly the counted claims and respect the possibilities; the decided equality of the system's amounts the m − 1 and mixture bounds take; the exchange law, with no cancellation for values and with cancellation for possibilities (every further reading so joined is met) and for difunctionality; the exchange law in two arguments written out, and the World's conservation named as the three-corner law's case; the witness limit by exchange with no cancellation, read through an entry for that entry's own context; for the field law a commutative ring with one not nothing and inverses, equality of its elements and of claims decided, the claims listed without repetition, the selection read through scalings and drawn from the list, and every context listed for the two iff-laws; the parity cases, a parity system being a linear system over parities with the same values, possibilities and checks and its alternative the field law's case at coefficients its counts, and the conservation case; and the named cases the record proves: the pair of parities whose coordinate readings contradict where no selection does, x + x = 1 over the integers and over whole numbers, 1 = 2 with no witness, the four-cycle that no separable witness reaches, with its cancellation laws and its or-model, and the three-valued square as an instance of the field law. The laws on witnesses (their one common target, and a contradiction annihilating), on the m − 1 bound (equality of the system's amounts decided), on list exchange (every further reading so joined is met), on read exchange (the entry's own context), on field systems (counting, contributions, the one configuration, and equality of the field's elements decided), on parity (Gluing's laws keep their statements and are proved as calls, no longer restated; the World's conservation a call of the three-corner law, whose cancellation is named) and on the Klein case (which coordinates are read) corrected; one word, commutative monoid, now names the amounts in the laws, the hypotheses and the limits; the second and fourth hypotheses name the decided equalities in the same words, and the fifth names the or-model. The dependency on gluing-under-parity and the relation to the-world-represented-both-ways brought to the landed rewiring: Gluing's four laws and the World's conservation keep their statements and are proved as calls of this record's laws. Scope and next step brought to what is true after trains TR-30C to TR-30J: every cited theorem bound by source hash in its module's passed core receipt, the reads named as by AI readers, and that no person has reviewed it; the rewiring of Gluing and WorldRepresentation dropped from the next step as done; the next step keeps the linear-map elimination and the Klein bridge, now pointing to the Mathlib statements in gluing-by-dual-witnesses, and adds completeness beyond fields, totals in every universe, and the Čech cohomology of the support presheaf. AI-written."
     }
   ],
   "text_versions": []

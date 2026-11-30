@@ -7,19 +7,19 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "Where finitely many contexts each require a sum of additive contributions, a context-free reading exists exactly where no readings of the contexts annihilate every claim's contributions but not the totals: functionals over a field, contributions linear; maps into ℤ/p for groups of prime exponent p."
+    "en": "Take finitely many contexts and finitely many claims, every claim taking its value in one common set of values, and every context's total lying in one common set of totals; each context requires that the contributions of all the claims, each an additive map of that claim's value, sum to that context's required total, and a context-free reading is a value for every claim at which every context's requirement holds. With the values and the totals each in a commutative monoid, a witness excludes every context-free reading, where a witness gives each context an additive map from the totals into one common commutative monoid, any one, such that, for every claim and every value of it, that claim's contributions read through these maps and summed over the contexts total nothing, while the required totals read through them and summed over the contexts do not. Over a field, with the values and the totals each in a vector space over it and every contribution a linear map, no context-free reading exists if and only if a witness made of linear functionals into the field exists. Where values and totals are the field itself and each contribution is a coefficient times the value, no context-free reading exists if and only if there are weights on the contexts under which, for every claim, the weighted sum of its coefficients over the contexts is nothing while the weighted sum of the required totals is not: the Fredholm alternative. For a prime p, with the values and the totals each in an abelian group that is a module over the integers mod p (a group in which p times every element is nothing) and every contribution additive, no context-free reading exists if and only if a witness made of additive maps into the integers mod p exists; at p = 2, into the integers mod 2. With the values and the totals each in an abelian group and every contribution additive, no context-free reading exists if and only if a witness into some abelian group exists; the proof takes that group to be the cokernel of the map sending each assignment of values to its totals at every context, so this form says no more than that the required totals lie outside that map's range."
   },
   "laws": [
     {
-      "en": "Over commutative monoids read into any commutative monoid, with finitely many contexts and claims, additive readings of the contexts whose readings of every claim's contributions total nothing at every value, while those of the required totals do not, exclude every context-free reading.",
+      "en": "With finitely many contexts and claims, the claims' values in one commutative monoid and the contexts' totals in one, and every contribution additive, additive maps, one per context, into any one commutative monoid, through which every claim's contributions total nothing over the contexts at every value while the required totals do not, exclude every context-free reading.",
       "declarations": [
         "DualGluing.noGlobal_of_witness"
       ]
     },
     {
-      "en": "Over a field, with contributions linear maps of vector spaces, no context-free reading exists exactly where linear functionals, one per context, form such a witness. With contributions coefficients times values the functionals are weights on the contexts, the Fredholm alternative.",
+      "en": "Over a field, with finitely many contexts and claims, the values in one vector space over it and the totals in one, and contributions linear maps, no context-free reading exists exactly where linear functionals, one per context, form such a witness. Where values and totals are the field itself and contributions are coefficients times values, no context-free reading exists exactly where weights on the contexts annihilate every claim's coefficients and not the required totals: the Fredholm alternative.",
       "declarations": [
         "DualGluing.values",
         "DualGluing.values_apply",
@@ -28,14 +28,14 @@
       ]
     },
     {
-      "en": "For a prime p and modules over the integers mod p, groups of exponent p whose additive maps are linear, additive readings into the integers mod p suffice; at p = 2, readings into two values.",
+      "en": "For a prime p, with finitely many contexts and claims, the values in one module over the integers mod p and the totals in one (groups in which p times every element is nothing, whose additive maps are linear), and contributions additive, no context-free reading exists exactly where additive maps into the integers mod p form such a witness; at p = 2, maps into the integers mod 2.",
       "declarations": [
         "DualGluing.noGlobal_iff_prime_witness",
         "DualGluing.noGlobal_iff_two_witness"
       ]
     },
     {
-      "en": "Over abelian groups, no context-free reading exists exactly where additive readings into some abelian group form such a witness. The group is the cokernel of the reading-to-totals map, so the law says no more than that the required totals lie outside its range.",
+      "en": "With finitely many contexts and claims, the values in one abelian group and the totals in one, and contributions additive, no context-free reading exists exactly where additive maps into some abelian group form such a witness. The proof's group is the cokernel of the map sending each assignment of values to its totals at every context, so the law says no more than that the required totals lie outside that map's range.",
       "declarations": [
         "DualGluing.totals",
         "DualGluing.totals_apply",
@@ -45,10 +45,10 @@
   ],
   "hypotheses": [
     {
-      "en": "Lean's three standard axioms, through Mathlib: propext, Classical.choice and Quot.sound. The choice in Mathlib's separation of a point from a subspace by a functional is not removed."
+      "en": "Lean's three standard axioms: propext, Classical.choice and Quot.sound. Classical.choice is among the axioms of every theorem but the two that evaluate the definitions, the one-way law's included, and in the field and prime forms it also enters through Mathlib's separation of a point from a subspace by a functional; it is not removed."
     },
     {
-      "en": "Finitely many contexts and claims, each context's value the finite sum over all claims; every contribution additive: a homomorphism of commutative monoids or groups, or a linear map."
+      "en": "Finitely many contexts and claims; one set of values shared by every claim and one set of totals shared by every context; each context's total the finite sum of all the claims' contributions; every contribution additive: a homomorphism of commutative monoids or groups, or a linear map."
     },
     {
       "en": "Over a field, values and totals in vector spaces over it; over groups of prime exponent, modules over the integers mod p for a prime p."
@@ -76,13 +76,13 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "A single-file compile under Lean 4.30.0-rc2 with the pinned Mathlib, through the queue, exits 0 with no messages; axiom prints show only propext, Classical.choice and Quot.sound for six of its eight theorems, the two definitional evaluations not printed. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the package's build and receipt are bound at landing. Bound at landing to the package receipt `20261130T074553.027203Z`."
+    "en": "Every cited theorem is in the passed periphery receipt of DualGluing.lean (dual-gluing-verification.json, package BecomingBridges), bound by source hash; the receipt's hashes for the file and for the core modules it rests on (Context, which it imports, and Prelude, which Context imports) equal their current bytes. That run compiled the file under Lean 4.30.0-rc2 with the pinned Mathlib, kernel-checked its 8 theorems and 2 definitions, and printed axioms for all ten: only propext, Classical.choice and Quot.sound, and for the two definitions and their two evaluation theorems only propext and Quot.sound. Before it, the lane's last compile of the same bytes (run 23, with Lean 4.30.0-rc2 named, through the queue) exited 0 with no messages. The lane's Lean was read by AI readers as it changed: an independent statement read of the first version (the field and weights forms only), a second read after the push (before noGlobal_iff_prime_witness was added and before the cokernel form was retold as a restatement), and a confirming read of the current bytes; none found a false statement. The lane's draft of this record was read once by an independent AI reader, and the row MP7 rewrite by independent AI readers over three rounds, whose findings were checked against the Lean and applied or answered. No person has reviewed it."
   },
   "next_delta": {
-    "en": "State completeness with characters into ℚ/ℤ once CharacterModule builds at the pin, and bridge the core's listed linear systems to these finite sums."
+    "en": "State completeness over every abelian group with one witness group fixed in advance, characters into ℚ/ℤ, from the cokernel restatement and the separation of points by characters: the lane found the Mathlib.Algebra.Module.CharacterModule and Mathlib.Algebra.Module.Injective oleans absent at the pin; both were present at the pinned Mathlib revision on 30 November 2026, and no compile importing them is recorded, so the block appears lifted and the statement is unbuilt. Bridge the core's listed linear systems to these finite sums (finite contexts, claims listed once, the values an abelian group and the amounts agreeing with one, every contribution additive in its claim's value), so that Gluing's parity systems and the Klein four-group system become instances of the form at p = 2. When the file is next changed, the two header sentences that predate these facts give way to what is true: the Mathlib.Algebra.Module.CharacterModule and Mathlib.Algebra.Module.Injective oleans are present at the pin and the ℚ/ℤ form is unbuilt; Becoming.LinearGluing is in the core, and no bridge to its LinearSystem is proved."
   },
   "correspondence": {
-    "en": "The Fredholm alternative for finite linear systems in dual form: a system is solvable exactly where every functional vanishing on the range vanishes at the required totals (the finite theorem of the alternative, for example Gale 1960, The Theory of Linear Economic Models; locator unverified). A group of prime exponent p is a vector space over the field of p elements, so its additive maps are linear. Over every abelian group, completeness with one fixed group would come from characters into ℚ/ℤ separating points (Pontryagin duality for discrete groups; the injectivity of ℚ/ℤ), which is not stated; the cokernel form is that module's universal property. In the sheaf-theoretic account of contextuality (Abramsky and Brandenburger 2011; Abramsky, Barbosa, Kishida, Lal and Mansfield 2015; locators unverified) all-versus-nothing witnesses are taken over a ring; here they are additive readings."
+    "en": "The Fredholm alternative for finite linear systems in dual form: a system is solvable exactly where every functional vanishing on the range vanishes at the required totals (the finite theorem of the alternative, for example Gale 1960, The Theory of Linear Economic Models; locator unverified). A group of prime exponent p is a vector space over the field of p elements, so its additive maps are linear. Over every abelian group, completeness with one fixed group would come from characters into ℚ/ℤ separating points (Pontryagin duality for discrete groups; the injectivity of ℚ/ℤ), which is not stated; the cokernel form is the cokernel's universal property. In the sheaf-theoretic account of contextuality (Abramsky and Brandenburger 2011; Abramsky, Barbosa, Kishida, Lal and Mansfield 2015; locators unverified) all-versus-nothing witnesses are taken over a ring; here a witness is one additive map per context."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean",
   "aliases": [
@@ -158,6 +158,9 @@
     },
     {
       "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement restored to the whole claim: finitely many claims as well as contexts, one set of values shared by every claim and one set of totals shared by every context, contributions additive in each claim's value, the one-way law over commutative monoids told with what a witness is (one additive map per context, every claim's contributions read through these maps to nothing at every value, the required totals not), the field form with values and totals in vector spaces, the weights form (the Fredholm alternative), the prime form over groups in which p times every element is nothing with additive contributions and its case p = 2, and the cokernel restatement over abelian groups. The four laws given the premises they carry (finitely many contexts and claims in laws 2 to 4, where law 1 had them already; one set of values and one set of totals in all four, and additive contributions in laws 1, 3 and 4, law 2 keeping its linear maps); law 2's weights clause written out with its subject named, so that it cannot read as the reverse; law 3 stated as the equivalence. A witness's maps are called maps throughout (laws 1, 3 and 4 and the correspondence had called them readings), so that a reading is only a value for every claim, and law 4 names the map from assignments of values to totals as the statement does. The first hypothesis says which theorems carry Classical.choice in the receipt (all but the two evaluation theorems, the one-way law included) and that in the field and prime forms it also enters through Mathlib's separation lemma; the second names the one set of values and the one set of totals, and calls each context's sum its total. Scope brought to what is true after trains TR-30C to TR-30J: bound to the passed periphery receipt by source hash, its axiom audit covering all ten declarations, the core modules it rests on named (Context imported, Prelude through Context), the lane's clean compile named as run 23 of the same bytes, the lane's three reads of the Lean each named by the version of the file it saw (the first of the field and weights forms only, the second before the prime form and the cokernel retelling, only the confirming read of the current bytes), and the row MP7 reads over three rounds. The next step notes that the Mathlib.Algebra.Module.CharacterModule and Mathlib.Algebra.Module.Injective oleans were present at the pin on 30 November 2026 with no compile importing them recorded, names the conditions a bridge from the core's linear systems must meet (values and amounts abelian groups, contributions additive), and notes that the file header's sentences on those oleans and on the LinearGluing bridge are stale. The correspondence's clause on the cokernel form names the cokernel's universal property, where it had pointed at no module. AI-written."
     }
   ],
   "text_versions": []

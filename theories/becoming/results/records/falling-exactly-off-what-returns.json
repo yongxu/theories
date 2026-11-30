@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "With return decided, a determined law has a whole-number reading never rising, zero exactly on what returns and falling exactly off it, exactly where every course meets it; a listed, decided process has one falling exactly at steps that cannot be undone, exactly where none starts from what returns."
+    "en": "Under a determined law on any type, with returning decidable (a configuration returns when its course comes back to it after one or more steps), every course meets a returning configuration if and only if some whole-number reading never rises along a step, is zero exactly at returning configurations and falls along a step exactly from configurations that do not return; call such a reading a split. More generally, for any decidable target of a determined law, every course meets the target if and only if some whole-number reading falls along every step from outside it; where the target is also absorbing (never left once entered), every course meets it if and only if some reading never rises, is zero exactly on the target and falls along a step exactly off it, the first step at which the course is in the target being one such reading (the returning configurations, with returning decidable, are such a target, so the first sentence is this law's case); and, again with the target absorbing, every course meets it within n steps if and only if some such reading is also at most n everywhere, the number of steps to the target being one. For any process, a whole-number reading that never rises along a step takes one value at configurations that reach each other; under a determined law a configuration returns exactly when the step from it can be undone, so such a reading is level at every step from a returning configuration. With decidable equality and a list holding every configuration, returning is decidable and the number of steps to the first returning configuration is a split at most the list's length: after that many steps the course is at a returning configuration and at none before, and the number is at most the count of list entries reached from the configuration that do not return, which is at most the count of entries that do not return, which is below the list's length (at one configuration of a four-configuration law all three are 3, against a list of 4). Without a list a split depends on the law: counting down on the natural numbers has one, while where the course from some configuration never meets a returning configuration no whole-number reading falls along every step from a configuration that does not return, so counting on, where equality is decidable and nothing returns, has no reading that never rises and falls exactly where the configuration does not return. A split of every law on a type needs the propositional forms of decidable inequality and decidable equality: with no list, if every law on a type has a whole-number reading falling along a step exactly where the configuration does not return, any two configurations are unequal or not unequal (weak excluded middle on equality), and if every law has one that is zero exactly where the configuration returns, any two are equal or unequal; on a listed type with decidable inequality, every law has a reading at most the list's length that never rises, falls exactly where the configuration does not return and is zero exactly where its returning is not refuted. For a process, possibly branching, with decidable equality, a list holding every configuration and a Boolean test true of two configurations exactly when some step leads from the first to the second, reach has a Boolean test too, and the count of list entries a configuration reaches is at most the list's length, never rises along a course and falls along a course exactly where its end does not reach its start; so it is equal at configurations that reach each other, and under a determined law it falls exactly where the configuration does not return. Under the same premises some whole-number reading never rises along a step, falls along a step exactly where the step cannot be undone and is zero exactly at the configurations that return (have a step to a configuration that reaches them back) if and only if no configuration is a juncture for itself, that is, returns and also has a step to a configuration that does not reach it back; at such a juncture, for any process and with no list or decision, no reading falls exactly where a step cannot be undone and is zero exactly where the configuration returns. A determined law has no juncture, so on a listed type with decidable equality the existence of a split is also a case of this relational one."
   },
   "laws": [
     {
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "en": "For a decided target under a determined law, every course meets it exactly where some whole-number reading falls at every step from outside it. With the target absorbing, every course meets it within n steps exactly where some reading is at most n, never rises, is zero exactly on the target and falls exactly off it (the bounded count of steps); with no bound, the same less the first condition (the first entry).",
+      "en": "For a decidable target under a determined law, every course meets it exactly where some whole-number reading falls at every step from outside it. With the target absorbing, every course meets it within n steps exactly where some reading is at most n, never rises, is zero exactly on the target and falls exactly off it (the bounded count of steps); with no bound, the same less the first condition (the first entry).",
       "declarations": [
         "Becoming.ConleySplit.meets_iff_falls",
         "Becoming.ConleySplit.entry_split",
@@ -34,14 +34,14 @@
       ]
     },
     {
-      "en": "Under a determined law with returning decided, every course meets a returning configuration exactly where some whole-number reading never rises, is zero exactly where the configuration returns and falls along a step exactly where it does not. No list is used; counting down on the natural numbers has such a reading.",
+      "en": "Under a determined law with returning decidable, every course meets a returning configuration exactly where some whole-number reading never rises, is zero exactly where the configuration returns and falls along a step exactly where it does not. No list is used; counting down on the natural numbers has such a reading.",
       "declarations": [
         "Becoming.ConleySplit.split_iff_enters",
         "Becoming.ConleySplit.Pred.split"
       ]
     },
     {
-      "en": "With equality decided and every configuration listed, the number of steps to a returning configuration is such a reading, at most the list's length. It is the first step at which the course returns, and at most the number of reached configurations that do not return, which is below the list's length; on four configurations the bound is attained.",
+      "en": "With decidable equality and every configuration listed, the number of steps to a returning configuration is such a reading, at most the list's length. It is the first step at which the course returns, and at most the number of reached configurations that do not return, which is below the list's length; on four configurations the bound is attained.",
       "declarations": [
         "Becoming.ConleySplit.returnsDecided",
         "Becoming.ConleySplit.returnRank",
@@ -52,14 +52,14 @@
       ]
     },
     {
-      "en": "A course that never meets a returning configuration admits no whole-number reading falling at every step from a configuration that does not return. So under counting on, where equality is decided and nothing returns, no reading both never rises and falls exactly where the configuration does not return.",
+      "en": "A course that never meets a returning configuration admits no whole-number reading falling at every step from a configuration that does not return. So under counting on, where equality is decidable and nothing returns, no reading both never rises and falls exactly where the configuration does not return.",
       "declarations": [
         "Becoming.ConleySplit.no_fall_off_return",
         "Becoming.ConleySplit.succ_no_split"
       ]
     },
     {
-      "en": "If every law on a type has a reading falling along a step exactly where the configuration does not return, any two configurations are unequal or not unequal; if every law has one zero exactly where the configuration returns, any two are equal or unequal. On a listed type with apartness decided, every law has a split whose zero clause is not not returning.",
+      "en": "If every law on a type has a reading falling along a step exactly where the configuration does not return, any two configurations are unequal or not unequal; if every law has one zero exactly where the configuration returns, any two are equal or unequal. On a listed type with decidable inequality, every law has a reading at most the list's length that never rises, falls exactly where the configuration does not return and is zero exactly where its returning is not refuted (not not returning).",
       "declarations": [
         "Becoming.ConleySplit.split_needs_wem",
         "Becoming.ConleySplit.zero_level_decides",
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "en": "For a process over listed configurations with equality and steps decided, reach is decided, and the number of listed configurations reached is at most the list's length, never rises along a course and falls along it exactly where the course cannot be undone, so it is constant where configurations reach each other. Under a determined law it falls exactly where the configuration does not return.",
+      "en": "For a process over listed configurations with decidable equality and a Boolean test of its steps, reach has a Boolean test too, and the number of listed configurations reached is at most the list's length, never rises along a course and falls along it exactly where the course cannot be undone, so it is constant where configurations reach each other. Under a determined law it falls exactly where the configuration does not return.",
       "declarations": [
         "Becoming.ConleySplit.reachB_iff",
         "Becoming.ConleySplit.reach_decided",
@@ -96,13 +96,13 @@
       "en": "Level: any process on configurations of any kind, and any whole-number reading that never rises along a step; no list and no decision."
     },
     {
-      "en": "A decided target (DecidablePred) under a determined law next : S → S. The bounded and first-entry splits also take the target absorbing (Law.Absorbing), the bounded one every course meeting it within n steps; meets_iff_falls takes no absorbing premise."
+      "en": "A decidable target (DecidablePred target) under a determined law next : S → S. The bounded and first-entry splits also take the target absorbing (Law.Absorbing), the bounded one every course meeting it within n steps; meets_iff_falls takes no absorbing premise."
     },
     {
-      "en": "The split of a determined law: returning decided (DecidablePred (Law.Returns T)), with no list. The listed forms take decidable equality (DecidableEq S) and a list holding every configuration (every : ∀ x, x ∈ all)."
+      "en": "The split of a determined law: returning decidable (DecidablePred (Law.Returns T)), with no list. The listed forms take decidable equality (DecidableEq S) and a list holding every configuration (every : ∀ x, x ∈ all)."
     },
     {
-      "en": "Calibration: split_needs_wem and zero_level_decides assume a split of every law on the type, with no list; split_of_apartness assumes apartness decided (∀ a b, Decidable (¬ a = b)) and a list holding every configuration."
+      "en": "Calibration: split_needs_wem assumes, for every law on the type, a reading with the fall clause alone (V (T x) < V x ↔ ¬ Law.Returns T x), and zero_level_decides one with the zero clause alone (V x = 0 ↔ Law.Returns T x); neither uses a list or a never-rising clause. split_of_apartness assumes decidable inequality (∀ a b, Decidable (¬ a = b)) and a list holding every configuration."
     },
     {
       "en": "The relational split: a process with decidable equality, a list holding every configuration and a Boolean test of its steps (decides : ∀ x y, edge x y = true ↔ ∃ a, P.step x a y). no_zero_split_of_lost uses no list and no decision."
@@ -119,7 +119,7 @@
       "witness": "Becoming.ConleySplit.Merge3.ranks"
     },
     {
-      "en": "Decided equality without a list does not give a split: counting on the natural numbers has none.",
+      "en": "Decidable equality without a list does not give a split: counting on the natural numbers has none.",
       "kind": "non-implication",
       "witness": "Becoming.ConleySplit.succ_no_split"
     },
@@ -134,7 +134,7 @@
       "witness": "Becoming.ConleySplit.Join3.zero_split"
     },
     {
-      "en": "That weak excluded middle on equality, as a proposition, gives a split of every law on a listed type is not shown; decided apartness does.",
+      "en": "That weak excluded middle on equality, as a proposition, gives every law on a listed type a reading that never rises, falls exactly where the configuration does not return and is zero exactly where its returning is not refuted is not shown; decidable inequality does.",
       "kind": "scope",
       "witness": "Becoming.ConleySplit.split_of_apartness"
     },
@@ -151,13 +151,13 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Focused zero-axiom scratch builds audit Becoming.ConleySplit, alone and joined with row MP's other modules, and the payload's scratch build from the worktree, after the folds (payload-scratch-build.json) at 71 theorems and 95 declarations, every axiom report empty, nothing unclean, no warnings. Decide checks the concrete laws Merge3, Cycle3, Chain4, Fork3 and Join3, and a call lister matched each call a docstring names. Two independent reads and a confirming read checked the statements against their premises."
+    "en": "Every cited theorem is in its module's passed core receipt, bound by source hash: Becoming.ConleySplit is audited there in the core layer, kernel-checked, at 71 theorems and 95 declarations, every axiom report empty. Focused zero-axiom scratch builds audited the module alone and joined with row MP's other modules at 74 theorems and 98 declarations, before the folds replaced two of its helpers, its own counting laws, by the counting laws BalanceRegions states at every universe and moved a third, that the search returns the first place, into Onward; the payload's scratch build from the worktree after the folds (payload-scratch-build.json) audited it at the same 71 theorems and 95 declarations; every axiom report was empty and nothing unclean, and the lane's own last build, before the folds, reported no warnings. Decide checks the concrete laws Merge3, Cycle3, Chain4, Fork3 and Join3, and a call lister, run on the lane's file before the folds, matched each call a docstring names. Two independent reads and a confirming read, by AI readers, checked the statements against their premises; in row MP7 the restated text was read against the Lean by an independent AI reader and then by a final AI reader, whose findings were checked against the Lean and taken. No person has reviewed it."
   },
   "next_delta": {
-    "en": "Bind the integrated core receipt to the checked source. Then a reading constant on each class of configurations that reach each other and distinct across classes, falling along every step that cannot be undone, for listed processes with steps decided: the separation of components that Conley's function adds."
+    "en": "The separation of components that Conley's function adds, a reading equal exactly at configurations that reach each other and falling exactly at the steps that cannot be undone, on listed processes with decidable equality and a Boolean test of the steps, is proved by row MP2 (mutual-reach-told-apart-at-a-resolution), and the passage to every positive resolution on listed configurations, for a distance into a totally preordered scale whose order is decidable and which has a positive value, zero from each configuration to itself and at most zero only between equal configurations, by row MP4 (strict-chain-recurrence-is-return-on-listed-configurations), whose next step is Conley's theorem on a compact metric space. Open here: whether weak excluded middle on equality, held as a proposition, gives every law on a listed type a reading at most the list's length that never rises, falls exactly where the configuration does not return and is zero exactly where its returning is not refuted (decidable inequality does), and whether excluded middle on equality, held as a proposition, gives every such law a split (decidable equality does); beside these, separating every equivalence decided as a proposition, on every listed type of a universe, is proved equivalent to two-valued unique choice on listed types (separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice, row MP4), whose standing without classical choice is open, and that principle would turn excluded middle on equality into the existence of a Boolean test of returning on a listed type, and so give a split (argued here, not proved); and stating the bound by the list's length for the relational split with the zero clause."
   },
   "correspondence": {
-    "en": "Conley's fundamental theorem of dynamical systems (C. Conley, Isolated Invariant Sets and the Morse Index, CBMS Regional Conference Series in Mathematics 38, AMS, 1978; locator unverified): a flow on a compact metric space has a complete Lyapunov function, strictly decreasing along orbits off the chain-recurrent set, constant on each chain component and distinct on distinct components. Here steps are discrete, the returning configurations stand in for the chain-recurrent set and the reading takes whole-number values; there is no topology and no separation of components. The first-entry and bounded forms are the completeness of whole-number ranking functions for reaching a decided target, as in termination proofs (R. W. Floyd, Assigning meanings to programs, 1967; locator unverified). Read beside the classification of a finite chain's states (Kemeny and Snell, Finite Markov Chains, 1960; locator unverified), no configuration being a juncture for itself reads as every returning configuration lying in a closed class of mutual reach; that equivalence is a reading, not proved here."
+    "en": "Conley's fundamental theorem of dynamical systems (C. Conley, Isolated Invariant Sets and the Morse Index, CBMS Regional Conference Series in Mathematics 38, AMS, 1978; locator unverified): a flow on a compact metric space has a complete Lyapunov function, strictly decreasing along orbits off the chain-recurrent set, constant on each chain component and distinct on distinct components. Here steps are discrete, the returning configurations stand in for the chain-recurrent set and the reading takes whole-number values; there is no topology and no separation of components. The first-entry and bounded forms are the completeness of whole-number ranking functions for reaching a decidable target, as in termination proofs (R. W. Floyd, Assigning meanings to programs, 1967; locator unverified). Read beside the classification of a finite chain's states (Kemeny and Snell, Finite Markov Chains, 1960; locator unverified), no configuration being a juncture for itself reads as every returning configuration lying in a closed class of mutual reach; that equivalence is a reading, not proved here."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConleySplit.lean",
   "aliases": [
@@ -348,6 +348,9 @@
     },
     {
       "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement now states the record's whole claim with every premise. It had named only the determined split and the relational zero clause, the latter with its premises collapsed to \"listed, decided\" and its condition compressed to \"none starts from what returns\"; it now names decidable equality, a list holding every configuration and the Boolean test deciding the steps, the never-rising and zero clauses, the juncture for itself, and adds the entry laws for a decidable target (with and without absorption and a bound), the level law, the listed split with its first-return reading and sharp bound, the wall under counting on, the calibration with its premises and the relational count split. The calibration hypothesis is corrected: split_needs_wem and zero_level_decides each assume one clause, not a split. The validation scope now cites the passed core receipt bound by source hash (trains TR-30C to TR-30J), names the readers as AI and puts the no-warnings figure on the lane's own last build; the next step drops the binding as done, points the separation of components to mutual-reach-told-apart-at-a-resolution (row MP2) and the passage over resolutions to strict-chain-recurrence-is-return-on-listed-configurations (row MP4), and adds, from the module docstring and does_not_show, the open calibration and the bound by the list's length for the relational split with the zero clause. The statement says the calibration needs the propositional forms of the decisions (not the decisions themselves) and that the bound is attained at one configuration of the four-configuration law; the open calibration in the next step, the matching does_not_show item and the calibration law no longer call the reading decidable inequality gives a split, since its zero clause is that returning is not refuted, and that law now states its bound by the list's length; the passage over resolutions names its premises. After an independent read, the statement restates the absorbing premise for the bounded entry law and says the returning split is the case of the absorbing-target one; the scope puts the 74 theorems and 98 declarations on the builds before the folds and the call lister on the lane's file before them; and the next step sets the open calibration beside the proved equivalence of separation with two-valued unique choice on listed types (row MP4). After a final read, the scope says the folds replaced two of the module's helpers by BalanceRegions' counting laws stated at every universe and moved a third into Onward, names the row MP7 reads and says no person has reviewed it; the next step says that two-valued unique choice on listed types would turn excluded middle on equality into the existence of a Boolean test of returning, not a test handed over as data; and the record says decidable equality, decidable inequality, a decidable target and returning decidable throughout, and a Boolean test for steps and for reach. AI-written."
     }
   ],
   "text_versions": []
