@@ -1,35 +1,29 @@
-"""Readability lint and growth ratchet for canonical result records.
+"""Readability lint for canonical result records, and the schema-downgrade check.
 
-Reports, never rewrites. The lint judges form only (length, process narration,
-boilerplate written out instead of a shared key); whether a boundary is
-substantive stays the author's reading.
+Reports, never rewrites. The lint judges form only: process narration in public fields,
+boundaries written out that belong in standard_boundaries, rounds accreted in one field,
+evidence disclaimers or restated status in the wrong field, a statement that opens with a
+negation, items of more than two sentences in does_not_show and not_required, and words of
+exchange. Whether a boundary is substantive stays the author's reading.
+
+No finding concerns how long a field is or how many items a list has. Ren, 30 November
+2026: "don't set a hard limit on how many words things needs to be. If there needs to be
+more words that is necessary, then so be it." Cutting repetition stays the writer's
+judgement, not a number's (row NW).
 
 Severity:
 - schema 1: every finding is a warning, except on the optional `statement`, which
   is checked as strictly as in schema 2;
-- schema 2: hard caps on title, statement, validation_scope and next_delta, process
-  markers in public fields and round accretion are errors; everything else warns;
+- schema 2: process markers in public fields and round accretion are errors;
+  everything else warns;
 - README `overview` fields: always warnings.
 
-The ratchet (`growth`) stops a changed schema-1 record from lengthening its
-boundary, evidence or correspondence text until it is migrated to schema 2.
+`downgrade` refuses a schema-2 record that returns to schema 1.
 """
 from __future__ import annotations
 from collections import Counter
 import re
 
-# Per-language caps: (en chars, zh chars). zh/en length ratio in current records:
-# median 0.36, p95 0.50, so zh caps are about half the English cap.
-STATEMENT_CAP = (300, 150)
-CAPS_V1 = {'title': (120, 60), 'claim': (1500, 700), 'limitations': (800, 350),
-           'validation_scope': (800, 350), 'correspondence': (1200, 500), 'next_delta': (400, 180)}
-CAPS_V2 = {'title': (100, 40), 'statement': STATEMENT_CAP, 'claim': (1500, 700),
-           'validation_scope': (600, 260), 'correspondence': (1200, 500), 'next_delta': (400, 180)}
-# Hard caps only on the reading surface; elsewhere a cap warns, so it never forces a substantive boundary out.
-HARD_CAPS = {'title', 'statement', 'validation_scope', 'next_delta'}
-# (en cap, zh cap, maximum number of items)
-ITEM_CAPS_V2 = {'does_not_show': (240, 110, 8), 'not_required': (200, 90, 6), 'progress': (240, 110, 16),
-                'laws': (420, 190, 40), 'hypotheses': (420, 190, 9)}
 LIST_FIELDS = ('does_not_show', 'not_required', 'progress', 'laws', 'hypotheses')
 
 PROCESS = [
@@ -78,12 +72,6 @@ MARKET_ALLOWED = re.compile(r"Price(?:['’]s)? equation|credit assignment|elect
 # Public statement of the result: process narration is never acceptable here.
 PUBLIC_FIELDS = ('title', 'statement', 'claim', 'overview.', 'does_not_show', 'not_required', 'laws', 'next_delta',
                  'limitations', 'counterexamples', 'progress')
-# Fields whose growth the ratchet blocks on a changed schema-1 record.
-GROWTH_FIELDS = ('limitations', 'validation_scope', 'correspondence')
-# Growth up to this many characters per language (en, zh) only warns: renamed
-# identifiers and wording fixes lengthen a field slightly; an appended boundary
-# sentence does not fit in it.
-GROWTH_TOLERANCE = (40, 20)
 
 
 def sentences(text, lang):
@@ -133,27 +121,11 @@ def lint(r):
         error = hard and not field.startswith('overview.') and (v2 or field.split('[')[0] == 'statement')
         out.append({'id': ident, 'field': field, 'rule': rule, 'severity': 'error' if error else 'warning', 'detail': detail})
 
-    caps = CAPS_V2 if v2 else {**CAPS_V1, 'statement': STATEMENT_CAP}
-    for key, (en_cap, zh_cap) in caps.items():
-        value = r.get(key)
-        if isinstance(value, dict):
-            for lang, cap in (('en', en_cap), ('zh', zh_cap)):
-                n = len(text(value, lang))
-                if n > cap:
-                    add(key, 'length', f'{lang} {n} chars > {cap}', hard=key in HARD_CAPS)
     if v2:
-        for key, (en_cap, zh_cap, max_items) in ITEM_CAPS_V2.items():
+        for key in ('does_not_show', 'not_required'):
             items = r.get(key) if isinstance(r.get(key), list) else []
-            if len(items) > max_items:
-                add(key, 'item-count', f'{len(items)} items > {max_items}')
             for i, item in enumerate(items):
-                if not isinstance(item, dict):
-                    continue
-                for lang, cap in (('en', en_cap), ('zh', zh_cap)):
-                    n = len(text(item, lang))
-                    if n > cap:
-                        add(f'{key}[{i}]', 'length', f'{lang} {n} chars > {cap}')
-                if key in ('does_not_show', 'not_required') and len(sentences(text(item, 'en'), 'en')) > 2:
+                if isinstance(item, dict) and len(sentences(text(item, 'en'), 'en')) > 2:
                     add(f'{key}[{i}]', 'one-sentence', 'item has more than two sentences')
 
     markers_by_field = {}
@@ -201,28 +173,19 @@ def lint(r):
         if len(rounds) >= 3:
             add(field, 'round-accretion', f'{len(rounds)} rounds/sections cited: per-round notes belong in history/progress', hard=True)
     title = text(r.get('title'), 'en')
-    if not v2 and (len(title) > 120 or re.search(r':\s.{60,}', title)):
-        add('title', 'title-is-statement', 'split into a short title and a statement')
+    if not v2 and re.search(r':\s.{60,}', title):
+        add('title', 'title-is-statement', 'split into a title and a statement')
     return out
 
 
-def growth(old, new, fields=GROWTH_FIELDS):
-    """Ratchet for the migration window: a changed schema-1 record may not lengthen these fields."""
-    if new.get('schema_version') == 2:
-        return []
-    ident = new.get('id')
-    if old.get('schema_version') == 2:
-        return [{'id': ident, 'field': 'schema_version', 'rule': 'schema-downgrade', 'severity': 'error',
+def downgrade(old, new):
+    """A record committed in schema 2 may not return to schema 1. Text growing is never a finding: the growth ratchet
+    that stopped changed schema-1 records from lengthening their boundaries was lifted with the length caps (row NW,
+    30 November 2026); by then every record was in schema 2."""
+    if new.get('schema_version') != 2 and old.get('schema_version') == 2:
+        return [{'id': new.get('id'), 'field': 'schema_version', 'rule': 'schema-downgrade', 'severity': 'error',
                  'detail': 'a schema-2 record may not return to schema 1'}]
-    found = []
-    for key in fields:
-        for lang, tolerance in zip(('en', 'zh'), GROWTH_TOLERANCE):
-            before, after = len(text(old.get(key), lang)), len(text(new.get(key), lang))
-            if after > before:
-                severity = 'error' if after - before > tolerance else 'warning'
-                found.append({'id': ident, 'field': key, 'rule': 'v1-growth', 'severity': severity,
-                              'detail': f'{lang} grew {before} -> {after} chars; migrate the record to schema 2 before adding text here'})
-    return found
+    return []
 
 
 def summary(findings):

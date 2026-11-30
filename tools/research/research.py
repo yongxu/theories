@@ -88,8 +88,9 @@ def changed_paths(base):
 
 
 def ratchet(records, base, changed=None):
-    """Growth findings for changed records against their bytes at `base` (errors), and
-    a warning for a record created in schema 1 rather than schema 2."""
+    """For records changed since `base`: an error for a schema-2 record that returned to schema 1 (style.downgrade), and
+    a warning for a record created in schema 1 rather than schema 2. How much a record's text grew is never a finding
+    (row NW, 30 November 2026)."""
     rev = revision(base)
     changed = changed_paths(base) if changed is None else changed
     findings = []
@@ -107,19 +108,19 @@ def ratchet(records, base, changed=None):
         except ValueError:
             continue  # The earlier bytes were not a record; nothing to compare.
         if isinstance(old, dict):
-            findings += style.growth(old, r)
+            findings += style.downgrade(old, r)
     return findings
 
 
 def lint(ids=None, base=None):
-    """Every readability finding, with the growth ratchet when a base commit is given."""
+    """Every readability finding, with the schema checks of changed records (ratchet) when a base commit is given."""
     records, errors = registry.load_records()
     selected = set(ids) if ids else registry.affected_ids(records, changed_paths(base)) if base else {r['id'] for r in records}
     findings = [f for r in records if r['id'] in selected for f in style.lint(r)]
     if base:
         findings += [f for f in ratchet(records, base) if f['id'] in selected]
     return {'records': len(selected), 'summary': style.summary(findings), 'findings': findings, 'errors': errors,
-            'scope': 'Form only: length, process narration, shared boundaries written out. Whether a boundary is substantive is the author\'s reading.'}
+            'scope': 'Form only: process narration, shared boundaries written out, rounds accreted; never length. Whether a boundary is substantive is the author\'s reading.'}
 
 
 def inventory():
@@ -491,11 +492,11 @@ def check_or_render(render=False, base=None, ids=None, strict_fresh=False):
             errors += ['generated index differs from what render would write (--strict-fresh); run make research-render: ' + path
                        for path in stale_indexes if path not in indexes.PAGES]
     # Readability: schema-2 errors are already among the validation errors; the rest warn.
-    # The growth ratchet applies to records changed since the base commit.
+    # Records changed since the base commit: a return to schema 1 fails, a new schema-1 record warns.
     warnings = [f for r in records for f in style.lint(r) if f['severity'] == 'warning']
-    grown = ratchet(records, base, changed) if base and not render else []
-    errors += [f'{f["id"]}: {f["field"]}: {f["rule"]}: {f["detail"]}' for f in grown if f['severity'] == 'error']
-    warnings += [f for f in grown if f['severity'] == 'warning']
+    changed_schema = ratchet(records, base, changed) if base and not render else []
+    errors += [f'{f["id"]}: {f["field"]}: {f["rule"]}: {f["detail"]}' for f in changed_schema if f['severity'] == 'error']
+    warnings += [f for f in changed_schema if f['severity'] == 'warning']
     if not unchanged_inputs(before):
         errors.append('Research inputs changed during this operation; rerun against the latest source versions.')
     scoped = [d for d in drift if d['id'] in selected]
@@ -605,7 +606,7 @@ def main():
     p.add_argument('--archives', action='store_true')
     p.add_argument('--limit', type=int, default=30)
     sub.add_parser('imports')
-    p = sub.add_parser('lint', help='List readability findings (form only); with --changed-since, also the growth ratchet')
+    p = sub.add_parser('lint', help='List readability findings (form only, never length); with --changed-since, also the schema checks of changed records')
     p.add_argument('--changed-since')
     p.add_argument('--ids', nargs='+')
     p = sub.add_parser('snapshot', help='Before migrating a record, store its exact bytes and print the text_versions entry')

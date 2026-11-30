@@ -1,4 +1,4 @@
-"""Readability lint and growth ratchet: form only, never the substance of a boundary."""
+"""Readability lint: form only, never the substance of a boundary, and never how long a text is (row NW)."""
 import copy
 import json
 import unittest
@@ -59,15 +59,13 @@ class LintTests(unittest.TestCase):
     def test_v1_statement_is_checked_like_schema_2(self):
         r = v1_record(statement={'en': 'P92 shows it. ' + 'x' * 300, 'zh': '陈述'})
         errors = {(f['field'], f['rule']) for f in style.lint(r) if f['severity'] == 'error'}
-        self.assertEqual(errors, {('statement', 'length'), ('statement', 'process-marker:round-number')})
+        self.assertEqual(errors, {('statement', 'process-marker:round-number')})
 
-    def test_v2_hard_rules_are_errors_and_other_caps_warn(self):
+    def test_v2_hard_rules_are_errors_and_length_is_no_rule(self):
         r = v2_record(statement={'en': 'Target: P90 shows it.', 'zh': '目标'}, claim={'en': 'x' * 1600, 'zh': '式'},
                       title={'en': 'T' * 101, 'zh': '题'})
         by_rule = {(f['field'], f['rule']): f['severity'] for f in style.lint(r)}
-        self.assertEqual(by_rule[('statement', 'process-marker:round-number')], 'error')
-        self.assertEqual(by_rule[('title', 'length')], 'error')
-        self.assertEqual(by_rule[('claim', 'length')], 'warning')
+        self.assertEqual(by_rule, {('statement', 'process-marker:round-number'): 'error'})
 
     def test_overview_is_always_a_warning(self):
         overview = {'title': {'en': 'P92 result', 'zh': '结果'}, 'summary': {'en': 'Summary.', 'zh': '摘要。'}, 'evidence': {'en': 'Receipt.', 'zh': '回执。'}}
@@ -88,51 +86,92 @@ class LintTests(unittest.TestCase):
             statement={'en': 'A fall of the level makes no difference to the way while the level meets the need.', 'zh': '水平满足所需时，其下降于其道无别。'})))
         self.assertNotIn('negation-lead', self.rules(v2_record(statement={'en': 'A run returns exactly when it is lossless.', 'zh': '运行恰在无损时返回。'})))
 
-    def test_does_not_show_items_are_short(self):
+    def test_does_not_show_items_of_more_than_two_sentences_warn(self):
         item = {'en': 'One. Two. Three.', 'zh': '一。二。三。', 'kind': 'scope'}
         found = [f for f in style.lint(v2_record(does_not_show=[item] * 9)) if f['field'].startswith('does_not_show')]
-        self.assertEqual({f['rule'] for f in found}, {'item-count', 'one-sentence'})
+        self.assertEqual({f['rule'] for f in found}, {'one-sentence'})  # nine items are not counted against a number
         self.assertEqual({f['severity'] for f in found}, {'warning'})
 
 
+class NoLengthLimitTests(unittest.TestCase):
+    """Ren, 30 November 2026: no hard limit on how many words a thing needs (row NW). Long fields, long items and many
+    items give no finding; the checks of form still fire."""
+
+    def long_record(self, **fields):
+        sentence = 'Each step keeps the balance along the run, read at every scale the theorem names'
+        law = {'en': (sentence + ', ') * 12 + 'and at the last.', 'zh': '每一步沿运行保持平衡，' * 40 + '直至最后。', 'declarations': ['A.b']}
+        limit = {'en': sentence + ' and ' + sentence.lower() + '.', 'zh': '每一步保持平衡。' * 40, 'kind': 'scope'}
+        r = v2_record(title={'en': 'A long title naming ' + 'the balance of each step ' * 8, 'zh': '每一步的平衡' * 20},
+                      statement={'en': (sentence + '; ') * 10 + 'and so on.', 'zh': '每一步沿运行保持平衡；' * 40},
+                      claim={'en': (sentence + '. ') * 40, 'zh': '每一步保持平衡。' * 200},
+                      validation_scope={'en': 'Checked in Lean, ' * 80, 'zh': '已查。' * 200},
+                      correspondence={'en': 'Formal. ' * 300, 'zh': '形式。' * 300},
+                      next_delta={'en': 'Prove the next law. ' * 40, 'zh': '证明下一条律。' * 60},
+                      laws=[law] * 45, hypotheses=[law] * 12, does_not_show=[limit] * 12,
+                      not_required=[limit] * 9, progress=[limit] * 20)
+        r.update(fields)
+        return r
+
+    def test_long_fields_and_many_items_give_no_finding(self):
+        r = self.long_record()
+        self.assertGreater(len(r['statement']['en']), 300)
+        self.assertGreater(len(r['laws'][0]['en']), 420)
+        self.assertGreater(len(r['does_not_show']), 8)
+        self.assertGreater(len(r['title']['en']), 100)
+        self.assertEqual(style.lint(r), [])
+
+    def test_long_schema_1_record_gives_no_finding(self):
+        r = v1_record(title={'en': 'T' * 200, 'zh': '题' * 100}, claim={'en': 'Every step keeps the balance. ' * 100, 'zh': '式' * 900},
+                      limitations={'en': 'Only at a represented model. ' * 60, 'zh': '仅在所表示的模型。' * 60},
+                      statement={'en': 'Every step keeps the balance, ' * 30 + 'always.', 'zh': '陈述' * 100})
+        self.assertEqual(style.lint(r), [])
+
+    def test_form_checks_still_fire_on_a_long_record(self):
+        r = self.long_record(statement={'en': 'No run returns; ' + 'P92 shows it. ' + 'x' * 400, 'zh': '本轮'},
+                             validation_scope={'en': 'P90 ok. P92 ok. P94 ok. ' + 'Checked. ' * 100, 'zh': '…'},
+                             claim={'en': 'Stated for discrete steps. ' * 30, 'zh': '式'},
+                             does_not_show=[{'en': 'One. Two. Three.', 'zh': '一。', 'kind': 'scope'}] * 10)
+        by_rule = {(f['field'].split('[')[0], f['rule']): f['severity'] for f in style.lint(r)}
+        self.assertEqual(by_rule[('statement', 'process-marker:round-number')], 'error')
+        self.assertEqual(by_rule[('statement', 'process-marker:round-narration')], 'error')
+        self.assertEqual(by_rule[('statement', 'negation-lead')], 'warning')
+        self.assertEqual(by_rule[('validation_scope', 'round-accretion')], 'error')
+        self.assertEqual(by_rule[('claim', 'stock-boundary')], 'warning')
+        self.assertEqual(by_rule[('does_not_show', 'one-sentence')], 'warning')
+        self.assertFalse({rule for _, rule in by_rule} & {'length', 'item-count', 'v1-growth'})
+
+    def test_no_cap_constants_remain(self):
+        for name in ('STATEMENT_CAP', 'CAPS_V1', 'CAPS_V2', 'HARD_CAPS', 'ITEM_CAPS_V2', 'GROWTH_FIELDS', 'GROWTH_TOLERANCE'):
+            self.assertFalse(hasattr(style, name), name)
+
+
 class RatchetTests(unittest.TestCase):
-    def test_ratchet_blocks_growth_of_v1_boundaries(self):
+    def test_growth_of_text_is_never_a_finding(self):
+        # The growth ratchet on schema-1 boundaries was lifted with the length caps (row NW).
         old = v1_record()
         new = copy.deepcopy(old)
-        new['limitations']['en'] += ' This round adds no new theorem and keeps every earlier boundary.'
-        self.assertEqual([(f['rule'], f['severity']) for f in style.growth(old, new)], [('v1-growth', 'error')])
-        new['schema_version'] = 2
-        self.assertEqual(style.growth(old, new), [])
-
-    def test_ratchet_only_warns_on_slight_growth(self):
-        # A renamed identifier or a wording fix lengthens a field by a few characters.
-        old = v1_record()
-        new = copy.deepcopy(old)
-        new['limitations']['en'] += ' (renamed)'
-        self.assertEqual([(f['rule'], f['severity']) for f in style.growth(old, new)], [('v1-growth', 'warning')])
-
-    def test_ratchet_reads_both_languages_and_allows_shrinking(self):
-        old = v1_record()
-        new = copy.deepcopy(old)
-        new['correspondence']['zh'] += '另加一句。'
-        new['limitations']['en'] = 'Discrete.'
-        self.assertEqual([(f['field'], f['rule']) for f in style.growth(old, new)], [('correspondence', 'v1-growth')])
+        new['limitations']['en'] += ' A further boundary sentence, as long as the result needs it to be. ' * 5
+        new['correspondence']['zh'] += '另加一句。' * 20
+        self.assertEqual(style.downgrade(old, new), [])
+        self.assertFalse(hasattr(style, 'growth'))
 
     def test_schema_2_may_not_return_to_schema_1(self):
-        self.assertEqual([f['rule'] for f in style.growth(v2_record(), v1_record())], ['schema-downgrade'])
+        self.assertEqual([f['rule'] for f in style.downgrade(v2_record(), v1_record())], ['schema-downgrade'])
+        self.assertEqual(style.downgrade(v1_record(), v2_record()), [])
 
     def test_changed_record_is_compared_with_its_committed_bytes(self):
         records, _ = registry.load_records()
         path = str(registry.record_path(records[0]).relative_to(registry.ROOT))
-        # Growth is measured against the committed bytes at the base revision.
         committed = json.loads(research.subprocess.check_output(['git', 'show', f'HEAD:{path}'], cwd=registry.ROOT))
-        if committed.get('schema_version') != 1:
-            self.skipTest('first record already migrated')
         record = dict(copy.deepcopy(committed), _record_path=path)
         self.assertEqual(research.ratchet([record], 'HEAD', {path}), [])
-        record['validation_scope'] = {k: v + ' Another receipt paragraph, appended for this round of checks and its receipt.' for k, v in committed['validation_scope'].items()}
-        found = research.ratchet([record], 'HEAD', {path})
-        self.assertEqual({(f['field'], f['rule'], f['severity']) for f in found}, {('validation_scope', 'v1-growth', 'error')})
+        # Longer text is no finding.
+        record['validation_scope'] = {k: v + ' Another receipt paragraph, appended with its receipt.' * 10 for k, v in committed['validation_scope'].items()}
+        self.assertEqual(research.ratchet([record], 'HEAD', {path}), [])
+        if committed.get('schema_version') == 2:
+            record['schema_version'] = 1
+            found = research.ratchet([record], 'HEAD', {path})
+            self.assertEqual({(f['field'], f['rule'], f['severity']) for f in found}, {('schema_version', 'schema-downgrade', 'error')})
 
     def test_new_schema_1_record_is_a_warning(self):
         record = dict(v1_record(id='not-yet-committed-example'), _record_path='theories/becoming/results/records/not-yet-committed-example.json')
