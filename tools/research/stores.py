@@ -39,7 +39,7 @@ class Store:
     grain: str                      # 'record': one record per file; 'pass': one writer's folder, one record per line
     strict_skips: bool              # strict builds nothing from it except the train's views
     verbatim: bool = False          # never normalized
-    owner: str = ''                 # how a record's owner is read: 'read.json' (a pass's reader row), 'field:<name>', or ''
+    owner: str = ''                 # how a record's owner is read: 'read.json' (a pass's reader row), 'field:<name>' (JSON), 'front:<name>' (front matter), or ''
     link_base: str = ''             # the folder a record's relative links resolve from, where not its own
     notes: tuple = field(default_factory=tuple)
 
@@ -56,6 +56,15 @@ STORES = (
     Store('wisdom-checks', ('theories/becoming/results/wisdom/checks/*',), "a second reader's verdicts", 'pass',
           strict_skips=True, owner='field:owner'),
     Store('wisdom-registry', ('theories/becoming/results/wisdom/registry.json',), 'closed lists', 'record', strict_skips=True),
+    # The work board (row NS, stage 1): one file per open row and per Queue clause; the page is a view of them
+    # (tools/research/board.py). Links in every board file are written relative to the page's folder, _process/.
+    Store('board-rows', ('_process/board/rows/*.md', '_process/board/closed/*.md'), 'board row', 'record',
+          strict_skips=True, owner='front:item', link_base='_process'),
+    Store('board-queue', ('_process/board/queue/*.md', '_process/board/queue/archive/*.md'), 'Queue clause', 'record',
+          strict_skips=True, link_base='_process',
+          notes=('the lander turns its clause from head to landed; tools/research/board.py check keeps the rest',)),
+    Store('board-pages', ('_process/board/*.md',), "the board page's prose", 'record', strict_skips=True,
+          link_base='_process'),
 )
 ROW = re.compile(r'^\s*(?:claim\s+)?row\s+([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*)\b', re.I)
 
@@ -106,6 +115,12 @@ def owner_of(path, root=ROOT, rev=None):
             d = {}
         m = re.match(r'r-([a-z][a-z0-9]*)-', str(d.get('id') or ''))     # the pass id names its row: r-<row>-<slug>
         return d.get('owner') or (m.group(1).upper() if m else None) or _row_of(str(d.get('reader') or ''))
+    if s.owner.startswith('front:'):
+        body = read(path)
+        if not body or not body.startswith('---\n') or '\n---\n' not in body:
+            return None
+        head = body[4:body.index('\n---\n')]
+        return next((line.split(': ', 1)[1] for line in head.splitlines() if line.startswith(s.owner[6:] + ': ')), None)
     if s.owner.startswith('field:'):
         body = read(path)
         try:
