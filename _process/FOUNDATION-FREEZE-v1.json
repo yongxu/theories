@@ -163,13 +163,13 @@
         "expected_core_receipt_utc": "20261130T154309.281776Z"
       },
       "tier_b": {
-        "expected_entries": 48,
+        "expected_entries": 51,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 46,
+        "expected_mathlib_entries": 49,
         "expected_non_mathlib_entries": 2,
         "require_unified_toolchain": true,
         "expected_layers": {
-          "L0-universal": 11,
+          "L0-universal": 14,
           "L1-L3-constructive": 5,
           "L2-continuous": 13,
           "L3-operator": 1,

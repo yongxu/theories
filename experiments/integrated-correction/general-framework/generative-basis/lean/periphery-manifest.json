@@ -552,6 +552,48 @@
       "record": "pairwise-tables-and-independent-generating-points"
     },
     {
+      "module": "LayerJoins.DualClosed",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/DualClosed.lean",
+      "receipt": "layer-joins/dual-closed-verification.json",
+      "checker": "layer-joins/check_dual_closed.py",
+      "record": "pairwise-tables-and-independent-generating-points"
+    },
+    {
+      "module": "LayerJoins.ClosedCones",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/ClosedCones.lean",
+      "receipt": "layer-joins/closed-cones-verification.json",
+      "checker": "layer-joins/check_closed_cones.py",
+      "record": "pairwise-tables-and-independent-generating-points"
+    },
+    {
+      "module": "LayerJoins.DiscCone",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/DiscCone.lean",
+      "receipt": "layer-joins/disc-cone-verification.json",
+      "checker": "layer-joins/check_disc_cone.py",
+      "record": "pairwise-tables-and-independent-generating-points"
+    },
+    {
       "module": "GenerativeViability",
       "region": "knowing",
       "layer": "L1-L3-constructive",
