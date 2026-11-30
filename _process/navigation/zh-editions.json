@@ -15,9 +15,10 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-30",
-   "english": "c85ac798dace1b03cae2763c63f0bc782e74315a1e8c4e6be053e90b44ba18e3",
+   "english": "9d9a8a8243d67e1c7c6b4bd203817533ded86d41962940a5da8c255d29db19f2",
    "chinese": "62972343ef36e2cb19138085b752a7490e36b17fb9454dec64e92dcfb5508b15",
-   "english_commit": "2861b2a704"
+   "english_commit": "105dd8729d",
+   "unchanged": "the English now names GenerativeViability.CoRegulationAndNetworks, the module the co-regulation theorem moved to on 30 November 2026; the Chinese names no module there"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
