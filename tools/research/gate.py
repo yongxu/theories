@@ -404,8 +404,12 @@ CHECKS: tuple[Check, ...] = (
            'tools/research/wisdom.py', 'tools/research/stores.py'), added=True,
           note="row WS's wisdom store: passes, ids unique across passes, links resolving, stored texts verbatim by their "
                'named decoder, languages and scripts against the ISO tables; seconds'),
-    Check('board', (*PY, 'tools/research/gate.py', 'board'), (BOARD,),
-          note='the board parses, its Queue line loses nothing but the head clause, it does not shrink sharply'),
+    # Before row NS's cut-over the board is one tracked page; after it, files under _process/board/ and an untracked
+    # view (tools/research/board.py). Both reads are optional, so neither state is a stale rule.
+    Check('board', (*PY, 'tools/research/gate.py', 'board'), ('?' + BOARD, '?_process/board/**'),
+          note='the board: its files parse and assemble into the page; a row leaves only to closed/, a clause is never '
+               'deleted and a landed one never changes; each commit changes only its own row; before the cut-over, '
+               'the one page and its Queue line'),
     Check('frozen', (*PY, 'tools/research/gate.py', 'frozen'), (), derived='frozen_paths',
           note='every frozen file is the bytes its manifest names; nothing a pin froze has changed'),
     Check('receipt', (*PY, 'tools/research/gate.py', 'receipt'), (LEAN + '/**',),
@@ -626,7 +630,7 @@ def plan(base='main', checks=CHECKS, train=()) -> dict:
     before = [{'step': s.name, 'command': s.command, 'note': s.note} for s in STEPS
               if ((s.follows in selected) if s.follows else any(matches(p, s.reads) or not placed(p) for _, p in changed))
               or (s.when and globals()[s.when](start, changed))]
-    board_only = bool(changed) and all(p == BOARD for _, p in changed)
+    board_only = bool(changed) and all(p == BOARD or p.startswith('_process/board/') for _, p in changed)
     return {'base': base, 'changed': len(changed), 'unplaced': [p for _, p in changed if not placed(p)][:20],
             'board_only': board_only, 'stale_rules': stale_rules(checks), 'before_the_gate': before,
             'selected': selected, 'skipped': [c.name for c in checks if c.name not in selected],
@@ -1627,7 +1631,8 @@ def main(argv=None):
     elif args.command == 'restated':
         result, code = restated(args.base), 0
     elif args.command == 'board':
-        result = board_check(args.base)
+        from tools.research import board
+        result = board.check(args.base) if board.Files(ROOT, 'HEAD').exists() else board_check(args.base)
         code = 1 if result['errors'] else 0
     elif args.command == 'frozen':
         result = frozen_check(args.base, args.all)

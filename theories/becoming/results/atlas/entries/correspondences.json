@@ -21656,7 +21656,7 @@
   "relation": "scope",
   "agreement_of": null,
   "reading": {
-   "en": "The account has one exact form of this: count as a perfect pairing of units. Balance is represented on the grammar, 'represented and not derived', and near-definitional under the full relation. Beyond that the World's amounts are not read: 08 concedes that no reading of its selected relations gives the count. So a form of the claim holds for equal counts, and stops at amounts until that sort is derived."
+   "en": "The account has one exact form of this: count as a perfect pairing of units. Balance is represented on the grammar, 'represented and not derived', and near-definitional under the full relation. Beyond that the World's amounts are not read: 08 concedes that no reading of its selected relations gives the count. So a form of the claim holds for equal counts, and stops at amounts until the counts are fixed by relations independent of them."
   },
   "targets": [
    {
@@ -21678,7 +21678,7 @@
    {
     "anchor": "theories/becoming/chapters/08-METHOD.md#what-would-defeat-the-reading",
     "says": {
-     "en": "「The World's amounts are not: no reading of its selected relations gives the count (`World.standing_not_read`), and balance is represented, not derived」. 「Until that sort is derived from relations, this is conceded there.」"
+     "en": "「The World's amounts are not: no reading of its selected relations gives the count (`World.standing_not_read`), and balance is represented, not derived」. 「Until the counts are fixed by relations independent of them, and balance derived, this is conceded there.」"
     },
     "role": "limit"
    }
@@ -44412,7 +44412,7 @@
     "record": "amounts-by-unit-matchings",
     "anchor": "theories/becoming/chapters/01-ROOT.md#r-amounts-by-unit-matchings",
     "says": {
-     "en": "Theorem (Flow and Web; the grammar's pairing): 'Amounts, the root's second sort: balance represented by selected unit matchings, not derived.'"
+     "en": "Theorem (Flow and Web; the grammar's pairing): 'Amounts, counted in a supplied unit: balance represented by selected unit matchings, not derived.'"
     },
     "role": "neighbour"
    },
@@ -45504,7 +45504,7 @@
   "relation": "divergence",
   "agreement_of": null,
   "reading": {
-   "en": "The account refuses the blur by method: conditions are not silently amounts, and amounts are a second sort its relations do not give, which is conceded. The source's later split of conserved custody from issued authority moves nearer this, without saying why. On what blending would do, a currency with voting weight has the form of influence eroding correction in the market model: there the floor is kept only where the margin allows. One periphery model."
+   "en": "The account refuses the blur by method: conditions are not silently amounts, and amounts are numbers its selected relations do not give, which is conceded. The source's later split of conserved custody from issued authority moves nearer this, without saying why. On what blending would do, a currency with voting weight has the form of influence eroding correction in the market model: there the floor is kept only where the margin allows. One periphery model."
   },
   "targets": [
    {
@@ -45517,7 +45517,7 @@
    {
     "anchor": "theories/becoming/chapters/08-METHOD.md#what-would-defeat-the-reading",
     "says": {
-     "en": "Thesis, argued: 'The World's amounts are not: no reading of its selected relations gives the count (`World.standing_not_read`), and balance is represented, not derived'; 'Until that sort is derived from relations, this is conceded there.'"
+     "en": "Thesis, argued: 'The World's amounts are not: no reading of its selected relations gives the count (`World.standing_not_read`), and balance is represented, not derived'; 'Until the counts are fixed by relations independent of them, and balance derived, this is conceded there.'"
     },
     "role": "carries"
    },
@@ -46321,7 +46321,7 @@
   "relation": "agreement",
   "agreement_of": "thesis-or-method",
   "reading": {
-   "en": "The same honesty has a count here: each central declaration is placed once against the root's edge, most at a named distance with a reason, and amounts are named as the root's second sort. Form shared: what does not reduce is named where it stands. They part at the seam: the source hides specialization below one author surface and counts that no defect; the account states each assumption where a law depends on it."
+   "en": "The same honesty has a count here: each central declaration is placed once against the root's edge, most at a named distance with a reason, and amounts are named as numbers the model holds beside its relations. Form shared: what does not reduce is named where it stands. They part at the seam: the source hides specialization below one author surface and counts that no defect; the account states each assumption where a law depends on it."
   },
   "targets": [
    {
@@ -46336,7 +46336,7 @@
     "record": "amounts-by-unit-matchings",
     "anchor": "theories/becoming/chapters/01-ROOT.md#r-amounts-by-unit-matchings",
     "says": {
-     "en": "Theorem (Flow and Web): 'Amounts, the root's second sort'."
+     "en": "Theorem (Flow and Web): 'Amounts, counted in a supplied unit'."
     },
     "role": "neighbour"
    },
