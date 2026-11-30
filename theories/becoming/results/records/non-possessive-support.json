@@ -55,13 +55,13 @@
       ]
     },
     {
-      "en": "L2/L3 facts beside the L1 laws, recorded in generative-viability-core: the ContinuousFEPBridge 1/8 coarse-defect wall, free-energy cone and two-world wall (refined_macro_kernel_certifies_viability, variational_burden_freeEnergy_and_cone_iff, two_world_exteroceptive_wall, recorded in generative-viability-core); the Pauli probe burden increase and commuting widening (incompatible_probe_raises_l3_burden, operational_widening_qubit_witness, recorded in generative-viability-core).",
+      "en": "L2/L3 facts beside the L1 laws, recorded in generative-viability-core: the ContinuousFEPBridge 1/8 coarse-defect wall, free-energy cone and two-world wall (refined_macro_kernel_certifies_viability, variational_burden_freeEnergy_and_cone_iff, two_world_exteroceptive_wall); the Pauli probe burden increase and commuting widening (incompatible_probe_raises_l3_burden, operational_widening_qubit_witness).",
       "declarations": []
     }
   ],
   "hypotheses": [
     {
-      "en": "GenerativeViability.NonPossessiveSupport imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms across all 33 theorems and 66 declarations."
+      "en": "GenerativeViability.NonPossessiveSupport imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms across all 32 theorems and 65 declarations."
     },
     {
       "en": "Discrete steps, natural-number reserves, draws, and periods in L1, real-valued population shares and finite-support distributions in L2, and finite-dimensional Type I matrix subalgebras in L3."

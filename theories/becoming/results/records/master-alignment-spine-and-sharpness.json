@@ -9,7 +9,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-29T14:01:00+00:00",
   "statement": {
-    "en": "Horizontal OpenComposition of EndogenousTurning, UnifiedDrawdown, and ScopeDynamics preserves exposed and hidden viability and modular replacement; lax transfer covers decoupled products only. Beside them: ReadsOnlyDynamics non-entailment, eleven CE01-CE10, CE14 sharpness witnesses and WaterTank."
+    "en": "Horizontal OpenComposition of EndogenousTurning, UnifiedDrawdown, and ScopeDynamics preserves exposed and hidden viability and modular replacement; lax transfer covers decoupled products only. Beside them: ReadsOnlyDynamics non-entailment, eleven hypothesis-dropping counter-models (CE01a, CE01b, CE02-CE04, CE05b, CE08a, CE08b, CE09, CE10, CE14) and WaterTank."
   },
   "laws": [
     {

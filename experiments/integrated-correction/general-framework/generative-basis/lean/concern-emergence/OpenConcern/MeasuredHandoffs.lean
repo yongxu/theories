@@ -8,8 +8,8 @@ import Mathlib.Tactic
 # Measured reserve handoffs (`OpenConcern.MeasuredHandoffs`)
 
 29 November 2026; moved here from `OpenConcern.ReplicatorThresholds` on 30 November 2026 (row NPF),
-statements and proofs unchanged. `L2` (over `ℝ`, Mathlib), importing `OpenConcern.Core` for
-`ConcernStage` and `ConcernPullback`.
+statements and proofs unchanged; their full names are now `OpenConcern.MeasuredHandoffs.*`.
+`L2` (over `ℝ`, Mathlib), importing `OpenConcern.Core` for `ConcernStage` and `ConcernPullback`.
 
 Inflow and switch draw are physical amounts allocated to one entity. The meter has a separate
 error bound. All floor conclusions concern the true reserve. It proves:

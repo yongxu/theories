@@ -243,7 +243,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
       "detail": {
-        "en": "20 localized negative semantic tamper witnesses (T1–T20) paired with 5/5 module + 4/4 probe positive controls and 18/18 proof-body Rule 9 checks verifying proj_source, headroom cone, non-sealing, diagonal negation, carrier sharpness, congruence, guard invariance, W1 partition uniqueness ceiling, fast contraction, leakage slack, tower-native Pauli disturbance scale, L3 branching, and the hypotheses of the core not_entails schemas (inhabitation, Independent) reject when weakened."
+        "en": "20 localized negative semantic tamper witnesses (T1–T20) paired with 5/5 module + 6/6 probe positive controls and 13/13 proof-body Rule 9 checks (this branch's suite lists; the receipt has not been rerun) verifying proj_source, headroom cone, non-sealing, diagonal negation, carrier sharpness, congruence, guard invariance, W1 partition uniqueness ceiling, fast contraction, leakage slack, tower-native Pauli disturbance scale, L3 branching, and the hypotheses of the core not_entails schemas (inhabitation, Independent) reject when weakened."
       }
     },
     {
