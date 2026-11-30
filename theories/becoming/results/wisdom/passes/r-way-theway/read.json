@@ -1,0 +1,44 @@
+{
+ "id": "r-way-theway",
+ "reader": "Claude (Fable 5.2), a Claude session of 27-30 November 2026 in /Users/ren/theories, at Ren's word of 30 November 2026 (\"Please go ahead\", to: do the sentence-by-sentence reading and hand it to row WS as one pass)",
+ "date": "2026-11-30",
+ "scope": "THEWAY.md (repository root, tracked, sha256 d8ed82b61ff4d98865a165307bfb033e80a0b09b084789ff5d4de0b7fe516680), read as the project's own text under system lineage/theway: 19 of its sentences, the core teachings, each read against the laws in the result records. Lines 1-5 are Ren's framing; lines 7-165 are the reply of his personal agent, AI-written, of which he says it understands exactly what he sees. His own spoken words (line 3 announces them) are not in the file.",
+ "method": "Each saying cut from the file by line and checked as a verbatim substring (build_pass.py). Candidate laws found by meaning over the statements of all 646 records on main at a5a9623458, then read in their statements, laws and limits; each link decided by the four steps of row WS's relation definitions, version 2. A law about a particular structure was not linked to a general saying (step 1). The four classical lines at 149-155 are coined in the file and are not sayings. No Lean was run. Second read: every link read blind by a reader who wrote none (Claude Opus), under a rule frozen before it read (second-read/RULE.md): 13 of 19 agree, 0 near, 6 disagree, 0 cannot judge; agree or near 68.4% of judged, below the 85% the store asks, so the pass as first read did not qualify on the second read. Revised the same day: five links take the second reader's relation or law after its law was read (quality-of-relation, mutual-generation, scales-differ, cancer, society-and-ecology); one is kept against it with the reason (complexity-without-fragility). The first reading is kept unchanged in pass-as-first-read/. The revised pass has not been read blind.",
+ "absent": [
+  "a law in which harmony or plurality is a notion: searched harmony, plurality, sameness, uniformity, homogenization, fragmentation; the stock states keeping, widening, relation held by a whole, selection within and among groups, and has no definition of either word; so line 23, which says what harmony is, has no counterpart (the second reader's finding)",
+  "a law stating that difference among parts makes a relation or a lasting possible (line 25): nearest non-possessive-generative-coupling-and-love-field law 3 (finite partitions) and a-rule-read-with-or-against-its-share; row EV18's Becoming.WhatLasts is on a payload branch, not a record",
+  "a law stating 和实生物 (a relation among different kinds brings new things into being): the crosswalk's checked entry says no law gives sameness ending generation",
+  "a law stating how a whole first forms from parts that differ (line 41): searched forming, emerging, first coming to live as one; separation-loses-the-relation says a relation forms only by joint action; stronger-arrangement-formed-by-reconfiguration forms from a supplied repertoire",
+  "a law relating complexity to fragility (line 138): nearest coupled-webs (an end passes down every chain of total dependence), which the second reader read as its law with low confidence",
+  "a law of composition across substrates of different kinds (lines 45-47): KERNEL.md §2.3 names it as not yet proved",
+  "what-can-be-born-next (two readings of a range reverse on causal-set growth, no strict order holds both) was considered for the claim that harmony and plurality cannot be reduced to one, and not linked: its statement is about causal-set growth, a particular structure"
+ ],
+ "summary": {
+  "en": "19 sayings of THEWAY.md, 19 links: 12 divergence, 3 scope, 4 no-counterpart; no agreement and no contrary reading. Read blind by a second reader, 13 of 19 first readings stood; five were re-made on its verdict and one kept against it. Harmony and plurality are notions of no law: what harmony is, that plurality enables it, that 和 generates, and complexity against fragility have no counterpart. Where THEWAY describes a case (parts well answered to one another lowering what they depend on, a whole that is many at another level, a reading from within one boundary) it states part of a law. Everywhere else it speaks to matters the laws are about (where the possible grows, what keeping widening is, that continued change needs openness, what every weighting shares, what the dynamics alone settle) and adds what they do not carry: a source (harmony and plurality generating each other), a command, a direction, a value.",
+  "zh": "THEWAY.md 之说法19条，链接19条：相异12、范围3、无对应4；无相合，无相反之读。经第二读者盲读，初读19条中13条成立；5条依其判定改链，1条存异而保留。「和」与「异」非任何律之概念：何为和、异使和成为可能、和能生物、复杂而不脆弱，四者无对应。凡 THEWAY 描述一事之处（彼此相应之诸部分降低其所依之条件、一层之整体于另一层为多、于一界之内而读），皆陈述某律之一部分。其余各处，皆谈及诸律所关涉之事（可能者于何处增长、持续扩大为何、持续变化需开放、每一加权所共者、单凭动力学所能定者），而所增者为律所不承载：一个来源（和与异相生）、一个命令、一个方向、一个价值。"
+ },
+ "recheck": [
+  {
+   "saying": "s-lineage-theway-he-is-generative",
+   "why": "re-read against row EV18's record once Becoming.WhatLasts lands (singleton_stock_bound, lasting_composition_plural_loop): 同则不继 may then be scope"
+  },
+  {
+   "saying": "s-lineage-theway-plurality-enables",
+   "why": "re-read against row EV18's record once it is live"
+  },
+  {
+   "saying": "s-lineage-theway-whole-and-plurality",
+   "why": "re-read against row KJ round 3's tree law once it lands, in place of the depth-2 sealed-cluster sentence"
+  },
+  {
+   "saying": "s-lineage-theway-no-optimal-path",
+   "why": "divergence or contrary-reading turns on whether 'the space of possibilities' is the whole possible or the possible relative to what is held"
+  }
+ ],
+ "notes": [
+  "no board row was written for this pass; it was read as a draft under tmp/ and handed to row WS, who names where it lands (row WAY holds THEWAY.md)",
+  "lines not read as sayings: 7 (the opening pair, said more fully at 11), 47 (no final level), 53-67 (the three kinds of balance, kept as a term), 75, 109, 123 (道 as neither destination nor single trajectory), 127-139 except 138, 143, 149-159 (coined classical lines and their renderings), 163",
+  "checked is true on the 13 links the blind second reader agreed with and on the five whose relation or law was taken from its verdict; false on the one kept against it",
+  "the second reader found the definitions silent on three points: a named law that speaks thinly beside another that speaks more exactly; possibility claims ('can') against universal ones; a saying's own key notion that no law defines, used both as a case-naming word and as the claim"
+ ]
+}
