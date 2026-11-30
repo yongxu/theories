@@ -60,10 +60,13 @@ brings every configuration onto a cycle (`OntoCycles T N`). An idempotent scale 
   (`classical_decaying_iff`).
 * **Its peripheral part and stable set.** At the scale, the classical channel's peripheral part is
   exactly what `j + 1` steps of its dual map fix (`classical_peripheral_iff_fixed`): the diagonal
-  matrices of the functions `f` with `f ∘ T^[j + 1] = f` (`classical_peripheral_iff_diagonal`).
+  matrices of the functions `f` with `f ∘ T^[j + 1] = f` (`classical_peripheral_iff_diagonal`),
+  which are the functions read after the scale, `s ↦ g (T^[m + 1] s)`
+  (`classical_peripheral_iff_after_scale`).
   Its stable set is exactly the matrices whose column at each configuration in the range of `T`
-  vanishes off the diagonal (`classical_stable_iff`, from `classical_gap_eq_zero_iff`). So the
-  stable set is the peripheral part exactly where `T` is onto
+  vanishes off the diagonal (`classical_stable_iff`, from `classical_gap_eq_zero_iff`), and it
+  holds the peripheral part (`classical_peripheral_le_stable`). The stable set is the peripheral
+  part exactly where `T` is onto
   (`classical_stable_eq_peripheral_iff`); on a finite space that is where every configuration
   returns (`classical_stable_eq_peripheral_iff_returns`), and exactly where the classical channel
   has a faithful invariant state (`classical_faithful_state_iff`).
@@ -652,6 +655,39 @@ theorem classical_peripheral_iff_diagonal {T : S → S} {m j : ℕ}
     funext s
     rw [diagonal_apply_eq, hf]
 
+/-- **The classical channel's peripheral part, read after the scale.** At an idempotent scale
+`m + 1` with least period `j + 1` on the core, a matrix lies in the peripheral part exactly where
+it is the diagonal matrix of `s ↦ g (T^[m + 1] s)` for some `g`: a function read after the `m + 1`
+steps that bring every configuration onto a cycle. -/
+theorem classical_peripheral_iff_after_scale {T : S → S} {m j : ℕ}
+    (scale : IdempotentScale T (m + 1)) (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1))
+    (A : Matrix S S ℂ) :
+    A ∈ peripheral (classicalChannel T) ↔
+      ∃ g : S → ℂ, A = diagonal fun s => g (T^[m + 1] s) := by
+  rw [classical_peripheral_iff_diagonal scale least]
+  have fix : ∀ y, Law.Returns T y → T^[j + 1] y = y :=
+    (periodOf_core_iff_returns scale (j + 1)).mp least.2.1
+  constructor
+  · rintro ⟨f, rfl, hf⟩
+    have many : ∀ n s, f (T^[(j + 1) * n] s) = f s := by
+      intro n
+      induction n with
+      | zero => intro s; rfl
+      | succ n ih =>
+        intro s
+        rw [Nat.mul_succ, add_comm, iterate_add_apply, hf, ih]
+    refine ⟨fun y => f (T^[(j + 1) * (m + 1) - (m + 1)] y), ?_⟩
+    congr 1
+    funext s
+    show f s = f (T^[(j + 1) * (m + 1) - (m + 1)] (T^[m + 1] s))
+    have le : m + 1 ≤ (j + 1) * (m + 1) := Nat.le_mul_of_pos_left (m + 1) (Nat.succ_pos j)
+    rw [← iterate_add_apply, Nat.sub_add_cancel le, many]
+  · rintro ⟨g, rfl⟩
+    refine ⟨fun s => g (T^[m + 1] s), rfl, fun s => ?_⟩
+    show g (T^[m + 1] (T^[j + 1] s)) = g (T^[m + 1] s)
+    rw [← iterate_add_apply, add_comm, iterate_add_apply,
+      fix _ (returns_iff_mem_periodicPts.mpr (ontoCycles_of_scale scale s))]
+
 /-- **The classical channel's zero-gap set.** The gap of the classical channel's dual map vanishes
 at a matrix exactly where the matrix's column at each configuration in the range of `T` vanishes
 off the diagonal: `A u (T s) = 0` whenever `u ≠ T s`. -/
@@ -698,6 +734,21 @@ theorem classical_stable_iff (T : S → S) (A : Matrix S S ℂ) :
       intro s u hu
       exact diagonal_apply_ne _ hu
 
+/-- **The peripheral part lies in the stable set**, for every law on a finite space with decided
+equality: a peripheral matrix is diagonal, and a diagonal matrix's columns vanish off the diagonal.
+With `classical_stable_eq_peripheral_iff`, where `T` is not onto the stable set is strictly
+larger. -/
+theorem classical_peripheral_le_stable (T : S → S) :
+    peripheral (classicalChannel T) ≤
+      Subalgebra.toSubmodule (stableZeroGap (classicalChannel T)) := by
+  obtain ⟨m, j, scale, -, -, -, least, -⟩ := finite_residue_period T
+  intro A hA
+  obtain ⟨f, rfl, -⟩ := (classical_peripheral_iff_diagonal scale least A).mp hA
+  show diagonal f ∈ stableZeroGap (classicalChannel T)
+  rw [classical_stable_iff]
+  intro s u hu
+  exact diagonal_apply_ne _ hu
+
 /-- **The stable set is the peripheral part exactly where the law is onto.** On a finite space
 with decided equality, the classical channel's stable set and its peripheral part are the same
 subspace exactly where `T` is onto; on a finite space that is where every configuration returns
@@ -741,12 +792,7 @@ theorem classical_stable_eq_peripheral_iff (T : S → S) :
           exact hs s u huv
       · show A (T^[j + 1] s) (T^[j + 1] s) = A s s
         rw [ret]
-    · intro A hA
-      obtain ⟨f, rfl, -⟩ := (periph A).mp hA
-      show diagonal f ∈ stableZeroGap (classicalChannel T)
-      rw [classical_stable_iff]
-      intro s u hu
-      exact diagonal_apply_ne _ hu
+    · exact classical_peripheral_le_stable T
 
 /-- **The stable set is the peripheral part exactly where every configuration returns**, on a
 finite space with decided equality: there being onto, being one-to-one and every configuration
