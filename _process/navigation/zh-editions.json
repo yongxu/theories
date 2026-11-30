@@ -21,9 +21,10 @@
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "3ceff2ef796f3f75815d539801d16849cfa3274731a83d815b2f4b83ec51e1de",
+   "english": "ff2495380b969a4ee2fa1e723e9a722aa9818ca2fd2bf731fcf1d323cdcf9562",
    "chinese": "53fae52c04b0de100cf9957a1cc85bfd17c26ce2eb2080cb74c44c87813a7fc7",
-   "english_commit": "23ccb01586"
+   "english_commit": "a0b874163f",
+   "unchanged": "the English states its computed reading time, 23 to 31 minutes; the Chinese edition states its own"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
