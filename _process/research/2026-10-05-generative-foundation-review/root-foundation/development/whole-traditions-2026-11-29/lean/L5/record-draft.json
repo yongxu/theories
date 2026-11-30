@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "id": "when-two-periodic-readings-meet",
+  "title": {
+    "en": "When two periodic readings meet"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "statement": {
+    "en": "For two positive periods counted from zero, in-range phases meet exactly when they agree modulo the greatest common divisor. Each attainable pair occurs once in every block of L consecutive steps, where L is the least common multiple and the first positive return to the starting pair."
+  },
+  "laws": [
+    {
+      "en": "Some step has both prescribed phases exactly when their remainders modulo the greatest common divisor of the periods are equal.",
+      "declarations": [
+        "Becoming.TwoCycles.phases_meet_iff"
+      ]
+    },
+    {
+      "en": "Two steps have the same pair of readings exactly when they have the same remainder modulo the least common multiple of the periods.",
+      "declarations": [
+        "Becoming.TwoCycles.same_phases_iff_same_mod_lcm"
+      ]
+    },
+    {
+      "en": "Starting at any step, a window of length equal to the least common multiple contains exactly one occurrence of each jointly attainable pair.",
+      "declarations": [
+        "Becoming.TwoCycles.unique_hit_in_lcm_window"
+      ]
+    },
+    {
+      "en": "The least common multiple is positive, gives zero on both readings, and is at most every positive step that gives zero on both.",
+      "declarations": [
+        "Becoming.TwoCycles.first_joint_return"
+      ]
+    },
+    {
+      "en": "For periods 260 and 365, the first positive return to the starting pair is at step 18,980.",
+      "declarations": [
+        "Becoming.TwoCycles.first_return_260_365"
+      ]
+    },
+    {
+      "en": "No step has phase 0 modulo 260 and phase 1 modulo 365.",
+      "declarations": [
+        "Becoming.TwoCycles.zero_one_never_meet_260_365"
+      ]
+    },
+    {
+      "en": "For periods 10 and 12, the first positive return to the starting pair is at step 60.",
+      "declarations": [
+        "Becoming.TwoCycles.first_return_10_12"
+      ]
+    },
+    {
+      "en": "A phase below 10 and a phase below 12 occur together exactly when both are even or both are odd.",
+      "declarations": [
+        "Becoming.TwoCycles.phases_meet_10_12_iff_parity"
+      ]
+    },
+    {
+      "en": "Of the 120 ordered index pairs for periods 10 and 12, exactly 60 pass the equal-parity test.",
+      "declarations": [
+        "Becoming.TwoCycles.sixty_of_120_pairs_agree_in_parity"
+      ]
+    },
+    {
+      "en": "For periods 2 and 3, every pair of in-range phases occurs within six consecutive steps from any start.",
+      "declarations": [
+        "Becoming.TwoCycles.two_three_hit_from"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Time is a natural-number tick counted from a common zero. Each observation advances by one tick. The two periods are positive whole numbers, and each reading is the tick’s remainder modulo its period."
+    },
+    {
+      "en": "For the phase criterion, each requested phase is a natural number strictly below its own period. The window theorem assumes that some step has the requested pair and allows any natural starting step. A window includes its start and excludes its right endpoint."
+    },
+    {
+      "en": "The skipped-tick witnesses use periods 2 and 3. Observed step zero reads tick zero, and each positive observed step reads the tick one greater than its step number."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Without one tick per step, the least common multiple need not be the first return: skipping tick one makes the initial pair recur at observed step five, and at step six the period-two reading differs from its initial value.",
+      "kind": "non-implication",
+      "witness": "Becoming.TwoCycles.skipping_one_tick_breaks_six_step_return"
+    },
+    {
+      "en": "Without one tick per step, each attained pair need not occur in every window: with the same skipped tick, the pair (1,1) is absent from observed steps zero through five and appears at step six.",
+      "kind": "non-implication",
+      "witness": "Becoming.TwoCycles.skipping_one_tick_misses_first_window"
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "counterexamples": [],
+  "validation_scope": {
+    "en": "Lean checked all twelve public theorems of the signed module in a focused scratch build with an empty axiom report. The parity count enumerates all 120 index pairs. The build result is recorded in the lane note."
+  },
+  "next_delta": {
+    "en": "Characterize which phase tuples occur together for a finite list of positive periods and how often each tuple recurs."
+  },
+  "correspondence": {
+    "en": "Reading. Quiriguá Stela C records the paired date 4 Ajaw 8 Kumk’u alongside a Long Count. Reading Tzolk’in and Haab labels as uninterrupted counts of 260 and 365 days gives the Calendar Round’s first joint return after 18,980 days. The phase-zero and phase-one exclusion uses indices measured from a chosen common origin. [Quiriguá Stela C, A3–A8 and B14–B15](https://maya.nmai.si.edu/sites/default/files/resources/Quirigua%20Stela%20C%20Deciphered.pdf) · [The Maya Calendar System, pp. 8–10](https://maya.nmai.si.edu/sites/default/files/resources/The%20Maya%20Calendar%20System.pdf)"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TwoCycles.lean",
+  "aliases": [
+    "Becoming.TwoCycles.phases_meet_iff",
+    "Becoming.TwoCycles.same_phases_iff_same_mod_lcm",
+    "Becoming.TwoCycles.first_joint_return",
+    "Becoming.TwoCycles.unique_hit_in_lcm_window"
+  ],
+  "dependencies": [],
+  "related": [
+    {
+      "id": "one-reader-several-conditions",
+      "detail": {
+        "en": "The scheduling result bounds how often one reader can visit several conditions. Here two periodic readings are taken at every tick, and their joint recurrence is exact."
+      }
+    },
+    {
+      "id": "selection-when-the-lumping-changes",
+      "detail": {
+        "en": "Combining readings can distinguish steps that either reading alone merges. For two periodic readings, equality modulo the least common multiple describes exactly which steps the pair still merges."
+      }
+    }
+  ],
+  "references": [
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TwoCycles.lean",
+      "sha256": "28c81e64ebed6e1d5c3a27293fc65c2ada51fd4cf96ca533b12a74da97bc2a6d",
+      "declarations": [
+        "Becoming.TwoCycles.phases_meet_iff",
+        "Becoming.TwoCycles.same_phases_iff_same_mod_lcm",
+        "Becoming.TwoCycles.first_joint_return",
+        "Becoming.TwoCycles.unique_hit_in_lcm_window",
+        "Becoming.TwoCycles.first_return_260_365",
+        "Becoming.TwoCycles.zero_one_never_meet_260_365",
+        "Becoming.TwoCycles.first_return_10_12",
+        "Becoming.TwoCycles.phases_meet_10_12_iff_parity",
+        "Becoming.TwoCycles.sixty_of_120_pairs_agree_in_parity",
+        "Becoming.TwoCycles.two_three_hit_from",
+        "Becoming.TwoCycles.skipping_one_tick_breaks_six_step_return",
+        "Becoming.TwoCycles.skipping_one_tick_misses_first_window"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean",
+      "sha256": "158b265796c3b438d8331633057b6f978e11f966f0c3a3f6cc44b434a25a0ca4",
+      "declarations": [
+        "Becoming.CoreHelpers.div_mod_decomp",
+        "Becoming.CoreHelpers.div_mul_add_rem",
+        "Becoming.CoreHelpers.ite_neg'",
+        "Becoming.CoreHelpers.mod_add_self",
+        "Becoming.CoreHelpers.mod_eq_self_of_lt",
+        "Becoming.CoreHelpers.mul_add_nat"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "declarations": [
+        "Becoming.add_mul_split",
+        "Becoming.exists_add_of_le",
+        "Becoming.mul_assoc_nat",
+        "Becoming.mul_turn",
+        "Becoming.Naturals.add_sub_of_le",
+        "Becoming.Naturals.mul_right_comm"
+      ]
+    },
+    {
+      "role": "statement",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
+      "sha256": "7e07831d13a1b7cfc9a9558abd36f1477c111b3625cd0f86546be1c52043dcc5",
+      "declarations": [
+        "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from",
+        "Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap"
+      ]
+    },
+    {
+      "role": "provenance",
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/reads/unopened.md",
+      "sha256": "df5eac68bf52f338569aeacc32389b3e5a85e86cf04a32ac8b77a71d08724d49"
+    },
+    {
+      "role": "review",
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/lean/L5/NOTE.md",
+      "sha256": "17641e16af05d9555a1fc84e98b880e3ca6961fa77482439a072c2a5c51720b8"
+    }
+  ],
+  "history": [
+    {
+      "en": "Row WT, lane L5. Ren’s words are filed at sources/15-codex-theory-conversations/2026-11-29-whole-traditions-onto-the-map.md and sources/15-codex-theory-conversations/2026-11-30-long-horizon-elegant-outcome-finish.md. The 10/12 example is arithmetic only. The reading supplied no stored passage for a historical attribution."
+    },
+    {
+      "en": "TwoCycles imports CoreHelpers and uses its division and remainder lemmas and shared Prelude arithmetic. No scheduling or lumping record supplies a premise by proof term. The kernel’s six-step statement has no record of its own. Its scheduling neighbor supplies the family and chapter home."
+    },
+    {
+      "en": "Becoming.TwoCycles.two_three_hit_from applies Becoming.TwoCycles.phases_meet_iff at gcd one and Becoming.TwoCycles.unique_hit_in_lcm_window at lcm six. This derives the statement of Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap_from. The pending kernel fold can take this corollary at arbitrary start and at zero for Becoming.Kernel.FiniteCounting.coprime_phase_hits_overlap."
+    }
+  ]
+}

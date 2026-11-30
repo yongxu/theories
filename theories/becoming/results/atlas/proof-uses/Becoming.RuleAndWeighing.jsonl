@@ -1,0 +1,4 @@
+{"name": "Becoming.HoldingReadingFit.held_reading_gains_iff", "uses": ["Becoming.HeldForReading.cell_policy_iff", "Becoming.HoldingReadingFit.held_reading_gains_of_not_all_cells_match"]}
+{"name": "Becoming.HoldingReadingFit.held_reading_gains_of_not_all_cells_match", "uses": ["Becoming.HeldForReading.after_eq_after_iff", "Becoming.HeldForReading.after_le_after"]}
+{"name": "Becoming.InquiryReadingFit.common_to_rule_iff_choice", "uses": ["Becoming.GuardHorizon.uniform_policy_iff_common", "Becoming.«静之共应当且仅当遍»"]}
+{"name": "Becoming.InquiryReadingFit.inquiry_reply_iff", "uses": ["Becoming.GuardHorizon.fiber_of_uniform", "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible"]}

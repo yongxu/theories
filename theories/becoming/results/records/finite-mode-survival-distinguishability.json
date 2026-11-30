@@ -184,7 +184,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/survival-distinguishability/survival-distinguishability-verification.json",
       "role": "receipt",
-      "sha256": "cb1ad325d182879e8b52d0c9a9b9201922bcd34c0d27fc1dcd352ff806b9911b",
+      "sha256": "9663a17996aab88a525cfc8467c6c19e589fd59b379d417d78829da48e972008",
       "declarations": []
     }
   ],

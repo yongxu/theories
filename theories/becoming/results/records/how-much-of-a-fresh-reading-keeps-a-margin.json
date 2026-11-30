@@ -1,0 +1,217 @@
+{
+  "schema_version": 2,
+  "id": "how-much-of-a-fresh-reading-keeps-a-margin",
+  "title": {
+    "en": "How much of a fresh reading keeps a margin"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F11",
+  "reviewed_at_utc": "2026-11-30T06:37:45+00:00",
+  "statement": {
+    "en": "On a natural-valued course moving at most d per step, a mixture of r retained shares and f fresh shares of the new level preserves margin M from every estimate within it exactly when r·d ≤ f·M, for positive total weight."
+  },
+  "laws": [
+    {
+      "en": "With positive total weight, mixing r shares of the old estimate with f shares of the new level keeps every starting error at most M within M across every move of size at most d exactly when r·d ≤ f·M. With a positive starting denominator the bound persists over every finite stretch satisfying that inequality at each step.",
+      "declarations": [
+        "Becoming.FixedShareReading.mix_keeps_margin_iff",
+        "Becoming.FixedShareReading.after_within_margin"
+      ]
+    },
+    {
+      "en": "With p retained shares and one fresh share at each step, starting within p·d+C and moving at most d for n steps gives error at most p·d+C·(p/(p+1))ⁿ. Starting at estimate zero on x(j)=p·d+C+d·j attains equality at each n.",
+      "declarations": [
+        "Becoming.FixedShareReading.fixed_share_settles",
+        "Becoming.FixedShareReading.fixed_share_ramp_attains"
+      ]
+    },
+    {
+      "en": "If exact mixing leaves margin M between two offsets under step bound d, some crossing step has f·M < r·d. On a course with step bound d, with positive initial denominator and weight sums, if the error exceeds every bound arbitrarily late, then for every j and every tail some step on that tail has j·f < r.",
+      "declarations": [
+        "Becoming.FixedShareReading.leaving_margin_needs_small_share",
+        "Becoming.FixedShareReading.unbounded_error_needs_small_shares"
+      ]
+    },
+    {
+      "en": "Let nonnegative rational lag L satisfy L(n+1) ≥ r(n)·(L(n)+d)/(r(n)+f(n)) with d a positive natural and positive weight sums. If for every k, k·f(n) ≤ r(n) eventually, then L eventually exceeds and stays above each natural bound.",
+      "declarations": [
+        "Becoming.FadingReading.lag_escapes_of_fading_new_share"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The old estimate is a pair of natural counts with positive denominator when read as a fraction. Drift and margins are natural. At each update the target moves first, then the fresh term reads its new level."
+    },
+    {
+      "en": "Exact mixing multiplies the old estimate by r/(r+f) and the new level by f/(r+f), with natural weights and positive sum. The retained and fresh weights may change at each step."
+    },
+    {
+      "en": "For the sufficient escape condition, d is positive in the lower bound on the next lag. The necessary condition applies to exact mixing with an upper bound on absolute movement."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Fresh shares need not tend to zero for lag to grow without bound.",
+      "kind": "converse",
+      "witness": "Becoming.FadingReading.escaping_with_recurring_half_share"
+    },
+    {
+      "en": "A bound on absolute moves alone permits a constant course. Escape under fading fresh shares uses the lower bound on the next lag in the fourth law.",
+      "kind": "scope"
+    },
+    {
+      "en": "The real-valued fixed-step tracking model reads before the target moves. Its recurrence is a separate comparison.",
+      "kind": "scope"
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "counterexamples": [
+    {
+      "detail": {
+        "en": "On a course that rises by four each step, one exactly initialized recursive mean with positive weights lags by at least n at step n, although its fresh share is at least one half arbitrarily late."
+      },
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FixedShareReading.lean"
+    },
+    {
+      "detail": {
+        "en": "For a one-step test start at target M with estimate zero and move to M+d. The new error exceeds M whenever r·d > f·M and the total weight is positive."
+      },
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FixedShareReading.lean"
+    }
+  ],
+  "validation_scope": {
+    "en": "Natural-number inequalities compare absolute errors after multiplication by the denominators. The cited declarations are in the frozen payload. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report."
+  },
+  "next_delta": {
+    "en": "Identify the step bound and update order in a measured series, then compare each observed margin crossing with the retained and fresh weights."
+  },
+  "correspondence": {
+    "en": "An online estimate with exact mixing can use this condition when the measured level, update order and step bound match. The real-valued fixed-step tracking result in ConstructiveSynthesis reads before the move."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FixedShareReading.lean",
+  "aliases": [
+    "Becoming.FixedShareReading.mix_keeps_margin_iff",
+    "Becoming.FixedShareReading.fixed_share_settles"
+  ],
+  "dependencies": [
+    {
+      "id": "how-much-difference-arrives",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The one-step mixing estimate bounds the gap after multiplying and adding natural amounts."
+      },
+      "interface": {
+        "output": {
+          "en": "A gap across a sum is bounded by the sum of gaps, and scaling by a natural multiplies the gap bound."
+        },
+        "input": {
+          "en": "The fresh term agrees with the moved target. Only the retained share transports the old error and the movement."
+        },
+        "conditions": {
+          "en": "Use natural numerator and denominator and compare both sides at the same scale."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FixedShareReading.lean"
+      }
+    },
+    {
+      "id": "substitution-preserves-consumption",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The crossing proof uses ceasing_step for the decided margin predicate."
+      },
+      "interface": {
+        "output": {
+          "en": "A decidable condition present at one offset and absent at a later offset ceases across some step in between."
+        },
+        "input": {
+          "en": "A crossing from within M to outside M supplies a step on which f·M < r·d."
+        },
+        "conditions": {
+          "en": "The offsets are ordered, and comparing the scaled natural error with its margin decides membership."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FixedShareReading.lean"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FixedShareReading.lean",
+      "sha256": "278ce715ced79b901e0d13f37c48aeb103eec2f796c7225df5c5f8f7079988b9",
+      "declarations": [
+        "Becoming.FixedShareReading.mix_keeps_margin_iff",
+        "Becoming.FixedShareReading.after_within_margin",
+        "Becoming.FixedShareReading.fixed_share_settles",
+        "Becoming.FixedShareReading.fixed_share_ramp_attains",
+        "Becoming.FixedShareReading.leaving_margin_needs_small_share",
+        "Becoming.FixedShareReading.unbounded_error_needs_small_shares",
+        "Becoming.FadingReading.lag_escapes_of_fading_new_share",
+        "Becoming.FadingReading.escaping_with_recurring_half_share"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Propagation.lean",
+      "sha256": "63f4de5abe36b4bb7d84a22b8a7083f38eb5f15e642aa54dfb415ac689257350",
+      "declarations": [
+        "Becoming.gap_triangle",
+        "Becoming.gap_add",
+        "Becoming.gap_mul_le"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Substitution.lean",
+      "sha256": "f4bb6eef0442eb713d5ea97a49d631589732923ee562764fc65b55dee52a92fe",
+      "declarations": [
+        "Becoming.ceasing_step"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FixedShareReading.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FixedShareReading",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Propagation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Propagation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Substitution.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Substitution",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "Row DT draft for the chapter on knowing. The train supplies the Chinese text and binds the proof to the combined core run."
+    },
+    {
+      "en": "zh owed — title, statement, laws[0–3], hypotheses[0–2], does_not_show[0–2], counterexamples[0–1].detail, validation_scope, next_delta, correspondence, dependencies[0–1].detail, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, history[0]. Every English sentence in these fields awaits Chinese.",
+      "zh": "下列字段中的英文均待补中文：title, statement, laws[0–3], hypotheses[0–2], does_not_show[0–2], counterexamples[0–1].detail, validation_scope, next_delta, correspondence, dependencies[0–1].detail, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, history[0]。"
+    },
+    {
+      "en": "30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
+    }
+  ]
+}

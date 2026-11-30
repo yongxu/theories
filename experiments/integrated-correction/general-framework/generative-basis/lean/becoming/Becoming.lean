@@ -107,8 +107,6 @@ import Becoming.Exclusion
 import Becoming.Exhaustion
 import Becoming.Regions
 import Becoming.EventualWidening
-import Becoming.EventualWideningInstances
-import Becoming.ComparingCourses
 import Becoming.ReachableRanges
 import Becoming.HeldPossible
 import Becoming.Tasks
@@ -159,7 +157,9 @@ import Becoming.Testing
 import Becoming.Runaway
 import Becoming.Response
 import Becoming.TimedResponse
+import Becoming.CensusFirewall
 import Becoming.Latency
+import Becoming.FiniteCycles
 import Becoming.Centers
 import Becoming.Counterfactual
 import Becoming.Regrouping
@@ -252,6 +252,10 @@ import Becoming.HistoryLanguages
 import Becoming.HistoryIdeals
 import Becoming.HistoryIdealsTraces
 import Becoming.Verification
+import Becoming.RecordExtension
+import Becoming.EventualWideningInstances
+import Becoming.ComparingCourses
+import Becoming.WideningOrder
 import Becoming.Coverage
 import Becoming.Presentations
 import Becoming.Carriers
@@ -264,6 +268,7 @@ import Becoming.JoiningContexts
 import Becoming.JoiningCodes
 import Becoming.JoiningRoles
 import Becoming.Postponement
+import Becoming.OpeningCarrier
 import Becoming.Novelty
 import Becoming.Reading
 import Becoming.PlaceTransitionNets
@@ -283,6 +288,10 @@ import Becoming.ConditionalWeights
 import Becoming.Situations
 import Becoming.Propagation
 import Becoming.Regulation
+import Becoming.ReadingAge
+import Becoming.FixedShareReading
+import Becoming.ReadingNoise
+import Becoming.ReadingWindow
 import Becoming.ReadingSchedule
 import Becoming.BandRest
 import Becoming.RegimeMargin
@@ -303,6 +312,7 @@ import Becoming.Frequency
 import Becoming.MutualDependence
 import Becoming.Gain
 import Becoming.KeepingWidening
+import Becoming.RenewalOpening
 import Becoming.SelectionShift
 import Becoming.LineageRegions
 import Becoming.LineageRegimes
@@ -392,6 +402,7 @@ import Becoming.VotedElimination
 import Becoming.ReadingLoop
 import Becoming.RevisionPlans
 import Becoming.HeldForReading
+import Becoming.RuleAndWeighing
 import Becoming.ListingValuation
 import Becoming.SecuredContent
 import Becoming.ProfileReach
@@ -437,6 +448,7 @@ import Becoming.StockFlowBridge
 import Becoming.EndogenousTurning
 import Becoming.UnifiedDrawdown
 import Becoming.SelectionHorizon
+import Becoming.WhatLasts
 import Becoming.EvolutionaryDrawdown
 import Becoming.ScopeDynamics
 import Becoming.EndogenousOrder
@@ -470,6 +482,7 @@ import Becoming.OplaxHistoryBridges
 import Becoming.PolyCompositionCore
 import Becoming.OpenLaxComposition
 import Becoming.SealedLaxComposition
+import Becoming.StridedLaxComposition
 import Becoming.OpenEndedTransformBridge
 import Becoming.UnifiedDrawdownBridges
 import Becoming.RecognitionRaceBridges
@@ -483,6 +496,7 @@ import Becoming.WayStepCore
 import Becoming.StockFlowCore
 import Becoming.SelectionPoolCore
 import Becoming.DeadlineCore
+import Becoming.FormedKinds
 import Becoming.ExtensionOverExchange
 import Becoming.RuinAndTime
 import Becoming.JudgingTogether
@@ -492,6 +506,12 @@ import Becoming.Measure
 import Becoming.PairForgiveness
 import Becoming.PassingOn
 import Becoming.Soundness
+import Becoming.DivisionAcrossConditions
+import Becoming.StandpointReports
+import Becoming.OneEndWhateverOrder
+import Becoming.NamesLostInATotal
+import Becoming.TwoCycles
+import Becoming.DeliveryThroughBranches
 
 /-!
 # The Theory of Becoming: the formal core
@@ -1108,6 +1128,7 @@ tagged instance or application.
   selection within the keeping group outweighed, and outweighing; mixed groups regrouped by
   descent falling back, and lineages keeping what ending selected.
 * `Becoming.SelectionHorizon` (L2, through `Becoming.SelectionShift` and `Becoming.UnifiedDrawdown`): what a selection favours depends on the horizon and the system one is in: read with the share a strict lock leaves the others below every bound, read against it both kinds keep a share exactly when the reading gaps are bounded (`band_iff_bounded_gaps`); on the World the drawers' selected rise ends their condition by a computed bound, the whole then selecting against drawing where the holders' condition is their own and ending every group where it is shared (`selected_draw_ends`, `own_condition_at_horizon`, `shared_condition_at_horizon`).
+* `Becoming.WhatLasts` (L2, through `Becoming.SelectionHorizon`): in a finite list closed under feeding whose members each take from a required, balanced condition for more steps than its starting stock, every member is fed from an internal loop (`lasting_composition_fed_from_a_loop`); where no member gives back to its consumed condition during its stretch, each is reached from a loop of at least two distinct members (`lasting_composition_plural_loop`, `distinct_feeding_loop_has_two_members`); on a balanced flow where only active formations give and activity needs support, from the start of a certified drain the ending stock plus the number of consecutive steps of positive uptake is at most the stock at the start of that stretch (`DrawGate.DrainedBy.stock_bound`).
 * `Becoming.RootForms` (L1): rows stated on the grammar under named hypotheses. A root form's
   statement names only grammar terms and its own hypotheses, each a definition naming no model and
   no amount, and each shown needed by a countermodel over one point with its fit; a recovery at the
@@ -1472,7 +1493,7 @@ tagged instance or application.
   requirement derived here can still end a life it does not need. Ren's proposal of 10
   October 2026 (an AI reading).
   Conveying runs a family down by a step for each stage; regulation from one side holds a level from
-  that side only, gated renewal its case.
+  that side only, gated renewal its case. A family's deficit need hold only while its stock meets the gate, with any shortfall (`family_deficit_while_met_below`, `family_deficit_while_met_ends`); `family_excess_ends_at` is the case at shortfall one.
 * `Becoming.RenewalFlow` (L1): every law of the support-gated renewal family is a balanced flow
   on its static web, so restoration, loss for good, and joint drawing beyond renewal instantiate
   balanced-flow laws (with no premise: with both
@@ -1645,6 +1666,12 @@ tagged instance or application.
   order of a lag for each admission (`EachLagDrops.eachLag_not_keeping`), and leaves the two-sided
   pair unranked both ways (`Sides.keeping_reading`). Each law is near-definitional. A leaf:
   alternative comparisons and their witnesses, which no module uses (board item UE9).
+* `Becoming.WideningOrder` (L2): a strict partial order ranks every course that keeps widening
+  above every course that stops and agrees with eventual widening within each status
+  (`Web.widensByKeeping_order`, `Web.widensByKeeping_iff_of_same`). On a family this priority
+  can preserve every eventual widening exactly when no stopping course eventually widens one
+  that keeps widening (`Web.ranksWideningOnTail_iff`). If both statuses occur, every finite
+  record extends to either (`Web.widening_neither`).
 * `Becoming.ReachableRanges` (L1): what a course keeps reachable, read on any process through what
   each configuration admits. Covering (`Reaching.Covers`) is a preorder and widening what can be
   reached (`Reaching.Widens`) is irreflexive, transitive and not covered back
@@ -1736,6 +1763,20 @@ tagged instance or application.
   end holds as well (`RaisedEveryOther.both`). Each law is near-definitional or a witness. Imported
   by `Becoming.Tasks`, `Becoming.CausalGrowth`, `Becoming.WideningOnTheMap` and `Becoming.RoomRuns`
   (board items UE11, GW, OU7).
+* `Becoming.RenewalOpening` (L2): under finite covers, decidable activity and kind equality,
+  realization of possible kinds and admission of arising kinds, a course keeps widening exactly
+  when admissions persist and kinds arise arbitrarily late outside every finite list
+  (`Reaching.keepsWidening_iff_kindsAriseOutside`). With an exact census returning within one
+  bound, widening of the held possible brings recurring ceasing (`Run.renewal_of_held_opening`).
+  A cumulative record carrying the opening exceeds every bound when counted as a level
+  (`Flow.counted_record_of_opening`). A reciprocal swap keeps the exchanging levels constant
+  while its record grows (`RecordedExchange.opening_on_record`).
+* `Becoming.FormedKinds` (L2): kinds are classes of configurations with identical future readings.
+  Under refinement, settled earlier membership and a finite separating reading, earlier classmates
+  split exactly when a pair on their joint new orbit still shares an earlier kind and the new
+  reading or step separates them (`Law.split_iff_read_or_step_on_orbit`). With decidably
+  comparable readings, uniformly locating a split from refuted agreement is equivalent to
+  Markov's principle for binary streams (`LocatingKindChange.locating_splits_iff_markov`).
 * `Becoming.Tasks` (L1): constructor theory's tasks and what performs them, read on any process
   divided into a performing part (`part`) and a substrate (`sub`), a task a relation on the
   substrate (`Tasks.Input`). A region `K` of the part performs a task (`Tasks.Performs`) where it is
@@ -2225,6 +2266,12 @@ tagged instance or application.
   only, the union of the members' reach closures. Beyond it every formation registers and
   exchanges alike. The readings are the AI's, adopted on Ren's delegation of 15 October 2026.
 * `Becoming.TimedResponse` (L1): Response through exchanges in their order.
+* `Becoming.CensusFirewall` (L1): in a census bounded by `B`, `k` distinct lasting members
+  leave room for at most `B − k` active outsiders (`Web.Census.room_after_lasting`).
+  When lasting members fill the census until a reading, withholding a disjoint part from the
+  same start preserves every readout through coupled history, given balance, `Taking`, `Acting`
+  and no earlier active member of the part reaching the reader in time
+  (`Web.Census.read_alike_of_full_after`).
 * `Becoming.Latency` (L1): what a reader can come to know of an act, step by step. Routes
   counted by coupling links (`TimedResponse.Linked`): where every source step is at `S` or later,
   a potential route reaches a condition at step `t` only within `t - S` links, so under
@@ -2238,7 +2285,9 @@ tagged instance or application.
   closed under affecting, a property of the whole loop. Where its acts return, everything it acts
   on lies within what it can represent, exactly so with coupling by threshold only. Loops only
   merge as exchange grows, and in `Line` closing one link makes one returning loop; with finitely
-  many formations and reach decided, every formation's reach holds a formation whose acts return.
+  many formations and reach decided, every formation's reach holds a formation whose acts return,
+  a case of `Becoming.FiniteCycles`.
+* `Becoming.FiniteCycles` (L1): for any relation on a list, every member has a predecessor in the list exactly when every member is reached from a cycle within it (`hasPredecessors_iff_reached_from_cycle`), built from the grammar's «遍后则有线» and «线有限则入返» with no decidable equality; its cases are returning acts (`Flow.exists_reachReturns`, the case of `exists_returnsAlong` at affecting) and feeding loops (`Becoming.WhatLasts`).
 * `Becoming.Counterfactual` (L1): the rest's exchange given by a law of what has stood, the
   counterfactual of an act is the course the law gives: fixed by the act, existing exactly where
   feasible. Where the law reads only what each formation registers, P65's response premise is a
@@ -3430,6 +3479,15 @@ tagged instance or application.
   it its balances, its ties, its thresholds and its comparisons with an amount forgone, holding for a
   rule being a plan whose excess is the rule's shortfall (`HeldForReading.excess_held`). Imported by `Becoming.ListingValuation` (board items RF,
   RR2).
+* `Becoming.RuleAndWeighing` (L1): holding for a supplied best policy is a case of the fibre
+  criterion by recognition through `HeldForReading.cell_policy_iff`. Each cell needs an open
+  act, including an empty cell. Given choice, holding gains over every open rule exactly when
+  the cells cannot all match the best value on their positive-weight listed candidates
+  (`HoldingReadingFit.held_reading_gains_iff`). Inquiry is a case by proof term.
+  `InquiryReadingFit.inquiry_reply_iff` applies `GuardHorizon.uniform_policy_iff_fiber_feasible`
+  to inquiry steps grouped by initial reading and new observation. With choice on these pairs,
+  a good reply exists exactly when the inquiry is enabled at every designated start and each
+  pair admits one good act across its reachable successors.
 * `Becoming.ListingValuation` (L1): the valuation as state, informing and revaluing, in
   natural-number counts. A reading formation's answer through a map, by its own model and valuation,
   stops a cell exactly where the weighted value of going on is below that of switching off
@@ -3547,7 +3605,10 @@ tagged instance or application.
   keeps; a certificate with a move usable throughout keeps every class within it for every
   horizon. Two parts' plans run together keep both guards where joint steps project onto the
   parts and the joint moves are usable throughout, and every joint plan that keeps a guard has
-  them usable.
+  them usable. Given choice from readings into acts, a uniform policy exists exactly when each
+  reading admits an act good throughout its fibre (`GuardHorizon.uniform_policy_iff_fiber_feasible`).
+  When every reading occurs, this is also equivalent to a common response over configurations
+  with the same reading (`GuardHorizon.uniform_policy_iff_common`, through `Becoming.CommonResponse`).
 * `Becoming.ReflexivePrediction` (L1): a prediction read by what it predicts. Right exactly where the
   response leaves it (`ReflexivePrediction.Right`); none right where the response moves every value,
   whatever the predictor reads (`ReflexivePrediction.no_predictor_right`); on the chain `0` to `n`,
@@ -3890,14 +3951,12 @@ tagged instance or application.
   prefer the wrong branch (`stale_value_shield_suboptimal`).
 * `Becoming.GuardHorizon` (application): keeping a guard by a choice of moves, over a horizon, from
   readings (choice over the readings named where used): the controlled reading of `Viability`
-  (`viable_succ_iff`, `certificate_viable`, `kernel_viable`); Bellman values bound every course
-  kept within the guard (`bellman_bounds_safe`); a choice uniform on readings exists exactly where
-  each reading has one good move, the converse with `Viability.ChoiceOver`
-  (`uniform_policy_iff_fiber_feasible`), and, every reading given by some configuration, exactly
-  where a response common over the reading's sameness does (`uniform_policy_iff_common`, through
-  `Becoming.CommonResponse`), a reading no configuration gives, with no move at all, can leave a
-  common response with no choice from readings (`ungiven_reading_not_uniform`); endpoint access can hide a gap that an
-  overlapping handoff closes (`endpoint_access_hides_gap`, `overlapping_handoff_keeps_access`).
+  (`viable_succ_iff`, `certificate_viable`, `kernel_viable`). Bellman values bound every course
+  kept within the guard (`bellman_bounds_safe`). The fibre criterion from `Becoming.Keeping`
+  specializes to choosing admissible moves from readings (`uniform_iff`). With no move and a
+  reading no configuration gives, a common response can exist without a uniform policy
+  (`ungiven_reading_not_uniform`). Endpoint access can hide a gap that an overlapping handoff
+  closes (`endpoint_access_hides_gap`, `overlapping_handoff_keeps_access`).
 * `Becoming.OpenedCorrection` (application): a revision of a reading that opens a correction, along one
   process. Correctable at a configuration: a fitting uniform policy exists through the reading in
   force there, its acts acceptable and executable (`OpenedCorrection.Correctable`); a course of the
@@ -4089,6 +4148,10 @@ tagged instance or application.
   finds against its hull; a refutable reading refuted by no stretch excludes nothing; a practice
   keeping verdicts within a favoured reading, never refuted by the record, exists exactly where
   that reading is dense.
+* `Becoming.RecordExtension` (L1): every finite prefix on the process of all sequences extends
+  to the tail of a given sequence (`Sequences.dense_of_tail`). If eventual agreement preserves
+  a property and examples lie on both sides, every prefix has extensions on both sides, so no
+  finite stretch verifies or refutes it (`Sequences.neither_of_tail`).
 * `Becoming.Coverage` (application): a placement course and the global cover it builds (no premise): a
   course of placements covers a board exactly where its tiles and the rest make up the board up to
   order, with no event order; where allowed tiles join opposite colours the balance is kept, so
@@ -4142,6 +4205,10 @@ tagged instance or application.
   its postponement exactly where it is determined up to likeness: what linear tests do not see is
   exactly where the unfolding branches.
 
+* `Becoming.OpeningCarrier` (L1): suppose admissions persist on a tail, something new opens
+  after every step, and equality of two carrier values carries later admissions back. Then for
+  every `n` there are `n` steps on that tail with pairwise distinct carrier values
+  (`distinct_carrier_values_of_opening`).
 * `Becoming.Novelty` (L1): returning, novelty and forgetting on the levels alone, with no premise.
   Each law's condition is a state of the part written into it: a family whose stock stays within a
   bound returns; a family whose configurations differ pairwise at as many listed steps as there are
@@ -4340,6 +4407,27 @@ tagged instance or application.
   Overcorrecting never rests at m; formations each opposing on their own condition make the joint
   exchange regulate it, and a family whose conditions are each so regulated settles in total with
   nothing reading the total.
+* `Becoming.ReadingAge` (L1): on natural-valued courses moving at most `d` per step, returning
+  the newest noiseless reading attains the smallest uniform margin, `d` times its age. For a
+  weighted average with positive total weight the sharp margin is `d` times the weighted mean
+  age (`ReadingAge.newest_and_weighted_margins`). A rule acting once on the initial reading
+  keeps a fixed margin for all time on every such course exactly when `d = 0`
+  (`TimedReadingFit.initial_reading_margin_iff`).
+* `Becoming.FixedShareReading` (L1): mixing `f` shares of the new reading with `r` retained
+  shares preserves margin `M` under each move of size at most `d` exactly when `r*d ≤ f*M`
+  (`mix_keeps_margin_iff`). With one fresh share and `p` retained shares, initial error at most
+  `p*d + C` is at most `p*d + C*(p/(p+1))^n` after `n` steps. A rising ramp attains the bound
+  (`fixed_share_settles`, `fixed_share_ramp_attains`).
+* `Becoming.ReadingNoise` (L1): under independent, equally likely reading errors `±e`, a
+  weighted average with positive total weight has mean squared error on a ramp equal to its
+  squared lag plus `e²` times the sum of squared normalized weights
+  (`ReadingNoiseCourse.weighted_ramp_error`). The ramp attains the worst case among courses
+  with the same step bound (`ReadingNoiseCourse.weighted_error_le_ramp`).
+* `Becoming.ReadingWindow` (L1): under step bound `d` and independent fair noise `±e`, a
+  window of `w` readings has worst mean squared error `[d(w−1)/2]² + e²/w`, attained on
+  a ramp. Adjacent-width comparisons give all minimizing widths, including ties
+  (`ReadingWindow.minimax_window_iff`). Some equal window improves on the newest reading
+  exactly when `d² < 2e²` (`ReadingWindow.improves_newest_iff`).
 * `Becoming.ReadingSchedule` (L1): one reader, several conditions. A schedule reads one
   condition a step, and a drawer on a condition is withdrawn `ℓ` steps after a step that reads
   it: the selection only withdraws. With `(a + ℓ) d ≤ m < (a + 1 + ℓ) d`, a schedule keeps a
@@ -5509,7 +5597,8 @@ tagged instance or application.
 * `Becoming.OpenComposition` (L1): standalone `OpenLoop`/`LoopCertificate` foundations, open port-split components and contracts (`OpenComponent`, `InterfaceContract`), horizontal gluing (`compose`, `composeList*`, `constDrawer*`, `countdown*`) and boundary hiding (`hide`) with constructive associativity (`ComponentEquiv`), composition-preserved closed substrate viability (`compose_close_interchange`) vs. hidden-coupling collapse, heterogeneous refinement and live rewrite (`ContractRefines`, `ReconfigProcess`, `widen_interface_heals_blindness`), and synchronous-product compositional laxity (`SlackDist.max`, `SlackDist.sum`, `compose_laxSim_max`, `compose_laxSim_sum`).
 * `Becoming.PolyComposition` (L1): mode-dependent polynomial interfaces (`PolyComponent`, `PolyContract`) constructively embedding `OpenComposition` (`ofOpenComponent_kernel_iff`), unbounded multi-step dynamic port widening and contraction (`DynamicPortWitness`), `PoolFromCourse`-coupled anchored self-modification vs. self-blinding (`anchored_selfMod_viable`, `SelfBlindingDichotomyWitness`), epoch- and reserve-serialized concurrent reconfiguration (`serialReconfig_viable`, `ConcurrentSerialWitness`), and one closing law for an open component (`closed_laxSim`, `closed_lax_kernel`) applied to the product `OpenSubLaxSim.compose` (`coupled_closed_laxSim`, `coupled_closed_lax_kernel`, `CoupledSmallGainWitness`).
 * `Becoming.OpenLaxComposition` (L1): N open components coupled through one substrate as a fold of `OpenSubLaxSim.compose` closed once by `closed_lax_kernel` (`composeListSim`, `composeList_closed_absorb`, `composeList_closed_lax_kernel`), replacement of a part by one with smaller moduli (`OpenSubLaxSim.SlackLe`, `closed_lax_kernel_of_slackLe`), and `ThreePartWitness` (`three_part_lax_kernel`, `replaced_head_lax_kernel`, `pair_lax_kernel`, `third_part_contrast`, `three_equal_parts_absorb_fails`); `three_part_lax_kernel` shows the N-part law applies, not that it is needed, and every instance has block stride `1`.
-* `Becoming.SealedLaxComposition` (L1): a cluster with its own hidden substrate, sealed by `OpenComposition.OpenComponent.hide`, as one open component of an outer substrate (`splitProj`, `splitEpoch`, `sealedMacroProcess`, `hideOneStepGain`, `hide_excursion_bound`, `OpenSubLaxSim.hide`), the per-level bound `hide_gain_le`, and the depth-2 closing (`hide_closed_absorb`, `hide_closed_lax_kernel`); `SealedPairWitness` (`sealed_pair_lax_kernel`, `hidden_site_moves`, `heavy_phase_absorb_fails`, `heavy_phase_leaves`) shows the law applies, not that it is needed; one sampling schedule for every level, no theorem over depth, and every instance has block stride `1`.
+* `Becoming.SealedLaxComposition` (L1): a cluster with its own hidden substrate, sealed by `OpenComposition.OpenComponent.hide`, as one open component of an outer substrate (`splitProj`, `splitEpoch`, `sealedMacroProcess`, `hideOneStepGain`, `hide_excursion_bound`, `OpenSubLaxSim.hide`), the per-level bound `hide_gain_le`, the closing over every finite tree of products and sealings (`SealTree`, `SealTree.gain_le`, `sealTree_closed_absorb`, `sealTree_closed_lax_kernel`) with the depth-2 closing (`hide_closed_absorb`, `hide_closed_lax_kernel`) as its case; `SealedPairWitness` (`sealed_pair_lax_kernel`, `hidden_site_moves`, `heavy_phase_absorb_fails`, `heavy_phase_leaves`) shows the theorem applies, not that it is needed; `NestedCellsWitness` (`nest_tree`, `nestCert`, `nest_absorb`, `nest_lax_kernel`, `leak_absorb_fails`, `leak_leaves`) keeps every level of `n + 1` nested cells at or above 162 for every depth `n` with one radius, and a leak of every cell onto every kept site breaks the absorption and the floor at 5 cells; one sampling schedule for every level, and every instance has block stride `1`.
+* `Becoming.StridedLaxComposition` (L1): what the closings give with stride bound `Mstride ≥ 2`, whatever `σ`. `SubstrateLaxSim.drawn_step_le_of_excursion`: an excursion bound of one or more iterates puts one drawn substrate step from the start, under any draw, inside the margin radius, because `step_excursion` holds for every macro draw; `closed_margin_drawn_step` (margins of `closed_lax_kernel_with`, `closed_lax_kernel`, `coupled_closed_lax_kernel`), `composeList_floor_drawn_step` (`composeList_closed_lax_kernel`, without absorption), `hide_margin_drawn_step` and `hide_margin_hidden_drawn_step` (`hide_closed_lax_kernel`) give the margin's predicate there. Over a substrate whose step rises in what is left, the fully drawn step is the least (`full_draw_step_le_of_rises`); `three_part_floor_le_of_stride_bound` bounds every certified floor of the composite of `three_part_lax_kernel` (188 at `Mstride = 1`) by `120`, which every step of `G240` keeps (`g240_step_ge`). No coupled instance at stride `2` or more is built; a fix would measure `LaxSim.excursion` against a within-block macro path.
 * `Becoming.CausalAbstraction` (L1): exact and lax interventional causal abstraction (`CausalSystem`, `ExactCausalAbs`, `LaxCausalAbs`) over `Mechanism`/`Counterfactual`/`OpenComposition` models, open-loop/feedback/sample-and-hold `Viability.Kernel` transfer, vertical tower and boundary-local horizontal composition (`HorizontalLeakageWitness`), exact-observational yet interventional Causal Goodhart collapse (`CausalGoodhartWitness`), and bridges to `GrammarLaws.«像定后当且仅当同行»`, `ExchangeLaw.Sensitive`, `Experiment.Confound`, and `PositiveCoupledFeedbackWitness`.
 * `Becoming.ActiveInquiryLoop` (L1): variable-draw exploration-margin sandwich (`exploration_margin_sandwich_viable`) vs. epistemic-silence, learnability, limit-delay, and coupling-deadline impossibility (`exploration_untaken_silence_collapse`, `learnable_passive_underdetermined`, `limit_passive_delay_obstruction`, `exploration_deadline_impossibility`, `ActiveProbeWitness`), cascade and reached-cascade pool capture (`composeList_viable_indexed`, `cascade_pool_capture_collapse`, `CascadePoolWitness`), `PolyClosedProcess` coupling-distance and `ExchangeLaw.ReadsBelow` threshold-blindness obstructions (`coupling_distance_turning_obstruction`, `network_readsBelow_feeds_open_collapse`, `DelayObstructionWitness`, `ThresholdBlindnessWitness`), and sensory-alarm `OpenComponent` blanket screening and isolation necessity (`blanket_compose_screening`, `blanket_isolation_necessary_for_determined_parts`, `SparseRelayBreachWitness`).
 * `Becoming.TransformativeViability` (L2, through `Becoming.WideningOnTheMap`): viability-preserving transformative continuation order (`MacroAdmits`, `TransformativeViable`, `TransformsViably` with non-stasis micro-turnover) strictly separating evolution from zero-loss `Widens` and destructive churn, escaping `Flow.whole_not_keepsWidening`.

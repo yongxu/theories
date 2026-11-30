@@ -8,19 +8,20 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T05:58:02+00:00",
   "statement": {
     "en": "With every configuration listed, a determined law merges nothing exactly where every configuration returns, exactly where it keeps every possibility, and a never-falling quantity that rises rules that out; a kept history merges nothing, never returns and is held by no list; a listed present forgets.",
     "zh": "有列表持有每个构型时，确定之律不合并，恰当每个构型回返，恰当它保留每个可能，而从不下降的量上升则排除不合并；保留的历史不合并、从不回返、没有列表持有它；列表所持有的当下会遗忘。"
   },
   "laws": [
     {
-      "en": "Pigeonhole, with no decidability: for any list l and sequence g with g n in l for every n up to the length of l, some i < j up to that length have g i = g j, membership used as given. A sequence a list holds revisits from every step on, and so does every run of every process whose configurations a list holds.",
-      "zh": "鸽巢，不用可判定性：对任一列表 l 与序列 g，若对每个不超过 l 长度的 n 有 g n 在 l 中，则有 i < j 且 j 不超过该长度使 g i = g j，成员关系按所给使用。列表所持有的序列从每一步起都重访，构型为列表所持有的每个过程的每个运行亦然。",
+      "en": "Pigeonhole, with no decidability: for any list l and sequence g with g n in l for every n up to the length of l, some i < j up to that length have g i = g j, membership used as given. A sequence a list holds revisits from every step on, within a window the list's length; every run of every process whose configurations a list holds revisits from every step on.",
+      "zh": "鸽巢，不用可判定性：对任一列表 l 与序列 g，若对每个不超过 l 长度的 n 有 g n 在 l 中，则有 i < j 且 j 不超过该长度使 g i = g j，成员关系按所给使用。列表所持有的序列从每一步起、在列表长度的窗口之内都重访；构型为列表所持有的每个过程的每个运行从每一步起亦重访。",
       "declarations": [
         "Becoming.revisits_within",
         "Becoming.Revisits",
         "Becoming.revisits_of_held",
+        "Becoming.revisits_from_within",
         "Becoming.revisits_from",
         "Becoming.Run.revisits_from"
       ]
@@ -142,6 +143,16 @@
         "Becoming.Law.return_keeps_history",
         "Becoming.Law.present_forgets"
       ]
+    },
+    {
+      "en": "Where the stages of an orbit never repeat, a reading whose values at the stages a list holds reads two different stages alike from every step on, within a window the list's length. The stages of an orbit none of whose stages returns never repeat, so every reading into a space a list holds, and every finite family of such readings read together, reads two different stages of it alike.",
+      "zh": "轨道的各阶段从不重复时，其在各阶段的取值被某列表持有的读取，从每一步起、在列表长度的窗口之内把两个不同的阶段读作相同。没有一个阶段回返的轨道，其阶段从不重复，所以进入某列表所持有之空间的每个读取，以及合起来读的每个有限族这样的读取，都把它的两个不同阶段读作相同。",
+      "declarations": [
+        "Becoming.Law.new_of_never_returns",
+        "Becoming.Law.blind_from_every_step",
+        "Becoming.Law.blind_on_open_course",
+        "Becoming.Law.family_blind_on_open_course"
+      ]
     }
   ],
   "hypotheses": [
@@ -179,6 +190,11 @@
       "en": "That change does not recur is a negated recurrence, not a step named after which nothing changes.",
       "zh": "“变化不复现”是复现的否定，不是指出某步之后不再变化。",
       "kind": "non-implication"
+    },
+    {
+      "en": "The blindness of readings is shown for a finite family of readings into one listed space, not for infinitely many readings.",
+      "zh": "读取之盲只对进入同一有列表之空间的有限族读取证明，没有对无限多个读取证明。",
+      "kind": "scope"
     }
   ],
   "counterexamples": [
@@ -278,7 +294,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
       "role": "proof",
-      "sha256": "d8e06c08f0765bb7e57cda49e9cb98e2ffa1ce02a6edb16ae2d8263c44c50e6f",
+      "sha256": "9cbe2ac442a85f43a4f5208540bb543d427ae5bf311d3ac9d316100cbff85501",
       "declarations": [
         "Becoming.Revisits",
         "Becoming.revisits_of_held",
@@ -339,7 +355,19 @@
         "Becoming.Law.reachable_iff",
         "Becoming.Law.keeps_iff",
         "Becoming.Law.run",
-        "Becoming.Law.run_state"
+        "Becoming.Law.run_state",
+        "Becoming.revisits_from_within",
+        "Becoming.Law.new_of_never_returns",
+        "Becoming.Law.blind_from_every_step",
+        "Becoming.Law.blind_on_open_course",
+        "Becoming.Law.pairList",
+        "Becoming.Law.pairList_all",
+        "Becoming.Law.Tuple",
+        "Becoming.Law.allTuples",
+        "Becoming.Law.allTuples_all",
+        "Becoming.Law.readAll",
+        "Becoming.Law.readAll_same",
+        "Becoming.Law.family_blind_on_open_course"
       ]
     },
     {
@@ -406,7 +434,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],
@@ -530,6 +558,10 @@
     {
       "en": "7 November 2026, CX: the correspondence corrected where a reader of the crosswalk found it wider than its source or its home (the crosswalk's live flags, checked at home); no law, premise or scope of this record changed.",
       "zh": "2026年11月7日，CX：交叉对照之读者发现对应说得比其来源或本处更宽，于本处查实后更正；本记录之律、前提与范围均未变。"
+    },
+    {
+      "en": "30 November 2026, board row SY: the windowed pigeonhole (revisits_from_within) and the blindness of readings along a course that never returns (blind_from_every_step, blind_on_open_course, family_blind_on_open_course, with new_of_never_returns) were added to the module; revisits_from and present_forgets are now their calls, their statements unchanged. One law, its declarations and one scope line were added.",
+      "zh": "2026年11月30日，看板行 SY：加窗的鸽巢（revisits_from_within）与沿从不回返之进程的读取之盲（blind_from_every_step、blind_on_open_course、family_blind_on_open_course，及 new_of_never_returns）加入本模块；revisits_from 与 present_forgets 现为它们的调用，陈述不变。新增一条律、其声明与一条范围说明。"
     }
   ],
   "text_versions": [

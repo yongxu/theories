@@ -1,0 +1,6 @@
+{"name": "Becoming.FiniteCycles.cycle_has_distinct_predecessor", "uses": ["Becoming.«及之末步»"]}
+{"name": "Becoming.FiniteCycles.exists_cycle_iff_nonempty", "uses": ["Becoming.FiniteCycles.hasPredecessors_iff_reached_from_cycle", "Becoming.ListTests.not_mem_nil", "Becoming.«及之首步»"]}
+{"name": "Becoming.FiniteCycles.exists_returnsAlong", "uses": ["Becoming.FiniteCycles.hasPredecessors_iff_reached_from_cycle", "Becoming.Flow.search", "Becoming.WithinClosure.refl", "Becoming.WithinClosure.trans", "Becoming.«及当且仅当一步而所闭»", "Becoming.«闭之及»"]}
+{"name": "Becoming.FiniteCycles.hasPredecessors_iff_reached_from_cycle", "uses": ["Becoming.«及之传递»", "Becoming.«及之末步»", "Becoming.«及即迭»", "Becoming.«所闭之逆»", "Becoming.«线有限则入返»", "Becoming.«迭之逆»", "Becoming.«遍后则有线»"]}
+{"name": "Becoming.FiniteCycles.singleton_hasPredecessors_iff", "uses": ["Becoming.ListTests.mem_singleton_iff"]}
+{"name": "Becoming.Flow.search", "uses": []}

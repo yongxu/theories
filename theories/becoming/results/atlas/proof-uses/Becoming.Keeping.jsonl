@@ -1,3 +1,6 @@
+{"name": "Becoming.GuardHorizon.fiber_of_uniform", "uses": []}
+{"name": "Becoming.GuardHorizon.uniform_policy_iff_common", "uses": ["Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible", "Becoming.«自反传递则共应当且仅当承遍»"]}
+{"name": "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible", "uses": ["Becoming.GuardHorizon.fiber_of_uniform"]}
 {"name": "Becoming.Viability.Answering.answered", "uses": ["Becoming.Viability.Answering.related"]}
 {"name": "Becoming.Viability.Answering.kept", "uses": []}
 {"name": "Becoming.Viability.Answering.related", "uses": ["Becoming.Viability.Plan.Keeps.rest", "Becoming.Viability.Plan.Keeps.usable_first"]}

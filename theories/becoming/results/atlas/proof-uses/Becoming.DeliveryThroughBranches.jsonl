@@ -1,0 +1,17 @@
+{"name": "Becoming.DeliveryThroughBranches.Fork.second_inlet_supplies_shortfall", "uses": []}
+{"name": "Becoming.DeliveryThroughBranches.Fork.three_farms_supplied", "uses": ["Becoming.DeliveryThroughBranches.delivery_iff"]}
+{"name": "Becoming.DeliveryThroughBranches.Fork.two_farms_exceed_inlet", "uses": ["Becoming.DeliveryThroughBranches.delivery_iff"]}
+{"name": "Becoming.DeliveryThroughBranches.Tree.attached", "uses": []}
+{"name": "Becoming.DeliveryThroughBranches.Tree.descends", "uses": []}
+{"name": "Becoming.DeliveryThroughBranches.Tree.distinct", "uses": []}
+{"name": "Becoming.DeliveryThroughBranches.Tree.listed", "uses": []}
+{"name": "Becoming.DeliveryThroughBranches.Tree.root_free", "uses": []}
+{"name": "Becoming.DeliveryThroughBranches.balancing_of_local", "uses": ["Becoming.DeliveryThroughBranches.Tree.attached", "Becoming.DeliveryThroughBranches.Tree.listed", "Becoming.DeliveryThroughBranches.Tree.root_free", "Becoming.total_eq_zero", "_private.Becoming.DeliveryThroughBranches.0.Becoming.DeliveryThroughBranches.received"]}
+{"name": "Becoming.DeliveryThroughBranches.conserved_of_local", "uses": ["Becoming.Continuity.balancing_iff", "Becoming.DeliveryThroughBranches.Tree.distinct", "Becoming.DeliveryThroughBranches.balancing_of_local"]}
+{"name": "Becoming.DeliveryThroughBranches.delivery_iff", "uses": ["Becoming.DeliveryThroughBranches.inflow_eq_subtree", "Becoming.DeliveryThroughBranches.root_sum_eq_total", "Becoming.DeliveryThroughBranches.subtree_balances"]}
+{"name": "Becoming.DeliveryThroughBranches.inflow_eq_subtree", "uses": ["Becoming.DeliveryThroughBranches.Tree.descends", "_private.Becoming.DeliveryThroughBranches.0.Becoming.DeliveryThroughBranches.required_congr"]}
+{"name": "Becoming.DeliveryThroughBranches.root_sum_eq_total", "uses": ["Becoming.Continuity.total_edge", "Becoming.DeliveryThroughBranches.Tree.distinct", "Becoming.DeliveryThroughBranches.Tree.listed", "Becoming.DeliveryThroughBranches.conserved_of_local", "Becoming.DeliveryThroughBranches.subtree_balances"]}
+{"name": "Becoming.DeliveryThroughBranches.subtree_balances", "uses": ["Becoming.DeliveryThroughBranches.Tree.descends", "_private.Becoming.DeliveryThroughBranches.0.Becoming.DeliveryThroughBranches.required_congr", "_private.Becoming.DeliveryThroughBranches.0.Becoming.DeliveryThroughBranches.through_eq"]}
+{"name": "_private.Becoming.DeliveryThroughBranches.0.Becoming.DeliveryThroughBranches.received", "uses": ["Becoming.Continuity.total_edge", "Becoming.DeliveryThroughBranches.Tree.distinct", "Becoming.DeliveryThroughBranches.Tree.listed", "Becoming.total_congr_on"]}
+{"name": "_private.Becoming.DeliveryThroughBranches.0.Becoming.DeliveryThroughBranches.required_congr", "uses": ["Becoming.total_congr_on"]}
+{"name": "_private.Becoming.DeliveryThroughBranches.0.Becoming.DeliveryThroughBranches.through_eq", "uses": ["Becoming.DeliveryThroughBranches.Tree.descends", "_private.Becoming.DeliveryThroughBranches.0.Becoming.DeliveryThroughBranches.required_congr"]}

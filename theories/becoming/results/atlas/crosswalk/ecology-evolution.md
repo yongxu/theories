@@ -46,7 +46,7 @@ The account holds population genetics and harvested renewal as laws in counts, b
 - Macroevolution: speciation, phylogeny, mass extinctions, punctuated change. No hit in the live account
 - Island biogeography and species-area relations. No hit
 - Evolutionarily stable strategies by name; the replicator dynamic appears only as a credit in correspondence fields and dossier lines
-- Cultural evolution as a field: Boyd and Richerson. One step of it stands: after one handoff the best of a cohort copying one teacher exceeds the teacher on average exactly from a first cohort size (best-skill-under-independent-copying); many handoffs are not stated
+- Cultural evolution as a field: Boyd and Richerson. Its threshold stands in counts: after one handoff the best of a cohort copying one teacher exceeds the teacher on average exactly from a first cohort size, and across generations below that size the best ends below its start on a share of courses tending to one (best-skill-under-independent-copying)
 - Density-dependence classics by name: Ricker and Nicholson have no hit, Beverton and Holt one credit
 
 ## Its entries

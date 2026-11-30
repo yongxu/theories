@@ -18,8 +18,8 @@
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 4. Loops only merge as exchange grows, while returning is not monotone: where one formation acts on another that does not act back, the first's acts do not return and the second's do; closing the link makes one loop whose acts return. (`Becoming.Flow.InOneLoop.mono`, `Becoming.Line.open_not_returns`, `Becoming.Line.open_b_returns`, `Becoming.Line.closed_one_loop`, `Becoming.Line.closed_returns`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
-5. With finitely many formations listed and reach decided, every formation's reach holds a formation whose acts return. (`Becoming.Flow.exists_reachReturns`, `Becoming.Flow.holdsCount_pos`, `Becoming.Flow.holdsCount_lt`, `Becoming.Flow.search`)
-   - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
+5. With finitely many formations listed and reach decided, every formation's reach holds a formation whose acts return. (`Becoming.Flow.exists_reachReturns`, `Becoming.FiniteCycles.exists_returnsAlong`)
+   - *Shared laws, by Lean dependency:* closure and finite runs; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -68,18 +68,21 @@ The strongly connected components of a directed graph and the sink components of
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [Centers.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Centers.lean) | `Becoming.Flow.InOneLoop`, `Becoming.Flow.InOneLoop.mono`, `Becoming.Flow.InOneLoop.refl`, `Becoming.Flow.InOneLoop.symm`, `Becoming.Flow.InOneLoop.trans`, `Becoming.Flow.ReachReturns`, `Becoming.Flow.ReachReturns.of_loop`, `Becoming.Flow.ReachReturns.represented`, `Becoming.Flow.exists_reachReturns`, `Becoming.Flow.holdsCount_lt`, `Becoming.Flow.holdsCount_pos`, `Becoming.Flow.reachReturns_iff_closed`, `Becoming.Flow.reachReturns_iff_loop`, `Becoming.Flow.reachReturns_iff_represented`, `Becoming.Flow.search`, `Becoming.Flow.withinReach_iff_influence`, `Becoming.Line.closed_one_loop`, `Becoming.Line.closed_returns`, `Becoming.Line.open_b_returns`, `Becoming.Line.open_not_returns` |
+| proof | [Centers.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Centers.lean) | `Becoming.Flow.InOneLoop`, `Becoming.Flow.InOneLoop.mono`, `Becoming.Flow.InOneLoop.refl`, `Becoming.Flow.InOneLoop.symm`, `Becoming.Flow.InOneLoop.trans`, `Becoming.Flow.ReachReturns`, `Becoming.Flow.ReachReturns.of_loop`, `Becoming.Flow.ReachReturns.represented`, `Becoming.Flow.exists_reachReturns`, `Becoming.Flow.reachReturns_iff_closed`, `Becoming.Flow.reachReturns_iff_loop`, `Becoming.Flow.reachReturns_iff_represented`, `Becoming.Flow.withinReach_iff_influence`, `Becoming.Line.closed_one_loop`, `Becoming.Line.closed_returns`, `Becoming.Line.open_b_returns`, `Becoming.Line.open_not_returns` |
+| proof | [FiniteCycles.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean) | `Becoming.FiniteCycles.exists_returnsAlong`, `Becoming.Flow.search` |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [360](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/360.md), [418](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/418.md) | — |
 | statement | [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md) | — |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
+| provenance | [2026-11-30-no-toy-work-the-link-to-complete.md](../../../../sources/15-codex-theory-conversations/2026-11-30-no-toy-work-the-link-to-complete.md) | — |
 
-Aliases: `Becoming.Flow.InOneLoop`, `Becoming.Flow.InOneLoop.mono`, `Becoming.Flow.InOneLoop.refl`, `Becoming.Flow.InOneLoop.symm`, `Becoming.Flow.InOneLoop.trans`, `Becoming.Flow.ReachReturns`, `Becoming.Flow.ReachReturns.of_loop`, `Becoming.Flow.ReachReturns.represented`, `Becoming.Flow.exists_reachReturns`, `Becoming.Flow.holdsCount_lt`, `Becoming.Flow.holdsCount_pos`, `Becoming.Flow.reachReturns_iff_closed`, `Becoming.Flow.reachReturns_iff_loop`, `Becoming.Flow.reachReturns_iff_represented`, `Becoming.Flow.search`, `Becoming.Flow.withinReach_iff_influence`, `Becoming.Line.closed_one_loop`, `Becoming.Line.closed_returns`, `Becoming.Line.open_b_returns`, `Becoming.Line.open_not_returns`
+Aliases: `Becoming.Flow.InOneLoop`, `Becoming.Flow.InOneLoop.mono`, `Becoming.Flow.InOneLoop.refl`, `Becoming.Flow.InOneLoop.symm`, `Becoming.Flow.InOneLoop.trans`, `Becoming.Flow.ReachReturns`, `Becoming.Flow.ReachReturns.of_loop`, `Becoming.Flow.ReachReturns.represented`, `Becoming.Flow.exists_reachReturns`, `Becoming.Flow.reachReturns_iff_closed`, `Becoming.Flow.reachReturns_iff_loop`, `Becoming.Flow.reachReturns_iff_represented`, `Becoming.Flow.search`, `Becoming.Flow.withinReach_iff_influence`, `Becoming.Line.closed_one_loop`, `Becoming.Line.closed_returns`, `Becoming.Line.open_b_returns`, `Becoming.Line.open_not_returns`
 
 <a id="history--沿革"></a>
 ### History
 
 - 22 October 2026: added (CK2), for chapter §8.1 item 3; study section 360.
 - 25 October 2026, board item DF (study section 418): title shortened to what the statement says, from "How a center forms: where a formation's acts return" ("中心之形成：形成之行动回返之处"): the laws speak of loops and returning acts, and the old title gave 'center' a second sense.
+- 30 November 2026. Flow.exists_reachReturns is now proved as a case of the finite cycle law FiniteCycles.exists_returnsAlong; its own count descent and the two counting lemmas only it used (holdsCount_pos, holdsCount_lt) were retired, and the list search moved with the law. The statement is unchanged.
 
 </details>
 

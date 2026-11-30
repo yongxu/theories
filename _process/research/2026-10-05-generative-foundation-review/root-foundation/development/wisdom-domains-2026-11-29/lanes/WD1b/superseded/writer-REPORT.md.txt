@@ -1,0 +1,33 @@
+# Lane WD1b-numeraire: report
+
+The builder (Codex) had also written `REPORT.md`, `record.json` and `HOME.md` (19:20–19:22Z), which I found only after writing mine. My `record.json` and `HOME.md` replaced its versions. I restored them from its Codex rollout as `builder-record.json` and `builder-HOME.md`. Its `REPORT.md` is untouched. No Lean was run, and the module is unedited.
+
+**Build** (`build.json`): `"unclean": []`. `Becoming.RuinAndTime` has `"theorems": 34, "declarations": 37, "with_axioms": {}` over 665 lines. WD1 had 22 theorems, so 12 are new, and the 22 earlier statements are unchanged. `kelly_ahead` now calls `kelly_factors`, and four of its lines become one.
+
+**New theorems** (calls by grep)
+- `stakeWealth_const : stakeWealth c (fun _ => a) w = weight (c+a) (c-a) w`.
+- `adaptive_total (cap : ∀ w, a w ≤ c) : total (courses n) (stakeWealth c a) = (2*c)^n`. Calls `total_extend`, `total_congr` and `total_mul`.
+- `kelly_factors (edge : q ≤ p) : (p+q)+(p-q) = 2*p ∧ (p+q)-(p-q) = 2*q`.
+- `kelly_wealth (edge) : stakeWealth (p+q) (fun _ => p-q) w = weight (2*p) (2*q) w`. Calls `kelly_factors` and `stakeWealth_const`.
+- `holding_weight : weight c c w = c^w.length` and `scaled_weight : weight (s*u) (s*d) w = s^w.length * weight u d w`. Call `weight_pow` and `weight_mul`.
+- `kelly_numeraire (cap) (pos : 0 < c) : r * mass p q n (fun w => decide (r * weight (2*p) (2*q) w * c^n ≤ stakeWealth c a w * (p+q)^n)) ≤ (p+q)^n`. No edge or grid premise; Markov's argument. Calls `adaptive_total`, `scaled_weight`, `ConditionalWeights.mass_eq_total` and `total_le_mem`.
+- `scaled_holding_gap (gap : a < c^(k+1)) : ∃ s, 0 < s*c ∧ s^(k+1)*a < (s*c-1)^(k+1)`. Calls `FreeEnergyCounting.bernoulli`.
+- `below_every_fraction (gap : G p q u d < G p q c c) : ∀ r f, ∃ N, ∀ n ≥ N, r * mass p q n (fun w => decide (c^n ≤ f * weight u d w)) < (p+q)^n`. It calls `bet_hedging.2` at `(s*u, s*d)` against `(s*c-1, s*c-1)`, not re-proving it. It also calls `scaled_holding_gap`, `scale_block`, `powers_outgrow` and `mass_mono`.
+- `numeraire_attained : 2^n * mass 1 1 n (… stakeWealth 1 (fun _ => 1) …) = 2^n`, for every n. Calls `kelly_numeraire`, `allIn` and `allIn_indicator`.
+
+**Walls**
+- `numeraire_walls` (by `decide`): at c = 0 both courses pass at r = 2. A stake of 2 with cap 1 passes at r = 3, because truncated loss breaks the adaptive total.
+- `fraction_without_gap`: with no gap and f = 1, the event is every course, of weight (p+q)^n.
+
+**The critic's frozen tests** (row MP, `CRITIC.json` items 1–3), checked by `example … := by decide`:
+- the adaptive wealths [12, 12, 10, 2] and masses 4 and 0 (lines 649–653);
+- the fraction masses 42 and 11 (lines 655–656);
+- the constant-stake total as `total_weight` (lines 82–84).
+
+`check_enum.py` agrees with each, and the old 95,732 + 4,572 configurations pass.
+
+**Head comment.** It reads the horse race as a recognition (lines 27–29), and I found no misstatement. "Zero grid counts every course at positive horizons" is witnessed at n = 1 only; beyond that it is argued.
+
+**Mine against the builder's.** My statement keeps the course-order law. I fold the numeraire walls into one and add a Breiman scope item. I keep 留有余地. I add the dependencies `conditioning-by-restriction` and `fulfillment-chance-floor`. My HOME keeps the Lean list and the 8/27→48/81 wall, but it is 223 words, over the cap of 180. The builder's is 178.
+
+**What I am unsure of.** Without q ≤ p the comparator is Kelly's ratio for betting on the loss side, which `stakeWealth` cannot place. Calls are by grep, not the lister.

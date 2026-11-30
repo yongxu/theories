@@ -15,7 +15,9 @@ fails beside others is run again alone before it counts.
 
 What writes (the core run, the render) runs before the gate and is committed; the strict check then fails on a
 page a render would change or a record bound to Lean bytes no receipt covers, and no cache here or in the
-checks lets a stale page or a changed hash pass. The design: _process/research/2026-10-05-repository-
+checks lets a stale page or a changed hash pass. The six directory indexes are the exception: they count files,
+only the integrator's batch writes them (`research.py render --indexes`, seconds), and the `indexes` check, which
+only a full run selects, fails on them. The design: _process/research/2026-10-05-repository-
 reconciliation/architecture/gt/GATE.md.
 
 usage (from a clean worktree of the merged commit, never the shared checkout):
@@ -85,6 +87,7 @@ class Check:
     unread: tuple = ()       # globs whose modification (not addition or deletion) it never reads
     unread_when: tuple = ()  # (path, name of a predicate (before, path) -> bool): a modification it reads only when false
     env: tuple = ()          # commands whose output (a version) is part of the pass's key
+    full_only: bool = False  # selected only by a full run (`--full`: the batch's, and before a push), never by a path
     note: str = ''
 
 
@@ -386,6 +389,11 @@ CHECKS: tuple[Check, ...] = (
           note='records, their sources and receipts, every generated page, the directory indexes and the Lean catalogue'),
     Check('links', (*PY, 'tools/research/research.py', 'links'), ('**/*.md', '**/.gitignore', '.gitattributes', *RESEARCH_TOOLS), added=True,
           note='relative links and anchors in Markdown: a target vanishes only by a deletion or a change to Markdown'),
+    # Only the integrator's batch writes the six directory indexes (row NS, at Ren's word of 30 November 2026), so a
+    # feature branch or a filing is never failed by indexes main has not yet caught up with; the batch's full run
+    # fails on them until `research.py render --indexes` (seconds) has run after its last merge of main.
+    Check('indexes', (*PY, 'tools/research/research.py', 'check', '--indexes'), ('**',), added=True, full_only=True,
+          note='the six directory indexes against what `research.py render --indexes` would write; a full run only'),
     Check('board', (*PY, 'tools/research/gate.py', 'board'), (BOARD,),
           note='the board parses, its Queue line loses nothing but the head clause, it does not shrink sharply'),
     Check('frozen', (*PY, 'tools/research/gate.py', 'frozen'), (), derived='frozen_paths',
@@ -601,7 +609,7 @@ def plan(base='main', checks=CHECKS, train=()) -> dict:
     for c in checks:
         patterns = reads(c)
         hits = reached(c, changed, patterns, start)
-        if hits:
+        if hits and not c.full_only:
             selected[c.name] = {'paths': hits[:8], 'count': len(hits), 'heavy': c.heavy}
             if train:  # which landing's own change reaches it, so a red names the landing to take off
                 selected[c.name]['landings'] = [b for b in train if reached(c, changes(git('merge-base', base, b).strip(), b), patterns)]
@@ -611,7 +619,8 @@ def plan(base='main', checks=CHECKS, train=()) -> dict:
     board_only = bool(changed) and all(p == BOARD for _, p in changed)
     return {'base': base, 'changed': len(changed), 'unplaced': [p for _, p in changed if not placed(p)][:20],
             'board_only': board_only, 'stale_rules': stale_rules(checks), 'before_the_gate': before,
-            'selected': selected, 'skipped': [c.name for c in checks if c.name not in selected]}
+            'selected': selected, 'skipped': [c.name for c in checks if c.name not in selected],
+            'full_only': [c.name for c in checks if c.full_only]}
 
 
 # --- passes kept -----------------------------------------------------------------------------------------------

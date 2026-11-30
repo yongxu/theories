@@ -1,0 +1,261 @@
+{
+  "schema_version": 2,
+  "id": "when-an-older-reading-helps",
+  "title": {
+    "en": "When an older reading helps"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F11",
+  "reviewed_at_utc": "2026-11-30T06:37:45+00:00",
+  "statement": {
+    "en": "On a natural ramp of slope d with independent fair noise ±e, the mean of w consecutive readings has mean squared error [d(w−1)/2]² + e²/w. Some equal window beats the newest exactly when d² < 2e². For e > 0, weights [d²+1,1] on the newest and preceding readings beat the newest alone."
+  },
+  "laws": [
+    {
+      "en": "Over independent fair signs of amplitude e, the mean squared numerator from a fixed offset x−y and natural weights bᵢ is (x−y)² + e²Σbᵢ². Unit weights count exactly the same losses as enumeration of the sign histories.",
+      "declarations": [
+        "Becoming.ReadingNoiseWeight.weighted_error",
+        "Becoming.ReadingNoiseWeight.loss_eq_countedError"
+      ]
+    },
+    {
+      "en": "On a ramp B + dt, weighted past or present readings of ages aᵢ and positive total weight W have mean squared error (dΣbᵢaᵢ/W)² + vΣbᵢ²/W². The ramp attains the largest error among courses with steps of size at most d from every positive-weight date to the present.",
+      "declarations": [
+        "Becoming.ReadingNoiseCourse.weighted_ramp_error",
+        "Becoming.ReadingNoiseCourse.weighted_error_le_ramp"
+      ]
+    },
+    {
+      "en": "For w consecutive readings rising by d each step, the equal-weight mean has squared error averaged over all sign histories equal to [d(w−1)/2]² + v/w. This is the attained maximum over courses with steps of size at most d inside that window.",
+      "declarations": [
+        "Becoming.ReadingWindow.ramp_error",
+        "Becoming.ReadingNoiseCourse.window_error_le_ramp",
+        "Becoming.ReadingWindow.sharp_window_bound"
+      ]
+    },
+    {
+      "en": "Set T(0) = 0 and T(j) = d²(2j−1)j(j+1) for j ≥ 1. A positive equal-window width w minimizes error across stretches rising by d, and minimizes worst-case error over courses with steps of size at most d within each window, exactly when T(w−1) ≤ 4v ≤ T(w). For d > 0 some minimizing w is at most 4v+1.",
+      "declarations": [
+        "Becoming.ReadingWindow.best_window_iff",
+        "Becoming.ReadingWindow.minimax_window_iff",
+        "Becoming.ReadingWindow.exists_best_window"
+      ]
+    },
+    {
+      "en": "The newest reading has mean squared error v on every course. Across windows rising by d, some equal window improves strictly on it exactly when d² < 2v, and then width two suffices. On a ramp, weights [m,1] on the newest and preceding readings improve strictly exactly when d² < 2vm. Taking m = d²+1 works for every e > 0.",
+      "declarations": [
+        "Becoming.ReadingWindow.newest_error",
+        "Becoming.ReadingWindow.improves_newest_iff",
+        "Becoming.ReadingWindow.previous_reading_helps_iff",
+        "Becoming.ReadingWindow.weighted_pair_beats_newest"
+      ]
+    },
+    {
+      "en": "On a stretch of w readings rising by d each step, the whole mean has mean squared error greater than L² if d(w−1) > 2L. For w ≥ 3 the last two readings averaged at the same endpoint beat both the newest and the whole mean exactly when d² < 2v < d²w². On the ramp from time zero, weights [d²+1,1] beat both once the total rise exceeds 2e and e > 0.",
+      "declarations": [
+        "Becoming.ReadingWindow.whole_error_exceeds",
+        "Becoming.ReadingWindow.two_better_than_both_iff",
+        "Becoming.ReadingWindow.weighted_pair_beats_both"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The course, drift bound d, amplitude e and weights bᵢ are natural-valued. Each occurrence in the list of readings has a fresh independent fair sign, including repeated dates, and v = e². The target is the true level at the chosen endpoint."
+    },
+    {
+      "en": "The weighted mean uses W = Σbᵢ > 0. The identity for the sum of squared numerators also holds for an empty list or zero weights. Each equal window has positive width and counts all 2ʷ sign histories."
+    },
+    {
+      "en": "In ramp comparisons each window has its own start and rises by the same d throughout. The minimax comparison ranges over fixed equal widths, with each course constrained only on the compared stretch."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Positive noise alone need not make a longer equal window improve on the newest.",
+      "kind": "non-implication",
+      "witness": "Becoming.ReadingWindow.newest_best_with_positive_noise"
+    },
+    {
+      "en": "With d = 0 and v > 0 the bracket admits no finite minimizing width. With d = e = 0 every width ties.",
+      "kind": "scope",
+      "witness": "Becoming.ReadingWindow.best_window_iff"
+    },
+    {
+      "en": "The criterion d² < 2vm compares the newest with weights [m,1] on two consecutive readings. It does not optimize arbitrary unequal weights or adaptive rules.",
+      "kind": "scope",
+      "witness": "Becoming.ReadingWindow.previous_reading_helps_iff"
+    },
+    {
+      "en": "General centered noise laws, dependence among signs and noise correlated with the course lie outside the count.",
+      "kind": "scope"
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingWindow.lean",
+      "detail": {
+        "en": "On q(t) = 2t with e = 1, the newest alone minimizes error over equal windows. Weights [5,1] on adjacent readings give (4+26)/36 = 5/6 against the newest reading’s 1."
+      }
+    }
+  ],
+  "validation_scope": {
+    "en": "The frozen core sources express the comparisons as natural-number identities or inequalities with denominators cleared. The open draft names those declarations for rebinding after the combined core run. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report."
+  },
+  "next_delta": {
+    "en": "Determine which window comparisons survive when readings on adjacent dates share some of their noise."
+  },
+  "correspondence": {
+    "en": "An observed sequence fits the window comparison where its within-window changes obey the proposed bound and the observation errors have the stated independent two-point law."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingWindow.lean",
+  "aliases": [
+    "Becoming.ReadingWindow.minimax_window_iff",
+    "Becoming.ReadingWindow.improves_newest_iff"
+  ],
+  "dependencies": [
+    {
+      "id": "typicality-by-counting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The count is built from the spread and square-gap identities."
+      },
+      "interface": {
+        "output": {
+          "en": "For unit sign weights, the centered squared deviation sums to k·2ᵏ over length-k histories."
+        },
+        "input": {
+          "en": "Shift this square by the noiseless offset and apply it to consecutive runs of equal reading weight."
+        },
+        "conditions": {
+          "en": "The two signs receive equal weight at each independent reading."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingNoise.lean"
+      }
+    },
+    {
+      "id": "the-cost-of-acting-on-old-readings",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The noiseless reading error supplies the drift term."
+      },
+      "interface": {
+        "output": {
+          "en": "On a ramp the weighted lag numerator equals d times the weighted sum of ages. Under a step bound, the gap since each reading is at most d times its age."
+        },
+        "input": {
+          "en": "Insert the ramp lag into the squared-error count and bound the noiseless term for every admissible course."
+        },
+        "conditions": {
+          "en": "Readings have natural weights and dates at or before the present. The bound on steps is needed only from positive-weight dates onward."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingNoise.lean"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingWindow.lean",
+      "sha256": "2e99c2fb936d340152c8f772f33c9b60c4a9e7d66290ffd2bf1ba63a1fb24d44",
+      "declarations": [
+        "Becoming.ReadingWindow.ramp_error",
+        "Becoming.ReadingWindow.sharp_window_bound",
+        "Becoming.ReadingWindow.best_window_iff",
+        "Becoming.ReadingWindow.minimax_window_iff",
+        "Becoming.ReadingWindow.exists_best_window",
+        "Becoming.ReadingWindow.newest_error",
+        "Becoming.ReadingWindow.improves_newest_iff",
+        "Becoming.ReadingWindow.previous_reading_helps_iff",
+        "Becoming.ReadingWindow.weighted_pair_beats_newest",
+        "Becoming.ReadingWindow.whole_error_exceeds",
+        "Becoming.ReadingWindow.two_better_than_both_iff",
+        "Becoming.ReadingWindow.weighted_pair_beats_both",
+        "Becoming.ReadingWindow.newest_best_with_positive_noise"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingNoise.lean",
+      "sha256": "8044afb5552e927316d3ad5d3a11afa0b424203ea57a784d4b965ca74582cf65",
+      "declarations": [
+        "Becoming.ReadingNoiseWeight.weighted_error",
+        "Becoming.ReadingNoiseWeight.loss_eq_countedError",
+        "Becoming.ReadingNoiseCourse.weighted_ramp_error",
+        "Becoming.ReadingNoiseCourse.weighted_error_le_ramp",
+        "Becoming.ReadingNoiseCourse.window_error_le_ramp"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingAge.lean",
+      "sha256": "c0fbd5d0927326c8063487e4fa14056115a764745aa13f7a34d7d8ca19d52387",
+      "declarations": [
+        "Becoming.ReadingWeight.lag_eq_weighted_age",
+        "Becoming.ReadingAge.newest_error_le"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean",
+      "sha256": "42305f66dc2b31408accad4055bd0a764f9a221bc3b9574c505e9659c6df399f",
+      "declarations": [
+        "Becoming.Typicality.spread",
+        "Becoming.Typicality.square_gap"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingWindow.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ReadingWindow",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingNoise.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ReadingNoise",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingAge.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ReadingAge",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Typicality",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "English installation draft for row DT, from the frozen payload at 36cf73fab. The independent-sign count and its window comparisons share one home."
+    },
+    {
+      "en": "zh owed — title, statement, laws[0–5], hypotheses[0–2], does_not_show[0–3], counterexamples[0].detail, validation_scope, next_delta, correspondence, dependencies[0–1].detail, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, history[0]. Every English sentence in these fields awaits Chinese.",
+      "zh": "下列字段中的英文均待补中文：title, statement, laws[0–5], hypotheses[0–2], does_not_show[0–3], counterexamples[0].detail, validation_scope, next_delta, correspondence, dependencies[0–1].detail, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, history[0]。"
+    },
+    {
+      "en": "30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
+    }
+  ]
+}

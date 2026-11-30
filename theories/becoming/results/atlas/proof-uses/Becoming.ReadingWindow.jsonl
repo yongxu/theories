@@ -1,0 +1,30 @@
+{"name": "Becoming.ReadingWindow.best_window_iff", "uses": ["Becoming.ReadingWindow.ramp_le_iff", "Becoming.ReadingWindowOrder.best_window_iff"]}
+{"name": "Becoming.ReadingWindow.exists_best_window", "uses": ["Becoming.ReadingWindow.ramp_le_iff", "Becoming.ReadingWindowOrder.exists_best_window"]}
+{"name": "Becoming.ReadingWindow.improves_newest_iff", "uses": ["Becoming.ReadingWindow.ramp_lt_iff", "Becoming.ReadingWindowOrder.improves_newest_iff"]}
+{"name": "Becoming.ReadingWindow.minimax_window_iff", "uses": ["Becoming.ReadingNoiseCourse.window_error_le_ramp", "Becoming.ReadingWindow.best_window_iff", "Becoming.gap_add_self", "Becoming.gap_comm"]}
+{"name": "Becoming.ReadingWindow.newest_best_with_positive_noise", "uses": ["Becoming.ReadingWindow.ramp_le_iff", "Becoming.ReadingWindowOrder.newest_best_with_positive_noise"]}
+{"name": "Becoming.ReadingWindow.newest_error", "uses": ["Becoming.gap_self", "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindow.window_moment"]}
+{"name": "Becoming.ReadingWindow.previous_reading_helps_iff", "uses": ["Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.ReadingNoiseWeight.previous_reading_helps_iff", "Becoming.ReadingWindow.newest_error", "Becoming.mul_assoc_nat", "Becoming.mul_turn", "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindow.adjacent_count"]}
+{"name": "Becoming.ReadingWindow.ramp_error", "uses": ["Becoming.Naturals.mul_mul_mul_comm", "Becoming.ReadingLag.window_mean_lag", "Becoming.mul_assoc_nat", "Becoming.mul_turn", "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindow.doubled_gap", "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindow.window_moment"]}
+{"name": "Becoming.ReadingWindow.ramp_le_iff", "uses": ["Becoming.Naturals.two_pow_pos", "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindow.scaled_cross"]}
+{"name": "Becoming.ReadingWindow.ramp_lt_iff", "uses": ["Becoming.ReadingWindow.ramp_le_iff"]}
+{"name": "Becoming.ReadingWindow.sharp_window_bound", "uses": ["Becoming.ReadingNoiseCourse.window_error_le_ramp", "Becoming.ReadingWindow.ramp_error"]}
+{"name": "Becoming.ReadingWindow.shorter_window_better_iff", "uses": ["Becoming.ReadingWindow.ramp_lt_iff", "Becoming.ReadingWindowOrder.shorter_window_better_iff"]}
+{"name": "Becoming.ReadingWindow.two_better_than_both_iff", "uses": ["Becoming.ReadingWindow.ramp_lt_iff", "Becoming.ReadingWindowOrder.two_better_than_both_iff"]}
+{"name": "Becoming.ReadingWindow.weighted_pair_beats_both", "uses": ["Becoming.Naturals.two_pow_pos", "Becoming.ReadingWindow.newest_error", "Becoming.ReadingWindow.weighted_pair_beats_newest", "Becoming.ReadingWindow.whole_error_exceeds", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ReadingWindow.weighted_pair_beats_newest", "uses": ["Becoming.ReadingNoiseWeight.some_memory_helps", "Becoming.mul_assoc_nat", "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindow.adjacent_count"]}
+{"name": "Becoming.ReadingWindow.whole_error_exceeds", "uses": ["Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.Naturals.two_pow_pos", "Becoming.ReadingWindow.ramp_error", "Becoming.ReadingWindowOrder.whole_error_exceeds", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.ReadingWindowOrder.best_window_iff", "uses": ["_private.Becoming.ReadingWindow.0.Becoming.ReadingWindowOrder.increasing", "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindowOrder.pair_order"]}
+{"name": "Becoming.ReadingWindowOrder.exists_best_window", "uses": ["Becoming.ReadingWindowOrder.best_window_iff", "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindowOrder.bracket_before"]}
+{"name": "Becoming.ReadingWindowOrder.improves_newest_iff", "uses": ["Becoming.ReadingWindowOrder.best_window_iff", "Becoming.mul_assoc_nat", "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindowOrder.pair_order"]}
+{"name": "Becoming.ReadingWindowOrder.newest_best_with_positive_noise", "uses": ["Becoming.ReadingWindowOrder.best_window_iff"]}
+{"name": "Becoming.ReadingWindowOrder.shorter_window_better_iff", "uses": ["_private.Becoming.ReadingWindow.0.Becoming.ReadingWindowOrder.pair_order"]}
+{"name": "Becoming.ReadingWindowOrder.two_better_than_both_iff", "uses": ["Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.ReadingWindowOrder.improves_newest_iff", "Becoming.ReadingWindowOrder.shorter_window_better_iff", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.ReadingWindowOrder.whole_error_exceeds", "uses": ["Becoming.Naturals.mul_mul_mul_comm"]}
+{"name": "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindow.adjacent_count", "uses": ["Becoming.ReadingNoiseCourse.weighted_ramp_error", "Becoming.ReadingNoiseWeight.weighted_error", "Becoming.gap_zero", "Becoming.succ_sub_self"]}
+{"name": "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindow.doubled_gap", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.gap_add_self", "Becoming.gap_comm", "Becoming.le_dest"]}
+{"name": "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindow.scaled_cross", "uses": ["Becoming.Naturals.mul_mul_mul_comm", "Becoming.ReadingWindow.denominator.eq_1", "Becoming.ReadingWindow.ramp_error", "Becoming.mul_assoc_nat"]}
+{"name": "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindow.window_moment", "uses": ["Becoming.GrammarLaws.length_replicate", "Becoming.ReadingNoiseWeight.loss_eq_countedError", "Becoming.ReadingNoiseWeight.weighted_error", "Becoming.total_replicate"]}
+{"name": "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindowOrder.bracket_before", "uses": []}
+{"name": "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindowOrder.increasing", "uses": []}
+{"name": "_private.Becoming.ReadingWindow.0.Becoming.ReadingWindowOrder.pair_order", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.mul_right_comm", "Becoming.add_mul_split", "Becoming.gap_of_lt", "Becoming.mul_assoc_nat"]}

@@ -231,7 +231,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Retaining.lean",
       "role": "proof",
-      "sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b",
+      "sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f",
       "declarations": [
         "Becoming.Flow.Balances.includes_of_renewed",
         "Becoming.Flow.Balances.not_narrows_of_renewed",
@@ -275,7 +275,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],

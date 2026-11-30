@@ -1,0 +1,9 @@
+{"name": "Becoming.FadingReading.escaping_with_recurring_half_share", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.FadingReading.lag_escapes_of_fading_new_share", "uses": ["Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.add_mul_split", "Becoming.exists_add_of_le", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.FixedShareReading.after_within_margin", "uses": ["Becoming.FixedShareReading.mix_keeps_margin_iff"]}
+{"name": "Becoming.FixedShareReading.fixed_share_ramp_attains", "uses": ["Becoming.FixedShareReading.fixed_share_settles", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.gap_add_self", "Becoming.gap_comm", "Becoming.gap_zero", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.FixedShareReading.fixed_share_settles", "uses": ["Becoming.FixedShareReading.mixed_gap_le", "Becoming.add_mul_split", "Becoming.bernoulli_powers", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.FixedShareReading.leaving_margin_needs_small_share", "uses": ["Becoming.FixedShareReading.mix_keeps_margin_iff", "Becoming.ceasing_step"]}
+{"name": "Becoming.FixedShareReading.mix_keeps_margin_iff", "uses": ["Becoming.FixedShareReading.mixed_gap_le", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.add_mul_split", "Becoming.gap_add_self", "Becoming.gap_comm", "Becoming.gap_zero", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.FixedShareReading.mixed_gap_le", "uses": ["Becoming.add_mul_split", "Becoming.gap_add", "Becoming.gap_mul_le", "Becoming.gap_self", "Becoming.gap_triangle", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.FixedShareReading.unbounded_error_needs_small_shares", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.FixedShareReading.leaving_margin_needs_small_share", "Becoming.Naturals.lt_of_mul_lt_mul_right", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}

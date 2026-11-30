@@ -1,0 +1,283 @@
+{
+  "schema_version": 2,
+  "id": "how-many-reports-preserve-local-answers",
+  "title": {
+    "en": "How many reports preserve local answers?"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "statement": {
+    "en": "For finitely many contexts giving partial yes-or-no answers, each context can be assigned one of k total reports that reproduces all its answers exactly when the conflict graph has a proper k-colouring. Two contexts conflict when they answer a shared question oppositely."
+  },
+  "laws": [
+    {
+      "en": "Given a proper colouring, each colour has a total report that answers yes wherever a context of that colour answers yes and answers no elsewhere. It reproduces every stated answer. Conversely, conflicting contexts cannot share a report, so a fitting assignment is a proper colouring, and k reports suffice exactly when the conflict graph has a proper k-colouring.",
+      "declarations": [
+        "Becoming.StandpointReports.colourReport_fits",
+        "Becoming.StandpointReports.reporting_iff_colourable"
+      ]
+    },
+    {
+      "en": "Giving each context its own report suffices for a family of n contexts with n reports.",
+      "declarations": [
+        "Becoming.StandpointReports.reporting_by_context"
+      ]
+    },
+    {
+      "en": "One report is a context-free reading agreeing with every context on its domain. Such a reading exists exactly when the contexts agree on shared questions, even if some questions lie outside every domain.",
+      "declarations": [
+        "Becoming.StandpointReports.one_reporting_iff_glues",
+        "Becoming.StandpointReports.one_reporting_iff_agree",
+        "Becoming.StandpointReports.glues_iff_agree_of_answers"
+      ]
+    },
+    {
+      "en": "Conflict is symmetric and irreflexive. Every finite simple undirected graph arises this way. Give each edge one question, let its two endpoints answer oppositely and let the other vertices leave it unanswered.",
+      "declarations": [
+        "Becoming.StandpointReports.conflict_symm",
+        "Becoming.StandpointReports.conflict_irrefl",
+        "Becoming.StandpointReports.edgeAnswers_conflict_iff"
+      ]
+    },
+    {
+      "en": "Two reports suffice exactly when a Boolean assignment gives opposite values to the endpoints of every conflict. Each such pair contributes one equation requiring odd parity of its two values, and the equations are jointly satisfiable exactly when two reports suffice.",
+      "declarations": [
+        "Becoming.StandpointReports.two_reporting_iff_differ",
+        "Becoming.StandpointReports.conflictParity_support_iff",
+        "Becoming.StandpointReports.two_reporting_iff_parity"
+      ]
+    },
+    {
+      "en": "Given a complete list of ordered conflict pairs, two reports fail exactly when there is an odd-length list of those pairs in which each context occurs as an endpoint an even number of times. A pair may be used more than once.",
+      "declarations": [
+        "Becoming.StandpointReports.no_two_reports_iff_contradiction"
+      ]
+    },
+    {
+      "en": "If two reports fit, every closed walk along conflicts has an even number of steps, including the step that closes it. A walk may revisit a context.",
+      "declarations": [
+        "Becoming.StandpointReports.closed_conflict_walk_even"
+      ]
+    },
+    {
+      "en": "For the five-cycle's edge questions, precisely the neighbours conflict. Three reports fit and two fail. Any subfamily omitting a vertex fits two reports.",
+      "declarations": [
+        "Becoming.StandpointReports.cycle_conflict_iff",
+        "Becoming.StandpointReports.cycle_needs_three",
+        "Becoming.StandpointReports.cycle_two_reports_of_omission"
+      ]
+    },
+    {
+      "en": "The five-cycle admits an odd-length list of conflicts with even incidence at every vertex. Its five edges in both directions supply the complete list of ordered conflicts for this case.",
+      "declarations": [
+        "Becoming.StandpointReports.cycle_has_parity_contradiction"
+      ]
+    },
+    {
+      "en": "If two standpoints answer one question oppositely, two reports suffice and one is impossible.",
+      "declarations": [
+        "Becoming.StandpointReports.pot_needs_two"
+      ]
+    },
+    {
+      "en": "In the two-speaker model, one report fits one speaker’s yes on one question and the other’s no on a second question.",
+      "declarations": [
+        "Becoming.StandpointReports.distinguished_predicates_share_report"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "There are finitely many contexts and a common set of questions of any size. On each question a context gives one Boolean answer or leaves the question unanswered. A question may be unanswered everywhere."
+    },
+    {
+      "en": "The number k of available reports is a natural number. Each report answers every question. Each context is assigned one report that must reproduce all its stated answers. Reports may be unused."
+    },
+    {
+      "en": "Graph realization starts with a symmetric, irreflexive adjacency relation on finitely many numbered vertices. The question for an edge lists the smaller endpoint first."
+    },
+    {
+      "en": "The two-report contradiction criterion takes a list containing every ordered conflict pair. For the closed-walk conclusion, two reports fit, each successive pair conflicts, and the last context conflicts with the first."
+    },
+    {
+      "en": "The cycle has five vertices joined successively, including the last and first. The subfamily bound assumes all its members avoid one specified vertex."
+    },
+    {
+      "en": "The pot example puts the respect in the context and keeps one question. The two-speaker example gives each speaker one of two different questions. Each of these questions therefore has a home context."
+    },
+    {
+      "en": "In the three-box example, the permitted assignments for each opening require its two Boolean values to differ. Each opening constrains only the two boxes it contains."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Where contexts permit sets of assignments instead of single answers, pairwise compatibility does not give a joint reading: for three Boolean boxes, each pair of inequality constraints has a common assignment, yet all three have none.",
+      "kind": "scope",
+      "witness": "Becoming.StandpointReports.pairwise_possible_without_joint"
+    },
+    {
+      "en": "Two reports suffice for every proper subfamily of the five-cycle, yet the whole family requires three.",
+      "kind": "non-implication",
+      "witness": "Becoming.StandpointReports.cycle_needs_three"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The signed module passed its focused Lean check for all 21 theorems and 34 declarations with an empty axiom report. The five-cycle, its subfamilies, the pot, the two distinct predicates and the three-box obstruction are checked examples. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report."
+  },
+  "next_delta": {
+    "en": "Formulate gluing for k classes of contexts with general value types and configurations, with the general one-report gluing theorem as its k = 1 case."
+  },
+  "correspondence": {
+    "en": "Reading. Samantabhadra distinguishes affirmation and denial in their respective determinations. In the model’s pot example, the respect is left out of the question and recorded in the standpoint, so its two answers need two reports. [Āptamīmāṃsā 14–16, 103–108, Gajādhara Lal Jain edition](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_samantabhadra-AptamImAMsA.htm). Wŏnhyo explains what each party means: one party affirms being inseparable from emptiness and the other denies being separate from it. Once these are distinguished as two predicates, one report preserves both answers. [Ten Approaches to the Harmonization of Doctrinal Disputes, “Existence and Emptiness” §2.2, A. Charles Muller edition](https://www.buddhasutra.net/ten-approaches-to-the-harmonization-of-doctrinal-disputes/)."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean",
+  "aliases": [
+    "Becoming.StandpointReports.reporting_iff_colourable",
+    "Becoming.StandpointReports.glues_iff_agree_of_answers",
+    "Becoming.StandpointReports.no_two_reports_iff_contradiction"
+  ],
+  "dependencies": [
+    {
+      "id": "claims-shown-in-context",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "A context-free reading gives agreement on overlaps. The one-colour result derives the finite Boolean gluing equivalence without coverage. The distinguished predicates also use the covered gluing theorem directly, and the three-box example uses locality and joint impossibility."
+      }
+    },
+    {
+      "id": "gluing-under-parity",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The endpoint parity computation turns each conflict into a difference equation. The parity obstruction for listed constraints gives the exact two-report failure criterion. Cycle parity rules out two reports on the five-cycle."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean",
+      "role": "proof",
+      "sha256": "7ab999806505256d6bd1ba633364601d3b26ea044dda45edf75a59ccbc58c0b3",
+      "declarations": [
+        "Becoming.StandpointReports.closed_conflict_walk_even",
+        "Becoming.StandpointReports.colourReport_fits",
+        "Becoming.StandpointReports.conflictParity_support_iff",
+        "Becoming.StandpointReports.conflict_irrefl",
+        "Becoming.StandpointReports.conflict_symm",
+        "Becoming.StandpointReports.cycle_conflict_iff",
+        "Becoming.StandpointReports.cycle_has_parity_contradiction",
+        "Becoming.StandpointReports.cycle_needs_three",
+        "Becoming.StandpointReports.cycle_two_reports_of_omission",
+        "Becoming.StandpointReports.distinguished_predicates_share_report",
+        "Becoming.StandpointReports.edgeAnswers_conflict_iff",
+        "Becoming.StandpointReports.glues_iff_agree_of_answers",
+        "Becoming.StandpointReports.no_two_reports_iff_contradiction",
+        "Becoming.StandpointReports.one_reporting_iff_agree",
+        "Becoming.StandpointReports.one_reporting_iff_glues",
+        "Becoming.StandpointReports.pairwise_possible_without_joint",
+        "Becoming.StandpointReports.pot_needs_two",
+        "Becoming.StandpointReports.reporting_by_context",
+        "Becoming.StandpointReports.reporting_iff_colourable",
+        "Becoming.StandpointReports.two_reporting_iff_differ",
+        "Becoming.StandpointReports.two_reporting_iff_parity"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Context.lean",
+      "role": "proof",
+      "sha256": "5c9abd8e7826e62410c02e25f3c2f329415875898d183373e8328d172db28758",
+      "declarations": [
+        "Becoming.Contextual.Glues.agree",
+        "Becoming.Contextual.glues_iff_agree",
+        "Becoming.Specker.local_",
+        "Becoming.Specker.noGlobal"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Gluing.lean",
+      "role": "proof",
+      "sha256": "ec1bce3df9e9d5338bd27ca42c8f15770275800b566740aeea54ea31f28f44bf",
+      "declarations": [
+        "Becoming.ParitySystem.noGlobal_iff",
+        "Becoming.Gluing.Cycle.value_pair",
+        "Becoming.Gluing.Cycle.lt_of_mem_down",
+        "Becoming.Gluing.Cycle.met_iff_even"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "role": "proof",
+      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "declarations": [
+        "Becoming.preimage_of_mem_map",
+        "Becoming.ListTests.any_true_iff"
+      ]
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/reads/indian.md",
+      "role": "integration",
+      "sha256": "c807f94643873818f7612ed519e1b793f0fe85301594047898fac4e37986db8a"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/reads/buddhist.md",
+      "role": "integration",
+      "sha256": "a7c1e80e19e5bd8a4f89fb8692bdedc008632e072103ef6ab128227507b46dc2"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
+      "declarations": []
+    }
+  ],
+  "history": [
+    {
+      "en": "Row WT, lane L2. Ren asked this fork to look into the whole traditions and then asked for the work to be finished. [Whole traditions instruction](../../../../sources/15-codex-theory-conversations/2026-11-29-whole-traditions-onto-the-map.md) · [Long-horizon instruction](../../../../sources/15-codex-theory-conversations/2026-11-30-long-horizon-elegant-outcome-finish.md)"
+    },
+    {
+      "en": "The proof reuses claims-shown-in-context through Becoming.Contextual.Glues.agree and, in the two-predicate example, Becoming.Contextual.glues_iff_agree. The three-box wall uses Becoming.Specker.local_ and Becoming.Specker.noGlobal. The one-report theorem recovers the finite Boolean instance even for uncovered questions. The general gluing theorem over arbitrary context families remains the row’s rule 9 fold."
+    },
+    {
+      "en": "The proof reuses gluing-under-parity through Becoming.ParitySystem.noGlobal_iff for a complete list of conflict pairs and Becoming.Gluing.Cycle.met_iff_even for closed walks. Becoming.Gluing.Cycle.value_pair and Becoming.Gluing.Cycle.lt_of_mem_down connect the endpoint equations to the stock cycle. The five-cycle and the three inequalities arose as mathematical tests in the Indian reading."
+    },
+    {
+      "en": "30 November 2026 (train TR-30B, row WT): installed from lean/L2/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StandpointReports.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.StandpointReports",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Context.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Context",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Gluing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Gluing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "reviewed_at_utc": "2026-11-30T06:37:45+00:00"
+}

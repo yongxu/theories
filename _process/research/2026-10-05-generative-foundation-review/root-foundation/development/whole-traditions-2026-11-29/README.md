@@ -193,3 +193,22 @@ Ren approved tier A of the [import list](import/IMPORT-MANIFEST.md) in this sess
 
 The tools are [`tools/fetch_tier_a.py`](tools/fetch_tier_a.py) and [`tools/verify_wt.py`](tools/verify_wt.py), which reports the four levels of match. The earlier `tools/check_sayings.py` is superseded by row WS's validator.
 
+## 9. The payload
+
+Ren on 30 November: "long horizon, elegant outcome, please, finish". In the reading filed at [`2026-11-30-long-horizon-elegant-outcome-finish.md`](../../../../../../sources/15-codex-theory-conversations/2026-11-30-long-horizon-elegant-outcome-finish.md), finishing row WT means a payload branch for the integrator's next train. The branch is `claude/whole-traditions-20261130`.
+
+**What it carries:**
+- the six modules at their package paths;
+- their registration: the root imports, the package README, the CORE list, the architecture counts and `regions.json`;
+- a record draft and a home-section draft per module, in `lean/<lane>/`. An [independent read](DRAFT-READER.md) signed each, and its fixes are applied.
+
+All six modules and the root compile clean, with empty axiom reports, in a scratch build from the branch. The core run, the proof-uses step, the records and the home sections are the batch's.
+
+**How each lands under board rule 9.** Each lands as a leaf, its reason given on its README row:
+- `StandpointReports` derives the Boolean instance of `Contextual.glues_iff_agree`, but the general gluing law is not its case.
+- `DivisionAcrossConditions`, `DeliveryThroughBranches` and `NamesLostInATotal` use the laws they join (`Exclusion.withinJoint_of_plan`, `Continuity.balancing_iff`, `Kernel.Modal.exactSummary_iff_fibers`); none generalizes them.
+- `OneEndWhateverOrder` makes `normalForm_iff`'s uniqueness half a case only at the six words of `Triple`; the fold for arbitrary stretches is not proved.
+- `TwoCycles` derives the kernel's `coprime_phase_hits_overlap_from`. Folding it into `Kernel/FiniteCounting` would change the closed sixteen-module kernel that AGENTS.md names, so it waits on Ren's word.
+
+The general network theorem (Gale's), of which Hall's condition and the tree are cases, is also owed.
+

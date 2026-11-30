@@ -1,7 +1,6 @@
-{"name": "Becoming.Flow.below_of_deficit_within", "uses": ["Becoming.Flow.deficit_bounded_prefix", "Becoming.Naturals.lt_of_add_lt_add_left"]}
 {"name": "Becoming.Flow.below_of_excess_within", "uses": ["Becoming.Flow.below_of_deficit_within"]}
 {"name": "Becoming.Flow.deficit_bounded_within", "uses": ["Becoming.Flow.deficit_bounded_prefix", "Becoming.Naturals.add_sub_cancel_left", "Becoming.le_dest"]}
-{"name": "Becoming.Flow.family_deficit_ends_within", "uses": ["Becoming.Flow.below_of_deficit_within", "Becoming.Flow.family_ends_below_at", "Becoming.Flow.family_stays_below_at"]}
+{"name": "Becoming.Flow.family_deficit_ends_within", "uses": ["Becoming.Flow.family_deficit_while_met_ends"]}
 {"name": "Becoming.UnifiedDrawdown.CadenceErasureWitness.witness_bundle", "uses": ["Becoming.UnifiedDrawdown.CadenceErasureWitness.witness_coarse_b_parity", "Becoming.UnifiedDrawdown.CadenceErasureWitness.witness_giving_fromNothing", "Becoming.UnifiedDrawdown.CadenceErasureWitness.witness_inv_goes", "Becoming.UnifiedDrawdown.CadenceErasureWitness.witness_inv_step", "Becoming.UnifiedDrawdown.CadenceErasureWitness.witness_needs", "Becoming.UnifiedDrawdown.cadence_erases_timely_recovery", "Becoming.UnifiedDrawdown.strobe_readAtSpanEnd", "Becoming.UnifiedDrawdown.strobe_readsAt"]}
 {"name": "Becoming.UnifiedDrawdown.CadenceErasureWitness.witness_coarse_b_parity", "uses": ["Becoming.Pace.paced_succ"]}
 {"name": "Becoming.UnifiedDrawdown.CadenceErasureWitness.witness_giving_fromNothing", "uses": []}

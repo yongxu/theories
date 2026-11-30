@@ -170,9 +170,52 @@ What the fork did (AI-written; scratch, one file, nothing built into the package
 
 Neither makes a kernel law *derived* in the 1 November record's sense. The fork's first wording, "the same notion had been written twice", was wrong for the first (a generalization and its degenerate case) and not new for the second.
 
+## Amount
+
+In the first session, after its report that the home already names where the root stops (amounts represented, not derived), Ren wrote (dictated):
+
+> Not sure if amount is uh or your understanding or our understanding is right at the point, because when we think amount, there is a recognition of the existence of thing, and there is his structure, his modeling, his understanding with like a quantity of these things within is reality. So that's the cognitive system that itself creating a signal for the system to adjust. So that is amount. But in physics, there could be some other amount. But generally speaking, I think there should be a unified way of looking at this. Please dig into it.
+
+What the session did (AI-written; reading only, nothing built, no board claim). It read the home first: `chapters/01-ROOT.md` §7 (balance in the grammar), §8.4 to §8.6 (balance from physics, amounts by unit matchings, standings not read off the occurrence model) and §9.5 (counting), the October design `u1-balance-under-units/DESIGN.md`, and the register of row MP's measurement lane; and it opened the Lean those name.
+
+What the home already has, in four places not told as one:
+
+- A count exists exactly where membership is decided (`counts_iff_decided`), and counting a region's units reads the region as a test (`«计»`).
+- Counting tallies beginnings and endings: the list at the end with what ceased is the list at the start with what came (`Listed.over_stretch`), and that tally is the whole law of counting (`counting_laws`). `Listed.over_stretch_on` is a call of the prelude's `balance_over_stretch_on`, the same law the amounts' balance uses.
+- A flow balances exactly where its units pair one to one (`Flow.balances_iff_units`); read along a continuation, the census balance is exact where nothing splits and nothing merges (`Web.Census.balanceFrom_eq`); from physics, a quantity carried only by the exchanges balances exactly where no condition produces it (`balances_iff_unproduced`).
+- The World's selected relations read amounts only through sign, comparison and conservation's equation, so they agree at a finer unit and no reading of them gives the count (`World.standing_not_read`); in still worlds only sign and order are kept.
+
+The session's reading (its own, not his sentences, and not proved): an amount is a count of occurrences taken as alike under a class whose membership is decided, in a region, at a grain; its one law is the tally; a reader can count under any class, and a count is conserved where its units continue one to one along the relation; what the relations fix of an amount is its scale type, and the unit is the reader's. On this reading "amounts cannot be derived from relations" is shown only of the World's relations at the World's grain, where a level is a number and not a list of unit occurrences.
+
+What is not shown, by the home's own words: a root in which unit occurrences and their residence are fixed by relations independent of the counts; and "the World's amount laws are exactly the re-pairing invariants of unit lines", which the October design leaves a proposal, with a witness in which renaming, re-pairing and forgetting do not relate two matchings. Not read by the session: whether any statement joins a World level to an effect of the operational kernel, where an amount is the outcome of a reading that can disturb.
+
+To "Should I check whether flow balance follows from the census law when the occurrences are units?" Ren answered:
+
+> Yes, check it
+
+What the check shows (AI-written; scratch, no board claim, nothing landed; read by an independent reader, Opus, read-only, before it was told to him, and the file's head rewritten to that read). **A translation, not a derivation.** `UnitsCensus.lean` (9 theorems, no axioms) reads a flow's level, taken and given at one condition through two theorems already in the stock, `tally_iff_counted` and `tally_iff`:
+
+- They admit some listing of occurrences whose listed count, ceasings and comings they are, exactly where the flow balances there and takes at each step no more than stood before it (`census_of_units_iff`). The listing the stock builds is its first-in, first-out queue of number labels.
+- One flow balances and admits none: nothing stands, one is given and one taken at every step (`pass_through_not_census`, the stock's `balance_not_tally` as a flow).
+- Counted at half steps with giving first, a choice, every flow balancing at a condition admits one (`balanced_is_census_at_half_steps`).
+
+The reader's corrections, all taken: "balance is then not an extra premise" was circular, since the listing is not a datum of a flow and supposing it is supposing balance with the bound; "a flow that passes a unit through is not such a count" was wrong as said, the failing condition being `taken ≤ level`; "is a count" should be "admits a listing"; and "they differ only by the grain of time" left out the order within a step. It found most of the content in the home already (`Listed.over_stretch`; the record `whole-law-of-counting`; the census pairing of 01 §7; the October design's `Tokens.counts`), and two things not found there: the reading at a flow's three sequences, and the half-step statement.
+
+So the home's sentence stands as it is: amounts are represented, not derived. The session's reading of why, its own and not proved: the World takes the number as given and has no things to count, and a description that takes the things as given has the tally for nothing and must instead suppose that nothing comes or ceases except through an exchange. The two descriptions translate into each other; neither derives the other.
+
+To "Should I draft a design for a World whose levels are lists of things, not numbers?" Ren answered:
+
+> Yes, draft it
+
+What came of it (AI-written; no Lean built, no board claim). The session read the October design on balance under units in full, the root chapter on grains, the World, counting and the modelling commitments, and the board's rules, then drafted a design: a thing as a relatum whose level is nothing or one, an amount as the stock of a family of things, and a World of numbers as a World of things read at a coarser grain, with seven tests stated before any build. One independent reviewer (Opus, read-only) read it before it was told to him.
+
+**The draft is withdrawn.** The reviewer found that it restates "represented, not derived" one grain down; that its main test is false as stated (one condition falling from two to nothing with one formation listed twice balances, and no World of things reads to it); that the fine structure was not a World, the listing was ill-posed, and "it is three relations" was false; that the tie to the root's grains was a loose analogy; and that what is sound in it is already in the home or in the October design, uncited: Worlds whose members stand at nothing or one (`OpenQueue.web`), pairing by position (`KUnits.canonical`), the open proposal of a labelled exchange matching (that design's §3.2), and the home's own parenthetical in 01 §8.6, "on a carrier whose occurrences are the units, counts are lengths of supplied lists, and balance is a bijection of supplied units". The note and the withdrawn draft are in `_process/research/2026-10-05-generative-foundation-review/root-foundation/development/amounts-as-a-grain-2026-11-30/`.
+
+The session's reading of what remains, not proved and changing no page: his doubt and the home's sentence do not differ on a fact. Both say an amount needs something supplied, what counts as one, as continuation needs its relation and class supplied. What differs is the telling: the home concedes the unit as not yet derived, and takes the class as given. Whether that sentence should be told otherwise is his to decide; no build settles it.
+
 ## Where the checks are
 
-The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11), `Counted.lean` (16) and `RootJoins.lean` (5), each with its own build log, and the count in `edge-count/`, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
+The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11), `Counted.lean` (16) and `RootJoins.lean` (5), each with its own build log, and the count in `edge-count/`, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. `UnitsCensus.lean` (9), with its build log, is there too and has no owner. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
 
 ## Reading (AI-written; this session's, not his sentences)
 

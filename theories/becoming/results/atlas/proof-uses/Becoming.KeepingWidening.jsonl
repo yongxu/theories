@@ -37,6 +37,7 @@
 {"name": "Becoming.Flow.descends_along_passings", "uses": ["Becoming.Flow.descends_along_supportedPassing", "Becoming.Web.Linked.mono", "Becoming.Web.supportedPassing_within"]}
 {"name": "Becoming.Flow.descends_along_supportedPassing", "uses": ["Becoming.Flow.BeginsAlong.not_along", "Becoming.Flow.descends_or_begun"]}
 {"name": "Becoming.Flow.descends_or_begun", "uses": ["Becoming.Flow.Acting.giversSupported", "Becoming.Flow.Balances.on", "Becoming.Flow.gain_given_by_supported_at", "Becoming.Web.Linked.snoc"]}
+{"name": "Becoming.Flow.from_rest_or_open_of_carrier_values", "uses": ["Becoming.Flow.rise_from_rest_or_open", "Becoming.Web.stock_rises_of_carrier_values"]}
 {"name": "Becoming.Flow.gain_carried", "uses": ["Becoming.Flow.gain_given_by_supported_at", "Becoming.Flow.passesSupport_carries_iff"]}
 {"name": "Becoming.Flow.gain_given_by_recent_gainer_decided", "uses": ["Becoming.Flow.rise_given_by_supported_at", "Becoming.Web.GainsSupport.rises", "Becoming.came_between", "Becoming.upto_or_fails"]}
 {"name": "Becoming.Flow.generation_of_brief", "uses": ["Becoming.Flow.passes_or_carried_on"]}
@@ -222,14 +223,14 @@
 {"name": "Becoming.Source.not_gainless", "uses": ["Becoming.Source.closed", "Becoming.Source.distinct"]}
 {"name": "Becoming.Source.requiresWithin", "uses": ["Becoming.Source.every"]}
 {"name": "Becoming.Source.supported_iff", "uses": []}
-{"name": "Becoming.Web.KeepsWidening.distinct_configs", "uses": ["Becoming.Web.exceedsAcross_itself_iff", "Becoming.Web.includesAcross_itself_iff", "Becoming.Web.supported_of_config", "Becoming.mem_cons_cases", "Becoming.preimage_of_mem_map"]}
-{"name": "Becoming.Web.KeepsWidening.from_rest_or_open", "uses": ["Becoming.Flow.rise_from_rest_or_open", "Becoming.Web.KeepsWidening.rises_late"]}
+{"name": "Becoming.Web.KeepsWidening.distinct_configs", "uses": ["Becoming.Web.exceedsAcross_itself_iff", "Becoming.Web.includesAcross_itself_iff", "Becoming.Web.supported_of_config", "Becoming.distinct_carrier_values_of_opening"]}
+{"name": "Becoming.Web.KeepsWidening.from_rest_or_open", "uses": ["Becoming.Flow.from_rest_or_open_of_carrier_values", "Becoming.UnboundedCarrierValues.of_distinct_steps", "Becoming.Web.KeepsWidening.distinct_configs"]}
 {"name": "Becoming.Web.KeepsWidening.more", "uses": ["Becoming.Web.KeepsWidening.gathers", "Becoming.Web.includesAcross_itself_iff", "Becoming.length_le_count"]}
 {"name": "Becoming.Web.KeepsWidening.open_late", "uses": ["Becoming.Flow.BalancesOn.rest_not_netGiver", "Becoming.Web.KeepsWidening.from_rest_or_open"]}
-{"name": "Becoming.Web.KeepsWidening.passes_every_bound", "uses": ["Becoming.Web.KeepsWidening.distinct_configs", "Becoming.Web.KeepsWidening.later", "Becoming.Web.unbounded_of_distinct_configs"]}
+{"name": "Becoming.Web.KeepsWidening.passes_every_bound", "uses": ["Becoming.UnboundedCarrierValues.of_distinct_steps", "Becoming.Web.KeepsWidening.distinct_configs", "Becoming.Web.stock_unbounded_of_carrier_values"]}
 {"name": "Becoming.Web.KeepsWidening.renewers_unbounded", "uses": ["Becoming.Flow.More.renewers_unbounded_from", "Becoming.Web.KeepsWidening.more"]}
 {"name": "Becoming.Web.KeepsWidening.replenishment_unbounded", "uses": ["Becoming.Flow.More.replenishment_unbounded_from", "Becoming.Web.KeepsWidening.more"]}
-{"name": "Becoming.Web.KeepsWidening.rises_late", "uses": ["Becoming.Web.KeepsWidening.passes_every_bound", "Becoming.rises_between"]}
+{"name": "Becoming.Web.KeepsWidening.rises_late", "uses": ["Becoming.UnboundedCarrierValues.of_distinct_steps", "Becoming.Web.KeepsWidening.distinct_configs", "Becoming.Web.stock_rises_of_carrier_values"]}
 {"name": "Becoming.Web.Linked.last", "uses": ["Becoming.Web.Linked.brecOn"]}
 {"name": "Becoming.Web.Linked.one_step", "uses": ["Becoming.Web.Linked.same_of_at"]}
 {"name": "Becoming.Web.Linked.same_of_at", "uses": ["Becoming.Web.Linked.steps_le"]}

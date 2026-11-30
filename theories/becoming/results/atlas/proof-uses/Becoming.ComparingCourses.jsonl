@@ -176,7 +176,8 @@
 {"name": "Becoming.Web.includesLaterAlong_reidentify", "uses": ["Becoming.Reidentify.new_old", "Becoming.Reidentify.old_new", "Becoming.Web.Linked.of_carry", "Becoming.Web.Linked.to_carry"]}
 {"name": "Becoming.Web.includesLater_rename", "uses": []}
 {"name": "Becoming.Web.includes_reidentify", "uses": ["Becoming.Reidentify.old_new"]}
-{"name": "Becoming.Web.not_listed_includes_keeping", "uses": ["Becoming.Web.KeepsWidening.gathers", "Becoming.length_le_of_sub"]}
+{"name": "Becoming.Web.not_includesFrom_of_admission_bound", "uses": ["Becoming.Web.KeepsWidening.gathers", "Becoming.Web.includesAcross_itself_iff"]}
+{"name": "Becoming.Web.not_listed_includes_keeping", "uses": ["Becoming.Web.not_includesFrom_of_admission_bound", "Becoming.length_le_of_sub"]}
 {"name": "Becoming.Web.ranks_self_of_crossed", "uses": []}
 {"name": "Becoming.Web.strictJoin_order", "uses": ["Becoming.Web.Widens.not_reverse", "Becoming.Web.Widens.trans", "Becoming.strictJoin_irrefl", "Becoming.strictJoin_trans"]}
 {"name": "Becoming.Web.tailOrder_order", "uses": ["Becoming.Web.TailOrder.irrefl", "Becoming.Web.TailOrder.trans"]}

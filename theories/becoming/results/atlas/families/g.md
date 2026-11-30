@@ -275,9 +275,9 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
   - *Used directly by proofs here.*
     - `Becoming.ClosedCycle.stock_one`, in `Becoming.ClosedCycle.bounded_while_opening`, listed under [A closed cycle sustains unceasing arising, without dissipation](f.md#closed-cycle-without-dissipation).
-    - `Becoming.Flow.rise_from_rest_or_open`, in `Becoming.Web.KeepsWidening.from_rest_or_open`, listed under [Revisiting, novelty and forgetting on the levels alone](#returning-novelty-forgetting-on-levels).
   - *Reached through theorems no dynamic lists.* Each step is one proof using the next. The chain is of the proofs as written: the first theorem need not need the last.
     - `Becoming.Flow.not_keepsWidening_of_dissipated_requirements` → `Becoming.Flow.not_keepsOpening_of_dissipated_requirements` → `Becoming.falls_stop_unrefuted` → `Becoming.Amounts.rests_unrefuted`, listed under [The grammar's law of rest: falls that end do not recur](#falls-that-end-do-not-recur) and [The least loss as a premise of rest](#least-loss-rest).
+    - `Becoming.Web.KeepsWidening.from_rest_or_open` → `Becoming.Flow.from_rest_or_open_of_carrier_values` → `Becoming.Flow.rise_from_rest_or_open`, listed under [Revisiting, novelty and forgetting on the levels alone](#returning-novelty-forgetting-on-levels).
     - `Becoming.Web.KeepsWidening.replenishment_unbounded` → `Becoming.Flow.More.replenishment_unbounded_from` → `Becoming.Amounts.replenishment_unbounded` → `Becoming.Amounts.family_rests_of_archimedean` → `Becoming.Amounts.rests_of_archimedean`, listed under [The least loss as a premise of rest](#least-loss-rest).
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
     - `Becoming.Flow.whole_not_keepsWidening`: in `Becoming.FiniteGainless.not_keepsWidening`, listed under [Viability-preserving transformative continuation order (保续转化序)](h.md#transformative-viability-order).
@@ -399,8 +399,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
   - *Used directly by proofs here.*
     - `Becoming.revisits_from`, in `Becoming.Web.revisits_of_bounded` (told above as a case), listed under [Recurrence under every law of change](f.md#recurrence-without-premise).
-  - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
-    - `Becoming.Flow.rise_from_rest_or_open`: in `Becoming.Web.KeepsWidening.from_rest_or_open`, listed under [What keeping widening needs, and what carries it](#what-keeping-widening-needs).
+  - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here. None found.
 
 <a id="continued-change-needs-openness"></a>
 ### The rest theorem

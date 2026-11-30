@@ -1,0 +1,48 @@
+# EV18 integration: one module, three independent reads folded in, and the joins
+
+AI-written brief, 30 November 2026. Read `/Users/ren/theories/tmp/ev18-1130/COMMON.md` first (rules: write only in `/Users/ren/theories/tmp/ev18-1130/join/`; compile only through the queue; no axioms; no silent weakening; a cap is a stop; report walls). Then read row EV18 on `/Users/ren/theories/_process/BECOMING-WORKBOARD.md`.
+
+You revise one file: `/Users/ren/theories/tmp/ev18-1130/join/Becoming/WhatLasts.lean` (module `Becoming.WhatLasts`, about 600 lines; it is the three lanes' modules concatenated, and it compiles clean: 29 theorems, empty axiom report). Its overlay also holds `join/Becoming/SelectionHorizon.lean` (EV17's module). The pre-integration copy is `join/WhatLasts.before-integration.lean`; do not edit it. Lane reports for context: `a/REPORT.txt`, `b/REPORT.txt`, `c/REPORT.txt`. Compile with:
+
+```
+cd /Users/ren/theories/experiments/integrated-correction/general-framework/generative-basis/lean/becoming && BECOMING_JOBS=1 /Users/ren/theories/tmp/round-a-1129/leanq.sh python3 -B scratch_build.py /Users/ren/theories/tmp/ev18-1130/join Becoming.WhatLasts
+```
+
+Cap: 30 Lean runs. Leave the module docstring as a placeholder: the coordinator writes it.
+
+## A. From the read of the renewal part (lane a)
+
+1. **(4) is a generalization, not a new law.** `members_supported_of_cover` weakens `taken ≤ partGiven part` to `taken ≤ given` at once, so `part` does no work; what is left is `Flow.supported_of_within` (`Exclusion.lean`) in a finite-prefix form with balance only on the stretch and any number of required conditions. Restate it in that general form (`covers : … L.BalancesOn W [c] (T+k) ∧ L.WithinJoint (T+k) c`, any `g`, no `part`), and say in the docstring that it generalizes `supported_of_within` / `level_kept`. Drop the part form (or keep it as a one-line case through `given_withhold`, said to be a case).
+2. **Add `members_fed_by_others`:** with `members_renewed`'s premises plus no return to each member's consumed condition (`∀ f ∈ members, ∀ k < length f, L.give (T+k) f (need f) = 0`, or the conditional form), every member has a feeder in the list *other than itself*: `∀ f ∈ members, ∃ g, g ∈ members ∧ g ≠ f ∧ L.FedFrom W f g` (through `GivenFromWithin.other_feeder`).
+3. **Unconditional consumption.** In `members_renewed`, `consumes` depends on activity and `active` holds at every step, so the pair is modus ponens: take unconditional consumption over the stretch and say activity is one way to meet it.
+4. **Rename** `members_renewed` → `members_given_from_within` (`GivenFromWithin` is one positive give on one step of the stretch; "renewed" says more). Its docstring: "a feeder in the list, possibly itself".
+5. **The supported giver.** The board says "by a supported member"; add the corollary through `supported_giver` and `acting.giversSupported dependent`, or tell it as a composition in the docstring. Name the real joins in docstrings (`excess_bounded_at`, `FedClosed`), not `unfed_consumption_ends` / `beyond_gives_nothing`, which the proof does not call.
+6. `other_feeder`'s docstring: its `f` only *requires* `c` (it need not consume it).
+7. `singleton_attains_bound`: put the equality `W.level 1 () + 1 = W.level 0 ()` in the statement, or rename it to what it states.
+
+## B. From the read of the loop part (lane b)
+
+1. **Centers.** `exists_returnsAlong` at `rel := L.Affects W` is `Flow.exists_reachReturns` by unfolding, with a different proof (Centers' own proof was already general). Add `example … := exists_returnsAlong members listed decided` with `Flow.exists_reachReturns`' statement, and say "the same statement by unfolding, proved through the cycle theorem". Reword "one that can return from everything it reaches" to "a vertex that everything it reaches reaches back".
+2. **Orientation, one vocabulary.** State conclusions in `Feeds L W g f` (g feeds f) throughout, or say in each docstring which way each part points (e.g. `feeding_loop_plural`: "g feeds f directly; f feeds g at some remove").
+3. **Local premise.** `feeding_loop_plural` uses only `noSelf f`: take `(noSelf : ¬ L.FedFrom W f f)`. Its docstring: the premise is that f gives to no condition it requires at the same step (not "takes from").
+4. **The row's sentence in its own words.** Add: `∀ f ∈ members, ∃ c, PathIn members (Feeds L W) c c ∧ L.WithinFeeding W f c` (every member is fed, at some remove, from an internal loop), giving `withinFeeding_of_path` a use. Add, if short, the loop-local mutual feeding: any two members on one internal feeding loop lie in each other's feeding closures (a loop-local `Flow.MutuallyFed`).
+5. "A case of" the grammar laws → "built from" «遍后则有线» and «线有限则入返». A loop here is a cycle of the relation with time collapsed: its edges can be witnessed at different steps; say so in the loop section's header.
+
+## C. From the read of the selection part (lane c)
+
+1. **Parametrize the drain by kind.** `DrainedBy` counts a fixed member list; EV17's `DrawingCourse` counts drawers by an inherited `kind : F → Bool` that change every generation (as `memberDraw` already does). Parametrize `DrawGate.DrainedBy` by `kind` and drop the `DecidablePred` instance (the list case is `fun p => decide (p ∈ members)` where decidable). Prove `DrawingCourse → DrainedBy` (at start `S + firstDrawStep …`) from `DrawingCourse.deficit_from_threshold`, so EV17's selected drawers give a drain certificate. Take a separate `drawers` where the conclusion does not need them to be the group's members.
+2. **Factor the shared case through the low level.** State `shared_drain_ends_groups` from `low : W.level t q.condition < q.gate` (or the gate form), with the drain certificate and EV17's first crossing as two sources of `low`; then `shared_crossing_ends_generations` is a one-line case.
+3. **The fit, said exactly.** `mutual_fate_substrate_fit`: the two substrate halves are cases of `deficit_while_met_ends` (narrow) and `Flow.joint_keeps_at` (wide lower bound), each on a one-member flow re-reading the pool's recursion; the lineage and transformation halves are outside the fit. Give `T_end := sys.narrow.sub.x₀` explicitly in the statement. Docstrings accordingly.
+4. **`narrow_witness_fails_dependence`:** `poolWeb` sets `active _ _ := True`, so no witness web is `Dependent` (narrow fails at step 0, the wide one too). State it of `poolWeb` (or both witnesses) with that cause; drop "holds for every flow".
+5. **Docstrings.** "only the drawers' shortfall is assumed" → "the drawers' draw alone exceeds all giving, the groups' own included, by `loss`".
+
+## D. The joins (the advance; prove these)
+
+1. **`lasting_composition_fed_from_a_loop`:** a list closed under feeding whose members consume (unconditionally, per A3) one required condition each over a stretch longer than its starting level: every member is fed, at some remove, from a feeding loop within the list (A's `members_given_from_within` with B4).
+2. **`lasting_composition_plural_loop`:** with A2's no-return premise as well: every member is reached from a feeding loop within the list whose consecutive members are distinct (apply B's general cycle theorem to `fun g f => g ≠ f ∧ Feeds L W g f`), and every such loop has at least two members. This is the plural form; the premise is the World-natural one (a formation gives nothing to the condition it takes from), not "no formation feeds itself".
+3. **A witness that D2 is not vacuous:** in the steady `Overshoot` world (`pair_lasts_without_self_return`), instantiate D2: the two formations form a two-member loop, each feeding the other.
+4. **No conjunction-only theorem for "persistence selects the renewing".** The honest content is two laws at one horizon (D1/D2 and C's drain exclusion); do not state a theorem that only conjoins them. If you find a statement in which both do work (e.g. a composition whose members include a drainer and that lasts beyond its stock cannot exist, because D1's giving and C's deficit contradict), prove that instead and say why it is not a conjunction; else leave it to the telling.
+
+## Return (plain text)
+
+The headline statements verbatim, in file order; for each item A1–D4 done / done differently (why) / not done (why); the joins doing real work; any finding for an existing module's owner (e.g. ScopeDynamics' unused premises in its narrow existential, and its witness webs not `Dependent`); the last compile JSON; Lean runs used.

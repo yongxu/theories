@@ -1,0 +1,407 @@
+{
+  "schema_version": 2,
+  "id": "a-response-common-over-a-reading",
+  "title": {
+    "en": "A response common over a reading",
+    "zh": "读之共应"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F02",
+  "reviewed_at_utc": "2026-11-29T20:39:28+00:00",
+  "statement": {
+    "en": "The occurrences whose closure under a relation stays in a region form its largest closed part, the invariance kernel at a process's steps. A response common over a reading within a requirement exists exactly where the acts' kernels cover the situations: judgment is viability indexed by acts.",
+    "zh": "依一关系之闭包留在一区域之内的诸事，构成该区域对该关系封闭的最大部分，在一过程之步即不变核。读之共应在要求之内存在，当且仅当诸行之不变核遍盖诸情境：判断即以行为索引的生存性。"
+  },
+  "laws": [
+    {
+      "en": "The kernel: for every carrier, relation and region, the occurrences at which the region holds throughout their closure under the relation lie inside the region, form a region closed under the relation, and include every region inside it closed under the relation. At a process's steps it is the invariance kernel, and the kernel's two laws, every certificate inside it and it a certificate, are proved from it.",
+      "zh": "不变核：对每一载体、关系与区域，该区域依该关系之闭包处处成立之诸事，在该区域之内，对该关系封闭，且含该区域之内每一对该关系封闭的区域。在一过程之步即不变核，不变核之二律（每一证书在不变核内、不变核为证书）由之证出。",
+      "declarations": [
+        "Becoming.«所闭之承最大»",
+        "Becoming.«所闭之承在内»",
+        "Becoming.«所闭之承闭»",
+        "Becoming.«闭在内则在所闭之承»",
+        "Becoming.Viability.kernel_iff_held",
+        "Becoming.Viability.Certificate.kernel",
+        "Becoming.Viability.kernel_certificate"
+      ]
+    },
+    {
+      "en": "Covering: for every reading and requirement, a response common over the reading, one region for each act inside that act's requirement, closed under the reading and together covering the situations, exists exactly where every situation has an act whose requirement holds throughout its closure under the reading; for a reflexive and transitive reading, along the reading itself. No choice or decision.",
+      "zh": "遍盖：对每一读与要求，读之共应（每一行一区域，在该行之要求之内，对读封闭，合而遍盖诸情境）存在，当且仅当每一情境有一行，其要求沿该情境依读之闭包处处成立；读自反且传递时，沿读本身即可。无需选择或判定。",
+      "declarations": [
+        "Becoming.«共应»",
+        "Becoming.«共应当且仅当所闭之承遍»",
+        "Becoming.«自反传递则共应当且仅当承遍»"
+      ]
+    },
+    {
+      "en": "Along the reading without its closure, what holds at every situation alike lies inside every region exactly where the reading is reflexive, and is closed for every region exactly where it is transitive; a reading transitive and not reflexive, and one reflexive and symmetric and not transitive, each give every situation such an act while no common response exists.",
+      "zh": "不取闭包而沿读本身：处处所承者在每一区域之内，当且仅当读自反；于每一区域皆对读封闭，当且仅当读传递；读传递而不自反、或自反对称而不传递时，每一情境皆有这样的行，而无共应。",
+      "declarations": [
+        "Becoming.«诸承在内当且仅当自反»",
+        "Becoming.«诸承闭当且仅当传递»",
+        "Becoming.«自反则承在内»",
+        "Becoming.«传递则承闭»",
+        "Becoming.«闭在内则在承»",
+        "Becoming.«共应之例».NotReflexive.trans",
+        "Becoming.«共应之例».NotReflexive.held_each",
+        "Becoming.«共应之例».NotReflexive.none",
+        "Becoming.«共应之例».NotTransitive.refl",
+        "Becoming.«共应之例».NotTransitive.symm",
+        "Becoming.«共应之例».NotTransitive.held_each",
+        "Becoming.«共应之例».NotTransitive.none"
+      ]
+    },
+    {
+      "en": "A response common over a reading is common over every reading inside it; under staying the same one exists exactly where the requirement covers every situation, and under the reading that tells nothing apart, on an inhabited carrier, exactly where one act meets the requirement everywhere. A rule from what a map reads, meeting the requirement, gives one with no choice.",
+      "zh": "读之共应对其内每一读亦为共应；在静之下，存在当且仅当要求遍盖每一情境；在一无所分之读（一）下，于非空之载体，当且仅当一行处处合乎要求。依映射所读之规则合乎要求，则无需选择而给出共应。",
+      "declarations": [
+        "Becoming.«共应之细»",
+        "Becoming.«静之共应当且仅当遍»",
+        "Becoming.«一之共应当且仅当一应遍»",
+        "Becoming.«依读而应则共应»"
+      ]
+    },
+    {
+      "en": "One act per situation: where the requirement gives exactly one act at each situation, a response common over a map's sameness exists exactly where situations the map does not tell apart have the same act, which, on a carrier keeping situations and acts apart, is the image of the response relation along the map having a fixed successor; with an act map, situations read alike get the same act.",
+      "zh": "每一情境一行：要求在每一情境恰给一行时，映射之同上的共应存在，当且仅当映射不分的情境有同一行；在分开情境与行的载体上，即应之关系沿映射之像有定后；有行之映射时，读之相同的情境得同一行。",
+      "declarations": [
+        "Becoming.«应际»",
+        "Becoming.«读应»",
+        "Becoming.«应际同行当且仅当同读同应»",
+        "Becoming.«遍定应共应当且仅当同读同应»",
+        "Becoming.«遍定应共应当且仅当像定后»",
+        "Becoming.«映应共应当且仅当同读同应»"
+      ]
+    },
+    {
+      "en": "Witnesses: a situation with no act leaves the image determined and no response; two acts at one situation give a response with differing acts; situations and acts on one carrier leave the image determined and no response; an act at every situation, or one shared by every two of three, gives no common response under the reading that tells nothing apart.",
+      "zh": "见证：某情境无行时像有定后而无共应；一情境有二行时有共应而其行相异；情境与行在一载体上时像有定后而无共应；在一无所分之读下，每一情境各有一行、或三者每两者共有一行，皆无共应。",
+      "declarations": [
+        "Becoming.«共应之例».NotCovering.fixed",
+        "Becoming.«共应之例».NotCovering.none",
+        "Becoming.«共应之例».NotOne.common",
+        "Becoming.«共应之例».NotOne.differ",
+        "Becoming.«共应之例».OneCarrier.fixed",
+        "Becoming.«共应之例».OneCarrier.none",
+        "Becoming.«共应之例».EachNotCommon.each",
+        "Becoming.«共应之例».EachNotCommon.none",
+        "Becoming.«共应之例».PairsNotCommon.pairs",
+        "Becoming.«共应之例».PairsNotCommon.none"
+      ]
+    },
+    {
+      "en": "The rule's converse, at any type: given a choice over the readings and every reading given by some situation, a rule from readings meeting the requirement exists exactly where a response common over the reading's sameness does; with that choice, no situation and no act, a common response exists with no such rule, so the readings' being given cannot simply be dropped.",
+      "zh": "规则之逆，对任一类型：给定读数上的选择，且每一读数皆由某一情境给出，则合乎要求、由读数而定的规则存在，当且仅当对读之同的共应存在；有此选择而无情境亦无行时，共应存在而无此规则，故读数皆被给出不可径去。",
+      "declarations": [
+        "Becoming.GuardHorizon.uniform_policy_iff_common",
+        "Becoming.GuardHorizon.ungiven_reading_not_uniform"
+      ]
+    },
+    {
+      "en": "Fix reading and act types in Type. Turning a common response over equal readings into a good rule for every configuration type in Type, every surjective reading and every requirement is equivalent to choice from the reading type into the act type.",
+      "declarations": [
+        "Becoming.InquiryReadingFit.common_to_rule_iff_choice"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "A reading is a relation on situations, supplied; the situations are the grammar's occurrences of one carrier, and no separate reader is given. The reading's own formation is not represented here.",
+      "zh": "读是情境上的关系，为所给；情境是一载体上的文法之事，不另设读者。读本身如何形成，此处不表示。"
+    },
+    {
+      "en": "The requirement is supplied and fixed before the outcome: for each act, the region where it is acceptable and can be done. The act is an index outside the grammar's relations.",
+      "zh": "要求为所给，并在结果之前确定：对每一行，是其可接受且可行的区域。行是文法关系之外的索引。"
+    },
+    {
+      "en": "For the one-act law, situations and acts are held apart on a sum carrier; the requirement giving exactly one act at each situation is a premise, and each premise is shown to do work.",
+      "zh": "每一情境一行之律中，情境与行在和载体上分开；要求在每一情境恰给一行是前提，每一前提皆有见证表明其作用。"
+    },
+    {
+      "en": "For the seventh law only: a choice over the readings (`Viability.ChoiceOver`) and every reading given by some situation, each named as a hypothesis; the second cannot simply be dropped, by a witness with no situation and no act.",
+      "zh": "仅第七律：读数上的选择（`Viability.ChoiceOver`）与每一读数皆由某一情境给出，各列为前提；第二者不可径去，见证中既无情境亦无行。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Which requirement is right or better: the requirement is supplied, and no law here ranks requirements.",
+      "zh": "哪个要求是对的或更好：要求为所给，此处无律排序要求。",
+      "kind": "non-implication"
+    },
+    {
+      "en": "That every situation having an act whose requirement holds at every situation the reading relates to it gives a common response, for a reading that is not both reflexive and transitive (here reflexive and symmetric, not transitive).",
+      "zh": "对并非既自反又传递之读（此处自反且对称而不传递）：每一情境有一行，其要求在读所关联的每一情境成立，即给出共应。",
+      "kind": "non-implication",
+      "witness": "Becoming.«共应之例».NotTransitive.none"
+    },
+    {
+      "en": "That an act at every situation, or one shared by every two situations, gives a common response.",
+      "zh": "每一情境各有一行、或每两情境共有一行，即给出共应。",
+      "kind": "non-implication",
+      "witness": "Becoming.«共应之例».PairsNotCommon.none"
+    },
+    {
+      "en": "How a reading forms or is revised, or what a response's outcome is worth: a common response meets the requirement and no more.",
+      "zh": "读如何形成或修订，或回应之结果价值几何：共应只合乎要求，不多于此。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-evaluation",
+    "no-ethical-premise",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Checked by the core checker with Lean 4.29.1 from the prelude: Becoming.CommonResponse at receipt 20261101T112708.430596Z (36 theorems) and Viability, whose two kernel laws are proved from the leaf with their statements unchanged; the seventh law at receipt 20261102T051236.940686Z in its original module Becoming.GuardHorizon (34 theorems); every axiom report empty. The seventh law now lives in Becoming.Keeping under the same declaration name. Read by independent AI reviewers, the design, the Lean and the map, and the landing texts twice, each finding verified, every confirmed one taken.",
+    "zh": "核心检查器以 Lean 4.29.1 从前奏检查 CommonResponse（回执 20261101T112708.430596Z，36 条定理）与 Viability。后者的两条不变核定理由前者证出。回执 20261102T051236.940686Z 在 GuardHorizon 检查第七律（当时该模块有 34 条定理），公理报告皆空。第七律现位于 Keeping，声明名如旧。独立 AI 审阅者读过设计、Lean、图及两轮落地文本，各次均有核验，所核实者皆采纳。"
+  },
+  "next_delta": {
+    "en": "The models' examples of PairsNotCommon (ReadingLoop.PairwiseShared, AssurancePlans.Routes) re-proved from this record's witness on their owners' word, and the reading's own formation stated within the law.",
+    "zh": "模型中 PairsNotCommon 之例（ReadingLoop.PairwiseShared、AssurancePlans.Routes）经其所属者同意由本记录之见证重证，并在此律之内陈述读本身之形成。"
+  },
+  "correspondence": {
+    "en": "At a process's steps the kernel is what discrete-time viability theory (Aubin 1991) calls the invariance kernel of the constraint set, the largest subset that every evolution keeps; where each configuration has exactly one successor it is also Aubin's viability kernel, from which some evolution stays. A common response over a reading is the relational, set-valued form of a policy measurable with respect to an observation partition: the partition replaced by any relation and its closure, the policy by an admissible relation closed under the reading; one act chosen in each class gives the policy. Requisite variety (Ashby 1956) reads the covering law's failure: a reading too coarse for the requirement.",
+    "zh": "在一过程之步，此核即离散时间生存理论（Aubin 1991）所谓约束集之不变核：为每一演化所保的最大子集；每一构型恰有一后继时，亦即 Aubin 之生存核（有某演化留于其中）。读之共应是相对观察分划可测之策略的关系形式（集值）：分划换为任一关系及其闭包，策略换为对读封闭的可接受关系；于每一类择一行，即得此策略。必要多样性（Ashby 1956）读出遍盖律之不成立：读对要求过粗。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
+  "aliases": [
+    "a response common over a reading",
+    "共应",
+    "judgment is viability indexed by acts",
+    "Becoming.«所闭之承最大»",
+    "Becoming.«共应当且仅当所闭之承遍»",
+    "Becoming.«遍定应共应当且仅当像定后»"
+  ],
+  "dependencies": [
+    {
+      "id": "shared-laws-on-the-grammar",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses the grammar's closure, «承», «闭» and «闭含所闭», and the lumping law «像定后当且仅当同行»: the kernel and the one-act law are proved from them.",
+        "zh": "复用文法之闭包、«承»、«闭» 与 «闭含所闭»，以及归并律 «像定后当且仅当同行»：不变核与每一情境一行之律由之证出。"
+      }
+    },
+    {
+      "id": "market-protected-continuation",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Viability's kernel and a process's steps: kernel_iff_held reads the kernel as the grammar's, and that record's two kernel laws are proved from this record's first law, their statements unchanged.",
+        "zh": "复用 Viability 之不变核与过程之步：kernel_iff_held 把不变核读作文法上沿诸步之闭包处处所承者（«所闭之承»），该记录的两条不变核之律由本记录第一律证出，陈述不变。"
+      }
+    },
+    {
+      "id": "finite-continuation-plans",
+      "relation": "interpretive",
+      "detail": {
+        "en": "Viability.plans_iff_choice gives the analogous choice requirement for plans. The common-response case is proved in Becoming.RuleAndWeighing.",
+        "zh": "Viability.plans_iff_choice 给出计划所需的相应选择条件。共应的情形由 Becoming.RuleAndWeighing 证明。"
+      }
+    },
+    {
+      "id": "testing-within-couplings",
+      "relation": "interpretive",
+      "detail": {
+        "en": "States on the grammar its sentence that a judgment through the couplings is a common response over the class alike through them.",
+        "zh": "在文法上陈述其一句：经耦合的判断是对经耦合相同之类的共应。"
+      }
+    },
+    {
+      "id": "when-to-inquire-and-when-to-respond",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The seventh law reads that record's uniform policy: uniform_policy_iff_common is its uniform_policy_iff_fiber_feasible with, every reading given, the condition rearranged into this record's covering law, and its example statewise_not_uniform is re-proved from this record's witness, its statement unchanged.",
+        "zh": "第七律读该记录之一致策略：uniform_policy_iff_common 即其 uniform_policy_iff_fiber_feasible，每一读数皆被给出时，条件改写为本记录之遍盖律；其例 statewise_not_uniform 由本记录之见证重证，陈述不变。"
+      },
+      "interface": {
+        "output": {
+          "en": "Given choice from readings into acts, a good rule on readings exists exactly when every reading has one act good throughout its fibre."
+        },
+        "input": {
+          "en": "For a surjective reading, fibre feasibility is equivalent to common response, so choice supplies a rule for each common response."
+        },
+        "conditions": {
+          "en": "The reading and act types are fixed. Each reading is attained, and the same requirement applies throughout the comparison."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "readings-a-response-needs",
+      "detail": {
+        "en": "Its three routes, each pair with a common route and the three with none, are this record's pairs witness at a model.",
+        "zh": "其三路线（每两个情境有共同到达的路线，三者无）即本记录之成对见证在一模型上的情形。"
+      }
+    },
+    {
+      "id": "generalization-through-lumping",
+      "detail": {
+        "en": "Learning.Lumped of a map and an act map is the condition of the one-act law at an act map, unfolded.",
+        "zh": "映射与行之映射的 Learning.Lumped，即每一情境一行之律在行之映射处的条件，展开即是。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
+      "role": "proof",
+      "sha256": "0fc43c3bb366b5d085844e694afeb6f2a50e15ebe69539d3e405a5a0ee1225a0",
+      "declarations": [
+        "Becoming.«共应»",
+        "Becoming.«自反则承在内»",
+        "Becoming.«诸承在内当且仅当自反»",
+        "Becoming.«传递则承闭»",
+        "Becoming.«诸承闭当且仅当传递»",
+        "Becoming.«闭在内则在承»",
+        "Becoming.«所闭之承在内»",
+        "Becoming.«所闭之承闭»",
+        "Becoming.«闭在内则在所闭之承»",
+        "Becoming.«所闭之承最大»",
+        "Becoming.«共应当且仅当所闭之承遍»",
+        "Becoming.«自反传递则共应当且仅当承遍»",
+        "Becoming.«共应之细»",
+        "Becoming.«静之共应当且仅当遍»",
+        "Becoming.«一之共应当且仅当一应遍»",
+        "Becoming.«依读而应则共应»",
+        "Becoming.«应际»",
+        "Becoming.«读应»",
+        "Becoming.«应际同行当且仅当同读同应»",
+        "Becoming.«遍定应共应当且仅当同读同应»",
+        "Becoming.«遍定应共应当且仅当像定后»",
+        "Becoming.«映应共应当且仅当同读同应»",
+        "Becoming.«共应之例».NotReflexive.trans",
+        "Becoming.«共应之例».NotReflexive.held_each",
+        "Becoming.«共应之例».NotReflexive.none",
+        "Becoming.«共应之例».NotTransitive.refl",
+        "Becoming.«共应之例».NotTransitive.symm",
+        "Becoming.«共应之例».NotTransitive.held_each",
+        "Becoming.«共应之例».NotTransitive.none",
+        "Becoming.«共应之例».EachNotCommon.each",
+        "Becoming.«共应之例».EachNotCommon.none",
+        "Becoming.«共应之例».PairsNotCommon.pairs",
+        "Becoming.«共应之例».PairsNotCommon.none",
+        "Becoming.«共应之例».NotCovering.fixed",
+        "Becoming.«共应之例».NotCovering.none",
+        "Becoming.«共应之例».NotOne.common",
+        "Becoming.«共应之例».NotOne.differ",
+        "Becoming.«共应之例».OneCarrier.fixed",
+        "Becoming.«共应之例».OneCarrier.none"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
+      "role": "proof",
+      "sha256": "f1cdc5aa558aeced700236d159cceb99a1298630f9228bdbc746e25848ea7fe3",
+      "declarations": [
+        "Becoming.Viability.kernel_iff_held",
+        "Becoming.Viability.Certificate.kernel",
+        "Becoming.Viability.kernel_certificate",
+        "Becoming.Viability.Kernel",
+        "Becoming.Viability.Certificate"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
+      "role": "proof",
+      "sha256": "8bda4ab88478d109230c1cd525848d3f5821bf0d4c5bdf4a5462776833bd3e1d",
+      "declarations": [
+        "Becoming.GuardHorizon.uniform_policy_iff_common"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
+      "role": "proof",
+      "sha256": "11160789c57f629b7004bd51e26e5c0cb48ff521c8610742bb83e596fd9be5d1",
+      "declarations": [
+        "Becoming.GuardHorizon.ungiven_reading_not_uniform",
+        "Becoming.GuardHorizon.statewise_not_uniform"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean",
+      "sha256": "05ce5fa733e9cca47f2de3fe29b85d9d7ea72a2b2c8d2f59a36d8a2ba93146aa",
+      "declarations": [
+        "Becoming.InquiryReadingFit.common_to_rule_iff_choice"
+      ]
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/sj-edge-and-judgement/DESIGN.md",
+      "role": "provenance",
+      "sha256": "9aee44a4e51a0e890bf3be5cf44ad4f92eac12e7b0611f007c893b5bff1fa219",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/sj-edge-and-judgement/REVIEW-2.md",
+      "role": "review",
+      "sha256": "98972889d1b1a0dddda2420c823b8c9543106a180795d285a0758e86ad4e22c1",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/sj-edge-and-judgement/REVIEW-3.md",
+      "role": "review",
+      "sha256": "ab3793d759c8388125d472370dcd42ca1d73e401997affb2d3eb4d765eaaf7d9",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.CommonResponse",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Viability",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Keeping",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GuardHorizon",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "1 November 2026, board item SJ (SJ1): added from SJ's design after three reviews (REVIEW-1, four lenses on the design; REVIEW-2, three on the Lean and the map; REVIEW-3, four on the landing texts, each with a verifier), every confirmed finding taken; Viability's two kernel laws re-proved from it with their statements unchanged; GuardHorizon's bridge left to a ring slot.",
+      "zh": "2026年11月1日，工作板条目 SJ（SJ1）：据 SJ 的设计新增，经三轮审阅（REVIEW-1 以四个视角审设计；REVIEW-2 以三个视角审 Lean 与图；REVIEW-3 以四个视角审落地文本，各有核验者），所核实者皆采纳；Viability 的两条不变核之律由之重证，陈述不变；GuardHorizon 之桥留待环之槽位。"
+    },
+    {
+      "en": "2 November 2026, board item SJ's last parts: the seventh law, GuardHorizon's bridge (uniform_policy_iff_common and its witness ungiven_reading_not_uniform), with statewise_not_uniform re-proved from the sixth law's witness; checked at core receipt 20261102T051236.940686Z; the map of what a response takes in at 08 §7 and one sentence in 07 §5 land with it.",
+      "zh": "2026年11月2日，工作板条目 SJ 之余部：第七律，GuardHorizon 之桥（uniform_policy_iff_common 及其见证 ungiven_reading_not_uniform），statewise_not_uniform 由第六律之见证重证；由核心回执 20261102T051236.940686Z 检查；08 §7 之回应所取者之图与 07 §5 之一句随之落地。"
+    },
+    {
+      "en": "Row DT. Added the choice equivalence from RuleAndWeighing. Its proof applies the common-response theorem for the identity reading and the surjective-reading rule theorem now in Keeping. The train owes Chinese for the additions and the combined core receipt."
+    },
+    {
+      "en": "zh owed — laws[7], dependencies[4].interface.output, dependencies[4].interface.input, dependencies[4].interface.conditions, history[2]. Every English sentence in these fields awaits Chinese.",
+      "zh": "下列字段中的英文均待补中文：laws[7], dependencies[4].interface.output, dependencies[4].interface.input, dependencies[4].interface.conditions, history[2]。"
+    }
+  ]
+}

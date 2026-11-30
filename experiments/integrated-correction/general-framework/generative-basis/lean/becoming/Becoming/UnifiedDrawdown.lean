@@ -19,8 +19,9 @@ Pure Lean `4.29.1` (`Init` only: zero `Std`, zero `Mathlib`, zero axioms, zero `
 ## Architecture
 
 1. **Localized Finite-Horizon Extensions (`namespace Becoming.Flow`)**:
-   - `deficit_lowers_at`, `deficit_bounded_within`, `below_of_deficit_within`,
-     `below_of_excess_within`, `family_deficit_ends_within`, and `held_excess_ends_within`:
+   - `deficit_lowers_at`, `deficit_bounded_within`, `below_of_excess_within`,
+     `family_deficit_ends_within` (a case of `Flow.family_deficit_while_met_ends` of `Continuation`,
+     where `below_of_deficit_within` now sits), and `held_excess_ends_within`:
      generalize `Continuation` and `SetPointOptimum` from global `Balances` / step-1 drop to
      finite pre-collapse prefixes `[T, T + n + k)` and explicit per-step deficit `d`.
 
@@ -106,18 +107,6 @@ theorem deficit_bounded_within {F C : Type} {L : Flow F C} {W : Web F C} {ds : L
           rw [Nat.add_assoc T j₁ k]
           exact deficit (j₁ + k) (Nat.lt_of_lt_of_le (Nat.add_lt_add_left lt j₁) (eqJ2 ▸ le2n)))⟩
 
-theorem below_of_deficit_within {F C : Type} {L : Flow F C} {W : Web F C} {ds : List C}
-    {m T n d : Nat}
-    (balances : ∀ k, k < n → L.BalancesOn W ds (T + k))
-    (deficit : ∀ k, k < n → L.replenishment ds (T + k) + d ≤ L.uptake ds (T + k))
-    (start : W.stock ds T < n * d + m) :
-    W.stock ds (T + n) < m :=
-  Naturals.lt_of_add_lt_add_left (k := n * d)
-    (Nat.lt_of_le_of_lt
-      (Nat.le_trans (Nat.le_of_eq (Nat.add_comm (n * d) (W.stock ds (T + n))))
-        (deficit_bounded_prefix n balances deficit))
-      start)
-
 theorem below_of_excess_within {F C : Type} {L : Flow F C} {W : Web F C} {ds : List C}
     {m T n : Nat}
     (balances : ∀ k, k < n → L.BalancesOn W ds (T + k))
@@ -137,18 +126,8 @@ theorem family_deficit_ends_within {F C : Type} {L : Flow F C} {W : Web F C} {ds
     (start : W.stock ds T < n * d + m)
     (dependent : W.active (T + n + k) g → W.Supported (T + n + k) g) (inside : e ∈ ds) :
     W.requires (T + n + k) g e → m ≤ W.need (T + n + k) g e → ¬ W.active (T + n + k) g :=
-  have early : ∀ j, j < n → j < n + k := fun _ lt => Nat.lt_of_lt_of_le lt (Nat.le_add_right n k)
-  have shift : ∀ j, j < k → n + j < n + k := fun _ lt => Nat.add_lt_add_left lt n
-  have low : W.stock ds (T + n) < m :=
-    below_of_deficit_within (fun j lt => balances j (early j lt)) deficit start
-  family_ends_below_at dependent (family_stays_below_at (T := T + n) low k
-    (fun j lt => Eq.subst (motive := fun s => L.BalancesOn W ds s) (Nat.add_assoc T n j).symm
-      (balances (n + j) (shift j lt)))
-    (fun j f lt => Eq.subst (motive := fun s => f ∈ L.present s → ∀ d', d' ∈ ds →
-        0 < L.give s f d' → ∃ e', e' ∈ ds ∧ W.requires s f e' ∧ m ≤ W.need s f e')
-      (Nat.add_assoc T n j).symm (gated (n + j) f (shift j lt)))
-    (fun j lt => Eq.subst (motive := fun s => ∀ d', d' ∈ ds → L.GiversSupported W s d')
-      (Nat.add_assoc T n j).symm (givers (n + j) (shift j lt)))) inside
+  family_deficit_while_met_ends (loss := d) balances gated givers (fun j lt _ => deficit j lt) start
+    dependent inside
 
 end Flow
 
