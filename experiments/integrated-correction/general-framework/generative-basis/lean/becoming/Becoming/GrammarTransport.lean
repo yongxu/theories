@@ -238,15 +238,10 @@ theorem «而之像» {R S : «际» α} {R' S' : «际» β} (hR : «谓» («�
 /-- **Reach kept (及之对应).** -/
 theorem «及之对应» {R : «际» α} {R' : «际» β} (hR : «谓» («像» e.to R) R') (x y : α) :
     «及» R x y ↔ «及» R' (e.to x) (e.to y) :=
-  ⟨fun r => by
-    induction r with
-    | one c => exact .one ((«对应之逐点» hR _ _).mp c)
-    | more c _ ih => exact .more ((«对应之逐点» hR _ _).mp c) ih,
+  ⟨fun r => «保之及» e.to (fun _ _ c => («对应之逐点» hR _ _).mp c) r,
    fun r =>
-    have back : ∀ {u v}, «及» R' u v → «及» R (e.back u) (e.back v) := fun r => by
-      induction r with
-      | one c => exact .one ((«对应之回» hR _ _).mp c)
-      | more c _ ih => exact .more ((«对应之回» hR _ _).mp c) ih
+    have back : ∀ {u v}, «及» R' u v → «及» R (e.back u) (e.back v) := fun r =>
+      «保之及» e.back (fun _ _ c => («对应之回» hR _ _).mp c) r
     Eq.subst (motive := fun b => «及» R x b) (e.back_to y)
       (Eq.subst (motive := fun a => «及» R a (e.back (e.to y))) (e.back_to x) (back r))⟩
 

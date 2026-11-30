@@ -41,7 +41,7 @@ statements that use it (`«静»`, the flame) say so.
 
 namespace Becoming
 
-universe u
+universe u v
 
 /-- A relation on a carrier: the grammar's one kind of symbol (际). -/
 abbrev «际» (α : Type u) : Type u := α → α → Prop
@@ -103,11 +103,18 @@ theorem «及之首步» {R : «际» α} {x y : α} (h : «及» R x y) : ∃ w
   | .one r => ⟨_, r⟩
   | .more r _ => ⟨_, r⟩
 
-theorem «及之单调» {R S : «际» α} (h : «则» R S) : «则» («及» R) («及» S) := by
-  intro x y hr
-  induction hr with
-  | one h' => exact .one (h _ _ h')
-  | more h' _ ih => exact .more (h _ _ h') ih
+/-- **A map carrying steps carries reach (保之及):** where `φ` takes each step of `R` to a step of
+`S`, it takes each reach of `R` to a reach of `S`. Within one kind, with `φ` the identity, it is
+`«及之单调»`; its other cases include the image of a reach (`FiniteCycles` and `WhatLasts`), a line's
+image (`ContinuedClasses.line_image`) and reach kept along a correspondence (`«及之对应»`). -/
+theorem «保之及» {β : Type v} {R : «际» α} {S : «际» β} (φ : α → β)
+    (keeps : ∀ x y, R x y → S (φ x) (φ y)) {x y : α} (reach : «及» R x y) : «及» S (φ x) (φ y) := by
+  induction reach with
+  | one r => exact .one (keeps _ _ r)
+  | more r _ ih => exact .more (keeps _ _ r) ih
+
+theorem «及之单调» {R S : «际» α} (h : «则» R S) : «则» («及» R) («及» S) :=
+  fun _ _ reach => «保之及» (fun x => x) h reach
 
 theorem «一为类» : «类» («一» : «际» α) :=
   ⟨fun _ => trivial, fun _ => trivial, fun _ _ => trivial⟩

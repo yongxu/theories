@@ -6,6 +6,7 @@ import Becoming.FiniteCycles
 import Becoming.SelectionHorizon
 import Becoming.ScopeDynamics
 import Becoming.EndogenousTurning
+import Becoming.WholeFlows
 
 /-!
 # What lasts: fed from within, through a loop, plural where none gives back what it takes
@@ -101,7 +102,19 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   (`WholeLoopInTime.up`). Where no two members share a whole, a loop of wholes is a loop of members
   (`WholeLoopInTime.lift`); where members are merged it need not be: read as one whole, the
   exchange-once pair with a positive gift closes a loop of one link at step `stock` while no loop in
-  time of members exists (`FeedsBefore.whole_loop`, `exchange_once_whole_loop`).
+  time of members exists (`FeedsBefore.whole_loop`, `exchange_once_whole_loop`); and two wholes of
+  two members each close a loop between them, each link joining distinct wholes, while no loop in
+  time of members exists, the handoff inside a whole untraced (`two_wholes_loop_without_member_loop`).
+  Summed into a flow of their own (`Becoming.WholeFlows`), the wholes meet the members' premises and
+  close loops in time of that flow within every `wholes.length · w` steps, its feeding being the
+  members' read through the grouping (`wholes_flow_loops_in_time`).
+* **Drain or renew.** In a list closed under feeding whose members each consume, at every step of a
+  stretch, a required condition that balances there, at every window size `w` some consumed condition
+  falls by `w` or more across some `w` steps, or every member from `length · w` steps in is reached
+  from loops of feeding in time (`drain_or_renew`), decided over the finitely many members and
+  windows. Each side holds without the other: the steady pair renews and never runs down
+  (`renewing_without_running_down`), and the exchange-once pair from empty conditions runs down with
+  no loop in time (`running_down_without_renewing`).
 * **Where a drain is certified, nothing outlasts the stock.** A drain on a condition (`DrawGate`,
   `DrawGate.DrainedBy`): on the steps from its start to its deadline at which the condition meets its
   gate, the draw of a kind's members alone exceeds all giving, the consumers' own included, by at
@@ -127,8 +140,9 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   activity apply to its pools, not to those webs.
 
 Read together, at one horizon: a composition that has consumed beyond its stocks has been fed from
-within, through a loop; a composition on a drained condition has not lasted beyond its stock. Two
-theorems, not a proved dichotomy of draining or renewing. Reading the plural loop as 和实生物，同则不继
+within, through a loop; a composition on a drained condition has not lasted beyond its stock; and at
+every window size one of the two holds, running down or renewing through loops in time
+(`drain_or_renew`). That dichotomy is of observed falls, not of certified drains (`DrawGate.DrainedBy`). Reading the plural loop as 和实生物，同则不继
 is a reading on the map, not a theorem. Modelling choices: natural-number amounts, discrete steps,
 finite lists of formations, balance only on the stretches stated; the giver is found by a search over
 natural numbers, with no activity, support or equality decided. No ethical predicate, ranking or axiom occurs.
@@ -515,7 +529,7 @@ theorem feedsBefore_reach {a b : F × Nat} (reach : «及» (FeedsBefore L W mem
 /-- **Every loop in time of members is a loop in time of their wholes**, along any grouping. -/
 theorem LoopInTime.whole {D : Type} (q : F → D) {f : F} {s s' : Nat}
     (loop : LoopInTime L W members f s s') : WholeLoopInTime L W members q (q f) s s' :=
-  reach_image (fun a : F × Nat => (q a.1, a.2)) loop
+  «保之及» (fun a : F × Nat => (q a.1, a.2)) (fun x y r => ⟨x, y, rfl, r, rfl⟩) loop
 
 /-- **A link between two members of one whole is a loop of that whole.** -/
 theorem FeedsBefore.whole_loop {D : Type} (q : F → D) {a b : F × Nat}
@@ -529,8 +543,9 @@ composite (`FiniteCycles.image_image`). -/
 theorem WholeLoopInTime.up {D E : Type} (q : F → D) (p : D → E) {d : D} {s s' : Nat}
     (loop : WholeLoopInTime L W members q d s s') :
     WholeLoopInTime L W members (fun f => p (q f)) (p d) s s' :=
-  «及之单调» (fun _ _ image => (image_image _ _).mp image) _ _
-    (reach_image (fun b : D × Nat => (p b.1, b.2)) loop)
+  «保之及» (S := WholesFeedBefore L W members (fun f => p (q f))) (fun b : D × Nat => (p b.1, b.2))
+    (fun x y r => (image_image (R := FeedsBefore L W members) (fun a : F × Nat => (q a.1, a.2))
+      (fun b : D × Nat => (p b.1, b.2))).mp ⟨x, y, rfl, r, rfl⟩) loop
 
 /-- **Where the grouping keeps members apart, a loop of wholes is a loop of members.** If no two
 distinct members share a whole, every loop in time of the whole of a member `f` is a loop in time of
@@ -730,7 +745,79 @@ theorem wholes_plural_loops_in_time {D : Type} (q : F → D) {wholes : List D}
               ⟨(g, T + k), (f, t), rfl, feeds, congrArg (fun z => (z, t)) named⟩⟩⟩)
       listed late within
 
+omit closed in
+/-- **The members' premises pass to the wholes' own flow, and so does the law.** Sum the flow along
+the grouping (`Flow.wholes`, `Web.wholes`): the wholes listed without repeats in `ws`, holding the
+whole of every formation taking part at each step of the stretch, each listed whole `d` holding a
+member `rep d` whose consumed condition it is read to consume. The wholes' own flow then meets the
+premises of `lasting_composition_loops_in_time` with the wholes as its list
+(`Flow.wholes_fedClosed`, `Flow.wholes_balancesOn_iff`), so every listed whole at every step `t`
+from `T + ws.length · w` through `T + N` is the end of, or is reached by feeding before in that flow
+from the end of, a loop in time of the wholes' flow that starts at most `ws.length · w` steps before
+`t` and ends by `t`. Its links are the members' feeding read through the grouping
+(`Flow.wholes_fedBy_iff`). The members' closure is not used: every giver in the wholes' flow is a
+listed whole. -/
+theorem wholes_flow_loops_in_time {D : Type} [DecidableEq D] (q : F → D) {ws : List D}
+    (distinct : Distinct ws) (into : ∀ k, k < N → ∀ f, f ∈ L.present (T + k) → q f ∈ ws)
+    (rep : D → F) (reps : ∀ d, d ∈ ws → rep d ∈ members ∧ q (rep d) = d) (fs : List F) :
+    ∀ d ∈ ws, ∀ t, T + ws.length * w ≤ t → t ≤ T + N →
+      ∃ e s s', e ∈ ws ∧ t ≤ s + ws.length * w ∧ s' ≤ t ∧
+        LoopInTime (L.wholes q ws) (W.wholes q fs) ws e s s' ∧
+          «所闭» (FeedsBefore (L.wholes q ws) (W.wholes q fs) ws) (e, s') (d, t) :=
+  lasting_composition_loops_in_time (L := L.wholes q ws) (W := W.wholes q fs) (members := ws)
+    (fun d => need (rep d)) Flow.wholes_fedClosed
+    (fun d listed k below => (Flow.wholes_balancesOn_iff distinct (into k below)).mpr
+      (balances (rep d) (reps d listed).1 k below))
+    (fun d listed k below =>
+      match consumes (rep d) (reps d listed).1 k below with
+      | ⟨required, present, takes⟩ =>
+        ⟨⟨rep d, (reps d listed).2, required⟩, listed,
+          total_pos_of_mem (q := fun f => if q f = d then L.take (T + k) f (need (rep d)) else 0)
+            present (by
+              show 0 < (if q (rep d) = d then L.take (T + k) (rep d) (need (rep d)) else 0)
+              rw [if_pos (reps d listed).2]
+              exact takes)⟩)
+    (fun d listed k room => keeps (rep d) (reps d listed).1 k room)
+
 end Window
+
+section Dichotomy
+
+variable {T N : Nat} (need : F → C)
+    (closed : L.FedClosed W (fun f => f ∈ members))
+    (balances : ∀ f ∈ members, ∀ k, k < N → L.BalancesOn W [need f] (T + k))
+    (consumes : ∀ f ∈ members, ∀ k, k < N →
+      W.requires (T + k) f (need f) ∧ f ∈ L.present (T + k) ∧ 0 < L.take (T + k) f (need f))
+
+include closed balances consumes
+
+/-- **Drain or renew.** In a list closed under feeding whose members each consume, at every step of
+a stretch, a required condition that balances there, at every window size `w` one of two holds:
+some consumed condition falls by `w` or more across some `w` steps of the stretch, or every member
+at every step `t` from `T + length · w` through `T + N` is the end of, or is reached by feeding before
+from the end of, a loop in time that starts at most `length · w` steps before `t` and ends by `t`.
+Which holds is decided over the finitely many members and windows (`Decided.exists_mem`,
+`Decided.exists_below`); the second is `lasting_composition_loops_in_time`. At `w = 0` the first
+holds wherever the list has a member and the stretch a step. Each holds without the other
+(`renewing_without_running_down`, `running_down_without_renewing`). -/
+theorem drain_or_renew (w : Nat) :
+    (∃ f, f ∈ members ∧ ∃ k, k + w ≤ N ∧
+      W.level (T + k + w) (need f) + w ≤ W.level (T + k) (need f)) ∨
+    (∀ f ∈ members, ∀ t, T + members.length * w ≤ t → t ≤ T + N →
+      ∃ g s s', g ∈ members ∧ t ≤ s + members.length * w ∧ s' ≤ t ∧
+        LoopInTime L W members g s s' ∧ «所闭» (FeedsBefore L W members) (g, s') (f, t)) :=
+  match Decided.exists_mem (l := members)
+      (P := fun f => ∃ k, 0 ≤ k ∧ k < N + 1 ∧
+        (k + w ≤ N ∧ W.level (T + k + w) (need f) + w ≤ W.level (T + k) (need f)))
+      (fun f _ => Decided.exists_below fun k _ _ =>
+        Decidable.em (k + w ≤ N ∧ W.level (T + k + w) (need f) + w ≤ W.level (T + k) (need f))) with
+  | .inl ⟨f, member, k, _, _, room, falls⟩ => .inl ⟨f, member, k, room, falls⟩
+  | .inr absent => .inr (lasting_composition_loops_in_time (w := w) need closed balances consumes
+      (fun f member k room => Nat.lt_of_not_le fun falls =>
+        absent ⟨f, member, k, Nat.zero_le k,
+          Nat.lt_succ_of_le (Nat.le_trans (Nat.le_add_right k w) room), room, falls⟩))
+
+end Dichotomy
 
 /-- **A capacity keeps every window.** A condition holding at most `cap` at the start of a window of
 `cap + 1` steps falls by less than `cap + 1` across it. -/
@@ -938,6 +1025,131 @@ theorem exchange_once_whole_loop (stock gift : Nat) (positive : 0 < gift) :
       ⟨.head _, .tail _ (.head _), Nat.lt_succ_self stock, rfl, false, rfl, .head _, gives⟩ rfl,
     (exchange_once_without_loop_in_time stock gift (stock + gift) (Nat.le_add_right stock gift)
       (Nat.le_trans (Nat.le_add_left gift stock) (Nat.le_succ _))).2.2.2.2.2.2⟩
+
+/-- **Renewing without running down.** In the steady pair no consumed condition falls by one across
+any step, so at window size one the first side of `drain_or_renew` fails at every stretch; the
+second holds there (`steady_pair_loops_in_time`). -/
+theorem renewing_without_running_down (T N : Nat) :
+    ¬ ∃ f, f ∈ [true, false] ∧ ∃ k, k + 1 ≤ N ∧
+      steadyWeb.level (T + k + 1) f + 1 ≤ steadyWeb.level (T + k) f := by
+  obtain ⟨_, _, _, _, _, lives⟩ := pair_lasts_without_self_return
+  intro ⟨f, _, k, _, falls⟩
+  rw [(lives (T + k + 1) f).2.2.2.2, (lives (T + k) f).2.2.2.2] at falls
+  exact Nat.lt_irrefl 1 (Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) falls)
+
+open ExchangeOnce in
+/-- **Running down without renewing.** Two formations that exchange two units once, at step zero,
+from empty conditions: across the step from one each condition falls by one, so at window size one
+the first side of `drain_or_renew` holds on the stretch of two steps, and no loop in time exists at
+any steps, so the second fails there. -/
+theorem running_down_without_renewing :
+    (∃ f, f ∈ [true, false] ∧ ∃ k, k + 1 ≤ 2 ∧
+      (web 0 2).level (0 + k + 1) f + 1 ≤ (web 0 2).level (0 + k) f) ∧
+      ¬ ∃ g s s', LoopInTime (flow 0 2) (web 0 2) [true, false] g s s' :=
+  ⟨⟨true, .head _, 1, Nat.le_refl 2, by decide⟩,
+    (exchange_once_without_loop_in_time 0 2 1 (Nat.zero_le 1) (Nat.le_refl 2)).2.2.2.2.2.2⟩
+
+/-! ### Two wholes whose loop is no loop of members -/
+
+namespace TwoWholes
+
+/-- Four formations: `a₁`, `a₂` of one whole and `b₁`, `b₂` of another. -/
+inductive Four
+  | a₁ | a₂ | b₁ | b₂
+
+/-- A value for each of the four. -/
+def Four.pick {α : Type} (a₁ a₂ b₁ b₂ : α) : Four → α
+  | .a₁ => a₁
+  | .a₂ => a₂
+  | .b₁ => b₁
+  | .b₂ => b₂
+
+/-- `a₁` gives one unit to `b₁`'s condition at step zero and `b₂` one unit to `a₂`'s at step one;
+nothing else is given or taken. -/
+def flow : Flow Four Four :=
+  ⟨fun _ => [.a₁, .a₂, .b₁, .b₂], fun _ _ _ => 0, fun t f c =>
+    f.pick (c.pick 0 0 (if t = 0 then 1 else 0) 0) 0 0 (c.pick 0 (if t = 1 then 1 else 0) 0 0)⟩
+
+/-- Each formation requires its own condition. -/
+def web : Web Four Four :=
+  ⟨fun _ _ => 0, fun _ _ => True, fun _ f c => c = f, fun _ _ _ => 0, fun _ _ _ => True⟩
+
+/-- The grouping: the `a`s into `true`, the `b`s into `false`. -/
+def whole : Four → Bool
+  | .a₁ | .a₂ => true
+  | .b₁ | .b₂ => false
+
+/-- All four, listed. -/
+def all : List Four := [.a₁, .a₂, .b₁, .b₂]
+
+theorem listed : ∀ f : Four, f ∈ all
+  | .a₁ => .head _
+  | .a₂ => .tail _ (.head _)
+  | .b₁ => .tail _ (.tail _ (.head _))
+  | .b₂ => .tail _ (.tail _ (.tail _ (.head _)))
+
+theorem at_step {s n : Nat} (positive : 0 < if s = n then 1 else 0) : s = n :=
+  match Nat.decEq s n with
+  | .isTrue same => same
+  | .isFalse other => absurd positive (by rw [if_neg other]; exact Nat.lt_irrefl 0)
+
+/-- Each link of feeding before here is `a₁` at step zero to `b₁`, or `b₂` at step one to `a₂`. -/
+theorem link {a b : Four × Nat} (step : FeedsBefore flow web all a b) :
+    (a = (.a₁, 0) ∧ b.1 = .b₁) ∨ (a = (.b₂, 1) ∧ b.1 = .a₂) := by
+  obtain ⟨_, _, _, _, c, required, _, gives⟩ := step
+  obtain ⟨f, s⟩ := a
+  obtain ⟨g, u⟩ := b
+  change c = g at required
+  subst required
+  cases f <;> cases c <;> first
+    | exact absurd gives (Nat.lt_irrefl 0)
+    | exact .inl ⟨congrArg (Prod.mk Four.a₁) (at_step gives), rfl⟩
+    | exact .inr ⟨congrArg (Prod.mk Four.b₂) (at_step gives), rfl⟩
+
+end TwoWholes
+
+open TwoWholes in
+/-- **A loop between two distinct wholes can be no loop of members.** `a₁` feeds `b₁` at step zero
+and `b₂` feeds `a₂` at step one: the whole of the `a`s feeds the whole of the `b`s, which feeds it
+back later, a loop of wholes in time each of whose links joins distinct wholes. No loop in time of
+members exists, since `b₁` and `a₂` never give: the handoff inside the `b`s, from `b₁` fed to `b₂`
+giving, is what the loop of wholes does not trace. `WholeLoopInTime.lift` needs members kept apart;
+here each whole holds two. -/
+theorem two_wholes_loop_without_member_loop :
+    «及» (fun a b : Bool × Nat => a.1 ≠ b.1 ∧ WholesFeedBefore flow web all whole a b)
+        (true, 0) (true, 2) ∧
+      ¬ ∃ g s s', LoopInTime flow web all g s s' := by
+  have first : 0 < flow.give 0 .a₁ .b₁ := by
+    show 0 < (if (0 : Nat) = 0 then 1 else 0)
+    rw [if_pos rfl]
+    exact Nat.zero_lt_one
+  have second : 0 < flow.give 1 .b₂ .a₂ := by
+    show 0 < (if (1 : Nat) = 1 then 1 else 0)
+    rw [if_pos rfl]
+    exact Nat.zero_lt_one
+  refine ⟨.more ⟨fun same => Bool.noConfusion same, (.a₁, 0), (.b₁, 1), rfl,
+      ⟨listed _, listed _, Nat.zero_lt_one, rfl, .b₁, rfl, listed _, first⟩, rfl⟩
+    (.one ⟨fun same => Bool.noConfusion same, (.b₂, 1), (.a₂, 2), rfl,
+      ⟨listed _, listed _, Nat.lt_succ_self 1, rfl, .a₂, rfl, listed _, second⟩, rfl⟩), ?_⟩
+  intro ⟨g, s, s', loop⟩
+  cases loop with
+  | one step =>
+    match link step with
+    | .inl ⟨start, ended⟩ =>
+      exact nomatch ((congrArg Prod.fst start).symm.trans ended : Four.a₁ = Four.b₁)
+    | .inr ⟨start, ended⟩ =>
+      exact nomatch ((congrArg Prod.fst start).symm.trans ended : Four.b₂ = Four.a₂)
+  | more step rest =>
+    obtain ⟨_, next⟩ := «及之首步» rest
+    match link step, link next with
+    | .inl ⟨_, ended⟩, .inl ⟨start, _⟩ =>
+      exact nomatch (ended.symm.trans (congrArg Prod.fst start) : Four.b₁ = Four.a₁)
+    | .inl ⟨_, ended⟩, .inr ⟨start, _⟩ =>
+      exact nomatch (ended.symm.trans (congrArg Prod.fst start) : Four.b₁ = Four.b₂)
+    | .inr ⟨_, ended⟩, .inl ⟨start, _⟩ =>
+      exact nomatch (ended.symm.trans (congrArg Prod.fst start) : Four.a₂ = Four.a₁)
+    | .inr ⟨_, ended⟩, .inr ⟨start, _⟩ =>
+      exact nomatch (ended.symm.trans (congrArg Prod.fst start) : Four.a₂ = Four.b₂)
 
 end InTime
 

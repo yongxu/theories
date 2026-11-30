@@ -323,7 +323,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "62dcdfabd8f2c53f636353ae6f8da153442c74382ef08475cfbfbac0f1b885ad",
+      "sha256": "9ca2254597e4a24097deeddd1fcb2927591a6d01bdb57478498ac863059c1e03",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin",
         "Becoming.WhatLasts.Feeds",
@@ -354,7 +354,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
       "role": "proof",
-      "sha256": "2905a0281ef5f286507503f4df4324f42c4d2a4d71764c5537f87dca139f2aba",
+      "sha256": "84cd77901db85e0ddf96fe6ccda145851dd0544f720200bdffec6bc9cd07bc9a",
       "declarations": [
         "Becoming.FiniteCycles.StepIn",
         "Becoming.FiniteCycles.PathIn",

@@ -143,8 +143,8 @@
     "zh": "暂存构建已编译 Becoming.FiniteCycles（8 项定理、12 项声明）与 Becoming.WhatLasts（50 项定理、63 项声明），公理列表均为空；生成常量的环境审计只放行此前已有的 DrawGate.mk.injEq（依赖 propext）。两次独立审读核对了每条陈述与其表述，所见均已采纳。回执与源码绑定留待下一班列车。此后 EV21 扩展了两个模块（13 与 59 项定理），其暂存构建编译，公理列表为空。"
   },
   "next_delta": {
-    "en": "Whether draining and renewing exhaust the courses at a horizon; how a loop in time, once closed, keeps the capacity it lives within. Loops of compositions across scales are in wholes-close-loops-in-time-at-their-own-scale.",
-    "zh": "在某时界，耗尽与更新是否穷尽所有进程；时间中的环一旦闭合，如何保持它赖以存在的容量。跨尺度的组合之环见 wholes-close-loops-in-time-at-their-own-scale。"
+    "en": "How a loop in time, once closed, keeps the capacity it lives within; whether length·(cap+1) is attained above two members. Draining or renewing at every window is in a-composition-runs-down-or-renews-in-time.",
+    "zh": "时间中的环一旦闭合，如何保持它赖以存在的容量；length·(cap+1) 在两成员以上是否被取到。每个窗口的耗竭或更新见 a-composition-runs-down-or-renews-in-time。"
   },
   "correspondence": {
     "en": "To read the theorem on a living composition (the members of a metabolic network, the species of an ecosystem, the parties to an exchange) a reader must recognise discrete steps, closure under feeding, balance, each member consuming a required condition at every step, and a bounded store on each consumed condition, or more weakly that none falls by w across w steps. Then meeting these for length·w steps or longer requires a loop in time: some member's giving is followed, through later givings, by a giving to a condition that member requires, and every member is reached from such a loop; where none gives to the condition it consumes, each link runs between distinct members. Which units pass is not traced. As a reading, not a derivation, this stands beside the cycling of matter in ecosystems and hypercycles (Eigen and Schuster); the theorem has no catalysis or fitness relation. Against the reading: a composition recognised as meeting the premises through length·w steps with no such returning chain of givings would show a premise misrecognised (an outside feeder, an unbalanced flow, an unbounded store).",
@@ -186,6 +186,13 @@
   ],
   "related": [
     {
+      "id": "a-composition-runs-down-or-renews-in-time",
+      "detail": {
+        "en": "Without the window premise: at every window, running down or renewing through loops in time.",
+        "zh": "不设窗口前提：在每个窗口，或耗竭，或经时间之环更新。"
+      }
+    },
+    {
       "id": "wholes-close-loops-in-time-at-their-own-scale",
       "detail": {
         "en": "The same law at the scale of wholes: grouped into wholes, a loop of wholes in time within every wholes·w steps, from the members' premises alone.",
@@ -218,7 +225,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "62dcdfabd8f2c53f636353ae6f8da153442c74382ef08475cfbfbac0f1b885ad",
+      "sha256": "9ca2254597e4a24097deeddd1fcb2927591a6d01bdb57478498ac863059c1e03",
       "declarations": [
         "Becoming.WhatLasts.FeedsBefore",
         "Becoming.WhatLasts.LoopInTime",
@@ -244,7 +251,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
       "role": "proof",
-      "sha256": "2905a0281ef5f286507503f4df4324f42c4d2a4d71764c5537f87dca139f2aba",
+      "sha256": "84cd77901db85e0ddf96fe6ccda145851dd0544f720200bdffec6bc9cd07bc9a",
       "declarations": [
         "Becoming.FiniteCycles.PredecessorsWithin",
         "Becoming.FiniteCycles.trace_back",
@@ -276,6 +283,10 @@
     {
       "en": "30 November 2026. Row EV21 answered this record's step across scales in a record of its own; next steps brought up to date.",
       "zh": "2026年11月30日，EV21 以单独记录回答了本记录跨尺度的一步；下一步随之更新。"
+    },
+    {
+      "en": "30 November 2026. Row EV22 answered this record's question of draining and renewing in a record of its own.",
+      "zh": "2026年11月30日，EV22 以单独记录回答了本记录关于耗尽与更新的问题。"
     }
   ]
 }

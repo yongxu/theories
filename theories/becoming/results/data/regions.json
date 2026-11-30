@@ -3828,6 +3828,11 @@
       "base": "frame",
       "note": "situations are courses of one process"
     },
+    "Becoming.WholeFlows": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV22: a flow summed along a grouping into wholes; balance passes exactly, feeding passes as an image; a whole can feed itself where no member does; support does not pass"
+    },
     "Becoming.FiniteCycles": {
       "region": "root",
       "base": "grammar",

@@ -19,7 +19,7 @@
       "zh": "w 步内的前驱，经文法之像，传至任何映满一个覆盖列表的分组：成员前驱所在之组先于其组。故时间中的有限之线律对各组成立，以组数代成员数；不重复列出时，组数不多于成员数。",
       "declarations": [
         "Becoming.FiniteCycles.PredecessorsWithin.regroup",
-        "Becoming.FiniteCycles.reach_image",
+        "Becoming.«保之及»",
         "Becoming.FiniteCycles.image_image",
         "Becoming.FiniteCycles.groups_length_le",
         "Becoming.FiniteCycles.returns_within"
@@ -104,6 +104,16 @@
         "Becoming.WhatLasts.exchange_once_whole_loop",
         "Becoming.WhatLasts.exchange_once_without_loop_in_time"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "detail": {
+        "en": "Two wholes of two members each close a loop between them, each link joining distinct wholes, while no loop in time of members exists: the handoff inside a whole, from the member fed to the member giving, is untraced.",
+        "zh": "两个各含两成员的整体在彼此之间闭合一个环，每一环节都连接不同整体，而成员没有任何时间之环：整体内部从受供给成员到给予成员的交接未被追踪。"
+      },
+      "declarations": [
+        "Becoming.WhatLasts.two_wholes_loop_without_member_loop"
+      ]
     }
   ],
   "standard_boundaries": [
@@ -115,8 +125,8 @@
     "zh": "暂存构建已编译 Becoming.FiniteCycles（13 项定理、17 项声明）与 Becoming.WhatLasts（59 项定理、74 项声明），公理列表均为空；生成常量的环境审计只放行此前已有的 DrawGate.mk.injEq（依赖 propext）。两次独立审读已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
-    "en": "A whole with a flow of its own: wholes summing their members' exchanges, and which of the members' laws pass to it; a loop of wholes between distinct wholes that lifts to no loop of members; whether draining and renewing exhaust the courses at a horizon.",
-    "zh": "有自身之流的整体：整体汇总其成员的交换，以及成员的哪些定律传至整体；在不同整体之间、却不能提升为成员之环的整体之环；在某时界，耗尽与更新是否穷尽所有进程。"
+    "en": "Whether the bound wholes·w is attained at any scale above the members'; which further laws of the members pass to the wholes' own flow (wholes-summed-into-a-flow-of-their-own).",
+    "zh": "wholes·w 之界在成员以上的尺度是否被取到；成员的哪些其他定律传至整体自身之流（见 wholes-summed-into-a-flow-of-their-own）。"
   },
   "correspondence": {
     "en": "To read the theorem across scales (cells and organs, organisms and populations, firms and markets) a reader must recognise the members' premises at the finest scale considered, through a stretch of at least wholes·w steps, and, at each coarser scale read, a grouping whose list holds every member's whole once, each with a member. Then, as a reading and not a derivation, at each such scale every window of wholes·w steps of the stretch holds a loop of wholes in time, a bound no larger than the members', with nothing further to recognise at that scale beyond the listing; and a loop seen at a coarse scale may be no loop of the parts. Against the reading: wholes so recognised through wholes·w steps with no chain of givings returning to a whole would show a premise misrecognised (a member's premise, a member's whole left unlisted, or a listed whole without a member). A coarse loop is no evidence of a loop among particular parts where the grouping merges them.",
@@ -158,6 +168,13 @@
   ],
   "related": [
     {
+      "id": "wholes-summed-into-a-flow-of-their-own",
+      "detail": {
+        "en": "The wholes' own flow, whose feeding is the image read here.",
+        "zh": "整体自身之流，其供给即此处读出的像。"
+      }
+    },
+    {
       "id": "what-lasts-closes-loops-in-time",
       "detail": {
         "en": "The members' scale: loops of feeding in time within every length·w steps.",
@@ -176,7 +193,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "62dcdfabd8f2c53f636353ae6f8da153442c74382ef08475cfbfbac0f1b885ad",
+      "sha256": "9ca2254597e4a24097deeddd1fcb2927591a6d01bdb57478498ac863059c1e03",
       "declarations": [
         "Becoming.WhatLasts.WholesFeedBefore",
         "Becoming.WhatLasts.WholeLoopInTime",
@@ -188,19 +205,29 @@
         "Becoming.WhatLasts.wholes_loops_in_time",
         "Becoming.WhatLasts.whole_loop_in_time_within",
         "Becoming.WhatLasts.wholes_plural_loops_in_time",
-        "Becoming.WhatLasts.exchange_once_whole_loop"
+        "Becoming.WhatLasts.exchange_once_whole_loop",
+        "Becoming.WhatLasts.TwoWholes.flow",
+        "Becoming.WhatLasts.TwoWholes.link",
+        "Becoming.WhatLasts.two_wholes_loop_without_member_loop"
       ]
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
       "role": "proof",
-      "sha256": "2905a0281ef5f286507503f4df4324f42c4d2a4d71764c5537f87dca139f2aba",
+      "sha256": "84cd77901db85e0ddf96fe6ccda145851dd0544f720200bdffec6bc9cd07bc9a",
       "declarations": [
         "Becoming.FiniteCycles.returns_within",
-        "Becoming.FiniteCycles.reach_image",
         "Becoming.FiniteCycles.image_image",
         "Becoming.FiniteCycles.groups_length_le",
         "Becoming.FiniteCycles.PredecessorsWithin.regroup"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean",
+      "role": "proof",
+      "sha256": "76dc83b0ca714a1d6034e2ca287ef0c9257dde318c6a1e9d8f9078fff8d1a30e",
+      "declarations": [
+        "Becoming.«保之及»"
       ]
     }
   ],
@@ -224,6 +251,10 @@
     {
       "en": "30 November 2026. At Ren's word \"please\", to the cross-scale step EV20 left open, row EV21 showed that grouped into wholes a lasting composition closes loops of wholes in time from its members' premises alone, that loops pass up a tower and lift where members are kept apart, and that a whole can close a loop no member is on.",
       "zh": "2026年11月30日，依 Ren“请”之言，就 EV20 留下的跨尺度一步，EV21 表明：分组为整体后，持续的组合仅凭成员的前提便在时间中闭合整体之环；环沿塔上行，成员不相并时可提升；整体可闭合无成员在其上的环。"
+    },
+    {
+      "en": "30 November 2026. Row EV22 added the two-whole loop that lifts to no loop of members, moved the reach of an image to the grammar's «保之及», and built the wholes' own flow in a record of its own.",
+      "zh": "2026年11月30日，EV22 加入了不能提升为成员之环的两整体之环，把像的可及移入文法的「保之及」，并在单独记录中构建了整体自身之流。"
     }
   ]
 }
