@@ -15,15 +15,15 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-30",
-   "english": "bccc761822d107a8e6c2d18ec65e217d3d80d0d039bd756ad84a1de9b620473d",
-   "chinese": "0113ff1df2d7fcbdad592a442f3dc43591bb67c2dbaab3b633310274d2701e59",
-   "english_commit": "19a26dbdf1"
+   "english": "884f95807498043d19afdd90e0eb96e462239883d224763c367e03a37a6398e0",
+   "chinese": "37408d78ccab398fbc733898867d4ff85f5b0715ae89bb2e8c442d89bcceed85",
+   "english_commit": "df01acb428"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "080c6f1cc1f38156d0f0a50ac7ebafbd36fc4bf9332ff598a47ba0499dbf30ad",
-   "chinese": "c3f6c275b36a2f94de87f75f29f15ba633e4e6220891f1880e500d7862ca711b",
-   "english_commit": "7ce6b8ccf4"
+   "english": "3cb3f4d39729e136a9044da680da53ba59059f9ac3bfade68d7745f07d523e9d",
+   "chinese": "2eba94fb6004ca70b43922f2221e285083375d2fd50a86a0f2c07e8ff1a28111",
+   "english_commit": "df01acb428"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
@@ -33,16 +33,15 @@
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-11-30",
-   "english": "dab6561caee48247639122abe163326a05843466a678e9772ed38ce896c9140d",
-   "chinese": "f66ed05c8a7b7e2a2554abce90c32ba6fafaa94d47339377591fbf2aa1ff3df0",
-   "english_commit": "474d08e23e"
+   "english": "b203febb1d86ed510d5aa64f96eb28d0ec7855466f687288d615ef79ccee9786",
+   "chinese": "1793d29b7260a87c0ab976886aef80031bc59d07e3421ada8dc04578b2320447",
+   "english_commit": "df01acb428"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
-   "revised": "2026-11-29",
-   "english": "a6ab99ddd4f82c8791c72e0851ad2c79ceab1898d772ae77fc9cc50db2a08ea6",
-   "chinese": "b2baae9edc0227c6f4bb973984ccb449dc513fa84dc14b150b2f1dc59b321106",
-   "english_commit": "1865c048e",
-   "unchanged": "The English changed only 'law' to 'theorem' or 'statement' for the account's own proved statements (method section 10, at Ren's word of 29 November); section 10 already reads the Chinese editions' 律 of something proved as a theorem, so the Chinese needs no change for this."
+   "revised": "2026-11-30",
+   "english": "50843d14572a9e2e4926ee56a3e287c28c326fb787fd6f6a7649126095f23846",
+   "chinese": "6828742c1967f78e9cb3537db6865cc26fda38eda4de8271a504e52c90188c2b",
+   "english_commit": "df01acb428"
   },
   "theories/becoming/OPENING.zh.md": {
    "revised": "2026-11-29",
@@ -51,11 +50,10 @@
    "english_commit": "0f11b3bbb"
   },
   "theories/becoming/THE-MAP-OF-WISDOM.zh.md": {
-   "revised": "2026-11-29",
-   "english": "9e677a1e2d636a0f1ac68bf8222177d2f79e54984ea5cbdd27a0b1019d0e9f46",
-   "chinese": "fb37b90db9566b5b86c6b3561fbf3f35ae6d21270f903ad5a8ca3777cfae59c3",
-   "english_commit": "1865c048e",
-   "unchanged": "The English changed only 'law' to 'theorem' or 'statement' for the account's own proved statements (method section 10, at Ren's word of 29 November); section 10 already reads the Chinese editions' 律 of something proved as a theorem, so the Chinese needs no change for this."
+   "revised": "2026-11-30",
+   "english": "fcbee5e97d19499e9d79ce2a7de95be3f0581e7cbc71f47c9062410d66b84cd3",
+   "chinese": "a27c601be9a7dee6642485105f32d34de7f8d6d8744d5ea6eb8e92a4fd0a013b",
+   "english_commit": "df01acb428"
   },
   "theories/becoming/THE-THEORY-OF-BECOMING.zh.md": {
    "revised": "2026-11-29",
