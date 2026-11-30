@@ -30,12 +30,12 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Consumption ends with its feeders](consumption-ends-with-feeders.md) | 7 | 6 | 7 | 10 |
 | [A pattern outlasting its carriers lasts through passing](a-pattern-lasts-through-passing.md) | 7 | 5 | 7 | 8 |
 | [A pool read by its majority](a-pool-read-by-its-majority.md) | 7 | 5 | 7 | 8 |
+| [A chooser reading what couples in, its rule read from the count of its choices](capture-by-counted-choices.md) | 7 | 5 | 6 | 13 |
 | [A loss read before its point of no return](a-loss-read-before-its-point-of-no-return.md) | 7 | 4 | 6 | 10 |
 | [Copied witnesses change nothing](copied-witnesses-change-nothing.md) | 7 | 4 | 6 | 7 |
 | [Stopping at a peak of intake](stopping-at-a-peak-of-intake.md) | 7 | 4 | 7 | 7 |
 | [What giving that waits draws on](what-giving-that-waits-draws-on.md) | 7 | 4 | 6 | 7 |
 | [Generation, keeping and degeneration at two grains](generation-and-degeneration-at-two-grains.md) | 7 | 2 | 5 | 7 |
-| [A chooser reading what couples in, its rule read from the count of its choices](capture-by-counted-choices.md) | 6 | 4 | 5 | 12 |
 | [A reserve defers the end](reserve-defers-ending.md) | 6 | 4 | 6 | 6 |
 | [Unceasing arising needs renewal](unceasing-generation-needs-renewal.md) | 6 | 4 | 4 | 7 |
 | [Mean wealth and growth on a shared course](mean-and-typical-growth-on-a-course.md) | 6 | 3 | 6 | 7 |
@@ -46,6 +46,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Life as a condition of life](life-as-condition-of-life.md) | 5 | 4 | 5 | 6 |
 | [A whole of every part, and a graded whole](a-whole-of-every-part.md) | 5 | 3 | 5 | 5 |
 | [Widening as what every positive weighting ranks](widening-as-what-every-positive-weighting-ranks.md) | 5 | 3 | 4 | 7 |
+| [When an odd jury improves on one judge](odd-jury-error.md) | 5 | 2 | 4 | 6 |
 | [Counting one's own draw misses joint excess](own-count-misses-joint-excess.md) | 5 | 2 | 3 | 6 |
 | [Revision with an undecided value](revision-with-an-undecided-value.md) | 5 | 2 | 3 | 6 |
 | [What a total keeps and loses across scales](what-a-total-keeps.md) | 5 | 2 | 4 | 5 |
@@ -63,7 +64,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Evolution on descent](evolution-on-descent.md) | 4 | 2 | 2 | 4 |
 | [Complete diagnosability with fallible witnesses](fallible-witness-diagnosability.md) | 4 | 2 | 3 | 4 |
 | [Non-possessive support (L1-L3)](non-possessive-support.md) | 4 | 2 | 3 | 5 |
-| [When an odd jury improves on one judge](odd-jury-error.md) | 4 | 2 | 3 | 5 |
 | [What one move ensures, and covering of moves](one-move-covering.md) | 4 | 2 | 3 | 4 |
 | [Readers a loss removes, and the lock drawing them out](the-lock-draws-its-readers-out.md) | 4 | 2 | 2 | 4 |
 | [One unfolding, read in context](unity-of-readings.md) | 4 | 2 | 3 | 5 |
@@ -215,5 +215,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What persisting shows of an order](what-persisting-shows-of-an-order.md) | 1 | 1 | 1 | 1 |
 | [What seeking cannot separate](what-seeking-cannot-separate.md) | 1 | 1 | 1 | 1 |
 | [When an older reading helps](when-an-older-reading-helps.md) | 1 | 1 | 1 | 1 |
+| [When clearing receipts raises the assessment](when-clearing-receipts-raises-the-assessment.md) | 1 | 1 | 1 | 1 |
 | [Wholes summed into a flow of their own: which laws pass, under which reading of need](wholes-summed-into-a-flow-of-their-own.md) | 1 | 1 | 1 | 1 |
 | [The root of wisdom in the theory without the condition](wisdom-root-without-axiom.md) | 1 | 1 | 1 | 1 |
