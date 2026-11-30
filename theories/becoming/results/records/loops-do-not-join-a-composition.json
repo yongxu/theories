@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "id": "loops-do-not-join-a-composition-a-shared-need-does",
+  "id": "loops-do-not-join-a-composition",
   "title": {
     "en": "Loops do not join a composition into one; a shared required condition gives a common feeder",
     "zh": "环不使组合合一；共享所需条件则有共同的供给者"
@@ -10,8 +10,8 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-30T17:30:00+00:00",
   "statement": {
-    "en": "Two pairs can meet every premise of the capacity form at capacity one, from every start and at every length, with disjoint feeding closures and no common feeder. Members all requiring one condition, balanced and falling by less than the stretch's length, have a common feeder.",
-    "zh": "两对形成可自任何起点、在任何长度上满足容量形式在容量为一时的全部前提，而供给闭包互不相交、无共同供给者。全体需要同一平衡且下降少于区间长度之条件的成员，有一个共同的供给者。"
+    "en": "Two pairs can meet the capacity form's premises at capacity one on every stretch of eight steps or more with disjoint feeding closures and no common feeder. Members of a nonempty list closed under feeding, all requiring one condition, balanced and falling less than the stretch, have a common feeder.",
+    "zh": "两对形成可在任何不短于八步的区间上满足容量为一时容量形式的前提，而供给闭包互不相交、无共同供给者。在有成员且供给下闭合的列表中，全体需要同一平衡且下降少于区间之条件的成员，有一个共同的供给者。"
   },
   "laws": [
     {
@@ -38,8 +38,8 @@
   ],
   "does_not_show": [
     {
-      "en": "A common feeder is not mutual feeding: the members are fed from one source, not shown to feed each other; where every formation gives to the shared condition at one step, Flow.feeding_whole_of_common makes the closure whole.",
-      "zh": "共同的供给者并非相互供给：成员由同一来源供给，未证明彼此供给；全体在同一步给予共享条件时，Flow.feeding_whole_of_common 使闭包成为整体。",
+      "en": "A common feeder is not mutual feeding: members fed from one source are not shown to feed each other; where all take part, require and give to the shared condition at one step, Flow.feeding_whole_of_common makes the closure whole.",
+      "zh": "共同的供给者并非相互供给：成员由同一来源供给，未证明彼此供给；每个形成都在同一步参与、需要并给予共享条件时，Flow.feeding_whole_of_common 使闭包成为整体。",
       "kind": "scope"
     },
     {
@@ -57,8 +57,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "detail": {
-        "en": "Two pairs, each member taking one unit of its own condition and giving one to its partner's at every step, meet every premise of the capacity form at capacity one, yet no member of one pair lies in the feeding closure of a member of the other, and no formation feeds a member of each.",
-        "zh": "两对形成，每个成员每步取自身条件一单位、给伙伴条件一单位，满足容量为一时容量形式的全部前提，但一对的成员不在另一对成员的供给闭包之内，也无形成同时供给两对各一成员。"
+        "en": "Two pairs, each member taking one unit of its own condition and giving one to its partner's at every step, meet the capacity form's premises at capacity one on every stretch of eight steps or more, yet no member of one pair lies in the feeding closure of a member of the other, and no formation feeds a member of each.",
+        "zh": "两对形成，每个成员每步取自身条件一单位、给伙伴条件一单位，在任何不短于八步的区间上满足容量为一时容量形式的前提，但一对的成员不在另一对成员的供给闭包之内，也无形成同时供给两对各一成员。"
       },
       "declarations": [
         "Becoming.WhatLasts.two_pairs_last_apart",
@@ -91,7 +91,8 @@
     "异非相离",
     "Becoming.WhatLasts.shared_need_common_feeder",
     "Becoming.WhatLasts.two_pairs_last_apart",
-    "Becoming.WhatLasts.GivenFromWithin.common_feeder"
+    "Becoming.WhatLasts.GivenFromWithin.common_feeder",
+    "loops-do-not-join-a-composition-a-shared-need-does"
   ],
   "dependencies": [
     {
@@ -104,7 +105,7 @@
       "interface": {
         "output": {
           "en": "A stretch longer than the starting level forces a give from within to the condition.",
-          "zh": "长于起始水平的区间迫使来自内部的给予。"
+          "zh": "长于起始水平的区间迫使来自内部的、对该条件的给予。"
         },
         "input": {
           "en": "Every member requires the shared condition at that step.",
@@ -131,7 +132,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "6681ce57cfb0686c56c66decab84439c8b6fcd1480424ff424398d926c03113f",
+      "sha256": "26105950b383270a74ca9634b8a32d6ad6f1714fdcb5dd588556ad090ca4c9af",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin.common_feeder",
         "Becoming.WhatLasts.GivenFromWithin.fedFrom",
@@ -156,7 +157,7 @@
   "history": [
     {
       "en": "30 November 2026. At Ren's word \"Yes, please claim them. Keep pushing frontier.\", row EV23 answered the question row WAY2 raised: being reached from loops does not join a composition, two pairs lasting apart; a shared required condition gives a common feeder; an independent read strengthened the witness to disjoint closures and no common feeder.",
-      "zh": "2026年11月30日，依 Ren \"Yes, please claim them. Keep pushing frontier.\" 之言，EV23 回答了 WAY2 提出的问题：由环达及并不使组合合一，两对可分离而持续；共享的所耗条件给出共同的供给者。"
+      "zh": "2026年11月30日，依 Ren \"Yes, please claim them. Keep pushing frontier.\" 之言，EV23 回答了 WAY2 提出的问题：由环达及并不使组合合一，两对可分离而持续；共享的所需条件给出共同的供给者；一次独立审读把见证加强为供给闭包互不相交、无共同供给者。"
     }
   ]
 }

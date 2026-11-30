@@ -61,8 +61,8 @@
   ],
   "does_not_show": [
     {
-      "en": "A certified drain is drawn down on its gated steps before its deadline; where its condition is a member's consumed condition and such a window lies in the stretch, it witnesses the first side. A drawn-down window is not shown certified.",
-      "zh": "已证实的耗尽在截止前的达门之步上被耗下；若其条件为某成员所耗条件且此窗口落在区间内，即为第一边的见证。未证明被耗下的窗口可被证实。",
+      "en": "A certified drain is drawn down on its gated steps before its deadline; where its condition is a member's and such a window lies in the stretch, it witnesses the drawn-down form's first side, not the unfed one. It is not shown certified.",
+      "zh": "已证实的耗尽在截止前的达门之步上被耗下；若其条件为某成员所耗且窗口落在区间内，即为“被耗下”形式第一边的见证，而非未受供给一边的。未证明其可被证实。",
       "kind": "scope"
     },
     {
@@ -159,7 +159,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "6681ce57cfb0686c56c66decab84439c8b6fcd1480424ff424398d926c03113f",
+      "sha256": "26105950b383270a74ca9634b8a32d6ad6f1714fdcb5dd588556ad090ca4c9af",
       "declarations": [
         "Becoming.WhatLasts.predecessorsWithin_of_fed",
         "Becoming.WhatLasts.unfed_or_renewed",

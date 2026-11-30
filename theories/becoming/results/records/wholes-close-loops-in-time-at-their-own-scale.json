@@ -121,8 +121,8 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "The scratch build compiled Becoming.FiniteCycles (13 theorems, 17 declarations) and Becoming.WhatLasts (59 theorems, 74 declarations) with empty axiom lists; the environment audit of their generated constants admitted only the earlier DrawGate.mk.injEq on propext. Two independent reads are folded in. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.FiniteCycles（13 项定理、17 项声明）与 Becoming.WhatLasts（59 项定理、74 项声明），公理列表均为空；生成常量的环境审计只放行此前已有的 DrawGate.mk.injEq（依赖 propext）。两次独立审读已采纳。回执与源码绑定留待下一班列车。"
+    "en": "The scratch build compiled Becoming.FiniteCycles (13 theorems, 17 declarations) and Becoming.WhatLasts (59 theorems, 74 declarations) with empty axiom lists; the environment audit of their generated constants admitted only the earlier DrawGate.mk.injEq on propext. Two independent reads are folded in. Receipts and source bindings are left to the next train. Row EV23 has since extended Becoming.WhatLasts (104 theorems), compiled with an empty axiom list by its scratch build.",
+    "zh": "暂存构建已编译 Becoming.FiniteCycles（13 项定理、17 项声明）与 Becoming.WhatLasts（59 项定理、74 项声明），公理列表均为空；生成常量的环境审计只放行此前已有的 DrawGate.mk.injEq（依赖 propext）。两次独立审读已采纳。回执与源码绑定留待下一班列车。此后 EV23 扩展了 Becoming.WhatLasts（104 项定理），其暂存构建编译，公理列表为空。"
   },
   "next_delta": {
     "en": "Whether the bound wholes·w is attained at any scale above the members'; which further laws of the members pass to the wholes' own flow (wholes-summed-into-a-flow-of-their-own).",
@@ -193,7 +193,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "6681ce57cfb0686c56c66decab84439c8b6fcd1480424ff424398d926c03113f",
+      "sha256": "26105950b383270a74ca9634b8a32d6ad6f1714fdcb5dd588556ad090ca4c9af",
       "declarations": [
         "Becoming.WhatLasts.WholesFeedBefore",
         "Becoming.WhatLasts.WholeLoopInTime",

@@ -74,11 +74,12 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   window premise `wholes_plural_loops_in_time` is its counterpart in time at the wholes' scale, a loop
   of wholes and not a loop of members of differing kinds; the two are compared by their statements,
   and no theorem joins them. Being reached from a loop does not join a composition into one: two
-  pairs, each feeding within itself, meet every premise of the capacity form at capacity one from every
-  start and at every length, yet no member of one lies within the feeding closure of a member of the
-  other and no formation feeds a member of each (`two_pairs_last_apart`). Members all requiring one
-  condition through a balanced stretch of positive uptake across which it falls by less than the
-  stretch's length have a common feeder, which lies in each member's feeding closure
+  pairs, each feeding within itself, meet the capacity form's premises at capacity one on every
+  stretch of eight steps or more, from every start, yet no member of one lies within the feeding
+  closure of a member of the other and no formation feeds a member of each (`two_pairs_last_apart`).
+  Members of a nonempty list closed under feeding, all requiring one condition through a balanced
+  stretch of positive uptake across which it falls by less than the stretch's length, have a common
+  feeder, which lies in each member's feeding closure
   (`shared_need_common_feeder`, through `GivenFromWithin.common_feeder`); a common feeder is not
   mutual feeding (for that, `Flow.feeding_whole_of_common`). A formation whose needs at a horizon the
   starting levels already meet is supported at that horizon, where on every earlier step each
@@ -115,12 +116,13 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   at every `(cap + 1)`-th step, all at the same steps, `n - 1` times in all, meet every premise of the
   capacity form but its length on `n · (cap + 1) - 1` steps with no loop in time; a chain of feeding
   before moves one place round the circle per refill, and only `n - 1` refills are made, one fewer
-  than a loop needs (`rotation_without_loop_in_time`, `Rotation.chain`). A capacity is not what a loop
-  keeps: two formations each giving two units to the other's condition while taking one of their
-  own close a loop in time from every step while their conditions rise past every bound
-  (`loop_without_capacity`). What keeps a capacity is no net gain: a condition balanced and given no
-  more than is taken from it never rises above its start (`levels_kept_of_no_gain`), so a composition
-  with no net gain closes loops within `length · (S + 1)` steps, `S` its starting stock
+  than a loop needs (`rotation_without_loop_in_time`, `Rotation.chain`). A loop need keep no capacity:
+  two formations each giving two units to the other's condition while taking one of their own close a
+  loop in time from every step while both conditions rise past every bound (`loop_without_capacity`).
+  No net gain keeps one: a condition balanced and given no more than is taken from it never rises
+  above its start (`levels_kept_of_no_gain`, the case of `Flow.held_below_within`), so a closed list
+  with a member whose consumed conditions balance, gain nothing net and each start at most at `S`
+  closes a loop in time within the first `length · (S + 1)` steps of a stretch that long
   (`loop_in_time_within_of_no_gain`).
 * **Wholes close loops in time at their own scale.** Group the members into wholes by `q`, listing
   the wholes so that each member's whole is listed and each listed whole holds a member. Read feeding
@@ -1527,10 +1529,6 @@ theorem amounts (t : Nat) : ∀ c, flow.taken t c = 1 ∧ flow.given t c = 1
   | (false, true) => ⟨rfl, rfl⟩
   | (false, false) => ⟨rfl, rfl⟩
 
-end TwoPairs
-
-namespace TwoPairs
-
 /-- Each pair's region is closed under feeding: whatever gives to a condition a member of the pair
 requires is of the pair. -/
 theorem pair_closed (p : Bool) : ClosedUnder (flow.FedFrom web) (fun x : Bool × Bool => x.1 = p) := by
@@ -1547,27 +1545,27 @@ end TwoPairs
 open TwoPairs in
 /-- **Loops do not make a composition one.** Two pairs, each member taking one unit of its own
 condition and giving one to its partner's at every step, form a list closed under feeding that
-balances, consumes at every step and holds each condition at one: from every start and at every
-length they meet every premise of the capacity form at capacity one (`loop_in_time_within_capacity`,
-window two). Yet the pairs are apart: no member of one pair lies within the feeding closure of a
-member of the other, and no formation feeds a member of each. A shared required condition gives a
+balances, consumes at every step and holds each condition at one: from every start they meet the
+premises of the capacity form at capacity one (`loop_in_time_within_capacity`, window two) on every
+stretch of eight steps or more, and all but its length on every stretch. Yet the pairs are apart: no
+member of one pair lies within the feeding closure of a member of the other, and no formation feeds a
+member of each. A shared required condition gives a
 common feeder (`shared_need_common_feeder`). -/
 theorem two_pairs_last_apart :
     flow.FedClosed web (fun f => f ∈ all) ∧ (∀ t c, flow.BalancesOn web [c] t) ∧
     (∀ t f, web.requires t f f ∧ f ∈ flow.present t ∧ 0 < flow.take t f f) ∧
     (∀ t f, web.level t f ≤ 1) ∧
     (∀ f g : Bool × Bool, f.1 ≠ g.1 → ¬ flow.WithinFeeding web f g) ∧
-    ¬ ∃ g, Feeds flow web g (true, true) ∧ Feeds flow web g (false, true) := by
+    (∀ f h : Bool × Bool, f.1 ≠ h.1 → ¬ ∃ g, Feeds flow web g f ∧ Feeds flow web g h) := by
   refine ⟨fun _ f _ _ => listed f, fun t c d _ => ?_, fun t f => ⟨rfl, listed f, ?_⟩,
     fun _ _ => Nat.le_refl 1, fun f g apart within => apart (within _ (pair_closed f.1) rfl).symm,
-    fun ⟨g, first, second⟩ => ?_⟩
+    fun f h apart ⟨g, first, second⟩ =>
+      apart ((pair_closed f.1 f g rfl first).symm.trans (pair_closed h.1 h g rfl second))⟩
   · show 1 + flow.taken t d = 1 + flow.given t d
     rw [(TwoPairs.amounts t d).1, (TwoPairs.amounts t d).2]
   · show 0 < (if f = f then 1 else 0)
     rw [if_pos rfl]
     exact Nat.zero_lt_one
-  · exact Bool.noConfusion ((pair_closed true (true, true) g rfl first).symm.trans
-      (pair_closed false (false, true) g rfl second))
 
 /-! ### What a capacity does and does not do -/
 
@@ -1600,18 +1598,18 @@ end Growing
 open Growing in
 /-- **A loop does not keep a capacity.** Two formations, each taking one unit of its own condition and
 giving two to the other's at every step, form a list closed under feeding that balances and consumes
-at every step and closes a loop in time from every step, two steps later; yet their conditions rise
-past every bound. So the loop law asks no capacity of what it finds, and a loop keeps none: what a
-capacity does is force the loop (`fed_within_window`), and no net gain keeps one
+at every step and closes a loop in time from every step, two steps later; yet both conditions rise
+past every bound. So the loop law asks no capacity of what it finds, and a loop need keep none: what a
+capacity does is force the loop (`keeps_of_capped`, `fed_within_window`), and no net gain keeps one
 (`levels_kept_of_no_gain`). -/
 theorem loop_without_capacity :
     flow.FedClosed web (fun f => f ∈ [true, false]) ∧ (∀ t c, flow.BalancesOn web [c] t) ∧
     (∀ t f, web.requires t f f ∧ f ∈ flow.present t ∧ 0 < flow.take t f f) ∧
     (∀ s, LoopInTime flow web [true, false] true s (s + 2)) ∧
-    ∀ cap, ∃ t, cap < web.level t true := by
+    ∀ cap c, ∃ t, cap < web.level t c := by
   refine ⟨fun _ f _ _ => member f, fun t c d _ => ?_, fun t f => ⟨rfl, member f, ?_⟩,
     fun s => .more (feedsBefore s true) (.one (feedsBefore (s + 1) false)),
-    fun cap => ⟨cap, Nat.lt_succ_self cap⟩⟩
+    fun cap _ => ⟨cap, Nat.lt_succ_self cap⟩⟩
   · show t + 1 + 1 + flow.taken t d = t + 1 + flow.given t d
     rw [(Growing.amounts t d).1, (Growing.amounts t d).2]
   · show 0 < (if f = f then 1 else 0)
@@ -1619,27 +1617,30 @@ theorem loop_without_capacity :
     exact Nat.zero_lt_one
 
 /-- **No net gain keeps the starting stock as a capacity.** Where a condition balances and is given no
-more than is taken from it at each of `n` steps, its level never rises above its start. -/
+more than is taken from it at each of `n` steps, its level never rises above its start: the case of
+`Flow.held_below_within` at the bound one above the starting level. -/
 theorem levels_kept_of_no_gain {L : Flow F C} {W : Web F C} {c : C} {T n : Nat}
     (balances : ∀ k, k < n → L.BalancesOn W [c] (T + k))
     (noGain : ∀ k, k < n → L.given (T + k) c ≤ L.taken (T + k) c) :
-    ∀ k, k ≤ n → W.level (T + k) c ≤ W.level T c
-  | 0, _ => Nat.le_refl _
-  | k + 1, within => by
-    have balance := balances k within c (.head _)
-    have step : W.level (T + k + 1) c ≤ W.level (T + k) c := by
-      apply Naturals.le_of_add_le_add_left (k := L.taken (T + k) c)
-      rw [Nat.add_comm _ (W.level (T + k + 1) c), balance, Nat.add_comm]
-      exact Nat.add_le_add_right (noGain k within) _
-    exact Nat.le_trans step (levels_kept_of_no_gain balances noGain k (Nat.le_of_succ_le within))
+    ∀ k, k ≤ n → W.level (T + k) c ≤ W.level T c :=
+  have inside : ∀ {k t : Nat}, T + k = t → t < T + n → k < n := fun {k t} start late =>
+    Naturals.le_of_add_le_add_left (k := T)
+      (show T + (k + 1) ≤ T + n by rw [← Nat.add_assoc, start]; exact late)
+  Flow.held_below_within (m := W.level T c + 1) (N := n)
+    (fun t early late => match Nat.le.dest early with
+      | ⟨k, start⟩ => by rw [← start]; exact balances k (inside start late))
+    (fun t early late _ => match Nat.le.dest early with
+      | ⟨k, start⟩ => by rw [← start]; exact noGain k (inside start late))
+    (Nat.lt_succ_self _)
 
 /-- **With no net gain, a composition closes loops within its own stock.** In a list closed under
 feeding whose members consume, at every step of a stretch, a required condition that balances there,
 is given no more than is taken from it, and starts at most at `S`, a loop in time closes within the
 first `length · (S + 1)` steps, where the list has a member and the stretch is that long: the
 starting stock is a capacity the composition keeps (`levels_kept_of_no_gain`,
-`loop_in_time_within_capacity`). Where a gift exceeds what is taken, as for the pair that exchanges
-once, no such bound holds (`exchange_once_without_loop_in_time`). -/
+`loop_in_time_within_capacity`). Without the no-gain premise no such bound holds: the pair that
+exchanges once meets every other premise at `S = stock` on `stock + gift` steps with no loop, and its
+gift may exceed the one unit taken (`exchange_once_without_loop_in_time`; by the two statements). -/
 theorem loop_in_time_within_of_no_gain {L : Flow F C} {W : Web F C} {members : List F} {T N S : Nat}
     (need : F → C) (closed : L.FedClosed W (fun f => f ∈ members))
     (balances : ∀ f ∈ members, ∀ k, k < N → L.BalancesOn W [need f] (T + k))
