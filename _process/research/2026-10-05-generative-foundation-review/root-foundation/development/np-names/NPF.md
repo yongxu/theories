@@ -19,9 +19,12 @@ Branch `claude/finish-names-folds-20261130`. A study note, not a live page. AI-w
 - **The reversed-efficacy twin.** `reversed_efficacy_twin_not_entails` ended in a non-entailment of
   `Unrestricted` from `EvidenceAboveUpkeepGainAboveOutlay`, a predicate that restated three fields
   of `ChainAcquiredSystem` and so held of every system. It now ends in
-  `reversed_efficacy_no_mechanism_keeps_both` at `greedyTrapSpec`: whatever a mechanism does, one
-  twin's downstream `d` is `0` at every step after the first, because the acts agree across `keep`
-  (`CausalConeDownstream.universal_causal_cone_invariance`) and `keep` reverses their effect. A
+  `reversed_efficacy_one_twin_zero_after_first` at `greedyTrapSpec`: whatever a mechanism does, one
+  twin has downstream `d = 0` at every step after the first, because the first act is the same in
+  both twins (both start from `M.init`), it sets `d` to `0` in one of them, and `d = 0` is absorbing
+  under every act (`chainDownstreamExt_zero_absorbing`). (An intermediate version,
+  `reversed_efficacy_no_mechanism_keeps_both`, gave only that at each step one twin has `d = 0`; the
+  stronger form implies it and replaced it.) A
   first version of this payload ended instead in the kernel's `ParamIndep` firewall over a
   predicate `ProtectsAtEveryStep`; that predicate held for every system under `chainAcquiredMech`,
   so the firewall only restated the `keep = false` outcome, and a reader's check replaced it.
@@ -35,11 +38,10 @@ Branch `claude/finish-names-folds-20261130`. A study note, not a live page. AI-w
   `cFull_widensBy_cSafe`). The docstring says which conjuncts are about the witness and which are
   context facts.
 - **The sharpness suite.** `master_sharpness_suite_complete` only projected named witnesses and
-  closed computations; it is retired, and `alignment_spine_end_to_end` and MasterSpine's
-  `AlignmentPanoramaProp` read the witnesses directly. The pages, the module header, the core root,
-  `regions.json` and two records now say eleven small constructed systems (`CE01a`, `CE01b`,
-  `CE02`–`CE04`, `CE05b`, `CE08a`, `CE08b`, `CE09`, `CE10`, `CE14`), each a failure mode of a premise
-  the spine's theorems take (ten with that premise dropped; CE14 with the hiding safeguards met and
+  closed computations; it is retired, and MasterSpine's `AlignmentPanoramaProp` reads the witnesses
+  directly. The pages, the module headings, the core root, the package README, `regions.json` and
+  two records now say eleven counter-models (`CE01a`, `CE01b`, `CE02`–`CE04`, `CE05b`, `CE08a`,
+  `CE08b`, `CE09`, `CE10`, `CE14`), each a failure mode of a premise the spine's theorems take (ten with that premise dropped; CE14 with the hiding safeguards met and
   a threshold crossing still leaked): witnesses of separate failure modes, not premise-by-premise
   necessity on one fixed implication, and not `CE01`–`CE15`.
 - **Imports.** `OpenConcern.Core` no longer imports `Becoming.EndogenousOrder` or
@@ -73,6 +75,15 @@ Branch `claude/finish-names-folds-20261130`. A study note, not a live page. AI-w
   Lean code projected it (the retired end-to-end slice projected only its third conjunct, and the
   panorama reads the witness through `type_of%`). The witness keeps its three conjuncts and no
   longer takes `Pos`, `F`, `p`, `f`; the docstring says what was dropped.
+- **Final reader's round (done).** The twin's stronger form (above); the tripartite premise named
+  wherever the universal statement is told; `AlignmentPanoramaProp` without its unused parameters
+  and the panorama's module list complete; "hypothesis-dropping" replaced by "counter-models, each a
+  failure mode of a premise the spine's theorems take" (CE14 drops no premise); the universal-kernel
+  tamper that targeted the retired `cloneSplitQ` now runs the live proof of `broadcastSplitP_psd` on
+  a non-PSD copy (with an unperturbed copy as its positive control), and the Rule 9 check gains the
+  two joins `jointPOVMCompatiblePair_iff_jointEffectCompatible → jointEffectCompatible_iff_psd_table`
+  and `universalBellLocality_of_chshBounded → chshBounded_involutions`; the UK record tells the
+  TV-DPI as going through OperationalSpace.
 
 ## Open
 
@@ -139,3 +150,7 @@ matrix-free predicate of the same kind, and the separations that were proved twi
   predicate's home and its records.
 - **`l2_classical_universal_broadcastable`'s 45-line sum** could shrink with a
   pushforward-composition lemma (`pushforward_comp`); its statement stays.
+- **The converse of the Bell join.** `universalBellLocality_of_chshBounded` goes one way because
+  `UniversalBellLocality` fixes the standard CHSH settings. A theorem that |Φ⁻⟩ scores `0` at those
+  settings yet violates the bound at other settings would make "one way only" a theorem rather than
+  a remark.
