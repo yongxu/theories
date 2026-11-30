@@ -1,0 +1,5 @@
+---
+item: UR3
+order: 80
+---
+| **UR3: row UR's 293 outstanding readings under version 7** | Codex (Astra), 1 Dec, taking over Map progress report | **Landed** in a queue gap. Eight readers covered ten packets. Two independent readers checked all 75 proposed changes of relation or binding and uncertain readings: 43 matched the claim, relation and record, four matched the relation with another record, 18 differed on relation and ten lacked the source wording to judge. An independent bilingual reader checked both proposed maps against Lean. The Ecclesiastes map uses the kinds visited on a course. Revelation retains divergence because a finite census alone cannot identify what the vision promises. All 49 UR2 links retain their exact bytes. The pass now has 342 links: 16 scope, six situational, 240 divergence, three contrary readings, 77 no-counterpart; 12 carry situation maps. | `claude/ur3-v7-reread-20261201`; UR study `v7-ur3/` | Row WS: see the check `r-ur3-v7-check-2026-12-01` for undecided passages and competing readings. |
