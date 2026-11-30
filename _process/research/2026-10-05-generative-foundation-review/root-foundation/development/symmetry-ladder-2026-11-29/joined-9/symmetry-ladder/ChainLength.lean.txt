@@ -1,0 +1,3081 @@
+import SubalgebraBound
+import Mathlib.Topology.Instances.Matrix
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+
+/-!
+# Row OE2. How long can the zero-gap chain be?
+
+Let `L(N) = stabilizationStep N` be the least step from which the zero-gap chain is constant
+for every Kraus channel on `N × N` complex matrices (row OE, `SubalgebraBound` item 6).
+**The least step on three coordinates is four** (`stabilizationStep_three`). Every chain on
+`M₃(ℂ)` is constant from step 4 (`fin_three_stable_from_four`), and the staircase needs that
+step. In general `2N − 2 ≤ L(N) ≤ N² − N` for `N ≥ 2`, with `L(2) = 2` and
+`6 ≤ L(4) ≤ 12`. The staircase first stabilizes at exactly `2N − 2` for every `N ≥ 2`.
+
+## What is proved
+
+* **The least step.** `stableSteps N` quantifies over finite Kraus indices in `Type`.
+  It contains `N² − N` by row OE's `iterZeroGap_stable_from_sq_sub_card`. Its infimum belongs
+  to it (`stabilizationStep_mem`), and `stabilizationStep_le_iff` characterizes all its members.
+  Reindexing along a finite equivalence extends stabilization to indices in every universe
+  (`iterZeroGap_stable_from_stabilizationStep`). The numerical bounds above are
+  `stabilizationStep_between`, `stabilizationStep_two`, `stabilizationStep_three` and
+  `stabilizationStep_four_between`. The general and four-coordinate channel bounds with witnesses are
+  `step_bound_between` and `fin_four_step_between_six_twelve`. At three coordinates,
+  `fin_three_step_between_four_six` supplies the fourth-step witness and
+  `fin_three_stable_from_four` supplies the matching universal upper bound.
+* **A chain read from a unitary orbit.** Given `Pᴴ = P`, `P * P = P` and `V * Vᴴ = 1`,
+  `pinchRot P V` uses the Kraus operators `P Vᴴ` and `(1 − P) Vᴴ`. Its first step is the
+  commutant of `P` (`pinchRot_gap_eq_zero_iff`), where the dual map is conjugation by `V`
+  (`pinchRot_adjoint_of_comm`). Membership at step `k` means that every conjugate
+  `V^j A (Vᴴ)^j` for `j < k` commutes with `P` (`mem_iterZeroGap_pinchRot_iff`).
+  For `P` the projection onto coordinate `i₀`, suppose each `V^j a` for `j < k` vanishes at
+  `i₀` or is supported at `i₀`. If `V^k a` is nonzero at both `i₀` and another coordinate,
+  `a aᴴ` witnesses a strict drop at step `k + 1` (`coordPinch_iterZeroGap_succ_ne`).
+* **The exact staircase stopping time.** For `N = m + 2`, the dual of `stairChannel m` pinches
+  coordinate zero and then conjugates by `stair m`, whose rows are `e₁,…,e_m`, `(3e₀ + 4e_{m+1})/5` and
+  `(4e₀ − 3e_{m+1})/5` (`stair_mul_conjTranspose`). The forward orbit of `e_m` witnesses
+  strictness through step `2m + 2` (`isBasisVec_stairOrbit`, `isStair_stairOrbit`,
+  `stairChannel_iterZeroGap_ne`, `stairChannel_strict`). For `0 ≤ k ≤ m+1`, the first `k`
+  coordinate projections commute with a surviving matrix, and these relations suffice (`stairChannel_mem_iff_comm`). Its free entries
+  are `k` diagonal scalars and an arbitrary trailing square block, giving dimension
+  `k + (m+2−k)²` (`stairChannel_finrank_prefix`). At step `m+1` the chain is the entire diagonal
+  space (`stairChannel_midpoint_iff_diagonal`, `stairChannel_diagonal_of_mem`). For
+  `0 ≤ r ≤ m+1`, the dimension at step `m+1+r` is `m+2−r` (`stairChannel_finrank_tail`).
+  Dimension one persists from step `2m+2` (`stairChannel_finrank_last`, `stairChannel_stable_from`).
+* **The first-step kernel.** Write `R = iterZeroGap Φ 1`, `d = dim R` and `K = leftKill Φ`.
+  The matrices in `K` annihilate every Kraus operator on the left. They form a left ideal
+  (`mul_mem_leftKill`) and are exactly the elements of `R` sent to zero by the dual map
+  (`mem_leftKill_iff`). The kernel-zero and injectivity characterizations are `leftKill_eq_bot_iff`
+  and `leftKill_eq_bot_iff_injOn`. For any subspace `S` of zero-gap matrices sent to zero, a
+  needed step `k + 1` gives `k + dim S + 1 ≤ d`, hence stabilization from `d − dim S`
+  (`step_add_finrank_lt`, `iterZeroGap_stable_from_finrank_sub`). For `S = K` these are
+  `step_add_finrank_leftKill_lt` and `iterZeroGap_stable_from_finrank_sub_leftKill`.
+* **A shorter chain from a left ideal.** If `Q ≠ 0` and every `X * Q` has zero gap, a needed
+  step `k + 1` gives `k + N + 1 ≤ d` (`step_add_card_lt_of_left_ideal`), hence stabilization
+  from `d − N` (`iterZeroGap_stable_from_card_of_left_ideal`). The staircase at `N = 3` refutes
+  dropping `Q ≠ 0` (`step_add_card_lt_needs_ne_zero`). For `K ≠ ⊥` the corresponding results
+  are `step_add_card_lt_of_leftKill_ne_bot` and `iterZeroGap_stable_from_card_of_leftKill_ne_bot`.
+  Uniformly in the channel with `K ≠ ⊥`, the chain is constant from `(N − 1)²`
+  (`iterZeroGap_stable_from_pred_sq_of_leftKill_ne_bot`), and for `N ≥ 3` from `(N − 1)² − 1`
+  (`iterZeroGap_stable_from_pred_sq_sub_one_of_leftKill_ne_bot`). The nonzero kernel has dimension at least `N`
+  and each step has dimension at least `dim K + 1` (`card_le_finrank_leftKill`,
+  `finrank_leftKill_lt_of_ne_bot`, `card_lt_finrank_of_leftKill_ne_bot`). All subtractions are in ℕ.
+* **The three-dimensional case.** A nonzero kernel gives stabilization from step 3
+  (`fin_three_stable_from_three_of_leftKill_ne_bot`). A six-dimensional first step also gives
+  stabilization from step 3 (`fin_three_stable_from_three_of_finrank_six`). Every six-dimensional
+  subalgebra of `M₃(ℂ)` contains all `X * Q` for some `Q ≠ 0` (`exists_left_ideal_of_finrank_six`).
+  The proof obtains an invariant plane, rules out full action on it (`restrHom_range_ne_top`),
+  and shows that every matrix killing the plane lies in the subalgebra (`plane_case`).
+  This discharges the premise of `fin_three_stable_from_five_of_left_ideal` and gives
+  `fin_three_stable_from_five` for every channel (`stabilizationStep_three_between`).
+  The bounds in `fin_three_of_step_four_needed` sharpen to `K = ⊥` and `4 ≤ d ≤ 5`
+  (`fin_three_of_step_four_needed_sharp`). For a fifth strict step, `fin_three_of_step_five_needed`
+  and `fin_three_of_step_five_needed_profile` force `K = ⊥` and dimensions `5,4,3,2,1`
+  at steps 1 through 5. The converse follows from the last two dimensions
+  (`fin_three_step_five_iff_profile`). The uniform reduction is `stabilizationStep_three_eq_four_iff`.
+* **Why the fifth strict step is impossible.** For `K = ⊥` and `d = 5`, the first step is the
+  commutant of a rank-one matrix `F` and the Kraus span contains a unit `T`
+  (`fin_three_first_step_rank_one_description`). On step one, `intertwines_kraus_span` gives
+  `A T = T Φ.adjoint(A)`, so `adjoint_eq_conj_of_intertwiner` gives `Φ.adjoint(A) = T⁻¹ A T`.
+  Step two is therefore the joint commutant of `F` and `T F T⁻¹` (`mem_two_iff_comm_conjugates`).
+  Its dimension is five exactly when the two image lines and the two kernel planes coincide
+  (`finrank_inf_rank_one_centralizers_eq_five_iff`). If either differs, the dimension is at most
+  three (`finrank_inf_rank_one_centralizers`, `fin_three_second_of_injective_five`). The required
+  second dimension four is impossible. This proves `fin_three_stable_from_four`.
+
+  Both the paper argument in `READ-3.md` and the Lean theorem find an invertible element
+  in the Kraus span. Every span element intertwines the first step with its dual action.
+  For a rank-two span element `E`, its image is a plane and its kernel is a line. A second
+  span element `M` can detect a generator `x` of that line and reach outside the plane.
+  If `Mx` lies in the plane, the image of restriction to the plane has dimension at most
+  three and its kernel has dimension at most one
+  (`finrank_le_four_of_rank_two_overlap`). Otherwise projection `F` onto `ℂ Mx` along the
+  plane makes `E + F M` invertible. The determinant stays nonzero near this completion,
+  and for nonzero `t` the image of `E + t M` contains `Mx`. This yields an invertible
+  `E + t M` in the Kraus span (`exists_ne_zero_unit_pencil_of_completion`,
+  `exists_unit_pencil_of_completion`). The projection and commutant are given by
+  `rank_one_projection_of_rank_two` and `rank_one_description_of_rank_two`. If no span element
+  has rank two, one already has rank three (`exists_krausSpan_rank_ge_two`). Normalizing the Kraus family by it and subtracting an
+  eigenvalue from a nonscalar generator gives the rank-one matrix. The three matrix units
+  in `twoRowChannel_krausSpan_wall` show why the zero-annihilator premise is needed even
+  when the first dimension is five and the span contains a rank-two matrix.
+
+## Not reached, and why
+
+* **Is `L(N) = 2N − 2` for all `N ≥ 2`?** The staircase attains the lower bound. One suggested
+  paper argument would count strict inclusions of semisimple steps using the composition lengths
+  of the defining space over an algebra and over its commutant. That count has not been
+  formalized. A general upper bound also needs to control nonsemisimple steps, including those
+  with injective dual action on the first step.
+
+## Numerical evidence in `scout/`
+
+Here `ℓ` is one channel's computed stopping step, the least zero-based `k` with
+`d[k] = d[k+1]`. In `chain.py` the null-space singular-value cutoff is
+`1e-8 · max(1, largest singular value)`. Right-normalization forms
+`Kᵢ = Bᵢ (∑ Bⱼᴴ Bⱼ)^(−1/2)` in floating point so that `∑ Kᵢᴴ Kᵢ = I` up to rounding.
+The rank test before normalization uses `1e-9`. The separate trace-preservation check, when
+called, uses NumPy's `allclose` with absolute tolerance `1e-9`.
+
+* For the staircase, floating-point computations at `N = 2,…,8` (`t0.out`) and exact rational
+  computations at `N = 2,…,6` (`exact.out`) gave `ℓ = 2N − 2`. The computed sequences through
+  the first repeat include `9,5,3,2,1,1` and `16,10,6,4,3,2,1,1` at `N = 3,4`.
+* Among the right-normalized sparse integer samples retained by `s1b_sparse.py`, the maxima
+  were 4 for 572,234 of 1,000,000 draws at `N = 3`, 6 for 375,847 of 600,000 at `N = 4`,
+  and 8 for 268,522 of 400,000 at `N = 5`. A channel with equal dimensions at steps 0 and 1
+  contributes to the `ℓ = 0` bin. The structured-unitary and pinching samples (`s3_struct.py`)
+  yielded maxima 4 and 6 among 325,830 and 344,435 retained channels at `N = 3,4`.
+* `s5_census.py` tallied the dimension sequences found among sampled sparse integer families,
+  with optional multiplication by a structured unitary. At `N = 3`, 751,896 of 1,500,000 draws
+  were retained, giving 23 distinct sequences. Only `9,5,3,2,1,1` attained 4 in that sample.
+  The only observed continuation of `9,5,4` was an immediate repeat, and the longest observed
+  continuation of `9,6` was `9,6,5,4,4`. At `N = 4`, 431,563 of 800,000 draws were retained,
+  giving 136 sequences. Only `16,10,6,4,3,2,1,1` attained 6 in that sample.
+* Mutation from the staircase and random channels (`s6_mutate.py`) found maxima 4, 6 and 8
+  among 351,676, 263,417 and 131,049 scored mutants at `N = 3,4,5`. In `s7_mutate_kernel.py`,
+  seeds had computed terminal dimension above one and `ℓ ≥ 2N − 5`. Among mutants ending above
+  one, the maxima were 3, 5 and 7, with 220,196, 218,551 and 130,096 mutants scored in total.
+  Nonzero `K` forces dimension above one at every step (`one_lt_finrank_of_leftKill_ne_bot`).
+  The identity channel on three coordinates passes the dimension test with `K = ⊥`
+  (`id_three_leftKill_and_finrank`).
+
+No reported maximum exceeded `2N − 2`. Search 7 reports its maximum only for chains
+ending above dimension one. These computations give finite evidence for the conjectured
+universal upper bound. At `N = 3` the dimension argument above proves the exact value 4.
+-/
+
+namespace SymmetryLadderI.ChainLength
+
+open SymmetryLadderI SymmetryLadderI.Iterated SymmetryLadderI.Bound QuantumOperatorLayer Matrix Module
+open scoped Matrix
+
+attribute [local instance] SymmetryLadderI.instFDMatrix
+
+/-! ## 1. Pinching followed by conjugation in the dual picture -/
+
+section Pinch
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- For an idempotent `P`, `1 - P` is idempotent. -/
+theorem one_sub_mul_self {P : Matrix n n ℂ} (hPP : P * P = P) : (1 - P) * (1 - P) = 1 - P := by
+  have h : (1 - P) * (1 - P) = 1 - P - P + P * P := by noncomm_ring
+  rw [h, hPP]
+  abel
+
+/-- **Pinching followed by conjugation in the dual picture.** For `P` with `Pᴴ = P`, `P * P = P` and `V` with `V * Vᴴ = 1`, the
+channel with the two Kraus operators `P * Vᴴ` and `(1 - P) * Vᴴ`. Its dual map is
+`X ↦ V * (P * X * P + (1 - P) * X * (1 - P)) * Vᴴ` (`pinchRot_adjoint`). -/
+noncomputable def pinchRot (P V : Matrix n n ℂ) (hP : Pᴴ = P) (hPP : P * P = P)
+    (hV : V * Vᴴ = 1) : KrausChannel (Fin 2) n n where
+  kraus := ![P * Vᴴ, (1 - P) * Vᴴ]
+  tp := by
+    rw [Fin.sum_univ_two]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
+    rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose, conjTranspose_sub,
+      conjTranspose_one, hP]
+    have h : V * P * (P * Vᴴ) + V * (1 - P) * ((1 - P) * Vᴴ) =
+        V * (P * P + (1 - P) * (1 - P)) * Vᴴ := by
+      simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc]
+    rw [h, hPP, one_sub_mul_self hPP, add_sub_cancel, Matrix.mul_one, hV]
+
+variable {P V : Matrix n n ℂ}
+
+/-- With `E_P(X) = P X P + (1 − P) X (1 − P)`, the dual sends `X` to `V E_P(X) Vᴴ`.
+The companion state action is `pinchRot_apply`. -/
+theorem pinchRot_adjoint (hP : Pᴴ = P) (hPP : P * P = P) (hV : V * Vᴴ = 1) (Y : Matrix n n ℂ) :
+    (pinchRot P V hP hPP hV).adjoint Y = V * (P * Y * P + (1 - P) * Y * (1 - P)) * Vᴴ := by
+  simp only [KrausChannel.adjoint, pinchRot, Fin.sum_univ_two, Matrix.cons_val_zero,
+    Matrix.cons_val_one]
+  rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose, conjTranspose_sub,
+    conjTranspose_one, hP]
+  simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_assoc]
+
+/-- In the state picture conjugation by Vᴴ precedes pinching by P. -/
+theorem pinchRot_apply (hP : Pᴴ = P) (hPP : P * P = P) (hV : V * Vᴴ = 1) (X : Matrix n n ℂ) :
+    (pinchRot P V hP hPP hV).apply X =
+      P * (Vᴴ * X * V) * P + (1-P) * (Vᴴ * X * V) * (1-P) := by
+  simp only [KrausChannel.apply, pinchRot, Fin.sum_univ_two, Matrix.cons_val_zero,
+    Matrix.cons_val_one, conjTranspose_mul, conjTranspose_conjTranspose, conjTranspose_sub,
+    conjTranspose_one, hP, Matrix.mul_assoc]
+
+/-- Where `B` commutes with the idempotent `P`, the pinching returns `B`. -/
+theorem pinch_eq_of_comm (hPP : P * P = P) {B : Matrix n n ℂ} (h : B * P = P * B) :
+    P * B * P + (1 - P) * B * (1 - P) = B := by
+  have h1 : P * B * P = B * P := by rw [← h, Matrix.mul_assoc, hPP]
+  have h2 : (1 - P) * B * (1 - P) = B * (1 - P) := by
+    have h3 : (1 - P) * B = B * (1 - P) := by
+      rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, h]
+    rw [h3, Matrix.mul_assoc, one_sub_mul_self hPP]
+  rw [h1, h2, ← Matrix.mul_add, add_sub_cancel, Matrix.mul_one]
+
+/-- **Zero gap for `pinchRot` is commuting with `P`.** -/
+theorem pinchRot_gap_eq_zero_iff (hP : Pᴴ = P) (hPP : P * P = P) (hV : V * Vᴴ = 1)
+    (B : Matrix n n ℂ) : gap (pinchRot P V hP hPP hV) B = 0 ↔ B * P = P * B := by
+  have hV' : Vᴴ * V = 1 := mul_eq_one_comm.mp hV
+  have hcancel : ∀ X Y : Matrix n n ℂ, X * Vᴴ = Y * Vᴴ → X = Y := fun X Y h => by
+    have h' := congrArg (fun Z => Z * V) h
+    simp only [Matrix.mul_assoc, hV', Matrix.mul_one] at h'
+    exact h'
+  have hVV : ∀ Z : Matrix n n ℂ, Vᴴ * (V * Z) = Z := fun Z => by
+    rw [← Matrix.mul_assoc, hV', Matrix.one_mul]
+  have hKA : ∀ X S : Matrix n n ℂ, X * Vᴴ * (V * S * Vᴴ) = X * S * Vᴴ := fun X S => by
+    simp only [Matrix.mul_assoc, hVV]
+  have hPQ : P * (1 - P) = 0 := by rw [Matrix.mul_sub, Matrix.mul_one, hPP, sub_self]
+  have hQP : (1 - P) * P = 0 := by rw [Matrix.sub_mul, Matrix.one_mul, hPP, sub_self]
+  have hPS : P * (P * B * P + (1 - P) * B * (1 - P)) = P * B * P := by
+    simp only [Matrix.mul_add, ← Matrix.mul_assoc, hPP, hPQ, Matrix.zero_mul, add_zero]
+  have hQS : (1 - P) * (P * B * P + (1 - P) * B * (1 - P)) = (1 - P) * B * (1 - P) := by
+    simp only [Matrix.mul_add, ← Matrix.mul_assoc, hQP, one_sub_mul_self hPP, Matrix.zero_mul,
+      zero_add]
+  rw [gap_eq_zero_iff, Fin.forall_fin_two, pinchRot_adjoint]
+  show (B * (P * Vᴴ) = P * Vᴴ * (V * (P * B * P + (1 - P) * B * (1 - P)) * Vᴴ) ∧
+    B * ((1 - P) * Vᴴ) = (1 - P) * Vᴴ * (V * (P * B * P + (1 - P) * B * (1 - P)) * Vᴴ)) ↔
+      B * P = P * B
+  rw [hKA, hKA, hPS, hQS]
+  constructor
+  · rintro ⟨h0, h1⟩
+    have e0 : B * P = P * B * P := hcancel _ _ (by rw [Matrix.mul_assoc]; exact h0)
+    have e1 : B * (1 - P) = (1 - P) * B * (1 - P) :=
+      hcancel _ _ (by rw [Matrix.mul_assoc]; exact h1)
+    have e1' : (1 - P) * B * (1 - P) = B - P * B - B * P + P * B * P := by noncomm_ring
+    have e1'' : B * (1 - P) = B - B * P := by rw [Matrix.mul_sub, Matrix.mul_one]
+    rw [e1', e1''] at e1
+    have h3 : P * B * P - P * B = (B - P * B - B * P + P * B * P) - (B - B * P) := by abel
+    rw [← e1, sub_self] at h3
+    rw [e0, sub_eq_zero.mp h3]
+  · intro h
+    have hc : B * (1 - P) = (1 - P) * B := by
+      rw [Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, h]
+    refine ⟨?_, ?_⟩
+    · rw [← Matrix.mul_assoc, ← h, Matrix.mul_assoc B P P, hPP]
+    · rw [← Matrix.mul_assoc, ← hc, Matrix.mul_assoc B (1 - P) (1 - P), one_sub_mul_self hPP]
+
+/-- Where `B` commutes with `P`, the dual map of `pinchRot` is conjugation by `V`. -/
+theorem pinchRot_adjoint_of_comm (hP : Pᴴ = P) (hPP : P * P = P) (hV : V * Vᴴ = 1)
+    {B : Matrix n n ℂ} (h : B * P = P * B) :
+    (pinchRot P V hP hPP hV).adjoint B = V * B * Vᴴ := by
+  rw [pinchRot_adjoint, pinch_eq_of_comm hPP h]
+
+/-- **The chain of `pinchRot`.** Step `k` holds the matrices `A` whose conjugates
+`V ^ j * A * Vᴴ ^ j`, `j < k`, all commute with `P`. -/
+theorem mem_iterZeroGap_pinchRot_iff (hP : Pᴴ = P) (hPP : P * P = P) (hV : V * Vᴴ = 1) :
+    ∀ (k : ℕ) (A : Matrix n n ℂ), A ∈ iterZeroGap (pinchRot P V hP hPP hV) k ↔
+      ∀ j, j < k → V ^ j * A * Vᴴ ^ j * P = P * (V ^ j * A * Vᴴ ^ j)
+  | 0, A => ⟨fun _ j hj => absurd hj (Nat.not_lt_zero j), fun _ => Submodule.mem_top⟩
+  | k + 1, A => by
+      have hs : ∀ j : ℕ, V ^ j * (V * A * Vᴴ) * Vᴴ ^ j = V ^ (j + 1) * A * Vᴴ ^ (j + 1) :=
+        fun j => by
+          rw [pow_succ, pow_succ']
+          simp only [Matrix.mul_assoc]
+      rw [mem_iterZeroGap_succ, pinchRot_gap_eq_zero_iff]
+      constructor
+      · rintro ⟨h0, h1⟩ j hj
+        rw [pinchRot_adjoint_of_comm hP hPP hV h0, mem_iterZeroGap_pinchRot_iff hP hPP hV k] at h1
+        cases j with
+        | zero => simpa using h0
+        | succ j =>
+          have h2 := h1 j (Nat.lt_of_succ_lt_succ hj)
+          rwa [hs] at h2
+      · intro h
+        have h0 : A * P = P * A := by simpa using h 0 (Nat.succ_pos k)
+        refine ⟨h0, ?_⟩
+        rw [pinchRot_adjoint_of_comm hP hPP hV h0, mem_iterZeroGap_pinchRot_iff hP hPP hV k]
+        intro j hj
+        rw [hs]
+        exact h (j + 1) (Nat.succ_lt_succ hj)
+
+/-- The coordinate projection `|i₀⟩⟨i₀|`. -/
+noncomputable def coordProj (i₀ : n) : Matrix n n ℂ := Matrix.diagonal (Pi.single i₀ 1)
+
+omit [Fintype n] in
+theorem coordProj_conjTranspose (i₀ : n) : (coordProj i₀)ᴴ = coordProj i₀ := by
+  rw [coordProj, diagonal_conjTranspose]
+  congr 1
+  ext i
+  by_cases h : i = i₀ <;> simp [Pi.single_apply, h]
+
+theorem coordProj_mul_self (i₀ : n) : coordProj i₀ * coordProj i₀ = coordProj i₀ := by
+  rw [coordProj, diagonal_mul_diagonal]
+  congr 1
+  ext i
+  by_cases h : i = i₀ <;> simp [Pi.single_apply, h]
+
+/-- `w wᴴ` commutes with `|i₀⟩⟨i₀|` where `w i₀ = 0` or `w` is supported at `i₀`. -/
+theorem vecMulVec_comm_coordProj {i₀ : n} {w : n → ℂ}
+    (h : w i₀ = 0 ∨ ∀ i, i ≠ i₀ → w i = 0) :
+    vecMulVec w (star w) * coordProj i₀ = coordProj i₀ * vecMulVec w (star w) := by
+  ext i j
+  rw [coordProj, mul_diagonal, diagonal_mul, vecMulVec_apply, Pi.star_apply]
+  rcases h with h | h
+  · by_cases hi : i = i₀ <;> by_cases hj : j = i₀ <;> simp [Pi.single_apply, hi, hj, h]
+  · by_cases hi : i = i₀
+    · by_cases hj : j = i₀
+      · simp [Pi.single_apply, hi, hj]
+      · simp [Pi.single_apply, hi, hj, h j hj]
+    · simp [Pi.single_apply, hi, h i hi]
+
+/-- `w wᴴ` does not commute with `|i₀⟩⟨i₀|` where `w i₀ ≠ 0` and `w i₁ ≠ 0` for some `i₁ ≠ i₀`. -/
+theorem vecMulVec_not_comm_coordProj {i₀ i₁ : n} {w : n → ℂ} (h0 : w i₀ ≠ 0) (h1 : w i₁ ≠ 0)
+    (hne : i₁ ≠ i₀) :
+    vecMulVec w (star w) * coordProj i₀ ≠ coordProj i₀ * vecMulVec w (star w) := by
+  intro h
+  have e := congrFun (congrFun h i₁) i₀
+  rw [coordProj, mul_diagonal, diagonal_mul, vecMulVec_apply, Pi.star_apply, Pi.single_eq_same,
+    Pi.single_eq_of_ne hne, mul_one, zero_mul] at e
+  exact mul_ne_zero h1 (star_ne_zero.mpr h0) e
+
+omit [DecidableEq n] in
+/-- Conjugating `w wᴴ` by `V` gives `(V w) (V w)ᴴ`. -/
+theorem conj_vecMulVec (V : Matrix n n ℂ) (w : n → ℂ) :
+    V * vecMulVec w (star w) * Vᴴ = vecMulVec (V *ᵥ w) (star (V *ᵥ w)) := by
+  rw [mul_vecMulVec, vecMulVec_mul, star_mulVec]
+
+/-- Conjugating `w wᴴ` by `V ^ j` gives the outer product of the `j`-th image of `w` with itself. -/
+theorem pow_conj_vecMulVec (V : Matrix n n ℂ) (w : n → ℂ) :
+    ∀ j : ℕ, V ^ j * vecMulVec w (star w) * Vᴴ ^ j =
+      vecMulVec ((fun x => V *ᵥ x)^[j] w) (star ((fun x => V *ᵥ x)^[j] w))
+  | 0 => by simp
+  | j + 1 => by
+      rw [Function.iterate_succ_apply', ← conj_vecMulVec, ← pow_conj_vecMulVec V w j, pow_succ',
+        pow_succ]
+      simp only [Matrix.mul_assoc]
+
+/-- The dual pinches by `|i₀⟩⟨i₀|`, then conjugates by `V` (`V * Vᴴ = 1`): Kraus operators `|i₀⟩⟨i₀| Vᴴ` and
+`(1 - |i₀⟩⟨i₀|) Vᴴ`. -/
+noncomputable def coordPinch (i₀ : n) (V : Matrix n n ℂ) (hV : V * Vᴴ = 1) :
+    KrausChannel (Fin 2) n n :=
+  pinchRot (coordProj i₀) V (coordProj_conjTranspose i₀) (coordProj_mul_self i₀) hV
+
+/-- **A step that is needed, read off one orbit.** Let `V * Vᴴ = 1` and `a` a vector with images
+`a_j = V^j a`. If for every `j < k` the vector `a_j` has `a_j i₀ = 0` or is supported at `i₀`,
+while `a_k i₀ ≠ 0` and `a_k i₁ ≠ 0` for some `i₁ ≠ i₀`, then for `coordPinch i₀ V`
+`iterZeroGap Φ (k + 1) ≠ iterZeroGap Φ k`: the matrix `a aᴴ` is in step `k` and not in step
+`k + 1`. -/
+theorem coordPinch_iterZeroGap_succ_ne {V : Matrix n n ℂ} (hV : V * Vᴴ = 1) {i₀ i₁ : n}
+    (hne : i₁ ≠ i₀) (a : n → ℂ) (k : ℕ)
+    (hlt : ∀ j, j < k → ((fun x => V *ᵥ x)^[j] a) i₀ = 0 ∨
+      ∀ i, i ≠ i₀ → ((fun x => V *ᵥ x)^[j] a) i = 0)
+    (h0 : ((fun x => V *ᵥ x)^[k] a) i₀ ≠ 0) (h1 : ((fun x => V *ᵥ x)^[k] a) i₁ ≠ 0) :
+    iterZeroGap (coordPinch i₀ V hV) (k + 1) ≠ iterZeroGap (coordPinch i₀ V hV) k := by
+  intro h
+  have hiff := mem_iterZeroGap_pinchRot_iff (coordProj_conjTranspose i₀) (coordProj_mul_self i₀) hV
+  have hA : vecMulVec a (star a) ∈ iterZeroGap (coordPinch i₀ V hV) k := by
+    refine (hiff k _).mpr fun j hj => ?_
+    rw [pow_conj_vecMulVec]
+    exact vecMulVec_comm_coordProj (hlt j hj)
+  rw [← h] at hA
+  have h2 := (hiff (k + 1) _).mp hA k (Nat.lt_succ_self k)
+  rw [pow_conj_vecMulVec] at h2
+  exact vecMulVec_not_comm_coordProj h0 h1 hne h2
+
+end Pinch
+
+/-! ## 2. The staircase: a channel on `Fin (m + 2)` whose chain needs step `2 m + 2` -/
+
+section Stair
+
+/-- **The staircase matrix** on `Fin (m + 2)` (`N = m + 2`), by rows: row `i < m` is the basis row
+`e_{i+1}`, row `m` is `(3/5) e_0 + (4/5) e_{m+1}`, row `m + 1` is `(4/5) e_0 - (3/5) e_{m+1}`. As a
+map on vectors: `(V w) i = w (i + 1)` for `i < m`, `(V w) m = (3/5) w 0 + (4/5) w (m + 1)`,
+`(V w) (m + 1) = (4/5) w 0 - (3/5) w (m + 1)`. -/
+noncomputable def stair (m : ℕ) : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ := fun i j =>
+  if (i : ℕ) < m then (if (j : ℕ) = i + 1 then 1 else 0)
+  else if (i : ℕ) = m then (if (j : ℕ) = 0 then 3 / 5 else if (j : ℕ) = m + 1 then 4 / 5 else 0)
+  else (if (j : ℕ) = 0 then 4 / 5 else if (j : ℕ) = m + 1 then -3 / 5 else 0)
+
+theorem stair_apply (m : ℕ) (i j : Fin (m + 2)) : stair m i j =
+    if (i : ℕ) < m then (if (j : ℕ) = i + 1 then 1 else 0)
+    else if (i : ℕ) = m then (if (j : ℕ) = 0 then 3 / 5 else if (j : ℕ) = m + 1 then 4 / 5 else 0)
+    else (if (j : ℕ) = 0 then 4 / 5 else if (j : ℕ) = m + 1 then -3 / 5 else 0) := rfl
+
+variable {m : ℕ}
+
+/-- A sum against a row with entries at `0` and at `m + 1` only. -/
+theorem sum_two (c d : ℂ) (w : Fin (m + 2) → ℂ) :
+    ∑ j : Fin (m + 2), (if (j : ℕ) = 0 then c else if (j : ℕ) = m + 1 then d else 0) * w j =
+      c * w 0 + d * w (Fin.last (m + 1)) := by
+  have key : ∀ j : Fin (m + 2),
+      (if (j : ℕ) = 0 then c else if (j : ℕ) = m + 1 then d else 0) * w j =
+        (if j = 0 then c * w 0 else 0) +
+          (if j = Fin.last (m + 1) then d * w (Fin.last (m + 1)) else 0) := by
+    intro j
+    by_cases h0 : j = 0
+    · subst h0
+      have hl : (0 : Fin (m + 2)) ≠ Fin.last (m + 1) := fun h => by
+        have h' := congrArg Fin.val h
+        simp at h'
+      simp [hl]
+    · have h0' : (j : ℕ) ≠ 0 := fun h => h0 (Fin.ext h)
+      by_cases hl : j = Fin.last (m + 1)
+      · subst hl
+        simp [h0]
+      · have hl' : (j : ℕ) ≠ m + 1 := fun h => hl (Fin.ext h)
+        simp [h0, hl, h0', hl']
+  simp only [key, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+
+/-- Rows `i < m` shift. -/
+theorem stair_mulVec_lt (w : Fin (m + 2) → ℂ) (i : Fin (m + 2)) (hi : (i : ℕ) < m) :
+    (stair m *ᵥ w) i = w ⟨i + 1, by omega⟩ := by
+  show ∑ j, stair m i j * w j = _
+  rw [Finset.sum_eq_single (⟨i + 1, by omega⟩ : Fin (m + 2))]
+  · rw [stair_apply, if_pos hi, if_pos rfl, one_mul]
+  · intro j _ hj
+    have hj' : (j : ℕ) ≠ i + 1 := fun h => hj (Fin.ext h)
+    rw [stair_apply, if_pos hi, if_neg hj', zero_mul]
+  · intro h
+    exact absurd (Finset.mem_univ _) h
+
+/-- Row `m`. -/
+theorem stair_mulVec_eq (w : Fin (m + 2) → ℂ) (i : Fin (m + 2)) (hi : (i : ℕ) = m) :
+    (stair m *ᵥ w) i = 3 / 5 * w 0 + 4 / 5 * w (Fin.last (m + 1)) := by
+  show ∑ j, stair m i j * w j = _
+  have h1 : ¬ (i : ℕ) < m := by omega
+  have hrow : ∀ j, stair m i j =
+      if (j : ℕ) = 0 then 3 / 5 else if (j : ℕ) = m + 1 then 4 / 5 else 0 := fun j => by
+    rw [stair_apply, if_neg h1, if_pos hi]
+  simp only [hrow]
+  exact sum_two _ _ w
+
+/-- Row `m + 1`. -/
+theorem stair_mulVec_last (w : Fin (m + 2) → ℂ) (i : Fin (m + 2)) (hi : (i : ℕ) = m + 1) :
+    (stair m *ᵥ w) i = 4 / 5 * w 0 + -3 / 5 * w (Fin.last (m + 1)) := by
+  show ∑ j, stair m i j * w j = _
+  have h1 : ¬ (i : ℕ) < m := by omega
+  have h2 : ¬ (i : ℕ) = m := by omega
+  have hrow : ∀ j, stair m i j =
+      if (j : ℕ) = 0 then 4 / 5 else if (j : ℕ) = m + 1 then -3 / 5 else 0 := fun j => by
+    rw [stair_apply, if_neg h1, if_neg h2]
+  simp only [hrow]
+  exact sum_two _ _ w
+
+/-- **The rows of the staircase matrix are orthonormal.** -/
+theorem stair_mul_conjTranspose (m : ℕ) : stair m * (stair m)ᴴ = 1 := by
+  ext i k
+  have hik : (stair m * (stair m)ᴴ) i k = (stair m *ᵥ fun j => star (stair m k j)) i := rfl
+  have hk0 : ((0 : Fin (m + 2)) : ℕ) = 0 := rfl
+  have hkl : ((Fin.last (m + 1) : Fin (m + 2)) : ℕ) = m + 1 := rfl
+  have hi2 := i.2
+  have hk2 := k.2
+  rw [hik, Matrix.one_apply]
+  rcases lt_trichotomy (i : ℕ) m with hi | hi | hi
+  · rw [stair_mulVec_lt _ _ hi, stair_apply]
+    by_cases hk : (k : ℕ) < m
+    · rw [if_pos hk]
+      by_cases hik' : i = k
+      · subst hik'
+        simp
+      · have hne : ¬ ((i : ℕ) = (k : ℕ)) := fun h => hik' (Fin.ext h)
+        rw [if_neg hik']
+        simp [hne]
+    · have hik' : i ≠ k := fun h => hk (h ▸ hi)
+      have h2 : ¬ ((i : ℕ) = m) := by omega
+      rw [if_neg hk, if_neg hik']
+      simp [h2]
+  · rw [stair_mulVec_eq _ _ hi, stair_apply, stair_apply, hk0, hkl]
+    by_cases hk : (k : ℕ) < m
+    · have hik' : i ≠ k := fun h => by rw [h] at hi; omega
+      have h1 : ¬ (0 = (k : ℕ) + 1) := by omega
+      have h2 : ¬ (m + 1 = (k : ℕ) + 1) := by omega
+      rw [if_pos hk, if_pos hk, if_neg hik', if_neg h1, if_neg h2]
+      simp
+    · by_cases hkm : (k : ℕ) = m
+      · have hik' : i = k := Fin.ext (by omega)
+        rw [if_neg hk, if_neg hk, if_pos hkm, if_pos hkm, if_pos hik', if_pos rfl,
+          if_neg (Nat.succ_ne_zero m), if_pos rfl]
+        simp
+        norm_num
+      · have hik' : i ≠ k := fun h => by rw [h] at hi; omega
+        rw [if_neg hk, if_neg hk, if_neg hkm, if_neg hkm, if_neg hik', if_pos rfl,
+          if_neg (Nat.succ_ne_zero m), if_pos rfl]
+        simp
+        norm_num
+  · have hi' : (i : ℕ) = m + 1 := by omega
+    rw [stair_mulVec_last _ _ hi', stair_apply, stair_apply, hk0, hkl]
+    by_cases hk : (k : ℕ) < m
+    · have hik' : i ≠ k := fun h => by rw [h] at hi; omega
+      have h1 : ¬ (0 = (k : ℕ) + 1) := by omega
+      have h2 : ¬ (m + 1 = (k : ℕ) + 1) := by omega
+      rw [if_pos hk, if_pos hk, if_neg hik', if_neg h1, if_neg h2]
+      simp
+    · by_cases hkm : (k : ℕ) = m
+      · have hik' : i ≠ k := fun h => by rw [h] at hi; omega
+        rw [if_neg hk, if_neg hk, if_pos hkm, if_pos hkm, if_neg hik', if_pos rfl,
+          if_neg (Nat.succ_ne_zero m), if_pos rfl]
+        simp
+        norm_num
+      · have hik' : i = k := Fin.ext (by omega)
+        rw [if_neg hk, if_neg hk, if_neg hkm, if_neg hkm, if_pos hik', if_pos rfl,
+          if_neg (Nat.succ_ne_zero m), if_pos rfl]
+        simp
+        norm_num
+
+end Stair
+
+/-! ## 3. One orbit of the staircase, and the step it shows needed -/
+
+section Orbit
+
+variable {m : ℕ}
+
+/-- The starting vector `e_m`. -/
+noncomputable def stairStart (m : ℕ) : Fin (m + 2) → ℂ := fun p => if (p : ℕ) = m then 1 else 0
+
+/-- The `j`-th image of `e_m` under the staircase matrix. -/
+noncomputable def stairOrbit (m j : ℕ) : Fin (m + 2) → ℂ :=
+  (fun x => stair m *ᵥ x)^[j] (stairStart m)
+
+theorem stairOrbit_succ (m j : ℕ) : stairOrbit m (j + 1) = stair m *ᵥ stairOrbit m j :=
+  Function.iterate_succ_apply' _ _ _
+
+/-- `w p` is one when `p.val = q` and zero otherwise. -/
+def IsBasisVec (q : ℕ) (w : Fin (m + 2) → ℂ) : Prop :=
+  ∀ p : Fin (m + 2), w p = if (p : ℕ) = q then 1 else 0
+
+/-- `w p` vanishes for `p.val < q`, equals `3/5` wherever `p.val = q`, and has last entry `c`. -/
+def IsStair (q : ℕ) (c : ℂ) (w : Fin (m + 2) → ℂ) : Prop :=
+  (∀ p : Fin (m + 2), (p : ℕ) < q → w p = 0) ∧ (∀ p : Fin (m + 2), (p : ℕ) = q → w p = 3 / 5) ∧
+    w (Fin.last (m + 1)) = c
+
+/-- The staircase matrix sends `e_{q+1}` to `e_q` for `q < m`. -/
+theorem isBasisVec_step {q : ℕ} {w : Fin (m + 2) → ℂ} (hw : IsBasisVec (q + 1) w) (hq : q < m) :
+    IsBasisVec q (stair m *ᵥ w) := by
+  intro p
+  have hp2 := p.2
+  have a0 : ¬ (((0 : Fin (m + 2)) : ℕ) = q + 1) := fun h => Nat.succ_ne_zero q h.symm
+  have al : ¬ (((Fin.last (m + 1) : Fin (m + 2)) : ℕ) = q + 1) := fun h => by
+    have h' : m + 1 = q + 1 := h
+    omega
+  rcases lt_trichotomy (p : ℕ) m with hp | hp | hp
+  · rw [stair_mulVec_lt _ _ hp, hw]
+    by_cases hpq : (p : ℕ) = q
+    · rw [if_pos hpq, if_pos (by show (p : ℕ) + 1 = q + 1; omega)]
+    · rw [if_neg hpq, if_neg (by show ¬ ((p : ℕ) + 1 = q + 1); omega)]
+  · rw [stair_mulVec_eq _ _ hp, hw, hw, if_neg a0, if_neg al, if_neg (by omega)]
+    ring
+  · rw [stair_mulVec_last _ _ (by omega), hw, hw, if_neg a0, if_neg al, if_neg (by omega)]
+    ring
+
+/-- The first `m` images of `e_m` are `e_{m-1}, …, e_0`. -/
+theorem isBasisVec_stairOrbit : ∀ j q : ℕ, j + q = m → IsBasisVec q (stairOrbit m j)
+  | 0, q, h => fun p => by
+      have hq : q = m := by omega
+      rw [hq]
+      rfl
+  | j + 1, q, h => by
+      rw [stairOrbit_succ]
+      exact isBasisVec_step (isBasisVec_stairOrbit j (q + 1) (by omega)) (by omega)
+
+/-- The staircase matrix sends `e_0` to `(3/5) e_m + (4/5) e_{m+1}`. -/
+theorem isStair_of_isBasisVec {w : Fin (m + 2) → ℂ} (hw : IsBasisVec 0 w) :
+    IsStair m (4 / 5) (stair m *ᵥ w) := by
+  have w0 : w 0 = 1 := by rw [hw]; exact if_pos rfl
+  have wl : w (Fin.last (m + 1)) = 0 := by
+    rw [hw]
+    exact if_neg (Nat.succ_ne_zero m)
+  refine ⟨fun p hp => ?_, fun p hp => ?_, ?_⟩
+  · rw [stair_mulVec_lt _ _ hp, hw]
+    exact if_neg (Nat.succ_ne_zero _)
+  · rw [stair_mulVec_eq _ _ hp, w0, wl]
+    ring
+  · rw [stair_mulVec_last _ _ rfl, w0, wl]
+    ring
+
+/-- For `q < m`, the staircase sends a vector satisfying `IsStair (q+1) c` to one
+satisfying `IsStair q (−3/5 * c)`. -/
+theorem isStair_step {q : ℕ} {c : ℂ} {w : Fin (m + 2) → ℂ} (hw : IsStair (q + 1) c w)
+    (hq : q < m) : IsStair q (-3 / 5 * c) (stair m *ᵥ w) := by
+  obtain ⟨h1, h2, h3⟩ := hw
+  have w0 : w 0 = 0 := h1 0 (Nat.succ_pos q)
+  refine ⟨fun p hp => ?_, fun p hp => ?_, ?_⟩
+  · rw [stair_mulVec_lt _ _ (by omega)]
+    exact h1 _ (by show (p : ℕ) + 1 < q + 1; omega)
+  · rw [stair_mulVec_lt _ _ (by omega)]
+    exact h2 _ (by show (p : ℕ) + 1 = q + 1; omega)
+  · rw [stair_mulVec_last _ _ rfl, w0, h3]
+    ring
+
+/-- The images `m + 1, …, 2 m + 1` of `e_m` are stairs moving down from position `m` to
+position `0`. -/
+theorem isStair_stairOrbit : ∀ i q : ℕ, i + q = m →
+    IsStair q (4 / 5 * (-3 / 5) ^ i) (stairOrbit m (m + 1 + i))
+  | 0, q, h => by
+      have hq : q = m := by omega
+      rw [hq, pow_zero, mul_one]
+      show IsStair m (4 / 5) (stairOrbit m (m + 1))
+      rw [stairOrbit_succ]
+      exact isStair_of_isBasisVec (isBasisVec_stairOrbit m 0 (by omega))
+  | i + 1, q, h => by
+      have hc : (4 / 5 * (-3 / 5) ^ (i + 1) : ℂ) = -3 / 5 * (4 / 5 * (-3 / 5) ^ i) := by ring
+      rw [hc]
+      show IsStair q _ (stairOrbit m (m + 1 + i + 1))
+      rw [stairOrbit_succ]
+      exact isStair_step (isStair_stairOrbit i (q + 1) (by omega)) (by omega)
+
+/-- **The staircase channel** on `Fin (m + 2)`: its dual pinches by `|0⟩⟨0|`, then conjugates by the staircase
+matrix. Two Kraus operators, `|0⟩⟨0| Vᴴ` and `(1 - |0⟩⟨0|) Vᴴ` with `V = stair m`; every entry is
+`0`, `1`, `±3/5` or `4/5`. -/
+noncomputable def stairChannel (m : ℕ) : KrausChannel (Fin 2) (Fin (m + 2)) (Fin (m + 2)) :=
+  coordPinch 0 (stair m) (stair_mul_conjTranspose m)
+
+/-- **Step `2 N - 2` is needed on `Fin N`, `N = m + 2 ≥ 2`.** For the staircase channel,
+`iterZeroGap Φ (2 m + 2) ≠ iterZeroGap Φ (2 m + 1)`: the matrix `|m⟩⟨m|` is in step `2 m + 1` and
+not in step `2 m + 2`. -/
+theorem stairChannel_iterZeroGap_ne (m : ℕ) :
+    iterZeroGap (stairChannel m) (2 * m + 2) ≠ iterZeroGap (stairChannel m) (2 * m + 1) := by
+  have hfin := isStair_stairOrbit (m := m) m 0 (by omega)
+  have hidx : m + 1 + m = 2 * m + 1 := by omega
+  rw [hidx] at hfin
+  have hne : Fin.last (m + 1) ≠ (0 : Fin (m + 2)) := fun h => by
+    have h' : m + 1 = 0 := congrArg Fin.val h
+    omega
+  refine coordPinch_iterZeroGap_succ_ne (stair_mul_conjTranspose m) hne (stairStart m)
+    (2 * m + 1) (fun j hj => ?_) ?_ ?_
+  · show stairOrbit m j 0 = 0 ∨ ∀ i, i ≠ 0 → stairOrbit m j i = 0
+    rcases lt_trichotomy j m with hjm | hjm | hjm
+    · left
+      rw [isBasisVec_stairOrbit j (m - j) (by omega)]
+      exact if_neg (by show ¬ (0 = m - j); omega)
+    · right
+      intro i hi
+      rw [isBasisVec_stairOrbit j 0 (by omega)]
+      exact if_neg fun h => hi (Fin.ext h)
+    · left
+      have hj' : j = m + 1 + (j - (m + 1)) := by omega
+      rw [hj']
+      exact (isStair_stairOrbit (j - (m + 1)) (m - (j - (m + 1))) (by omega)).1 0 (by
+        show 0 < m - (j - (m + 1))
+        omega)
+  · show stairOrbit m (2 * m + 1) 0 ≠ 0
+    rw [hfin.2.1 0 rfl]
+    norm_num
+  · show stairOrbit m (2 * m + 1) (Fin.last (m + 1)) ≠ 0
+    rw [hfin.2.2]
+    exact mul_ne_zero (by norm_num) (pow_ne_zero _ (by norm_num))
+
+/-- **The staircase chain is strict at each of its first `2 m + 2` steps**: for every `j ≤ 2 m + 1`,
+`iterZeroGap Φ (j + 1) ≠ iterZeroGap Φ j` (one equal step would make the chain constant,
+`iterZeroGap_eq_of_succ_eq`). -/
+theorem stairChannel_strict (m : ℕ) {j : ℕ} (hj : j ≤ 2 * m + 1) :
+    iterZeroGap (stairChannel m) (j + 1) ≠ iterZeroGap (stairChannel m) j := by
+  intro e
+  have hall := iterZeroGap_eq_of_succ_eq (stairChannel m) e
+  exact stairChannel_iterZeroGap_ne m
+    ((hall (2 * m + 2) (by omega)).trans (hall (2 * m + 1) hj).symm)
+
+/-- Pulling the projection onto coordinate `j < m` back by the staircase gives the
+projection onto coordinate `j + 1`. -/
+theorem stair_pullback_coordProj (m j : ℕ) (hj : j < m) :
+    (stair m)ᴴ * coordProj (⟨j, by omega⟩ : Fin (m + 2)) * stair m =
+      coordProj (⟨j + 1, by omega⟩ : Fin (m + 2)) := by
+  let i : Fin (m + 2) := ⟨j, by omega⟩
+  let t : Fin (m + 2) := ⟨j + 1, by omega⟩
+  have row (b : Fin (m + 2)) : stair m i b = if b = t then 1 else 0 := by
+    simp [stair_apply, i, t, hj, Fin.ext_iff]
+  change (stair m)ᴴ * coordProj i * stair m = coordProj t
+  ext a b
+  rw [coordProj, Matrix.mul_apply]
+  simp_rw [Matrix.mul_diagonal]
+  rw [Finset.sum_eq_single i]
+  · rw [Pi.single_eq_same, mul_one, Matrix.conjTranspose_apply, row, row]
+    by_cases hab : a = b <;> by_cases ha : a = t <;> by_cases hb : b = t <;>
+      simp_all [coordProj]
+  · intro x _ hx
+    rw [Pi.single_eq_of_ne hx, mul_zero, zero_mul]
+  · simp
+
+/-- At step `j + 1` the staircase chain commutes with the projection onto coordinate `j ≤ m`.
+On a surviving matrix the dual acts by `A ↦ V A Vᴴ`. Pulling its commutation relation with
+`P_j` back to `A` replaces `P_j` by `Vᴴ P_j V = P_{j+1}` for `j < m`. -/
+theorem stairChannel_comm_coordProj (m : ℕ) : ∀ (j : ℕ) (hj : j ≤ m)
+    (A : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ), A ∈ iterZeroGap (stairChannel m) (j + 1) →
+      A * coordProj (⟨j, by omega⟩ : Fin (m + 2)) = coordProj ⟨j, by omega⟩ * A := by
+  intro j
+  induction j with
+  | zero =>
+    intro hj A hA
+    exact (pinchRot_gap_eq_zero_iff (coordProj_conjTranspose 0) (coordProj_mul_self 0)
+      (stair_mul_conjTranspose m) A).mp ((mem_iterZeroGap_succ _ 0 A).mp hA).1
+  | succ j ih =>
+    intro hj A hA
+    let V := stair m
+    have hV : Vᴴ * V = 1 := mul_eq_one_comm.mp (stair_mul_conjTranspose m)
+    obtain ⟨hgap, hnext⟩ := (mem_iterZeroGap_succ _ (j + 1) A).mp hA
+    have hc := (pinchRot_gap_eq_zero_iff (coordProj_conjTranspose 0) (coordProj_mul_self 0)
+      (stair_mul_conjTranspose m) A).mp hgap
+    have hadj : (stairChannel m).adjoint A = V * A * Vᴴ :=
+      pinchRot_adjoint_of_comm (coordProj_conjTranspose 0) (coordProj_mul_self 0)
+        (stair_mul_conjTranspose m) hc
+    have h := ih (by omega) _ hnext
+    rw [hadj] at h
+    have e := congrArg (fun Z => Vᴴ * Z * V) h
+    rw [← stair_pullback_coordProj m j (by omega)]
+    change A * (Vᴴ * _ * V) = (Vᴴ * _ * V) * A
+    have cancel (B : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ) : Vᴴ * (V * B) = B := by
+      rw [← Matrix.mul_assoc, hV, one_mul]
+    simpa only [Matrix.mul_assoc, cancel, hV, one_mul, mul_one] using e
+
+/-- Through step m+1, membership is exactly commutation with the first k coordinate
+projections. Pulling one commutation relation back advances its coordinate by one. -/
+theorem stairChannel_mem_iff_comm (m k : ℕ) (hk : k ≤ m + 1)
+    (A : Matrix (Fin (m+2)) (Fin (m+2)) ℂ) : A ∈ iterZeroGap (stairChannel m) k ↔
+      ∀ t : Fin (m+2), t.val < k → A * coordProj t = coordProj t * A := by
+  constructor
+  · intro h t ht
+    exact stairChannel_comm_coordProj m t.val (by omega) A (iterZeroGap_antitone _ (by omega) h)
+  · induction k generalizing A with
+    | zero => exact fun _ => Submodule.mem_top
+    | succ k ih =>
+      intro hall
+      let V := stair m
+      have hc := hall 0 (Nat.zero_lt_succ k)
+      have hh := pinchRot_gap_eq_zero_iff (coordProj_conjTranspose 0) (coordProj_mul_self 0)
+        (stair_mul_conjTranspose m) A
+      apply (mem_iterZeroGap_succ _ k A).mpr
+      refine ⟨hh.mpr hc, ih (by omega) _ ?_⟩
+      intro t ht
+      have e := hall (⟨t.val+1,by omega⟩ : Fin (m+2)) (by change t.val + 1 < k + 1; omega)
+      rw [← stair_pullback_coordProj m t.val (by omega)] at e
+      have img := congrArg (fun B : Matrix (Fin (m+2)) (Fin (m+2)) ℂ => V * B * Vᴴ) e
+      have eq : (stairChannel m).adjoint A = V * A * Vᴴ :=
+        pinchRot_adjoint_of_comm (coordProj_conjTranspose 0) (coordProj_mul_self 0)
+          (stair_mul_conjTranspose m) hc
+      have hv : V * Vᴴ = 1 := stair_mul_conjTranspose m
+      have cancel (B : Matrix (Fin (m+2)) (Fin (m+2)) ℂ) : V * (Vᴴ * B) = B := by
+        rw [← Matrix.mul_assoc, hv, one_mul]
+      rw [eq]
+      change V * (A * (Vᴴ * coordProj t * V)) * Vᴴ =
+        V * (Vᴴ * coordProj t * V * A) * Vᴴ at img
+      simpa only [Matrix.mul_assoc, cancel, hv, mul_one] using img
+
+/-- The first k scalar diagonal entries and the trailing square block are exactly the free
+coordinates through step m+1. -/
+theorem stairChannel_finrank_prefix (m k : ℕ) (hk : k ≤ m + 1) :
+    finrank ℂ (iterZeroGap (stairChannel m) k) = k + (m + 2 - k)^2 := by
+  let n := m+2
+  let tail (i : Fin n) (hi : ¬ i.val < k) : Fin (n-k) := ⟨i.val-k,by omega⟩
+  let entry (b : (Fin k → ℂ) × Matrix (Fin (n-k)) (Fin (n-k)) ℂ) (i j : Fin n) : ℂ :=
+    if hi : i.val < k then (if i = j then b.1 ⟨i.val,hi⟩ else 0)
+    else if hj : j.val < k then 0 else b.2 (tail i hi) (tail j hj)
+  let f : ((Fin k → ℂ) × Matrix (Fin (n-k)) (Fin (n-k)) ℂ) →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ :=
+    { toFun := entry
+      map_add' := fun a b => by ext i j; change entry _ i j = entry a i j + entry b i j
+                                dsimp only [entry]; split_ifs <;> simp
+      map_smul' := fun c b => by ext i j; change entry _ i j = c * entry b i j
+                                 dsimp only [entry]; split_ifs <;> simp }
+  let low (i : Fin k) : Fin n := ⟨i.val,by dsimp [n]; omega⟩
+  let high (i : Fin (n-k)) : Fin n := ⟨k + i.val,by dsimp [n] at *; omega⟩
+  have getLow (b) (i : Fin k) : f b (low i) (low i) = b.1 i := by
+    change entry b _ _ = _
+    simp [entry,low]
+  have getHigh (b) (i j : Fin (n-k)) : f b (high i) (high j) = b.2 i j := by
+    change entry b _ _ = _
+    simp [entry,high,tail]
+  have inj : Function.Injective f := by
+    intro a b e
+    apply Prod.ext
+    · funext i
+      simpa only [getLow] using congrArg (fun M : Matrix (Fin n) (Fin n) ℂ => M (low i) (low i)) e
+    · ext i j
+      simpa only [getHigh] using congrArg (fun M : Matrix (Fin n) (Fin n) ℂ => M (high i) (high j)) e
+  have ran : LinearMap.range f = iterZeroGap (stairChannel m) k := by
+    ext A
+    rw [stairChannel_mem_iff_comm m k hk]
+    constructor
+    · rintro ⟨b,rfl⟩ t ht
+      ext i j
+      rw [coordProj, Matrix.mul_diagonal, Matrix.diagonal_mul]
+      change entry b i j * (Pi.single t 1 : Fin n → ℂ) j = (Pi.single t 1 : Fin n → ℂ) i * entry b i j
+      by_cases hit : i = t <;> by_cases hjt : j = t <;>
+        simp_all [Pi.single_apply, entry]
+      aesop
+    · intro hA
+      let b := (fun i => A (low i) (low i), fun i j => A (high i) (high j))
+      refine ⟨b,?_⟩
+      ext i j
+      change entry b i j = A i j
+      by_cases hi : i.val < k
+      · by_cases hij : i = j
+        · subst j
+          simp [entry,hi,b,low]
+        · have e := congrFun (congrFun (hA i hi) i) j
+          simpa [entry, hi, hij, Ne.symm hij, coordProj, Pi.single_apply] using e
+      · by_cases hj : j.val < k
+        · have hij : i ≠ j := fun e => hi (e ▸ hj)
+          have e := congrFun (congrFun (hA j hj) i) j
+          simpa [entry, hi, hj, hij, coordProj, Pi.single_apply] using e.symm
+        · have back (t : Fin n) (ht : ¬ t.val < k) : high (tail t ht) = t := Fin.ext (by
+            change k + (t.val - k) = t.val; omega)
+          simp [entry, hi, hj, b, back]
+  rw [← ran, LinearMap.finrank_range_of_inj inj, Module.finrank_prod, Module.finrank_matrix,
+    Module.finrank_fintype_fun_eq_card, Module.finrank_self, mul_one, Fintype.card_fin,
+    Fintype.card_fin, sq]
+
+/-- By step `m + 1` the staircase matrices are diagonal. Every off-diagonal entry
+has a row or column among the first `m + 1` coordinates. -/
+theorem stairChannel_diagonal_of_mem (m : ℕ) {A : Matrix (Fin (m + 2)) (Fin (m + 2)) ℂ}
+    (hA : A ∈ iterZeroGap (stairChannel m) (m + 1)) : A = Matrix.diagonal A.diag := by
+  have hc (t : Fin (m + 2)) (ht : t.val ≤ m) : A * coordProj t = coordProj t * A :=
+    stairChannel_comm_coordProj m t ht A (iterZeroGap_antitone _ (by omega) hA)
+  ext i j
+  by_cases hij : i = j
+  · subst j
+    simp [Matrix.diag]
+  · have entry (t : Fin (m + 2)) (ht : t.val ≤ m) :=
+      congrFun (congrFun (hc t ht) i) j
+    by_cases hi : i.val ≤ m
+    · simpa [coordProj, Matrix.diagonal_apply, Pi.single_apply, hij, Ne.symm hij] using
+        (entry i hi).symm
+    · have hj : j.val ≤ m := by
+        have hv : i.val ≠ j.val := fun e => hij (Fin.ext e)
+        omega
+      simpa [coordProj, Matrix.diagonal_apply, Pi.single_apply, hij, Ne.symm hij] using entry j hj
+
+/-- At the midpoint the chain consists of all diagonal matrices. -/
+theorem stairChannel_midpoint_iff_diagonal (m : ℕ) (A : Matrix (Fin (m+2)) (Fin (m+2)) ℂ) :
+    A ∈ iterZeroGap (stairChannel m) (m+1) ↔ A = Matrix.diagonal A.diag := by
+  refine ⟨stairChannel_diagonal_of_mem m, fun e => ?_⟩
+  apply (stairChannel_mem_iff_comm m (m+1) le_rfl A).mpr
+  intro t _
+  conv_lhs => rw [e]
+  conv_rhs => rw [e]
+  ext i j
+  by_cases h : i = j <;> simp [coordProj, h, mul_comm]
+
+/-- After the diagonal step, each strict drop consumes exactly one dimension. -/
+theorem stairChannel_finrank_tail (m r : ℕ) (hr : r ≤ m + 1) :
+    finrank ℂ (iterZeroGap (stairChannel m) (m+1+r)) = m+2-r := by
+  let Z := iterZeroGap (stairChannel m)
+  have mid := stairChannel_finrank_prefix m (m+1) le_rfl
+  rw [show m+2-(m+1) = 1 by omega, one_pow] at mid
+  change finrank ℂ (Z (m+1)) = m+2 at mid
+  have drop (a b : ℕ) (hb : a+b ≤ m+1) :
+      finrank ℂ (Z (m+1+a+b)) + b ≤ finrank ℂ (Z (m+1+a)) := by
+    induction b with
+    | zero => simp
+    | succ b ih =>
+      have prev := ih (by omega)
+      have lt := Submodule.finrank_lt_finrank_of_lt (lt_of_le_of_ne
+        (iterZeroGap_antitone (stairChannel m) (Nat.le_succ (m+1+a+b)))
+        (stairChannel_strict m (by omega)))
+      change finrank ℂ (Z (m+1+a+b+1)) < finrank ℂ (Z (m+1+a+b)) at lt
+      change finrank ℂ (Z (m+1+a+b+1)) + (b+1) ≤ _
+      omega
+  have up := drop 0 r (by omega)
+  simp only [Nat.add_zero] at up
+  have down := drop r (m+1-r) (by omega)
+  have pos : 0 < finrank ℂ (Z (m+1+r+(m+1-r))) := by
+    apply Nat.pos_of_ne_zero
+    intro hz
+    have h := one_mem_iterZeroGap (stairChannel m) (m+1+r+(m+1-r))
+    change (1 : Matrix _ _ ℂ) ∈ Z _ at h
+    rw [Submodule.finrank_eq_zero.mp hz, Submodule.mem_bot] at h
+    exact one_ne_zero h
+  change finrank ℂ (Z (m+1+r)) = m+2-r
+  omega
+
+/-- The staircase reaches dimension one at step `2m + 2`. -/
+theorem stairChannel_finrank_last (m : ℕ) :
+    finrank ℂ (iterZeroGap (stairChannel m) (2 * m + 2)) = 1 := by
+  have h := stairChannel_finrank_tail m (m+1) le_rfl
+  rw [show m+1+(m+1) = 2*m+2 by omega, show m+2-(m+1) = 1 by omega] at h
+  exact h
+
+/-- The staircase is constant from step `2m + 2`. Together with `stairChannel_iterZeroGap_ne`,
+this gives its exact stopping time for every `m`. -/
+theorem stairChannel_stable_from (m : ℕ) :
+    ∀ k, 2 * m + 2 ≤ k → iterZeroGap (stairChannel m) k =
+      iterZeroGap (stairChannel m) (2 * m + 2) := by
+  apply iterZeroGap_eq_of_succ_eq
+  by_contra h
+  have lt := Submodule.finrank_lt_finrank_of_lt (lt_of_le_of_ne
+    (iterZeroGap_antitone (stairChannel m) (Nat.le_succ (2 * m + 2))) h)
+  rw [stairChannel_finrank_last] at lt
+  have hz := Submodule.finrank_eq_zero.mp (Nat.lt_one_iff.mp lt)
+  have h1 := one_mem_iterZeroGap (stairChannel m) (2 * m + 2 + 1)
+  rw [hz, Submodule.mem_bot] at h1
+  exact one_ne_zero h1
+
+end Orbit
+
+/-! ## 4. The bounds together -/
+
+section Bounds
+
+/-- **A channel on `Fin N` needing step `2 N - 2`, for every `N = m + 2 ≥ 2`.** -/
+theorem exists_step_needed (m : ℕ) :
+    ∃ Φ : KrausChannel (Fin 2) (Fin (m + 2)) (Fin (m + 2)),
+      iterZeroGap Φ (2 * m + 2) ≠ iterZeroGap Φ (2 * m + 1) :=
+  ⟨stairChannel m, stairChannel_iterZeroGap_ne m⟩
+
+/-- **The least step from which every chain on `Fin N` is constant lies between `2 N - 2` and
+`N² - N`**, `N = m + 2`: every channel has its chain constant from step `N² - N`
+(`iterZeroGap_stable_from_sq_sub_card`), and the staircase channel does not have it constant from
+step `2 N - 3 = 2 m + 1`. -/
+theorem step_bound_between (m : ℕ) :
+    (∀ (ι : Type*) [Fintype ι] (Φ : KrausChannel ι (Fin (m + 2)) (Fin (m + 2))),
+        ∀ k, (m + 2) ^ 2 - (m + 2) ≤ k →
+          iterZeroGap Φ k = iterZeroGap Φ ((m + 2) ^ 2 - (m + 2))) ∧
+      ∃ Φ : KrausChannel (Fin 2) (Fin (m + 2)) (Fin (m + 2)),
+        iterZeroGap Φ (2 * m + 2) ≠ iterZeroGap Φ (2 * m + 1) := by
+  refine ⟨fun ι _ Φ => ?_, exists_step_needed m⟩
+  have h := iterZeroGap_stable_from_sq_sub_card Φ
+  rwa [Fintype.card_fin] at h
+
+/-- An intermediate bound gives `4 ≤ L(3) ≤ 6`. Every channel on `Fin 3` has its
+chain constant from step 6, and `stairChannel 1` (Kraus operators `|0⟩⟨0| Vᴴ`, `(1 - |0⟩⟨0|) Vᴴ`,
+`V = [[0, 1, 0], [3/5, 0, 4/5], [4/5, 0, -3/5]]`) has a strict fourth step.
+The exact value is `stabilizationStep_three`. -/
+theorem fin_three_step_between_four_six :
+    (∀ (ι : Type*) [Fintype ι] (Φ : KrausChannel ι (Fin 3) (Fin 3)),
+        ∀ k, 6 ≤ k → iterZeroGap Φ k = iterZeroGap Φ 6) ∧
+      ∃ Φ : KrausChannel (Fin 2) (Fin 3) (Fin 3), iterZeroGap Φ 4 ≠ iterZeroGap Φ 3 :=
+  ⟨fun _ _ Φ => iterZeroGap_stable_from_sq_sub_card Φ,
+    ⟨stairChannel 1, stairChannel_iterZeroGap_ne 1⟩⟩
+
+/-- **At `N = 4` the least such step lies between 6 and 12.** -/
+theorem fin_four_step_between_six_twelve :
+    (∀ (ι : Type*) [Fintype ι] (Φ : KrausChannel ι (Fin 4) (Fin 4)),
+        ∀ k, 12 ≤ k → iterZeroGap Φ k = iterZeroGap Φ 12) ∧
+      ∃ Φ : KrausChannel (Fin 2) (Fin 4) (Fin 4), iterZeroGap Φ 6 ≠ iterZeroGap Φ 5 :=
+  ⟨fun _ _ Φ => iterZeroGap_stable_from_sq_sub_card Φ,
+    ⟨stairChannel 2, stairChannel_iterZeroGap_ne 2⟩⟩
+
+end Bounds
+
+/-! ## 5. From above: what the dual map kills on the first step shortens the chain -/
+
+section Kernel
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- A matrix with zero gap that the dual map sends to `0` is in every step. -/
+theorem mem_iterZeroGap_of_adjoint_eq_zero (Φ : KrausChannel ι n n) {X : Matrix n n ℂ}
+    (hg : gap Φ X = 0) (hX : Φ.adjoint X = 0) : ∀ k, X ∈ iterZeroGap Φ k
+  | 0 => Submodule.mem_top
+  | k + 1 => (mem_iterZeroGap_succ Φ k X).mpr ⟨hg, by rw [hX]; exact zero_mem _⟩
+
+/-- A step that is needed has every earlier step needed. -/
+theorem iterZeroGap_succ_ne_of_le (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : iterZeroGap Φ (k + 1) ≠ iterZeroGap Φ k) {j : ℕ} (hj : j ≤ k) :
+    iterZeroGap Φ (j + 1) ≠ iterZeroGap Φ j := by
+  intro e
+  have hall := iterZeroGap_eq_of_succ_eq Φ e
+  exact h ((hall (k + 1) (by omega)).trans (hall k hj).symm)
+
+/-- Where step `k + 1` is needed, the dimension has dropped at least `j` by step `j + 1`, for
+every `j ≤ k`. -/
+theorem finrank_add_le_of_ne (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : iterZeroGap Φ (k + 1) ≠ iterZeroGap Φ k) :
+    ∀ j, j ≤ k → finrank ℂ (iterZeroGap Φ (j + 1)) + j ≤ finrank ℂ (iterZeroGap Φ 1)
+  | 0, _ => le_refl _
+  | j + 1, hj => by
+      have ih := finrank_add_le_of_ne Φ h j (by omega)
+      have hlt : iterZeroGap Φ (j + 1 + 1) < iterZeroGap Φ (j + 1) :=
+        lt_of_le_of_ne (iterZeroGap_antitone Φ (Nat.le_succ (j + 1)))
+          (iterZeroGap_succ_ne_of_le Φ h hj)
+      have h2 := Submodule.finrank_lt_finrank_of_lt hlt
+      omega
+
+/-- **The kernel shortens the chain.** Let `K` be a subspace of matrices with zero gap that the
+dual map sends to `0`. If step `k + 1` is needed (`iterZeroGap Φ (k + 1) ≠ iterZeroGap Φ k`), then
+`k + dim K + 1 ≤ dim (iterZeroGap Φ 1)`: `K` and `1` lie in every step, and each needed step drops
+the dimension. The stabilization corollary is `iterZeroGap_stable_from_finrank_sub`. -/
+theorem step_add_finrank_lt (Φ : KrausChannel ι n n) (K : Submodule ℂ (Matrix n n ℂ))
+    (hK : ∀ X ∈ K, gap Φ X = 0 ∧ Φ.adjoint X = 0) {k : ℕ}
+    (h : iterZeroGap Φ (k + 1) ≠ iterZeroGap Φ k) :
+    k + finrank ℂ K + 1 ≤ finrank ℂ (iterZeroGap Φ 1) := by
+  have h1 := finrank_add_le_of_ne Φ h k le_rfl
+  have hle : K ⊔ Submodule.span ℂ {(1 : Matrix n n ℂ)} ≤ iterZeroGap Φ (k + 1) :=
+    sup_le (fun X hX => mem_iterZeroGap_of_adjoint_eq_zero Φ (hK X hX).1 (hK X hX).2 _)
+      ((Submodule.span_singleton_le_iff_mem _ _).mpr (one_mem_iterZeroGap Φ _))
+  have hlt : K < K ⊔ Submodule.span ℂ {(1 : Matrix n n ℂ)} := by
+    refine lt_of_le_of_ne le_sup_left fun e => ?_
+    have h1K : (1 : Matrix n n ℂ) ∈ K := by
+      rw [e]
+      exact Submodule.mem_sup_right (Submodule.mem_span_singleton_self 1)
+    have h10 : (1 : Matrix n n ℂ) = 0 := by
+      have h2 := (hK 1 h1K).2
+      rwa [Φ.adjoint_one] at h2
+    apply h
+    ext A
+    have hA : A = 0 := by rw [← Matrix.mul_one A, h10, Matrix.mul_zero]
+    rw [hA]
+    exact ⟨fun _ => zero_mem _, fun _ => zero_mem _⟩
+  have h2 := Submodule.finrank_lt_finrank_of_lt hlt
+  have h3 := Submodule.finrank_mono hle
+  omega
+
+/-- A subspace of the first step killed by the dual map gives a stopping time. -/
+theorem iterZeroGap_stable_from_finrank_sub (Φ : KrausChannel ι n n)
+    (K : Submodule ℂ (Matrix n n ℂ)) (hK : ∀ X ∈ K, gap Φ X = 0 ∧ Φ.adjoint X = 0) :
+    ∀ m, finrank ℂ (iterZeroGap Φ 1) - finrank ℂ K ≤ m →
+      iterZeroGap Φ m = iterZeroGap Φ (finrank ℂ (iterZeroGap Φ 1) - finrank ℂ K) := by
+  apply iterZeroGap_eq_of_succ_eq
+  by_contra h
+  have bound := step_add_finrank_lt Φ K hK h
+  omega
+
+/-- **The left annihilator of the Kraus operators**: the matrices `X` with `X * K i = 0` for every
+Kraus operator, a left ideal of all matrices (`mul_mem_leftKill`). -/
+noncomputable def leftKill (Φ : KrausChannel ι n n) : Submodule ℂ (Matrix n n ℂ) where
+  carrier := {X | ∀ i, X * Φ.kraus i = 0}
+  add_mem' := fun {X Y} hX hY i => by rw [Matrix.add_mul, hX i, hY i, add_zero]
+  zero_mem' := fun _ => Matrix.zero_mul _
+  smul_mem' := fun c X hX i => by rw [Matrix.smul_mul, hX i, smul_zero]
+
+theorem mem_leftKill (Φ : KrausChannel ι n n) (X : Matrix n n ℂ) :
+    X ∈ leftKill Φ ↔ ∀ i, X * Φ.kraus i = 0 := Iff.rfl
+
+theorem mul_mem_leftKill (Φ : KrausChannel ι n n) {X : Matrix n n ℂ} (hX : X ∈ leftKill Φ)
+    (Y : Matrix n n ℂ) : Y * X ∈ leftKill Φ := fun i => by
+  rw [Matrix.mul_assoc, hX i, Matrix.mul_zero]
+
+/-- **What the dual map kills on the first step is the left annihilator of the Kraus operators**:
+`X * K i = 0` for every `i` exactly where `gap Φ X = 0` and `Φ.adjoint X = 0`. -/
+theorem mem_leftKill_iff (Φ : KrausChannel ι n n) (X : Matrix n n ℂ) :
+    X ∈ leftKill Φ ↔ gap Φ X = 0 ∧ Φ.adjoint X = 0 := by
+  constructor
+  · intro h
+    have hX : Φ.adjoint X = 0 := by
+      simp only [KrausChannel.adjoint]
+      exact Finset.sum_eq_zero fun i _ => by rw [Matrix.mul_assoc, h i, Matrix.mul_zero]
+    refine ⟨(gap_eq_zero_iff Φ X).mpr fun i => ?_, hX⟩
+    rw [h i, hX, Matrix.mul_zero]
+  · rintro ⟨hg, hX⟩ i
+    have h := (gap_eq_zero_iff Φ X).mp hg i
+    rwa [hX, Matrix.mul_zero] at h
+
+/-- A needed step `k + 1` costs at least `k + dim (leftKill Φ) + 1` first-step dimensions.
+The stopping-time corollary is `iterZeroGap_stable_from_finrank_sub_leftKill`. -/
+theorem step_add_finrank_leftKill_lt (Φ : KrausChannel ι n n) {k : ℕ}
+    (h : iterZeroGap Φ (k + 1) ≠ iterZeroGap Φ k) :
+    k + finrank ℂ (leftKill Φ) + 1 ≤ finrank ℂ (iterZeroGap Φ 1) :=
+  step_add_finrank_lt Φ (leftKill Φ) (fun X hX => (mem_leftKill_iff Φ X).mp hX) h
+
+/-- The left multiples of any nonzero annihilator contain a copy of the column space. -/
+theorem card_le_finrank_leftKill (Φ : KrausChannel ι n n) (hK : leftKill Φ ≠ ⊥) :
+    Fintype.card n ≤ finrank ℂ (leftKill Φ) := by
+  obtain ⟨Q,hmem,hQ⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hK
+  obtain ⟨a, b, hab⟩ : ∃ a b, Q a b ≠ 0 := by
+    by_contra hc
+    exact hQ (Matrix.ext fun i j => by
+      by_contra hij
+      exact hc ⟨i, j, hij⟩)
+  let f : (n → ℂ) →ₗ[ℂ] Matrix n n ℂ :=
+    { toFun := fun y => vecMulVec y (Q a)
+      map_add' := fun y z => add_vecMulVec y z (Q a)
+      map_smul' := fun c y => smul_vecMulVec c y (Q a) }
+  have hf : Function.Injective f := by
+    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro y hy
+    ext i
+    have e : y i * Q a b = 0 := congrFun (congrFun hy i) b
+    exact (mul_eq_zero.mp e).resolve_right hab
+  have le : LinearMap.range f ≤ leftKill Φ := by
+    rintro X ⟨y,rfl⟩
+    have hy : f y = vecMulVec y (Pi.single a 1) * Q := by
+      rw [vecMulVec_mul, single_one_vecMul]
+      rfl
+    rw [hy]
+    exact mul_mem_leftKill Φ hmem _
+  have bound := Submodule.finrank_mono le
+  rwa [LinearMap.finrank_range_of_inj hf, Module.finrank_fintype_fun_eq_card] at bound
+
+/-- **A first step containing a nonzero left ideal.** Let `Q ≠ 0` with `X * Q` of zero gap for
+every `X`. If step `k + 1` is needed, then `k + N + 1 ≤ dim (iterZeroGap Φ 1)`, `N = card n`: a
+needed step makes the first step proper, so by the dichotomy `kills_or_top` the dual map sends
+every `X * Q` to `0`, and the matrices `X * Q` span at least `N` dimensions. The stopping-time
+corollary is `iterZeroGap_stable_from_card_of_left_ideal`. -/
+theorem step_add_card_lt_of_left_ideal (Φ : KrausChannel ι n n) {Q : Matrix n n ℂ} (hQ : Q ≠ 0)
+    (hXQ : ∀ X : Matrix n n ℂ, X * Q ∈ zeroGap Φ) {k : ℕ}
+    (h : iterZeroGap Φ (k + 1) ≠ iterZeroGap Φ k) :
+    k + Fintype.card n + 1 ≤ finrank ℂ (iterZeroGap Φ 1) := by
+  have hstep1 : iterZeroGap Φ 1 ≠ iterZeroGap Φ 0 := iterZeroGap_succ_ne_of_le Φ h (Nat.zero_le k)
+  have hne : zeroGap Φ ≠ ⊤ := fun htop => hstep1 (by rw [iterZeroGap_one, htop]; rfl)
+  have hk : ∀ i, Q * Φ.kraus i = 0 := by
+    rcases kills_or_top Φ hXQ with h1 | h1
+    · exact h1
+    · exact absurd (eq_top_iff.mpr fun X _ => h1 X) hne
+  have nonzero : leftKill Φ ≠ ⊥ := fun e => hQ ((Submodule.mem_bot ℂ).mp
+    (e ▸ (show Q ∈ leftKill Φ from hk)))
+  have bound := step_add_finrank_leftKill_lt Φ h
+  have dim := card_le_finrank_leftKill Φ nonzero
+  omega
+
+/-- **The chain is constant from step `dim (iterZeroGap Φ 1) - dim (leftKill Φ)`**, for every
+channel. -/
+theorem iterZeroGap_stable_from_finrank_sub_leftKill (Φ : KrausChannel ι n n) :
+    ∀ m, finrank ℂ (iterZeroGap Φ 1) - finrank ℂ (leftKill Φ) ≤ m →
+      iterZeroGap Φ m =
+        iterZeroGap Φ (finrank ℂ (iterZeroGap Φ 1) - finrank ℂ (leftKill Φ)) :=
+  iterZeroGap_stable_from_finrank_sub Φ (leftKill Φ) (fun X => (mem_leftKill_iff Φ X).mp)
+
+/-- If `leftKill Φ ≠ ⊥` and step `k + 1` is needed, then `k + N + 1 ≤ dim (iterZeroGap Φ 1)`.
+See `iterZeroGap_stable_from_card_of_leftKill_ne_bot` for the stopping time and
+`leftKill_eq_bot_iff_injOn` for injectivity on the first step. -/
+theorem step_add_card_lt_of_leftKill_ne_bot (Φ : KrausChannel ι n n) (hK : leftKill Φ ≠ ⊥)
+    {k : ℕ} (h : iterZeroGap Φ (k + 1) ≠ iterZeroGap Φ k) :
+    k + Fintype.card n + 1 ≤ finrank ℂ (iterZeroGap Φ 1) := by
+  obtain ⟨Q, hQ, hQ0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hK
+  exact step_add_card_lt_of_left_ideal Φ hQ0
+    (fun X => ((mem_leftKill_iff Φ _).mp (mul_mem_leftKill Φ hQ X)).1) h
+
+/-- **A first step containing a nonzero left ideal: the chain is constant from step
+`dim (iterZeroGap Φ 1) - N`**, `N = card n`. Premises: `Q ≠ 0` and `X * Q` of zero gap for every
+`X` (the corollary of `step_add_card_lt_of_left_ideal`). -/
+theorem iterZeroGap_stable_from_card_of_left_ideal (Φ : KrausChannel ι n n) {Q : Matrix n n ℂ}
+    (hQ : Q ≠ 0) (hXQ : ∀ X : Matrix n n ℂ, X * Q ∈ zeroGap Φ) :
+    ∀ m, finrank ℂ (iterZeroGap Φ 1) - Fintype.card n ≤ m →
+      iterZeroGap Φ m = iterZeroGap Φ (finrank ℂ (iterZeroGap Φ 1) - Fintype.card n) := by
+  refine iterZeroGap_eq_of_succ_eq Φ ?_
+  by_contra h
+  have h1 := step_add_card_lt_of_left_ideal Φ hQ hXQ h
+  omega
+
+/-- **Where the dual map kills something on the first step, the chain is constant from step
+`dim (iterZeroGap Φ 1) - N`**, `N = card n`. Premise: `leftKill Φ ≠ ⊥`. -/
+theorem iterZeroGap_stable_from_card_of_leftKill_ne_bot (Φ : KrausChannel ι n n)
+    (hK : leftKill Φ ≠ ⊥) :
+    ∀ m, finrank ℂ (iterZeroGap Φ 1) - Fintype.card n ≤ m →
+      iterZeroGap Φ m = iterZeroGap Φ (finrank ℂ (iterZeroGap Φ 1) - Fintype.card n) := by
+  refine iterZeroGap_eq_of_succ_eq Φ ?_
+  by_contra h
+  have h1 := step_add_card_lt_of_leftKill_ne_bot Φ hK h
+  omega
+
+/-- **`leftKill Φ = ⊥` says the dual map has kernel `0` on the first step**: every `X` in
+`iterZeroGap Φ 1` with `Φ.adjoint X = 0` is `0`. -/
+theorem leftKill_eq_bot_iff (Φ : KrausChannel ι n n) :
+    leftKill Φ = ⊥ ↔ ∀ X ∈ iterZeroGap Φ 1, Φ.adjoint X = 0 → X = 0 := by
+  rw [Submodule.eq_bot_iff]
+  constructor
+  · intro h X hX hX0
+    exact h X ((mem_leftKill_iff Φ X).mpr ⟨((mem_iterZeroGap_succ Φ 0 X).mp hX).1, hX0⟩)
+  · intro h X hX
+    obtain ⟨hg, h0⟩ := (mem_leftKill_iff Φ X).mp hX
+    exact h X ((mem_iterZeroGap_succ Φ 0 X).mpr ⟨hg, Submodule.mem_top⟩) h0
+
+/-- **`leftKill Φ = ⊥` says the dual map is injective on the first step.** -/
+theorem leftKill_eq_bot_iff_injOn (Φ : KrausChannel ι n n) :
+    leftKill Φ = ⊥ ↔ Set.InjOn Φ.adjoint (iterZeroGap Φ 1 : Set (Matrix n n ℂ)) := by
+  rw [leftKill_eq_bot_iff]
+  constructor
+  · intro h X hX Y hY e
+    have hsub : Φ.adjoint (X - Y) = 0 := by
+      have h1 : adjointLin Φ (X - Y) = adjointLin Φ X - adjointLin Φ Y := map_sub _ X Y
+      have h2 : adjointLin Φ X - adjointLin Φ Y = 0 := sub_eq_zero.mpr e
+      exact h1.trans h2
+    exact sub_eq_zero.mp (h (X - Y) (Submodule.sub_mem _ hX hY) hsub)
+  · intro h X hX h0
+    exact h hX (Submodule.zero_mem _) (h0.trans (adjoint_zero Φ).symm)
+
+/-- The first-step kernel and the independent identity survive every step when the kernel is nonzero. -/
+theorem finrank_leftKill_lt_of_ne_bot (Φ : KrausChannel ι n n) (hK : leftKill Φ ≠ ⊥) (k : ℕ) :
+    finrank ℂ (leftKill Φ) < finrank ℂ (iterZeroGap Φ k) := by
+  have inc : leftKill Φ ≤ iterZeroGap Φ k := by
+    intro X hX
+    obtain ⟨hg, hz⟩ := (mem_leftKill_iff Φ X).mp hX
+    exact mem_iterZeroGap_of_adjoint_eq_zero Φ hg hz k
+  obtain ⟨Q, _, hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hK
+  have strict : leftKill Φ < iterZeroGap Φ k := by
+    refine lt_of_le_of_ne inc fun eq => hn ?_
+    have hm := one_mem_iterZeroGap Φ k
+    rw [← eq] at hm
+    have hz := ((mem_leftKill_iff Φ _).mp hm).2
+    rw [Φ.adjoint_one] at hz
+    calc Q = Q * 1 := (mul_one Q).symm
+         _ = 0 := by rw [hz, mul_zero]
+  exact Submodule.finrank_lt_finrank_of_lt strict
+
+/-- A nonzero left annihilator forces every step to have dimension at least N+1. -/
+theorem card_lt_finrank_of_leftKill_ne_bot (Φ : KrausChannel ι n n) (hK : leftKill Φ ≠ ⊥) (k : ℕ) :
+    Fintype.card n < finrank ℂ (iterZeroGap Φ k) :=
+  lt_of_le_of_lt (card_le_finrank_leftKill Φ hK) (finrank_leftKill_lt_of_ne_bot Φ hK k)
+
+/-- A nonzero left annihilator forces every step to have dimension greater than one. -/
+theorem one_lt_finrank_of_leftKill_ne_bot (Φ : KrausChannel ι n n) (hK : leftKill Φ ≠ ⊥) (k : ℕ) :
+    1 < finrank ℂ (iterZeroGap Φ k) := by
+  have pos := Nat.pos_of_ne_zero (fun h => hK (Submodule.finrank_eq_zero.mp h))
+  exact lt_of_le_of_lt pos (finrank_leftKill_lt_of_ne_bot Φ hK k)
+
+/-- The identity channel on three coordinates has zero left annihilator and dimension nine at
+every step. A terminal dimension above one therefore does not imply a nonzero annihilator. -/
+theorem id_three_leftKill_and_finrank :
+    leftKill (KrausChannel.id (Fin 3)) = ⊥ ∧
+      ∀ k, finrank ℂ (iterZeroGap (KrausChannel.id (Fin 3)) k) = 9 := by
+  let Φ := KrausChannel.id (Fin 3)
+  have hadj (X : Matrix (Fin 3) (Fin 3) ℂ) : Φ.adjoint X = X := by
+    simp [Φ, KrausChannel.adjoint, KrausChannel.id]
+  refine ⟨(leftKill_eq_bot_iff Φ).mpr (fun X _ h => (hadj X).symm.trans h), ?_⟩
+  have e : iterZeroGap Φ 1 = iterZeroGap Φ 0 := by
+    ext X
+    rw [mem_iterZeroGap_succ]
+    simp [gap, gapOf, hadj, iterZeroGap]
+  intro k
+  change finrank ℂ (iterZeroGap Φ k) = 9
+  rw [iterZeroGap_eq_of_succ_eq Φ e k (Nat.zero_le k)]
+  change finrank ℂ (⊤ : Submodule ℂ (Matrix (Fin 3) (Fin 3) ℂ)) = 9
+  simp [Module.finrank_matrix]
+
+/-- **Where the dual map kills something on the first step, the chain is constant from step
+`(N - 1)²`**, `N = card n`: a needed step `k + 1` has `k + N + 1 ≤ dim (iterZeroGap Φ 1)`, and a
+first step that is not everything has dimension at most `N² - N + 1`
+(`finrank_le_of_ne_top_matrix`). Premise: `leftKill Φ ≠ ⊥`; no premise on `N`. Compare `N² - N`
+with no premise (`iterZeroGap_stable_from_sq_sub_card`). -/
+theorem iterZeroGap_stable_from_pred_sq_of_leftKill_ne_bot (Φ : KrausChannel ι n n)
+    (hK : leftKill Φ ≠ ⊥) :
+    ∀ m, (Fintype.card n - 1) ^ 2 ≤ m →
+      iterZeroGap Φ m = iterZeroGap Φ ((Fintype.card n - 1) ^ 2) := by
+  refine iterZeroGap_eq_of_succ_eq Φ ?_
+  by_contra h
+  have h1 := step_add_card_lt_of_leftKill_ne_bot Φ hK h
+  have hstep1 : iterZeroGap Φ 1 ≠ iterZeroGap Φ 0 := iterZeroGap_succ_ne_of_le Φ h (Nat.zero_le _)
+  have hne : zeroGap Φ ≠ ⊤ := fun htop => hstep1 (by rw [iterZeroGap_one, htop]; rfl)
+  have hle := finrank_le_of_ne_top_matrix hne
+  have hRdim : finrank ℂ (zeroGap Φ) = finrank ℂ (iterZeroGap Φ 1) := by
+    rw [iterZeroGap_one, Subalgebra.finrank_toSubmodule]
+  rw [hRdim] at hle
+  rcases Nat.eq_zero_or_pos (Fintype.card n) with h0 | hpos
+  · have hall : finrank ℂ (iterZeroGap Φ 1) ≤ Fintype.card n * Fintype.card n := by
+      have h2 := Submodule.finrank_le (iterZeroGap Φ 1)
+      rwa [Module.finrank_matrix, Module.finrank_self, mul_one] at h2
+    rw [h0] at hall
+    have hd0 : finrank ℂ (iterZeroGap Φ 1) = 0 := by simpa using hall
+    omega
+  · obtain ⟨M, hM⟩ : ∃ M, Fintype.card n = M + 1 := ⟨Fintype.card n - 1, by omega⟩
+    have e1 : (Fintype.card n - 1) ^ 2 = M * M := by rw [hM, Nat.add_sub_cancel, sq]
+    have e2 : Fintype.card n ^ 2 - Fintype.card n + 1 = M * M + M + 1 := by
+      rw [hM]
+      have h3 : (M + 1) ^ 2 = M * M + M + (M + 1) := by ring
+      omega
+    rw [e1, hM] at h1
+    rw [e2] at hle
+    omega
+
+/-- **Where the dual map kills something on the first step and `N ≥ 3`, the chain is constant from
+step `(N - 1)² - 1`**, `N = card n`: as above, and a first step of dimension exactly `N² - N + 1`
+is followed by an equal one (`iterZeroGap_two_eq_one_of_finrank`). Premises: `leftKill Φ ≠ ⊥` and
+`3 ≤ N`. At `N = 3` this is step 3. -/
+theorem iterZeroGap_stable_from_pred_sq_sub_one_of_leftKill_ne_bot (Φ : KrausChannel ι n n)
+    (hK : leftKill Φ ≠ ⊥) (hn : 3 ≤ Fintype.card n) :
+    ∀ m, (Fintype.card n - 1) ^ 2 - 1 ≤ m →
+      iterZeroGap Φ m = iterZeroGap Φ ((Fintype.card n - 1) ^ 2 - 1) := by
+  refine iterZeroGap_eq_of_succ_eq Φ ?_
+  by_contra h
+  obtain ⟨M, hM⟩ : ∃ M, Fintype.card n = M + 3 := ⟨Fintype.card n - 3, by omega⟩
+  have ek : (Fintype.card n - 1) ^ 2 - 1 = M * M + 4 * M + 3 := by
+    rw [hM]
+    have h1 : M + 3 - 1 = M + 2 := by omega
+    have h2 : (M + 2) ^ 2 = M * M + 4 * M + 4 := by ring
+    rw [h1, h2]
+    omega
+  rw [ek] at h
+  have h1 := step_add_card_lt_of_leftKill_ne_bot Φ hK h
+  have hstep1 : iterZeroGap Φ 1 ≠ iterZeroGap Φ 0 := iterZeroGap_succ_ne_of_le Φ h (Nat.zero_le _)
+  have hstep2 : iterZeroGap Φ 2 ≠ iterZeroGap Φ 1 := iterZeroGap_succ_ne_of_le Φ h (by omega)
+  have hne : zeroGap Φ ≠ ⊤ := fun htop => hstep1 (by rw [iterZeroGap_one, htop]; rfl)
+  have hle := finrank_le_of_ne_top_matrix hne
+  have hRdim : finrank ℂ (zeroGap Φ) = finrank ℂ (iterZeroGap Φ 1) := by
+    rw [iterZeroGap_one, Subalgebra.finrank_toSubmodule]
+  have e2 : Fintype.card n ^ 2 - Fintype.card n + 1 = M * M + 5 * M + 7 := by
+    rw [hM]
+    have h3 : (M + 3) ^ 2 = M * M + 5 * M + 6 + (M + 3) := by ring
+    omega
+  have e3 : Fintype.card n * Fintype.card n = M * M + 6 * M + 9 := by
+    rw [hM]
+    ring
+  rw [e2] at hle
+  rw [hM] at h1
+  refine hstep2 (iterZeroGap_two_eq_one_of_finrank Φ ?_ (by omega))
+  rw [e3, hM]
+  omega
+
+end Kernel
+
+/-! ## 6. At `N = 3`: from 6 to 5 given one statement about subalgebras, and a wall -/
+
+section ThreeFromAbove
+
+/-- Premise `hR` says every 6-dimensional subalgebra of `3 × 3` complex
+matrices contains a nonzero left ideal `{X * Q}` of all matrices. Then every channel on `Fin 3` has
+its chain constant from step 5. (A first step of dimension 7 stops the chain at once,
+`iterZeroGap_two_eq_one_of_finrank`; one of dimension 6 is constant from step 3 by `hR` and
+`step_add_card_lt_of_left_ideal`; one of dimension at most 5 is constant from step 5 by counting.)
+The premise is discharged below by `exists_left_ideal_of_finrank_six`. -/
+theorem fin_three_stable_from_five_of_left_ideal
+    (hR : ∀ R : Subalgebra ℂ (Matrix (Fin 3) (Fin 3) ℂ), finrank ℂ R = 6 →
+      ∃ Q : Matrix (Fin 3) (Fin 3) ℂ, Q ≠ 0 ∧ ∀ X, X * Q ∈ R)
+    {ι : Type*} [Fintype ι] (Φ : KrausChannel ι (Fin 3) (Fin 3)) :
+    ∀ k, 5 ≤ k → iterZeroGap Φ k = iterZeroGap Φ 5 := by
+  refine iterZeroGap_eq_of_succ_eq Φ ?_
+  by_contra h
+  have hstep1 : iterZeroGap Φ 1 ≠ iterZeroGap Φ 0 := iterZeroGap_succ_ne_of_le Φ h (by omega)
+  have hstep2 : iterZeroGap Φ 2 ≠ iterZeroGap Φ 1 := iterZeroGap_succ_ne_of_le Φ h (by omega)
+  have hRdim : finrank ℂ (zeroGap Φ) = finrank ℂ (iterZeroGap Φ 1) := by
+    rw [iterZeroGap_one, Subalgebra.finrank_toSubmodule]
+  have hne : zeroGap Φ ≠ ⊤ := fun htop => hstep1 (by rw [iterZeroGap_one, htop]; rfl)
+  have hle := finrank_le_of_ne_top_matrix hne
+  norm_num [Fintype.card_fin] at hle
+  have h7 : finrank ℂ (zeroGap Φ) ≠ 7 := fun e =>
+    hstep2 (iterZeroGap_two_eq_one_of_finrank Φ (by simp [e]) (by simp))
+  have h6 := step_add_finrank_lt Φ ⊥ (fun X hX => by
+    rw [(Submodule.mem_bot ℂ).mp hX]
+    exact ⟨gap_zero Φ, adjoint_zero Φ⟩) h
+  rw [finrank_bot] at h6
+  obtain ⟨Q, hQ, hXQ⟩ := hR (zeroGap Φ) (by omega)
+  have h9 := step_add_card_lt_of_left_ideal Φ hQ hXQ h
+  rw [Fintype.card_fin] at h9
+  omega
+
+/-- **Wall: `Q ≠ 0` is needed in `step_add_card_lt_of_left_ideal`.** Without it the statement
+fails on `Fin 3`: with `Q = 0` every `X * Q` has zero gap, `stairChannel 1` needs step 4, and
+`3 + 3 + 1 ≤ dim (iterZeroGap Φ 1)` would make the first step 7-dimensional, after which step 2
+equals step 1 (`iterZeroGap_two_eq_one_of_finrank`). -/
+theorem step_add_card_lt_needs_ne_zero :
+    ¬ ∀ (Φ : KrausChannel (Fin 2) (Fin 3) (Fin 3)) (Q : Matrix (Fin 3) (Fin 3) ℂ) (k : ℕ),
+      (∀ X : Matrix (Fin 3) (Fin 3) ℂ, X * Q ∈ zeroGap Φ) →
+        iterZeroGap Φ (k + 1) ≠ iterZeroGap Φ k →
+          k + Fintype.card (Fin 3) + 1 ≤ finrank ℂ (iterZeroGap Φ 1) := by
+  intro H
+  have h := H (stairChannel 1) 0 3 (fun X => by rw [Matrix.mul_zero]; exact zero_mem _)
+    (stairChannel_iterZeroGap_ne 1)
+  have hs1 : iterZeroGap (stairChannel 1) 1 ≠ iterZeroGap (stairChannel 1) 0 :=
+    stairChannel_strict 1 (by omega)
+  have hs2 : iterZeroGap (stairChannel 1) 2 ≠ iterZeroGap (stairChannel 1) 1 :=
+    stairChannel_strict 1 (by omega)
+  have hne : zeroGap (stairChannel 1) ≠ ⊤ := fun htop =>
+    hs1 (by rw [iterZeroGap_one, htop]; rfl)
+  have hle := finrank_le_of_ne_top_matrix hne
+  norm_num [Fintype.card_fin] at hle
+  have hRdim : finrank ℂ (zeroGap (stairChannel 1)) =
+      finrank ℂ (iterZeroGap (stairChannel 1) 1) := by
+    rw [iterZeroGap_one, Subalgebra.finrank_toSubmodule]
+  rw [Fintype.card_fin] at h
+  have h7 : finrank ℂ (zeroGap (stairChannel 1)) = 7 := by
+    refine le_antisymm hle ?_
+    rw [hRdim]
+    exact h
+  exact hs2 (iterZeroGap_two_eq_one_of_finrank (stairChannel 1) (by simp [h7]) (by simp))
+
+/-- **At `N = 3`, where the dual map kills something on the first step, the chain is constant from
+step 3.** Premise: `leftKill Φ ≠ ⊥`. No premise about subalgebras. -/
+theorem fin_three_stable_from_three_of_leftKill_ne_bot {ι : Type*} [Fintype ι]
+    (Φ : KrausChannel ι (Fin 3) (Fin 3)) (hK : leftKill Φ ≠ ⊥) :
+    ∀ k, 3 ≤ k → iterZeroGap Φ k = iterZeroGap Φ 3 := by
+  have h := iterZeroGap_stable_from_pred_sq_sub_one_of_leftKill_ne_bot Φ hK
+    (by rw [Fintype.card_fin])
+  rw [Fintype.card_fin] at h
+  exact h
+
+/-- **At `N = 3` a channel that needs step 4 has a dual map injective on the first step**
+(`leftKill Φ = ⊥`), and its first step has dimension 4, 5 or 6. -/
+theorem fin_three_of_step_four_needed {ι : Type*} [Fintype ι]
+    (Φ : KrausChannel ι (Fin 3) (Fin 3)) (h : iterZeroGap Φ 4 ≠ iterZeroGap Φ 3) :
+    leftKill Φ = ⊥ ∧ 4 ≤ finrank ℂ (iterZeroGap Φ 1) ∧ finrank ℂ (iterZeroGap Φ 1) ≤ 6 := by
+  refine ⟨?_, ?_, ?_⟩
+  · by_contra hK
+    exact h (fin_three_stable_from_three_of_leftKill_ne_bot Φ hK 4 (by norm_num))
+  · have h6 := step_add_finrank_lt Φ ⊥ (fun X hX => by
+      rw [(Submodule.mem_bot ℂ).mp hX]
+      exact ⟨gap_zero Φ, adjoint_zero Φ⟩) h
+    rw [finrank_bot] at h6
+    omega
+  · have hstep1 : iterZeroGap Φ 1 ≠ iterZeroGap Φ 0 := iterZeroGap_succ_ne_of_le Φ h (by omega)
+    have hstep2 : iterZeroGap Φ 2 ≠ iterZeroGap Φ 1 := iterZeroGap_succ_ne_of_le Φ h (by omega)
+    have hRdim : finrank ℂ (zeroGap Φ) = finrank ℂ (iterZeroGap Φ 1) := by
+      rw [iterZeroGap_one, Subalgebra.finrank_toSubmodule]
+    have hne : zeroGap Φ ≠ ⊤ := fun htop => hstep1 (by rw [iterZeroGap_one, htop]; rfl)
+    have hle := finrank_le_of_ne_top_matrix hne
+    norm_num [Fintype.card_fin] at hle
+    have h7 : finrank ℂ (zeroGap Φ) ≠ 7 := fun e =>
+      hstep2 (iterZeroGap_two_eq_one_of_finrank Φ (by simp [e]) (by simp))
+    omega
+
+/-- If steps 5 and 4 differ, the dual map is injective on step 1 and its dimension is 5 or 6.
+The sharper profile below excludes dimension 6. -/
+theorem fin_three_of_step_five_needed {ι : Type*} [Fintype ι]
+    (Φ : KrausChannel ι (Fin 3) (Fin 3)) (h : iterZeroGap Φ 5 ≠ iterZeroGap Φ 4) :
+    leftKill Φ = ⊥ ∧
+      (finrank ℂ (iterZeroGap Φ 1) = 5 ∨ finrank ℂ (iterZeroGap Φ 1) = 6) := by
+  have h4 : iterZeroGap Φ 4 ≠ iterZeroGap Φ 3 := iterZeroGap_succ_ne_of_le Φ h (by omega)
+  obtain ⟨hK, -, h6⟩ := fin_three_of_step_four_needed Φ h4
+  refine ⟨hK, ?_⟩
+  have h5 := step_add_finrank_lt Φ ⊥ (fun X hX => by
+    rw [(Submodule.mem_bot ℂ).mp hX]
+    exact ⟨gap_zero Φ, adjoint_zero Φ⟩) h
+  rw [finrank_bot] at h5
+  omega
+
+end ThreeFromAbove
+
+/-! ## 7. The least step as a number -/
+
+section LeastStep
+
+/-- The same Kraus operators listed along an equivalence of index types. -/
+noncomputable def reindex {ι κ n : Type*} [Fintype ι] [Fintype κ] [Fintype n] [DecidableEq n]
+    (e : ι ≃ κ) (Φ : KrausChannel ι n n) : KrausChannel κ n n where
+  kraus := fun j => Φ.kraus (e.symm j)
+  tp := by
+    rw [← Φ.tp]
+    exact Equiv.sum_comp e.symm fun i => (Φ.kraus i)ᴴ * Φ.kraus i
+
+theorem reindex_adjoint {ι κ n : Type*} [Fintype ι] [Fintype κ] [Fintype n] [DecidableEq n]
+    (e : ι ≃ κ) (Φ : KrausChannel ι n n) (Y : Matrix n n ℂ) :
+    (reindex e Φ).adjoint Y = Φ.adjoint Y :=
+  Equiv.sum_comp e.symm fun i => (Φ.kraus i)ᴴ * Y * Φ.kraus i
+
+/-- **The chain depends on the channel only through its dual map.** -/
+theorem iterZeroGap_congr_adjoint {ι κ n : Type*} [Fintype ι] [Fintype κ] [Fintype n]
+    [DecidableEq n] (Φ : KrausChannel ι n n) (Ψ : KrausChannel κ n n)
+    (h : ∀ Y, Ψ.adjoint Y = Φ.adjoint Y) (k : ℕ) : iterZeroGap Ψ k = iterZeroGap Φ k := by
+  have hf : Ψ.adjoint = Φ.adjoint := funext h
+  ext A
+  rw [mem_iterZeroGap_iff_forall, mem_iterZeroGap_iff_forall]
+  simp only [gap, hf]
+
+/-- The steps `L` from which the chain of every Kraus channel on `Fin N` (Kraus index a finite
+type in `Type`) is constant. -/
+def stableSteps (N : ℕ) : Set ℕ :=
+  {L | ∀ (ι : Type) [Fintype ι] (Φ : KrausChannel ι (Fin N) (Fin N)),
+    ∀ k, L ≤ k → iterZeroGap Φ k = iterZeroGap Φ L}
+
+/-- **`L(N)` of the module head**: the least step from which the chain `iterZeroGap Φ k` of every
+Kraus channel on `Fin N` is constant. The set is not empty (`sq_sub_mem_stableSteps`), so this
+infimum is its least member (`stabilizationStep_mem`), and Kraus index types in any universe are
+covered (`iterZeroGap_stable_from_stabilizationStep`). -/
+noncomputable def stabilizationStep (N : ℕ) : ℕ := sInf (stableSteps N)
+
+theorem sq_sub_mem_stableSteps (N : ℕ) : N ^ 2 - N ∈ stableSteps N := fun ι _ Φ => by
+  have h := iterZeroGap_stable_from_sq_sub_card Φ
+  rwa [Fintype.card_fin] at h
+
+theorem stabilizationStep_mem (N : ℕ) : stabilizationStep N ∈ stableSteps N :=
+  Nat.sInf_mem ⟨_, sq_sub_mem_stableSteps N⟩
+
+theorem stabilizationStep_le {N L : ℕ} (h : L ∈ stableSteps N) : stabilizationStep N ≤ L :=
+  Nat.sInf_le h
+
+/-- **Every chain on `Fin N` is constant from step `stabilizationStep N`**, for a Kraus index in
+any universe. -/
+theorem iterZeroGap_stable_from_stabilizationStep {N : ℕ} {ι : Type*} [Fintype ι]
+    (Φ : KrausChannel ι (Fin N) (Fin N)) :
+    ∀ k, stabilizationStep N ≤ k → iterZeroGap Φ k = iterZeroGap Φ (stabilizationStep N) := by
+  intro k hk
+  have h := stabilizationStep_mem N (Fin (Fintype.card ι)) (reindex (Fintype.equivFin ι) Φ) k hk
+  rwa [iterZeroGap_congr_adjoint Φ _ (reindex_adjoint _ Φ),
+    iterZeroGap_congr_adjoint Φ _ (reindex_adjoint _ Φ)] at h
+
+/-- **A needed step bounds `stabilizationStep` from below**: if some channel on `Fin N` (Kraus
+index in any universe) has `iterZeroGap Φ (k + 1) ≠ iterZeroGap Φ k`, then
+`k + 1 ≤ stabilizationStep N`. -/
+theorem succ_le_stabilizationStep {N : ℕ} {ι : Type*} [Fintype ι]
+    (Φ : KrausChannel ι (Fin N) (Fin N)) {k : ℕ}
+    (h : iterZeroGap Φ (k + 1) ≠ iterZeroGap Φ k) : k + 1 ≤ stabilizationStep N := by
+  by_contra hlt
+  have hs := iterZeroGap_stable_from_stabilizationStep Φ
+  exact h ((hs (k + 1) (by omega)).trans (hs k (by omega)).symm)
+
+/-- **`stabilizationStep N ≤ L` exactly when every chain on `Fin N` with Kraus index in `Type` is constant from step `L`.** -/
+theorem stabilizationStep_le_iff {N L : ℕ} : stabilizationStep N ≤ L ↔ L ∈ stableSteps N := by
+  refine ⟨fun hL ι _ Φ k hk => ?_, stabilizationStep_le⟩
+  have hs := stabilizationStep_mem N ι Φ
+  exact (hs k (hL.trans hk)).trans (hs L hL).symm
+
+/-- **`2 N - 2 ≤ L(N) ≤ N² - N` for every `N = m + 2 ≥ 2`**, for the least step defined over Kraus indices in `Type`
+(and extended to every universe by `iterZeroGap_stable_from_stabilizationStep`). Bounded below by the staircase channel (`stairChannel_iterZeroGap_ne`), above by
+row OE's `iterZeroGap_stable_from_sq_sub_card`. -/
+theorem stabilizationStep_between (m : ℕ) :
+    2 * (m + 2) - 2 ≤ stabilizationStep (m + 2) ∧
+      stabilizationStep (m + 2) ≤ (m + 2) ^ 2 - (m + 2) := by
+  refine ⟨?_, stabilizationStep_le (sq_sub_mem_stableSteps _)⟩
+  have h := succ_le_stabilizationStep (stairChannel m) (stairChannel_iterZeroGap_ne m)
+  omega
+
+/-- **`L(2) = 2`.** -/
+theorem stabilizationStep_two : stabilizationStep 2 = 2 := by
+  have h := stabilizationStep_between 0
+  norm_num at h
+  omega
+
+/-- **`6 ≤ L(4) ≤ 12`.** -/
+theorem stabilizationStep_four_between : 6 ≤ stabilizationStep 4 ∧ stabilizationStep 4 ≤ 12 := by
+  have h := stabilizationStep_between 2
+  norm_num at h
+  exact h
+
+end LeastStep
+
+/-! ## 8. Six-dimensional subalgebras of three-by-three matrices -/
+
+section SixDim
+
+local notation "M₃" => Matrix (Fin 3) (Fin 3) ℂ
+local notation "V₃" => Fin 3 → ℂ
+
+/-! ### Linear algebra around a plane of `ℂ³` -/
+
+/-- A plane of `ℂ³` and a vector outside it span everything. -/
+theorem sup_span_eq_top {P : Submodule ℂ V₃} (hP2 : finrank ℂ P = 2) {v : V₃} (hv : v ∉ P) :
+    P ⊔ Submodule.span ℂ {v} = ⊤ := by
+  apply Submodule.eq_top_of_finrank_eq
+  have hlt : P < P ⊔ Submodule.span ℂ {v} := by
+    refine lt_of_le_of_ne le_sup_left fun e => hv ?_
+    rw [e]
+    exact Submodule.mem_sup_right (Submodule.mem_span_singleton_self v)
+  have h1 := Submodule.finrank_lt_finrank_of_lt hlt
+  have h2 := Submodule.finrank_le (P ⊔ Submodule.span ℂ {v})
+  rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h2 ⊢
+  omega
+
+/-- Every vector is a vector of the plane plus a multiple of a fixed vector outside it. -/
+theorem exists_decomp {P : Submodule ℂ V₃} (hP2 : finrank ℂ P = 2) {v : V₃} (hv : v ∉ P)
+    (u : V₃) : ∃ p ∈ P, ∃ c : ℂ, p + c • v = u := by
+  have hu : u ∈ P ⊔ Submodule.span ℂ {v} := by
+    rw [sup_span_eq_top hP2 hv]
+    exact Submodule.mem_top
+  obtain ⟨p, hp, z, hz, rfl⟩ := Submodule.mem_sup.mp hu
+  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hz
+  exact ⟨p, hp, c, rfl⟩
+
+/-- A matrix restricted to a subspace `P`, as a linear map of the matrix. -/
+noncomputable def restrictTo (P : Submodule ℂ V₃) : M₃ →ₗ[ℂ] (P →ₗ[ℂ] V₃) where
+  toFun X := Matrix.toLin' X ∘ₗ P.subtype
+  map_add' X Y := LinearMap.ext fun w => by simp
+  map_smul' c X := LinearMap.ext fun w => by simp
+
+theorem mem_ker_restrictTo {P : Submodule ℂ V₃} {X : M₃} :
+    X ∈ LinearMap.ker (restrictTo P) ↔ ∀ x ∈ P, X *ᵥ x = 0 := by
+  rw [LinearMap.mem_ker]
+  constructor
+  · intro h x hx
+    have h1 : Matrix.toLin' X x = 0 := LinearMap.congr_fun h ⟨x, hx⟩
+    rwa [Matrix.toLin'_apply] at h1
+  · intro h
+    refine LinearMap.ext fun w => ?_
+    show Matrix.toLin' X (w : V₃) = 0
+    rw [Matrix.toLin'_apply]
+    exact h w w.2
+
+theorem restrictTo_surjective (P : Submodule ℂ V₃) : Function.Surjective (restrictTo P) := by
+  intro g
+  obtain ⟨p, hp⟩ := P.subtype.exists_leftInverse_of_injective P.ker_subtype
+  refine ⟨LinearMap.toMatrix' (g ∘ₗ p), LinearMap.ext fun w => ?_⟩
+  have h1 : p (w : V₃) = w := LinearMap.congr_fun hp w
+  show Matrix.toLin' (LinearMap.toMatrix' (g ∘ₗ p)) (w : V₃) = g w
+  rw [Matrix.toLin'_toMatrix']
+  show g (p (w : V₃)) = g w
+  rw [h1]
+
+/-- **The matrices killing a subspace `P` of `ℂ³`** have dimension `9 - 3 dim P`. -/
+theorem finrank_ker_restrictTo (P : Submodule ℂ V₃) :
+    finrank ℂ (LinearMap.ker (restrictTo P)) + finrank ℂ P * 3 = 9 := by
+  have hrn := LinearMap.finrank_range_add_finrank_ker (restrictTo P)
+  have hH : finrank ℂ (P →ₗ[ℂ] V₃) = finrank ℂ P * finrank ℂ V₃ :=
+    Module.finrank_linearMap (R := ℂ) (S := ℂ) (M := P) (N := V₃)
+  rw [LinearMap.range_eq_top.mpr (restrictTo_surjective P), finrank_top, hH,
+    Module.finrank_fintype_fun_eq_card, Module.finrank_matrix, Module.finrank_self, mul_one,
+    Fintype.card_fin] at hrn
+  omega
+
+/-- A matrix applied to a fixed vector, as a linear map of the matrix. -/
+noncomputable def evalAt (v : V₃) : M₃ →ₗ[ℂ] V₃ where
+  toFun X := X *ᵥ v
+  map_add' X Y := Matrix.add_mulVec X Y v
+  map_smul' c X := by
+    rw [RingHom.id_apply]
+    exact Matrix.smul_mulVec c X v
+
+/-- In a subspace, a nonzero vector is sent to any vector by some linear map of the subspace. -/
+theorem exists_end_apply_eq {P : Submodule ℂ V₃} {x : P} (hx : x ≠ 0) (z : P) :
+    ∃ T : Module.End ℂ P, T x = z := by
+  have hx' : x ∉ (⊥ : Submodule ℂ P) := fun h => hx ((Submodule.mem_bot ℂ).mp h)
+  obtain ⟨f, hf, -⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hx' inferInstance
+  refine ⟨(f x)⁻¹ • f.smulRight z, ?_⟩
+  rw [LinearMap.smul_apply, LinearMap.smulRight_apply, smul_smul, inv_mul_cancel₀ hf, one_smul]
+
+/-- On a plane there are two linear maps of square `0` whose anticommutator is `1`. -/
+theorem exists_nilpotent_pair {P : Submodule ℂ V₃} (hP2 : finrank ℂ P = 2) :
+    ∃ T1 T2 : Module.End ℂ P, T1 * T1 = 0 ∧ T2 * T2 = 0 ∧ T1 * T2 + T2 * T1 = 1 := by
+  let b := Module.finBasisOfFinrankEq ℂ P hP2
+  let e := Matrix.toLinAlgEquiv b
+  have h11 : (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) * !![0, 1; 0, 0] = 0 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  have h22 : (!![0, 0; 1, 0] : Matrix (Fin 2) (Fin 2) ℂ) * !![0, 0; 1, 0] = 0 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  have h12 : (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) ℂ) * !![0, 0; 1, 0] +
+      !![0, 0; 1, 0] * !![0, 1; 0, 0] = 1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+  refine ⟨e !![0, 1; 0, 0], e !![0, 0; 1, 0], ?_, ?_, ?_⟩
+  · rw [← map_mul e, h11, map_zero]
+  · rw [← map_mul e, h22, map_zero]
+  · rw [← map_mul e, ← map_mul e, ← map_add e, h12, map_one]
+
+/-! ### A subalgebra keeping a plane, restricted to it -/
+
+/-- A subalgebra `R` keeping `P`, restricted to `P`: the linear map. -/
+noncomputable def restrLin (R : Subalgebra ℂ M₃) (P : Submodule ℂ V₃)
+    (hP : ∀ A ∈ R, ∀ x ∈ P, A *ᵥ x ∈ P) : R →ₗ[ℂ] Module.End ℂ P where
+  toFun := fun A => (Matrix.toLin' (A : M₃)).restrict fun x hx => by
+    rw [Matrix.toLin'_apply]
+    exact hP A A.2 x hx
+  map_add' := fun A B => LinearMap.ext fun x => Subtype.ext (by
+    show Matrix.toLin' ((A : M₃) + (B : M₃)) (x : V₃) =
+      Matrix.toLin' (A : M₃) (x : V₃) + Matrix.toLin' (B : M₃) (x : V₃)
+    rw [map_add, LinearMap.add_apply])
+  map_smul' := fun c A => LinearMap.ext fun x => Subtype.ext (by
+    show Matrix.toLin' (c • (A : M₃)) (x : V₃) = c • Matrix.toLin' (A : M₃) (x : V₃)
+    rw [map_smul, LinearMap.smul_apply])
+
+theorem restrLin_coe (R : Subalgebra ℂ M₃) (P : Submodule ℂ V₃)
+    (hP : ∀ A ∈ R, ∀ x ∈ P, A *ᵥ x ∈ P) (A : R) (x : P) :
+    ((restrLin R P hP A x : P) : V₃) = (A : M₃) *ᵥ (x : V₃) := by
+  show Matrix.toLin' (A : M₃) (x : V₃) = _
+  rw [Matrix.toLin'_apply]
+
+/-- **A subalgebra `R` keeping `P`, restricted to `P`**: an algebra map to the linear maps of
+`P`. -/
+noncomputable def restrHom (R : Subalgebra ℂ M₃) (P : Submodule ℂ V₃)
+    (hP : ∀ A ∈ R, ∀ x ∈ P, A *ᵥ x ∈ P) : R →ₐ[ℂ] Module.End ℂ P :=
+  AlgHom.ofLinearMap (restrLin R P hP)
+    (LinearMap.ext fun x => Subtype.ext (by
+      rw [restrLin_coe]
+      show (1 : M₃) *ᵥ (x : V₃) = x
+      rw [Matrix.one_mulVec]))
+    (fun A B => LinearMap.ext fun x => Subtype.ext (by
+      rw [restrLin_coe]
+      show ((A : M₃) * (B : M₃)) *ᵥ (x : V₃) =
+        ((restrLin R P hP A (restrLin R P hP B x) : P) : V₃)
+      rw [restrLin_coe, restrLin_coe, Matrix.mulVec_mulVec]))
+
+theorem restrHom_coe (R : Subalgebra ℂ M₃) (P : Submodule ℂ V₃)
+    (hP : ∀ A ∈ R, ∀ x ∈ P, A *ᵥ x ∈ P) (A : R) (x : P) :
+    ((restrHom R P hP A x : P) : V₃) = (A : M₃) *ᵥ (x : V₃) :=
+  restrLin_coe R P hP A x
+
+/-- The matrices of `R` whose restriction to `P` is `0`. -/
+noncomputable def killIn (R : Subalgebra ℂ M₃) (P : Submodule ℂ V₃)
+    (hP : ∀ A ∈ R, ∀ x ∈ P, A *ᵥ x ∈ P) : Submodule ℂ M₃ :=
+  (LinearMap.ker (restrHom R P hP).toLinearMap).map R.val.toLinearMap
+
+theorem mem_killIn {R : Subalgebra ℂ M₃} {P : Submodule ℂ V₃}
+    {hP : ∀ A ∈ R, ∀ x ∈ P, A *ᵥ x ∈ P} {X : M₃} :
+    X ∈ killIn R P hP ↔ ∃ A : R, restrHom R P hP A = 0 ∧ (A : M₃) = X := by
+  constructor
+  · intro h
+    obtain ⟨A, hA, hAX⟩ := Submodule.mem_map.mp h
+    exact ⟨A, LinearMap.mem_ker.mp hA, hAX⟩
+  · rintro ⟨A, hA, hAX⟩
+    exact Submodule.mem_map.mpr ⟨A, LinearMap.mem_ker.mpr hA, hAX⟩
+
+theorem finrank_killIn (R : Subalgebra ℂ M₃) (P : Submodule ℂ V₃)
+    (hP : ∀ A ∈ R, ∀ x ∈ P, A *ᵥ x ∈ P) :
+    finrank ℂ (killIn R P hP) = finrank ℂ (LinearMap.ker (restrHom R P hP).toLinearMap) :=
+  (LinearEquiv.finrank_eq
+    (Submodule.equivMapOfInjective R.val.toLinearMap Subtype.val_injective _)).symm
+
+theorem killIn_kills {R : Subalgebra ℂ M₃} {P : Submodule ℂ V₃}
+    {hP : ∀ A ∈ R, ∀ x ∈ P, A *ᵥ x ∈ P} {X : M₃} (hX : X ∈ killIn R P hP) :
+    ∀ x ∈ P, X *ᵥ x = 0 := by
+  intro x hx
+  obtain ⟨A, hA, rfl⟩ := mem_killIn.mp hX
+  have h1 : (((restrHom R P hP A) ⟨x, hx⟩ : P) : V₃) = (A : M₃) *ᵥ x :=
+    restrHom_coe R P hP A ⟨x, hx⟩
+  rw [hA] at h1
+  rw [← h1]
+  rfl
+
+theorem finrank_range_restrHom (R : Subalgebra ℂ M₃) (P : Submodule ℂ V₃)
+    (hP : ∀ A ∈ R, ∀ x ∈ P, A *ᵥ x ∈ P) :
+    finrank ℂ (LinearMap.range (restrHom R P hP).toLinearMap) =
+      finrank ℂ (restrHom R P hP).range := by
+  have e : LinearMap.range (restrHom R P hP).toLinearMap =
+      Subalgebra.toSubmodule (restrHom R P hP).range := by
+    ext T
+    simp only [LinearMap.mem_range, Subalgebra.mem_toSubmodule, AlgHom.mem_range,
+      AlgHom.toLinearMap_apply]
+  rw [e, Subalgebra.finrank_toSubmodule]
+
+/-- **A 6-dimensional subalgebra keeping a plane is not everything on the plane.** If `R` has
+dimension 6 and keeps the plane `P`, the restrictions of `R` to `P` are not all linear maps of
+`P`. (If they were: the kernel of the restriction has dimension 2; its matrices map into `P`, or
+else their values at one vector would fill `ℂ³`; so `A ↦` the action of `A` on `ℂ³ / P` would be a
+character of all `2 × 2` matrices, and two matrices of square `0` with anticommutator `1` refute
+that.) -/
+theorem restrHom_range_ne_top {R : Subalgebra ℂ M₃} (hdim : finrank ℂ R = 6)
+    {P : Submodule ℂ V₃} (hP2 : finrank ℂ P = 2) (hP : ∀ A ∈ R, ∀ x ∈ P, A *ᵥ x ∈ P) :
+    (restrHom R P hP).range ≠ ⊤ := by
+  intro htop
+  have hsurj : ∀ T : Module.End ℂ P, ∃ A : R, restrHom R P hP A = T := fun T =>
+    (restrHom R P hP).mem_range.mp (by rw [htop]; exact Algebra.mem_top)
+  -- the kernel has dimension 2
+  have hrn := LinearMap.finrank_range_add_finrank_ker (K := ℂ) (V := R)
+    (V₂ := Module.End ℂ P) (restrHom R P hP).toLinearMap
+  have hrange : finrank ℂ (LinearMap.range (restrHom R P hP).toLinearMap) = 4 := by
+    have e : LinearMap.range (restrHom R P hP).toLinearMap = ⊤ :=
+      LinearMap.range_eq_top.mpr fun T => hsurj T
+    have hE : finrank ℂ (Module.End ℂ P) = finrank ℂ P * finrank ℂ P :=
+      Module.finrank_linearMap (R := ℂ) (S := ℂ) (M := P) (N := P)
+    rw [e, finrank_top, hE, hP2]
+  rw [hrange, hdim] at hrn
+  have hK2 : finrank ℂ (killIn R P hP) = 2 := by
+    rw [finrank_killIn]
+    omega
+  -- the kernel maps into `P`
+  have hα : ∀ X ∈ killIn R P hP, ∀ v, X *ᵥ v ∈ P := by
+    intro X0 hX0 v0
+    by_contra hy
+    have hv0 : v0 ∉ P := fun h => hy (by rw [killIn_kills hX0 v0 h]; exact P.zero_mem)
+    obtain ⟨f, hfv, hfP⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hv0 inferInstance
+    have hfP' : ∀ p ∈ P, f p = 0 := fun p hp => by
+      have hm : f p ∈ P.map f := Submodule.mem_map_of_mem hp
+      rwa [hfP, Submodule.mem_bot] at hm
+    have hmemP : ∀ u : V₃, f u = 0 → u ∈ P := by
+      intro u hu
+      obtain ⟨p, hp, c, rfl⟩ := exists_decomp hP2 hv0 u
+      rw [map_add, map_smul, hfP' p hp, zero_add, smul_eq_mul] at hu
+      rcases mul_eq_zero.mp hu with h | h
+      · rw [h, zero_smul, add_zero]
+        exact hp
+      · exact absurd h hfv
+    let g : killIn R P hP →ₗ[ℂ] ℂ := (f ∘ₗ evalAt v0) ∘ₗ (killIn R P hP).subtype
+    have hg := LinearMap.finrank_range_add_finrank_ker g
+    have hr1 : finrank ℂ (LinearMap.range g) ≤ 1 := by
+      have h := Submodule.finrank_le (LinearMap.range g)
+      rwa [Module.finrank_self] at h
+    have hkg : LinearMap.ker g ≠ ⊥ := by
+      intro h
+      rw [h, finrank_bot, hK2] at hg
+      omega
+    obtain ⟨a, ha, ha0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hkg
+    have hfa : f ((a : M₃) *ᵥ v0) = 0 := LinearMap.mem_ker.mp ha
+    have hxP : (a : M₃) *ᵥ v0 ∈ P := hmemP _ hfa
+    have hx0 : (a : M₃) *ᵥ v0 ≠ 0 := by
+      intro h0
+      apply ha0
+      apply Subtype.ext
+      show (a : M₃) = 0
+      refine eq_zero_of_mulVec_eq_zero fun u => ?_
+      obtain ⟨p, hp, c, rfl⟩ := exists_decomp hP2 hv0 u
+      rw [Matrix.mulVec_add, Matrix.mulVec_smul, h0, smul_zero, add_zero]
+      exact killIn_kills a.2 p hp
+    obtain ⟨A1, hA1, hA1a⟩ := mem_killIn.mp a.2
+    have hJ : P ⊔ Submodule.span ℂ {X0 *ᵥ v0} ≤ (killIn R P hP).map (evalAt v0) := by
+      refine sup_le (fun z hz => ?_) ?_
+      · obtain ⟨T, hT⟩ := exists_end_apply_eq (x := ⟨(a : M₃) *ᵥ v0, hxP⟩)
+          (fun h => hx0 (congrArg Subtype.val h)) ⟨z, hz⟩
+        obtain ⟨B, hB⟩ := hsurj T
+        refine Submodule.mem_map.mpr ⟨(B : M₃) * (a : M₃), mem_killIn.mpr ⟨B * A1, ?_, ?_⟩, ?_⟩
+        · rw [map_mul, hA1, mul_zero]
+        · show (B : M₃) * (A1 : M₃) = (B : M₃) * (a : M₃)
+          rw [hA1a]
+        · show ((B : M₃) * (a : M₃)) *ᵥ v0 = z
+          rw [← Matrix.mulVec_mulVec]
+          have h1 : (((restrHom R P hP B) ⟨(a : M₃) *ᵥ v0, hxP⟩ : P) : V₃) =
+              (B : M₃) *ᵥ ((a : M₃) *ᵥ v0) := restrHom_coe R P hP B ⟨(a : M₃) *ᵥ v0, hxP⟩
+          rw [hB, hT] at h1
+          exact h1.symm
+      · rw [Submodule.span_singleton_le_iff_mem]
+        exact Submodule.mem_map.mpr ⟨X0, hX0, rfl⟩
+    have h3 : finrank ℂ ((killIn R P hP).map (evalAt v0)) ≤ 2 := by
+      have h := Submodule.finrank_map_le (evalAt v0) (killIn R P hP)
+      rwa [hK2] at h
+    rw [sup_span_eq_top hP2 hy] at hJ
+    have h4 := Submodule.finrank_mono hJ
+    rw [finrank_top, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h4
+    omega
+  -- a functional with kernel `P`
+  have hPtop : P ≠ ⊤ := by
+    intro h
+    rw [h, finrank_top, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at hP2
+    omega
+  obtain ⟨v1, -, hv1⟩ := SetLike.exists_of_lt (lt_top_iff_ne_top.mpr hPtop)
+  obtain ⟨f, hfv, hfP⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hv1 inferInstance
+  have hfP' : ∀ p ∈ P, f p = 0 := fun p hp => by
+    have hm : f p ∈ P.map f := Submodule.mem_map_of_mem hp
+    rwa [hfP, Submodule.mem_bot] at hm
+  -- a matrix of `R` whose square restricts to `0` acts as `0` on `ℂ³ / P`
+  have hsq : ∀ A : R, restrHom R P hP (A * A) = 0 → ∀ u, f ((A : M₃) *ᵥ u) = 0 := by
+    intro A hAA
+    have hc : f ((A : M₃) *ᵥ v1) = 0 := by
+      obtain ⟨p, hp, c, hpc⟩ := exists_decomp hP2 hv1 ((A : M₃) *ᵥ v1)
+      have h1 : f ((A : M₃) *ᵥ v1) = c * f v1 := by
+        rw [← hpc, map_add, map_smul, hfP' p hp, zero_add, smul_eq_mul]
+      have h2 : f ((A : M₃) *ᵥ (p + c • v1)) = 0 := by
+        rw [hpc, Matrix.mulVec_mulVec]
+        exact hfP' _ (hα _ (mem_killIn.mpr ⟨A * A, hAA, rfl⟩) v1)
+      rw [Matrix.mulVec_add, Matrix.mulVec_smul, map_add, map_smul,
+        hfP' _ (hP A A.2 p hp), zero_add, smul_eq_mul, h1] at h2
+      rw [h1]
+      rcases mul_eq_zero.mp h2 with h | h
+      · rw [h, zero_mul]
+      · exact h
+    intro u
+    obtain ⟨p, hp, c, rfl⟩ := exists_decomp hP2 hv1 u
+    rw [Matrix.mulVec_add, Matrix.mulVec_smul, map_add, map_smul, hfP' _ (hP A A.2 p hp), hc,
+      smul_zero, add_zero]
+  obtain ⟨T1, T2, h11, h22, h12⟩ := exists_nilpotent_pair hP2
+  obtain ⟨A, hA⟩ := hsurj T1
+  obtain ⟨B, hB⟩ := hsurj T2
+  have hfA := hsq A (by rw [map_mul, hA, h11])
+  have hfB := hsq B (by rw [map_mul, hB, h22])
+  have hN : restrHom R P hP (A * B + B * A - 1) = 0 := by
+    rw [map_sub, map_add, map_mul, map_mul, map_one, hA, hB, h12, sub_self]
+  have h5 := hfP' _ (hα _ (mem_killIn.mpr ⟨A * B + B * A - 1, hN, rfl⟩) v1)
+  have h6 : ((A * B + B * A - 1 : R) : M₃) *ᵥ v1 =
+      (A : M₃) *ᵥ ((B : M₃) *ᵥ v1) + (B : M₃) *ᵥ ((A : M₃) *ᵥ v1) - v1 := by
+    show ((A : M₃) * (B : M₃) + (B : M₃) * (A : M₃) - 1) *ᵥ v1 = _
+    rw [Matrix.sub_mulVec, Matrix.add_mulVec, Matrix.one_mulVec, Matrix.mulVec_mulVec,
+      Matrix.mulVec_mulVec]
+  rw [h6, map_sub, map_add, hfA, hfB, zero_add, zero_sub, neg_eq_zero] at h5
+  exact hfv h5
+
+/-- **A 6-dimensional subalgebra keeping a plane `P` contains every matrix killing `P`, and keeps
+a line of `P`.** Premises: `dim R = 6`, `dim P = 2`, every `A ∈ R` keeps `P`. -/
+theorem plane_case {R : Subalgebra ℂ M₃} (hdim : finrank ℂ R = 6) {P : Submodule ℂ V₃}
+    (hP2 : finrank ℂ P = 2) (hP : ∀ A ∈ R, ∀ x ∈ P, A *ᵥ x ∈ P) :
+    (∀ X : M₃, (∀ x ∈ P, X *ᵥ x = 0) → X ∈ R) ∧
+      ∃ x ∈ P, x ≠ 0 ∧ ∀ A ∈ R, ∃ c : ℂ, A *ᵥ x = c • x := by
+  have hS := restrHom_range_ne_top hdim hP2 hP
+  have h3 : finrank ℂ (restrHom R P hP).range ≤ 3 := by
+    have h := finrank_le_of_ne_top hS
+    rw [hP2] at h
+    norm_num at h
+    exact h
+  have hrn := LinearMap.finrank_range_add_finrank_ker (K := ℂ) (V := R)
+    (V₂ := Module.End ℂ P) (restrHom R P hP).toLinearMap
+  rw [finrank_range_restrHom, hdim, ← finrank_killIn] at hrn
+  have hk := finrank_ker_restrictTo P
+  rw [hP2] at hk
+  have hle : killIn R P hP ≤ LinearMap.ker (restrictTo P) := fun X hX =>
+    mem_ker_restrictTo.mpr (killIn_kills hX)
+  have heq : killIn R P hP = LinearMap.ker (restrictTo P) :=
+    Submodule.eq_of_le_of_finrank_le hle (by omega)
+  refine ⟨fun X hX => ?_, ?_⟩
+  · have hXk : X ∈ killIn R P hP := by
+      rw [heq]
+      exact mem_ker_restrictTo.mpr hX
+    obtain ⟨A, -, rfl⟩ := mem_killIn.mp hXk
+    exact A.2
+  · haveI : Nontrivial P := Module.nontrivial_of_finrank_pos (R := ℂ) (by rw [hP2]; norm_num)
+    obtain ⟨W, hb, ht, hW⟩ := exists_invariant_of_ne_top hS
+    have hW1 : finrank ℂ W = 1 := by
+      have h0 : 0 < finrank ℂ W :=
+        Nat.pos_of_ne_zero fun h => hb (Submodule.finrank_eq_zero.mp h)
+      have h1 := Submodule.finrank_lt ht
+      rw [hP2] at h1
+      omega
+    have hL1 : finrank ℂ (W.map P.subtype) = 1 := by
+      rw [← hW1]
+      exact (LinearEquiv.finrank_eq
+        (Submodule.equivMapOfInjective P.subtype Subtype.val_injective W)).symm
+    obtain ⟨v, hv, hspan⟩ := finrank_eq_one_iff'.mp hL1
+    obtain ⟨y, hyW, hyv⟩ := Submodule.mem_map.mp v.2
+    have hyv' : ((y : P) : V₃) = (v : V₃) := hyv
+    refine ⟨(v : V₃), ?_, fun h => hv (Subtype.ext h), fun A hA => ?_⟩
+    · rw [← hyv']
+      exact y.2
+    have hmem : restrHom R P hP ⟨A, hA⟩ y ∈ W :=
+      hW _ ((restrHom R P hP).mem_range.mpr ⟨⟨A, hA⟩, rfl⟩) _ hyW
+    have hmemL : A *ᵥ (v : V₃) ∈ W.map P.subtype := by
+      refine Submodule.mem_map.mpr ⟨_, hmem, ?_⟩
+      show ((restrHom R P hP ⟨A, hA⟩ y : P) : V₃) = A *ᵥ (v : V₃)
+      rw [restrHom_coe, hyv']
+    obtain ⟨c, hc⟩ := hspan ⟨_, hmemL⟩
+    exact ⟨c, (congrArg Subtype.val hc).symm⟩
+
+/-! ### Transposes: from a kept line to a kept plane -/
+
+/-- The transposes of the matrices of a subalgebra, a subalgebra. -/
+noncomputable def transposeSub (R : Subalgebra ℂ M₃) : Subalgebra ℂ M₃ where
+  carrier := {A | Aᵀ ∈ R}
+  mul_mem' := fun {A B} hA hB => by
+    show (A * B)ᵀ ∈ R
+    rw [Matrix.transpose_mul]
+    exact R.mul_mem hB hA
+  one_mem' := by
+    show (1 : M₃)ᵀ ∈ R
+    rw [Matrix.transpose_one]
+    exact R.one_mem
+  add_mem' := fun {A B} hA hB => by
+    show (A + B)ᵀ ∈ R
+    rw [Matrix.transpose_add]
+    exact R.add_mem hA hB
+  zero_mem' := by
+    show (0 : M₃)ᵀ ∈ R
+    rw [Matrix.transpose_zero]
+    exact R.zero_mem
+  algebraMap_mem' := fun c => by
+    show (algebraMap ℂ M₃ c)ᵀ ∈ R
+    rw [Algebra.algebraMap_eq_smul_one, Matrix.transpose_smul, Matrix.transpose_one]
+    exact R.smul_mem R.one_mem c
+
+theorem mem_transposeSub {R : Subalgebra ℂ M₃} {A : M₃} : A ∈ transposeSub R ↔ Aᵀ ∈ R := Iff.rfl
+
+/-- Transposing, as a linear equivalence from the transposed subalgebra. -/
+noncomputable def transposeSubEquiv (R : Subalgebra ℂ M₃) : transposeSub R ≃ₗ[ℂ] R where
+  toFun A := ⟨(A : M₃)ᵀ, A.2⟩
+  invFun B := ⟨(B : M₃)ᵀ, by
+    show ((B : M₃)ᵀ)ᵀ ∈ R
+    rw [Matrix.transpose_transpose]
+    exact B.2⟩
+  map_add' A B := Subtype.ext (Matrix.transpose_add _ _)
+  map_smul' c A := Subtype.ext (Matrix.transpose_smul _ _)
+  left_inv A := Subtype.ext (Matrix.transpose_transpose _)
+  right_inv B := Subtype.ext (Matrix.transpose_transpose _)
+
+theorem finrank_transposeSub (R : Subalgebra ℂ M₃) :
+    finrank ℂ (transposeSub R) = finrank ℂ R :=
+  LinearEquiv.finrank_eq (transposeSubEquiv R)
+
+/-- `u ↦ w ⬝ᵥ u`. -/
+noncomputable def dotL (w : V₃) : V₃ →ₗ[ℂ] ℂ where
+  toFun u := w ⬝ᵥ u
+  map_add' u v := dotProduct_add w u v
+  map_smul' c u := by rw [RingHom.id_apply, dotProduct_smul]
+
+open scoped ComplexOrder in
+/-- The vectors `u` with `w ⬝ᵥ u = 0`, for `w ≠ 0`, are a plane. -/
+theorem finrank_ker_dotL {w : V₃} (hw : w ≠ 0) : finrank ℂ (LinearMap.ker (dotL w)) = 2 := by
+  have hrn := LinearMap.finrank_range_add_finrank_ker (dotL w)
+  have hsurj : Function.Surjective (dotL w) := by
+    intro c
+    have hd : w ⬝ᵥ star w ≠ 0 := by
+      rw [dotProduct_comm]
+      rwa [Ne, dotProduct_star_self_eq_zero]
+    refine ⟨(c / (w ⬝ᵥ star w)) • star w, ?_⟩
+    show w ⬝ᵥ ((c / (w ⬝ᵥ star w)) • star w) = c
+    rw [dotProduct_smul, smul_eq_mul]
+    field_simp
+  rw [LinearMap.range_eq_top.mpr hsurj, finrank_top, Module.finrank_self,
+    Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at hrn
+  omega
+
+/-- If the transposes of `R` lie in `R'` and every element of `R'` sends `x` to a scalar
+multiple of itself, then `R` preserves `ker (dotL x)`. This kernel is a plane when `x ≠ 0`. -/
+theorem keeps_ker_dotL {R R' : Subalgebra ℂ M₃} (h : ∀ B ∈ R, Bᵀ ∈ R') {x : V₃}
+    (hx : ∀ A ∈ R', ∃ c : ℂ, A *ᵥ x = c • x) :
+    ∀ B ∈ R, ∀ u ∈ LinearMap.ker (dotL x), B *ᵥ u ∈ LinearMap.ker (dotL x) := by
+  intro B hB u hu
+  obtain ⟨c, hc⟩ := hx Bᵀ (h B hB)
+  have hu' : x ⬝ᵥ u = 0 := LinearMap.mem_ker.mp hu
+  refine LinearMap.mem_ker.mpr ?_
+  show x ⬝ᵥ (B *ᵥ u) = 0
+  rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, hc, smul_dotProduct, hu', smul_zero]
+
+theorem finrank_top_three : finrank ℂ (⊤ : Subalgebra ℂ M₃) = 9 := by
+  rw [← Subalgebra.finrank_toSubmodule, Algebra.top_toSubmodule, finrank_top,
+    Module.finrank_matrix, Module.finrank_self, mul_one, Fintype.card_fin]
+
+/-! ### Six dimensions: a left ideal inside -/
+
+/-- **Every 6-dimensional subalgebra of `3 × 3` complex matrices keeps a plane.** By Burnside it
+keeps a line or a plane; if a line, its transposes keep a plane, hence a line in it
+(`plane_case`), and the annihilator of that line under the bilinear dot product is kept. -/
+theorem exists_plane_of_finrank_six (R : Subalgebra ℂ M₃) (hdim : finrank ℂ R = 6) :
+    ∃ P : Submodule ℂ V₃, finrank ℂ P = 2 ∧ ∀ A ∈ R, ∀ x ∈ P, A *ᵥ x ∈ P := by
+  have hne : R ≠ ⊤ := by
+    intro h
+    rw [h, finrank_top_three] at hdim
+    omega
+  obtain ⟨W, hb, ht, hW⟩ := exists_invariant_of_ne_top_matrix hne
+  have hd0 : 0 < finrank ℂ W := Nat.pos_of_ne_zero fun h => hb (Submodule.finrank_eq_zero.mp h)
+  have hd1 : finrank ℂ W < 3 := by
+    have h := Submodule.finrank_lt ht
+    rwa [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h
+  rcases (by omega : finrank ℂ W = 2 ∨ finrank ℂ W = 1) with h2 | h1
+  · exact ⟨W, h2, hW⟩
+  · obtain ⟨v, hv, hspan⟩ := finrank_eq_one_iff'.mp h1
+    have hw0 : (v : V₃) ≠ 0 := fun h => hv (Subtype.ext h)
+    have hweig : ∀ A ∈ R, ∃ c : ℂ, A *ᵥ (v : V₃) = c • (v : V₃) := by
+      intro A hA
+      obtain ⟨c, hc⟩ := hspan ⟨A *ᵥ (v : V₃), hW A hA v v.2⟩
+      exact ⟨c, (congrArg Subtype.val hc).symm⟩
+    have hR' : finrank ℂ (transposeSub R) = 6 := by rw [finrank_transposeSub, hdim]
+    have hkeep' := keeps_ker_dotL (R := transposeSub R) (R' := R) (fun B hB => hB) hweig
+    obtain ⟨-, x, -, hx0, hxeig⟩ := plane_case hR' (finrank_ker_dotL hw0) hkeep'
+    refine ⟨LinearMap.ker (dotL x), finrank_ker_dotL hx0, ?_⟩
+    exact keeps_ker_dotL (R := R) (R' := transposeSub R)
+      (fun B hB => by
+        show (Bᵀ)ᵀ ∈ R
+        rw [Matrix.transpose_transpose]
+        exact hB) hxeig
+
+/-- **Every 6-dimensional subalgebra of `3 × 3` complex matrices contains a nonzero left ideal of
+all matrices**: some `Q ≠ 0` has `X * Q ∈ R` for every `X` (the matrices killing a kept plane).
+This is the premise of `fin_three_stable_from_five_of_left_ideal`, proved. -/
+theorem exists_left_ideal_of_finrank_six (R : Subalgebra ℂ M₃) (hdim : finrank ℂ R = 6) :
+    ∃ Q : M₃, Q ≠ 0 ∧ ∀ X : M₃, X * Q ∈ R := by
+  obtain ⟨P, hP2, hP⟩ := exists_plane_of_finrank_six R hdim
+  have hall := (plane_case hdim hP2 hP).1
+  have hk := finrank_ker_restrictTo P
+  rw [hP2] at hk
+  have hne : LinearMap.ker (restrictTo P) ≠ ⊥ := by
+    intro h
+    rw [h, finrank_bot] at hk
+    omega
+  obtain ⟨Q, hQ, hQ0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
+  refine ⟨Q, hQ0, fun X => hall _ fun x hx => ?_⟩
+  rw [← Matrix.mulVec_mulVec, mem_ker_restrictTo.mp hQ x hx, Matrix.mulVec_zero]
+
+end SixDim
+
+/-! ## 9. Joint commutants of rank-one matrices -/
+
+section RankOne
+
+local notation "M₃" => Matrix (Fin 3) (Fin 3) ℂ
+local notation "V₃" => Fin 3 → ℂ
+
+/-- Matrices which vanish on U and take values in W. -/
+def mapsQuotientTo (U W : Submodule ℂ V₃) : Submodule ℂ M₃ where
+  carrier := {A | U ≤ LinearMap.ker (Matrix.toLin' A) ∧ LinearMap.range (Matrix.toLin' A) ≤ W}
+  zero_mem' := by simp
+  add_mem' := by
+    rintro A B ⟨ha, ha'⟩ ⟨hb, hb'⟩
+    exact ⟨fun x hx => by simp [LinearMap.mem_ker.mp (ha hx), LinearMap.mem_ker.mp (hb hx),
+      LinearMap.mem_ker], by rintro _ ⟨x, rfl⟩; rw [map_add, LinearMap.add_apply]; exact W.add_mem (ha' ⟨x, rfl⟩) (hb' ⟨x, rfl⟩)⟩
+  smul_mem' := by
+    rintro c A ⟨ha, ha'⟩
+    exact ⟨fun x hx => by simp [LinearMap.mem_ker.mp (ha hx), LinearMap.mem_ker],
+      by rintro _ ⟨x, rfl⟩; rw [map_smul, LinearMap.smul_apply]; exact W.smul_mem c (ha' ⟨x, rfl⟩)⟩
+
+/-- Factoring through the quotient identifies the two-sided vanishing conditions with Hom(V/U,W). -/
+theorem finrank_mapsQuotientTo (U W : Submodule ℂ V₃) :
+    finrank ℂ (mapsQuotientTo U W) = (3 - finrank ℂ U) * finrank ℂ W := by
+  let f : ((V₃ ⧸ U) →ₗ[ℂ] W) →ₗ[ℂ] M₃ :=
+    { toFun := fun g => Matrix.toLin'.symm (W.subtype ∘ₗ g ∘ₗ U.mkQ)
+      map_add' := fun g h => by rw [← map_add]; rfl
+      map_smul' := fun c g => by rw [← map_smul]; rfl }
+  have act (g : (V₃ ⧸ U) →ₗ[ℂ] W) (x : V₃) : Matrix.toLin' (f g) x = g (U.mkQ x) := by
+    change Matrix.toLin' (Matrix.toLin'.symm _) x = _
+    rw [LinearEquiv.apply_symm_apply]
+    rfl
+  have inj : Function.Injective f := by
+    intro g h e
+    apply LinearMap.ext
+    intro q
+    apply Subtype.ext
+    obtain ⟨x,rfl⟩ := U.mkQ_surjective q
+    exact (act g x).symm.trans ((congrArg (fun A : M₃ => Matrix.toLin' A x) e).trans (act h x))
+  have ran : LinearMap.range f = mapsQuotientTo U W := by
+    ext A
+    constructor
+    · rintro ⟨g,rfl⟩
+      constructor
+      · intro x hx
+        have zero : U.mkQ x = 0 := (Submodule.Quotient.mk_eq_zero U).mpr hx
+        rw [LinearMap.mem_ker, act, zero, map_zero]
+        rfl
+      · rintro _ ⟨x,rfl⟩
+        rw [act]
+        exact (g (U.mkQ x)).2
+    · rintro ⟨hU,hW⟩
+      let g := (Matrix.toLin' A).codRestrict W (fun x => hW ⟨x,rfl⟩)
+      have hz : U ≤ LinearMap.ker g := fun x hx => Subtype.ext (LinearMap.mem_ker.mp (hU hx))
+      refine ⟨U.liftQ g hz, Matrix.toLin'.injective (LinearMap.ext fun x => ?_)⟩
+      rw [act]
+      rfl
+  have hd := U.finrank_quotient_add_finrank
+  simp only [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at hd
+  rw [← ran, LinearMap.finrank_range_of_inj inj, Module.finrank_linearMap]
+  congr 1
+  omega
+
+theorem mapsQuotientTo_inf (U U' W W' : Submodule ℂ V₃) :
+    mapsQuotientTo U W ⊓ mapsQuotientTo U' W' = mapsQuotientTo (U ⊔ U') (W ⊓ W') := by
+  ext A
+  change ((_ ∧ _) ∧ (_ ∧ _)) ↔ (_ ⊔ _ ≤ _ ∧ _ ≤ _ ⊓ _)
+  rw [sup_le_iff, le_inf_iff]
+  tauto
+
+/-- On the image line of a rank-one matrix every commuting matrix acts by a scalar.
+Subtracting this scalar times the identity leaves a map from the quotient by the line to
+the kernel plane. -/
+theorem centralizer_rank_one_eq (F : M₃) (hf : finrank ℂ (LinearMap.range (Matrix.toLin' F)) = 1) :
+    (Subalgebra.centralizer ℂ {F}).toSubmodule =
+      mapsQuotientTo (LinearMap.range (Matrix.toLin' F)) (LinearMap.ker (Matrix.toLin' F)) ⊔
+        Submodule.span ℂ {(1 : M₃)} := by
+  let L := Matrix.toLin' F
+  let U := LinearMap.range L
+  have mul_action (B : M₃) (h : F * B = B * F) (x : V₃) :
+      L (Matrix.toLin' B x) = Matrix.toLin' B (L x) := by
+    simpa only [Matrix.toLin'_mul_apply] using congrArg (fun C : M₃ => Matrix.toLin' C x) h
+  apply le_antisymm
+  · intro A hA
+    have comm := mul_action A ((Subalgebra.mem_centralizer_iff ℂ).mp hA F (Set.mem_singleton F))
+    have stays (u : U) : Matrix.toLin' A u.val ∈ U := by
+      obtain ⟨x,hx⟩ := u.2
+      exact ⟨Matrix.toLin' A x, (comm x).trans (congrArg (Matrix.toLin' A) hx)⟩
+    let a := (Matrix.toLin' A).restrict (p := U) (fun x hx => stays ⟨x,hx⟩)
+    have hend : finrank ℂ (Module.End ℂ U) = 1 := by
+      rw [Module.finrank_linearMap, show finrank ℂ U = 1 from hf, one_mul]
+    have hid : (LinearMap.id : Module.End ℂ U) ≠ 0 := by
+      haveI : Nontrivial U := Module.nontrivial_of_finrank_pos (R := ℂ) (show 0 < finrank ℂ U from hf.symm ▸ Nat.zero_lt_one)
+      exact one_ne_zero
+    obtain ⟨c,hc⟩ := exists_smul_eq_of_finrank_eq_one hend hid a
+    have scalar (y : V₃) (hy : y ∈ U) : Matrix.toLin' A y = c • y := by
+      exact congrArg Subtype.val (LinearMap.congr_fun hc ⟨y,hy⟩).symm
+    refine Submodule.mem_sup.mpr ⟨A - c • 1, ⟨?_, ?_⟩, c • 1,
+      Submodule.smul_mem _ c (Submodule.mem_span_singleton_self _), sub_add_cancel _ _⟩
+    · intro x hx
+      simp [LinearMap.mem_ker, Matrix.toLin'_one, scalar x hx]
+    · rintro _ ⟨x,rfl⟩
+      change L (Matrix.toLin' (A - c • 1) x) = 0
+      simp only [map_sub, map_smul, Matrix.toLin'_one, LinearMap.sub_apply, LinearMap.smul_apply,
+        LinearMap.id_apply, comm, scalar (L x) ⟨x,rfl⟩, sub_self]
+  · apply sup_le
+    · rintro B ⟨hk,hr⟩
+      apply (Subalgebra.mem_centralizer_iff ℂ).mpr
+      rintro _ ⟨rfl⟩
+      apply Matrix.toLin'.injective
+      apply LinearMap.ext
+      intro x
+      rw [Matrix.toLin'_mul_apply, Matrix.toLin'_mul_apply,
+        LinearMap.mem_ker.mp (hr ⟨x,rfl⟩), LinearMap.mem_ker.mp (hk ⟨x,rfl⟩)]
+    · exact (Submodule.span_singleton_le_iff_mem _ _).mpr (Subalgebra.one_mem _)
+
+/-- In three coordinates, if `U ≠ ⊥`, adjoining scalar matrices to maps from `V/U` into
+`W` adds one dimension. -/
+theorem finrank_scalar_sup_maps_of_ne_bot (U W : Submodule ℂ V₃) (hu : U ≠ ⊥) :
+    finrank ℂ ↥(mapsQuotientTo U W ⊔ Submodule.span ℂ {(1 : M₃)}) =
+      (3 - finrank ℂ U) * finrank ℂ W + 1 := by
+  have hn : (1 : M₃) ∉ mapsQuotientTo U W := by
+    intro h
+    have hU := h.1
+    rw [Matrix.toLin'_one, LinearMap.ker_id, le_bot_iff] at hU
+    exact hu hU
+  rw [Submodule.finrank_sup_span_singleton hn, finrank_mapsQuotientTo]
+
+/-- For a line `U` and a plane `W` in `ℂ³`, adjoining the scalars to the maps from `V/U`
+into `W` gives dimension five. -/
+theorem finrank_scalar_sup_maps (U W : Submodule ℂ V₃) (hu : finrank ℂ U = 1)
+    (hw : finrank ℂ W = 2) :
+    finrank ℂ ↥(mapsQuotientTo U W ⊔ Submodule.span ℂ {(1 : M₃)}) = 5 := by
+  have hU : U ≠ ⊥ := by intro h; rw [h, finrank_bot] at hu; contradiction
+  rw [finrank_scalar_sup_maps_of_ne_bot U W hU, hu, hw]
+
+/-- For two rank-one matrices on three coordinates, coincident image lines and kernel planes
+give a five-dimensional joint commutant. If either pair differs, its dimension is at most
+three. Maps killing both lines and landing in both planes factor through the quotient by the
+sum of the lines into the intersection of the planes. -/
+theorem finrank_inf_rank_one_centralizers_cases (F G : M₃) (hf : F.rank = 1) (hg : G.rank = 1) :
+    let C := (Subalgebra.centralizer ℂ {F}).toSubmodule ⊓ (Subalgebra.centralizer ℂ {G}).toSubmodule
+    (finrank ℂ C = 5 ∧ (LinearMap.range (Matrix.toLin' F) = LinearMap.range (Matrix.toLin' G) ∧
+        LinearMap.ker (Matrix.toLin' F) = LinearMap.ker (Matrix.toLin' G))) ∨
+      (finrank ℂ C ≤ 3 ∧ ¬ (LinearMap.range (Matrix.toLin' F) = LinearMap.range (Matrix.toLin' G) ∧
+        LinearMap.ker (Matrix.toLin' F) = LinearMap.ker (Matrix.toLin' G))) := by
+  let U := LinearMap.range (Matrix.toLin' F)
+  let U' := LinearMap.range (Matrix.toLin' G)
+  let W := LinearMap.ker (Matrix.toLin' F)
+  let W' := LinearMap.ker (Matrix.toLin' G)
+  have hu : finrank ℂ U = 1 := hf
+  have hu' : finrank ℂ U' = 1 := hg
+  have ker_dim (A : M₃) (ha : A.rank = 1) : finrank ℂ (LinearMap.ker (Matrix.toLin' A)) = 2 := by
+    have d := LinearMap.finrank_range_add_finrank_ker (Matrix.toLin' A)
+    change finrank ℂ (LinearMap.range (Matrix.toLin' A)) = 1 at ha
+    simp [ha] at d
+    omega
+  have hw : finrank ℂ W = 2 := ker_dim F hf
+  have hw' : finrank ℂ W' = 2 := ker_dim G hg
+  let X := mapsQuotientTo U W
+  let Y := mapsQuotientTo U' W'
+  let P := Submodule.span ℂ {(1 : M₃)}
+  dsimp only
+  rw [centralizer_rank_one_eq F hu, centralizer_rank_one_eq G hu']
+  let d := finrank ℂ ↥((X ⊔ P) ⊓ (Y ⊔ P))
+  change (d = 5 ∧ (U = U' ∧ W = W')) ∨ (d ≤ 3 ∧ ¬ (U = U' ∧ W = W'))
+  dsimp only [d]
+  have hx : finrank ℂ X = 4 := by dsimp only [X]; rw [finrank_mapsQuotientTo, hu, hw]
+  have hy : finrank ℂ Y = 4 := by dsimp only [Y]; rw [finrank_mapsQuotientTo, hu', hw']
+  have hxp : finrank ℂ ↥(X ⊔ P) = 5 := finrank_scalar_sup_maps U W hu hw
+  have hyp : finrank ℂ ↥(Y ⊔ P) = 5 := finrank_scalar_sup_maps U' W' hu' hw'
+  have hxy : finrank ℂ ↥(X ⊓ Y) = (3 - finrank ℂ ↥(U ⊔ U')) * finrank ℂ ↥(W ⊓ W') := by
+    rw [mapsQuotientTo_inf, finrank_mapsQuotientTo]
+  have sum1 := Submodule.finrank_sup_add_finrank_inf_eq X Y
+  have sum2 := Submodule.finrank_sup_add_finrank_inf_eq (X ⊔ P) (Y ⊔ P)
+  rw [sup_sup_sup_comm, sup_idem, hxp, hyp] at sum2
+  rw [hx, hy] at sum1
+  have lines (h : U ≠ U') : 2 ≤ finrank ℂ ↥(U ⊔ U') := by
+    by_contra! small
+    exact h ((Submodule.eq_of_le_of_finrank_le le_sup_left (by omega)).trans
+      (Submodule.eq_of_le_of_finrank_le le_sup_right (by omega)).symm)
+  have planes (h : W ≠ W') : finrank ℂ ↥(W ⊓ W') ≤ 1 := by
+    by_contra! big
+    exact h ((Submodule.eq_of_le_of_finrank_le inf_le_left (by omega)).symm.trans
+      (Submodule.eq_of_le_of_finrank_le inf_le_right (by omega)))
+  by_cases eql : U = U'
+  · by_cases eqp : W = W'
+    · have eq : X = Y := by dsimp [X,Y]; rw [eql,eqp]
+      refine Or.inl ⟨?_, eql, eqp⟩
+      rwa [← eq, inf_idem]
+    · refine Or.inr ⟨?_, fun h => eqp h.2⟩
+      have small := planes eqp
+      rw [← eql, sup_idem, hu] at hxy
+      have outside : (1 : M₃) ∉ X ⊔ Y := by
+        intro h
+        obtain ⟨A,hA,B,hB,e⟩ := Submodule.mem_sup.mp h
+        have kill : U ≤ LinearMap.ker (Matrix.toLin' (1 : M₃)) := by
+          intro x hxU
+          rw [← e, map_add, LinearMap.mem_ker, LinearMap.add_apply,
+            LinearMap.mem_ker.mp (hA.1 hxU), LinearMap.mem_ker.mp (hB.1 (eql ▸ hxU)), add_zero]
+        rw [Matrix.toLin'_one, LinearMap.ker_id, le_bot_iff] at kill
+        rw [kill, finrank_bot] at hu
+        contradiction
+      rw [Submodule.finrank_sup_span_singleton outside] at sum2
+      omega
+  · have small := lines eql
+    by_cases eqp : W = W'
+    · refine Or.inr ⟨?_, fun h => eql h.1⟩
+      rw [← eqp, inf_idem, hw] at hxy
+      have outside : (1 : M₃) ∉ X ⊔ Y := by
+        intro h
+        obtain ⟨A,hA,B,hB,e⟩ := Submodule.mem_sup.mp h
+        have full : LinearMap.range (Matrix.toLin' (1 : M₃)) ≤ W := by
+          rintro _ ⟨x,rfl⟩
+          rw [← e, map_add, LinearMap.add_apply]
+          exact W.add_mem (hA.2 ⟨x,rfl⟩) (eqp ▸ hB.2 ⟨x,rfl⟩)
+        rw [Matrix.toLin'_one, LinearMap.range_id, top_le_iff] at full
+        rw [full, finrank_top, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at hw
+        contradiction
+      rw [Submodule.finrank_sup_span_singleton outside] at sum2
+      omega
+    · refine Or.inr ⟨?_, fun h => eql h.1⟩
+      have low := planes eqp
+      have both : (3 - finrank ℂ ↥(U ⊔ U')) * finrank ℂ ↥(W ⊓ W') ≤ 1 :=
+        Nat.mul_le_mul (by omega : 3 - finrank ℂ ↥(U ⊔ U') ≤ 1) low
+      have mono : finrank ℂ ↥(X ⊔ Y) ≤ finrank ℂ ↥((X ⊔ Y) ⊔ P) := Submodule.finrank_mono le_sup_left
+      omega
+
+/-- For rank-one matrices on three coordinates, the joint commutant has dimension five
+exactly when both their images and their kernels coincide. -/
+theorem finrank_inf_rank_one_centralizers_eq_five_iff (F G : M₃) (hf : F.rank = 1) (hg : G.rank = 1) :
+    let C := (Subalgebra.centralizer ℂ {F}).toSubmodule ⊓ (Subalgebra.centralizer ℂ {G}).toSubmodule
+    finrank ℂ C = 5 ↔ LinearMap.range (Matrix.toLin' F) = LinearMap.range (Matrix.toLin' G) ∧
+        LinearMap.ker (Matrix.toLin' F) = LinearMap.ker (Matrix.toLin' G) := by
+  rcases finrank_inf_rank_one_centralizers_cases F G hf hg with ⟨h, same⟩ | ⟨h, diff⟩
+  · exact iff_of_true h same
+  · exact iff_of_false (by omega) diff
+
+/-- The joint commutant of two rank-one matrices on three coordinates has dimension five
+or at most three. -/
+theorem finrank_inf_rank_one_centralizers (F G : M₃) (hf : F.rank = 1) (hg : G.rank = 1) :
+    let C := (Subalgebra.centralizer ℂ {F}).toSubmodule ⊓ (Subalgebra.centralizer ℂ {G}).toSubmodule
+    finrank ℂ C = 5 ∨ finrank ℂ C ≤ 3 := by
+  rcases finrank_inf_rank_one_centralizers_cases F G hf hg with ⟨h, _⟩ | ⟨h, _⟩
+  · exact Or.inl h
+  · exact Or.inr h
+
+end RankOne
+
+/-! ## 10. First-step intertwiners -/
+
+section Intertwiners
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- Trace preservation determines the right member of every simultaneous intertwining pair. -/
+theorem intertwines_kraus_iff (Φ : KrausChannel ι n n) (A B : Matrix n n ℂ) :
+    (∀ i, A * Φ.kraus i = Φ.kraus i * B) ↔ gap Φ A = 0 ∧ Φ.adjoint A = B := by
+  constructor
+  · intro h
+    have e : Φ.adjoint A = B := by
+      calc Φ.adjoint A = ∑ i, (Φ.kraus i)ᴴ * (A * Φ.kraus i) := by
+             simp only [KrausChannel.adjoint, Matrix.mul_assoc]
+           _ = ∑ i, ((Φ.kraus i)ᴴ * Φ.kraus i) * B := by
+             simp only [h, Matrix.mul_assoc]
+           _ = B := by rw [← Finset.sum_mul, Φ.tp, one_mul]
+    exact ⟨(gap_eq_zero_iff Φ A).mpr (by simpa only [e] using h), e⟩
+  · rintro ⟨hg, rfl⟩
+    exact (gap_eq_zero_iff Φ A).mp hg
+
+/-- The first-step intertwining equations hold throughout the linear span of the Kraus family. -/
+theorem intertwines_kraus_span (Φ : KrausChannel ι n n) {A M : Matrix n n ℂ}
+    (hA : A ∈ iterZeroGap Φ 1) (hM : M ∈ Submodule.span ℂ (Set.range Φ.kraus)) :
+    A * M = M * Φ.adjoint A := by
+  induction hM using Submodule.span_induction with
+  | mem _ hx =>
+    obtain ⟨i, rfl⟩ := hx
+    exact (gap_eq_zero_iff Φ A).mp ((mem_iterZeroGap_succ Φ 0 A).mp hA).1 i
+  | zero => simp
+  | add x y _ _ hx hy => rw [Matrix.mul_add, Matrix.add_mul, hx, hy]
+  | smul c x _ hx => rw [Matrix.mul_smul, Matrix.smul_mul, hx]
+
+/-- An invertible intertwiner implements the dual action on the first step. -/
+theorem adjoint_eq_conj_of_intertwiner (Φ : KrausChannel ι n n) (T : (Matrix n n ℂ)ˣ)
+    (ht : ∀ A ∈ iterZeroGap Φ 1, A * T.val = T.val * Φ.adjoint A) {A : Matrix n n ℂ}
+    (hA : A ∈ iterZeroGap Φ 1) : Φ.adjoint A = (↑(T⁻¹) : Matrix n n ℂ) * A * T.val := by
+  rw [Matrix.mul_assoc, ht A hA, ← Matrix.mul_assoc, T.inv_mul, one_mul]
+
+/-- With an invertible intertwiner, step one is the common commutant of the normalized family. -/
+theorem mem_one_iff_comm_normalized (Φ : KrausChannel ι n n) (T : (Matrix n n ℂ)ˣ)
+    (ht : ∀ A ∈ iterZeroGap Φ 1, A * T.val = T.val * Φ.adjoint A) (A : Matrix n n ℂ) :
+    A ∈ iterZeroGap Φ 1 ↔ ∀ i, A * (Φ.kraus i * (↑(T⁻¹) : Matrix n n ℂ)) = (Φ.kraus i * (↑(T⁻¹) : Matrix n n ℂ)) * A := by
+  constructor
+  · intro h i
+    have e := (gap_eq_zero_iff Φ A).mp ((mem_iterZeroGap_succ Φ 0 A).mp h).1 i
+    rw [adjoint_eq_conj_of_intertwiner Φ T ht h] at e
+    calc A * (Φ.kraus i * (↑(T⁻¹) : Matrix n n ℂ)) = (A * Φ.kraus i) * (↑(T⁻¹) : Matrix n n ℂ) := (Matrix.mul_assoc ..).symm
+         _ = (Φ.kraus i * (↑(T⁻¹) : Matrix n n ℂ)) * A := by rw [e]; simp only [Matrix.mul_assoc, T.mul_inv, mul_one]
+  · intro h
+    apply (mem_iterZeroGap_succ Φ 0 A).mpr
+    refine ⟨((intertwines_kraus_iff Φ A ((↑(T⁻¹) : Matrix n n ℂ) * A * T.val)).mp ?_).1, Submodule.mem_top⟩
+    intro i
+    have e := congrArg (fun C : Matrix n n ℂ => C * T.val) (h i)
+    simpa only [Matrix.mul_assoc, T.inv_mul, mul_one] using e
+
+/-- If step one is the commutant of `F` and a unit `T` satisfies `AT = T Φ.adjoint(A)` for
+every first-step `A`, step two consists of the matrices commuting with both `F` and `T F T⁻¹`. -/
+theorem mem_two_iff_comm_conjugates (Φ : KrausChannel ι n n) (T : (Matrix n n ℂ)ˣ)
+    (ht : ∀ A ∈ iterZeroGap Φ 1, A * T.val = T.val * Φ.adjoint A) (F : Matrix n n ℂ)
+    (hf : ∀ A, A ∈ iterZeroGap Φ 1 ↔ A * F = F * A) (A : Matrix n n ℂ) :
+    A ∈ iterZeroGap Φ 2 ↔ A * F = F * A ∧ A * (T.val * F * (↑(T⁻¹) : Matrix n n ℂ)) = (T.val * F * (↑(T⁻¹) : Matrix n n ℂ)) * A := by
+  have hone : A ∈ iterZeroGap Φ 1 ↔ gap Φ A = 0 := by
+    rw [mem_iterZeroGap_succ]
+    exact and_iff_left Submodule.mem_top
+  rw [mem_iterZeroGap_succ, ← hone, hf (Φ.adjoint A)]
+  constructor
+  · rintro ⟨hA, e⟩
+    refine ⟨(hf A).mp hA, ?_⟩
+    rw [adjoint_eq_conj_of_intertwiner Φ T ht hA] at e
+    have eq := congrArg (fun B : Matrix n n ℂ => T.val * B * (↑(T⁻¹) : Matrix n n ℂ)) e
+    have cancel (B : Matrix n n ℂ) : T.val * ((↑(T⁻¹) : Matrix n n ℂ) * B) = B := by
+      rw [← Matrix.mul_assoc, T.mul_inv, one_mul]
+    simpa only [Matrix.mul_assoc, T.mul_inv, mul_one, cancel] using eq
+  · rintro ⟨hF, e⟩
+    have hA := (hf A).mpr hF
+    refine ⟨hA, ?_⟩
+    rw [adjoint_eq_conj_of_intertwiner Φ T ht hA]
+    have eq := congrArg (fun B : Matrix n n ℂ => (↑(T⁻¹) : Matrix n n ℂ) * B * T.val) e
+    have cancel (B : Matrix n n ℂ) : (↑(T⁻¹) : Matrix n n ℂ) * (T.val * B) = B := by
+      rw [← Matrix.mul_assoc, T.inv_mul, one_mul]
+    simpa only [Matrix.mul_assoc, T.inv_mul, mul_one, cancel] using eq
+
+/-- The three-coordinate staircase has a first-step matrix commuting with the coordinate
+projection that fails the second-step test. Taking the identity as conjugator would repeat
+the first commutation test. -/
+theorem stairChannel_second_needs_intertwiner :
+    ∃ A : Matrix (Fin 3) (Fin 3) ℂ, A * coordProj 0 = coordProj 0 * A ∧
+      A ∉ iterZeroGap (stairChannel 1) 2 := by
+  by_contra! all
+  have le : iterZeroGap (stairChannel 1) 1 ≤ iterZeroGap (stairChannel 1) 2 := by
+    intro A hA
+    exact all A (stairChannel_comm_coordProj 1 0 (by decide) A hA)
+  have bound := Submodule.finrank_mono le
+  rw [stairChannel_finrank_prefix 1 1 (by decide), stairChannel_finrank_prefix 1 2 (by decide)] at bound
+  omega
+
+/-- All matrices that intertwine the action on the first step with the dual action there. -/
+def firstStepIntertwiners (Φ : KrausChannel ι n n) : Submodule ℂ (Matrix n n ℂ) where
+  carrier := {M | ∀ A ∈ zeroGap Φ, A * M = M * Φ.adjoint A}
+  zero_mem' := fun _ _ => by simp
+  add_mem' := fun {M N} hM hN A hA => by rw [Matrix.mul_add, Matrix.add_mul, hM A hA, hN A hA]
+  smul_mem' := fun c M hM A hA => by rw [Matrix.mul_smul, Matrix.smul_mul, hM A hA]
+
+theorem kraus_mem_firstStepIntertwiners (Φ : KrausChannel ι n n) (i : ι) :
+    Φ.kraus i ∈ firstStepIntertwiners Φ :=
+  fun A hA => (gap_eq_zero_iff Φ A).mp hA i
+
+/-- The span of the Kraus operators consists of first-step intertwiners. -/
+theorem krausSpan_le_firstStepIntertwiners (Φ : KrausChannel ι n n) :
+    Submodule.span ℂ (Set.range Φ.kraus) ≤ firstStepIntertwiners Φ :=
+  Submodule.span_le.mpr (by rintro _ ⟨i,rfl⟩; exact kraus_mem_firstStepIntertwiners Φ i)
+
+/-- Trace preservation makes the common kernel of the Kraus family zero. -/
+theorem exists_kraus_mulVec_ne_zero (Φ : KrausChannel ι n n) {x : n → ℂ} (hx : x ≠ 0) :
+    ∃ i, Φ.kraus i *ᵥ x ≠ 0 := by
+  by_contra! h
+  apply hx
+  calc x = (∑ i, (Φ.kraus i)ᴴ * Φ.kraus i) *ᵥ x := by rw [Φ.tp, Matrix.one_mulVec]
+       _ = 0 := by simp [Matrix.sum_mulVec, ← Matrix.mulVec_mulVec, h]
+
+/-- A zero left annihilator prevents all Kraus images from lying in a proper subspace. -/
+theorem exists_kraus_mulVec_notMem (Φ : KrausChannel ι n n) (hK : leftKill Φ = ⊥)
+    {P : Submodule ℂ (n → ℂ)} (hp : P ≠ ⊤) : ∃ i v, Φ.kraus i *ᵥ v ∉ P := by
+  obtain ⟨w, -, hw⟩ := SetLike.exists_of_lt (lt_top_iff_ne_top.mpr hp)
+  obtain ⟨f, hfw, hfP⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hw inferInstance
+  have hzero (v : n → ℂ) (hv : v ∈ P) : f v = 0 := by
+    have h := Submodule.mem_map_of_mem hv (f := f)
+    rwa [hfP, Submodule.mem_bot] at h
+  by_contra! hall
+  let Q : Matrix n n ℂ := Matrix.toLin'.symm (f.smulRight w)
+  have qv (v : n → ℂ) : Q *ᵥ v = f v • w := by
+    rw [← Matrix.toLin'_apply, show Matrix.toLin' Q = _ from Matrix.toLin'.apply_symm_apply _]
+    rfl
+  have hQ : Q ∈ leftKill Φ := by
+    intro i
+    apply SymmetryLadderI.Bound.eq_zero_of_mulVec_eq_zero
+    intro v
+    rw [← Matrix.mulVec_mulVec, qv, hzero _ (hall i v), zero_smul]
+  rw [hK, Submodule.mem_bot] at hQ
+  have eq := qv w
+  rw [hQ, Matrix.zero_mulVec, eq_comm, smul_eq_zero] at eq
+  exact eq.elim hfw (fun e => hw (e ▸ P.zero_mem))
+
+/-- If the left annihilator is zero, then for each nonzero `x` and proper subspace `P` there
+is one matrix `M` in the Kraus span with `Mx ≠ 0` and `Mv ∉ P` for some `v`. -/
+theorem exists_krausSpan_hits (Φ : KrausChannel ι n n) (hK : leftKill Φ = ⊥)
+    {x : n → ℂ} (hx : x ≠ 0) {P : Submodule ℂ (n → ℂ)} (hp : P ≠ ⊤) :
+    ∃ M ∈ Submodule.span ℂ (Set.range Φ.kraus), M *ᵥ x ≠ 0 ∧ ∃ v, M *ᵥ v ∉ P := by
+  have mem (i : ι) : Φ.kraus i ∈ Submodule.span ℂ (Set.range Φ.kraus) := Submodule.subset_span ⟨i,rfl⟩
+  obtain ⟨i,hi⟩ := exists_kraus_mulVec_ne_zero Φ hx
+  obtain ⟨j,v,hj⟩ := exists_kraus_mulVec_notMem Φ hK hp
+  by_cases hix : Φ.kraus i *ᵥ v ∈ P
+  · by_cases hjx : Φ.kraus j *ᵥ x = 0
+    · refine ⟨_, (Submodule.span ℂ (Set.range Φ.kraus)).add_mem (mem i)
+        (mem j), ?_, v, ?_⟩
+      · simpa [Matrix.add_mulVec, hjx] using hi
+      · simpa [Matrix.add_mulVec, P.add_mem_iff_right hix] using hj
+    · exact ⟨_, mem j, hjx, v, hj⟩
+  · exact ⟨_, mem i, hi, v, hix⟩
+
+end Intertwiners
+
+/-! ## 11. The least step on three coordinates -/
+
+section Three
+
+variable {ι : Type*} [Fintype ι]
+
+/-- **At `N = 3` a 6-dimensional first step has something the dual map kills.** -/
+theorem fin_three_leftKill_ne_bot_of_finrank_six (Φ : KrausChannel ι (Fin 3) (Fin 3))
+    (h6 : finrank ℂ (zeroGap Φ) = 6) : leftKill Φ ≠ ⊥ := by
+  obtain ⟨Q, hQ0, hXQ⟩ := exists_left_ideal_of_finrank_six (zeroGap Φ) h6
+  rcases kills_or_top Φ hXQ with h1 | h1
+  · intro hbot
+    have hQ : Q ∈ leftKill Φ := h1
+    rw [hbot, Submodule.mem_bot] at hQ
+    exact hQ0 hQ
+  · have htop : zeroGap Φ = ⊤ := eq_top_iff.mpr fun X _ => h1 X
+    rw [htop, finrank_top_three] at h6
+    omega
+
+/-- Every three-coordinate zero-gap chain is constant from step five.
+The sharp uniform channel bound is `fin_three_stable_from_four`. -/
+theorem fin_three_stable_from_five (Φ : KrausChannel ι (Fin 3) (Fin 3)) :
+    ∀ k, 5 ≤ k → iterZeroGap Φ k = iterZeroGap Φ 5 :=
+  fin_three_stable_from_five_of_left_ideal exists_left_ideal_of_finrank_six Φ
+
+/-- **At `N = 3` a chain whose first step has dimension 6 is constant from step 3.** -/
+theorem fin_three_stable_from_three_of_finrank_six (Φ : KrausChannel ι (Fin 3) (Fin 3))
+    (h6 : finrank ℂ (iterZeroGap Φ 1) = 6) :
+    ∀ k, 3 ≤ k → iterZeroGap Φ k = iterZeroGap Φ 3 :=
+  fin_three_stable_from_three_of_leftKill_ne_bot Φ
+    (fin_three_leftKill_ne_bot_of_finrank_six Φ
+      (by rw [← h6, iterZeroGap_one, Subalgebra.finrank_toSubmodule]))
+
+/-- A fourth strict step forces an injective first step of dimension four or five. -/
+theorem fin_three_of_step_four_needed_sharp (Φ : KrausChannel ι (Fin 3) (Fin 3))
+    (h : iterZeroGap Φ 4 ≠ iterZeroGap Φ 3) :
+    leftKill Φ = ⊥ ∧ 4 ≤ finrank ℂ (iterZeroGap Φ 1) ∧ finrank ℂ (iterZeroGap Φ 1) ≤ 5 := by
+  obtain ⟨hK,lo,hi⟩ := fin_three_of_step_four_needed Φ h
+  have ne : finrank ℂ (iterZeroGap Φ 1) ≠ 6 := fun e =>
+    h (fin_three_stable_from_three_of_finrank_six Φ e 4 (by decide))
+  exact ⟨hK,lo,by omega⟩
+
+/-- If steps 5 and 4 differ, the first-step kernel is zero and steps 1 through 5 have
+dimensions 5, 4, 3, 2, 1. -/
+theorem fin_three_of_step_five_needed_profile (Φ : KrausChannel ι (Fin 3) (Fin 3))
+    (h : iterZeroGap Φ 5 ≠ iterZeroGap Φ 4) :
+    leftKill Φ = ⊥ ∧ finrank ℂ (iterZeroGap Φ 1) = 5 ∧ finrank ℂ (iterZeroGap Φ 2) = 4 ∧
+      finrank ℂ (iterZeroGap Φ 3) = 3 ∧ finrank ℂ (iterZeroGap Φ 4) = 2 ∧
+        finrank ℂ (iterZeroGap Φ 5) = 1 := by
+  obtain ⟨hK, h56⟩ := fin_three_of_step_five_needed Φ h
+  have h1 : finrank ℂ (iterZeroGap Φ 1) = 5 := by
+    rcases h56 with h5 | h6
+    · exact h5
+    · exact absurd (fin_three_stable_from_three_of_finrank_six Φ h6 5 (by norm_num) |>.trans
+        (fin_three_stable_from_three_of_finrank_six Φ h6 4 (by norm_num)).symm) h
+  have hlt : ∀ j, j ≤ 4 → finrank ℂ (iterZeroGap Φ (j + 1)) < finrank ℂ (iterZeroGap Φ j) :=
+    fun j hj => Submodule.finrank_lt_finrank_of_lt
+      (lt_of_le_of_ne (iterZeroGap_antitone Φ (Nat.le_succ j)) (iterZeroGap_succ_ne_of_le Φ h hj))
+  have h5pos : 0 < finrank ℂ (iterZeroGap Φ 5) := by
+    refine Nat.pos_of_ne_zero fun h0 => ?_
+    have hbot := Submodule.finrank_eq_zero.mp h0
+    have h1m := one_mem_iterZeroGap Φ 5
+    rw [hbot, Submodule.mem_bot] at h1m
+    exact one_ne_zero h1m
+  have l1 : finrank ℂ (iterZeroGap Φ 2) < finrank ℂ (iterZeroGap Φ 1) := hlt 1 (by norm_num)
+  have l2 : finrank ℂ (iterZeroGap Φ 3) < finrank ℂ (iterZeroGap Φ 2) := hlt 2 (by norm_num)
+  have l3 : finrank ℂ (iterZeroGap Φ 4) < finrank ℂ (iterZeroGap Φ 3) := hlt 3 (by norm_num)
+  have l4 : finrank ℂ (iterZeroGap Φ 5) < finrank ℂ (iterZeroGap Φ 4) := hlt 4 (by norm_num)
+  refine ⟨hK, h1, ?_, ?_, ?_, ?_⟩ <;> omega
+
+/-- The rank profile is equivalent to needing the fifth step. Its last two entries already
+give the reverse implication. -/
+theorem fin_three_step_five_iff_profile (Φ : KrausChannel ι (Fin 3) (Fin 3)) :
+    iterZeroGap Φ 5 ≠ iterZeroGap Φ 4 ↔
+      leftKill Φ = ⊥ ∧ finrank ℂ (iterZeroGap Φ 1) = 5 ∧ finrank ℂ (iterZeroGap Φ 2) = 4 ∧
+        finrank ℂ (iterZeroGap Φ 3) = 3 ∧ finrank ℂ (iterZeroGap Φ 4) = 2 ∧
+          finrank ℂ (iterZeroGap Φ 5) = 1 := by
+  refine ⟨fin_three_of_step_five_needed_profile Φ, ?_⟩
+  rintro ⟨_,_,_,_,h4,h5⟩ e
+  rw [e, h4] at h5
+  contradiction
+
+/-- An intermediate bound gives `4 ≤ L(3) ≤ 5`. The exact value is `stabilizationStep_three`. -/
+theorem stabilizationStep_three_between :
+    4 ≤ stabilizationStep 3 ∧ stabilizationStep 3 ≤ 5 := by
+  refine ⟨?_, stabilizationStep_le fun ι _ Φ => fin_three_stable_from_five Φ⟩
+  have h := stabilizationStep_between 1
+  norm_num at h
+  exact h.1
+
+/-- Equality at 4 is equivalent to ruling out a fifth strict step for the injective,
+five-dimensional first steps. The forward implication uses uniform stabilization, and the
+reverse uses the staircase lower bound. -/
+theorem stabilizationStep_three_eq_four_iff : stabilizationStep 3 = 4 ↔
+    ∀ (ι : Type) [Fintype ι] (Φ : KrausChannel ι (Fin 3) (Fin 3)),
+      leftKill Φ = ⊥ → finrank ℂ (iterZeroGap Φ 1) = 5 → iterZeroGap Φ 5 = iterZeroGap Φ 4 := by
+  constructor
+  · intro e ι _ Φ _ _
+    have hs := iterZeroGap_stable_from_stabilizationStep Φ
+    rw [e] at hs
+    exact hs 5 (by decide)
+  · intro exclude
+    refine le_antisymm (stabilizationStep_le ?_) stabilizationStep_three_between.1
+    intro ι _ Φ
+    apply iterZeroGap_eq_of_succ_eq
+    by_contra h
+    obtain ⟨hK, hdim, _⟩ := fin_three_of_step_five_needed_profile Φ h
+    exact h (exclude ι Φ hK hdim)
+
+local notation "M₃" => Matrix (Fin 3) (Fin 3) ℂ
+local notation "V₃" => Fin 3 → ℂ
+
+/-- The channel with matrix units `E₁₁, E₂₂, E₁₃` in one-based indices. Its Kraus images
+lie in the first two coordinates. -/
+noncomputable def twoRowChannel : KrausChannel (Fin 3) (Fin 3) (Fin 3) where
+  kraus i := Matrix.single (![0, 1, 0] i) i 1
+  tp := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three]
+
+/-- A matrix survives the first step of `twoRowChannel` exactly when its first two
+columns are multiples of their respective coordinate vectors. -/
+theorem twoRowChannel_mem_one_iff (A : M₃) :
+    A ∈ iterZeroGap twoRowChannel 1 ↔
+      A 1 0 = 0 ∧ A 2 0 = 0 ∧ A 0 1 = 0 ∧ A 2 1 = 0 := by
+  rw [mem_iterZeroGap_succ]
+  change (gap twoRowChannel A = 0 ∧ twoRowChannel.adjoint A ∈ (⊤ : Submodule ℂ M₃)) ↔ _
+  rw [and_iff_left Submodule.mem_top]
+  constructor
+  · intro hA
+    have comm := (gap_eq_zero_iff twoRowChannel A).mp hA
+    have entry (i r : Fin 3) (hr : r ≠ ![0,1,0] i) : A r (![0,1,0] i) = 0 := by
+      have h := congrArg (fun B : M₃ => B r i) (comm i)
+      change (A * (Matrix.single (![0,1,0] i) i 1 : M₃)) r i =
+        ((Matrix.single (![0,1,0] i) i 1 : M₃) * twoRowChannel.adjoint A) r i at h
+      rwa [Matrix.mul_single_apply_same, mul_one, Matrix.single_mul_apply_of_ne 1 _ _ _ _ hr] at h
+    exact ⟨entry 0 1 (by decide), entry 0 2 (by decide), entry 1 0 (by decide), entry 1 2 (by decide)⟩
+  · rintro ⟨h10, h20, h01, h21⟩
+    let d := ![A 0 0, A 1 1, A 0 0]
+    refine ((intertwines_kraus_iff twoRowChannel A (Matrix.diagonal d)).mp ?_).1
+    intro i
+    ext j k
+    change (A * (Matrix.single (![0,1,0] i) i 1 : M₃)) j k =
+      ((Matrix.single (![0,1,0] i) i 1 : M₃) * Matrix.diagonal d) j k
+    rw [Matrix.mul_diagonal]
+    by_cases hit : k = i
+    · subst k
+      rw [Matrix.mul_single_apply_same, mul_one]
+      fin_cases i <;> fin_cases j <;> simp [d, h10, h20, h01, h21]
+    · rw [Matrix.mul_single_apply_of_ne 1 _ _ _ _ hit,
+        Matrix.single_apply_of_col_ne _ _ (Ne.symm hit), zero_mul]
+
+/-- The first step of `twoRowChannel` has complex dimension five. By `twoRowChannel_mem_one_iff`,
+its free entries are the first two diagonal entries and the entire third column. -/
+theorem twoRowChannel_finrank_one : finrank ℂ (iterZeroGap twoRowChannel 1) = 5 := by
+  let f : (Fin 5 → ℂ) →ₗ[ℂ] M₃ :=
+    { toFun := fun b => !![b 0, 0, b 2; 0, b 1, b 3; 0, 0, b 4]
+      map_add' := fun a b => by ext i j; fin_cases i <;> fin_cases j <;> simp
+      map_smul' := fun c b => by ext i j; fin_cases i <;> fin_cases j <;> simp }
+  let read (A : M₃) := ![A 0 0, A 1 1, A 0 2, A 1 2, A 2 2]
+  have undo (b : Fin 5 → ℂ) : read (f b) = b := by funext i; fin_cases i <;> rfl
+  have inj : Function.Injective f := fun a b h => (undo a).symm.trans ((congrArg read h).trans (undo b))
+  have ran : LinearMap.range f = iterZeroGap twoRowChannel 1 := by
+    ext A
+    rw [twoRowChannel_mem_one_iff]
+    constructor
+    · rintro ⟨b, rfl⟩
+      exact ⟨rfl, rfl, rfl, rfl⟩
+    · rintro ⟨h10, h20, h01, h21⟩
+      refine ⟨read A, ?_⟩
+      ext i j
+      fin_cases i <;> fin_cases j <;> first
+        | rfl
+        | exact h10.symm
+        | exact h20.symm
+        | exact h01.symm
+        | exact h21.symm
+  rw [← ran, LinearMap.finrank_range_of_inj inj, Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
+
+/-- The zero-annihilator hypothesis in `exists_krausSpan_hits` and
+`rank_one_description_of_rank_two` is necessary. This channel has a five-dimensional first
+step and a rank-two Kraus span element. All span elements map into one proper subspace
+and all are singular. -/
+theorem twoRowChannel_krausSpan_wall :
+    let S := Submodule.span ℂ (Set.range twoRowChannel.kraus)
+    leftKill twoRowChannel ≠ ⊥ ∧ finrank ℂ (iterZeroGap twoRowChannel 1) = 5 ∧
+      (∃ E ∈ S, E.rank = 2) ∧
+      (∃ P : Submodule ℂ V₃, P ≠ ⊤ ∧ ∀ M ∈ S, ∀ v, M *ᵥ v ∈ P) ∧
+      ∀ M ∈ S, ¬ IsUnit M := by
+  classical
+  let S := Submodule.span ℂ (Set.range twoRowChannel.kraus)
+  let P := LinearMap.ker (LinearMap.proj 2 : V₃ →ₗ[ℂ] ℂ)
+  let w : V₃ := ![0, 0, 1]
+  have outside : w ∉ P := by change ¬ (1 : ℂ) = 0; exact one_ne_zero
+  have proper : P ≠ ⊤ := fun h => outside (h ▸ Submodule.mem_top)
+  have into (M : M₃) (hM : M ∈ S) (v : V₃) : M *ᵥ v ∈ P := by
+    have sub : S ≤ mapsQuotientTo ⊥ P := by
+      apply Submodule.span_le.mpr
+      rintro _ ⟨i, rfl⟩
+      refine ⟨bot_le, ?_⟩
+      rintro _ ⟨z, rfl⟩
+      change (twoRowChannel.kraus i *ᵥ z) 2 = 0
+      fin_cases i <;> simp [twoRowChannel, Matrix.mulVec, dotProduct]
+    exact (sub hM).2 ⟨v,rfl⟩
+  have kill : leftKill twoRowChannel ≠ ⊥ := by
+    intro hk
+    obtain ⟨i, v, hv⟩ := exists_kraus_mulVec_notMem twoRowChannel hk proper
+    exact hv (into _ (Submodule.subset_span ⟨i,rfl⟩) v)
+  refine ⟨kill, twoRowChannel_finrank_one, ?_, ⟨P, proper, into⟩, ?_⟩
+  · let E := twoRowChannel.kraus 0 + twoRowChannel.kraus 1
+    refine ⟨E, S.add_mem (Submodule.subset_span ⟨0,rfl⟩) (Submodule.subset_span ⟨1,rfl⟩), ?_⟩
+    have diag : E = Matrix.diagonal ![1,1,0] := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [E, twoRowChannel]
+    rw [diag, Matrix.rank_diagonal, Fintype.card_of_subtype ({0,1} : Finset (Fin 3))
+      (by intro i; fin_cases i <;> simp)]
+    decide
+  · intro M hM hunit
+    obtain ⟨v, hv⟩ := Matrix.mulVec_surjective_iff_isUnit.mpr hunit w
+    exact outside (hv ▸ into M hM v)
+
+/-- A five-dimensional subalgebra of `M₃(ℂ)` contained in the commutant of a rank-one
+matrix equals that commutant. -/
+theorem eq_centralizer_of_rank_one {R : Subalgebra ℂ M₃} (hd : finrank ℂ R = 5) {F : M₃}
+    (hr : F.rank = 1) (hc : ∀ A ∈ R, A * F = F * A) : R = Subalgebra.centralizer ℂ {F} := by
+  have eq : R.toSubmodule = (Subalgebra.centralizer ℂ {F}).toSubmodule := by
+    apply Submodule.eq_of_le_of_finrank_eq
+    · intro A hA
+      apply (Subalgebra.mem_centralizer_iff ℂ).mpr
+      rintro _ ⟨rfl⟩
+      exact (hc A hA).symm
+    · change finrank ℂ (LinearMap.range (Matrix.toLin' F)) = 1 at hr
+      have d := LinearMap.finrank_range_add_finrank_ker (Matrix.toLin' F)
+      simp only [Module.finrank_fintype_fun_eq_card, Fintype.card_fin, hr] at d
+      rw [Subalgebra.finrank_toSubmodule, hd, centralizer_rank_one_eq F hr,
+        finrank_scalar_sup_maps _ _ hr (by omega)]
+  exact Subalgebra.toSubmodule_injective eq
+
+/-- The rank-one commutant description and an invertible intertwiner exclude a four-dimensional
+second step. -/
+theorem fin_three_second_of_rank_one_commutant (Φ : KrausChannel ι (Fin 3) (Fin 3))
+    (T : M₃ˣ) (ht : T.val ∈ firstStepIntertwiners Φ) (F : M₃) (hr : F.rank = 1)
+    (hF : zeroGap Φ = Subalgebra.centralizer ℂ {F}) :
+    finrank ℂ (iterZeroGap Φ 2) = 5 ∨ finrank ℂ (iterZeroGap Φ 2) ≤ 3 := by
+  let G : M₃ := T.val * F * (↑(T⁻¹) : M₃)
+  have hg : G.rank = 1 := by
+    dsimp only [G]
+    rw [Matrix.rank_mul_eq_left_of_isUnit_det _ _ ((Matrix.isUnit_iff_isUnit_det _).mp (T⁻¹).isUnit),
+      Matrix.rank_mul_eq_right_of_isUnit_det _ _ ((Matrix.isUnit_iff_isUnit_det _).mp T.isUnit), hr]
+  have mem (H A : M₃) : A ∈ Subalgebra.centralizer ℂ {H} ↔ A * H = H * A := by
+    simp [Subalgebra.mem_centralizer_iff, eq_comm]
+  have e : iterZeroGap Φ 2 =
+      (Subalgebra.centralizer ℂ {F}).toSubmodule ⊓ (Subalgebra.centralizer ℂ {G}).toSubmodule := by
+    ext A
+    have hc := mem_two_iff_comm_conjugates Φ T
+      (fun A h => ht A (by rwa [iterZeroGap_one] at h)) F
+      (fun B => by rw [iterZeroGap_one, hF]; exact mem F B) A
+    exact hc.trans (and_congr (mem F A).symm (mem G A).symm)
+  rw [e]
+  exact finrank_inf_rank_one_centralizers F G hr hg
+
+/-- If `E,M` intertwine the first-step action and `ker E = span {x}`, every first-step matrix
+sends `Mx` to a scalar multiple of itself. When `Mx ≠ 0`, it spans an invariant line. -/
+theorem scalar_on_intertwiner_image (Φ : KrausChannel ι (Fin 3) (Fin 3)) {E M : M₃}
+    (hE : E ∈ firstStepIntertwiners Φ) (hM : M ∈ firstStepIntertwiners Φ)
+    {x : V₃} (hker : LinearMap.ker (Matrix.toLin' E) = Submodule.span ℂ {x})
+    (A : M₃) (hA : A ∈ zeroGap Φ) : ∃ c : ℂ, A *ᵥ (M *ᵥ x) = c • (M *ᵥ x) := by
+  have ex : E *ᵥ x = 0 := LinearMap.mem_ker.mp (hker ▸ Submodule.mem_span_singleton_self x)
+  have he := congrArg (fun B : M₃ => B *ᵥ x) (hE A hA)
+  simp only [← Matrix.mulVec_mulVec, ex, Matrix.mulVec_zero] at he
+  have hd : Φ.adjoint A *ᵥ x ∈ LinearMap.ker (Matrix.toLin' E) := he.symm
+  rw [hker] at hd
+  obtain ⟨c,hc⟩ := Submodule.mem_span_singleton.mp hd
+  use c
+  rw [Matrix.mulVec_mulVec, hM A hA, ← Matrix.mulVec_mulVec, ← hc, Matrix.mulVec_smul]
+
+/-- Suppose `E,M` intertwine the first-step action, `rank E = 2`, and `ker E = span {x}`.
+If `Mx ≠ 0` lies in the image of `E` and some `Mv` lies outside it, the first step has
+dimension at most four. -/
+theorem finrank_le_four_of_rank_two_overlap (Φ : KrausChannel ι (Fin 3) (Fin 3)) {E M : M₃}
+    (hE : E ∈ firstStepIntertwiners Φ) (hM : M ∈ firstStepIntertwiners Φ) (hd : E.rank = 2)
+    {x v : V₃} (hker : LinearMap.ker (Matrix.toLin' E) = Submodule.span ℂ {x})
+    (hy : M *ᵥ x ≠ 0) (hyP : M *ᵥ x ∈ LinearMap.range (Matrix.toLin' E))
+    (hv : M *ᵥ v ∉ LinearMap.range (Matrix.toLin' E)) : finrank ℂ (zeroGap Φ) ≤ 4 := by
+  let R := zeroGap Φ
+  let P := LinearMap.range (Matrix.toLin' E)
+  have hP : ∀ A ∈ R, ∀ z ∈ P, A *ᵥ z ∈ P := by
+    rintro A hA _ ⟨z,rfl⟩
+    exact ⟨Φ.adjoint A *ᵥ z, by change E *ᵥ _ = A *ᵥ (E *ᵥ z)
+                                rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, hE A hA]⟩
+  have hP2 : finrank ℂ P = 2 := hd
+  let y : P := ⟨M *ᵥ x, hyP⟩
+  have hy0 : y ≠ 0 := fun e => hy (congrArg Subtype.val e)
+  have proper : (restrHom R P hP).range ≠ ⊤ := by
+    intro full
+    have all (z : P) : z ∈ Submodule.span ℂ {y} := by
+      obtain ⟨t,ht⟩ := exists_end_apply_eq hy0 z
+      obtain ⟨A, hAt⟩ := (restrHom R P hP).mem_range.mp
+        (show t ∈ (restrHom R P hP).range by rw [full]; exact Algebra.mem_top)
+      obtain ⟨c,hc⟩ := scalar_on_intertwiner_image Φ hE hM hker A A.2
+      refine Submodule.mem_span_singleton.mpr ⟨c, Subtype.ext ?_⟩
+      rw [← ht, ← hAt, restrHom_coe]
+      exact hc.symm
+    have ht : Submodule.span ℂ {y} = ⊤ := eq_top_iff.mpr fun z _ => all z
+    have dim := finrank_span_singleton (K := ℂ) hy0
+    rw [ht, finrank_top, hP2] at dim
+    contradiction
+  have small := finrank_le_of_ne_top proper
+  rw [hP2] at small
+  let K := killIn R P hP
+  let f := (evalAt (M *ᵥ v)).domRestrict K
+  have inj : Function.Injective f := by
+    apply LinearMap.ker_eq_bot.mp
+    apply LinearMap.ker_eq_bot'.mpr
+    intro a ha
+    apply Subtype.ext
+    apply SymmetryLadderI.Bound.eq_zero_of_mulVec_eq_zero
+    intro z
+    obtain ⟨p,hp,c,rfl⟩ := exists_decomp hP2 hv z
+    change a.val *ᵥ (M *ᵥ v) = 0 at ha
+    rw [Matrix.mulVec_add, Matrix.mulVec_smul, ha, smul_zero, add_zero]
+    exact killIn_kills a.2 p hp
+  have range_le : LinearMap.range f ≤ Submodule.span ℂ {M *ᵥ x} := by
+    rintro _ ⟨a,rfl⟩
+    obtain ⟨A,_,e⟩ := mem_killIn.mp a.2
+    have hz : Φ.adjoint A.val *ᵥ v ∈ LinearMap.ker (Matrix.toLin' E) := by
+      change E *ᵥ (Φ.adjoint A.val *ᵥ v) = 0
+      rw [Matrix.mulVec_mulVec, ← hE _ A.2, ← Matrix.mulVec_mulVec, e]
+      exact killIn_kills a.2 _ ⟨v,rfl⟩
+    rw [hker] at hz
+    obtain ⟨c,hc⟩ := Submodule.mem_span_singleton.mp hz
+    refine Submodule.mem_span_singleton.mpr ⟨c, ?_⟩
+    change c • (M *ᵥ x) = a.val *ᵥ (M *ᵥ v)
+    rw [← e, Matrix.mulVec_mulVec, hM _ A.2, ← Matrix.mulVec_mulVec, ← hc, Matrix.mulVec_smul]
+  have bound := Submodule.finrank_mono range_le
+  rw [LinearMap.finrank_range_of_inj inj, finrank_span_singleton hy] at bound
+  have d := LinearMap.finrank_range_add_finrank_ker (K := ℂ) (V := R) (V₂ := Module.End ℂ P) (restrHom R P hP).toLinearMap
+  rw [← finrank_killIn, finrank_range_restrHom] at d
+  change finrank ℂ (killIn R P hP) ≤ 1 at bound
+  change finrank ℂ R ≤ 4
+  omega
+
+open scoped Topology in
+/-- If `Ex = 0`, `E + H` is invertible and the image of `H` lies in the span of `Mx`,
+then `E + tM` is invertible for some nonzero complex `t`. This includes `H = 0`. -/
+theorem exists_ne_zero_unit_pencil_of_completion (E M H : M₃) (x : V₃) (hx : E *ᵥ x = 0)
+    (hunit : IsUnit (E+H)) (hline : ∀ z, H *ᵥ z ∈ Submodule.span ℂ {M *ᵥ x}) :
+    ∃ t : ℂ, t ≠ 0 ∧ IsUnit (E + t • M) := by
+  let B (t : ℂ) := (E + t • M) + (1-t) • H
+  have cont : Continuous fun t => (B t).det := by unfold B; fun_prop
+  have initial : (B 0).det ≠ 0 := by
+    simpa [B] using (isUnit_iff_ne_zero.mp ((Matrix.isUnit_iff_isUnit_det _).mp hunit))
+  have near : ∀ᶠ t in 𝓝[≠] (0 : ℂ), (B t).det ≠ 0 :=
+    (cont.continuousAt.eventually_ne initial).filter_mono nhdsWithin_le_nhds
+  obtain ⟨t,ht,hne⟩ := (near.and self_mem_nhdsWithin).exists
+  have ht0 : t ≠ 0 := hne
+  let P := LinearMap.range (Matrix.toLin' (E+t • M))
+  have hy : M *ᵥ x ∈ P := by
+    refine ⟨t⁻¹ • x, ?_⟩
+    change (E+t • M) *ᵥ (t⁻¹ • x) = M *ᵥ x
+    rw [Matrix.mulVec_smul, Matrix.add_mulVec, Matrix.smul_mulVec, hx, zero_add, smul_smul,
+      inv_mul_cancel₀ ht0, one_smul]
+  have sub : LinearMap.range (Matrix.toLin' (B t)) ≤ P := by
+    rintro _ ⟨z,rfl⟩
+    change ((E + t • M) + (1-t) • H) *ᵥ z ∈ P
+    rw [Matrix.add_mulVec, Matrix.smul_mulVec]
+    exact P.add_mem ⟨z,rfl⟩ (P.smul_mem _ ((Submodule.span_singleton_le_iff_mem _ _).mpr hy (hline z)))
+  have surj := Matrix.mulVec_surjective_iff_isUnit.mpr
+    ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr ht))
+  rw [LinearMap.range_eq_top.mpr (show Function.Surjective (Matrix.toLin' (B t)) from surj),
+    top_le_iff] at sub
+  exact ⟨t, ht0, Matrix.mulVec_surjective_iff_isUnit.mp (LinearMap.range_eq_top.mp sub)⟩
+
+/-- If `Ex = 0`, `E + H` is invertible and the image of `H` lies in the span of `Mx`,
+then `E + tM` is invertible for some complex `t`. -/
+theorem exists_unit_pencil_of_completion (E M H : M₃) (x : V₃) (hx : E *ᵥ x = 0)
+    (hunit : IsUnit (E+H)) (hline : ∀ z, H *ᵥ z ∈ Submodule.span ℂ {M *ᵥ x}) :
+    ∃ t : ℂ, IsUnit (E + t • M) := by
+  obtain ⟨t, _, ht⟩ := exists_ne_zero_unit_pencil_of_completion E M H x hx hunit hline
+  exact ⟨t, ht⟩
+
+/-- For a Kraus channel on three coordinates, if the left annihilator is zero, the first step
+has dimension five, and the Kraus span contains a rank-two matrix, then the span contains a unit
+and the first step is the commutant of a rank-one idempotent. -/
+theorem rank_one_projection_of_rank_two (Φ : KrausChannel ι (Fin 3) (Fin 3))
+    (hK : leftKill Φ = ⊥) (hd : finrank ℂ (zeroGap Φ) = 5)
+    {E : M₃} (hES : E ∈ Submodule.span ℂ (Set.range Φ.kraus)) (hr : E.rank = 2) :
+    ∃ (T : M₃ˣ), T.val ∈ Submodule.span ℂ (Set.range Φ.kraus) ∧ ∃ F : M₃, F.rank = 1 ∧ F * F = F ∧
+      zeroGap Φ = Subalgebra.centralizer ℂ {F} := by
+  have hE := krausSpan_le_firstStepIntertwiners Φ hES
+  let P := LinearMap.range (Matrix.toLin' E)
+  have hP : finrank ℂ P = 2 := hr
+  have hdker := LinearMap.finrank_range_add_finrank_ker (Matrix.toLin' E)
+  change finrank ℂ P + _ = _ at hdker
+  simp only [hP, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at hdker
+  obtain ⟨xk,hxk,_⟩ := finrank_eq_one_iff'.mp (show finrank ℂ (LinearMap.ker (Matrix.toLin' E)) = 1 by omega)
+  let x := xk.val
+  have hx : x ≠ 0 := fun h => hxk (Subtype.ext h)
+  have hker : LinearMap.ker (Matrix.toLin' E) = Submodule.span ℂ {x} := by
+    symm
+    apply Submodule.eq_of_le_of_finrank_le ((Submodule.span_singleton_le_iff_mem _ _).mpr xk.2)
+    rw [finrank_span_singleton hx]
+    omega
+  have hp : P ≠ ⊤ := by intro h; rw [h, finrank_top, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at hP; contradiction
+  obtain ⟨M,hMS,hy,v,hv⟩ := exists_krausSpan_hits Φ hK hx hp
+  have hM := krausSpan_le_firstStepIntertwiners Φ hMS
+  let y := M *ᵥ x
+  have outside : y ∉ P := fun hyP => by
+    have := finrank_le_four_of_rank_two_overlap Φ hE hM hr hker hy hyP hv
+    omega
+  let U := Submodule.span ℂ {y}
+  have compl : IsCompl U P :=
+    ⟨(Submodule.disjoint_span_singleton_of_notMem outside).symm, codisjoint_iff.mpr
+      (by rw [sup_comm U P]; exact sup_span_eq_top hP outside)⟩
+  let F : M₃ := Matrix.toLin'.symm (U.projection P compl)
+  have act (z : V₃) : F *ᵥ z = U.projection P compl z := by
+    rw [← Matrix.toLin'_apply, show Matrix.toLin' F = _ from Matrix.toLin'.apply_symm_apply _]
+  have fx (z : V₃) (hz : z ∈ P) : F *ᵥ z = 0 := (act z).trans (Submodule.projection_apply_of_mem_right compl hz)
+  have fy : F *ᵥ y = y := (act y).trans (Submodule.projection_apply_left compl ⟨y,Submodule.mem_span_singleton_self _⟩)
+  have fc (A : M₃) (hA : A ∈ zeroGap Φ) : A * F = F * A := by
+    apply Matrix.toLin'.injective
+    apply LinearMap.ext
+    intro z
+    obtain ⟨p,hp',c,rfl⟩ := exists_decomp hP outside z
+    obtain ⟨b,hb⟩ := scalar_on_intertwiner_image Φ hE hM hker A hA
+    have keep : A *ᵥ p ∈ P := by
+      obtain ⟨w,rfl⟩ := hp'
+      exact ⟨Φ.adjoint A *ᵥ w, by change E *ᵥ _ = A *ᵥ (E *ᵥ w)
+                                  rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, hE A hA]⟩
+    rw [Matrix.toLin'_mul_apply, Matrix.toLin'_mul_apply]
+    change A *ᵥ (F *ᵥ (p + c • y)) = F *ᵥ (A *ᵥ (p + c • y))
+    change A *ᵥ y = b • y at hb
+    simp only [Matrix.mulVec_add, Matrix.mulVec_smul, fx p hp', fx _ keep, fy, zero_add, hb]
+  let N := E + F * M
+  have unit : IsUnit N := by
+    apply Matrix.mulVec_injective_iff_isUnit.mp
+    change Function.Injective (Matrix.toLin' N)
+    apply LinearMap.ker_eq_bot.mp
+    apply LinearMap.ker_eq_bot'.mpr
+    intro z hz
+    change (E + F * M) *ᵥ z = 0 at hz
+    rw [Matrix.add_mulVec, ← Matrix.mulVec_mulVec] at hz
+    have hez : E *ᵥ z = 0 := by
+      have hz' := congrArg (fun u => F *ᵥ u) hz
+      have hstay : F *ᵥ (M *ᵥ z) ∈ U := act _ ▸ Submodule.projection_apply_mem compl _
+      have fix : F *ᵥ (F *ᵥ (M *ᵥ z)) = F *ᵥ (M *ᵥ z) :=
+        (act _).trans (Submodule.projection_apply_left compl ⟨_,hstay⟩)
+      have fEz : F *ᵥ (E *ᵥ z) = 0 := fx (E *ᵥ z) ⟨z,rfl⟩
+      simp only [Matrix.mulVec_add, fEz, zero_add, fix, Matrix.mulVec_zero] at hz'
+      simpa only [hz', add_zero] using hz
+    have mem : z ∈ LinearMap.ker (Matrix.toLin' E) := hez
+    rw [hker] at mem
+    obtain ⟨c,hc⟩ := Submodule.mem_span_singleton.mp mem
+    rw [hez, zero_add, ← hc, Matrix.mulVec_smul, Matrix.mulVec_smul, fy] at hz
+    rw [(smul_eq_zero.mp hz).resolve_right hy, zero_smul] at hc
+    exact hc.symm
+  have ex : E *ᵥ x = 0 := xk.2
+  obtain ⟨t,regular⟩ := exists_unit_pencil_of_completion E M (F*M) x ex unit (fun z => by
+    change (F*M) *ᵥ z ∈ U
+    rw [← Matrix.mulVec_mulVec, act]
+    exact Submodule.projection_apply_mem compl _)
+  obtain ⟨T,hT⟩ := regular
+  have rankF : F.rank = 1 := by
+    change finrank ℂ (LinearMap.range (Matrix.toLin' F)) = 1
+    rw [show Matrix.toLin' F = _ from Matrix.toLin'.apply_symm_apply _, Submodule.range_projection]
+    exact finrank_span_singleton hy
+  have idem : F * F = F := by
+    apply Matrix.toLin'.injective
+    apply LinearMap.ext
+    intro z
+    rw [Matrix.toLin'_mul_apply]
+    change F *ᵥ (F *ᵥ z) = F *ᵥ z
+    exact (act _).trans (Submodule.projection_apply_left compl
+      ⟨F *ᵥ z, (act z) ▸ Submodule.projection_apply_mem compl z⟩)
+  refine ⟨T, ?_, F, rankF, idem, eq_centralizer_of_rank_one hd rankF fc⟩
+  rw [hT]
+  exact (Submodule.span ℂ (Set.range Φ.kraus)).add_mem hES
+    ((Submodule.span ℂ (Set.range Φ.kraus)).smul_mem t hMS)
+
+/-- For a Kraus channel on three coordinates, if the left annihilator is zero, the first step
+has dimension five, and the Kraus span contains a rank-two matrix, then the span contains a unit
+and the first step is the commutant of a rank-one matrix. -/
+theorem rank_one_description_of_rank_two (Φ : KrausChannel ι (Fin 3) (Fin 3))
+    (hK : leftKill Φ = ⊥) (hd : finrank ℂ (zeroGap Φ) = 5)
+    {E : M₃} (hES : E ∈ Submodule.span ℂ (Set.range Φ.kraus)) (hr : E.rank = 2) :
+    ∃ (T : M₃ˣ), T.val ∈ Submodule.span ℂ (Set.range Φ.kraus) ∧ ∃ F : M₃, F.rank = 1 ∧
+      zeroGap Φ = Subalgebra.centralizer ℂ {F} := by
+  obtain ⟨T, hT, F, hrF, _, hF⟩ := rank_one_projection_of_rank_two Φ hK hd hES hr
+  exact ⟨T, hT, F, hrF, hF⟩
+
+/-- On three coordinates, zero left annihilator gives a Kraus span element of rank at least
+two. Otherwise the chosen matrices `M` and `E + M` would both have image equal to the line
+through `Mx`. Subtracting their actions puts the nonzero image of `E` in the same line,
+contradicting the choice of `M` with some `Mv` outside the image of `E`. -/
+theorem exists_krausSpan_rank_ge_two (Φ : KrausChannel ι (Fin 3) (Fin 3)) (hK : leftKill Φ = ⊥) :
+    ∃ E ∈ Submodule.span ℂ (Set.range Φ.kraus), 2 ≤ E.rank := by
+  by_contra! small
+  let w : V₃ := Pi.single 0 1
+  have hw : w ≠ 0 := by intro h; have e := congrFun h 0; simp [w] at e
+  obtain ⟨i,hi⟩ := exists_kraus_mulVec_ne_zero Φ hw
+  let E := Φ.kraus i
+  have hE : E ∈ Submodule.span ℂ (Set.range Φ.kraus) := Submodule.subset_span ⟨i,rfl⟩
+  let P := LinearMap.range (Matrix.toLin' E)
+  have hr : finrank ℂ P < 2 := small E hE
+  have ker_ne : LinearMap.ker (Matrix.toLin' E) ≠ ⊥ := by
+    intro e
+    have d := LinearMap.finrank_range_add_finrank_ker (Matrix.toLin' E)
+    rw [e, finrank_bot, add_zero, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at d
+    change finrank ℂ P = 3 at d
+    omega
+  obtain ⟨x,hx,hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot ker_ne
+  have hp : P ≠ ⊤ := by intro e; rw [e, finrank_top, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at hr; omega
+  obtain ⟨M,hM,hy,v,hv⟩ := exists_krausSpan_hits Φ hK hx0 hp
+  let U := Submodule.span ℂ {M *ᵥ x}
+  have line (B : M₃) (hB : B ∈ Submodule.span ℂ (Set.range Φ.kraus)) (hyB : M *ᵥ x ∈ LinearMap.range (Matrix.toLin' B)) :
+      U = LinearMap.range (Matrix.toLin' B) := by
+    apply Submodule.eq_of_le_of_finrank_le ((Submodule.span_singleton_le_iff_mem _ _).mpr hyB)
+    have hb : finrank ℂ (LinearMap.range (Matrix.toLin' B)) < 2 := small B hB
+    rw [finrank_span_singleton hy]
+    omega
+  have mline := line M hM ⟨x,rfl⟩
+  have both := line (E+M) ((Submodule.span ℂ (Set.range Φ.kraus)).add_mem hE hM)
+    ⟨x, by change (E + M) *ᵥ x = _; rw [Matrix.add_mulVec, show E *ᵥ x = 0 from hx, zero_add]⟩
+  have sub : P ≤ U := by
+    rintro _ ⟨z,rfl⟩
+    have hm : M *ᵥ z ∈ U := mline ▸ (show M *ᵥ z ∈ LinearMap.range (Matrix.toLin' M) from ⟨z,rfl⟩)
+    have hb : (E + M) *ᵥ z ∈ U := both ▸ (show (E+M) *ᵥ z ∈ LinearMap.range (Matrix.toLin' (E+M)) from ⟨z,rfl⟩)
+    rw [Matrix.add_mulVec, U.add_mem_iff_left hm] at hb
+    exact hb
+  have eq : P = U := by
+    apply Submodule.eq_of_le_of_finrank_le sub
+    have nonzero : P ≠ ⊥ := fun e => hi ((Submodule.mem_bot ℂ).mp (e ▸ (show E *ᵥ w ∈ P from ⟨w,rfl⟩)))
+    have pos := Nat.pos_of_ne_zero (fun hz => nonzero (Submodule.finrank_eq_zero.mp hz))
+    rw [show finrank ℂ U = 1 from finrank_span_singleton hy]
+    omega
+  exact hv (eq ▸ mline ▸ (show M *ᵥ v ∈ LinearMap.range (Matrix.toLin' M) from ⟨v,rfl⟩))
+
+/-- On three coordinates, if the left annihilator is zero and the first step has dimension
+five, the Kraus span contains a unit `T` and the first step is a rank-one commutant.
+On that step `intertwines_kraus_span` and `adjoint_eq_conj_of_intertwiner` give
+`Φ.adjoint(A) = T⁻¹ A T`. -/
+theorem fin_three_first_step_rank_one_description (Φ : KrausChannel ι (Fin 3) (Fin 3))
+    (hK : leftKill Φ = ⊥) (hd : finrank ℂ (iterZeroGap Φ 1) = 5) :
+    ∃ (T : M₃ˣ), T.val ∈ Submodule.span ℂ (Set.range Φ.kraus) ∧ ∃ F : M₃, F.rank = 1 ∧
+      zeroGap Φ = Subalgebra.centralizer ℂ {F} := by
+  rw [iterZeroGap_one, Subalgebra.finrank_toSubmodule] at hd
+  by_cases two : ∃ E ∈ Submodule.span ℂ (Set.range Φ.kraus), E.rank = 2
+  · obtain ⟨E,hE,hr⟩ := two
+    exact rank_one_description_of_rank_two Φ hK hd hE hr
+  obtain ⟨B,hB,hr⟩ := exists_krausSpan_rank_ge_two Φ hK
+  have hne : B.rank ≠ 2 := fun e => two ⟨B,hB,e⟩
+  have unit : IsUnit B := by
+    apply Matrix.mulVec_surjective_iff_isUnit.mp
+    change Function.Surjective (Matrix.toLin' B)
+    apply LinearMap.range_eq_top.mp
+    apply Submodule.eq_top_of_finrank_eq
+    change B.rank = finrank ℂ V₃
+    have hmax := Matrix.rank_le_width B
+    rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
+    omega
+  obtain ⟨T,rfl⟩ := unit
+  have ht : ∀ A ∈ iterZeroGap Φ 1, A * T.val = T.val * Φ.adjoint A :=
+    fun A h => krausSpan_le_firstStepIntertwiners Φ hB A (by rwa [iterZeroGap_one] at h)
+  let C := fun i => Φ.kraus i * (↑(T⁻¹) : M₃)
+  obtain ⟨i,nonScalar⟩ : ∃ i, ¬ ∃ c : ℂ, C i = c • 1 := by
+    by_contra! scalar
+    have full : zeroGap Φ = ⊤ := by
+      apply eq_top_iff.mpr
+      intro A _
+      have hall : A ∈ iterZeroGap Φ 1 := by
+        apply (mem_one_iff_comm_normalized Φ T ht A).mpr
+        intro i
+        obtain ⟨c,hc⟩ := scalar i
+        change A * C i = C i * A
+        rw [hc, Matrix.mul_smul, Matrix.smul_mul, mul_one, one_mul]
+      rwa [iterZeroGap_one] at hall
+    rw [full, finrank_top_three] at hd
+    contradiction
+  obtain ⟨μ,hμ⟩ := Module.End.exists_eigenvalue (Matrix.toLin' (C i))
+  obtain ⟨x,hx⟩ := hμ.exists_hasEigenvector
+  let F : M₃ := C i - μ • 1
+  have nonzero : F ≠ 0 := fun e => nonScalar ⟨μ,sub_eq_zero.mp e⟩
+  have ker_ne : LinearMap.ker (Matrix.toLin' F) ≠ ⊥ := by
+    intro eq
+    have hm : x ∈ LinearMap.ker (Matrix.toLin' F) := by
+      simp only [F, LinearMap.mem_ker, map_sub, map_smul, Matrix.toLin'_one, LinearMap.sub_apply,
+        LinearMap.smul_apply, LinearMap.id_apply, hx.apply_eq_smul, sub_self]
+    rw [eq, Submodule.mem_bot] at hm
+    exact hx.2 hm
+  have fc (A : M₃) (hA : A ∈ zeroGap Φ) : A * F = F * A := by
+    have eq := (mem_one_iff_comm_normalized Φ T ht A).mp (by rwa [iterZeroGap_one]) i
+    change A * C i = C i * A at eq
+    simp only [F, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
+      mul_one, one_mul, eq]
+  have inter : F * T.val ∈ Submodule.span ℂ (Set.range Φ.kraus) := by
+    have eq : F * T.val = Φ.kraus i - μ • T.val := by
+      simp only [F, C, Matrix.sub_mul, Matrix.mul_assoc, T.inv_mul, mul_one, Matrix.smul_mul, one_mul]
+    rw [eq]
+    exact (Submodule.span ℂ (Set.range Φ.kraus)).sub_mem (Submodule.subset_span ⟨i,rfl⟩)
+      ((Submodule.span ℂ (Set.range Φ.kraus)).smul_mem μ hB)
+  have notTwo : F.rank ≠ 2 := fun eq => two ⟨F * T.val, inter, by
+    rw [Matrix.rank_mul_eq_left_of_isUnit_det _ _ ((Matrix.isUnit_iff_isUnit_det _).mp T.isUnit), eq]⟩
+  have pos : F.rank ≠ 0 := by
+    intro zero
+    have bot := Submodule.finrank_eq_zero.mp zero
+    apply nonzero
+    apply SymmetryLadderI.Bound.eq_zero_of_mulVec_eq_zero
+    intro z
+    have hm : F *ᵥ z ∈ LinearMap.range F.mulVecLin := ⟨z,rfl⟩
+    rwa [bot, Submodule.mem_bot] at hm
+  have d := LinearMap.finrank_range_add_finrank_ker (Matrix.toLin' F)
+  change F.rank + _ = _ at d
+  rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at d
+  have kp := Nat.pos_of_ne_zero (fun h => ker_ne (Submodule.finrank_eq_zero.mp h))
+  have rankF : F.rank = 1 := by omega
+  exact ⟨T,hB,F,rankF,eq_centralizer_of_rank_one hd rankF fc⟩
+
+/-- On three coordinates an injective first step of dimension five either repeats or drops
+to dimension at most three at the second step. -/
+theorem fin_three_second_of_injective_five (Φ : KrausChannel ι (Fin 3) (Fin 3))
+    (hK : leftKill Φ = ⊥) (hd : finrank ℂ (iterZeroGap Φ 1) = 5) :
+    finrank ℂ (iterZeroGap Φ 2) = 5 ∨ finrank ℂ (iterZeroGap Φ 2) ≤ 3 := by
+  obtain ⟨T,ht,F,hr,hF⟩ := fin_three_first_step_rank_one_description Φ hK hd
+  exact fin_three_second_of_rank_one_commutant Φ T (krausSpan_le_firstStepIntertwiners Φ ht) F hr hF
+
+/-- For every Kraus channel on three coordinates, its zero-gap chain is constant from step four. -/
+theorem fin_three_stable_from_four (Φ : KrausChannel ι (Fin 3) (Fin 3)) :
+    ∀ k, 4 ≤ k → iterZeroGap Φ k = iterZeroGap Φ 4 := by
+  apply iterZeroGap_eq_of_succ_eq
+  by_contra h
+  obtain ⟨hk,hd,h2,_⟩ := fin_three_of_step_five_needed_profile Φ h
+  have bound := fin_three_second_of_injective_five Φ hk hd
+  omega
+
+/-- The uniform stopping time on three coordinates is exactly four. -/
+theorem stabilizationStep_three : stabilizationStep 3 = 4 :=
+  le_antisymm (stabilizationStep_le fun _ _ Φ => fin_three_stable_from_four Φ)
+    stabilizationStep_three_between.1
+
+end Three
+
+end SymmetryLadderI.ChainLength
