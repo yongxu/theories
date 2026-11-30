@@ -1532,7 +1532,7 @@ results and adds no cross-module inference. The one restated conjunct is the fir
 `SharpnessSuite` counter-models (`CE01a`, `CE01b`, `CE14`, `CE02`, `CE03`, `CE04`, `CE05b`,
 `CE08a`, `CE08b`, `CE09`, `CE10`), the `文理生生 v0.2` witnesses, three boundary witnesses from
 `UnifiedDrawdown`, `PacedStock` and `MultiScaleViability`, and the spine's firewall. -/
-def AlignmentPanoramaProp {Pos F : Type} (_p : Pos) (_f : F) : Prop :=
+def AlignmentPanoramaProp : Prop :=
   (type_of% @AlignmentSpine.SharpnessSuite.ReconfigCountdownJumpFails.witness ∧
     type_of% @AlignmentSpine.SharpnessSuite.BlindHideCollapse.witness ∧
     type_of% @AlignmentSpine.SharpnessSuite.hide_side_channel_leakage ∧
@@ -1643,7 +1643,7 @@ def EvolutionaryDrawdownPanoramaProp : Prop :=
 
 /-- Full obstruction & sharpness panorama proposition across all core modules. -/
 def FullObstructionPanoramaProp {Pos F : Type} (p : Pos) (f : F) : Prop :=
-  AlignmentPanoramaProp p f ∧
+  AlignmentPanoramaProp ∧
   PolyPanoramaProp ∧
   CausalPanoramaProp ∧
   GeneralObstructionsProp ∧
@@ -1654,7 +1654,8 @@ def FullObstructionPanoramaProp {Pos F : Type} (p : Pos) (f : F) : Prop :=
 /-- Direct-reference aggregation of the structural obstructions and counter-model witnesses that
 `AlignmentPanoramaProp`, `PolyPanoramaProp`, `CausalPanoramaProp`, `GeneralObstructionsProp`,
 `ActiveInquiryPanoramaProp`, `EndogenousOrderPanoramaProp` and `EvolutionaryDrawdownPanoramaProp`
-read off with `type_of%` (save the one restated conjunct noted above), across `AlignmentSpine`, `PolyComposition`, `CausalAbstraction`,
+read off with `type_of%` (save the one restated conjunct noted above), across `AlignmentSpine`,
+`UnifiedDrawdown`, `PacedStock`, `MultiScaleViability`, `PolyComposition`, `CausalAbstraction`,
 `ActiveInquiryLoop`, `EndogenousOrder`, and `EvolutionaryDrawdown` (zero duplicated proofs). -/
 theorem full_obstruction_and_sharpness_panorama {Pos F : Type} (p : Pos) (f : F) :
     FullObstructionPanoramaProp p f :=

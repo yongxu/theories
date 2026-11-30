@@ -42,9 +42,9 @@ pure `Init`-only Core (`0` axioms, `0` `sorry`, zero Mathlib imports, strict `L2
   the `AGENTS.md` Rule 2 empirical recognition boundary and `ReadsOnlyDynamics.not_entails` /
   `ReadsNoOrder.not_entails`.
 
-* **Part 3 — Hypothesis-Dropping Counter-Models & `文理生生 v0.2` (`SharpnessSuite`)**:
-  Eleven small constructed systems (finite, zero-axiom), each a failure mode of a premise the
-  spine's theorems take (ten with that premise dropped; CE14 with the hiding safeguards met and a
+* **Part 3 — Counter-Models & `文理生生 v0.2` (`SharpnessSuite`)**:
+  Eleven counter-models (small constructed systems, finite, zero-axiom), each a failure mode of a
+  premise the spine's theorems take (ten with that premise dropped; CE14 with the hiding safeguards met and a
   threshold crossing still leaked). They witness separate failure modes; they do not show each
   safeguard necessary, premise by premise, on one fixed implication:
   - `L5-CE01a` (`ReconfigCountdownJumpFails`): countdown handoff `cA'.eta s' ≤ cA.eta st₁.2`
@@ -1797,7 +1797,7 @@ theorem master_alignment_dichotomy {Pos F : Type} (p : Pos) (f : F) :
 
 end AlignmentDichotomy
 
-/-! ## Part 3: Hypothesis-Dropping Sharpness & `文理生生 v0.2` Suite (`SharpnessSuite`) -/
+/-! ## Part 3: Counter-Models, Each a Failure Mode of a Premise the Spine's Theorems Take, & `文理生生 v0.2` (`SharpnessSuite`) -/
 
 namespace SharpnessSuite
 
