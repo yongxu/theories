@@ -61,8 +61,6 @@ AI-written (Wave 3A/3B Packaging, 28 November 2026) under `-O`-safe `unittest` (
      `Becoming.Viability.certificate_disturbed_iff` and `Becoming.Viability.history_reach`.
    - `PartialObsSynthesis.winningBelief_closedLoop_viability_kernel` calls
      `Becoming.Viability.Certificate.kernel`.
-   - `ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction` joins flagship theorems from all
-     7 submodules directly in its kernel proof term.
 """
 from __future__ import annotations
 
@@ -723,35 +721,6 @@ class TestConstructiveSynthesisRule9Joins(unittest.TestCase):
                 (
                     "ConstructiveSynthesis.PartialObs.winningBelief_closedLoop_viability_kernel",
                     "Becoming.Viability.Certificate.kernel",
-                ),
-                # Umbrella root master theorem joins all 7 submodules
-                (
-                    "ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction",
-                    "ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy",
-                ),
-                (
-                    "ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction",
-                    "ConstructiveSynthesis.APS.coexistence_preserves_not_entails",
-                ),
-                (
-                    "ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction",
-                    "ConstructiveSynthesis.ReflectiveCapture.lawvere_reflective_blind_spot",
-                ),
-                (
-                    "ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction",
-                    "ConstructiveSynthesis.Ville.anytime_ville_inequality",
-                ),
-                (
-                    "ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction",
-                    "ConstructiveSynthesis.BarrierCrossing.crossing_le_exp_of_dvObjective",
-                ),
-                (
-                    "ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction",
-                    "ConstructiveSynthesis.WaldChernoff.wald_chernoff_lower_bound",
-                ),
-                (
-                    "ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction",
-                    "ConstructiveSynthesis.SGDTracking.moving_target_asymptotic_radius_certifies_kernel",
                 ),
                 # Wave 2A/2B deep core & Track C cross-pillar Rule 9 joins
                 (

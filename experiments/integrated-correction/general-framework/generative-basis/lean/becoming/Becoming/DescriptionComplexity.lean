@@ -56,7 +56,12 @@ the overhead counted in the bit length of a code's `Denumerable` number.
 **What is not here.** The function "least description length" is not computable and is not
 defined here: the core states the relation `Described`. That the family runs every computable
 function is not claimed in the core: the toy family is small, and the instance by Mathlib's codes
-is the Mathlib side's. A fuelled decoder for `word'` in the core is not built. Prefix-free
+is the Mathlib side's. A fuelled decoder for `word'` is not built in this module;
+`Becoming.DescriptionPairing` has total decoders for `word'` and for its own pairing
+(`readWord'_word'`, `readWord''_word''`), brings the overhead to `size e + 2 * size (size e) + 1`
+(`word''_overhead`), and shows that no pairing that is one to one on pairs (equal words only
+from equal index and equal input) has overhead `size e + c` for a constant `c`
+(`no_constant_index_allowance`). Prefix-free
 complexity, Chaitin's halting probability and the incompleteness reading for a formal theory are
 not stated.
 -/

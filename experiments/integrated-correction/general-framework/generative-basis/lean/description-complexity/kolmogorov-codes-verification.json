@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261130T103925.393612Z",
+  "utc": "20261130T122956.011802Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "BecomingBridges",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-codes-checks/20261130T103925.393612Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-codes-checks/20261130T122956.011802Z",
   "bridge_module": "KolmogorovCodes",
   "compile_order": [
     "RelationalRenewal",
@@ -292,22 +292,20 @@
     "Becoming.MultiScaleViability": "79f71720264dd2de2ff5254c09d7b5af0d2312cfba53f8acd2d24570e4722386",
     "Becoming.PacedStock": "0b14f831060e163bb226c790ca1695ba2483fdfa322b55a71e8905cc3c63613c",
     "Becoming.ShortDescriptions": "4bab8abb11850c5834443a0c8bc81b19254b891dc19cd2149b9488d3dcc5500a",
-    "Becoming.DescriptionComplexity": "107fc36a5ed965272fde25c3c8510b4b2e31582167ee24625220d3b7759768c9",
+    "Becoming.DescriptionComplexity": "0aa7a6437f124c0c37b2dfc7ab1d907de1125b6924bd6caa80482e9740b81bd9",
     "KolmogorovCodes": "9b6c23e49c5290092d4f494d9b9401af9c12e2a77978b64f39c82201911d625f"
   },
   "checker_sha256": {
     "check_kolmogorov_codes.py": "f032a38ff010723809a95cdb46e4f7d64ce30f45fd3a7d4f46b5c82d18a1200a",
     "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
-    "check_becoming.py": "2578765fa26510877674bcbe832cdb09faac0168e1fdc50fa77386dd2a23bc53",
+    "check_becoming.py": "62af0d24fb43b57f658904f8e36809e004b963fef0df71be393b834be43a8f96",
     "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
   },
-  "runner_sha256": "b2791deebf0f5b12fb123717f8c352b24b4fd88d0df9faa2e63972b1210e674d",
+  "runner_sha256": "910d15d936795a3dbf508d022c90a4ba2b276d13431826452dd086b7f0db37b6",
   "source_commit": {
-    "main": "59ff7bd3e88292a58abeb04356534126a086102d",
+    "main": "56509c0a75e875e60a99bcbffaa749c85c8b3ea2",
     "copied": [
-      "Becoming.Grammar.lean",
-      "Becoming.RegimeMargin.lean",
-      "Becoming.ShortDescriptions.lean",
+      "Becoming.DescriptionComplexity.lean",
       "check_becoming.py"
     ]
   },
@@ -317,370 +315,385 @@
     "fresh": false,
     "ran": [
       "version.log",
-      "Becoming.LossMatching.log",
-      "Becoming.TypicalRuns.log",
-      "Becoming.ShortDescriptions.log",
-      "Becoming.DescriptionComplexity.log",
-      "KolmogorovCodes.log",
       "KolmogorovCodesAxiomAudit.log",
       "KolmogorovCodesSignatures.log"
     ],
     "reused": {
       "RelationalRenewal.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Prelude.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Grammar.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.GrammarMap.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.GrammarLaws.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Amounts.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Renewal.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "GenerativeCore.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Kernel.Modal.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Frame.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.World.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Witnesses.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Dependence.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Restoration.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Arising.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Flow.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Change.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Population.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Identity.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Evolution.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Dissipation.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Locality.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Roles.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Reserve.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.InAmounts.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Space.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Admission.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Regions.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Extension.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
+      },
+      "Becoming.LossMatching.log": {
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Weighted.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Typicality.log": {
-        "utc": "20261130T103729.370629Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/expected-free-energy-reals-checks/20261130T103729.370629Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Recurrence.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Labelled.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Laws.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Joint.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Experiment.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Mechanism.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Unfolding.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.PredicateIteration.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Attraction.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Capture.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Branching.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Kernel.Diagonal.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.CoreHelpers.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Kernel.FiniteCounting.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Diagonal.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Context.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.LevelsRelated.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Retaining.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Continuation.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Clearing.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Interdependence.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Feedback.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Testing.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Selection.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Learning.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Description.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Decidedness.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Kernel.DissipativeOpen.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Kernel.Enriched.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Refinement.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Identification.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Histories.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Likeness.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Distinguishing.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.CommonResponse.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Viability.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Lasting.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Parting.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
+      },
+      "Becoming.TypicalRuns.log": {
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.PaceCore.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Pace.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Premises.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Sampling.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Joining.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Segmentation.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Granularity.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "InquirySufficiency.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Keeping.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.JointKeeping.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Seeking.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.SeekingRuns.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Enough.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.Settling.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.LastChange.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.BandRest.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.RegimeMargin.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.WayStepCore.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.MultiScaleViability.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       },
       "Becoming.PacedStock.log": {
-        "utc": "20261130T103729.368859Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/alignment-reals-checks/20261130T103729.368859Z"
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
+      },
+      "Becoming.ShortDescriptions.log": {
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
+      },
+      "Becoming.DescriptionComplexity.log": {
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
+      },
+      "KolmogorovCodes.log": {
+        "utc": "20261130T122956.012604Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/kolmogorov-pairing-checks/20261130T122956.012604Z"
       }
     },
     "keys": {
@@ -776,22 +789,17 @@
       "Becoming.MultiScaleViability.log": "77c3036f12cf269570e20484f506b0c02f542e8063b45fb30e04594da5ff8956",
       "Becoming.PacedStock.log": "9f2f48d477974ae5e28c3218231b57cd55b1f2af0bc75a70e01f0a340e4b5196",
       "Becoming.ShortDescriptions.log": "b103e69d209ef6732438687bb6a0d34e64f3b35e646df3b1bbd7973355c10afe",
-      "Becoming.DescriptionComplexity.log": "bc25a10414a4263d518ad549d3dfeccec46547b78903af33fa4fdd25f4c0aacf",
-      "KolmogorovCodes.log": "ba886e2a826e577c118f0ac7c2f0f9974cea6162848abdac2672d62f85acbb02",
-      "KolmogorovCodesAxiomAudit.log": "a6f6fad309dabb3efdfc4fab06462caf554defd888e8198bad72ccb4347c4b6c",
-      "KolmogorovCodesSignatures.log": "d4aecebb5e56043724428d7516184c3f1eba09f0f685e19db2d4f70eb07b2d26"
+      "Becoming.DescriptionComplexity.log": "2e0e223f687a29bbc4ae3c4b630059cc706d079d58bc577f0190535c0b7cf2b9",
+      "KolmogorovCodes.log": "7207c4ba84e240e01acfb440086101a809a5b16b05cc5c35928baf52b34ae870",
+      "KolmogorovCodesAxiomAudit.log": "1a0787aaa3fe068279e42f7c939bf926e16baa549622201590d9e7ce2645cd00",
+      "KolmogorovCodesSignatures.log": "9a1aac24249276a3ca3b4a74835da19390814da7a8bd34504cf7ece56f78cac7"
     },
     "seconds": {
-      "version.log": 0.05,
-      "Becoming.LossMatching.log": 0.927,
-      "Becoming.TypicalRuns.log": 0.704,
-      "Becoming.ShortDescriptions.log": 1.122,
-      "Becoming.DescriptionComplexity.log": 0.803,
-      "KolmogorovCodes.log": 1.93,
-      "KolmogorovCodesAxiomAudit.log": 2.206,
-      "KolmogorovCodesSignatures.log": 2.285
+      "version.log": 0.048,
+      "KolmogorovCodesAxiomAudit.log": 2.451,
+      "KolmogorovCodesSignatures.log": 2.483
     },
-    "wall_seconds": 7.196
+    "wall_seconds": 48.196
   },
   "inherited_receipts": {
     "RelationalRenewal": [
@@ -845,6 +853,11 @@
       "history/preserved-evidence/universal-ethics/generative-capacity/correction-inquiry/20261013T121014.405728Z/verification.json",
       "history/preserved-evidence/universal-ethics/generative-capacity/correction-inquiry/20261013T122528.526650Z/verification.json",
       "history/preserved-evidence/universal-ethics/generative-capacity/correction-inquiry/20261013T130233.156038Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -892,6 +905,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "interface-bits/interface-bits-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -915,16 +933,39 @@
     ],
     "Becoming.Grammar": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
+      "concern-emergence/concern-emergence-verification.json",
+      "conditional/renewal/renewal-bridge-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
+      "generative-viability/generative-viability-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "observational-fidelity/observational-fidelity-verification.json",
+      "open-ontology/open-ontology-verification.json",
+      "operational-space/operational-space-verification.json",
       "physics/entropy-production-verification.json",
+      "probabilistic-learning/agnostic-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
       "representation/perron-verification.json",
       "representation/representation-verification.json",
+      "scale-irreducibility/scale-irreducibility-verification.json",
+      "survival-distinguishability/survival-distinguishability-verification.json",
+      "universal-kernel/universal-kernel-verification.json",
+      "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.GrammarMap": [
@@ -940,6 +981,11 @@
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -974,6 +1020,11 @@
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1012,6 +1063,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1049,6 +1105,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1205,6 +1266,11 @@
       "inquiry-root/sufficiency/whole-port-continuation-verification.json",
       "inquiry-root/verification.json",
       "interface-bits/interface-bits-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "learning/construction/prediction/acquired-record-verification.json",
       "learning/construction/prediction/receipt-identification-verification.json",
       "learning/construction/prediction/verification.json",
@@ -1309,6 +1375,11 @@
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1343,6 +1414,11 @@
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1381,6 +1457,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1414,6 +1495,11 @@
       "free-energy/free-energy-reals-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1451,6 +1537,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1488,6 +1579,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1525,6 +1621,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1562,6 +1663,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1597,6 +1703,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1632,6 +1743,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1664,6 +1780,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1696,6 +1817,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1737,6 +1863,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1772,6 +1903,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1807,6 +1943,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1842,6 +1983,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1873,6 +2019,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1908,6 +2059,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1947,6 +2103,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -1982,6 +2143,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2010,6 +2176,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2047,6 +2218,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2074,6 +2250,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2098,6 +2279,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2132,6 +2318,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2158,6 +2349,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2189,6 +2385,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2223,6 +2424,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2253,6 +2459,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2285,6 +2496,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2312,6 +2528,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2340,6 +2561,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2374,6 +2600,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2411,6 +2642,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2438,6 +2674,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2461,6 +2702,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2489,6 +2735,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2515,6 +2766,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2545,6 +2801,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2570,6 +2831,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2597,6 +2863,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2624,6 +2895,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2655,6 +2931,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2686,6 +2967,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2713,6 +2999,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2740,6 +3031,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2774,6 +3070,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2802,6 +3103,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2826,6 +3132,11 @@
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2848,6 +3159,11 @@
       "constructive-synthesis/constructive-synthesis-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2873,6 +3189,11 @@
       "constructive-synthesis/constructive-synthesis-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2900,6 +3221,11 @@
       "constructive-synthesis/constructive-synthesis-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2927,6 +3253,11 @@
       "constructive-synthesis/constructive-synthesis-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2956,6 +3287,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -2984,6 +3320,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3010,6 +3351,11 @@
       "constructive-synthesis/constructive-synthesis-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3041,6 +3387,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3064,6 +3415,11 @@
       "constructive-synthesis/constructive-synthesis-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3091,6 +3447,11 @@
       "constructive-synthesis/constructive-synthesis-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3122,6 +3483,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3147,6 +3513,11 @@
       "constructive-synthesis/constructive-synthesis-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3176,6 +3547,11 @@
       "constructive-synthesis/constructive-synthesis-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3199,6 +3575,11 @@
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3227,6 +3608,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3254,6 +3640,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3280,6 +3671,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3313,6 +3709,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3335,6 +3736,11 @@
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3424,6 +3830,11 @@
       "inquiry-root/sufficiency/runs/1791274724854453000/receipt.json",
       "inquiry-root/sufficiency/verification.json",
       "inquiry-root/sufficiency/whole-port-continuation-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3451,6 +3862,11 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3476,6 +3892,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3503,6 +3924,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3528,6 +3954,11 @@
       "constructive-synthesis/constructive-synthesis-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3558,6 +3989,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3588,6 +4024,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3616,6 +4057,11 @@
       "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3639,6 +4085,11 @@
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3657,8 +4108,28 @@
     ],
     "Becoming.RegimeMargin": [
       "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
+      "concern-emergence/concern-emergence-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "generative-viability/generative-viability-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "observational-fidelity/observational-fidelity-verification.json",
+      "open-ontology/open-ontology-verification.json",
+      "operational-space/operational-space-verification.json",
+      "probabilistic-learning/hedge-verification.json",
+      "probabilistic-learning/posterior-concentration-verification.json",
+      "probabilistic-learning/updates-keep-free-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json",
       "regime/regime-reals-verification.json",
+      "representation/perron-gap-verification.json",
+      "scale-irreducibility/scale-irreducibility-verification.json",
+      "universal-kernel/universal-kernel-verification.json",
+      "warning/fold-bifurcation-verification.json",
       "warning/slowing-down-verification.json"
     ],
     "Becoming.WayStepCore": [
@@ -3668,6 +4139,11 @@
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3688,6 +4164,11 @@
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3708,6 +4189,11 @@
       "concern-emergence/concern-emergence-verification.json",
       "constructive-synthesis/constructive-synthesis-verification.json",
       "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
+      "layer-joins/sharp-compatibility-verification.json",
+      "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -4049,6 +4535,7 @@
     "Becoming.Decidedness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Dependence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Description.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.DescriptionComplexity.lean": "0aa7a6437f124c0c37b2dfc7ab1d907de1125b6924bd6caa80482e9740b81bd9",
     "Becoming.DescriptionComplexity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Diagonal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Dissipation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4060,7 +4547,6 @@
     "Becoming.Feedback.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Flow.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Frame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Grammar.lean": "cfba51cd3747dcd00f7cb25ad52fd3bd7cecc5f366913f89910a44a7e8448645",
     "Becoming.Grammar.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarLaws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarMap.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4100,7 +4586,6 @@
     "Becoming.Premises.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Recurrence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Refinement.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.RegimeMargin.lean": "3e17a59141cc40d393186a41dd79c790736d1e3dc0ab9316a2d8596f1d74335c",
     "Becoming.RegimeMargin.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Regions.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Renewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4114,7 +4599,6 @@
     "Becoming.Segmentation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Selection.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Settling.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.ShortDescriptions.lean": "4bab8abb11850c5834443a0c8bc81b19254b891dc19cd2149b9488d3dcc5500a",
     "Becoming.ShortDescriptions.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Space.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Testing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4134,7 +4618,7 @@
     "KolmogorovCodesSignatures.lean": "18c1024255e4453ec7f612598579ad5c63fec5582bc8ccd1a534881e7a40e0cd",
     "KolmogorovCodesSignatures.log": "336af08d819542078530df57f44e9f45a45f6318ed546a38df7e6f39e9d7772d",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_becoming.py": "2578765fa26510877674bcbe832cdb09faac0168e1fdc50fa77386dd2a23bc53",
+    "check_becoming.py": "62af0d24fb43b57f658904f8e36809e004b963fef0df71be393b834be43a8f96",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

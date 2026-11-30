@@ -16,6 +16,8 @@ AI-written (28 November 2026). Verifies:
    commits while allowing deletions of grandfathered legacy debt.
 7. `architecture_map.py` dynamically renders live counts into SVG `<desc>`,
    `subtitle`, `l1a_head`, and `l1b_head` (no stale `444`/`423`/`19-module`/`39 tests`).
+8. `architecture_map.py` fits a label several times its present length (row NW): no exception, every word of it in
+   the SVG, its boxes still apart and inside their containers, the picture taller.
 """
 from __future__ import annotations
 
@@ -272,6 +274,48 @@ class ArchitectureSvgSingleSourceTests(unittest.TestCase):
             self.assertIn(f"{rt['tests']} tests" if lang == "en" else f"{rt['tests']} 单测", svg)
             for stale in ("444 closure", "423 core", "19-module", "39 tests", "444 闭包", "423 核心", "19 模块", "39 单测"):
                 self.assertNotIn(stale, svg, f"stale count {stale!r} leaked into {lang} SVG")
+
+
+class ArchitectureSvgLongLabelTests(unittest.TestCase):
+    """Row NW, at Ren's word: a longer label wraps and its box grows; nothing is cut and nothing stops the render."""
+
+    def build(self, lang: str, labels: dict) -> tuple[str, object]:
+        from xml.sax.saxutils import escape
+        built = []
+        render = architecture_map.SvgBuilder.render
+
+        def keep(self, total_height):
+            built.append(self)
+            return render(self, total_height)
+        with mock.patch.dict(architecture_map.SPEC[lang], labels), \
+                mock.patch.object(architecture_map.SvgBuilder, "render", keep):
+            svg = architecture_map.build_svg(lang)
+        self.escape = escape
+        return svg, built[0]
+
+    def test_labels_several_times_longer_fit(self) -> None:
+        for lang in ("en", "zh"):
+            spec = architecture_map.SPEC[lang]
+            long = {
+                "laws": [(name * 4, sub * 4) for name, sub in spec["laws"]],
+                "pillars": [(t, " · ".join([sub] * 4)) for t, sub in spec["pillars"]],
+                "rule2_pill": " ".join([spec["rule2_pill"]] * 3),
+                "emp_lines": [(" ".join([line] * 3), red) for line, red in spec["emp_lines"]],
+                "l3_cards": [tuple(" ".join([x] * 4) for x in card) for card in spec["l3_cards"]],
+                "bridge_note": " ".join([spec["bridge_note"]] * 6),
+            }
+            plain = architecture_map.build_svg(lang)
+            svg, builder = self.build(lang, long)
+            self.assertEqual(builder.validate(int(svg.split('height="', 1)[1].split('"', 1)[0])), [], lang)
+            texts = " ".join(c[0] for c in builder.text_checks)
+            for label in [long["rule2_pill"], long["bridge_note"], *(l for l, _ in long["emp_lines"]),
+                          *(x for card in long["l3_cards"] for x in card), *(x for pair in long["laws"] for x in pair)]:
+                if lang == "en":  # Chinese wraps between characters, so only English words are whole on a line
+                    for word in label.split():
+                        self.assertIn(self.escape(word), svg)
+                self.assertIn(label.replace(" ", ""), texts.replace(" ", ""), label[:40])
+            height = lambda s: float(s.split('height="', 1)[1].split('"', 1)[0])  # noqa: E731
+            self.assertGreater(height(svg), height(plain))
 
 
 class EvidenceMigrationSafetyTests(unittest.TestCase):

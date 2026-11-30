@@ -38,9 +38,9 @@
 - Without holding, a two-valued memoryless regulator tracks the parity of a detected world that never returns: no unbounded model is needed, though its parity table is itself a small model. Witness: `Becoming.InternalModel.holding_sensed_needed`.
 - The run by one map from step 0: the first step reads the start's sensed value, which need not be the held one. Witness: `Becoming.InternalModel.not_frozen_from_zero`.
 - That a regulator meeting every premise uses what it senses: both test regulators ignore it and hold because their starts are aligned with their worlds. Witness: `Becoming.InternalModel.Follower.law`.
-- A function from regulator states to world parts for an unlisted regulator: in general only the single-valued relation on the reached orbit is proved; the search needs the window that listing gives.
+- A function from regulator states to world parts for an unlisted regulator: in general only the single-valued relation on the reached orbit is proved; the search needs the window that listing gives. In part in the record a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle: asking such a function for every held, detecting regulator with decided equality of its parts is equivalent to extending every single-valued reading of an orbit, on state types with decided equality, to a function on all states, and either gives the limited principle of omniscience; where being on the orbit is decided as data, the function exists by search.
 - Anything off the reached orbit: the factoring through the function is stated on the states the orbit reaches only.
-- The internal model principle of Francis and Wonham: no linear systems, no structural stability or robustness, and not its sufficiency half.
+- The internal model principle of Francis and Wonham: no linear systems, no structural stability or robustness, and not its sufficiency half, in this record. In part in two records. The record a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses proves the other half on one course: from a start whose sensed value is held and whose world is the model's value, a model that commutes with the world's step and keeps the sensed value along the frozen orbit gives holding. The record a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes gives, outside the core, the linear algebraic core of the necessity half under exact regulation on one course. Structural stability and robustness are in neither.
 - Regulation or optimality: nothing says how the sensed value comes to be held, or that holding it is good.
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision.
@@ -55,7 +55,7 @@ Canonical source: [InternalModel.lean](../../../../experiments/integrated-correc
 <a id="next--下一步"></a>
 ## Next
 
-Prove the sufficiency half: a regulator whose map carries a model of the world's law onto it holds its sensed value. State the stock obstruction as a named case of eventual periodicity, and give a linear form with robustness on the Mathlib side.
+State the stock obstruction as a named case of eventual periodicity. Then robustness: holding that survives a perturbation of the law, and with it Francis and Wonham's structurally stable theorem in the linear form.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -86,6 +86,8 @@ A deterministic, possibilistic form of the necessity half of the internal model 
 - related, not a proved adapter: [projection-carrying-a-law](projection-carrying-a-law.md). listed_model_factors is stated through its FactorsThrough, on the regulator's map restricted to its orbit; none of that record's laws is called.
 - related, not a proved adapter: [a-formations-couplings-as-its-blanket](a-formations-couplings-as-its-blanket.md). The regulator's parts are read with its BlanketCouplings.agentParts; none of that record's laws is called.
 
+**Used by:** [a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle](a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle.md) · [a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses](a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
@@ -113,6 +115,7 @@ Aliases: `A held regulator runs by itself, and the world is read off it`, `inter
 - draft; status set to recorded-checked with the core receipt at landing
 - 30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/imp/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written.
 - 30 November 2026 (train TR-30E, at the integrator's ask): the statement shortened to the record check's limit by a plain cut; no claim changed. AI-written.
+- 30 November 2026 (row MP4): the next step and two not-shown items now say what row MP4 proved of them. The sufficiency half on one course and the calibration of a model as a function without a list are in InternalModelSufficiency (two records), and a linear form of necessity, without robustness, is in LinearInternalModel outside the core. Robustness and the structurally stable theorem stay open. Nothing else in the record changed. AI-written.
 
 </details>
 

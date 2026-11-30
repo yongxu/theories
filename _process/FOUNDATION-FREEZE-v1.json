@@ -5,7 +5,7 @@
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
   "baseline_commit": "772ee41b0",
-  "core_receipt_utc": "20261130T120342.900379Z",
+  "core_receipt_utc": "20261130T122854.873128Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
     "core_verification": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -160,20 +160,20 @@
           "GenerativeCore"
         ],
         "producer_script": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
-        "expected_core_receipt_utc": "20261130T120342.900379Z"
+        "expected_core_receipt_utc": "20261130T122854.873128Z"
       },
       "tier_b": {
-        "expected_entries": 39,
+        "expected_entries": 44,
         "max_stale_entries": 0,
-        "expected_mathlib_entries": 37,
+        "expected_mathlib_entries": 42,
         "expected_non_mathlib_entries": 2,
         "require_unified_toolchain": true,
         "expected_layers": {
-          "L0-universal": 6,
+          "L0-universal": 7,
           "L1-L3-constructive": 5,
           "L2-continuous": 13,
           "L3-operator": 1,
-          "bridges-domain": 12,
+          "bridges-domain": 16,
           "bridges-legacy": 2
         }
       },

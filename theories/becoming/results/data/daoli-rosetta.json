@@ -418,9 +418,10 @@
       "plain_zh": "有些道理跨越确定性关系、经典概率乃至量子算子世界都一样成立（如商盲区与数据处理不增区分度），另一些经典直觉一遇到算子非对易就会彻底失效。",
       "plain_en": "Core quotient-blindness and data-processing invariants hold across deterministic relations (`L1`), classical probability (`L2`), and quantum operator algebras (`L3`), whereas joint tables, non-disturbing measurement, and local Bell bounds break under non-commutation.",
       "lean_anchors": [
-        "UniversalKernel.universalKernel_root_conjunction",
+        "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
         "QuantumOperatorLayer.pauli_xz_no_joint_povm",
-        "QuantumOperatorLayer.three_layer_operator_synthesis"
+        "QuantumOperatorLayer.luders_nondisturb_iff_commute",
+        "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two"
       ],
       "record_ids": [
         "universal-process-kernel-and-classicality-separations",
@@ -511,7 +512,6 @@
       "lean_anchors": [
         "Becoming.ReadsOnlyDynamics.not_entails",
         "Becoming.EvaluativeIndependence.Independent.cannot_entail_dep",
-        "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis",
         "Becoming.SharedGrammarCoordination.shared_grammar_one_way_firewall"
       ],
       "record_ids": [

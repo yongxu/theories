@@ -71,7 +71,7 @@ Ren, 16 October 2026, chose “Closest gaps first” on the I4 classification ta
 - related, not a proved adapter: [market-supported-finite-transition](market-supported-finite-transition.md). Its kernel_iff_lasts is the dual: what no course leaves is what lasts every horizon, with no finite branching or principle needed.
 - related, not a proved adapter: [where-a-run-goes-on](where-a-run-goes-on.md). Answers its next step, a run without a selection: within finitely many configurations a run starts wherever courses of every length do, with no selection and no EitherThroughout; where a test recognizes the moves a run is built by search; asked of every process, a run from every member of every family that keeps moving is exactly dependent choice.
 
-**Used by:** [identification-where-runs-part](identification-where-runs-part.md) · [short-descriptions-by-counting](short-descriptions-by-counting.md) · [where-a-run-goes-on](where-a-run-goes-on.md)
+**Used by:** [a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle](a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle.md) · [identification-where-runs-part](identification-where-runs-part.md) · [short-descriptions-by-counting](short-descriptions-by-counting.md) · [where-a-run-goes-on](where-a-run-goes-on.md)
 
 <a id="sources--来源"></a>
 ### Sources

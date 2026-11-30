@@ -56,10 +56,9 @@
       ]
     },
     {
-      "en": "L2/L3 facts beside the L1 laws: a real-number identity and threshold with no hypothesis and no formal link to careFieldGate, the three-class mean increment >= 0 iff pVuln <= sAct / (sAct + dVuln) at pPred = 0 (three_class_mean_increment_identity_and_threshold); the ContinuousFEPBridge 1/8 coarse-defect wall, free-energy cone and two-world wall (refined_macro_kernel_certifies_viability, variational_burden_freeEnergy_and_cone_iff, two_world_exteroceptive_wall, recorded in generative-viability-core); the Pauli probe burden increase and commuting widening (incompatible_probe_raises_l3_burden, operational_widening_qubit_witness, recorded in generative-viability-core), gathered in nonPossessiveSupport_cross_layer_witnesses.",
+      "en": "L2/L3 facts beside the L1 laws: a real-number identity and threshold with no hypothesis and no formal link to careFieldGate, the three-class mean increment >= 0 iff pVuln <= sAct / (sAct + dVuln) at pPred = 0 (three_class_mean_increment_identity_and_threshold); the ContinuousFEPBridge 1/8 coarse-defect wall, free-energy cone and two-world wall (refined_macro_kernel_certifies_viability, variational_burden_freeEnergy_and_cone_iff, two_world_exteroceptive_wall, recorded in generative-viability-core); the Pauli probe burden increase and commuting widening (incompatible_probe_raises_l3_burden, operational_widening_qubit_witness, recorded in generative-viability-core).",
       "declarations": [
-        "GenerativeViability.three_class_mean_increment_identity_and_threshold",
-        "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+        "GenerativeViability.three_class_mean_increment_identity_and_threshold"
       ]
     }
   ],
@@ -132,8 +131,7 @@
     "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
     "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
     "GenerativeViability.nonPossessiveSupport_evaluative_firewall",
-    "GenerativeViability.three_class_mean_increment_identity_and_threshold",
-    "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+    "GenerativeViability.three_class_mean_increment_identity_and_threshold"
   ],
   "dependencies": [
     {
@@ -211,20 +209,19 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
       "role": "proof",
       "declarations": [
-        "GenerativeViability.three_class_mean_increment_identity_and_threshold",
-        "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+        "GenerativeViability.three_class_mean_increment_identity_and_threshold"
       ],
-      "sha256": "18255ed0f78529e07ae3b69ebe4486e38c6a45ac109dd79b04077dfce36c40f6"
+      "sha256": "a9c4294c326a3f1ed8c2e312284a5de5846abdb5188f2058eae897c629412a92"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "d29c8879bdcc5c7fe298dbd86627c93d3e59367ae3d24f3b6b4c80ee83b62d39"
+      "sha256": "3a91690a6c4820f0445ddea9e2914682c9319113d1f6220aa79e3b7af1df5d06"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "df47a74668c6a067de4141e9da02f96bc75190fd91f45c6aa33088a2c146effc"
+      "sha256": "ac880f2c7d718cfda29a0cef333134aa0582dfb58284a4d25621cbecaba03113"
     },
     {
       "path": "experiments/non-possessive-support-lab/run_non_possessive_support_lab.py",
@@ -249,7 +246,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "eed252eff8c098b6a1359ab084e1e0d835a147caa2aaa1bb73cbe0481b0066d6",
+      "sha256": "17d5859bc43ba45aa67f88cd3cfc8805e7264e22ebed67a0853baa7563a20c79",
       "declarations": []
     }
   ],
@@ -287,6 +284,9 @@
     },
     {
       "en": "30 November 2026 (row NP, at Ren's word that the name was a little random and should be the best for the whole; sources/15-codex-theory-conversations/2026-11-30-the-best-name-for-the-love-field-module.md): the title is now \"Non-possessive support\". The modules move to GenerativeViability.NonPossessiveSupport and GenerativeViability.NonPossessiveSupportWitnesses, the lab to experiments/non-possessive-support-lab, and LoveFieldWitnessParams, witnessLoveFieldParams, loveField_evaluative_firewall and love_field_cross_layer_periodic_table to NonPossessiveSupportWitnessParams, witnessNonPossessiveSupportParams, nonPossessiveSupport_evaluative_firewall and nonPossessiveSupport_cross_layer_witnesses. One statement changed: possessive_vs_enabling_coupled_reserve_fiber_split now defines Possessive (kept at the floor at every tick while coupled, below it after some exit) and NonPossessive, proves the two modes are one of each, and states its certificate clause for Possessive in place of PostExitAutonomous. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): nonPossessiveSupport_cross_layer_witnesses, which only gathered theorems proved and recorded elsewhere (in this record and in generative-viability-core), is retired; law 7 no longer names it, and it is removed from the declarations, aliases and references. AI-written."
     }
   ],
   "former_ids": [

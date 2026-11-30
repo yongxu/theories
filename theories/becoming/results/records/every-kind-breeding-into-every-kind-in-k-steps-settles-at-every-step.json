@@ -1,0 +1,258 @@
+{
+  "schema_version": 2,
+  "id": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step",
+  "title": {
+    "en": "Settling at every step through a positive power"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "statement": {
+    "en": "For real M ≥ 0 on n > 0 kinds, entrywise M^k > 0 for k > 0 gives positive right and left eigenvectors v,w at ρ > 0. Each (M^t x)_i/(ρ^t v_i) tends to (w·x)/(w·v) within (1−nδ)^⌊t/k⌋ times the spread of x/v, δ the least divided entry of M^k. Every complex generalized eigenvector at ρ lies on ℂv."
+  },
+  "laws": [
+    {
+      "en": "If P is a finite nonnegative real square matrix with row sums one and lo ≤ f ≤ hi coordinatewise, then lo ≤ (Pf)_i ≤ hi for every i and (Pf)_i − (Pf)_j ≤ hi − lo for all i,j.",
+      "declarations": [
+        "Becoming.Representation.PerronPrimitive.range_preserved",
+        "Becoming.Representation.PerronPrimitive.spread_nonincreasing"
+      ]
+    },
+    {
+      "en": "On a finite nonempty set, where M is nonnegative, M^k has positive entries for some k > 0, v is positive and Mv = ρv: some positive w has Mᵀw = ρw.",
+      "declarations": [
+        "Becoming.Representation.PerronPrimitive.primitive_left_eigen"
+      ]
+    },
+    {
+      "en": "On n > 0 kinds, let M ≥ 0 and M^k be entrywise positive for k > 0. Positive right and left eigenvectors v,w exist at some ρ > 0. For any positive v,w at the same ρ, the divided power has an attained minimum δ > 0. For lo ≤ x/v ≤ hi, every (M^t x)_i/(ρ^t v_i) converges to (w·x)/(w·v) and differs from it by at most (1−nδ)^⌊t/k⌋(hi−lo) at each t.",
+      "declarations": [
+        "Becoming.Representation.PerronPrimitive.primitive_settles",
+        "Becoming.Representation.PerronPrimitive.exists_primitive_settling"
+      ]
+    },
+    {
+      "en": "On a finite nonempty index set, let M be a real square matrix with M^k entrywise positive for some natural k. If v > 0 and Mv = ρv, every complex u killed by (M − ρI)^m for some natural m is a complex multiple of v.",
+      "declarations": [
+        "Becoming.Representation.PerronPrimitive.primitive_generalized"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The index type has n members. The matrix-power results use decidable equality and a nonempty index type. The matrices and ratio profiles are real, and M acts by complexification on generalized eigenvectors. The quotient ⌊t/k⌋ is natural-number division."
+    },
+    {
+      "en": "The divided power has entries (M^k)_ij v_j/(ρ^k v_i). For nonnegative M on a finite nonempty set, with M^k entrywise positive at k > 0 and Mv = ρv for v > 0, the proof identifies ρ with the positive rate."
+    },
+    {
+      "en": "Mathlib with Lean's three standard axioms; the common value of the settling comes from the stock settling law, which takes it as a supremum of bounded monotone values, a classical step."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Nonnegativity with positive eigenvectors on both sides does not give settling: the 2×2 swap fixes the ones on both sides, no power of it is positive, and from (1, −1) the first ratio is (−1)^t, with no limit.",
+      "kind": "non-implication",
+      "witness": "Becoming.Representation.PerronPrimitive.swap_settling_wall"
+    },
+    {
+      "en": "A positive right eigenvector alone does not determine a single generalized eigenline: the 2×2 identity fixes the ones and (1, 0), which lies outside their complex line, and every power has a zero entry.",
+      "kind": "non-implication",
+      "witness": "Becoming.Representation.PerronPrimitive.identity_generalized_wall"
+    },
+    {
+      "en": "A nonnegative matrix with a positive eigenvector need not have a positive left one at the same eigenvalue: the rows (2, 0) and (1, 1) double the ones, every power has a zero entry, and every left eigenvector at 2 has second coordinate 0.",
+      "kind": "non-implication",
+      "witness": "Becoming.Representation.PerronPrimitive.triangular_left_eigen_wall"
+    },
+    {
+      "en": "The block estimate gives an upper bound on the ratio error for a primitive matrix. Its optimal decay rate and the exact second-largest eigenvalue modulus remain outside the statement.",
+      "kind": "scope",
+      "witness": "Becoming.Representation.PerronPrimitive.primitive_settles"
+    },
+    {
+      "en": "For M on a finite nonempty index set with M^k entrywise positive and Mv = ρv for v > 0, the theorem puts every complex generalized eigenvector at ρ on ℂv. It leaves the multiplicity of ρ in the characteristic polynomial open.",
+      "kind": "scope",
+      "witness": "Becoming.Representation.PerronPrimitive.primitive_generalized"
+    },
+    {
+      "en": "The two-kind swap exhibits cycling. The general cyclic behavior of irreducible matrices with no entrywise positive power remains outside the result.",
+      "kind": "scope"
+    },
+    {
+      "en": "That an actual population or coupled web acts by one fixed matrix at every step is a correspondence the theorems do not show.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The guarded Lean v4.30.0-rc2 build used lane-local oleans of the worktree’s Representation.Perron and Representation.PerronGap. It exited 0 with warnings as errors. The axiom audit lists only propext, Classical.choice and Quot.sound for each of the nine theorems. The independent confirmation read requested two wording or layout fixes. The lane build predates a header edit. The row's payload compile of the bytes hashed here (payload-mathlib.txt) exited 0, warnings as errors, with the same three axioms. The package receipt is pending at landing."
+  },
+  "next_delta": {
+    "en": "The simple root of the characteristic polynomial through Mathlib's charpoly; the primitivity premise as Mathlib's Matrix.IsPrimitive; the cycle of an irreducible web no power of which is positive."
+  },
+  "correspondence": {
+    "en": "Classical correspondence: the primitive case of Perron–Frobenius (Perron 1907, Frobenius 1912). For a finite nonempty nonnegative real matrix with an entrywise positive power at k > 0, the module gives convergence for each normalized coordinate of each real profile. This is the profile form of the classical rank-one limit. The proof uses a uniform lower bound on the entries of the divided power, a form of the Doeblin–Dobrushin contraction estimate (Dobrushin 1956, see also Seneta 1981). It supplies an explicit upper bound on the error and identifies the generalized eigenline. The optimal decay rate and multiplicity as a characteristic-polynomial root are separate questions. Historical locators unverified."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean",
+  "aliases": [
+    "Perron–Frobenius settling for a primitive matrix",
+    "Becoming.Representation.PerronPrimitive.primitive_settles",
+    "Becoming.Representation.PerronPrimitive.exists_primitive_settling"
+  ],
+  "dependencies": [
+    {
+      "id": "every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The proof uses the stock settling estimate, limit identification, attained minimum and generalized-eigenvector result on M^k. The remainder uses the one-step spread estimate at δ = 0. The swap and identity witnesses reuse the corresponding stock walls."
+      },
+      "interface": {
+        "output": {
+          "en": "For a positive real matrix B on a finite nonempty set, with positive right and left eigenvectors at σ > 0 and δ the least divided entry, the ratios for lo ≤ x/v ≤ hi converge to (w·x)/(w·v) within (1−nδ)^t(hi−lo). Every complex vector killed by (B−σI)^m lies on ℂv."
+        },
+        "input": {
+          "en": "M^k at ρ^k, with its eigen equations on both sides, and the remainder steps' divided matrix as a stochastic matrix."
+        },
+        "conditions": {
+          "en": "Real M ≥ 0 on a finite nonempty index set, k > 0, M^k entrywise positive, v,w > 0, Mv = ρv and Mᵀw = ρw. These give the block eigenvector equations at ρ^k > 0. The generalized-eigenvector transfer needs only a positive power and a positive right eigenvector."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean"
+      }
+    },
+    {
+      "id": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "For nonnegative M on a finite nonempty set with M^k entrywise positive at k > 0, the positive-rate theorem supplies a right eigenvector for M and for its transpose. Equality of the two rates identifies the left eigenvalue. The proofs also use monotonicity of matrix action, powers of eigenvectors and nonnegativity of powers."
+      },
+      "interface": {
+        "output": {
+          "en": "A nonnegative matrix with a positive k-th power, k > 0, has a positive eigenvector at its positive rate; the rate is the eigenvalue of every positive eigenvector, and the transpose's rate is the same."
+        },
+        "input": {
+          "en": "M and its transpose, with their positive powers."
+        },
+        "conditions": {
+          "en": "A finite nonempty index set, a nonnegative real square matrix, and an entrywise positive k-th power at k > 0."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean",
+      "role": "proof",
+      "sha256": "1e0c7bdce311e60271976f87d5aa4b07da1e864fb47ade4442412534d9502be2",
+      "declarations": [
+        "Becoming.Representation.PerronPrimitive.range_preserved",
+        "Becoming.Representation.PerronPrimitive.spread_nonincreasing",
+        "Becoming.Representation.PerronPrimitive.primitive_left_eigen",
+        "Becoming.Representation.PerronPrimitive.primitive_settles",
+        "Becoming.Representation.PerronPrimitive.exists_primitive_settling",
+        "Becoming.Representation.PerronPrimitive.primitive_generalized",
+        "Becoming.Representation.PerronPrimitive.swap_settling_wall",
+        "Becoming.Representation.PerronPrimitive.identity_generalized_wall",
+        "Becoming.Representation.PerronPrimitive.triangular_left_eigen_wall"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",
+      "role": "proof",
+      "sha256": "ffd698dd0c9ded2ee6b26ab1713a2d44175cf888b2e03d8b0020b12599465c1a",
+      "declarations": [
+        "Becoming.Representation.PerronGap.divided",
+        "Becoming.Representation.PerronGap.spread_step",
+        "Becoming.Representation.PerronGap.exists_least_entry",
+        "Becoming.Representation.PerronGap.card_mul_le_one",
+        "Becoming.Representation.PerronGap.divided_rowsum",
+        "Becoming.Representation.PerronGap.divided_nonneg",
+        "Becoming.Representation.PerronGap.gap_factor_lt_one",
+        "Becoming.Representation.PerronGap.ratio_eq",
+        "Becoming.Representation.PerronGap.settling",
+        "Becoming.Representation.PerronGap.tendsto_of_geometric",
+        "Becoming.Representation.PerronGap.limit_is_left_ratio",
+        "Becoming.Representation.PerronGap.dot_pos",
+        "Becoming.Representation.PerronGap.positive_simple",
+        "Becoming.Representation.PerronGap.swap2",
+        "Becoming.Representation.PerronGap.swap_wall",
+        "Becoming.Representation.PerronGap.identity_wall"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
+      "role": "proof",
+      "sha256": "89f802df085c8ded706b2baf8fa69b92e66435b3e4a08eb0366294761aadaafb",
+      "declarations": [
+        "Becoming.Representation.Perron.mulVec_mono'",
+        "Becoming.Representation.Perron.pow_entry_nonneg",
+        "Becoming.Representation.Perron.pow_mulVec_eigen",
+        "Becoming.Representation.Perron.rate_eq_of_eigen",
+        "Becoming.Representation.Perron.rate_transpose",
+        "Becoming.Representation.Perron.primitive_rate_is_root"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-primitive-verification.json",
+      "role": "receipt",
+      "sha256": "ee98363ac563cf77c0b0f4c36b0821f297ee5d3827c154973fe6e7d8dd5ab464",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
+      "role": "receipt",
+      "sha256": "0b8e908fe2f8dfe7874eedb7d69ab8209e63f5bd4ef6237fe7f075d9964c52b6",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
+      "role": "receipt",
+      "sha256": "5c3a6df670c884ffbe28eb2fe4bb82dac95e3f8e7ccd292eef9ef8c5ef8c59d5",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-primitive-verification.json",
+      "sha256_pointer": "/source_sha256/Representation.PerronPrimitive",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
+      "sha256_pointer": "/source_sha256/Representation.PerronGap",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
+      "sha256_pointer": "/source_sha256/Representation.Perron",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP4, lane perron2, at Ren's word to prove in the form now in reach the pieces row MP2 left unproved: settling of a primitive web along its whole sequence and its one line of generalized eigenvectors. Written by a GPT Astra implementer against frozen targets; read by an independent Opus reader, whose three findings (the walls not stated or not matched to their premises, ρ > 0 droppable, the range law) and two later small ones (an unproved 'only' in the module note, a broken report row) were taken; the confirm read found it ready."
+    },
+    {
+      "en": "Independent draft check against the nine declarations clarified the common limit, the initial-spread factor, the hypotheses of the reused laws and the scope of the three walls."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the periphery receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/perron2/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

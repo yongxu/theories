@@ -8,7 +8,7 @@ AI-written (28 November 2026). Verifies:
    or `rule2_empirical_caveat`.
 3. `lean_anchors.resolve_anchors_with_signatures` auto-pulls exact Lean signatures and rejects
    fabricated declarations.
-4. `WISDOM-KERNEL` token budget check enforces `<= 1200` tokens.
+4. `WISDOM-KERNEL` is counted in tokens as information; no count fails, a long kernel card included (row NW).
 """
 from __future__ import annotations
 
@@ -104,15 +104,23 @@ def _sample_valid_ir() -> dict:
 
 
 class WisdomIRTests(unittest.TestCase):
-    def test_valid_ir_verifies_and_renders_within_token_budget(self) -> None:
+    def test_valid_ir_verifies_and_renders(self) -> None:
         data = _sample_valid_ir()
         outputs, errors = wir.render_all(data, repo_root=ROOT)
         self.assertEqual(errors, [])
         self.assertEqual(len(outputs), 6)
         wk_en = outputs[ROOT / "theories/becoming/WISDOM-KERNEL.md"]
-        wk_zh = outputs[ROOT / "theories/becoming/WISDOM-KERNEL.zh.md"]
-        self.assertLessEqual(wir.count_compact_tokens(wk_en), wir.MAX_KERNEL_TOKENS)
-        self.assertLessEqual(wir.count_compact_tokens(wk_zh), wir.MAX_KERNEL_TOKENS)
+        self.assertGreater(wir.count_compact_tokens(wk_en), 0)
+        self.assertFalse(hasattr(wir, "MAX_KERNEL_TOKENS"))
+
+    def test_a_long_kernel_card_renders(self) -> None:
+        data = _sample_valid_ir()
+        data["atoms"][0]["plain_en"] = "An invariant certificate cannot separate pairs that agree on its interface; " * 150
+        data["atoms"][0]["plain_zh"] = "守界之证不能分辨其接口上不可分之二态；" * 100
+        outputs, errors = wir.render_all(data, repo_root=ROOT)
+        self.assertEqual(errors, [])
+        self.assertGreater(wir.count_compact_tokens(outputs[ROOT / "theories/becoming/WISDOM-KERNEL.md"]), 1200)
+        self.assertGreater(wir.count_compact_tokens(outputs[ROOT / "theories/becoming/WISDOM-KERNEL.zh.md"]), 1200)
         rosetta_en = outputs[ROOT / "theories/becoming/DAOLI-ROSETTA.md"]
         self.assertIn("theorem agree_refutes_factorizing_cert", rosetta_en)
 
@@ -173,7 +181,7 @@ class WisdomIRTests(unittest.TestCase):
 
     def test_scale_irreducibility_inline_axioms_and_let_signature_extraction(self) -> None:
         targets = [
-            "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold",
+            "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
             "ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness",
         ]
         res, miss = la.resolve_anchors_with_signatures(targets, repo_root=ROOT)

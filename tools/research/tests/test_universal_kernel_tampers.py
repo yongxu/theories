@@ -49,7 +49,27 @@ def _require(cond: bool, msg: str) -> None:
         raise AssertionError(msg)
 
 
+def _require_built_libraries() -> None:
+    """Fail at once, with what to do, where this checkout has no built Lake libraries.
+
+    `lake env lean` in a Lean folder whose `.lake/packages` lacks Mathlib makes Lake clone it there (1.6 GB had come
+    down into a fresh worktree before this test's time-out on 30 November 2026), and a snippet then finds no
+    `UniversalKernel`. So the folders are looked at first and Lake is not started without them (row NW's landing;
+    GATE.md, section 3.8).
+    """
+    wanted = (LEAN_DIR / ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Init.olean",
+              LEAN_DIR / ".lake/build/lib/lean/UniversalKernel.olean")
+    missing = [str(path.relative_to(LEAN_DIR)) for path in wanted if not path.is_file()]
+    if missing:
+        raise AssertionError(
+            "this checkout has no built Lake libraries (" + ", ".join(missing) + " not found), so `lake env lean` "
+            "would clone Mathlib into it. Give the worktree the main checkout's `.lake` first, as copies, not by a "
+            "Lake build in a linked worktree (GATE.md, section 3.8), then run this check alone."
+        )
+
+
 def _run_lean_snippet(source: str) -> subprocess.CompletedProcess[str]:
+    _require_built_libraries()
     with tempfile.NamedTemporaryFile("w", suffix=".lean", dir=str(LEAN_DIR), delete=False, encoding="utf-8") as tmp:
         tmp.write(source)
         tmp_path = Path(tmp.name)

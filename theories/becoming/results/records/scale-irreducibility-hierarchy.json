@@ -55,15 +55,14 @@
       ]
     },
     {
-      "en": "In L3, incompatible (Z, X) breaks joint POVMs; Bell states match under local+Z-basis summaries yet break epsilon < 1 X-X summaries and bellPhiPlus reaches CHSH 2*sqrt(2); Type I center scales from Fin ((m+1)^k) to Fin ((m+1)^(k+1)) and local widening restores alarm contrast, unified across 4 regimes.",
+      "en": "In L3, incompatible (Z, X) breaks joint POVMs; Bell states match under local+Z-basis summaries yet break epsilon < 1 X-X summaries and bellPhiPlus reaches CHSH 2*sqrt(2); Type I center scales from Fin ((m+1)^k) to Fin ((m+1)^(k+1)) and local widening restores alarm contrast.",
       "declarations": [
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_local_and_basis_summary_fails",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2",
-        "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"
+        "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2"
       ]
     },
     {
@@ -150,8 +149,7 @@
     "Becoming.ScaleIrreducibility.crossSupply_exact_summary_sharp_bound",
     "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
     "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
-    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
-    "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"
+    "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump"
   ],
   "dependencies": [
     {
@@ -203,13 +201,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "aa4bb9d0ad67c5ea961e47dd646c7d429642234d931b95deb6f53c03ff866176"
+      "sha256": "69d20674548e587270ab6e1635c69542e3e24cb4ed0540fdb4b6578098a7fa80"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "b3635bd18caa7fc696caaa75d06ca5827c2e6df56d2ebd91ae00dcd48b54ac0b"
+      "sha256": "5f19f929d8aeae156e6598be796029d9fc06fc3352d73f15693b4e01fa4b79a3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean",
@@ -263,14 +261,6 @@
       "sha256": "f1aa3073d7da69622aae707e15c7a6b2a7e375610e2a9a38f1dd0507d5f26bb1"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/FourQuadrants.lean",
-      "role": "proof",
-      "declarations": [
-        "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"
-      ],
-      "sha256": "9b22f7c8a65d255a694bcea122fa99986a0298058acfc86cae5b8080c94169ec"
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/LearnedInterface.lean",
       "role": "proof",
       "declarations": [
@@ -286,13 +276,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "08ab4e6b4e4f2045d3fa7af4353c67dc6bef0a550b55431bb13a80c17e4611c6"
+      "sha256": "865a56a69596a6c1e04e3bde6d36ab68d4915ff055cdf69cc3e2542b8db6222e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "dbb467c586409405fff5bbdb915d03496de100cff77914c3911f1b910451db29"
+      "sha256": "547c7f9d83aeb85b4f735123058ba23913e42ad2981159043af4462ed095045e"
     },
     {
       "path": "experiments/scale-irreducibility-lab/RESULTS.md",
@@ -341,6 +331,9 @@
     },
     {
       "en": "30 November 2026 (row NP stage B): ScaleIrreducibility.PeriodicTable → ScaleIrreducibility.FourQuadrants and scale_irreducibility_periodic_table → scaleIrreducibility_four_quadrants_hold (one four-part conjunction; nothing periodic is proved). Statements and proofs unchanged. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): scaleIrreducibility_four_quadrants_hold, which only gathered the Core, ContinuousMargin, OperatorBoundary and UniversalKernel theorems recorded in the laws above, is retired with its module ScaleIrreducibility.FourQuadrants. Law 5 no longer claims a four-regime union; the theorem is removed from the declarations and aliases, and the module from the references. AI-written."
     }
   ]
 }

@@ -1,0 +1,252 @@
+{
+  "schema_version": 2,
+  "id": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+  "title": {
+    "en": "A length-first pairing, and a sound certifier's bound at its own size plus logarithmic terms"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "statement": {
+    "en": "The length-first pairing adds at most H(e) = size e + 2·size(size e) + 1 bits. Under a universal member for this pairing, a sound certifier s is silent from H(s) + size(H(s)) + 1 onward. No injective pairing on all natural indices and inputs can always add at most size e + c bits for fixed c."
+  },
+  "laws": [
+    {
+      "en": "word'' e w is word' (size e) (w·2^(size e) + e): the bit length of e written self-delimited, then the size e bits of e, then w. Its encoded length is at most size w + size e + 2·size(size e) + 1. Total decoders, by division by a power of two and fuel taken from the word itself, give back (e, w) from word' e w and from word'' e w, so word'' is one to one in both arguments jointly.",
+      "declarations": [
+        "Becoming.DescriptionPairing.word''",
+        "Becoming.DescriptionPairing.word''_overhead",
+        "Becoming.DescriptionPairing.readBlock",
+        "Becoming.DescriptionPairing.readBlock_pack",
+        "Becoming.DescriptionPairing.readWord'",
+        "Becoming.DescriptionPairing.readWord'_word'",
+        "Becoming.DescriptionPairing.readWord''",
+        "Becoming.DescriptionPairing.readWord''_word''",
+        "Becoming.DescriptionPairing.word''_inj"
+      ]
+    },
+    {
+      "en": "Where U is universal under word'' and s is sound under U, s computes nothing on any n with size n + size s + 2·size (size s) + 1 ≤ n. With H = size s + 2·size (size s) + 1, that holds on every n ≥ H + size H + 1, and on every n ≥ 2·H + 1, the stock's bound, which counts size s twice.",
+      "declarations": [
+        "Becoming.DescriptionPairing.silent_where_room_word''",
+        "Becoming.DescriptionPairing.chaitin_limit_word''",
+        "Becoming.DescriptionPairing.chaitin_limit_word''_double"
+      ]
+    },
+    {
+      "en": "For every m, m + size m + 1 < 2^(size m + 1), and for all n and d, size (n + d) ≤ size n + d; so m + size m + 1 ≤ n gives size n + m ≤ n.",
+      "declarations": [
+        "Becoming.DescriptionPairing.threshold_lt_pow",
+        "Becoming.DescriptionPairing.size_add_le",
+        "Becoming.DescriptionPairing.room_of_ge_size"
+      ]
+    },
+    {
+      "en": "For a pairing of all natural indices and inputs that is jointly injective and has overhead o, every finite list of distinct indices with o(e) ≤ N has Σ 2^(N − o(e)) ≤ 2^N. For k ≤ D + 1, summing 2^(D + 1 − size e) over e < 2^k gives 2^(D+1) + k·2^D. Hence no such injection has overhead e ↦ size e + c for any fixed natural c.",
+      "declarations": [
+        "Becoming.DescriptionPairing.kraft_of_injective_overhead",
+        "Becoming.DescriptionPairing.index_size_weight",
+        "Becoming.DescriptionPairing.no_constant_index_allowance"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Indices, inputs and values are natural numbers; a number's size is its bit length, as defined in DescriptionComplexity."
+    },
+    {
+      "en": "The bound takes as premises a member U universal under word'' in a numbered family of fuelled partial functions and a member s sound under U: whatever s outputs on n has no description within n bits under U."
+    },
+    {
+      "en": "The obstruction takes a pairing one to one in both arguments jointly, with an overhead bound holding for every natural index and input."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "The thresholds are sufficient: the least n from which a sound certifier is silent is not found.",
+      "kind": "scope"
+    },
+    {
+      "en": "Ruling out a uniform constant above the index length for injective pairings does not determine the least threshold of any particular certifier.",
+      "kind": "non-implication"
+    },
+    {
+      "en": "The optimal growth of the extra allowance above the index length remains open here. The module gives a logarithmic upper bound for its pairing and rules out every fixed constant for arbitrary injective pairings.",
+      "kind": "scope"
+    },
+    {
+      "en": "The module counts unrestricted natural inputs. Prefix-free description complexity and its certifier bounds remain outside its scope.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "In the core, universality under word'' is a premise; the periphery record shows Mathlib's partial recursive codes meet it. The certifier is a member taking n as input, not a formal theory.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Pure core, Init-only: the row's joint scratch build (payload-scratch-build.json) built the bytes hashed here over the payload's core: no unclean module, an empty axiom list, DescriptionPairing at 20 theorems and 26 declarations; the lane's build.json had the same over the earlier core. Read against the Lean by an independent AI statement reader, and again on the revised bytes; the optional shared-lemma extraction was deferred; not reviewed by a person. The integrated core receipt binds the source at landing."
+  },
+  "next_delta": {
+    "en": "The least threshold of silence under word'', and the slowest growth of a one-to-one pairing's overhead above size e, through the counting law of the obstruction."
+  },
+  "correspondence": {
+    "en": "Reading: the silence bound is a computable-certifier analogue of Chaitin's information-theoretic limits (Chaitin 1974; Li and Vitányi, An Introduction to Kolmogorov Complexity and Its Applications). The length header resembles Elias delta coding (Elias 1975). Locators unverified. Here universality is a premise on a numbered family and the certifier receives the threshold as input. The constant-overhead obstruction concerns joint encodings of natural numbers."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "word'' is built on word'; word''_overhead calls word'_overhead; readWord'_word' calls word'_succ, split_word and lt_word; silent_where_room_word'' and chaitin_limit_word'' call silent_where_room; chaitin_limit_word''_double calls chaitin_limit; size_add_le calls size_succ_of_lt and size_succ_of_ge."
+      },
+      "interface": {
+        "output": {
+          "en": "Under a member universal for a pairing of overhead o, a sound member s computes nothing on any n with size n + o s ≤ n, and on none from 2·o s + 1."
+        },
+        "input": {
+          "en": "The pairing word'' has overhead H(e) = size e + 2·size(size e) + 1. For n ≥ H(s) + size(H(s)) + 1 its room condition size n + H(s) ≤ n holds."
+        },
+        "conditions": {
+          "en": "A member universal under word'' and a member sound under it."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them",
+      "detail": {
+        "en": "The same count read at prefix-free words of bits instead of at a pairing's words: Kraft's inequality, proved in the same module, and joined to the reading schedule."
+      }
+    },
+    {
+      "id": "partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing",
+      "detail": {
+        "en": "Some Mathlib code is universal for word''. For any such code U, both silence bounds hold for each s whose every output x on input t satisfies t < K_U(x)."
+      }
+    },
+    {
+      "id": "short-descriptions-by-counting",
+      "detail": {
+        "en": "The counting law of the obstruction, length_le_of_matched, is the one that record reads at words shorter than k."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+      "role": "proof",
+      "sha256": "e4dc2a03c1eb0630e3c28de5df525bc764260f9ee7360b14c07724170417a4f3",
+      "declarations": [
+        "Becoming.DescriptionPairing.word''",
+        "Becoming.DescriptionPairing.word''_overhead",
+        "Becoming.DescriptionPairing.readBlock",
+        "Becoming.DescriptionPairing.readBlock_pack",
+        "Becoming.DescriptionPairing.readWord'",
+        "Becoming.DescriptionPairing.readWord'_word'",
+        "Becoming.DescriptionPairing.readWord''",
+        "Becoming.DescriptionPairing.readWord''_word''",
+        "Becoming.DescriptionPairing.word''_inj",
+        "Becoming.DescriptionPairing.silent_where_room_word''",
+        "Becoming.DescriptionPairing.threshold_lt_pow",
+        "Becoming.DescriptionPairing.size_add_le",
+        "Becoming.DescriptionPairing.room_of_ge_size",
+        "Becoming.DescriptionPairing.chaitin_limit_word''",
+        "Becoming.DescriptionPairing.chaitin_limit_word''_double",
+        "Becoming.DescriptionPairing.kraft_of_injective_overhead",
+        "Becoming.DescriptionPairing.index_size_weight",
+        "Becoming.DescriptionPairing.no_constant_index_allowance"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+      "role": "proof",
+      "sha256": "0aa7a6437f124c0c37b2dfc7ab1d907de1125b6924bd6caa80482e9740b81bd9",
+      "declarations": [
+        "Becoming.DescriptionComplexity.size",
+        "Becoming.DescriptionComplexity.size_bounds",
+        "Becoming.DescriptionComplexity.size_le_iff",
+        "Becoming.DescriptionComplexity.size_succ_of_lt",
+        "Becoming.DescriptionComplexity.size_succ_of_ge",
+        "Becoming.DescriptionComplexity.Overhead",
+        "Becoming.DescriptionComplexity.word'",
+        "Becoming.DescriptionComplexity.word'_succ",
+        "Becoming.DescriptionComplexity.word'_overhead",
+        "Becoming.DescriptionComplexity.lt_word",
+        "Becoming.DescriptionComplexity.split_word",
+        "Becoming.DescriptionComplexity.Universal",
+        "Becoming.DescriptionComplexity.Sound",
+        "Becoming.DescriptionComplexity.silent_where_room",
+        "Becoming.DescriptionComplexity.chaitin_limit"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "role": "proof",
+      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "declarations": [
+        "Becoming.length_le_of_matched"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
+      "role": "provenance",
+      "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DescriptionPairing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DescriptionComplexity",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP4, lane pair, at Ren's word to go on to what row MP2 left unproved (the provenance source). Written by a GPT Astra implementer against frozen targets: a pairing writing the index's length self-delimited, its overhead, injectivity in the core, and the limit at the shape own size plus logarithmic terms. Read by an independent Opus statement reader, whose substantive findings were incorporated: the closed threshold was sharpened from 2·H + 1 to H + size H + 1, the coarse bound became a call of chaitin_limit, and an unproved sentence about prefix-free complexity was replaced by the obstruction to constant overhead, proved. A confirm read of the revised bytes found them sound."
+    },
+    {
+      "en": "Independent draft check against the confirmed Lean sources. Specified the upper bound and the index weights, scoped the classical correspondence and cited the shared counting lemma directly in references."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/pair/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

@@ -1,11 +1,11 @@
 {
- "commit": "c648b35a9a984a2a39fa4c7609886d299adaa7a7",
+ "commit": "71d2c450bc89b16adbcb83b7b9245db258017f5a",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261130T120342.900379Z",
+ "core_receipt_at_commit": "20261130T122854.873128Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
- "tracked_modules": 553,
- "constants": 84073,
- "spine_theorems": 25619,
+ "tracked_modules": 558,
+ "constants": 84394,
+ "spine_theorems": 25740,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -27,20 +27,20 @@
  },
  "classes": {
   "statement on both families": 1249,
-  "statement on Process/Frame/Run/Trace": 4775,
-  "statement on World/Flow/Web": 5243,
+  "statement on Process/Frame/Run/Trace": 4785,
+  "statement on World/Flow/Web": 5253,
   "statement on the base only through a law of its own module": 348,
-  "proof through a base family": 393,
-  "used by a theorem on the base": 7678,
+  "proof through a base family": 394,
+  "used by a theorem on the base": 7683,
   "instance on the base recorded": 162,
-  "apart: own vocabulary": 5368,
-  "apart: prelude-only statement": 403
+  "apart: own vocabulary": 5461,
+  "apart: prelude-only statement": 405
  },
- "apart": 5771,
+ "apart": 5866,
  "apart_general_structure_by_design": 1526,
- "apart_otherwise": 4245,
+ "apart_otherwise": 4340,
  "pure_forwarders": {
-  "spine theorems that are pure forwarders": 322,
+  "spine theorems that are pure forwarders": 324,
   "of them on the base": 120,
   "their targets, by class": {
    "statement on World/Flow/Web": 21,
@@ -83,15 +83,15 @@
   "Becoming.AdaptiveLoops": 1,
   "Becoming.ConleyResolution": 1
  },
- "apart_used_by_nothing": 2530,
- "apart_roots": 2538,
+ "apart_used_by_nothing": 2561,
+ "apart_roots": 2569,
  "apart_roots_by_category": {
   "model-witness": 943,
   "general-structure": 813,
   "support": 200,
   "calibration": 27,
   "restates": 14,
-  "logical-strength": 12
+  "logical-strength": 11
  },
  "apart_roots_unclassified": [
   "Becoming.ArrowAggregation.borda_wall",
@@ -112,11 +112,19 @@
   "Becoming.CircleAggregation.move_reverse_fails_two",
   "Becoming.CircleAggregation.natMin_step_right",
   "Becoming.CircleAggregation.near_natMin",
+  "Becoming.CircleAggregation.pathEnd_append",
+  "Becoming.CircleAggregation.pathEnd_rights",
+  "Becoming.CircleAggregation.pathEnd_ups",
+  "Becoming.CircleAggregation.pathSum_append",
   "Becoming.CircleAggregation.path_independent",
+  "Becoming.CircleAggregation.rights_sum",
   "Becoming.CircleAggregation.stair_turns_same_diagonal_turns",
   "Becoming.CircleAggregation.stair_turns_same_row_add_column",
+  "Becoming.CircleAggregation.ups_sum",
   "Becoming.ClosedCapture.Beyond.favouredLoss_not_accrues",
   "Becoming.ClosedCapture.Thinned.favouredLoss_falls",
+  "Becoming.ConleyListed.listed_resolution",
+  "Becoming.ConleyListed.separation_iff_bool_choice",
   "Becoming.ConleyResolution.Witness.count_merges",
   "Becoming.ConleyResolution.reachCode_lt_pow",
   "Becoming.ConleySplit.Chain4.counts",
@@ -143,10 +151,15 @@
   "Becoming.DescriptionComplexity.invariance_fails_when_input_charged_by_value",
   "Becoming.DescriptionComplexity.no_certifier_without_bound",
   "Becoming.DescriptionComplexity.not_all_described",
-  "Becoming.DescriptionComplexity.size_succ_of_ge",
-  "Becoming.DescriptionComplexity.size_succ_of_lt",
   "Becoming.DescriptionComplexity.soundness_needed",
   "Becoming.DescriptionComplexity.toy_mono",
+  "Becoming.DescriptionPairing.chaitin_limit_word''",
+  "Becoming.DescriptionPairing.chaitin_limit_word''_double",
+  "Becoming.DescriptionPairing.kraft_depth_needed",
+  "Becoming.DescriptionPairing.no_constant_index_allowance",
+  "Becoming.DescriptionPairing.prefix_free_reads",
+  "Becoming.DescriptionPairing.silent_where_room_word''",
+  "Becoming.DescriptionPairing.word''_inj",
   "Becoming.Diagonal.unfolding_fresh",
   "Becoming.Diagonal.unfolding_zero",
   "Becoming.DiscreteField.glues_iff",
@@ -213,6 +226,7 @@
   "Becoming.FourCycle.unforced",
   "Becoming.GridFixedPoint.boundary_needs_three_places",
   "Becoming.GridFixedPoint.common_zero_needed",
+  "Becoming.GridFixedPoint.loop_shift",
   "Becoming.GridFixedPoint.near_labels_needed",
   "Becoming.GridFixedPoint.nearly_fixed_on_line",
   "Becoming.GridFixedPoint.nearly_fixed_on_line_of_grid",
@@ -220,6 +234,11 @@
   "Becoming.GridFixedPoint.unflat_cell_of_boundary_turns",
   "Becoming.GridFixedPoint.unflat_cell_once",
   "Becoming.GridFixedPoint.zero_or_sign_change_cell",
+  "Becoming.GridSperner.bottom_side_wall",
+  "Becoming.GridSperner.repeated_corner_wall",
+  "Becoming.GridSperner.square_zero_rounds",
+  "Becoming.GridSperner.three_place_cell",
+  "Becoming.GridSperner.triangle_sperner",
   "Becoming.HoldingReadingFit.held_reading_gains_iff",
   "Becoming.Hysteresis.Hump.basins",
   "Becoming.Hysteresis.Hump.first_rise",
@@ -247,6 +266,16 @@
   "Becoming.InternalModel.listed_world_eventually_periodic",
   "Becoming.InternalModel.not_frozen_from_zero",
   "Becoming.InternalModel.world_period",
+  "Becoming.InternalModelSufficiency.Walls.initial_matches_needed",
+  "Becoming.InternalModelSufficiency.Walls.sensor_equation_needed",
+  "Becoming.InternalModelSufficiency.Walls.world_equation_needed",
+  "Becoming.InternalModelSufficiency.both_worlds_return_from_common_start",
+  "Becoming.InternalModelSufficiency.follower_holds_and_decodes",
+  "Becoming.InternalModelSufficiency.held_iff_model_from_one",
+  "Becoming.InternalModelSufficiency.llpo_of_bool_orbit_extension",
+  "Becoming.InternalModelSufficiency.llpo_of_held_extension",
+  "Becoming.InternalModelSufficiency.llpo_of_orbit_extension",
+  "Becoming.InternalModelSufficiency.lpo_of_nat_orbit_extension",
   "Becoming.Iteration.iter_iff_gfp_iff_bounded",
   "Becoming.JudgingTogether.competence_and_tie_walls",
   "Becoming.JudgingTogether.copy_share",
@@ -587,6 +616,9 @@
   "Becoming.TimedReadingFit.fixed_margin_iff_bounded",
   "Becoming.TimedReadingFit.initial_reading_margin_iff",
   "Becoming.Training.rested_or_risen",
+  "Becoming.TreeSubcritical.Witness.bounds_one_three",
+  "Becoming.TreeSubcritical.Witness.bounds_one_two",
+  "Becoming.TreeSubcritical.subcritical_rate",
   "Becoming.TreeThreshold.Witness.depth_three_above",
   "Becoming.TreeThreshold.Witness.depth_three_below",
   "Becoming.TreeThreshold.Witness.depth_three_even",
@@ -599,7 +631,6 @@
   "Becoming.TreeThreshold.mem_confs",
   "Becoming.TreeThreshold.persists_iff_mean_above_one",
   "Becoming.TreeThreshold.reached_succ",
-  "Becoming.TreeThreshold.share_le_first_moment",
   "Becoming.TreeThreshold.share_nonrising",
   "Becoming.TreeThreshold.subtree_failures_independent",
   "Becoming.TwoCycles.first_return_10_12",
@@ -621,6 +652,7 @@
   "Becoming.WebEnsembles.threshold_below",
   "Becoming.WebEnsembles.withholds_tail",
   "Becoming.Weights.totalOf_amounts",
+  "Becoming.WhatLasts.Rotation.prev_of",
   "Becoming.not_tracks_of_alike",
   "Becoming.«所闭之承最大»"
  ],
@@ -651,6 +683,7 @@
   "Becoming.Kernel.Modal.gfp_fixed",
   "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure",
   "Becoming.Kernel.Modal.gfp_mono",
+  "Becoming.LLPO.of_lpo",
   "Becoming.Training.LocalSearch.improving",
   "Becoming.Training.comes_to_rest",
   "Becoming.Viability.iterMap_succ_apply",
@@ -772,13 +805,13 @@
    136,
    136
   ],
+  "Becoming.CircleAggregation": [
+   136,
+   136
+  ],
   "Becoming.RuleRebuilding": [
    134,
    134
-  ],
-  "Becoming.CircleAggregation": [
-   121,
-   121
   ],
   "Becoming.Drift": [
    116,
@@ -824,11 +857,11 @@
    78,
    78
   ],
-  "Becoming.GrammarCandidates": [
-   73,
-   73
-  ],
   "Becoming.GridFixedPoint": [
+   75,
+   75
+  ],
+  "Becoming.GrammarCandidates": [
    73,
    73
   ],
@@ -1040,6 +1073,10 @@
    27,
    27
   ],
+  "Becoming.InternalModelSufficiency": [
+   27,
+   27
+  ],
   "Becoming.FreeMass": [
    26,
    26
@@ -1140,6 +1177,10 @@
    20,
    47
   ],
+  "Becoming.DescriptionPairing": [
+   20,
+   20
+  ],
   "Becoming.Frame": [
    19,
    51
@@ -1163,6 +1204,10 @@
   "Becoming.PulseSiteCapDiscovery": [
    19,
    22
+  ],
+  "Becoming.GridSperner": [
+   19,
+   19
   ],
   "Becoming.Change": [
    18,
@@ -1520,6 +1565,10 @@
    7,
    7
   ],
+  "Becoming.TreeSubcritical": [
+   7,
+   7
+  ],
   "Becoming.GrammarTesting": [
    6,
    6
@@ -1695,6 +1744,10 @@
   "Becoming.ConleyResolution": [
    4,
    50
+  ],
+  "Becoming.ConleyListed": [
+   4,
+   18
   ],
   "Becoming.Metaethics": [
    3,
@@ -1918,7 +1971,7 @@
   ],
   "Becoming.FiniteCycles": [
    2,
-   12
+   13
   ],
   "Becoming.EventualWideningInstances": [
    2,
@@ -2048,6 +2101,10 @@
    1,
    36
   ],
+  "Becoming.WhatLasts": [
+   1,
+   138
+  ],
   "Becoming.RoomRuns": [
    1,
    24
@@ -2067,19 +2124,19 @@
  },
  "rings": {
   "core": {
-   "modules": 531,
-   "theorems": 24531,
-   "apart": 5413,
+   "modules": 536,
+   "theorems": 24652,
+   "apart": 5508,
    "classes": {
     "statement on both families": 1235,
-    "statement on Process/Frame/Run/Trace": 4506,
-    "statement on World/Flow/Web": 5218,
+    "statement on Process/Frame/Run/Trace": 4516,
+    "statement on World/Flow/Web": 5228,
     "statement on the base only through a law of its own module": 302,
-    "proof through a base family": 382,
-    "used by a theorem on the base": 7313,
+    "proof through a base family": 383,
+    "used by a theorem on the base": 7318,
     "instance on the base recorded": 162,
-    "apart: own vocabulary": 5028,
-    "apart: prelude-only statement": 385
+    "apart: own vocabulary": 5121,
+    "apart: prelude-only statement": 387
    }
   },
   "instances": {
@@ -2253,13 +2310,13 @@
  },
  "records_by_best_alias_class": {
   "statement on both families": 110,
-  "statement on Process/Frame/Run/Trace": 211,
+  "statement on Process/Frame/Run/Trace": 212,
   "statement on World/Flow/Web": 175,
   "statement on the base only through a law of its own module": 7,
   "proof through a base family": 11,
-  "used by a theorem on the base": 35,
+  "used by a theorem on the base": 37,
   "instance on the base recorded": 1,
-  "apart: own vocabulary": 75
+  "apart: own vocabulary": 81
  },
  "records_resting_only_on_apart_theorems": [
   {
@@ -2273,6 +2330,12 @@
    "modules": [
     "Becoming.CircleAggregation",
     "Becoming.GridFixedPoint"
+   ]
+  },
+  {
+   "id": "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns",
+   "modules": [
+    "Becoming.CircleAggregation"
    ]
   },
   {
@@ -2473,6 +2536,12 @@
    ]
   },
   {
+   "id": "prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them",
+   "modules": [
+    "Becoming.DescriptionPairing"
+   ]
+  },
+  {
    "id": "private-draws-and-diagonal-regret",
    "modules": [
     "Becoming.VotedElimination"
@@ -2516,9 +2585,21 @@
    ]
   },
   {
+   "id": "separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice",
+   "modules": [
+    "Becoming.ConleyListed"
+   ]
+  },
+  {
    "id": "shaping-selected-among-groups",
    "modules": [
     "Becoming.RuleShaping"
+   ]
+  },
+  {
+   "id": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+   "modules": [
+    "Becoming.DescriptionPairing"
    ]
   },
   {
@@ -2610,9 +2691,21 @@
    ]
   },
   {
+   "id": "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants",
+   "modules": [
+    "Becoming.TreeSubcritical"
+   ]
+  },
+  {
    "id": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
    "modules": [
     "Becoming.TreeThreshold"
+   ]
+  },
+  {
+   "id": "tricolored-triangles-count-the-boundary-rounds-on-three-places",
+   "modules": [
+    "Becoming.GridSperner"
    ]
   },
   {
@@ -25842,6 +25935,7 @@
   "Becoming.FiniteCycles.image_image": "used by a theorem on the base",
   "Becoming.FiniteCycles.groups_length_le": "apart: own vocabulary",
   "Becoming.FiniteCycles.PredecessorsWithin.regroup": "used by a theorem on the base",
+  "Becoming.FiniteCycles.within_end": "used by a theorem on the base",
   "Becoming.FiniteCycles.exists_returnsAlong": "used by a theorem on the base",
   "Becoming.WhatLasts.withinJoint_of_stock_lt": "statement on World/Flow/Web",
   "Becoming.WhatLasts.giver_within": "statement on World/Flow/Web",
@@ -25881,8 +25975,15 @@
   "Becoming.WhatLasts.given_from_within_at": "statement on World/Flow/Web",
   "Becoming.WhatLasts.givers_feed_each_other": "statement on World/Flow/Web",
   "Becoming.WhatLasts.sharers_giving_join_forward": "statement on World/Flow/Web",
-  "Becoming.WhatLasts.Steward.fed_only_by_steward": "statement on World/Flow/Web",
-  "Becoming.WhatLasts.steward_not_fed_back": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.last_from_other": "used by a theorem on the base",
+  "Becoming.WhatLasts.first_to_other": "used by a theorem on the base",
+  "Becoming.WhatLasts.reached_feeds_another": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.reaching_fed_by_another": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.one_forward_feeds_and_fed": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.PairsSharing.listed": "used by a theorem on the base",
+  "Becoming.WhatLasts.PairsSharing.balances": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.PairsSharing.feeders_stay": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.one_need_not_one_forward": "statement on World/Flow/Web",
   "Becoming.WhatLasts.steady_pair_two_member_loop": "statement on World/Flow/Web",
   "Becoming.WhatLasts.feedsBefore_reach": "statement on World/Flow/Web",
   "Becoming.WhatLasts.LoopInTime.whole": "statement on World/Flow/Web",
@@ -25907,6 +26008,8 @@
   "Becoming.WhatLasts.drawn_down_or_renewed": "statement on World/Flow/Web",
   "Becoming.WhatLasts.keeps_of_capped": "statement on World/Flow/Web",
   "Becoming.WhatLasts.loop_in_time_within_capacity": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.renew_or_store": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.loops_in_time_under_rising_capacity": "statement on World/Flow/Web",
   "Becoming.WhatLasts.steady_pair_loops_in_time": "statement on World/Flow/Web",
   "Becoming.WhatLasts.ExchangeOnce.sub_succ_add_one": "used by a theorem on the base",
   "Becoming.WhatLasts.ExchangeOnce.level_step": "used by a theorem on the base",
@@ -25941,15 +26044,18 @@
   "Becoming.WhatLasts.Rotation.refills_bound": "used by a theorem on the base",
   "Becoming.WhatLasts.Rotation.prev_lt": "used by a theorem on the base",
   "Becoming.WhatLasts.Rotation.prev_cases": "used by a theorem on the base",
-  "Becoming.WhatLasts.Rotation.prev_of": "used by a theorem on the base",
+  "Becoming.WhatLasts.Rotation.prev_of": "apart: own vocabulary",
   "Becoming.WhatLasts.Rotation.chain": "used by a theorem on the base",
   "Becoming.WhatLasts.Rotation.no_return": "used by a theorem on the base",
   "Becoming.WhatLasts.Rotation.link": "statement on World/Flow/Web",
   "Becoming.WhatLasts.Rotation.premises": "statement on World/Flow/Web",
-  "Becoming.WhatLasts.Rotation.phase_prev": "used by a theorem on the base",
   "Becoming.WhatLasts.Rotation.whole_link": "statement on World/Flow/Web",
-  "Becoming.WhatLasts.rotation_without_loop_in_time": "statement on World/Flow/Web",
   "Becoming.WhatLasts.rotation_wholes_without_loop_in_time": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.rotation_without_loop_in_time": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.whole_loops_not_sooner": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.whole_loop_at_the_bound": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.loops_not_sooner": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.loop_at_the_bound": "statement on World/Flow/Web",
   "Becoming.WhatLasts.Trio.fed_across_kinds": "statement on World/Flow/Web",
   "Becoming.WhatLasts.drainedBy_of_drawingCourse": "statement on World/Flow/Web",
   "Becoming.WhatLasts.DrawGate.DrainedBy.below": "statement on World/Flow/Web",
@@ -27503,6 +27609,21 @@
   "Becoming.CircleAggregation.swap_plus": "apart: own vocabulary",
   "Becoming.CircleAggregation.same_of_loop": "apart: own vocabulary",
   "Becoming.CircleAggregation.same_cancel_left": "apart: own vocabulary",
+  "Becoming.CircleAggregation.loop_zero_of_same": "apart: own vocabulary",
+  "Becoming.CircleAggregation.flat_iff_zero": "apart: own vocabulary",
+  "Becoming.CircleAggregation.sumBelow_succ": "apart: own vocabulary",
+  "Becoming.CircleAggregation.pairSum_succ": "apart: own vocabulary",
+  "Becoming.CircleAggregation.plus_left_comm": "apart: own vocabulary",
+  "Becoming.CircleAggregation.erase_edge": "apart: own vocabulary",
+  "Becoming.CircleAggregation.glue_horizontal": "apart: own vocabulary",
+  "Becoming.CircleAggregation.glue_vertical": "apart: own vocabulary",
+  "Becoming.CircleAggregation.strip_turns": "apart: own vocabulary",
+  "Becoming.CircleAggregation.rectangle_turns": "apart: own vocabulary",
+  "Becoming.CircleAggregation.green_identity": "apart: own vocabulary",
+  "Becoming.CircleAggregation.pairSum_zero": "apart: own vocabulary",
+  "Becoming.CircleAggregation.flat_rectangle_sides": "apart: own vocabulary",
+  "Becoming.CircleAggregation.flat_square_sides": "apart: own vocabulary",
+  "Becoming.CircleAggregation.colSum_shift": "apart: own vocabulary",
   "Becoming.CircleAggregation.strip_same": "apart: own vocabulary",
   "Becoming.CircleAggregation.potential_first": "apart: own vocabulary",
   "Becoming.CircleAggregation.potential_second": "apart: own vocabulary",
@@ -27945,6 +28066,8 @@
   "Becoming.GridFixedPoint.rowSum_eq_at": "apart: own vocabulary",
   "Becoming.GridFixedPoint.sides_same_of_flat": "apart: own vocabulary",
   "Becoming.GridFixedPoint.loop_shift": "apart: own vocabulary",
+  "Becoming.GridFixedPoint.boundary_rim": "apart: own vocabulary",
+  "Becoming.GridFixedPoint.boundary_cell_sum": "apart: own vocabulary",
   "Becoming.GridFixedPoint.boundary_turns_zero_of_flat": "apart: own vocabulary",
   "Becoming.GridFixedPoint.flat_or_unflat": "apart: own vocabulary",
   "Becoming.GridFixedPoint.unflat_cell_of_sides": "apart: own vocabulary",
@@ -28067,6 +28190,97 @@
   "Becoming.Flow.wholes_fedClosed": "statement on World/Flow/Web",
   "Becoming.exchange_feeds_whole_itself": "statement on World/Flow/Web",
   "Becoming.support_does_not_pass": "statement on World/Flow/Web",
+  "Becoming.InternalModelSufficiency.holds_of_model_along": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.holds_of_model": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.follower_holds_and_decodes": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.Walls.sensor_equation_needed": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.Walls.world_equation_needed": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.Walls.initial_matches_needed": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.holds_of_model_from_one": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.held_iff_model_from_one": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.frozen_eq_of_regulator_steps": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.same_parts_at_one": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.both_worlds_return": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.both_worlds_return_from_common_start": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.orbitDecoder_reads": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.Hit.counter_spec": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.Hit.visits_none_iff": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.Hit.stopped_label": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.llpo_of_bool_orbit_extension": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.lpo_of_nat_orbit_extension": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.lpo_of_orbit_extension": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.OrbitBlanket.detects": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.OrbitBlanket.course_at": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.OrbitBlanket.held": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.OrbitBlanket.frozen_reading_iff": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.held_extension_iff_orbit_extension": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.lpo_of_held_extension": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.llpo_of_orbit_extension": "apart: own vocabulary",
+  "Becoming.InternalModelSufficiency.llpo_of_held_extension": "apart: own vocabulary",
+  "Becoming.ConleyListed.strict_step_closed": "statement on Process/Frame/Run/Trace",
+  "Becoming.ConleyListed.closed_step_strict": "statement on Process/Frame/Run/Trace",
+  "Becoming.ConleyListed.nat_strict_succ_iff_closed": "statement on Process/Frame/Run/Trace",
+  "Becoming.ConleyListed.least_weight": "used by a theorem on the base",
+  "Becoming.ConleyListed.listed_resolution_preorder": "used by a theorem on the base",
+  "Becoming.ConleyListed.isolating_iff_positive": "used by a theorem on the base",
+  "Becoming.ConleyListed.listed_resolution": "apart: own vocabulary",
+  "Becoming.ConleyListed.law_step_strict": "statement on Process/Frame/Run/Trace",
+  "Becoming.ConleyListed.strict_reach_iff_law": "statement on Process/Frame/Run/Trace",
+  "Becoming.ConleyListed.chain_recurrent_iff_returns": "statement on Process/Frame/Run/Trace",
+  "Becoming.ConleyListed.reach_iff_every_positive": "statement on Process/Frame/Run/Trace",
+  "Becoming.ConleyListed.strictEdge_decides": "statement on Process/Frame/Run/Trace",
+  "Becoming.ConleyListed.strict_code_eq_law": "proof through a base family",
+  "Becoming.ConleyListed.listed_complete": "statement on Process/Frame/Run/Trace",
+  "Becoming.ConleyListed.closed_line_wall": "statement on Process/Frame/Run/Trace",
+  "Becoming.ConleyListed.choice_of_separation": "apart: own vocabulary",
+  "Becoming.ConleyListed.separation_of_choice": "apart: own vocabulary",
+  "Becoming.ConleyListed.separation_iff_bool_choice": "apart: own vocabulary",
+  "Becoming.TreeSubcritical.coefficients_add": "apart: prelude-only statement",
+  "Becoming.TreeSubcritical.weighted_step": "apart: prelude-only statement",
+  "Becoming.TreeSubcritical.lower_with_remainder": "apart: own vocabulary",
+  "Becoming.TreeSubcritical.first_moment_lower": "apart: own vocabulary",
+  "Becoming.TreeSubcritical.subcritical_rate": "apart: own vocabulary",
+  "Becoming.TreeSubcritical.Witness.bounds_one_two": "apart: own vocabulary",
+  "Becoming.TreeSubcritical.Witness.bounds_one_three": "apart: own vocabulary",
+  "Becoming.GridSperner.on_corners": "apart: own vocabulary",
+  "Becoming.GridSperner.three_place_cell": "apart: own vocabulary",
+  "Becoming.GridSperner.cell_counts": "apart: own vocabulary",
+  "Becoming.GridSperner.sumBelow_congr": "apart: own vocabulary",
+  "Becoming.GridSperner.gridTotal_congr": "apart: own vocabulary",
+  "Becoming.GridSperner.gridTotal_add": "apart: own vocabulary",
+  "Becoming.GridSperner.sum_scaled": "apart: own vocabulary",
+  "Becoming.GridSperner.grid_counts": "apart: own vocabulary",
+  "Becoming.GridSperner.square_winding": "apart: own vocabulary",
+  "Becoming.GridSperner.square_zero_rounds": "apart: own vocabulary",
+  "Becoming.GridSperner.square_sperner": "apart: own vocabulary",
+  "Becoming.GridSperner.two_label_side": "apart: own vocabulary",
+  "Becoming.GridSperner.fill_cell_total": "apart: own vocabulary",
+  "Becoming.GridSperner.fill_count": "apart: own vocabulary",
+  "Becoming.GridSperner.corner_round": "apart: own vocabulary",
+  "Becoming.GridSperner.triangle_sperner_signed": "apart: own vocabulary",
+  "Becoming.GridSperner.triangle_sperner": "apart: own vocabulary",
+  "Becoming.GridSperner.repeated_corner_wall": "apart: own vocabulary",
+  "Becoming.GridSperner.bottom_side_wall": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.word''_overhead": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.readBlock_pack": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.readWord'_word'": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.readWord''_word''": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.word''_inj": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.silent_where_room_word''": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.threshold_lt_pow": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.size_add_le": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.room_of_ge_size": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.chaitin_limit_word''": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.chaitin_limit_word''_double": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.completions_length": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.completion_parts": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.completions_distinct": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.kraft_of_prefix_free": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.prefix_free_reads": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.kraft_depth_needed": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.kraft_of_injective_overhead": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.index_size_weight": "apart: own vocabulary",
+  "Becoming.DescriptionPairing.no_constant_index_allowance": "apart: own vocabulary",
   "Becoming.Hexagram.same_eq": "used by a theorem on the base",
   "Becoming.Hexagram.same_self": "used by a theorem on the base",
   "Becoming.Hexagram.eq_of_eqb": "used by a theorem on the base",

@@ -16,7 +16,7 @@ Compiles the full import closure of `#26 OpenConcern` cleanly across:
   4. `OpenConcern.NetworkHandoffs` (`L2`, coupled Willems handoffs),
   5. `OpenConcern.OperatorConcern` (`L3`, whitelisted Mathlib + `QuantumOperatorLayer.*` +
      `OpenOntology.OperatorTower`),
-  6. `OpenConcern.CrossLayerCondensation` (`L1`–`L3` master table synthesis + 4-dimension `not_entails`),
+  6. `OpenConcern.CrossLayerCondensation` (`L1 ↔ L2` W3 bridge, coupled 3-layer core + 4-dimension `not_entails`),
   7. `OpenConcern` (package root import-only barrel, 0 declarations, 0 commands, kernel-audited),
 audits kernel environment constants (including inductive constructors and `eqStemIsCtor` on imported
 `.congr_simp` lemmas), declaration hygiene (including zero discarded `have _ :=` joins),
@@ -117,16 +117,16 @@ TAMPER_SCRIPT = PACKAGE_DIR / "test_concern_emergence_tampers.py"
 REPO_ROOT = LEAN_ROOT.parents[4]
 FOUNDATION_FREEZE_FILE = REPO_ROOT / "_process" / "FOUNDATION-FREEZE-v1.json"
 FROZEN_CORE_RECEIPT = BECOMING_DIR / "becoming-verification.json"
-EXPECTED_CORE_RECEIPT_UTC = "20261130T120342.900379Z"
-EXPECTED_CORE_RECEIPT_SHA256 = "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f"
+EXPECTED_CORE_RECEIPT_UTC = "20261130T122854.873128Z"
+EXPECTED_CORE_RECEIPT_SHA256 = "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976"
 EXPECTED_FROZEN_CORE_RECEIPT_UTC = EXPECTED_CORE_RECEIPT_UTC
 EXPECTED_FROZEN_CORE_RECEIPT_SHA256 = EXPECTED_CORE_RECEIPT_SHA256
 # Only explicitly registered legacy bridge files living under `becoming/Becoming/`
 # outside Tier A `becoming-verification.json`, each required to be present on disk
 # and verified live against its pinned passed receipt (UTC + SHA-256 + live source hash).
-EXPECTED_FALLIBLE_INQUIRY_RECEIPT_UTC = "20261130T120427.880735Z"
-EXPECTED_FALLIBLE_INQUIRY_RECEIPT_SHA256 = "2033429c8ad69a6b2bfd0518913320145c2773b1e6613494233f8a6d192ed714"
-EXPECTED_FROZEN_CORE_BECOMING_TREE_AUDITED = 551
+EXPECTED_FALLIBLE_INQUIRY_RECEIPT_UTC = "20261130T122948.563755Z"
+EXPECTED_FALLIBLE_INQUIRY_RECEIPT_SHA256 = "aee5ebbe0f8f9452811bc0d1f3e49d136a875b30af9529e14c4894c36f2bf6de"
+EXPECTED_FROZEN_CORE_BECOMING_TREE_AUDITED = 556
 FROZEN_CORE_LEGACY_BRIDGE_RECEIPTS: dict[str, tuple[str, Path]] = {
     "becoming/Becoming/FallibleInquiry.lean": (
         "Becoming.FallibleInquiry",
@@ -162,7 +162,7 @@ EXPECTED_PROBE_METADATA: dict[str, tuple[str, str]] = {
     "T24_drop_independent_on_coupled_firewall": ("OpenConcern.CrossLayerCondensation", "openConcern_coupled_firewall_of_independent_probe"),
     "T25_remove_verified_inflow": ("OpenConcern.ReplicatorThresholds", "verified_inflow_probe"),
     "T31_forget_port_compatibility": ("OpenConcern.NetworkHandoffs", "network_wiring_probe"),
-    "T32_require_unaffordable_micro_for_row": ("OpenConcern.CrossLayerCondensation", "dualCoreConstructiveRow_decoder_probe"),
+    "T32_require_unaffordable_micro_for_w3_decoder": ("OpenConcern.CrossLayerCondensation", "w3_affordable_observation_decoder_probe"),
 }
 EXPECTED_PROBE_CONTROLS = frozenset(EXPECTED_PROBE_METADATA)
 EXPECTED_TAMPER_METADATA: dict[str, tuple[str, str, str]] = {
@@ -197,7 +197,7 @@ EXPECTED_TAMPER_METADATA: dict[str, tuple[str, str, str]] = {
     "T29_merge_ft_with_itself": ("OpenConcern.CrossLayerCondensation", "w3_merge_ff_ft_breaks_trace", "replace"),
     "T30_hide_asynchronous_boundary_escape": ("OpenConcern.NetworkHandoffs", "asynchronous_boundary_step", "replace"),
     "T31_forget_port_compatibility": ("OpenConcern.NetworkHandoffs", "network_wiring_probe", "append_probe_replace"),
-    "T32_require_unaffordable_micro_for_row": ("OpenConcern.CrossLayerCondensation", "dualCoreConstructiveRow_decoder_probe", "replace"),
+    "T32_require_unaffordable_micro_for_w3_decoder": ("OpenConcern.CrossLayerCondensation", "w3_affordable_observation_decoder_probe", "replace"),
 }
 EXPECTED_TAMPERS = frozenset(EXPECTED_TAMPER_METADATA)
 EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
@@ -231,26 +231,14 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
         ("OpenConcern.OperatorConcern", "OpenOntology.OperatorTower"),
     ("OpenConcern.OperatorConcern.l3_entangled_relational_concern_wall", "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action"):
         ("OpenConcern.OperatorConcern", "QuantumOperatorLayer.EvaluativeFirewallBridge"),
-    ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "UniversalKernel.universalKernel_root_conjunction"):
-        ("OpenConcern.CrossLayerCondensation", "UniversalKernel"),
-    ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"):
-        ("OpenConcern.CrossLayerCondensation", "OpenOntology.CrossLayerCondensation"),
-    ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"):
-        ("OpenConcern.CrossLayerCondensation", "ScaleIrreducibility.FourQuadrants"),
     ("OpenConcern.CrossLayerCondensation.openFuture_condensation_iff", "OpenOntology.ScaleCondensation.condensedProcess_trace_lift"):
         ("OpenConcern.CrossLayerCondensation", "OpenOntology.ScaleCondensation"),
     ("OpenConcern.CrossLayerCondensation.openFuture_condensation_iff", "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff"):
         ("OpenConcern.CrossLayerCondensation", "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"),
-    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.Kernel.Modal.exactSummary_iff_fibers"):
+    ("OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures", "Becoming.Kernel.Modal.exactSummary_iff_fibers"):
         ("OpenConcern.CrossLayerCondensation", "Becoming.Kernel.Modal"),
-    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"):
+    ("OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"):
         ("OpenConcern.CrossLayerCondensation", "ScaleIrreducibility.ContinuousMargin"),
-    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2"):
-        ("OpenConcern.CrossLayerCondensation", "OperationalSpace.Models.QuantumL3"),
-    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"):
-        ("OpenConcern.CrossLayerCondensation", "Becoming.PremiseRecognition"),
-    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_target_choice"):
-        ("OpenConcern.CrossLayerCondensation", "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"),
     ("OpenConcern.ReplicatorThresholds.measured_error_tube", "discrete_gronwall_prod_general"):
         ("OpenConcern.ReplicatorThresholds", "Mathlib.Analysis.ODE.DiscreteGronwall"),
     ("OpenConcern.ReplicatorThresholds.replicatorODE_local_exists", "IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt"):

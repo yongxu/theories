@@ -96,7 +96,7 @@
       ]
     },
     {
-      "en": "CrossLayerCondensation instantiates W3's 3-block L1-to-L2 harm-condensation bridge, separates the mutually coupled 8-field zero-free-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers (on the 2-block eqLeft toggle) cleanly from the companion regime-specific ConcernPhaseRegimeCells, proves the 4-dimension evaluative firewalls, and synthesizes the cross-layer conjunction.",
+      "en": "CrossLayerCondensation instantiates W3's 3-block L1-to-L2 harm-condensation bridge, separates the mutually coupled 8-field zero-free-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers (on the 2-block eqLeft toggle) cleanly from the companion regime-specific ConcernPhaseRegimeCells, and proves the 4-dimension evaluative firewalls.",
       "declarations": [
         "OpenConcern.CrossLayerCondensation.w3_l1_to_l2_harm_condensation_instantiation",
         "OpenConcern.CrossLayerCondensation.w3Closed_exact_commutation_and_lumpable",
@@ -105,16 +105,14 @@
         "OpenConcern.CrossLayerCondensation.concernPhaseRegimeCells_canonical",
         "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall",
         "OpenConcern.CrossLayerCondensation.openConcern_multi_dim_firewall",
-        "OpenConcern.CrossLayerCondensation.openConcern_coupled_firewall_of_independent",
-        "OpenConcern.CrossLayerCondensation.openConcern_canonical_three_layer_firewall",
-        "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction"
+        "OpenConcern.CrossLayerCondensation.openConcern_coupled_firewall_of_independent"
       ]
     },
     {
-      "en": "Per-action agreement on each fiber preserves and reflects open futures for pulled-back macro targets. At floor one and reserve five, the W3 observation decodes every such indicator exactly. The same row uses a Bell pair for XX separation and a separate finite plant for the recognition boundary.",
+      "en": "Per-action agreement on each fiber preserves and reflects open futures for pulled-back macro targets. At floor one and reserve five, the harm-aware W3 observation fits the reserve, and every observation that fits it decodes every such indicator with zero error (w3_affordable_observation_decodes_open_futures).",
       "declarations": [
         "OpenConcern.CrossLayerCondensation.openFuture_condensation_iff",
-        "OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds"
+        "OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures"
       ]
     },
     {
@@ -262,15 +260,14 @@
     "OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint",
     "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
     "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
-    "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall",
-    "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction"
+    "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall"
   ],
   "dependencies": [
     {
       "id": "open-ontology-and-scale-condensation",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Directly joins OpenOntology across all 5 submodules (OntologyStage, AnchorPullback, MacroBlock condensation, ApproxCondensation, FastSlowManifold, Type I StageAlg k tower, and openOntology_cross_layer_conjunction)."
+        "en": "Directly joins OpenOntology across all 5 submodules (OntologyStage, AnchorPullback, MacroBlock condensation, ApproxCondensation, FastSlowManifold, and Type I StageAlg k tower)."
       }
     },
     {
@@ -305,14 +302,14 @@
       "id": "scale-irreducibility-hierarchy",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Joins ScaleIrreducibility.FourQuadrants (scaleIrreducibility_four_quadrants_hold) in master L1–L3 PeriodicTable synthesis."
+        "en": "Uses ScaleIrreducibility.ContinuousMargin (ApproxSummary, indMargin, approxSummary_zero_recovers_exact) in w3_affordable_observation_decodes_open_futures."
       }
     },
     {
       "id": "universal-process-kernel-and-classicality-separations",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Joins UniversalKernel (universalKernel_root_conjunction) in PeriodicTable cross-layer synthesis."
+        "en": "Uses UniversalKernel.detProcess in ConcernPhaseRegimeCells."
       }
     },
     {
@@ -363,13 +360,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "9dcca9b1caa28753ee43e9d4354ff990f76b2d51f55dacfa3711b29d5bf23de9"
+      "sha256": "3b657dc8783eb1ac9c411d86fd1d7a7a13cfdd15320da26e9b1274144730d09c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "9b6a84bdee6c9dcd177f33ec5363ab098b736f4b94d6b65d2d81a798696c553d"
+      "sha256": "3848e4a0351f12ce9fe8938c91a2d969253b2c0c95e8985bbdb4232149fb599d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
@@ -486,28 +483,26 @@
         "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall",
         "OpenConcern.CrossLayerCondensation.openConcern_multi_dim_firewall",
         "OpenConcern.CrossLayerCondensation.openConcern_coupled_firewall_of_independent",
-        "OpenConcern.CrossLayerCondensation.openConcern_canonical_three_layer_firewall",
-        "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction",
         "OpenConcern.CrossLayerCondensation.openFuture_condensation_iff",
-        "OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds",
+        "OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures",
         "OpenConcern.CrossLayerCondensation.w3_three_block_bridge",
         "OpenConcern.CrossLayerCondensation.w3_minority_harm_trace",
         "OpenConcern.CrossLayerCondensation.w3_merge_ff_ft_breaks_trace",
         "OpenConcern.CrossLayerCondensation.w3_tower_unused_mass"
       ],
-      "sha256": "783e8192cde2024d7461ad314e082a1e21398ded26c33e76d012b5c615f495a0"
+      "sha256": "05c2bf55b1d7c32253a92e7ae701e1a07a9ab2c6bc331625dc48956305684ec3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "b59aaa0dd361c9da03c289d7362eb9b0e2f20843bb52a2374de968264a7dc61a"
+      "sha256": "c23fe86f17e15dac64e76f224bb3d677920fec31af4eed151238f8a4c9cc0464"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "2e2d93f9cc6340c59c06efa3f9779b5e38ad95a3a4e220854e4bc8d705162f97"
+      "sha256": "7b54987c08a7ea436bc7b68d4abebf0e2c470a5be096b280366b4df8256e675e"
     },
     {
       "path": "experiments/concern-emergence-lab/RESULTS.md",
@@ -608,6 +603,9 @@
     },
     {
       "en": "30 November 2026 (row NP stage B, at Ren's word that each name be the best for the whole; sources/15-codex-theory-conversations/2026-11-30-the-best-name-for-the-love-field-module.md): record id concern-emergence-and-open-ontology-phases → open-concern. The package and namespace ConcernEmergence → OpenConcern (concern kept along every handoff chain and never sealed; preservation is a field of the pullback and widening is declared by the stage, so \"emergence\" is not earned), its modules ScaleConcern, ContinuousPhase, CompositionalOpen, QuantumConcern, PeriodicTable → HarmAwareCondensation, ReplicatorThresholds, NetworkHandoffs, OperatorConcern, CrossLayerCondensation, and the declarations named for concern emergence, a periodic table, a phase transition, a barrier, a wall or irreversibility (row KJ's list; other names with \"phase\" or \"wall\" are kept) → names at what they state (for example concern_emergence_periodic_table → openConcern_cross_layer_conjunction, bistable_hysteresis_irreversibility → bistable_hysteresis_basin_kept_after_parameter_return). Statements and proofs unchanged. The folder concern-emergence/, its checker, tamper suite and receipt keep their file names (the tamper suite is pinned by the foundation freeze), and experiments/concern-emergence-lab keeps its name (its frozen spec pins it). AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): openConcern_cross_layer_conjunction and openConcern_canonical_three_layer_firewall, which only gathered theorems proved elsewhere, and the row dualCoreConstructiveRow with dualCoreConstructiveRow_holds are retired. The row's one new fact is now the theorem w3_affordable_observation_decodes_open_futures (the W3 open-future equivalence, the reserve fit of w3OHarmCond, and zero-error decoding by every observation that fits the reserve); law 7 cites it in place of the row and no longer describes the row's Bell and recognition parts, which were cases of l3_entangled_relational_concern_wall and passing_finite_monitors_never_entails_eternal_premise. Law 6, the aliases, the references and the ScaleIrreducibility and UniversalKernel dependencies now say what the package uses. AI-written."
     }
   ],
   "former_ids": [

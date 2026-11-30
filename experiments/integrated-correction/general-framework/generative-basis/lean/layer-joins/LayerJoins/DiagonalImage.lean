@@ -50,14 +50,12 @@ theorem diagonal_iff_classical {U : Type*} [Fintype U] [DecidableEq U] (ρ : Den
 noncomputable def basisProj {U : Type*} [DecidableEq U] (i : U) : Matrix U U ℂ :=
   Matrix.diagonal (fun k => if k = i then 1 else 0)
 
-/-- **`commutes_with_diagonals_iff_classical`.** For a density state `ρ` on a finite type `U` with
-decidable equality: `ρ.mat` commutes with every diagonal 0/1 projector `basisProj i` iff
-`ρ = diagState p` for some finite distribution `p`. Its proof calls `diagonal_iff_classical`. -/
-theorem commutes_with_diagonals_iff_classical {U : Type*} [Fintype U] [DecidableEq U]
-    (ρ : DensityState U) :
-    (∀ i, ρ.mat * basisProj i = basisProj i * ρ.mat) ↔
-      ∃ p : ObservationalFidelity.FinDist U, ρ = diagState p := by
-  rw [← diagonal_iff_classical]
+/-- **`commute_basisProj_iff_offDiag_zero`.** For any square matrix `M` over `ℂ` indexed by a
+finite type `U` with decidable equality: `M` commutes with every diagonal 0/1 projector
+`basisProj i` iff all off-diagonal entries of `M` vanish. No further premise. -/
+theorem commute_basisProj_iff_offDiag_zero {U : Type*} [Fintype U] [DecidableEq U]
+    (M : Matrix U U ℂ) :
+    (∀ i, M * basisProj i = basisProj i * M) ↔ ∀ i j, i ≠ j → M i j = 0 := by
   constructor
   · intro hc j k hjk
     have h := congrFun (congrFun (hc k) j) k
@@ -68,6 +66,16 @@ theorem commutes_with_diagonals_iff_classical {U : Type*} [Fintype U] [Decidable
     by_cases hjk : j = k
     · subst hjk; rw [mul_comm]
     · rw [hoff j k hjk]; simp
+
+/-- **`commutes_with_diagonals_iff_classical`.** For a density state `ρ` on a finite type `U` with
+decidable equality: `ρ.mat` commutes with every diagonal 0/1 projector `basisProj i` iff
+`ρ = diagState p` for some finite distribution `p`. Its proof calls
+`commute_basisProj_iff_offDiag_zero` and `diagonal_iff_classical`. -/
+theorem commutes_with_diagonals_iff_classical {U : Type*} [Fintype U] [DecidableEq U]
+    (ρ : DensityState U) :
+    (∀ i, ρ.mat * basisProj i = basisProj i * ρ.mat) ↔
+      ∃ p : ObservationalFidelity.FinDist U, ρ = diagState p :=
+  (commute_basisProj_iff_offDiag_zero ρ.mat).trans (diagonal_iff_classical ρ)
 
 /-- **`diagState_injective`.** Distinct finite distributions give distinct density states. -/
 theorem diagState_injective {U : Type*} [Fintype U] [DecidableEq U] :
@@ -81,5 +89,6 @@ theorem diagState_injective {U : Type*} [Fintype U] [DecidableEq U] :
 end LayerJoins
 
 #print axioms LayerJoins.diagonal_iff_classical
+#print axioms LayerJoins.commute_basisProj_iff_offDiag_zero
 #print axioms LayerJoins.commutes_with_diagonals_iff_classical
 #print axioms LayerJoins.diagState_injective

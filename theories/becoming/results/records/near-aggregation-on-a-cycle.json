@@ -243,13 +243,19 @@
       "detail": {
         "en": "Arrow's theorem for weak orders, another obstruction to aggregation treating voters alike, reached by decisive coalitions rather than by turns. No proof-term join."
       }
+    },
+    {
+      "id": "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns",
+      "detail": {
+        "en": "For difference-pair labels flat on the N-square, x < N and y ≤ N, strip_same uses the one-column flat case of Green’s identity. The proofs of the rightward potential difference and, through it, the flat-to-potential direction and the in-bounds path law reach this strip."
+      }
     }
   ],
   "references": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CircleAggregation.lean",
       "role": "proof",
-      "sha256": "98662f06c72b4b2986dee7a7026b9b3d507747f7c70bd005af3d0a2d84045be8",
+      "sha256": "81d2b3864e8ae9f5542d1ead8c65d695def4a79000210f36db5de5b7e744a8d5",
       "declarations": [
         "Becoming.CircleAggregation.next",
         "Becoming.CircleAggregation.Near",
@@ -338,7 +344,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
       "declarations": []
     }
   ],
@@ -363,6 +369,9 @@
     },
     {
       "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    },
+    {
+      "en": "30 November 2026 (row MP4, at row MP's owner's yes): Green's identity for a grid rectangle went into CircleAggregation as 22 declarations before strip_same, which is now a call of its flat case on a strip one column wide; every earlier statement of the module is unchanged. This record gains the identity's record as related. Nothing else in the record changed. AI-written."
     }
   ],
   "text_versions": []

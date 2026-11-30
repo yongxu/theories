@@ -5,7 +5,7 @@
 
 `joins-between-the-layers` · **recorded-checked** · theorem · F01 · [record](joins-between-the-layers.json) · [register](../../../../RESULTS.md)
 
-> What a finite stochastic system surely keeps is fixed by the relational kernel of its support. A sharp effect has a joint table with another exactly where they commute. The integer square's lines are its jointly measurable pairs, and the classical model is the diagonal states.
+> What a finite stochastic system surely keeps is fixed by the relational kernel of its support. A sharp effect has a joint table with another exactly where they commute. The integer square's lines are its jointly measurable pairs. The classical model is the diagonal states.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -20,6 +20,8 @@
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 5. A density state is the diagonal embedding of a finite distribution exactly when its off-diagonal entries vanish, and exactly when it commutes with every diagonal projector of the computational basis. The embedding is injective. (`LayerJoins.diagonal_iff_classical`, `LayerJoins.commutes_with_diagonals_iff_classical`, `LayerJoins.diagState_injective`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
+6. In the finite-dimensional quantum model, an effect has a joint table with every computational-basis projector exactly when its matrix is diagonal. Two diagonal effects have a joint table, so a family holding the basis projectors is pairwise compatible exactly when every member is diagonal. Every pair of effects is compatible exactly when the index type has at most one element. (`LayerJoins.joint_with_basis_iff_diagonal`, `LayerJoins.diagonal_effects_joint`, `LayerJoins.family_with_basis_pairwise_iff_diagonal`, `LayerJoins.all_pairs_joint_iff_subsingleton`, `LayerJoins.commute_basisProj_iff_offDiag_zero`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -33,25 +35,26 @@
 
 - Sure keeping is zero mass outside the guard in the law at each step. No measure on paths is built, and nothing is said of what must eventually happen, where probability one and every course differ.
 - The joint-table law of the square is proved on this model. No general theorem takes a family without a global assignment to a pair of effects without a joint table.
-- It is not shown that a base-norm space whose effects are pairwise compatible is classical.
+- On a general base-norm space it is not shown that pairwise compatible effects make the state space a simplex. The statement on pairwise compatibility is proved in the quantum model and in one basis.
 - Classical models whose outcomes are random given the point are outside the statement: the readouts are deterministic and the same in every context.
 - **Counterexample:** Two kernels on two states with one support leave the guard in one step with probability one half and three quarters. (LayerJoins.support_forgets_amounts) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean)
 - **Counterexample:** The projectors onto the first basis vector and onto the plus vector do not commute, so their effects have no joint table. (LayerJoins.pauli_break_is_case) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean)
 - **Counterexample:** Two cells sharing no row and no column have no joint table, for either sign of each. (LayerJoins.square_off_line_not_joint) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean)
+- **Counterexample:** Two unsharp effects on two levels have a joint table while their matrices do not commute. (LayerJoins.unsharp_joint_without_commuting) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean)
 
 **Standard boundaries:** No ethical premise is used. The core declarations use no Lean axiom; the periphery declarations cited use only Lean's standard axioms (propext, Quot.sound, Classical.choice), as their receipts report. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision.
 
 <a id="evidence--证据"></a>
 ## Evidence
 
-Each of the four modules has a verification receipt recording its compiled declarations, source hash and axiom dependencies: Lean's three standard axioms, and none for the classical statement at a point. One independent reader, who wrote none of the modules, read every headline statement against the definitions it rests on.
+Each of the five modules has a verification receipt recording its compiled declarations, source hash and axiom dependencies: Lean's three standard axioms, and none for the classical statement at a point. One independent reader, who wrote none of the modules, read every headline statement against the definitions it rests on.
 
 Canonical source: [LayerJoins.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-Prove that a base-norm space whose effects are pairwise compatible is classical, and derive the two-level incompatibility theorem of the operator model from the commutation law.
+Prove on a general base-norm space that pairwise compatible effects make the state space a simplex, and derive the two-level incompatibility theorem of the operator model from the commutation law.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -77,25 +80,29 @@ Kochen and Specker (1967) for the theorem; Mermin (1990) and Peres (1990) for th
 | proof | [SureSafety.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean) | `LayerJoins.supportProcess`, `LayerJoins.massOff`, `LayerJoins.support_iterKernel_law`, `LayerJoins.support_iterKernel`, `LayerJoins.sure_iff_kernel`, `LayerJoins.sure_from_law`, `LayerJoins.certificate_gives_sure`, `LayerJoins.same_support_same_sure`, `LayerJoins.support_forgets_amounts` |
 | proof | [SharpCompatibility.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean) | `LayerJoins.below_sharp_absorbed`, `LayerJoins.sharp_effect_joint_iff_commute`, `LayerJoins.sharp_joint_iff_commute`, `LayerJoins.effect_eq_effectOfMatrix`, `LayerJoins.sharp_effect_joint_iff_commute_all`, `LayerJoins.pauli_break_is_case` |
 | proof | [ContextJoin.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean) | `LayerJoins.classical_respects_none`, `LayerJoins.classical_some_context_unsure`, `LayerJoins.classical_no_square`, `LayerJoins.toComplex_mul`, `LayerJoins.quantum_square_lines`, `LayerJoins.lineProj_isOrthoProjFamily`, `LayerJoins.lineDist_eq_orthoProjDist`, `LayerJoins.quantum_line_sure`, `LayerJoins.lineDist_agree`, `LayerJoins.square_joint_iff_commute_obs`, `LayerJoins.square_off_line_not_joint`, `LayerJoins.square_joint_iff_same_line`, `LayerJoins.square_not_classical` |
-| proof | [DiagonalImage.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean) | `LayerJoins.diagonal_iff_classical`, `LayerJoins.commutes_with_diagonals_iff_classical`, `LayerJoins.diagState_injective` |
+| proof | [DiagonalImage.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean) | `LayerJoins.diagonal_iff_classical`, `LayerJoins.commute_basisProj_iff_offDiag_zero`, `LayerJoins.commutes_with_diagonals_iff_classical`, `LayerJoins.diagState_injective` |
+| proof | [ClassicalFamilies.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean) | `LayerJoins.diagonal_effects_joint`, `LayerJoins.joint_with_basis_iff_diagonal`, `LayerJoins.family_with_basis_pairwise_iff_diagonal`, `LayerJoins.all_pairs_joint_iff_subsingleton`, `LayerJoins.unsharp_joint_without_commuting` |
 | integration | [check_sure_safety.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sure_safety.py) | — |
 | integration | [check_sharp_compatibility.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sharp_compatibility.py) | — |
 | integration | [check_context_join.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_context_join.py) | — |
 | integration | [check_diagonal_image.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_diagonal_image.py) | — |
+| integration | [check_classical_families.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_classical_families.py) | — |
 | receipt | [sure-safety-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json) | — |
 | receipt | [sharp-compatibility-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json) | — |
 | receipt | [context-join-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json) | — |
 | receipt | [diagonal-image-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json) | — |
+| receipt | [classical-families-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json) | — |
 | review | [README.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/layer-joins-2026-11-30/README.md) | — |
 | provenance | [2026-11-30-why-are-there-layers.md](../../../../sources/15-codex-theory-conversations/2026-11-30-why-are-there-layers.md) | — |
 
-Aliases: `LayerJoins.sure_iff_kernel`, `LayerJoins.sharp_effect_joint_iff_commute`, `LayerJoins.square_joint_iff_same_line`, `LayerJoins.square_not_classical`, `LayerJoins.diagonal_iff_classical`
+Aliases: `LayerJoins.sure_iff_kernel`, `LayerJoins.sharp_effect_joint_iff_commute`, `LayerJoins.square_joint_iff_same_line`, `LayerJoins.square_not_classical`, `LayerJoins.diagonal_iff_classical`, `LayerJoins.joint_with_basis_iff_diagonal`
 
 <a id="history--沿革"></a>
 ### History
 
 - 30 November 2026. Row LJ registered four joins between the layers at Ren's word, after his question why there are layers. A first form of the square's statistics, a trace identity that used only the unit trace of the state, was withdrawn after an independent read and replaced before registration.
+- 30 November 2026. A sixth law added at Ren's word: the diagonal effects as the effects with a joint table with every basis projector, and pairwise compatibility of the whole model. The matrix-level commutation lemma was placed below the earlier theorem on density states, which became its call.
 
 </details>
 
-Documentary review UTC: `2026-11-30T11:32:14+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T12:06:16+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

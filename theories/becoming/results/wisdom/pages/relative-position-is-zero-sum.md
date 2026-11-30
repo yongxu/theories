@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 7 | 3 | 6 | 0 | 7 | 3 | 0 | 2 of 10 |
+| 10 | 7 | 3 | 6 | 0 | 7 | 3 | 0 | 3 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -73,7 +73,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">侯服于周，天命靡常。</span>  
   詩經, 大雅·文王, stanza 5, Western Zhou, c. 11th–8th century BCE; stored, verbatim through `mediawiki` at `exact`; saying `s-chinese-shijing-wenwang-changing-mandate`, independent line 353
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The heir learns from a change in who holds the mandate. — Succession carries a responsibility whose continuation is conditional. Re-read under the defined relations (registry at 2fabada680): The shift of allegiance to Zhou is attributed to Heaven's changeable mandate, a ground for succession beyond adoption or handoff under a governance rule. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Shang’s loss of standing as Zhou gains it is attributed to Heaven’s changeable mandate, a ground the law about relative position does not supply; case changed from organizational-rule-inheritance to relative-position-is-zero-sum. Version 4 re-read: step 3, divergence unchanged. Shang's loss of standing and Zhou's rise bear on relative position. The ode attributes the change to Heaven's mandate, which the counting identity leaves open. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### English (`eng`)
 

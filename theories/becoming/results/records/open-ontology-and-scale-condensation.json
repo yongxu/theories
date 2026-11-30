@@ -98,7 +98,7 @@
       ]
     },
     {
-      "en": "PeriodicTable instantiates W1's L1 MacroBlock condensation onto L2 Dirac kernels with metricLaxSim tubes, proves exact L3-to-L2-to-L1 edge-law distribution equality on W1, unites all three substrates inside one cross-layer-coupled inhabited ThreeLayerOpenOntologyWitness with all 4 evaluative firewall dimensions, and synthesizes the cross-layer cross-layer conjunction.",
+      "en": "CrossLayerCondensation instantiates W1's L1 MacroBlock condensation onto L2 Dirac kernels with metricLaxSim tubes, proves exact L3-to-L2-to-L1 edge-law distribution equality on W1, and unites all three substrates inside one cross-layer-coupled inhabited ThreeLayerOpenOntologyWitness with all 4 evaluative firewall dimensions.",
       "declarations": [
         "OpenOntology.CrossLayerCondensation.openOntology_l1_to_l2_condensation_bridge",
         "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
@@ -107,8 +107,7 @@
         "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical",
         "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
         "OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall",
-        "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent",
-        "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
+        "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent"
       ]
     }
   ],
@@ -191,8 +190,7 @@
     "OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop",
     "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
     "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
-    "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
-    "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
+    "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall"
   ],
   "dependencies": [
     {
@@ -206,7 +204,7 @@
       "id": "scale-irreducibility-hierarchy",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Joins ScaleIrreducibility.Core (exactSummary_card_lower_bound), OperatorBoundary (l3_subalgebra_center_scale_jump), and PeriodicTable (scaleIrreducibility_four_quadrants_hold) in tower escape, L3 center growth, and PeriodicTable synthesis."
+        "en": "Joins ScaleIrreducibility.Core (exactSummary_card_lower_bound) and OperatorBoundary (l3_subalgebra_center_scale_jump) in tower escape and L3 center growth."
       }
     },
     {
@@ -220,7 +218,7 @@
       "id": "universal-process-kernel-and-classicality-separations",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Joins UniversalKernel.ContractiveTube.certifies_kernel and universalKernel_root_conjunction in L2 fast-slow contraction certification and master L1–L3 PeriodicTable synthesis."
+        "en": "Joins UniversalKernel.ContractiveTube.certifies_kernel in L2 fast-slow contraction certification."
       }
     },
     {
@@ -271,13 +269,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "79afbf300ab8390b15623f2fe2579eacb08565734905193744cee3f242b4d20b"
+      "sha256": "e6ab6682aca24d6e12172ee1c34b9b9c19cd40333d9ea473f391f3e61399a202"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "4932bfc36e558d217040ba54dd87f326511b044cf77d18939be26c3a3ba57f1f"
+      "sha256": "693f2365df1188f865183932e476f7079885fcd307ea92b82558ba3b6706e257"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean",
@@ -378,22 +376,21 @@
         "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical",
         "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
         "OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall",
-        "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent",
-        "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
+        "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent"
       ],
-      "sha256": "df2fcd5d8d29c167bd2317ce6091f7626608b31c2f310b863234b2cf4bf2948c"
+      "sha256": "879c3ba4afbc844bcfa05aca7e18ccaf41f9441891272688de3654cdbf527741"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "ae07c36c036ff1a47b3a270b060832a4fd144ebdcfee79bcce2928ffd1295fae"
+      "sha256": "dbe940d52ba9cc0c2413a136adf79761da019e2ddad1c762557f826dcdc9bf93"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "4c9e88659047afffd228ca132101a677a4adca75023390922152620645781eca"
+      "sha256": "95bc3d2a2832ddc10848ff0e29b6708acca7bcc84ebd1a9762036cc68a55d67f"
     },
     {
       "path": "experiments/open-ontology-lab/RESULTS.md",
@@ -461,6 +458,9 @@
     },
     {
       "en": "30 November 2026 (row NP stage B): OpenOntology.PeriodicTable → OpenOntology.CrossLayerCondensation and open_ontology_periodic_table → openOntology_cross_layer_conjunction (the W1 bridge, then a conjunction; nothing periodic is proved). Statements and proofs unchanged. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): openOntology_cross_layer_conjunction and openOntology_canonical_three_layer_firewall, which only gathered theorems proved elsewhere, are retired. Law 6 no longer names the conjunction (and names the module CrossLayerCondensation); the conjunction is removed from the declarations, aliases and references; the ScaleIrreducibility and UniversalKernel dependencies no longer cite the retired scaleIrreducibility_four_quadrants_hold and universalKernel_root_conjunction. AI-written."
     }
   ]
 }

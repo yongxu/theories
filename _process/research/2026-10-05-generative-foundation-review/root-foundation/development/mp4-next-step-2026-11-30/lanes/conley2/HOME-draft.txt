@@ -1,0 +1,24 @@
+Chapter: theories/becoming/chapters/02-MAP.md
+Section: 2. Return and attraction (#return)
+Placement: insert both paragraphs after the theorem at #r-mutual-reach-told-apart-at-a-resolution and its following Calibration paragraph, immediately before “Earlier modules state cases on frames, at their scope:”.
+
+----- paragraphs to insert (between the two markers) -----
+
+<a id="r-strict-chain-recurrence-is-return-on-listed-configurations"></a>
+**Theorem.** Let a list cover the configurations of a law `T`, let the scale preorder be total and decided, and suppose `d x y ≤ 0 → x = y`. A positive resolution `ε` with `d x y < ε → x = y` exists exactly when the scale has a positive value. When a positive pair distance occurs, that resolution can be chosen as a least one (`ConleyListed.isolating_iff_positive`, `ConleyListed.listed_resolution_preorder`). Now assume a positive scale value and `d x x = 0`. A strict step from `x` may end at any `y` with `d (T x) y < ε`. At an isolating resolution the strict code equals the law’s code pointwise on the same list, and the chain-recurrent set is the returning set. The code never rises along `T`, falls exactly off that set and is equal at two points exactly when each reaches the other by strict chains at every positive resolution (`ConleyListed.listed_complete`). The premise `d x y ≤ 0 → x = y` is the closed cutoff at zero used by the preceding theorem. The positive strict cutoff identifies its reading across resolutions. On the three-point line the first point returns by closed chains at every positive natural resolution, although it has neither strict chain recurrence nor a law return (`ConleyListed.closed_line_wall`). [Record](../results/records/strict-chain-recurrence-is-return-on-listed-configurations.md)
+
+<a id="r-separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice"></a>
+**Calibration.** Fix a universe and quantify each principle over all types in it that have a covering list. The first principle assigns natural-number labels to the classes of every equivalence `R` for which `R x y ∨ ¬ R x y` holds for all pairs, with equal labels exactly on related pairs. The second assigns a selecting function to every Boolean-valued relation with exactly one value at each point. These principles are equivalent (`ConleyListed.separation_iff_bool_choice`). Given separation, compare each point’s code with the head’s code on a nonempty list to select the head’s Boolean or its opposite. The empty-list case is vacuous. In the other direction, choice on listed pairs supplies decisions as data for the preceding separation theorem. Whether the listed principles hold without `Classical.choice` remains open here. [Record](../results/records/separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice.md)
+
+----- end -----
+
+Line edits in row MP2's two paragraphs, in the same section:
+
+1. At #r-mutual-reach-told-apart-at-a-resolution.
+   old: Steps here are `≤ ε`, not the usual `< ε`, and no limit `ε → 0` is taken: a finite form, at one resolution, of Conley's chain recurrence and his separation of components, not his theorem
+   new: This theorem uses closed steps at one resolution. Its listed strict-chain extension below assumes a decided total scale preorder with a positive value, zero diagonal and `d x y ≤ 0 → x = y`, and treats every positive resolution. The closed-step result is a finite form, at one resolution, of Conley's chain recurrence and his separation of components, not his theorem
+   The existing crosswalk quotation is retained verbatim.
+
+2. In the following Calibration paragraph.
+   old: Whether the proposition `∨` alone gives one is not settled here, as for `ConleySplit.split_needs_wem`.
+   new: For the general question over all listed types and all equivalences whose comparisons are decided in Prop, the calibration below identifies existence of separating readings with two-valued unique choice. Its unconditional validity remains open here.
