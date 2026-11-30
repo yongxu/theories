@@ -4,7 +4,7 @@
 
 Original material and its provenance: Ren's writings and directions, exported conversations, imported papers and data. Ren's words and the imported originals here are kept verbatim and are never moved; an AI-authored section of a record is labelled, and is changed only where it would mislead the next reader, its earlier text kept in git history; corrections and readings live in the studies and theory chapters that cite them. The hand-kept [provenance manifest](SOURCES.md) records each import with its scope; the [directive index](../_process/DIRECTIVE-INDEX.md) lists the directive records of groups 15 and 16, and the [directive register](../_process/RESEARCH-DIRECTIVES.md) curates the authorizations among them.
 
-65 groups: 43 numbered and 22 named by subject. Where two numbered groups share a number, the alias adds a letter in name order.
+66 groups: 43 numbered and 23 named by subject. Where two numbered groups share a number, the alias adds a letter in name order.
 
 ## Numbered groups
 
@@ -23,7 +23,7 @@ Original material and its provenance: Ren's writings and directions, exported co
 | 10 | `10-context-runtime-ember/` | — | 71 | 2026-03-28 to 2026-08-30 |
 | 11 | `11-human-solutions-museum/` | — | 6 |  |
 | 14 | `14-claude-code-prompts/` | — | 17 |  |
-| 15a | `15-codex-theory-conversations/` | — | 468 | 2026-09-05 to 2026-11-30 |
+| 15a | `15-codex-theory-conversations/` | — | 476 | 2026-09-05 to 2026-11-30 |
 | 15b | `15-user-provided-2026-09-06/` | — | 4 |  |
 | 16 | `16-claude-code-directions/` | — | 15 | 2026-09-25 to 2026-10-04 |
 | 17 | `17-user-provided-2026-10-02/` | — | 1 |  |
@@ -73,6 +73,7 @@ Original material and its provenance: Ren's writings and directions, exported co
 | `materialist-dialectics/` | — | 1 |  |
 | `nishida-zen-no-kenkyu/` | — | 2 |  |
 | `situated-recovery/` | — | 76 |  |
+| [standards-2026-11-30/](standards-2026-11-30/README.md) | Standard tables for every language, every script and every Han variant | 5 |  |
 | [tclab-benchmark/](tclab-benchmark/README.md) | TCLab physical benchmark sources | 30 |  |
 | [wang-yangming/](wang-yangming/README.md) | 王陽明: 《傳習錄》 and 《大學問》, Chinese Wikisource revisions | 6 |  |
 | [wenhehua-v9.0/](wenhehua-v9.0/README.md) | 文·合·化｜严格高阶生成框架 v9.0 | 233 |  |
