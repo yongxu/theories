@@ -172,9 +172,9 @@ srcDir = "open-ontology"
 roots = ["OpenOntology"]
 
 [[lean_lib]]
-name = "ConcernEmergence"
+name = "OpenConcern"
 srcDir = "concern-emergence"
-roots = ["ConcernEmergence"]
+roots = ["OpenConcern"]
 
 [[lean_lib]]
 name = "SharedEncounter"
@@ -196,7 +196,7 @@ roots = ["EntropyProduction"]
 [[lean_lib]]
 name = "Representation"
 srcDir = "representation"
-roots = ["Representation", "Representation.Perron"]
+roots = ["Representation", "Representation.Perron", "Representation.PerronGap"]
 
 [[lean_lib]]
 name = "SlowingDown"
@@ -207,6 +207,11 @@ roots = ["SlowingDown", "FoldBifurcation"]
 name = "DualGluing"
 srcDir = "consequence-duality"
 roots = ["DualGluing"]
+
+[[lean_lib]]
+name = "KolmogorovCodes"
+srcDir = "description-complexity"
+roots = ["KolmogorovCodes"]
 
 # --- Legacy Pre-Spine Bridges (No Mathlib) ---
 

@@ -34,7 +34,7 @@ MODULES = (
     ("ScaleIrreducibility.Core", PKG_SRC_DIR / "Core.lean"),
     ("ScaleIrreducibility.ContinuousMargin", PKG_SRC_DIR / "ContinuousMargin.lean"),
     ("ScaleIrreducibility.OperatorBoundary", PKG_SRC_DIR / "OperatorBoundary.lean"),
-    ("ScaleIrreducibility.PeriodicTable", PKG_SRC_DIR / "PeriodicTable.lean"),
+    ("ScaleIrreducibility.FourQuadrants", PKG_SRC_DIR / "FourQuadrants.lean"),
     ("ScaleIrreducibility.LearnedInterface", PKG_SRC_DIR / "LearnedInterface.lean"),
     ("ScaleIrreducibility", PACKAGE_DIR / "ScaleIrreducibility.lean"),
 )
@@ -258,14 +258,14 @@ def tamper_specs() -> list[tuple[str, Path, str, str]]:
     ]
 
 
-def run_rule9_periodic_table_join_check(lean_command: list[str], lean_env: dict[str, str]) -> None:
+def run_rule9_four_quadrants_join_check(lean_command: list[str], lean_env: dict[str, str]) -> None:
     snippet_src = """import Lean
-import ScaleIrreducibility.PeriodicTable
+import ScaleIrreducibility.FourQuadrants
 
 open Lean in
 #eval show MetaM Unit from do
   let env ← getEnv
-  let pt := `Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table
+  let pt := `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold
   let op := `Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break
   let checks : List (Name × Name) := [
     (op, `UniversalKernel.l3_pauli_not_joint_povm_compatible),
@@ -296,9 +296,9 @@ open Lean in
         )
     require(
         res.returncode == 0 and "PERIODIC_TABLE_RULE9_OK" in res.stdout,
-        f"Periodic Table Rule 9 join check failed:\n{res.stdout}\n{res.stderr}",
+        f"cross-layer conjunction Rule 9 join check failed:\n{res.stdout}\n{res.stderr}",
     )
-    print("[PASS] Unified Periodic Table Rule 9 downward dependencies verified.")
+    print("[PASS] cross-layer conjunction Rule 9 downward dependencies verified.")
 
 
 def run_all_tampers(build_dir: Path, lean_command: list[str], ml_libs: list[Path]) -> None:
@@ -307,7 +307,7 @@ def run_all_tampers(build_dir: Path, lean_command: list[str], ml_libs: list[Path
         src = path.read_text(encoding="utf-8")
         scan_source_hygiene(mod_name, src)
         audit_module_axioms_exact(mod_name, src, build_dir, lean_command, lean_env)
-    run_rule9_periodic_table_join_check(lean_command, lean_env)
+    run_rule9_four_quadrants_join_check(lean_command, lean_env)
     specs = tamper_specs()
     require(len(specs) == 14, f"Expected 14 tamper specs, found {len(specs)}")
     for name, src_path, target, replacement in specs:

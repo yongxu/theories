@@ -412,16 +412,6 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   - **Note:** Entry 149023 glosses the younger generation as inferior to the older. The repeated 一代 makes the comparison at each successive handoff when the expression is used as a general maxim. The novel applies it to the Jia family. For a single learner, one_learner_falls gives a lower expected score when a<b, including for a learner considered individually in a larger cohort. In repeated independent handoffs of the best, if all-loss weight b^N exceeds rise weight (a+b)^N−b^N for a nonempty cohort, lost_across_generations makes the share at or above the start tend to zero along odd horizons. Version 3 re-read: possibility and universal claims, A positive-weight rising handoff already refutes decline at every handoff, and first_rising_size supplies a countercase even to decline in expectation.
   - not read by a second reader
 
-## Concern-preserving handoffs and persistence of a prestated wide-concern type (L1–L3)
-
-[The law and its premises](../../records/concern-emergence-and-open-ontology-phases.md); 1 saying.
-
-- <span lang="lzh-Hant">物極必反</span>  
-  chinese/reformist/tan-sitong; 譚嗣同《仁學》, V4SO005.txt:315, discussing two powers harming each other; saying `s-chinese-extremes`, read under wisdom `w-reversal`
-  - **The part the law reads against:** Tan invokes reversal while asking whether both countries could suffer.
-  - **Note:** The formal turn needs a mechanism and a specified observable. Re-read under the defined relations (registry at 2fabada680): The claim that reaching an extreme must bring reversal adds necessity where the laws identify the step or depletion mechanism that accounts for a turn. Version 2 re-read: step 3 — The universal 必 requires a reversal even though a relation-preserving step can keep a run in the relation indefinitely.
-  - relation adopted from the second reader by the link's owner (reason in the pass)
-
 ## Mean wealth and growth on a shared course
 
 [The law and its premises](../../records/mean-and-typical-growth-on-a-course.md); 1 saying.
@@ -441,6 +431,16 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   - **The part the law reads against:** Every breach eventually heals. Consider an independent pair starting from mutual withholding, with positive total round weight B. At g=0 (no pardon), PairForgiveness.zero_pardon_trap and strict_joint give zero weight to renewed mutual giving at every horizon. At q=0 (no clean delivery), zero_clean sends every supported round to mutual withholding.
   - **Note:** Pharaoh greets his estranged brother Abi with the proverb. Healing here means reaching mutual giving again. For g>0 and q>0, miss_return bounds the share missing mutual giving throughout n rounds from any start by ((B−U)/B)^n, with U=(qg)². The bound tends to zero, so nearly all courses reach mutual giving as the horizon grows.
   - not read by a second reader
+
+## Concern-preserving handoffs and persistence of a prestated wide-concern type (L1–L3)
+
+[The law and its premises](../../records/open-concern.md); 1 saying.
+
+- <span lang="lzh-Hant">物極必反</span>  
+  chinese/reformist/tan-sitong; 譚嗣同《仁學》, V4SO005.txt:315, discussing two powers harming each other; saying `s-chinese-extremes`, read under wisdom `w-reversal`
+  - **The part the law reads against:** Tan invokes reversal while asking whether both countries could suffer.
+  - **Note:** The formal turn needs a mechanism and a specified observable. Re-read under the defined relations (registry at 2fabada680): The claim that reaching an extreme must bring reversal adds necessity where the laws identify the step or depletion mechanism that accounts for a turn. Version 2 re-read: step 3 — The universal 必 requires a reversal even though a relation-preserving step can keep a run in the relation indefinitely.
+  - relation adopted from the second reader by the link's owner (reason in the pass)
 
 ## Re-optimizing above a renewal ends it
 

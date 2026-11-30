@@ -231,6 +231,20 @@ It then worked on the edge the record of `World.standing_not_read_up_to_unit` le
 
 So the home's sentence stands: amounts are counted in a supplied unit, represented and not derived. 08 §9's condition, counts fixed by relations independent of them, is not met by anything here.
 
+## "Yes, build it"
+
+To the fork's question "Should I build that pair of Worlds in Lean, claimed on the board first?" Ren answered:
+
+> Yes, build it
+
+What the fork did (AI-written). It claimed row UX on main (`61133ab270`) once the queue's head was free, before any build; its filing of the section above had gone onto main under row SY's head, which it told that lander. It then built one leaf, `Becoming.UnreadUnderExchange`, alone in scratch (30 theorems, 38 declarations, no axioms), and had it read twice by independent readers (Opus, read-only) before telling him.
+
+**The claim held.** Two worlds on two relata, a condition and a formation that takes from it, each meet all eight premises of the World and have something taken: standings 2, 1, 0 with takes 1, 1, and standings 4, 1, 0 with takes 3, 1. They agree on every relation of `World.ModelRelations` and their standings have no common factor. So no reading of the selected relations that keeps agreement gives the standings up to a unit on any class of worlds holding both: not on the worlds meeting every premise, nor on those of them in which something is taken. The proof is the home's own, through `World.ratio_apart`, with the new pair in place of the still one.
+
+What the reads changed. The first found the main claim established and the head's count of premises wrong (the first version's worlds met seven, not four), and proposed the change that meets embodiment; the module was rebuilt so that both worlds meet all eight, proved with `World.Premised.of`. The second found that the result on the premised class does not need exchange (a still pair active exactly while it stands would do), so the part that needs exchange is the class with taking; that there is one pair, the squares, and not a family of relabellings; and that three premises hold only because nothing is required or given. All taken into the head.
+
+Not shown: what conservation's equation does fix in worlds with exchange; a class on which a reading up to a unit exists; that a comparison of two takes, added to the selection, would give one. The payload is the branch `claude/ux-unread-under-exchange-20261130` at `b3be6d00a9`; its registration and the home's sentences are owed and listed there, and nothing of it is on main but the row.
+
 ## Where the checks are
 
 The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11), `Counted.lean` (16) and `RootJoins.lean` (5), each with its own build log, and the count in `edge-count/`, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. `UnitsCensus.lean` (9), with its build log, is there too and has no owner. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).

@@ -50,6 +50,7 @@
 {"name": "Becoming.OpenComposition.LoopCertificate.eta_alarm_zero", "uses": []}
 {"name": "Becoming.OpenComposition.LoopCertificate.eta_bound", "uses": []}
 {"name": "Becoming.OpenComposition.LoopCertificate.init_in", "uses": []}
+{"name": "Becoming.OpenComposition.OpenComponent.hide_eq_hideEnv_zero", "uses": []}
 {"name": "Becoming.OpenComposition.PortContract.cert", "uses": []}
 {"name": "Becoming.OpenComposition.PortContract.emits_on_warn", "uses": []}
 {"name": "Becoming.OpenComposition.PortContract.eta_bound", "uses": []}

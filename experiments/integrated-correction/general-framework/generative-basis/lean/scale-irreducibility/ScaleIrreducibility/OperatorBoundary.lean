@@ -1,5 +1,5 @@
 import ScaleIrreducibility.ContinuousMargin
-import UniversalKernel.PeriodicTable
+import UniversalKernel.ClassicalitySeparations
 import QuantumOperatorLayer.SubalgebraBoundary
 import QuantumOperatorLayer.QuantumCommutativeBridge
 

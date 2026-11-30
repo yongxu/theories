@@ -55,14 +55,14 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree receipt and source bindings are pending. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.
+The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report. That receipt binds the EV18 sources. Rows EV20 and EV21 have since extended Becoming.WhatLasts (59 theorems, 74 declarations) and Becoming.FiniteCycles; they were compiled by EV21's scratch build, and the receipt for the present source hashes is left to the next train.
 
 Canonical source: [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-Loops in time rather than with time collapsed; how parts first come to live as one composition; whether draining and renewing exhaust the courses at a horizon.
+Whether draining and renewing exhaust the courses at a horizon; loops of compositions, where a whole fed through a loop is itself a member of a larger one. Loops in time are in what-lasts-closes-loops-in-time.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -90,8 +90,11 @@ A composition is any finite list of formations on one flow: the members of a met
   - Output: Every vertex reaches one that everything it reaches reaches back.
   - Input: The finite cycle theorem on reach.
   - Preserved conditions: All formations listed and reach decided. [FiniteCycles.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean)
+- related, not a proved adapter: [what-lasts-closes-loops-in-time](what-lasts-closes-loops-in-time.md). The loop in time: where consumed conditions fall by less than w across w steps, every window of length·w steps of the stretch holds a loop of feeding at strictly increasing steps.
 - related, not a proved adapter: [a-certified-drain-lets-nothing-outlast-its-stock](a-certified-drain-lets-nothing-outlast-its-stock.md). The negative counterpart: on a condition a drain is certified on, no one's giving carries consumption beyond the stock.
 - related, not a proved adapter: [the-verdict-on-a-kind-at-the-horizon-and-in-the-system](the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md). What drains its condition ends with it, and the verdict on a kind changes with the horizon and the system.
+
+**Used by:** [what-lasts-closes-loops-in-time](what-lasts-closes-loops-in-time.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -112,6 +115,7 @@ Aliases: `what lasts is fed from within`, `持续者由内供给`, `autocatalyti
 
 - 30 November 2026. At Ren's word after he asked whether the work is yet a better theory of evolution, EV18 proved the positive half of his point beside EV17's negative half: what consumes beyond its stocks is fed from within, through a loop, plural where none gives back what it takes. Built in three parallel lanes and one integration, with three independent reads folded in.
 - 30 November 2026. At Ren's word "no toy work … finish elegantly", the general finite cycle law moved from WhatLasts into Becoming.FiniteCycles below Centers, and Centers' returning reach became its case; declarations re-pointed.
+- 30 November 2026. Row EV20 answered this record's first next step, loops in time, in a record of its own; next steps and validation scope brought up to date.
 
 </details>
 

@@ -103,7 +103,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/renewal-bridge-verification.json",
       "role": "receipt",
-      "sha256": "9e642b9a6b89b7a532a4617eebdeec96791648dfb0dfc8d0eb4cd16b1196909d",
+      "sha256": "2e52a1ae1e6db8b9c9ac9e720d99b5db811589755aeb07ae4bec31abf272e0bb",
       "declarations": []
     }
   ],

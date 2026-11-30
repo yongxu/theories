@@ -2,7 +2,37 @@
 {"name": "Becoming.PolyComposition.StrideBoundWitness.g240_rises", "uses": ["Becoming.PolyComposition.halfRestore_mono"]}
 {"name": "Becoming.PolyComposition.StrideBoundWitness.g240_step_ge", "uses": ["Becoming.PolyComposition.StrideBoundWitness.g240_full_draw", "Becoming.PolyComposition.StrideBoundWitness.g240_rises", "Becoming.PolyComposition.full_draw_step_le_of_rises"]}
 {"name": "Becoming.PolyComposition.StrideBoundWitness.three_part_floor_le_of_stride_bound", "uses": ["Becoming.PolyComposition.StrideBoundWitness.g240_full_draw", "Becoming.PolyComposition.composeList_floor_drawn_step"]}
-{"name": "Becoming.PolyComposition.SubstrateLaxSim.drawn_step_le_of_excursion", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.PolyComposition.SubstrateLaxSim.epoch_proj", "Becoming.PolyComposition.SubstrateLaxSim.step_excursion", "Becoming.PolyComposition.SubstrateLaxSim.β_ge_left", "Becoming.PolyComposition.iterMap_le_of_steps_le", "Becoming.SlackDist.refl", "Becoming.distNat_self"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.drawFix_eq", "uses": []}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.floor_of_near", "uses": ["Becoming.PolyComposition.CoupledSmallGainWitness.le_sub_of_distNat_le"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.iterMap_fixed", "uses": []}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.iterMap_le_of_maps", "uses": []}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.pair2_absorb", "uses": []}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.pair2_drift", "uses": ["Becoming.PolyComposition.StrideTwoWitness.pathA_start", "Becoming.PolyComposition.StrideTwoWitness.triple2_drift", "Becoming.SlackDist.refl"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.pair2_margin", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.PolyComposition.StrideTwoWitness.floor_of_near", "Becoming.PolyComposition.StrideTwoWitness.pair2_radius", "Becoming.PolyComposition.StrideTwoWitness.pathX_fix"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.pair2_radius", "uses": []}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.partPath_fix", "uses": []}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.partPath_start", "uses": []}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.part_step_lip", "uses": ["Becoming.CoreHelpers.div_mono_nat", "Becoming.PolyComposition.distNat_add_le", "Becoming.PolyComposition.distNat_div_le", "Becoming.PolyComposition.distNat_natMin_const_le", "Becoming.distNat_add_one"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.path240_fix", "uses": []}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.pathA_fix", "uses": ["Becoming.PolyComposition.StrideTwoWitness.iterMap_fixed", "Becoming.PolyComposition.StrideTwoWitness.partPath_fix"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.pathA_start", "uses": ["Becoming.PolyComposition.StrideTwoWitness.iterMap_fixed", "Becoming.PolyComposition.StrideTwoWitness.partPath_start"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.pathX_fix", "uses": ["Becoming.PolyComposition.StrideTwoWitness.iterMap_fixed", "Becoming.PolyComposition.StrideTwoWitness.path240_fix"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.sigma2_stride", "uses": ["Becoming.Naturals.add_sub_cancel_left", "Becoming.PolyComposition.StrideTwoWitness.sigma2_succ"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.sigma2_succ", "uses": []}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.strict_sigma2", "uses": ["Becoming.PolyComposition.StrideTwoWitness.sigma2_succ"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.stride_sigma2_le_two", "uses": ["Becoming.PolyComposition.StrideTwoWitness.sigma2_stride"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.sub240_lip", "uses": ["Becoming.CoreHelpers.div_mono_nat", "Becoming.PolyComposition.CoupledSmallGainWitness.half_step_lip", "Becoming.PolyComposition.distNat_sub_le"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.three_part_drift_one_lax_kernel", "uses": ["Becoming.PolyComposition.StrideTwoWitness.pair2_absorb", "Becoming.PolyComposition.StrideTwoWitness.pair2_drift", "Becoming.PolyComposition.StrideTwoWitness.pair2_margin", "Becoming.PolyComposition.StrideTwoWitness.strict_sigma2", "Becoming.PolyComposition.StrideTwoWitness.stride_sigma2_le_two", "Becoming.PolyComposition.closed_path_lax_kernel"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.three_part_stride_two_lax_kernel", "uses": ["Becoming.PolyComposition.StrideTwoWitness.strict_sigma2", "Becoming.PolyComposition.StrideTwoWitness.stride_sigma2_le_two", "Becoming.PolyComposition.StrideTwoWitness.triple2_absorb", "Becoming.PolyComposition.StrideTwoWitness.triple2_drift", "Becoming.PolyComposition.StrideTwoWitness.triple2_margin", "Becoming.PolyComposition.closed_path_lax_kernel"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.triple2_absorb", "uses": []}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.triple2_drift", "uses": ["Becoming.PolyComposition.StrideTwoWitness.pathA_fix", "Becoming.PolyComposition.StrideTwoWitness.pathX_fix", "Becoming.SlackDist.refl", "Becoming.distNat_self"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.triple2_margin", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.PolyComposition.StrideTwoWitness.floor_of_near", "Becoming.PolyComposition.StrideTwoWitness.pathX_fix", "Becoming.PolyComposition.StrideTwoWitness.triple2_radius"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.triple2_radius", "uses": []}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.tripleFix_step2", "uses": ["Becoming.PolyComposition.ThreePartWitness.quad_eq"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.tripleStart_step2", "uses": ["Becoming.PolyComposition.ThreePartWitness.quad_eq"]}
+{"name": "Becoming.PolyComposition.StrideTwoWitness.uniform_drift_absorb_fails", "uses": []}
+{"name": "Becoming.PolyComposition.SubstrateLaxSim.drawn_step_le_of_excursion", "uses": ["Becoming.PolyComposition.SubstratePathSim.drawn_step_near_path"]}
+{"name": "Becoming.PolyComposition.SubstratePathSim.drawn_step_near_path", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.PolyComposition.SubstratePathSim.epoch_proj", "Becoming.PolyComposition.SubstratePathSim.path_step", "Becoming.PolyComposition.SubstratePathSim.path_zero", "Becoming.PolyComposition.SubstratePathSim.β_ge_left", "Becoming.PolyComposition.iterMap_le_of_steps_le", "Becoming.SlackDist.refl", "Becoming.distNat_self"]}
 {"name": "Becoming.PolyComposition.closed_margin_drawn_step", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.natMax_le", "Becoming.PolyComposition.SubstrateLaxSim.drawn_step_le_of_excursion", "Becoming.SlackDist.refl", "Becoming.Viability.Certificate.within"]}
 {"name": "Becoming.PolyComposition.composeList_floor_drawn_step", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.natMax_le", "Becoming.PolyComposition.SubstrateLaxSim.drawn_step_le_of_excursion", "Becoming.SlackDist.refl", "Becoming.Viability.Certificate.within"]}
 {"name": "Becoming.PolyComposition.full_draw_step_le_of_rises", "uses": ["Becoming.sub_eq_zero_of_le"]}
