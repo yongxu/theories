@@ -1,0 +1,5 @@
+---
+item: GV
+order: 26
+---
+| **GV: Constructive Open Viability Core (`L1`/`L2`/`L3`) & Held-Out Viability Lab** ([source](../sources/15-codex-theory-conversations/2026-11-27-generative-viability-core.md), [record](../theories/becoming/results/records/generative-viability-core.md), [lab](../experiments/generative-viability-lab/RESULTS.md)) | Antigravity (`feat/generative-viability-core-20261127`, 27 Nov; AI-written) | Landed on `main` via 27-Nov unified train: Mathlib `#21` [`GenerativeViability`](../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability.lean) (`4` modules, `132` thms / `256` decls, receipt `20261127T130016.027443Z`) + pre-registered held-out [`generative-viability-lab`](../experiments/generative-viability-lab/RESULTS.md) `v2.3.0` (`8891d5236` freeze, seeds `5001..5040`, `880` episodes, `16/16` `-O` tests; `H1`/`H2`/`H4` `SUPPORTED`, `H3` & `H5` `DEFEATED` kept unmodified). | `experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/` & `experiments/generative-viability-lab/` | → Obj #1 constructive laws, FEP/L3 bridges |
