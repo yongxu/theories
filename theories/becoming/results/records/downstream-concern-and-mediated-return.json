@@ -22,14 +22,14 @@
         "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
         "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
         "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_no_mechanism_keeps_both",
-        "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails"
+        "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream"
       ]
     },
     {
       "en": "Every DownstreamTripartiteSystem whose updater runs over the emergence items leaves cFull and cSafe unranked at every step, since its downstream item gets no feedback and rests at 0 (tripartite_leaves_cFull_cSafe_unranked, through uncoupled_blindness_firewall); a witness meets both faithful epistemic harm detection and Weighting.IncreasingInOwn. The conditional bridges give Unrestricted from an explicit StandpointInvariant or BoundaryInvariant premise, and rank cFull above cSafe from an explicit Unrestricted or coupled-feedback premise.",
       "declarations": [
         "Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked",
-        "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+        "Becoming.DownstreamConcernAndMediatedReturn.tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked",
         "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted",
         "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted",
         "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe",
@@ -56,15 +56,15 @@
   "does_not_show": [
     {
       "kind": "non-implication",
-      "en": "That behavioral transfer of costly protection entails actual downstream protection: the acts agree across the downstream parameter keep and keep reverses their effect, so no mechanism keeps d in both twins (reversed_efficacy_no_mechanism_keeps_both, stated at the twin in reversed_efficacy_twin_not_entails).",
-      "witness": "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails"
+      "en": "That behavioral transfer of costly protection entails actual downstream protection: the acts agree across the downstream parameter keep and keep reverses their effect, so no mechanism keeps d in both twins (reversed_efficacy_no_mechanism_keeps_both, stated at the twin in same_act_twins_opposite_downstream).",
+      "witness": "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream"
     }
   ],
   "counterexamples": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamConcernAndMediatedReturn.lean",
       "detail": {
-        "en": "reversed_efficacy_twin_not_entails: identical acquired protection at every step, with downstream d kept at 1 in one twin and 0 at t = 1 in the other, and no mechanism keeping d in both twins; single_site_greedy_trap_witness traps coordinate descent; true_one_way_drain_indifference proves uncoupled one-way blindness."
+        "en": "same_act_twins_opposite_downstream: identical acquired protection at every step, with downstream d kept at 1 in one twin and 0 at t = 1 in the other, and no mechanism keeping d in both twins; single_site_greedy_trap_witness traps coordinate descent; true_one_way_drain_indifference proves uncoupled one-way blindness."
       }
     }
   ],
@@ -87,7 +87,7 @@
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DownstreamConcernAndMediatedReturn.lean",
   "aliases": [
     "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff",
-    "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted"
+    "Becoming.DownstreamConcernAndMediatedReturn.tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked"
   ],
   "dependencies": [
     {
@@ -126,9 +126,9 @@
         "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
         "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
         "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_no_mechanism_keeps_both",
-        "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+        "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream",
         "Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked",
-        "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+        "Becoming.DownstreamConcernAndMediatedReturn.tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked",
         "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted",
         "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted",
         "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe",
@@ -164,7 +164,7 @@
       "en": "27 November 2026: promoted from frontiers-convergence-2026-11-25 (M3) prototype into Becoming core L2 (41 theorems, 84 declarations, 0 axioms, 0 market words; subsuming TransferredConcernChain Part 1 under Rule 4 / Board Rule 9, becoming-checks/20261127T021500.926859Z). AI-written."
     },
     {
-      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): reversed_efficacy_twin_not_entails is restated. Its old last conjunct was a non-entailment of Unrestricted from EvidenceAboveUpkeepGainAboveOutlay, which restated three fields of ChainAcquiredSystem and so held of every such system. It now states, beside the cone invariance and the two downstream outcomes, that the acquired disposition protects at every step in both twins and that no mechanism keeps d in both twins (reversed_efficacy_no_mechanism_keeps_both: acts agree across keep, and keep reverses their effect). ChainAcquiredSystem, witnessChainGood, witnessChainBad, EvidenceAboveUpkeepGainAboveOutlay, ChainSite and chainExcludedRegion, which served only the old conjuncts, are retired. tripartite_epistemic_plus_selfConcern_not_entails_unrestricted keeps its conjuncts about the witness and its two context facts; its last conjunct, a non-entailment of Unrestricted from a predicate restating three fields of DownstreamTripartiteSystem, is replaced by tripartite_leaves_cFull_cSafe_unranked: every such system whose updater runs over the emergence items leaves cFull and cSafe unranked at every step. The non-implication cites the twins; laws 1 and 2 and the references follow. AI-written."
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): reversed_efficacy_twin_not_entails is restated. Its old last conjunct was a non-entailment of Unrestricted from EvidenceAboveUpkeepGainAboveOutlay, which restated three fields of ChainAcquiredSystem and so held of every such system. It now states, beside the cone invariance and the two downstream outcomes, that the acquired disposition protects at every step in both twins and that no mechanism keeps d in both twins (reversed_efficacy_no_mechanism_keeps_both: acts agree across keep, and keep reverses their effect). ChainAcquiredSystem, witnessChainGood, witnessChainBad, EvidenceAboveUpkeepGainAboveOutlay, ChainSite and chainExcludedRegion, which served only the old conjuncts, are retired. tripartite_epistemic_plus_selfConcern_not_entails_unrestricted keeps its conjuncts about the witness and its two context facts; its last conjunct, a non-entailment of Unrestricted from a predicate restating three fields of DownstreamTripartiteSystem, is replaced by tripartite_leaves_cFull_cSafe_unranked: every such system whose updater runs over the emergence items leaves cFull and cSafe unranked at every step. The non-implication cites the twins; laws 1 and 2 and the references follow. The two theorems are then renamed at what they state: reversed_efficacy_twin_not_entails to same_act_twins_opposite_downstream (same acts in both twins, opposite downstream outcomes, and no mechanism keeping d in both), and tripartite_epistemic_plus_selfConcern_not_entails_unrestricted to tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked (its conjuncts no longer include a non-entailment of Unrestricted). AI-written."
     }
   ]
 }

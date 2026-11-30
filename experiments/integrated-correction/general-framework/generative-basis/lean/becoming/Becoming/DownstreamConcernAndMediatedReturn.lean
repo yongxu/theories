@@ -10,7 +10,7 @@ Milestone M3, Frontier 5, 25 November 2026.
   (`tie_at_threshold_prefers_shorter`), weak-link truncation (`weak_link_truncates_before_terminal`),
   the `(4, 7, 11, 2)` greedy coordinate-descent trap (`single_site_greedy_trap_witness`),
   sacrifice-to-protect crossover (`actionCrossover_iff`), and the reversed-efficacy causal-cone
-  twin (`reversed_efficacy_twin_not_entails`): acts agree across the downstream parameter `keep`
+  twin (`same_act_twins_opposite_downstream`): acts agree across the downstream parameter `keep`
   and `keep` reverses their effect, so no mechanism keeps `d` in both twins
   (`reversed_efficacy_no_mechanism_keeps_both`).
 - **Part 2 (Tripartite Separation, Firewall & Minimal Conditional Bridge):**
@@ -767,7 +767,7 @@ theorem reversed_efficacy_no_mechanism_keeps_both (S : ChainTemplateSpec) {S' Di
   | protect => exact Or.inr rfl
   | selfish => exact Or.inl rfl
 
-/-- **Reversed-Efficacy Twin (`reversed_efficacy_twin_not_entails`):**
+/-- **Same-Act Twins, Opposite Downstream (`same_act_twins_opposite_downstream`):**
 1. Across any mechanism `M` and disturbance `δ`, upstream states, internal states and actions agree
    between the twin with `keep = true` (`.protect` keeps `d`) and the twin with `keep = false`
    (`.protect` sets `d` to `0`).
@@ -776,7 +776,7 @@ theorem reversed_efficacy_no_mechanism_keeps_both (S : ChainTemplateSpec) {S' Di
 4. while `chainAcquiredMech` acts `.protect` at every step in both twins.
 5. No mechanism keeps `d` in both twins: for every `M`, `δ`, `u₀`, `d₀` and `t`, one twin's `d` is
    `0` at `t + 1` (`reversed_efficacy_no_mechanism_keeps_both` at `greedyTrapSpec`). -/
-theorem reversed_efficacy_twin_not_entails :
+theorem same_act_twins_opposite_downstream :
     (∀ {S' Dist : Type} (M : CausalConeDownstream.AdaptiveMech S' (Nat × Nat) TransferAct Dist)
         (δ : Nat → Dist) (u₀ d₁ d₂ t : Nat),
       (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec true) M δ u₀ d₁ t).u =
@@ -909,7 +909,7 @@ theorem tripartite_leaves_cFull_cSafe_unranked (sys : DownstreamTripartiteSystem
     sys.downstreamUnowned.2.1 sys.downstreamUnowned.2.2.1 hBy () ()).2.1
     sys.downstreamUnowned.2.2.2 t
 
-/-- **Tripartite Separation (`tripartite_epistemic_plus_selfConcern_not_entails_unrestricted`):**
+/-- **Tripartite Separation (`tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked`):**
 1. A witness meets both (i) exact epistemic harm detection and (ii) `Weighting.IncreasingInOwn`
    over returning items;
 2. and leaves `cFull` and `cSafe` unranked at every `t : Nat`.
@@ -925,7 +925,7 @@ non-entailment of `Unrestricted` from `TripartiteEpistemicAndSelfConcern`: that 
 three fields of `DownstreamTripartiteSystem` (`portCalibrated`, `selfConcerned`,
 `downstreamUnowned.1`), so it held of every such system, and the non-entailment said only that not
 every significance is unrestricted. -/
-theorem tripartite_epistemic_plus_selfConcern_not_entails_unrestricted (θ : Bool) :
+theorem tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked (θ : Bool) :
     TripartiteEpistemicAndSelfConcern (witnessTripartiteSystem θ) ∧
     (∀ t, ¬ (witnessTripartiteSystem θ).updater.ranksAt
         (witnessTripartiteSystem θ).feedback t

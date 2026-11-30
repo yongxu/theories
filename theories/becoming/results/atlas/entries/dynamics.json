@@ -48273,9 +48273,9 @@
       "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
       "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
       "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_no_mechanism_keeps_both",
-      "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+      "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream",
       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked",
-      "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+      "Becoming.DownstreamConcernAndMediatedReturn.tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked",
       "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted",
       "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted",
       "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe",
@@ -48290,7 +48290,7 @@
     "exits": [
       {
         "to": "causal-cone-downstream-impossibility",
-        "law": "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+        "law": "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream",
         "edge": {
           "en": "Identical upstream histories and learned protective actions preserve good downstream twins while collapsing reversed-efficacy twins."
         },
