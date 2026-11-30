@@ -1,0 +1,45 @@
+[
+ {
+  "holds": "holds",
+  "where": {
+   "en": "In an open world, where no list holds the states the course passes through, coin can rise at every step without end, as counting on does.",
+   "zh": "在开放的世界里，没有哪张清单装得下历程所经过的状态，钱可以像逐一往上数那样，每一步都增加，没有尽头。"
+  },
+  "law": "seeking-boundary",
+  "declarations": [
+   "Becoming.succ_more",
+   "Becoming.more_needs_open"
+  ],
+  "witness": {
+   "kind": "lean",
+   "name": "Becoming.succ_more"
+  }
+ },
+ {
+  "holds": "fails",
+  "where": {
+   "en": "Where what stands is listed at each step and runs down at every step from some step on, no condition, the money-maker's coin included, rises at arbitrarily late steps: increase without limit fails.",
+   "zh": "若每一步立着的东西都列在清单上，且从某一步起每一步都在耗减，那么任何条件（包括求财者的钱）都不会在任意晚的步上增加：无限增加不成立。"
+  },
+  "law": "seeking-boundary",
+  "declarations": [
+   "Becoming.Flow.more_exhausted"
+  ],
+  "witness": {
+   "kind": "argued",
+   "detail": "A world with two conditions, a common stock s at 10 and the money-maker's coin m at 0, and one formation, the trader. At each step at which s stands at 2 or more, the trader takes 2 from s and gives 1 to m; nothing else takes or gives. Census: the list [s, m] holds, each once, whatever stands at each step. Balance holds by construction: each level after a step is its level before, less what was taken, plus what was given. Dissipation on {s, m} holds: the trader gives back less than it takes (1 < 2), and where nothing is taken it holds vacuously. So the family runs down at every step from step 0, and m rises across steps 0 to 4 and never after (s is 0 from step 5). The trader is a money-maker increasing his coin, so the saying speaks of him. Argued, not stated in Lean; a second reader checks each premise of Flow.more_exhausted."
+  }
+ },
+ {
+  "holds": "decides",
+  "where": {
+   "en": "Rising at arbitrarily late steps needs, at arbitrarily late steps, steps across which what stands does not run down, and a world open enough that no list holds what the course passes through.",
+   "zh": "要在任意晚的步上增加，就要在任意晚的步上有立着的东西不耗减的步，也要世界足够开放，没有哪张清单装得下历程所经过的状态。"
+  },
+  "law": "seeking-boundary",
+  "declarations": [
+   "Becoming.Flow.more_needs_unrun",
+   "Becoming.more_needs_open"
+  ]
+ }
+]

@@ -10,9 +10,20 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 3 | 4 | 0 | 0 | 0 | 4 | 0 | 3 of 4 |
+| 4 | 4 | 3 | 4 | 0 | 1 | 0 | 3 | 0 | 4 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
+
+## Where the sayings meet it
+
+### Standard Arabic (`arb`)
+
+#### abrahamic/islamic/tafsir
+
+- *the original text is owed*  
+  Ibn Kathīr, Tafsīr al-Qurʾān al-ʿaẓīm, On Qur’an 2:30, 14th century CE; text owed; saying `s-abrahamic-kathir-successors`, independent line 216
+  - **scope**: Ibn Kathīr glosses khalīfa as people succeeding one another generation after generation: where the people persist, each member eventually ceases to be active and finitely many are active at once, arbitrarily late members arise outside any fixed finite list of predecessors. — The gloss reads the verse as God placing such a people on the earth: an agent the saying adds as grounding the succession; the law proves only that a lasting whole of brief parts needs new parts to keep arising, and its record says the law is near-definitional and assumes which formations are parts. Ibn Kathīr's further claims (the angels inferred corruption from human nature or from earlier creatures; their question was a request for the wisdom of it) are other claims. Read in the stored Arabic tafsīr (ar.wikisource); the abridged English at the packet's URL was not reached. Version 7 re-read r-ur3-04: Becoming.Web.Whole.needs_new proves that succession under the stated premises, witnessed by Becoming.Generations.generations, while the surrounding verse attributes the placement on earth to God. (read by UR-L04 (Claude Opus))
+  - **checked** by a second reader
 
 ## Where they diverge from it or read it contrary
 
@@ -40,12 +51,3 @@ An independent line counts sayings that come from one another (translation, comm
   theories/human-solutions-museum/README.md, The theory in one paragraph; Claims 19, 26-28, 83 · crosswalk cx-hsm-stock-of-methods, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-hsm-stock-of-methods`, independent line 129
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Civilization as an accumulated stock of methods. — Civilization as the unit; methods as what accumulates; that what exists results from problem-solving, where 04's reading would tell apart other origins; tangible and intangible creations on equal terms. No law says cooperation good or a shared code worth keeping. Where a rule is kept, it can be kept and be the wrong rule [AI reading]. Re-read under the defined relations (registry at 2fabada680): Across successive generations, the saying credits civilization itself to people's work of solving problems, an origin claim beyond the inheritance of particular procedures and rules. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Civilization continues through successive generations and is credited specifically to their work of solving problems; case changed from learned-procedure-transmission, organizational-rule-inheritance to whole-persists-through-generation. Version 4 re-read: step 3, divergence unchanged. A lasting whole with short-lived parts needs fresh parts. Crediting civilization across generations specifically to the work of solving problems adds an explanation of what those people accomplish. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
-
-### Standard Arabic (`arb`)
-
-#### abrahamic/islamic/tafsir
-
-- *the original text is owed*  
-  Ibn Kathīr, Tafsīr al-Qurʾān al-ʿaẓīm, On Qur’an 2:30, 14th century CE; text owed; saying `s-abrahamic-kathir-successors`, independent line 216
-  - **divergence**: On 'I am placing on the earth a khalīfa': that is, a people who succeed one another, generation after generation, age after age (Ibn Kathīr on Q 2:30), not Adam alone. Its matter, a kind lasting through successive generations of brief members, meets the law: where parts are brief, a whole active at every step needs no d consecutive steps to pass without some part arising. — The gloss reads the verse as God placing such a people on the earth: an agent the saying adds as grounding the succession; the law proves only that a lasting whole of brief parts needs new parts to keep arising, and its record says the law is near-definitional and assumes which formations are parts. Ibn Kathīr's further claims (the angels inferred corruption from human nature or from earlier creatures; their question was a request for the wisdom of it) are other claims. Read in the stored Arabic tafsīr (ar.wikisource); the abridged English at the packet's URL was not reached. (read by UR-L04 (Claude Opus))
-  - not read by a second reader

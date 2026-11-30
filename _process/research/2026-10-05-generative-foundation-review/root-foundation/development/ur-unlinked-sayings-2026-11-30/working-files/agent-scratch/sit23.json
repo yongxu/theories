@@ -1,0 +1,51 @@
+[
+ {
+  "holds": "holds",
+  "where": {
+   "en": "Read under identity of the occurrence, in a net where nothing is its own condition: a produced thing with a condition and a consequence (a pot made from clay, broken into sherds) comes into being and passes away as itself.",
+   "zh": "按事件自身的同一来读，且没有任何事件是自己的条件：一个有条件、也有后果的所生之物（由泥土制成、碎成瓦片的陶罐），作为它自己而生起，也作为它自己而灭去。"
+  },
+  "law": "continuation-relative-to-a-class",
+  "declarations": [
+   "Becoming.«四相无自立»",
+   "Becoming.«生»",
+   "Becoming.«亡»"
+  ],
+  "witness": {
+   "kind": "argued",
+   "detail": "Carrier {clay, pot, sherds}; R relates clay to pot and pot to sherds and nothing to itself; class identity. The pot has no predecessor equal to it and no successor equal to it, so it begins and ends (Becoming.«四相无自立» with irr, hxy = clay→pot, hyz = pot→sherds). Each premise is met by construction; argued, not stated in Lean."
+  }
+ },
+ {
+  "holds": "fails",
+  "where": {
+   "en": "Read under the one, or under any class that puts the pot together with the clay it is made from and the sherds it becomes (the Sāṃkhya reading of the same net): the pot has a predecessor and a successor and abides; at that grain it neither arises nor perishes.",
+   "zh": "按“一”来读，或按任何把陶罐与制成它的泥土、它碎成的瓦片归为同类的类来读（即数论对同一网络的读法）：陶罐既有前也有后，处于“住”；在这一粒度上，它既不生也不灭。"
+  },
+  "law": "continuation-relative-to-a-class",
+  "declarations": [
+   "Becoming.«四相无自立»",
+   "Becoming.«一之生»",
+   "Becoming.«一之续»"
+  ],
+  "witness": {
+   "kind": "argued",
+   "detail": "The same carrier and relation with the class «一» (all alike): the pot continues the clay and is continued by the sherds, so it abides under the one (Becoming.«四相无自立», first conjunct); by Becoming.«一之生» it begins under the one exactly where nothing conditions it, and the clay conditions it. Argued, not stated in Lean."
+  }
+ },
+ {
+  "holds": "decides",
+  "where": {
+   "en": "Which class the positions are read under decides it: under a class an occurrence begins exactly where none of its conditions is alike to it under that class, under the one exactly where nothing conditions it; what begins under a coarser class begins under every finer one, not conversely.",
+   "zh": "决定的是按哪一个类来读这些位置：在某一类下，一个事件“生”，恰在它的条件中没有一个在该类下与它相似之处；在“一”下，恰在没有任何东西作为它的条件之处；在较粗的类下“生”的，在每个较细的类下也“生”，反之不然。"
+  },
+  "law": "continuation-relative-to-a-class",
+  "declarations": [
+   "Becoming.«生»",
+   "Becoming.«有前»",
+   "Becoming.«一之生»",
+   "Becoming.«生于粗则生于细»",
+   "Becoming.«亡于细者不必亡于粗»"
+  ]
+ }
+]
