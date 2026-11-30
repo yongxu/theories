@@ -250,6 +250,12 @@
         "Becoming.FiniteCycles.trace_back",
         "Becoming.FiniteCycles.returns_in_time"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c2cc742b67f53c604c2d38c4af7bd1d628ac6d7ad09e88f6350f326a4bc3b29c",
+      "declarations": []
     }
   ],
   "proof_bindings": [
