@@ -601,13 +601,26 @@ def CoupledReserveAgree (cp : DyadicCouplingParams) (m₁ m₂ : CouplingMode) :
 def PostExitAutonomous (cp : DyadicCouplingParams) (m : CouplingMode) : Prop :=
   ∀ tExit : Nat, cp.scaffoldSteps ≤ tExit → ∀ u : Nat, cp.floorB ≤ postExitSoloOrbit cp m tExit u
 
-/-- **Possessive Capture vs. Non-Possessive Enabling Fiber Split (`Becoming.Frame` Join):**
-While coupled, possessive capture (`soloRenewPoss < drawB`) and enabling care (`drawB ≤ soloRenewEnab`
-after `scaffoldSteps`) produce the exact same reserve orbit at every tick while staying `≥ floorB`;
-yet after unilateral exit at any `tExit ≥ scaffoldSteps`, enabling care leaves the partner in solo
-`Viability.Kernel` forever whereas possessive capture crashes below `floorB` in finite time—so by
-Tier 0a `Becoming.agree_refutes_factorizing_cert`, no coupled-reserve-only monitor can soundly and
-completely certify autonomy. -/
+/-- Support under mode `m` is *possessive* when the partner is kept at its floor at every tick
+while coupled, yet after some exit at or after `scaffoldSteps` it falls below its floor: its
+keeping holds only through the coupling. -/
+def Possessive (cp : DyadicCouplingParams) (m : CouplingMode) : Prop :=
+  (∀ t : Nat, cp.floorB ≤ coupledReserveOrbit cp m t) ∧ ¬ PostExitAutonomous cp m
+
+/-- Support under mode `m` is *non-possessive* when the partner is kept at its floor at every
+tick while coupled and, after every exit at or after `scaffoldSteps`, at every tick after it. -/
+def NonPossessive (cp : DyadicCouplingParams) (m : CouplingMode) : Prop :=
+  (∀ t : Nat, cp.floorB ≤ coupledReserveOrbit cp m t) ∧ PostExitAutonomous cp m
+
+/-- **Possession is unseen while coupled (fibre split).**
+While coupled, the two modes (`soloRenewPoss < drawB`; `drawB ≤ soloRenewEnab` after
+`scaffoldSteps`) give the same reserve orbit at every tick, at or above `floorB`. After an exit at
+any `tExit ≥ scaffoldSteps`, the enabling mode keeps the partner in its solo `Viability.Kernel`
+forever, and the other mode falls below `floorB` within the stated number of ticks. So the first
+mode is `Possessive` and the enabling mode `NonPossessive`, and no certificate that respects
+coupled-reserve agreement is both sound and complete for `Possessive`: a sound one misses the
+possessive mode, a complete one also flags the enabling mode
+(`Becoming.agree_refutes_factorizing_cert`, a call of `Kernel.Modal.agree_refutes_closed_cert`). -/
 theorem possessive_vs_enabling_coupled_reserve_fiber_split (cp : DyadicCouplingParams)
     (hFloor : 0 < cp.floorB) (hInit : cp.floorB ≤ cp.resB0)
     (hCoupled : cp.drawB ≤ cp.coupledRenew)
@@ -625,11 +638,12 @@ theorem possessive_vs_enabling_coupled_reserve_fiber_split (cp : DyadicCouplingP
       ∃ u : Nat,
         u ≤ (coupledReserveOrbit cp couplingPossessive tExit - cp.floorB) / (cp.drawB - cp.soloRenewPoss) + 1 ∧
         postExitSoloOrbit cp couplingPossessive tExit u < cp.floorB) ∧
+    (Possessive cp couplingPossessive ∧ NonPossessive cp couplingEnabling) ∧
     (∀ cert : CouplingMode → Prop,
       (∀ x y, CoupledReserveAgree cp x y → cert x → cert y) →
-      ((∀ m, cert m → PostExitAutonomous cp m) → ¬ cert couplingEnabling) ∧
-      ((∀ m, PostExitAutonomous cp m → cert m) → cert couplingPossessive) ∧
-      ¬ ((∀ m, PostExitAutonomous cp m → cert m) ∧ (∀ m, cert m → PostExitAutonomous cp m))) := by
+      ((∀ m, cert m → Possessive cp m) → ¬ cert couplingPossessive) ∧
+      ((∀ m, Possessive cp m → cert m) → cert couplingEnabling) ∧
+      ¬ ((∀ m, Possessive cp m → cert m) ∧ (∀ m, cert m → Possessive cp m))) := by
   have hCoupledFloor : ∀ t : Nat, cp.floorB ≤ coupledReserveOrbit cp couplingPossessive t := by
     intro t
     induction t with
@@ -690,9 +704,13 @@ theorem possessive_vs_enabling_coupled_reserve_fiber_split (cp : DyadicCouplingP
     intro hAuto
     obtain ⟨u, _, huLt⟩ := hPossCrash cp.scaffoldSteps
     exact Nat.not_lt_of_le (hAuto cp.scaffoldSteps (Nat.le_refl _) u) huLt
-  refine ⟨fun t => ⟨rfl, hCoupledFloor t⟩, hEnabViable, hPossCrash, fun cert hResp =>
-    Becoming.agree_refutes_factorizing_cert (u₁ := couplingEnabling) (u₂ := couplingPossessive)
-      (fun _ => rfl) hYes hNo cert hResp⟩
+  have hPoss : Possessive cp couplingPossessive := ⟨hCoupledFloor, hNo⟩
+  have hNonPoss : NonPossessive cp couplingEnabling := ⟨hCoupledFloor, hYes⟩
+  have hNotPossEnab : ¬ Possessive cp couplingEnabling := fun h => h.2 hYes
+  refine ⟨fun t => ⟨rfl, hCoupledFloor t⟩, hEnabViable, hPossCrash, ⟨hPoss, hNonPoss⟩,
+    fun cert hResp =>
+      Becoming.agree_refutes_factorizing_cert (u₁ := couplingPossessive) (u₂ := couplingEnabling)
+        (fun _ => rfl) hPoss hNotPossEnab cert hResp⟩
 
 /-- **Open-Interface Non-Intrusion (`OpenComposition.hideContract` Join):**
 Hiding an internal boundary slice `ExtHide` inside `OpenComposition.OpenComponent.hide` yields an
