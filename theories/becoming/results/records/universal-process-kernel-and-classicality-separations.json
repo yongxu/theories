@@ -319,7 +319,7 @@
     {
       "path": "tools/research/tests/test_universal_kernel_tampers.py",
       "role": "provenance",
-      "sha256": "ecd0953d3ce68a1d1593fa634245011be9dbf3e1ab0065e59144b64fb55c3229"
+      "sha256": "e28671992983b04cef7175b169c0679a8b39f8d773082fb9b60ff4d3aea73529"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",

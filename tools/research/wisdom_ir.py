@@ -14,7 +14,8 @@ Single compiler driving the 4-register architecture from
     modals (`必`, `定`, `恒`, `绝`, `皆`) on `existential_witness` entries, and requires
     explicit premise-scoping triggers (`若`, `苟`, `凡`, `设`, etc.) plus non-empty
     `rule2_empirical_caveat` on conditional/impossibility entries using `必`/`莫能`/`不得`.
-  - Enforces a hard `<= 1200`-token budget on compiled `WISDOM-KERNEL.md` (+ `.zh.md`).
+  - Counts the compiled `WISDOM-KERNEL.md` (+ `.zh.md`) in tokens and prints the count as information; no count
+    fails (row NW: Ren's word of 30 November 2026, no hard limit on how many words a thing needs).
   - Renders `theories/becoming/WISDOM-KERNEL(.zh).md`, `theories/becoming/DAOLI-ROSETTA(.zh).md`,
     and `theories/becoming/BREAKAGE-ATLAS(.zh).md`.
 """
@@ -43,8 +44,6 @@ OUT_ROSETTA_EN = ROOT / "theories/becoming/DAOLI-ROSETTA.md"
 OUT_ROSETTA_ZH = ROOT / "theories/becoming/DAOLI-ROSETTA.zh.md"
 OUT_ATLAS_EN = ROOT / "theories/becoming/BREAKAGE-ATLAS.md"
 OUT_ATLAS_ZH = ROOT / "theories/becoming/BREAKAGE-ATLAS.zh.md"
-
-MAX_KERNEL_TOKENS = 1200
 
 BANNED_GREENLIGHT_MODALS = (
     "乃全",
@@ -75,7 +74,7 @@ OUTCOME_SORT_RANK = {
 
 
 def count_compact_tokens(text: str) -> int:
-    """Deterministic cross-script token budget counter (Latin words + individual CJK chars)."""
+    """Deterministic cross-script token counter (Latin words + individual CJK chars), reported as information."""
     cjk = re.findall(r"[\u4e00-\u9fff]", text)
     non_cjk = re.sub(r"[\u4e00-\u9fff]", " ", text)
     words = re.findall(r"[A-Za-z0-9_./:-]+", non_cjk)
@@ -297,7 +296,7 @@ def _cell(text: str) -> str:
 
 
 def render_wisdom_kernel(data: dict[str, Any], resolved: dict[str, la.VerifiedAnchor], *, zh: bool = False) -> str:
-    """Render compact <=1,200-token executive kernel card (compiled strictly from wisdom-ir.json)."""
+    """Render the compact executive kernel card (compiled strictly from wisdom-ir.json)."""
     lines: list[str] = [GENERATED_HEADER, ""]
     if zh:
         lines += [
@@ -529,14 +528,6 @@ def render_all(data: dict[str, Any], repo_root: Path = ROOT, *, strict_sha: bool
     tests_en, tests_zh = load_tests_index(repo_root)
     wk_en = render_wisdom_kernel(data, resolved, zh=False)
     wk_zh = render_wisdom_kernel(data, resolved, zh=True)
-    tok_en = count_compact_tokens(wk_en)
-    tok_zh = count_compact_tokens(wk_zh)
-    if tok_en > MAX_KERNEL_TOKENS:
-        errors.append(f"WISDOM-KERNEL.md exceeds token budget: {tok_en} > {MAX_KERNEL_TOKENS}")
-    if tok_zh > MAX_KERNEL_TOKENS:
-        errors.append(f"WISDOM-KERNEL.zh.md exceeds token budget: {tok_zh} > {MAX_KERNEL_TOKENS}")
-    if errors:
-        return {}, errors
     outputs = {
         repo_root / "theories/becoming/WISDOM-KERNEL.md": wk_en,
         repo_root / "theories/becoming/WISDOM-KERNEL.zh.md": wk_zh,

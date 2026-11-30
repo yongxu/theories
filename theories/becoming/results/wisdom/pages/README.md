@@ -12,8 +12,8 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What the dynamics leave open of the continuation condition, and what closes it](what-the-dynamics-leave-open.md) | 14 | 5 | 13 | 19 |
 | [Continuation relative to a class](continuation-relative-to-a-class.md) | 14 | 4 | 10 | 18 |
 | [Where a run turns](where-a-run-turns.md) | 14 | 4 | 14 | 19 |
-| [What pooled coupling reaches](what-pooled-coupling-reaches.md) | 12 | 6 | 12 | 14 |
 | [A need with a cap](a-need-with-a-cap.md) | 11 | 7 | 10 | 14 |
+| [What pooled coupling reaches](what-pooled-coupling-reaches.md) | 11 | 6 | 11 | 13 |
 | [Reviewers count by independent causes, not names](reviewers-count-by-independent-causes.md) | 11 | 3 | 8 | 11 |
 | [Two-sided regulation, and regulation that reads late](two-sided-regulation-and-late-reading.md) | 11 | 2 | 10 | 15 |
 | [Mutual giving after a breach](mutual-giving-after-a-breach.md) | 10 | 8 | 10 | 10 |

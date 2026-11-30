@@ -205,9 +205,10 @@ def readme_opening(config=None, root=ROOT):
     return endnotes(opening) if opening else opening
 
 
-# Reading time, as the release gate's budgets count it (WHAT-REMAINS, item 6; AJ4's measure_layers.py counts the same
+# Reading time, as the release gate's budgets counted it (WHAT-REMAINS, item 6; AJ4's measure_layers.py counts the same
 # way): visible prose only, English in words and Chinese in characters, read at 100 to 130 words, or 200 to 260
-# characters, a minute.
+# characters, a minute. It is shown to readers as information; since row NW (Ren's word of 30 November 2026, no hard
+# limit on how many words a thing needs) no check or test fails on how long a page takes.
 def visible_prose(text):
     text = re.sub(r'```.*?```', '', text, flags=re.S)
     text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
