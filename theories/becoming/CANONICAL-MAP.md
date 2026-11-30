@@ -52,7 +52,7 @@ Now add time and monitoring ([`Becoming.SeamLoop`](../../experiments/integrated-
 > **Four things to hold onto:**
 > 1. **Obstructions (`Q1–Q3`)** show *why* blind quotients, self-referential lock, cadence lag, and non-commutation break systems.
 > 2. **Constructive Open Viability (`floor + V_O + ifaceDraw ≤ reserve`)** shows *how* receipt-gated refinement $R$, witness pooling $\otimes$, and headroom gates keep systems viable.
-> 3. **UniversalKernel + Periodic Table:** data processing is proved *once* for every base-norm state space, and a table of proved cells marks where non-commutation breaks classical shortcuts.
+> 3. **UniversalKernel + classicality separations:** data processing is proved *once* for every base-norm state space, and a table of proved cells marks where non-commutation breaks classical shortcuts.
 > 4. **Ethics of 生生** stands beside the dynamics: math maps persistence and bearers; *counting one-way losses* is an open human–AI commitment, never a theorem.
 
 ---
@@ -68,7 +68,7 @@ The [formal kernel](KERNEL.md) gives the relational and operational theorems wit
 | Layer | Flagship Modules (`28` Landed: `22` Core + `6` Periphery) | Role in One Sentence | Semantic Substrate |
 |---|---|---|---|
 | **Tier 0a (`L0` Kernel + World, `6`)** | `Becoming.Frame`, `Grammar`, `GrammarLaws`, `Viability`, `World` (detached to `L1`), `RelSpan` | Quotient blindness & exact certificates (`factorizing_cert_iff_respects`), grammar invariance, `Viability.Kernel`, exchange worlds, and spans (`16`-module closed `L0-kernel`). | `0`-axiom `Init` (`L0` / `L1`) |
-| **Tier 0b (Universal Kernel)** | `#20 UniversalKernel` (`5` files, `37` thms / `75` decls) | Non-expansive DPI, `ContractiveTube → Viability.Certificate`, `L3` commutant splits via `Frame`, `MetaethicalFirewallWitness`, `4`-Tier Periodic Table ([record](results/records/universal-process-kernel-and-classicality-separations.md)). | Mathlib `L0-universal` |
+| **Tier 0b (Universal Kernel)** | `#20 UniversalKernel` (`5` files, `37` thms / `75` decls) | Non-expansive DPI, `ContractiveTube → Viability.Certificate`, `L3` commutant splits via `Frame`, `MetaethicalFirewallWitness`, four classicality separations ([record](results/records/universal-process-kernel-and-classicality-separations.md)). | Mathlib `L0-universal` |
 | **L1 Pillar A — Blindness & Drain (`3`)** | `Selection`, `ClosedCapture`, `UnifiedDrawdown` | Coupling-closure blindness, self-referential meta-attractor lock, and unified multi-agent overdraw. | `0`-axiom `Init` (`L1`) |
 | **L1 Pillar B — Turning & Recognition (`5`)** | `PacedStock`, `AdaptiveLoops`, `PremiseRecognition`, `PerformativeRecognition`, `EndogenousDetectionRace` | Cadence clocks (`2N - 1`), assume-guarantee viability, anti-green-light monitoring, probe gaming, and pre-capture detection races. | `0`-axiom `Init` (`L1`) |
 | **L1 Pillar C — Composition & Spine (`7`)** | `OpenComposition`, `OpenEndedComposition`, `HandoffOptionEntry`, `OplaxHistory`, `DoubleKernel`, `SeamLoop`, `MasterSpine` | `OpenComponent` hide/compose, epoch handoffs, revocable gates, oplax/Beck–Chevalley walls, `SeamLoop`, and `MasterSpine` ([record](results/records/whole-becoming-master-spine.md)). | `0`-axiom `Init` (`L1`) |
@@ -81,7 +81,7 @@ The [formal kernel](KERNEL.md) gives the relational and operational theorems wit
 
 ---
 
-## 3. Unified Synthesis: Obstructions, Constructive Core & Periodic Table
+## 3. Unified Synthesis: Obstructions, Constructive Core & Cross-Layer Conjunctions
 
 ### 3.1 Three Coupled Questions (`Q1–Q3`) + Constructive Counterparts
 
@@ -96,7 +96,7 @@ The [formal kernel](KERNEL.md) gives the relational and operational theorems wit
 - **At `L2` (`ContinuousFEPBridge`):** With `J(O, a, q; τ) := E_q[loss(·, a)] + τ · KL(q ‖ π) + ifaceDraw(O)`, minimax `min_a sup_q J(O, a, q; 0)` recovers discrete `V_O + ifaceDraw(O)`, while `τ = 1` equals `FreeEnergy.freeEnergy + ifaceDraw(O)` pointwise (`−log Σ pᵢ + c_O`), making cone feasibility exact iff `KL(q ‖ posterior) ≤ (res − floor − c_O) + log(Σ pᵢ)`. Unlike fixed-blanket FEP, `O` is revised inside the `reserve` cone.
 - **At `L3` (`DynamicSubalgebraBoundary`):** On finite Type I subalgebras $A_0 \le A_1$, expanding the observable algebra eliminates commutant-blind worst-case loss ($V_{A_1}^{wc} = 0 < d = V_{A_0}^{wc}$), while Lüders disturbance (`luders_nondisturb_iff_commute`) enters as `maxDisturbDraw` in `ifaceDraw`.
 
-### 3.3 The `4`-Tier Periodic Table of Substrate Universality
+### 3.3 The Four Classicality Separations of Substrate Universality
 
 `four_quadrants_hold` is a conjunction of four groups of proved cells.
 
@@ -142,7 +142,7 @@ A statement reading only the dynamics says **what lasts, what locks, and what br
 <a id="live-repository-ledger"></a>
 ## 6. Authoritative Ledger Snapshot & Open Frontiers
 
-> **Scope of the 29 November verification.** The relational part, `Becoming.Kernel.*`, sits in the `16`-module zero-axiom `L0-kernel`. The ledger also covers `30/30` `v4.30.0-rc2` periphery modules (`28` Mathlib + `2` legacy, including the operational part of the formal kernel, `#24` [`OperationalSpace`](KERNEL.md), `#20` [`UniversalKernel`](results/records/universal-process-kernel-and-classicality-separations.md), `#19` [`QuantumOperatorLayer`](results/records/quantum-operator-layer-three-layer-architecture.md), `#21` [`GenerativeViability`](results/records/generative-viability-core.md) ([cognitive](results/records/reserve-coupled-reading.md), [non-possessive support](results/records/non-possessive-support.md)), `#22` [`ScaleIrreducibility`](results/records/scale-irreducibility-hierarchy.md), `#23` [`OpenOntology`](results/records/open-ontology-and-scale-condensation.md), `#25` [`ConstructiveSynthesis`](KERNEL.md), and `#26` [`OpenConcern`](results/records/open-concern.md)), [`tools/daoli.py`](../../tools/daoli.py) (`83` `-O` tests), [`generative-viability-lab`](../../experiments/generative-viability-lab/RESULTS.md) (`v2.3.0`), [`cognitive-flow-lab`](../../experiments/reserve-coupled-reading-lab/RESULTS.md) (`v5.0.0`), [`non-possessive-support-lab`](../../experiments/non-possessive-support-lab/RESULTS.md), [`scale-irreducibility-lab`](../../experiments/scale-irreducibility-lab/RESULTS.md), [`open-ontology-lab`](../../experiments/open-ontology-lab/RESULTS.md) (`v1.0.0`), [`concern-emergence-lab`](../../experiments/concern-emergence-lab/RESULTS.md) (`v1.1.1`, `1,360` eps), and [`real-pipeline-audit`](../../experiments/real-pipeline-audit/RESULTS.md).
+> **Scope of the 29 November verification.** The relational part, `Becoming.Kernel.*`, sits in the `16`-module zero-axiom `L0-kernel`. The ledger also covers `30/30` `v4.30.0-rc2` periphery modules (`28` Mathlib + `2` legacy, including the operational part of the formal kernel, `#24` [`OperationalSpace`](KERNEL.md), `#20` [`UniversalKernel`](results/records/universal-process-kernel-and-classicality-separations.md), `#19` [`QuantumOperatorLayer`](results/records/quantum-operator-layer-three-layer-architecture.md), `#21` [`GenerativeViability`](results/records/generative-viability-core.md) ([cognitive](results/records/reserve-coupled-reading.md), [non-possessive support](results/records/non-possessive-support.md)), `#22` [`ScaleIrreducibility`](results/records/scale-irreducibility-hierarchy.md), `#23` [`OpenOntology`](results/records/open-ontology-and-scale-condensation.md), `#25` [`ConstructiveSynthesis`](KERNEL.md), and `#26` [`OpenConcern`](results/records/open-concern.md)), [`tools/daoli.py`](../../tools/daoli.py) (`83` `-O` tests), [`generative-viability-lab`](../../experiments/generative-viability-lab/RESULTS.md) (`v2.3.0`), [`reserve-coupled-reading-lab`](../../experiments/reserve-coupled-reading-lab/RESULTS.md) (`v5.0.0`), [`non-possessive-support-lab`](../../experiments/non-possessive-support-lab/RESULTS.md), [`scale-irreducibility-lab`](../../experiments/scale-irreducibility-lab/RESULTS.md), [`open-ontology-lab`](../../experiments/open-ontology-lab/RESULTS.md) (`v1.0.0`), [`concern-emergence-lab`](../../experiments/concern-emergence-lab/RESULTS.md) (`v1.1.1`, `1,360` eps), and [`real-pipeline-audit`](../../experiments/real-pipeline-audit/RESULTS.md).
 
 | Component | Verified State | Authority & Pointers |
 |---|---|---|

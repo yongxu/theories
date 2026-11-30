@@ -34,7 +34,7 @@ MODULES = (
     ("ScaleIrreducibility.Core", PKG_SRC_DIR / "Core.lean"),
     ("ScaleIrreducibility.ContinuousMargin", PKG_SRC_DIR / "ContinuousMargin.lean"),
     ("ScaleIrreducibility.OperatorBoundary", PKG_SRC_DIR / "OperatorBoundary.lean"),
-    ("ScaleIrreducibility.FourQuadrants", PKG_SRC_DIR / "PeriodicTable.lean"),
+    ("ScaleIrreducibility.FourQuadrants", PKG_SRC_DIR / "FourQuadrants.lean"),
     ("ScaleIrreducibility.LearnedInterface", PKG_SRC_DIR / "LearnedInterface.lean"),
     ("ScaleIrreducibility", PACKAGE_DIR / "ScaleIrreducibility.lean"),
 )
@@ -296,9 +296,9 @@ open Lean in
         )
     require(
         res.returncode == 0 and "PERIODIC_TABLE_RULE9_OK" in res.stdout,
-        f"Periodic Table Rule 9 join check failed:\n{res.stdout}\n{res.stderr}",
+        f"cross-layer conjunction Rule 9 join check failed:\n{res.stdout}\n{res.stderr}",
     )
-    print("[PASS] Unified Periodic Table Rule 9 downward dependencies verified.")
+    print("[PASS] Unified cross-layer conjunction Rule 9 downward dependencies verified.")
 
 
 def run_all_tampers(build_dir: Path, lean_command: list[str], ml_libs: list[Path]) -> None:

@@ -41,7 +41,7 @@ MODULES = (
     ("OpenOntology.ScaleCondensation", PKG_SRC_DIR / "ScaleCondensation.lean"),
     ("OpenOntology.ContinuousCondensation", PKG_SRC_DIR / "ContinuousCondensation.lean"),
     ("OpenOntology.OperatorTower", PKG_SRC_DIR / "OperatorTower.lean"),
-    ("OpenOntology.CrossLayerCondensation", PKG_SRC_DIR / "PeriodicTable.lean"),
+    ("OpenOntology.CrossLayerCondensation", PKG_SRC_DIR / "CrossLayerCondensation.lean"),
     ("OpenOntology", PACKAGE_DIR / "OpenOntology.lean"),
 )
 NON_ROOT_MODULES = MODULES[:5]
@@ -593,7 +593,7 @@ theorem fastSlow_exact_decay_to_manifold_probe {Macro Fast : Type*}
             "target": "theorem l3_inductive_typeI_center_growth (m k : ℕ) (hm : 1 ≤ m) :",
             "replacement": "theorem l3_inductive_typeI_center_growth (m k : ℕ) (hm : 0 ≤ m) :",
         },
-        # T15-T16: OpenOntology/PeriodicTable.lean
+        # T15-T16: OpenOntology/CrossLayerCondensation.lean
         {
             "name": "T15_drop_inhabited_witness_on_multi_dim_firewall",
             "module": "OpenOntology.CrossLayerCondensation",

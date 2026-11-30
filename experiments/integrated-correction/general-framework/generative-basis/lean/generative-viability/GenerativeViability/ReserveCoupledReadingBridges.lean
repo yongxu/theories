@@ -5,7 +5,7 @@ import GenerativeViability.DynamicSubalgebraBoundary
 import UniversalKernel.Base
 
 /-!
-# Continuous FEP, Non-Commutative Introspection & Cross-Layer Periodic Table (`GenerativeViability.ReserveCoupledReadingBridges`)
+# Continuous FEP, Non-Commutative Introspection & Cross-Layer cross-layer conjunction (`GenerativeViability.ReserveCoupledReadingBridges`)
 
 27 November 2026 on branch `feat/cognitive-flow-10-10-20261127`.
 Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.ReserveCoupledReading` (`L1`),
@@ -418,7 +418,7 @@ theorem l2_fep_coarse_blindness_vs_refined_flow_viability
       le_rfl le_rfl le_rfl (by norm_num) (by norm_num) (by norm_num)
   exact ⟨u, hFineKern, hFineSave, hCoarseNotHead, hCoarseKern⟩
 
-/-! ## 2. Gap 3-L3: Parametric Subalgebra Flow & Non-Commuting Periodic Table Wall -/
+/-! ## 2. Gap 3-L3: Parametric Subalgebra Flow & Non-Commuting cross-layer conjunction Wall -/
 
 noncomputable def l3FlowSpec
     {n κ : Type} [Fintype n] [DecidableEq n] [Fintype κ]
@@ -1231,7 +1231,7 @@ theorem l2_imagination_horizon_error_compounding_iff
   dsimp only [totalImagBurden]
   constructor <;> intro h <;> linarith
 
-/-! ## 4. Cross-Substrate `L1` / `L2` / `L3` Periodic Table Synthesis -/
+/-! ## 4. Cross-Substrate `L1` / `L2` / `L3` cross-layer conjunction Synthesis -/
 
 theorem reserveCoupledReading_cross_layer_witnesses
     (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)) :

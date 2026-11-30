@@ -20,5 +20,5 @@ Root re-export module for the three-layer `GenerativeViability` package:
 4. `GenerativeViability.DynamicSubalgebraBoundary` (`L3`, Mathlib + `QuantumOperatorLayer`)
 5. `GenerativeViability.ReserveCoupledReadingBridges` (`L2`/`L3`, continuous FEP coarse-vs-refined flow
    viability, non-commuting introspection disturbance vs. commuting subalgebra widening, and the
-   cross-layer periodic table)
+   cross-layer cross-layer conjunction)
 -/

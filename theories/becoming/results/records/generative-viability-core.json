@@ -107,7 +107,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Record dated 27-28 Nov 2026. Compiled cleanly under Lean v4.30.0-rc2 (check_generative_viability.py --with-tampers, 292 theorems / 567 declarations, Core and ReserveCoupledReading 0 axioms, 44/44 tamper/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and tested in generative-viability-lab/ (16/16 PASS) and cognitive-flow-lab/ v5.0.0 (13/13 PASS)."
+    "en": "Record dated 27-28 Nov 2026. Compiled cleanly under Lean v4.30.0-rc2 (check_generative_viability.py --with-tampers, 292 theorems / 567 declarations, Core and ReserveCoupledReading 0 axioms, 44/44 tamper/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and tested in generative-viability-lab/ (16/16 PASS) and reserve-coupled-reading-lab/ v5.0.0 (13/13 PASS)."
   },
   "next_delta": {
     "en": "Human read by Ren; investigate lagged near-floor adaptive reserve headroom in Regime 3 and noisy counterfactual calibration under high observation noise."

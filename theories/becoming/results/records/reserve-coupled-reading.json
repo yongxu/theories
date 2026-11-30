@@ -2,7 +2,7 @@
   "schema_version": 2,
   "id": "reserve-coupled-reading",
   "title": {
-    "en": "Material-cognitive flow, coupled hold-reading, parametric L1-L3 bridges, and co-regulation"
+    "en": "Reserve-coupled reading, coupled hold-reading, parametric L1-L3 bridges, and co-regulation"
   },
   "kind": "theorem",
   "status": "recorded-checked",
@@ -135,7 +135,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Record dated 27-28 Nov 2026, Waves 1-5 + CF-10/10. Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (125 thms / 261 decls in ReserveCoupledReading with 0 axioms, 31 thms / 45 decls in ReserveCoupledReadingBridges, 44/44 semantic tamper and MetaM/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and cognitive-flow-lab v5.0.0 (13/13 unit tests PASS under -B -O across 440 seeds)."
+    "en": "Record dated 27-28 Nov 2026, Waves 1-5 + CF-10/10. Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (125 thms / 261 decls in ReserveCoupledReading with 0 axioms, 31 thms / 45 decls in ReserveCoupledReadingBridges, 44/44 semantic tamper and MetaM/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and reserve-coupled-reading-lab v5.0.0 (13/13 unit tests PASS under -B -O across 440 seeds)."
   },
   "next_delta": {
     "en": "Human read by Ren; evaluate non-toy LLM/agent oversight pipelines against the full groove -> hold -> concept birth -> tripwire compilation cycle and complementary mutual co-regulation."

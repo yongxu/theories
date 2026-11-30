@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Executable restatement and live SQLite/AST suite for Material-Cognitive Flow & Meta-Cognition (v5.0.0).
+"""Executable restatement and live SQLite/AST suite for Reserve-coupled reading & Meta-Cognition (v5.0.0).
 
 AI-written (27–28 November 2026) on branch `feat/cognitive-flow-20261127`.
 Pure Python standard library (`-O`-safe: uses runtime `require(...)`, zero bare `assert`s,
@@ -43,7 +43,7 @@ from prospective_runtime_controller import run_cf10_prospective_sqlite_ast_contr
 
 def require(cond: bool, msg: object) -> None:
     if not cond:
-        raise RuntimeError(f"COGNITIVE FLOW LAB FAILURE: {msg}")
+        raise RuntimeError(f"RESERVE-COUPLED READING LAB FAILURE: {msg}")
 
 
 def check_windows(trace: list[int], windows: dict[int, int]) -> bool:
@@ -1236,7 +1236,7 @@ def run_all() -> dict[str, object]:
     require(cf11["depleted_valley_option_verdict"] == "DEFEATED_VALLEY_HEADROOM_WALL", cf11)
 
     return {
-        "suite": "cognitive-flow-lab",
+        "suite": "reserve-coupled-reading-lab",
         "version": "5.0.0",
         "python_optimize": not __debug__,
         "CF1_inner_ecology": cf1,

@@ -48363,7 +48363,7 @@
   {
     "id": "universal-process-kernel-and-classicality-separations",
     "name": {
-      "en": "Two-tier universal process kernel, 4-tier periodic table, and Rule-2-bounded cross-language map"
+      "en": "Two-tier universal process kernel, four classicality separations, and Rule-2-bounded cross-language map"
     },
     "family": "H",
     "mechanism": {
@@ -48445,13 +48445,13 @@
     "tests": [],
     "open": [
       {
-        "en": "Independent cold read of CANONICAL-MAP.md, Periodic Table, and 5-domain Rule-2 map; quantitative lifts under any concrete empirical crack remain open.",
+        "en": "Independent cold read of CANONICAL-MAP.md, cross-layer conjunction, and 5-domain Rule-2 map; quantitative lifts under any concrete empirical crack remain open.",
         "source": "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#does-not-show--未表明"
       }
     ],
     "valence": "none asserted",
     "beyond": {
-      "en": "Two-tier cross-substrate kernel unification across Tier 0a (0-axiom Init-only Becoming.Frame) and Tier 0b (Mathlib UniversalKernel) plus 4-tier Periodic Table."
+      "en": "Two-tier cross-substrate kernel unification across Tier 0a (0-axiom Init-only Becoming.Frame) and Tier 0b (Mathlib UniversalKernel) plus four classicality separations."
     },
     "sources": [
       "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#laws--规律"
@@ -48557,7 +48557,7 @@
     },
     "family": "B",
     "mechanism": {
-      "en": "Unifies causal cross-supply catalytic chains with constructive k -> k+1 capability lifts (generated_context_hierarchy_strict), proving total preorder collapse for k >= 2 (catalyticRate_anti_ranking), sharp m-capped (m+1)^k / k*bits(m+1) capacity jumps (including continuous epsilon < 1/2 reconstruction in L2 and Type I sector center dimension jumps in L3), static Optimum.Room scale-0 drain blockage (greedy_scale_k_drain_blocks_lift), bilateral withdrawal cascades, symmetric pooling rescue, and the 4-regime Periodic Table."
+      "en": "Unifies causal cross-supply catalytic chains with constructive k -> k+1 capability lifts (generated_context_hierarchy_strict), proving total preorder collapse for k >= 2 (catalyticRate_anti_ranking), sharp m-capped (m+1)^k / k*bits(m+1) capacity jumps (including continuous epsilon < 1/2 reconstruction in L2 and Type I sector center dimension jumps in L3), static Optimum.Room scale-0 drain blockage (greedy_scale_k_drain_blocks_lift), bilateral withdrawal cascades, symmetric pooling rescue, and the four-quadrant conjunction."
     },
     "records": [
       "scale-irreducibility-hierarchy"
@@ -48687,7 +48687,7 @@
   {
     "id": "reserve-coupled-reading",
     "name": {
-      "en": "Material-cognitive flow, inhibitory steering, and meta-cognition across L1, L2, and L3"
+      "en": "Reserve-coupled reading, inhibitory steering, and meta-cognition across L1, L2, and L3"
     },
     "family": "D",
     "mechanism": {

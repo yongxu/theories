@@ -952,7 +952,7 @@ def run_verification(with_tampers: bool = False) -> dict:
         "frozen_core_receipt_verified": frozen_core_info["frozen_core_receipt_verified"],
         "frozen_core_receipt_sha256": frozen_core_info["frozen_core_receipt_sha256"],
         "source_commit": source_commit,
-        "scope": "L1-L3-constructive (Core & ScaleCondensation strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ContinuousCondensation/OperatorTower/PeriodicTable standard Mathlib axioms)",
+        "scope": "L1-L3-constructive (Core & ScaleCondensation strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ContinuousCondensation/OperatorTower/CrossLayerCondensation standard Mathlib axioms)",
         "lean_steps": sorted(lean_steps, key=lambda s: order.index(s["module"])),
         "inherited_receipts": collect_inherited_receipts(order, paths),
         "mathlib_imports": mathlib_imports,

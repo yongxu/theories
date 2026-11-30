@@ -8,7 +8,7 @@ import GenerativeViability.Core
 import QuantumOperatorLayer.EvaluativeFirewallBridge
 
 /-!
-# Unified `L0–L3` Periodic Table & Multi-Dimensional Firewall (`OpenOntology.CrossLayerCondensation`)
+# Unified `L0–L3` cross-layer conjunction & Multi-Dimensional Firewall (`OpenOntology.CrossLayerCondensation`)
 
 Track A `#23 OpenOntology`, 28 November 2026. Master cross-layer synthesis joining
 `OpenOntology.Core` (`L1`, `0` authored axioms), `OpenOntology.ScaleCondensation` (`L1`, `0`
@@ -32,7 +32,7 @@ authored axioms), `OpenOntology.ContinuousCondensation` (`L2`, Mathlib),
   monotone premise schedule `coneIface` (`0 / 1 / 4`), W1 reserve-coupled `4 → 2 → 3` (`6 → 3 → 3`)
   multi-scale loop, W2 unanchored wireheading rejection, and one-way specialization adapters from
   `OpenEndedComposition` and `GenerativeViability.Core`.
-- **Cross-layer `L1 ↔ L2` bridge (`PeriodicTable`):**
+- **Cross-layer `L1 ↔ L2` bridge (`CrossLayerCondensation`):**
   exact Dirac-kernel `rowDefect = 0 ↔ ProjectedLaws.Commuting` equivalence
   (`openOntology_l1_to_l2_condensation_bridge`), instantiated concretely on W1's `MacroBlock dom4 eqLeft`
   via an explicit `Bool ≃ MacroBlock dom4 eqLeft` `Fintype`/`DecidableEq` witness
@@ -894,9 +894,9 @@ theorem openOntology_canonical_three_layer_firewall
     hCoup.1, hSynth.1.2.2.2.2.2,
     ⟨hSynth.2.2.2.2.1, hSynth.2.2.2.2.2.1, hSynth.2.2.2.2.2.2.2⟩⟩
 
-/-! ## Section 3: Master `L0–L3` Open-Ontology Periodic Table -/
+/-! ## Section 3: Master `L0–L3` Open-Ontology cross-layer conjunction -/
 
-/-- **Master `L0–L3` Periodic Table of Open Ontology & Endogenous Scale Condensation
+/-- **Master `L0–L3` cross-layer conjunction of Open Ontology & Endogenous Scale Condensation
 (`openOntology_cross_layer_conjunction`):**
 Unites all four tiers in one kernel-checked theorem with explicit per-layer attribution:
 1. **`L1` Core & Scale Condensation (`Core` + `ScaleCondensation` + `Becoming.Frame`, `0` authored axioms):**

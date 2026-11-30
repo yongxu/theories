@@ -13,7 +13,7 @@ import QuantumOperatorLayer.EvaluativeFirewallBridge
 import GenerativeViability.NonPossessiveSupportWitnesses
 
 /-!
-# Unified `L0–L3` Concern-Emergence Periodic Table & Multi-Dimensional Firewall (`OpenConcern.CrossLayerCondensation`)
+# Unified `L0–L3` Concern-Emergence cross-layer conjunction & Multi-Dimensional Firewall (`OpenConcern.CrossLayerCondensation`)
 
 Deep-Water Track B `#26 OpenConcern`, 28 November 2026. Master cross-layer
 synthesis uniting:
@@ -67,7 +67,7 @@ synthesis uniting:
    `FastSlowManifold`; and `L3` parametric Type I center growth (`l3Branching ≥ 1`), tower-native
    Pauli Lüders care disturbance (`l3DisturbScale ≥ 1` on `towerPlusState 1`), and the three native
    `QuantumConcernStage` theorems.
-4. **Evaluative Firewalls (`Section 3`) & Master Periodic Table (`Section 4`):**
+4. **Evaluative Firewalls (`Section 3`) & Master cross-layer conjunction (`Section 4`):**
    `openConcern_three_layer_combined_firewall`, `openConcern_multi_dim_firewall`,
    `openConcern_coupled_firewall_of_independent`, `openConcern_canonical_three_layer_firewall`,
    and `openConcern_cross_layer_conjunction`. All firewall theorems explicitly instantiate the house
@@ -693,7 +693,7 @@ noncomputable def canonicalDiscountParams : DiscountParams where
 
 /-- **Companion Regime-Specific Phase Bundle (`ConcernPhaseRegimeBundle`):**
 Explicitly separated from `CoupledThreeLayerCoreWitness`. Collects companion regime-specific
-phase-model witnesses spanning the `L1–L3` periodic table — NOT claimed to be one single Markov
+phase-model witnesses spanning the `L1–L3` cross-layer conjunction — NOT claimed to be one single Markov
 chain or one coupled physical trajectory:
 - `L1`: `l1Witness` (open concern tower) & `l1ScaleWitness` (W2/W3 multi-scale + `NonPossessiveSupport`);
 - `L2`: `l2Assort` (supercritical assortment), `l2Synergy` (bistable synergy), `l2Discount` &
@@ -1239,15 +1239,15 @@ theorem openConcern_canonical_three_layer_firewall
     hCoup.1, hSynth.1.2.2.2.2.2,
     ⟨hSynth.2.2.2.2.1, hSynth.2.2.2.2.2.1, hSynth.2.2.2.2.2.2.2⟩⟩
 
-/-! ## Section 4: Master `L0–L3` Concern-Emergence Periodic Table -/
+/-! ## Section 4: Master `L0–L3` Concern-Emergence cross-layer conjunction -/
 
-/-- **Master `L0–L3` Periodic Table of Concern Emergence (`openConcern_cross_layer_conjunction`):**
+/-- **Master `L0–L3` cross-layer conjunction of Concern Emergence (`openConcern_cross_layer_conjunction`):**
 Unites all four tiers in one kernel-checked theorem with explicit per-layer attribution and direct
 proof-body joins onto `OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction`,
 `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold`,
 `UniversalKernel.universalKernel_root_conjunction`, and
 `QuantumOperatorLayer.three_layer_evaluative_independence_synthesis`:
-1. **Tier 1 (`L1` `Core` & `ScaleConcern`, `0` authored axioms):**
+1. **Tier 1 (`L1` `Core` & `HarmAwareCondensation`, `0` authored axioms):**
    unindexed `OpenConcernChain` 6-part entity-sandwich preservation (`entity_reserve_le`),
    overdraft rejection, W1 anti-amnesia + anti-wireheading + non-vacuous Probe B relabel rejection
    (`w1RelabelProbeBStage` + explicit Rule-2 diagonal `projState` boundary) + `embed_inj`-necessary
@@ -1257,26 +1257,26 @@ proof-body joins onto `OpenOntology.CrossLayerCondensation.openOntology_cross_la
    with open-loop drain contrast, W2 `2 < 3 < 4` + Probe D + multi-step Moore refinement
    (`k = 0 ≠ k = 1`), and W3 all-15-partition uniqueness + cone necessity + micro kernel lift +
    `4 → 3 → 4` chain (`OpenLoopHarmableEntity`);
-2. **Tier 2 (`L2` `ContinuousPhase`, `L1 ↔ L2` W3 bridge, `UniversalKernel`, & `NonPossessiveSupportWitnesses`):**
+2. **Tier 2 (`L2` `ReplicatorThresholds`, `L1 ↔ L2` W3 bridge, `UniversalKernel`, & `NonPossessiveSupportWitnesses`):**
    W3 `Fintype.card = 3` condensation instantiation & closed-loop `FiberLumpable`, assortment
    phase-flip witness, bistable hysteresis, geometric discount threshold + one-way zero-return
    impossibility, silent step-2 breach + family-specific exact `1/8` sharpness
    (`paramLeakyHarmKernel_viability_iff`), the three-class mean-increment threshold, and
    `UniversalKernel.universalKernel_root_conjunction`;
-3. **Tier 3 (`L3` `QuantumConcern`):**
+3. **Tier 3 (`L3` `OperatorConcern`):**
    native `QuantumConcernStage` theorems (commutant-blind healing under `0 < d`, non-commuting
    monitoring harms another entity with non-zero `Z`-projector, Bell entangled entity irreducibility),
    tower concern-sector growth, strict `0 < d` commutant headroom reduction, classical disturbance-free
    widening vs tower-native Pauli care disturbance wall, Bell entangled wall, and `I = J = Unit`
    commutative classical recovery;
-4. **Tier 4 (Normative Boundary & Cross-Package Periodic Table Joins):**
+4. **Tier 4 (Normative Boundary & Cross-Package cross-layer conjunction Joins):**
    single-witness 4-dimension `NonConstantCondensesAcrossThreeLayers` firewall (+ `ConcernPhaseRegimeCells`
    at its canonical bundle) joined directly with `OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction`,
 
    `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold`, and
    `QuantumOperatorLayer.three_layer_evaluative_independence_synthesis`. -/
 theorem openConcern_cross_layer_conjunction :
-    -- Tier 1: L1 Core & ScaleConcern (0 authored axioms)
+    -- Tier 1: L1 Core & HarmAwareCondensation (0 authored axioms)
     ((∀ {C₀ Cₙ : ConcernStage.{0}} {s₀ : C₀.base.State} {sₙ : Cₙ.base.State}
           (ch : OpenConcernChain C₀ s₀ Cₙ sₙ),
         Viability.Kernel Cₙ.base.proc Cₙ.base.fullGuard sₙ ∧
@@ -1369,7 +1369,7 @@ theorem openConcern_cross_layer_conjunction :
        Viability.Kernel w3NextScaleStage.base.proc w3NextScaleStage.base.fullGuard (.inr (), (5, 3)) ∧
        ¬ ConcernSealing w3MacroToNextHandoff.pullback ∧
        OpenLoopHarmableEntity (C := w3NextScaleStage) w3NextOpenProc (.inr ()))) ∧
-    -- Tier 2: L2 ContinuousPhase, W3 L1 <-> L2 bridge, UniversalKernel, & NonPossessiveSupportWitnesses
+    -- Tier 2: L2 ReplicatorThresholds, W3 L1 <-> L2 bridge, UniversalKernel, & NonPossessiveSupportWitnesses
     ((Fintype.card (MacroBlock dom4 w3HarmEq) = 3 ∧
        (∀ a : W3Act, ∀ s : Bool × Bool,
          rowDefect (condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4)
@@ -1401,7 +1401,7 @@ theorem openConcern_cross_layer_conjunction :
        (∀ (U V : Type) [Fintype U] [DecidableEq U] [Fintype V] [DecidableEq V]
           (K : FinKernel U V),
           IsNonExpansiveDPI (l2FinDistMetric U) (l2FinDistMetric V) (l2FinKernelMap K)))) ∧
-    -- Tier 3: L3 QuantumConcern (native QuantumConcernStage + tower/Bell/recovery joins)
+    -- Tier 3: L3 OperatorConcern (native QuantumConcernStage + tower/Bell/recovery joins)
     ((∀ (k scale d : ℕ), 1 ≤ scale → 0 < d →
         let S₁ := stageCommutantConcernStage k
         let S₂ := stageWidenedConcernStage k
@@ -1462,7 +1462,7 @@ theorem openConcern_cross_layer_conjunction :
           Matrix.diagonal (fun p =>
             ((edgeLaw (Λ := StageSector k) (fun _ => Unit) (fun _ => Unit) ρ).w p.1 : ℂ)) ∧
         UniversalBellLocality IsSeparable)) ∧
-    -- Tier 4: Normative Boundary + Cross-Package Periodic Table Joins
+    -- Tier 4: Normative Boundary + Cross-Package cross-layer conjunction Joins
     ((∀ {Pos F : Type}, Pos → F → ∀ (T N K : Nat) (Kr : ℝ), 0 < Kr → ∀ (P : DiscountParams),
         (NonConstantCondensesAcrossThreeLayers canonicalCoupledThreeLayerCoreWitness ∧
          ConcernPhaseRegimeCells canonicalConcernPhaseRegimeBundle) ∧

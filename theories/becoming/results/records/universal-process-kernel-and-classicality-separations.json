@@ -2,7 +2,7 @@
   "schema_version": 2,
   "id": "universal-process-kernel-and-classicality-separations",
   "title": {
-    "en": "Two-tier universal process kernel, 4-tier periodic table, and Rule-2-bounded cross-language map"
+    "en": "Two-tier universal process kernel, four classicality separations, and Rule-2-bounded cross-language map"
   },
   "kind": "theorem",
   "status": "recorded-checked",
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "en": "4-Tier Periodic Table Tier +1 Separations (UniversalKernel.ClassicalitySeparations): Separates four classical/commutative predicates cleanly without conflation via OR: (1) JointPOVMCompatiblePair (commuting observables succeed via l3_commuting_joint_compatible vs. Pauli X/Z failure l3_pauli_not_joint_povm_compatible); (2) ProjectiveNonDisturbing (l3_nondisturb_iff_commutes vs. l3_pauliZ_not_nondisturbing); (3) UniversalBellLocality (l2_lhv_bell_local, l2_diagonal_bell_local, l3_separable_bell_local vs. Bell CHSH 2*sqrt(2) > 2 in l3_full_quantum_violates_bell_local); (4) UniversalBroadcastable (l2_classical_universal_broadcastable via diagonal pushforward vs. rational trace-distance proof l3_no_universal_quantum_cloning showing no qubit CPTP KrausChannel clones |0><0| and |+><+|).",
+      "en": "four classicality separations Tier +1 Separations (UniversalKernel.ClassicalitySeparations): Separates four classical/commutative predicates cleanly without conflation via OR: (1) JointPOVMCompatiblePair (commuting observables succeed via l3_commuting_joint_compatible vs. Pauli X/Z failure l3_pauli_not_joint_povm_compatible); (2) ProjectiveNonDisturbing (l3_nondisturb_iff_commutes vs. l3_pauliZ_not_nondisturbing); (3) UniversalBellLocality (l2_lhv_bell_local, l2_diagonal_bell_local, l3_separable_bell_local vs. Bell CHSH 2*sqrt(2) > 2 in l3_full_quantum_violates_bell_local); (4) UniversalBroadcastable (l2_classical_universal_broadcastable via diagonal pushforward vs. rational trace-distance proof l3_no_universal_quantum_cloning showing no qubit CPTP KrausChannel clones |0><0| and |+><+|).",
       "declarations": [
         "UniversalKernel.JointPOVMCompatiblePair",
         "UniversalKernel.l3_commuting_joint_compatible",
@@ -161,10 +161,10 @@
     "en": "UniversalKernel receipt 20261129T002435.800952Z verifies 37 theorems and 75 declarations. OperationalSpace receipt 20261129T001934.291906Z binds the commuting-pair construction and the full-rank qubit obstruction in their respective source modules. Both use Lean 4.30.0-rc2 and pinned Mathlib."
   },
   "next_delta": {
-    "en": "Independent cold read by Ren across CANONICAL-MAP.md, Periodic Table, and 5-domain Rule-2 map; extend Tier +2/+3 contractive/cadence lifts if new empirical cracks in empirical-closed-loop or neural-alignment-stress-lab require them."
+    "en": "Independent cold read by Ren across CANONICAL-MAP.md, cross-layer conjunction, and 5-domain Rule-2 map; extend Tier +2/+3 contractive/cadence lifts if new empirical cracks in empirical-closed-loop or neural-alignment-stress-lab require them."
   },
   "correspondence": {
-    "en": "Unifies Becoming across Tier 0a (0-axiom Becoming.Frame), Tier 0b (UniversalKernel), L1 (SeamLoop/MasterSpine), L2 (ObservationalFidelity/AlignmentReals), and L3 (QuantumOperatorLayer) into one Periodic Table and a 5-domain Rule-2 public map (AI oversight, cybernetics, statistical inference, institutional commons, and explicit Daoist/process reading) separated cleanly by not_entails."
+    "en": "Unifies Becoming across Tier 0a (0-axiom Becoming.Frame), Tier 0b (UniversalKernel), L1 (SeamLoop/MasterSpine), L2 (ObservationalFidelity/AlignmentReals), and L3 (QuantumOperatorLayer) into one cross-layer conjunction and a 5-domain Rule-2 public map (AI oversight, cybernetics, statistical inference, institutional commons, and explicit Daoist/process reading) separated cleanly by not_entails."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
   "aliases": [

@@ -52,7 +52,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 > **若只记住四句话：**
 > 1. **阻碍律（`Q1–Q3`）** 揭示盲商划分、自指锁定、节律滞后与非对易观测*为何*击穿系统。
 > 2. **建设性开放存活性（`floor + V_O + ifaceDraw ≤ reserve`）** 说明回执驱动精细化 $R$、见证汇集 $\otimes$ 与余裕门控*如何*将系统留在可行锥内。
-> 3. **UniversalKernel + 元素周期表：** 数据处理不等式对一切基范数状态空间*一次证明*；周期表由逐格证明的单元组成，标出非对易在何处打破经典捷径。
+> 3. **UniversalKernel + 经典性分离：** 数据处理不等式对一切基范数状态空间*一次证明*；跨层合取由逐格证明的单元组成，标出非对易在何处打破经典捷径。
 > 4. **生生伦理** 立于动力学之旁：数学刻画谁能延续、谁承担耗损；*把单向损失算在内*是公开的人机共同承诺，从不伪装成定理。
 
 ---
@@ -68,7 +68,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 | 层级 | 旗舰模块（`28` 已落地：`22` 核心 + `6` 外围） | 一句话职能 | 语义基底 |
 |---|---|---|---|
 | **Tier 0a（`L0` 核 + 世界，`6` 模块）** | `Becoming.Frame`、`Grammar`、`GrammarLaws`、`Viability`、`World`（拆至 `L1`）、`RelSpan` | 商盲区与精确证书（`factorizing_cert_iff_respects`）、文法不变性、`Viability.Kernel`、交换世界与跨尺度对应（`16` 模块闭合 `L0-kernel`）。 | `0` 公理 `Init`（`L0` / `L1`） |
-| **Tier 0b（通用 Mathlib 核）** | `#20 UniversalKernel`（`5` 文件，`37` 定理 / `75` 声明） | 非扩张 `DPI`、`ContractiveTube → Viability.Certificate`、经 `Frame` 导出 `L3` 换位子分裂、`MetaethicalFirewallWitness` 与四层元素周期表（[记录](results/records/universal-process-kernel-and-classicality-separations.md)）。 | Mathlib `L0-universal` |
+| **Tier 0b（通用 Mathlib 核）** | `#20 UniversalKernel`（`5` 文件，`37` 定理 / `75` 声明） | 非扩张 `DPI`、`ContractiveTube → Viability.Certificate`、经 `Frame` 导出 `L3` 换位子分裂、`MetaethicalFirewallWitness` 与四类经典性分离（[记录](results/records/universal-process-kernel-and-classicality-separations.md)）。 | Mathlib `L0-universal` |
 | **L1 支柱 A——盲区与暗耗（`3`）** | `Selection`、`ClosedCapture`、`UnifiedDrawdown` | 耦合闭合外盲区、自我指涉元吸引子锁定，以及多主体联合超支。 | `0` 公理 `Init`（`L1`） |
 | **L1 支柱 B——转向与辨识（`5`）** | `PacedStock`、`AdaptiveLoops`、`PremiseRecognition`、`PerformativeRecognition`、`EndogenousDetectionRace` | 节律时钟（`2N - 1`）、假设-保证存活性、防误绿灯监视、探针调度博弈与捕获前检测竞速。 | `0` 公理 `Init`（`L1`） |
 | **L1 支柱 C——组合与终脊（`7`）** | `OpenComposition`、`OpenEndedComposition`、`HandoffOptionEntry`、`OplaxHistory`、`DoubleKernel`、`SeamLoop`、`MasterSpine` | `OpenComponent` 隐藏/组合、世代交接门、可撤回余裕门控、oplax/Beck–Chevalley 阻塞、`SeamLoop` 与 `MasterSpine`（[记录](results/records/whole-becoming-master-spine.md)）。 | `0` 公理 `Init`（`L1`） |
@@ -81,7 +81,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 ---
 
-## 3. 统一综合：阻碍律、建设性核心与元素周期表
+## 3. 统一综合：阻碍律、建设性核心与跨层合取
 
 ### 3.1 三个相互耦合的问题（`Q1–Q3`）与建设性对偶
 
@@ -96,7 +96,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 - **在 `L2`（`ContinuousFEPBridge`）：** 令 `J(O, a, q; τ) := E_q[loss(·, a)] + τ · KL(q ‖ π) + ifaceDraw(O)`，零温极小极大 `min_a sup_q J(O, a, q; 0)` 精确还原离散 `V_O + ifaceDraw(O)`，而 `τ = 1` 逐点等于 `FreeEnergy.freeEnergy + ifaceDraw(O)`（`−log Σ pᵢ + c_O`），使锥可行性当且仅当 `KL(q ‖ posterior) ≤ (res − floor − c_O) + log(Σ pᵢ)`。不同于固定马尔可夫毯的 FEP，划分 `O` 本身在 `reserve` 锥内动态重构。
 - **在 `L3`（`DynamicSubalgebraBoundary`）：** 在有限 I 型子代数 $A_0 \le A_1$ 上，扩张可观测代数消除换位子盲区最坏损失（$V_{A_1}^{wc} = 0 < d = V_{A_0}^{wc}$），而非对易 Lüders 测量扰动（`luders_nondisturb_iff_commute`）直接作为 `maxDisturbDraw` 计入 `ifaceDraw`。
 
-### 3.3 四层基底普适性元素周期表
+### 3.3 基底普适性的四类经典性分离
 
 在 Lean 中，`four_quadrants_hold` 是四组各自证明的单元的合取。
 
@@ -142,7 +142,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 <a id="live-repository-ledger"></a>
 ## 6. 权威核验总账快照与开放前沿
 
-> **11 月 29 日核验范围。** 形式核的关系部分以 `Becoming.Kernel.*` 为锚，位于 `16` 模块的零公理 `L0-kernel` 中。本版另涵盖 `30/30` 个 `v4.30.0-rc2` 外围模块（`28` Mathlib + `2` 遗留，含形式核的操作部分 `#24` [`OperationalSpace`](KERNEL.zh.md)、`#20` [`UniversalKernel`](results/records/universal-process-kernel-and-classicality-separations.md)、`#19` [`QuantumOperatorLayer`](results/records/quantum-operator-layer-three-layer-architecture.md)、`#21` [`GenerativeViability`](results/records/generative-viability-core.md)（[认知流](results/records/reserve-coupled-reading.md)、[非占有扶持](results/records/non-possessive-support.md)）、`#22` [`ScaleIrreducibility`](results/records/scale-irreducibility-hierarchy.md)、`#23` [`OpenOntology`](results/records/open-ontology-and-scale-condensation.md)、`#25` [`ConstructiveSynthesis`](KERNEL.zh.md) 与 `#26` [`OpenConcern`](results/records/open-concern.md)）、统一 CLI [`tools/daoli.py`](../../tools/daoli.py)（`83` 项 `-O` 测试）、[`generative-viability-lab`](../../experiments/generative-viability-lab/RESULTS.md)（`v2.3.0`）、[`cognitive-flow-lab`](../../experiments/reserve-coupled-reading-lab/RESULTS.md)（`v5.0.0`）、[`non-possessive-support-lab`](../../experiments/non-possessive-support-lab/RESULTS.md)、[`scale-irreducibility-lab`](../../experiments/scale-irreducibility-lab/RESULTS.md)、[`open-ontology-lab`](../../experiments/open-ontology-lab/RESULTS.md)（`v1.0.0`）、[`concern-emergence-lab`](../../experiments/concern-emergence-lab/RESULTS.md)（`v1.1.1`，`1,360` 回合）与 [`real-pipeline-audit`](../../experiments/real-pipeline-audit/RESULTS.md)。
+> **11 月 29 日核验范围。** 形式核的关系部分以 `Becoming.Kernel.*` 为锚，位于 `16` 模块的零公理 `L0-kernel` 中。本版另涵盖 `30/30` 个 `v4.30.0-rc2` 外围模块（`28` Mathlib + `2` 遗留，含形式核的操作部分 `#24` [`OperationalSpace`](KERNEL.zh.md)、`#20` [`UniversalKernel`](results/records/universal-process-kernel-and-classicality-separations.md)、`#19` [`QuantumOperatorLayer`](results/records/quantum-operator-layer-three-layer-architecture.md)、`#21` [`GenerativeViability`](results/records/generative-viability-core.md)（[认知流](results/records/reserve-coupled-reading.md)、[非占有扶持](results/records/non-possessive-support.md)）、`#22` [`ScaleIrreducibility`](results/records/scale-irreducibility-hierarchy.md)、`#23` [`OpenOntology`](results/records/open-ontology-and-scale-condensation.md)、`#25` [`ConstructiveSynthesis`](KERNEL.zh.md) 与 `#26` [`OpenConcern`](results/records/open-concern.md)）、统一 CLI [`tools/daoli.py`](../../tools/daoli.py)（`83` 项 `-O` 测试）、[`generative-viability-lab`](../../experiments/generative-viability-lab/RESULTS.md)（`v2.3.0`）、[`reserve-coupled-reading-lab`](../../experiments/reserve-coupled-reading-lab/RESULTS.md)（`v5.0.0`）、[`non-possessive-support-lab`](../../experiments/non-possessive-support-lab/RESULTS.md)、[`scale-irreducibility-lab`](../../experiments/scale-irreducibility-lab/RESULTS.md)、[`open-ontology-lab`](../../experiments/open-ontology-lab/RESULTS.md)（`v1.0.0`）、[`concern-emergence-lab`](../../experiments/concern-emergence-lab/RESULTS.md)（`v1.1.1`，`1,360` 回合）与 [`real-pipeline-audit`](../../experiments/real-pipeline-audit/RESULTS.md)。
 
 | 组件 | 已核验状态 | 权威来源与入口 |
 |---|---|---|

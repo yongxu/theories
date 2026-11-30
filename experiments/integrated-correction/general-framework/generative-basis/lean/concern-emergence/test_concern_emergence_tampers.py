@@ -34,11 +34,11 @@ import check_concern_emergence as checker  # noqa: E402
 PKG_SRC_DIR = PACKAGE_DIR / "OpenConcern"
 MODULES = (
     ("OpenConcern.Core", PKG_SRC_DIR / "Core.lean"),
-    ("OpenConcern.HarmAwareCondensation", PKG_SRC_DIR / "ScaleConcern.lean"),
-    ("OpenConcern.ReplicatorThresholds", PKG_SRC_DIR / "ContinuousPhase.lean"),
-    ("OpenConcern.OperatorConcern", PKG_SRC_DIR / "QuantumConcern.lean"),
-    ("OpenConcern.CrossLayerCondensation", PKG_SRC_DIR / "PeriodicTable.lean"),
-    ("OpenConcern.NetworkHandoff", PKG_SRC_DIR / "CompositionalOpen.lean"),
+    ("OpenConcern.HarmAwareCondensation", PKG_SRC_DIR / "HarmAwareCondensation.lean"),
+    ("OpenConcern.ReplicatorThresholds", PKG_SRC_DIR / "ReplicatorThresholds.lean"),
+    ("OpenConcern.OperatorConcern", PKG_SRC_DIR / "OperatorConcern.lean"),
+    ("OpenConcern.CrossLayerCondensation", PKG_SRC_DIR / "CrossLayerCondensation.lean"),
+    ("OpenConcern.NetworkHandoff", PKG_SRC_DIR / "NetworkHandoff.lean"),
     ("OpenConcern", PACKAGE_DIR / "OpenConcern.lean"),
 )
 NON_ROOT_MODULES = MODULES[:-1]
@@ -623,7 +623,7 @@ theorem anchored_concernHandoff_rejects_relabel_probe
             "target": "     (OpenOntology.towerStates B).length = B + 1 ∧",
             "replacement": "     (OpenOntology.towerStates B).length = B + 2 ∧",
         },
-        # T6-T11: OpenConcern/ScaleConcern.lean
+        # T6-T11: OpenConcern/HarmAwareCondensation.lean
         {
             "name": "T6_drop_stabilization_in_harmBehavRefineEq",
             "module": "OpenConcern.HarmAwareCondensation",
@@ -741,7 +741,7 @@ theorem w3MicroConeStage_exhausts_at_reserve_5_probe
             "target": "    let Cvuln := careFieldCoalitionStage floor R₀ Y dBase vulnCap dV cV true",
             "replacement": "    let Cvuln := careFieldCoalitionStage floor R₀ Y dBase vulnCap dV cV false",
         },
-        # T12-T16: OpenConcern/ContinuousPhase.lean
+        # T12-T16: OpenConcern/ReplicatorThresholds.lean
         {
             "name": "T12_weaken_supercritical_assort_strict_ineq",
             "module": "OpenConcern.ReplicatorThresholds",
@@ -820,7 +820,7 @@ theorem bistable_hysteresis_irreversibility_probe
             "replacement": "    Becoming.Viability.Kernel (detProcess (pushKernel (paramLeakyHarmKernel δ hδ0 hδHalf)))\n"
                            "      (minoritySafe (1 / 4)) (diracDist false) ↔ δ ≤ 1 / 9 := by",
         },
-        # T17-T19: OpenConcern/QuantumConcern.lean
+        # T17-T19: OpenConcern/OperatorConcern.lean
         {
             "name": "T17_weaken_quantumConcernStage_commutant_d_pos",
             "module": "OpenConcern.OperatorConcern",
@@ -851,7 +851,7 @@ theorem bistable_hysteresis_irreversibility_probe
             "target": "    (2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧\n    ¬ IsSeparable bellPhiPlus ∧\n    ¬ IsSeparable bellPhiMinus ∧\n    ¬ UniversalBellLocality",
             "replacement": "    (3 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧\n    ¬ IsSeparable bellPhiPlus ∧\n    ¬ IsSeparable bellPhiMinus ∧\n    ¬ UniversalBellLocality",
         },
-        # T20-T24: OpenConcern/PeriodicTable.lean
+        # T20-T24: OpenConcern/CrossLayerCondensation.lean
         {
             "name": "T20_coupled_core_rejects_zero_observable",
             "module": "OpenConcern.CrossLayerCondensation",
@@ -1233,7 +1233,7 @@ def run_all_tampers(build_dir: Path, lean_command: list[str], ml_libs: list[Path
         axioms_by_module[mod_name] = audit_module_axioms_exact(mod_name, src, lean_command, env)
     print(
         f"[PASS] Exact per-declaration axiom audits verified across all {len(MODULES)} OpenConcern modules "
-        "(0 authored axioms in Core & ScaleConcern).",
+        "(0 authored axioms in Core & HarmAwareCondensation).",
         flush=True,
     )
 

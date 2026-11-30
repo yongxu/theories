@@ -11,7 +11,7 @@ unified `leanprover/lean4:v4.30.0-rc2` and pinned Mathlib.
 This checker is strictly `-O`-safe (zero `assert` statements for verification checks;
 every invariant uses explicit runtime `require(...)`). Every transitive inherited module
 must match a passed receipt, every declaration across `UniversalKernel.{Base,UniversalLaws,
-PeriodicTable,Instances}` and root `UniversalKernel` must have `#print axioms` inside
+ClassicalitySeparations,Instances}` and root `UniversalKernel` must have `#print axioms` inside
 `{"propext", "Classical.choice", "Quot.sound"}`, every theorem must pass `#check @<decl>`,
 and source files must contain zero `sorry`/`admit`/`axiom`/`unsafe`/`native_decide`/
 `implemented_by`/`debug.skipKernelTC`/`private`/`lemma`/`class`/unnamed `instance`/forbidden

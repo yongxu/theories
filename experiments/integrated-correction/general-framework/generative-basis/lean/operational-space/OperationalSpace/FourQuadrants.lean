@@ -6,9 +6,9 @@ import OperationalSpace.Models.ClassicalL2
 import OperationalSpace.Models.QuantumL3
 
 /-!
-# Core Kernel II — Single Unified Periodic Table (`OperationalSpace.FourQuadrants`)
+# Core Kernel II — Single Unified cross-layer conjunction (`OperationalSpace.FourQuadrants`)
 
-Core Kernel II, 28 November 2026. The single unified Periodic Table of Core Kernel II
+Core Kernel II, 28 November 2026. The single unified cross-layer conjunction of Core Kernel II
 uniting substrate-universal laws (`L0`–`L3`), Model A (Classical `L2` & continuous Donsker–Varadhan),
 Model B (Quantum `L3` non-commutative operator breaks), exact downward recovery, boundary
 counterexamples, and an extensible `LayerRow` schema for downstream domain packages
@@ -60,10 +60,10 @@ open OperationalSpace.Models.QuantumL3
 
 /-! ## Section 1: Extensible Domain Row Interface -/
 
-/-- Extensible Periodic Table row allowing any downstream domain package (`ScaleIrreducibility`,
+/-- Extensible cross-layer conjunction row allowing any downstream domain package (`ScaleIrreducibility`,
 `GenerativeViability`, `OpenOntology`, `ConstructiveSynthesis`) to register its universal law,
 classical shift, quantum break, exact downward recovery, and metaethical firewall witness without
-creating another monolithic Periodic Table. -/
+creating another monolithic cross-layer conjunction. -/
 structure LayerRow where
   universalLaw : Prop
   classicalShift : Prop
@@ -76,7 +76,7 @@ def LayerRow.Holds (row : LayerRow) : Prop :=
   row.universalLaw ∧ row.classicalShift ∧ row.quantumBreak ∧
     row.downwardRecovery ∧ row.firewallHolds
 
-/-! ## Section 2: The Four Quadrants of the Unified Periodic Table -/
+/-! ## Section 2: The Four Quadrants of the Unified cross-layer conjunction -/
 
 /-- **Quadrant I (Universal across `L0`–`L3`):**
 Base-norm DPI, contractive tube viability, Willems cyclic network viability & division-free
@@ -301,7 +301,7 @@ abbrev QuadrantIVRecovery : Prop :=
   (∃ B : BaseNormSpace (ℝ × ℝ),
       (∀ v : ℝ × ℝ, B.Pos v → v ≠ 0 → 0 < B.unit v) ∧ ¬ B.IsSeparated)
 
-/-! ## Section 3: Proofs of the Four Quadrants & Master Unified Periodic Table -/
+/-! ## Section 3: Proofs of the Four Quadrants & Master Unified cross-layer conjunction -/
 
 theorem quadrantI_universal : QuadrantIUniversal :=
   ⟨fun Φ ρ σ => Φ.baseDist_dpi ρ σ,

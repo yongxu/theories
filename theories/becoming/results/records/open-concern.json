@@ -96,7 +96,7 @@
       ]
     },
     {
-      "en": "PeriodicTable instantiates W3's 3-block L1-to-L2 harm-condensation bridge, separates the mutually coupled 8-field zero-free-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers (on the 2-block eqLeft toggle) cleanly from the companion regime-specific ConcernPhaseRegimeCells, proves the 4-dimension evaluative firewalls, and synthesizes the cross-layer Periodic Table.",
+      "en": "PeriodicTable instantiates W3's 3-block L1-to-L2 harm-condensation bridge, separates the mutually coupled 8-field zero-free-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers (on the 2-block eqLeft toggle) cleanly from the companion regime-specific ConcernPhaseRegimeCells, proves the 4-dimension evaluative firewalls, and synthesizes the cross-layer cross-layer conjunction.",
       "declarations": [
         "OpenConcern.CrossLayerCondensation.w3_l1_to_l2_harm_condensation_instantiation",
         "OpenConcern.CrossLayerCondensation.w3Closed_exact_commutation_and_lumpable",
@@ -221,7 +221,7 @@
     },
     {
       "kind": "non-implication",
-      "en": "Inhabiting coupled L1-L3 concern-emergence dynamics never entails Unrestricted concern, NonWindowMyopic valuation (Nat, R, or gamma > gamma_crit), mixed-course preference, or risk attitude; 生生 stands beside dynamics.",
+      "en": "Inhabiting coupled L1-L3 open-concern dynamics never entails Unrestricted concern, NonWindowMyopic valuation (Nat, R, or gamma > gamma_crit), mixed-course preference, or risk attitude; 生生 stands beside dynamics.",
       "witness": "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall"
     }
   ],
@@ -284,7 +284,7 @@
       "id": "endogenous-order-scope-coevolution-and-nash",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Joins Becoming.EndogenousOrder and Becoming.ScopeDynamics (adaptive orders, reciprocal commons, ScopeLadder) in Core escalation and ScaleConcern coalition phase transitions."
+        "en": "Joins Becoming.EndogenousOrder and Becoming.ScopeDynamics (adaptive orders, reciprocal commons, ScopeLadder) in Core escalation and HarmAwareCondensation coalition phase transitions."
       }
     },
     {
@@ -298,7 +298,7 @@
       "id": "non-possessive-support",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Joins GenerativeViability.NonPossessiveSupport, NonPossessiveSupportWitnesses and DynamicSubalgebraBoundary (careFieldGate, three_class_mean_increment_identity_and_threshold, operational_widening_qubit_witness) in ScaleConcern, QuantumConcern, and PeriodicTable."
+        "en": "Joins GenerativeViability.NonPossessiveSupport, NonPossessiveSupportWitnesses and DynamicSubalgebraBoundary (careFieldGate, three_class_mean_increment_identity_and_threshold, operational_widening_qubit_witness) in HarmAwareCondensation, OperatorConcern, and PeriodicTable."
       }
     },
     {
@@ -319,21 +319,21 @@
       "id": "observational-fidelity-and-multi-regime-error",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Joins ObservationalFidelity (viability_risk_transfer_bound, tvDist) in ContinuousPhase minority-harm tubes and PeriodicTable condensation bridges."
+        "en": "Joins ObservationalFidelity (viability_risk_transfer_bound, tvDist) in ReplicatorThresholds minority-harm tubes and PeriodicTable condensation bridges."
       }
     },
     {
       "id": "quantum-operator-layer-three-layer-architecture",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Joins QuantumOperatorLayer (SubalgebraBoundary, IncompatibleObservables, BellBlindness, EvaluativeFirewallBridge) in QuantumConcern and PeriodicTable."
+        "en": "Joins QuantumOperatorLayer (SubalgebraBoundary, IncompatibleObservables, BellBlindness, EvaluativeFirewallBridge) in OperatorConcern and PeriodicTable."
       }
     },
     {
       "id": "evaluative-independence-universal",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Joins Becoming.EvaluativeIndependence in L1, ScaleConcern, pure-L2 real-myopia, and coupled 3-layer 4-dimension evaluative firewalls."
+        "en": "Joins Becoming.EvaluativeIndependence in L1, HarmAwareCondensation, pure-L2 real-myopia, and coupled 3-layer 4-dimension evaluative firewalls."
       }
     }
   ],
