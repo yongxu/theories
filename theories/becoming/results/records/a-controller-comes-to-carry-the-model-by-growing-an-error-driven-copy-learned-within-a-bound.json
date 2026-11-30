@@ -159,8 +159,20 @@
     "Error-driven companion augmentation"
   ],
   "dependencies": [
-    "regulation-under-every-coupling-forces-the-exosystem-into-the-controller",
-    "a-nonresonant-loop-regulates-every-coupling-exactly-when-its-controller-carries-the-model"
+    {
+      "id": "regulation-under-every-coupling-forces-the-exosystem-into-the-controller",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "learned_regulates: RobustInternalModel.Nonresonant and RobustInternalModel.Regulates."
+      }
+    },
+    {
+      "id": "a-nonresonant-loop-regulates-every-coupling-exactly-when-its-controller-carries-the-model",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Applies the carrying-to-regulation direction of regulates_all_iff_carries to the augmented controller."
+      }
+    }
   ],
   "related": [
     {
