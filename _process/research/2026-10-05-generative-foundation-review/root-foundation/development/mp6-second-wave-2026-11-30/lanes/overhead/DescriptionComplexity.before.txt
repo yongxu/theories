@@ -1,0 +1,234 @@
+### sizeStep
+def sizeStep (w s : Nat) : Decidable (w < 2 ^ s) → Nat
+
+### size
+def size : Nat → Nat
+
+### sizeStep_cases
+theorem sizeStep_cases (w s : Nat) : ∀ d : Decidable (w < 2 ^ s),
+    (w < 2 ^ s ∧ sizeStep w s d = s) ∨ (2 ^ s ≤ w ∧ sizeStep w s d = s + 1)
+
+### size_succ_of_lt
+theorem size_succ_of_lt {w : Nat} (lt : w + 1 < 2 ^ size w) : size (w + 1) = size w
+
+### size_succ_of_ge
+theorem size_succ_of_ge {w : Nat} (ge : 2 ^ size w ≤ w + 1) : size (w + 1) = size w + 1
+
+### pow_two_succ
+theorem pow_two_succ (s : Nat) : 2 ^ (s + 1) = 2 ^ s + 2 ^ s
+
+### double_lt
+theorem double_lt {a b : Nat} (lt : a < b) : 2 * a + 1 < b + b
+
+### size_bounds
+theorem size_bounds : ∀ w, w < 2 ^ size w ∧ 2 ^ size w ≤ 2 * w + 1
+
+### size_le_iff
+theorem size_le_iff {w k : Nat} : size w ≤ k ↔ w < 2 ^ k
+
+### size_mono
+theorem size_mono {v w : Nat} (le : v ≤ w) : size v ≤ size w
+
+### Overhead
+def Overhead (pair : Nat → Nat → Nat) (o : Nat → Nat) : Prop
+
+### word
+def word (e w : Nat) : Nat
+
+### size_word
+theorem size_word (e w : Nat) : size (word e w) = size w + 1 + e
+
+### word_overhead
+theorem word_overhead : Overhead word (fun e => e + 1)
+
+### lt_word
+theorem lt_word (e w : Nat) : e < word e w
+
+### ones
+def ones : Nat → Nat
+
+### ones_succ
+theorem ones_succ : ∀ L, ones L + 1 = 2 ^ L
+
+### word'
+def word' (e w : Nat) : Nat
+
+### word'_succ
+theorem word'_succ (e w : Nat) : word' e w + 1 = word (size e) (w * 2 ^ size e + e)
+
+### word'_overhead
+theorem word'_overhead : Overhead word' (fun e => 2 * size e + 1)
+
+### Family
+abbrev Family
+
+### FuelMonotone
+def FuelMonotone (run : Family) : Prop
+
+### Computes
+def Computes (run : Family) (e w x : Nat) : Prop
+
+### Universal
+def Universal (run : Family) (U : Nat) (pair : Nat → Nat → Nat) : Prop
+
+### Described
+def Described (run : Family) (e k x : Nat) : Prop
+
+### none_ne_some
+theorem none_ne_some {x : Nat} : (none : Option Nat) ≠ some x
+
+### more_fuel
+theorem more_fuel {run : Family} (mono : FuelMonotone run) {e w f x : Nat}
+    (h : run e w f = some x) : ∀ d, run e w (f + d) = some x
+
+### computes_unique
+theorem computes_unique {run : Family} (mono : FuelMonotone run) {e w x x' : Nat} :
+    Computes run e w x → Computes run e w x' → x = x'
+
+### Described.mono
+theorem Described.mono {run : Family} {e k k' x : Nat} (le : k ≤ k') :
+    Described run e k x → Described run e k' x
+
+### invariance
+theorem invariance {run : Family} {U : Nat} {pair : Nat → Nat → Nat} {o : Nat → Nat}
+    (univ : Universal run U pair) (over : Overhead pair o) {e k x : Nat} :
+    Described run e k x → Described run U (k + o e) x
+
+### few_described
+theorem few_described {run : Family} (mono : FuelMonotone run) (e k : Nat) {xs : List Nat}
+    (distinct : Distinct xs) (all : ∀ x, x ∈ xs → Described run e k x) : xs.length ≤ 2 ^ k
+
+### not_all_described
+theorem not_all_described {run : Family} (mono : FuelMonotone run) (e k : Nat) :
+    ¬ ∀ x, x < 2 ^ k + 1 → Described run e k x
+
+### Sound
+def Sound (run : Family) (U s : Nat) : Prop
+
+### silent_where_room
+theorem silent_where_room {run : Family} {U s : Nat} {pair : Nat → Nat → Nat} {o : Nat → Nat}
+    (univ : Universal run U pair) (over : Overhead pair o) (sound : Sound run U s) {n : Nat}
+    (room : size n + o s ≤ n) (x : Nat) : ¬ Computes run s n x
+
+### room_at
+theorem room_at {s t : Nat} (gap : s + 1 < t) : size (t + (s + 1)) + (s + 1) ≤ t + (s + 1)
+
+### room_of_ge_succ
+theorem room_of_ge_succ {s n : Nat} (big : 2 * s + 3 ≤ n) : size n + s + 1 ≤ n
+
+### room_of_ge
+theorem room_of_ge {m n : Nat} (big : 2 * m + 1 ≤ n) : size n + m ≤ n
+
+### chaitin_limit
+theorem chaitin_limit {run : Family} {U s : Nat} {pair : Nat → Nat → Nat} {o : Nat → Nat}
+    (univ : Universal run U pair) (over : Overhead pair o) (sound : Sound run U s) {n : Nat}
+    (big : 2 * o s + 1 ≤ n) (x : Nat) : ¬ Computes run s n x
+
+### chaitin_limit_word
+theorem chaitin_limit_word {run : Family} {U s : Nat} (univ : Universal run U word)
+    (sound : Sound run U s) {n : Nat} (big : 2 * s + 3 ≤ n) (x : Nat) : ¬ Computes run s n x
+
+### chaitin_limit_word'
+theorem chaitin_limit_word' {run : Family} {U s : Nat} (univ : Universal run U word')
+    (sound : Sound run U s) {n : Nat} (big : 4 * size s + 3 ≤ n) (x : Nat) :
+    ¬ Computes run s n x
+
+### certifies_only_below
+theorem certifies_only_below {run : Family} {U s : Nat} {pair : Nat → Nat → Nat} {o : Nat → Nat}
+    (univ : Universal run U pair) (over : Overhead pair o) (sound : Sound run U s) {n x : Nat}
+    (c : Computes run s n x) : n < 2 * o s + 1
+
+### no_certifier_without_bound
+theorem no_certifier_without_bound {run : Family} {U : Nat} {pair : Nat → Nat → Nat}
+    {o : Nat → Nat} (univ : Universal run U pair) (over : Overhead pair o) (s : Nat)
+    (sound : Sound run U s) : ¬ ∀ c, ∃ n x, c ≤ n ∧ Computes run s n x
+
+### halfStep
+def halfStep : Nat × Bool → Nat × Bool
+
+### half
+def half : Nat → Nat × Bool
+
+### half_double
+theorem half_double : ∀ m, half (2 * m) = (m, false)
+
+### half_odd
+theorem half_odd (m : Nat) : half (2 * m + 1) = (m, true)
+
+### splitStep
+def splitStep (rest : Nat → Nat × Nat) : Nat × Bool → Nat × Nat
+
+### split
+def split : Nat → Nat → Nat × Nat
+
+### split_word
+theorem split_word : ∀ (e w f : Nat), e < f → split f (word e w) = (e, w)
+
+### toyStep
+def toyStep (rest : Nat → Nat → Option Nat) : Nat → Nat → Option Nat
+
+### toyRun
+def toyRun : Nat → Nat → Nat → Option Nat
+
+### toy
+def toy : Family
+
+### toyRun_mono
+theorem toyRun_mono : ∀ f e w x, toyRun f e w = some x → toyRun (f + 1) e w = some x
+
+### toy_mono
+theorem toy_mono : FuelMonotone toy
+
+### toy_universal
+theorem toy_universal : Universal toy 0 word
+
+### toy_describes
+theorem toy_describes : Described toy 1 3 5 ∧ Described toy 0 5 5
+
+### soundness_needed
+theorem soundness_needed : ¬ Sound toy 0 1 ∧ ∀ n, Computes toy 1 n n
+
+### input_by_value_no_overhead
+theorem input_by_value_no_overhead : ¬ ∃ o, Overhead (fun e w => word w e) o
+
+### runSwapped
+def runSwapped (rest : Nat → Nat → Option Nat) (v : Nat) (p : Nat × Nat) :
+    Decidable (word p.1 p.2 = v) → Option Nat
+
+### runSwapped_some
+theorem runSwapped_some {rest : Nat → Nat → Option Nat} {v : Nat} {p : Nat × Nat} {x : Nat} :
+    ∀ d, runSwapped rest v p d = some x → word p.1 p.2 = v ∧ rest p.2 p.1 = some x
+
+### runSwapped_of
+theorem runSwapped_of {rest : Nat → Nat → Option Nat} {v : Nat} {p : Nat × Nat}
+    (same : word p.1 p.2 = v) : ∀ d, runSwapped rest v p d = rest p.2 p.1
+
+### runSwapped_mono
+theorem runSwapped_mono {rest rest' : Nat → Nat → Option Nat} {v : Nat} {p : Nat × Nat} {x : Nat}
+    (step : ∀ e w, rest e w = some x → rest' e w = some x) :
+    ∀ d, runSwapped rest v p d = some x → runSwapped rest' v p d = some x
+
+### wallStep
+def wallStep (rest : Nat → Nat → Option Nat) : Nat → Nat → Option Nat
+
+### wallRun
+def wallRun : Nat → Nat → Nat → Option Nat
+
+### wall
+def wall : Family
+
+### wallRun_mono
+theorem wallRun_mono : ∀ f e w x, wallRun f e w = some x → wallRun (f + 1) e w = some x
+
+### wall_lower
+theorem wall_lower : ∀ f e w x, wallRun f e w = some x → (e = 1 ∧ w = x) ∨ (e = 0 ∧ 3 * 2 ^ x ≤ w)
+
+### wall_universal
+theorem wall_universal : Universal wall 0 (fun e w => word w e)
+
+### invariance_fails_when_input_charged_by_value
+theorem invariance_fails_when_input_charged_by_value :
+    FuelMonotone wall ∧ Universal wall 0 (fun e w => word w e) ∧
+      ¬ (∃ o, Overhead (fun e w => word w e) o) ∧
+      ∀ c, ∃ x, Described wall 1 (size x) x ∧ ¬ Described wall 0 (size x + c) x
+

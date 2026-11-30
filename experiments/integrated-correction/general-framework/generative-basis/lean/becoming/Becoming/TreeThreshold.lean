@@ -24,13 +24,14 @@ joined (`reached_add_cut`). The share of being joined is `reached : whole`.
   through `ConditionalWeights.mass_product` (independent parts multiply). Hence
   `reached (n+1) + (p·reached n)² = p·reached n · 2(p+q)·whole n` (`reached_succ`), the recursion
   `S' = pS(2(p+q)T − pS)` stated without subtraction.
-* **Below: a first-moment count** (target 2). The weighted number of kept lines from the root to
-  depth `n` is exactly `(2p)^n·whole n / (p+q)^n` (`moment_closed`, through `mass_product`), and
-  being joined weighs at most it (`reached_le_moment`, through `ConditionalWeights.
-  mass_le_of_entries`). So `reached n · (p+q)^n ≤ (2p)^n · whole n` for all `p`, `q`, `n`
-  (`share_le_first_moment`): where `2p < p + q` the share falls geometrically. The matching lower
-  bound is in `Becoming.TreeSubcritical`: for `p < q`, with `c + p = q`, the share at depth `n` is
-  at least `(2q+p)c/(2q²)` times `(2p/(p+q))^n` (`subcritical_rate`).
+* **Below: a first-moment count** (target 2). For all natural weights `p, q` and depths `n`,
+  `moment_closed` gives the exact count `moment p q n · (p+q)^n = (2p)^n · whole p q n`;
+  no proof outside its own induction calls it now. The joined-mass bound `share_le_first_moment` now lives in
+  `Becoming.TreeWeb` as the in-degree-two case of `Becoming.WebSubcritical.target_bound`.
+  For all `p, q, n` the joined share is at most `(2p/(p+q))^n` in the cross-multiplied
+  sense. This upper bound falls geometrically where `p < q`. There, with `c + p = q`,
+  `Becoming.TreeSubcritical.subcritical_rate` bounds the joined share below by
+  `(2q+p)c/(2q²)` times that rate.
 * **Above: a floor** (target 3). Where `q < p`, written `c + q = p`,
   `c·(p+q)·whole n ≤ p²·reached n` at every depth (`share_floor`): the share never falls below
   `(p−q)(p+q)/p²`. **The two bounds squeeze the share to the floor** (the limit itself is not
@@ -64,12 +65,15 @@ Joins attempted (target 6). The failures of the two subtrees multiply by proof t
 branch fails" meet it with equality (`subtree_failures_independent`). That this is the equality
 case of `Correlation.harris` is a recognition at a remove: that law is for rising events on
 `Typicality.courses`, these two are falling events on disjoint coordinates of a listing of trees,
-and it is not called. Target 2 is a first-moment count by proof term through
-`ConditionalWeights.mass_le_of_entries` and `mass_product`; `Flow.count_le` and
-`VotedElimination.survivors_first_moment` are its stock neighbours, not called. The tree as a kept-links web of
-`WebEnsembles` (`keptThreshold`, `kept_connected`) is a recognition, not a proof: it would need the
-configurations coded as courses of `2^(n+1) − 2` steps, with the coding shown to list
-`Typicality.courses` once each, before the masses could be compared.
+and it is not called. The coding into the kept-links web of `WebEnsembles` is proved in
+`Becoming.TreeWeb`. Each course of the prescribed length occurs once (`code_count_once`).
+On a full depth-`n` configuration the joined test equals root reach from the leaves at step
+`n` (`joined_root`). With common natural weights on kept and dropped links, coding preserves
+every course event's mass (`code_mass`). The joined share is nondecreasing at fixed depth
+when `p * q' ≤ p' * q` (`reached_share_mono`, through `WebEnsembles.kept_share_mono`).
+Under common natural link weights the all-kept path events from the root to any two vertices
+are positively correlated, as are their complements (`keptPaths_correlate`, through
+`WebEnsembles.ensemble_correlate`).
 
 Tests: `whole`, `reached`, `cut` and the first moment at depths 0 to 2 for `(p, q)` equal to
 `(1, 1)`, `(2, 1)` and `(1, 2)` by `decide` on the ensemble, and at depth 3 through the recursion
@@ -397,37 +401,6 @@ def moment (p q n : Nat) : Nat := mass (confs n) (fun t => weight p q t * lines 
 
 theorem moment_zero (p q : Nat) : moment p q 0 = 1 := rfl
 
-/-- A joined configuration has a kept line. -/
-theorem lines_pos : ∀ t : Tree, joined t = true → 0 < lines t
-  | .leaf, _ => Nat.succ_pos 0
-  | .node a l b r, h =>
-    match ListTests.or_cases h with
-    | .inl left => by
-      have ha : a = true := (bool_of_and_true left).1
-      subst ha
-      exact Nat.lt_of_lt_of_le (lines_pos l (bool_of_and_true left).2) (Nat.le_add_right _ _)
-    | .inr right => by
-      have hb : b = true := (bool_of_and_true right).1
-      subst hb
-      exact Nat.lt_of_lt_of_le (lines_pos r (bool_of_and_true right).2) (Nat.le_add_left _ _)
-
-theorem entry_le (p q : Nat) (t : Tree) :
-    (if joined t = true then weight p q t else 0) ≤ weight p q t * lines t := by
-  cases h : joined t with
-  | false => exact Nat.zero_le _
-  | true =>
-    exact Nat.le_trans (Nat.le_of_eq (Nat.mul_one (weight p q t)).symm)
-      (Nat.mul_le_mul_left (weight p q t) (lines_pos t h))
-
-/-- **Being joined weighs at most the first moment**, entry by entry
-(`ConditionalWeights.mass_le_of_entries`). Stock neighbours: `Flow.count_le` (the number of
-positive members is at most their total) and `VotedElimination.survivors_first_moment` (the first
-moment of surviving rules over independent records). This weighted form is a call of neither. -/
-theorem reached_le_moment (p q n : Nat) : reached p q n ≤ moment p q n :=
-  mass_le_of_entries (w := weight p q) (e := joined)
-    (w' := fun t => weight p q t * lines t) (e' := fun _ => true) (fun t => entry_le p q t)
-    (confs n)
-
 /-- The branches weighted by their lines weigh `p` times the first moment below. -/
 theorem branch_moment (p q n : Nat) :
     mass (branches (confs n)) (fun x => branchWeight p q x * branchLines x) (fun _ => true) =
@@ -490,13 +463,6 @@ theorem moment_closed (p q : Nat) : ∀ n, moment p q n * (p + q) ^ n = (2 * p) 
     rw [moment_succ, whole_succ p q n, Nat.pow_succ, Nat.pow_succ,
       twice_form p (moment p q n) ((p + q) * whole p q n)]
     exact moment_step (moment_closed p q n) rfl
-
-/-- **Target 2: below.** For all `p`, `q`, `n`, `reached n · (p+q)^n ≤ (2p)^n · whole n`: the
-share of being joined is at most `(2p/(p+q))^n`, a first-moment count (`reached_le_moment`,
-`moment_closed`). Where `2p < p + q` it falls geometrically. -/
-theorem share_le_first_moment (p q n : Nat) :
-    reached p q n * (p + q) ^ n ≤ (2 * p) ^ n * whole p q n :=
-  Nat.le_trans (Nat.mul_le_mul_right _ (reached_le_moment p q n)) (Nat.le_of_eq (moment_closed p q n))
 
 /-! ## Above: a floor (target 3) -/
 

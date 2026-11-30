@@ -11,7 +11,10 @@ decoders recover both arguments of every encoding under `word'` and `word''`.
 If a family has a universal member for `word''` and a certifier is sound for that
 member, the certifier outputs nothing when `size n + H(s) ≤ n`. This holds from
 `H(s) + size (H(s)) + 1` onward, charging the index length once plus logarithmic
-terms. The coarser threshold `2 * H(s) + 1` charges the index length twice.
+terms. The coarser threshold `2 * H(s) + 1` charges the index length twice. In `Becoming.SchemeUniversal` the family
+`scheme` has such a universal member built from its own indices. There
+`scheme_chaitin_limit` gives silence on every n ≥ H(s) + size(H(s)) + 1 for a
+certifier s sound under `universalIndex`.
 
 For an injective pairing with overhead `o`, the sum of `2 ^ (N - o e)` over any
 list of distinct indices whose overheads fit in `N` is at most `2 ^ N`.
@@ -32,17 +35,11 @@ def word'' (e w : Nat) : Nat := word' (size e) (w * 2 ^ size e + e)
 twice the size of that length plus one. -/
 theorem word''_overhead : Overhead word'' (fun e => size e + 2 * size (size e) + 1) := by
   intro e w
-  have inner : size (w * 2 ^ size e + e) ≤ size w + size e :=
-    size_le_iff.mpr (calc
-      w * 2 ^ size e + e < w * 2 ^ size e + 2 ^ size e :=
-        Nat.add_lt_add_left (size_bounds e).1 _
-      _ = (w + 1) * 2 ^ size e := (Nat.succ_mul _ _).symm
-      _ ≤ 2 ^ size w * 2 ^ size e := Nat.mul_le_mul_right _ (size_bounds w).1
-      _ = 2 ^ (size w + size e) := (Naturals.pow_add 2 (size w) (size e)).symm)
   calc
     size (word'' e w) ≤ size (w * 2 ^ size e + e) + (2 * size (size e) + 1) :=
       word'_overhead _ _
-    _ ≤ (size w + size e) + (2 * size (size e) + 1) := Nat.add_le_add_right inner _
+    _ ≤ (size w + size e) + (2 * size (size e) + 1) :=
+      Nat.add_le_add_right (size_pack_le e w) _
     _ = size w + (size e + 2 * size (size e) + 1) := by rw [Nat.add_assoc, Nat.add_assoc (size e)]
 
 /-- Read the low block of a given width and the remaining high bits. -/
