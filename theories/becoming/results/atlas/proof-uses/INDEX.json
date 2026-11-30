@@ -4,10 +4,10 @@
  "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
  "toolchain": "leanprover/lean4:v4.30.0-rc2",
  "printed_from": {
-  "commit": "ebf9865b581806a738c8565adb547af10a16364d",
-  "core_run": "20261130T132923.632938Z"
+  "commit": "63a5c18dcc813f3b74a1dc3230312e18dc514d42",
+  "core_run": "20261130T144821.220152Z"
  },
- "core_sources_sha256": "84b30b40d74c44fef92b16c340d01b6690d1a880dacbc65a4a6a022ee66781e2",
+ "core_sources_sha256": "ff0b150bb9b40b866c633b9f5d56d3e1f438fa36644aceb736d6c2dea940b1ba",
  "modules": {
   "Becoming": {
    "source_sha256": "9dfe8407d8790e93326512ba99c732c708e747bd988acf50a802132d25889af4",
@@ -186,8 +186,8 @@
    "theorems": 34
   },
   "Becoming.CircleAggregation": {
-   "source_sha256": "81d2b3864e8ae9f5542d1ead8c65d695def4a79000210f36db5de5b7e744a8d5",
-   "theorems": 141
+   "source_sha256": "f9f465a2f93f2963707f8490146c2145f467530df184d594018b2e72ce720c3e",
+   "theorems": 135
   },
   "Becoming.ClassifiedBeliefProcesses": {
    "source_sha256": "5c31f7b23393b28d49936c54134a8fca7ced36f62de9d6a102d3c1929a4e3ede",
@@ -718,8 +718,8 @@
    "theorems": 91
   },
   "Becoming.GridFixedPoint": {
-   "source_sha256": "67013606c7cd5a90f32b2c70070b95a0d3bde8b51f7c6d9fd76d2b249fdbcf08",
-   "theorems": 81
+   "source_sha256": "25c5420738973cc1bc9549f739fc1bb3fa935400287ebcfb8dd395d739401f1b",
+   "theorems": 80
   },
   "Becoming.GridSperner": {
    "source_sha256": "ef95218164f6abefa1dd0088c6a52065d27fab4940a628554f69f64d17056704",
@@ -2182,16 +2182,16 @@
    "theorems": 387
   },
   "Becoming.WhatLasts": {
-   "source_sha256": "c257ec3d7f629b2ceda57cc2e988c6506fc44115ce67a74dd08d78febdffa6dc",
-   "theorems": 141
+   "source_sha256": "d3cae1a3e636d65e8c215cfda07d0ee3139b8d654a078046a2afdab2c02fe4ef",
+   "theorems": 148
   },
   "Becoming.WholeAmounts": {
    "source_sha256": "d98c7088f1948cd8d72bd4d7703b10dd155642f82fff9ff0d2098acd370bd7fb",
    "theorems": 7
   },
   "Becoming.WholeFlows": {
-   "source_sha256": "cfc33532f4c758932a8eedcb21290c5589d09b2e0134736fd1d88fda70af9805",
-   "theorems": 9
+   "source_sha256": "07fd91ca5d0d1536be6b5e7260dc184e44c02035586de47df95da47e59f4957e",
+   "theorems": 23
   },
   "Becoming.Wholes": {
    "source_sha256": "1b51f022aa47316aa471760dd29d49190a55fa2d473cebb224d0ba235edd5c3b",
@@ -2248,7 +2248,7 @@
  },
  "counts": {
   "modules": 559,
-  "theorems": 26943,
+  "theorems": 26957,
   "uses_without_row": 113
  }
 }
