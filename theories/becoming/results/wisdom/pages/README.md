@@ -67,6 +67,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What one move ensures, and covering of moves](one-move-covering.md) | 4 | 2 | 3 | 4 |
 | [Readers a loss removes, and the lock drawing them out](the-lock-draws-its-readers-out.md) | 4 | 2 | 2 | 4 |
 | [One unfolding, read in context](unity-of-readings.md) | 4 | 2 | 3 | 5 |
+| [What demand leaves of renewal: collapse, or an alternation that never rests](what-demand-leaves-of-renewal.md) | 4 | 2 | 5 | 6 |
 | [A race for position draws everything](a-race-for-position-draws-everything.md) | 4 | 1 | 4 | 4 |
 | [Experiment needs return](experiment-needs-return.md) | 4 | 1 | 2 | 4 |
 | [Graded significance and priority](graded-significance-and-priority.md) | 4 | 1 | 2 | 4 |
