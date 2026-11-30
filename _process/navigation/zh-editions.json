@@ -21,10 +21,9 @@
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "d25323a0616d46214bb435a1a8d502c0ae4876a8f720b7583e3450845032721f",
-   "chinese": "50ad58fb4e2d0f1229625132e557da3edbae72704723895c4a8aa61f401d3f4b",
-   "english_commit": "45f35ece2f",
-   "unchanged": "the English states its computed reading time again; the Chinese edition states its own"
+   "english": "e2c75eb29fd7579a89c4979f5d7efee92871e7bbeb8af9a435d1c4afdd59d61d",
+   "chinese": "791850aa3366a11e601e031a8dee28bc71f9ed6cf9ae99305aed8a59c184ca96",
+   "english_commit": "fe27f9ead5"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
