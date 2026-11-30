@@ -32,10 +32,10 @@
    "english_commit": "c415d1e61e"
   },
   "theories/becoming/KERNEL.zh.md": {
-   "revised": "2026-11-30",
-   "english": "31cc005693636c05048040998a84f91eee0ab96d3f222a4452691254aaf51d8a",
-   "chinese": "d9fd63068e962e678d8aeb0defed0e729940e4c24eb27f5142422ccc1f5d1d2d",
-   "english_commit": "8e9a608c3e"
+   "revised": "2026-12-01",
+   "english": "5229ac23375ac5252c227deb389f7d6432e718c978bd462084ab6f7c2988dcc7",
+   "chinese": "66b1a3b1f6bff6e0d17e7cd05c3af7d7d6de77017c83dab61bc3f53f0dcb14f5",
+   "english_commit": "31850e81c4"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-30",
