@@ -781,7 +781,7 @@ theorem bistable_hysteresis_irreversibility_probe
       0 < x_mid ∧ x_mid < tippingPoint S_low ∧
       Becoming.Viability.Kernel (detProcess (synergyStep S_low)) (fun x => 0 < x ∧ x ≤ x_mid) x_mid ∧
       (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S_low x_mid n < ε) :=
-  (bistable_hysteresis_irreversibility S_low S_high hLow hHigh).1
+  (bistable_hysteresis_basin_kept_after_parameter_return S_low S_high hLow hHigh).1
 """,
             "target": "(hLow : tippingPoint S_low < x_init)",
             "replacement": "(hLow : tippingPoint S_low ≤ x_init)",
@@ -1071,14 +1071,14 @@ def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[st
     joins: list[tuple[str, str]] = [
         ("OpenConcern.concernHandoff_preserves_concern_obligations", "OpenOntology.admissibleHandoff_preserves_source_obligation"),
         ("OpenConcern.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"),
-        ("OpenConcern.greedy_multi_entity_concern_barrier", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"),
+        ("OpenConcern.greedy_trap_and_carer_cases_conjunction", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"),
         ("OpenConcern.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"),
         ("OpenConcern.HarmAwareCondensation.harmContextEq_core_is_coarsest_harm_lumpable", "Becoming.«定后遍后则核为其内最粗同行之类»"),
         ("OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall", "Becoming.unresolved_fiber_forces_joint_action"),
         ("OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall", "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"),
         ("OpenConcern.HarmAwareCondensation.concern_scale_cone_necessity", "GenerativeViability.boundary_sweet_spot_sandwich"),
         ("OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop", "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff"),
-        ("OpenConcern.HarmAwareCondensation.open_careFieldGate_coalition_phase_transition", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"),
+        ("OpenConcern.HarmAwareCondensation.coalition_gate_regimes_conjunction", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"),
         ("OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator", "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"),
         ("OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube", "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel"),
         ("OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube", "ObservationalFidelity.viability_risk_transfer_bound"),

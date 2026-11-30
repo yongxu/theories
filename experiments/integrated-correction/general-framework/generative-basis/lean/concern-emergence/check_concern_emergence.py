@@ -205,7 +205,7 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
         ("OpenConcern.Core", "OpenOntology.Core"),
     ("OpenConcern.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"):
         ("OpenConcern.Core", "OpenOntology.Core"),
-    ("OpenConcern.greedy_multi_entity_concern_barrier", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"):
+    ("OpenConcern.greedy_trap_and_carer_cases_conjunction", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"):
         ("OpenConcern.Core", "GenerativeViability.NonPossessiveSupport"),
     ("OpenConcern.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"):
         ("OpenConcern.Core", "Becoming.EvaluativeIndependence"),
@@ -219,7 +219,7 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
         ("OpenConcern.HarmAwareCondensation", "GenerativeViability.Core"),
     ("OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop", "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff"):
         ("OpenConcern.HarmAwareCondensation", "OpenOntology.ScaleCondensation"),
-    ("OpenConcern.HarmAwareCondensation.open_careFieldGate_coalition_phase_transition", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"):
+    ("OpenConcern.HarmAwareCondensation.coalition_gate_regimes_conjunction", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"):
         ("OpenConcern.HarmAwareCondensation", "Becoming.ScopeDynamics"),
     ("OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator", "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"):
         ("OpenConcern.HarmAwareCondensation", "GenerativeViability.NonPossessiveSupport"),

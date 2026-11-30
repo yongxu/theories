@@ -1097,7 +1097,7 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
                 "      `GenerativeViability.scale_inhibitory_hold_widens_headroom,\n"
                 "      `GenerativeViability.scale_disturbance_breaks_headroom] do\n"
                 "    if !l2Used.contains req then throwError s!\"L2 bridge missing {req}\"\n"
-                "  for thm in [`GenerativeViability.l3_introspection_disturbance_vs_commuting_widening,\n"
+                "  for thm in [`GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens,\n"
                 "      `GenerativeViability.l3_parametric_commuting_vs_pauli_wall,\n"
                 "      `GenerativeViability.reserveCoupledReading_cross_layer_witnesses] do\n"
                 "    let used := collectBridge env [thm]\n"

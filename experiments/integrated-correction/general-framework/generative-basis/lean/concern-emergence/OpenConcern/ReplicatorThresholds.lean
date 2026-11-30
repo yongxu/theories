@@ -39,7 +39,7 @@ approximate-condensation minority-harm tubes:
      share stays in `Becoming.Viability.Kernel` on `[x₀, 1)` and converges geometrically to `1`
      (`1 - x_n ≤ σ ^ n * ((1 - x₀) / x₀)`).
    - Concrete rational phase-flip witnesses `subcriticalAssortWitness` (`3/5 < 1`) and
-     `supercriticalAssortWitness` (`6/5 > 1`), joined in `assortment_phase_flip_witness`.
+     `supercriticalAssortWitness` (`6/5 > 1`), joined in `assortment_threshold_crossing_witness`.
 2. **Bistable Synergy / Critical-Mass Tipping Point & Irreversible Hysteresis:**
    - `BistableSynergyParams`, `tippingPoint S := (S.c - S.b₀) / S.s`, `synergyWideReturn`,
      `synergyNarrowReturn`, `synergyStep`, `synergyOrbit`.
@@ -47,7 +47,7 @@ approximate-condensation minority-harm tubes:
      returns, `tippingPoint S ∈ (0, 1)` is a fixed point splitting two basins: from `(0, x*)` the
      share stays in `Viability.Kernel` on `(0, x₀]` and decays geometrically to `0`; from `(x*, 1)`
      it stays in `Viability.Kernel` on `[x₀, 1)` and converges geometrically to `1`.
-   - `bistable_hysteresis_irreversibility`: temporary outlay shock pushes an initially persistent
+   - `bistable_hysteresis_basin_kept_after_parameter_return`: temporary outlay shock pushes an initially persistent
      population below `x*_low` so restoring `S_low` still collapses to `0`; conversely, temporary
      seeding/subsidy pushes an initially collapsing population above `x*_high` so restoring `S_high`
      still converges to `1`.
@@ -541,11 +541,11 @@ noncomputable def supercriticalAssortWitness : AssortmentParams where
   hq0 := by norm_num
   hq1 := by norm_num
 
-/-- **Rational Reciprocal-Gate Phase-Flip Witness (`assortment_phase_flip_witness`):**
+/-- **Rational Reciprocal-Gate Phase-Flip Witness (`assortment_threshold_crossing_witness`):**
 At identical `(w₀, b, c, r) = (2, 3, 1, 1/5)`, `q = 0` yields `3/5 < 1` (vanishing from every
 interior start) while `q = 1/4` yields `6/5 > 1` (eternal `Viability.Kernel` and convergence to `1`
 from every interior start). -/
-theorem assortment_phase_flip_witness :
+theorem assortment_threshold_crossing_witness :
     effectiveCoupling subcriticalAssortWitness * subcriticalAssortWitness.b = 3 / 5 ∧
     effectiveCoupling subcriticalAssortWitness * subcriticalAssortWitness.b <
       subcriticalAssortWitness.c ∧
@@ -835,7 +835,7 @@ theorem synergyOrbit_two_basins_at_tippingPoint (S : BistableSynergyParams) :
     obtain ⟨N, hN⟩ := geom_pow_eventually_lt hσPos.le hσLtOne hC ε hε
     exact ⟨N, fun n hn => by linarith [(hBound n).2, hN n hn]⟩
 
-/-- **Irreversible Bistable Hysteresis (`bistable_hysteresis_irreversibility`):**
+/-- **Irreversible Bistable Hysteresis (`bistable_hysteresis_basin_kept_after_parameter_return`):**
 Given two synergy regimes `S_low, S_high` with `tippingPoint S_low < tippingPoint S_high` and any
 initial share `x_init ∈ (tippingPoint S_low, tippingPoint S_high)`:
 1. *(Downward irreversible shock):* Under `S_low` alone, `x_init` converges to `1`; yet a finite
@@ -845,7 +845,7 @@ initial share `x_init ∈ (tippingPoint S_low, tippingPoint S_high)`:
    temporary seed/subsidy window under `S_low` pushes `x_mid` above `tippingPoint S_high` so that
    raising parameters back to `S_high` STILL traps `x_mid` in eternal `Viability.Kernel` and
    converges to `1`. -/
-theorem bistable_hysteresis_irreversibility (S_low S_high : BistableSynergyParams)
+theorem bistable_hysteresis_basin_kept_after_parameter_return (S_low S_high : BistableSynergyParams)
     {x_init : ℝ} (hLow : tippingPoint S_low < x_init) (hHigh : x_init < tippingPoint S_high) :
     (∃ T_shock : ℕ,
       let x_mid := synergyOrbit S_high x_init T_shock
@@ -951,7 +951,7 @@ theorem bistable_rational_witness :
   obtain ⟨_, _, _, _, _, hBVan⟩ := hBTrans.2.2.1 (1 / 4) (by norm_num) (by rw [hTipB]; norm_num)
   obtain ⟨hBK, _, _, _, _, hBConv⟩ := hBTrans.2.2.2 (1 / 2) (by rw [hTipB]; norm_num) (by norm_num)
   obtain ⟨⟨T_shock, hS0, hSLt, _, hSVan⟩, ⟨T_seed, hEGt, hELt1, _, hEConv⟩⟩ :=
-    bistable_hysteresis_irreversibility hysteresisLowWitness hysteresisHighWitness
+    bistable_hysteresis_basin_kept_after_parameter_return hysteresisLowWitness hysteresisHighWitness
       (x_init := (1 / 2 : ℝ))
       (by rw [hTipL]; norm_num) (by rw [hTipH]; norm_num)
   rw [hTipL] at hSLt

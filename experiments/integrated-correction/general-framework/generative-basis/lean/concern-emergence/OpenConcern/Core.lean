@@ -43,8 +43,8 @@ Implements unindexed open-ontology concern-order emergence across six parts:
    `anchored_concernHandoff_rejects_amnesia`, `anchored_concernHandoff_rejects_wireheading`.
 3. **Cross-Regime Synthesis Joins (Greedy Multi-Entity Barriers & Hard One-Way Downstream
    `not_entails` Wall across their respective upstream specs):**
-   - `greedy_multi_entity_concern_barrier`
-   - `hard_one_way_downstream_not_entails_wall`
+   - `greedy_trap_and_carer_cases_conjunction`
+   - `one_way_downstream_not_entails_and_conditional_bridges`
 4. **Open-Chain Non-Sealing Moral Circle (with `NonConstantHarmPredicate`) & Infinite Diagonal Escape:**
    `adjoinConcernStage`, `open_concern_universal_non_sealing`,
    `reserve_coupled_circle_expansion_handoff`, `concernTowerStage`, `concernTowerChain`,
@@ -950,7 +950,7 @@ theorem w1_independent_reserve_entity_expansion :
 /-! ## Part 3: Cross-Regime Synthesis Joins (Greedy Barriers & Hard One-Way Wall) -/
 
 /-- **Cross-Regime Synthesis Join — Greedy Multi-Entity Concern Barriers
-(`greedy_multi_entity_concern_barrier`):**
+(`greedy_trap_and_carer_cases_conjunction`):**
 Cross-regime synthesis join collecting four upstream L1 barriers across their respective regime
 specifications (without claiming a single common trajectory across all four):
 1. Single-site greedy coordination trap (`single_site_greedy_trap_witness`: `E(00)=4 < E(10)=7, E(01)=11`
@@ -959,7 +959,7 @@ specifications (without claiming a single common trajectory across all four):
 3. Anti-martyrdom over-giving collapse (`martyrdom_overgiving_crashes_giver_and_dependent`);
 4. Solo carer deficit impossibility vs. `m`-carer coalition load-sharing rescue
    (`solo_carer_deficit_impossibility_and_coalition_rescue`). -/
-theorem greedy_multi_entity_concern_barrier
+theorem greedy_trap_and_carer_cases_conjunction
     {X : Type} (U : EndogenousOrder.OrderUpdater X) (feedback : Nat → X → Bool) {B K T : Nat}
     (probe : X → Bool)
     (ownBase : ∀ x, x ∈ U.items → U.own x = true → probe x = true → U.base x ≤ B)
@@ -1030,7 +1030,7 @@ theorem greedy_multi_entity_concern_barrier
      drawA floorB resB0 renewB drawB m hCInitA hCInitB hCSoloA hCDefB hSoloShort hCoalitionCovers⟩
 
 /-- **Cross-Regime Synthesis Join — Hard One-Way Downstream `not_entails` Wall
-(`hard_one_way_downstream_not_entails_wall`):**
+(`one_way_downstream_not_entails_and_conditional_bridges`):**
 Cross-regime synthesis join collecting all five downstream non-entailment and conditional-bridge
 theorems of `Becoming.DownstreamConcernAndMediatedReturn` across their respective regime specs
 (without claiming a single common trajectory across all five):
@@ -1039,7 +1039,7 @@ theorems of `Becoming.DownstreamConcernAndMediatedReturn` across their respectiv
 3. Tripartite epistemic + self-concern non-entailment (`tripartite_epistemic_plus_selfConcern_not_entails_unrestricted`);
 4. Conditional ethical bridge (`conditional_bridge_unrestricted_lifts_cFull_above_cSafe`);
 5. Conditional dynamical bridge (`conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe`). -/
-theorem hard_one_way_downstream_not_entails_wall {Pos F : Type} (p : Pos) (f : F) (θ : Bool)
+theorem one_way_downstream_not_entails_and_conditional_bridges {Pos F : Type} (p : Pos) (f : F) (θ : Bool)
     (S : DownstreamConcernAndMediatedReturn.MediatedChainSpec)
     (U_drain : EndogenousOrder.OrderUpdater Nat) (fb_drain : Nat → Nat → Bool)
     (hItemsDrain : U_drain.items = DownstreamConcernAndMediatedReturn.natRange (S.hops + 1))

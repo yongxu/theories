@@ -857,7 +857,7 @@ theorem concernPhaseRegimeCells_canonical :
   have hTriple := w1_independent_reserve_entity_expansion
   have hW3Inst := w3_l1_to_l2_harm_condensation_instantiation
   have hW3Cl := w3Closed_exact_commutation_and_lumpable
-  have hAssortFlip := assortment_phase_flip_witness
+  have hAssortFlip := assortment_threshold_crossing_witness
   have hBist := synergyOrbit_two_basins_at_tippingPoint bistableWitness
   have hDiscCritLt : discountCrit canonicalDiscountParams.b canonicalDiscountParams.c < (1 / 2 : ℝ) := by
     norm_num [discountCrit, canonicalDiscountParams]
@@ -1520,7 +1520,7 @@ theorem openConcern_cross_layer_conjunction :
   have hW3Chain := w3_micro_to_nextScale_concern_chain
   have hW3Inst := w3_l1_to_l2_harm_condensation_instantiation
   have hW3Cl := w3Closed_exact_commutation_and_lumpable
-  have hAssort := assortment_phase_flip_witness
+  have hAssort := assortment_threshold_crossing_witness
   have hBist := bistable_rational_witness
   have hHarm := excess_harm_leakage_breaks_minority_protection_witness
   have hLadder := scope_ladder_concern_escalation

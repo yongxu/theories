@@ -37,7 +37,7 @@ Implements harm-aware endogenous scale condensation and open-coalition concern f
    `10 → 5 → 5` joint reserves).
 4. **Open Reciprocal `careFieldGate` Coalition Phase Transition & Evaluative Firewall:**
    bundled cross-regime specs (`CoalitionCommonsSpec`, `CoalitionAssortmentSpec`, `CoalitionNashGateSpec`,
-   `CoalitionCareFieldSpec`), `open_careFieldGate_coalition_phase_transition` (cross-regime synthesis join
+   `CoalitionCareFieldSpec`), `coalition_gate_regimes_conjunction` (cross-regime synthesis join
    across four upstream coalition/gate specs — not a single common trajectory), `careFieldSoloStage`,
    `careFieldCoalitionStage`, `careFieldOpenProc` (shared pool reserve `R`, individual floors `floor`,
    and open-loop unguarded overdraw dropping `R → 0 < floor`),
@@ -2082,14 +2082,14 @@ structure CoalitionCareFieldSpec : Type where
   m_med : EvaluativeIndependence.ScopeContinuationModel
   hMedRet : m_med.downstreamSupport < m_med.feedbackSupport
 
-/-- **Open Reciprocal `careFieldGate` Coalition Phase Transition (`open_careFieldGate_coalition_phase_transition`):**
+/-- **Open Reciprocal `careFieldGate` Coalition Phase Transition (`coalition_gate_regimes_conjunction`):**
 Cross-regime synthesis join across four bundled upstream coalition/gate specifications
 (`CoalitionCommonsSpec`, `CoalitionAssortmentSpec`, `CoalitionNashGateSpec`, `CoalitionCareFieldSpec`),
 joining all 12 L1 theorems across `Becoming.ScopeDynamics`, `Becoming.EndogenousOrder`, and
 `GenerativeViability.NonPossessiveSupport` via direct proof-body calls. Each bundled spec stands for its own
 upstream regime (this theorem synthesizes their combined structural landscape rather than claiming
 a single common trajectory across all four regimes). -/
-theorem open_careFieldGate_coalition_phase_transition
+theorem coalition_gate_regimes_conjunction
     (com : CoalitionCommonsSpec)
     (assort : CoalitionAssortmentSpec)
     (nash : CoalitionNashGateSpec)

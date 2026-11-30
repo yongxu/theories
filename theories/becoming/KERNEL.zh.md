@@ -186,7 +186,7 @@
 
 ## 4. 七支柱建设性与随机综合层（`ConstructiveSynthesis`）
 
-由总定理 [`ConstructiveSynthesis.constructive_synthesis_master_theorem`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean)汇合，七大支柱给出建设性策略综合、博弈均衡提取、反思时序阈值与定量随机保证，每一支柱均配对紧性证人或不可行壁：
+由总定理 [`ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean)汇合，七大支柱给出建设性策略综合、博弈均衡提取、反思时序阈值与定量随机保证，每一支柱均配对紧性证人或不可行壁：
 
 | # | 支柱模块 | 声明 / 定理 | 公理 | 核心建设性定理与精确前提 | 紧阈值／不可行壁与范围注记 |
 |---|---|---:|---:|---|---|

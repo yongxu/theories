@@ -69,7 +69,7 @@ namespace ConstructiveSynthesis
 /-- Master flagship theorem joining the core constructive laws, sharp boundary characterizations,
 impossibility walls, and metaethical `not_entails` firewalls across all seven `ConstructiveSynthesis`
 submodules. -/
-theorem constructive_synthesis_master_theorem :
+theorem constructive_synthesis_seven_pillars_conjunction :
     -- 1. PartialObsSynthesis: belief-game synthesis, finite stabilization, probe & coupled-bus walls
     ((∀ (X Act Obs : Type) (G : PartialObs.POGame X Act Obs) (B₀ : Set X),
         B₀ ∈ PartialObs.WinningBelief G ↔

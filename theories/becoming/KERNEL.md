@@ -186,7 +186,7 @@ A cluster with its own hidden substrate, sealed by `OpenComponent.hide`, is agai
 
 ## 4. Seven-Pillar Constructive & Stochastic Synthesis Layer (`ConstructiveSynthesis`)
 
-United in [`ConstructiveSynthesis.constructive_synthesis_master_theorem`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean), these seven pillars deliver constructive policy synthesis, strategic equilibrium extraction, reflective timing thresholds, and quantitative stochastic guarantees—each paired with an explicit sharpness witness or impossibility wall.
+United in [`ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean), these seven pillars deliver constructive policy synthesis, strategic equilibrium extraction, reflective timing thresholds, and quantitative stochastic guarantees—each paired with an explicit sharpness witness or impossibility wall.
 
 | # | Pillar Module | Decls / Thms | Axioms | Core Constructive Theorem & Exact Hypotheses | Sharp Threshold / Impossibility Wall & Scope Caveat |
 |---|---|---:|---:|---|---|

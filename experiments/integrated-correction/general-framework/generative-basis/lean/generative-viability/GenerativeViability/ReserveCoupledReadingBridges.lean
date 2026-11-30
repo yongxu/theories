@@ -22,7 +22,7 @@ Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.Re
      `ReserveCoupledReading.scale_disturbance_breaks_headroom`.
 
 2. **Gap 3-L3 (`l3FlowSpec`, `l3_parametric_commuting_vs_pauli_wall`,
-   `l3_introspection_disturbance_vs_commuting_widening`):**
+   `l3_noncommuting_measurement_disturbs_commuting_widens`):**
    - Instantiates `l3FlowSpec : OrderedFlowSpec ℝ` with `subalgebraHeadroom`, `Module.finrank ℂ A`,
      and `maxDisturbDraw`.
    - Under commuting observables (`[P k, M] = 0`), `maxDisturbDraw = 0` via
@@ -559,7 +559,7 @@ theorem l3_parametric_commuting_vs_pauli_wall
   exact ⟨hZ.1, hZ.2.2.1, hZ.2.2.2.2, hInc.2.2.1, hBrk.1, hBrk.2.1, hBrk.2.2,
     hCommZX, pauli_xz_noncommuting, pauli_xz_no_joint_povm⟩
 
-theorem l3_introspection_disturbance_vs_commuting_widening
+theorem l3_noncommuting_measurement_disturbs_commuting_widens
     {Rem : Type} (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ))
     (resp : Bool → Rem) (states2 : List (DensityState (Fin 2)))
     (remDebit2 : DensityState (Fin 2) → Rem → ℕ)
@@ -1377,7 +1377,7 @@ theorem reserveCoupledReading_cross_layer_witnesses
     fun M α hα =>
       match refined_macro_kernel_certifies_viability.2.2.1 M α hα with
       | ⟨u, hu, _⟩ => ⟨u, hu⟩
-  have hL3 := l3_introspection_disturbance_vs_commuting_widening
+  have hL3 := l3_noncommuting_measurement_disturbs_commuting_widens
     A_probe (fun b => b) [plusState] (fun _ _ => 0) [plusState] (.head _) 1 (by decide)
   have hFw := (reserveCoupledReading_evaluative_firewall () () (fun _ _ => False)
     ⟨(), (), fun h => h⟩ 0 1 1).2.1
