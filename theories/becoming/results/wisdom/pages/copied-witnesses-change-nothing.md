@@ -10,11 +10,27 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 7 | 7 | 4 | 6 | 0 | 3 | 4 | 0 | 3 of 7 |
+| 7 | 7 | 4 | 6 | 0 | 4 | 3 | 0 | 3 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where the sayings meet it
+
+### English (`eng`)
+
+#### ai-alignment/selection-on-cognition
+
+- <span lang="eng-Latn">an organizational label alone is inadequate.</span>  
+  theories/alignment-selection-on-cognition/README.md, Claims 168, 195; How the capture reaches the machine, 2026-10-02 note · crosswalk cx-asc-independent-examiner, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-independent-examiner`, independent line 42
+  - **scope** (read under the wisdom `w-judging-together`, of which this law is a case): A label alone does not secure independence: a roster's readiness follows its members' causes of failure, not their names, and a witness copying one already on the roster changes nothing. — The five axes, standing and power to act, and independence of provenance as the condition for AI on the oversight side. Exactness and a certificate, with faithful reviewers as a premise. Version 2 re-read: step 4 — The inadequacy of a label states the negative half of the independence claim and leaves out the positive criterion for readiness. Version 4 re-read: step 3, scope → divergence. The shared-cause and copied-witness results prove that labels alone cannot establish independence. The examiner's sentence also requires independent access and power to trigger corrective action, which neither result confers. Round 6's blind reader (r-ws-second-reader-round-6-2026-11-30): scope, step 4; taken. The saying is the last clause of its sentence. Restricted to rosters whose members fail by formulas over causes, it says a label does not by itself secure readiness, a negated universal that the computed case (three names kept, two under one cause, not ready) entails; that case is a theorem, the formulas over causes the premise. The demand before it (independence in failure mode, funding, data, access and power to correct) is another clause, not this saying; the version-4 re-read judged that clause. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30; round-6 blind reader r-ws-second-reader-round-6-2026-11-30)
+  - relation adopted from the second reader by the link's owner (Read in its sentence (When Capability Outruns Correction): an 'independent' evaluator must be independent with respect to the relevant failure mode, funding incentives, test data, access and power to trigger correction; an organizational label alone is inadequate. The saying is the last clause. Step 1: the records' matter is which rosters of reviewers are ready, computed from root causes rather than names, and that an added copy changes nothing. The saying speaks to it: a name does not make independence. Step 2: restricted to rosters whose members fail by formulas over root causes, the saying says a label does not by itself secure independence (readiness). That is a negated universal, met by one case; 'organizational' names which label. Step 3: the first record's statement entails it: readiness follows causes, not names, and its computed case keeps all three names with two reviewers under one cause and the roster not ready. The second record adds a case: a witness copying one already on the roster leaves the certificate unchanged. This is not a premise restated: the premise gives formulas over causes, and the unready three-name roster is the computed case. Step 4: the saying does not carry the certificate's soundness, readiness as separated envelopes, the merger and repair cases, or the copying law. One-way: scope. The demand before it (independence in funding, data, access and power) is outside both the packeted saying and these laws.)
+
+#### cybernetics/community-swarms
+
+- <span lang="eng-Latn">Agreement and implementation-shaped tests are not sufficient evidence of correctness.</span>  
+  theories/evolving-community-swarms/README.md, Counterexamples and limits; RESEARCH-AGENDA question 7; PLAN Parallel work during implementation · crosswalk cx-ecs-independent-verification, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-ecs-independent-verification`, independent line 94
+  - **scope** (read under the wisdom `w-judging-together`, of which this law is a case): Agreeing agents are not independent evidence. — That agreement as such is not sufficient evidence: the account shows this for copies and shared causes, and says merely agreeing without copying is not shown. Then implementation-shaped tests as a specific failure, adversarial and contract-derived checks, and verification effort scaled to consequences. An exact readiness condition: nonempty bounds, every two leaving a reviewer working under both. Re-read under the defined relations (registry at 2fabada680): A test sharing an implementation's mistake illustrates why agreement can fail as evidence, with nothing beyond that failure and no claim to characterize when a full roster is ready. Version 4 re-read: step 4, scope unchanged. Copies add no evidence and two agreeing reviewers can share the very fault under test. These witnesses defeat sufficiency of agreement alone without the saying yielding the full readiness or inspection laws. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
+  - **checked** by a second reader
 
 ### Latin (`lat`)
 
@@ -30,25 +46,9 @@ custodes?</span>
   - **scope**: The guards share an interest in keeping the misconduct quiet. — Exact duplicates of a witness with the same fault exposure add no certificate. Juvenal supplies a reason why supposedly separate guards might collude. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
 
-### English (`eng`)
-
-#### cybernetics/community-swarms
-
-- <span lang="eng-Latn">Agreement and implementation-shaped tests are not sufficient evidence of correctness.</span>  
-  theories/evolving-community-swarms/README.md, Counterexamples and limits; RESEARCH-AGENDA question 7; PLAN Parallel work during implementation · crosswalk cx-ecs-independent-verification, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-ecs-independent-verification`, independent line 94
-  - **scope** (read under the wisdom `w-judging-together`, of which this law is a case): Agreeing agents are not independent evidence. — That agreement as such is not sufficient evidence: the account shows this for copies and shared causes, and says merely agreeing without copying is not shown. Then implementation-shaped tests as a specific failure, adversarial and contract-derived checks, and verification effort scaled to consequences. An exact readiness condition: nonempty bounds, every two leaving a reviewer working under both. Re-read under the defined relations (registry at 2fabada680): A test sharing an implementation's mistake illustrates why agreement can fail as evidence, with nothing beyond that failure and no claim to characterize when a full roster is ready. Version 4 re-read: step 4, scope unchanged. Copies add no evidence and two agreeing reviewers can share the very fault under test. These witnesses defeat sufficiency of agreement alone without the saying yielding the full readiness or inspection laws. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
-  - **checked** by a second reader
-
 ## Where they diverge from it or read it contrary
 
 ### English (`eng`)
-
-#### ai-alignment/selection-on-cognition
-
-- <span lang="eng-Latn">an organizational label alone is inadequate.</span>  
-  theories/alignment-selection-on-cognition/README.md, Claims 168, 195; How the capture reaches the machine, 2026-10-02 note · crosswalk cx-asc-independent-examiner, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-independent-examiner`, independent line 42
-  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Independence is by cause, not by label. — The five axes, standing and power to act, and independence of provenance as the condition for AI on the oversight side. Exactness and a certificate, with faithful reviewers as a premise. Version 2 re-read: step 4 — The inadequacy of a label states the negative half of the independence claim and leaves out the positive criterion for readiness. Version 4 re-read: step 3, scope → divergence. The shared-cause and copied-witness results prove that labels alone cannot establish independence. The examiner's sentence also requires independent access and power to trigger corrective action, which neither result confers. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
-  - second reader reads it as **scope** (disagree): Read in its sentence (When Capability Outruns Correction): an 'independent' evaluator must be independent with respect to the relevant failure mode, funding incentives, test data, access and power to trigger correction; an organizational label alone is inadequate. The saying is the last clause. Step 1: the records' matter is which rosters of reviewers are ready, computed from root causes rather than names, and that an added copy changes nothing. The saying speaks to it: a name does not make independence. Step 2: restricted to rosters whose members fail by formulas over root causes, the saying says a label does not by itself secure independence (readiness). That is a negated universal, met by one case; 'organizational' names which label. Step 3: the first record's statement entails it: readiness follows causes, not names, and its computed case keeps all three names with two reviewers under one cause and the roster not ready. The second record adds a case: a witness copying one already on the roster leaves the certificate unchanged. This is not a premise restated: the premise gives formulas over causes, and the unready three-name roster is the computed case. Step 4: the saying does not carry the certificate's soundness, readiness as separated envelopes, the merger and repair cases, or the copying law. One-way: scope. The demand before it (independence in funding, data, access and power) is outside both the packeted saying and these laws.
 
 #### ai-alignment/zhishan
 

@@ -50,6 +50,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Best skill under independent copying](best-skill-under-independent-copying.md) | 3 | 2 | 3 | 3 |
 | [Claims shown in context](claims-shown-in-context.md) | 3 | 2 | 3 | 9 |
 | [When readings in context glue, for parity](gluing-under-parity.md) | 3 | 2 | 3 | 3 |
+| [Over a horizon, optima hold the greatest renewal](horizon-optima-hold-the-greatest-renewal.md) | 3 | 2 | 3 | 3 |
 | [Counting one's own draw misses joint excess](own-count-misses-joint-excess.md) | 3 | 2 | 3 | 4 |
 | [Re-optimizing above a renewal ends it](re-optimizing-above-a-renewal-ends-it.md) | 3 | 2 | 3 | 3 |
 | [Support passed on by later gainers](support-passed-on.md) | 3 | 2 | 2 | 3 |
@@ -90,7 +91,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Acquired access selects learning encounters](encounter-selection-and-revision.md) | 2 | 1 | 1 | 2 |
 | [Every origin passes the gate](every-origin-passes-the-gate.md) | 2 | 1 | 1 | 2 |
 | [Groups whose conditions are coupled](groups-whose-conditions-are-coupled.md) | 2 | 1 | 2 | 2 |
-| [Over a horizon, optima hold the greatest renewal](horizon-optima-hold-the-greatest-renewal.md) | 2 | 1 | 2 | 2 |
 | [Joint continuation of local plans](joint-plan-composition.md) | 2 | 1 | 3 | 3 |
 | [Loss beyond a region](loss-beyond-a-region.md) | 2 | 1 | 1 | 2 |
 | [Supported finite correction and protective handoff](market-supported-finite-transition.md) | 2 | 1 | 2 | 2 |
@@ -155,7 +155,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Reading an answer through a summary: alike on merged states](reading-an-answer-through-a-summary.md) | 1 | 1 | 1 | 1 |
 | [Regulation from one side, beyond the gap, and locally](regulation-from-one-side-and-locally.md) | 1 | 1 | 1 | 2 |
 | [Renewal from an opening](renewal-from-an-opening.md) | 1 | 1 | 2 | 2 |
-| [Selection through a map of the alternatives](selection-through-a-model-of-the-options.md) | 1 | 1 | 1 | 1 |
 | [Separation loses exactly the relation](separation-loses-the-relation.md) | 1 | 1 | 1 | 1 |
 | [Several optimizers drain by their joint capacity](several-optimizers-drain-by-their-joint-capacity.md) | 1 | 1 | 1 | 1 |
 | [The move alone does not fix the outcome](the-move-alone-underdetermines.md) | 1 | 1 | 1 | 1 |
