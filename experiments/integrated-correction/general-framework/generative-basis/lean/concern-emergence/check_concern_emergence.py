@@ -124,8 +124,8 @@ EXPECTED_FROZEN_CORE_RECEIPT_SHA256 = EXPECTED_CORE_RECEIPT_SHA256
 # Only explicitly registered legacy bridge files living under `becoming/Becoming/`
 # outside Tier A `becoming-verification.json`, each required to be present on disk
 # and verified live against its pinned passed receipt (UTC + SHA-256 + live source hash).
-EXPECTED_FALLIBLE_INQUIRY_RECEIPT_UTC = "20261129T193104.698645Z"
-EXPECTED_FALLIBLE_INQUIRY_RECEIPT_SHA256 = "4dfe3518237e341afa3f00459b30c088a22825c865df5474e7d56699c56583f8"
+EXPECTED_FALLIBLE_INQUIRY_RECEIPT_UTC = "20261130T064036.288840Z"
+EXPECTED_FALLIBLE_INQUIRY_RECEIPT_SHA256 = "ee22e28efe85f7e4ec49bd9f4f27eb0832e1c18bd439fa2694a68ccf93a9059e"
 EXPECTED_FROZEN_CORE_BECOMING_TREE_AUDITED = 515
 FROZEN_CORE_LEGACY_BRIDGE_RECEIPTS: dict[str, tuple[str, Path]] = {
     "becoming/Becoming/FallibleInquiry.lean": (
