@@ -101,7 +101,7 @@ SCOPE = (
     "amplitude-damping non-recovery witness, Barnum-Knill bound barnum_knill_petz_bound & strict "
     "suboptimality witness, quantum chi2_1 Schur-complement DPI & traceNorm_sq_le_chi2, "
     "continuous_chi2_headroom_margin, classical_pinsker, classical_bayes_petz_recovery_bound, "
-    "kl_zero_exact_reversibility, kl_loss_margin_transfer, and oplax_paced_petz_summary; "
+    "kl_zero_exact_reversibility, and kl_loss_margin_transfer; "
     "(6) QuantumCommutativeBridge (R4): diagState_traceDist_eq_tvDist, diagState_chi2_eq_pearson, "
     "kernelToKraus_apply_diag, petz_specializes_to_bayes, diagonal_state_obeys_chsh_two, "
     "and commutative_subalgebra_induced_openComponent."
