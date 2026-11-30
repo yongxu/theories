@@ -8,9 +8,9 @@
 
 任一确定之律下，行程相会是等价关系，其类为势；行程达其势中每一复返之构形，故构形有限时每势一个回环，在构形数之内入之。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 8 | 3 | 7 | 0 | 0 | 8 | 1 | 2 of 9 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 8 | 3 | 7 | 0 | 0 | 0 | 8 | 1 | 2 of 9 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

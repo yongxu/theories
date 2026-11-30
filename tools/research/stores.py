@@ -59,6 +59,8 @@ STORES = (
           'wisdom or system', 'record', strict_skips=True, owner='field:owner'),
     Store('wisdom-checks', ('theories/becoming/results/wisdom/checks/*',), "a second reader's verdicts", 'pass',
           strict_skips=True, owner='field:owner'),
+    Store('wisdom-maps', ('theories/becoming/results/wisdom/maps/*.json',), "a law's map: the situations its laws tell apart",
+          'record', strict_skips=True, owner='field:owner'),
     Store('wisdom-registry', ('theories/becoming/results/wisdom/registry.json',), 'closed lists', 'record', strict_skips=True),
     # The work board (row NS, stage 1): one file per open row and per Queue clause; the page is a view of them
     # (tools/research/board.py). Links in every board file are written relative to the page's folder, _process/.

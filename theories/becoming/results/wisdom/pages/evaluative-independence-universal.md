@@ -8,9 +8,9 @@
 
 满足且参数独立的定律推出目标当且仅当目标对所有参数成立（包含参数独立三项反例及耦合/范围两项反例）；贯通有限窗短视、帕累托与置换不变配对预序、Specker 三角语境、观测因子化耦合策略与六阶宽度为二的预序见证。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 63 | 46 | 12 | 28 | 0 | 1 | 25 | 38 | 15 of 64 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 63 | 46 | 12 | 28 | 0 | 1 | 0 | 25 | 38 | 15 of 64 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

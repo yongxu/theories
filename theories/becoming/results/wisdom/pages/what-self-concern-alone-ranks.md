@@ -8,9 +8,9 @@
 
 把每个增加其自身延续的扩大都排得更高的次序，恰在另一条进程不保住任何超出者时，把增加其延续的进程排在上面；所以一切所需者的终结从每个立场都被排在下面。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 1 | 0 | 2 | 0 | 0 | 1 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 1 | 1 | 0 | 2 | 0 | 0 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

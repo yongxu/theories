@@ -8,9 +8,9 @@
 
 可满足而只读动力之陈述不排除任何对手，有立场与形成处亦不推出延续之条件。对手恰是某处缺意义；一前提排除一切对手恰当其推出无处缺意义，每处意义已定处即为条件。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 19 | 15 | 5 | 13 | 0 | 0 | 10 | 10 | 5 of 20 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 19 | 15 | 5 | 13 | 0 | 0 | 0 | 10 | 10 | 5 of 20 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

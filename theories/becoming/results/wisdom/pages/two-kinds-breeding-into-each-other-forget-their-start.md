@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/two-kinds-breeding-into-each-other-forget-their-start.md), recorded-checked). Where each carrier and each other leave fixed numbers of both kinds, every pair of courses has a cross gap within any share of its spread at a generation independent of the starts, exactly where the others leave carriers or the carriers leave none; one-way mutation is the case without return.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 1 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 2 | 2 | 0 | 0 | 0 | 2 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

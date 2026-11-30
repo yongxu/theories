@@ -8,9 +8,9 @@
 
 若在条件满足门槛期间，某类的汲取单独就超过给予该条件的全部，则连续 n 步汲取为正后，剩余存量加 n 至多等于这段开始时的存量，不论谁给予；自耗尽的期限起，凡在门槛上需要该条件的形成都不活跃。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 2 | 3 | 0 | 2 | 2 | 0 | 1 of 4 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 4 | 2 | 3 | 0 | 2 | 0 | 2 | 0 | 1 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

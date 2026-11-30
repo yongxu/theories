@@ -8,9 +8,9 @@
 
 语境中的诸读法（量子的亦然）组成一个世界；不依语境的描述恰在它们粘合处存在；所立与交换恰在流平衡处同样读出变化；算入其余时，任何水平序列都是交换的运行，每个世界亦然；在不变之下意义不停在边界上。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 4 | 2 | 3 | 0 | 0 | 5 | 0 | 1 of 5 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 4 | 2 | 3 | 0 | 0 | 0 | 5 | 0 | 1 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

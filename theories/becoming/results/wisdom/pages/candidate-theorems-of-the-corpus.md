@@ -8,9 +8,9 @@
 
 第一批 59 个文法之候选定理中，38 个对每个载体与关系成立，15 个只在前提下成立，3 个不成立，2 个归类有误，1 个不可表达；最常需要的前提是双重否定之稳定与无物自缘。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 3 | 3 | 0 | 2 | 2 | 0 | 1 of 4 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 4 | 3 | 3 | 0 | 2 | 0 | 2 | 0 | 1 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

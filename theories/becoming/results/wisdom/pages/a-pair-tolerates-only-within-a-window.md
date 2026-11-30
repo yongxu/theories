@@ -8,9 +8,9 @@
 
 在一对中，保持包含把一次扣留后恢复相互给出的一步律与回应恒定扣留者的一步律分开；至少两步的窗口两者皆成，并吸收窗口内稀疏的差错；没有窗口既吸收一次差错、又回应一个从不连续两次出错的形成。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 0 | 3 | 0 | 2 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 2 | 3 | 0 | 0 | 0 | 3 | 0 | 2 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

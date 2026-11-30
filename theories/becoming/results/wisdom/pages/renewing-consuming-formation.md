@@ -8,9 +8,9 @@
 
 更新率只保持或下降，在压力不超过它时保持、在压力超过时（若为正）下降，则在其内的形成每一步都有所形成并保持容量；持续超出当前更新率的形成，连同共享其条件者，总量有界并至一定时刻止息。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 2 | 0 | 0 | 3 | 0 | 1 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 2 | 2 | 0 | 0 | 0 | 3 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

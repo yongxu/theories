@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/endogenous-order-scope-coevolution-and-nash.md), recorded-checked). EndogenousOrder (L2, 0 axioms) proves online OrderUpdater convergence and three structural limits, bridges dynamic ScopeMode switching to substrate-coupled SelectionLevels/GroupEnding persistence, derives Web/Flow course-menu Nash obstruction and gate restoration, and closes the firewall.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | 6 | 1 | 2 | 0 | 4 | 2 | 0 | 0 of 6 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 6 | 1 | 2 | 0 | 4 | 0 | 2 | 0 | 0 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

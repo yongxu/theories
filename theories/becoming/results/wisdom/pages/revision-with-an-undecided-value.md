@@ -8,9 +8,9 @@
 
 有一个低于真与假的未定值时，只彼此言说的 N 个句子从全未定起的修正，在 N 步内停于最小不动点，此界确切。二值修正没有不动点时，每个不动点留下一个未定的句子。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | 5 | 2 | 3 | 0 | 4 | 2 | 0 | 0 of 6 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 5 | 2 | 3 | 0 | 4 | 0 | 2 | 0 | 0 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

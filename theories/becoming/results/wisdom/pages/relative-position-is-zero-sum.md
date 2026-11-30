@@ -8,9 +8,9 @@
 
 一个部分相对其余部分的位置按计数是零和的：它升即其余部分之和降，不论各量如何变化。联合超出的竞逐经由一个部分对条件的依赖、而非其位置终结它；领先者若不如此依赖，则可延续。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 14 | 11 | 6 | 10 | 0 | 7 | 7 | 0 | 3 of 14 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 14 | 11 | 6 | 10 | 0 | 7 | 0 | 7 | 0 | 3 of 14 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

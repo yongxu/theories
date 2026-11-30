@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/non-possessive-support.md), recorded-checked). In L1 (zero axioms), duty-cycle care cones avoid burnout, enabling care splits from possessive capture on exit, plurality beats assimilation, and a symmetric gate absorbs bounded vulnerability. An arithmetic capacity threshold and reused free-energy (L2) and Pauli (L3) facts stand beside them.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 4 | 2 | 3 | 1 | 0 | 4 | 0 | 0 of 5 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 4 | 2 | 3 | 1 | 0 | 0 | 4 | 0 | 0 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/when-an-older-reading-helps.md), recorded-checked). On a natural ramp of slope d with independent fair noise ±e, the mean of w consecutive readings has mean squared error [d(w−1)/2]² + e²/w. Some equal window beats the newest exactly when d² < 2e². For e > 0, weights [d²+1,1] on the newest and preceding readings beat the newest alone.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

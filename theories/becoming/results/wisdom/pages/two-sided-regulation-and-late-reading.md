@@ -8,9 +8,9 @@
 
 两侧相反且在距离之内（恰是不越过）时，水平定于 m；迟 l 步读时，每个规则所需之带至少宽 2(l+1)d，迟返恰保此带；迟读的阈值调节，自带下保持的每个起点，恰在 a + (l+1)M ≤ b + 1 时定于带内。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 17 | 14 | 3 | 12 | 0 | 11 | 7 | 0 | 3 of 18 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 17 | 14 | 3 | 12 | 0 | 11 | 0 | 7 | 0 | 3 of 18 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

@@ -8,9 +8,9 @@
 
 执行一任务者，乃执行之部分之一区域，每次交付皆终于其中，或全程持守，或仅终时复得。各交付持守或复得他者所用者时合成成立，某交付改变其任务所未列者时可失败。交付所带者为全部可能之包含，而非扩大。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 2 | 1 | 3 | 0 | 2 | 1 | 2 | 1 of 5 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 2 | 1 | 3 | 0 | 2 | 0 | 1 | 2 | 1 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
