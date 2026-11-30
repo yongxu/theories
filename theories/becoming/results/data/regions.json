@@ -3506,6 +3506,11 @@
       "base": "general",
       "note": "InternalModelSufficiency: a regulator carrying a model along its own orbit holds what it senses (row MP4 imp2, 03)"
     },
+    "a-finite-record-fixes-the-readings-of-a-held-regulator-with-listed-parts": {
+      "region": "knowing",
+      "base": "general",
+      "note": "ListedReadings: a finite record fixes the readings of a held regulator with listed parts (row MP12, 03)"
+    },
     "a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes": {
       "region": "knowing",
       "base": "periphery",
@@ -6623,6 +6628,11 @@
       "region": "knowing",
       "base": "general",
       "note": "From a matching sensor and world, a model that commutes with the world step and keeps the next sensor fixed on the reached frozen orbit gives holding and decodes the world from step zero (row MP4 imp2, 03)"
+    },
+    "Becoming.ListedReadings": {
+      "region": "knowing",
+      "base": "general",
+      "note": "ListedReadings: orbits in lists of lengths m and n agree forever once their readings agree before m + n - 1, and two held regulators with listed parts are fixed from step one by p + q - 1 readings (row MP12, 03)"
     },
     "Becoming.ConleyListed": {
       "region": "map",
