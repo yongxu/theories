@@ -136,11 +136,13 @@
 
 | Tier +1 谓词 | 模型 A：经典 `L2`（`ClassicalL2.lean`） | 模型 B：量子 `L3`（`QuantumL3.lean`） | 精确适用范围与边界说明 |
 |---|---|---|---|
-| **1. 效应联合相容性**（`JointEffectCompatible`） | **普遍成立**（`l2_all_effects_joint_compatible`） | **在 Pauli `Z, X` 上破裂**（`l3_pauli_not_joint_effect_compatible`，归约至 `pauli_xz_no_joint_povm`） | `Effect B` 上的无矩阵四结果正边缘表 |
+| **1. 效应联合相容性**（`JointEffectCompatible`） | **普遍成立**（`l2_all_effects_joint_compatible`） | **在 Pauli `Z, X` 上破裂**（`l3_pauli_not_joint_effect_compatible`：联合表即四个半正定矩阵组成的表，`jointEffectCompatible_iff_psd_table`，而这样的表不存在，`pauli_xz_no_joint_povm`） | `Effect B` 上的无矩阵四结果正边缘表 |
 | **2. 非扰动仪器**（`InstrumentNonDisturbing`） | **对经典投影读出成立**（`l2_projective_instrument_nondisturbing`，即 `classicalReadoutInstrument obs`） | **在 `pauliZLudersInstrument` 上破裂**（`l3_pauliZ_instrument_disturbs`；`plusState` 的 `X` 效应由 `1` 降至 `1/2`） | 仅针对*投影读出*仪器，**不涵盖**任意改写状态的经典仪器 |
 | **3. Bell–CHSH 局域性**（`CHSHBounded`，`\|CHSH\| ≤ 2`） | **对一切态成立**（`l2_bipartite_chsh_bounded`，Dirac 乘积态凸组合） | **在 `QuantumSeparable` 上成立；全局破裂**（`l3_chsh_separable_vs_entangled`） | 取一组固定的可观测量时，`bellPhiPlus` 的 CHSH 值为 **`2√2`**，大于 `2`（`bell_chsh_eq_two_sqrt_two`）；对一切模型已证的上界是 `≤ 4`（`chsh_le_four`），量子上界 `2√2` 未证 |
 | **4. 态广播性**（`StateBroadcastable`） | 对角复制可广播任意经典态 | 对每一对对易密度矩阵，都可在其共同本征基中构造同时广播两者的 Kraus 信道 | 对调非正交纯态的两种混合权重（1/3 与 2/3）得到一对不可共同广播的忠实量子比特态。两者的行列式均为 1/9。对于任意混合态对，广播是否必然要求对易，仍待形式证明。 |
 | **向下还原与局域暗耗** | 精确 `ℓ¹` 范数与 `tvDist`（`classical_baseNorm_eq_l1`、`classical_baseDist_eq_tvDist`） | 换位子暗耗盲区与子代数拓宽修复（`commutant_drain_blind_to_local`、`widening_subalgebra_heals_blindness`） | 对角嵌入 `diagEmbedChannel` 等距还原 `L2`（`l3_commutative_recovers_l2`：`baseNorm` 与 `traceDist = tvDist`） |
+
+`UniversalKernel` 的四个矩阵层谓词由证明项与上表四项相接：对效应矩阵，`JointPOVMCompatiblePair` 即 `JointEffectCompatible`（`jointPOVMCompatiblePair_iff_jointEffectCompatible`）；`ProjectiveNonDisturbing` 给出 Lüders 仪器 `ludersInstrument` 的 `InstrumentNonDisturbing`（`instrumentNonDisturbing_of_projectiveNonDisturbing`）；`CHSHBounded` 给出 `UniversalBellLocality`，只有这一方向，因后者只固定一组设置（`universalBellLocality_of_chshBounded`，经 `chshBounded_involutions`）；`UniversalBroadcastable` 即对一切态的 `StateBroadcastable`（`stateBroadcastable_iff_universalBroadcastable`）。因此其 Pauli-`Z` 扰动、可分态 Bell 界与量子比特不可克隆（`l3_no_cloning_zeroQubit_plusState`，`no_cloning_of_product_dist_expansion` 的一例）都是上表各格的调用；其 Pauli 联合测量破裂仍立于 `pauli_xz_no_joint_povm`，第 1 行的格调用它。
 
 <a id="13-跨尺度的组合"></a>
 
@@ -177,7 +179,7 @@
 | [`OperationalSpace/PureMarginalFactorization.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PureMarginalFactorization.lean) | `70` / `54` | 标准 `3` | `pure_both_marginals_eq_prod`, `l3_no_faithful_qubit_pair_broadcasting` | 交换权重所得的满秩态若经广播后保留两个边缘态，线性就迫使零态与加态也能同时广播。 |
 | [OperationalSpace/CommutingBroadcast.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean) | `8` / `6` | 标准 `3` | `commuting_density_joint_basis`, `commuting_density_broadcastable` | 对每个共同特征空间取正交基，测量后制备同一基矢的两个副本。 |
 | [`OperationalSpace/Models/ClassicalL2.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean) | `40` / `23` | 标准 `3` | `classical_baseNorm_eq_l1`、`classical_isSeparated`、`l2_kernel_tv_dpi_via_baseNorm` 及全部四项 `l2_*` Tier +1 定理 | `l2_projective_instrument_nondisturbing` 专指经典投影读出 `classicalReadoutInstrument obs` |
-| [`OperationalSpace/Models/QuantumL3.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean) | `62` / `41` | 标准 `3` | `quantum_baseNorm_eq_traceNormSplit`、`quantum_isSeparated`、`l3_kraus_traceDist_dpi_via_baseNorm`、全部四项 `l3_*` Tier +1 破裂、`l3_commutative_recovers_l2` | 初等厄米 Riesz 对偶 `rieszHerm`；`bellPhiPlus` 达到 `2√2`；`diagEmbedChannel` 等距 |
+| [`OperationalSpace/Models/QuantumL3.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean) | `75` / `52` | 标准 `3` | `quantum_baseNorm_eq_traceNormSplit`、`quantum_isSeparated`、`l3_kraus_traceDist_dpi_via_baseNorm`、`jointEffectCompatible_iff_psd_table`、`ludersInstrument`、`chshBounded_involutions`、`l3_no_cloning_zeroQubit_plusState`、全部四项 `l3_*` Tier +1 破裂、`l3_commutative_recovers_l2` | 初等厄米 Riesz 对偶 `rieszHerm`；`bellPhiPlus` 达到 `2√2`；`diagEmbedChannel` 等距 |
 
 ---
 
