@@ -1,0 +1,5 @@
+---
+item: SX2
+order: 82
+---
+| **SX2: the canonical map's §3.3 note at what rows SX and LJ prove** | Claude session ("Why are there layers", rows LJ and SX), 1 Dec; a Codex reader that did not write it (AI-written) | Claimed 1 Dec at [Ren's word](../sources/15-codex-theory-conversations/2026-11-30-prove-the-general-base-norm-statement.md) ("Yes, update §3.3"), after row SX closed. What it advances: a telling a person can follow. The note under §3.3's table (both languages) still says the general base-norm statement is not proved; rows SX and LJ now prove it in finite dimension for a dual-closed cone with bounded states, with the quantum model as a case. The record `joins-between-the-layers` says the same in a boundary and its next step: both brought to what is proved, its next step to the join of the core's absence of a global assignment with joint tables. No `.lean`; lands in a gap. | branch `claude/map33-note-20261201`, worktree `.claude/worktrees/map33-20261201` | rows SX, LJ → canonical map §3.3, the record |

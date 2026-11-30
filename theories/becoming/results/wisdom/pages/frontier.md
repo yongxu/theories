@@ -11,11 +11,11 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 | Relation | Links | Share |
 |---|---:|---:|
 | agreement | 46 | 5% |
-| scope | 205 | 20% |
-| situational | 12 | 1% |
-| divergence | 524 | 52% |
-| contrary-reading | 95 | 9% |
-| no-counterpart | 128 | 13% |
+| scope | 207 | 20% |
+| situational | 15 | 1% |
+| divergence | 527 | 52% |
+| contrary-reading | 94 | 9% |
+| no-counterpart | 122 | 12% |
 
 ## Each wisdom node: how much of it the laws prove
 
@@ -26,7 +26,7 @@ A wisdom node gathers sayings of many traditions on one matter, read against the
 | `w-passing-on` | 43 | 10 | 49 | 6 | 43 | 0 | 0 |
 | `w-judging-together` | 39 | 9 | 42 | 6 | 34 | 2 | 0 |
 | `w-ruin-and-time` | 35 | 8 | 36 | 7 | 26 | 1 | 0 |
-| `w-reversal` | 33 | 7 | 42 | 4 | 31 | 3 | 0 |
+| `w-reversal` | 33 | 7 | 43 | 4 | 31 | 2 | 0 |
 | `w-measure` | 26 | 8 | 26 | 2 | 21 | 0 | 3 |
 | `w-repair` | 25 | 9 | 28 | 2 | 23 | 0 | 2 |
 | `dt-ending-and-letting-go` | 8 | 4 | 10 | 0 | 10 | 0 | 0 |
@@ -39,30 +39,30 @@ Laws that many sayings bear on but most of which they say more than, or other th
 
 | Law | Links | Proved | Beside | Contrary |
 |---|---:|---:|---:|---:|
-| [evaluative-independence-universal](../../records/evaluative-independence-universal.md) | 64 | 1 | 25 | 38 |
+| [evaluative-independence-universal](../../records/evaluative-independence-universal.md) | 65 | 1 | 26 | 38 |
+| [organizational-rule-inheritance](../../records/organizational-rule-inheritance.md) | 26 | 5 | 21 | 0 |
 | [where-a-formations-acts-return](../../records/where-a-formations-acts-return.md) | 18 | 0 | 18 | 0 |
-| [organizational-rule-inheritance](../../records/organizational-rule-inheritance.md) | 22 | 5 | 17 | 0 |
-| [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 28 | 5 | 16 | 7 |
+| [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 27 | 5 | 15 | 7 |
 | [self-concern-through-dependence](../../records/self-concern-through-dependence.md) | 23 | 9 | 14 | 0 |
-| [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 13 | 2 |
+| [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 13 | 1 |
 | [seeking-boundary](../../records/seeking-boundary.md) | 14 | 1 | 11 | 0 |
-| [selection-through-couplings](../../records/selection-through-couplings.md) | 15 | 5 | 10 | 0 |
 | [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 20 | 0 | 10 | 10 |
 | [a-need-with-a-cap](../../records/a-need-with-a-cap.md) | 15 | 6 | 9 | 0 |
+| [selection-through-couplings](../../records/selection-through-couplings.md) | 14 | 5 | 9 | 0 |
 | [a-pattern-lasts-through-passing](../../records/a-pattern-lasts-through-passing.md) | 8 | 0 | 8 | 0 |
 | [a-pool-read-by-its-majority](../../records/a-pool-read-by-its-majority.md) | 8 | 0 | 8 | 0 |
 | [basins-of-a-determined-law](../../records/basins-of-a-determined-law.md) | 9 | 0 | 8 | 1 |
 | [learned-procedure-transmission](../../records/learned-procedure-transmission.md) | 8 | 0 | 8 | 0 |
 | [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) | 10 | 1 | 8 | 0 |
+| [relative-position-is-zero-sum](../../records/relative-position-is-zero-sum.md) | 15 | 7 | 8 | 0 |
 | [reviewers-count-by-independent-causes](../../records/reviewers-count-by-independent-causes.md) | 12 | 4 | 8 | 0 |
 | [supported-renewal-recovery](../../records/supported-renewal-recovery.md) | 12 | 4 | 8 | 0 |
-| [what-pooled-coupling-reaches](../../records/what-pooled-coupling-reaches.md) | 15 | 7 | 8 | 0 |
 | [giving-that-waits-on-giving](../../records/giving-that-waits-on-giving.md) | 10 | 3 | 7 | 0 |
-| [relative-position-is-zero-sum](../../records/relative-position-is-zero-sum.md) | 14 | 7 | 7 | 0 |
 | [stopping-at-a-peak-of-intake](../../records/stopping-at-a-peak-of-intake.md) | 7 | 0 | 7 | 0 |
-| [two-sided-regulation-and-late-reading](../../records/two-sided-regulation-and-late-reading.md) | 18 | 11 | 7 | 0 |
-| [what-taking-all-excludes](../../records/what-taking-all-excludes.md) | 8 | 1 | 7 | 0 |
-| [unceasing-generation-needs-renewal](../../records/unceasing-generation-needs-renewal.md) | 7 | 1 | 6 | 0 |
+| [what-pooled-coupling-reaches](../../records/what-pooled-coupling-reaches.md) | 14 | 7 | 7 | 0 |
+| [conditional-laws-of-the-corpus](../../records/conditional-laws-of-the-corpus.md) | 9 | 3 | 6 | 0 |
+| [two-sided-regulation-and-late-reading](../../records/two-sided-regulation-and-late-reading.md) | 17 | 11 | 6 | 0 |
+| [unity-of-readings](../../records/unity-of-readings.md) | 6 | 0 | 6 | 0 |
 | [a-loss-read-before-its-point-of-no-return](../../records/a-loss-read-before-its-point-of-no-return.md) | 10 | 5 | 5 | 0 |
 
 ## The laws' maps not yet whole
@@ -109,6 +109,7 @@ What the laws prove here, no saying in the store yet speaks to: a place to look 
 - [odd-jury-error](../../records/odd-jury-error.md) `even-jury-ties`: One stated case outside the odd-size premise: two judges, correct weight 2, error weight 1, a tie counted as an error (at least one error).
 - [odd-jury-error](../../records/odd-jury-error.md) `majority-cycle`: One stated profile: three voters with the strict rankings A>B>C, B>C>A and C>A>B over three alternatives.
 - [recurrence-without-premise](../../records/recurrence-without-premise.md) `counting-on-never-returns`: One law with no list of every configuration: counting on, n ↦ n + 1, on the whole numbers.
+- [what-demand-leaves-of-renewal](../../records/what-demand-leaves-of-renewal.md) `conserving-take`: Whole-number level x and reserve s, with whole-number demand and renewal. The take min(d(x), s + R(x)) becomes the next level. The next reserve is s + R(x) less that take.
 - [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `drawing-take-falls`: The reserve course model Reversal.course q M: it starts drawing at success zero with reserve M; while drawing, the take is the lesser of demand q(success) and reserve plus b = q(0), b entering reserve at each drawing step; success rises by the take, the reserve after is reserve + b − take, and drawing continues exactly while that reserve is positive; while released, release clears success to zero, adds one unit to reserve, and restarts drawing once the reserve reaches M. Demand rises strictly with success. Steps t and t + 1 are both drawing, and r(t) + 2b < 2a(t).
 - [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `request-exceeds-stock`: The reserve course model Reversal.course q M as in drawing-take-falls, demand rising strictly with success, steps t and t + 1 both drawing, and the request at t + 1 above what is available: r(t + 1) + b < q(s(t + 1)).
 - [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `uncleared-restart`: One course: the reserve course model with demand one above success, supply one per drawing step, capacity five, and the release refill 5 changed to keep accumulated success instead of clearing it.
@@ -126,12 +127,14 @@ Credited, not yet judged: what each saying says brings its outcome. Where its li
 - `s-chinese-hanshu-han-fire` ([evaluative-independence-universal](evaluative-independence-universal.md)): The generative order of the phases: wood generates fire, and Han follows Zhou, whose power was wood; therefore (故) Han holds the power of fire.
 - `s-greek-aristotle-slavery` ([evaluative-independence-universal](evaluative-independence-universal.md)): Nature, in the capacities: one who can belong to another and shares in reason so far as to perceive it but not to have it therefore (διό) belongs to another.
 - `s-greek-aristotle-empedocles-oxen` ([evolution-on-descent](evolution-on-descent.md)): How a thing is constituted: those not suitably constituted perished and still perish.
+- `s-abrahamic-eccl-recurring` ([recurrence-without-premise](recurrence-without-premise.md)): The speaker points to familiar recurring events in the world under the sun and gives no test for the return of every kind of occurrence.
 - `s-indian-manu-desire-fire` ([seeking-boundary](seeking-boundary.md)): Enjoying what is desired: the verse says enjoyment never stills desire (its second half, that desire grows by it like fire fed with ghee, is another claim, a mechanism the record leaves unmodelled).
 - `s-indian-yayati-fire` ([seeking-boundary](seeking-boundary.md)): Enjoying what is desired: Yayāti's line says enjoyment never stills desire (that desire grows by it like fire fed with ghee is the verse's second half, another claim; that he found it so after a thousand years is his recognition).
 - `s-european-ibsen-billing-majority-truth` (`w-judging-together`): The majority: that a view is held by the most is what gives it truth.
 - `s-european-ibsen-majority-never` (`w-judging-together`): The majority: being the many is what keeps it from being right. His speech grounds this in what the many are made of ('the stupid are the overwhelming majority').
 - `s-european-time-heals-quarrel` (`w-repair`): Time: the passing of time is what the proverb says heals every wound.
 - `s-chinese-extremes` (`w-reversal`): The extreme itself: a thing's having developed to its utmost (極) is what brings the turn to the opposite.
+- `s-chinese-mencius-order-disorder` (`w-reversal`): The sentence sets the world’s long past beside the succession of order and disorder. It names no cause of the succession.
 - `s-chinese-pi-image` (`w-reversal`): Obstruction's coming to its end (否終): its having run to its extreme is what topples it; the question 何可長也 adds that its length cannot last.
 - `s-chinese-pi-tai` (`w-reversal`): Obstruction's reaching its extreme (否极): the extreme itself is what brings flow (泰).
 - `s-chinese-pi-tai` (`w-reversal`): Obstruction's reaching its extreme (否极): the extreme itself is what brings flow (泰).
@@ -148,7 +151,7 @@ Credited, not yet judged: what each saying says brings its outcome. Where its li
 
 Each was searched for by meaning, in the map's words and the saying's; the pass's `absent` list says what was searched. Some are about what no dynamics law should speak to (a god, a sacrament); others are the queue for new Lean.
 
-### abrahamic (44)
+### abrahamic (42)
 
 - `s-abrahamic-rev-second-death` (abrahamic/christian/apocalyptic)
 - `s-abrahamic-augustine-loves` (abrahamic/christian/patristic)
@@ -169,9 +172,9 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 - `s-abrahamic-lev-ownership` (abrahamic/hebrew-bible/torah): וְהָאָרֶץ, לֹא תִמָּכֵר לִצְמִתֻת--כִּי-לִי, הָאָרֶץ:
 - `s-abrahamic-lev-servants` (abrahamic/hebrew-bible/torah)
 - `s-abrahamic-job-friends` (abrahamic/hebrew-bible/wisdom)
+- `s-abrahamic-job-without-cause` (abrahamic/hebrew-bible/wisdom): לְבַלְּע֥וֹ חִנָּֽם׃
 - `s-abrahamic-chron-josiah` (abrahamic/hebrew-bible/writings)
 - `s-abrahamic-ps-earth` (abrahamic/hebrew-bible/writings)
-- `s-abrahamic-non-deviation` (abrahamic/islamic/hadith): عَلَى ضَلاَلَةٍ وَيَدُ اللَّهِ مَعَ الْجَمَاعَةِ
 - `s-abrahamic-waqf` (abrahamic/islamic/hadith): إِنْ شِئْتَ حَبَسْتَ أَصْلَهَا، وَتَصَدَّقْتَ بِهَا
 - `s-abrahamic-taymiyya-fusus` (abrahamic/islamic/hanbali): ما تضمنه كتاب فصوص الحكم وما شاكله من الكلام
 - `s-abrahamic-khaldun-religious-call` (abrahamic/islamic/history)
@@ -182,14 +185,12 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 - `s-abrahamic-q-khalifa` (abrahamic/islamic/quran)
 - `s-abrahamic-q-multiplied` (abrahamic/islamic/quran)
 - `s-abrahamic-q-mutual-duty` (abrahamic/islamic/quran)
-- `s-abrahamic-q-recipients` (abrahamic/islamic/quran): وَفِي ٱلرِّقَابِ وَٱلۡغَٰرِمِينَ
 - `s-abrahamic-q-talion` (abrahamic/islamic/quran): وَٱلْعَيْنَ بِٱلْعَيْنِ
 - `s-abrahamic-q-trust` (abrahamic/islamic/quran)
 - `s-abrahamic-q-workmanship` (abrahamic/islamic/quran): ٱلَّذِىٓ أَحْسَنَ كُلَّ شَىْءٍ خَلَقَهُۥ
 - `s-abrahamic-q112` (abrahamic/islamic/quran): قُلْ هُوَ ٱللَّهُ أَحَدٌ
-- `s-abrahamic-arabi-noah` (abrahamic/islamic/sufi): وإن قلت بالأمرين كنت مسدداً
 - `s-abrahamic-ghazali-renunciation` (abrahamic/islamic/sufi)
-- `s-abrahamic-unanimous-court` (abrahamic/rabbinic/bavli)
+- `s-abrahamic-guide-negative` (abrahamic/rabbinic/maimonidean)
 - `s-abrahamic-repentance` (abrahamic/rabbinic/maimonidean)
 - `s-abrahamic-avot-three` (abrahamic/rabbinic/mishnah): עַל הַתּוֹרָה וְעַל הָעֲבוֹדָה וְעַל גְּמִילוּת חֲסָדִים
 - `s-abrahamic-gittin-prozbul` (abrahamic/rabbinic/mishnah)
@@ -202,19 +203,19 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 - `s-greek-diogenes-virtue-dissent` (greek/doxography)
 - `s-greek-epicurus-desires` (greek/epicurean)
 - `s-greek-epicurus-honour` (greek/epicurean)
-- `s-greek-polybius-program` (greek/historiography/polybian)
-- `s-greek-thucydides-faction` (greek/historiography/thucydidean)
 - `s-greek-thucydides-melos-fall` (greek/historiography/thucydidean)
 - `s-greek-thucydides-melos-rejoinder` (greek/historiography/thucydidean)
 - `s-greek-aphorisms-fourteen-day-crisis` (greek/medicine/hippocratic): κρίνεται ἐν τεσσαρεσκαίδεκα ἡμέρῃσιν
 - `s-greek-aphorisms-fourth-and-seventh-days` (greek/medicine/hippocratic): τῶν ἑπτὰ ἡ τετάρτη ἐπίδηλος
 - `s-greek-epidemics-antiphon-crisis` (greek/medicine/hippocratic)
-- `s-greek-aristotle-city-size` (greek/peripatetic)
+- `s-greek-aristotle-common-property` (greek/peripatetic)
 - `s-greek-aristotle-deliberation-rank` (greek/peripatetic)
 - `s-greek-aristotle-few-friends` (greek/peripatetic)
 - `s-greek-aristotle-friend-existing` (greek/peripatetic)
 - `s-greek-aristotle-friends-good` (greek/peripatetic)
 - `s-greek-aristotle-ignorance` (greek/peripatetic)
+- `s-greek-aristotle-primary-substance` (greek/peripatetic)
+- `s-greek-aristotle-relative` (greek/peripatetic)
 - `s-greek-aristotle-slave-as-friend` (greek/peripatetic)
 - `s-greek-plato-virtue-inquiry` (greek/platonic): ἐπιχειρῶν ἀποδεῖξαι
 - `s-greek-heraclitus-b114` (greek/presocratic/heraclitean): θείου
@@ -237,51 +238,29 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 - `s-indian-rv-order-rule` (indian/vedic/rigveda): ṛtena viśvam bhuvanaṃ vi rājathaḥ
 - `s-indian-rv-origin-overseer` (indian/vedic/rigveda): so aṅga veda yadi vā naveda
 
-### buddhist (10)
+### buddhist (11)
 
 - `s-buddhist-agama-three-cravings` (buddhist/agama/samyukta): 彼云何為愛？謂三愛——欲愛、色愛、無色愛。
 - `s-buddhist-yaoshan-peak-and-sea` (buddhist/chan): 有時高高峯頂立、 有時深深海底行
 - `s-buddhist-shinran-gift-of-entrusting` (buddhist/japan/jodo-shinshu): 弥陀如来回向の真実信心なり
 - `s-buddhist-shinran-vow-verse` (buddhist/japan/jodo-shinshu): 本願名号正定業 至心信楽願為因
-- `s-buddhist-convention-and-teaching` (buddhist/madhyamaka): vyavahāram anāśritya paramārtho na deśyate / paramārtham anāgamya nirvāṇaṃ nādhigamyate
 - `s-buddhist-four-predications` (buddhist/madhyamaka): śūnyam iti na vaktavyam aśūnyam iti vā bhavet / ubhayaṃ nobhayaṃ ceti prajñaptyarthaṃ tu k…
 - `s-buddhist-nirvana-and-samsara` (buddhist/madhyamaka): na saṃsārasya nirvāṇāt kiṃcid asti viśeṣaṇam / na nirvāṇasya saṃsārāt kiṃcid asti viśeṣaṇa…
+- `s-buddhist-no-thesis` (buddhist/madhyamaka): nāsti ca mama pratijñā tasmānnaivāsti me doṣaḥ
 - `s-buddhist-developing-the-path` (buddhist/pali/samyutta): ‘Taṁ kho panidaṁ dukkhanirodhagāminī paṭipadā ariyasaccaṁ bhāvetabban’ti me, bhikkhave, pu…
 - `s-buddhist-eightfold-middle-path` (buddhist/pali/samyutta): Ayameva ariyo aṭṭhaṅgiko maggo, seyyathidaṁ—sammādiṭṭhi sammāsaṅkappo sammāvācā sammākamma…
 - `s-buddhist-understanding-suffering` (buddhist/pali/samyutta): ‘Taṁ kho panidaṁ dukkhaṁ ariyasaccaṁ pariññeyyan’ti me, bhikkhave, pubbe …pe… udapādi.
+- `s-buddhist-store-consciousness` (buddhist/yogacara): tatrālayākhyaṃ vijñānaṃ vipākaḥ sarvabījakam
 
-### chinese (9)
+### chinese (7)
 
 - `s-chinese-mao-mugua-preface` (chinese/confucian/mao-poetics): 美齊桓公也。
 - `s-chinese-wangbi-laozi-48` (chinese/daoist/xuanxue/wang-bi): 务欲进其所能，益其所习。〉 为道日损。 〈务欲反虚无也。
-- `s-chinese-zuozhuan-fire-metal` (chinese/historiography/zuo-zhuan): 火胜金．故弗克．
-- `s-chinese-shijing-dang-mirror` (chinese/poetry/zhou-odes): 殷鑒不遠，在夏后之世。
 - `s-chinese-gu-yanwu-commoner` (chinese/political-thought/gu-yanwu): 保天下者，匹夫之賤與有責焉耳矣。
 - `s-chinese-gu-yanwu-local-power` (chinese/political-thought/gu-yanwu): 封建之失，其專在下；郡縣之失，其專在上。
 - `s-chinese-huang-ming-double-service` (chinese/political-thought/huang-zongxi): 未幾而里甲之值年者，雜役仍復紛然。
 - `s-chinese-huang-song-double-levy` (chinese/political-thought/huang-zongxi): 相沿至宋，未嘗減庸、調於租內，而復斂丁身錢米。後世安之，謂兩稅，租也；丁身，庸、調也；豈知其為重出之賦乎？
 - `s-chinese-guanzi-held-grain` (chinese/statecraft/qingzhong): 計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。
-
-### indigenous (4)
-
-- `s-indigenous-anishinaabe-living-well` (indigenous/anishinaabe)
-- `s-indigenous-macas-sumak-kawsay` (indigenous/kichwa/luis-macas)
-- `s-indigenous-umista-returned-belongings` (indigenous/kwakwakawakw)
-- `s-indigenous-wilson-relational-accountability` (indigenous/opaskwayak-cree)
-
-### japanese (4)
-
-- `s-japanese-baigan-better-cloth` (japanese/sekimon-shingaku): 外物の損をなし、心を養ふて利を得。
-- `s-japanese-baigan-merchant-and-stipend` (japanese/sekimon-shingaku): 商人の買（売）利は士の禄に同じ。
-- `s-japanese-engishiki-great-purification` (japanese/shinto/court-norito): 遺る罪は在らじと祓へ給ひ清め給ふ事を
-- `s-japanese-engishiki-seoritsuhime` (japanese/shinto/court-norito): 瀬織津比売と言ふ神大海原に持ち出でなむ
-
-### korean (4)
-
-- `s-korean-son-human-beings-are-heaven` (korean/cheondogyo): 人乃天
-- `s-korean-choe-serving-heaven` (korean/donghak): 內有神靈 外有氣化
-- `s-korean-choe-voice-and-heart` (korean/donghak): 吾心卽汝心也
-- `s-korean-iryeon-benefit-human-realm` (korean/foundation-narratives): 可以弘益人間
 
 ### science (4)
 
@@ -289,6 +268,24 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 - `s-science-hall-eligible-subsets` (science/mathematics/combinatorics)
 - `s-science-hunt-hormetic-lifespan-response` (science/physiology/hormesis): Low-dose plumbagin increases mean lifespan in C. elegans by stress hormesis.
 - `s-science-hunt-induced-stress-response` (science/physiology/hormesis): skn-1 activity is required for lifespan extension by low-dose plumbagin in C. elegans.
+
+### indigenous (3)
+
+- `s-indigenous-anishinaabe-living-well` (indigenous/anishinaabe)
+- `s-indigenous-macas-sumak-kawsay` (indigenous/kichwa/luis-macas)
+- `s-indigenous-wilson-relational-accountability` (indigenous/opaskwayak-cree)
+
+### japanese (3)
+
+- `s-japanese-baigan-merchant-and-stipend` (japanese/sekimon-shingaku): 商人の買（売）利は士の禄に同じ。
+- `s-japanese-engishiki-great-purification` (japanese/shinto/court-norito): 遺る罪は在らじと祓へ給ひ清め給ふ事を
+- `s-japanese-engishiki-seoritsuhime` (japanese/shinto/court-norito): 瀬織津比売と言ふ神大海原に持ち出でなむ
+
+### korean (3)
+
+- `s-korean-son-human-beings-are-heaven` (korean/cheondogyo): 人乃天
+- `s-korean-choe-serving-heaven` (korean/donghak): 內有神靈 外有氣化
+- `s-korean-choe-voice-and-heart` (korean/donghak): 吾心卽汝心也
 
 ### lineage (3)
 
