@@ -176,6 +176,32 @@ class IndexAndPages(unittest.TestCase):
             self.assertIn('not read by a second reader', text)
             self.assertIn('<span lang="lzh-Hant">天命靡常</span>', text)
 
+    def test_a_saying_read_under_a_wisdom_node_shows_on_each_case_law_page_and_two_links_do_not_cross(self):
+        with tempfile.TemporaryDirectory() as d:
+            rec = Path(d, 'theories', 'becoming', 'results', 'records')
+            rec.mkdir(parents=True)
+            for law in ('law-x', 'law-y'):
+                (rec / f'{law}.json').write_text(json.dumps({'id': law, 'title': {'en': law.upper()}, 'statement': {'en': 's'}}),
+                                                 encoding='utf-8')
+            a = Path(d, 'r-a')
+            jsonl(a / 'sayings.jsonl', [saying('s-chinese-n', '知足不辱')])
+            jsonl(a / 'links.jsonl', [
+                {'saying': 's-chinese-n', 'wisdom': 'w-measure', 'cases': ['law-x'], 'relation': 'scope', 'part': 'p1', 'note': 'n',
+                 'read_by': 'r', 'checked': False},
+                {'saying': 's-chinese-n', 'wisdom': 'w-measure', 'cases': ['law-y'], 'relation': 'divergence', 'part': 'p2', 'note': 'n',
+                 'read_by': 'r', 'checked': False}])
+            rep = wisdom.Report()
+            rows_by = wisdom.check_folders([str(a)], [], REG, d, rep)
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x', 'law-y'}, checks={})
+            self.assertEqual(conn.execute("SELECT law, relation FROM wisdom_law_link ORDER BY law").fetchall(),
+                             [('law-x', 'scope'), ('law-y', 'divergence')])
+            out = Path(d, 'pages')
+            self.assertEqual(wisdom.write_pages(str(out), conn, d), 2)
+            x = (out / 'law-x.md').read_text(encoding='utf-8')
+            self.assertIn('**scope** (read under the wisdom `w-measure`, of which this law is a case): p1', x)
+            self.assertNotIn('p2', x)
+
     def test_pages_behind_the_store_are_named(self):
         with tempfile.TemporaryDirectory() as d:
             conn = self.build(d)
@@ -185,6 +211,9 @@ class IndexAndPages(unittest.TestCase):
             (out / 'law-x.md').write_text('edited by hand\n', encoding='utf-8')
             (out / 'old-law.md').write_text('left over\n', encoding='utf-8')
             self.assertEqual(wisdom.pages_behind(conn, str(out), d), ['law-x.md', 'old-law.md'])
+            wisdom.write_pages(str(out), conn, d)
+            self.assertEqual(wisdom.pages_behind(conn, str(out), d), [])
+            self.assertFalse((out / 'old-law.md').exists())
 
     def test_contrary_page_lists_every_contrary_reading_by_its_law_with_where_it_fails(self):
         with tempfile.TemporaryDirectory() as d:

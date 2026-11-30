@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "reviewed_at_utc": "2026-11-30T09:43:11+00:00",
   "statement": {
     "en": "With unilateral moves and each member's own order, a better-response rule rests exactly at equilibria; a quantity at most B rising at each improving step brings a course to one within B minus its first value; on listed, Boolean-decided games a potential exists exactly where no improvement cycle is."
   },
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "en": "Where a quantity never falls along a better-response course from p, rises at each step that changes the profile, and is at most B along the course, the course is at an equilibrium at some step k at most B less its value at p, and at the same profile at every later step. The count is the kernel's bounded-rank chain; a generalized ordinal potential gives the quantity, and an exact potential is a generalized ordinal potential of the order read from pay. Under a potential at most B on every profile the course is at an equilibrium at step B + 1 (Training's law), and with decidable equality of profiles the slack bound is the stock law of marked runs.",
+      "en": "Where a quantity never falls along a better-response course from p, rises at each step that changes the profile, and is at most B along the course, the course is at an equilibrium at some step k at most B less its value at p, and at the same profile at every later step. The count is the kernel's bounded-rank chain; a generalized ordinal potential gives the quantity, and an exact potential is a generalized ordinal potential of the order read from utility. Under a potential at most B on every profile the course is at an equilibrium at step B + 1 (Training's law), and with decidable equality of profiles the slack bound is the stock law of marked runs.",
       "declarations": [
         "Becoming.Equilibria.GenOrdinalPotential",
         "Becoming.Equilibria.ExactPotential",
@@ -98,7 +98,7 @@
       "en": "On two menus, the pair game's equilibria at profiles on the menus are the pure Nash equilibria, and with one menu and one payoff the mutual best responses. Where each improvement from a profile on the menus raises a quantity at most B there, every better-response course from such a profile is at a pure Nash equilibrium within B less the quantity at the start, and stays there.",
       "declarations": [
         "Becoming.Equilibria.twoDev",
-        "Becoming.Equilibria.twoPay",
+        "Becoming.Equilibria.twoUtility",
         "Becoming.Equilibria.two_equilibrium_iff_pureNash",
         "Becoming.Equilibria.symm_equilibrium_iff_mutualBest",
         "Becoming.Equilibria.twoDev_menus",
@@ -109,10 +109,10 @@
     {
       "en": "Weights against which each chooser's two acts earn alike are a Nash equilibrium of the mixed earnings among the weights of the same totals. Every two-by-two game with natural-number payoffs has a pure Nash equilibrium, or positive weights for both choosers that are such an equilibrium. Every symmetric two-act game has a pure mutual best response, and a symmetric one, pure or mixed.",
       "declarations": [
-        "Becoming.Equilibria.mixPays",
+        "Becoming.Equilibria.mixUtility",
         "Becoming.Equilibria.ofTotal",
-        "Becoming.Equilibria.mixPays_of_indifferent",
-        "Becoming.Equilibria.mixPays_transpose",
+        "Becoming.Equilibria.mixUtility_of_indifferent",
+        "Becoming.Equilibria.mixUtility_transpose",
         "Becoming.Equilibria.best_against",
         "Becoming.Equilibria.mixed_nash_of_indifferent",
         "Becoming.Equilibria.mutualBest_of_indifferent",
@@ -398,7 +398,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean",
       "role": "proof",
-      "sha256": "829c31793f0e350186838541bd0f5a29af32cdddae4cfeb661933ad30ba319ae",
+      "sha256": "712b2cc4f4fa18098f50b03170249634d9706b701e3a47c55604bb068de1f3cb",
       "declarations": [
         "Becoming.Equilibria.localSearch_iff_betterResponse",
         "Becoming.Equilibria.BetterResponse.localSearch",
@@ -441,16 +441,16 @@
         "Becoming.Equilibria.jump_step",
         "Becoming.Equilibria.rule_iff_lpo",
         "Becoming.Equilibria.twoDev",
-        "Becoming.Equilibria.twoPay",
+        "Becoming.Equilibria.twoUtility",
         "Becoming.Equilibria.two_equilibrium_iff_pureNash",
         "Becoming.Equilibria.symm_equilibrium_iff_mutualBest",
         "Becoming.Equilibria.twoDev_menus",
         "Becoming.Equilibria.twoDev_orbit_on_menu",
         "Becoming.Equilibria.two_comes_to_pureNash",
-        "Becoming.Equilibria.mixPays",
+        "Becoming.Equilibria.mixUtility",
         "Becoming.Equilibria.ofTotal",
-        "Becoming.Equilibria.mixPays_of_indifferent",
-        "Becoming.Equilibria.mixPays_transpose",
+        "Becoming.Equilibria.mixUtility_of_indifferent",
+        "Becoming.Equilibria.mixUtility_transpose",
         "Becoming.Equilibria.best_against",
         "Becoming.Equilibria.mixed_nash_of_indifferent",
         "Becoming.Equilibria.mutualBest_of_indifferent",
@@ -486,7 +486,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Unilateral.lean",
       "role": "proof",
-      "sha256": "60b61a62679e15710a073c8e2a83880e6f03cbe4cc0bf05b2d96c0ffaad9b9d5",
+      "sha256": "ca93712c3f0fdf7d5aeed7be90529711abeec4d541ee23ac5c52600ec92bd4fd",
       "declarations": [
         "Becoming.Equilibria.Improves",
         "Becoming.Equilibria.Equilibrium",
@@ -502,7 +502,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
+      "sha256": "e2bd59c7587fc6584d012f27320a4074cc2a2a60c07eca00990c6d6526675a56",
       "declarations": []
     }
   ],
@@ -534,6 +534,9 @@
     },
     {
       "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    },
+    {
+      "en": "30 November 2026 (UTC). Row MP3: Equilibria's declarations named with a word of exchange take 'utility' (twoPay to twoUtility, mixPays to mixUtility, mixPays_of_indifferent to mixUtility_of_indifferent, mixPays_transpose to mixUtility_transpose; with them byPay to byUtility, the four games' pay to utility and RPS.mixPays₃ to RPS.mixUtility₃, which this record does not list). The declaration lists follow the names, and the second law's 'the order read from pay' reads 'from utility'. No statement changes but in its names; the proofs are rebound at the next core run. AI-written."
     }
   ],
   "text_versions": []

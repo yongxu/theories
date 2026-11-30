@@ -25,12 +25,13 @@
 {"name": "Becoming.«位根»", "uses": []}
 {"name": "Becoming.«住于细则住于粗»", "uses": ["Becoming.«粗化»"]}
 {"name": "Becoming.«住亡不并»", "uses": []}
+{"name": "Becoming.«保之及»", "uses": []}
 {"name": "Becoming.«分叉»", "uses": []}
 {"name": "Becoming.«则之传递»", "uses": []}
 {"name": "Becoming.«则之自反»", "uses": []}
 {"name": "Becoming.«及».brecOn", "uses": []}
 {"name": "Becoming.«及之传递»", "uses": []}
-{"name": "Becoming.«及之单调»", "uses": []}
+{"name": "Becoming.«及之单调»", "uses": ["Becoming.«保之及»"]}
 {"name": "Becoming.«及之首步»", "uses": []}
 {"name": "Becoming.«合有常则足以定核»", "uses": ["Becoming.«核之单调»", "Becoming.«类».refl", "Becoming.«类».symm", "Becoming.«类».trans", "Becoming.«类有常当且仅当含于核»"]}
 {"name": "Becoming.«同族».brecOn", "uses": []}

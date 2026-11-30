@@ -1,0 +1,169 @@
+{
+  "schema_version": 2,
+  "id": "loops-do-not-join-a-composition",
+  "title": {
+    "en": "Loops do not join a composition into one; a shared required condition gives a common feeder",
+    "zh": "环不使组合合一；共享所需条件则有共同的供给者"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T17:30:00+00:00",
+  "statement": {
+    "en": "Two pairs can meet the capacity form's premises at capacity one on every stretch of eight steps or more with disjoint feeding closures and no common feeder. Members of a nonempty list closed under feeding, all requiring one condition, balanced and falling less than the stretch, have a common feeder.",
+    "zh": "两对形成可在任何不短于八步的区间上满足容量为一时容量形式的前提，而供给闭包互不相交、无共同供给者。在有成员且供给下闭合的列表中，全体需要同一平衡且下降少于区间之条件的成员，有一个共同的供给者。"
+  },
+  "laws": [
+    {
+      "en": "An internal giver to a condition, found within a stretch, feeds at once every formation requiring the condition throughout the stretch.",
+      "zh": "在区间内找到的、给予某条件的内部给予者，同时供给全程需要该条件的每个形成。",
+      "declarations": [
+        "Becoming.WhatLasts.GivenFromWithin.common_feeder",
+        "Becoming.WhatLasts.GivenFromWithin.fedFrom"
+      ]
+    },
+    {
+      "en": "In a list closed under feeding with a member, where every member requires one condition at every step of a balanced stretch of positive total uptake across which the condition falls by less than the stretch's length, one member feeds every member and lies in each member's feeding closure.",
+      "zh": "在有成员且供给下闭合的列表中，若每个成员在平衡且总汲取为正的区间每一步都需要同一条件，而该条件在区间内的下降少于区间长度，则某成员供给每个成员，并在每个成员的供给闭包之中。",
+      "declarations": [
+        "Becoming.WhatLasts.shared_need_common_feeder"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Natural-number amounts and discrete steps; closure under feeding; every member requires the shared condition at every step of the stretch; balance and positive total uptake (by whatever takes part) on it over the stretch, across which it falls by less than the stretch's length; the list has a member.",
+      "zh": "自然数数量与离散的步；供给下闭合；每个成员在区间每一步都需要共享条件；该条件在区间内平衡，且参与者的总汲取为正，其下降少于区间长度；列表有成员。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "A common feeder is not mutual feeding: members fed from one source are not shown to feed each other; where all take part, require and give to the shared condition at one step, Flow.feeding_whole_of_common makes the closure whole.",
+      "zh": "共同的供给者并非相互供给：成员由同一来源供给，未证明彼此供给；每个形成都在同一步参与、需要并给予共享条件时，Flow.feeding_whole_of_common 使闭包成为整体。",
+      "kind": "scope"
+    },
+    {
+      "en": "Whether conditions chained by members sharing them pairwise join a whole list is not shown.",
+      "zh": "由成员两两共享而相连的条件是否使整个列表合一，未证明。",
+      "kind": "scope"
+    },
+    {
+      "en": "Reading a common feeder as 异非相离, different and not apart, is a reading on the map, not a theorem.",
+      "zh": "把共同的供给者读作“异非相离”，是地图上的解读，而非定理。",
+      "kind": "non-implication"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "detail": {
+        "en": "Two pairs, each member taking one unit of its own condition and giving one to its partner's at every step, meet the capacity form's premises at capacity one on every stretch of eight steps or more, yet no member of one pair lies in the feeding closure of a member of the other, and no formation feeds a member of each.",
+        "zh": "两对形成，每个成员每步取自身条件一单位、给伙伴条件一单位，在任何不短于八步的区间上满足容量为一时容量形式的前提，但一对的成员不在另一对成员的供给闭包之内，也无形成同时供给两对各一成员。"
+      },
+      "declarations": [
+        "Becoming.WhatLasts.two_pairs_last_apart",
+        "Becoming.WhatLasts.TwoPairs.pair_closed",
+        "Becoming.WhatLasts.TwoPairs.flow",
+        "Becoming.WhatLasts.TwoPairs.web"
+      ]
+    }
+  ],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "Scratch builds compiled Becoming.WhatLasts (104 theorems) with the modules it imports, all with empty axiom lists and no warnings; the environment audit of its generated constants admitted only the earlier structure injEq lemmas on propext. An independent read is folded in. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.WhatLasts（104 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。一次独立审读已采纳。回执与源码绑定留待下一班列车。"
+  },
+  "next_delta": {
+    "en": "Whether chains of shared conditions join a whole list; mutual feeding where only some members give to the shared condition (where all do at one step it is Flow.feeding_whole_of_common).",
+    "zh": "共享条件之链是否使整个列表合一；仅部分成员给予共享条件时的相互供给（全体在同一步给予时即 Flow.feeding_whole_of_common）。"
+  },
+  "correspondence": {
+    "en": "To read the theorem on a community or an economy, a reader must recognise closure under feeding, balance, and which members consume which conditions. Then, as a reading, parts that each renew themselves can persist side by side without joining, while parts that draw on one store beyond what it holds are fed by a common source. Against the reading: members recognised as sharing a consumed condition beyond its stock with no common giver would show a premise misrecognised.",
+    "zh": "要在一个群落或一个经济体上读出此定理，须认定供给下的闭合、平衡，以及哪些成员消耗哪些条件。此时作为解读：各自更新的部分可以并存而不合一，而从同一存储中汲取超过其所存的部分，则由共同的来源供给。反证此解读者：被认定共享一项所耗条件且超过其存量、却无共同给予者的成员，说明某前提被误认。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+  "aliases": [
+    "loops do not join",
+    "a shared need gives a common feeder",
+    "异非相离",
+    "Becoming.WhatLasts.shared_need_common_feeder",
+    "Becoming.WhatLasts.two_pairs_last_apart",
+    "Becoming.WhatLasts.GivenFromWithin.common_feeder",
+    "loops-do-not-join-a-composition-a-shared-need-does"
+  ],
+  "dependencies": [
+    {
+      "id": "what-lasts-is-fed-from-within-through-a-loop",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "shared_need_common_feeder calls givenFromWithin_of_stock_lt on the shared condition.",
+        "zh": "shared_need_common_feeder 在共享条件上调用 givenFromWithin_of_stock_lt。"
+      },
+      "interface": {
+        "output": {
+          "en": "A stretch longer than the starting level forces a give from within to the condition.",
+          "zh": "长于起始水平的区间迫使来自内部的、对该条件的给予。"
+        },
+        "input": {
+          "en": "Every member requires the shared condition at that step.",
+          "zh": "每个成员在该步都需要共享条件。"
+        },
+        "conditions": {
+          "en": "Closure, balance and positive uptake on the shared condition.",
+          "zh": "共享条件上的闭合、平衡与正的汲取。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "what-lasts-closes-loops-in-time",
+      "detail": {
+        "en": "Loops in time, which do not join a composition into one.",
+        "zh": "时间之环，它们不使组合合一。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "role": "proof",
+      "sha256": "26105950b383270a74ca9634b8a32d6ad6f1714fdcb5dd588556ad090ca4c9af",
+      "declarations": [
+        "Becoming.WhatLasts.GivenFromWithin.common_feeder",
+        "Becoming.WhatLasts.GivenFromWithin.fedFrom",
+        "Becoming.WhatLasts.shared_need_common_feeder",
+        "Becoming.WhatLasts.two_pairs_last_apart",
+        "Becoming.WhatLasts.TwoPairs.pair_closed",
+        "Becoming.WhatLasts.TwoPairs.flow",
+        "Becoming.WhatLasts.TwoPairs.web",
+        "Becoming.WhatLasts.TwoPairs.amounts"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "e2bd59c7587fc6584d012f27320a4074cc2a2a60c07eca00990c6d6526675a56",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.WhatLasts",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. At Ren's word \"Yes, please claim them. Keep pushing frontier.\", row EV23 answered the question row WAY2 raised: being reached from loops does not join a composition, two pairs lasting apart; a shared required condition gives a common feeder; an independent read strengthened the witness to disjoint closures and no common feeder.",
+      "zh": "2026年11月30日，依 Ren \"Yes, please claim them. Keep pushing frontier.\" 之言，EV23 回答了 WAY2 提出的问题：由环达及并不使组合合一，两对可分离而持续；共享的所需条件给出共同的供给者；一次独立审读把见证加强为供给闭包互不相交、无共同供给者。"
+    }
+  ]
+}

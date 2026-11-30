@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 of 1 |
+| 2 | 2 | 2 | 2 | 0 | 1 | 1 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -24,3 +24,14 @@ An independent line counts sayings that come from one another (translation, comm
   Pe-Pua and Protacio-Marcelino, Sikolohiyang Pilipino: A Legacy of Virgilio G. Enriquez, p. 56, Pakikisama vs. pakikipagkapwa, 2000; withheld (copyright), Asian Journal of Social Psychology 3, p. 56, English article; saying `s-southeast-asian-kapwa-outsider-and-insider`, independent line 760
   - **scope**: Inclusion of a stranger under a relation. — The theorem identifies what every closed region around a center must contain. The authors give a stranger the standing of a fellow person, even where acquaintance has yet to begin. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Pali (`pli`)
+
+#### buddhist/pali/samyutta
+
+- <span lang="pli-Latn">Tasmātiha, bhikkhave, yaṁ kiñci rūpaṁ atītānāgatapaccuppannaṁ ajjhattaṁ vā bahiddhā vā oḷārikaṁ vā sukhumaṁ vā hīnaṁ vā paṇītaṁ vā yaṁ dūre santike vā, sabbaṁ rūpaṁ: ‘netaṁ mama, nesohamasmi, na meso attā’ti evametaṁ yathābhūtaṁ sammappaññāya daṭṭhabbaṁ.</span>  
+  Saṁyutta Nikāya · Anattalakkhaṇasutta, SN 22.59 §7.1, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-appropriating-the-aggregates`, independent line 292
+  - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): Relinked at step 1: the line is of appropriation, not of what the dynamics leave open: no form, past, future or present, is to be seen as mine, as I, as my self. Its matter is the self's boundary (presupposition-scopes, laws 0 and 2: a boundary of a formation's self is any region holding it closed under the relation, from the closure to the whole). Step 2: it states none of that law and asserts a way of seeing and that no aggregate is self. Step 3: the law does not say any aggregate is self, so the line adds and denies nothing: divergence. Earlier kept as a contrary to the account's root, which is an offer, not a law. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
+  - relation adopted from the second reader by the link's owner (Seeing every aggregate as 'not mine, not I, not my self' is disidentification aimed at release, not the law's letting go of stale readings to keep pace with a moving course.)

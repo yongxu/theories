@@ -675,10 +675,10 @@ theorem LocalSearch.improving {near : Θ → Θ → Prop} {reward : Θ → Nat} 
     | .inr ⟨_, up⟩ => .inr up
 
 /-- **A local search is a better-response rule with one member**: the member's moves are the
-neighbourhood and its pay is the reward (`Equilibria.BetterResponse`, `Equilibria.byPay`). -/
+neighbourhood and its utility is the reward (`Equilibria.BetterResponse`, `Equilibria.byUtility`). -/
 theorem LocalSearch.betterResponse {near : Θ → Θ → Prop} {reward : Θ → Nat} {next : Θ → Θ}
     (search : LocalSearch near reward next) :
-    Equilibria.BetterResponse (fun (_ : Unit) => near) (Equilibria.byPay (fun _ => reward)) next :=
+    Equilibria.BetterResponse (fun (_ : Unit) => near) (Equilibria.byUtility (fun _ => reward)) next :=
   ⟨fun θ => match search.1 θ with
     | .inl same => .inl same
     | .inr ⟨neighbour, up⟩ => .inr ⟨(), neighbour, up⟩,

@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 1 | 0 | 0 | 3 | 0 | 0 of 3 |
+| 4 | 4 | 2 | 2 | 0 | 0 | 4 | 0 | 1 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -32,3 +32,12 @@ An independent line counts sayings that come from one another (translation, comm
   Saṁyutta Nikāya · Vibhaṅgasutta, SN 12.2 §14.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-ignorance-four-truths`, independent line 282
   - **divergence**: Ignorance as lacking knowledge of the truths. — The discourse specifies the content of ignorance. The map characterizes when seeking can come to rest with its target met. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader
+
+### Literary Chinese (`lzh`)
+
+#### chinese/daoist/laozi
+
+- <span lang="lzh-Hans">知足者富。</span>  
+  《老子》, 三十三，王弼本正文, late Warring States; stored, verbatim; saying `s-chinese-enough-rich`, independent line 71
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): The person who knows sufficiency is called rich. Chapter 03 reads 知足 through the condition for a seeker to rest with its target met. — The intake model supplies a criterion for a peak when the gains are specified. Version 4 re-read: step 1, then step 3, scope → divergence. The sentence supplies no dose, grade or intake comparison. Its subject is a seeker who finds what counts as enough. Chapter 03 reads 知足 as reaching a fixed state that meets the seeker's target. The law characterizes rest with the target met. 富 calls the person rich on account of that sufficiency, a valuation left open by the characterization. Law: stopping-at-a-peak-of-intake → seeking-boundary. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30 (agree); v4 re-read r-wd-v4-2026-11-30)
+  - **checked** by a second reader
