@@ -213,6 +213,24 @@ What came of it (AI-written; no Lean built, no board claim). The session read th
 
 The session's reading of what remains, not proved and changing no page: his doubt and the home's sentence do not differ on a fact. Both say an amount needs something supplied, what counts as one, as continuation needs its relation and class supplied. What differs is the telling: the home concedes the unit as not yet derived, and takes the class as given. Whether that sentence should be told otherwise is his to decide; no build settles it.
 
+## "let's explore whether amounts can be derived from relations"
+
+To the fork, after the section "Amount" above had been worked in the first session and the telling of amounts brought to "counted in a supplied unit", Ren wrote (before 16:30):
+
+> let's explore whether amounts can be derived from relations
+
+What the fork did (AI-written; scratch, one file, nothing built into the package, no board claim; read by an independent reader, Opus, read-only, before it was told to him, and the file's head rewritten to that read). It read the home first: chapter 01 §8.4 to §8.6, 08 §9 and the October design on balance under units. It did not read the first session's work of the same day on amounts until the reader pointed to it, and its first telling quoted "the root's second sort", which that work had retired at his word hours earlier.
+
+It then worked on the edge the record of `World.standing_not_read_up_to_unit` leaves open, "what conservation's equation fixes of the standings in worlds with exchange", on bare courses of numbers. `StepsLeft.lean` has 7 theorems and no axioms: a level that falls by equal takes to zero, with nothing given, stands with `k` steps left at `k` times the take (`steps_left`).
+
+**The reader's verdict, taken: the file adds little to the home, and its by-product, argued and not built, answers that open edge in the negative.**
+
+- `steps_left` is the equality case of the spine's stretch balance (`Prelude.balance_over_stretch_on` with `Regulation.total_steps_const`) and the zero-anchored ratio analogue of `ScaleTypes.equally_spaced_interval_unique`. Its count comes from the step index and the step at which zero is reached; its unit is the take. "Counting units" and "counting equal steps" are one way, not two.
+- `World.modelRelations` reads a take only by its sign within a step, and its order compares standings only, so it cannot say that two takes are equal. The file's first pair of courses (levels 3, 2, 0 with takes 1, 2; levels 4, 3, 0 with takes 1, 3), made into two Worlds in which one formation drains one condition and gives nothing, would be two balanced Worlds with exchange that agree on every selected relation and whose standings have no common factor. So on that selection a reading up to a unit fails on worlds with exchange too, and would still fail with every pairwise comparison of levels and takes added. This is argued by the reader from `UnreadStandings.lean`; no such Worlds are built.
+- What the steps reading needs, that two takes are equal, is a comparison of differences. It is kept at a finer unit and is not among the selected relations.
+
+So the home's sentence stands: amounts are counted in a supplied unit, represented and not derived. 08 §9's condition, counts fixed by relations independent of them, is not met by anything here.
+
 ## Where the checks are
 
 The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11), `Counted.lean` (16) and `RootJoins.lean` (5), each with its own build log, and the count in `edge-count/`, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. `UnitsCensus.lean` (9), with its build log, is there too and has no owner. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
