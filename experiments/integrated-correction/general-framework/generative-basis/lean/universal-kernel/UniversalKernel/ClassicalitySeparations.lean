@@ -15,10 +15,16 @@ already satisfy `CHSH ≤ 2` and single-state marginals admit product couplings)
    `pauli_xz_no_joint_povm` fails for `[X, Z] ≠ 0`). For effect matrices it is the matrix-free
    `OperationalSpace.JointEffectCompatible` (`jointPOVMCompatiblePair_iff_jointEffectCompatible`).
 2. **`ProjectiveNonDisturbing`:** Lüders projective instrument preserves all Hermitian observable
-   expectations (`luders_nondisturb_iff_commute` characterizes commutation iff non-disturbance,
-   refuted by `pauli_luders_disturbs_x`).
+   expectations (`luders_nondisturb_iff_commute` characterizes commutation iff non-disturbance).
+   It gives the matrix-free `OperationalSpace.InstrumentNonDisturbing` of
+   `ludersInstrument P hP` (`instrumentNonDisturbing_of_projectiveNonDisturbing`), so the Pauli-`Z`
+   break `l3_pauliZ_not_nondisturbing` is the contrapositive of
+   `OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs`.
 3. **`UniversalBellLocality`:** Every bipartite state in a state family obeys `|CHSH| ≤ 2`
    (holds for classical LHV & diagonal/separable states; violated by `bellPhiPlus` at `2√2 > 2`).
+   A family `CHSHBounded` in the operational composite obeys it
+   (`universalBellLocality_of_chshBounded`, one way: it fixes one setting), so the separable case
+   `l3_separable_bell_local` is a call of `l3_chsh_separable_vs_entangled`.
 4. **`UniversalBroadcastable`:** Admissible channel broadcasting every state with exact
    marginals (holds for every classical `FinDist U` via `pushforward (fun x => (x, x))`;
    refuted for `KrausChannel` cloning of non-orthogonal states `|0⟩⟨0|` and `|+⟩⟨+|` by a call of
@@ -101,12 +107,36 @@ theorem l3_nondisturb_iff_commutes {n κ : Type*} [Fintype n] [DecidableEq n] [F
       (∀ k, P k * B = B * P k) :=
   luders_nondisturb_iff_commute P hP B hB
 
+/-- **Projective non-disturbance gives instrument non-disturbance
+(`instrumentNonDisturbing_of_projectiveNonDisturbing`):** if `P`'s Lüders channel leaves every
+Hermitian expectation invariant, its operational instrument
+`OperationalSpace.Models.QuantumL3.ludersInstrument P hP` is
+`OperationalSpace.InstrumentNonDisturbing`: every effect is read through its Riesz matrix
+(`rieszHerm_eval`). The converse is recorded as open in the row NPF study note. -/
+theorem instrumentNonDisturbing_of_projectiveNonDisturbing {n κ : Type*} [Fintype n]
+    [DecidableEq n] [Fintype κ] [DecidableEq κ]
+    (P : κ → Matrix n n ℂ) (hP : IsOrthoProjFamily P) (h : ProjectiveNonDisturbing P hP) :
+    OperationalSpace.InstrumentNonDisturbing
+      (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace n)
+      (OperationalSpace.Models.QuantumL3.ludersInstrument P hP) := by
+  intro e s
+  change e.form ((OperationalSpace.Models.QuantumL3.ludersInstrument P hP).totalChannel.map s.val) =
+    e.form s.val
+  rw [OperationalSpace.Models.QuantumL3.rieszHerm_eval e.form,
+    OperationalSpace.Models.QuantumL3.rieszHerm_eval e.form s.val,
+    OperationalSpace.Models.QuantumL3.ludersInstrument_totalChannel_apply]
+  exact congrArg Complex.re
+    (h _ (OperationalSpace.Models.QuantumL3.rieszHerm_isHermitian e.form)
+      (OperationalSpace.Models.QuantumL3.stateToDensity s))
+
 /-- **Tier +1 Separation 2 (`l3_pauliZ_not_nondisturbing`):**
-Measurement of Pauli `Z` fails `ProjectiveNonDisturbing` on `pauliX`. -/
+Measurement of Pauli `Z` fails `ProjectiveNonDisturbing`: by
+`instrumentNonDisturbing_of_projectiveNonDisturbing`, the matrix-free
+`OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs`. -/
 theorem l3_pauliZ_not_nondisturbing :
-    ¬ ProjectiveNonDisturbing pauliZProj pauliZProj_isOrthoProjFamily := by
-  intro hND
-  exact pauli_luders_disturbs_x.2.2 (hND pauliX pauliX_isHermitian plusState)
+    ¬ ProjectiveNonDisturbing pauliZProj pauliZProj_isOrthoProjFamily := fun h =>
+  OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs
+    (instrumentNonDisturbing_of_projectiveNonDisturbing _ _ h)
 
 /-! ## Tier +1 Predicate 3: Universal Bell-CHSH ≤ 2 Locality -/
 
@@ -129,12 +159,25 @@ theorem l2_diagonal_bell_local :
   rintro _ ⟨p, rfl⟩
   exact (diagonal_state_obeys_chsh_two p bellPhiPlus).2.2.1
 
-/-- Even separable quantum states obey `UniversalBellLocality`. -/
+/-- **`CHSHBounded` gives `UniversalBellLocality` (`universalBellLocality_of_chshBounded`):**
+a state family `CHSHBounded` in `quantumBipartiteComposite (Fin 2) (Fin 2)` obeys
+`UniversalBellLocality` (a case of `OperationalSpace.Models.QuantumL3.chshBounded_involutions` at
+the standard CHSH involutions). One way only: `UniversalBellLocality` fixes one setting. -/
+theorem universalBellLocality_of_chshBounded (S : DensityState (Fin 2 × Fin 2) → Prop)
+    (h : OperationalSpace.CHSHBounded
+      (OperationalSpace.Models.QuantumL3.quantumBipartiteComposite (Fin 2) (Fin 2))
+      (fun s => S (OperationalSpace.Models.QuantumL3.stateToDensity s))) :
+    UniversalBellLocality S := fun _ hρ =>
+  OperationalSpace.Models.QuantumL3.chshBounded_involutions S h
+    chshA₀_involution chshA₁_involution chshB₀_involution chshB₁_involution hρ
+
+/-- Even separable quantum states obey `UniversalBellLocality`: a call of
+`universalBellLocality_of_chshBounded` with the separable half of
+`OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled`. -/
 theorem l3_separable_bell_local :
-    UniversalBellLocality IsSeparable := by
-  intro ρ hSep
-  exact isSeparable_chsh_le_two hSep
-    chshA₀_involution chshA₁_involution chshB₀_involution chshB₁_involution
+    UniversalBellLocality IsSeparable :=
+  universalBellLocality_of_chshBounded IsSeparable
+    OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled.1
 
 /-- **Tier +1 Separation 3 (`l3_full_quantum_violates_bell_local`):**
 Over all bipartite `DensityState (Fin 2 × Fin 2)`, `UniversalBellLocality` fails (`bellPhiPlus`
