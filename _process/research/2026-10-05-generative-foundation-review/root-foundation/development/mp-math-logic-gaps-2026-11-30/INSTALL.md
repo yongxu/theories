@@ -1,5 +1,7 @@
 # Row MP: what the batch does with this payload
 
+> **Branch `claude/math-logic-gaps-20261130-b`, above the frozen tip `6fed34f0e5`.** It adds one edit, at row PL's word: the landed record `unread-mass-and-singletons` names `FreeMass.half_given_blind`, which `FreeMass.unread_bit` now calls. Law 3 gains one sentence and the declaration, the FreeMass reference is read at the folded bytes, and the record gains a history note. Take this branch; it contains the frozen tip unchanged.
+
 *AI-written, 30 November 2026. The payload branch is `claude/math-logic-gaps-20261130`, cut at the train TR-30N tip `f76e223f1`, which already holds row WD's `ArrowAggregation` and row PL's `FreeMass`, `UnseenOnAverage` and `SurvivingDraws`. What the row proved is told in [README.md](README.md).*
 
 **On the branch already:**
