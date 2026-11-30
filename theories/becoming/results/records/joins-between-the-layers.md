@@ -35,7 +35,7 @@
 
 - Sure keeping is zero mass outside the guard in the law at each step. No measure on paths is built, and nothing is said of what must eventually happen, where probability one and every course differ.
 - The joint-table law of the square is proved on this model. No general theorem takes a family without a global assignment to a pair of effects without a joint table.
-- On a general base-norm space it is not shown that pairwise compatible effects make the state space a simplex. The statement on pairwise compatibility is proved in the quantum model and in one basis.
+- In the finite quantum model, every pair of effects has a joint table if and only if the index type has at most one element. For a family containing every computational-basis projector, every pair in the family has a joint table if and only if every member is diagonal in that basis. The record pairwise-tables-and-independent-generating-points characterizes when every pair of effects has a joint table on a finite-dimensional real base-norm space with a dual-closed positive cone and bounded states. Its characterization by equivalence to a finite classical model covers only finite dimension.
 - Classical models whose outcomes are random given the point are outside the statement: the readouts are deterministic and the same in every context.
 - **Counterexample:** Two kernels on two states with one support leave the guard in one step with probability one half and three quarters. (LayerJoins.support_forgets_amounts) [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean)
 - **Counterexample:** The projectors onto the first basis vector and onto the plus vector do not commute (LayerJoins.projZ0_mul_projXPlus_ne), and their effects have no joint table (OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean)
@@ -54,7 +54,7 @@ Canonical source: [LayerJoins.lean](../../../../experiments/integrated-correctio
 <a id="next--下一步"></a>
 ## Next
 
-Prove on a general base-norm space that pairwise compatible effects make the state space a simplex, and derive the two-level incompatibility theorem of the operator model from the commutation law.
+Beyond the square, seek a proof that if every pair of effects in a model has a joint table, then every finite family of effects in that model has one joint table for the whole family. Determine under what assumptions the absence of a single assignment consistent with every context forces some pair of effects to lack a joint table. Derive the operator model's two-level incompatibility theorem from the commutation law.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
