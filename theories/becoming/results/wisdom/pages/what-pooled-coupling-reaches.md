@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | 4 | 2 | 4 | 3 | 3 | 0 | 0 | 1 of 6 |
+| 7 | 5 | 2 | 5 | 3 | 3 | 1 | 0 | 1 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -54,4 +54,15 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   Ounvichit et al., Participatory Management Structure of Large-Scale People’s Irrigation System: The Case of the Soprong Muang Fai System, Northern Thailand, pp. 150–152, delegates, cross-checking and accountability, 2008; withheld (copyright), Soprong field study, Southeast Asian Studies 46(1); saying `s-southeast-asian-soprong-irrigation-delegates`, independent line 765
   - **agreement**: A locally visible difference can reach the joint planning meeting. — The pool gains a possible decision test if villages distinguish two situations the manager alone cannot. The field account identifies who brings and challenges each report. (read by WT-unopened (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### English (`eng`)
+
+#### lineage/theway
+
+- <span lang="eng-Latn">And plurality is not merely something that harmony must accommodate. It is what makes richer forms of harmony possible.</span>  
+  THEWAY.md, line 25, 27 November 2026; stored, verbatim; saying `s-lineage-theway-plurality-enables`, independent line 10
+  - **divergence**: It is what makes richer forms of harmony possible. — Step 1: the saying speaks to what difference among those who select together makes possible, the law's matter. Step 2: it states part of it: the selections through a pool are one member's exactly when whatever that member couples alike every member couples alike (law 5), so the pool has more than a member exactly where the members do not couple alike; where a list holds exactly the members and each coupling is decided, a pool separates exactly what some member separates (law 3). What remains is 'harmony' and 'richer forms', a notion no law defines and a ranking. Step 3: adds, denies nothing: divergence. First read as no-counterpart (as the first blind reader (Claude Opus, second-read/, version 2) also read it, both searching in the saying's words); then scope against the gathered node; the second independent reader (Claude Opus, second-read-2/, version 3 with step 1 as amended) read divergence, with only this law speaking to it. Taken. Limits the law's neighbours set on the saying: what adds is not being a copy and not failing together, which is independence and not difference of kind (odd-jury-error: independent votes of equal competence lower a majority's error, copies of the first do not; reviewers-count-by-independent-causes), and a pool can do worse than a member (a-pool-read-by-its-majority; arrow-aggregation; pooled models can lose availability in certificates-sound-and-available). (read by Claude (Fable 5.2), 30 Nov 2026; first read under version 2, searched again in the map's own words and re-read under version 3 of row WS's relation definitions (registry.json, e20cf05d58); set as two independent readers read it)
   - not read by a second reader

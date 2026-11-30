@@ -18,11 +18,11 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Generalization through a lumping](generalization-through-lumping.md) | 5 | 2 | 4 | 9 |
 | [Generation, keeping and degeneration at two grains](generation-and-degeneration-at-two-grains.md) | 5 | 2 | 4 | 5 |
 | [Relative position is zero-sum; a race ends those ahead only through their dependence](relative-position-is-zero-sum.md) | 5 | 2 | 3 | 7 |
+| [What pooled coupling reaches](what-pooled-coupling-reaches.md) | 5 | 2 | 5 | 7 |
 | [A need with a cap](a-need-with-a-cap.md) | 4 | 2 | 3 | 4 |
 | [A chooser reading what couples in, its rule read from the count of its choices](capture-by-counted-choices.md) | 4 | 2 | 4 | 8 |
 | [Revision with an undecided value](revision-with-an-undecided-value.md) | 4 | 2 | 2 | 5 |
 | [What giving that waits draws on](what-giving-that-waits-draws-on.md) | 4 | 2 | 3 | 4 |
-| [What pooled coupling reaches](what-pooled-coupling-reaches.md) | 4 | 2 | 4 | 6 |
 | [Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall](endogenous-order-scope-coevolution-and-nash.md) | 4 | 1 | 1 | 4 |
 | [On whom the loss falls](on-whom-the-loss-falls.md) | 4 | 1 | 1 | 4 |
 | [What would give an order meeting C on a listing](what-would-give-c.md) | 4 | 1 | 2 | 4 |
@@ -66,9 +66,11 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Where the possible grows](where-the-possible-grows.md) | 2 | 1 | 1 | 2 |
 | [A projection carrying a law](projection-carrying-a-law.md) | 1 | 2 | 2 | 3 |
 | [A code formed between formations](a-code-formed-between-formations.md) | 1 | 1 | 1 | 1 |
+| [A whole of every part, and a graded whole](a-whole-of-every-part.md) | 1 | 1 | 1 | 1 |
 | [Acquired goal revision enters a pending task](acquired-revision-of-pending-task.md) | 1 | 1 | 1 | 1 |
 | [Openness and the rest theorem](continued-change-needs-openness.md) | 1 | 1 | 1 | 1 |
 | [A continuing family cannot go unfed from beyond](continuing-self-fed-from-beyond.md) | 1 | 1 | 1 | 1 |
+| [Coupled webs: support across a web, and the cascade of ends](coupled-webs.md) | 1 | 1 | 1 | 1 |
 | [Division by exclusive footprints](division-by-exclusive-footprints.md) | 1 | 1 | 1 | 1 |
 | [Action forms scenes available for binding](enacted-scene-binding.md) | 1 | 1 | 1 | 2 |
 | [Widening on late tails, and what carries a widening](eventual-widening.md) | 1 | 1 | 1 | 1 |
@@ -81,6 +83,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What one move ensures, and covering of moves](one-move-covering.md) | 1 | 1 | 1 | 1 |
 | [Rule revision and actual generation with open forms](open-form-realization-under-revision.md) | 1 | 1 | 1 | 1 |
 | [Required organization under a strict comparison with improvement witnesses](organizational-formation-from-generative-comparison.md) | 1 | 1 | 1 | 1 |
+| [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](polynomial-dynamic-interfaces-and-coupled-laxity.md) | 1 | 1 | 1 | 1 |
 | [Precedence and its links](precedence-and-its-links.md) | 1 | 1 | 1 | 1 |
 | [Premise-recognition envelopes, graded-slack handoffs, and three-class refutability](premise-recognition-envelope-and-refutability.md) | 1 | 1 | 1 | 1 |
 | [Two scopes of the self's presupposition](presupposition-scopes.md) | 1 | 1 | 1 | 1 |
