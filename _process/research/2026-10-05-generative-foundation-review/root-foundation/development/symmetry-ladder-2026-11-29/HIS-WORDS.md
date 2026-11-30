@@ -33,3 +33,25 @@ Seventh message, after the third part's report and its three open questions:
 Eighth message, approving the first two phases of the plan for getting this right:
 
 > alright, we can start both, but let me be clear about one thing: a wrong statement can be two things, it can also mean that the prove is not at the end - so if you see this situations, instead of just "correct the name", push to the end, or at least, record them for later improvements
+
+Ninth message, after the last round's report (quoting its list of what is still recorded):
+
+> let's focus on:
+>
+> Still recorded, each with its obstacle:
+>
+> * Removing decidable equality from the parity theorem. No axiom-free proof was found, and no counterexample can exist classically.
+> * Choi's characterization beyond one step.
+> * Rahaman's splitting and peripheral spectrum.
+> * The faithful residue group.
+> * Mixing as necessary for covariance.
+>
+> you have ultra code
+
+Tenth message, after a restart:
+
+> continue, token was out, claude desktop restarted
+
+Eleventh message, to the original session, after it had answered row KP's question on where the row's results sit on the kernel's list of laws:
+
+> finish elegantly
