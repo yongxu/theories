@@ -246,6 +246,27 @@ class SelectionTests(GateCase):
         self.repo.commit({'tools/research/tests/test_new.py': 'pass\n'})  # an addition it reads
         self.assertEqual(self.selected((strict(),)), {'strict'})
 
+    def test_an_addition_or_deletion_in_a_store_strict_skips_does_not_reach_it(self):
+        # Row NS stage 3: a claim (a new row file), a row moved to closed/ and a new filing of Ren's words reach nothing
+        # strict compares, so they need not wait for a gap; a changed filing, an added record and an added test do.
+        skips = gate.Check('strict', (sys.executable, '-c', 'pass'), ('**',), added=True,
+                           unread_added=('_process/board/rows/*.md', '_process/board/closed/*.md', 'sources/15-*/*.md'),
+                           unread_deleted=('_process/board/rows/*.md',))
+        self.on_main({'_process/board/rows/AA.md': 'a\n', 'sources/15-x/old.md': '# Old\n'})
+        self.repo.commit({'_process/board/rows/BB.md': 'b\n', 'sources/15-x/new.md': '# New\n'})
+        self.assertEqual(self.selected((skips,)), set())
+        self.fresh()
+        self.repo.commit({'_process/board/rows/AA.md': None, '_process/board/closed/AA.md': 'a\n'})
+        self.assertEqual(self.selected((skips,)), set())
+        for change in ({'sources/15-x/old.md': '# Old, changed\n'}, {'sources/15-x/old.md': None},
+                       {'theories/new.json': '{}\n'}):
+            self.fresh()
+            self.repo.commit(change)
+            self.assertEqual(self.selected((skips,)), {'strict'}, change)
+        self.assertEqual(gate.BY_NAME['strict'].unread_added, gate.stores.strict_unread_added())
+        self.assertIn('sources/15-*/*.md', gate.BY_NAME['strict'].unread_added)
+        self.assertNotIn('sources/15-*/*.md', gate.BY_NAME['strict'].unread_deleted)
+
     def test_a_board_change_that_keeps_its_headings_is_not_read_by_the_strict_check(self):
         self.on_main({gate.BOARD: SMALL_BOARD})
         self.repo.commit({gate.BOARD: SMALL_BOARD.replace('A row.', 'A row, changed.')})

@@ -2,7 +2,7 @@
 
 [首页](../../README.zh.md) · [English](CANONICAL-MAP.md) · [形式数学核](KERNEL.zh.md) · [道理简核](WISDOM-KERNEL.zh.md) · [一页](ONE-PAGE.zh.md) · [道理地图](THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [破缺图谱](BREAKAGE-ATLAS.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [动态图集（英文）](results/atlas/ATLAS.md) · [结果总表](../../RESULTS.md)
 
-*核验总账，同步至核心回执 `20261130T132923.632938Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；地图从 [§1](#quick-tour) 读起，总账在 [§6](#live-repository-ledger)。英文版约 23–30 分钟读完。*
+*核验总账，同步至核心回执 `20261130T132923.632938Z`；义以[英文版](CANONICAL-MAP.md)及各单条权威记录为准；地图从 [§1](#quick-tour) 读起，总账在 [§6](#live-repository-ledger)。英文版约 27–35 分钟读完。*
 
 ---
 
@@ -100,15 +100,17 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 | 定律族 | 层级 | `L1`（关系） | `L2`（经典概率 / 实数） | `L3`（量子算子代数） | 结构性原因 |
 |---|---|---|---|---|---|
-| **1. 商盲区与精确证书当且仅当** | **Tier 0a（`0` 公理 `Init`）** | **成立**（`Frame`、`SeamLoop`） | **成立**（零 TV 分裂） | **成立**（`commutant_drain` 调用 `Frame`） | 任何合并守卫分裂的商划分必击穿因子分解监视器。 |
-| **2. 非扩张数据处理（`DPI`）** | **Tier 0b（度量普适）** | *仅平凡 `{0,1}` 提升* | **成立**（由 `L3` `traceDist` 导出） | **成立**（`traceDist_data_processing`） | 容许马尔可夫 / CPTP 信道绝不无中生有地区分两态。 |
+| **1. 商盲区与精确证书当且仅当** | **Tier 0a（`0` 公理 `Init`）** | **成立**（`Frame`、`SeamLoop`） | 在一个有限见证上**成立**：核心的耦合对齐见证读在一个八状态载体上，其分裂与宏观可靠性的失败都是对核心的调用（`zero_tv_does_not_prevent_fiber_viability_split`；其零 TV 一句比较的是两个点质量） | **成立**（`l3_commutant_drain_viability_split`：核心定理在密度态上的调用） | 任何合并守卫分裂的商划分必击穿因子分解监视器。 |
+| **2. 非扩张数据处理（`DPI`）** | **Tier 0b（度量普适）** | 非扩张性在任一有序标度上对复合封闭（`dpi_scale_comp`）；普通映射的 `{0,1}` 提升是平凡的（`l1_discrete_map_trivial_dpi`） | **成立**（`l2_kernel_tv_dpi_via_baseNorm`，是基范数 `DPI` 的一次调用） | **成立**（`l3_kraus_traceDist_dpi_via_baseNorm`，同一定理的调用） | 容许马尔可夫 / CPTP 信道绝不无中生有地区分两态。 |
 | **3. 收缩管 → 存续核** | **Tier 0b（`α < 1`）** | *仅平凡 `α = 0` 轨道* | **成立**（`MetricLaxSim`、Dobrushin） | 严格收缩 CPTP **成立**（*酉演化 `α = 1` 失效*） | 向安全带的严格收缩构造出 `Viability.Certificate`。 |
-| **4. 联合 POVM 相容性** | **Tier +1（对易域）** | **成立** | **成立** | **失效**（`pauli_xz_no_joint_povm`） | `[X, Z] ≠ 0` 禁止联合经典概率表。 |
-| **5. 投影非扰动性** | **Tier +1（对易域）** | **成立** | **成立** | **失效**（`pauli_luders_disturbs_x`） | 测量不相容可观测量必然改变统计。 |
-| **6. Bell-CHSH ≤ 2 与广播** | **Tier +1（对易域）** | **成立** | **成立** | **失效**（一个 Bell 态取到 `CHSH = 2√2 > 2`；没有 Kraus 信道能同时广播 `\|0⟩` 与 `\|+⟩`） | 一个 Bell 态和一对非对易态打破这两条界。 |
+| **4. 联合 POVM 相容性** | **Tier +1（对易域）** | 无联合表陈述；核心中的对应物：语境无关的读出在每一点粘合（`readoutWorld_glues`），故不遵从任何没有全局读法的可能性（`classical_respects_none`，是对 `NoGlobal` 的一次辨认），而方阵的各线没有全局读法（`Square.noGlobal`） | 每一对效应都**成立**（`l2_all_effects_joint_compatible`） | **失效**（`pauli_xz_no_joint_povm`）。一个锐效应与任一效应有联合表，恰在两者对易之处（`sharp_effect_joint_iff_commute_all`）；在核心的方阵上，恰沿其线（`square_joint_iff_same_line`）；每一对都有联合表，恰在指标类型至多一个元素之处（`all_pairs_joint_iff_subsingleton`） | 对锐效应，联合表即对易；两个非锐效应可以有联合表而不对易（`unsharp_joint_without_commuting`）。 |
+| **5. 投影非扰动性** | **Tier +1（对易域）** | 未见 `L1` 陈述 | 对读出**成立**（`l2_projective_instrument_nondisturbing`） | **失效**（`pauli_luders_disturbs_x`） | 测量不相容可观测量必然改变统计。 |
+| **6. Bell-CHSH ≤ 2 与广播** | **Tier +1（对易域）** | 计数形式：语境无关的结果指派按重数列出，平均在四对中至多赢三对（`CHSH.mixture_le`）；广播未见 `L1` 陈述 | **成立**（`l2_bipartite_chsh_bounded`、`l2_universal_broadcastable`） | **失效**（一个 Bell 态取到 `CHSH = 2√2 > 2`；没有 Kraus 信道能同时广播 `\|0⟩` 与 `\|+⟩`） | 一个 Bell 态和一对非对易态打破这两条界。 |
 | **7. 内生中心 `Z(A) = A ∩ A'`** | **Tier +1 边界** | 外生端口 | 固定划分 | 内生边缘模 `Z(A)` | 当且仅当扇区重数 `n_α = 1` 时退化回 `L1`。 |
 | **8. 度量速率（Dobrushin、Petz `χ²`、Youden）** | **Tier +2（度量余裕）** | 需实数提升 | **成立** | **成立**（`barnum_knill_petz_bound`） | 定量余裕速率依赖范数与内积。 |
 | **9. 节律耗竭与滞后** | **Tier +3（动态接口）** | `Nat`（`PacedStock`） | `ℝ` 惯性与样本壁 | 速率依赖 CPTP 半群 | 取决于显式速率比（`H₁, Y, α, L, T`）。 |
+
+*各列之间由证明项承载的联结（[记录](results/records/joins-between-the-layers.md)）：有限马尔可夫核从一点出发必然守住一个守卫，恰在该点属于核心的存续核（取于此核的支撑过程）之处（`sure_iff_kernel`；从一个分布出发，则对每个有正权重的点如此：`sure_from_law`）；一个密度态是某有限分布的对角嵌入，恰在其非对角元全为零之处（`diagonal_iff_classical`）；有限点集上确定的、语境无关的读出，其任何分布都不能在任一密度态下重现核心方阵（映为复矩阵）六条线的联合结果分布（`square_not_classical`）。`L1` 一列读的是普通状态集上的一个关系（可以非确定），不带数量；第 1 行的 `L2` 格是把核心的见证读在一个有限载体上，`L3` 格是核心定理在密度态上的调用。在计算基下已证：一个效应与每个基投影都有联合表，恰在其矩阵为对角之处（`joint_with_basis_iff_diagonal`）。未证明：在一般的基范数空间上，所有效应两两相容恰在态空间为单纯形之处。本次更正未重读：第 3 行与第 7 至 9 行，第 1、3 行的 `L1` 格，以及第 6 行的 `L3` 格。*
 
 *（规则二五域跨语言映射：通过显式 `(前提, 定理, 证伪条件)` 三元组连接 AI 对齐监督、控制论、统计推断、公地治理与道家生生读法——绝不声称 Lean 证明了现实对应。）*
 
@@ -144,7 +146,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 | 组件 | 已核验状态 | 权威来源与入口 |
 |---|---|---|
-| **核心 Lean 主干（层级 A，`0` 公理）** | `559` 个核心闭包模块（`537` 核心、`16` `L0-kernel` 锚定 `Becoming.Kernel.*`、`3` 根基、`12` 实例、`7` 应用）；`25,851` 条定理（核心 `24,689`）；`36,929` 条撰写声明（`leanprover/lean4:v4.30.0-rc2`，核心回执 `20261130T132923.632938Z`）；拓展 `K3` `0` 发现（`59/59`） | [KERNEL.zh.md](KERNEL.zh.md)、[RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
+| **核心 Lean 主干（层级 A，`0` 公理）** | `558` 个核心闭包模块（`536` 核心、`16` `L0-kernel` 锚定 `Becoming.Kernel.*`、`3` 根基、`12` 实例、`7` 应用）；`25,814` 条定理（核心 `24,652`）；`36,884` 条撰写声明（`leanprover/lean4:v4.30.0-rc2`，核心回执 `20261130T132923.632938Z`）；拓展 `K3` `0` 发现（`59/59`） | [KERNEL.zh.md](KERNEL.zh.md)、[RESULTS.md](../../RESULTS.md)、[对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
 | **已核外围模块（层级 B）**<a id="pl-tier-b"></a> | `44/44` 个 `leanprover/lean4:v4.30.0-rc2` 新鲜模块（`stale_count: 0`）：`42` 个 Mathlib `v4.30.0-rc2`（`ea11ccc`）模块（`2` 项 `L0-universal` [`OperationalSpace` `#24`、`UniversalKernel` `#20`] + `5` 项 `L1-L3-constructive` [`GenerativeViability` `#21`、`ScaleIrreducibility` `#22`、`OpenOntology` `#23`、`ConstructiveSynthesis` `#25`、`OpenConcern` `#26`] + `13` 项 `L2-continuous`（含四个模块的 `ProbabilisticLearning` 库，每模块一个核验条目） + `1` 项 `L3-operator` `QuantumOperatorLayer` `#19` + `16` 项 `bridges-domain`）+ `2` 个非 Mathlib `v4.30.0-rc2`（`bridges-legacy`：`Becoming.FallibleInquiry`、`RenewalBridge`） | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json)、[lakefile.toml](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml)、[lean-architecture.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) |
 | **图集、记录与智慧对照表** | `713` 条记录（`682` `recorded-checked`、`20` `reviewed-scoped`、`3` `open`、`7` `superseded`、`1` `withdrawn`）；`256` 条动态（`1,793` 前提条目）；[检验覆盖与图集对应关系](results/atlas/JOINS.md#tests)；`1,183` 条智慧条目分 `28` 组；`2026-11-23` 冻结快照归档于 [history/results-map-2026-11-23/](history/results-map-2026-11-23/README.md) | [ATLAS.md](results/atlas/ATLAS.md)、[PREMISES.md](results/atlas/PREMISES.md)、[JOINS.md](results/atlas/JOINS.md)、[COMPLETION.md](results/completion/COMPLETION.md)、[对照表](results/atlas/CROSSWALK.zh.md)、[results/map/README.md](results/map/README.md) |
 

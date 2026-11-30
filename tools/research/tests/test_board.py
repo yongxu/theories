@@ -170,7 +170,11 @@ class InARepository(unittest.TestCase):
         self.assertIn('Current queue head: CC (landing now).', self.view_text())
         write(self.root, '_process/board/rows/AA.md', (self.root / '_process/board/rows/AA.md').read_text().replace('claimed', 'claimed, edited'))
         commit(self.root, 'Row AA: a board line under the head', '_process/board/rows/AA.md')
-        self.assertIn('a clause holds the head; a board-only commit waits for a gap', board.check(held, root=self.root)['errors'])
+        # Stage 3: a row line under a held head goes in when it makes the lander redo nothing heavy ...
+        self.assertEqual(board.check(held, root=self.root, reach=lambda base, root: [])['errors'], [])
+        # ... and waits for a gap when it reaches strict or a writing step.
+        errors = board.check(held, root=self.root, reach=lambda base, root: ['strict', 'render'])['errors']
+        self.assertTrue(any('a clause holds the head, and this change reaches strict, render' in e for e in errors), errors)
 
     def test_an_edit_made_to_the_view_is_moved_aside_not_lost(self):
         target = self.root / board.BOARD

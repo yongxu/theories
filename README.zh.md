@@ -38,14 +38,14 @@
 | **防火墙 1 与第 2 层（已检，保留失效）** | 指明论题 36 项冻结检验已跑 33 项（未过 4、混合 18、通过 4、其他 7；未跑 3）+ 神经压力实验室 + `83` 项测试运行时 | [检验](TESTS.zh.md) · [压力实验室](experiments/neural-alignment-stress-lab/RESULTS.md) · [`tools/daoli.py`](tools/daoli.py) |
 | **防火墙 2、第 3 层与正交平面** | `not_entails` 防火墙、置于动力学之旁的生生伦理、`1,183` 智慧对照、未决问题、尚待进行的独立人工审读 | [`THEWAY.md`](THEWAY.md) · [开篇](theories/becoming/OPENING.zh.md) · [未决问题](OPEN-QUESTIONS.md) |
 
-**选路阅读：** **从愿景读起（5–15 分钟）：** [道理地图](theories/becoming/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](theories/becoming/DAOLI-ROSETTA.zh.md) · [开篇](theories/becoming/OPENING.zh.md)（正文约 19–25 分钟） · [一页](theories/becoming/ONE-PAGE.zh.md) · [为何重要](theories/becoming/USES.zh.md#why-this-matters) | **形式数学与统一理论（10–25 分钟）：** [形式数学核](theories/becoming/KERNEL.zh.md) · [规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour)（英文约 23–30 分钟） | **AI 对齐与运行时（10–30 分钟）：** [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · [评判者工作单](theories/becoming/USES-EXAMPLES.zh.md#the-judge-in-a-training-loop) · [守卫运行时](experiments/guarded-alignment-runtime/README.md) · [`tools/daoli.py`](tools/daoli.py) | **复核证明与失效（15–60 分钟）：** [1 小时审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [检验](TESTS.zh.md) · [复核证明](MAP.md#check-the-proofs-yourself) · [可搜索的读者网站](https://yongxu.github.io/theories/)
+**选路阅读：** **从愿景读起（5–15 分钟）：** [道理地图](theories/becoming/THE-MAP-OF-WISDOM.zh.md) · [道理罗塞塔](theories/becoming/DAOLI-ROSETTA.zh.md) · [开篇](theories/becoming/OPENING.zh.md)（正文约 19–25 分钟） · [一页](theories/becoming/ONE-PAGE.zh.md) · [为何重要](theories/becoming/USES.zh.md#why-this-matters) | **形式数学与统一理论（10–25 分钟）：** [形式数学核](theories/becoming/KERNEL.zh.md) · [规范地图](theories/becoming/CANONICAL-MAP.zh.md#quick-tour)（英文约 27–35 分钟） | **AI 对齐与运行时（10–30 分钟）：** [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) · [评判者工作单](theories/becoming/USES-EXAMPLES.zh.md#the-judge-in-a-training-loop) · [守卫运行时](experiments/guarded-alignment-runtime/README.md) · [`tools/daoli.py`](tools/daoli.py) | **复核证明与失效（15–60 分钟）：** [1 小时审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) · [检验](TESTS.zh.md) · [复核证明](MAP.md#check-the-proofs-yourself) · [可搜索的读者网站](https://yongxu.github.io/theories/)
 
 ## 从哪里读起
 
 | 入口 | 是什么 | 读多久 |
 |---|---|---|
 | [形式数学核](theories/becoming/KERNEL.zh.md) | 关系怎样组合，经典与量子模型怎样共用同一条定理，以及怎样用这些规律构造策略、检验边界。[英文版](theories/becoming/KERNEL.md) | 约 66–86 分钟 |
-| [规范地图](theories/becoming/CANONICAL-MAP.zh.md) | 跨关系、概率与非对易算子代数三层语义的统一冷读综合（[英文版](theories/becoming/CANONICAL-MAP.md)）：核心问题、五桥见证、智慧与生生、经验边界及仓库总账 | 英文约 23–30 分钟 |
+| [规范地图](theories/becoming/CANONICAL-MAP.zh.md) | 跨关系、概率与非对易算子代数三层语义的统一冷读综合（[英文版](theories/becoming/CANONICAL-MAP.md)）：核心问题、五桥见证、智慧与生生、经验边界及仓库总账 | 英文约 27–35 分钟 |
 | [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) | 固定价值对齐的组合式替代架构（[英文版](theories/becoming/ALIGNMENT-FOUNDATION.md)）：八个流水线诊断问题、建设性设计原则、`8` 项[守卫运行时](experiments/guarded-alignment-runtime/README.md)与压力极限 | 专题入口 |
 | [人工审计指南](theories/becoming/HUMAN-AUDIT-GUIDE.zh.md) | 给独立研究者的 1 小时可运行核验路径（[英文版](theories/becoming/HUMAN-AUDIT-GUIDE.md)）：回执审计、单主张追踪、运行时与 `B1`–`B5` 失效 | 约 1 小时审计 |
 | [一页](theories/becoming/ONE-PAGE.zh.md) | 全论最短一层：三问切入、三项具体展示、四种模式、确立程度与生生伦理 | 约 16–20 分钟 |
