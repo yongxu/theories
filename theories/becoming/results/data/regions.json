@@ -5918,6 +5918,36 @@
       "region": "knowing",
       "base": "frame",
       "note": "holding for a reading and replying after an inquiry as cases of the common-act criterion (row DT/J, 03)"
+    },
+    "Becoming.DivisionAcrossConditions": {
+      "region": "collective",
+      "base": "general",
+      "note": "Hall's condition; division across conditions within every provision (row WT, 05, 荀子's 分)"
+    },
+    "Becoming.StandpointReports": {
+      "region": "knowing",
+      "base": "general",
+      "note": "k reports exactly where the conflict graph is k-colourable; two fail at a parity contradiction (row WT, 03)"
+    },
+    "Becoming.OneEndWhateverOrder": {
+      "region": "root",
+      "base": "general",
+      "note": "one end whatever the order where steps lower a rank and forks rejoin (row WT)"
+    },
+    "Becoming.NamesLostInATotal": {
+      "region": "collective",
+      "base": "general",
+      "note": "a ledger that clears names charges recurring liabilities again; Huang Zongxi's law (row WT, 05)"
+    },
+    "Becoming.TwoCycles": {
+      "region": "root",
+      "base": "general",
+      "note": "two periodic readings: which phases meet, once per lcm window; the kernel phase lemma as a case (row WT)"
+    },
+    "Becoming.DeliveryThroughBranches": {
+      "region": "map",
+      "base": "general",
+      "note": "promised withdrawals through a branching canal exactly where each channel carries what lies below (row WT, 02)"
     }
   }
 }

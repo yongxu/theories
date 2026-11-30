@@ -506,6 +506,12 @@ import Becoming.Measure
 import Becoming.PairForgiveness
 import Becoming.PassingOn
 import Becoming.Soundness
+import Becoming.DivisionAcrossConditions
+import Becoming.StandpointReports
+import Becoming.OneEndWhateverOrder
+import Becoming.NamesLostInATotal
+import Becoming.TwoCycles
+import Becoming.DeliveryThroughBranches
 
 /-!
 # The Theory of Becoming: the formal core
