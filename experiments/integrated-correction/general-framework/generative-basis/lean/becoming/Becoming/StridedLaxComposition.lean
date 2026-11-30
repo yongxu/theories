@@ -60,7 +60,9 @@ paths of guarded macro states.
   (`three_part_drift_one_lax_kernel`). With drift `δ = 120` (the whole-epoch drift, outside
   Lean) absorption fails at every `Δ ≤ 123` (`uniform_drift_absorb_fails`); this sufficient
   condition fails. The instance shows that the closing applies at stride `2`; it does not show that
-  stride `2` is needed (the stride-`1` closing certifies `188`).
+  stride `2` is needed: at its least radius `7` the stride-`1` closing certifies `191`
+  (`three_part_stride_one_seven`; below `7` its condition fails, `triple_absorb_fails_six`), so on
+  this system the coarser stride certifies `1` less.
 
 All declarations have empty axiom reports.
 -/
@@ -986,7 +988,7 @@ excursion measured against macro paths, keeps the substrate at or above `190` fo
 those of `three_part_lax_kernel` and of `three_part_floor_le_of_stride_bound`, which caps every
 closing at stride bound `2` or more under `SubstrateLaxSim`'s block-start excursion at `120`.
 The instance shows that the closing applies at stride `2`; it does not show that stride `2` is
-needed (the stride-`1` closing certifies `188`). Outside Lean: the reachable states from the
+needed (at radius `7` the stride-`1` closing certifies `191`, `three_part_stride_one_seven`). Outside Lean: the reachable states from the
 start number `165`, with least substrate value `195`. -/
 theorem three_part_stride_two_lax_kernel :
     Viability.Kernel
@@ -1201,6 +1203,100 @@ theorem uniform_drift_absorb_fails :
           CoreHelpers.natMax simX240x2.ε tripleSim2.ε ≤ Δ) := by
     decide
   exact fun Δ hΔ => h Δ (Nat.lt_succ_of_le hΔ)
+
+/-! ### The same system at stride `1`, at its least radius -/
+
+/-- The stride-`1` closing condition of `three_part_lax_kernel` at `Δ = ρ = 7`: draw moduli
+`3, 1, 1` (sum `5`), substrate gain `(7 + 5 + 1) / 2 = 6`, part gains `(7 + 7 + 2) / 3 = 5`, slack
+`1`; `6 + 1 ≤ 7`. -/
+theorem triple_absorb_seven :
+    CoreHelpers.natMax
+        (simX240.gain 7 (OpenComposition.listSum (fun i => (partsSim 99 (by decide) i).drawMod 7)
+          (4, true) [(10, false), (10, false)]))
+        (OpenComposition.listMax (fun i => (partsSim 99 (by decide) i).gain 7 7)
+          (4, true) [(10, false), (10, false)]) +
+      CoreHelpers.natMax simX240.ε
+        (OpenComposition.listMax (fun i => (partsSim 99 (by decide) i).ε)
+          (4, true) [(10, false), (10, false)]) ≤ 7 := by
+  dsimp only [OpenComposition.listSum, OpenComposition.listMax, partsSim, partSim, simX240,
+    CoreHelpers.natMax]
+  decide
+
+/-- Within `7` of `(198; 99, 99, 99)` the substrate is at least `191`. -/
+theorem triple_margin_seven :
+    ∀ (q : Nat × OpenComposition.ListCarrier Nat [(10, false), (10, false)]) (x : Unit → Nat)
+      (p : OpenComposition.ListCarrier Nat [(10, false), (10, false)]),
+      q = tripleFix →
+      (OpenComposition.SlackDist.max SlackDist.nat
+        (composeListMetric (fun _ : Nat × Bool => SlackDist.nat) (4, true)
+          [(10, false), (10, false)])).d (x (), p) q ≤ 7 →
+      ∀ k, 191 ≤ x k := by
+  intro q x p hq hd k
+  subst hq
+  cases k
+  have hX : distNat (x ()) 198 ≤ 7 := Nat.le_trans (CoreHelpers.le_natMax_left _ _) hd
+  exact le_sub_of_distNat_le (by decide : 7 ≤ 198) hX
+
+/-- **At stride `1` the three-part system keeps the substrate at or above `191`**
+(`three_part_stride_one_seven`): `composeList_closed_lax_kernel` at `Δ = ρ = 7`, the least radius
+at which the stride-`1` condition holds (`triple_absorb_fails_six`), with the one-point
+certificate `tripleCert`. `three_part_lax_kernel` uses radius `10` and certifies `188`. Against
+the stride-`2` closing of `three_part_stride_two_lax_kernel` (floor `190`, from the stride-`1`
+simulations coarsened): on this system the coarser stride does not certify more than the finest; it
+certifies `1` less. Whether a stride-`2` radius below `7` closes is not checked here. -/
+theorem three_part_stride_one_seven :
+    Viability.Kernel
+      (OpenComposition.closedProcess
+        (OpenComposition.composeListComponent partsComp (4, true) [(10, false), (10, false)])
+        (OpenComposition.composeListContract (partsContract 99 (by decide)) (4, true)
+          [(10, false), (10, false)])
+        (OpenComposition.composeListObs sgObs [(10, false), (10, false)])
+        sgChannel G240 sgEnvDraw sgJointAdm)
+      (OpenComposition.closedGuard
+        (OpenComposition.composeListComponent partsComp (4, true) [(10, false), (10, false)])
+        (OpenComposition.composeListContract (partsContract 99 (by decide)) (4, true)
+          [(10, false), (10, false)])
+        (fun _ => 191))
+      (fun _ => 198, OpenComposition.composeListInit (fun _ => (99, false)) (4, true)
+        [(10, false), (10, false)]) :=
+  composeList_closed_lax_kernel strict_id 1 stride_id_le_one (partsContract 99 (by decide)) sgObs
+    sgChannel simX240 (partsSim 99 (by decide)) (4, true) [(10, false), (10, false)] tripleCert
+    (fun _ => 191) 7 7 (Nat.le_refl 7) triple_absorb_seven triple_margin_seven
+    (by decide : (198 : Nat) ≤ 240) (fun _ _ => (by decide : (99 : Nat) ≤ 121)) rfl
+
+/-- **Below `7` the stride-`1` condition fails** (`triple_absorb_fails_six`): for every `Δ ≤ 6`
+and `ρ ≥ Δ`, the substrate's gain at the parts' summed draw modulus, plus the slack `1`, exceeds
+`Δ`; by monotonicity in `ρ` and a table of the `7` values `Δ < 7` at `ρ = Δ`, by `decide`. So with
+the certificate at `(198; 99, 99, 99)` the stride-`1` closing certifies no floor above `191`. -/
+theorem triple_absorb_fails_six :
+    ∀ Δ ρ : Nat, Δ ≤ ρ → Δ ≤ 6 →
+      ¬ (CoreHelpers.natMax
+        (simX240.gain Δ (OpenComposition.listSum (fun i => (partsSim 99 (by decide) i).drawMod ρ)
+          (4, true) [(10, false), (10, false)]))
+        (OpenComposition.listMax (fun i => (partsSim 99 (by decide) i).gain Δ ρ)
+          (4, true) [(10, false), (10, false)]) +
+      CoreHelpers.natMax simX240.ε
+        (OpenComposition.listMax (fun i => (partsSim 99 (by decide) i).ε)
+          (4, true) [(10, false), (10, false)]) ≤ Δ) := by
+  intro Δ ρ hΔρ hΔ hle
+  have hε : 1 ≤ CoreHelpers.natMax simX240.ε
+      (OpenComposition.listMax (fun i => (partsSim 99 (by decide) i).ε)
+        (4, true) [(10, false), (10, false)]) := by
+    dsimp only [OpenComposition.listMax, partsSim, partSim, simX240, CoreHelpers.natMax]
+    decide
+  have hX := Nat.le_trans (Nat.add_le_add (CoreHelpers.le_natMax_left _ _) hε) hle
+  have hMono : OpenComposition.listSum (fun i => (partsSim 99 (by decide) i).drawMod Δ)
+        (4, true) [(10, false), (10, false)] ≤
+      OpenComposition.listSum (fun i => (partsSim 99 (by decide) i).drawMod ρ)
+        (4, true) [(10, false), (10, false)] :=
+    Nat.add_le_add ((partsSim 99 (by decide) (4, true)).drawMod_mono hΔρ)
+      (Nat.add_le_add ((partsSim 99 (by decide) (10, false)).drawMod_mono hΔρ)
+        ((partsSim 99 (by decide) (10, false)).drawMod_mono hΔρ))
+  have table : ∀ Δ, Δ < 7 → Δ < simX240.gain Δ (OpenComposition.listSum
+      (fun i => (partsSim 99 (by decide) i).drawMod Δ) (4, true) [(10, false), (10, false)]) + 1 := by
+    decide
+  exact Nat.lt_irrefl Δ (Nat.lt_of_lt_of_le (table Δ (Nat.lt_succ_of_le hΔ))
+    (Nat.le_trans (Nat.add_le_add_right (simX240.gain_mono (Nat.le_refl Δ) hMono) 1) hX))
 
 end StrideTwoWitness
 
