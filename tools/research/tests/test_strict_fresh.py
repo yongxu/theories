@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import patch
 
-from tools.research import navigation, registry, research
+from tools.research import indexes, navigation, registry, research
 
 # A generated index that does not exist, so it differs from what render would write.
 STALE = 'tmp/__strict-fresh-test__/INDEX.md'
@@ -14,13 +14,13 @@ class StrictFreshTests(unittest.TestCase):
         fronts.start()
         self.addCleanup(fronts.stop)
 
-    def run_check(self, strict_fresh):
+    def run_check(self, strict_fresh, stale=STALE):
         register = (registry.OUT / 'RESULT-REGISTER.md').relative_to(research.ROOT)
         calls = []
 
         def index_outputs(render=False):
             calls.append(render)
-            return {STALE: 'what render would write\n'}, [], []
+            return {stale: 'what render would write\n'}, [], []
 
         with patch.object(research, 'input_snapshot', lambda: None), \
                 patch.object(research, 'unchanged_inputs', lambda before: True), \
@@ -56,6 +56,14 @@ class StrictFreshTests(unittest.TestCase):
         self.assertIn('--strict-fresh', result['errors'][0])
         self.assertTrue(result['errors'][0].endswith(STALE))
         self.assertEqual(calls, [True])
+
+    def test_strict_reports_a_stale_directory_index_without_failing(self):
+        # Only the integrator's batch writes the six directory indexes (row NS); `check --indexes` fails on them.
+        code, result, calls = self.run_check(True, stale=indexes.DIRECTIVE_INDEX)
+        self.assertEqual(code, 0)
+        self.assertEqual(result['errors'], [])
+        self.assertEqual(result['stale_indexes'], [indexes.DIRECTIVE_INDEX])
+        self.assertEqual(result['stale_directory_indexes'], [indexes.DIRECTIVE_INDEX])
 
     def test_one_render_settles_the_lean_catalogue(self):
         # The catalogue reads links in pages the same render writes (README), so render
