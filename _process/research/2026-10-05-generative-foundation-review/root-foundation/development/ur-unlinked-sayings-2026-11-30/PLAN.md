@@ -2,9 +2,9 @@
 
 *30 November 2026. AI-written. Row UR's session ("Map progress report").*
 
-Ren, 30 November 2026, 22:17 WIB ([his words](../../../../../sources/15-codex-theory-conversations/2026-11-30-read-the-unlinked-sayings-and-opus-teams.md)): "read the 363 unread sayings against the laws, then keep going, finish elegantly".
+Ren, 30 November 2026, 22:17 WIB ([his words](../../../../../../sources/15-codex-theory-conversations/2026-11-30-read-the-unlinked-sayings-and-opus-teams.md)): "read the 363 unread sayings against the laws, then keep going, finish elegantly".
 
-Of the wisdom store's 971 sayings, 363 are named by no link. Row WT's eight readings linked one passage for each teaching and kept the other passages they quoted as sayings without a link; two of row DT's sayings are unlinked too. This row reads each of them against the laws, as the store's [process](../../../../../theories/becoming/results/wisdom/PROCESS.md) asks, under version 5 of the relation definitions.
+Of the wisdom store's 971 sayings, 363 are named by no link. Row WT's eight readings linked one passage for each teaching and kept the other passages they quoted as sayings without a link; two of row DT's sayings are unlinked too. This row reads each of them against the laws, as the store's [process](../../../../../../theories/becoming/results/wisdom/PROCESS.md) asks, under version 5 of the relation definitions.
 
 ## How it is read
 
