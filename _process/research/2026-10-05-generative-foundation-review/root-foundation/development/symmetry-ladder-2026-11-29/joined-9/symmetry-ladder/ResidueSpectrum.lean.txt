@@ -1,13 +1,15 @@
 import ResiduePeriod
 import PeripheralSpectrum
 import Mathlib.Dynamics.PeriodicPts.Defs
+import Mathlib.Dynamics.PeriodicPts.Lemmas
 import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-!
 # The residue group's order in the spectrum (row RS, row SY's join J6)
 
 AI-written draft, 30 November 2026, at Ren's word "push the frontier: build the residue order in
-the spectrum". Not landed; it stays in row SY's study until a row of the kernel page asks for it.
+the spectrum" (row RS), its last section at his "Containing fully finished elegantly" (row RS2).
+Not landed; it stays in row SY's study until a row of the kernel page asks for it.
 
 Row SY built two things that its register says would meet in one place only. One is the residue
 group of a law on what returns: at an idempotent scale `m + 1` the law permutes its core, the
@@ -46,9 +48,9 @@ brings every configuration onto a cycle (`OntoCycles T N`). An idempotent scale 
   Kraus operators `|T s⟩⟨s|` (`classicalChannel`) has a dual map that sends every matrix `A` to the
   diagonal matrix of `s ↦ A (T s) (T s)` (`classical_adjoint`). So an eigenvector of it for a
   nonzero eigenvalue is diagonal (`classical_eigenvector_diagonal`), and its nonzero eigenvalues
-  are those of composition (`classical_eigen_iff`); in Mathlib's spectrum of the dual map as a linear map
-  (`mem_spectrum_adjointLin_iff`), its nonzero spectrum is exactly the roots of unity of the
-  cycle lengths of what returns, all of modulus one (`classical_spectrum_iff`,
+  are those of composition (`classical_eigen_iff`); in Mathlib's spectrum of the dual map as a
+  linear map (`mem_spectrum_adjointLin_iff`), its nonzero spectrum is exactly the roots of unity
+  of the cycle lengths of what returns, all of modulus one (`classical_spectrum_iff`,
   `classical_eigen_peripheral`). The residue group's order is the least positive common exponent
   of its peripheral spectrum (`residue_order_peripheral_exponent`,
   `residue_order_least_peripheral_exponent`), and the least positive number of steps of the dual
@@ -56,6 +58,15 @@ brings every configuration onto a cycle (`OntoCycles T N`). An idempotent scale 
   `classical_peripheral_least_order`, with `adjoint_mem_peripheral`); its decaying part is
   exactly the matrices whose diagonal vanishes at every configuration that returns
   (`classical_decaying_iff`).
+* **Its peripheral part and stable set.** At the scale, the classical channel's peripheral part is
+  exactly what `j + 1` steps of its dual map fix (`classical_peripheral_iff_fixed`): the diagonal
+  matrices of the functions `f` with `f ∘ T^[j + 1] = f` (`classical_peripheral_iff_diagonal`).
+  Its stable set is exactly the matrices whose column at each configuration in the range of `T`
+  vanishes off the diagonal (`classical_stable_iff`, from `classical_gap_eq_zero_iff`). So the
+  stable set is the peripheral part exactly where `T` is onto
+  (`classical_stable_eq_peripheral_iff`); on a finite space that is where every configuration
+  returns (`classical_stable_eq_peripheral_iff_returns`), and exactly where the classical channel
+  has a faithful invariant state (`classical_faithful_state_iff`).
 
 *Reading (not a theorem as a whole).* On a finite space with decided equality, the nonzero
 spectrum of the law's channel is the union, over the cycle lengths `d` of what returns, of the
@@ -67,9 +78,14 @@ there for the cycle type of the core permutation; that the group the spectrum ge
 of that order is a reading, not stated in Lean. The spectrum sees the cycle lengths only up to
 divisors, and does not count cycles.
 
-*Not built here (register J6, recorded).* The peripheral part of the classical channel as a set of
-diagonal matrices (those of the functions `g ∘ T^[N]` for `g` on what returns), and the
-identification of its stable set with the peripheral part.
+*Reading (not a theorem), of the last bullet.* On a finite space a law that merges misses some
+configuration (Mathlib's `Finite.injective_iff_surjective`), and the column at that configuration
+carries matrices that are stable and not peripheral: the gap does not constrain that column
+(`classical_gap_eq_zero_iff`), while the peripheral part holds only diagonal matrices
+(`classical_peripheral_iff_diagonal`). Row SY's
+`stable_eq_peripheral_of_faithful_state` makes the stable set the peripheral part under a faithful
+invariant state; for a classical channel that premise holds exactly where the law is onto
+(`classical_faithful_state_iff`), so here it is exactly the premise the identification needs.
 
 Mathlib side: at most the standard axioms. Nothing here edits a landed module.
 -/
@@ -581,6 +597,188 @@ theorem classical_decaying_iff (T : S → S) (A : Matrix S S ℂ) :
     · subst hij
       rw [diagonal_apply_eq, hz, Matrix.zero_apply]
     · rw [diagonal_apply_ne _ hij, Matrix.zero_apply]
+
+/-! ### The peripheral part and the stable set (row RS2) -/
+
+/-- **The classical channel's peripheral part is what `j + 1` steps of its dual map fix.** At an
+idempotent scale `m + 1` with least period `j + 1` of the law on its core, a matrix lies in the
+peripheral part exactly where `j + 1` steps of the dual map fix it. One way is
+`classical_peripheral_order`. The other splits the matrix into a peripheral and a decaying part
+(`isCompl_peripheral_decaying`); the decaying part is then fixed too, so it is its own limit,
+`0`. -/
+theorem classical_peripheral_iff_fixed {T : S → S} {m j : ℕ}
+    (scale : IdempotentScale T (m + 1)) (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1))
+    (A : Matrix S S ℂ) :
+    A ∈ peripheral (classicalChannel T) ↔ (classicalChannel T).adjoint^[j + 1] A = A := by
+  have fixP := (classical_peripheral_order scale least (j + 1)).mpr (dvd_refl _)
+  refine ⟨fixP A, fun hA => ?_⟩
+  have mem : A ∈ peripheral (classicalChannel T) ⊔ decaying (classicalChannel T) := by
+    rw [(isCompl_peripheral_decaying (classicalChannel T)).sup_eq_top]
+    exact Submodule.mem_top
+  obtain ⟨p, hp, d, hd, rfl⟩ := Submodule.mem_sup.mp mem
+  have fixd : (classicalChannel T).adjoint^[j + 1] d = d := by
+    have e := hA
+    rw [iterate_adjoint_add, fixP p hp] at e
+    exact add_left_cancel e
+  have const : ∀ n : ℕ, (classicalChannel T).adjoint^[(j + 1) * (n + 1)] d = d := fun n => by
+    rw [iterate_mul]
+    exact iterate_fixed fixd (n + 1)
+  have sub : Tendsto (fun n : ℕ => (j + 1) * (n + 1)) atTop atTop :=
+    tendsto_atTop_atTop.mpr fun b => ⟨b, fun i hi =>
+      le_trans hi (le_trans (Nat.le_succ i) (Nat.le_mul_of_pos_left (i + 1) (Nat.succ_pos j)))⟩
+  have comp : Tendsto (fun n : ℕ => (classicalChannel T).adjoint^[(j + 1) * (n + 1)] d)
+      atTop (𝓝 0) := ((mem_decaying _ d).mp hd).comp sub
+  simp only [const] at comp
+  rw [tendsto_const_nhds_iff.mp comp, add_zero]
+  exact hp
+
+/-- **The classical channel's peripheral part, explicitly.** At an idempotent scale `m + 1` with
+least period `j + 1` on the core, a matrix lies in the peripheral part exactly where it is the
+diagonal matrix of a function `f` with `f (T^[j + 1] s) = f s` at every `s`. -/
+theorem classical_peripheral_iff_diagonal {T : S → S} {m j : ℕ}
+    (scale : IdempotentScale T (m + 1)) (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1))
+    (A : Matrix S S ℂ) :
+    A ∈ peripheral (classicalChannel T) ↔
+      ∃ f : S → ℂ, A = diagonal f ∧ ∀ s, f (T^[j + 1] s) = f s := by
+  rw [classical_peripheral_iff_fixed scale least, classical_iterate_adjoint]
+  constructor
+  · intro h
+    refine ⟨fun s => A (T^[j + 1] s) (T^[j + 1] s), h.symm, fun s => ?_⟩
+    have e := congrFun (congrFun h (T^[j + 1] s)) (T^[j + 1] s)
+    rw [diagonal_apply_eq] at e
+    exact e
+  · rintro ⟨f, rfl, hf⟩
+    congr 1
+    funext s
+    rw [diagonal_apply_eq, hf]
+
+/-- **The classical channel's zero-gap set.** The gap of the classical channel's dual map vanishes
+at a matrix exactly where the matrix's column at each configuration in the range of `T` vanishes
+off the diagonal: `A u (T s) = 0` whenever `u ≠ T s`. -/
+theorem classical_gap_eq_zero_iff (T : S → S) (A : Matrix S S ℂ) :
+    gap (classicalChannel T) A = 0 ↔ ∀ s u, u ≠ T s → A u (T s) = 0 := by
+  rw [gap_eq_zero_iff]
+  constructor
+  · intro h s u hu
+    have e : (A * Matrix.single (T s) s (1 : ℂ)) u s =
+        (Matrix.single (T s) s (1 : ℂ) * (classicalChannel T).adjoint A) u s :=
+      congrFun (congrFun (h s) u) s
+    rw [Matrix.mul_single_apply_same, mul_one, Matrix.single_mul_apply_of_ne (h := hu)] at e
+    exact e
+  · intro h s
+    show A * Matrix.single (T s) s (1 : ℂ) =
+      Matrix.single (T s) s (1 : ℂ) * (classicalChannel T).adjoint A
+    ext u v
+    by_cases hv : v = s
+    · rw [hv, Matrix.mul_single_apply_same, mul_one]
+      by_cases hu : u = T s
+      · rw [hu, Matrix.single_mul_apply_same, one_mul, classical_adjoint, diagonal_apply_eq]
+      · rw [Matrix.single_mul_apply_of_ne (h := hu), h s u hu]
+    · rw [Matrix.mul_single_apply_of_ne (hbj := hv)]
+      by_cases hu : u = T s
+      · rw [hu, Matrix.single_mul_apply_same, one_mul, classical_adjoint,
+          diagonal_apply_ne _ (Ne.symm hv)]
+      · rw [Matrix.single_mul_apply_of_ne (h := hu)]
+
+/-- **The classical channel's stable set.** A matrix lies in the stable set (its gap vanishes at
+every iterate of the dual map) exactly where its column at each configuration in the range of `T`
+vanishes off the diagonal. After one step the dual map is diagonal, so only the first condition
+counts. -/
+theorem classical_stable_iff (T : S → S) (A : Matrix S S ℂ) :
+    A ∈ stableZeroGap (classicalChannel T) ↔ ∀ s u, u ≠ T s → A u (T s) = 0 := by
+  rw [mem_stableZeroGap]
+  constructor
+  · intro h
+    exact (classical_gap_eq_zero_iff T A).mp (h 0)
+  · intro h k
+    cases k with
+    | zero => exact (classical_gap_eq_zero_iff T A).mpr h
+    | succ k =>
+      rw [classical_gap_eq_zero_iff, classical_iterate_adjoint]
+      intro s u hu
+      exact diagonal_apply_ne _ hu
+
+/-- **The stable set is the peripheral part exactly where the law is onto.** On a finite space
+with decided equality, the classical channel's stable set and its peripheral part are the same
+subspace exactly where `T` is onto; on a finite space that is where every configuration returns
+(`classical_stable_eq_peripheral_iff_returns`). Where `T` misses a configuration `x`, the matrix
+with a single `1` at row `T x`, column `x` is stable and not peripheral. -/
+theorem classical_stable_eq_peripheral_iff (T : S → S) :
+    Subalgebra.toSubmodule (stableZeroGap (classicalChannel T)) = peripheral (classicalChannel T) ↔
+      Function.Surjective T := by
+  obtain ⟨m, j, scale, -, -, -, least, -⟩ := finite_residue_period T
+  have periph := fun A => classical_peripheral_iff_diagonal scale least A
+  constructor
+  · intro h x
+    by_contra hx
+    have hx' : ∀ a, T a ≠ x := fun a ha => hx ⟨a, ha⟩
+    have hne : T x ≠ x := hx' x
+    have hB : Matrix.single (T x) x (1 : ℂ) ∈
+        Subalgebra.toSubmodule (stableZeroGap (classicalChannel T)) := by
+      show Matrix.single (T x) x (1 : ℂ) ∈ stableZeroGap (classicalChannel T)
+      rw [classical_stable_iff]
+      intro s u _
+      exact Matrix.single_apply_of_col_ne (T x) u (Ne.symm (hx' s)) 1
+    rw [h] at hB
+    obtain ⟨f, hf, -⟩ := (periph _).mp hB
+    have e := congrFun (congrFun hf (T x)) x
+    rw [diagonal_apply_ne _ hne, Matrix.single_apply_same] at e
+    exact one_ne_zero e
+  · intro hsurj
+    have hinj := Finite.injective_iff_surjective.mpr hsurj
+    have ret : ∀ x, T^[j + 1] x = x := fun x =>
+      (periodOf_core_iff_returns scale (j + 1)).mp least.2.1 x
+        (returns_iff_mem_periodicPts.mpr (hinj.mem_periodicPts x))
+    apply le_antisymm
+    · intro A hA
+      have hs := (classical_stable_iff T A).mp hA
+      refine (periph A).mpr ⟨fun s => A s s, ?_, fun s => ?_⟩
+      · ext u v
+        by_cases huv : u = v
+        · rw [huv, diagonal_apply_eq]
+        · rw [diagonal_apply_ne _ huv]
+          obtain ⟨s, rfl⟩ := hsurj v
+          exact hs s u huv
+      · show A (T^[j + 1] s) (T^[j + 1] s) = A s s
+        rw [ret]
+    · intro A hA
+      obtain ⟨f, rfl, -⟩ := (periph A).mp hA
+      show diagonal f ∈ stableZeroGap (classicalChannel T)
+      rw [classical_stable_iff]
+      intro s u hu
+      exact diagonal_apply_ne _ hu
+
+/-- **The stable set is the peripheral part exactly where every configuration returns**, on a
+finite space with decided equality: there being onto, being one-to-one and every configuration
+returning are the same (Mathlib's `Finite.injective_iff_surjective` and
+`injective_iff_periodicPts_eq_univ`). -/
+theorem classical_stable_eq_peripheral_iff_returns (T : S → S) :
+    Subalgebra.toSubmodule (stableZeroGap (classicalChannel T)) = peripheral (classicalChannel T) ↔
+      ∀ x, Law.Returns T x := by
+  rw [classical_stable_eq_peripheral_iff, ← Finite.injective_iff_surjective,
+    injective_iff_periodicPts_eq_univ, Set.eq_univ_iff_forall]
+  simp only [returns_iff_mem_periodicPts]
+
+/-- **The classical channel has a faithful invariant state exactly where the law is onto**, on a
+finite space with decided equality. Where `T` is onto, the identity is a faithful invariant state.
+Where some faithful invariant state exists, row SY's `stable_eq_peripheral_of_faithful_state` makes
+the stable set the peripheral part, so `T` is onto (`classical_stable_eq_peripheral_iff`). -/
+theorem classical_faithful_state_iff (T : S → S) :
+    (∃ ρ : Matrix S S ℂ, (classicalChannel T).apply ρ = ρ ∧ IsPosDef ρ) ↔
+      Function.Surjective T := by
+  constructor
+  · rintro ⟨ρ, hinv, hρ⟩
+    exact (classical_stable_eq_peripheral_iff T).mp
+      (stable_eq_peripheral_of_faithful_state (classicalChannel T) hinv hρ)
+  · intro hsurj
+    refine ⟨1, ?_, isPosDef_one⟩
+    have hbij : Function.Bijective T := ⟨Finite.injective_iff_surjective.mpr hsurj, hsurj⟩
+    show ∑ s, Matrix.single (T s) s (1 : ℂ) * 1 * (Matrix.single (T s) s (1 : ℂ))ᴴ = 1
+    simp only [mul_one, conjTranspose_single, star_one, single_mul_single_same]
+    calc ∑ s, Matrix.single (T s) (T s) (1 : ℂ)
+        = ∑ t, Matrix.single t t (1 : ℂ) :=
+          (Equiv.ofBijective T hbij).sum_comp (fun t => Matrix.single t t (1 : ℂ))
+      _ = 1 := sum_single_one
 
 end Channel
 

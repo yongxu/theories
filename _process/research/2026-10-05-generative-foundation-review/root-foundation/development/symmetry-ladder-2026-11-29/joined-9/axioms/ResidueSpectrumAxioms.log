@@ -42,3 +42,18 @@
  Classical.choice,
  Quot.sound]
 'SymmetryLadderResidueSpectrum.classical_decaying_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_peripheral_iff_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_peripheral_iff_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_gap_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_stable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_stable_eq_peripheral_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_stable_eq_peripheral_iff_returns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_faithful_state_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
