@@ -1,0 +1,14 @@
+# Lane b: what is renewed from within holds a loop; where none renews itself, the loop is plural
+
+Cap: 20 Lean runs. Module: `Becoming.WhatLastsLoop` at `b/Becoming/WhatLastsLoop.lean`, importing `Becoming.WhatLastsDefs` (and `Becoming.Interdependence`, `Becoming.Centers` as needed).
+
+Read first: `LEAN/becoming/Becoming/Centers.lean` whole, especially `Flow.exists_reachReturns` and its proof (a finite descent by `Web.holdsCount`): the same finite-loop argument, for reach. Also `Interdependence.lean` (`FedFrom`, `FedClosed`, `WithinFeeding`) and `Frame.lean` (`ClosedUnder`, `WithinClosure`). Look for any existing list-pigeonhole lemma in `Prelude.lean`, `CoreHelpers.lean`, `ListTests.lean`, `Naturals*.lean` before writing one.
+
+## Targets (general first, then on feeding)
+
+**B1. A finite relation in which every member has a predecessor holds a cycle.** For any type `α` with decidable equality (name this premise; say whether it is needed), any list `xs`, and any relation `R : α → α → Prop`: where every member of `xs` has an `R`-predecessor in `xs` (`∀ x, x ∈ xs → ∃ y, y ∈ xs ∧ R y x`), there is a cycle in `xs`: a nonempty sequence of members `y₀ … y_k` with `R yᵢ yᵢ₊₁` and `R y_k y₀`. Choose the cleanest representation (a list with a chain condition, or a member `y` with `TransGen R y y` restricted to `xs`, or a function `Fin (k+1) → α`). The existential witnesses are extracted inside the proof of an existential, so no choice is needed; the pigeonhole on a path of `xs.length + 1` members needs decidable equality (or a decidable membership test). Prove it constructively.
+**B2. Every member is reached from a cycle.** Under the same premises, every member of `xs` is reached, by a chain of `R` within `xs`, from a member of a cycle.
+**B3. Where nothing is its own predecessor, every cycle has two members.** Where `∀ x, ¬ R x x`, every cycle of B1 has at least two distinct members; so a list of one in which every member has a predecessor does not exist.
+**B4. On feeding.** Instantiate with `R := ` "is fed by" read off `Flow.FedFrom` (lane a states the orientation in its report; until then use `fun g f => L.FedFrom W f g` and say which way it reads; the coordinator aligns them at the join). Read: in a list where every member is fed, at some step, by a member, the feeding within the list holds a loop of renewal and every member is fed from one at some remove; where no formation feeds itself (state `∀ f, ¬ L.FedFrom W f f`, and say what it means on the World: no formation gives to a condition it itself requires), every loop of renewal has at least two members. Relate to `Centers.exists_reachReturns` in one docstring sentence: the same argument on reach; if one can be made a case of the other (a general finite-relation lemma both instantiate), say so and prove the general lemma, but do not edit `Centers.lean`.
+
+Not yours: why every member is fed (lane a) and selection among compositions (lane c).

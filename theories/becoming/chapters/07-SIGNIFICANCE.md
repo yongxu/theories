@@ -630,6 +630,8 @@ The own-closure reading ([§4.2](#r-what-the-step-across-standpoints-reaches), i
 
 Both results are near-definitional: short compositions of the closure theorems, whose one substantive step is `Flow.exists_reachReturns` (on finitely many formations, a returning formation in every formation's reach), with the witnesses checked on their models.
 
+With all formations listed and reach decided, `Flow.exists_reachReturns` is `FiniteCycles.exists_returnsAlong` at affecting, proved through `FiniteCycles.hasPredecessors_iff_reached_from_cycle`, the law that also finds the feeding loops of a lasting composition ([04 §1](04-LIFE.md#r-what-lasts-is-fed-from-within-through-a-loop)).
+
 **What is now read off the flow.** Along affecting, the condition held de se is mutual dependence under either reading of the standpoints (for the second, given one formation whose acts return, which finitely many formations with reach decided give wherever there is a formation), so no center is supplied for it there; the relation is one of the flow's, and the standpoints are the flow's formations or those whose acts return. Moving the inputs into definitions does not discharge them ([08 §12](08-METHOD.md#open-programme)). What is still supplied:
 
 - which of the flow's relations a self is drawn along: affecting, being affected and feeding give different conditions, and `Clearing` and `Drawing` show the verdicts differ with it;

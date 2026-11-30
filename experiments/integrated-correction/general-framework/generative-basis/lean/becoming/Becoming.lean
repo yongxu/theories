@@ -160,6 +160,7 @@ import Becoming.Runaway
 import Becoming.Response
 import Becoming.TimedResponse
 import Becoming.Latency
+import Becoming.FiniteCycles
 import Becoming.Centers
 import Becoming.Counterfactual
 import Becoming.Regrouping
@@ -437,6 +438,7 @@ import Becoming.StockFlowBridge
 import Becoming.EndogenousTurning
 import Becoming.UnifiedDrawdown
 import Becoming.SelectionHorizon
+import Becoming.WhatLasts
 import Becoming.EvolutionaryDrawdown
 import Becoming.ScopeDynamics
 import Becoming.EndogenousOrder
@@ -1109,6 +1111,7 @@ tagged instance or application.
   selection within the keeping group outweighed, and outweighing; mixed groups regrouped by
   descent falling back, and lineages keeping what ending selected.
 * `Becoming.SelectionHorizon` (L2, through `Becoming.SelectionShift` and `Becoming.UnifiedDrawdown`): what a selection favours depends on the horizon and the system one is in: read with the share a strict lock leaves the others below every bound, read against it both kinds keep a share exactly when the reading gaps are bounded (`band_iff_bounded_gaps`); on the World the drawers' selected rise ends their condition by a computed bound, the whole then selecting against drawing where the holders' condition is their own and ending every group where it is shared (`selected_draw_ends`, `own_condition_at_horizon`, `shared_condition_at_horizon`).
+* `Becoming.WhatLasts` (L2, through `Becoming.SelectionHorizon`): in a finite list closed under feeding whose members each take from a required, balanced condition for more steps than its starting stock, every member is fed from an internal loop (`lasting_composition_fed_from_a_loop`); where no member gives back to its consumed condition during its stretch, each is reached from a loop of at least two distinct members (`lasting_composition_plural_loop`, `distinct_feeding_loop_has_two_members`); on a balanced flow where only active formations give and activity needs support, from the start of a certified drain the ending stock plus the number of consecutive steps of positive uptake is at most the stock at the start of that stretch (`DrawGate.DrainedBy.stock_bound`).
 * `Becoming.RootForms` (L1): rows stated on the grammar under named hypotheses. A root form's
   statement names only grammar terms and its own hypotheses, each a definition naming no model and
   no amount, and each shown needed by a countermodel over one point with its fit; a recovery at the
@@ -1473,7 +1476,7 @@ tagged instance or application.
   requirement derived here can still end a life it does not need. Ren's proposal of 10
   October 2026 (an AI reading).
   Conveying runs a family down by a step for each stage; regulation from one side holds a level from
-  that side only, gated renewal its case.
+  that side only, gated renewal its case. A family's deficit need hold only while its stock meets the gate, with any shortfall (`family_deficit_while_met_below`, `family_deficit_while_met_ends`); `family_excess_ends_at` is the case at shortfall one.
 * `Becoming.RenewalFlow` (L1): every law of the support-gated renewal family is a balanced flow
   on its static web, so restoration, loss for good, and joint drawing beyond renewal instantiate
   balanced-flow laws (with no premise: with both
@@ -2239,7 +2242,9 @@ tagged instance or application.
   closed under affecting, a property of the whole loop. Where its acts return, everything it acts
   on lies within what it can represent, exactly so with coupling by threshold only. Loops only
   merge as exchange grows, and in `Line` closing one link makes one returning loop; with finitely
-  many formations and reach decided, every formation's reach holds a formation whose acts return.
+  many formations and reach decided, every formation's reach holds a formation whose acts return,
+  a case of `Becoming.FiniteCycles`.
+* `Becoming.FiniteCycles` (L1): for any relation on a list, every member has a predecessor in the list exactly when every member is reached from a cycle within it (`hasPredecessors_iff_reached_from_cycle`), built from the grammar's «遍后则有线» and «线有限则入返» with no decidable equality; its cases are returning acts (`Flow.exists_reachReturns`, the case of `exists_returnsAlong` at affecting) and feeding loops (`Becoming.WhatLasts`).
 * `Becoming.Counterfactual` (L1): the rest's exchange given by a law of what has stood, the
   counterfactual of an act is the course the law gives: fixed by the act, existing exactly where
   feasible. Where the law reads only what each formation registers, P65's response premise is a

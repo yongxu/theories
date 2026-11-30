@@ -331,6 +331,11 @@
       "base": "general",
       "note": "SelectionHorizon: read with the share a strict lock leaves the others below every bound; read against it both kinds keep a share exactly when the reading gaps are bounded"
     },
+    "what-lasts-is-fed-from-within-through-a-loop": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts: members consuming required conditions beyond their starting stocks in a list closed under feeding are reached from an internal feeding loop, plural where none gives back to its consumed condition"
+    },
     "causal-models-as-processes": {
       "region": "knowing",
       "base": "frame",
@@ -1900,6 +1905,11 @@
       "region": "life",
       "base": "old-base",
       "note": "SelectionHorizon: the drawers' selected rise ends their condition by a computed bound; the whole then selects against drawing where the holders' condition is their own, and every group ends where it is shared"
+    },
+    "a-certified-drain-lets-nothing-outlast-its-stock": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts: after a certified drain starts, each stretch of positive uptake is bounded by its starting stock, and groups that need the shared condition at the failed gate leave no offspring"
     },
     "selection-right-exactly-where-read": {
       "region": "knowing",
@@ -3738,6 +3748,11 @@
       "base": "frame",
       "note": "situations are courses of one process"
     },
+    "Becoming.FiniteCycles": {
+      "region": "root",
+      "base": "grammar",
+      "note": "row EV18: the finite cycle law on the grammar: every member of a list has a predecessor in it exactly when every member is reached from a cycle within it; Centers' returning reach and the feeding loops of a lasting composition are its cases"
+    },
     "Becoming.Flow": {
       "region": "map",
       "base": "old-base",
@@ -5127,6 +5142,11 @@
       "region": "significance",
       "base": "old-base",
       "note": "IV1/IV2 step of invariance; weightings rank widening"
+    },
+    "Becoming.WhatLasts": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV18: what consumes beyond its stocks is fed from within, through a loop, plural where none gives back what it takes; a certified drain lets no one's giving carry consumption past the stock (04 §1, §5)"
     },
     "Becoming.WholeAmounts": {
       "region": "method",
