@@ -8,9 +8,9 @@
 
 在整体之内形成的一个动作耦合部分与其余：它是部分的恰当它是部分的策略，是其余的亦然，两者都是只在它处处相同时；每个运行都是一个整体中部分的进程，其余形成其动作；一段进程只在某个配置复现而动作不同之处固定动作是谁的。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 1 | 0 | 0 | 2 | 0 | 0 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 1 | 1 | 0 | 0 | 0 | 2 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

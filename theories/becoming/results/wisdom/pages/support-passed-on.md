@@ -8,9 +8,9 @@
 
 在平衡、只有活跃者给予、活跃需支撑、需求不放松、受支撑至多连续 K + 1 步时，每一支撑之获得在双重否定下皆由于此前 K 步内获得支撑之构成给予；故越来越晚所得之支撑来自越来越晚的获得者。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 2 | 0 | 0 | 3 | 0 | 3 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 2 | 2 | 0 | 0 | 0 | 3 | 0 | 3 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

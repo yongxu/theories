@@ -8,9 +8,9 @@
 
 加入名单之每一见证抄录名单上一员之报告、支持与所在之故障集合时，检查之每一步与证书皆不变；名单列两遍为其情形。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 7 | 7 | 4 | 6 | 0 | 4 | 3 | 0 | 3 of 7 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 7 | 4 | 6 | 0 | 4 | 0 | 3 | 0 | 3 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

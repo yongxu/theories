@@ -8,9 +8,9 @@
 
 在确定的律之下，寻求恰在律所不变、满足其目标的状态停息：“比现在更多”需要开放的世界，“高于一切他者”不同时满足两个；所立者被列出时，不断上升需要不衰减的步，从某步起每步衰减则排除不断上升。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 14 | 13 | 5 | 9 | 0 | 5 | 9 | 0 | 2 of 14 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 14 | 13 | 5 | 9 | 0 | 5 | 0 | 9 | 0 | 2 of 14 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

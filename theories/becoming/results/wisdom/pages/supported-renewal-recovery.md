@@ -8,9 +8,9 @@
 
 恢复是每个平衡流的定律：足够多步的共同净给予使条件水平升到任一目标。支持门控规律中，仍受支持的贡献路径恢复维持活动是其实例；后续输入相同的两段实际历史，一个恢复，一个不恢复。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 12 | 11 | 3 | 7 | 1 | 3 | 8 | 0 | 1 of 12 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 11 | 3 | 7 | 1 | 3 | 0 | 8 | 0 | 1 of 12 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

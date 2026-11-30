@@ -8,9 +8,9 @@
 
 各审查者之失效由原因算出时，所致故障集上之证书对每一被覆盖之原因集皆可靠；就绪随因而不随名：三位中两位归于一因，名皆保留而不就绪；诸界所遗漏之共有原因，可使整个就绪名册失效。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 12 | 12 | 4 | 9 | 0 | 4 | 8 | 0 | 4 of 12 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 12 | 4 | 9 | 0 | 4 | 0 | 8 | 0 | 4 of 12 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

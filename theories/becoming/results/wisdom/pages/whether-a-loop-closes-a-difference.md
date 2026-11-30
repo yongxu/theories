@@ -8,9 +8,9 @@
 
 回路只经给回少于所受的环节闭合差别；整数倍率下立即闭合、保持或失控。绕精确环节之回路，一圈是回返映射的进程加回路所持者，两个或更多条件时严格更多。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 3 | 3 | 0 | 0 | 3 | 0 | 1 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 3 | 3 | 0 | 0 | 0 | 3 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

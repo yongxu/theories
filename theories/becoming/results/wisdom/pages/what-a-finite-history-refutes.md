@@ -8,9 +8,9 @@
 
 对每个过程：有限历史可否证的读法，在每个附着于它的运行上于双重否定下成立；其外有附着运行的读法不可否证，其内有附着于补集的运行的读法不可证实；由前缀测试构成的读法皆可否证，恰是 Markov 原则。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 3 | 3 | 0 | 0 | 2 | 1 | 0 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 3 | 3 | 0 | 0 | 0 | 2 | 1 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

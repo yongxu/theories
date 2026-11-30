@@ -8,9 +8,9 @@
 
 对无重复的候选范围，形式解析为其中某意义，恰当每个关涉它的记录都提供该意义、其他每个意义都缺于某个关涉记录；经每段移动与命名的历史，每个序列被正确解释，恰当先前记录与所闻记录一起分离每个原子。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 1 | 1 | 1 | 2 | 0 | 0 | 0 | 0 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 1 | 1 | 1 | 2 | 0 | 0 | 0 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

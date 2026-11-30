@@ -8,9 +8,9 @@
 
 对每个存量，一串汲取可执行，恰当每次汲取都在当时所立的存量之内。审查汲取一个工作单位、行动两个时，待办端点恰当其报告排除相关风险且至少有三个单位时完成二者；报告未排除风险的审查保持损失计数。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 2 | 0 | 0 | 2 | 0 | 2 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 1 | 2 | 0 | 0 | 0 | 2 | 0 | 2 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

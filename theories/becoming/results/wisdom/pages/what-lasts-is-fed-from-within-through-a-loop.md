@@ -8,9 +8,9 @@
 
 在供给下闭合的有限列表中，若每个成员消耗一项所需且收支平衡的条件、超过其起始存量，则每个成员都由列表内的供给环供给；若没有成员在其区间内回馈其所消耗的条件，则每个成员都由至少两个不同形成组成的环所达及。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 3 | 3 | 0 | 1 | 3 | 0 | 0 of 4 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 3 | 3 | 0 | 1 | 0 | 3 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

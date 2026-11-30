@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/causal-cone-downstream-impossibility.md), recorded-checked). Any one-way downstream extension outside an upstream causal cone makes no difference to upstream orbits or observations, reducing joint viability to open-loop survival, fixing a sharp 2h versus h delayed-observation dichotomy, and separating three return channels from unconditional care.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 1 | 0 | 0 | 0 | 2 | 0 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

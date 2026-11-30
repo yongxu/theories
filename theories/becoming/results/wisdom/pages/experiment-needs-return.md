@@ -8,9 +8,9 @@
 
 相对于确定性，记录恰在取过之处固定一个动作的结果，自己的动作若换一个会怎样只在配置返回之处被固定。保留历史的运行永不返回，所以实验需要一个关于何者无关的模型。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 1 | 2 | 1 | 3 | 0 | 0 | 0 of 4 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 4 | 1 | 2 | 1 | 3 | 0 | 0 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

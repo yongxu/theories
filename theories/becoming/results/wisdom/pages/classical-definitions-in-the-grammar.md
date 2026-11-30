@@ -8,9 +8,9 @@
 
 冻结语料中的定义写入文法后，对每个载体与关系成立：墨经与荀子之化同形，是沿缘之成坏；同在各属唯一时为类（只证其为充分）；续非一非异。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | 2 | 2 | 1 | 0 | 1 | 0 | 5 | 0 of 6 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 2 | 2 | 1 | 0 | 1 | 0 | 0 | 5 | 0 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

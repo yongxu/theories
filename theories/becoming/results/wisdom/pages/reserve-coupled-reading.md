@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/reserve-coupled-reading.md), recorded-checked). Across L1 (zero axioms), L2 (FEP/CF2/plasticity/horizon), and L3 (Type I subalgebras), inhibitory hold buys probe steps to avoid mismatch debit, reserve and attentional schedule couple bidirectionally, and parametric OrderedScale laws span L1-L3.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 3 | 3 | 0 | 3 | 2 | 0 | 3 of 5 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 3 | 3 | 0 | 3 | 0 | 2 | 0 | 3 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

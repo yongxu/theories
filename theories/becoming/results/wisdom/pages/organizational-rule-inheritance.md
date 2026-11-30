@@ -8,9 +8,9 @@
 
 对每个过程与动作上的门：一个量沿每段非门控进程保持，恰当每个非门控步都保持它，此时改变它的进程经过门；在一个声明的规则程序中只有采纳是门控的，所以每段不含采纳的历史都继承规则。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 21 | 21 | 3 | 10 | 1 | 4 | 17 | 0 | 5 of 22 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 21 | 21 | 3 | 10 | 1 | 4 | 0 | 17 | 0 | 5 of 22 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

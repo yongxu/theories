@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/renewal-from-an-opening.md), recorded-checked). With decidable activity and kind equality, finite covers of activity and possibility, every possible kind realized and every arising kind admitted somewhere, the possible keeps widening exactly when it retains admissions and formations of kinds outside every finite list arise arbitrarily late.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 1 | 1 | 2 | 0 | 0 | 2 | 0 | 2 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 1 | 1 | 2 | 0 | 0 | 0 | 2 | 0 | 2 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

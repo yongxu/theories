@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/open-concern.md), recorded-checked). Handoffs between supplied concern stages keep each concerned entity concerned and its source floor met. In a two-type replicator a prestated wide-concern type gains share exactly when a supplied payoff inequality holds. W3 carries three harm blocks through a stochastic step and a quantum readout.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 of 1 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

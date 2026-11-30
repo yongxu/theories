@@ -8,9 +8,9 @@
 
 在所述构造中，每次接触之后的忠实重构都传递接触所留的网络与更新控制位，按容量建成后继，并保持材料与支持；整体表现由此能改变内部更新方式的重构。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 8 | 5 | 7 | 0 | 0 | 8 | 0 | 3 of 8 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 8 | 5 | 7 | 0 | 0 | 0 | 8 | 0 | 3 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
