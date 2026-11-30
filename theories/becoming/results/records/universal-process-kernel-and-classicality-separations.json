@@ -69,7 +69,7 @@
       ]
     },
     {
-      "en": "Cross-Layer Instances, Downward TV-DPI Derivation, L3 Commutant-Drain Split & Root Synthesis (UniversalKernel.Instances & UniversalKernel): Embeds L1 via trivial discrete {0,1} metric and SeamLoop downward bridge (discreteDistinguishability, l1_discrete_map_trivial_dpi, l1InvariantTube, l1_seamloop_factorizing_via_frame); proves classical finite-kernel TV data processing downward from QuantumOperatorLayer.traceDist_data_processing via diagState_traceDist_eq_tvDist and kernelToKraus_applyDensity_diag (l2_kernel_tv_dpi_from_quantum); builds generic metric contraction tubes (metricLaxContractiveTube); establishes non-expansive DPI for all CPTP KrausChannels (l3_kraus_obeys_dpi), strict (1 - lam) contractive viability tubes for depolarizing replacer maps mixDensity (l3_mixDensity_contractive, l3MixDensityContractiveTube), and L3 Type I subalgebra commutant-drain splits and widening calling Tier 0a Becoming.Frame (LocalSubalgebraAgree, quantumExpectGuard, WidenedSubalgebraAgree, l3_commutant_drain_viability_split, l3_commutant_widening_heals); and unifies all components in universalKernel_root_conjunction.",
+      "en": "Cross-Layer Instances, Downward TV-DPI Derivation & L3 Commutant-Drain Split (UniversalKernel.Instances): Embeds L1 via trivial discrete {0,1} metric and SeamLoop downward bridge (discreteDistinguishability, l1_discrete_map_trivial_dpi, l1InvariantTube, l1_seamloop_factorizing_via_frame); proves classical finite-kernel TV data processing downward from QuantumOperatorLayer.traceDist_data_processing via diagState_traceDist_eq_tvDist and kernelToKraus_applyDensity_diag (l2_kernel_tv_dpi_from_quantum); builds generic metric contraction tubes (metricLaxContractiveTube); establishes non-expansive DPI for all CPTP KrausChannels (l3_kraus_obeys_dpi), strict (1 - lam) contractive viability tubes for depolarizing replacer maps mixDensity (l3_mixDensity_contractive, l3MixDensityContractiveTube), and L3 Type I subalgebra commutant-drain splits and widening calling Tier 0a Becoming.Frame (LocalSubalgebraAgree, quantumExpectGuard, WidenedSubalgebraAgree, l3_commutant_drain_viability_split, l3_commutant_widening_heals).",
       "declarations": [
         "UniversalKernel.discreteDistinguishability",
         "UniversalKernel.l1_discrete_map_trivial_dpi",
@@ -89,8 +89,7 @@
         "UniversalKernel.quantumExpectGuard",
         "UniversalKernel.WidenedSubalgebraAgree",
         "UniversalKernel.l3_commutant_drain_viability_split",
-        "UniversalKernel.l3_commutant_widening_heals",
-        "UniversalKernel.universalKernel_root_conjunction"
+        "UniversalKernel.l3_commutant_widening_heals"
       ]
     },
     {
@@ -168,7 +167,6 @@
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
   "aliases": [
-    "UniversalKernel.universalKernel_root_conjunction",
     "Becoming.agree_refutes_factorizing_cert",
     "UniversalKernel.ContractiveTube.certifies_kernel",
     "UniversalKernel.l3_commutant_drain_viability_split",
@@ -204,9 +202,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
       "role": "proof",
-      "declarations": [
-        "UniversalKernel.universalKernel_root_conjunction"
-      ],
+      "declarations": [],
       "sha256": "c92bf24296742fdb5f54b3f11551de6b4a62205d246cbf5f7d54417c2b6749a5"
     },
     {
@@ -384,6 +380,9 @@
     },
     {
       "en": "30 November 2026 (row NP stage B, at Ren's word that each name be the best for the whole; sources/15-codex-theory-conversations/2026-11-30-the-best-name-for-the-love-field-module.md): record id universal-process-kernel-and-periodic-table → universal-process-kernel-and-classicality-separations; title \"4-tier periodic table\" → \"four classicality separations\". UniversalKernel.PeriodicTable → UniversalKernel.ClassicalitySeparations (four classicality predicates, each holding classically and failing at a named qubit witness; nothing periodic is proved), universal_kernel_periodic_table_synthesis → universalKernel_root_conjunction, OperationalSpace.PeriodicTable → OperationalSpace.FourQuadrants with PeriodicDomainRow → LayerRow. Statements and proofs unchanged. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): universalKernel_root_conjunction, which only gathered dpi_iter, ContractiveTube.certifies_kernel, l3_commutant_drain_viability_split, metaethical_firewall_universal, l3_pauli_not_joint_povm_compatible, l3_pauliZ_not_nondisturbing, l3_no_universal_quantum_cloning, l2_kernel_tv_dpi_from_quantum and l3_mixDensity_contractive, is retired; UniversalKernel.lean is now an import-only root. Law 4 no longer names it, and it is removed from the declarations, aliases and references. AI-written."
     }
   ],
   "former_ids": [

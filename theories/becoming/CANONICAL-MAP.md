@@ -81,7 +81,7 @@ The [formal kernel](KERNEL.md) gives the relational and operational theorems wit
 
 ---
 
-## 3. Unified Synthesis: Obstructions, Constructive Core & Cross-Layer Conjunctions
+## 3. Unified Synthesis: Obstructions, Constructive Core & Cross-Layer Bridges
 
 ### 3.1 Three Coupled Questions (`Q1–Q3`) + Constructive Counterparts
 
@@ -97,8 +97,6 @@ The [formal kernel](KERNEL.md) gives the relational and operational theorems wit
 - **At `L3` (`DynamicSubalgebraBoundary`):** On finite Type I subalgebras $A_0 \le A_1$, expanding the observable algebra eliminates commutant-blind worst-case loss ($V_{A_1}^{wc} = 0 < d = V_{A_0}^{wc}$), while Lüders disturbance (`luders_nondisturb_iff_commute`) enters as `maxDisturbDraw` in `ifaceDraw`.
 
 ### 3.3 Law Families by Tier: Where Each Holds and Where It Fails
-
-`four_quadrants_hold` is a conjunction of four groups of proved cells.
 
 | Law Family | Tier | `L1` (Relational) | `L2` (Classical / Real) | `L3` (Quantum Operator) | Structural Reason |
 |---|---|---|---|---|---|

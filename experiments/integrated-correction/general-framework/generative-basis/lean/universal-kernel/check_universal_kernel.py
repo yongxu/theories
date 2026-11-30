@@ -67,7 +67,6 @@ OPERATIONAL_SPACE_MODULES = [
     "OperationalSpace.PureMarginalFactorization",
     "OperationalSpace.Models.ClassicalL2",
     "OperationalSpace.Models.QuantumL3",
-    "OperationalSpace.FourQuadrants",
     "OperationalSpace",
 ]
 RECEIPT = HERE / "universal-kernel-verification.json"

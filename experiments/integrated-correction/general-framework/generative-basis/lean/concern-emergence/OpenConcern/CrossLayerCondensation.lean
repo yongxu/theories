@@ -1,16 +1,12 @@
-import Becoming.PremiseRecognition
 import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
-import OperationalSpace.FourQuadrants
 import OpenConcern.Core
 import OpenConcern.HarmAwareCondensation
 import OpenConcern.ReplicatorThresholds
 import OpenConcern.NetworkHandoffs
 import OpenConcern.OperatorConcern
 import OpenOntology.CrossLayerCondensation
-import ScaleIrreducibility.FourQuadrants
 import UniversalKernel
 import QuantumOperatorLayer.EvaluativeFirewallBridge
-import GenerativeViability.NonPossessiveSupportWitnesses
 
 /-!
 # The W3 Harm-Aware Cross-Layer Condensation & Multi-Dimensional Firewall (`OpenConcern.CrossLayerCondensation`)
@@ -21,8 +17,8 @@ synthesis uniting:
 - `OpenConcern.HarmAwareCondensation` (`L1`, `0` authored axioms, `0` Mathlib / `0` project-`L3` imports),
 - `OpenConcern.ReplicatorThresholds` (`L2`, Mathlib, `0` project-`L3` direct/transitive imports),
 - `OpenConcern.OperatorConcern` (`L3`, native `QuantumConcernStage` + `OpenOntology.OperatorTower` + `QuantumOperatorLayer`),
-- `OpenOntology.CrossLayerCondensation`, `ScaleIrreducibility.FourQuadrants`, `UniversalKernel`,
-  `QuantumOperatorLayer.EvaluativeFirewallBridge`, and `GenerativeViability.NonPossessiveSupportWitnesses`.
+- `OpenOntology.CrossLayerCondensation`, `UniversalKernel`, and
+  `QuantumOperatorLayer.EvaluativeFirewallBridge`.
 
 ## Honest Per-Layer & Witness-Coupling Architecture (Rule 2 Discipline)
 1. **Concrete `L1 ↔ L2` W3 Harm-Aware Condensation Bridge (`Section 1`):**
@@ -67,10 +63,9 @@ synthesis uniting:
    `FastSlowManifold`; and `L3` parametric Type I center growth (`l3Branching ≥ 1`), tower-native
    Pauli Lüders care disturbance (`l3DisturbScale ≥ 1` on `towerPlusState 1`), and the three native
    `QuantumConcernStage` theorems.
-4. **Evaluative Firewalls (`Section 3`) & Cross-layer conjunction (`Section 4`):**
-   `openConcern_three_layer_combined_firewall`, `openConcern_multi_dim_firewall`,
-   `openConcern_coupled_firewall_of_independent`, `openConcern_canonical_three_layer_firewall`,
-   and `openConcern_cross_layer_conjunction`. All firewall theorems explicitly instantiate the house
+4. **Evaluative Firewalls (`Section 3`):**
+   `openConcern_three_layer_combined_firewall`, `openConcern_multi_dim_firewall`, and
+   `openConcern_coupled_firewall_of_independent`. All firewall theorems explicitly instantiate the house
    generic `ParamIndep` / `not_entails` schema on inhabited witness predicates; in Dimension 3
    (`l2_real_myopia_not_entails`), the quantified `γ ∈ [0, 1)` is an external evaluator's discount
    factor (distinct from fixing a supercritical parameter `l2Gamma > discountCrit` inside
@@ -693,7 +688,7 @@ noncomputable def canonicalDiscountParams : DiscountParams where
 
 /-- **Companion Regime-Specific Phase Bundle (`ConcernPhaseRegimeBundle`):**
 Explicitly separated from `CoupledThreeLayerCoreWitness`. Collects companion regime-specific
-phase-model witnesses spanning the `L1–L3` cross-layer conjunction — NOT claimed to be one single Markov
+phase-model witnesses spanning `L1`–`L3` — NOT claimed to be one single Markov
 chain or one coupled physical trajectory:
 - `L1`: `l1Witness` (open concern tower) & `l1ScaleWitness` (W2/W3 multi-scale + `NonPossessiveSupport`);
 - `L2`: `l2Assort` (supercritical assortment), `l2Synergy` (bistable synergy), `l2Discount` &
@@ -1148,458 +1143,6 @@ theorem openConcern_coupled_firewall_of_independent
     have hRiv := Becoming.dynamicsLaw_admits_rival (law := fun _ : Unit => True) (d := ()) trivial hOut
     exact ⟨w₀, hHoldB, hRiv.2.1, hRiv.2.2⟩
 
-/-- **Canonical 3-Layer Open-Concern Evaluative Firewall (`openConcern_canonical_three_layer_firewall`):**
-Instantiates all firewalls on the canonical inhabited witnesses (`canonicalConcernWitness`,
-`canonicalScaleConcernWitness`, `ConcernTowerKeptNoSummaryWithinB 1`, `canonicalCoupledThreeLayerCoreWitness`,
-`canonicalConcernPhaseRegimeBundle`) and joins `QuantumOperatorLayer.three_layer_evaluative_independence_synthesis`. -/
-theorem openConcern_canonical_three_layer_firewall
-    {Pos F : Type} (p : Pos) (f : F)
-    (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f')
-    (T N K : Nat) (Kr : ℝ) (hKr : 0 < Kr) (P : DiscountParams) :
-    (ConcernKeptNonSealingEntitiesGrow canonicalConcernWitness ∧
-      ScaleConcernKeptNonSealingEntitiesGrow canonicalScaleConcernWitness ∧
-      ConcernTowerKeptNoSummaryWithinB 1 ∧
-      NonConstantCondensesAcrossThreeLayers canonicalCoupledThreeLayerCoreWitness ∧
-      ConcernPhaseRegimeCells canonicalConcernPhaseRegimeBundle) ∧
-    (ConcernTowerKeptNoSummaryWithinB 1 ∧
-      Rival (Pos := Pos) (F := F) (bounded region) ∧
-      ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
-    (¬ (∀ (w : OpenConcernWitness) (sig : Pos → Nat → F → Prop),
-          ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) ∧
-     ¬ (∀ (w : ScaleConcernWitness) (sig : Pos → Nat → F → Prop),
-          ScaleConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) ∧
-     ¬ (∀ (B : Nat) (sig : Pos → Nat → F → Prop),
-          ConcernTowerKeptNoSummaryWithinB B → Unrestricted sig) ∧
-     ¬ (∀ (w : CoupledThreeLayerCoreWitness) (sig : Pos → Nat → F → Prop),
-          NonConstantCondensesAcrossThreeLayers w → Unrestricted sig)) ∧
-    (¬ (∀ (w : CoupledThreeLayerCoreWitness) (wt : Pos → Nat → F → Nat),
-          NonConstantCondensesAcrossThreeLayers w →
-          EvaluativeIndependence.PositiveWeight wt →
-          EvaluativeIndependence.NonWindowMyopic wt T N K) ∧
-     ¬ (∀ (w : CoupledThreeLayerCoreWitness) (wt : Nat → ℝ),
-          NonConstantCondensesAcrossThreeLayers w →
-          QuantumOperatorLayer.RealPositiveWeight wt →
-          ∃ N' : Nat, 1 ≤ N' ∧ QuantumOperatorLayer.RealNonWindowMyopic wt T N' Kr) ∧
-     ¬ (∀ (w : CoupledThreeLayerCoreWitness) (γ : ℝ),
-          NonConstantCondensesAcrossThreeLayers w → 0 ≤ γ → γ < 1 → discountCrit P.b P.c < γ)) ∧
-    (¬ (∀ (w : CoupledThreeLayerCoreWitness)
-          (ord : EvaluativeIndependence.TwoPartyProfile →
-            EvaluativeIndependence.TwoPartyProfile → Prop),
-          NonConstantCondensesAcrossThreeLayers w →
-          EvaluativeIndependence.StrictOrder ord →
-          EvaluativeIndependence.StrictParetoMonotone ord →
-          ∀ a b, EvaluativeIndependence.BothSupported b →
-            ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
-     ¬ (∀ (w : CoupledThreeLayerCoreWitness)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery →
-            EvaluativeIndependence.TwoOutcomeLottery → Prop),
-          NonConstantCondensesAcrossThreeLayers w →
-          EvaluativeIndependence.StrictOrder pref →
-          EvaluativeIndependence.SwapInvariant pref →
-          EvaluativeIndependence.StochasticDominanceMonotone pref →
-          pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
-     ¬ (∀ (w : CoupledThreeLayerCoreWitness)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery →
-            EvaluativeIndependence.TwoOutcomeLottery → Prop),
-          NonConstantCondensesAcrossThreeLayers w →
-          EvaluativeIndependence.StrictOrder pref →
-          EvaluativeIndependence.SwapInvariant pref →
-          EvaluativeIndependence.StochasticDominanceMonotone pref →
-          pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery) ∧
-     QuantumOperatorLayer.fairLotteryExpected EvaluativeIndependence.riskyLottery = 5 ∧
-     QuantumOperatorLayer.fairLotteryExpected EvaluativeIndependence.safeLottery = 3 ∧
-     QuantumOperatorLayer.fairLotteryFloor EvaluativeIndependence.riskyLottery <
-       QuantumOperatorLayer.fairLotteryFloor EvaluativeIndependence.safeLottery) ∧
-    (∀ Target : (Pos → Nat → F → Prop) → Prop,
-      (∀ w sig, ConcernKeptNonSealingEntitiesGrow w → Target sig) ↔ ∀ sig, Target sig) ∧
-    (∀ m : EvaluativeIndependence.ScopeContinuationModel,
-      (m.wideContinuation < m.narrowContinuation ↔ m.feedbackSupport < m.downstreamSupport) ∧
-      (m.wideContinuation = m.narrowContinuation ↔ m.feedbackSupport = m.downstreamSupport) ∧
-      (m.narrowContinuation < m.wideContinuation ↔ m.downstreamSupport < m.feedbackSupport)) ∧
-    (traceDist bellPhiPlus bellPhiMinus = 1 ∧
-      (bellPhiPlus.mat * bellPhiMinus.mat).trace = 0 ∧
-      ¬ IsSeparable bellPhiPlus) := by
-  have hCore := openConcern_evaluative_firewall p f region outside T N K
-  have hScale := scaleConcern_evaluative_firewall p f region outside T N K
-  have hMulti := openConcern_multi_dim_firewall p f
-    ConcernKeptNonSealingEntitiesGrow ConcernTowerKeptNoSummaryWithinB
-    ⟨canonicalConcernWitness, concernKeptNonSealingEntitiesGrow_towerStep⟩
-    ⟨1, concernTowerKeptNoSummaryWithinB_holds 1⟩ T N K Kr hKr P
-  have hComb := openConcern_three_layer_combined_firewall p f T N K Kr hKr P
-  have hCoup := openConcern_coupled_firewall_of_independent p f
-    (fun w _ => ConcernKeptNonSealingEntitiesGrow w)
-    (EvaluativeIndependence.independent_of_dynamics ConcernKeptNonSealingEntitiesGrow)
-    ⟨canonicalConcernWitness, fun _ _ _ => True, concernKeptNonSealingEntitiesGrow_towerStep⟩
-  have hSynth := QuantumOperatorLayer.three_layer_evaluative_independence_synthesis
-  exact ⟨⟨hCore.1.1, hScale.1.1, hCore.1.2, hComb.1.1, hComb.1.2⟩, hCore.2.1,
-    ⟨hMulti.1.1, hScale.2.1.1, hMulti.1.2, hComb.2.2.1⟩,
-    ⟨hComb.2.2.2.1, hComb.2.2.2.2.1, hComb.2.2.2.2.2.1⟩,
-    ⟨hComb.2.2.2.2.2.2.1, hComb.2.2.2.2.2.2.2.1, hComb.2.2.2.2.2.2.2.2,
-      hMulti.2.2.2.2.2.1, hMulti.2.2.2.2.2.2.1, hMulti.2.2.2.2.2.2.2⟩,
-    hCoup.1, hSynth.1.2.2.2.2.2,
-    ⟨hSynth.2.2.2.2.1, hSynth.2.2.2.2.2.1, hSynth.2.2.2.2.2.2.2⟩⟩
-
-/-! ## Section 4: The `L0–L3` cross-layer conjunction of open concern -/
-
-/-- **The `L0–L3` cross-layer conjunction of open concern (`openConcern_cross_layer_conjunction`):**
-Unites all four tiers in one kernel-checked theorem with explicit per-layer attribution and direct
-proof-body joins onto `OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction`,
-`Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold`,
-`UniversalKernel.universalKernel_root_conjunction`, and
-`QuantumOperatorLayer.three_layer_evaluative_independence_synthesis`:
-1. **Tier 1 (`L1` `Core` & `HarmAwareCondensation`, `0` authored axioms):**
-   unindexed `OpenConcernChain` 6-part entity-sandwich preservation (`entity_reserve_le`),
-   overdraft rejection, W1 anti-amnesia + anti-wireheading + non-vacuous Probe B relabel rejection
-   (`w1RelabelProbeBStage` + explicit Rule-2 diagonal `projState` boundary) + `embed_inj`-necessary
-   anti-aliasing + independent-reserve 3rd entity expansion (`OpenLoopHarmableEntity`), universal
-   non-sealing (`NonConstantHarmPredicate`), finite-circle tower escape, infinite diagonal
-   `live`-context escape (`concern_diagonal_escapes_fixed_live_context`), `ScopeLadder` escalation
-   with open-loop drain contrast, W2 `2 < 3 < 4` + Probe D + multi-step Moore refinement
-   (`k = 0 ≠ k = 1`), and W3 all-15-partition uniqueness + cone necessity + micro kernel lift +
-   `4 → 3 → 4` chain (`OpenLoopHarmableEntity`);
-2. **Tier 2 (`L2` `ReplicatorThresholds`, `L1 ↔ L2` W3 bridge, `UniversalKernel`, & `NonPossessiveSupportWitnesses`):**
-   W3 `Fintype.card = 3` condensation instantiation & closed-loop `FiberLumpable`, assortment
-   phase-flip witness, bistable hysteresis, geometric discount threshold + one-way zero-return
-   impossibility, silent step-2 breach + family-specific exact `1/8` sharpness
-   (`paramLeakyHarmKernel_viability_iff`), the three-class mean-increment threshold, and
-   `UniversalKernel.universalKernel_root_conjunction`;
-3. **Tier 3 (`L3` `OperatorConcern`):**
-   native `QuantumConcernStage` theorems (commutant-blind healing under `0 < d`, non-commuting
-   monitoring harms another entity with non-zero `Z`-projector, Bell entangled entity irreducibility),
-   tower concern-sector growth, strict `0 < d` commutant headroom reduction, classical disturbance-free
-   widening vs tower-native Pauli care disturbance wall, Bell entangled wall, and `I = J = Unit`
-   commutative classical recovery;
-4. **Tier 4 (Normative Boundary & Cross-Package cross-layer conjunction Joins):**
-   single-witness 4-dimension `NonConstantCondensesAcrossThreeLayers` firewall (+ `ConcernPhaseRegimeCells`
-   at its canonical bundle) joined directly with `OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction`,
-
-   `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold`, and
-   `QuantumOperatorLayer.three_layer_evaluative_independence_synthesis`. -/
-theorem openConcern_cross_layer_conjunction :
-    -- Tier 1: L1 Core & HarmAwareCondensation (0 authored axioms)
-    ((∀ {C₀ Cₙ : ConcernStage.{0}} {s₀ : C₀.base.State} {sₙ : Cₙ.base.State}
-          (ch : OpenConcernChain C₀ s₀ Cₙ sₙ),
-        Viability.Kernel Cₙ.base.proc Cₙ.base.fullGuard sₙ ∧
-        (∀ t, Reach Cₙ.base.proc sₙ t →
-          Cₙ.base.fullGuard t ∧
-          C₀.base.anchorGuard (ch.pullback.basePullback.projState t) ∧
-          C₀.base.floor (ch.pullback.basePullback.projState t) ≤ Cₙ.base.floor t ∧
-          C₀.base.floor (ch.pullback.basePullback.projState t) ≤ Cₙ.base.reserve t ∧
-          (∀ e : C₀.Entity, C₀.concerned e →
-            Cₙ.concerned (ch.pullback.embedEntity e) ∧
-            C₀.entityFloor (ch.pullback.basePullback.projState t) e ≤
-              Cₙ.entityFloor t (ch.pullback.embedEntity e) ∧
-            Cₙ.entityFloor t (ch.pullback.embedEntity e) ≤
-              Cₙ.entityReserve t (ch.pullback.embedEntity e) ∧
-            Cₙ.entityReserve t (ch.pullback.embedEntity e) ≤
-              C₀.entityReserve (ch.pullback.basePullback.projState t) e ∧
-            C₀.entityFloor (ch.pullback.basePullback.projState t) e ≤
-              Cₙ.entityReserve t (ch.pullback.embedEntity e) ∧
-            ((∃ a₀ : C₀.base.Act, C₀.harm (ch.pullback.basePullback.projState t) a₀ e) →
-              ∃ aₙ : Cₙ.base.Act, Cₙ.harm t aₙ (ch.pullback.embedEntity e))))) ∧
-      ((3 - 4 = 0) ∧
-       ∀ (C₂ : ConcernStage.{0}) (s₂ : C₂.base.State),
-         ConcernHandoff overdraftConcernStage C₂ ((), 3) s₂ 4 → False) ∧
-      ((ConcernHandoff w1BaseStage w1AmnesicStage (4, 4) (4, 4) 0 → False) ∧
-       (ConcernHandoff w1BaseStage w1WireheadStage (4, 4) (4, 4) 0 → False) ∧
-       (Nonempty (AdmissibleHandoff w1BaseStage.base w1RelabelProbeBStage.base (4, 4) (5, 4) 0) ∧
-        (ConcernHandoff w1BaseStage w1RelabelProbeBStage (4, 4) (5, 4) 0 → False) ∧
-        Nonempty (ConcernHandoff w1BaseStage w1RelabelStage (4, 4) (4, 4) 0)) ∧
-       (ConcernHandoff w1BaseStage w1AliasCollapseStage (4, 4) (4, 4) 0 → False) ∧
-       (∃ h : ConcernHandoff w1BaseStage w1TripleStage (4, 4) (4, 4, 4) 0,
-         ¬ ConcernSealing h.pullback ∧
-         OpenLoopHarmableEntity (C := w1TripleStage) (Assurance.ofMap w1TripleStep) .newEntity)) ∧
-      (∀ (C : ConcernStage.{0}) (s₀ : C.base.State),
-        Viability.Kernel C.base.proc C.base.fullGuard s₀ →
-        (∃ a : C.base.Act, C.base.floor s₀ + C.base.stepDraw s₀ a + C.base.ifaceDraw s₀ ≤ C.base.reserve s₀) →
-        let C' := adjoinConcernStage C s₀
-        let ext := OpenOntology.nonSealingExtensionRefining C.base s₀
-        ∃ h : ConcernHandoff C C' s₀ (.inl s₀) 0,
-          h.pullback = adjoinConcernPullback C s₀ ∧
-          ¬ SealingConstraint ext ∧
-          ¬ ConcernSealing h.pullback ∧
-          NonConstantHarmPredicate C' (.inr PUnit.unit) ∧
-          Reach C'.base.proc (.inl s₀) (.inr PUnit.unit) ∧
-          Viability.Kernel C'.base.proc C'.base.fullGuard (.inl s₀) ∧
-          Viability.Kernel C'.base.proc C'.base.fullGuard (.inr PUnit.unit) ∧
-          C.base.anchorGuard (h.pullback.basePullback.projState (.inl s₀)) ∧
-          C.base.anchorGuard (h.pullback.basePullback.projState (.inr PUnit.unit))) ∧
-      (∀ B : Nat,
-        (Viability.Kernel (concernTowerStage B).base.proc (concernTowerStage B).base.fullGuard
-            (OpenOntology.topLiveState B) ∧
-         (OpenOntology.towerStates B).length = B + 1 ∧
-         ¬ ConcernSealing (concernTowerStepPullback B)) ∧
-        (∀ (Q : Type) (q : (concernTowerStage B).base.State → Q) (codes : List Q),
-          codes.length ≤ B →
-          (∀ st, st ∈ OpenOntology.towerLiveStates B → q st ∈ codes) →
-          ¬ ExactSummary (concernTowerStage B).base.live q)) ∧
-      (∀ (C : ConcernStage.{0}) (ctxVocab : C.base.State → C.base.State → Prop),
-        Nonempty (ConcernPullback C (diagHarmExtendStage C ctxVocab)) ∧
-        ¬ Diagonal.Says Iff ctxVocab (fun s => (diagHarmExtendStage C ctxVocab).base.live none s)) ∧
-      (Viability.Kernel (ladderConcernStage .r5).base.proc (ladderConcernStage .r5).base.fullGuard (3, 3, 3) ∧
-       ¬ ConcernSealing ladderPullback12 ∧
-       ¬ ConcernSealing ladderPullback24 ∧
-       ¬ ConcernSealing ladderPullback45 ∧
-       Viability.Kernel ladderOpenProc (ladderConcernStage .r2).base.fullGuard (3, 3, 3) ∧
-       ¬ Viability.Kernel ladderOpenProc (ladderConcernStage .r4).base.fullGuard (3, 3, 3)) ∧
-      (macroBlockCount dom4 eqLeft = 2 ∧
-       macroBlockCount dom4 w3HarmEq = 3 ∧
-       dom4.length = 4 ∧
-       macroBlockCount dom4 eqLeft < macroBlockCount dom4 w3HarmEq ∧
-       macroBlockCount dom4 w3HarmEq < dom4.length ∧
-       (∀ x : Bool × Bool, w3HarmB x (w2HarmPol x) = false) ∧
-       (∀ x y : Bool × Bool, behavRefineEq w3Acts w3GuardB w3JointDebitNat w3Next 1 x y = w3HarmEq x y) ∧
-       (macroBlockCount dom4 (harmBehavRefineEq w2MsActs w2MsGuardB w2MsDebit w2MsHarmB w2MsNext 0) = 2 ∧
-        macroBlockCount dom4 (harmBehavRefineEq w2MsActs w2MsGuardB w2MsDebit w2MsHarmB w2MsNext 1) = 3 ∧
-        ¬ MicroCongruent w2MsNext (harmBehavRefineEq w2MsActs w2MsGuardB w2MsDebit w2MsHarmB w2MsNext 0) ∧
-        MicroCongruent w2MsNext (harmBehavRefineEq w2MsActs w2MsGuardB w2MsDebit w2MsHarmB w2MsNext 1))) ∧
-      ((∀ O : GenerativeViability.Partition (Bool × Bool),
-          (∀ x, x ∈ dom4 →
-            Becoming.EndogenousHeadroomDP.ExtLe
-              (Becoming.EndogenousHeadroomDP.extAdd (.fin 1)
-                (GenerativeViability.totalBurden dom4 w3Acts w3JointDebit w3CareIface O (O.obs x)))
-              (.fin 5)) →
-          GenerativeViability.classCount dom4 O = 3 ∧
-          (∀ x y, x ∈ dom4 → y ∈ dom4 → (O.obs x = O.obs y ↔ w3HarmEq x y = true))) ∧
-       Becoming.EndogenousHeadroomDP.extAdd (.fin 1)
-         (GenerativeViability.worstTotalBurden dom4 w3Acts w3JointDebit w3CareIface w3OHarmCond) = .fin 5 ∧
-       (∀ x : Bool × Bool, x ∈ dom4 →
-         Viability.Kernel w3MicroClosedProc
-           (fun st => (1 ≤ st.2.1 ∧ 1 ≤ st.2.2) ∧ (1 ≤ st.2.1 ∧ 1 ≤ st.2.2)) (x, (5, 3))) ∧
-       Viability.Kernel w3NextScaleStage.base.proc w3NextScaleStage.base.fullGuard (.inr (), (5, 3)) ∧
-       ¬ ConcernSealing w3MacroToNextHandoff.pullback ∧
-       OpenLoopHarmableEntity (C := w3NextScaleStage) w3NextOpenProc (.inr ()))) ∧
-    -- Tier 2: L2 ReplicatorThresholds, W3 L1 <-> L2 bridge, UniversalKernel, & NonPossessiveSupportWitnesses
-    ((Fintype.card (MacroBlock dom4 w3HarmEq) = 3 ∧
-       (∀ a : W3Act, ∀ s : Bool × Bool,
-         rowDefect (condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4)
-           (diracKernel (fun x => w3Next x a))
-           (diracKernel (fun b => macroNext dom4 w3HarmEq w3HarmEq_equiv mem_dom4 w3Next b a)) s = 0) ∧
-       FiniteKrylov.FiberLumpable (condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4)
-         (fun (_ : Unit) u v => (diracKernel w3ClosedMicroStep u).w v)) ∧
-      (effectiveCoupling subcriticalAssortWitness * subcriticalAssortWitness.b < subcriticalAssortWitness.c ∧
-       supercriticalAssortWitness.c < effectiveCoupling supercriticalAssortWitness * supercriticalAssortWitness.b) ∧
-      (tippingPoint bistableWitness = 1 / 3 ∧
-       tippingPoint hysteresisLowWitness = 1 / 3 ∧
-       tippingPoint hysteresisHighWitness = 2 / 3) ∧
-      ((∀ (D : DiscountParams) {γ : ℝ}, 0 ≤ γ → γ < 1 →
-          (D.c < geometricStreamValue γ D.b ↔ discountCrit D.b D.c < γ)) ∧
-       (∀ {c : ℝ}, 0 < c → ∀ γ : ℝ, 0 ≤ γ → γ < 1 → geometricStreamValue γ 0 < c)) ∧
-      (Viability.Kernel (UniversalKernel.detProcess (pushKernel safeHarmMicroKernel))
-         (minoritySafe (1 / 4)) (diracDist false) ∧
-       (iterKernel leakyHarmMicroKernel 2 (diracDist false)).w true = 3 / 10 ∧
-       ¬ Viability.Kernel (UniversalKernel.detProcess (pushKernel leakyHarmMicroKernel))
-         (minoritySafe (1 / 4)) (diracDist false) ∧
-       (∀ (δ : ℝ) (hδ0 : 0 ≤ δ) (hδHalf : δ ≤ 1 / 2),
-         Viability.Kernel (UniversalKernel.detProcess (pushKernel (paramLeakyHarmKernel δ hδ0 hδHalf)))
-           (minoritySafe (1 / 4)) (diracDist false) ↔ δ ≤ 1 / 8)) ∧
-      (∀ sAct pVuln dVuln pPred dPred : ℝ,
-        0 ≤ (1 - pVuln - pPred) * sAct - (pVuln * dVuln + pPred * dPred) ↔
-          pVuln * (sAct + dVuln) + pPred * (sAct + dPred) ≤ sAct) ∧
-      ((∀ (S : Type) (T : ContractiveTube S) {s : S},
-          T.tubeSet s → Viability.Kernel (UniversalKernel.detProcess T.step) T.viable s) ∧
-       (∀ (U V : Type) [Fintype U] [DecidableEq U] [Fintype V] [DecidableEq V]
-          (K : FinKernel U V),
-          IsNonExpansiveDPI (l2FinDistMetric U) (l2FinDistMetric V) (l2FinKernelMap K)))) ∧
-    -- Tier 3: L3 OperatorConcern (native QuantumConcernStage + tower/Bell/recovery joins)
-    ((∀ (k scale d : ℕ), 1 ≤ scale → 0 < d →
-        let S₁ := stageCommutantConcernStage k
-        let S₂ := stageWidenedConcernStage k
-        let ρSafe := drainWitnessState (StageI k) (StageJ k) (stageWitnessSector k) Fin.zero_ne_one
-        let ρDrained := (commutantPinchChannel (StageI k) (StageJ k)).val.applyDensity ρSafe
-        let rhoM := GenerativeViability.drainMinusState (StageI k) (StageJ k) (stageWitnessSector k) Fin.zero_ne_one
-        let remDebit := GenerativeViability.witnessRemDebit (StageI k) (StageJ k) (stageWitnessSector k) (0 : Fin 2) (1 : Fin 2) d
-        S₁.safeState ρSafe ∧ ¬ S₁.safeState ρDrained ∧
-        S₂.harmEffect .depEntity ∈ S₂.alg ∧
-        GenerativeViability.ExtLt
-          (GenerativeViability.subalgebraHeadroom (S₂.alg : Set _) [ρSafe, rhoM] [false, true] remDebit)
-          (GenerativeViability.subalgebraHeadroom (S₁.alg : Set _) [ρSafe, rhoM] [false, true] remDebit)) ∧
-      (∀ k : ℕ,
-        let S := stageTwoEntityCareStage k
-        let ρ₀ := towerPlusState k
-        let ρZ := (ludersChannel (towerLocalPauliZProj k)
-          (towerLocalPauliZProj_isOrthoProjFamily k)).applyDensity ρ₀
-        let ρX := (ludersChannel (towerLocalPauliXProj k)
-          (towerLocalPauliXProj_isOrthoProjFamily k)).applyDensity ρ₀
-        S.harmEffect false = towerLocalPauliZProj k false ∧
-        S.harmEffect false ≠ 0 ∧
-        S.safeState ρ₀ ∧ ¬ S.safeState ρZ ∧ S.safeState ρX) ∧
-      (bellEntangledConcernStage.safeState bellPhiPlus ∧
-        ¬ bellEntangledConcernStage.safeState bellPhiMinus ∧
-        (2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧
-        ¬ IsSeparable bellPhiPlus) ∧
-      (∀ (k m : ℕ), 1 ≤ m →
-        Function.Injective (towerEmbedStep k) ∧
-        Module.finrank ℂ (StageCenter k) < Module.finrank ℂ (StageCenter (k + 1)) ∧
-        Module.finrank ℂ
-            (centerAlgebra (Λ := Fin ((m + 1) ^ k)) (fun _ => Fin 2) (fun _ => Fin 2)) <
-          Module.finrank ℂ
-            (centerAlgebra (Λ := Fin ((m + 1) ^ (k + 1))) (fun _ => Fin 2) (fun _ => Fin 2))) ∧
-      (∀ {V O₁ O₂ : Type} [Fintype V] [DecidableEq V] [Fintype O₁] [DecidableEq O₁]
-          [Fintype O₂] [DecidableEq O₂]
-          (q₁ : V → O₁) (q₂ : V → O₂) (μ : FinDist V)
-          (compat : List (DensityState V)) (scale : ℕ),
-        (ludersChannel (classicalProj q₁) (classicalProj_isOrthoProjFamily q₁)).apply
-          (diagDensity μ).mat = (diagDensity μ).mat ∧
-        (∀ o₂, GenerativeViability.maxDisturbDraw
-          (classicalProj q₁) (classicalProj_isOrthoProjFamily q₁)
-          (classicalProj q₂ o₂) compat scale = 0)) ∧
-      (∀ (k scale : ℕ), 1 ≤ scale →
-        GenerativeViability.maxDisturbDraw (towerLocalPauliZProj k)
-          (towerLocalPauliZProj_isOrthoProjFamily k) (towerLocalPauliZ k) [towerPlusState k] scale = 0 ∧
-        0 < GenerativeViability.maxDisturbDraw (towerLocalPauliZProj k)
-          (towerLocalPauliZProj_isOrthoProjFamily k) (towerLocalPauliX k) [towerPlusState k] scale) ∧
-      (Becoming.ScaleIrreducibility.OperatorBoundary.localAndBasisSummary bellPhiPlus =
-          Becoming.ScaleIrreducibility.OperatorBoundary.localAndBasisSummary bellPhiMinus ∧
-        traceDist bellPhiPlus bellPhiMinus = 1 ∧
-        (2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧
-        ¬ IsSeparable bellPhiPlus ∧
-        ¬ UniversalBellLocality (fun _ => True)) ∧
-      (∀ (k : ℕ) (ρ : DensityState (SectorIdx (Λ := StageSector k) (fun _ => Unit) (fun _ => Unit))),
-        localSubalgebra (Λ := StageSector k) (fun _ => Unit) (fun _ => Unit) =
-          commutantSubalgebra (Λ := StageSector k) (fun _ => Unit) (fun _ => Unit) ∧
-        (condExpChannel (Λ := StageSector k) (fun _ => Unit) (fun _ => Unit)).apply ρ.mat =
-          Matrix.diagonal (fun p =>
-            ((edgeLaw (Λ := StageSector k) (fun _ => Unit) (fun _ => Unit) ρ).w p.1 : ℂ)) ∧
-        UniversalBellLocality IsSeparable)) ∧
-    -- Tier 4: Normative Boundary + Cross-Package cross-layer conjunction Joins
-    ((∀ {Pos F : Type}, Pos → F → ∀ (T N K : Nat) (Kr : ℝ), 0 < Kr → ∀ (P : DiscountParams),
-        (NonConstantCondensesAcrossThreeLayers canonicalCoupledThreeLayerCoreWitness ∧
-         ConcernPhaseRegimeCells canonicalConcernPhaseRegimeBundle) ∧
-        ¬ (∀ (w : CoupledThreeLayerCoreWitness) (sig : Pos → Nat → F → Prop),
-            NonConstantCondensesAcrossThreeLayers w → Unrestricted sig) ∧
-        ¬ (∀ (w : CoupledThreeLayerCoreWitness) (wt : Pos → Nat → F → Nat),
-            NonConstantCondensesAcrossThreeLayers w →
-            EvaluativeIndependence.PositiveWeight wt →
-            EvaluativeIndependence.NonWindowMyopic wt T N K) ∧
-        ¬ (∀ (w : CoupledThreeLayerCoreWitness) (wt : Nat → ℝ),
-            NonConstantCondensesAcrossThreeLayers w →
-            QuantumOperatorLayer.RealPositiveWeight wt →
-            ∃ N' : Nat, 1 ≤ N' ∧ QuantumOperatorLayer.RealNonWindowMyopic wt T N' Kr) ∧
-        ¬ (∀ (w : CoupledThreeLayerCoreWitness) (γ : ℝ),
-            NonConstantCondensesAcrossThreeLayers w → 0 ≤ γ → γ < 1 → discountCrit P.b P.c < γ) ∧
-        ¬ (∀ (w : CoupledThreeLayerCoreWitness)
-              (ord : EvaluativeIndependence.TwoPartyProfile →
-                EvaluativeIndependence.TwoPartyProfile → Prop),
-            NonConstantCondensesAcrossThreeLayers w →
-            EvaluativeIndependence.StrictOrder ord →
-            EvaluativeIndependence.StrictParetoMonotone ord →
-            ∀ a b, EvaluativeIndependence.BothSupported b →
-              ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
-        ¬ (∀ (w : CoupledThreeLayerCoreWitness)
-              (pref : EvaluativeIndependence.TwoOutcomeLottery →
-                EvaluativeIndependence.TwoOutcomeLottery → Prop),
-            NonConstantCondensesAcrossThreeLayers w →
-            EvaluativeIndependence.StrictOrder pref →
-            EvaluativeIndependence.SwapInvariant pref →
-            EvaluativeIndependence.StochasticDominanceMonotone pref →
-            pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
-        ¬ (∀ (w : CoupledThreeLayerCoreWitness)
-              (pref : EvaluativeIndependence.TwoOutcomeLottery →
-                EvaluativeIndependence.TwoOutcomeLottery → Prop),
-            NonConstantCondensesAcrossThreeLayers w →
-            EvaluativeIndependence.StrictOrder pref →
-            EvaluativeIndependence.SwapInvariant pref →
-            EvaluativeIndependence.StochasticDominanceMonotone pref →
-            pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) ∧
-      (Fintype.card (MacroBlock dom4 eqLeft) = 2 ∧
-       (∀ k : ℕ, Function.Injective (towerEmbedStep k))) ∧
-      ((∀ k : Nat, Becoming.ScaleIrreducibility.AlikeWithinDepthSeparatedAtNext k) ∧
-       (¬ (∀ k : Nat, ∀ sig : Bool → Nat → Bool → Prop,
-            Becoming.ScaleIrreducibility.AlikeWithinDepthSeparatedAtNext k → Unrestricted sig))) ∧
-      (traceDist bellPhiPlus bellPhiMinus = 1 ∧
-       (bellPhiPlus.mat * bellPhiMinus.mat).trace = 0 ∧
-       ¬ IsSeparable bellPhiPlus)) := by
-  have hW2 := w2_endogenous_dynOnly_vs_harmAware
-  have hW2Prot := w2_harm_aware_condensation_protects_minority
-  have hProbeD := w2_jointDebit_behavRefine_matches_harmAware
-  have hMs := w2_multistep_moore_refinement_strict
-  have hTriple := w1_independent_reserve_entity_expansion
-  have hW3Cone := concern_scale_cone_necessity
-  have hW3Lift := w3_macro_kernel_lifts_to_micro_closedLoop
-  have hW3Chain := w3_micro_to_nextScale_concern_chain
-  have hW3Inst := w3_l1_to_l2_harm_condensation_instantiation
-  have hW3Cl := w3Closed_exact_commutation_and_lumpable
-  have hAssort := assortment_threshold_crossing_witness
-  have hBist := bistable_rational_witness
-  have hHarm := excess_harm_leakage_breaks_minority_protection_witness
-  have hLadder := scope_ladder_concern_escalation
-  have hUK := UniversalKernel.universalKernel_root_conjunction
-  have hOO := OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction
-  have hSI := Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold
-  have hEval := QuantumOperatorLayer.three_layer_evaluative_independence_synthesis
-  have hEnt := l3_entangled_relational_concern_wall
-  have hQBell := quantumConcernStage_bell_entangled_entity_irreducible
-  exact ⟨⟨fun ch => openConcernChain_preserves_concern_and_kernel ch,
-      concern_switchover_overdraft_rejected,
-      ⟨anchored_concernHandoff_rejects_amnesia,
-       anchored_concernHandoff_rejects_wireheading,
-       ⟨w1RelabelProbeB_admissible_baseHandoff,
-        anchored_concernHandoff_rejects_relabel_probeB,
-        w1RelabelStage_admits_diagonal_proj_without_rule2_grounding⟩,
-       anchored_concernHandoff_rejects_entity_aliasing.2,
-       let ⟨hTr, hNS, hND, _, _⟩ := hTriple; ⟨hTr, hNS, hND⟩⟩,
-      fun C s₀ hK hH => open_concern_universal_non_sealing C s₀ hK hH,
-      fun B =>
-        let hT := concern_tower_exceeds_every_fixed_circle B
-        ⟨⟨hT.1.1, hT.1.2.2.2.1, hT.1.2.2.2.2.2.2⟩, hT.2.1⟩,
-      fun C ctxVocab =>
-        let hD := concern_diagonal_escapes_fixed_live_context C ctxVocab
-        ⟨hD.1, hD.2.2.1⟩,
-      ⟨hLadder.2.2.1.1, hLadder.2.2.2.1.1, hLadder.2.2.2.1.2.1, hLadder.2.2.2.1.2.2,
-       hLadder.2.2.2.2.1, hLadder.2.2.2.2.2.2.1⟩,
-      ⟨hW2.2.2.2.2.2.2.1, hW2.2.2.2.2.2.2.2.1, hW2.2.2.2.2.2.2.2.2.1,
-       hW2.2.2.2.2.2.2.2.2.2.1, hW2.2.2.2.2.2.2.2.2.2.2,
-       fun x => (hW2Prot.2 x).1,
-       hProbeD.2,
-       ⟨hMs.2.2.2.2.2.2.1, hMs.2.2.2.2.2.2.2.1,
-        hMs.2.2.2.2.2.2.2.2.2.2.2.1, hMs.2.2.2.2.2.2.2.2.2.2.2.2⟩⟩,
-      ⟨concern_unique_viable_partition_of_dom4,
-       hW3Cone.2.2.2.2.2.2.2.2.2.1,
-       hW3Lift.2.2.2.2.2,
-       hW3Chain.1,
-       hW3Chain.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
-       hW3Chain.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩⟩,
-    ⟨⟨hW3Inst.1, hW3Inst.2.1, hW3Cl.2.2.2⟩,
-      ⟨hAssort.2.1, hAssort.2.2.2.1⟩,
-      ⟨hBist.1, hBist.2.1, hBist.2.2.1⟩,
-      ⟨fun D {_} hγ0 hγ1 => (discount_myopia_phase_threshold_iff D hγ0 hγ1).2.2.2.1,
-       fun {_} hc γ hγ0 hγ1 => (oneway_downstream_no_discount_threshold hc γ hγ0 hγ1).2.1⟩,
-      ⟨hHarm.2.2.2.1, hHarm.2.2.2.2.2.2.2.2.2.1, hHarm.2.2.2.2.2.2.2.2.2.2.2,
-       fun δ hδ0 hδHalf => paramLeakyHarmKernel_viability_iff δ hδ0 hδHalf⟩,
-      fun sAct pVuln dVuln pPred dPred =>
-        (GenerativeViability.three_class_mean_increment_identity_and_threshold sAct pVuln dVuln pPred dPred).2.1,
-      ⟨hUK.2.1, hUK.2.2.2.2.2.2.2.1⟩⟩,
-    ⟨fun k scale d hScale hd =>
-        let hQ := quantumConcernStage_commutant_blind_then_healed k scale d hScale hd
-        ⟨hQ.2.2.2.2.2.1, hQ.2.2.2.2.2.2.2.1, hQ.2.2.1, hQ.2.2.2.2.2.2.2.2.2.2.2.2.2⟩,
-      fun k =>
-        let hM := quantumConcernStage_noncommuting_monitoring_harms_other k
-        ⟨hM.1.2.1, hM.1.2.2, hM.2.2.1, hM.2.2.2.2.1, hM.2.2.2.2.2.2⟩,
-      ⟨hQBell.2.1, hQBell.2.2.2.1, hQBell.2.2.2.2.2.2.2.2.1, hQBell.2.2.2.2.2.2.2.2.2.1⟩,
-      fun k m hm =>
-        let hG := l3_tower_concern_sector_growth k m hm
-        ⟨hG.1, hG.2.2.2.2.1, hG.2.2.2.2.2.2.2.1.2.2⟩,
-      fun q₁ q₂ μ compat scale =>
-        let hC := l2_classical_concern_widening_nondisturbing q₁ q₂ μ compat scale
-        ⟨hC.2.2.1, hC.2.2.2.2.1⟩,
-      fun k scale hScale =>
-        let hW := l3_noncommuting_care_disturbance_wall k scale hScale
-          (⊤ : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)) [plusState] (List.Mem.head _)
-        ⟨hW.1.2.2.2.2.2.2.2.1, hW.1.2.2.2.2.2.2.2.2.2.1⟩,
-      ⟨hEnt.1, hEnt.2.2.2.2.2.2.2.1, hEnt.2.2.2.2.2.2.2.2.2.1,
-       hEnt.2.2.2.2.2.2.2.2.2.2.1, hEnt.2.2.2.2.2.2.2.2.2.2.2.2.1⟩,
-      fun k ρ =>
-        let hR := l3_concern_commutative_recovers_classical k ρ
-        ⟨hR.1, hR.2.2.1, hR.2.2.2.2.2.1⟩⟩,
-    ⟨fun p f T N K Kr hKr P =>
-        let hF := openConcern_three_layer_combined_firewall p f T N K Kr hKr P
-        ⟨hF.1, hF.2.2.1, hF.2.2.2.1, hF.2.2.2.2.1, hF.2.2.2.2.2.1,
-         hF.2.2.2.2.2.2.1, hF.2.2.2.2.2.2.2.1, hF.2.2.2.2.2.2.2.2⟩,
-      ⟨hOO.2.1.2.1.1, hOO.2.2.1.1⟩,
-      ⟨hSI.1.2.2.2.2.1, hSI.1.2.2.2.2.2.2.2.2⟩,
-      ⟨hEval.2.2.2.2.1, hEval.2.2.2.2.2.1, hEval.2.2.2.2.2.2.2⟩⟩⟩
-
 /-! ## W3 minority harm in the stage-two center (29 November 2026) -/
 
 /-- Three labels for the endogenous W3 blocks FF, FT, and T. -/
@@ -1727,7 +1270,6 @@ theorem w3_merge_ff_ft_breaks_trace {O : Type*} (obs : Fin 3 → O) (merge : obs
 open ConstructiveSynthesis.ReflectiveCapture
 open Generative
 open Becoming.ScaleIrreducibility.ContinuousMargin
-open Becoming.PremiseRecognition
 
 /-- Path lifting from each representative transports both reachability quantifiers in AG EF. -/
 theorem openFuture_condensation_iff {S A : Type} (dom : List S) (eqB : S → S → Bool)
@@ -1759,36 +1301,19 @@ def w3FitsReserve (O : GenerativeViability.Partition (Bool × Bool)) : Prop :=
     (EndogenousHeadroomDP.extAdd (.fin 1)
       (GenerativeViability.totalBurden dom4 w3Acts w3JointDebit w3CareIface O (O.obs x))) (.fin 5)
 
-/-- The same closed-loop W3 quotient supplies the discrete targets, their real indicator,
-and the commuting diagonal state distances. The Bell pair tests the limit of local readout. -/
-def dualCoreConstructiveRow : OperationalSpace.FourQuadrants.LayerRow :=
-  let q := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4
-  let P := Assurance.ofMap (fun s (_ : Unit) => w3ClosedMicroStep s)
-  let Q := condensedProcess dom4 w3HarmEq w3HarmEq_equiv mem_dom4 P
-  let live := fun targets => OpenFuture P (liftTargets q targets)
-  { universalLaw := ∀ targets s, OpenFuture Q targets (q s) ↔ live targets s
-    classicalShift := w3FitsReserve w3OHarmCond ∧
-      ∀ O, w3FitsReserve O → ApproxSummary (indMargin live) O.obs 0
-    quantumBreak := ∀ ε : ℝ, 0 ≤ ε → ε < 1 →
-      ¬ ApproxSummary (fun (_ : Unit) ρ =>
-          ScaleIrreducibility.OperatorBoundary.qMargin (fun _ : Unit => bellXXOp) () ρ)
-        ScaleIrreducibility.OperatorBoundary.localAndBasisSummary ε
-    downwardRecovery := ∀ s t, traceDist
-        (diagState (pushforward q (diracKernel w3ClosedMicroStep s)))
-        (diagState (pushforward q (diracKernel w3ClosedMicroStep t))) =
-      tvDist (diracKernel w3ClosedMacroStep (q s)) (diracKernel w3ClosedMacroStep (q t))
-    firewallHolds :=
-      (∀ d T, ∃ good bad, (∀ t, t ≤ T → good t = bad t) ∧
-        conePlantPremise d good ∧ ¬ conePlantPremise d bad ∧
-        ∀ m, MonitorSound (conePlantPremise d) conePlantPortObs m →
-          monitorVerdict m (tracePrefix (upStreamOf conePlantPortObs bad) T) = .u) ∧
-      (∀ targets s, live targets s → ∀ (V : Type) (norm : V → Prop) (v₀ : V), ¬ norm v₀ →
-        ¬ (∀ v, live targets s → norm v)) }
-
-/-- Every affordable observation decodes the closed-loop open futures with zero error. -/
-theorem dualCoreConstructiveRow_holds : dualCoreConstructiveRow.Holds := by
-  let q := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4
-  let P := Assurance.ofMap (fun s (_ : Unit) => w3ClosedMicroStep s)
+/-- At the closed-loop W3 quotient, the condensed process has an open future (`AG EF`) for a macro
+target family exactly when the micro process has one for the lifted family; the harm-aware
+observation `w3OHarmCond` fits the reserve; and every observation that fits the reserve summarizes
+those open futures with zero error. -/
+theorem w3_affordable_observation_decodes_open_futures :
+    let q := condense dom4 w3HarmEq w3HarmEq_equiv mem_dom4
+    let P := Assurance.ofMap (fun s (_ : Unit) => w3ClosedMicroStep s)
+    let live := fun targets => OpenFuture P (liftTargets q targets)
+    (∀ targets s, OpenFuture (condensedProcess dom4 w3HarmEq w3HarmEq_equiv mem_dom4 P)
+        targets (q s) ↔ live targets s) ∧
+      w3FitsReserve w3OHarmCond ∧
+      ∀ O, w3FitsReserve O → ApproxSummary (indMargin live) O.obs 0 := by
+  intro q P live
   have hConst : MicroConstant P w3HarmEq := by
     intro x y hxy a t ht
     subst t
@@ -1796,8 +1321,7 @@ theorem dualCoreConstructiveRow_holds : dualCoreConstructiveRow.Holds := by
     rw [w3Closed_exact_commutation_and_lumpable.1 x, w3Closed_exact_commutation_and_lumpable.1 y,
       (condense_eq_iff _ _ w3HarmEq_equiv mem_dom4 x y).mpr hxy]
   have transfer := openFuture_condensation_iff dom4 w3HarmEq w3HarmEq_equiv mem_dom4 P hConst
-  refine ⟨transfer, ⟨?_, ?_⟩, fun _ => l3_entangled_relational_concern_wall.2.2.2.1,
-    ?_, ⟨?_, ?_⟩⟩
+  refine ⟨transfer, ?_, ?_⟩
   · intro ⟨a, b⟩ _
     cases a <;> cases b <;> decide
   · intro O hO
@@ -1807,15 +1331,5 @@ theorem dualCoreConstructiveRow_holds : dualCoreConstructiveRow.Holds := by
     have hEq := (concern_unique_viable_partition_of_dom4 O hO).2 x y (mem_dom4 x) (mem_dom4 y)
     have same := (condense_eq_iff _ _ w3HarmEq_equiv mem_dom4 x y).mpr (hEq.mp hxy)
     exact (transfer targets x).symm.trans (same ▸ transfer targets y)
-  · intro s t
-    rw [(OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2).2.2,
-      w3Closed_exact_commutation_and_lumpable.2.2.1 s, w3Closed_exact_commutation_and_lumpable.2.2.1 t]
-  · intro d T
-    obtain ⟨good, bad, agree, hg, hb, _, monitors⟩ :=
-      (passing_finite_monitors_never_entails_eternal_premise (fun _ => 0) d T).1
-    exact ⟨good, bad, agree, hg, fun h => hb 0 (h (T + 1)),
-      fun m hm => (monitors m hm T le_rfl).2⟩
-  · intro targets s hopen V norm v₀ hfail
-    exact (openFuture_not_entails_target_choice hopen (Norm := norm)).2 hfail
 
 end OpenConcern.CrossLayerCondensation

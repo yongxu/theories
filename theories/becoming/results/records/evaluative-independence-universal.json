@@ -109,8 +109,7 @@
         "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
         "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
         "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
-        "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
-        "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+        "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall"
       ]
     }
   ],
@@ -170,8 +169,7 @@
     "Becoming.EvaluativeIndependence.CoupledValueSystem",
     "Becoming.EvaluativeIndependence.ScopeLe",
     "Becoming.EvaluativeBridge.webDrawnDependence_detects_lost_admission",
-    "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis",
-    "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+    "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis"
   ],
   "related": [],
   "dependencies": [
@@ -300,8 +298,7 @@
         "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
         "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
         "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
-        "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall",
-        "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+        "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall"
       ],
       "sha256": "7616a118accb5428df7859d9bd6ebdedaece41c8233f1772722b9a08fd8c4af6"
     },
@@ -350,6 +347,10 @@
     {
       "en": "27 November 2026: finalized Becoming.EvaluativeIndependence (L1, 0 axioms), Becoming.EvaluativeBridge (L1, 0 axioms), and QuantumOperatorLayer.EvaluativeFirewallBridge (L2/L3, standard Mathlib axioms): obs-factored CoupledValueSystem.policy with separated universe levels, nonempty-window matched-(T, K >= 1) Nat vs real geometric weight contrast, unified TwoOutcomePair, pairwise Specker sections + LocallyValidFamily firewall, parameter-free webDrawnDependence with 3-premise Rung 5 non-vacuity on ClearingWithBystander, symmetric Bell action impossibility under hStep + commuting vs non-commuting Pauli contrast, and 18/18 -O tamper + full Lean env.constants.map₂ axiom + --json diagnostic checks. AI-written.",
       "zh": "2026年11月27日：定稿 Becoming.EvaluativeIndependence（零公理 L1）、Becoming.EvaluativeBridge（零公理 L1）与 QuantumOperatorLayer.EvaluativeFirewallBridge（标准 Mathlib 公理 L2/L3）：分离宇宙层级的观测因子化 CoupledValueSystem.policy、匹配 (T, K >= 1) 非空窗自然数对几何实数权对比、统一 TwoOutcomePair、Specker 任二截面与局部有效族防火墙、无自由参数 webDrawnDependence 与三前提五阶非空清林见证、hStep 下对称贝尔行动不分与对易/非对易 Pauli 对比以及 18/18 项 -O 篡改、全环境公理审计与 --json 诊断测试。AI 撰写。"
+    },
+    {
+      "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): QuantumOperatorLayer.three_layer_evaluative_independence_synthesis, which only gathered the theorems already listed beside it, is retired and removed from the declarations, aliases and references. Nothing else changed. AI-written.",
+      "zh": "2026 年 11 月 30 日（NPC 行，依任之言 \"Retire the cross-layer conjunctions too\"；sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md）：QuantumOperatorLayer.three_layer_evaluative_independence_synthesis 只汇集其旁已列之定理，今已退役，自声明、别名与引用中删去。余皆未变。AI 撰写。"
     }
   ]
 }

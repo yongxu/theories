@@ -16,7 +16,7 @@ Compiles the full import closure of `#26 OpenConcern` cleanly across:
   4. `OpenConcern.NetworkHandoffs` (`L2`, coupled Willems handoffs),
   5. `OpenConcern.OperatorConcern` (`L3`, whitelisted Mathlib + `QuantumOperatorLayer.*` +
      `OpenOntology.OperatorTower`),
-  6. `OpenConcern.CrossLayerCondensation` (`L1`–`L3` master table synthesis + 4-dimension `not_entails`),
+  6. `OpenConcern.CrossLayerCondensation` (`L1 ↔ L2` W3 bridge, coupled 3-layer core + 4-dimension `not_entails`),
   7. `OpenConcern` (package root import-only barrel, 0 declarations, 0 commands, kernel-audited),
 audits kernel environment constants (including inductive constructors and `eqStemIsCtor` on imported
 `.congr_simp` lemmas), declaration hygiene (including zero discarded `have _ :=` joins),
@@ -162,7 +162,7 @@ EXPECTED_PROBE_METADATA: dict[str, tuple[str, str]] = {
     "T24_drop_independent_on_coupled_firewall": ("OpenConcern.CrossLayerCondensation", "openConcern_coupled_firewall_of_independent_probe"),
     "T25_remove_verified_inflow": ("OpenConcern.ReplicatorThresholds", "verified_inflow_probe"),
     "T31_forget_port_compatibility": ("OpenConcern.NetworkHandoffs", "network_wiring_probe"),
-    "T32_require_unaffordable_micro_for_row": ("OpenConcern.CrossLayerCondensation", "dualCoreConstructiveRow_decoder_probe"),
+    "T32_require_unaffordable_micro_for_w3_decoder": ("OpenConcern.CrossLayerCondensation", "w3_affordable_observation_decoder_probe"),
 }
 EXPECTED_PROBE_CONTROLS = frozenset(EXPECTED_PROBE_METADATA)
 EXPECTED_TAMPER_METADATA: dict[str, tuple[str, str, str]] = {
@@ -197,7 +197,7 @@ EXPECTED_TAMPER_METADATA: dict[str, tuple[str, str, str]] = {
     "T29_merge_ft_with_itself": ("OpenConcern.CrossLayerCondensation", "w3_merge_ff_ft_breaks_trace", "replace"),
     "T30_hide_asynchronous_boundary_escape": ("OpenConcern.NetworkHandoffs", "asynchronous_boundary_step", "replace"),
     "T31_forget_port_compatibility": ("OpenConcern.NetworkHandoffs", "network_wiring_probe", "append_probe_replace"),
-    "T32_require_unaffordable_micro_for_row": ("OpenConcern.CrossLayerCondensation", "dualCoreConstructiveRow_decoder_probe", "replace"),
+    "T32_require_unaffordable_micro_for_w3_decoder": ("OpenConcern.CrossLayerCondensation", "w3_affordable_observation_decoder_probe", "replace"),
 }
 EXPECTED_TAMPERS = frozenset(EXPECTED_TAMPER_METADATA)
 EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
@@ -231,26 +231,14 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
         ("OpenConcern.OperatorConcern", "OpenOntology.OperatorTower"),
     ("OpenConcern.OperatorConcern.l3_entangled_relational_concern_wall", "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action"):
         ("OpenConcern.OperatorConcern", "QuantumOperatorLayer.EvaluativeFirewallBridge"),
-    ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "UniversalKernel.universalKernel_root_conjunction"):
-        ("OpenConcern.CrossLayerCondensation", "UniversalKernel"),
-    ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"):
-        ("OpenConcern.CrossLayerCondensation", "OpenOntology.CrossLayerCondensation"),
-    ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"):
-        ("OpenConcern.CrossLayerCondensation", "ScaleIrreducibility.FourQuadrants"),
     ("OpenConcern.CrossLayerCondensation.openFuture_condensation_iff", "OpenOntology.ScaleCondensation.condensedProcess_trace_lift"):
         ("OpenConcern.CrossLayerCondensation", "OpenOntology.ScaleCondensation"),
     ("OpenConcern.CrossLayerCondensation.openFuture_condensation_iff", "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff"):
         ("OpenConcern.CrossLayerCondensation", "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"),
-    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.Kernel.Modal.exactSummary_iff_fibers"):
+    ("OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures", "Becoming.Kernel.Modal.exactSummary_iff_fibers"):
         ("OpenConcern.CrossLayerCondensation", "Becoming.Kernel.Modal"),
-    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"):
+    ("OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"):
         ("OpenConcern.CrossLayerCondensation", "ScaleIrreducibility.ContinuousMargin"),
-    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2"):
-        ("OpenConcern.CrossLayerCondensation", "OperationalSpace.Models.QuantumL3"),
-    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"):
-        ("OpenConcern.CrossLayerCondensation", "Becoming.PremiseRecognition"),
-    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_target_choice"):
-        ("OpenConcern.CrossLayerCondensation", "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"),
     ("OpenConcern.ReplicatorThresholds.measured_error_tube", "discrete_gronwall_prod_general"):
         ("OpenConcern.ReplicatorThresholds", "Mathlib.Analysis.ODE.DiscreteGronwall"),
     ("OpenConcern.ReplicatorThresholds.replicatorODE_local_exists", "IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt"):
