@@ -1,0 +1,279 @@
+{
+  "schema_version": 2,
+  "id": "a-rule-read-with-or-against-its-share",
+  "title": {
+    "en": "A rule read with or against the carriers’ share",
+    "zh": "顺着或逆着携带者份额读出的规则"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T16:38:34+00:00",
+  "statement": {
+    "en": "A lock sustaining a strict carrier advantage puts the others’ share below each positive bound from some step on. If both kinds reproduce under strict rules, favouring the rarer kind (the others at a tie) keeps both shares bounded away from zero exactly when reading gaps are bounded.",
+    "zh": "若起初两类都有，且锁定使携带者的严格优势持续，则对每个正数，其他个体的份额最终始终低于它。若三条规则都有严格偏向且两类都能繁殖，每次读取都偏向较少的一类（数量相等时偏向其他个体），则两类份额始终有共同的正下界，当且仅当读取间隔有上界。"
+  },
+  "laws": [
+    {
+      "en": "Across G steps strictly favouring one kind, with at most K offspring per losing parent, the favoured-to-losing ratio grows by at least ((K+1)/K)^G wherever the ratios are defined. In counts F, L at the start and F′, L′ at the end, the bound is F·L′·(K+1)^G ≤ F′·L·K^G.",
+      "zh": "若连续 G 步都严格偏向同一类，且每个处于劣势的亲代至多留下 K 个后代，则在比值有定义时，优势类与劣势类的数量比至少变为原来的 ((K+1)/K)^G 倍。若两类在起点的数量为 F、L，在终点为 F′、L′，则计数界为 F·L′·(K+1)^G ≤ F′·L·K^G。",
+      "declarations": [
+        "Becoming.SelectionHorizon.carriers_gain",
+        "Becoming.SelectionHorizon.others_gain",
+        "Becoming.SelectionHorizon.carriers_gain_in_gap",
+        "Becoming.SelectionHorizon.others_gain_in_gap"
+      ]
+    },
+    {
+      "en": "Suppose carriers are present at some step and strictly favoured thereafter, with a common upper bound on offspring per other parent. For every M there is a step from which the carrier count always exceeds M times the other count.",
+      "zh": "若某步已有携带者，从该步起每一步都严格偏向携带者，且每个其他亲代的后代数有共同上界，则对任意 M，总有一步，从这一步起携带者数量始终大于其他个体数量的 M 倍。",
+      "declarations": [
+        "Becoming.SelectionHorizon.persistent_advantage_exceeds"
+      ]
+    },
+    {
+      "en": "On a locked course with at least one reading, the carrier count stays, for each fixed multiple of the other count, above it from some step on exactly when the rule the threshold would choose at the start strictly favours carriers.",
+      "zh": "若至少读取一次，则对每个固定倍数，锁定进程中的携带者数量最终始终大于其他个体数量的这一倍数，当且仅当阈值按起始数量会选出的规则严格偏向携带者。",
+      "declarations": [
+        "Becoming.SelectionHorizon.locked_threshold_exceeds_iff"
+      ]
+    },
+    {
+      "en": "If the rule already in force at the locked start strictly favours carriers, the same eventual bound holds on every schedule, including one with no readings.",
+      "zh": "若锁定起点已经生效的规则严格偏向携带者，则每种读取时序都有上述最终界，包括始终不读取的时序。",
+      "declarations": [
+        "Becoming.SelectionHorizon.locked_strict_start_exceeds"
+      ]
+    },
+    {
+      "en": "Suppose both kinds start present, each parent leaves 1 to K offspring under each of the three rules, and every r-step window contains a reading. Even with weakly opposing threshold rules and any such starting rule, each count is at most (C₀+O₀)·K^(r+1) times the other at every step, where C₀+O₀ is the initial total.",
+      "zh": "设两类起初都存在，三条规则下每个亲代都留下 1 至 K 个后代，且每个连续 r 步的区间内都有一次读取。即使阈值规则只弱偏向相应的一类，起始规则可任取满足上述界者，每一步每类的数量也至多为另一类的 (C₀+O₀)·K^(r+1) 倍，其中 C₀+O₀ 为起始总数。",
+      "declarations": [
+        "Becoming.SelectionHorizon.bounded_gaps_band"
+      ]
+    },
+    {
+      "en": "Under the strict opposing threshold, which reads against the carriers' share in RuleCapture's sense, each count stays within a fixed factor of the other at every step exactly when every window of some fixed length contains a reading.",
+      "zh": "在严格相反的阈值规则下（按 RuleCapture 的意义逆着携带者份额读取），两类数量在每一步都彼此相差不超过某个固定倍数，当且仅当某个固定长度的每个窗口都含有一次读取。",
+      "declarations": [
+        "Becoming.SelectionHorizon.band_iff_bounded_gaps",
+        "Becoming.SelectionHorizon.strict_threshold_reads_against"
+      ]
+    },
+    {
+      "en": "For every proposed factor M there is a length G such that any G steps without a reading have at least one endpoint outside the band of factor M.",
+      "zh": "对每个给定的倍数 M，都有一个长度 G，使任何连续 G 步未读取的区间至少有一个端点超出 M 倍的范围。",
+      "declarations": [
+        "Becoming.SelectionHorizon.long_gap_leaves_band"
+      ]
+    },
+    {
+      "en": "If a stretch without a reading is exhibited for every length, then for each proposed factor there is a step where one count exceeds that factor times the other.",
+      "zh": "若对每个长度都能给出一段未读取的区间，则对每个给定倍数都能找到一步，使一类的数量大于另一类数量的这一倍数。",
+      "declarations": [
+        "Becoming.SelectionHorizon.witnessed_threshold_gaps_leave_band"
+      ]
+    },
+    {
+      "en": "Where every gap bound is only refuted, no band holds at every step; on the strict opposing threshold course, locating a step outside each band from such refutations, for every schedule, is equivalent to Markov's principle.",
+      "zh": "若每个间隔上界都只是被否定，则没有哪个带在每一步都成立；在严格相反的阈值进程上，对每个读取时序从这些否定找出带外的一步，等价于马尔可夫原理。",
+      "declarations": [
+        "Becoming.SelectionHorizon.refuted_gap_bounds_refute_band",
+        "Becoming.SelectionHorizon.refuted_gap_bounds_leave_band",
+        "Becoming.SelectionHorizon.markov_of_locating_band_failure",
+        "Becoming.SelectionHorizon.threshold_locating_band_failure_iff_markov"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Counts are natural numbers, and a strict advantage means more offspring per parent. Others are present and every other parent leaves at least one offspring.",
+      "zh": "计数取自然数，严格占优指每个亲代留下的后代更多。群体中有其他个体，每个其他亲代至少留下一个后代。"
+    },
+    {
+      "en": "At each step the rule in force multiplies each kind’s count by its offspring per parent. A reading uses the counts at that step to set the next rule, which is held until another reading.",
+      "zh": "每一步按当时生效的规则，将每类个体数乘以该类每个亲代的后代数。读取按该步的个体数选定下一步的规则，直至再次读取才可更换。"
+    },
+    {
+      "en": "For the lock results, carriers are initially present and the rule chosen at or above half strictly favours them. At a locked start the rule in force gives each carrier at least as many offspring as each other parent, and the rule read from the starting counts is at least as favourable to carriers as the rule in force.",
+      "zh": "关于锁定的两个结论要求携带者起初存在，且携带者份额达到或超过一半时选出的规则严格偏向携带者。起点锁定指生效规则使每个携带者的后代不少于每个其他亲代，且按起始数量读出的规则对携带者的偏向至少与生效规则一样强。"
+    },
+    {
+      "en": "The opposing threshold favours others when carriers make up at least half and favours carriers below half. For necessity of bounded gaps, for escape during an unread stretch and for the equivalence with Markov’s principle, both preferences are strict and the starting rule strictly favours one kind.",
+      "zh": "反向阈值在携带者份额至少为一半时偏向其他个体，低于一半时偏向携带者。间隔有界的必要性、未读区间的越界结论及与马尔可夫原理的等价关系，都要求两种偏向严格，且起始规则严格偏向两类之一。"
+    },
+    {
+      "en": "The equivalence between a band and bounded gaps and the equivalence with Markov’s principle also require carriers to start present and leave positive offspring under the starting rule and the rule chosen at or above half. The rule below half already gives carriers positive offspring by its strict advantage.",
+      "zh": "数量范围与间隔有界的等价关系，以及与马尔可夫原理的等价关系，还要求起初有携带者，且起始规则和份额至少为一半时的规则都使每个携带者至少留下一个后代。低于一半时的规则严格偏向携带者，故已保证其后代数为正。"
+    },
+    {
+      "en": "A gap bound r means that every window [t,t+r) contains a reading, including the window starting at zero. The counts C and O lie in the band of factor M at a step when C ≤ M·O and O ≤ M·C.",
+      "zh": "间隔上界 r 指每个区间 [t,t+r) 内都有一次读取，从零开始的区间也在内。某一步的携带者数 C 与其他个体数 O 处于 M 倍范围内，指 C ≤ M·O 且 O ≤ M·C。"
+    },
+    {
+      "en": "Markov’s principle says that a Boolean sequence which cannot be false at every index has a true entry.",
+      "zh": "马尔可夫原理指：若布尔序列不可能处处为假，则存在一个取值为真的位置。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "The proof compares natural counts by cross-multiplication and introduces no rational-valued shares.",
+      "zh": "证明用自然数计数的交叉乘积比较份额，未引入有理数值的份额。"
+    },
+    {
+      "kind": "correspondence",
+      "en": "In a population of fixed size N, a share strictly below 1/N means the kind is absent, a finite-population reading outside this count theorem.",
+      "zh": "在大小固定为 N 的群体中，份额严格低于 1/N 意味着该类已经消失，这是对有限群体的解读，超出了本计数定理。"
+    },
+    {
+      "kind": "scope",
+      "en": "The threshold compares the carrier share with one half only, with equality assigned to the same rule as a share above half.",
+      "zh": "阈值只将携带者份额与一半比较，等于一半时选用与高于一半时相同的规则。"
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether an actual population meets the premises is an empirical recognition that fails, for example, if offspring per parent differ from what the rule in force specifies.",
+      "zh": "实际群体是否满足前提须由观察辨认，例如观测到的每个亲代的后代数与生效规则不符，就会推翻这一对应。"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "discrete-steps"
+  ],
+  "validation_scope": {
+    "en": "The scratch build compiled the joined Becoming.SelectionHorizon module. Its axiom audit reports 83 declarations across both halves, including 60 theorems, with empty axiom lists (tmp/ev17-1129/final/BUILD.json). The combined-tree core receipt `20261129T191502.046872Z` binds each cited module's source hash, with an empty authored axiom report.",
+    "zh": "暂存构建已编译合并后的 Becoming.SelectionHorizon 模块。其公理审计报告列出两部分共 83 项声明，其中 60 项为定理，公理列表均为空（tmp/ev17-1129/final/BUILD.json）。合并树的核心回执 `20261129T191502.046872Z` 绑定所引模块的源码哈希，作者公理报告为空。"
+  },
+  "next_delta": {
+    "en": "For a population sampled back to a fixed size after each selection, bound the weight of the histories in which either kind is lost by a given generation under the same threshold and reading schedule.",
+    "zh": "在每次选择后通过抽样恢复到固定大小的群体中，沿用相同的阈值与读取时序，求截至给定世代已有一类消失的历史所占权重的界。"
+  },
+  "correspondence": {
+    "en": "In shares of the total, C > M·O reads as the others holding less than 1/(M+1). When each count is at most M times the other, each kind holds at least 1/(M+1).",
+    "zh": "按占总数的份额解读，C > M·O 表示其他个体的份额小于 1/(M+1)。每类数量至多为另一类的 M 倍时，两类的份额都至少为 1/(M+1)。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean",
+  "aliases": [
+    "selection with or against the carrier share",
+    "顺读或逆读携带者份额",
+    "Becoming.SelectionHorizon.locked_threshold_exceeds_iff",
+    "Becoming.SelectionHorizon.band_iff_bounded_gaps",
+    "Becoming.SelectionHorizon.threshold_locating_band_failure_iff_markov"
+  ],
+  "dependencies": [
+    {
+      "id": "capture-through-the-rule",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The lock proof uses RuleCapture.locked_not_below when the lower threshold rule weakly favours others and share_kept_along when that rule strictly favours carriers.",
+        "zh": "下侧阈值规则弱偏向其他个体时，锁定证明使用 RuleCapture.locked_not_below。该规则严格偏向携带者时，证明使用 share_kept_along。"
+      },
+      "interface": {
+        "output": {
+          "en": "The carrier share stays at or above its starting value.",
+          "zh": "携带者份额始终不低于起始值。"
+        },
+        "input": {
+          "en": "The threshold keeps choosing a strictly favouring rule once its value at the start strictly favours carriers.",
+          "zh": "若按起始数量读出的规则严格偏向携带者，则阈值此后选出的规则始终严格偏向携带者。"
+        },
+        "conditions": {
+          "en": "The start is locked, the rule at or above half strictly favours carriers, and selection multiplies offspring counts.",
+          "zh": "起点锁定，份额至少为一半时的规则严格偏向携带者，选择使每类数量乘以该类每个亲代的后代数。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean"
+      }
+    },
+    {
+      "id": "how-fast-a-rule-may-change",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The two gain theorems for unread stretches use Pace.paced_stretch.",
+        "zh": "未读区间中的两条增长定理使用 Pace.paced_stretch。"
+      },
+      "interface": {
+        "output": {
+          "en": "The same rule is in force throughout a stretch without a reading.",
+          "zh": "一段区间内若未读取，生效的始终是同一条规则。"
+        },
+        "input": {
+          "en": "A strict advantage at the start of the stretch gives the per-step advantage in the geometric bound.",
+          "zh": "区间起点的严格优势给出几何界所需的逐步优势。"
+        },
+        "conditions": {
+          "en": "There is no reading at any of the G steps.",
+          "zh": "这 G 步中的任何一步都没有读取。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "a-reading-against-the-share-does-not-ratchet",
+      "detail": {
+        "en": "Orders successive readings when the share rises. The half threshold here gives a condition for both kinds to keep a share.",
+        "zh": "该结果比较份额上升时先后读出的规则。这里的一半阈值给出两类都保持一定份额的条件。"
+      }
+    },
+    {
+      "id": "fixation-with-selection",
+      "detail": {
+        "en": "Counts the weights of histories that fix either kind when a population of fixed size replaces one member at a time.",
+        "zh": "该结果在大小固定的群体中逐个替换成员，计算两类各自固定的历史权重。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean",
+      "role": "proof",
+      "sha256": "7c3b41dc3669a1ad5d1d7edd1fe7b8d7aeb22b11f46b2da987757b86758aee70",
+      "declarations": [
+        "Becoming.SelectionHorizon.carriers_gain",
+        "Becoming.SelectionHorizon.others_gain",
+        "Becoming.SelectionHorizon.carriers_gain_in_gap",
+        "Becoming.SelectionHorizon.others_gain_in_gap",
+        "Becoming.SelectionHorizon.persistent_advantage_exceeds",
+        "Becoming.SelectionHorizon.locked_threshold_exceeds_iff",
+        "Becoming.SelectionHorizon.locked_strict_start_exceeds",
+        "Becoming.SelectionHorizon.strict_threshold_reads_against",
+        "Becoming.SelectionHorizon.bounded_gaps_band",
+        "Becoming.SelectionHorizon.band_iff_bounded_gaps",
+        "Becoming.SelectionHorizon.long_gap_leaves_band",
+        "Becoming.SelectionHorizon.witnessed_threshold_gaps_leave_band",
+        "Becoming.SelectionHorizon.refuted_gap_bounds_refute_band",
+        "Becoming.SelectionHorizon.refuted_gap_bounds_leave_band",
+        "Becoming.SelectionHorizon.markov_of_locating_band_failure",
+        "Becoming.SelectionHorizon.threshold_locating_band_failure_iff_markov"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-29-a-better-theory-of-evolution.md",
+      "role": "provenance",
+      "sha256": "d926fa9a205ec32409a525b3dd49731296d61b1d42205b3e6583d0bfac04668b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.SelectionHorizon",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026. At Ren’s request for a better theory of evolution, row EV17 claimed a first step toward explaining plurality across generations and the effect of the larger system. The counts half joined parallel proofs of growth under a strict rule and of a band under opposing readings. Two independent reads were folded into the joined result, including the eventual bound at the lock and the distinction between refuting a band and locating a failing step.",
+      "zh": "2026年11月29日，Ren 提出要建立更好的演化理论。看板 EV17 认领了其中的第一步，解释跨世代的多样性以及较大系统对选择的影响。计数部分合并了并行推导的两项证明，即严格偏向下的增长和反向读取下的数量界。合并时吸收了两次独立审读，包括锁定后的最终界，以及否定始终有界与找出具体越界步骤的区别。"
+    }
+  ]
+}

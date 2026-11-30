@@ -182,7 +182,7 @@
         "Becoming.FiniteGainless.transformsViably",
         "Becoming.FiniteGainless.finite_gainless_transformsViably"
       ],
-      "sha256": "b5b922a579ffe2b873f7f810cca226b4169abf7dcb58a910d4f504677a686a7e"
+      "sha256": "5620f06f28e49a174de3a15151c13133bc48416c09da737b754a95f51344fd97"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/p1c-multiscale-transformative-2026-11-23/NOTE.md",
@@ -192,7 +192,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

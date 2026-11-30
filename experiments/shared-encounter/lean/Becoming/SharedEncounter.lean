@@ -5,7 +5,7 @@ import Becoming.CoreHelpers
 /-!
 # Shared Encounter: Mutual Capacity Creation, Closed-Loop Same-Run Turning, Failure Boundaries, and `not_entails`
 
-AI-written (27 November 2026, upgraded in ECW1/ECW3). Pure `0`-axiom Lean 4 model compiled against
+27 November 2026, upgraded in ECW1/ECW3. Pure `0`-axiom Lean 4 model compiled against
 `Becoming.Frame`, `Becoming.Viability`, `Becoming.Significance`, and `Becoming.CoreHelpers`
 (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`, `0` `sorry`,
 `0` `private`, `0` `lemma`).
@@ -438,7 +438,8 @@ theorem same_run_mutual_encounter_turns_and_saves
     have hCalEq : xorBool w.rA w.rB = w.m := hCal
     have hStep1 : closedEncounterOrbit p w true polA polB 1 =
         ⟨1, p.res0 - p.encDraw, some w.m, false⟩ := by
-      dsimp only [closedEncounterOrbit, Viability.iterMap, closedEncounterStep, initEncounterState]
+      dsimp only [closedEncounterOrbit, Viability.iterMap, Kernel.Enriched.iterMap, closedEncounterStep,
+        initEncounterState]
       rw [hCalEq]
       rfl
     have hA : runProbe mutualPolicy w.m w.a0 w.a1 = errA2 w.m w.a0 w.a1 :=

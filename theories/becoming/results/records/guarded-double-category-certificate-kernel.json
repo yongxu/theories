@@ -146,7 +146,7 @@
         "Becoming.DoubleKernel.finite_non_invertible_chiStep_witness",
         "Becoming.DoubleKernel.strict_vs_guarded_separation_witness"
       ],
-      "sha256": "d8e8a3fd69bc5808ae0433f832b90a3e10478a6cef4f9545bc8bc805e1d1eb48"
+      "sha256": "23059aa4048c5ef2bff7b43df2a77229caafe42a166aaebee59925d82edc4acf"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u6-2026-11-24/NOTE.md",
@@ -156,7 +156,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

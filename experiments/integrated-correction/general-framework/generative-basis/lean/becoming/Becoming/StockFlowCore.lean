@@ -4,7 +4,7 @@ import Becoming.WayStepCore
 /-!
 # StockFlowCore: unclamped unit-stock Web/Flow carrier and finite-horizon pre-overdraw bridges
 
-AI-written (Explanatory Compression Wave 4, 28 November 2026).
+Explanatory Compression Wave 4, 28 November 2026.
 
 Extracted below `Becoming.StockFlowBridge` and `Becoming.UnifiedDrawdown` so that the unclamped
 `Web Unit Unit` + `Flow Unit Unit` carrier (`unitWeb`, `unitFlow`, `lineWeb`, `lineFlow`,

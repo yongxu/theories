@@ -17,7 +17,7 @@ import Mathlib.Tactic
 /-!
 # Non-Commutative Operator Concern, Disturbance Walls, & Entangled Relational Concern (`ConcernEmergence.QuantumConcern`)
 
-AI-written (Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026). Layer 3 (`L3`) Mathlib
+Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026. Layer 3 (`L3`) Mathlib
 module lifting concern emergence to finite-dimensional non-commutative operator algebras.
 
 ## Structure & Transparent Provenance (New `L3` Concern Model vs. Upstream Cross-Package Joins)
@@ -62,7 +62,7 @@ module lifting concern emergence to finite-dimensional non-commutative operator 
    (`l2_classical_concern_widening_nondisturbing`, `l3_noncommuting_care_disturbance_wall`):**
    - Joins upstream `OpenOntology.OperatorTower` (`l2_classical_extension_nondisturbing`,
      `tower_stage_noncommuting_disturbance_wall`, `l3_noncommutative_ontology_extension_wall`),
-     `GenerativeViability.LoveFieldBridges` (`l3_intrusive_definition_disturbs_other_vs_commuting_care`),
+     `GenerativeViability.DynamicSubalgebraBoundary` (`operational_widening_qubit_witness`),
      and `QuantumOperatorLayer` (`luders_nondisturb_iff_commute`), plus proves strict
      `GenerativeViability.ExtLt` on `projMeasTotalBurden` directly inside `StageAlg k`.
 4. **Entangled Relational Concern Wall (`l3_entangled_relational_concern_wall`):**
@@ -863,7 +863,7 @@ theorem l2_classical_concern_widening_nondisturbing
 2. *(Qubit extension wall + commuting-care contrast):* Joins
    `l3_noncommutative_ontology_extension_wall` (joint POVM failure, `¬ ProjectiveNonDisturbing`,
    `ifaceDraw_L3` jump, `projMeasTotalBurden` `ExtLt`, Robertson floor `1`, no cloning) and
-   `GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care`.
+   `GenerativeViability.operational_widening_qubit_witness`.
 3. *(Exact commutation characterization):* `luders_nondisturb_iff_commute`. -/
 theorem l3_noncommuting_care_disturbance_wall
     (k scale : ℕ) (hScale : 1 ≤ scale)
@@ -916,7 +916,7 @@ theorem l3_noncommuting_care_disturbance_wall
      (∀ {ι : Type} [Fintype ι] (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)),
        ¬ (Φ.applyDensity zeroQubitState = prodDensity zeroQubitState zeroQubitState ∧
           Φ.applyDensity plusState = prodDensity plusState plusState))) ∧
-    -- 3. Commuting boundary-respecting care contrast (LoveFieldBridges)
+    -- 3. Commuting boundary-respecting care contrast (operational_widening_qubit_witness)
     (let I : Unit → Type := fun _ => Unit
      let J : Unit → Type := fun _ => Bool
      let A₀ := localSubalgebra I J
@@ -944,8 +944,7 @@ theorem l3_noncommuting_care_disturbance_wall
   have hTower := tower_stage_noncommuting_disturbance_wall k scale hScale
   have hQubit := l3_noncommutative_ontology_extension_wall A compat hPlus scale
   have hPos : 0 < scale := Nat.lt_of_lt_of_le Nat.zero_lt_one hScale
-  have hLove := (GenerativeViability.l3_intrusive_definition_disturbs_other_vs_commuting_care
-    A (fun b => b) [plusState] (fun _ _ => 0) compat hPlus scale hPos).2
+  have hWid := GenerativeViability.operational_widening_qubit_witness
   refine ⟨⟨hTower.1, hTower.2.1, hTower.2.2.1, hTower.2.2.2.1, hTower.2.2.2.2.1,
       hTower.2.2.2.2.2.1, hTower.2.2.2.2.2.2.1, hTower.2.2.2.2.2.2.2.1,
       hTower.2.2.2.2.2.2.2.2.1, hTower.2.2.2.2.2.2.2.2.2, ?_⟩,
@@ -953,7 +952,7 @@ theorem l3_noncommuting_care_disturbance_wall
       hQubit.2.2.2.2.2.1, hQubit.2.2.2.2.2.2.1, hQubit.2.2.2.2.2.2.2.1,
       hQubit.2.2.2.2.2.2.2.2.1 hPos, hQubit.2.2.2.2.2.2.2.2.2.1,
       hQubit.2.2.2.2.2.2.2.2.2.2⟩,
-    hLove,
+    ⟨hWid.1, hWid.2.1, hWid.2.2.1⟩,
     fun P hP B hB => luders_nondisturb_iff_commute P hP B hB⟩
   intro Rem resp states remDebit
   have hZ0 := hTower.2.2.2.2.2.2.2.1

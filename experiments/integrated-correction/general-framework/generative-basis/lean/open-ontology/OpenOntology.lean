@@ -7,7 +7,7 @@ import OpenOntology.PeriodicTable
 /-!
 # Open Ontology & Endogenous Scale Condensation (`OpenOntology`, Tier B `#23`)
 
-AI-written (Track A `#23 OpenOntology`, 28 November 2026). Pure import-only root barrel
+Track A `#23 OpenOntology`, 28 November 2026. Pure import-only root barrel
 (`0` declarations, `0` commands) re-exporting all five submodules of `#23 OpenOntology`:
 1. `OpenOntology.Core` (`L1`, `0` Mathlib imports, `0` authored axioms),
 2. `OpenOntology.ScaleCondensation` (`L1`, `0` Mathlib imports, `0` authored axioms),

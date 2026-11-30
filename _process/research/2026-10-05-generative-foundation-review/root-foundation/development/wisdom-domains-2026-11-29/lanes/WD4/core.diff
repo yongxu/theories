@@ -1,0 +1,6 @@
+--- a/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py
++++ b/experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py
+@@ -128,2 +128,3 @@
+         "Becoming.Continuation", "Becoming.RenewalFlow", "Becoming.Admission", "Becoming.Exclusion", "Becoming.Exhaustion",
++        "Becoming.Measure",
+         "Becoming.Regions", "Becoming.EventualWidening", "Becoming.EventualWideningInstances", "Becoming.ComparingCourses", "Becoming.ReachableRanges", "Becoming.HeldPossible", "Becoming.Tasks", "Becoming.CausalGrowth", "Becoming.Presence", "Becoming.ReorderingGrowth", "Becoming.FreeEnergyGuarantees", "Becoming.Blanket", "Becoming.BlanketWeights", "Becoming.BlanketCouplings", "Becoming.LumpedSeeking", "Becoming.FreeEnergyCounting", "Becoming.ModelStatements", "Becoming.Growth", "Becoming.Retaining", "Becoming.OwnWidening", "Becoming.Clearing", "Becoming.Extension",

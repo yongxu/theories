@@ -527,7 +527,7 @@
         "Becoming.WayOfUnits.down_unit",
         "Becoming.WayOfUnits.unending_taken_below"
       ],
-      "sha256": "fcd1834c136ad99285202cbea11d7c56fc80ca3d35a62707b0ec20225c813e8c"
+      "sha256": "bbd638c1804155b1352d0d065f602868a0d07c16d119af5abde07d409700470d"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wu-a-way-of-units/NOTE.md",
@@ -567,7 +567,7 @@
     {
       "path": "theories/becoming/chapters/02-MAP.md",
       "role": "statement",
-      "sha256": "00cea4b5b9a18c98d6fe7ea2354bda01b3bbf708dee6416d54c155520d73a9e1"
+      "sha256": "95c44bc81825029adc6ea7f7856e250ff31295870c06ec08a7442e39fa8f4d59"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-11-12-where-we-are-and-the-loop.md",
@@ -577,7 +577,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "ef7018fc41a0140ad9c27be8129cc196d819409e812f9201ea4701a7250521d1",
+      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
       "declarations": []
     }
   ],

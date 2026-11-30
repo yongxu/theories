@@ -89,8 +89,8 @@ def Matches (p : Presentation M Q C) (r : Presentation M Q D) (c : C) (d : D) : 
 
 theorem equal_codes_same_answers {answers : M → Q → Prop} {p : Presentation M Q C}
     (hp : Exact answers p) {m n : M} (h : p.encode m = p.encode n) : SameAnswers answers m n :=
-  fun q => (hp m q).symm.trans
-    ((Eq.subst (motive := fun c => p.read (p.encode m) q ↔ p.read c q) h Iff.rfl).trans (hp n q))
+  (Kernel.Modal.exactSummary_iff_fibers (fun q m => answers m q) p.encode).mp
+    ⟨fun q c => p.read c q, fun q m => hp m q⟩ m n h
 
 /-- **An exact reduced presentation gives one code exactly to configurations answering alike.** -/
 theorem reduced_exact_kernel {answers : M → Q → Prop} {p : Presentation M Q C}

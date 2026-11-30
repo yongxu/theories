@@ -8,36 +8,35 @@
    "english_commit": "0f11b3bbb"
   },
   "_process/navigation/README-ZH.md": {
-   "revised": "2026-11-29",
-   "english": "f5d20df5aa47ebb037b25c6e667fd1442a451836b96204da53d545a1ed3756b4",
-   "chinese": "ebf74471e8806d7d2f0b87be98c567e2863d82fdda611df2af44fc74a3d7efd9",
-   "english_commit": "0be3d5ab7"
+   "revised": "2026-11-30",
+   "english": "cad182d6893d561b022cd131a302f5f64da8ad8a9ff46718a02e37c8419902a4",
+   "chinese": "2f1c8084fbf8a3e003aca7b7638bcf28f2dbcf4961603ead311dbaab2d9db5e8",
+   "english_commit": "9f43f57c7"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
-   "revised": "2026-11-29",
-   "english": "40a42868fe00e00ab58c0a1bdac8969fbe7b765a7af93ac8848291be9610d760",
-   "chinese": "f5c9587c8f6e506766433d3f2dc77bf0199f01e80a9a5864ca17e08d2ba88c52",
-   "english_commit": "1865c048e",
-   "unchanged": "The English changed only 'law' to 'theorem' or 'statement' for the account's own proved statements (method section 10, at Ren's word of 29 November); section 10 already reads the Chinese editions' 律 of something proved as a theorem, so the Chinese needs no change for this."
+   "revised": "2026-11-30",
+   "english": "c7fc454ef8f8c447289dbb9b881338cf85799f012a5574358044b23e43d10eb1",
+   "chinese": "4682c4cc068815b81fca859250f35e79f52755b00723ce3f064cb0d05c6d8b3a",
+   "english_commit": "5ccd8f27b"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
-   "revised": "2026-11-29",
-   "english": "dd732f0f33be636b1cc140ffd2bbc1ffeb64e10b93c3718c6490c082dcd2a272",
-   "chinese": "12ff9ce6abbd81930b78cf083f570d03b9fba659eeda647ab5ed8b43b92adfa7",
-   "english_commit": "9cb6085d5"
+   "revised": "2026-11-30",
+   "english": "70bab49c7a93c309f67d25c1e70097bce85a68228c19f81bb2f2aeffd57de4a3",
+   "chinese": "0285e7426b5c6a4a0564d41595d1cfdda82769d8787a6fdc09b5e8d3e6a8da0f",
+   "english_commit": "a8af0ca623",
+   "unchanged": "the English's Tier B parenthesis was shortened to the same content; the Chinese already says it (four modules of the ProbabilisticLearning library, one checker entry each)"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
-   "revised": "2026-11-29",
-   "english": "b64fffa7a748e72ddb0152179f53f9424ccce0d25a79cb88ce6fc10006c8adca",
-   "chinese": "627edc21fcf39a402314b72675e3e8d418f1536564fb717dec20a81e6df448dc",
-   "english_commit": "1035b5e1f"
+   "revised": "2026-11-30",
+   "english": "07a17846c4a662ecb27d3b1a2d6be029d8d176f9ca884f2323776b457c6df9ed",
+   "chinese": "1c36c6896796a75b874d4826288505ac23bc56141c5db74128436235dc33e162",
+   "english_commit": "5ccd8f27b"
   },
   "theories/becoming/KERNEL.zh.md": {
-   "revised": "2026-11-29",
-   "english": "dfc24c8d64536145cdcb3da866e4ceac4e8f6f146b750a1b865dc392c947bcd9",
-   "chinese": "a94f271bd5bdf6f84aebc8ac494bb3e4328f3c765ec354e14ae9d320f21a9cad",
-   "english_commit": "1865c048e",
-   "unchanged": "The English changed only 'law' to 'theorem' or 'statement' for the account's own proved statements (method section 10, at Ren's word of 29 November); section 10 already reads the Chinese editions' 律 of something proved as a theorem, so the Chinese needs no change for this."
+   "revised": "2026-11-30",
+   "english": "f5b54daf269af0f94a866a09f83e8c465157283b41328ac7f89a883d6808c32f",
+   "chinese": "5099d15c05e537303b793f5e00068343e83e56da1c4637c44e23d0f1bba94d00",
+   "english_commit": "6d182ba41"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-29",

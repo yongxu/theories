@@ -210,7 +210,7 @@ Define partial traces $\operatorname{Tr}_B : M_{\mathrm{Fin}\,2 \times \mathrm{F
       $$\operatorname{Tr}(\rho_+ \rho_-) = 0, \qquad \mathrm{traceDist}(\rho_+, \rho_-) = \frac{1}{2}\|\rho_+ - \rho_-\|_1^{\mathrm{split}} = 1.$$
       (Proof of `traceDist = 1`: $\rho_+ - \rho_- = |\Phi^+\rangle\langle\Phi^+| - |\Phi^-\rangle\langle\Phi^-|$ has explicit `SpectralWitness` with eigenvalues $(+1, -1, 0, 0)$!)
 
-2. **Proposition 3B (`separable_lhv_chsh_le_two` & `bell_chsh_tsirelson_gt_two`):**
+2. **Proposition 3B (`lhv_chsh_le_two`, `separable_chsh_le_two` & `bell_chsh_eq_two_sqrt_two`):**
    Define $A_0 = Z$, $A_1 = X$, $B_0 = \frac{Z + X}{\sqrt{2}}$, $B_1 = \frac{Z - X}{\sqrt{2}}$, and
    $$S_{\mathrm{CHSH}} := A_0 \otimes_k B_0 + A_0 \otimes_k B_1 + A_1 \otimes_k B_0 - A_1 \otimes_k B_1.$$
    1. **Classical LHV Polytope Bound (`lhv_chsh_le_two`):** For any finite hidden-variable space $\Lambda$, `p : FinDist Λ`, and response functions $a_0, a_1, b_0, b_1 : \Lambda \to \mathbb{R}$ with $|a_i(\lambda)| \le 1, |b_j(\lambda)| \le 1$,

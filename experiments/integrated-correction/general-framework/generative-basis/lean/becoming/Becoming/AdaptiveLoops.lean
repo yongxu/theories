@@ -14,7 +14,7 @@ import Becoming.OpenComposition
 /-!
 # Adaptive loops: open interfaces, coupled races, and endogenous adaptation
 
-This module (`AI-written` for Milestone 1B) formalizes open adaptive loops and their parallel
+This module (Milestone 1B) formalizes open adaptive loops and their parallel
 assume-guarantee composition over coupled substrates (`RegimeMargin.Coupled.Indexed`), proves
 the Coupled Race theorem with five contrasting witnesses, proves collapse of `ClosedCapture.Unread`
 adaptive loops under a joint draw, and constructs a concrete bidirectional endogenous adaptation

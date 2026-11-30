@@ -1,0 +1,457 @@
+# Build brief: Viability certificates and finite iteration as cases of the kernel greatest fixed point
+
+Decision at design freeze: build_reduced. Design only: nothing was compiled, and every proof below is a plan read against the sources at HEAD ce55c4146.
+
+What survives is a smaller join than the one attacked, with two real pieces.
+
+- **One fold onto Knaster-Tarski.** `Viability.kernel_step_iff` becomes a call of `Kernel.Modal.gfp_fixed`, and its trace split is deleted. It has 10 periphery callers (OpenOntology/Core.lean:207, 479; CognitiveFlow.lean:431, 435, 1261, 1266, 2700, 2704, 3009, 3013), so my earlier "nothing downstream" was wrong.
+- **One identification.** `Iteration.iter_iff_gfp` says listed iteration of a monotone step whose values lie in the start computes `Kernel.Modal.Gfp` of that step. Its reason is `iter_largest`; no Gfp theorem is used, and it must be told that way.
+- **Three old theorems become its cases**, each replacing a "two largest classes contain each other" argument by transitivity through Gfp:
+  - `held_iff_iter` (box step, with the kernel's closure theorem);
+  - `GuardHorizon.viable_iff_closed` (choice step; its right side is Gfp by unfolding);
+  - `PartialObs.winningBelief_iff_predicateIteration` (belief safety step; 20 tactic lines become one term through a seven-line bridge to Mathlib's gfp).
+
+Accepted from the attacks:
+- Drop the `kernel_iff_certificate` reroute (both readers): it deleted nothing.
+- Delete `iter_iff_gfp_within` and the `gfp_mono` detour; prove `iter_iff_gfp` directly.
+- Build the Pillar 1 bridge and fold; it is the largest deletion and makes (c) a Rule 9 join.
+- Reroute `ScaleTube.certifies_kernel` through the bridge so it is written once.
+- Add an instance theorem proved through the new law at both operators.
+- Rename the instance (`guard` and `P` are section variables at GuardHorizon.lean:96; `Fork` and `Countdown` are existing core namespaces).
+- Correct the branch note: the l3 core edits are already in this tree.
+- Pin the used-constant pairs in the two test files. Two existing pins must change, or the suites fail.
+
+Not done, and said plainly: the review's "certificate fact proved twice" stays. Removing it honestly means moving three grammar lemmas into GrammarLaws (446 importing modules) so `Kernel.Modal.gfp_guardBoxOp_iff_within_closure` can call them. That is a rider for a landing that already reruns the whole package.
+
+One point is held against a reader: the `held_iff_iter` fold stays as designed. After it, `«所闭之承最大»` has no proof-term caller; the brief states this and gives a way to leave the step out.
+
+Cost: no new module; Modal, Frame, PredicateIteration and GrammarLaws untouched; 136 core and 71 periphery modules rebuild.
+
+## Acceptance facts to collect
+
+- Proof-uses line for Becoming.Viability.kernel_step_iff after the core run: the names it lists. Today it lists Becoming.Reach.of_step, Becoming.Reach.refl, Becoming.Reach.trans. Read whether Kernel.Modal.gfp_fixed, Kernel.Modal.guardBoxOp_mono and Viability.kernel_iff_gfp appear and whether any Reach.* name remains.
+- Whether any declaration in Viability.lean or Frame.lean, under any name, still contains the split of a trace at its first step that kernel_step_iff's old proof held (lines 125-132 today).
+- Proof-uses line for Becoming.Viability.kernel_iff_gfp: its uses (planned: Kernel.Modal.gfp_step_viability only). Its callers: planned kernel_step_iff, ScaleTube.certifies_kernel, GuardHorizon.OneMoveKeeps.one_viable_not_kernel. Whether any record or atlas entry was created for it (planned: none).
+- Count of terms in Viability.lean that apply Kernel.Modal.gfp_step_viability to reach Viability.Kernel (today: one, at line 497; planned: one, inside kernel_iff_gfp).
+- Proof-uses lines for Viability.kernel_iff_certificate, Certificate.kernel, kernel_certificate, kernel_largest: unchanged from today (the grammar lemmas «闭在内则在所闭之承», «所闭之承在内», «所闭之承闭»).
+- Proof-uses line for Becoming.Iteration.iter_iff_gfp: its uses (planned: Iteration.iter_largest; no gfp_* theorem). Its hypotheses: mono, inside, within. Its callers: planned held_iff_iter, GuardHorizon.viable_iff_closed, OneMoveKeeps.iterates_at_length, PartialObs.winningBelief_iff_predicateIteration.
+- Direct uses of Becoming.Iteration.iter_largest across all Lean packages: today three (CommonResponse.lean:177, KeepableStep.lean:83, PartialObsSynthesis.lean:1845); planned two (Iteration.iter_iff_gfp, KeepableStep.keepable_iff_count). Whether any new copy of extend_at_places or iter_persists exists.
+- Proof-uses line for Becoming.held_iff_iter: today Iteration.iter_largest, region_mono, «所闭之承最大»; planned Iteration.iter_iff_gfp, Kernel.Modal.gfp_guardBoxOp_iff_within_closure, region_mono.
+- Callers of «所闭之承最大» after the landing (planned: none) and callers of its three conjunct lemmas (planned: unchanged, Viability.lean:99, 105, 107). Whether the landing text says so.
+- Callers of Kernel.Modal.gfp_guardBoxOp_iff_within_closure (today none; planned held_iff_iter) and of Kernel.Modal.gfp_fixed outside Becoming/Kernel (today none; planned kernel_step_iff).
+- Proof-uses line for GuardHorizon.viable_iff_closed: today closed_viable, viable_closed; planned Iteration.iter_iff_gfp, choice_mono, iter_iff_viable. Whether its proof needed any lemma converting GuardHorizon.Closed to PostFixed (planned: none; a `show` is a definitional step, a lemma is not).
+- Used constants of ConstructiveSynthesis.PartialObs.winningBelief_iff_predicateIteration: planned mem_winningBelief_iff_gfp, Iteration.iter_iff_gfp, safetyOp_monotoneStep; iter_largest no longer direct. Line count of its proof before (20 tactic lines) and after (2).
+- Used constants of PartialObs.mem_winningBelief_iff_gfp: planned winningBelief_unfold and postfixed_subset_winningBelief, no other Mathlib fixed-point lemma. Its axiom report (Mathlib's standard axioms, as the module's policy allows).
+- Axiom reports of every new or changed core declaration (kernel_iff_gfp, kernel_step_iff, ScaleTube.certifies_kernel, Iteration.iter_iff_gfp, held_iff_iter, viable_iff_closed, the seven OneMoveKeeps theorems, the three Descent theorems): each to be read from the scratch build's print; the core policy is empty.
+- Instance numbers, OneMoveKeeps: guard s < 3, list [0, 1, 2] of length 3. Iterates of the step over all moves: {0,1,2}, {0,1}, {0}, {0}. Iterates of the choice step: {0,1,2}, {0,1}, {0,1}, {0,1}. State 1 is in Gfp of the choice step and not in Gfp of the step over all moves; depth 2 against bound 3. Which of these box_depth and iterates_at_length each state.
+- Whether iterates_at_length's proof term contains any unfolding of an iterate (planned: none; three applications of iter_iff_gfp to one_in_choice_gfp, one_not_in_box_gfp, zero_in_box_gfp).
+- Contrast numbers, Descent: state k + 1 in iterate k for every k (k = 5: state 6); Gfp holds no state; at the empty list (k = 0) state 1 is in iterate 0 and not in Gfp.
+- Diff of signature lines for every existing declaration in Viability.lean, CommonResponse.lean, GuardHorizon.lean, PartialObsSynthesis.lean: which lines differ (planned: none; only proof bodies, docstrings, one import line, added declarations).
+- Byte comparison of Becoming/Kernel/Modal.lean, PredicateIteration.lean, Frame.lean, GrammarLaws.lean, KeepableStep.lean, Lasting.lean and Becoming.lean before and after (planned: identical).
+- len(check_becoming.KERNEL) and the kernel import closure (planned: 16 and equal), len(check_becoming.CORE) (planned: 453), with CommonResponse now importing Becoming.Kernel.Modal.
+- The pairs in test_core_kernel_i_rule9.py and test_constructive_synthesis_tampers.py after the edit, and which two existing pairs were changed (certifies_kernel → gfp_step_viability; winningBelief_iff_predicateIteration → iter_largest).
+- Which checks were run (scratch build of three core modules and one periphery module, two test methods) and that the full suite and gate were deferred to the end of the batch.
+- The wording used on pages for the iteration side: whether it says iteration computes Gfp by iter_largest, and whether any sentence says the kernel's Gfp theory is the reason for finite iteration or that Pillar 1's synthesis follows from the kernel.
+- The atlas entry for Becoming.held_iff_iter (dynamics.json, case_of iter_largest) and for kernel_iff_iter: what their 'how' texts say after the landing.
+
+## Brief
+
+# Build brief: listed iteration computes the kernel's `Gfp`; the one-step law of the viability kernel is its fixed-point equation
+
+Status: design only. Nothing here was compiled. Every proof is a plan read against the sources at HEAD ce55c4146 of the worktree `/Users/ren/theories/.claude/worktrees/full-review-20261129`.
+
+`PKG` below is `/Users/ren/theories/.claude/worktrees/full-review-20261129/experiments/integrated-correction/general-framework/generative-basis/lean`.
+
+## 1. What we are doing and what this advances
+
+The repository maps a small set of invariants in Lean 4 with a zero-axiom core. A review on 29 November found the kernel's unity is in names, not proof terms: `Becoming.Kernel.Modal` has a greatest-fixed-point theory (`Gfp`, `gfp_fixed`) that almost nothing calls, while Viability, finite iteration and Pillar 1 each characterise the same largest class on their own.
+
+This join makes `Kernel.Modal.Gfp` the object those characterisations meet at:
+
+1. `Viability.kernel_step_iff` becomes a call of `Kernel.Modal.gfp_fixed`. Its direct trace-splitting proof is deleted.
+2. One new law, `Iteration.iter_iff_gfp`: for a monotone step whose values lie in a listed start, the iterate at the list's length is `Kernel.Modal.Gfp` of the step. Its reason is `iter_largest`. It is an identification; no theorem about `Gfp` is used in it.
+3. Three old theorems become calls of that law, each replacing a mutual-containment argument by transitivity through `Gfp`: `held_iff_iter`, `GuardHorizon.viable_iff_closed`, `ConstructiveSynthesis.PartialObs.winningBelief_iff_predicateIteration`.
+
+How to tell it: "finite iteration computes `Gfp`, by `iter_largest`". Do not write that the kernel's Gfp theory is the reason for finite iteration, and do not write that the kernel now carries the viability results.
+
+Not in this join (do not build):
+- No reroute of `Viability.kernel_iff_certificate`, `Certificate.kernel`, `kernel_certificate`, `kernel_largest`. They stay on the grammar's lemmas. The double proof of the certificate fact (grammar lemmas in CommonResponse; `gfp_guardBoxOp_iff_within_closure` in Modal) remains. Removing it needs the three grammar lemmas moved into GrammarLaws (446 importing modules); that is a rider for another landing.
+- No `iter_iff_gfp_within`, no use of `gfp_mono`.
+- `regionStep`, `Steps`, `GuardHorizon.Closed`, `Viability.Certificate` stay as they are (no abbrev replacement).
+- `KeepableStep.keepable_iff_count` is not folded: `Keepable` is stated by runs, and its proof uses the iterate's own post-fixedness to build a run. Routing it through `Gfp` would only wrap and unwrap.
+
+## 2. Existing facts the plan leans on
+
+In `PKG/becoming/Becoming/`:
+- `Kernel/Modal.lean:339` `PostFixed F K := ∀ x, K x → F K x`; `:343` `Gfp F x := ∃ K, PostFixed F K ∧ K x`; `:366` `gfp_fixed (hMono : MonotoneOp F) : ∀ x, Gfp F x ↔ F (Gfp F) x`; `:378` `guardBoxOp R guard K x := guard x ∧ Box R K x`; `:383` `guardBoxOp_mono`; `:394` `gfp_guardBoxOp_iff_within_closure (R : «际» S) guard x : Gfp (guardBoxOp R guard) x ↔ ∀ y, «所闭» R x y → guard y`; `:415` `gfp_step_viability P guard s : Gfp (guardBoxOp (procStepRel P) guard) s ↔ ∀ t, (∃ as, Trace P s as t) → guard t`; `:88` `procStepRel P := fun s t => ∃ a, P.step s a t`; `:43` `Box R P x := ∀ y, R x y → P y`.
+- `PredicateIteration.lean:77` `iter`; `:82` `abbrev MonotoneStep` (implicit binders); `:168` `iter_largest mono start within : let L := iter Φ V₀ all.length; (∀ y, L y → V₀ y) ∧ (∀ y, L y → Φ L y) ∧ ∀ K, (∀ y, K y → V₀ y) → (∀ y, K y → Φ K y) → ∀ y, K y → L y`.
+- `Frame.lean:216` `Reach P s t := ∃ as, Trace P s as t`; `:242` `Steps P s t := ∃ a, P.step s a t`.
+- `Viability.lean:61` `Kernel P guard s := ∀ t, Reach P s t → guard t`.
+- `CommonResponse.lean:167` `regionStep R Q X s := Q s ∧ ∀ t, R s t → X t`; `:170` `region_mono`.
+- `GuardHorizon.lean:124` `Closed P guard K := ∀ s, K s → guard s ∧ ∃ a, Enabled P s a ∧ ∀ t, P.step s a t → K t`; `:137` `choiceStep`; `:141` `choice_mono`; `:147` `iter_iff_viable`.
+
+Definitional agreements the proofs rely on (all plain `def`s with matching bodies):
+- `Steps P` and `procStepRel P`;
+- `regionStep R Q` and `guardBoxOp R Q`;
+- `∃ K, Closed P guard K ∧ K s` and `Gfp (choiceStep P guard) s`;
+- `«承» («逆» («所闭» R)) Q s` and `∀ y, «所闭» R s y → Q y` (same shape as `box_iff_grammar_held`, Modal.lean:62, proved by `Iff.rfl`);
+- `Set (Set X)` and `Set X → Prop`.
+
+## 3. Edits
+
+### 3.1 `PKG/becoming/Becoming/Viability.lean` (134 core modules import it)
+
+**V1.** Insert after line 74 (end of `kernel_iff_held`), before `section Kernels`:
+
+```lean
+/-- The invariance kernel of a guard is `Kernel.Modal.Gfp` of the guarded step of the process:
+`Kernel.Modal.gfp_step_viability` with its sides exchanged. -/
+theorem kernel_iff_gfp {P : Process S A} {guard : S → Prop} {s : S} :
+    Kernel P guard s ↔
+      _root_.Becoming.Kernel.Modal.Gfp
+        (_root_.Becoming.Kernel.Modal.guardBoxOp
+          (_root_.Becoming.Kernel.Modal.procStepRel P) guard) s :=
+  (_root_.Becoming.Kernel.Modal.gfp_step_viability P guard s).symm
+```
+
+This is a bridge, not a result: it gets no record of its own. Inside `namespace Becoming.Viability` the bare name `Kernel` is `Viability.Kernel`, so kernel-module names must be written with `_root_.` as lines 483 and 497 already do. Do not `open` the Modal namespace.
+
+**V2.** `kernel_step_iff`: statement lines 123-124 unchanged; replace the proof (lines 125-132) with:
+
+```lean
+  kernel_iff_gfp.trans
+    ((_root_.Becoming.Kernel.Modal.gfp_fixed
+        (_root_.Becoming.Kernel.Modal.guardBoxOp_mono
+          (_root_.Becoming.Kernel.Modal.procStepRel P) guard) s).trans
+      ⟨fun ⟨inside, next⟩ => ⟨inside, fun a t step => kernel_iff_gfp.mpr (next t ⟨a, step⟩)⟩,
+       fun ⟨inside, next⟩ => ⟨inside, fun t ⟨a, step⟩ => kernel_iff_gfp.mp (next a t step)⟩⟩)
+```
+
+The last component only re-reads `Box (procStepRel P)` as `∀ a t, P.step s a t → …` and converts `Gfp` back to `Kernel` pointwise. The pattern forms on `guardBoxOp`, `Box` and `procStepRel` are those of Modal.lean:384, 401, 407, 421. The old trace split must be gone, not kept under another name. Add to the docstring (lines 121-122) one sentence: the law is `Kernel.Modal.gfp_fixed` at the guarded step.
+
+**V3.** `ScaleTube.certifies_kernel`: statement lines 494-496 unchanged; replace the proof (lines 497-498) with
+
+```lean
+  kernel_iff_gfp.mpr (T.toKernelScaleTube.certifies_gfp hs)
+```
+
+and name `kernel_iff_gfp` in its docstring (lines 492-493). This is the same bridge written inline today.
+
+**V4.** Module docstring, lines 23-24: after the sentence on `kernel_step_iff`, say that the kernel is `Kernel.Modal.Gfp` of the guarded step (`kernel_iff_gfp`) and the one-step law is that fixed point's equation. Leave the sentence on the certificate laws (lines 18-23); it stays true.
+
+Untouched in this file: `Kernel`, `Certificate`, `kernel_iff_held`, `kernel_iff_iter`, `kernel_iff_iter_pred_length`, `Certificate.kernel` (97-99), `kernel_certificate` (103-107), `kernel_iff_certificate` (110-113), `kernel_largest`, `Kernel.mono`, `Kernel.run`, `Leaves`, and everything from line 134 on except V3.
+
+### 3.2 `PKG/becoming/Becoming/CommonResponse.lean` (135 core modules import it)
+
+**C1.** Add `import Becoming.Kernel.Modal` after line 2. No cycle (Modal imports Prelude, GrammarLaws, GenerativeCore). Both files are among the 16 modules of `check_becoming.KERNEL`, so the closure stays 16. CommonResponse then has `GenerativeCore` in its import closure for the first time.
+
+**C2.** Insert before line 159 (the heading `## The region and its reachable targets`), outside `section Regions`:
+
+```lean
+namespace Iteration
+
+/-- If a monotone step yields only states of the start and a list holds every state of the start,
+a state is in the iterate at the list's length exactly when some class the step preserves holds
+it: `Kernel.Modal.Gfp` of the step. From `iter_largest`. -/
+theorem iter_iff_gfp {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop}
+    (mono : MonotoneStep Φ) (inside : ∀ (X : S → Prop) (y : S), Φ X y → V₀ y)
+    {all : List S} (within : ∀ x, V₀ x → x ∈ all) (y : S) :
+    iter Φ V₀ all.length y ↔ Kernel.Modal.Gfp Φ y :=
+  match iter_largest mono (inside V₀) within with
+  | ⟨_, post, largest⟩ =>
+    ⟨fun kept => ⟨iter Φ V₀ all.length, post, kept⟩,
+     fun ⟨K, postK, held⟩ =>
+       largest K (fun z hz => inside K z (postK z hz)) postK y held⟩
+
+end Iteration
+```
+
+The full name is `Becoming.Iteration.iter_iff_gfp`. `iter_largest`'s second component is already post-fixedness of the iterate for `Φ`; its third applies to any post-fixed `K` once `inside` puts `K` in the start. The `match` on the `let`-typed result is the form of CommonResponse.lean:177 and KeepableStep.lean:83. `iter_largest` remains the only place where finite stabilisation is argued; add no copy of `extend_at_places` or `iter_persists`.
+
+Each hypothesis does work:
+- `mono` is used by `iter_largest`.
+- `within` is what the `Descent` contrast (3.3 G3) shows to be needed.
+- `inside` cannot be weakened to `iter_largest`'s `start`: with `Φ X = X` and the empty start on a one-point type listed by `[]`, the iterate is empty and `Gfp Φ` is everything.
+
+**C3.** `held_iff_iter`: statement lines 175-176 unchanged; replace the proof (lines 177-180) with
+
+```lean
+  (Kernel.Modal.gfp_guardBoxOp_iff_within_closure R Q s).symm.trans
+    (iter_iff_gfp (region_mono R Q) (fun _ _ h => h.1) within s).symm
+```
+
+Both sides are identified with the same `Gfp`: the closure side by the kernel's theorem, the iterate side by C2. The old argument (the grammar's largest region and iteration's largest class each contain the other) goes. `held_iff_iter_pred_length`, `Viability.kernel_iff_iter` and `Lasting.kernel_iff_lasts_length` use the statement only and keep their proofs.
+
+Consequence to state in the landing: `«所闭之承最大»` (CommonResponse.lean:153) has no proof-term caller afterwards. Its three conjunct lemmas keep theirs (Viability.lean:99, 105, 107). The closure characterisation still exists twice, once in Modal and once in CommonResponse.
+
+**C4.** Header, the "Closure at a finite depth" item (lines 37-44): add one sentence naming `Iteration.iter_iff_gfp` and that `held_iff_iter` is it together with `Kernel.Modal.gfp_guardBoxOp_iff_within_closure`.
+
+Separable step: if the coordinator rules out the loss of `«所闭之承最大»`'s caller, skip C1, C3 and C4, leave CommonResponse.lean unedited, and put the `namespace Iteration … end Iteration` block of C2 in Viability.lean between `universe u v w` (line 52) and `namespace Viability` (line 54). Everything else in this brief is unchanged, and the rebuild set drops by one module.
+
+### 3.3 `PKG/becoming/Becoming/GuardHorizon.lean` (2 core modules import it: `OpenedCorrection` and the root)
+
+**G1.** `viable_iff_closed`: statement lines 187-188 unchanged; replace the proof (lines 189-190) with
+
+```lean
+  (iter_iff_viable all.length s).symm.trans
+    (iter_iff_gfp (choice_mono P guard) (fun _ _ h => h.1) within s)
+```
+
+`open Iteration` is active in `section ListedChoices`. The statement's right side is `Kernel.Modal.Gfp (choiceStep P guard) s` by unfolding alone, so the old theorem is the new law at the choice step, which is not a guard-box operator. `viable_closed` and `closed_viable` keep their statements and their other callers (`viable_iff_every_horizon`, `certificate_viable`, `kernel_viable`).
+
+**G2.** Insert after line 214 (end of `kernel_viable`), before `/-! ## Loss over a horizon -/`. At this point `variable {S A : Type}` (line 82) and `variable (P : Process S A) (guard : S → Prop)` (line 96) are in force, so the instance must not use the bare names `P`, `guard`, `S`, `A`. `open Iteration` is not active here; names are qualified.
+
+```lean
+/-! ## One move keeps the guard while another leaves it -/
+
+namespace OneMoveKeeps
+
+/-- State 0 stays at 0. From state 1 the move `true` leads to 0 and the move `false` to 2. State 2
+leads to 3, and every state from 3 on stays where it is. Every move is enabled at every state. -/
+def plant : Process Nat Bool :=
+  ⟨fun s a t => match s with
+    | 0 => t = 0
+    | 1 => t = cond a 0 2
+    | 2 => t = 3
+    | n + 3 => t = n + 3⟩
+
+/-- The states below 3. -/
+def safe (s : Nat) : Prop := s < 3
+
+/-- The list `[0, 1, 2]` holds every state below 3. -/
+theorem listed : ∀ x, safe x → x ∈ [0, 1, 2]
+  | 0, _ => .head _
+  | 1, _ => .tail _ (.head _)
+  | 2, _ => .tail _ (.tail _ (.head _))
+  | _ + 3, h => absurd
+      (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ h)))
+      (Nat.not_lt_zero _)
+
+/-- The class of states 0 and 1 is preserved by the choice step, by the move `true` at both, so
+state 1 is in `Kernel.Modal.Gfp` of the choice step. -/
+theorem one_in_choice_gfp : Kernel.Modal.Gfp (choiceStep plant safe) 1 :=
+  ⟨fun s => s = 0 ∨ s = 1,
+   fun s h => match s, h with
+     | _, .inl rfl => ⟨Nat.zero_lt_succ 2, true, ⟨0, rfl⟩, fun _ step => .inl step⟩
+     | _, .inr rfl =>
+       ⟨Nat.succ_lt_succ (Nat.zero_lt_succ 1), true, ⟨0, rfl⟩, fun _ step => .inl step⟩,
+   .inr rfl⟩
+
+/-- The class of state 0 alone is preserved by the guarded step over all moves. -/
+theorem zero_in_box_gfp : Kernel.Modal.Gfp (Kernel.Modal.guardBoxOp (Steps plant) safe) 0 :=
+  ⟨fun s => s = 0,
+   fun s h => match s, h with
+     | _, rfl => ⟨Nat.zero_lt_succ 2, fun _ ⟨_, step⟩ => step⟩,
+   rfl⟩
+
+/-- No class preserved by the guarded step over all moves holds state 1: from 1 the move `false`
+leads to 2, from 2 every move leads to 3, and 3 is not below 3. -/
+theorem one_not_in_box_gfp :
+    ¬ Kernel.Modal.Gfp (Kernel.Modal.guardBoxOp (Steps plant) safe) 1 :=
+  fun ⟨_, post, h⟩ =>
+    Nat.lt_irrefl 3 (post 3 ((post 2 ((post 1 h).2 2 ⟨false, rfl⟩)).2 3 ⟨true, rfl⟩)).1
+
+/-- At the length of the list `[0, 1, 2]`: state 1 is in the iterate of the choice step and not in
+the iterate of the guarded step over all moves, and state 0 is in the latter. Each part is
+`Iteration.iter_iff_gfp` applied to a preserved class or to the absence of one; no iterate is
+computed. -/
+theorem iterates_at_length :
+    Iteration.iter (choiceStep plant safe) safe [0, 1, 2].length 1 ∧
+      ¬ Iteration.iter (regionStep (Steps plant) safe) safe [0, 1, 2].length 1 ∧
+      Iteration.iter (regionStep (Steps plant) safe) safe [0, 1, 2].length 0 :=
+  ⟨(Iteration.iter_iff_gfp (choice_mono plant safe) (fun _ _ h => h.1) listed 1).mpr
+      one_in_choice_gfp,
+   fun h => one_not_in_box_gfp
+     ((Iteration.iter_iff_gfp (region_mono (Steps plant) safe) (fun _ _ h => h.1) listed 1).mp h),
+   (Iteration.iter_iff_gfp (region_mono (Steps plant) safe) (fun _ _ h => h.1) listed 0).mpr
+      zero_in_box_gfp⟩
+
+/-- Under the guarded step over all moves, state 1 is in the first iterate and not in the second:
+two applications are needed, against the list's length of three. -/
+theorem box_depth :
+    Iteration.iter (regionStep (Steps plant) safe) safe 1 1 ∧
+      ¬ Iteration.iter (regionStep (Steps plant) safe) safe 2 1 :=
+  ⟨⟨Nat.succ_lt_succ (Nat.zero_lt_succ 1), fun t ⟨a, step⟩ =>
+      match a, step with
+      | true, h => Eq.subst (motive := safe) (Eq.symm h) (Nat.zero_lt_succ 2)
+      | false, h => Eq.subst (motive := safe) (Eq.symm h) (Nat.lt_succ_self 2)⟩,
+   fun h => Nat.lt_irrefl 3 ((h.2 2 ⟨false, rfl⟩).2 3 ⟨true, rfl⟩)⟩
+
+/-- State 1 keeps the guard for three steps by a choice of moves, while some course from it leaves
+the guard. -/
+theorem one_viable_not_kernel :
+    Viable plant safe [0, 1, 2].length 1 ∧ ¬ Viability.Kernel plant safe 1 :=
+  ⟨(viable_iff_closed listed).mpr one_in_choice_gfp,
+   fun kept => one_not_in_box_gfp (Viability.kernel_iff_gfp.mp kept)⟩
+
+end OneMoveKeeps
+```
+
+**G3.** Directly after G2, the contrast:
+
+```lean
+/-! ## Without a list of the guard, no depth suffices -/
+
+namespace Descent
+
+/-- Each state steps to the one below it; state 0 has no step. -/
+def plant : Process Nat Unit := ⟨fun s _ t => s = t + 1⟩
+
+/-- With the guard "not 0", state `k + 1` is in iterate `k` of the guarded step, for every `k`. -/
+theorem in_iterate : ∀ k : Nat,
+    Iteration.iter (regionStep (Steps plant) (fun s => s ≠ 0)) (fun s => s ≠ 0) k (k + 1)
+  | 0 => Nat.succ_ne_zero 0
+  | k + 1 => ⟨Nat.succ_ne_zero (k + 1), fun t ⟨_, step⟩ =>
+      match t, Nat.succ.inj step with
+      | _, rfl => in_iterate k⟩
+
+/-- A class preserved by the guarded step holds 0 if it holds any state. -/
+theorem reaches_zero {K : Nat → Prop}
+    (post : Kernel.Modal.PostFixed
+      (Kernel.Modal.guardBoxOp (Steps plant) (fun s => s ≠ 0)) K) :
+    ∀ n, K n → K 0
+  | 0, h => h
+  | n + 1, h => reaches_zero post n ((post (n + 1) h).2 n ⟨(), rfl⟩)
+
+/-- No state is in `Kernel.Modal.Gfp` of the guarded step: with the list premise of
+`Iteration.iter_iff_gfp` dropped, its conclusion fails at every depth `k`, at state `k + 1`. -/
+theorem not_in_gfp (n : Nat) :
+    ¬ Kernel.Modal.Gfp (Kernel.Modal.guardBoxOp (Steps plant) (fun s => s ≠ 0)) n :=
+  fun ⟨_, post, h⟩ => (post 0 (reaches_zero post n h)).1 rfl
+
+end Descent
+```
+
+Each statement is a test at one configuration for each `k` or `n`. Nothing is claimed about a limit or about "from some step on".
+
+**G4.** Header, the bullet "Viability at the list length" (lines 24-28): add that `viable_iff_closed` is `Iteration.iter_iff_gfp` at the choice step, and name `OneMoveKeeps.iterates_at_length`, `OneMoveKeeps.one_viable_not_kernel`, `Descent.not_in_gfp`.
+
+### 3.4 `PKG/constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesis.lean` (Mathlib periphery; only the package root imports it)
+
+This file has `open Becoming` (line 53) and already imports `Becoming.Viability`.
+
+**P1.** Insert after `safetyOp_monotoneStep` (ends line 1829):
+
+```lean
+/-- A belief is winning exactly when it is in `Becoming.Kernel.Modal.Gfp` of the safety operator:
+Mathlib's `OrderHom.gfp` and the union of the classes the operator preserves are the same set
+here. From `winningBelief_unfold` and `postfixed_subset_winningBelief`. -/
+theorem mem_winningBelief_iff_gfp {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : POGame X Act Obs) (B : Set X) :
+    B ∈ WinningBelief G ↔
+      Becoming.Kernel.Modal.Gfp
+        (fun (W : Set X → Prop) (U : Set X) => U ∈ safetyOp G W) B :=
+  ⟨fun hB => ⟨WinningBelief G,
+      fun U (hU : U ∈ WinningBelief G) => by rwa [← winningBelief_unfold], hB⟩,
+   fun ⟨W, hPost, hB⟩ =>
+     postfixed_subset_winningBelief (W := W) (fun U hU => hPost U hU) hB⟩
+```
+
+The `rwa [← winningBelief_unfold]` form is this file's own (line 1851). It uses only the pillar's two Knaster-Tarski facts (lines 127, 133), so it does not depend on how Mathlib defines `OrderHom.gfp`.
+
+**P2.** `winningBelief_iff_predicateIteration`: statement lines 1835-1840 unchanged (a tamper suite pins the name). Replace the tactic proof (lines 1840-1860, from `:= by` on) with
+
+```lean
+  (mem_winningBelief_iff_gfp G B).trans
+    (Iteration.iter_iff_gfp (safetyOp_monotoneStep G) (fun _ _ h => h.1) hCover B).symm
+```
+
+`hCover` has exactly the shape of `within`; `inside` is `h.1` as at line 1843; `safetyOp_monotoneStep` (line 1826, no caller today) is the monotonicity. `winningBelief_iff_predicateIteration_fintype` (line 1866) uses the statement only.
+
+How to tell it: Pillar 1's listed iteration is a case of the core's law that iteration computes `Gfp`, with Mathlib's gfp identified by the bridge. Do not write that Pillar 1's synthesis follows from the kernel: `winningBelief_unfold` and `postfixed_subset_winningBelief` still call Mathlib. This file inherits Mathlib's standard axioms; no core module may import it.
+
+### 3.5 Test files (two existing pins change, or the suites fail)
+
+**T1.** `PKG/becoming/test_core_kernel_i_rule9.py`, `test_rule9_downward_rewiring_chains` (line 181):
+- Add `"Becoming.GuardHorizon"` to `imports`.
+- Lines 216-219 pin `("Becoming.Viability.ScaleTube.certifies_kernel", "Becoming.Kernel.Modal.gfp_step_viability")`. After V3 that direct use is gone. Replace the callee with `"Becoming.Viability.kernel_iff_gfp"`.
+- Add the pairs:
+  - `("Becoming.Viability.kernel_iff_gfp", "Becoming.Kernel.Modal.gfp_step_viability")`
+  - `("Becoming.Viability.kernel_step_iff", "Becoming.Kernel.Modal.gfp_fixed")`
+  - `("Becoming.Viability.kernel_step_iff", "Becoming.Viability.kernel_iff_gfp")`
+  - `("Becoming.Iteration.iter_iff_gfp", "Becoming.Iteration.iter_largest")`
+  - `("Becoming.held_iff_iter", "Becoming.Iteration.iter_iff_gfp")`
+  - `("Becoming.held_iff_iter", "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure")`
+  - `("Becoming.GuardHorizon.viable_iff_closed", "Becoming.Iteration.iter_iff_gfp")`
+  - `("Becoming.GuardHorizon.OneMoveKeeps.iterates_at_length", "Becoming.Iteration.iter_iff_gfp")`
+
+  Omit the two `held_iff_iter` pairs if the separable step is taken.
+
+**T2.** `PKG/constructive-synthesis/test_constructive_synthesis_tampers.py`, lines 769-772 pin `("ConstructiveSynthesis.PartialObs.winningBelief_iff_predicateIteration", "Becoming.Iteration.iter_largest")`. After P2 the direct use is `iter_iff_gfp`. Change the callee to `"Becoming.Iteration.iter_iff_gfp"` and add `("ConstructiveSynthesis.PartialObs.winningBelief_iff_predicateIteration", "ConstructiveSynthesis.PartialObs.mem_winningBelief_iff_gfp")`.
+
+## 4. The instance and its contrast, in numbers
+
+`OneMoveKeeps`: states are naturals, moves are Booleans, the guard is `s < 3`, listed by `[0, 1, 2]` (length 3). Every move is enabled at every state, so no difference below comes from a missing move.
+
+| | iterate 0 | iterate 1 | iterate 2 | iterate 3 | `Gfp` |
+|---|---|---|---|---|---|
+| guarded step over all moves | {0, 1, 2} | {0, 1} | {0} | {0} | {0} |
+| choice step (some move keeps) | {0, 1, 2} | {0, 1} | {0, 1} | {0, 1} | {0, 1} |
+
+- State 1 separates the two fixed points: the move `true` leads to 0; the move `false` leads to 2, then 3, outside the guard.
+- Under the step over all moves, state 1 survives one application and falls at the second: true depth 2 against the list's bound of 3, slack 1.
+- The iterate at the bound is not empty (state 0) and not the whole guard.
+- `iterates_at_length` decides three memberships at depth 3 by showing a preserved class ({0, 1}, {0}) or refuting any, through `iter_iff_gfp` at both operators.
+
+`Descent`: `s` steps to `s − 1`, guard `s ≠ 0`, all naturals, no list. State `k + 1` is in iterate `k` for every `k` (at `k = 5`, state 6), and `Gfp` is empty. With the empty list (`k = 0`), state 1 is in iterate 0, the guard, and not in `Gfp`: the conclusion of `iter_iff_gfp` fails once `within` is dropped.
+
+Existing contrast for the kernel side: `Viability.Leaves.within_not_kernel` (Viability.lean:152).
+
+## 5. Axioms, tactics, and where the written terms may need help
+
+The core is `Init`-only and every declaration must have an empty axiom report.
+- Core proofs here are terms: anonymous constructors, `Iff.trans` / `.symm`, `match` on `And` / `Exists` / `Or` / `Eq` in `Prop`, structural recursion on `Nat`, and applications of existing theorems.
+- Do not use `simp`, `omega`, `decide`, `rw` with an `Iff`, `funext`, `propext`, `by_cases`, `Classical`, `native_decide`, `injection`, or any `injEq` lemma. `Nat.succ.inj` is fine (PredicateIteration.lean:127 uses it).
+- Do not use `unfold` or `simp only` to get past a definitional step; use `show` with the explicit type.
+- `rwa` appears only in the Mathlib file (P1).
+
+Places to settle in the scratch build, each with its fallback:
+1. V2: if the pattern lambdas elaborate before the middle type is known, give the third `Iff` a type ascription, `(_ : _root_.Becoming.Kernel.Modal.guardBoxOp (_root_.Becoming.Kernel.Modal.procStepRel P) guard (_root_.Becoming.Kernel.Modal.Gfp _) s ↔ guard s ∧ ∀ a t, P.step s a t → Kernel P guard t)`.
+2. C3: `guardBoxOp R Q` against `regionStep R Q`. Fallback: write the second argument as `(show Kernel.Modal.Gfp (Kernel.Modal.guardBoxOp R Q) s ↔ iter (regionStep R Q) Q all.length s from (iter_iff_gfp (region_mono R Q) (fun _ _ h => h.1) within s).symm)`.
+3. G1: `Closed P guard K` against `PostFixed (choiceStep P guard) K`. Fallback: the same `show`, with `∃ K, Closed P guard K ∧ K s` on the right.
+4. G2: `rfl` on step facts of `plant` (for example `plant.step 1 false 2`, which is `2 = cond false 0 2`), and `step` used where `t = 0` is expected. Fallback: ascribe `(show t = 0 from step)`. If literal patterns on `Nat` do not reduce, use a four-constructor inductive carrier with the same numbering.
+5. G2: `Steps plant` against `procStepRel plant` in `one_viable_not_kernel`. Fallback: `show`.
+6. G2 `box_depth`: ascribe the pattern hypotheses, `(h : t = 0)` and `(h : t = 2)`, if `Eq.symm h` does not see the equation.
+7. P1: if `rwa` does not close the goal, use `(winningBelief_unfold G).subset hU`.
+8. P2: if implicit arguments do not resolve, pass `(Φ := fun (W : Set X → Prop) (U : Set X) => U ∈ safetyOp G W) (V₀ := fun U => ∀ x ∈ U, G.Guard x)`.
+
+## 6. What must not change
+
+- Public names and statement text of every existing declaration in the four Lean files. Only proof bodies, docstrings, one import line and added declarations may differ.
+- `Viability.kernel_iff_certificate`, `Certificate.kernel`, `kernel_certificate`, `kernel_largest`: proofs untouched as well.
+- `«所闭之承最大»`, `«所闭之承在内»`, `«所闭之承闭»`, `«闭在内则在所闭之承»`: untouched.
+- `regionStep`, `Steps`, `GuardHorizon.Closed`, `choiceStep`, `Viability.Certificate`, `Viability.Kernel` stay `def` / `structure` with their present bodies and field names.
+- Not edited: `Becoming/Kernel/Modal.lean`, `Becoming/PredicateIteration.lean`, `Becoming/Frame.lean`, `Becoming/GrammarLaws.lean`, `Becoming/KeepableStep.lean`, `Becoming/Lasting.lean`, `Becoming.lean`.
+- No new module. `check_becoming.KERNEL` stays 16 and `CORE` stays 453 (test_core_kernel_i_rule9.py:81-95).
+
+## 7. What rebuilds, and how to check under this machine's rule
+
+Counts computed from `import` lines:
+- CommonResponse.lean: itself plus 135 importing core modules, which include Viability and its 134, GuardHorizon, and the root. 136 core modules in all.
+- 71 periphery modules import Viability, across 22 packages (generative-viability 8, constructive-synthesis 8, concern-emergence 7, quantum-operator-layer 7, open-ontology 6, scale-irreducibility 6, operational-space 10, universal-kernel 5, others 1 each). They rerun with their receipts.
+- GuardHorizon alone: 2 core and 30 periphery importers, all inside the set above.
+
+L0-kernel is marked `review-gated-revisable` in `PKG/lean-architecture.json`; Viability and CommonResponse are in it.
+
+Land this with the other joins that edit Viability or Frame, so the rerun is paid once.
+
+Verification scale (this Mac is shared; load averages of 30 to 80 are normal):
+- Claim the work on the board before a scratch build.
+- Check `uptime` and `ps` before anything heavy.
+- Scratch-build only CommonResponse, Viability, GuardHorizon (`python3 -B scratch_build.py TREE …` in `PKG/becoming`) and the one periphery file. Read their axiom prints.
+- Run the two edited test methods alone.
+- One core run at the end of the batch, then `tools/research/proof_uses.py` before the render.
+- Do not run the full gate per fix. A red under load is rerun alone before it is called a failure.
+
+## 8. Tellings that go stale in the same landing
+
+- Atlas entry `theories/becoming/results/atlas/entries/dynamics.json`, around lines 20083-20095: `Becoming.held_iff_iter` is told as a case of `Becoming.Iteration.iter_largest`, with a "how" text that describes the old proof ("shows each inside the other"). After C3 that sentence is false. Around line 37386, the telling of `kernel_iff_iter` through `held_iff_iter` mentions the old route.
+- `tools/research/atlas.py` requires a `case_of` law to be a law of some dynamic, so `Iteration.iter_iff_gfp` needs a home in the record `kept-at-the-length-of-a-list` before it can be named there.
+- Declaration counts move: Viability +1, CommonResponse +1, GuardHorizon +11, PartialObsSynthesis +1. Pages or suites that pin per-module counts need their figures.
+- Generated pages and the proof-uses print regenerate; never edit them by hand.
+
+## 9. The two unlanded branches
+
+- `feat/lean-l3-core-compression-20261129`: its core edits (`Becoming/Diagonal.lean`, `PacedStock.lean`, `ReadingSchedule.lean`) are already in this tree; `git diff HEAD <branch> -- becoming/Becoming/` is empty. It also edits `test_core_kernel_i_rule9.py`, which differs from HEAD by 8 lines, so T1 may meet a textual conflict there.
+- `feat/lean-elegant-completion-20261129`: edits only `ConcernEmergence/{CompositionalOpen,ContinuousPhase,PeriodicTable,ScaleConcern}.lean` and `OperationalSpace/{CommutingBroadcast,PureMarginalFactorization}.lean`. It uses `Viability.kernel_iff_certificate` by statement, which this join does not touch.
+- Neither branch mentions `Gfp`, `guardBoxOp`, `iter_largest` or `regionStep` in a changed line. Nothing of this join is covered by them.

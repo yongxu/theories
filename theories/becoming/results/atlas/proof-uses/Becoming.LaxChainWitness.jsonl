@@ -1,0 +1,57 @@
+{"name": "Becoming.WitnessChain.Kind.after_le", "uses": ["Becoming.CoreHelpers.div_mono_nat", "Becoming.CoreHelpers.le_sub_add_nat", "Becoming.WitnessChain.half_double"]}
+{"name": "Becoming.WitnessChain.Kind.block", "uses": ["Becoming.CoreHelpers.div_mono_nat", "Becoming.WitnessChain.dist_push", "Becoming.WitnessTwoScale.damp_lip", "Becoming.distNat_add_le", "Becoming.distNat_self"]}
+{"name": "Becoming.WitnessChain.Kind.pre_le", "uses": []}
+{"name": "Becoming.WitnessChain.Sched.refine_phase", "uses": []}
+{"name": "Becoming.WitnessChain.absorb_link", "uses": ["Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.WitnessChain.absorbs_sum", "uses": ["Becoming.LaxSim.chainMod_id", "Becoming.WitnessChain.half_double", "Becoming.total_congr_on"]}
+{"name": "Becoming.WitnessChain.base_cert", "uses": ["Becoming.WitnessChain.damp_self"]}
+{"name": "Becoming.WitnessChain.chainProj_down_fst", "uses": []}
+{"name": "Becoming.WitnessChain.damp_self", "uses": ["Becoming.CoreHelpers.ite_neg'", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.WitnessChain.dist_push", "uses": ["Becoming.distNat_add_le", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.WitnessChain.doubleAbsorb", "uses": ["Becoming.WitnessChain.absorb_link", "Becoming.WitnessChain.half_double"]}
+{"name": "Becoming.WitnessChain.doubleCompat", "uses": []}
+{"name": "Becoming.WitnessChain.doubleMod_lip", "uses": ["Becoming.PremiseRecognition.distNat_mul_left_le"]}
+{"name": "Becoming.WitnessChain.doubleMod_mono", "uses": []}
+{"name": "Becoming.WitnessChain.doubleProj_fst", "uses": []}
+{"name": "Becoming.WitnessChain.doubleRefine_reads_zero", "uses": ["Becoming.WitnessChain.doubleRefine_zero"]}
+{"name": "Becoming.WitnessChain.doubleRefine_zero", "uses": []}
+{"name": "Becoming.WitnessChain.double_epoch_start", "uses": ["Becoming.WitnessChain.doubleRefine_reads_zero"]}
+{"name": "Becoming.WitnessChain.double_kernel_of_absorbs", "uses": ["Becoming.WitnessChain.base_cert", "Becoming.WitnessChain.doubleAbsorb", "Becoming.WitnessChain.doubleCompat", "Becoming.WitnessChain.doubleProj_fst", "Becoming.WitnessChain.double_epoch_start", "Becoming.lax_kernel_of_chain_certificate"]}
+{"name": "Becoming.WitnessChain.fours_absorbs", "uses": []}
+{"name": "Becoming.WitnessChain.fours_absorbs_id", "uses": []}
+{"name": "Becoming.WitnessChain.fours_direct", "uses": ["Becoming.PremiseRecognition.distNat_mul_left_le", "Becoming.Viability.Kernel.mono", "Becoming.WitnessChain.kernel_of_absorbs"]}
+{"name": "Becoming.WitnessChain.fours_eps", "uses": ["Becoming.LaxSim.chain_eps", "Becoming.WitnessChain.doubleAbsorb", "Becoming.WitnessChain.doubleCompat", "Becoming.WitnessChain.doubleMod_lip", "Becoming.WitnessChain.doubleMod_mono"]}
+{"name": "Becoming.WitnessChain.fours_eps_id", "uses": []}
+{"name": "Becoming.WitnessChain.fours_eta", "uses": ["Becoming.LaxSim.chain_eta", "Becoming.WitnessChain.doubleAbsorb", "Becoming.WitnessChain.doubleCompat", "Becoming.WitnessChain.doubleMod_lip", "Becoming.WitnessChain.doubleMod_mono"]}
+{"name": "Becoming.WitnessChain.fours_eta_id", "uses": []}
+{"name": "Becoming.WitnessChain.fours_kernel", "uses": ["Becoming.Viability.Kernel.mono", "Becoming.WitnessChain.doubleMod_lip", "Becoming.WitnessChain.doubleMod_mono", "Becoming.WitnessChain.double_kernel_of_absorbs", "Becoming.WitnessChain.fours_absorbs", "Becoming.WitnessChain.fours_margin"]}
+{"name": "Becoming.WitnessChain.fours_least", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.ListTests.all_mem", "Becoming.mem_downFrom"]}
+{"name": "Becoming.WitnessChain.fours_least_id", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.ListTests.all_mem", "Becoming.mem_downFrom"]}
+{"name": "Becoming.WitnessChain.fours_leaves_id", "uses": ["Becoming.Viability.trace_disturbed_iff"]}
+{"name": "Becoming.WitnessChain.fours_margin", "uses": []}
+{"name": "Becoming.WitnessChain.fours_margin_id", "uses": []}
+{"name": "Becoming.WitnessChain.fours_not_absorbs_30", "uses": ["Becoming.WitnessChain.fours_least"]}
+{"name": "Becoming.WitnessChain.half_double", "uses": ["Becoming.CoreHelpers.div_mul_add_rem"]}
+{"name": "Becoming.WitnessChain.identity_not_modulus", "uses": ["Becoming.Viability.Kernel.mono", "Becoming.WitnessChain.double_kernel_of_absorbs", "Becoming.WitnessChain.fours_absorbs_id", "Becoming.WitnessChain.fours_leaves_id", "Becoming.WitnessChain.fours_margin_id"]}
+{"name": "Becoming.WitnessChain.kernel_of_absorbs", "uses": ["Becoming.WitnessChain.absorb_link", "Becoming.WitnessChain.base_cert", "Becoming.WitnessChain.chainProj_down_fst", "Becoming.WitnessChain.readsAlong_double_zero", "Becoming.lax_kernel_of_chain_certificate"]}
+{"name": "Becoming.WitnessChain.kernel_sum", "uses": ["Becoming.Viability.Kernel.mono", "Becoming.WitnessChain.absorbs_sum", "Becoming.WitnessChain.kernel_of_absorbs", "Becoming.WitnessChain.margin_sum"]}
+{"name": "Becoming.WitnessChain.linkGain_mono", "uses": ["Becoming.CoreHelpers.div_mono_nat", "Becoming.CoreHelpers.le_add_sub_self_nat", "Becoming.Naturals.sub_le_of_le_add"]}
+{"name": "Becoming.WitnessChain.link_cover", "uses": ["Becoming.WitnessChain.Kind.after_le"]}
+{"name": "Becoming.WitnessChain.margin_sum", "uses": ["Becoming.LaxSim.chainMod_id", "Becoming.total_congr_on"]}
+{"name": "Becoming.WitnessChain.ones_absorbs", "uses": []}
+{"name": "Becoming.WitnessChain.ones_eps", "uses": []}
+{"name": "Becoming.WitnessChain.ones_eta", "uses": []}
+{"name": "Becoming.WitnessChain.ones_kernel", "uses": ["Becoming.Viability.Kernel.mono", "Becoming.WitnessChain.kernel_of_absorbs", "Becoming.WitnessChain.ones_absorbs", "Becoming.WitnessChain.ones_margin"]}
+{"name": "Becoming.WitnessChain.ones_least", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.ListTests.all_mem", "Becoming.mem_downFrom"]}
+{"name": "Becoming.WitnessChain.ones_margin", "uses": []}
+{"name": "Becoming.WitnessChain.ones_reaches", "uses": ["Becoming.Viability.trace_disturbed_iff"]}
+{"name": "Becoming.WitnessChain.raised_accepted_margin", "uses": ["Becoming.WitnessChain.raised_least", "Becoming.WitnessChain.raised_margin"]}
+{"name": "Becoming.WitnessChain.raised_least", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.ListTests.all_mem", "Becoming.mem_downFrom"]}
+{"name": "Becoming.WitnessChain.raised_leaves", "uses": ["Becoming.Viability.trace_disturbed_iff"]}
+{"name": "Becoming.WitnessChain.raised_margin", "uses": []}
+{"name": "Becoming.WitnessChain.raised_no_radius", "uses": ["Becoming.WitnessChain.raised_accepted_margin"]}
+{"name": "Becoming.WitnessChain.readsAlong_double_zero", "uses": []}
+{"name": "Becoming.WitnessChain.unit_len1", "uses": []}
+{"name": "Becoming.WitnessChain.unit_len2", "uses": []}
+{"name": "Becoming.WitnessChain.unit_lt1", "uses": []}
+{"name": "Becoming.WitnessChain.unit_lt2", "uses": []}

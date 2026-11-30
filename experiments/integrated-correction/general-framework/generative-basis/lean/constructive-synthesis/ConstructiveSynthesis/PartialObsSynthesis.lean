@@ -8,7 +8,7 @@ import Mathlib.Tactic
 /-!
 # Compositional Partial-Observation Policy Synthesis (`ConstructiveSynthesis.PartialObs`)
 
-AI-written (Wave 3A Crown 1, 28 November 2026).
+Wave 3A Crown 1, 28 November 2026.
 
 Eliminates state-oracle / next-state-oracle policy synthesis by formalizing exact
 observation-history-only policy synthesis via greatest fixed points on belief states
@@ -1828,6 +1828,19 @@ theorem safetyOp_monotoneStep {X : Type u} {Act : Type v} {Obs : Type w}
     Iteration.MonotoneStep (fun (W : Set X → Prop) (B : Set X) => B ∈ safetyOp G W) :=
   fun hSub _ hB => safetyOp_mono G (fun U hU => hSub U hU) hB
 
+/-- A belief is winning exactly when it is in `Becoming.Kernel.Modal.Gfp` of the safety operator:
+Mathlib's `OrderHom.gfp` and the union of the classes the operator preserves are the same set
+here. From `winningBelief_unfold` and `postfixed_subset_winningBelief`. -/
+theorem mem_winningBelief_iff_gfp {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : POGame X Act Obs) (B : Set X) :
+    B ∈ WinningBelief G ↔
+      Becoming.Kernel.Modal.Gfp
+        (fun (W : Set X → Prop) (U : Set X) => U ∈ safetyOp G W) B :=
+  ⟨fun hB => ⟨WinningBelief G,
+      fun U (hU : U ∈ WinningBelief G) => (winningBelief_unfold G).subset hU, hB⟩,
+   fun ⟨W, hPost, hB⟩ =>
+     postfixed_subset_winningBelief (W := W) (fun U hU => hPost U hU) hB⟩
+
 /-- **Constructive Fixed-Point Correspondence (`winningBelief_iff_predicateIteration`):**
 For any finite list `all : List (Set X)` covering all guarded belief states
 `V₀ B := ∀ x ∈ B, G.Guard x`, the Knaster–Tarski greatest fixed point `WinningBelief G` coincides
@@ -1837,27 +1850,9 @@ theorem winningBelief_iff_predicateIteration {X : Type u} {Act : Type v} {Obs : 
     (hCover : ∀ B : Set X, (∀ x ∈ B, G.Guard x) → B ∈ all) (B : Set X) :
     B ∈ WinningBelief G ↔
       Iteration.iter (fun (W : Set X → Prop) (U : Set X) => U ∈ safetyOp G W)
-        (fun U => ∀ x ∈ U, G.Guard x) all.length B := by
-  have hMono : Iteration.MonotoneStep (fun (W : Set X → Prop) (U : Set X) => U ∈ safetyOp G W) :=
-    fun hSub _ hU => safetyOp_mono G (fun V hV => hSub V hV) hU
-  have hStart : ∀ U, U ∈ safetyOp G (fun V => ∀ x ∈ V, G.Guard x) → ∀ x ∈ U, G.Guard x :=
-    fun _ hU => hU.1
-  have hLargest := Iteration.iter_largest hMono hStart hCover
-  constructor
-  · intro hWin
-    exact hLargest.2.2 (WinningBelief G)
-      (fun U hU => winningBelief_guard hU)
-      (fun U hU => by rwa [← winningBelief_unfold])
-      B hWin
-  · intro hIter
-    have hPost :
-        { U : Set X | Iteration.iter (fun (W : Set X → Prop) (V : Set X) => V ∈ safetyOp G W)
-            (fun V => ∀ x ∈ V, G.Guard x) all.length U } ⊆
-          safetyOp G { U : Set X |
-            Iteration.iter (fun (W : Set X → Prop) (V : Set X) => V ∈ safetyOp G W)
-              (fun V => ∀ x ∈ V, G.Guard x) all.length U } :=
-      fun U hU => hLargest.2.1 U hU
-    exact postfixed_subset_winningBelief hPost hIter
+        (fun U => ∀ x ∈ U, G.Guard x) all.length B :=
+  (mem_winningBelief_iff_gfp G B).trans
+    (Iteration.iter_iff_gfp (safetyOp_monotoneStep G) (fun _ _ h => h.1) hCover B).symm
 
 /-- **Finite-State Specialization via `Becoming.PredicateIteration` (`winningBelief_iff_predicateIteration_fintype`):**
 Over any `[Fintype X] [DecidableEq X]`, listing all finite belief subsets gives a covering list of

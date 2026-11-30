@@ -1,0 +1,276 @@
+BUILD BRIEF: composition in depth. A sealed cluster with its own hidden substrate, used as an open component of an outer substrate.
+
+CONTEXT FOR THE IMPLEMENTER
+- The project maps 道理 / wisdom as machine-checked Lean. Row KJ's first round (NOTE.md in _process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/) built composition in breadth:
+  - OpenSubLaxSim.compose (PolyComposition.lean:~2520) makes the product of two open lax simulations one component.
+  - closed_laxSim / closed_lax_kernel (:2702, :2817) close one component over a substrate.
+  - OpenLaxComposition.lean closes N parts over ONE substrate.
+- This item adds depth. A cluster with its own (hidden) substrate is sealed by OpenComposition.OpenComponent.hide (OpenComposition.lean:545). It gets an open lax simulation relative to an OUTER substrate, and is then composed and closed, so abstraction nests level within level.
+- Rules:
+  - The core is Init-only. Every declaration has an EMPTY axiom report: no Classical, propext, Quot.sound, native_decide or sorry. Copy the style of neighbouring proofs: CoreHelpers.natMax lemmas, div_mono_nat, ListTests.mem_cons_iff, and `decide` only on closed numerals.
+  - Do not run lake, check_becoming.py, check_periphery.py, package checkers, proof_uses.py, research.py render, gate.py, make or any test suite. Check `uptime` before any single `lean` run, never run two at once, and log under tmp/lean-joins/round2/logs/.
+  - Do not commit. Do not switch branches.
+  - Docstrings say exactly what is proved, under which hypotheses. They never mention authors, reviews, sessions or models.
+  - Row RA's laws are untouched.
+
+FILES
+1. Becoming/PolyComposition.lean: add closed_lax_kernel_with right after closed_laxSim and before closed_lax_kernel. closed_lax_kernel's proof becomes a call of it; its statement does not change.
+2. Becoming/OpenComposition.lean, beside hideContract (namespace Becoming.OpenComposition):
+   - add hidePreCapInt, hidePostBudgetInt, hide_caps_within and InterfaceContract.hide;
+   - hideContract's `within` callback (the first function passed to closed_margin_certificate, :609-614) becomes `fun p hK _ => hide_caps_within c G_hide wireObs p (c.cert.within p.1 hK)`.
+   - hideContract's statement and fields keep their meaning. Fallback if elaboration does not identify the inline `match` caps with hidePreCapInt: set hideContract's preCapInt := hidePreCapInt c and postBudgetInt := hidePostBudgetInt c, which are definitionally equal. Then read every hideContract user for proofs that unfold the caps: AlignmentSpine.lean:1144 and :1362, MasterSpine.lean, LockedReserve.lean, EvolutionaryDrawdown.lean, generative-viability/GenerativeViability/LoveField.lean. If that also fails, leave hideContract untouched, keep the cap lift twice, and report it.
+3. New Becoming/SealedLaxComposition.lean, `namespace Becoming.PolyComposition`. It imports Becoming.OpenLaxComposition, for ThreePartWitness and the iterMap lemmas. It holds the split definitions, hideOneStepGain, hide_excursion_bound, OpenSubLaxSim.hide, hide_gain_le, hide_closed_absorb, hide_closed_lax_kernel and namespace SealedPairWitness.
+4. Becoming/OpenLaxComposition.lean: docstring only. Line 28 ("no sealed cluster with its own ...") now points to Becoming.SealedLaxComposition.
+5. Registration:
+   - Becoming.lean (import and module line);
+   - check_becoming.py (CORE list +1);
+   - lean/becoming/README.md (a row like OpenLaxComposition's at :462: L1, 0-axiom, sealed cluster as open component, depth-2 closing, SealedPairWitness, stride 1, the law applies and is not needed);
+   - theories/becoming/results/data/regions.json (an entry like "Becoming.OpenLaxComposition" at :5642).
+6. Counted figures. Do NOT type these now. Report them as owed to the round's joint core run, after the module total is agreed with the other round-2 items:
+   - test_core_kernel_i_rule9.py:109 pin `len(core.CORE) == 461`;
+   - lean-architecture.json:51-53 (482 closure / 461 core);
+   - 08-METHOD.md:173 counts;
+   - polynomial-dynamic-interfaces-and-coupled-laxity.json:258 receipt sentence (PolyComposition (213, 70));
+   - re-binding by hash of a-selection-read-from-its-share-closed-over-its-reserve.json and open-interface-composition-and-replacement.json (both bind OpenComposition.lean).
+7. Text, after the build:
+   - record polynomial-dynamic-interfaces-and-coupled-laxity.json: law and boundary sentences for depth;
+   - NOTE.md: join 5's boundary at :177 and "What remains open" at :222;
+   - board row KJ: second-round clause (a).
+   Never edit generated pages (README.md, README.zh.md, RESULTS.md, TESTS.md, record .md pages, WISDOM-KERNEL, DAOLI-ROSETTA, BREAKAGE-ATLAS) or the proof-uses print.
+
+DEFINITIONS AND STATEMENTS
+(All in Becoming.PolyComposition unless noted. `OC` abbreviates OpenComposition; write full names.)
+
+A. closed_lax_kernel_with (PolyComposition.lean)
+- Same binders as closed_lax_kernel (:2817-2840), with these replacing `(x_crit : Ext → Nat) (Δ : Nat)` and the margin:
+  - (P : (Ext → Nat) × S → Prop) (Δ : Nat);
+  - margin : ∀ q u, guardQ q → (OC.SlackDist.max MX MC).d (πX u.1, πC u.2) q ≤ sim.β Δ + sim.η → P u.
+- Conclusion: Viability.Kernel (OC.closedProcess C c obs channel G envDraw jointAdm) (fun u => P u ∧ c.K u.2) (x₀, init).
+- Proof:
+  1. lax_kernel_of_certificate sim certQ Δ absorb margin ⟨epX₀, epC₀, c.init_in⟩ initQ gives Kernel P.
+  2. For u reached by tr, use laxSim_trace_epoch sim ⟨..⟩ tr, whose .2.2 is c.K u.2.
+- closed_lax_kernel then becomes:
+  `fun u hu => let h := closed_lax_kernel_with strict_σ Mstride stride_le c obs channel simX simC certQ (fun u => ∀ k, x_crit k ≤ u.1 k) Δ absorb margin epX₀ epC₀ initQ u hu; ⟨h.1, c.cert.within u.2 h.2⟩`.
+  Its statement is unchanged. Its callers (coupled_closed_lax_kernel, composeList_closed_lax_kernel, closed_lax_kernel_of_slackLe) are untouched.
+
+B. Shared cap lift (OpenComposition.lean)
+- def hidePreCapInt (c : InterfaceContract C init) : Sum Int ExtHide → Nat
+  | .inl j => c.preCapInt j
+  | .inr k => c.preCapExt (Sum.inr k)
+- def hidePostBudgetInt (c) : Sum Int ExtHide → Nat
+  | .inl j => c.postBudgetInt j
+  | .inr k => c.postBudgetExt (Sum.inr k)
+- theorem hide_caps_within (c) (G_hide) (wireObs) (p : S × (ExtHide → Nat)) (w : the within predicate of c's cert at p.1, copied from InterfaceContract.cert at :286-291).
+  Conclusion: the same four-part predicate for (OC.OpenComponent.hide C G_hide wireObs) at p, with these caps:
+  - preCapInt := hidePreCapInt c
+  - preCapExt k := c.preCapExt (.inl k)
+  - maxSilence := c.maxSilence
+  - postBudgetInt := hidePostBudgetInt c
+  - postBudgetExt k := c.postBudgetExt (.inl k)
+  - eta := c.eta p.1
+  Proof: the term in hideContract's callback at :609-614.
+- def InterfaceContract.hide (c : InterfaceContract C init) (G_hide) (wireObs) (tolOuter : ObsOuter × Bool → Dist → Prop) (warnOuter : ObsOuter → Prop) (tol_lifts : ∀ o xh al b d, tolOuter (o, al) d → c.tol (wireObs o xh, b) d) (wire_outer_warn : ∀ o xh, warnOuter o → c.warnObs (wireObs o xh)) (x₀_hide : ExtHide → Nat) : InterfaceContract (OpenComponent.hide C G_hide wireObs) (init, x₀_hide).
+  Fields:
+  - tol := tolOuter; warnObs := warnOuter;
+  - the caps as in hide_caps_within;
+  - maxSilence := c.maxSilence; maxLag := c.maxLag;
+  - K p := c.K p.1; eta p := c.eta p.1; init_in := c.init_in;
+  - cert := Viability.certificate_disturbed_iff.mpr ⟨fun p hK => hide_caps_within c G_hide wireObs p (c.cert.within p.1 hK), fun p ⟨⟨o, al⟩, d⟩ adm hK => c.cert.closed p.1 ((wireObs o p.2, al || C.emitAlarm p.1 (wireObs o p.2)), d) _ ⟨tol_lifts o p.2 al _ d adm, rfl⟩ hK⟩;
+  - eta_bound, emits_on_warn, eta_alarm_step, eta_alarm_zero: copy hideContract's at :625-641, with hp in place of hp.1.
+  Docstring: it certifies the inner invariant and caps only, and no hidden-site floor. A hidden floor comes from the sealed simulation's margin in hide_closed_lax_kernel. It is needed because hideContract's wire_hide_warn with warnObs := False forces warnHide = 0, and then hide_warn_margin forces a zero hidden cap.
+
+C. Split data (SealedLaxComposition.lean)
+- def splitProj (πY : (ExtKeep → Nat) → QY) (πH : (ExtHide → Nat) → QH) : (Sum ExtKeep ExtHide → Nat) → QY × QH := fun x => (πY (fun k => x (.inl k)), πH (fun k => x (.inr k)))
+- def splitEpoch (EpochY) (EpochH) : Nat → (Sum ExtKeep ExtHide → Nat) → Prop := fun t x => (∃ t', EpochY t' (fun k => x (.inl k))) ∧ EpochH t (fun k => x (.inr k))
+  The ∃ t' on the kept half is forced by sim_block's letter hypothesis. The hidden half is time-exact.
+- def splitEpochQ (EpochQY) (EpochQH) : Nat → QY × QH → Prop := fun k q => EpochQY k q.1 ∧ EpochQH k q.2
+- def sealedMacroProcess (RC : Process QC ((QY × QH) × BC)) (RH : Process QH ((ExtHide → Nat) × BH)) (drawQC : QC → Sum ExtKeep ExtHide → Nat) : Process (QC × QH) (QY × (BC × BH)), with
+  step q a q' := RC.step q.1 ((a.1, q.2), a.2.1) q'.1 ∧ RH.step q.2 (fun k => drawQC q.1 (.inr k), a.2.2) q'.2
+
+Common binders for D to H:
+- C : OC.OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide); tolC; obsC; obsOuter : (ExtKeep → Nat) → ObsOuter; tolOuter; G_hide; wireObs : ObsOuter → (ExtHide → Nat) → Obs;
+- obs_split : ∀ y xh, obsC (Sum.elim y xh) = wireObs (obsOuter y) xh;
+- tol_lifts : ∀ o xh al b d, tolOuter (o, al) d → tolC (wireObs o xh, b) d;
+- σ; RC : Process QC ((QY × QH) × BC); πC; drawQC; MC; MY; MH; πY; πH; EpochY; EpochQY; RH;
+- simH : SubstrateLaxSim G_hide (fun (_ : Unit) (_ : ExtHide) => 0) (fun (_ : Unit) => True) RH πH σ MH. The hidden sites receive no environment, as hide.next has none; say so in the docstrings.
+- simC : OpenSubLaxSim C tolC obsC RC πC drawQC σ MC (OC.SlackDist.max MY MH) (splitProj πY πH) (splitEpoch EpochY simH.EpochX) (splitEpochQ EpochQY simH.EpochQX).
+
+D. hideOneStepGain and its lemmas
+- def hideOneStepGain simH simC (rY r : Nat) : Nat := natMax (simC.β r (natMax rY r) + simC.η) (simH.β r (simC.drawMod r) + simH.η)
+- theorem hideOneStepGain_mono : rY₁ ≤ rY₂ → r₁ ≤ r₂ → hideOneStepGain simH simC rY₁ r₁ ≤ hideOneStepGain simH simC rY₂ r₂. Pattern: closeOneStepGain_mono (:2404).
+- theorem le_hideOneStepGain : r ≤ hideOneStepGain simH simC rY r. By simH.β_ge_left, Nat.le_add_right and le_natMax_right.
+
+E. hide_excursion_bound
+- Binders: common, plus {k qY q rY} (epQY : EpochQY k qY) (epQC : simC.EpochQ k q.1) (epQH : simH.EpochQX k q.2).
+- Statement: ∀ {t p p' w r}, simC.Epoch t p.1 → simH.EpochX t p.2 → (OC.SlackDist.max MC MH).d (πC p.1, πH p.2) q ≤ r → (∀ a ∈ w, (∃ t', EpochY t' a.1) ∧ MY.d (πY a.1) qY ≤ rY) → Trace (OpenPortProcess (OC.OpenComponent.hide C G_hide wireObs) tolOuter obsOuter) p w p' → ∃ wC wH, the conjunction below.
+- The conjunction, with rMax := iterMap (hideOneStepGain simH simC rY) w.length r and rPrev := match w.length with | 0 => r | l+1 => iterMap (hideOneStepGain simH simC rY) l r:
+  - wC.length = w.length;
+  - wH.length = w.length;
+  - Trace (OpenPortProcess C tolC obsC) p.1 wC p'.1;
+  - Trace (SubstratePortProcess G_hide (fun _ _ => 0) (fun _ => True)) p.2 wH p'.2;
+  - (max MC MH).d (πC p'.1, πH p'.2) q ≤ rMax;
+  - ∀ a ∈ wH, ∀ j, distNat (a.1 j) (drawQC q.1 (.inr j)) ≤ simC.drawMod rPrev;
+  - ∀ a ∈ wC, (∃ t', splitEpoch EpochY simH.EpochX t' a.1) ∧ (max MY MH).d (splitProj πY πH a.1) (qY, q.2) ≤ natMax rY rPrev.
+- Proof: Trace induction generalizing t and r, in the shape of closed_excursion_bound (:2585-2700). Cons case, with the step ⟨tolO, heq⟩:
+  - C letter: (Sum.elim a.1 p.2, al || C.emitAlarm p.1 (wireObs (obsOuter a.1) p.2), d). Tolerance: tol_lifts .. tolO transported along (obs_split a.1 p.2).symm with Eq.subst on values; next state from congrArg Prod.fst heq, rewritten the same way. No funext.
+  - Hidden letter: (fun k => C.drawExt p.1 (.inr k), ()), with ⟨trivial, congrArg Prod.snd heq⟩.
+  - One-step radius: simH.step_excursion with the draw bound simC.draw_lip t p.1 q.1 r (.inr j). simC.step_excursion at qX := (qY, q.2), radius natMax rY r and epoch ⟨⟨t', epY⟩, epH⟩. Combined by natMax_le into hideOneStepGain rY r.
+  - Epochs advance by simC.epoch_step (with ⟨⟨t, epY⟩, epH⟩) and simH.epoch_step.
+  - Letter bounds go up by le_iterMap_of_le with le_hideOneStepGain. The length match is handled as at :2654-2700.
+
+F. OpenSubLaxSim.hide
+- Binders: common, plus Mstride, stride_le, and three kept-site modulus parameters:
+  - (drawModKeep : Nat → Nat)
+  - (drawModKeep_mono : ∀ {r₁ r₂}, r₁ ≤ r₂ → drawModKeep r₁ ≤ drawModKeep r₂)
+  - (draw_lip_keep : ∀ t s q r k, simC.Epoch t s → MC.d (πC s) q ≤ r → distNat (C.drawExt s (.inl k)) (drawQC q (.inl k)) ≤ drawModKeep r)
+  Taking drawModKeep := simC.drawMod with simC.draw_lip at .inl is a case.
+- Type: OpenSubLaxSim (OC.OpenComponent.hide C G_hide wireObs) tolOuter obsOuter (sealedMacroProcess RC RH drawQC) (fun p => (πC p.1, πH p.2)) (fun q k => drawQC q.1 (.inl k)) σ (OC.SlackDist.max MC MH) MY πY EpochY EpochQY.
+- Fields:
+  - Epoch t p := simC.Epoch t p.1 ∧ simH.EpochX t p.2
+  - EpochQ k q := simC.EpochQ k q.1 ∧ simH.EpochQX k q.2
+  - gain r rY := let rExc := iterMap (hideOneStepGain simH simC rY) (Mstride - 1) r; natMax (simC.gain r (natMax rY rExc)) (simH.gain r (simC.drawMod rExc))
+  - ε := natMax simC.ε simH.ε
+  - β r rY := hideOneStepGain simH simC rY r
+  - η := 0
+  - drawMod := drawModKeep
+- Field proofs:
+  - epoch_step: split the step as in E, then ⟨simC.epoch_step .. ep.1 ⟨⟨t, epY⟩, ep.2⟩ stepC, simH.epoch_step .. ep.2 stepH⟩.
+  - epoch_proj: ⟨simC.epoch_proj .., simH.epoch_proj ..⟩.
+  - gain_mono: iterMap_le_iterMap (OpenLaxComposition.lean:49) with hideOneStepGain_mono, then gain_mono of simC and simH, and natMax mono.
+  - β_mono and β_ge_left: from D.
+  - draw_lip t p q r k ep hd := draw_lip_keep t p.1 q.1 r k ep.1 (Nat.le_trans (le_natMax_left _ _) hd).
+  - sim_block:
+    1. hide_excursion_bound gives wC and wH.
+    2. For w.length = l + 1 ≤ Mstride, rPrev ≤ rExc by iterMap_le_of_steps_le with le_hideOneStepGain. Length 0 is excluded only if σ is strict; without strict_σ, length 0 gives empty letter lists, which are vacuous.
+    3. simH.sim_block k p.2 q.2 (fun j => drawQC q.1 (.inr j)) r (simC.drawMod rExc) wH.
+    4. simC.sim_block k p.1 q.1 (qY, q.2) r (natMax rY rExc) wC, with ⟨epQY, epQH⟩.
+    5. Pair the two into a sealedMacroProcess step and finish the bound with natMax_le, as in closed_laxSim.sim_block (:2757-2797).
+  - step_excursion: natMax_le of simC.step_excursion at (qY, q.2) with radius natMax rY r, and simH.step_excursion with the draw from simC.draw_lip at .inr.
+- Docstring:
+  - one σ for every level;
+  - the kept-half epoch is existential in time;
+  - no environment on the hidden sites;
+  - the hidden substrate is charged simC.drawMod;
+  - the inner iterate is proved and every instance has stride 1.
+
+G. hide_gain_le (the per-level lemma)
+- Binders: those of F, plus {r rY ρ} (hY : rY ≤ ρ) (hExc : iterMap (hideOneStepGain simH simC ρ) (Mstride - 1) r ≤ ρ).
+- Statement: (OpenSubLaxSim.hide obs_split tol_lifts Mstride stride_le simH simC drawModKeep drawModKeep_mono draw_lip_keep).gain r rY ≤ natMax (simC.gain r ρ) (simH.gain r (simC.drawMod ρ)).
+- Proof: rExc(rY) ≤ rExc(ρ) by iterMap_le_iterMap (fun x => hideOneStepGain_mono simH simC hY (Nat.le_refl x)) (hideOneStepGain_mono simH simC (Nat.le_refl ρ)) _ (Nat.le_refl r). Then hExc, natMax_le hY, and gain_mono.
+- β, η, ε and drawMod of hide are its definitions (rfl).
+- Docstring: this lemma bounds the closing condition at one level in the next level's moduli. Applied once per level, it gives the condition at any depth. No theorem quantifies over depth.
+
+H. hide_closed_absorb and hide_closed_lax_kernel
+- Extra binders:
+  - outer substrate simX : SubstrateLaxSim G envDraw jointAdm RX πY σ MY, with EpochY := simX.EpochX and EpochQY := simX.EpochQX;
+  - cH : OC.InterfaceContract (OC.OpenComponent.hide C G_hide wireObs) initH, with tolOuter := cH.tol;
+  - D, cD : OC.InterfaceContract D initD, obsD, simD : OpenSubLaxSim D cD.tol obsD RD πD drawQD σ MD MY πY simX.EpochX simX.EpochQX. simD may be composeListSim .., which allows N outer parts;
+  - channel, strict_σ, Δ, ρ.
+- Premises:
+  - excursionOuter : iterMap (fun r => natMax (simX.β r (drawModKeep r + simD.drawMod r) + simX.η) (natMax (hideOneStepGain simH simC r r) (simD.β r r + simD.η))) (Mstride - 1) Δ ≤ ρ
+  - excursionInner : iterMap (hideOneStepGain simH simC ρ) (Mstride - 1) Δ ≤ ρ
+  - absorb : natMax (simX.gain Δ (drawModKeep ρ + simD.drawMod ρ)) (natMax (natMax (simC.gain Δ ρ) (simH.gain Δ (simC.drawMod ρ))) (simD.gain Δ ρ)) + natMax simX.ε (natMax (natMax simC.ε simH.ε) simD.ε) ≤ Δ
+- hide_closed_absorb conclusion: let sim := closed_laxSim strict_σ Mstride stride_le (OC.composeContract cH cD) (fun y => (obsOuter y, obsD y)) channel simX ((OpenSubLaxSim.hide .. ).compose simD); sim.α Δ + sim.ε ≤ Δ ∧ sim.β Δ + sim.η ≤ ρ.
+- hide_closed_absorb proof, as composeList_closed_absorb (OpenLaxComposition.lean:331-408):
+  1. closeOneStepGain of the composed simulation equals the excursionOuter function pointwise, up to `+ 0`. iterMap_congr then gives rO ≤ ρ.
+  2. closeBlockGain: bound the hide gain at (Δ, rO) by hide_gain_le with hY := rO ≤ ρ and hExc := excursionInner.
+  3. Bound the rest with gain_mono and natMax_le. ε is equal by rfl.
+- hide_closed_lax_kernel adds:
+  - (certQ : Viability.Certificate (closedMacroProcess RX (pairPortProcess (sealedMacroProcess RC RH drawQC) RD) (fun q k => drawQC q.1.1 (.inl k) + drawQD q.2 k)) guardQ KQ)
+  - (P : (ExtKeep → Nat) × ((S × (ExtHide → Nat)) × SD) → Prop)
+  - (margin : ∀ q u, guardQ q → (max MY (max (max MC MH) MD)).d (πY u.1, ((πC u.2.1.1, πH u.2.1.2), πD u.2.2)) q ≤ ρ → P u)
+  - initial epochs epY₀ epC₀ epH₀ epD₀, and initQ : KQ (πY y₀, ((πC initC, πH xh₀), πD initD))
+- hide_closed_lax_kernel conclusion: Viability.Kernel (OC.closedProcess (OC.OpenComponent.compose (OC.OpenComponent.hide C G_hide wireObs) D) (OC.composeContract cH cD) (fun y => (obsOuter y, obsD y)) channel G envDraw jointAdm) (fun u => P u ∧ (OC.composeContract cH cD).K u.2) (y₀, ((initC, xh₀), initD)).
+- hide_closed_lax_kernel proof: closed_lax_kernel_with with absorb := hab.1, margin := fun q u hq hd => margin q u hq (Nat.le_trans hd hab.2), and initial epoch ⟨⟨epC₀, epH₀⟩, epD₀⟩.
+- Docstring:
+  - one absorption condition plus two excursion bounds, both trivial at stride 1;
+  - the floor kernel is stated at depth 2;
+  - deeper levels re-apply hide and hide_gain_le.
+
+I. namespace SealedPairWitness (open CoupledSmallGainWitness ThreePartWitness)
+- def cellComp (readsHidden drawsKept : Bool) (k w : Nat) : OC.OpenComponent (Nat × Bool) (Nat × Nat) Bool Empty (Sum Unit Unit):
+  - next st oa d := ((st.1 + natMin 240 (if readsHidden then oa.1.2 else oa.1.1)) / 3 + (if d then 1 else 0), !st.2)
+  - drawInt _ e := e.elim
+  - drawExt st | .inl _ => if drawsKept then st.1 / k else 0 | .inr _ => st.1 / k + (if st.2 then w else 0)
+  - emitAlarm false; silenceLoad 0; favours False
+- cellNext_le: the invariant st.1 ≤ 121 is kept, as partNext_le.
+- cellContract readsHidden drawsKept k w init hInit:
+  - tol True; warnObs False;
+  - preCapExt and postBudgetExt | .inl _ => if drawsKept then 121 / k else 0 | .inr _ => 121 / k + w;
+  - K st := st.1 ≤ 121; eta 0; maxSilence 0; maxLag 0;
+  - cert as partContract (OpenLaxComposition.lean:~545).
+- def cellObs (z : Sum Unit Unit → Nat) : Nat × Nat := (z (.inl ()), z (.inr ()))
+- def cellMacro (readsHidden : Bool) : Process Nat ((Nat × Nat) × Unit), with step q a q' := q' = (q + natMin 240 (if readsHidden then a.1.2 else a.1.1)) / 3
+- def cellDrawQ (drawsKept : Bool) (k : Nat) : Nat → Sum Unit Unit → Nat | q, .inl _ => if drawsKept then q / k else 0 | q, .inr _ => q / k
+- def cellSim readsHidden drawsKept k w init hInit : OpenSubLaxSim (cellComp ..) (cellContract ..).tol cellObs (cellMacro readsHidden) Prod.fst (cellDrawQ drawsKept k) id SlackDist.nat (OC.SlackDist.max SlackDist.nat SlackDist.nat) (splitProj (fun x => x ()) (fun x => x ())) (splitEpoch epochX240 simX240.EpochX) (splitEpochQ epochQX240 simX240.EpochQX).
+  - Epoch _ st := st.1 ≤ 121; EpochQ _ q := q ≤ 121;
+  - gain r rX := (r + rX + 2) / 3; ε := 1; β r rX := r + rX + 121; η := 0;
+  - drawMod r := (r + (k - 1)) / k + w.
+  - Proofs as partSim (OpenLaxComposition.lean:596-660), stride 1.
+  - The read coordinate comes from the split max metric by le_natMax_left or le_natMax_right, after `cases readsHidden`.
+  - draw_lip: at .inl, `cases drawsKept` (distNat_div_le, or distNat 0 0 ≤ anything). At .inr, `cases st.2`; for true use distNat_add_le with a small 0-axiom lemma distNat w 0 ≤ w (0 - n = 0 by induction: 0 - (n+1) is Nat.pred (0 - n) by rfl).
+- Kept modulus: cellKeepMod drawsKept k r := if drawsKept then (r + (k - 1)) / k else 0, with its mono and lip lemmas. For the cluster: drawModKeep r := cellKeepMod true 3 r + cellKeepMod false 4 r, with lip by distNat_add_le.
+- Cluster: A := cellComp true true 3 2 (reads hidden, draws u/3 on both sites, +2 on the hidden site when the phase is set); B := cellComp false false 4 0 (reads outer, draws u/4 on the hidden site only).
+  - simC := (cellSim true true 3 2 (92,false) _).compose (cellSim false false 4 0 (99,false) _)
+  - def cellPairWire (o : Nat) (xh : Unit → Nat) : (Nat × Nat) × (Nat × Nat) := ((o, xh ()), (o, xh ()))
+  - obs_split := fun _ _ => rfl
+  - tol_lifts := fun _ _ _ _ _ _ => ⟨trivial, trivial⟩
+  - simH := simX240. If its type, stated with sgEnvDraw and sgJointAdm, does not unify with (fun _ _ => 0) and (fun _ => True), define simH240 by ascription once.
+- Sealed and outer system:
+  - sealedPairComp := OC.OpenComponent.compose (OC.OpenComponent.hide (OC.OpenComponent.compose A B) G240 cellPairWire) (partComp 10 false)
+  - sealedPairContract := OC.composeContract (OC.InterfaceContract.hide (OC.composeContract cA cB) G240 cellPairWire (fun _ _ => True) (fun _ => False) tol_lifts (fun _ _ h => h.elim) (fun _ => 185)) (partContract 10 false (99,false) _)
+  - outer substrate simX240; simD := partSim 10 false (99,false) _; obs fun x => (sgObs x, sgObs x); channel sgChannel; G240, sgEnvDraw, sgJointAdm.
+  - Start: (fun _ => 200, ((((92,false),(99,false)), fun _ => 185), (99,false))).
+- sealedPairCert: a one-point certificate at q* = (200, (((92, 99), 185), 99)), with the pattern of tripleCert and quad_eq (OpenLaxComposition.lean:683-715). Checks, by decide:
+  - outer: draw 92/3 + 0 + 99/10 = 39, then 161 + 79/2 = 200;
+  - hidden: draw 92/3 + 99/4 = 54, then 131 + 109/2 = 185;
+  - (92 + 185)/3 = 92, and (99 + 200)/3 = 99 for B and for D.
+- sealed_pair_absorb, at Δ = ρ = 11, with stride 1 and both excursion premises Nat.le_refl 11:
+  - drawModKeep 11 = 13/3 + 0 = 4; D's drawMod 11 = 20/10 = 2; outer gain (11 + 6 + 1)/2 = 9;
+  - simC.drawMod 11 = (13/3 + 2) + 14/4 = 6 + 3 = 9; hidden gain (11 + 9 + 1)/2 = 10;
+  - cell and part gains (11 + 11 + 2)/3 = 8;
+  - ε = natMax 0 (natMax (natMax 1 0) 1) = 1;
+  - 10 + 1 ≤ 11, by dsimp only and decide as in triple_absorb. It is tight at 11 (Δ = 10 gives 10 + 1 > 10). The binding term is the hidden one.
+- sealed_pair_margin: the outer coordinate within 11 of 200 gives ≥ 189; the hidden coordinate within 11 of 185 gives ≥ 174. Use le_sub_of_distNat_le through the nested natMax.
+- theorem sealed_pair_lax_kernel : Viability.Kernel (OC.closedProcess sealedPairComp sealedPairContract (fun x => (sgObs x, sgObs x)) sgChannel G240 sgEnvDraw sgJointAdm) (fun u => OC.closedGuard sealedPairComp sealedPairContract (fun _ => 189) u ∧ ∀ k, 174 ≤ u.2.1.2 k) start.
+  Proof: hide_closed_lax_kernel with strict_id, Mstride 1, stride_id_le_one and P := the two floors, then closedGuard from ⟨P.1, (composeContract ..).cert.within u.2 K⟩.
+- theorem hidden_site_moves : ∃ u, Viability.Reach (same closedProcess) start u ∧ u.2.1.2 () = 184 ∧ u.1 () = 200.
+  - An explicit 2-step trace with letter ((), ((false, false), false)).
+  - After step 1: x 200, cells (92,true), (99,true), hidden 185, D (99,true).
+  - After step 2: x 200, cells (92,false), (99,false), hidden 184 (hidden draw 56), D (99,false).
+  - By decide.
+- Contrast: phase weight 30. heavyA := cellComp true true 3 30; everything else is unchanged.
+  - The macro, cellDrawQ and sealedPairCert are unchanged: the same certificate term is reused.
+  - Contract caps: 121/3 + 30 = 70 on the hidden site.
+  - theorem heavy_phase_absorb_fails : ∀ Δ ρ, Δ ≤ 17 → Δ ≤ ρ → ¬ (absorb of H instantiated with heavy simC, simX240, simX240 as simH, the cluster's drawModKeep, partSim 10 false)
+    - From the hypothesis, the hidden term simX240.gain Δ (heavy simC.drawMod ρ) + 1 ≤ Δ follows through le_natMax.
+    - The term is monotone in ρ, so the same holds at ρ := Δ.
+    - Refute with a lemma ∀ Δ, Δ ≤ 17 → Δ < (Δ + ((Δ + 2)/3 + 30 + (Δ + 3)/4) + 1)/2 + 1, by decide; the bounded-ball pattern is three_equal_parts_absorb_fails (OpenLaxComposition.lean:995).
+  - theorem heavy_phase_leaves : ∃ u, Reach (heavy closedProcess) start u ∧ u.2.1.2 () = 167 ∧ u.1 () = 201. A 4-step trace with no disturbance:
+    - step 1: x 200, h 185, cells (92,T), (99,T), D (99,T);
+    - step 2: x 200, h 170 (draw 84), cells (92,F), (99,F), D (99,F);
+    - step 3: x 200, h 178, cells (87,T), (99,T), D (99,T);
+    - step 4: x 201, h 167, cells (88,F), (99,F), D (99,F).
+    - By decide.
+  - Docstring: 167 < 185 - Δ for every Δ ≤ 17, and the outer site stays ≥ 200, so the failure is invisible from the outer floor. The macro is the same. From computation, not Lean: the condition first holds at Δ = 78, where its floor is 107.
+
+WHAT MUST NOT CHANGE
+- Statements of closed_lax_kernel, closed_laxSim, hideContract, hideContract_keeps_hidden, OpenSubLaxSim, SubstrateLaxSim, OpenComponent.hide and ThreePartWitness.
+- Row RA's laws.
+- MasterSpine's wSimA, which is not rebuilt.
+- No `private` declarations and no unnamed instances.
+
+TELLING
+Proved:
+- the sealed cluster's open lax simulation, with slack as explicit functions of the inner data;
+- the depth-2 floor kernel;
+- the per-level bound.
+Joins:
+- closed_lax_kernel becomes a call of closed_lax_kernel_with;
+- hideContract's cap lift becomes a call of hide_caps_within;
+- the sealing itself is new law beside the closing, and no earlier sealing result becomes a case.
+Limits:
+- stride 1 in every instance;
+- one σ for every level;
+- no theorem over depth;
+- in the instance the law applies and is not needed: enumeration outside Lean gives floors 199 and 182 over 257 reachable states, against the law's 189 and 174.

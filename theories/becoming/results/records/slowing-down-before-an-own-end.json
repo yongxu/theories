@@ -218,12 +218,12 @@
     {
       "path": "theories/becoming/history/THE-THEORY-OF-BECOMING.md",
       "role": "statement",
-      "sha256": "e9c7cf980a8ec9c0e6cbf83a838853a8deac0225d2dfaa9fabe286ba4399ee39"
+      "sha256": "0f0af9391df4c30ece1f642d21665f06f7128b83663fa60632e58477e6d20878"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/slowing-down-verification.json",
       "role": "receipt",
-      "sha256": "992837cccf79ac33d12577af47b5bec1c19befc595756e1f1a0b62465e3f91ff",
+      "sha256": "a53fcce0aec5c2bdf4b8c9313637cb908bf7904e76ed1fa2c5ac539f17f45def",
       "declarations": []
     }
   ],

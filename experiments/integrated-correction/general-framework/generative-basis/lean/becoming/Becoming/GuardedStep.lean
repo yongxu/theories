@@ -53,7 +53,7 @@ proposition holds.
   (`Lasting.determined`) is at `n` the orbit's configuration exactly where `n` steps of the cut step
   lead there and it can go on there (`Law.stepWhile_guarded_iff`, by `Lasting.guarded_upto_iff`).
 
-AI-written, 12 November 2026. Every declaration has an empty axiom report.
+12 November 2026. Every declaration has an empty axiom report.
 -/
 
 namespace Becoming

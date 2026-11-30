@@ -6,7 +6,7 @@ import OperationalSpace.Models.QuantumL3
 /-!
 # Periodic Table — Tier +1 Classical/Commutative Separation (`UniversalKernel.PeriodicTable`)
 
-AI-written (Phase C2 + Wave 1 Core Kernel II Downward Inversion, 27–28 November 2026). Separates
+Phase C2 + Wave 1 Core Kernel II Downward Inversion, 27–28 November 2026. Separates
 **four distinct Tier +1 predicates** (never conflated via `OR`, since separable quantum states
 already satisfy `CHSH ≤ 2` and single-state marginals admit product couplings):
 

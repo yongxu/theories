@@ -12,7 +12,7 @@ import Mathlib.Tactic
 /-!
 # Continuous & Variational FEP Bridge (`GenerativeViability.ContinuousFEPBridge`)
 
-AI-written (Stage 2B, 27 November 2026) on branch `feat/generative-viability-core-20261127`.
+Stage 2B, 27 November 2026 on branch `feat/generative-viability-core-20261127`.
 Layer 2 (`L2`) bridge leaf connecting `GenerativeViability.Core` (`L1`) to
 `ObservationalFidelity`, `Becoming.FreeEnergy`, and `Becoming.ExpectedFreeEnergy`:
 
@@ -814,7 +814,7 @@ theorem phase_coupled_fixed_partition_wall :
     (closedLoopTrace phasePlant xs3 acts2 phaseIface [phaseProbe] false phaseO₀ f3_0 4 2).O = phaseOFine ∧
     (∀ t : ℕ, phasePlant.floor ≤
       (closedLoopTrace phasePlant xs3 acts2 phaseIface [phaseProbe] false phaseO₀ f3_0 4 t).res) := by
-  have hLaw := genuineGenViabilityLaw_inhabited.1
+  have hLaw := closedLoopKeepsFloorAndSplits_phaseSys.1
   have hKernel := hLaw.2.2.2.2.2.2.1
   have hInvAll : ∀ t : ℕ, phaseInv
       (closedLoopTrace phasePlant xs3 acts2 phaseIface [phaseProbe] false phaseO₀ f3_0 4 t) := by

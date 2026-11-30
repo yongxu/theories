@@ -7,7 +7,7 @@ import Becoming.RelSpan
 /-!
 # Oplax History Comparisons, Exact Beck–Chevalley Criteria, and Guarded Interchange (`Becoming.OplaxHistory`)
 
-AI-written (`Wave U6`, 24 November 2026). Every declaration compiles from Lean's prelude alone with
+`Wave U6`, 24 November 2026. Every declaration compiles from Lean's prelude alone with
 an empty axiom report (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0`
 `sorry`, `0` `private` declarations, `0` unnamed `instance`s, and `0` economic metaphors).
 

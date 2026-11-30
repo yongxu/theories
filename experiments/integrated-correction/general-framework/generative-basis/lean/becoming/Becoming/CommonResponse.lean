@@ -1,5 +1,6 @@
 import Becoming.GrammarLaws
 import Becoming.PredicateIteration
+import Becoming.Kernel.Modal
 
 /-!
 # A response common over a reading (共应), on the root
@@ -37,6 +38,10 @@ the reading: `«承» («逆» E) P s` is `∀ s', E s s' → P s'`.
 * **Closure at a finite depth.** Starting at Q, `regionStep` keeps states in Q whose successors
   lie in the preceding predicate. If a list covers Q, applying this step as many times as the list
   is long gives exactly the states from which Q holds throughout the closure (`held_iff_iter`).
+  For a monotone step whose values lie in the start and a list covering the start, the iterate at
+  the list's length is `Kernel.Modal.Gfp` of the step, by `iter_largest` (`Iteration.iter_iff_gfp`);
+  `held_iff_iter` is that law at the region step together with the kernel's
+  `Kernel.Modal.gfp_guardBoxOp_iff_within_closure`.
   If a list of length n + 1 covers every state, n steps suffice (`held_iff_iter_pred_length`).
   From a target, `reachStep` adds states with a successor in the preceding predicate. Under the
   same exhaustive listing, n steps give exactly the states whose closure meets the target
@@ -157,6 +162,23 @@ theorem «所闭之承最大» (E : «际» α) (P : α → Prop) :
   ⟨fun _ held => «所闭之承在内» E held, «所闭之承闭» E P,
    fun _ inside closed _ holds => «闭在内则在所闭之承» inside closed holds⟩
 
+namespace Iteration
+
+/-- If a monotone step yields only states of the start and a list holds every state of the start,
+a state is in the iterate at the list's length exactly when some class the step preserves holds
+it: `Kernel.Modal.Gfp` of the step. From `iter_largest`. -/
+theorem iter_iff_gfp {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop}
+    (mono : MonotoneStep Φ) (inside : ∀ (X : S → Prop) (y : S), Φ X y → V₀ y)
+    {all : List S} (within : ∀ x, V₀ x → x ∈ all) (y : S) :
+    iter Φ V₀ all.length y ↔ Kernel.Modal.Gfp Φ y :=
+  match iter_largest mono (inside V₀) within with
+  | ⟨_, post, largest⟩ =>
+    ⟨fun kept => ⟨iter Φ V₀ all.length, post, kept⟩,
+     fun ⟨K, postK, held⟩ =>
+       largest K (fun z hz => inside K z (postK z hz)) postK y held⟩
+
+end Iteration
+
 /-! ## The region and its reachable targets -/
 
 section Regions
@@ -175,10 +197,8 @@ theorem region_mono : MonotoneStep (regionStep R Q) :=
 lies in the region step's iterate (`Iteration.iter`) from Q at the list length. -/
 theorem held_iff_iter {all : List S} (within : ∀ x, Q x → x ∈ all) {s : S} :
     «承» («逆» («所闭» R)) Q s ↔ iter (regionStep R Q) Q all.length s :=
-  match «所闭之承最大» R Q, iter_largest (region_mono R Q) (fun _ h => h.1) within with
-  | ⟨inside, closed, largest⟩, ⟨bounded, post, greatest⟩ =>
-    ⟨greatest _ inside (fun x h => ⟨inside x h, fun t => closed x t h⟩) s,
-     largest _ bounded (fun x t h => (post x h).2 t) s⟩
+  (Kernel.Modal.gfp_guardBoxOp_iff_within_closure R Q s).symm.trans
+    (iter_iff_gfp (region_mono R Q) (fun _ _ h => h.1) within s).symm
 
 /-- Q holds at a state exactly when its region step holds there from the predicate
 true everywhere. -/

@@ -1,0 +1,166 @@
+{
+  "schema_version": 2,
+  "id": "expected-dissipation-and-the-sublevel-exit-bound",
+  "title": {
+    "en": "Dissipation in expectation: how likely a sublevel is left"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T15:40:00+00:00",
+  "statement": {
+    "en": "Where a storage of at least zero, with what is supplied, is on average within what it was with what is drawn, and the draw is within the supply, the storage reaches a threshold with probability at most its starting value over the threshold."
+  },
+  "laws": [
+    {
+      "en": "Under the paired inequality in expectation with draw within supply, the storage is a non-negative supermartingale along the tree of histories, and the probability that it reaches a positive threshold within any horizon is at most its starting value over the threshold. The inequality is needed only on histories that have not yet reached it.",
+      "declarations": [
+        "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.isNonnegSupermartingale",
+        "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound",
+        "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_live",
+        "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_alpha"
+      ]
+    },
+    {
+      "en": "Where the draw may exceed the supply by at most a fixed amount each step, the expected storage after n steps from any history is within the storage there plus n times that amount, and the probability of being at or above a threshold at step n is bounded accordingly.",
+      "declarations": [
+        "ConstructiveSynthesis.StochasticDissipativity.stochastic_stretch_balance",
+        "ConstructiveSynthesis.StochasticDissipativity.stochastic_horizon_markov"
+      ]
+    },
+    {
+      "en": "Where the inequality holds for every next observation and not only on average, the storage never rises along any history, by the kernel's sublevel law on a component built from the history tree; a threshold above the starting value is then reached with probability zero.",
+      "declarations": [
+        "ConstructiveSynthesis.StochasticDissipativity.SureDissipative.toExpected",
+        "ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_invariant",
+        "ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_step",
+        "ConstructiveSynthesis.StochasticDissipativity.sure_storage_le_initial",
+        "ConstructiveSynthesis.StochasticDissipativity.sure_crossing_prob_zero"
+      ]
+    },
+    {
+      "en": "Two components dissipative in expectation over one history tree are so together, with storages, draws and supplies added, and likewise under weights of at least zero. Where the draws together are within the supplies together, the exit bound holds for the sum of the storages, though each part alone may fail it.",
+      "declarations": [
+        "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.add",
+        "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.smul",
+        "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.weighted",
+        "ConstructiveSynthesis.StochasticDissipativity.coupled_stochastic_sublevel_exit_bound",
+        "ConstructiveSynthesis.StochasticDissipativity.weighted_stochastic_sublevel_exit_bound"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Histories are finite lists of observations from a finite set, and each history carries a probability distribution on the next observation."
+    },
+    {
+      "en": "The storage is non-negative at every history."
+    },
+    {
+      "en": "Draw and supply are read at the history before the step; the paired inequality is the kernel's dissipation inequality with the storage after the step replaced by its expectation."
+    },
+    {
+      "en": "Lean's standard axioms are used, through the real numbers and finite sums."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "scope",
+      "en": "The bound with a fixed excess of draw each step is for the storage at one horizon; reaching the threshold at some earlier step is outside it."
+    },
+    {
+      "kind": "non-implication",
+      "en": "That law carries a fixed excess each step. The accumulated supply and draw stay outside the expectation, unlike the sure law over a stretch."
+    },
+    {
+      "kind": "converse",
+      "en": "The sure law is shown to give the law in expectation for every distribution; that the law in expectation at point masses gives back the sure law is not proved."
+    },
+    {
+      "kind": "correspondence",
+      "en": "That an actual system's storage, supply and draw satisfy the inequality in expectation is a recognition, and a finite run of observations does not establish it."
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Machine-checked Lean proofs on Lean 4.30.0-rc2 with pinned Mathlib. The ConstructiveSynthesis receipt lean/constructive-synthesis/constructive-synthesis-verification.json (run 20261129T122248.854517Z, passed) binds StochasticDissipativity by its sha256; every cited declaration reports exactly propext, Quot.sound and Classical.choice."
+  },
+  "next_delta": {
+    "en": "State the law over a stretch with the accumulated supply and draw inside the expectation, and derive the pooled condition from a wiring between the parts."
+  },
+  "correspondence": {
+    "en": "The neutral case is Ville's inequality for the storage read as a supermartingale; the storage plays the part of a stochastic Lyapunov or barrier function, and the sure case is ordinary dissipativity with non-positive net supply."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean",
+  "aliases": [
+    "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound",
+    "ConstructiveSynthesis.StochasticDissipativity.sure_crossing_prob_zero"
+  ],
+  "dependencies": [
+    {
+      "id": "a-network-of-dissipative-parts-is-one-part",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The sure case closes sublevels with that record's neutral_pair_invariant (StochasticDissipativity.sure_sublevel_invariant calls Becoming.Kernel.DissipativeOpen.neutral_pair_invariant), over the real-valued scale that record names as one, OperationalSpace.realOrderedScale."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean",
+      "role": "proof",
+      "sha256": "82ece054cd182997ca3aa745154a2c1e4463375859ef5ed1c1d00bfac74dd758",
+      "declarations": [
+        "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.add",
+        "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.isNonnegSupermartingale",
+        "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.smul",
+        "ConstructiveSynthesis.StochasticDissipativity.ExpectedDissipative.weighted",
+        "ConstructiveSynthesis.StochasticDissipativity.SureDissipative.toExpected",
+        "ConstructiveSynthesis.StochasticDissipativity.coupled_stochastic_sublevel_exit_bound",
+        "ConstructiveSynthesis.StochasticDissipativity.stochastic_horizon_markov",
+        "ConstructiveSynthesis.StochasticDissipativity.stochastic_stretch_balance",
+        "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound",
+        "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_alpha",
+        "ConstructiveSynthesis.StochasticDissipativity.stochastic_sublevel_exit_bound_live",
+        "ConstructiveSynthesis.StochasticDissipativity.sure_crossing_prob_zero",
+        "ConstructiveSynthesis.StochasticDissipativity.sure_storage_le_initial",
+        "ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_invariant",
+        "ConstructiveSynthesis.StochasticDissipativity.sure_sublevel_step",
+        "ConstructiveSynthesis.StochasticDissipativity.weighted_stochastic_sublevel_exit_bound"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
+      "role": "receipt",
+      "sha256": "019865e8aa683cc123ab5a0880dfceb6b241e6654ae37f36cc5d1acd60c1b816",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
+      "sha256_pointer": "/source_sha256/ConstructiveSynthesis.StochasticDissipativity",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "29 November 2026 (row RA): created with the module. Built by an AI implementer from a brief, compiled alone, then with the round's other modules; the statements were read against the source by the session that wrote the brief. Receipt hashes and the validation scope are bound after the joined core run and the package checks."
+    },
+    {
+      "en": "29 November 2026: dependency added on a-network-of-dissipative-parts-is-one-part (the kernel's ordered scale the sure case is built on), read from the Lean source; neutral_pair_invariant is in that record's module but not among its declarations, and the Ville laws its proofs call are held by no record, so no edge names them."
+    },
+    {
+      "en": "29 November 2026. The edge to a-network-of-dissipative-parts-is-one-part was retyped: the sure case closes sublevels with that record's neutral_pair_invariant, now among its declarations, and the real scale is that record's one OperationalSpace.realOrderedScale."
+    }
+  ]
+}
