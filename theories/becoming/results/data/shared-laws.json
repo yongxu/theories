@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261130T132923.632938Z",
- "core_sources_sha256": "84b30b40d74c44fef92b16c340d01b6690d1a880dacbc65a4a6a022ee66781e2",
+ "core_receipt": "20261130T144821.220152Z",
+ "core_sources_sha256": "ff0b150bb9b40b866c633b9f5d56d3e1f438fa36644aceb736d6c2dea940b1ba",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,16 +58,16 @@
   ]
  },
  "counts": {
-  "laws": 5290,
+  "laws": 5297,
   "no_declarations": 9,
-  "outside": 569,
-  "grammar": 1338,
+  "outside": 572,
+  "grammar": 1340,
   "balance, represented": 669,
   "anchor, not reached": 113,
-  "no shared law": 2592,
-  "vocabulary_only": 130,
-  "closure": 771,
-  "balance": 992,
+  "no shared law": 2594,
+  "vocabulary_only": 131,
+  "closure": 773,
+  "balance": 994,
   "return": 320,
   "lumping": 103,
   "order": 125
@@ -1599,16 +1599,8 @@
      "Becoming.CircleAggregation.pathEnd_ge",
      "Becoming.CircleAggregation.path_potential",
      "Becoming.CircleAggregation.path_independent",
-     "Becoming.CircleAggregation.rights",
-     "Becoming.CircleAggregation.ups",
      "Becoming.CircleAggregation.stairs",
-     "Becoming.CircleAggregation.pathEnd_append",
-     "Becoming.CircleAggregation.pathSum_append",
-     "Becoming.CircleAggregation.pathEnd_rights",
-     "Becoming.CircleAggregation.pathEnd_ups",
      "Becoming.CircleAggregation.pathEnd_stairs",
-     "Becoming.CircleAggregation.rights_sum",
-     "Becoming.CircleAggregation.ups_sum",
      "Becoming.CircleAggregation.stairs_sum",
      "Becoming.GridFixedPoint.boundary_same_of_flat",
      "Becoming.CircleAggregation.plus_zero_right"
@@ -37390,6 +37382,22 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "Becoming.WhatLasts.SharesNeed.of_totals",
+     "Becoming.WhatLasts.same_needs_apart_forward",
+     "Becoming.WhatLasts.no_shared_need_condition_decides_forward",
+     "Becoming.WhatLasts.PairsSharing.everyone",
+     "Becoming.WhatLasts.PairsSharing.same_totals"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
    }
   ],
   "loops-within-what-a-law-reads": [
@@ -44911,6 +44919,61 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   }
+  ],
+  "pairwise-tables-and-independent-generating-points": [
+   {
+    "law": 1,
+    "declarations": [
+     "LayerJoins.allPairsAt_iff_linearIndependent",
+     "LayerJoins.linearIndependent_of_exposedAt_allPairsAt",
+     "LayerJoins.allPairsAt_of_linearIndependent",
+     "LayerJoins.exposedAt_of_linearIndependent"
+    ],
+    "outside": [
+     "LayerJoins.allPairsAt_iff_linearIndependent",
+     "LayerJoins.linearIndependent_of_exposedAt_allPairsAt",
+     "LayerJoins.allPairsAt_of_linearIndependent",
+     "LayerJoins.exposedAt_of_linearIndependent"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "LayerJoins.jointEffectCompatible_iff_tableAt",
+     "LayerJoins.all_pairs_joint_iff_allPairsAt",
+     "LayerJoins.all_pairs_joint_iff_linearIndependent"
+    ],
+    "outside": [
+     "LayerJoins.jointEffectCompatible_iff_tableAt",
+     "LayerJoins.all_pairs_joint_iff_allPairsAt",
+     "LayerJoins.all_pairs_joint_iff_linearIndependent"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "LayerJoins.all_pairs_joint_iff_uniqueDecomposition",
+     "LayerJoins.uniqueDecomposition_iff_linearIndependent",
+     "LayerJoins.GeneratedBy.state_iff",
+     "LayerJoins.GeneratedBy.state_existsUnique",
+     "LayerJoins.all_pairs_joint_iff_classical",
+     "LayerJoins.exists_classical_equiv",
+     "LayerJoins.all_pairs_joint_of_classical_equiv",
+     "LayerJoins.classical_generatedBy",
+     "LayerJoins.classical_linearIndependent"
+    ],
+    "outside": [
+     "LayerJoins.all_pairs_joint_iff_uniqueDecomposition",
+     "LayerJoins.uniqueDecomposition_iff_linearIndependent",
+     "LayerJoins.GeneratedBy.state_iff",
+     "LayerJoins.GeneratedBy.state_existsUnique",
+     "LayerJoins.all_pairs_joint_iff_classical",
+     "LayerJoins.exists_classical_equiv",
+     "LayerJoins.all_pairs_joint_of_classical_equiv",
+     "LayerJoins.classical_generatedBy",
+     "LayerJoins.classical_linearIndependent"
+    ]
    }
   ],
   "pareto-and-two-spheres-cycle": [
@@ -80382,7 +80445,8 @@
      "Becoming.Web.wholes",
      "Becoming.Flow.wholes_taken",
      "Becoming.Flow.wholes_given",
-     "Becoming.Flow.wholes_balancesOn_iff"
+     "Becoming.Flow.wholes_balancesOn_iff",
+     "Becoming.Flow.wholes_balances_iff"
     ],
     "shared_laws": [
      "balance"
@@ -80407,6 +80471,52 @@
     ],
     "grammar": true,
     "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.grouped_pos",
+     "Becoming.Flow.wholes_acting",
+     "Becoming.Flow.wholes_taking",
+     "Becoming.Flow.wholes_fedBy_members",
+     "Becoming.Flow.wholes_fedClosed_image",
+     "Becoming.Flow.wholes_withinFeeding",
+     "Becoming.WhatLasts.SharesNeed.wholes"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance"
+    ],
+    "grammar": true,
+    "grammar_vocabulary_only": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "Becoming.Web.wholesWith",
+     "Becoming.Web.withLevelAt",
+     "Becoming.Web.supported_of_bound",
+     "Becoming.Web.wholesWith_dependent",
+     "Becoming.Web.dependence_fails_above",
+     "Becoming.Web.supported_of_whole",
+     "Becoming.Web.dependent_of_whole",
+     "Becoming.Web.wholesWith_supported_iff",
+     "Becoming.Web.wholes_covers"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "Becoming.WhatLasts.memberDraw_wholes",
+     "Becoming.WhatLasts.DrawGate.DrainedBy.wholes"
+    ],
+    "shared_laws": [],
+    "grammar": false,
+    "dependence": "no shared law"
    }
   ],
   "widening-along-a-reading": [
@@ -81691,7 +81801,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "2343dd96a6dfe6c350283ca744c1f1468b9024e364a62127d8718ac2b802aa02",
+   "modules_sha256": "2c5869cfcad5d8d82cfc6ecae7f2f1756b0026c647ffb2141e4fc0df6b07803e",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },

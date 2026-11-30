@@ -113,6 +113,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Outstanding commitments through handoff](outstanding-commitments-through-handoff.md) | 2 | 2 | 2 | 2 |
 | [Two scopes of the self's presupposition](presupposition-scopes.md) | 2 | 2 | 2 | 2 |
 | [Basic-condition priority](protection-priority-excludes-uniform-aggregation.md) | 2 | 2 | 2 | 4 |
+| [Two kinds breeding into each other forget their start](two-kinds-breeding-into-each-other-forget-their-start.md) | 2 | 2 | 2 | 2 |
 | [What holding an act for a reading is worth](what-holding-for-a-reading-is-worth.md) | 2 | 2 | 2 | 2 |
 | [What the step across standpoints reaches](what-the-step-across-standpoints-reaches.md) | 2 | 2 | 2 | 2 |
 | [When success empties its reserve](when-success-spends-its-reserve.md) | 2 | 2 | 2 | 2 |
@@ -206,7 +207,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [When drawing is favoured in a group and selected against in the whole](the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md) | 1 | 1 | 1 | 1 |
 | [The world an interleaving builds](the-world-an-interleaving-builds.md) | 1 | 1 | 1 | 1 |
 | [Transmission as inheritance with a bounded need](transmission-is-inheritance-and-need.md) | 1 | 1 | 1 | 1 |
-| [Two kinds breeding into each other forget their start](two-kinds-breeding-into-each-other-forget-their-start.md) | 1 | 1 | 1 | 1 |
 | [What a course keeps reachable](what-a-course-keeps-reachable.md) | 1 | 1 | 1 | 1 |
 | [What a finite stretch verifies, and what none can refute](what-a-finite-stretch-verifies.md) | 1 | 1 | 1 | 1 |
 | [What a rise draws from beyond](what-a-rise-draws-from-beyond.md) | 1 | 1 | 1 | 1 |
@@ -215,5 +215,5 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What persisting shows of an order](what-persisting-shows-of-an-order.md) | 1 | 1 | 1 | 1 |
 | [What seeking cannot separate](what-seeking-cannot-separate.md) | 1 | 1 | 1 | 1 |
 | [When an older reading helps](when-an-older-reading-helps.md) | 1 | 1 | 1 | 1 |
-| [Wholes summed into a flow of their own: what passes and what does not](wholes-summed-into-a-flow-of-their-own.md) | 1 | 1 | 1 | 1 |
+| [Wholes summed into a flow of their own: which laws pass, under which reading of need](wholes-summed-into-a-flow-of-their-own.md) | 1 | 1 | 1 | 1 |
 | [The root of wisdom in the theory without the condition](wisdom-root-without-axiom.md) | 1 | 1 | 1 | 1 |

@@ -191,9 +191,16 @@ def commit(paths, message, root=ROOT, dry=False):
             problems.append(f'{p}: owned by row {o}, and the subject names row {row}; give a "Reason:" line or leave it')
     if problems:
         return 1, problems
+    known = set(subprocess.run(['git', '-C', root, 'ls-files', '-z', '--', *paths], capture_output=True,
+                               check=True).stdout.decode().split('\0'))
+    new = [p for p in paths if p not in known and os.path.exists(os.path.join(root, p))]
     if dry:
-        return 0, ['would commit: ' + ' '.join(paths)]
+        return 0, ['would commit: ' + ' '.join(paths) + (f' (new: {" ".join(new)})' if new else '')]
+    if new:      # `commit --only` takes only paths git knows: mark the new ones as intended, these paths and no others
+        subprocess.run(['git', '-C', root, 'add', '-N', '--', *new], capture_output=True, check=True)
     r = subprocess.run(['git', '-C', root, 'commit', '--only', '-F', '-', '--', *paths], input=message.encode(), capture_output=True)
+    if r.returncode and new:     # leave the index as it was found
+        subprocess.run(['git', '-C', root, 'rm', '-q', '--cached', '--', *new], capture_output=True)
     return r.returncode, [r.stdout.decode() + r.stderr.decode()]
 
 

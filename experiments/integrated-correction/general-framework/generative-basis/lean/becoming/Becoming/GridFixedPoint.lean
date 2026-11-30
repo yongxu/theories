@@ -179,12 +179,6 @@ theorem sides_same_of_flat {N n : Nat} (F : NearGrid N n) (flat : CellsFlat F) :
   rw [rowSum_eq_at, rowSum_eq_at, colSum_eq, colSum_eq] at s
   exact s
 
-theorem loop_shift {X Y k : Nat × Nat} (h : Same X (plus Y k)) : Same (plus X (swap Y)) k :=
-  show X.1 + Y.2 + k.2 = k.1 + (X.2 + Y.1) from
-  calc X.1 + Y.2 + k.2 = X.1 + (Y.2 + k.2) := Nat.add_assoc _ _ _
-    _ = Y.1 + k.1 + X.2 := h
-    _ = k.1 + (X.2 + Y.1) := by rw [Nat.add_comm Y.1 k.1, Nat.add_assoc, Nat.add_comm Y.1 X.2]
-
 /-- For a near grid on at least three places, the boundary walk is alike the rim formed from the
 four forward side sums. The two backward sides are `turns_reverse`. -/
 theorem boundary_rim {N n : Nat} (hn : 3 ≤ n) (F : NearGrid N n) :
