@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "utc": "20261130T075358.436913Z",
+  "utc": "20261130T093310.078425Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "python_optimize": false,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261130T075358.436913Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/open-ontology-checks/20261130T093310.078425Z",
   "target_module": "OpenOntology",
   "bridge_module": "OpenOntology",
   "package_modules": [
@@ -12,7 +12,7 @@
     "OpenOntology.ScaleCondensation",
     "OpenOntology.ContinuousCondensation",
     "OpenOntology.OperatorTower",
-    "OpenOntology.PeriodicTable",
+    "OpenOntology.CrossLayerCondensation",
     "OpenOntology"
   ],
   "compile_order": [
@@ -251,7 +251,7 @@
     "OperationalSpace.PureMarginalFactorization",
     "OperationalSpace.Models.ClassicalL2",
     "OperationalSpace.Models.QuantumL3",
-    "UniversalKernel.PeriodicTable",
+    "UniversalKernel.ClassicalitySeparations",
     "Becoming.PerformativeRecognition",
     "Becoming.SeamLoop",
     "UniversalKernel.Instances",
@@ -259,8 +259,8 @@
     "GenerativeViability.DynamicSubalgebraBoundary",
     "ScaleIrreducibility.OperatorBoundary",
     "OpenOntology.OperatorTower",
-    "ScaleIrreducibility.PeriodicTable",
-    "OpenOntology.PeriodicTable",
+    "ScaleIrreducibility.FourQuadrants",
+    "OpenOntology.CrossLayerCondensation",
     "OpenOntology"
   ],
   "source_paths": {
@@ -499,7 +499,7 @@
     "OperationalSpace.PureMarginalFactorization": "operational-space/OperationalSpace/PureMarginalFactorization.lean",
     "OperationalSpace.Models.ClassicalL2": "operational-space/OperationalSpace/Models/ClassicalL2.lean",
     "OperationalSpace.Models.QuantumL3": "operational-space/OperationalSpace/Models/QuantumL3.lean",
-    "UniversalKernel.PeriodicTable": "universal-kernel/UniversalKernel/PeriodicTable.lean",
+    "UniversalKernel.ClassicalitySeparations": "universal-kernel/UniversalKernel/ClassicalitySeparations.lean",
     "Becoming.PerformativeRecognition": "becoming/Becoming/PerformativeRecognition.lean",
     "Becoming.SeamLoop": "becoming/Becoming/SeamLoop.lean",
     "UniversalKernel.Instances": "universal-kernel/UniversalKernel/Instances.lean",
@@ -507,8 +507,8 @@
     "GenerativeViability.DynamicSubalgebraBoundary": "generative-viability/GenerativeViability/DynamicSubalgebraBoundary.lean",
     "ScaleIrreducibility.OperatorBoundary": "scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
     "OpenOntology.OperatorTower": "open-ontology/OpenOntology/OperatorTower.lean",
-    "ScaleIrreducibility.PeriodicTable": "scale-irreducibility/ScaleIrreducibility/PeriodicTable.lean",
-    "OpenOntology.PeriodicTable": "open-ontology/OpenOntology/PeriodicTable.lean",
+    "ScaleIrreducibility.FourQuadrants": "scale-irreducibility/ScaleIrreducibility/FourQuadrants.lean",
+    "OpenOntology.CrossLayerCondensation": "open-ontology/OpenOntology/CrossLayerCondensation.lean",
     "OpenOntology": "open-ontology/OpenOntology.lean"
   },
   "source_sha256": {
@@ -520,8 +520,8 @@
     "GenerativeCore": "e3daca1b729118fc309585a5d3ba1af60ac99cd80bab41e477aed204177069e8",
     "Becoming.Kernel.Modal": "914ec6c781db561690e9ec9e67f0c7a5ff328f5564972f9aeababd5ace9a207a",
     "Becoming.Frame": "cd928fb5677dc7e77cab6918d10ef462d4cbf9fe0fac55b3e6042f1140e2ef6f",
-    "Becoming.PredicateIteration": "113dc53073eafd4510ada5ea3d5bc9398bb8f71bb818b6eccc6ab90c815baaa6",
-    "Becoming.CommonResponse": "0fc43c3bb366b5d085844e694afeb6f2a50e15ebe69539d3e405a5a0ee1225a0",
+    "Becoming.PredicateIteration": "0a602332f4cdf846b01e755a2c549277c70066856c77ab5a17e1a7d0f6767516",
+    "Becoming.CommonResponse": "feb9900107acd8b10740999fc6a980503fac04999294a4ce587cdc692a5409d9",
     "Becoming.Kernel.DissipativeOpen": "c7172beb5950b3f8fe05df7537f3c8e7a8f6ddf38f66c2e897d48237e37df25e",
     "Becoming.Kernel.Enriched": "4d71ce57db181eccf90cfd8a220e3bfb35b4d3abafe405849a7912853c62aa60",
     "Becoming.Viability": "1811fb7d6930627c57a1b4bd5d6c3fc0f03d820e2f7ef1f7f73afdc3d4b6a411",
@@ -573,8 +573,8 @@
     "Becoming.RegimeMargin": "d3f8b0ebda5495814c1c1ad54f749ccfcee5451f4c4a33015cea4e29fa74f676",
     "Becoming.Premises": "52d6f776af632644641e01b34bc1e35a64f4c6e37cdf3415fe1d086751ae1728",
     "Becoming.Sampling": "9248416b934c9d913594cc064153a6cccfb2261c22e1424f1a483d99f89f5dfc",
-    "Becoming.MultiScaleViability": "b1eefc65059b47a68beddd71f8b430157e06aa0fe30e4409e414395406c4af78",
-    "Becoming.OpenComposition": "61fe6601b3c944e7451cf489e8a1c7d1349a278f0c511dfc6dc1ffd0534392cf",
+    "Becoming.MultiScaleViability": "79f71720264dd2de2ff5254c09d7b5af0d2312cfba53f8acd2d24570e4722386",
+    "Becoming.OpenComposition": "567fda0e078d2e973993f7cdb22c118f1151041f0d2336e597ca5b0cf0427132",
     "Becoming.PolyCompositionCore": "ccb9b7aab7b14fa40c96a80f45df4b9ae98d16cca8f3db1b2a346584be671029",
     "Becoming.OpenEndedComposition": "be3c754e4ff63da12a1f06673b91fca0f3887dfa04c8850cf5211c9007e2b9e6",
     "Becoming.Admission": "8353141c372581724c3370927c5cd9ddfed892120cc2a8874053ca83f81f3115",
@@ -601,7 +601,7 @@
     "Becoming.Reproduction": "0f8d91e7d9b6292e176e88806452cc4de86365047e9f8ca11d66556c3ece1d3c",
     "Becoming.SelectionLevels": "2e473ccf1d4a4317e1748b691a28b0653f5948c3f85541b5eace46fc81b4eb55",
     "Becoming.GroupEnding": "2f0a1fa08ac31757e960a67b99a7e874c511de1a1d3ea187a6af336fa303501e",
-    "Becoming.Weightings": "9a8bac45b7060135ebfc8ca24d9d1a6d3d183200a25e1ece545dbfa259221a02",
+    "Becoming.Weightings": "baa55032382d30650508ba7ab44ce260ce50462e304494b44a002cf2acd7f799",
     "Becoming.StrainWorldCore": "4465ecf131972f1adc85780c18f89f3833cfecc870c0cb019d97b0b79676c253",
     "Becoming.LevelsRelated": "379d8f0e7f908ece2c4d6bd8a5289dbd73938cfb2bb480716ced50a7aea9bbba",
     "Becoming.Testing": "21af2b09e19eda779767e6579f2beb0101736bc8ba98ce02ea5acb06982c8c2c",
@@ -650,7 +650,7 @@
     "Becoming.IntegerOrder": "5c5fff3ecc1ed76bc6a19bd95432eac70f3c579e98e7ddcef84eb41fabe2165c",
     "Becoming.Acceptance": "a8ff1a2cd56eedd784d76e833f853085f6070f9b26b9115b03df045e3783d093",
     "Becoming.ControlKernel": "7de1e2c081057d5bad7eed59217a844e16b4316c050a9b563cee7f4f6564c160",
-    "Becoming.GuardHorizon": "11160789c57f629b7004bd51e26e5c0cb48ff521c8610742bb83e596fd9be5d1",
+    "Becoming.GuardHorizon": "89b3d573802e4d0f4f653603977ec90b38981060555519cb9f3658fe03ad55ea",
     "Becoming.Stock": "37efefc4afdd4ea21c31e60422ea63a4e8d74ce58e28bba1743512f1842bfa2c",
     "Becoming.Revision": "364b4b03df4f7c539e5f56bb978962afab2d7797f481a057e136f4ca1e192caf",
     "Becoming.OpenedCorrection": "b1d5b92dd61af5a0d12d3af51902c3f1c9f0f192cac2df358d0de23c299d360d",
@@ -728,7 +728,7 @@
     "Becoming.FaultEnvelopes": "020c64bdc60178c891a4ffa168d275efb35c4cddd8356ae3b4ad1521e5c9ec88",
     "Becoming.Transactions": "3f80fde1b7da4ac0a5ce98e9208a88e5cf8ee130d78f90c798897bcbf78051f7",
     "Becoming.Reconfiguration": "9a68931724c282ee7ffdc1c0f9ccea4edc313f4ea6eea374d3737a481be84e23",
-    "Becoming.PolyComposition": "65270bd814c8ee440c23d97c20312807c965e1db7d57234a3c6fa6ec71e8dcfb",
+    "Becoming.PolyComposition": "04cdb6ca1ead48c97ea272fc574d3f6aaa82108f8b5eb4b309780c7bbb597b3a",
     "Becoming.OplaxHistoryBridges": "a59e4b7c81f8c8a58f8630c8f7f3d3681ea372a164d37166286c235d58da0c72",
     "ObservationalFidelity": "794ccbb9f96c4bf11878ec8d9a8943d0433dde9da1c3c071d55d3b3534e79cef",
     "ScaleIrreducibility.ContinuousMargin": "92fdcf43009268e1976394f1822b1a671b634f384340e84f929c09dec7ec085f",
@@ -747,27 +747,27 @@
     "OperationalSpace.PureMarginalFactorization": "41c098507dc5d89795a0024c5f55c1b7552c5c83190629eb472f77730879c985",
     "OperationalSpace.Models.ClassicalL2": "c2e534adebfdfbf9f1afc0e48295c78e55a25e1f674390e3ee1793a020368ca4",
     "OperationalSpace.Models.QuantumL3": "ca112781d9f3c3aa22809e34da8927133ca262f367d9df7ce28590abf0776f4e",
-    "UniversalKernel.PeriodicTable": "e243b939fff636e1977b2ad285307cbec98a9ffc6aa9d2710358f1e6cdb2e690",
+    "UniversalKernel.ClassicalitySeparations": "cd570cbd90decf1ea010960a891da65f65a7918ade628501baf2a7d439666be0",
     "Becoming.PerformativeRecognition": "b5252c79b4a9bf95f7d2c73e6c47a35245d8ddb5260ef3805238a34a9dece687",
     "Becoming.SeamLoop": "f7d6c2d214eb249a815c64e6061f82421fa16b1c142c69233a46b25adbe4f18d",
-    "UniversalKernel.Instances": "903f6045cb303ac428d3d35c3a0dd1d30c6205c3cca54ab7763f3889bfdf4a80",
-    "UniversalKernel": "a59dcc1bc14e39f7151a802d08725891ac8e56a69407569ceb9db5bc5e5cd207",
+    "UniversalKernel.Instances": "efbe40ca24a4f30f201f9224f85dcfa101dad865cf1009e98ba5016bc15cd636",
+    "UniversalKernel": "c92bf24296742fdb5f54b3f11551de6b4a62205d246cbf5f7d54417c2b6749a5",
     "GenerativeViability.DynamicSubalgebraBoundary": "67b201b5cde2ad5909412b6e520e380d7d285ca4dd77fbba01d495ae4143affb",
-    "ScaleIrreducibility.OperatorBoundary": "de63195581ee53182f97a2a60335a1037a6294e1ce5bd988ea54db156b552197",
+    "ScaleIrreducibility.OperatorBoundary": "f1aa3073d7da69622aae707e15c7a6b2a7e375610e2a9a38f1dd0507d5f26bb1",
     "OpenOntology.OperatorTower": "7939db16a49780857dd1d349904249a48c6c19129f45fe4a7c6bb483a4e44110",
-    "ScaleIrreducibility.PeriodicTable": "ba9cdca4a1a3427be8c139c0229696a2cdd9f57446aae5e1e9a681a4044bf0b5",
-    "OpenOntology.PeriodicTable": "f91599ea8c3ac06fb0027ce4d95aa46a76459e9e8409a7b9299b9d80506f6d3b",
-    "OpenOntology": "fc58c067c7d963d7a9380f2b5c9ad4d006eb918d2f64746f21221626f1278d73"
+    "ScaleIrreducibility.FourQuadrants": "9b22f7c8a65d255a694bcea122fa99986a0298058acfc86cae5b8080c94169ec",
+    "OpenOntology.CrossLayerCondensation": "df2fcd5d8d29c167bd2317ce6091f7626608b31c2f310b863234b2cf4bf2948c",
+    "OpenOntology": "4932bfc36e558d217040ba54dd87f326511b044cf77d18939be26c3a3ba57f1f"
   },
-  "checker_sha256": "05899f6575dc7bb58970acf15a96cd1acdd0dfe8d00f84bd6ac868da0ab2aa2b",
-  "tamper_script_sha256": "c15d91af09d6e89a0d2d2591c05ab5b27b4528df3e478b84c247f4f5aec531bc",
-  "frozen_core_receipt_utc": "20261130T073411.538725Z",
-  "frozen_core_receipt_expected_utc": "20261130T073411.538725Z",
-  "frozen_core_receipt_expected_sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+  "checker_sha256": "404d3a1abd91468e55ca7544bb91a570b072cc61b6465d4187b032796305d081",
+  "tamper_script_sha256": "4c9e88659047afffd228ca132101a677a4adca75023390922152620645781eca",
+  "frozen_core_receipt_utc": "20261130T092030.410040Z",
+  "frozen_core_receipt_expected_utc": "20261130T092030.410040Z",
+  "frozen_core_receipt_expected_sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
   "frozen_core_receipt_verified": true,
-  "frozen_core_receipt_sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
-  "source_commit": "75c5d3b0691e3e173773551ef5c060bce2d55d74",
-  "scope": "L1-L3-constructive (Core & ScaleCondensation strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ContinuousCondensation/OperatorTower/PeriodicTable standard Mathlib axioms)",
+  "frozen_core_receipt_sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
+  "source_commit": "6e031a8314e57e95c3142c831cdc410e4f2dd970",
+  "scope": "L1-L3-constructive (Core & ScaleCondensation strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ContinuousCondensation/OperatorTower/CrossLayerCondensation standard Mathlib axioms)",
   "lean_steps": [
     {
       "module": "Becoming.Prelude",
@@ -864,8 +864,8 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261130T092844.377376Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
@@ -875,7 +875,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -908,7 +908,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1194,7 +1194,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1216,7 +1216,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1249,7 +1249,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1271,7 +1271,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1304,7 +1304,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1315,7 +1315,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1326,7 +1326,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1359,7 +1359,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1370,7 +1370,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1381,7 +1381,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1392,7 +1392,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1403,7 +1403,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1414,7 +1414,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1447,7 +1447,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1458,7 +1458,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1469,7 +1469,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1480,7 +1480,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1755,7 +1755,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1766,7 +1766,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1865,7 +1865,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1887,7 +1887,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1898,7 +1898,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1942,7 +1942,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1953,7 +1953,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1964,7 +1964,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1975,7 +1975,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1986,7 +1986,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -1997,7 +1997,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2019,7 +2019,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2030,7 +2030,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2041,7 +2041,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2052,7 +2052,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2063,7 +2063,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2074,7 +2074,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2085,7 +2085,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2140,7 +2140,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2162,7 +2162,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2195,7 +2195,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2206,7 +2206,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2217,7 +2217,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2228,7 +2228,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2239,7 +2239,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2250,7 +2250,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2283,7 +2283,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2294,7 +2294,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2327,7 +2327,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2338,7 +2338,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2432,21 +2432,21 @@
     },
     {
       "module": "ScaleIrreducibility.Core",
-      "seconds": 5.611,
+      "seconds": 2.03,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology.Core",
-      "seconds": 4.211,
+      "seconds": 3.025,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": true
     },
     {
       "module": "OpenOntology.ScaleCondensation",
-      "seconds": 2.497,
+      "seconds": 2.163,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": true
@@ -2469,7 +2469,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2480,7 +2480,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2491,7 +2491,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2524,7 +2524,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2590,7 +2590,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2601,7 +2601,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2612,7 +2612,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2689,7 +2689,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2711,7 +2711,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2722,7 +2722,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2766,7 +2766,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2777,7 +2777,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2788,7 +2788,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2799,7 +2799,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2865,7 +2865,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2876,7 +2876,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2887,7 +2887,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2898,7 +2898,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2953,7 +2953,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2964,7 +2964,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -2986,7 +2986,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -3052,7 +3052,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -3063,7 +3063,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -3096,7 +3096,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -3118,7 +3118,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -3129,7 +3129,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -3140,7 +3140,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -3151,7 +3151,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -3162,34 +3162,34 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "ScaleIrreducibility.ContinuousMargin",
-      "seconds": 10.632,
+      "seconds": 10.297,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OperationalSpace.DonskerVaradhan",
-      "seconds": 15.78,
+      "seconds": 12.155,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "GenerativeViability.ContinuousFEPBridge",
-      "seconds": 16.569,
+      "seconds": 8.494,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology.ContinuousCondensation",
-      "seconds": 12.92,
+      "seconds": 4.798,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
@@ -3207,45 +3207,69 @@
     },
     {
       "module": "QuantumOperatorLayer.IncompatibleObservables",
-      "seconds": 21.4,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T092844.377376Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "QuantumOperatorLayer.SubalgebraBoundary",
-      "seconds": 43.909,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T092844.377376Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "QuantumOperatorLayer.BellBlindness",
-      "seconds": 26.458,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T092844.377376Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "QuantumOperatorLayer.PetzRecovery",
-      "seconds": 42.258,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T092844.377376Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "QuantumOperatorLayer.QuantumCommutativeBridge",
-      "seconds": 9.433,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T092844.377376Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "QuantumOperatorLayer.EvaluativeFirewallBridge",
-      "seconds": 10.68,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T092844.377376Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "QuantumOperatorLayer",
@@ -3254,7 +3278,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -3265,37 +3289,53 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "OperationalSpace.PureMarginalFactorization",
-      "seconds": 14.936,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T092844.377376Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "OperationalSpace.Models.ClassicalL2",
-      "seconds": 18.871,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T092844.377376Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "OperationalSpace.Models.QuantumL3",
-      "seconds": 11.348,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T092844.377376Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
-      "module": "UniversalKernel.PeriodicTable",
-      "seconds": 11.024,
+      "module": "UniversalKernel.ClassicalitySeparations",
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T092844.377376Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.PerformativeRecognition",
@@ -3304,7 +3344,7 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
@@ -3315,62 +3355,66 @@
       "clean_output": true,
       "mathlib_isolated": false,
       "reused_from": {
-        "utc": "20261130T075055.182309Z",
+        "utc": "20261130T092844.377376Z",
         "checker": "scale-irreducibility"
       }
     },
     {
       "module": "UniversalKernel.Instances",
-      "seconds": 6.592,
+      "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
-      "mathlib_isolated": false
+      "mathlib_isolated": false,
+      "reused_from": {
+        "utc": "20261130T092844.377376Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "UniversalKernel",
-      "seconds": 4.711,
+      "seconds": 9.48,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "GenerativeViability.DynamicSubalgebraBoundary",
-      "seconds": 14.713,
+      "seconds": 16.274,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "ScaleIrreducibility.OperatorBoundary",
-      "seconds": 7.581,
+      "seconds": 6.965,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology.OperatorTower",
-      "seconds": 11.904,
+      "seconds": 7.135,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
-      "module": "ScaleIrreducibility.PeriodicTable",
-      "seconds": 5.061,
+      "module": "ScaleIrreducibility.FourQuadrants",
+      "seconds": 3.64,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
-      "module": "OpenOntology.PeriodicTable",
-      "seconds": 10.063,
+      "module": "OpenOntology.CrossLayerCondensation",
+      "seconds": 4.617,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
     },
     {
       "module": "OpenOntology",
-      "seconds": 7.768,
+      "seconds": 2.777,
       "exit": 0,
       "clean_output": true,
       "mathlib_isolated": false
@@ -5666,7 +5710,7 @@
       "kernel_checked": true
     },
     {
-      "module": "OpenOntology.PeriodicTable",
+      "module": "OpenOntology.CrossLayerCondensation",
       "layer_role": "L1-L3-periodic-table",
       "allowed_authored_axioms": [
         "Classical.choice",
@@ -5698,12 +5742,12 @@
       "declaration_count": 21,
       "declarations": [
         {
-          "name": "OpenOntology.PeriodicTable.w1MacroBlockEquiv",
+          "name": "OpenOntology.CrossLayerCondensation.w1MacroBlockEquiv",
           "kind": "def",
           "axioms": []
         },
         {
-          "name": "OpenOntology.PeriodicTable.instFintypeW1MacroBlock",
+          "name": "OpenOntology.CrossLayerCondensation.instFintypeW1MacroBlock",
           "kind": "instance",
           "axioms": [
             "Quot.sound",
@@ -5711,12 +5755,12 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.instDecidableEqW1MacroBlock",
+          "name": "OpenOntology.CrossLayerCondensation.instDecidableEqW1MacroBlock",
           "kind": "instance",
           "axioms": []
         },
         {
-          "name": "OpenOntology.PeriodicTable.w1StageSectorEquiv",
+          "name": "OpenOntology.CrossLayerCondensation.w1StageSectorEquiv",
           "kind": "def",
           "axioms": [
             "Quot.sound",
@@ -5724,7 +5768,7 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.w1MacroObs",
+          "name": "OpenOntology.CrossLayerCondensation.w1MacroObs",
           "kind": "def",
           "axioms": [
             "Classical.choice",
@@ -5733,7 +5777,7 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.openOntology_l1_to_l2_condensation_bridge",
+          "name": "OpenOntology.CrossLayerCondensation.openOntology_l1_to_l2_condensation_bridge",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -5742,7 +5786,7 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
+          "name": "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -5751,17 +5795,17 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.w1ClosedMicroStep",
+          "name": "OpenOntology.CrossLayerCondensation.w1ClosedMicroStep",
           "kind": "def",
           "axioms": []
         },
         {
-          "name": "OpenOntology.PeriodicTable.w1ClosedMacroStep",
+          "name": "OpenOntology.CrossLayerCondensation.w1ClosedMacroStep",
           "kind": "def",
           "axioms": []
         },
         {
-          "name": "OpenOntology.PeriodicTable.w1ClosedApproxCondensation",
+          "name": "OpenOntology.CrossLayerCondensation.w1ClosedApproxCondensation",
           "kind": "def",
           "axioms": [
             "Classical.choice",
@@ -5770,7 +5814,7 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
+          "name": "OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -5779,7 +5823,7 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation",
+          "name": "OpenOntology.CrossLayerCondensation.w1_l3_edgeLaw_matches_w1_condensation",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -5788,7 +5832,7 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.ThreeLayerOpenOntologyWitness",
+          "name": "OpenOntology.CrossLayerCondensation.ThreeLayerOpenOntologyWitness",
           "kind": "structure",
           "axioms": [
             "Classical.choice",
@@ -5797,7 +5841,7 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.OpenOntologyCondensesAcrossThreeLayers",
+          "name": "OpenOntology.CrossLayerCondensation.OpenOntologyCondensesAcrossThreeLayers",
           "kind": "def",
           "axioms": [
             "Classical.choice",
@@ -5806,7 +5850,7 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.canonicalThreeLayerWitness",
+          "name": "OpenOntology.CrossLayerCondensation.canonicalThreeLayerWitness",
           "kind": "def",
           "axioms": [
             "Classical.choice",
@@ -5815,7 +5859,7 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical",
+          "name": "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -5824,7 +5868,7 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
+          "name": "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -5833,7 +5877,7 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
+          "name": "OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -5842,12 +5886,12 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent",
+          "name": "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent",
           "kind": "theorem",
           "axioms": []
         },
         {
-          "name": "OpenOntology.PeriodicTable.openOntology_canonical_three_layer_firewall",
+          "name": "OpenOntology.CrossLayerCondensation.openOntology_canonical_three_layer_firewall",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -5856,7 +5900,7 @@
           ]
         },
         {
-          "name": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
+          "name": "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -5882,7 +5926,7 @@
           "OpenOntology.OperatorTower",
           "OpenOntology.ScaleCondensation",
           "QuantumOperatorLayer.EvaluativeFirewallBridge",
-          "ScaleIrreducibility.PeriodicTable",
+          "ScaleIrreducibility.FourQuadrants",
           "UniversalKernel"
         ],
         "kernel_transitive_import_count": 5728,
@@ -5931,8 +5975,8 @@
           "Init",
           "OpenOntology.ContinuousCondensation",
           "OpenOntology.Core",
+          "OpenOntology.CrossLayerCondensation",
           "OpenOntology.OperatorTower",
-          "OpenOntology.PeriodicTable",
           "OpenOntology.ScaleCondensation"
         ],
         "kernel_transitive_import_count": 5729,
@@ -5980,8 +6024,8 @@
         "passed": true
       },
       {
-        "module": "OpenOntology.PeriodicTable",
-        "source": "PeriodicTable.lean",
+        "module": "OpenOntology.CrossLayerCondensation",
+        "source": "CrossLayerCondensation.lean",
         "exit": 0,
         "clean_output": true,
         "passed": true
@@ -6254,7 +6298,7 @@
       },
       {
         "name": "T15_drop_inhabited_witness_on_multi_dim_firewall",
-        "module": "OpenOntology.PeriodicTable",
+        "module": "OpenOntology.CrossLayerCondensation",
         "target_decl": "openOntology_multi_dim_firewall",
         "mode": "replace",
         "mutation_summary": "Drop (hInhab : ∃ w, law w) in openOntology_multi_dim_firewall",
@@ -6263,13 +6307,13 @@
           786
         ],
         "first_error_line": 755,
-        "first_diagnostic": "PeriodicTable.lean:755:56: error(lean.unknownIdentifier): Unknown identifier `hw₀`",
+        "first_diagnostic": "CrossLayerCondensation.lean:755:56: error(lean.unknownIdentifier): Unknown identifier `hw₀`",
         "exit": 1,
         "passed": true
       },
       {
         "name": "T16_drop_independent_on_coupled_firewall",
-        "module": "OpenOntology.PeriodicTable",
+        "module": "OpenOntology.CrossLayerCondensation",
         "target_decl": "openOntology_coupled_firewall_of_independent",
         "mode": "replace",
         "mutation_summary": "Drop (hInd : EvaluativeIndependence.Independent law) in openOntology_coupled_firewall_of_independent",
@@ -6278,7 +6322,7 @@
           812
         ],
         "first_error_line": 800,
-        "first_diagnostic": "PeriodicTable.lean:800:29: error(lean.invalidField): Invalid field `entails_iff_universal`: The environment does not contain `True.entails_iff_universal`, so it is not possible to project the field `entails_iff_universal` from an expression",
+        "first_diagnostic": "CrossLayerCondensation.lean:800:29: error(lean.invalidField): Invalid field `entails_iff_universal`: The environment does not contain `True.entails_iff_universal`, so it is not possible to project the field `entails_iff_universal` from an expression",
         "exit": 1,
         "passed": true
       },
@@ -6401,8 +6445,8 @@
         "passed": true
       },
       {
-        "target": "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
-        "target_module": "OpenOntology.PeriodicTable",
+        "target": "OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall",
+        "target_module": "OpenOntology.CrossLayerCondensation",
         "dependency": "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails",
         "dependency_module": "Becoming.EvaluativeIndependence",
         "in_proof_body": true,
@@ -6446,8 +6490,8 @@
         "passed": true
       },
       {
-        "target": "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
-        "target_module": "OpenOntology.PeriodicTable",
+        "target": "OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube",
+        "target_module": "OpenOntology.CrossLayerCondensation",
         "dependency": "ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim",
         "dependency_module": "ObservationalFidelity",
         "in_proof_body": true,
@@ -6482,8 +6526,8 @@
         "passed": true
       },
       {
-        "target": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
-        "target_module": "OpenOntology.PeriodicTable",
+        "target": "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction",
+        "target_module": "OpenOntology.CrossLayerCondensation",
         "dependency": "QuantumOperatorLayer.luders_nondisturb_iff_commute",
         "dependency_module": "QuantumOperatorLayer.IncompatibleObservables",
         "in_proof_body": true,
@@ -6491,54 +6535,54 @@
         "passed": true
       },
       {
-        "target": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
-        "target_module": "OpenOntology.PeriodicTable",
-        "dependency": "UniversalKernel.universal_kernel_periodic_table_synthesis",
+        "target": "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction",
+        "target_module": "OpenOntology.CrossLayerCondensation",
+        "dependency": "UniversalKernel.universalKernel_root_conjunction",
         "dependency_module": "UniversalKernel",
         "in_proof_body": true,
         "in_type": false,
         "passed": true
       },
       {
-        "target": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
-        "target_module": "OpenOntology.PeriodicTable",
-        "dependency": "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
-        "dependency_module": "ScaleIrreducibility.PeriodicTable",
+        "target": "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction",
+        "target_module": "OpenOntology.CrossLayerCondensation",
+        "dependency": "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold",
+        "dependency_module": "ScaleIrreducibility.FourQuadrants",
         "in_proof_body": true,
         "in_type": false,
         "passed": true
       }
     ]
   },
-  "elapsed_seconds": 228.025,
+  "elapsed_seconds": 89.545,
   "artifact_sha256": {
     "OpenOntology.ContinuousCondensation.lean": "5befb33e4f261631b66144b8318b84a8ff77b267d4bcf2df85da0655152688e9",
     "OpenOntology.ContinuousCondensation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenOntology.Core.lean": "ab2d4aaf2c3772fd684b486f015998455c9e452f7bb7802c57b76b3173da0a6b",
     "OpenOntology.Core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OpenOntology.CrossLayerCondensation.lean": "df2fcd5d8d29c167bd2317ce6091f7626608b31c2f310b863234b2cf4bf2948c",
+    "OpenOntology.CrossLayerCondensation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenOntology.OperatorTower.lean": "7939db16a49780857dd1d349904249a48c6c19129f45fe4a7c6bb483a4e44110",
     "OpenOntology.OperatorTower.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "OpenOntology.PeriodicTable.lean": "f91599ea8c3ac06fb0027ce4d95aa46a76459e9e8409a7b9299b9d80506f6d3b",
-    "OpenOntology.PeriodicTable.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenOntology.ScaleCondensation.lean": "757800d8b0f140f5916e4ac7cc9f530576f562c29212da9efb2ccc42722ba8de",
     "OpenOntology.ScaleCondensation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "OpenOntology.lean": "fc58c067c7d963d7a9380f2b5c9ad4d006eb918d2f64746f21221626f1278d73",
+    "OpenOntology.lean": "4932bfc36e558d217040ba54dd87f326511b044cf77d18939be26c3a3ba57f1f",
     "OpenOntology.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OpenOntologyAudit.lean": "865929f010a0cb3ed06d22e16f37e4cb2ac888d5f35c3f7af54f76d98819495a",
-    "OpenOntologyAudit.log": "29aca7ba3f682428995c394ce938265faf8cca245b1b5281d3c184d99fd13a3a",
+    "OpenOntologyAudit.log": "0a9aa0c753d0e25f6111cac453311b47f2326f51a3fe135de78b25f9635d8e75",
     "OpenOntologyContinuousCondensationAudit.lean": "85a6a757c68aef801e0ab9b3082b32386a7c2c935cfae909a320e2eb4310fc86",
     "OpenOntologyContinuousCondensationAudit.log": "78a9cdfcfaa8f75bf161c5aa1ce28efedc1be796687929a6806408026108a43b",
     "OpenOntologyCoreAudit.lean": "66d99b8c4ac27bd09e120df8ae607037463ba8e4f87da8b23ee650577a416c37",
     "OpenOntologyCoreAudit.log": "561df9cb2cca1102dbb5d4239242973c84d7032b71f6d7af664409f292aa42a0",
+    "OpenOntologyCrossLayerCondensationAudit.lean": "0c6f1eb0823f931a7bd6841aaa461250463f3616e2f6b617fe657007a9283e86",
+    "OpenOntologyCrossLayerCondensationAudit.log": "968daf1d7222a7dd9e780e73da8ddfcd653afb61ea225c712d96fd777f5e29ad",
     "OpenOntologyOperatorTowerAudit.lean": "950bb4974e421ec857fe7bc18651c0ba0ed41fd30849c2e3490eea9769dc7329",
-    "OpenOntologyOperatorTowerAudit.log": "abde57c57cf2a05a661d153c65bae5ef6bb72e58f7aa3836bbe16021d6a7a634",
-    "OpenOntologyPeriodicTableAudit.lean": "8075fc1274a11a9c0d7fc2683e38167b65cb07d3fa860bf4c102099e31c56f41",
-    "OpenOntologyPeriodicTableAudit.log": "6a4f5275f5801d954aca622da59c8ae17fc3d344607291fa2a767f4255f46d13",
+    "OpenOntologyOperatorTowerAudit.log": "d2926e0c320dcbad906b9424ebc8d29597b7d892ba8a5b76b9eadc3f06d35bb4",
     "OpenOntologyScaleCondensationAudit.lean": "3b7765cfefff446f4d3d29e3ea198e96affee940af6e2233863e5873c1f643c2",
     "OpenOntologyScaleCondensationAudit.log": "67fb5c41c26f5a7b8612c78b5749fc56c0e3bd5dda5f292ca4ad9bc3b8de580e",
-    "check_open_ontology.py": "05899f6575dc7bb58970acf15a96cd1acdd0dfe8d00f84bd6ac868da0ab2aa2b",
-    "tamper-report.json": "ae667c07084e2a74b95206f634c457819433e2b039eebb0180e37c08dff08ae6",
-    "test_open_ontology_tampers.py": "c15d91af09d6e89a0d2d2591c05ab5b27b4528df3e478b84c247f4f5aec531bc",
+    "check_open_ontology.py": "404d3a1abd91468e55ca7544bb91a570b072cc61b6465d4187b032796305d081",
+    "tamper-report.json": "6c3831a4d6bebe9fa1b27d19c1a5765bc35b46282e40937a84ba2adf7209a82b",
+    "test_open_ontology_tampers.py": "4c9e88659047afffd228ca132101a677a4adca75023390922152620645781eca",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

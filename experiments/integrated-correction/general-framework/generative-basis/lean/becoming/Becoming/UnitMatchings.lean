@@ -5,9 +5,9 @@ import Becoming.Undecided
 import Becoming.Kernel.FiniteCounting
 
 /-!
-# Unit matchings: the interface of amounts, the root's second sort
+# Unit matchings: the interface of amounts, counted in a supplied unit
 
-Amounts are the root's second sort (U1's verdict): balance is represented by selected matchings of
+Amounts are whole numbers in one unit the model fixes (U1's verdict called them the root's second sort): balance is represented by selected matchings of
 units, not derived from the unfolding. This module states that interface, at the scopes below. The
 census form is GrammarLaws' and Flow's: a flow balances exactly where each step's lists of units
 pair one to one under the one (`Flow.balances_iff_units`, from `«守数当且仅当可对»`), and over a

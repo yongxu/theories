@@ -6,7 +6,7 @@ Compiles the full import closure of `ScaleIrreducibility` cleanly across:
   1. `ScaleIrreducibility.Core` (`L1`, `Init` + frozen `Becoming.*`, strictly 0 axioms),
   2. `ScaleIrreducibility.ContinuousMargin` (`L2`, Mathlib + `ObservationalFidelity`),
   3. `ScaleIrreducibility.OperatorBoundary` (`L3`, Mathlib + `QuantumOperatorLayer.*`),
-  4. `ScaleIrreducibility.PeriodicTable` (`L1`-`L3` master table synthesis),
+  4. `ScaleIrreducibility.FourQuadrants` (`L1`-`L3` master table synthesis),
   5. `ScaleIrreducibility` (package root re-export),
 audits kernel environment constants, declaration hygiene, `MARKET_WORDS`, pre-built Mathlib
 whitelist, and axiom footprints, and writes `scale-irreducibility-verification.json` + retained
@@ -59,7 +59,7 @@ PACKAGE_MODULES = (
     "ScaleIrreducibility.Core",
     "ScaleIrreducibility.ContinuousMargin",
     "ScaleIrreducibility.OperatorBoundary",
-    "ScaleIrreducibility.PeriodicTable",
+    "ScaleIrreducibility.FourQuadrants",
     "ScaleIrreducibility.LearnedInterface",
     "ScaleIrreducibility",
 )
@@ -589,8 +589,8 @@ def run_verification(with_tampers: bool = False) -> dict:
                             if mod_name.endswith("ContinuousMargin")
                             else "L3-operator-boundary"
                             if mod_name.endswith("OperatorBoundary")
-                            else "L1-L3-periodic-table"
-                            if mod_name.endswith("PeriodicTable")
+                            else "L1-L3-four-quadrants"
+                            if mod_name.endswith("FourQuadrants")
                             else "package-root"
                         ),
                         "allowed_axioms": sorted(allowed),
@@ -666,7 +666,7 @@ def run_verification(with_tampers: bool = False) -> dict:
         "checker_sha256": sha256_file(checker_path),
         "tamper_script_sha256": sha256_file(TAMPER_SCRIPT) if TAMPER_SCRIPT.is_file() else None,
         "source_commit": source_commit,
-        "scope": "L1-L3-constructive (Core strictly 0-axiom; L2/L3/PeriodicTable standard Mathlib axioms)",
+        "scope": "L1-L3-constructive (Core strictly 0-axiom; L2/L3/FourQuadrants standard Mathlib axioms)",
         "lean_steps": sorted(lean_steps, key=lambda s: order.index(s["module"])),
         "inherited_receipts": collect_inherited_receipts(order, paths),
         "mathlib_imports": mathlib_imports,

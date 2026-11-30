@@ -234,6 +234,21 @@ The package receipts and the four tamper suites were the largest part of TR-30N 
 
 **What is checked.** The driver on a made-up manifest (`test_periphery_driver.py`, 14 tests: the order, a circle, the second pass, the three tamper settings, the audit), and three real checkers side by side on cached steps (FiniteProbKrylov, InterfaceBits, SurvivalDistinguishability: all passed, their receipts not kept). **Not run:** a real refresh after a Lean change, and the four tamper suites side by side; the times above are from receipts and logs, and the saving is an estimate until a train measures it.
 
+### 3.10 Headroom before a slot (30 November 2026)
+
+At 05:44 WIB on 30 November 2026 the machine stopped: memory was full and 52 swap files had taken the free disk, which fell from 53 GiB earlier that night to about 1 GiB some twenty minutes before. The load average showed neither, and the gate looked only at its slots. Heavy runs were going at the time: a train's gates, the first gate at four checks at once, and six rows rebuilding on the new main.
+
+**What changed.** Before taking a slot of either kind, a run reads what the machine has left and waits while it is short:
+
+- **free disk** on the repository's volume under `GATE_MIN_FREE_DISK_GB` (10): the early sign, since swap grows into it;
+- **swap in use** over `GATE_MAX_SWAP_GB` (24), read from `sysctl vm.swapusage`; where the system does not tell it (Linux, CI), it is not judged.
+
+A run that waits says so once a minute. After `GATE_HEADROOM_WAIT` seconds (900) it is refused with what is short, and takes no slot: starting it then makes the shortage worse for every session. `GATE_HEADROOM=off` runs anyway. `gate.py status` shows the reading and what is short, so a session can look before a heavy run it starts outside the gate. A light check takes no slot and is not held.
+
+**What it does not cover.** Lean runs started without `gate.py hold` (a checker run directly, a scratch build) take the core checker's own Lean slots and do not look. A run already in a slot is not stopped when the machine becomes short. The swap limit of 24 GiB is a first setting, not a measured one: swap stood at zero when it was chosen, hours after the restart, and it is to be moved once a working day's readings are known.
+
+**Checked:** six tests on given readings (`HeadroomTests`), never the machine's own.
+
 ## 4. Part 3: trains
 
 When landings are ready together, they go as one train under the Queue line's order, which still decides who boards.

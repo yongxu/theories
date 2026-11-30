@@ -30,7 +30,11 @@ the kernel asks that no course leave the guard.
   step, through `ControlKernel.ctrlKernel_iff_iter`. On four kinds of state, one move keeps the
   guard from state 1 while another leaves it: at the list's length the choice step's iterate holds
   state 1 and the iterate over all moves does not (`OneMoveKeeps.iterates_at_length`,
-  `OneMoveKeeps.one_viable_not_kernel`). Without a list of the guard, state `k + 1` is in iterate
+  `OneMoveKeeps.one_viable_not_kernel`). The guarded step's kernel is also found by evaluating its
+  iterate at the list's length: state 0 in, states 1 and 2 out (`OneMoveKeeps.box_kernel_computed`,
+  through `Iteration.gfpDecidable`). With the guard left out of the step, the bound of every
+  preserved class by the guard fails, and state 1 is in the guard and the kernel but not in the
+  iterate (`OneMoveKeeps.unguarded`). Without a list of the guard, state `k + 1` is in iterate
   `k` of a descending process for every `k` while no state is in the greatest fixed point
   (`Descent.in_iterate`, `Descent.not_in_gfp`).
 * **Loss.** From guard failure, n applications of `loseStep` or `lostStep` exclude viability at
@@ -294,6 +298,89 @@ theorem box_depth :
       | true, h => Eq.subst (motive := safe) (Eq.symm h) (Nat.zero_lt_succ 2)
       | false, h => Eq.subst (motive := safe) (Eq.symm h) (Nat.lt_succ_self 2)⟩,
    fun h => Nat.lt_irrefl 3 ((h.2 2 ⟨false, rfl⟩).2 3 ⟨true, rfl⟩)⟩
+
+/-- The successors of each state: 0 goes to 0, 1 to 0 or 2, 2 to 3, and each state from 3 on to
+itself. -/
+def next : Nat → List Nat
+  | 0 => [0]
+  | 1 => [0, 2]
+  | 2 => [3]
+  | n + 3 => [n + 3]
+
+/-- Some move leads from `s` to `t` exactly when `t` is on the list `next s`. -/
+theorem steps_iff : ∀ s t, Steps plant s t ↔ t ∈ next s
+  | 0, _ => ⟨fun ⟨_, h⟩ => ListTests.mem_singleton_iff.mpr h,
+             fun h => ⟨true, ListTests.mem_singleton_iff.mp h⟩⟩
+  | 1, t => ⟨fun ⟨a, h⟩ => match a, h with
+               | true, h => Eq.subst (motive := fun w => w ∈ next 1) (Eq.symm h) (.head _)
+               | false, h =>
+                 Eq.subst (motive := fun w => w ∈ next 1) (Eq.symm h) (.tail _ (.head _)),
+             fun (h : t ∈ [0, 2]) => match t, h with
+               | _, .head _ => ⟨true, rfl⟩
+               | _, .tail _ (.head _) => ⟨false, rfl⟩
+               | _, .tail _ (.tail _ h) => nomatch h⟩
+  | 2, _ => ⟨fun ⟨_, h⟩ => ListTests.mem_singleton_iff.mpr h,
+             fun h => ⟨true, ListTests.mem_singleton_iff.mp h⟩⟩
+  | _ + 3, _ => ⟨fun ⟨_, h⟩ => ListTests.mem_singleton_iff.mpr h,
+                 fun h => ⟨true, ListTests.mem_singleton_iff.mp h⟩⟩
+
+/-- Membership of `Kernel.Modal.Gfp` of the guarded step over all moves is decided at each state:
+`Iteration.gfpDecidable` at the premises met by `region_mono`, the guard and `listed`, with the
+guard decided by `Nat.decLt` and the successors listed by `steps_iff`. An instance in this
+namespace only. -/
+local instance boxDecidable (s : Nat) :
+    Decidable (Kernel.Modal.Gfp (regionStep (Steps plant) safe) s) :=
+  Iteration.gfpDecidable (region_mono (Steps plant) safe) (fun _ _ h => h.1) listed
+    (fun y => Nat.decLt y 3)
+    (regionStepDecidable (Steps plant) safe steps_iff (fun y => Nat.decLt y 3)) s
+
+/-- **The box kernel, by evaluation.** State 0 is in `Kernel.Modal.Gfp` of the guarded step over
+all moves, and states 1 and 2 are not. `decide` evaluates the region step's iterate from the guard
+at the length of `[0, 1, 2]` (3) through `boxDecidable`, which carries it to the kernel by
+`Iteration.gfpDecidable`, a definition that uses `Iteration.iter_iff_gfp`. It is the same verdict
+as `zero_in_box_gfp` and `one_not_in_box_gfp`, reached by evaluation; those proofs carry the reason
+(from 1 the move `false` leads to 2, and from 2 every move leads to 3). The list premise enters
+only through the list's length; `Descent` is the case where no list holds the guard. -/
+theorem box_kernel_computed :
+    Kernel.Modal.Gfp (regionStep (Steps plant) safe) 0 ∧
+      ¬ Kernel.Modal.Gfp (regionStep (Steps plant) safe) 1 ∧
+      ¬ Kernel.Modal.Gfp (regionStep (Steps plant) safe) 2 := by decide
+
+/-- Membership of the iterates of the step over all moves without the guard, started from the
+guard, is decided at each state (`Iteration.iterDecidable`). An instance in this namespace only. -/
+local instance unguardedDecidable (n s : Nat) :
+    Decidable (Iteration.iter (regionStep (Steps plant) (fun _ => True)) safe n s) :=
+  Iteration.iterDecidable (fun y => Nat.decLt y 3)
+    (regionStepDecidable (Steps plant) (fun _ => True) steps_iff (fun _ => instDecidableTrue)) n s
+
+/-- **The guard left out of the step.** Take the step over all moves with requirement true
+everywhere, started from the guard, with the list `[0, 1, 2]`. The step is monotone, takes the
+guard into itself, and the list holds every state of the guard. Yet not every class inside its own
+step lies inside the guard: the class of all states holds 3. So the bound of
+`Iteration.iter_iff_gfp_of_bounded` fails, and the conclusion fails with it, inside the guard:
+state 1 is in the guard and in `Kernel.Modal.Gfp` of the step, and not in the iterate at the list's
+length (3), by evaluation through `unguardedDecidable`. Taking the kernel within the guard does not
+repair it. -/
+theorem unguarded :
+    Iteration.MonotoneStep (regionStep (Steps plant) (fun _ => True)) ∧
+      (∀ y, regionStep (Steps plant) (fun _ => True) safe y → safe y) ∧
+      (∀ x, safe x → x ∈ [0, 1, 2]) ∧
+      ¬ (∀ K : Nat → Prop, (∀ y, K y → regionStep (Steps plant) (fun _ => True) K y) →
+          ∀ y, K y → safe y) ∧
+      (safe 1 ∧ Kernel.Modal.Gfp (regionStep (Steps plant) (fun _ => True)) 1 ∧
+        ¬ Iteration.iter (regionStep (Steps plant) (fun _ => True)) safe [0, 1, 2].length 1) :=
+  ⟨region_mono (Steps plant) (fun _ => True),
+   fun y h => match y, h with
+     | 0, _ => Nat.zero_lt_succ 2
+     | 1, _ => Nat.succ_lt_succ (Nat.zero_lt_succ 1)
+     | 2, h => absurd (h.2 3 ⟨true, rfl⟩) (Nat.lt_irrefl 3)
+     | n + 3, h => h.2 (n + 3) ⟨true, rfl⟩,
+   listed,
+   fun bounded => Nat.lt_irrefl 3
+     (bounded (fun _ => True) (fun _ _ => ⟨trivial, fun _ _ => trivial⟩) 3 trivial),
+   Nat.succ_lt_succ (Nat.zero_lt_succ 1),
+   ⟨fun _ => True, fun _ _ => ⟨trivial, fun _ _ => trivial⟩, trivial⟩,
+   by decide⟩
 
 /-- State 1 keeps the guard for three steps by a choice of moves, while some course from it leaves
 the guard. -/

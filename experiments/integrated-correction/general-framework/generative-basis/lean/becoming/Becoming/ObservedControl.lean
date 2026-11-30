@@ -65,6 +65,10 @@ history, is `ConstructiveSynthesis.PartialObsSynthesis` on Mathlib and is not at
   observed certificate holds both (`Fork.twins_apart`). The observed step is not monotone in the
   class, its `Gfp` is not a post-fixed point (`Fork.gfp_not_postFixed`,
   `Fork.obsOp_not_monotone`): the monotonicity that `Modal.gfp_postfixed` asks for is needed.
+  It is needed for `Iteration.iter_iff_gfp` too: with the other premises met at the guard's list
+  (`Fork.iterate_premises`), the iterate at that list's length (3) holds `start`, which is not in
+  the kernel, and misses `left`, which is (`Fork.iterate_not_kernel`). The iterates oscillate, and
+  at the list of all four states the iterate agrees with the kernel (`Fork.iterate_at_all_states`).
 
 Which reading, guard and side condition are right is supplied; nothing here says that an observed
 certificate exists.
@@ -568,6 +572,131 @@ theorem gfp_not_postFixed :
 post-fixed point (`Modal.gfp_postfixed`). -/
 theorem obsOp_not_monotone : ¬ Modal.MonotoneOp (obsOp proc (Enabled proc) guard alike) :=
   fun mono => gfp_not_postFixed (Modal.gfp_postfixed mono)
+
+/-- **Every premise of `Iteration.iter_iff_gfp` but monotonicity holds for the observed step on the
+guard's list**: the step is not monotone, its values lie in the guard, and `[start, left, right]`
+holds every state of the guard. -/
+theorem iterate_premises :
+    ¬ Iteration.MonotoneStep (obsOp proc (Enabled proc) guard alike) ∧
+      (∀ (X : St → Prop) (y : St), obsOp proc (Enabled proc) guard alike X y → guard y) ∧
+      (∀ x, guard x → x ∈ [St.start, St.left, St.right]) :=
+  ⟨fun mono => obsOp_not_monotone (fun _ _ sub => mono sub), fun _ _ h => h.1,
+   fun | .start, _ => .head _
+       | .left, _ => .tail _ (.head _)
+       | .right, _ => .tail _ (.tail _ (.head _))
+       | .bad, h => False.elim h⟩
+
+/-- A state within the closure of `u` under the reading is seen as `u` is. -/
+theorem seen_along {u y : St} (within : «所闭» alike u y) : see y = see u :=
+  «闭含所闭» (P := fun z => see z = see u) (fun _ _ same link => (Eq.symm link).trans same) rfl
+    within
+
+/-- Only `start` is within the closure of `start` under the reading. -/
+theorem closure_of_start {y : St} (within : «所闭» alike St.start y) : y = St.start :=
+  match y, seen_along within with
+  | .start, _ => rfl
+
+/-- Only the twins are within the closure of a state seen as `left`. -/
+theorem closure_of_twin {u y : St} (within : «所闭» alike u y) (seenLeft : see u = St.left) :
+    y = St.left ∨ y = St.right :=
+  match y, (seen_along within).trans seenLeft with
+  | .left, _ => .inl rfl
+  | .right, _ => .inr rfl
+
+/-- Two states seen as `left` are within each other's closure under the reading. -/
+theorem twin_closure (u : St) (seenU : see u = St.left) (y : St) (seenY : see y = St.left) :
+    «所闭» alike u y :=
+  «缘在所闭» (seenU.trans seenY.symm)
+
+/-- For a class inside the guard holding both twins, with both twins within the closure of `u`,
+no one act takes every successor of every state of the class within that closure into the class:
+`true` sends `right` to `bad`, and `false` sends `left` to `bad`. -/
+theorem twin_fails {K : St → Prop} (inK : ∀ x, K x → guard x) (atLeft : K St.left)
+    (atRight : K St.right) {u : St} (toLeft : «所闭» alike u St.left)
+    (toRight : «所闭» alike u St.right) :
+    ∀ a, ¬ ∀ y, K y → «所闭» alike u y → policyOf proc (Enabled proc) K y a
+  | true, all => inK St.bad ((all St.right atRight toRight).2 St.bad rfl)
+  | false, all => inK St.bad ((all St.left atLeft toLeft).2 St.bad rfl)
+
+/-- The observed step from the guard, iterated. -/
+local notation "I" => Iteration.iter (obsOp proc (Enabled proc) guard alike) guard
+
+/-- A twin is not in iterate 1. -/
+theorem twin_not_at_one (u : St) (seenU : see u = St.left) : ¬ I 1 u :=
+  fun ⟨_, a, all⟩ => twin_fails (K := guard) (fun _ h => h) trivial trivial
+    (twin_closure u seenU _ rfl) (twin_closure u seenU _ rfl) a all
+
+/-- `start` is in iterate 1: under `true` its successors are the twins, inside the guard. -/
+theorem start_at_one : I 1 St.start :=
+  ⟨trivial, true, fun y _ within => match y, closure_of_start within with
+    | _, rfl => ⟨⟨St.left, Or.inl rfl⟩, fun t st => match t, st with
+      | _, Or.inl rfl => trivial
+      | _, Or.inr rfl => trivial⟩⟩
+
+/-- A twin inside the guard is in iterate 2: no state within its closure is in iterate 1. -/
+theorem twin_at_two (u : St) (seenU : see u = St.left) (inGuard : guard u) : I 2 u :=
+  ⟨inGuard, true, fun _ held within => match closure_of_twin within seenU with
+    | .inl same => absurd (same ▸ held) (twin_not_at_one St.left rfl)
+    | .inr same => absurd (same ▸ held) (twin_not_at_one St.right rfl)⟩
+
+/-- `start` is not in iterate 2: it is in iterate 1 and its successor `left` is not. -/
+theorem start_not_at_two : ¬ I 2 St.start :=
+  fun ⟨_, _, all⟩ => twin_not_at_one St.left rfl
+    ((all St.start start_at_one («所闭之自反» alike St.start)).2 St.left (Or.inl rfl))
+
+/-- `start` is in iterate 3: no state within its closure is in iterate 2. -/
+theorem start_at_three : I 3 St.start :=
+  ⟨trivial, true, fun y held within => match y, closure_of_start within with
+    | _, rfl => absurd held start_not_at_two⟩
+
+/-- A twin is not in iterate 3: iterate 2 holds both twins. -/
+theorem twin_not_at_three (u : St) (seenU : see u = St.left) : ¬ I 3 u :=
+  fun ⟨_, a, all⟩ => twin_fails (K := I 2) (fun _ h => h.1) (twin_at_two St.left rfl trivial)
+    (twin_at_two St.right rfl trivial) (twin_closure u seenU _ rfl) (twin_closure u seenU _ rfl)
+    a all
+
+/-- **Under partial observation the listed iterate is not the observed kernel.** At the length of
+the guard's list (3), the observed step's iterate from the guard holds `start`, which is not in
+`Modal.Gfp` of the step, and misses `left`, which is. Every other premise of
+`Iteration.iter_iff_gfp` holds (`iterate_premises`), so at this list both directions fail without
+monotonicity. The iterates oscillate: `start` is in iterates 1 and 3 and not in 2 and 4, and the
+twins are in iterates 2 and 4 and not in 1 and 3 (`start_at_one`, `start_not_at_two`,
+`start_at_three`, `twin_not_at_one`, `twin_at_two`, `twin_not_at_three`, and
+`iterate_at_all_states`). So which depth fails depends on the list: at the list of all four states
+(length 4) the iterate agrees with the kernel (`iterate_at_all_states`). -/
+theorem iterate_not_kernel :
+    Iteration.iter (obsOp proc (Enabled proc) guard alike) guard
+        [St.start, St.left, St.right].length St.start ∧
+      ¬ Modal.Gfp (obsOp proc (Enabled proc) guard alike) St.start ∧
+      ¬ Iteration.iter (obsOp proc (Enabled proc) guard alike) guard
+        [St.start, St.left, St.right].length St.left ∧
+      Modal.Gfp (obsOp proc (Enabled proc) guard alike) St.left :=
+  ⟨start_at_three,
+   fun g => start_not_observed (Enabled proc) ((obsKernel_iff_gfp alike St.start).mpr g),
+   twin_not_at_three St.left rfl,
+   (obsKernel_iff_gfp alike St.left).mp left_observed⟩
+
+/-- At the length of the list of all four states (4), the observed step's iterate from the guard
+agrees with `Modal.Gfp` of the step at every state: it holds the twins only. The contrast of
+`iterate_not_kernel` holds at the guard's list, not at this one. -/
+theorem iterate_at_all_states : ∀ s,
+    Iteration.iter (obsOp proc (Enabled proc) guard alike) guard
+        [St.start, St.left, St.right, St.bad].length s ↔
+      Modal.Gfp (obsOp proc (Enabled proc) guard alike) s
+  | .start => ⟨fun ⟨_, _, all⟩ => False.elim (twin_not_at_three St.left rfl
+                  ((all St.start start_at_three («所闭之自反» alike St.start)).2 St.left
+                    (Or.inl rfl))),
+               fun g => False.elim
+                 (start_not_observed (Enabled proc) ((obsKernel_iff_gfp alike St.start).mpr g))⟩
+  | .left => ⟨fun _ => (obsKernel_iff_gfp alike St.left).mp left_observed,
+              fun _ => ⟨trivial, true, fun _ held within => match closure_of_twin within rfl with
+                | .inl same => absurd (same ▸ held) (twin_not_at_three St.left rfl)
+                | .inr same => absurd (same ▸ held) (twin_not_at_three St.right rfl)⟩⟩
+  | .right => ⟨fun _ => (obsKernel_iff_gfp alike St.right).mp right_observed,
+               fun _ => ⟨trivial, true, fun _ held within => match closure_of_twin within rfl with
+                 | .inl same => absurd (same ▸ held) (twin_not_at_three St.left rfl)
+                 | .inr same => absurd (same ▸ held) (twin_not_at_three St.right rfl)⟩⟩
+  | .bad => ⟨fun h => False.elim h.1, fun ⟨_, post, held⟩ => False.elim (post St.bad held).1⟩
 
 end Fork
 

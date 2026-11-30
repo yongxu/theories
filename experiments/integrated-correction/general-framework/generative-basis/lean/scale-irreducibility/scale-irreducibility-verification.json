@@ -1,17 +1,17 @@
 {
   "status": "passed",
-  "utc": "20261130T075055.182309Z",
+  "utc": "20261130T092844.377376Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "python_optimize": false,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261130T075055.182309Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/scale-irreducibility-checks/20261130T092844.377376Z",
   "target_module": "ScaleIrreducibility",
   "bridge_module": "ScaleIrreducibility",
   "package_modules": [
     "ScaleIrreducibility.Core",
     "ScaleIrreducibility.ContinuousMargin",
     "ScaleIrreducibility.OperatorBoundary",
-    "ScaleIrreducibility.PeriodicTable",
+    "ScaleIrreducibility.FourQuadrants",
     "ScaleIrreducibility.LearnedInterface",
     "ScaleIrreducibility"
   ],
@@ -226,14 +226,14 @@
     "Becoming.HandoffOptionEntry",
     "OperationalSpace.Models.ClassicalL2",
     "OperationalSpace.Models.QuantumL3",
-    "UniversalKernel.PeriodicTable",
+    "UniversalKernel.ClassicalitySeparations",
     "ScaleIrreducibility.OperatorBoundary",
     "Becoming.OpenEndedComposition",
     "Becoming.CausalConeDownstream",
     "Becoming.PerformativeRecognition",
     "Becoming.SeamLoop",
     "UniversalKernel.Instances",
-    "ScaleIrreducibility.PeriodicTable",
+    "ScaleIrreducibility.FourQuadrants",
     "Becoming.BoundedSignificance",
     "Becoming.Boundaries",
     "Becoming.GroupEnding",
@@ -467,14 +467,14 @@
     "Becoming.HandoffOptionEntry": "becoming/Becoming/HandoffOptionEntry.lean",
     "OperationalSpace.Models.ClassicalL2": "operational-space/OperationalSpace/Models/ClassicalL2.lean",
     "OperationalSpace.Models.QuantumL3": "operational-space/OperationalSpace/Models/QuantumL3.lean",
-    "UniversalKernel.PeriodicTable": "universal-kernel/UniversalKernel/PeriodicTable.lean",
+    "UniversalKernel.ClassicalitySeparations": "universal-kernel/UniversalKernel/ClassicalitySeparations.lean",
     "ScaleIrreducibility.OperatorBoundary": "scale-irreducibility/ScaleIrreducibility/OperatorBoundary.lean",
     "Becoming.OpenEndedComposition": "becoming/Becoming/OpenEndedComposition.lean",
     "Becoming.CausalConeDownstream": "becoming/Becoming/CausalConeDownstream.lean",
     "Becoming.PerformativeRecognition": "becoming/Becoming/PerformativeRecognition.lean",
     "Becoming.SeamLoop": "becoming/Becoming/SeamLoop.lean",
     "UniversalKernel.Instances": "universal-kernel/UniversalKernel/Instances.lean",
-    "ScaleIrreducibility.PeriodicTable": "scale-irreducibility/ScaleIrreducibility/PeriodicTable.lean",
+    "ScaleIrreducibility.FourQuadrants": "scale-irreducibility/ScaleIrreducibility/FourQuadrants.lean",
     "Becoming.BoundedSignificance": "becoming/Becoming/BoundedSignificance.lean",
     "Becoming.Boundaries": "becoming/Becoming/Boundaries.lean",
     "Becoming.GroupEnding": "becoming/Becoming/GroupEnding.lean",
@@ -509,8 +509,8 @@
     "Becoming.Kernel.Enriched": "4d71ce57db181eccf90cfd8a220e3bfb35b4d3abafe405849a7912853c62aa60",
     "Becoming.Kernel.FiniteCounting": "7e07831d13a1b7cfc9a9558abd36f1477c111b3625cd0f86546be1c52043dcc5",
     "Becoming.Frame": "cd928fb5677dc7e77cab6918d10ef462d4cbf9fe0fac55b3e6042f1140e2ef6f",
-    "Becoming.PredicateIteration": "113dc53073eafd4510ada5ea3d5bc9398bb8f71bb818b6eccc6ab90c815baaa6",
-    "Becoming.CommonResponse": "0fc43c3bb366b5d085844e694afeb6f2a50e15ebe69539d3e405a5a0ee1225a0",
+    "Becoming.PredicateIteration": "0a602332f4cdf846b01e755a2c549277c70066856c77ab5a17e1a7d0f6767516",
+    "Becoming.CommonResponse": "feb9900107acd8b10740999fc6a980503fac04999294a4ce587cdc692a5409d9",
     "Becoming.Viability": "1811fb7d6930627c57a1b4bd5d6c3fc0f03d820e2f7ef1f7f73afdc3d4b6a411",
     "RelationalRenewal": "b97719c886e3dcd0f143a23db62fb7b8556dac35ec5c312fcdf7e14d47cee1d4",
     "Becoming.Amounts": "f2225b617dfdcc6d80989c5796bddd0e5146cfed125cee37cb5afcb5ff426597",
@@ -602,7 +602,7 @@
     "Becoming.BandRest": "80ae380b566152611eeb7993a85ab3a78d4e1841e8dda7498f2c2be57c818850",
     "Becoming.RegimeMargin": "d3f8b0ebda5495814c1c1ad54f749ccfcee5451f4c4a33015cea4e29fa74f676",
     "Becoming.WayStepCore": "418c8f9a8584e6cd996f0342a35529898268a3bc1137132d4ac2fee934f817ed",
-    "Becoming.MultiScaleViability": "b1eefc65059b47a68beddd71f8b430157e06aa0fe30e4409e414395406c4af78",
+    "Becoming.MultiScaleViability": "79f71720264dd2de2ff5254c09d7b5af0d2312cfba53f8acd2d24570e4722386",
     "Becoming.PacedStock": "0b14f831060e163bb226c790ca1695ba2483fdfa322b55a71e8905cc3c63613c",
     "Becoming.Weighted": "5e682f2cd58cc360f36b8c45e04469a49e4c0309de508afdf058632d7248b497",
     "Becoming.Typicality": "42305f66dc2b31408accad4055bd0a764f9a221bc3b9574c505e9659c6df399f",
@@ -655,7 +655,7 @@
     "Becoming.SetPointOptimum": "22b6140d3a4cc2631a1f125b3a39395f8140d264431ed0ef3d145864a204253a",
     "Becoming.FreeEnergyGuarantees": "6a4890e5c985b4e2f20738d82dd829ab643f4c8a14a604ed2133463b0ba3eff5",
     "Becoming.Composition": "76a04a19cd0b43eacdac5c8444b6f85b89c50c286088f694197cf48ebc7673e0",
-    "Becoming.OpenComposition": "61fe6601b3c944e7451cf489e8a1c7d1349a278f0c511dfc6dc1ffd0534392cf",
+    "Becoming.OpenComposition": "567fda0e078d2e973993f7cdb22c118f1151041f0d2336e597ca5b0cf0427132",
     "Becoming.AdaptiveLoops": "91c4e7d166c1d12c2ee905fc559b82158b652918de5dcef8cbd01bbb2fef2a33",
     "AlignmentReals": "f09da1e172b18545cebb5535a136563b2ec4501b4c70777168e747f62a246f97",
     "Becoming.FreeEnergyCounting": "0e73703e239e2bb2a11d256b13aefe9fc2c3eb06f3be7f3041fddc8aefcf2f77",
@@ -683,7 +683,7 @@
     "Becoming.FaultEnvelopes": "020c64bdc60178c891a4ffa168d275efb35c4cddd8356ae3b4ad1521e5c9ec88",
     "Becoming.Transactions": "3f80fde1b7da4ac0a5ce98e9208a88e5cf8ee130d78f90c798897bcbf78051f7",
     "Becoming.Reconfiguration": "9a68931724c282ee7ffdc1c0f9ccea4edc313f4ea6eea374d3737a481be84e23",
-    "Becoming.PolyComposition": "65270bd814c8ee440c23d97c20312807c965e1db7d57234a3c6fa6ec71e8dcfb",
+    "Becoming.PolyComposition": "04cdb6ca1ead48c97ea272fc574d3f6aaa82108f8b5eb4b309780c7bbb597b3a",
     "Becoming.OplaxHistoryBridges": "a59e4b7c81f8c8a58f8630c8f7f3d3681ea372a164d37166286c235d58da0c72",
     "ObservationalFidelity": "794ccbb9f96c4bf11878ec8d9a8943d0433dde9da1c3c071d55d3b3534e79cef",
     "ScaleIrreducibility.ContinuousMargin": "92fdcf43009268e1976394f1822b1a671b634f384340e84f929c09dec7ec085f",
@@ -708,18 +708,18 @@
     "Becoming.HandoffOptionEntry": "935a9d00eed277f7c1e6ab9034a74e9f62fe6d714665dbdc86ea25298f622cfd",
     "OperationalSpace.Models.ClassicalL2": "c2e534adebfdfbf9f1afc0e48295c78e55a25e1f674390e3ee1793a020368ca4",
     "OperationalSpace.Models.QuantumL3": "ca112781d9f3c3aa22809e34da8927133ca262f367d9df7ce28590abf0776f4e",
-    "UniversalKernel.PeriodicTable": "e243b939fff636e1977b2ad285307cbec98a9ffc6aa9d2710358f1e6cdb2e690",
-    "ScaleIrreducibility.OperatorBoundary": "de63195581ee53182f97a2a60335a1037a6294e1ce5bd988ea54db156b552197",
+    "UniversalKernel.ClassicalitySeparations": "cd570cbd90decf1ea010960a891da65f65a7918ade628501baf2a7d439666be0",
+    "ScaleIrreducibility.OperatorBoundary": "f1aa3073d7da69622aae707e15c7a6b2a7e375610e2a9a38f1dd0507d5f26bb1",
     "Becoming.OpenEndedComposition": "be3c754e4ff63da12a1f06673b91fca0f3887dfa04c8850cf5211c9007e2b9e6",
     "Becoming.CausalConeDownstream": "e458981348c1e0e8f90786ed5d02efe8b65dd56a5ea41814ea91ba56617fead8",
     "Becoming.PerformativeRecognition": "b5252c79b4a9bf95f7d2c73e6c47a35245d8ddb5260ef3805238a34a9dece687",
     "Becoming.SeamLoop": "f7d6c2d214eb249a815c64e6061f82421fa16b1c142c69233a46b25adbe4f18d",
-    "UniversalKernel.Instances": "903f6045cb303ac428d3d35c3a0dd1d30c6205c3cca54ab7763f3889bfdf4a80",
-    "ScaleIrreducibility.PeriodicTable": "ba9cdca4a1a3427be8c139c0229696a2cdd9f57446aae5e1e9a681a4044bf0b5",
+    "UniversalKernel.Instances": "efbe40ca24a4f30f201f9224f85dcfa101dad865cf1009e98ba5016bc15cd636",
+    "ScaleIrreducibility.FourQuadrants": "9b22f7c8a65d255a694bcea122fa99986a0298058acfc86cae5b8080c94169ec",
     "Becoming.BoundedSignificance": "e02b71ef69f4d7ec07317c3b86ad68d9216989af880c8c21c7bb60773747e71b",
     "Becoming.Boundaries": "6f80291124914c32ad379e25853eea9bb56cf46138b870b7ef06988579ec1c72",
     "Becoming.GroupEnding": "2f0a1fa08ac31757e960a67b99a7e874c511de1a1d3ea187a6af336fa303501e",
-    "Becoming.Weightings": "9a8bac45b7060135ebfc8ca24d9d1a6d3d183200a25e1ece545dbfa259221a02",
+    "Becoming.Weightings": "baa55032382d30650508ba7ab44ce260ce50462e304494b44a002cf2acd7f799",
     "Becoming.StrainWorldCore": "4465ecf131972f1adc85780c18f89f3833cfecc870c0cb019d97b0b79676c253",
     "Becoming.StrainWorldConeBridge": "51041ee32518a2651d202c52602e918fc81c3bcce56972d8a75252034ea8a20b",
     "Becoming.EndogenousDetectionRace": "4487eac3f8255a7145ef87b25aca9becc8ad7abdc206ec0136e21146fd542076",
@@ -729,19 +729,19 @@
     "Becoming.IntegerOrder": "5c5fff3ecc1ed76bc6a19bd95432eac70f3c579e98e7ddcef84eb41fabe2165c",
     "Becoming.Acceptance": "a8ff1a2cd56eedd784d76e833f853085f6070f9b26b9115b03df045e3783d093",
     "Becoming.ControlKernel": "7de1e2c081057d5bad7eed59217a844e16b4316c050a9b563cee7f4f6564c160",
-    "Becoming.GuardHorizon": "11160789c57f629b7004bd51e26e5c0cb48ff521c8610742bb83e596fd9be5d1",
+    "Becoming.GuardHorizon": "89b3d573802e4d0f4f653603977ec90b38981060555519cb9f3658fe03ad55ea",
     "Becoming.Stock": "37efefc4afdd4ea21c31e60422ea63a4e8d74ce58e28bba1743512f1842bfa2c",
     "Becoming.Revision": "364b4b03df4f7c539e5f56bb978962afab2d7797f481a057e136f4ca1e192caf",
     "Becoming.OpenedCorrection": "b1d5b92dd61af5a0d12d3af51902c3f1c9f0f192cac2df358d0de23c299d360d",
     "GenerativeViability.Core": "e113ed3701ac151db036fa5fb5dc7957777c6c88ed3d4e0506365e305a24a480",
     "Becoming.SharedEncounter": "ed0a94bbb864160194e3412ef712dfb0831bd489325208c6131ab8e1e5b28147",
     "ScaleIrreducibility.LearnedInterface": "aef4adbffd2782cdb3c3fe78d6153012fb181822345d77829cb8dd8c4aff9d2c",
-    "ScaleIrreducibility": "ef03ae375913cbf9b5169f748642727e6a4b64fc8ced10336704350bda0c0562"
+    "ScaleIrreducibility": "b3635bd18caa7fc696caaa75d06ca5827c2e6df56d2ebd91ae00dcd48b54ac0b"
   },
-  "checker_sha256": "adba570fa0d8f1d3da32602bb2bc908d8b690c25c64ce8684da16a098a169235",
-  "tamper_script_sha256": "1318a02243541ab10c10528653d2089e0e8abe394e47fda02f38abb5a2a59462",
-  "source_commit": "0e664d8a5c12626625415dfc09b2538261df63df",
-  "scope": "L1-L3-constructive (Core strictly 0-axiom; L2/L3/PeriodicTable standard Mathlib axioms)",
+  "checker_sha256": "53f91fcd6b81f628ae3047266bdeef7e7daf24591cbf4a36527696bc3a77d86e",
+  "tamper_script_sha256": "dbb467c586409405fff5bbdb915d03496de100cff77914c3911f1b910451db29",
+  "source_commit": "6e031a8314e57e95c3142c831cdc410e4f2dd970",
+  "scope": "L1-L3-constructive (Core strictly 0-axiom; L2/L3/FourQuadrants standard Mathlib axioms)",
   "lean_steps": [
     {
       "module": "Becoming.Prelude",
@@ -765,15 +765,23 @@
     },
     {
       "module": "Becoming.GrammarMap",
-      "seconds": 0.878,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.GrammarLaws",
-      "seconds": 2.638,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "GenerativeCore",
@@ -787,9 +795,13 @@
     },
     {
       "module": "Becoming.Kernel.Modal",
-      "seconds": 1.193,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.CoreHelpers",
@@ -803,15 +815,23 @@
     },
     {
       "module": "Becoming.Kernel.DissipativeOpen",
-      "seconds": 1.919,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Kernel.Enriched",
-      "seconds": 2.308,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Kernel.FiniteCounting",
@@ -825,29 +845,29 @@
     },
     {
       "module": "Becoming.Frame",
-      "seconds": 1.326,
-      "exit": 0,
-      "clean_output": true
-    },
-    {
-      "module": "Becoming.PredicateIteration",
       "seconds": 0.0,
       "exit": 0,
       "clean_output": true,
       "reused_from": {
-        "utc": "20261128T183108.466361Z",
-        "checker": "open-ontology"
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
       }
     },
     {
+      "module": "Becoming.PredicateIteration",
+      "seconds": 1.094,
+      "exit": 0,
+      "clean_output": true
+    },
+    {
       "module": "Becoming.CommonResponse",
-      "seconds": 1.529,
+      "seconds": 1.774,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Viability",
-      "seconds": 3.481,
+      "seconds": 1.942,
       "exit": 0,
       "clean_output": true
     },
@@ -863,165 +883,273 @@
     },
     {
       "module": "Becoming.Amounts",
-      "seconds": 0.954,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Renewal",
-      "seconds": 0.616,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.World",
-      "seconds": 1.574,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Witnesses",
-      "seconds": 1.376,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Dependence",
-      "seconds": 3.809,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Restoration",
-      "seconds": 1.988,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Arising",
-      "seconds": 2.024,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Flow",
-      "seconds": 2.587,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Change",
-      "seconds": 2.884,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Evolution",
-      "seconds": 6.23,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Population",
-      "seconds": 6.376,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Dissipation",
-      "seconds": 3.418,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Locality",
-      "seconds": 4.059,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Roles",
-      "seconds": 3.897,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Reserve",
-      "seconds": 3.249,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.InAmounts",
-      "seconds": 3.301,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Space",
-      "seconds": 1.864,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Admission",
-      "seconds": 2.658,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Regions",
-      "seconds": 1.579,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Retaining",
-      "seconds": 2.746,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Continuation",
-      "seconds": 3.5,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Clearing",
-      "seconds": 7.121,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Metaethics",
-      "seconds": 1.728,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.EvaluativeIndependence",
-      "seconds": 2.215,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Significance",
-      "seconds": 2.119,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Recurrence",
-      "seconds": 2.46,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Labelled",
-      "seconds": 2.387,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "InquirySufficiency",
@@ -1035,153 +1163,253 @@
     },
     {
       "module": "Becoming.Inquiry",
-      "seconds": 1.432,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Extension",
-      "seconds": 3.651,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.ValuationFrames",
-      "seconds": 1.508,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Correspondence",
-      "seconds": 1.682,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Descent",
-      "seconds": 2.211,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Standpoints",
-      "seconds": 1.323,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.DownstreamFirewall",
-      "seconds": 2.098,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.LevelsRelated",
-      "seconds": 1.928,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Interdependence",
-      "seconds": 3.418,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Feedback",
-      "seconds": 3.075,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Testing",
-      "seconds": 3.478,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Capture",
-      "seconds": 2.289,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Selection",
-      "seconds": 2.374,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Premises",
-      "seconds": 3.046,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Openness",
-      "seconds": 2.18,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Resolution",
-      "seconds": 11.942,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Entropy",
-      "seconds": 4.192,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.SelectionReach",
-      "seconds": 2.983,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.SelectionTerm",
-      "seconds": 2.839,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.DrawnBeyond",
-      "seconds": 2.164,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Decidedness",
-      "seconds": 2.659,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Lexical",
-      "seconds": 6.874,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Frontier",
-      "seconds": 2.469,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Optimum",
-      "seconds": 14.144,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Laws",
-      "seconds": 1.557,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.RelSpan",
@@ -1195,13 +1423,13 @@
     },
     {
       "module": "Becoming.OplaxHistory",
-      "seconds": 2.61,
+      "seconds": 2.26,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ScaleIrreducibility.Core",
-      "seconds": 3.343,
+      "seconds": 2.456,
       "exit": 0,
       "clean_output": true
     },
@@ -1217,37 +1445,53 @@
     },
     {
       "module": "Becoming.Joint",
-      "seconds": 2.9,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Experiment",
-      "seconds": 3.942,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Mechanism",
-      "seconds": 2.857,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Unfolding",
-      "seconds": 1.904,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Attraction",
-      "seconds": 1.939,
+      "seconds": 1.523,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Branching",
-      "seconds": 2.059,
+      "seconds": 2.286,
       "exit": 0,
       "clean_output": true
     },
@@ -1263,7 +1507,7 @@
     },
     {
       "module": "Becoming.Diagonal",
-      "seconds": 1.501,
+      "seconds": 1.7,
       "exit": 0,
       "clean_output": true
     },
@@ -1279,61 +1523,77 @@
     },
     {
       "module": "Becoming.Learning",
-      "seconds": 4.832,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Description",
-      "seconds": 1.836,
+      "seconds": 1.382,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Refinement",
-      "seconds": 1.315,
+      "seconds": 1.311,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Identification",
-      "seconds": 26.734,
+      "seconds": 19.834,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.PaceCore",
-      "seconds": 1.676,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Pace",
-      "seconds": 2.426,
+      "seconds": 1.667,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Sampling",
-      "seconds": 2.682,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Histories",
-      "seconds": 2.251,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Likeness",
-      "seconds": 13.339,
+      "seconds": 4.759,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Joining",
-      "seconds": 3.324,
+      "seconds": 2.574,
       "exit": 0,
       "clean_output": true
     },
@@ -1349,117 +1609,137 @@
     },
     {
       "module": "Becoming.Granularity",
-      "seconds": 4.676,
+      "seconds": 2.469,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Keeping",
-      "seconds": 2.798,
+      "seconds": 2.4,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.JointKeeping",
-      "seconds": 1.971,
+      "seconds": 1.538,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Lasting",
-      "seconds": 3.219,
+      "seconds": 2.414,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Seeking",
-      "seconds": 2.248,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.SeekingRuns",
-      "seconds": 1.345,
+      "seconds": 1.045,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Enough",
-      "seconds": 6.212,
+      "seconds": 1.422,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Settling",
-      "seconds": 2.24,
+      "seconds": 1.76,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.LastChange",
-      "seconds": 2.229,
+      "seconds": 1.498,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.BandRest",
-      "seconds": 1.281,
+      "seconds": 1.084,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.RegimeMargin",
-      "seconds": 7.687,
+      "seconds": 4.673,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.WayStepCore",
-      "seconds": 1.891,
+      "seconds": 1.597,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.MultiScaleViability",
-      "seconds": 6.219,
+      "seconds": 3.735,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.PacedStock",
-      "seconds": 5.838,
+      "seconds": 4.092,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Weighted",
-      "seconds": 2.776,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Typicality",
-      "seconds": 2.118,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.ConditionalWeights",
-      "seconds": 2.486,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Blanket",
-      "seconds": 1.721,
+      "seconds": 1.624,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Narrowing",
-      "seconds": 2.779,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.ShownOrder",
@@ -1473,7 +1753,7 @@
     },
     {
       "module": "Becoming.ReadingLoop",
-      "seconds": 2.402,
+      "seconds": 2.273,
       "exit": 0,
       "clean_output": true
     },
@@ -1489,19 +1769,23 @@
     },
     {
       "module": "Becoming.RuleCapture",
-      "seconds": 2.8,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.LumpingCore",
-      "seconds": 2.029,
+      "seconds": 1.19,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.ClosedCapture",
-      "seconds": 3.574,
+      "seconds": 2.552,
       "exit": 0,
       "clean_output": true
     },
@@ -1517,193 +1801,273 @@
     },
     {
       "module": "Becoming.Reproduction",
-      "seconds": 6.06,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.SelectionLevels",
-      "seconds": 3.969,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.RuleShaping",
-      "seconds": 1.751,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.PoolFromCourse",
-      "seconds": 2.313,
+      "seconds": 1.998,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Response",
-      "seconds": 1.853,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Counterfactual",
-      "seconds": 3.122,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.SelectionGap",
-      "seconds": 1.473,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.SelectionPoolCore",
-      "seconds": 1.384,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.SelectionPool",
-      "seconds": 2.128,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.CoupledDrawers",
-      "seconds": 1.768,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Horizon",
-      "seconds": 2.355,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Distinguishing",
-      "seconds": 2.181,
+      "seconds": 1.237,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Parting",
-      "seconds": 3.334,
+      "seconds": 2.438,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Onward",
-      "seconds": 2.224,
+      "seconds": 1.693,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.LawAlongRun",
-      "seconds": 2.466,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Bundles",
-      "seconds": 1.924,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Identity",
-      "seconds": 6.339,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Persistence",
-      "seconds": 2.589,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.ContinuedClasses",
-      "seconds": 5.066,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.EventualWidening",
-      "seconds": 1.794,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.ReachableRanges",
-      "seconds": 3.511,
+      "seconds": 3.093,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.TimedResponse",
-      "seconds": 2.196,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Undecided",
-      "seconds": 2.368,
+      "seconds": 1.688,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Junctures",
-      "seconds": 1.731,
+      "seconds": 1.783,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Learnable",
-      "seconds": 2.001,
+      "seconds": 1.365,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.HistoryLanguages",
-      "seconds": 2.256,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.HistoryIdeals",
-      "seconds": 8.291,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Verification",
-      "seconds": 2.726,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.LimitVerification",
-      "seconds": 2.735,
+      "seconds": 2.343,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.LearnableRuns",
-      "seconds": 1.869,
+      "seconds": 1.606,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.LearningRuns",
-      "seconds": 1.73,
+      "seconds": 1.477,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Commuting",
-      "seconds": 1.452,
+      "seconds": 1.279,
       "exit": 0,
       "clean_output": true
     },
@@ -1719,187 +2083,259 @@
     },
     {
       "module": "Becoming.Exclusion",
-      "seconds": 2.051,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Propagation",
-      "seconds": 2.558,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Regulation",
-      "seconds": 3.672,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.SetPointOptimum",
-      "seconds": 2.569,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.FreeEnergyGuarantees",
-      "seconds": 2.473,
+      "seconds": 2.073,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Composition",
-      "seconds": 2.319,
+      "seconds": 1.886,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.OpenComposition",
-      "seconds": 7.065,
+      "seconds": 5.306,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.AdaptiveLoops",
-      "seconds": 6.059,
+      "seconds": 5.296,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "AlignmentReals",
-      "seconds": 24.197,
+      "seconds": 18.771,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.FreeEnergyCounting",
-      "seconds": 3.759,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "FreeEnergyReals",
-      "seconds": 14.402,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.LumpedSeeking",
-      "seconds": 1.813,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "ExpectedFreeEnergyReals",
-      "seconds": 8.907,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "CellsUnderNoise",
-      "seconds": 11.448,
+      "seconds": 9.014,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "LinearBlankets",
-      "seconds": 33.703,
+      "seconds": 24.799,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "EntropyProduction",
-      "seconds": 10.236,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "RegimeReals",
-      "seconds": 7.223,
+      "seconds": 6.707,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Loops",
-      "seconds": 3.087,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Remainder",
-      "seconds": 1.67,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Closing",
-      "seconds": 1.901,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Frequency",
-      "seconds": 2.458,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Representation",
-      "seconds": 12.018,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "SlowingDown",
-      "seconds": 11.415,
+      "seconds": 9.795,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "BecomingReals",
-      "seconds": 11.112,
+      "seconds": 7.176,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Readout",
-      "seconds": 1.296,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.ProjectedLaws",
-      "seconds": 1.585,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.CausalAbstraction",
-      "seconds": 6.035,
+      "seconds": 4.189,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.PolyCompositionCore",
-      "seconds": 3.579,
+      "seconds": 3.648,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.ContingentPlans",
-      "seconds": 1.641,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Actuation",
-      "seconds": 5.903,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.TreeSearch",
-      "seconds": 2.258,
+      "seconds": 2.259,
       "exit": 0,
       "clean_output": true
     },
@@ -1915,61 +2351,65 @@
     },
     {
       "module": "Becoming.Transactions",
-      "seconds": 2.137,
+      "seconds": 2.172,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Reconfiguration",
-      "seconds": 3.226,
+      "seconds": 3.527,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.PolyComposition",
-      "seconds": 9.307,
+      "seconds": 9.865,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.OplaxHistoryBridges",
-      "seconds": 1.93,
+      "seconds": 2.12,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ObservationalFidelity",
-      "seconds": 11.017,
+      "seconds": 8.439,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ScaleIrreducibility.ContinuousMargin",
-      "seconds": 11.902,
+      "seconds": 12.176,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "OperationalSpace.RealScale",
-      "seconds": 6.577,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "OperationalSpace.Base",
-      "seconds": 14.585,
+      "seconds": 12.604,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "UniversalKernel.Base",
-      "seconds": 12.805,
+      "seconds": 10.005,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "UniversalKernel.UniversalLaws",
-      "seconds": 8.179,
+      "seconds": 9.374,
       "exit": 0,
       "clean_output": true
     },
@@ -1985,55 +2425,55 @@
     },
     {
       "module": "QuantumOperatorLayer.IncompatibleObservables",
-      "seconds": 18.006,
+      "seconds": 15.987,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer.SubalgebraBoundary",
-      "seconds": 44.901,
+      "seconds": 33.299,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer.BellBlindness",
-      "seconds": 22.962,
+      "seconds": 20.975,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer.PetzRecovery",
-      "seconds": 43.175,
+      "seconds": 32.231,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer.QuantumCommutativeBridge",
-      "seconds": 9.997,
+      "seconds": 5.791,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer.EvaluativeFirewallBridge",
-      "seconds": 14.233,
+      "seconds": 9.345,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "QuantumOperatorLayer",
-      "seconds": 7.31,
+      "seconds": 3.09,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "OperationalSpace.Classicality",
-      "seconds": 14.61,
+      "seconds": 12.696,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "OperationalSpace.PureMarginalFactorization",
-      "seconds": 14.713,
+      "seconds": 10.064,
       "exit": 0,
       "clean_output": true
     },
@@ -2049,145 +2489,161 @@
     },
     {
       "module": "Becoming.RevisionPlans",
-      "seconds": 3.203,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.HeldForReading",
-      "seconds": 4.023,
+      "seconds": 2.082,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.PremiseRecognition",
-      "seconds": 3.694,
+      "seconds": 2.13,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.HandoffOptionEntry",
-      "seconds": 2.829,
+      "seconds": 2.304,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "OperationalSpace.Models.ClassicalL2",
-      "seconds": 16.112,
+      "seconds": 14.2,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "OperationalSpace.Models.QuantumL3",
-      "seconds": 10.922,
+      "seconds": 10.485,
       "exit": 0,
       "clean_output": true
     },
     {
-      "module": "UniversalKernel.PeriodicTable",
-      "seconds": 10.674,
+      "module": "UniversalKernel.ClassicalitySeparations",
+      "seconds": 8.858,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ScaleIrreducibility.OperatorBoundary",
-      "seconds": 7.64,
+      "seconds": 6.732,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.OpenEndedComposition",
-      "seconds": 5.378,
+      "seconds": 3.837,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.CausalConeDownstream",
-      "seconds": 2.964,
+      "seconds": 2.49,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.PerformativeRecognition",
-      "seconds": 2.549,
+      "seconds": 1.823,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.SeamLoop",
-      "seconds": 3.59,
+      "seconds": 3.921,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "UniversalKernel.Instances",
-      "seconds": 6.798,
+      "seconds": 5.498,
       "exit": 0,
       "clean_output": true
     },
     {
-      "module": "ScaleIrreducibility.PeriodicTable",
-      "seconds": 5.445,
+      "module": "ScaleIrreducibility.FourQuadrants",
+      "seconds": 5.372,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.BoundedSignificance",
-      "seconds": 1.06,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Boundaries",
-      "seconds": 1.674,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.GroupEnding",
-      "seconds": 1.987,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Weightings",
-      "seconds": 8.727,
+      "seconds": 7.313,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.StrainWorldCore",
-      "seconds": 2.832,
+      "seconds": 2.098,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.StrainWorldConeBridge",
-      "seconds": 1.502,
+      "seconds": 1.174,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.EndogenousDetectionRace",
-      "seconds": 7.133,
+      "seconds": 7.747,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.EndogenousHeadroomDP",
-      "seconds": 1.449,
+      "seconds": 2.306,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.PulseSiteCapDiscovery",
-      "seconds": 2.281,
+      "seconds": 2.51,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.DynamicSiteCapDiscovery",
-      "seconds": 2.071,
+      "seconds": 1.984,
       "exit": 0,
       "clean_output": true
     },
@@ -2213,55 +2669,63 @@
     },
     {
       "module": "Becoming.ControlKernel",
-      "seconds": 2.504,
+      "seconds": 1.614,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.GuardHorizon",
-      "seconds": 2.067,
+      "seconds": 2.152,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.Stock",
-      "seconds": 4.527,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.Revision",
-      "seconds": 1.677,
+      "seconds": 0.0,
       "exit": 0,
-      "clean_output": true
+      "clean_output": true,
+      "reused_from": {
+        "utc": "20261130T075055.182309Z",
+        "checker": "scale-irreducibility"
+      }
     },
     {
       "module": "Becoming.OpenedCorrection",
-      "seconds": 1.452,
+      "seconds": 1.651,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "GenerativeViability.Core",
-      "seconds": 4.81,
+      "seconds": 3.749,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "Becoming.SharedEncounter",
-      "seconds": 1.763,
+      "seconds": 1.666,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ScaleIrreducibility.LearnedInterface",
-      "seconds": 1.114,
+      "seconds": 1.002,
       "exit": 0,
       "clean_output": true
     },
     {
       "module": "ScaleIrreducibility",
-      "seconds": 4.009,
+      "seconds": 4.881,
       "exit": 0,
       "clean_output": true
     }
@@ -3383,8 +3847,8 @@
       "kernel_checked": true
     },
     {
-      "module": "ScaleIrreducibility.PeriodicTable",
-      "layer_role": "L1-L3-periodic-table",
+      "module": "ScaleIrreducibility.FourQuadrants",
+      "layer_role": "L1-L3-four-quadrants",
       "allowed_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3399,7 +3863,7 @@
       "declaration_count": 1,
       "declarations": [
         {
-          "name": "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
+          "name": "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -3485,19 +3949,19 @@
     }
   ],
   "tampers_checked": true,
-  "elapsed_seconds": 407.761,
+  "elapsed_seconds": 256.531,
   "artifact_sha256": {
     "ScaleIrreducibility.ContinuousMargin.lean": "92fdcf43009268e1976394f1822b1a671b634f384340e84f929c09dec7ec085f",
     "ScaleIrreducibility.ContinuousMargin.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ScaleIrreducibility.Core.lean": "69a58cc2bb9b444e568dcb183bb0a28bc4baae6e12946dadf3eb2062abd6656d",
     "ScaleIrreducibility.Core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ScaleIrreducibility.FourQuadrants.lean": "9b22f7c8a65d255a694bcea122fa99986a0298058acfc86cae5b8080c94169ec",
+    "ScaleIrreducibility.FourQuadrants.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ScaleIrreducibility.LearnedInterface.lean": "aef4adbffd2782cdb3c3fe78d6153012fb181822345d77829cb8dd8c4aff9d2c",
     "ScaleIrreducibility.LearnedInterface.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "ScaleIrreducibility.OperatorBoundary.lean": "de63195581ee53182f97a2a60335a1037a6294e1ce5bd988ea54db156b552197",
+    "ScaleIrreducibility.OperatorBoundary.lean": "f1aa3073d7da69622aae707e15c7a6b2a7e375610e2a9a38f1dd0507d5f26bb1",
     "ScaleIrreducibility.OperatorBoundary.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "ScaleIrreducibility.PeriodicTable.lean": "ba9cdca4a1a3427be8c139c0229696a2cdd9f57446aae5e1e9a681a4044bf0b5",
-    "ScaleIrreducibility.PeriodicTable.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "ScaleIrreducibility.lean": "ef03ae375913cbf9b5169f748642727e6a4b64fc8ced10336704350bda0c0562",
+    "ScaleIrreducibility.lean": "b3635bd18caa7fc696caaa75d06ca5827c2e6df56d2ebd91ae00dcd48b54ac0b",
     "ScaleIrreducibility.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ScaleIrreducibilityAudit.lean": "dff7e4d628cedea3adcd67d076396fe68d45bf6d57c913c74c7aa46ea3c5b4c6",
     "ScaleIrreducibilityAudit.log": "370906f9ca2db1054638bdfec64c3622d9fccb9328ede93e7ad69c45c2c9d1fa",
@@ -3505,14 +3969,14 @@
     "ScaleIrreducibilityContinuousMarginAudit.log": "04b2fc7586154a07b970832c47e67506ad3e5ccb79acbad5f2b9f893e0f1e08d",
     "ScaleIrreducibilityCoreAudit.lean": "232f07f8b7b7e081430abc5853525b40694751ca510ccc1e21d9660fd8693b4b",
     "ScaleIrreducibilityCoreAudit.log": "61d6c8af7eb297c0b2db2ada53eadc7a5f3e712288a4db1aa54d6e74f84f761f",
+    "ScaleIrreducibilityFourQuadrantsAudit.lean": "42eb2f0115aae7d66a459e48c48e8fad6735c20423fe85d5c5b587491405ad68",
+    "ScaleIrreducibilityFourQuadrantsAudit.log": "ea83f67398d24ad2db98d385ce7e005787783c3fa5dff9bd6d4eba60bd392cbc",
     "ScaleIrreducibilityLearnedInterfaceAudit.lean": "95086c10a917ee90dcb6805c06f2da995f39c9934252dee7b8dbe45f67b3c559",
     "ScaleIrreducibilityLearnedInterfaceAudit.log": "92d7dd54125fad1a0995942b227295af78f5b51bff2ddd6da02a965a77a12386",
     "ScaleIrreducibilityOperatorBoundaryAudit.lean": "057fbac9def604fcbf7c5b0f18953b0b11ef6f0ac94d8349486d885c391ed3f1",
     "ScaleIrreducibilityOperatorBoundaryAudit.log": "f052155bcbc3059ee25d0e18aa6053a0345b73b0ee6a8cea4ea4c18d90899399",
-    "ScaleIrreducibilityPeriodicTableAudit.lean": "0b5625204394e3a83f588ad5c3b37c48ea1527e65dbfb05044d2ce2b2e352c6a",
-    "ScaleIrreducibilityPeriodicTableAudit.log": "3589216053c84463c7e5dbcca0b82b86538340d42cbcf7c7fc46d469202417fe",
-    "check_scale_irreducibility.py": "adba570fa0d8f1d3da32602bb2bc908d8b690c25c64ce8684da16a098a169235",
-    "test_scale_irreducibility_tampers.py": "1318a02243541ab10c10528653d2089e0e8abe394e47fda02f38abb5a2a59462",
+    "check_scale_irreducibility.py": "53f91fcd6b81f628ae3047266bdeef7e7daf24591cbf4a36527696bc3a77d86e",
+    "test_scale_irreducibility_tampers.py": "dbb467c586409405fff5bbdb915d03496de100cff77914c3911f1b910451db29",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

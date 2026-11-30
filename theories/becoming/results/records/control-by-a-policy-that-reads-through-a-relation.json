@@ -124,7 +124,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ObservedControl.lean",
       "role": "proof",
-      "sha256": "71a1aab7c62a2166e062a26f31d18725dc26ad37db62beeb8864bf0081cd92e8",
+      "sha256": "019fb7d8bf5c910a67ad9d07830bf83fe3bc318de783463264802ee05ffb4814",
       "declarations": [
         "Becoming.ObservedControl.obsKernel_sub_ctrlKernel",
         "Becoming.ObservedControl.obsKernel_mono",
@@ -150,7 +150,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
       "declarations": []
     }
   ],

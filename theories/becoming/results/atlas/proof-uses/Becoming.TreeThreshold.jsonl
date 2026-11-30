@@ -1,0 +1,79 @@
+{"name": "Becoming.TreeThreshold.Tree.brecOn.eq", "uses": []}
+{"name": "Becoming.TreeThreshold.Witness.depth_three_above", "uses": ["Becoming.TreeThreshold.Witness.values_above", "Becoming.TreeThreshold.reached_succ_eq", "Becoming.TreeThreshold.whole_succ"]}
+{"name": "Becoming.TreeThreshold.Witness.depth_three_below", "uses": ["Becoming.TreeThreshold.Witness.values_below", "Becoming.TreeThreshold.reached_succ_eq", "Becoming.TreeThreshold.whole_succ"]}
+{"name": "Becoming.TreeThreshold.Witness.depth_three_even", "uses": ["Becoming.TreeThreshold.Witness.values_even", "Becoming.TreeThreshold.reached_succ_eq", "Becoming.TreeThreshold.whole_succ"]}
+{"name": "Becoming.TreeThreshold.Witness.moments", "uses": []}
+{"name": "Becoming.TreeThreshold.Witness.three_sharp", "uses": []}
+{"name": "Becoming.TreeThreshold.Witness.values_above", "uses": []}
+{"name": "Becoming.TreeThreshold.Witness.values_below", "uses": []}
+{"name": "Becoming.TreeThreshold.Witness.values_even", "uses": []}
+{"name": "Becoming.TreeThreshold.above_core", "uses": ["Becoming.Naturals.mul_mul_mul_comm", "Becoming.TreeThreshold.grow", "Becoming.add_mul_split"]}
+{"name": "Becoming.TreeThreshold.at_threshold", "uses": ["Becoming.TreeThreshold.share_le_four_over", "Becoming.TreeThreshold.threshold_floor"]}
+{"name": "Becoming.TreeThreshold.base_floor", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.TreeThreshold.both_fail_mass", "uses": ["Becoming.ConditionalWeights.mass_product", "Becoming.TreeThreshold.branch_cut", "Becoming.TreeThreshold.mass_succ", "Becoming.TreeThreshold.mul_congr"]}
+{"name": "Becoming.TreeThreshold.branch_cut", "uses": ["Becoming.TreeThreshold.mass_branches"]}
+{"name": "Becoming.TreeThreshold.branch_moment", "uses": ["Becoming.ConditionalWeights.mass_mul_left", "Becoming.Naturals.add_congr", "Becoming.TreeThreshold.mass_branches_any", "Becoming.TreeThreshold.mass_congr_true", "Becoming.TreeThreshold.mass_zero_true", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.TreeThreshold.branch_split", "uses": ["Becoming.TreeThreshold.reached_add_cut", "Becoming.add_mul_split"]}
+{"name": "Becoming.TreeThreshold.branch_whole", "uses": ["Becoming.TreeThreshold.mass_branches", "Becoming.add_mul_split"]}
+{"name": "Becoming.TreeThreshold.cut_succ", "uses": ["Becoming.ConditionalWeights.mass_congr", "Becoming.ConditionalWeights.mass_product", "Becoming.TreeThreshold.branch_cut", "Becoming.TreeThreshold.mass_succ", "Becoming.TreeThreshold.mul_congr", "Becoming.TreeThreshold.not_or_and"]}
+{"name": "Becoming.TreeThreshold.distinct_bools", "uses": []}
+{"name": "Becoming.TreeThreshold.distinct_branches", "uses": ["Becoming.SituationTraces.distinct_openSteps", "Becoming.TreeThreshold.distinct_bools"]}
+{"name": "Becoming.TreeThreshold.distinct_confs", "uses": ["Becoming.SituationTraces.distinct_openSteps", "Becoming.TreeThreshold.distinct_branches", "Becoming.TreeThreshold.graft_inj", "Becoming.distinct_map_on"]}
+{"name": "Becoming.TreeThreshold.entry_le", "uses": ["Becoming.TreeThreshold.lines_pos"]}
+{"name": "Becoming.TreeThreshold.floor_iff", "uses": ["Becoming.TreeThreshold.share_falls", "Becoming.TreeThreshold.share_floor", "Becoming.le_dest"]}
+{"name": "Becoming.TreeThreshold.floor_limit", "uses": ["Becoming.TreeThreshold.branch_split", "Becoming.TreeThreshold.limit_core", "Becoming.TreeThreshold.reached_succ_eq", "Becoming.TreeThreshold.reached_zero", "Becoming.TreeThreshold.share_floor", "Becoming.TreeThreshold.sq_gap", "Becoming.TreeThreshold.whole_succ", "Becoming.TreeThreshold.whole_zero", "Becoming.le_dest"]}
+{"name": "Becoming.TreeThreshold.floor_step", "uses": ["Becoming.TreeThreshold.share_floor", "Becoming.add_mul_split", "Becoming.le_dest", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.TreeThreshold.four_form", "uses": ["Becoming.Naturals.mul_mul_mul_comm"]}
+{"name": "Becoming.TreeThreshold.four_mul", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.TreeThreshold.four_sq", "uses": ["Becoming.Naturals.mul_mul_mul_comm"]}
+{"name": "Becoming.TreeThreshold.four_sum", "uses": ["Becoming.TreeThreshold.succ_mul'", "Becoming.TreeThreshold.three_mul"]}
+{"name": "Becoming.TreeThreshold.full_of_mem", "uses": ["Becoming.FinerTraces.of_mem_openSteps", "Becoming.preimage_of_mem_map"]}
+{"name": "Becoming.TreeThreshold.gap_identity", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.TreeThreshold.graft_inj", "uses": []}
+{"name": "Becoming.TreeThreshold.grow", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.add_mul_split", "Becoming.le_dest"]}
+{"name": "Becoming.TreeThreshold.key3", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.TreeThreshold.left_fails_mass", "uses": ["Becoming.ConditionalWeights.mass_first", "Becoming.TreeThreshold.branch_cut", "Becoming.TreeThreshold.branch_whole", "Becoming.TreeThreshold.mass_succ", "Becoming.TreeThreshold.mul_congr"]}
+{"name": "Becoming.TreeThreshold.limit_core", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.mul_mul_mul_comm", "Becoming.Naturals.mul_right_comm", "Becoming.TreeThreshold.gap_identity", "Becoming.add_mul_split", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.TreeThreshold.lines_pos", "uses": ["Becoming.ListTests.or_cases", "Becoming.bool_of_and_true"]}
+{"name": "Becoming.TreeThreshold.lower3_core", "uses": ["Becoming.Naturals.mul_mul_mul_comm", "Becoming.TreeThreshold.four_form", "Becoming.TreeThreshold.four_sum", "Becoming.TreeThreshold.grow", "Becoming.TreeThreshold.key3", "Becoming.TreeThreshold.succ_mul'", "Becoming.TreeThreshold.three_mul", "Becoming.le_dest", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.TreeThreshold.mass_branches", "uses": ["Becoming.ConditionalWeights.mass_mul_left", "Becoming.Naturals.add_congr", "Becoming.TreeThreshold.mass_branches_any"]}
+{"name": "Becoming.TreeThreshold.mass_branches_any", "uses": ["Becoming.ConditionalWeights.mass_append", "Becoming.ConditionalWeights.mass_map", "Becoming.Naturals.add_congr"]}
+{"name": "Becoming.TreeThreshold.mass_congr_true", "uses": ["Becoming.Naturals.add_congr"]}
+{"name": "Becoming.TreeThreshold.mass_plus", "uses": []}
+{"name": "Becoming.TreeThreshold.mass_succ", "uses": ["Becoming.ConditionalWeights.mass_map"]}
+{"name": "Becoming.TreeThreshold.mass_zero_true", "uses": []}
+{"name": "Becoming.TreeThreshold.mem_branches", "uses": ["Becoming.ListTests.mem_bools", "Becoming.mem_openSteps"]}
+{"name": "Becoming.TreeThreshold.mem_confs", "uses": ["Becoming.ListTests.mem_map_of", "Becoming.TreeThreshold.mem_branches", "Becoming.mem_openSteps"]}
+{"name": "Becoming.TreeThreshold.moment_closed", "uses": ["Becoming.TreeThreshold.moment_step", "Becoming.TreeThreshold.moment_succ", "Becoming.TreeThreshold.moment_zero", "Becoming.TreeThreshold.twice_form", "Becoming.TreeThreshold.whole_succ", "Becoming.TreeThreshold.whole_zero"]}
+{"name": "Becoming.TreeThreshold.moment_step", "uses": ["Becoming.Naturals.mul_mul_mul_comm", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.TreeThreshold.moment_succ", "uses": ["Becoming.ConditionalWeights.mass_map", "Becoming.ConditionalWeights.mass_product", "Becoming.Naturals.add_congr", "Becoming.TreeThreshold.branch_moment", "Becoming.TreeThreshold.branch_whole", "Becoming.TreeThreshold.mass_congr_true", "Becoming.TreeThreshold.mass_plus", "Becoming.TreeThreshold.mul_congr", "Becoming.TreeThreshold.spread_lines"]}
+{"name": "Becoming.TreeThreshold.moment_zero", "uses": []}
+{"name": "Becoming.TreeThreshold.mul_congr", "uses": []}
+{"name": "Becoming.TreeThreshold.nonrising_core", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.Naturals.mul_right_comm", "Becoming.add_mul_split", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.TreeThreshold.not_or_and", "uses": []}
+{"name": "Becoming.TreeThreshold.persists_iff_mean_above_one", "uses": ["Becoming.Naturals.add_lt_add_left_iff", "Becoming.TreeThreshold.floor_iff"]}
+{"name": "Becoming.TreeThreshold.reached_add_cut", "uses": ["Becoming.ConditionalWeights.mass_split"]}
+{"name": "Becoming.TreeThreshold.reached_le_moment", "uses": ["Becoming.ConditionalWeights.mass_le_of_entries", "Becoming.TreeThreshold.entry_le"]}
+{"name": "Becoming.TreeThreshold.reached_le_whole", "uses": ["Becoming.TreeThreshold.reached_add_cut"]}
+{"name": "Becoming.TreeThreshold.reached_succ", "uses": ["Becoming.TreeThreshold.branch_split", "Becoming.TreeThreshold.reached_succ_eq", "Becoming.TreeThreshold.succ_form"]}
+{"name": "Becoming.TreeThreshold.reached_succ_eq", "uses": ["Becoming.TreeThreshold.branch_split", "Becoming.TreeThreshold.cut_succ", "Becoming.TreeThreshold.reached_add_cut", "Becoming.TreeThreshold.sq_gap", "Becoming.TreeThreshold.whole_succ", "Becoming.add_right_cancel"]}
+{"name": "Becoming.TreeThreshold.reached_zero", "uses": []}
+{"name": "Becoming.TreeThreshold.right_fails_mass", "uses": ["Becoming.ConditionalWeights.mass_product", "Becoming.TreeThreshold.branch_cut", "Becoming.TreeThreshold.branch_whole", "Becoming.TreeThreshold.mass_succ", "Becoming.TreeThreshold.mul_congr"]}
+{"name": "Becoming.TreeThreshold.share_falls", "uses": ["Becoming.TreeThreshold.share_le_four_over", "Becoming.TreeThreshold.succ_mul'", "Becoming.TreeThreshold.whole_pos", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.TreeThreshold.share_floor", "uses": ["Becoming.TreeThreshold.above_core", "Becoming.TreeThreshold.base_floor", "Becoming.TreeThreshold.branch_split", "Becoming.TreeThreshold.reached_succ_eq", "Becoming.TreeThreshold.reached_zero", "Becoming.TreeThreshold.whole_succ", "Becoming.TreeThreshold.whole_zero", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.TreeThreshold.share_le_first_moment", "uses": ["Becoming.TreeThreshold.moment_closed", "Becoming.TreeThreshold.reached_le_moment"]}
+{"name": "Becoming.TreeThreshold.share_le_four_over", "uses": ["Becoming.TreeThreshold.branch_split", "Becoming.TreeThreshold.reached_succ_eq", "Becoming.TreeThreshold.upper_core", "Becoming.TreeThreshold.upper_hyp", "Becoming.TreeThreshold.whole_succ"]}
+{"name": "Becoming.TreeThreshold.share_nonrising", "uses": ["Becoming.TreeThreshold.branch_split", "Becoming.TreeThreshold.floor_step", "Becoming.TreeThreshold.nonrising_core", "Becoming.TreeThreshold.reached_succ_eq", "Becoming.TreeThreshold.whole_succ"]}
+{"name": "Becoming.TreeThreshold.spread_lines", "uses": ["Becoming.Naturals.mul_right_comm", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.TreeThreshold.sq_gap", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.TreeThreshold.subtree_failures_independent", "uses": ["Becoming.Naturals.mul_mul_mul_comm", "Becoming.TreeThreshold.both_fail_mass", "Becoming.TreeThreshold.left_fails_mass", "Becoming.TreeThreshold.right_fails_mass", "Becoming.TreeThreshold.whole_succ"]}
+{"name": "Becoming.TreeThreshold.succ_form", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.TreeThreshold.succ_mul'", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.TreeThreshold.three_mul", "uses": ["Becoming.TreeThreshold.succ_mul'"]}
+{"name": "Becoming.TreeThreshold.threshold_floor", "uses": ["Becoming.TreeThreshold.branch_split", "Becoming.TreeThreshold.lower3_core", "Becoming.TreeThreshold.reached_le_whole", "Becoming.TreeThreshold.reached_succ_eq", "Becoming.TreeThreshold.whole_succ", "Becoming.add_mul_split", "Becoming.mul_turn"]}
+{"name": "Becoming.TreeThreshold.twice_form", "uses": ["Becoming.mul_assoc_nat"]}
+{"name": "Becoming.TreeThreshold.upper_core", "uses": ["Becoming.TreeThreshold.four_sq", "Becoming.TreeThreshold.sq_gap", "Becoming.TreeThreshold.succ_mul'", "Becoming.mul_turn"]}
+{"name": "Becoming.TreeThreshold.upper_hyp", "uses": ["Becoming.TreeThreshold.four_mul", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.TreeThreshold.whole_pos", "uses": ["Becoming.TreeThreshold.whole_succ"]}
+{"name": "Becoming.TreeThreshold.whole_succ", "uses": ["Becoming.ConditionalWeights.mass_product", "Becoming.TreeThreshold.branch_whole", "Becoming.TreeThreshold.mass_succ", "Becoming.TreeThreshold.mul_congr"]}
+{"name": "Becoming.TreeThreshold.whole_zero", "uses": []}

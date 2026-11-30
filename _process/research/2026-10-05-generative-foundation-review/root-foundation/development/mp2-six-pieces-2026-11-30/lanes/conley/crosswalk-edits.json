@@ -1,0 +1,53 @@
+{
+ "row": "MP2",
+ "lane": "conley",
+ "made": "2026-11-30",
+ "what": "Two edits to the crosswalk entry cx-dpc-attractor, written on top of row MP's edits 88 and 89 (its crosswalk-edits.json), which must be applied first.",
+ "apply_after": "row MP's crosswalk edits are applied, and the record mutual-reach-told-apart-at-a-resolution is installed with its home paragraph at 02-MAP.md#r-mutual-reach-told-apart-at-a-resolution; then render. Never hand-edit the generated crosswalk pages.",
+ "edits": [
+  {
+   "n": 1,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-attractor",
+   "path": [
+    "reading",
+    "en"
+   ],
+   "op": "replace",
+   "old": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly at the steps that cannot be undone, exactly when no returning configuration takes such a step. It is not Conley's theorem: there is no chain recurrence, and the reading does not separate components.",
+   "new": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly at the steps that cannot be undone, exactly when no returning configuration takes such a step. At a resolution ε the separation is proved as well (mutual-reach-told-apart-at-a-resolution): on listed configurations, with equality and steps decided, a reading is equal exactly where configurations reach each other, and, with the scale's order decided, it holds for the process stepping from x to anything within ε of its image, d(T x, y) ≤ ε, at every ε; what returns at a coarse ε need not return at a finer one. It is not Conley's theorem: chains use ≤ ε, not < ε, and there is no compact space and no passage ε → 0.",
+   "after_mp": true,
+   "why": "Row MP's new reading ends by saying there is no chain recurrence and the reading does not separate components; ConleyResolution now proves the separation and the split for chains at a fixed resolution (with ≤ ε), so that sentence is now wrong as it stands.",
+   "raw": {
+    "old": "\"en\": \"The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly at the steps that cannot be undone, exactly when no returning configuration takes such a step. It is not Conley's theorem: there is no chain recurrence, and the reading does not separate components.\"",
+    "new": "\"en\": \"The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly at the steps that cannot be undone, exactly when no returning configuration takes such a step. At a resolution ε the separation is proved as well (mutual-reach-told-apart-at-a-resolution): on listed configurations, with equality and steps decided, a reading is equal exactly where configurations reach each other, and, with the scale's order decided, it holds for the process stepping from x to anything within ε of its image, d(T x, y) ≤ ε, at every ε; what returns at a coarse ε need not return at a finer one. It is not Conley's theorem: chains use ≤ ε, not < ε, and there is no compact space and no passage ε → 0.\""
+   }
+  },
+  {
+   "n": 2,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-attractor",
+   "path": [
+    "targets"
+   ],
+   "op": "append",
+   "old_length": 3,
+   "items": [
+    {
+     "record": "mutual-reach-told-apart-at-a-resolution",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-mutual-reach-told-apart-at-a-resolution",
+     "says": {
+      "en": "Theorem (a process on listed configurations, equality and steps decided; for chains, a law, a distance and a resolution ε): a reading never rises, falls exactly where a step cannot be undone and is equal exactly where configurations reach each other, at every ε for steps within ε of the law's image, the scale's order decided. 'a finite form, at one resolution, of Conley's chain recurrence and his separation of components, not his theorem'."
+     },
+     "role": "carries"
+    }
+   ],
+   "after_mp": true,
+   "why": "Adds the new record as a carrying target after row MP's falling-exactly-off-what-returns, so the changed reading points to the record that states it; the quoted phrase is verbatim in the home paragraph.",
+   "raw": {
+    "old": "     \"en\": \"Theorem (any type; any process): with returning decided, a determined law has a reading that never rises, is 0 exactly where the configuration returns and falls exactly where it does not, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly where a step cannot be undone exactly when no configuration is a juncture for itself. 'a finite form of Conley's split, not his theorem'.\"\n    },\n    \"role\": \"carries\"\n   }\n  ],\n  \"account_adds\": {",
+    "new": "     \"en\": \"Theorem (any type; any process): with returning decided, a determined law has a reading that never rises, is 0 exactly where the configuration returns and falls exactly where it does not, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly where a step cannot be undone exactly when no configuration is a juncture for itself. 'a finite form of Conley's split, not his theorem'.\"\n    },\n    \"role\": \"carries\"\n   },\n   {\n    \"record\": \"mutual-reach-told-apart-at-a-resolution\",\n    \"anchor\": \"theories/becoming/chapters/02-MAP.md#r-mutual-reach-told-apart-at-a-resolution\",\n    \"says\": {\n     \"en\": \"Theorem (a process on listed configurations, equality and steps decided; for chains, a law, a distance and a resolution ε): a reading never rises, falls exactly where a step cannot be undone and is equal exactly where configurations reach each other, at every ε for steps within ε of the law's image, the scale's order decided. 'a finite form, at one resolution, of Conley's chain recurrence and his separation of components, not his theorem'.\"\n    },\n    \"role\": \"carries\"\n   }\n  ],\n  \"account_adds\": {"
+   }
+  }
+ ]
+}

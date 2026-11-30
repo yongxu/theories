@@ -27,7 +27,7 @@ non-stationary online tracking modules plus the umbrella root `ConstructiveSynth
    `Becoming.Viability.Kernel` certificate, stochastic RMS invariance, sharp overshoot wall
    `eta > 2 / L`, drift-ceiling escape wall).
 8. `ConstructiveSynthesis` (root umbrella module proving
-   `ConstructiveSynthesis.constructive_synthesis_master_theorem`).
+   `ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction`).
 
 This checker is strictly `-O`-safe (zero bare `assert` statements; every verification invariant
 uses explicit runtime `require(...)`). It enforces:
@@ -151,7 +151,7 @@ SCOPE = (
     "binary KL DPI, Wald-Chernoff expected sample-time lower bound, passive-vs-active probe "
     "separation, stochastic competing-clocks impossibility), NonStationarySGDTracking (moving-target "
     "SGD Becoming.Viability.Kernel certificate, stochastic RMS invariance, sharp overshoot wall "
-    "eta > 2/L, drift-ceiling escape wall), and root ConstructiveSynthesis.constructive_synthesis_master_theorem."
+    "eta > 2/L, drift-ceiling escape wall), and root ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction."
 )
 
 

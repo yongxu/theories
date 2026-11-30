@@ -85,6 +85,8 @@ Conley's fundamental theorem of dynamical systems (C. Conley, Isolated Invariant
 - related, not a proved adapter: [necessarily-drawn-is-not-returning](necessarily-drawn-is-not-returning.md). Every process necessarily draws exactly what does not return; here a whole-number reading falls exactly off what returns, and on a branching process it does so with the zero clause exactly where no returning configuration has a step that cannot be undone.
 - related, not a proved adapter: [least-loss-rest](least-loss-rest.md). Rest needs a least loss, and falls_not_recurring is its whole-number instance; here that instance is the wall, read off what returns: a course that never returns admits no reading falling at every step.
 
+**Used by:** [mutual-reach-told-apart-at-a-resolution](mutual-reach-told-apart-at-a-resolution.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

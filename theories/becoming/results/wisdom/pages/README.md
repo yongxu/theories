@@ -44,7 +44,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What would give an order meeting C on a listing](what-would-give-c.md) | 4 | 1 | 2 | 4 |
 | [The corpus's candidate theorems of the grammar, tested](candidate-theorems-of-the-corpus.md) | 3 | 3 | 3 | 3 |
 | [Life as a condition of life](life-as-condition-of-life.md) | 3 | 3 | 3 | 4 |
-| [Material-cognitive flow, coupled hold-reading, parametric L1-L3 bridges, and co-regulation](material-cognitive-flow-and-metacognition.md) | 3 | 3 | 3 | 5 |
+| [Reserve-coupled reading: the hold before steering, parametric L1-L3 bridges, and co-regulation](reserve-coupled-reading.md) | 3 | 3 | 3 | 5 |
 | [A pair tolerates only within a window](a-pair-tolerates-only-within-a-window.md) | 3 | 2 | 3 | 3 |
 | [A prediction read by what it predicts](a-prediction-read-by-what-it-predicts.md) | 3 | 2 | 3 | 3 |
 | [Best skill under independent copying](best-skill-under-independent-copying.md) | 3 | 2 | 3 | 3 |
@@ -116,7 +116,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Capture through the rule: a selection whose rule reads the share it selects](capture-through-the-rule.md) | 1 | 1 | 1 | 1 |
 | [Certificates over fault envelopes: sound, available exactly where separated](certificates-sound-and-available.md) | 1 | 1 | 1 | 1 |
 | [Closed capture: a loop whose every level reads only the share](closed-capture.md) | 1 | 1 | 1 | 1 |
-| [Concern-preserving handoffs and persistence of a prestated wide-concern type (L1–L3)](concern-emergence-and-open-ontology-phases.md) | 1 | 1 | 1 | 1 |
 | [Openness and the rest theorem](continued-change-needs-openness.md) | 1 | 1 | 1 | 1 |
 | [A continuing family cannot go unfed from beyond](continuing-self-fed-from-beyond.md) | 1 | 1 | 1 | 1 |
 | [Counted levels that carry an opening](counted-levels-that-carry-an-opening.md) | 1 | 1 | 1 | 1 |
@@ -144,6 +143,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Non-possessive support (L1-L3)](non-possessive-support.md) | 1 | 1 | 1 | 1 |
 | [Normal forms of named exchanges need exactly decided apartness on the stretch](normal-forms-need-decided-apartness.md) | 1 | 1 | 1 | 1 |
 | [What one move ensures, and covering of moves](one-move-covering.md) | 1 | 1 | 1 | 1 |
+| [Concern-preserving handoffs and persistence of a prestated wide-concern type (L1–L3)](open-concern.md) | 1 | 1 | 1 | 1 |
 | [Rule revision and actual generation with open forms](open-form-realization-under-revision.md) | 1 | 1 | 1 | 1 |
 | [Every optimum rebuilds a depleted base](optima-rebuild-a-depleted-base.md) | 1 | 1 | 1 | 1 |
 | [The order of exchanges as the invariant](order-of-exchanges-is-the-invariant.md) | 1 | 1 | 1 | 1 |

@@ -1,0 +1,46 @@
+{"name": "Becoming.DescriptionComplexity.Described.mono", "uses": []}
+{"name": "Becoming.DescriptionComplexity.certifies_only_below", "uses": ["Becoming.DescriptionComplexity.chaitin_limit"]}
+{"name": "Becoming.DescriptionComplexity.chaitin_limit", "uses": ["Becoming.DescriptionComplexity.room_of_ge", "Becoming.DescriptionComplexity.silent_where_room"]}
+{"name": "Becoming.DescriptionComplexity.chaitin_limit_word", "uses": ["Becoming.DescriptionComplexity.chaitin_limit", "Becoming.DescriptionComplexity.word_overhead"]}
+{"name": "Becoming.DescriptionComplexity.chaitin_limit_word'", "uses": ["Becoming.DescriptionComplexity.chaitin_limit", "Becoming.DescriptionComplexity.word'_overhead", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.DescriptionComplexity.computes_unique", "uses": ["Becoming.DescriptionComplexity.more_fuel"]}
+{"name": "Becoming.DescriptionComplexity.double_lt", "uses": ["Becoming.Naturals.two_mul"]}
+{"name": "Becoming.DescriptionComplexity.few_described", "uses": ["Becoming.DescriptionComplexity.computes_unique", "Becoming.DescriptionComplexity.size_le_iff", "Becoming.Kernel.FiniteCounting.upto_length", "Becoming.Undecided.mem_upto", "Becoming.length_le_of_matched"]}
+{"name": "Becoming.DescriptionComplexity.half_double", "uses": []}
+{"name": "Becoming.DescriptionComplexity.half_odd", "uses": ["Becoming.DescriptionComplexity.half_double"]}
+{"name": "Becoming.DescriptionComplexity.input_by_value_no_overhead", "uses": ["Becoming.DescriptionComplexity.room_of_ge", "Becoming.DescriptionComplexity.size_word"]}
+{"name": "Becoming.DescriptionComplexity.invariance", "uses": []}
+{"name": "Becoming.DescriptionComplexity.invariance_fails_when_input_charged_by_value", "uses": ["Becoming.DescriptionComplexity.input_by_value_no_overhead", "Becoming.DescriptionComplexity.room_of_ge", "Becoming.DescriptionComplexity.size_le_iff", "Becoming.DescriptionComplexity.wallRun_mono", "Becoming.DescriptionComplexity.wall_lower", "Becoming.DescriptionComplexity.wall_universal", "Becoming.Naturals.succ_ne_zero"]}
+{"name": "Becoming.DescriptionComplexity.lt_word", "uses": ["Becoming.Naturals.lt_two_pow"]}
+{"name": "Becoming.DescriptionComplexity.more_fuel", "uses": []}
+{"name": "Becoming.DescriptionComplexity.no_certifier_without_bound", "uses": ["Becoming.DescriptionComplexity.chaitin_limit"]}
+{"name": "Becoming.DescriptionComplexity.none_ne_some", "uses": []}
+{"name": "Becoming.DescriptionComplexity.not_all_described", "uses": ["Becoming.DescriptionComplexity.few_described", "Becoming.Kernel.FiniteCounting.upto_length", "Becoming.PacedStock.upto_distinct", "Becoming.PacedStock.upto_lt"]}
+{"name": "Becoming.DescriptionComplexity.ones_succ", "uses": ["Becoming.DescriptionComplexity.pow_two_succ"]}
+{"name": "Becoming.DescriptionComplexity.pow_two_succ", "uses": []}
+{"name": "Becoming.DescriptionComplexity.room_at", "uses": ["Becoming.DescriptionComplexity.pow_two_succ", "Becoming.DescriptionComplexity.size_le_iff", "Becoming.Naturals.lt_two_pow"]}
+{"name": "Becoming.DescriptionComplexity.room_of_ge", "uses": ["Becoming.DescriptionComplexity.room_of_ge_succ", "Becoming.DescriptionComplexity.size_le_iff", "Becoming.Naturals.lt_two_pow"]}
+{"name": "Becoming.DescriptionComplexity.room_of_ge_succ", "uses": ["Becoming.DescriptionComplexity.room_at", "Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.two_mul"]}
+{"name": "Becoming.DescriptionComplexity.runSwapped_mono", "uses": []}
+{"name": "Becoming.DescriptionComplexity.runSwapped_of", "uses": []}
+{"name": "Becoming.DescriptionComplexity.runSwapped_some", "uses": ["Becoming.DescriptionComplexity.none_ne_some"]}
+{"name": "Becoming.DescriptionComplexity.silent_where_room", "uses": []}
+{"name": "Becoming.DescriptionComplexity.sizeStep_cases", "uses": []}
+{"name": "Becoming.DescriptionComplexity.size_bounds", "uses": ["Becoming.DescriptionComplexity.pow_two_succ", "Becoming.DescriptionComplexity.sizeStep_cases", "Becoming.Naturals.two_mul", "Becoming.Naturals.two_pow_pos"]}
+{"name": "Becoming.DescriptionComplexity.size_le_iff", "uses": ["Becoming.DescriptionComplexity.double_lt", "Becoming.DescriptionComplexity.pow_two_succ", "Becoming.DescriptionComplexity.size_bounds"]}
+{"name": "Becoming.DescriptionComplexity.size_mono", "uses": ["Becoming.DescriptionComplexity.size_bounds", "Becoming.DescriptionComplexity.size_le_iff"]}
+{"name": "Becoming.DescriptionComplexity.size_succ_of_ge", "uses": ["Becoming.DescriptionComplexity.sizeStep_cases"]}
+{"name": "Becoming.DescriptionComplexity.size_succ_of_lt", "uses": ["Becoming.DescriptionComplexity.sizeStep_cases"]}
+{"name": "Becoming.DescriptionComplexity.size_word", "uses": ["Becoming.DescriptionComplexity.double_lt", "Becoming.DescriptionComplexity.pow_two_succ", "Becoming.DescriptionComplexity.size_bounds", "Becoming.DescriptionComplexity.size_le_iff", "Becoming.Naturals.mul_lt_mul_of_pos", "Becoming.Naturals.pow_add", "Becoming.Naturals.two_pow_pos"]}
+{"name": "Becoming.DescriptionComplexity.soundness_needed", "uses": ["Becoming.DescriptionComplexity.toy_describes"]}
+{"name": "Becoming.DescriptionComplexity.split_word", "uses": ["Becoming.DescriptionComplexity.half_double", "Becoming.DescriptionComplexity.half_odd", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.DescriptionComplexity.toyRun_mono", "uses": ["Becoming.DescriptionComplexity.none_ne_some"]}
+{"name": "Becoming.DescriptionComplexity.toy_describes", "uses": ["Becoming.DescriptionComplexity.invariance", "Becoming.DescriptionComplexity.toy_universal", "Becoming.DescriptionComplexity.word_overhead"]}
+{"name": "Becoming.DescriptionComplexity.toy_mono", "uses": ["Becoming.DescriptionComplexity.toyRun_mono"]}
+{"name": "Becoming.DescriptionComplexity.toy_universal", "uses": ["Becoming.DescriptionComplexity.lt_word", "Becoming.DescriptionComplexity.none_ne_some", "Becoming.DescriptionComplexity.split_word"]}
+{"name": "Becoming.DescriptionComplexity.wallRun_mono", "uses": ["Becoming.DescriptionComplexity.none_ne_some", "Becoming.DescriptionComplexity.runSwapped_mono"]}
+{"name": "Becoming.DescriptionComplexity.wall_lower", "uses": ["Becoming.DescriptionComplexity.lt_word", "Becoming.DescriptionComplexity.none_ne_some", "Becoming.DescriptionComplexity.runSwapped_some"]}
+{"name": "Becoming.DescriptionComplexity.wall_universal", "uses": ["Becoming.DescriptionComplexity.lt_word", "Becoming.DescriptionComplexity.none_ne_some", "Becoming.DescriptionComplexity.runSwapped_of", "Becoming.DescriptionComplexity.runSwapped_some", "Becoming.DescriptionComplexity.split_word"]}
+{"name": "Becoming.DescriptionComplexity.word'_overhead", "uses": ["Becoming.DescriptionComplexity.size_bounds", "Becoming.DescriptionComplexity.size_le_iff", "Becoming.DescriptionComplexity.size_mono", "Becoming.DescriptionComplexity.size_word", "Becoming.DescriptionComplexity.word'_succ", "Becoming.Naturals.pow_add", "Becoming.Naturals.two_mul"]}
+{"name": "Becoming.DescriptionComplexity.word'_succ", "uses": ["Becoming.DescriptionComplexity.ones_succ", "Becoming.add_mul_split", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.DescriptionComplexity.word_overhead", "uses": ["Becoming.DescriptionComplexity.size_word"]}

@@ -32,7 +32,7 @@
   ],
   "does_not_show": [
     {
-      "en": "Sperner's lemma in two or more dimensions, an odd number of fully labelled cells, and Brouwer's fixed point through it.",
+      "en": "Sperner's lemma in two or more dimensions, an odd number of fully labelled cells, and Brouwer's fixed point through it. In part, and by another route, in the record a-grid-map-nearly-fixes-some-point: a map of the grid square that changes each coordinate of the image by at most one along a step moves some point by at most one in each coordinate, by a winding argument and not through Sperner's lemma; not over the reals, and not above two dimensions.",
       "kind": "scope"
     },
     {
@@ -112,7 +112,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
       "declarations": []
     }
   ],
@@ -134,6 +134,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/equilibria/record-draft-sperner-on-a-line.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP2, at row MP's owner's yes): the not-shown item on two dimensions and Brouwer's fixed point now says that row MP2's GridFixedPoint answers it in part (record a-grid-map-nearly-fixes-some-point). Nothing else in the record changed. AI-written."
     }
   ],
   "text_versions": []
