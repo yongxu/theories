@@ -197,6 +197,23 @@ The random sample above reached 6 of the 48 links on the page Ren reads (`evalua
 
 *The rule above, from its heading to here, has sha256 `edb2f15a71661ecafe3dbe4efad04dfed10c9e6a4bfbac9af281836f46c65f9f`.*
 
+## The second reader, round 2 (frozen 30 November 2026, before any link of round 2 is read)
+
+Round 1's verdicts were shown to the passes' owners, who revised their links with them in view, and the store's relations were then defined (`registry.json`, `relation_meanings` and `relation_tests`, at `2fabada68`). Round 2 asks whether, under the definitions, a reader who has seen neither the links nor round 1 gives the relations the owners give.
+
+- **Who reads:** one reader that wrote none of the links and has seen neither round 1's packets and verdicts nor the owners' revisions. It is a fresh agent session, given only this rule, the definitions and the packets. For each sampled link it reads:
+  - the saying: its text, its text at the citation, or its rendering;
+  - the law the link names: a result record's title, statement, laws and `does_not_show`; for a link to a wisdom node, the records under `cases`; for one of row DT's themes, the law's paragraph on row DT's page, without its closing sentence about a saying.
+
+  It does not read the link's relation, part or note.
+- **Population:** a pass enters round 2 when its owner says it has been re-read under the definitions. Its population is every link of the pass as it stands at that commit, which the round's `read.json` names.
+- **Sample, per pass:** n = the larger of 25 and a tenth of the pass's links, rounded up, capped at its total. Links are drawn uniformly without replacement, over the links sorted by (saying, wisdom), by Python's `random.Random` seeded with the integer of the first 8 bytes of sha256 of `r-ws-round-2|` followed by the pass id. Each pass's draw stands alone, so no pass's sample depends on another's or on the order in which passes become ready. Every relation the pass uses appears at least twice where it has two; a missing one is added by the same generator.
+- **The reader's answer, per link:** its relation, or `cannot-judge` with the reason; the step of `relation_tests` that decided it; and one sentence of reason.
+- **Verdict and pass:** as in round 1. A verdict is `agree`, `near` (agreement against scope, or divergence against contrary-reading), `disagree` or `cannot-judge`. A pass passes when, of the links judged, at least 85% are `agree` or `near` and at least 60% are `agree`, and `cannot-judge` is at most 20% of the sample.
+- **Where the verdicts go:** `theories/becoming/results/wisdom/checks/r-ws-second-reader-round-2-2026-11-30.jsonl`, each line with `"round": 2`, and a `read.json` beside it. Where a link was read in both rounds, the page shows round 2's verdict. The reader writes nothing else.
+
+*The rule above, from its heading to here, has sha256 `08a5641912630cab3ed8e988ee1058cea34bee93848b47a5d42efb3f3d5525cc`. It is not edited after the reader starts; a change is a new rule with a new hash, said before reading.*
+
 ## The night's lessons, kept as checks
 
 Ren, 30 November, 01:04 WIB: "Oh, let's just pick the long horizon. Best choices for the whole wisdom to have is best representation, right? So, and we improve as we learn, and then we make less or not make the same mistakes." A lesson kept only in prose is met by the next session too late. So each lesson of 29–30 November has a check or a tool that enforces it:
