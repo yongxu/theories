@@ -202,6 +202,12 @@ theorem le_total_of_mem {q : α → Nat} {a : α} : ∀ {as : List α}, a ∈ as
 theorem count_le (q : α → Nat) (as : List α) : count as q ≤ total as q :=
   total_le as fun a _ => sign_le (q a)
 
+/-- A quantity is positive at no more members of a list than the list has. -/
+theorem count_le_length (q : α → Nat) : ∀ as : List α, count as q ≤ as.length
+  | [] => Nat.le_refl 0
+  | a :: as => Nat.le_trans (Nat.add_le_add (sign_le_one (q a)) (count_le_length q as))
+      (Nat.le_of_eq (Nat.add_comm 1 as.length))
+
 /-- A quantity positive at no member totals zero. -/
 theorem total_zero_of_count {q : α → Nat} : ∀ as : List α, count as q = 0 → total as q = 0
   | [], _ => rfl
@@ -764,6 +770,14 @@ theorem More.renewers_unbounded {cs : List C} {g : Nat} (balances : L.Balances W
     (capacity : L.Capacity cs g) (more : L.More cs) (M T₀ : Nat) :
     ¬ ∀ t, T₀ ≤ t → L.renewers cs t ≤ M :=
   more.renewers_unbounded_from (fun t _ => balances.on cs t) capacity M
+
+/-- **A flow with boundedly many formations taking part is never more without end**: its takers are at
+most the formations taking part (`count_le_length`). -/
+theorem not_more_of_bounded {n : Nat} (bounded : ∀ t, (L.present t).length ≤ n) (cs : List C) :
+    ¬ L.More cs :=
+  fun more => match more (n + 1) with
+    | ⟨T, many⟩ => Nat.not_succ_le_self n
+        (Nat.le_trans (many T (Nat.le_refl T)) (Nat.le_trans (count_le_length _ _) (bounded T)))
 
 end Flow
 

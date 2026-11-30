@@ -694,7 +694,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
       "role": "proof",
-      "sha256": "e4f22b83d925f519aca5ef10e3df01aa53899696b1c642150181b97130c11334"
+      "sha256": "bb2fd28d2f02926d8b41d6a366828bbb246c7032edc053801d7a6db3736a2f33"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",

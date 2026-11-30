@@ -455,7 +455,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "sha256": "b60619ed3b71d4f2e22e1cad37dcfafbecda906360890c691bf731b5ec32c7a0",
       "declarations": [
         "Becoming.between_of_mem_steps",
         "Becoming.balance_over_stretch_on"

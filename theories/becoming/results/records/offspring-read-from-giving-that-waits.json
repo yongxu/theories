@@ -516,7 +516,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
       "role": "proof",
-      "sha256": "3e88ad9f714b60ef56bdec298d89aa8b843c4d225f07993ee39f022af3016e05",
+      "sha256": "2b48235a0b7706a6acef1161bfdfbf6eaed42430ce2e1085aa71986642429764",
       "declarations": [
         "Becoming.total_replicate"
       ]

@@ -48,7 +48,8 @@ their consumers' stay arithmetic, since each needs only the count.
 
 * **Closure.** `«所闭» R x y` is exactly `x = y ∨ «及» R x y` (`«所闭当且仅当同一或及»`): the least
   closed region holding `x` is `x` itself with what `x` reaches. It is reflexive, transitive, holds
-  every step, is carried along any map that carries the steps (`«保之所闭»`), so grows with the relation,
+  every step, is carried along any map that carries the steps into the closure (`«保之所闭»`), so grows
+  with the relation,
   is symmetric for a symmetric relation, read under the converse
   is the closure read backward (`«所闭之逆»`), is itself closed, and nothing within it bears the
   relation beyond it (`«所闭之界»`). Nothing in a region goes out of it along a relation (`«不出»`)
@@ -254,19 +255,23 @@ theorem «缘在所闭» {R : «际» α} {x y : α} (h : R x y) : «所闭» R 
 theorem «所闭之闭» (R : «际» α) (x : α) : «闭» R («所闭» R x) :=
   fun _ _ within related => «所闭之传递» within («缘在所闭» related)
 
-/-- **A map carrying steps carries closure (保之所闭):** where `φ` takes each step of `R` to a step of
-`S`, it takes `«所闭» R x y` to `«所闭» S (φ x) (φ y)`: each region closed under `S` pulls back along
-`φ` to a region closed under `R`. The closure's counterpart of `«保之及»`; with `φ` the identity it is
-`«所闭之单调»`. -/
+/-- **A map carrying steps into closure carries closure (保之所闭):** where `φ` takes each step of
+`R` into `S`'s closure, it takes `«所闭» R x y` to `«所闭» S (φ x) (φ y)`: each region closed under `S`
+pulls back along `φ` to a region closed under `R`. Where `φ` takes steps to steps (through
+`«缘在所闭»`) it is the closure's counterpart of `«保之及»`; along the identity it is `«所闭之单调»`. Its
+other calls: a correspondence's closure (`«所闭之对应»`), the feeding closure read with time
+(`withinFeeding_of_upTo`), the closure in time (`WithinTime.withinReach`), chains of shared conditions
+(`WhatLasts.shared_given_join`, `WhatLasts.wholes_shared_needs_join`) and the feeding closure of
+wholes (`Flow.wholes_withinFeeding`, `Flow.wholesNet_withinFeeding`). -/
 theorem «保之所闭» {β : Type v} {R : «际» α} {S : «际» β} (φ : α → β)
-    (keeps : ∀ x y, R x y → S (φ x) (φ y)) {x y : α} (within : «所闭» R x y) :
+    (keeps : ∀ x y, R x y → «所闭» S (φ x) (φ y)) {x y : α} (within : «所闭» R x y) :
     «所闭» S (φ x) (φ y) :=
   fun P closed holds => within (fun z => P (φ z))
-    (fun a b inside related => closed (φ a) (φ b) inside (keeps a b related)) holds
+    (fun a b inside related => keeps a b related P closed inside) holds
 
 /-- A larger relation has a larger closure: `«保之所闭»` along the identity. -/
 theorem «所闭之单调» {R S : «际» α} (h : «则» R S) : «则» («所闭» R) («所闭» S) :=
-  fun _ _ within => «保之所闭» (fun x => x) h within
+  fun _ _ within => «保之所闭» (fun x => x) (fun a b related => «缘在所闭» (h a b related)) within
 
 /-- Under a symmetric relation the closure is symmetric. -/
 theorem «所闭之对称» {R : «际» α} (h : «则» R («逆» R)) : «则» («所闭» R) («逆» («所闭» R)) :=

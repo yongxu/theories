@@ -424,7 +424,7 @@
         "Becoming.ownClosure_unrestricted_iff_of_onto",
         "Becoming.ownClosure_unrestricted_iff_of_returning"
       ],
-      "sha256": "baa55032382d30650508ba7ab44ce260ce50462e304494b44a002cf2acd7f799"
+      "sha256": "a5d64f8efe39394a48cfdf553489968ce74fb3135e3da9d38b98a2bd94a10287"
     },
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",

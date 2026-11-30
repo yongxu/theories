@@ -75,8 +75,8 @@
       ]
     },
     {
-      "en": "Kinds join as members do. Over wholes listed without repeats holding every formation taking part and every listed member, chains of shared needs join the members' wholes, kinds among them, read either way in their own summed flow; read as two kinds, two pairs every two of whose members share a need are joined so and are not one piece read forward.",
-      "zh": "类之相连如成员。整体不重复列出且含每个参与的形成与每个列出成员时，共享需要之链使成员所在的整体（类亦在其中）在其自身汇总之流中双向相连；读作两类时，每两个成员都共享某项需要的两对如此相连，而在顺向读法下不合一。",
+      "en": "Kinds join as members do. Over wholes listed without repeats holding every formation taking part and every listed member, chains of shared needs join the members' wholes, kinds among them, read either way in their own summed flow; read as two kinds under any reading of their need, two pairs every two of whose members share a need are joined so and are not one piece read forward.",
+      "zh": "类之相连如成员。整体不重复列出且含每个参与的形成与每个列出成员时，共享需要之链使成员所在的整体（类亦在其中）在其自身汇总之流中双向相连；在任何需量读法下读作两类时，每两个成员都共享某项需要的两对如此相连，而在顺向读法下不合一。",
       "declarations": [
         "Becoming.WhatLasts.wholes_shared_needs_join",
         "Becoming.WhatLasts.kinds_joined_not_forward",
@@ -88,6 +88,10 @@
     {
       "en": "Natural-number amounts and discrete steps; closure under feeding; every member requires the shared condition at every step of the stretch; balance and positive total uptake (by whatever takes part) on it over the stretch, across which it falls by less than the stretch's length; the list has a member.",
       "zh": "自然数数量与离散的步；供给下闭合；每个成员在区间每一步都需要共享条件；该条件在区间内平衡，且参与者的总汲取为正，其下降少于区间长度；列表有成员。"
+    },
+    {
+      "en": "For the wholes' form: wholes listed without repeats, holding every formation taking part and every listed member; the members' own closure under feeding is not needed.",
+      "zh": "就整体形式而言：整体不重复列出，含每个参与的形成与每个列出成员；无需成员自身在供给下闭合。"
     }
   ],
   "does_not_show": [
@@ -140,8 +144,8 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds compiled Becoming.GrammarLaws and Becoming.WhatLasts (148 theorems) with the modules they import, all with empty axiom lists and no warnings; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads, two of row EV26's work among them, are folded in; row EV27's reads follow. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.GrammarLaws 与 Becoming.WhatLasts（148 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。独立审读（其中两次审读 EV26 的工作）已采纳；EV27 的审读随后。回执与源码绑定留待下一班列车。"
+    "en": "Scratch builds compiled Becoming.GrammarLaws and Becoming.WhatLasts (150 theorems) with the modules they import, all with empty axiom lists and no warnings; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads, two of row EV26's work and one of row EV27's among them, are folded in. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.GrammarLaws 与 Becoming.WhatLasts（150 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。独立审读（其中两次审读 EV26、一次审读 EV27 的工作）已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
     "en": "Whether a condition on who gives to shared needs, weaker than every linked member giving, suffices for one piece read forward.",
@@ -201,7 +205,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "9871b227bc185c1edcac8efa09c2f48009d5b69e61e9802d79789c47c7794848",
+      "sha256": "d9f39723c020e34ba16d11f91d29eea208966e3de67a9a676b288a58d5c34da8",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin.common_feeder",
         "Becoming.WhatLasts.GivenFromWithin.fedFrom",
@@ -244,7 +248,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
       "role": "proof",
-      "sha256": "e4f22b83d925f519aca5ef10e3df01aa53899696b1c642150181b97130c11334",
+      "sha256": "bb2fd28d2f02926d8b41d6a366828bbb246c7032edc053801d7a6db3736a2f33",
       "declarations": [
         "Becoming.«保之所闭»"
       ]

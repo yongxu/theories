@@ -211,7 +211,7 @@
         "Becoming.Weighting.weighed_tilted_toward",
         "Becoming.Weighting.weighed_zero_of_size"
       ],
-      "sha256": "baa55032382d30650508ba7ab44ce260ce50462e304494b44a002cf2acd7f799"
+      "sha256": "a5d64f8efe39394a48cfdf553489968ce74fb3135e3da9d38b98a2bd94a10287"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -236,7 +236,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "sha256": "b60619ed3b71d4f2e22e1cad37dcfafbecda906360890c691bf731b5ec32c7a0",
       "declarations": [
         "Becoming.Naturals.mul_right_comm"
       ]

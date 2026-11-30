@@ -187,7 +187,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "sha256": "b60619ed3b71d4f2e22e1cad37dcfafbecda906360890c691bf731b5ec32c7a0",
       "declarations": [
         "Becoming.total_congr",
         "Becoming.total_pos"
@@ -196,7 +196,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
       "role": "proof",
-      "sha256": "3e88ad9f714b60ef56bdec298d89aa8b843c4d225f07993ee39f022af3016e05",
+      "sha256": "2b48235a0b7706a6acef1161bfdfbf6eaed42430ce2e1085aa71986642429764",
       "declarations": [
         "Becoming.total_add",
         "Becoming.total_pos_of_mem"
