@@ -11,7 +11,8 @@ g:h. Multiplying these weights within and across rounds makes the draws independ
 Two pardons and no errors restore mutual giving from every start. From mutual withholding this
 is the only one-round route. It weighs U = (q*g)^2 of B = ((p+q)*(g+h))^2. When B is positive,
 U/B bounds the endpoint share from below at every positive time and is positive exactly when
-q > 0 and g > 0. Courses missing mutual giving at every round through n weigh at most (B-U)^n.
+q > 0 and g > 0. The same condition decides positivity of U (`restoring_weight_pos`)
+and of the endpoint mass bound U·Bⁿ for every n (`endpoint_floor_pos`). Courses missing mutual giving at every round through n weigh at most (B-U)^n.
 These counts use the product, independent-course and inclusion theorems of ConditionalWeights
 and Weighted by proof.
 
@@ -187,14 +188,18 @@ theorem restoring_weight_pos (q g : Nat) : 0 < U q g ↔ 0 < q ∧ 0 < g :=
     (fun ⟨cleanPos, pardonPos⟩ => Nat.pow_pos (Nat.mul_pos cleanPos pardonPos))
 
 /-- Positivity of the lower bound in `endpoint_floor` at every positive horizon. -/
-theorem endpoint_floor_pos (p q g h n : Nat) (totalPos : 0 < B p q g h) :
+theorem endpoint_floor_pos (p q g h n : Nat) :
     0 < U q g * B p q g h ^ n ↔ 0 < q ∧ 0 < g :=
   Iff.intro (fun pos => (restoring_weight_pos q g).mp (by
     rcases Nat.eq_zero_or_pos (U q g) with zero | positive
     · rw [zero, Nat.zero_mul] at pos
       exact False.elim (Nat.lt_irrefl 0 pos)
     · exact positive))
-    (fun both => Nat.mul_pos ((restoring_weight_pos q g).mpr both) (Nat.pow_pos totalPos))
+    (fun both => by
+      have totalPos : 0 < B p q g h := Nat.pow_pos (Nat.mul_pos
+        (Nat.lt_of_lt_of_le both.1 (Nat.le_add_left q p))
+        (Nat.lt_of_lt_of_le both.2 (Nat.le_add_right g h)))
+      exact Nat.mul_pos ((restoring_weight_pos q g).mpr both) (Nat.pow_pos totalPos))
 
 def missed (r : Round) := !decide (step DD r.1 r.2 = CC)
 

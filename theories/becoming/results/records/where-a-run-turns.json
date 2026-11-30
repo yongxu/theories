@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T20:12:45+00:00",
+  "reviewed_at_utc": "2026-11-30T20:30:24+00:00",
   "statement": {
     "en": "A step keeping a relation holds it at each step of a run that starts in it; where a run turns, two states in order on it show the step breaking it, on a regime giving falling as more is left. A step reversing the order on a band it keeps ends every run from within at rest or period two.",
     "zh": "保持一个关系的步，使从此关系出发的运行每一步皆处于此关系；运行转向之处，运行上两个有序之态显出步破坏此关系，在体制上即所剩愈多而所给愈少。在其所保之带上反序之步，使带内出发的每个运行终于静止或二周期。"
@@ -55,13 +55,14 @@
       ]
     },
     {
-      "en": "If g keeps the natural levels 0 through hi in the band and strictly reverses their order, then g(x) + x = hi and g(g(x)) = x throughout. There is at most one fixed level. Every run starting off a fixed level moves at every step and returns two steps later, beginning at step zero. Each moving pair straddles any fixed level. At hi = 2 the step x ↦ 2 − x fixes 1 and the run from 0 is 0 at every even time and 2 at every odd time.",
-      "zh": "自然数带 0 至 hi 上，若 g 保持带内且严格反序，则带内处处有 g(x) + x = hi 和 g(g(x)) = x，至多有一个不动水平。从非不动水平出发，自第零步起每步都动，两步即返。若有不动水平，每对相邻的变动水平分居其两侧。取 hi = 2，步 x ↦ 2 − x 固定 1，从 0 出发逢偶数步在 0，逢奇数步在 2。",
+      "en": "If g keeps the natural levels 0 through hi in the band and strictly reverses their order, then g(x) + x = hi and g(g(x)) = x throughout. There is at most one fixed level in the band. Every run starting in the band off a fixed level moves at every step and returns two steps later, beginning at step zero. From a start x in the band the even-time level is x and the odd-time level is g(x). Each nonfixed band level and its image straddle any fixed level in the band. At hi = 2 the step x ↦ 2 − x fixes 1 and the run from 0 is 0 at every even time and 2 at every odd time.",
+      "zh": "自然数带 0 至 hi 上，若 g 保持带内且严格反序，则带内处处有 g(x) + x = hi 和 g(g(x)) = x，带内至多有一个不动水平。从带内非不动水平出发，自第零步起每步都动，两步即返。从带内水平 x 出发，偶数步的水平为 x，奇数步为 g(x)。若带内有不动水平，则带内每个非不动水平与其像分居其两侧。取 hi = 2，步 x ↦ 2 − x 固定 1，从 0 出发逢偶数步在 0，逢奇数步在 2。",
       "declarations": [
         "Becoming.TurnsBothWays.StrictReversal.reflection",
         "Becoming.TurnsBothWays.StrictReversal.involution",
         "Becoming.TurnsBothWays.StrictReversal.fixed_unique",
         "Becoming.TurnsBothWays.StrictReversal.alternates",
+        "Becoming.TurnsBothWays.StrictReversal.orbit_even_odd",
         "Becoming.TurnsBothWays.StrictReversal.crosses_fixed",
         "Becoming.TurnsBothWays.StrictReversal.three_levels"
       ]
@@ -82,6 +83,14 @@
     {
       "en": "No axiom. A determined law's run on one carrier; for the first law any relation the step keeps and a start whose first step stands in it, for the second a relation decided on every pair, for the rest natural-number levels; on the regime the draw taken first, what is left being x - H in natural subtraction; for period two a start within a band up to hi that the step keeps and on which it reverses the order.",
       "zh": "不加公理。一个载体上定律的运行；首律要求步所保持的任一关系、且起点的第一步处于其中，次律要求关系对每对皆可判定，其余为带其序的自然数水平；体制中先汲取，所剩为自然数减法 x - H；二周期要求起点在步所保持、且在其上反序的至 hi 之带内。"
+    },
+    {
+      "en": "For strict reversal, g maps 0 through hi into the same band and a < b ≤ hi implies g(b) < g(a). The run starts at x ≤ hi. It moves at every step if g(x) ≠ x.",
+      "zh": "严格反序要求 g 将 0 至 hi 的水平映回带内，且 a < b ≤ hi 时有 g(b) < g(a)。起点满足 x ≤ hi；若 g(x) ≠ x，则每一步都动。"
+    },
+    {
+      "en": "For the fall-then-rise witness, the first step does not raise the level and the level at n+1 strictly exceeds the level at n. In the regime case the same draw H is taken at each step before giving.",
+      "zh": "先降后升的见证要求第一步未升，且第 n+1 步的水平严格高于第 n 步。体制情形中，每一步都先抽取固定量 H，再给予补给。"
     }
   ],
   "does_not_show": [
@@ -226,6 +235,7 @@
         "Becoming.TurnsBothWays.StrictReversal.involution",
         "Becoming.TurnsBothWays.StrictReversal.fixed_unique",
         "Becoming.TurnsBothWays.StrictReversal.alternates",
+        "Becoming.TurnsBothWays.StrictReversal.orbit_even_odd",
         "Becoming.TurnsBothWays.StrictReversal.crosses_fixed",
         "Becoming.TurnsBothWays.StrictReversal.three_levels"
       ]
@@ -302,6 +312,9 @@
     },
     {
       "en": "1 December 2026, row WDL. Added the fall-then-rise witnesses and the strict reversal law with its three-level example."
+    },
+    {
+      "en": "1 December 2026, WDL reader revision. Restricted the oscillating run and fixed-level statements to the band, stated the even and odd values, and made both turn hypotheses explicit."
     }
   ]
 }

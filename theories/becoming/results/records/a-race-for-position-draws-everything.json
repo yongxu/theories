@@ -8,10 +8,10 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T20:12:45+00:00",
+  "reviewed_at_utc": "2026-11-30T20:30:24+00:00",
   "statement": {
-    "en": "With at least two drawers acting in turn, if what stands from nothing is least, every profile perfect for position draws everything before the horizon. In the two-step Stopping example a perfect profile exists in which the second drawer keeps one whenever first given a positive amount.",
-    "zh": "至少两个抽取者轮流行动，若无中所立者最少，则每个为位次完美的组合在视野内每一步都全部抽取。在两步的 Stopping 例中，存在一个完美组合，第二个抽取者第一步只要得到正量就留下一个单位。"
+    "en": "With at least two drawers acting in turn, if what stands from nothing is least, every profile perfect for position draws everything before the horizon. In the two-drawer, two-step Stopping example, every perfect profile has the second drawer keep the unit when first offered one. There is a perfect profile in which the second drawer keeps one from every positive first offer.",
+    "zh": "至少两个抽取者轮流行动，若无中所立者最少，则每个为位次完美的组合在视野内每一步都全部抽取。在两个抽取者、两步的 Stopping 例中，每个完美组合都使第二个抽取者在首步得到一个单位时留下这一个单位。又存在一个完美组合，第二个抽取者首步只要得到正量就留下一个单位。"
   },
   "laws": [
     {
@@ -70,12 +70,12 @@
       ]
     },
     {
-      "en": "In Stopping with two drawers and two steps, the first drawer takes everything at both steps. The second takes everything at the last step and leaves min(1,a) from any amount a offered at the first. This profile is perfect for position, including when a ≥ 2 and the second drawer keeps one.",
-      "zh": "在 Stopping 的两个抽取者、两步例中，第一个抽取者两步均取尽。第二个抽取者在末步取尽，在首步得到任意数量 a 时留下 min(1,a)。此组合为位次完美，故即使 a ≥ 2，第二个抽取者也留下一个单位。",
+      "en": "In Stopping with two drawers and two steps, the first drawer takes everything at both steps. The second takes everything at the last step and leaves min(1,a) from any amount a offered at the first. This profile is perfect for position. By its rule the second drawer keeps one even when a ≥ 2.",
+      "zh": "在 Stopping 的两个抽取者、两步例中，第一个抽取者两步均取尽。第二个抽取者在末步取尽，在首步得到任意数量 a 时留下 min(1,a)。此组合为位次完美。按此规则，即使 a ≥ 2，第二个抽取者也留下一个单位。",
       "declarations": [
-        "Becoming.TurnsBothWays.Stopping.profile",
-        "Becoming.TurnsBothWays.Stopping.profile_perfect",
-        "Becoming.TurnsBothWays.Stopping.keeps_one"
+        "Becoming.PerfectStopping.profile",
+        "Becoming.PerfectStopping.profile_perfect",
+        "Becoming.PerfectStopping.keeps_one"
       ]
     }
   ],
@@ -220,12 +220,12 @@
       "sha256": "801d29736a67670f98698675593f2d8f702e007da7c64a0db50aadd987a24aed"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectStopping.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.TurnsBothWays.Stopping.profile",
-        "Becoming.TurnsBothWays.Stopping.profile_perfect",
-        "Becoming.TurnsBothWays.Stopping.keeps_one"
+        "Becoming.PerfectStopping.profile",
+        "Becoming.PerfectStopping.profile_perfect",
+        "Becoming.PerfectStopping.keeps_one"
       ]
     },
     {
@@ -265,6 +265,9 @@
     },
     {
       "en": "1 December 2026, row WDL. Constructed a perfect profile for the particular Stopping world. The summary now gives that scope."
+    },
+    {
+      "en": "1 December 2026, WDL reader revision. Restored the universal one-unit result beside the constructed profile and moved its proof reference to PerfectStopping."
     }
   ]
 }

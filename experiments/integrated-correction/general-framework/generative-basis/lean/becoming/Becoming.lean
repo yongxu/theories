@@ -537,6 +537,7 @@ import Becoming.WebEnsembles
 import Becoming.OpenGames
 import Becoming.OpenGamesOneShot
 import Becoming.PerfectInTurn
+import Becoming.PerfectStopping
 import Becoming.RobustReading
 import Becoming.ShortDescriptions
 import Becoming.LinearGluing
@@ -4590,7 +4591,9 @@ tagged instance or application.
   step neither keeps nor reverses the order (`ThreeCycle`). A leaf; the laws on levels are laws of
   scalar steps, ranking no courses; none new as mathematics.
 * `Becoming.TurnsBothWays` (L1, through `Becoming.RunTurns`) proves strict reflection on a
-  finite band, the fall-then-rise turn witnesses and a perfect two-drawer stopping profile.
+  finite band and identifies the levels and remainders at a fall followed by a rise.
+* `Becoming.PerfectStopping` (L1, through `Becoming.Optimum`) constructs a perfect
+  two-drawer profile for position in the Stopping example.
 * `Becoming.BandRest` (L1, through `Becoming.Lasting`, `Becoming.LastChange` and `Becoming.Optimum`):
   rest on a band. A step that keeps a relation never turns a run that starts in it
   (`keeps_one_way`, R1: the closure law on the region where the step stands in the relation, by

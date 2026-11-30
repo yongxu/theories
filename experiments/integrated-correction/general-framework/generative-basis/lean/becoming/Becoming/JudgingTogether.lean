@@ -13,12 +13,17 @@ judges, `errorMass` counts the weight having at least `k+1` errors. The whole we
 `(p+q)^(2*k+1)`; a share is read when the whole is positive.
 
 Adding two judges can reverse a verdict only across the two middle counts. Those counts have
-equal multiplicity. Their balance (`jury_balance`) holds for all weights. With both weights
-positive, the side already ahead gains share. For `q ≤ p`, `jury_step` gives the exact error
-reduction, `jury_vs_one` bounds the error by one judge's, and `jury_tail` bounds the error
-mass by `2*q*(4*p*q)^k`. Each added pair strictly lowers the error share for `0 < q < p`
-(`jury_improves`). For `q < p` the share tends to zero (`jury_vanishes`). At equal positive
-weights it stays at one half at every odd size (`fair_stays_half`).
+equal multiplicity. Their balance (`jury_balance`) holds for all weights. Each added pair
+strictly lowers the error share for `0 < q < p` (`jury_improves`) and strictly raises it
+for `0 < p < q` (`jury_worsens`). For `q ≤ p`, `jury_step` gives the exact error reduction,
+`jury_vs_one` bounds the error by one judge's, and `jury_tail` bounds the error mass
+by `2*q*(4*p*q)^k`. Exchanging the weights complements the error mass (`jury_complement`).
+The error share tends to zero for `q < p` (`jury_vanishes`) and to one for `p < q`
+(`jury_error_tends_to_one`). At equal positive weights it stays at one half at every
+odd size (`fair_stays_half`). The two unanimous courses (`unanimous_course`) give lower
+bounds on error and correct mass (`unanimous_error_le`, `unanimous_correct_le`). Each verdict
+has positive mass exactly when its vote weight is positive (`jury_error_pos_iff`,
+`jury_correct_pos_iff`).
 
 By proof the counts use Typicality's course extension, product weights and exponential tilt,
 Loops' Pascal counts, and the outgrowth of powers. On any weighted list of worlds, the

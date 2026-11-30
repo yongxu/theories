@@ -23,6 +23,10 @@ total); Breiman's almost-sure optimality is a separate claim. The benchmark is t
 proportional (Kelly) allocation p/S, q/S at every p, q; for q <= p it is the up stake (p-q)/S.
 A geometric block below holding takes wealth below every fixed positive fraction of
 its start on a share tending to one, even when the arithmetic mean grows.
+If both factors reach the holding factor, every course keeps up (`above_holding`).
+Repeated down moves have product dⁿ (`all_down_weight`), giving a supported loss at
+every positive horizon when d < c and q > 0 (`all_down_below`). For ordered factors
+and positive down weight this decides the every-course bound (`all_above_holding_iff`).
 
 The mean calls the product and total laws of Typicality. The course comparison calls its
 frequency bound and the outgrowth of powers. Kelly calls the two-part allocation bound.

@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T20:12:45+00:00",
+  "reviewed_at_utc": "2026-11-30T20:30:24+00:00",
   "statement": {
     "en": "Two pardons and two clean deliveries restore mutual giving from every start. Under independent draws of positive total weight, their share is a floor at every positive time, exact in one round from mutual withholding and positive exactly when clean delivery and pardon both have positive weight."
   },
@@ -27,14 +27,14 @@
       ]
     },
     {
-      "en": "From any start at least U·Bⁿ ends in mutual giving at round n+1, and at most (B−U)ⁿ misses it throughout rounds one to n. U is positive exactly when q and g are both positive. For B > 0 the same equivalence holds for U·Bⁿ at every n, giving a positive endpoint share floor U/B.",
+      "en": "From any start at least U·Bⁿ ends in mutual giving at round n+1, and at most (B−U)ⁿ misses it throughout rounds one to n. U is positive exactly when q and g are both positive. At every n the same equivalence holds for U·Bⁿ, so for B > 0 the endpoint share floor U/B is positive exactly when q > 0 and g > 0.",
       "declarations": [
         "Becoming.PairForgiveness.endpoint_floor",
         "Becoming.PairForgiveness.miss_return",
         "Becoming.PairForgiveness.restoring_weight_pos",
         "Becoming.PairForgiveness.endpoint_floor_pos"
       ],
-      "zh": "从任何起点出发，第 n+1 轮终点互予的权重至少为 U·Bⁿ，前 n 轮始终未互予的权重至多为 (B−U)ⁿ。U 为正当且仅当 q 与 g 均为正。若 B > 0，则对每个 n，U·Bⁿ 为正也恰在此条件下，故终点份额的下界 U/B 此时为正。"
+      "zh": "从任何起点出发，第 n+1 轮终点互予的权重至少为 U·Bⁿ，前 n 轮始终未互予的权重至多为 (B−U)ⁿ。U 为正当且仅当 q 与 g 均为正。对任意 n，U·Bⁿ 为正也恰在此条件下。因此当 B > 0 时，终点份额的下界 U/B 为正当且仅当 q > 0 且 g > 0。"
     },
     {
       "en": "At g=0 every supported round agrees with strict answering on the last actions, so mutual giving requires previous mutual giving and two clean deliveries. Its n-round endpoint weight is (qh)^(2n) from mutual giving and zero from every other start.",
@@ -214,6 +214,9 @@
     },
     {
       "en": "1 December 2026, row WDL. Added the two positivity equivalences and moved four proved course and support statements into the laws."
+    },
+    {
+      "en": "1 December 2026, WDL reader revision. The mass-floor equivalence holds for all weights. The share floor uses a positive denominator and is positive exactly when clean delivery and pardon both have positive weight."
     }
   ]
 }

@@ -5631,7 +5631,7 @@
     "Becoming.TurnsBothWays": {
       "region": "map",
       "base": "general",
-      "note": "strict reversal on a finite band, fall-then-rise turn witnesses and a perfect two-drawer stopping profile (WDL)"
+      "note": "strict reversal on a finite band and fall-then-rise turn witnesses (WDL)"
     },
     "Becoming.BandRest": {
       "region": "map",
@@ -6438,6 +6438,11 @@
       "region": "collective",
       "base": "general",
       "note": "drawers in turn: revision forgets its start; a perfect profile exists exactly where every floor is at most what is given (row MP open-games, 05)"
+    },
+    "Becoming.PerfectStopping": {
+      "region": "collective",
+      "base": "general",
+      "note": "a perfect profile for position in the two-drawer, two-step Stopping world (WDL)"
     },
     "Becoming.RobustReading": {
       "region": "knowing",

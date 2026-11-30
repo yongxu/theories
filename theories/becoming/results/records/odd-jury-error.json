@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T20:12:45+00:00",
+  "reviewed_at_utc": "2026-11-30T20:30:24+00:00",
   "statement": {
     "en": "With independent votes of equal competence on a binary question, an odd majority’s error share tends to zero when each judge is more often right than wrong. If every later vote copies the first, any nonempty majority has the first judge’s error share."
   },
@@ -32,7 +32,7 @@
     },
     {
       "en": "For 0 < q < p, E(k+1) < (p+q)²E(k). For 0 < p < q the inequality reverses. Each added pair therefore increases the majority share of the more heavily weighted verdict. At weights (1,2), error rises from 2/3 to 20/27.",
-      "zh": "若 0 < q < p，则 E(k+1) < (p+q)²E(k)。若 0 < p < q，则不等号反向。每增两票，较重一方获得多数的份额严格增大。 权重为 (1,2) 时，错误份额从 2/3 升至 20/27。",
+      "zh": "若 0 < q < p，则 E(k+1) < (p+q)²E(k)。若 0 < p < q，则不等号反向。每增两票，较重一方获得多数的份额严格增大。权重为 (1,2) 时，错误份额从 2/3 升至 20/27。",
       "declarations": [
         "Becoming.JudgingTogether.jury_improves",
         "Becoming.JudgingTogether.jury_worsens",
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "en": "At p = q the error mass equals p·(2p)^(2k). Dividing by the positive total gives one half when p > 0.",
+      "en": "At p = q the error mass equals p·(2p)^(2k). Dividing by the positive total gives one half at every odd size when p > 0.",
       "declarations": [
         "Becoming.JudgingTogether.fair_stays_half"
       ]
@@ -100,12 +100,12 @@
       "en": "All binary courses are present. Votes use common natural weights p for correct and q for wrong, and a course weighs the product of its votes’ weights. A ratio requires p+q > 0."
     },
     {
-      "en": "The one-judge and exponential bounds use odd jury size and q ≤ p. Strict improvement requires 0 < q < p, and convergence to zero requires q < p. The copying result uses at least one report on any finite list of naturally weighted worlds."
+      "en": "The one-judge and exponential bounds use odd jury size and q ≤ p. Strict improvement requires 0 < q < p, and convergence to zero requires q < p. Strict worsening requires 0 < p < q, and convergence to one requires p < q. The copying result uses at least one report on any finite list of naturally weighted worlds."
     }
   ],
   "does_not_show": [
     {
-      "en": "The independent-vote conclusion need not hold for copies or mixtures. Three copies err on 9 of 27 courses by weight, independent votes on 7 of 27, and their equal mixture on 16 of 54. Each judge in the mixture errs on 18 of 54.",
+      "en": "Equal individual error does not determine majority error under dependence. The majority errs on 9 of 27 for three copies, 7 of 27 for independent votes and 16 of 54 for their equal mixture, while each judge in the mixture errs on 18 of 54. That each judge also errs on 9 of 27 in the copies and in the independent votes is argued from the bit weights, not stated in Lean.",
       "kind": "non-implication",
       "witness": "Becoming.JudgingTogether.mixture_wall"
     },
@@ -288,6 +288,9 @@
     },
     {
       "en": "1 December 2026, row WDL. Stated the below-chance increase, the complementary limit and both unanimous bounds. The strict two-sided comparison now cites its two inequalities."
+    },
+    {
+      "en": "1 December 2026, WDL reader revision. Distinguished the proved three-judge counts from the individual-error calculation and stated the odds for each direction."
     }
   ],
   "text_versions": []

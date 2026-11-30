@@ -16,7 +16,8 @@ overlarge request spends everything available. From five units payment falls bef
 from ten it rises until the stop. Clearing success, refilling one unit a step and restarting
 at capacity M give a full-state period n + M, where n is first depletion. Walls vary supply,
 refill, restart and clearing separately. On a monotone band with only two rests, the basin
-boundary fixes both switching pushes; either can be smaller, or they can tie.
+boundary fixes both switching pushes. The threshold selects the same endpoint at
+every time from H onward (`two_rest_stays`). Either push can be smaller, or they can tie.
 
 Joins by proof: funded_turn uses more_accumulates, rise_lowers_beyond_inflow and
 RunTurns.turns_where_order_breaks on the time index, comparing its paid takes. The cycle calls
