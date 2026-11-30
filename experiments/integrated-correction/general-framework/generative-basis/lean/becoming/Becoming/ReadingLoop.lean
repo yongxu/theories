@@ -99,8 +99,10 @@ its rule of reading and disclosure in two stages are later items.
 **Readings** [AI reading]. The kept reading is related to possibilistic belief interpretations of
 regulation (Virgo, Biehl, Baltieri and Capucci 2025), whose closure is under the policy chosen
 (`keeps_of_leadsInto` takes that) where `KeptBy` asks it under every act; the good regulator of Conant
-and Ashby (1970) concerns simplest optimal regulation, and no optimality or model necessity is proved
-here. The `Untested` witness is a deterministic case of persistent agreement along the course a
+and Ashby (1970) concerns simplest optimal regulation; no optimality is proved here, and a deterministic
+model necessity, for a regulator holding what it senses where the blanket detects the world, is
+`RequisiteVariety.model_of_held` with `model_steps` (in `Becoming.RequisiteVariety`, for every blanketed
+law). The `Untested` witness is a deterministic case of persistent agreement along the course a
 formation's own choices take, with disagreement off it, related to self-confirming equilibrium
 (Fudenberg and Levine 1993) and incomplete learning (Rothschild 1974); its choice is a specified
 one-step worst-case criterion, the special case of maxmin over candidates (Gilboa and Schmeidler

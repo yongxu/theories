@@ -218,9 +218,14 @@ the regime's and not the level's alone.
   from a band of levels (`Peaked.each_holds`) and which together end it from every level
   (`Peaked.together_ends`), by the law that a draw beyond all giving ends the condition from every
   level (`ends_beyond_giving`).
-* **The time to break lies in a band.** The level stays at or above `b` for every `n` with
-  `b + H n ≤ x` (`not_before`). Where giving is at most `Y` at every level and `Y ≤ H ≤ b`, the level
-  falls below `b` within any `n` with `x < b + (H - Y) n` (`falls_within`).
+* **The time to break lies in a band.** A speed limit: where each step of a determined law lowers
+  a level at or above `b` by at most `d`, a start at least `b + d n` is still at least `b` after `n`
+  steps (`falls_at_most`). Where giving is at least `Y ≤ H` at every amount left from which the
+  draw added back reaches `b`, the level stays at or above `b` for every `n` with
+  `b + (H - Y) n ≤ x` (`regime_not_before`); at `Y = 0` it stays there for every `n` with
+  `b + H n ≤ x` (`not_before`, proved as that case). Where giving is at most `Y` at every level and
+  `Y ≤ H ≤ b`, the level falls below `b` within any `n` with `x < b + (H - Y) n` (`falls_within`).
+  (`orbit_ge`, that the run with `H n` added back is at least its start, is called by no law here.)
 
 Two statements carry the whole numbers: `rises_superadditive` loses one unit to rounding, and the
 band's ends are whole steps. Harvesting theory states the same structure over the reals
@@ -868,10 +873,49 @@ theorem orbit_ge (g : Nat → Nat) (H x : Nat) : ∀ n, x ≤ (Law.run (step g H
       _ = step g H (Law.orbit (step g H) x n) + (H * n + H) := by
           rw [Nat.add_assoc, Nat.add_comm H (H * n)]
 
-/-- **Not before**: the level stays at or above `b` at every step `n` with `b + H n ≤ x`. -/
+/-- **A speed limit.** Where each step of a determined law `f` lowers a level at or above `b` by at
+most `d`, a start `x` with `b + d n ≤ x` is still at least `b` after `n` steps, and has fallen by at
+most `d n`. -/
+theorem falls_at_most {f : Nat → Nat} {b d x : Nat} (slow : ∀ y, b ≤ y → y ≤ f y + d) :
+    ∀ n, b + d * n ≤ x → b ≤ Law.orbit f x n ∧ x ≤ Law.orbit f x n + d * n
+  | 0, early => ⟨Nat.le_trans (Nat.le_add_right b (d * 0)) early, Nat.le_refl x⟩
+  | n + 1, early =>
+    have earlier : b + d * n ≤ x :=
+      Nat.le_trans (Nat.add_le_add_left (Nat.le_add_right (d * n) d) b) early
+    match falls_at_most slow n earlier with
+    | ⟨above, fell⟩ =>
+      have total : x ≤ Law.orbit f x (n + 1) + d * (n + 1) :=
+        calc x ≤ Law.orbit f x n + d * n := fell
+          _ ≤ Law.orbit f x (n + 1) + d + d * n := Nat.add_le_add_right (slow _ above) _
+          _ = Law.orbit f x (n + 1) + (d * n + d) :=
+              (Nat.add_assoc _ d (d * n)).trans (congrArg (_ + ·) (Nat.add_comm d (d * n)))
+      ⟨le_of_add_le_add_right (d * (n + 1)) (Nat.le_trans early total), total⟩
+
+/-- **No fall below `b` while `b + (H - Y) n ≤ x`, where giving is at least `Y` above `b`.** Under a
+standing draw `H` with `Y ≤ H`, where giving is at least `Y` at every amount left `z` with
+`b ≤ z + H`: the run of `step g H` from `x` is at or above `b` at every `n` with
+`b + (H - Y) n ≤ x` (`falls_at_most` with `d = H - Y`). `not_before` is its case `Y = 0`;
+`falls_within` is the bound on the other side, where giving is at most `Y` everywhere. -/
+theorem regime_not_before {g : Nat → Nat} {H Y b x : Nat} (yle : Y ≤ H)
+    (least : ∀ z, b ≤ z + H → Y ≤ g z) :
+    ∀ n, b + (H - Y) * n ≤ x → b ≤ Law.orbit (step g H) x n :=
+  fun n early => (falls_at_most (f := step g H) (d := H - Y)
+    (fun y above =>
+      have back : y ≤ y - H + H := CoreHelpers.le_sub_add_nat y H
+      have floor : Y ≤ g (y - H) := least (y - H) (Nat.le_trans above back)
+      calc y ≤ y - H + H := back
+        _ = y - H + (Y + (H - Y)) := congrArg (y - H + ·) (Naturals.add_sub_of_le yle).symm
+        _ ≤ y - H + (g (y - H) + (H - Y)) := Nat.add_le_add_left (Nat.add_le_add_right floor _) _
+        _ = step g H y + (H - Y) := (Nat.add_assoc _ _ _).symm)
+    n early).1
+
+/-- **Not before**: the level stays at or above `b` at every step `n` with `b + H n ≤ x`. The case
+`Y = 0` of `regime_not_before`: giving is at least nothing everywhere, so each step lowers a level by
+at most the draw. -/
 theorem not_before (g : Nat → Nat) {H x b n : Nat} (early : b + H * n ≤ x) :
     b ≤ (Law.run (step g H) x).state n :=
-  le_of_add_le_add_right (H * n) (Nat.le_trans early (orbit_ge g H x n))
+  regime_not_before (g := g) (Y := 0) (Nat.zero_le H) (fun _ _ => Nat.zero_le _) n
+    (Eq.subst (motive := fun K => b + K * n ≤ x) (Nat.sub_zero H).symm early)
 
 /-- Where giving is at most `Y ≤ H`, a level at or above the draw falls by at least `H - Y`. -/
 theorem step_falls_by {g : Nat → Nat} {H Y x : Nat} (most : AtMost g Y) (yle : Y ≤ H)

@@ -1,0 +1,1125 @@
+'SymmetryLadderD.gap_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.avg_sq_eq_add_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.gap_eq_zero_iff_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.gap_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.spread_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.conserved_and_square_iff_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.conserved_and_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.square_le_iff_const_along_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.square_le_iff_const_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.const_along_nonzero_iff_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.const_along_iff_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.expect_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.kept_for_all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.baezFong_thm3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.gambler_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.harmonic_not_constant_along_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.reflect_keep_iff_commute' does not depend on any axioms
+'SymmetryLadderD.reflect_keep_of_keep' does not depend on any axioms
+'SymmetryLadderD.reflections_keep_mutually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.trace_conj_eq_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.heisenberg_fixed_iff_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.heisenberg_fixed_iff_commute_of_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.trace_conj_eq_iff_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.kraus_mixing_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.covariant_of_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.diagonal_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.sum_diagonal_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.K0_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.K1_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDamp_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDamp_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.Zm_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.Zm_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDamp_Z_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDamp_Z_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDamp_adjoint_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDamp_adjoint_Z_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDamp_adjoint_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.sq_sum_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDampFam_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDampFam_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDampFam_adjoint_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDampFam_symmetry_without_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDampFam_wall_b_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.krausChannel_eq_of_kraus_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDamp_eq_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.ampDamp_symmetry_without_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.reflect_keep_wall_ha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.reflect_keep_wall_hb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderD.trace_conj_wall_hU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.avg_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.avg_sq_of_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.avg_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.avgPow_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.avg_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.avgPow_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.telescope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.succ_eq_of_local_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.succ_eq_of_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.reach_eq_of_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.le_zero_of_reach_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.eq_zero_of_reach_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.eq_of_agree_reach_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.le_zero_of_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.eq_zero_of_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.eq_of_agree_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.absorbing_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.gap_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.spread_eq_zero_of_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.spread_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.gap_zero_by_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.square_fixed_iff_gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.gap_zero_iff_const_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.conserved_and_square_iff_by_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.swap_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.position_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderG.gambler_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.intertwine_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.adjoint_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.adjoint_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.commutator_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.eq_zero_of_sum_conjTranspose_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.fixed_and_square_iff_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.fixed_and_sq_iff_commute_of_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.covariant_of_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.covariant_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.fixed_iff_commute_of_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.covariant_of_fixed_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.covariant_exp_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.diag_mul_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.single_mul_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.diagonal_conj_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.exp_diagonal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.exp_smul_real_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.star_exp_mul_I_mul_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.phaseWall_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.phase_modulus_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.Zm_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.ampDamp_kraus_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.ampDamp_Z_covariant_by_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.Zm_not_commute_K1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.ampDamp_covariant_not_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.wallChannel_adjoint_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.A3_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.wall_fixed_not_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.wallChannel_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.wallChannel_apply_restState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.A3_single_A3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.wallChannel_apply_single11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.wall_fixed_not_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.one_add_A3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.wall_fixed_invertible_not_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.E3_eq_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.wallChannel_apply_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.wallChannel_covariant_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.wallChannel_covariant_exp_A3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.tiltH_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.tilt_adjoint_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.tilt_not_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.tilt_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.tilt_apply_single11_02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.tilt_covariant_diagonal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.tiltGroup_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.tiltGroup_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.tilt_exp_covariant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.wall_conserved_not_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.star_sqrt_mul_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.sum_single_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.classical_adjoint_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.diagonal_commute_single_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.classical_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderF.conserved_and_square_iff_by_kraus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.adjoint_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.adjoint_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.adjoint_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.adjoint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_eq_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.commutator_sum_sq_by_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_eq_commutator_sum_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.adjoint_mul_of_gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_eq_zero_iff_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.adjoint_mul_left_of_gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_conjTranspose_eq_zero_iff_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.mem_zeroGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.mem_multDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.mem_multDomain_iff_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.classical_adjoint_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.classical_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.classical_adjoint_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.real_diag_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.classical_gap_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.classical_gap_of_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.conj_gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.conj_zeroGap_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.conj_fixed_iff_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Zm_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.conj_multDomain_ne_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_gap_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_zeroGap_not_star_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_two_sided_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_adjoint_zeroGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_left_mul_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.conj_diag_eq_quadForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.psd_eq_zero_of_trace_mul_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.psd_eq_zero_of_add_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.dualFaithful_iff_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.faithful_of_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.fixed_iff_commute_of_faithful_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.fixed_iff_commute_of_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.fixed_square_of_faithful_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.covariant_of_fixed_of_faithful_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.covariant_exp_of_fixed_of_faithful_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.dualFaithful_of_faithful_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.fixed_mem_multDomain_of_faithful_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.stepBack_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.faithful_state_not_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.stepBackRest_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.faithful_state_not_unital_not_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gapOf_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_iterate_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_iterate_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_iterate_succ_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.zeroGap_iterate_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.mem_iterZeroGap_iff_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.mem_iterZeroGap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.iterZeroGap_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.mem_iterZeroGap_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.iterZeroGap_succ_eq_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.iterZeroGap_eq_of_succ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.iterZeroGap_stable_from_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.iterZeroGap_stabilizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.zeroGap_iterates_stabilize_by_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.zeroGap_iterates_stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.iterate_adjoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.iterate_adjoint_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.iterate_adjoint_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.iterate_adjoint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.iterate_adjoint_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.iterate_adjoint_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.mem_stableZeroGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_zero_of_mem_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.stableZeroGap_toSubmodule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.mem_stableZeroGap_iff_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.adjoint_mem_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.eq_zero_of_gap_zero_of_adjoint_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.stableAdjoint_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.stableAut_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.apply_adjoint_of_gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.stableAut_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.stable_automorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.trace_adjoint_of_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.gap_conjTranspose_eq_zero_of_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.mem_multDomain_iff_gap_zero_of_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.iterate_adjoint_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.stable_star_inverse_of_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.mem_stable_iff_iterate_gaps_of_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_apply_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_faithful_not_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_apply_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_faithful_without_faithful_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_iterate_zeroGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_mem_stable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_stable_not_star_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ampDamp_stableAut_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.wallChannel_no_faithful_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.faithful_state_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.wall_fixed_not_multDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.tilt_no_faithful_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.exp_symmetry_state_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.shift3_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.shift_adjoint_E01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.shift_adjoint_E11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.shift_adjoint_E00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.shift_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.stable_faithful_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.eq_zero_of_absorbing_as_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_reach_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.reach_eq_of_class_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.const_on_closed_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_closedClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.spread_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.spread_unique_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avgPow_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avgPow_succ'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avg_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avgPow_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avg_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avgPow_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avgPow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avgPow_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avgPow_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.limit_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.tendsto_of_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.tendsto_of_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.tendsto_zero_of_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.mass_off_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avgPow_spread_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.indic_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.indic_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.indic_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.absorbedBy_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.absorbedBy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.absorbedBy_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.tendsto_absorbLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.absorbLimit_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.absorbLimit_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.absorbLimit_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.sum_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avgPow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avgPow_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.telescope_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.gaps_sum_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.reach_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.reach_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.recurrent_of_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.exists_recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.reach_closedClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avgPow_eq_of_const_on_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classInd_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classInd_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classInd_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.tendsto_classLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classLimit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classLimit_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classLimit_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classLimit_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classReps_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.sum_classLimit_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.sum_conserved_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.conserved_eq_sum_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.sum_classLimit_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.gaps_sum_tendsto_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.reach_absorbing_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.absorbing_recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.absorbing_of_recurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classReps_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classInd_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.classLimit_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.conserved_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.sum_absorbLimit_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.gaps_sum_tendsto_absorbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.two_valued_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.gaps_sum_tendsto_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.alt_changes_along_every_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_square_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.signed_square_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.signed_absorbing_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.signed_lock_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.idChain_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.idChain_not_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.telescope_le_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.reach_set_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.closed_not_connected_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.leak_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_avg0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_avg1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_avg_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_avgPow_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_alternation_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.ends4_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.ends4_absorbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.avg_ends4_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.ends4_pow_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.three_ends_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.signed_commute_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.signed_telescope_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_mass_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swap_spread_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.swapRest4_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderJ.unreached_absorbed_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.P_row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.P_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.P_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.P_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.P_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.P_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.coarsen_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.coarsen_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.sq_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.param_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.tv_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.abs_pow_two_pow_tendsto_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderLaneE.TwoState.eq_gen_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.gen_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.gen_mul_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.det_gen_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.gen_eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.gen_rows_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.gen_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.gen_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.coarsen_fixed_iff_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.coarsen_iter_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.tv_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.tv_coarsen_iter_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.tv_coarsen_iter_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.tv_tendsto_zero_iff_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.P_eq_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.P_eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.coarsen_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.tv_coarsen_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.tv_tendsto_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.TwoState.P_two_not_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.IsStorage.course' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.zero_mem_extractable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.IsStorage.extract_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.availableStorage_isStorage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.availableStorage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.storage_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.isLeast_availableStorage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.IsStorage.cycle_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.cycle_nonneg_of_storage_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.Ramp.course_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.Ramp.cycle_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.Ramp.no_storage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.Ramp.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.Fan.course_from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.Fan.cycle_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.Fan.no_storage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.SCourse.nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.SCourse.split_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.exists_simple_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.SCourse.extract_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLaneE.storage_exists_iff_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Becoming.ConjugateDV.fits_kl_logMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Becoming.ConjugateDV.logMoment_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Becoming.ConjugateDV.expect_probeLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Becoming.ConjugateDV.logMoment_probeLoss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Becoming.ConjugateDV.klCost_conj'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Becoming.ConjugateDV.conj_eq_logMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Becoming.ConjugateDV.conj'_eq_klCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Becoming.ConjugateDV.klCost_biconj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Becoming.ConjugateDV.logMoment_biconj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderReflection.reflections_keep_each_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderRealStorage.realAddLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderRealStorage.realRightCancellative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderRealStorage.isStorage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderRealStorage.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderRealStorage.toWeighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderRealStorage.course_by_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderRealStorage.cycle_nonneg_by_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.consConstEquiv_symm_apply' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderI.Iterated.comp_adjoint_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.comp_adjoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.reindexChannel_kraus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.comp_kraus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.reindexChannel_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.reindexChannel_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.iterChannel_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.krausWord_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.krausWord_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.iterChannel_kraus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.iterChannel_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.iterChannel_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.iterChannel_adjoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.iterChannel_apply_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.iterChannel_apply_one_iff_minimalPeriod_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.iterChannel_apply_one_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.unital_iff_coprime_iterates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.unital_iff_iterChannel_apply_one_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.iterate_adjoint_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.iterate_adjoint_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.gap_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_zeroGap_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_multDomain_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.gapOf_iterate_eq_zero_iff_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.coe_zeroGap_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.coe_multDomain_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.multDomainHom_iterChannel_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.gapOf_iterate_conjTranspose_of_iterate_unital' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.gapOf_iterate_conjTranspose_of_unital' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.gap_iterate_eq_zero_of_gapOf_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.gapOf_iterate_eq_zero_of_forall_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_iterZeroGap_iff_forall_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_stableZeroGap_iff_gapOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.stableZeroGap_eq_iInf_zeroGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.coe_stableZeroGap_eq_iInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.stableZeroGap_le_zeroGap_iterChannel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.mem_stableZeroGap_iff_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.one_mem_iterZeroGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.iterZeroGap_stable_from_sq_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_stableZeroGap_iff_sq_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_stableZeroGap_iff_le_sq_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.iterZeroGap_le_zeroGap_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.iterZeroGap_eq_toSubmodule_iInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.stableMultDomain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_stableMultDomain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_stable_iff_iterate_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.coe_stableMultDomain_eq_iInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_stableMultDomain_iff_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_stableMultDomain_iff_le_sq_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.stableMultDomain_toSubalgebra_eq_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.coe_stableZeroGap_eq_iInter_mulDomainOf_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.adjoint_mem_stableMultDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.stableMultDomain_star_automorphism_of_unital' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.apply_adjoint_eq_self_on_stableMultDomain_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.stableMultAdjoint_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.stableMultAut_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.stableMultAut_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_stableMultDomain_of_psd_adjoint_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.stableMultAdjoint_injective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.stableAdjoint_injective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.gap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.gap_comp_eq_zero_of_gap_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.gap_comp_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.gap_comp_eq_zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.gap_comp_eq_zero_iff_of_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.gapOf_iterate_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.gapOf_iterate_succ_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.dualFaithful_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.dualFaithful_of_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.dualFaithful_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.dualFaithful_iterChannel_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.zeroGap_iterChannel_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.multDomain_iterChannel_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_zeroGap_iterChannel_succ_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_zeroGap_iterChannel_succ_iff_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.adjoint_mem_zeroGap_iterChannel_of_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.dualFaithful_iterChannel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_zeroGap_iterChannel_succ_iff_of_faithful_iterate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.mem_zeroGap_iterChannel_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_zeroGap_iterChannel_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.iterZeroGap_eq_zeroGap_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.stableZeroGap_eq_zeroGap_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.stableMultDomain_eq_multDomain_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.multDomain_iterChannel_stable_from_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.zeroGap_iterates_stabilize_by_sq_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.stableZeroGap_eq_zeroGap_sq_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.stableMultDomain_eq_multDomain_sq_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.multDomain_iterChannel_stable_from_sq_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.stableZeroGap_le_iterChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.stableZeroGap_iterChannel_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.eq_of_succ_eq_of_step' depends on axioms: [propext]
+'SymmetryLadderI.Iterated.mem_multDomain_iterChannel_succ_iff_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.mem_multDomain_iterChannel_succ_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.mem_multDomain_iterChannel_succ_iff_of_faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.zeroGap_iterChannel_succ_le_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.multDomain_iterChannel_succ_le_of_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.zeroGap_iterChannel_succ_eq_of_eq_of_faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.multDomain_iterChannel_succ_eq_of_eq_of_faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.zeroGap_iterChannel_eq_of_succ_eq_of_faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.multDomain_iterChannel_eq_of_succ_eq_of_faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.stableZeroGap_eq_of_succ_eq_of_faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.stableMultDomain_eq_of_succ_eq_of_faithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.conjTranspose_mem_stable_of_iterate_unital' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.stableMultDomain_toSubalgebra_of_iterate_unital' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.coe_stableZeroGap_eq_iInter_mulDomainOf_of_iterate_unital' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.mem_stable_iff_iterate_gaps_of_iterate_unital' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.stableMultDomain_toSubalgebra_of_unital' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.coe_stableZeroGap_eq_iInter_mulDomainOf_of_unital' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Iterated.classical_iterate_adjoint_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.classical_gapOf_iterate_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.shift_adjoint_E10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.shift_iterate_E00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.shift_iterate_E01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.shift_iterate_E10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.shift_iterate_E11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.shift_gapOf_E01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.shift_gapOf_E10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.shift_iterChannel_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.shift_square_stable_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.shift_adjoint_iterate_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.shift_first_equal_step_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.stableMultAdjoint_faithful_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.comp_faithful_inner_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.uniform3_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.comp_faithful_without_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.ampDamp_mem_stableMultDomain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.ampDamp_stableMultDomain_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.ampDamp_iterate_not_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.ampDamp_inverse_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.ampDamp_iterate_conjTranspose_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.stepBack_inverse_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.fork3_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.square_unital_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.fork_minimalPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.bounce3_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.bounce_apply_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.single_one_one_eq_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.strict_nesting_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing4_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_adjoint_iterate_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_adjoint_iterate_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_adjoint_iterate_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_adjoint_E00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_not_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_A4_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_A4_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_gap_A4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_gapOf_two_A4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.oscillation_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_B4_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_B4_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_gap_B4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_gapOf_two_B4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_stabilization_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_stabilization_wall_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Iterated.swing_multDomain_succ_incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.maxGenEigenspace_le_eigenspace_of_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.tendsto_choose_mul_pow_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.tendsto_pow_apply_of_mem_maxGenEigenspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.trace_smul_conjTranspose_mul_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.star_mul_self_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.star_mul_self_of_norm_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.eq_zero_of_tendsto_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.tendsto_zero_of_norm_apply_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.eq_zero_of_isHermitian_of_isNilpotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.mem_decaying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.mem_peripheral_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.adjointLin_sub_smul_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.iterate_adjoint_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.eigen_mem_decaying_of_norm_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.trace_iterate_adjoint_mul_of_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.trace_gap_mul_of_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.trace_adjoint_mul_adjoint_of_gap_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.trace_gram_mul_posDef_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.trace_gram_adjoint_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.eq_one_of_gram_eigen_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.no_faithful_state_of_single_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.gap_eq_zero_of_peripheral_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.mem_stable_of_eigen_of_gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.mem_stable_of_peripheral_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.gap_eq_zero_iff_intertwine_of_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.peripheral_le_stable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.peripheral_le_stable_iff_intertwine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.peripheral_le_stable_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.eigen_and_stable_of_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.peripheral_iff_intertwine_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.fixed_iff_commute_of_faithful_state_as_case' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.norm_eq_one_of_gap_zero_of_eigen_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.eigen_mem_stable_iff_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.trace_gram_iterate_of_mem_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.eq_zero_of_mem_stable_of_mem_decaying_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.disjoint_stable_decaying_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.energy_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.energy_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.energy_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.trace_mul_re_le_of_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.norm_apply_le_trace_re_of_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.iterate_adjoint_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.iterate_adjoint_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.trace_iterate_adjoint_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.apply_iterate_one_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.apply_iterate_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.energy_iterate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.norm_le_one_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.adjoint_eq_smul_of_sq_of_one_le_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.maxGenEigenspace_le_peripheral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.maxGenEigenspace_le_decaying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.peripheral_sup_decaying_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.adjoint_mem_peripheral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.adjoint_mem_decaying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.norm_eq_one_of_mem_peripheral_of_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.norm_lt_one_of_mem_decaying_of_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.disjoint_peripheral_decaying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.isCompl_peripheral_decaying' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.conjTranspose_mem_peripheral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.gap_eq_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.gap_eq_zero_of_gram_mem_peripheral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.mul_mem_peripheral_of_le_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.peripheral_le_stable_iff_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.peripheral_le_stable_iff_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.invariant_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.le_peripheral_of_invariant_of_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.stable_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.stable_le_peripheral_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.disjoint_stable_decaying_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.disjoint_stable_decaying_iff_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.disjoint_stable_decaying_iff_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.isCompl_decaying_iff_eq_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.isCompl_stable_decaying_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.stable_eq_peripheral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.isCompl_stable_decaying_iff_mul_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.conjTranspose_mem_stable_of_eq_peripheral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.stable_hasEigenvalue_iff_of_eq_peripheral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.spectrum_stable_eq_of_eq_peripheral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.stableAdjoint_bijective_of_eq_peripheral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.stable_star_automorphism_of_eq_peripheral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.stable_eq_peripheral_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.isCompl_stable_decaying_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.stable_hasEigenvalue_iff_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.spectrum_stable_eq_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.conjTranspose_mem_stable_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.apply_adjoint_mul_of_gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.stableAut_symm_apply_of_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.stable_star_automorphism_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.isCompl_stable_decaying_of_unital' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.peripheral_splitting_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.peripheral_splitting_of_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.iterate_mem_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.eq_zero_of_mem_stable_of_adjoint_eq_zero_of_star_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.stableAdjoint_injective_of_star_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.minpoly_adjoint_of_mem_stable_of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.minpoly_adjoint_of_mem_stable_of_dualFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.minpoly_iterate_of_mem_stable_of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.minpoly_iterate_of_mem_stable_of_dualFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.isNilpotent_of_mem_stable_of_mem_decaying_of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.isNilpotent_of_mem_stable_of_mem_decaying_of_dualFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.eq_zero_of_mem_stable_star_of_mem_decaying_of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.eq_zero_of_mem_stable_star_of_mem_decaying_of_dualFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.disjoint_stable_decaying_of_star_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.isCompl_stable_decaying_iff_mul_star' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.norm_eq_one_of_mem_stable_star_of_eigen_of_dualFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.mem_stableStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.adjoint_mem_stableStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.disjoint_stableStar_decaying_of_dualFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.stableStar_le_peripheral_of_dualFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.isCompl_stableStar_decaying_iff_of_dualFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.stableStarAdjoint_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.stableStar_star_automorphism_of_dualFaithful' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.spectrum_stableStar_eq_of_dualFaithful_of_mul_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.stableStar_eq_stable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.stableStar_eq_stable_of_eq_peripheral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.stableStar_eq_stable_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.disjoint_stable_decaying_of_dualFaithful_of_adjoint_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.norm_four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.eq_smul_one_of_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.ampDamp_adjoint_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.ampDamp_eigen_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.ampDamp_apply_E00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.ampDamp_peripheral_le_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.ampDamp_stable_decaying_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.ampDamp_symm_formula_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.ampDamp_stableStar_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.lazyGambler_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.lazy_apply_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.lazy_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.lazy_adjoint_obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.lazy_gap_obs_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.lazy_peripheral_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.lazy_peripheral_not_mul_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.lazy_gap_zero_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.lazy_adjoint_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.lazy_decaying_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.lazy_codisjoint_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.lazy_mul_eigen_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.absorbChain_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.absorb_apply_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.absorb_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.absorb_adjoint_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.absorb_adjoint_E11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.absorb_gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.absorb_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.absorb_split_without_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.absorb_star_spectrum_without_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.flipChain_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.flip_apply_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.flip_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.flip_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.flip_adjoint_E00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.flip_adjoint_obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.flip_obs_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.flip_stable_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.flip_neg_one_mem_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.flip_neg_one_not_mem_stable_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.flip_stable_spectrum_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.flip_gram_eigen_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.flip_neg_one_not_mem_stableStar_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.Peripheral.flip_stableStar_spectrum_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.coinChain_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.coin_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.coin_adjoint_obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.coin_obs_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.coin_gap_obs_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.coin_obs_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.coin_obs_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.coin_eigen_gap_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.jordan_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.dropChain_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.drop_adjoint_E11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.drop_E11_mem_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.drop_adjoint_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.drop_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.drop_peripheral_le_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.Peripheral.drop_two_sided_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_linearIsometry_iff_inner_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_linearIsometry_iff_inner_eq_of_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderKraus.exists_linearIsometry_iff_inner_eq_of_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderKraus.exists_linearIsometryEquiv_iff_inner_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.linearIsometry_l2_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.gram_eq_iff_unitary_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.gram_eq_iff_isometry_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.gram_eq_iff_two_way_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.not_isometry_fin2_fin1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.isometry_mix_card_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.krausSum_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.sum_single_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.krausSum_eq_iff_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.choiMatrix_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.gram_eq_choiMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.krausSum_eq_iff_choi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.krausRows_eq_mul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.kraus_isometric_freedom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.kraus_two_way_freedom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.kraus_unitary_freedom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.isometric_freedom_card_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.apply_eq_iff_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.trace_krausSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.sum_conjTranspose_mul_eq_of_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_krausChannel_of_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.kraus_intertwine_iff_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.intertwine_iff_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.covariant_iff_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.kraus_intertwine_iff_conj_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.intertwine_iff_conj_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.kraus_intertwine_iff_heisenberg_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.intertwine_iff_heisenberg_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.covariant_iff_conj_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.covariant_conjTranspose_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.eq_zero_of_sum_mul_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.conj_phase_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.conj_phase_iff_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_phase_of_conj_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.prepZero_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.conjTranspose_unitary_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.conjTranspose_tp_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.conj_phase_unitary_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.Xm_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.dephase_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.inv_sqrt_two_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.star_inv_sqrt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.mixing_not_phase_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.mixing_unitary_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.conj_mixing_unitary_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.star_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.Dm_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.flip_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.flip_entries_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.two_symmetries_need_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.two_symmetries_no_conj_phase_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.gap_eq_zero_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.mem_multDomain_iff_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.zeroGap_eq_top_iff_multDomain_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.zeroGap_eq_top_iff_kraus_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.zeroGap_eq_top_iff_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.adjoint_eq_of_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.gap_sets_eq_of_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_krausChannel_gap_sets_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_unitary_diagonalize_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_unitary_diagonalize_of_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.normal_of_unitary_diagonalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_unitary_diagonalize_iff_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.normal_unitary_diagonalize_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.commute_diagonal_fun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.conjTranspose_commute_of_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_unitary_diagonalize_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_unitary_diagonalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.sum_smul_sum_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.conj_mix_eq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.diagonal_unit_of_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.kraus_exists_phase_family_of_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_phase_family_of_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.kraus_covariant_iff_exists_phase_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.covariant_iff_exists_phase_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_common_phase_family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.star_patch_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.patch_mul_patch' depends on axioms: [propext]
+'SymmetryLadderKraus.eq_zero_of_mul_conjTranspose_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_range_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.rowGram_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.rowGram_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.mix_commute_rowGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.conj_conj_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_commuting_mixings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_common_phase_family_iff_conj_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderKraus.exists_common_phase_family_of_projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderKraus.kraus_covariant_of_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_common_phase_family_iff_covariant_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderKraus.exists_common_phase_family_of_any_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.exists_common_phase_family_of_comm_phases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderKraus.flip_mixings_not_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.flip_mixings_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.flip_conj_comm_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.flip_pair_not_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.phase_family_unitary_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.Sm_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderKraus.phase_family_unitary_wall_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidue.zmod_agree_iff' depends on axioms: [propext]
+'SymmetryLadderResidue.periodAction_faithful' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderResidue.exists_leastPeriodOf_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidue.orbit_eq_iterate' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderResidue.periodOf_iff_pow_eq_one' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderResidue.leastPeriodOf_iff_orderOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidue.periodOf_iff_dvd_orderOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidue.residue_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidue.resFaithful_all_iff_em' depends on axioms: [propext]
+'SymmetryLadderResidue.kernel_faithful' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderResidue.kernel_compose' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderResidue.kernel_iso' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderResidue.kernel_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidue.corePerm_pow_eq_one' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderResidue.leastPeriodOf_iff_orderOf_corePerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidue.leastPeriodOf_iff_lcm_cycleType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidue.finite_residue_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidue.finite_residue_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.StableJoin.stableStar_eq_stableMultDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultAdjoint_hasEigenvalue_iff_stableStar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.spectrum_stableMultAdjoint_eq_stableStar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultDomain_split_of_dualFaithful_of_mul_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.ampDamp_stableMultDomain_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultDomain_toSubalgebra_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.coe_stableZeroGap_eq_iInter_mulDomainOf_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.mem_stable_iff_iterate_gaps_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultDomain_eq_peripheral_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultAut_symm_apply_of_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultDomain_rahaman_of_faithful_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.stableMultDomain_rahaman_of_unital' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.StableJoin.stepBack_stableMultDomain_toSubalgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

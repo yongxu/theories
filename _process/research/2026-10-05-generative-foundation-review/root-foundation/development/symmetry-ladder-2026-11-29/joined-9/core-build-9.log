@@ -1,0 +1,51 @@
+{
+  "tree": "/Users/ren/theories/tmp/symmetry-ladder-2026-11-29/joined-9/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-753e081392848ba3",
+  "modules": 101,
+  "ran": [
+    "Becoming.RecurrentCore",
+    "BecomingRecurrentCoreAxiomAudit",
+    "Becoming.ReturnInReadings",
+    "BecomingReturnInReadingsAxiomAudit"
+  ],
+  "reused": 103,
+  "unclean": [],
+  "audits": {
+    "Becoming.ConjugatePairing": {
+      "theorems": 20,
+      "declarations": 26,
+      "with_axioms": {}
+    },
+    "Becoming.WeightedCourses": {
+      "theorems": 240,
+      "declarations": 305,
+      "with_axioms": {}
+    },
+    "Becoming.SymmetryLadder": {
+      "theorems": 56,
+      "declarations": 86,
+      "with_axioms": {}
+    },
+    "Becoming.CoarserSteps": {
+      "theorems": 30,
+      "declarations": 34,
+      "with_axioms": {}
+    },
+    "Becoming.RecurrentCore": {
+      "theorems": 148,
+      "declarations": 166,
+      "with_axioms": {}
+    },
+    "Becoming.ReturnInReadings": {
+      "theorems": 62,
+      "declarations": 76,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.RecurrentCore": 2.997,
+    "BecomingRecurrentCoreAxiomAudit": 1.119,
+    "Becoming.ReturnInReadings": 1.606,
+    "BecomingReturnInReadingsAxiomAudit": 0.961
+  }
+}

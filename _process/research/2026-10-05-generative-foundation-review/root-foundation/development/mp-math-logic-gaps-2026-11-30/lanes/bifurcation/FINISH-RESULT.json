@@ -1,0 +1,75 @@
+{
+ "lane": "bifurcation",
+ "handled": [
+  {
+   "finding": "Hysteresis.lowKeptFrom (def docstring): 'at and above which' holds only under lowers",
+   "action": "fixed",
+   "note": "The def docstring now says 'least draw up to hi+1 at which one step keeps a at or below a (hi+1 where none does): the end of the leading run of draws that lift a'. It adds that only under lowers does every draw from it up to hi keep a. The module bullet is reworded the same way, and highLostAt's docstring states its hi+1 case."
+  },
+  {
+   "finding": "Hysteresis module docstring: 'each premise does work' had no wall for trans or edge, and the conjunct is not a premise",
+   "action": "fixed",
+   "note": "Added Walls.trans_needed: a non-transitive relation on the inductive Three, where mono, domination, rel a a and the edge step hold, yet the level is not kept. Added Walls.edge_needed: with no admissible draw the kernel holds, but the step at the inadmissible edge lifts 0 to 1. The text now names all four premise walls and says the conjunct rel a a cannot be dropped (Walls.self_needed). The overlapping match patterns first brought in propext (run 9); full enumeration removed it."
+  },
+  {
+   "finding": "Module docstring / LoopWall.no_draw_threshold: 'whose regime has neither' was unproved",
+   "action": "fixed",
+   "note": "Added LoopWall.regime_unordered, which decides both negations. mono fails at draw 0 (6 goes to 8, 7 goes to 7). lowers fails at 8 (draw 1 gives 7, draw 2 gives 8). The module docstring and no_draw_threshold's docstring now cite it."
+  },
+  {
+   "finding": "Hysteresis.Sharper.leaving_needs_nothing: the name reads as its opposite",
+   "action": "fixed",
+   "note": "Renamed Sharper.leaving_needs_zero_draw at the declaration and at both docstring citations (module docstring, inflow_left_upward). No other lane cites it. The old name remains only in the earlier round records PUSH-RESULT.json and CHECK-RESULT.json."
+  },
+  {
+   "finding": "FoldBifurcation.fold_node_draws_closer: the interval contains √m only for m > 0",
+   "action": "fixed",
+   "note": "The docstring now says 'contains √m when m > 0 and h√m < 1'. It adds that at m = 0 the interval is (0, 2/h), which leaves out the rest 0."
+  },
+  {
+   "finding": "FoldBifurcation.fold_node_draws_closer / fold_rests_stability: local convergence stopped short",
+   "action": "fixed",
+   "note": "Pushed to its end. fold_node_step_bound: |f x − √m| ≤ (|1−2h√m| + h|x−√m|)|x−√m|, from foldStep_sub_sqrt and the triangle inequality. fold_node_attracts: for h, m > 0 and h√m < 1, take c = (1+|1−2h√m|)/2 and r = (1−|1−2h√m|)/(2h). Then 0 ≤ c < 1 and r > 0, and every run from within r has |fⁿx−√m| ≤ cⁿ|x−√m| and tends to √m. The module docstring no longer says convergence is not shown; it says no global basin is stated."
+  },
+  {
+   "finding": "Implementer's leftover: an unproved statement that the band law's forward direction needs no mono",
+   "action": "fixed",
+   "note": "Added band_low_forward and band_high_forward, which assume only lowers. band_low_iff and band_high_iff now call them for their forward directions. The module docstring states it."
+  },
+  {
+   "finding": "Viability re-check after round-a-joins lands (critic item 7)",
+   "action": "registered",
+   "note": "REGISTER item 1: the integrator reruns the scratch build of Becoming.Hysteresis on the new main. The Viability names used are listed."
+  },
+  {
+   "finding": "Edge law vs inline certificates in OpenComposition (H_safe) and EndogenousTurning.safe_regime_step_viable",
+   "action": "registered",
+   "note": "REGISTER item 2: move below_closed and kept_below_iff into Viability.lean, then reprove the two inline certificates as calls. Owner: the integrator, after round-a-joins. Checking them against the proof terms comes first."
+  },
+  {
+   "finding": "RegimeMargin.not_before as the Y = 0 case of regime_not_before; SlowingDown.foldStep_hasDerivAt as a case of foldStep_hasDerivAt_at",
+   "action": "registered",
+   "note": "REGISTER items 3 and 4 give the exact moves and proofs. The import direction forbids doing either in this lane."
+  },
+  {
+   "finding": "Frozen test (5): Rule 2 hysteresis test design on measured stock",
+   "action": "registered",
+   "note": "REGISTER item 8: held under Ren's hold of 6 November. Owner: Ren."
+  }
+ ],
+ "build": "Becoming.Hysteresis (core, run 14, final): unclean [], with_axioms {}, 73 theorems, 92 declarations. FoldBifurcation (Mathlib side, run 11, 'lake +leanprover/lean4:v4.30.0-rc2 env lean'): exit 0, no messages, no sorry, no private. It has 15 theorems, and run 12 (#print axioms on the scratch copy axcheck-FoldBifurcation.lean) shows only propext, Classical.choice and Quot.sound. Six Lean runs this round (9–14), all through the queue; run 9 found propext from overlapping match patterns and was fixed. The full suite, core run and gate were deliberately deferred, so this is selected evidence.",
+ "register": "# Lane bifurcation (row MP): register\n\n## What the lane proves\n\nTake a family of whole-number steps `f x H` that keeps the order of levels and falls as the draw `H` rises. Within a bound `hi`, each level has two computed thresholds on the draw axis, `lowKeptFrom` and `highLostAt`, both from `RegimeMargin.leading_exact`. Under every course of draws in `[L, U]`, `a` is kept exactly when `lowKeptFrom ≤ L`, and `b` exactly when `U < highLostAt`. The forward directions need only the fall in the draw. This rests on an exact edge law over any parameter type: a down-set is kept under all draws dominated by an admissible edge iff `rel a a ∧ rel (f a e) a`. Walls show that each premise does work, and without a bound, deciding the loss threshold for every family is equivalent to LPO.\n\nLeaving a level needs a draw past its threshold, with no premise on rests. Long enough at a draw with no middle rest, a run settles, and later draws inside the band keep it there, so the draws before decide the level (the `Hump` witness). On the Mathlib side, the fold `x + h(m − x²)` has rests `±√m` exactly when `m ≥ 0`. For `h, m > 0` with `h√m < 1`, runs within an explicit `r` of `√m` converge to it at the explicit geometric rate `c < 1`. For `m < 0`, the time to pass the fold lies between `1/(h√(−m))` and `2/(h√(−m)) + 1`.\n\n## Modules and count\n\n- `overlay/Becoming/Hysteresis.lean` (core, Init only, imports `Becoming.DrawHistory` and `Becoming.HistoryIdeals`).\n  - Run 14: `unclean: []`, `with_axioms: {}`.\n  - 73 theorems, 92 declarations.\n  - sha256 `c18394b8…868cbe3d`.\n- `FoldBifurcation.lean` (Mathlib side, imports the landed lib `SlowingDown`).\n  - Run 11 with `lake +leanprover/lean4:v4.30.0-rc2 env lean`: exit 0, no messages.\n  - 15 theorems, with only the three standard axioms (run 12, on the scratch copy `axcheck-FoldBifurcation.lean`).\n  - sha256 `fe3c4de3…fafba8c`.\n- In total, 88 theorems.\n\n## The second reader's new findings, as handled in this round (runs 9 to 14)\n\n| Finding | Action |\n|---|---|\n| `lowKeptFrom` docstring said \"at and above\" | **Fixed.** It now reads \"least draw at which…; only under `lowers` does every later draw up to `hi` keep it\". The module bullet and `highLostAt` are fixed the same way. |\n| \"each premise does work\" | **Fixed.** Added `Walls.trans_needed`, a non-transitive relation on three states, and `Walls.edge_needed`, with no admissible draw. The text now says the conjunct `rel a a` cannot be dropped. |\n| \"whose regime has neither\" was unproved | **Fixed.** Added `LoopWall.regime_unordered`, which decides both negations (6 → 8 against 7 → 7 at draw 0; 8 → 7 at draw 1 against 8 → 8 at draw 2). |\n| The name `Sharper.leaving_needs_nothing` read as its opposite | **Fixed.** Renamed `Sharper.leaving_needs_zero_draw` throughout the lane's Lean. The old name survives only in the earlier round records `PUSH-RESULT.json` and `CHECK-RESULT.json`. |\n| `fold_node_draws_closer` side remark failed at `m = 0` | **Fixed.** It now says `m > 0` and gives the `m = 0` interval. |\n| Local convergence stopped short | **Pushed to the end.** Added `fold_node_step_bound` and `fold_node_attracts`: explicit `c` and `r`, `|fⁿx − √m| ≤ cⁿ|x − √m|`, and `Tendsto` to `√m`. |\n\nAlso closed: the implementer's leftover \"the forward direction needs no order\". It is now `band_low_forward` and `band_high_forward`, which `band_low_iff` and `band_high_iff` call.\n\n## What remains owed\n\n1. **Viability re-check (integrator, after `round-a-joins` lands).**\n   - The branch rewrites `Viability.lean`.\n   - Rerun `scratch_build.py <overlay> Becoming.Hysteresis` against the new main. It must give `unclean []` and `with_axioms {}`.\n   - The lane uses `Kernel`, `Certificate.kernel`, `certificate_disturbed_iff`, `disturbed`, `history`, `never_leaves_iff_kernel` and `certificate_never_leaves`.\n2. **Move the edge law down so the inline copies become calls (integrator, after item 1).**\n   - Move `Hysteresis.below_closed` and `Hysteresis.kept_below_iff` into `Viability.lean`, namespace `Viability`. They need only `Reach`, `Kernel` and the certificate laws.\n   - Then reprove as calls of it the one-step certificate at `H_safe` in `OpenComposition.lean` (about lines 118–125) and `EndogenousTurning.safe_regime_step_viable`.\n   - Point Hysteresis at the moved name.\n   - That those two are cases is the critic's reading; check it against the proof terms before the edit.\n3. **`RegimeMargin.not_before` as the case `Y = 0` (integrator with RegimeMargin's owner).**\n   - Move `Hysteresis.falls_at_most` and `Hysteresis.regime_not_before` into `RegimeMargin.lean`, above `not_before`.\n   - Reprove `not_before g early` as `regime_not_before (Y := 0) (Nat.zero_le H) (fun _ _ => Nat.zero_le _) n` from `early`, rewritten by `Nat.sub_zero`. First check that `(Law.run (step g H) x).state n` is `Law.orbit (step g H) x n` by `rfl`.\n   - Hysteresis then cites the moved theorems. Hysteresis imports RegimeMargin, so the call cannot go the other way.\n4. **`SlowingDown.foldStep_hasDerivAt` as a case (integrator, owner of `warning/SlowingDown.lean`).**\n   - Move `FoldBifurcation.foldStep_hasDerivAt_at` into `SlowingDown.lean`.\n   - Prove `foldStep_hasDerivAt h m` as `foldStep_hasDerivAt_at h m (Real.sqrt m)`, since `foldMultiplier` unfolds to `1 − 2h√m`.\n   - Delete the copy in FoldBifurcation and cite the moved theorem.\n5. **Landing wiring (integrator).**\n   - Put the core module at `L/becoming/Becoming/Hysteresis.lean`.\n   - Add `import Becoming.Hysteresis` and its module-list line to `Becoming.lean`.\n   - Run the proof-uses step before the render.\n   - Put the Mathlib file at `L/warning/FoldBifurcation.lean` and add it to `lakefile.toml`, either as `roots = [\"SlowingDown\", \"FoldBifurcation\"]` in the `SlowingDown` lib or as its own `[[lean_lib]]` with `srcDir = \"warning\"`.\n6. **Records and crosswalk (row MP's landing, through the result workflow; never hand-edit generated pages).**\n   - Update the \"does not show\" and \"Next\" items in `the-draws-before.md`: the least draw that breaks the band, the recovery draw, and leaving the inflow upward. In `slowing-down-before-an-own-end.md`, update the \"does not show\" item \"a run of the nonlinear step stays near its rest\". `fold_node_attracts` now covers the noise-free step; the variance claims stay open.\n   - Update the crosswalk entries `cx-dpc-hysteresis` and `cx-dpc-fold`, and attractor-atlas PLAN row CY(b).\n7. **Row WD's pointer (row WD's landing).**\n   - The module docstring cites `Reversal.two_rest_cost` on branch `claude/wisdom-domains-20261129` at `521e0815b`.\n   - When WD lands, replace the branch-and-SHA pointer with the landed module name. Nothing is stacked on it.\n8. **Frozen test (5) (Ren).**\n   - The Rule 2 hysteresis test on a measured stock is design only, held under his hold of 6 November.\n   - If run, the series must first be checked for `ordered` (or `mono` and `lowers`) and for the no-middle-rest premises.\n\nNot owed but open: no global basin of `√m` is stated (only the explicit neighbourhood), and the fold's normal form is not shown to be generic.\n\nChecks run: the core scratch builds and the Mathlib single-file compile through the queue. The full suite, core run and gate were deliberately deferred, so this is selected evidence, not a full pass.\n",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/overlay/Becoming/Hysteresis.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/FoldBifurcation.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/REGISTER.md",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/build-Hysteresis.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/build-FoldBifurcation.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/axcheck-FoldBifurcation.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/run14.out",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/run11.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/run12.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/prev/Hysteresis.round2.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/bifurcation/prev/FoldBifurcation.round2.lean"
+ ]
+}

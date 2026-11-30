@@ -88,7 +88,7 @@ A law of the formal model. Reading it onto an actual situation asks two recognit
 - related, not a proved adapter: [tests-fix-likeness-where-determined](tests-fix-likeness-where-determined.md). Likeness to depth at the number of pairs is a case of the law.
 - related, not a proved adapter: [identification-where-runs-part](identification-where-runs-part.md). Its ninth law, a course as long as the list, is now a call of the law.
 
-**Used by:** [control-kernel-and-policy-certificate](control-kernel-and-policy-certificate.md)
+**Used by:** [control-kernel-and-policy-certificate](control-kernel-and-policy-certificate.md) · [falling-exactly-off-what-returns](falling-exactly-off-what-returns.md) · [rising-events-hold-together](rising-events-hold-together.md)
 
 <a id="sources--来源"></a>
 ### Sources

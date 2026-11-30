@@ -1,0 +1,13 @@
+{
+ "lane": "percolation",
+ "problems_found": [
+  "record-draft.json law 3: 'over any class with the sure event closed under conjunction' left out joint_of_pairwise's premise that the class's pairs obey the pairwise inequality.",
+  "record-draft.json law 7: the Star witness sentence left out its weighting (each link kept by a step at p = q = 1).",
+  "record-draft.json law 8: 'exponential tails hold for every tolerance' left out the premises u ≥ v, and k + f ≤ n for the giving side (gives_tail).",
+  "record-draft.json hypothesis 4 said 'the correlation laws every product weighting', but joint_at_least_product, joint_failure_at_least_product and record_never_lowers are stated only for one weight p : q.",
+  "record-draft.json correspondence said 'rational weights in counting form'; the Lean's weights are natural numbers (the probabilities are rational ratios).",
+  "crosswalk-edits.json, the cx-dpc-percolation target 'says': 'the step equal to the number of listed formations' says more than kept_connected, whose step is all.length, the length of a list that may repeat formations."
+ ],
+ "fixed": "All six were corrected in place in /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/percolation/record-draft.json and crosswalk-edits.json; both files still parse as JSON. HOME-draft.txt needed no change. The following checks found nothing wrong. All 74 declaration names exist in the joint overlay's Correlation.lean and WebEnsembles.lean. The theorem counts match the validation scope: 44 in Correlation and 42 in WebEnsembles. Both sha256 values match the joint files: c6146b70… and dcf30779…. All 10 dependency and related ids exist in results/records. Each reused declaration is listed in the record the draft credits it to, and the interface wording of rearrange, below_orbit and iter_within_length matches their signatures. All 12 crosswalk 'old' values equal the current source values. The home anchors all exist: #giving-waits, #r-tolerance-monotone-across-laws with its closing sentence verbatim, #r-a-pair-tolerates-only-within-a-window, #r-thresholds-of-waiting, 03 #r-free-energy-bound-in-counts, #r-conditioning-by-restriction and #r-free-energy-bounds-surprisal, and 02 #r-exit-from-a-margin. The '## 6. 理: lumping' heading and records/kept-at-the-length-of-a-list.md exist too. Nothing was built.",
+ "verdict": "ready"
+}

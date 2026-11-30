@@ -20,7 +20,7 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), CognitiveFlow (125 thms / 261 decls), and LoveField (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext].
+- Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), CognitiveFlow (125 thms / 261 decls), and NonPossessiveSupport (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext].
 - Finite state/action/probe lists in L1, discrete finite-support distributions in L2 variational bridges, and finite-dimensional Type I matrix direct-sum subalgebras in L3.
 
 <a id="does-not-show--未表明"></a>
@@ -62,9 +62,9 @@ Unifies static/dynamic boundary viability with active inference free energy (L2)
 - **formal-reuse**: [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md). Reuses QuantumOperatorLayer (QuantumOperatorBase, IncompatibleObservables, SubalgebraBoundary) in DynamicSubalgebraBoundary.
 - **formal-reuse**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Instantiates Becoming.dynamicsLaw_cannot_entail_unrestricted in generative_viability_not_entails.
 - related, not a proved adapter: [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md). Extends GenerativeViability with zero-axiom L1 CognitiveFlow and L2/L3 CognitiveBridges for inner thought ecology, autonomous flow steering with inhibitory hold, and cross-layer meta-cognition.
-- related, not a proved adapter: [non-possessive-generative-coupling-and-love-field](non-possessive-generative-coupling-and-love-field.md). Extends GenerativeViability with zero-axiom L1 LoveField and L2/L3 LoveFieldBridges for non-possessive dyadic and collective care dynamics and symmetric careFieldGate.
+- related, not a proved adapter: [non-possessive-support](non-possessive-support.md). Extends GenerativeViability with zero-axiom L1 NonPossessiveSupport and L2/L3 NonPossessiveSupportWitnesses for non-possessive dyadic and collective care dynamics and symmetric careFieldGate.
 
-**Used by:** [concern-emergence-and-open-ontology-phases](concern-emergence-and-open-ontology-phases.md) · [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md) · [non-possessive-generative-coupling-and-love-field](non-possessive-generative-coupling-and-love-field.md) · [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md) · [scale-irreducibility-hierarchy](scale-irreducibility-hierarchy.md)
+**Used by:** [concern-emergence-and-open-ontology-phases](concern-emergence-and-open-ontology-phases.md) · [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md) · [non-possessive-support](non-possessive-support.md) · [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md) · [scale-irreducibility-hierarchy](scale-irreducibility-hierarchy.md)
 
 <a id="sources--来源"></a>
 ### Sources

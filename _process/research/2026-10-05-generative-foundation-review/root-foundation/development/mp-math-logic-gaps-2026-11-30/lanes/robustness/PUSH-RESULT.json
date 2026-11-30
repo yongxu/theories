@@ -1,0 +1,118 @@
+{
+ "lane": "robustness",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/overlay/Becoming/RobustReading.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/build-RobustReading.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/Lister.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/robustness/lister-RobustReading.txt"
+ ],
+ "modules": [
+  "Becoming.RobustReading"
+ ],
+ "theorems": [
+  {
+   "name": "Becoming.RobustReading.robustExact_iff_cross_fibers",
+   "module": "Becoming.RobustReading",
+   "statement": "RobustExact obs R ↔ ∀ i j w w', obs i w = obs j w' → (R w ↔ R w'), where RobustExact obs R := Kernel.Modal.ExactSummary (fun (_ : Unit) p => R p.2) (fun p => obs p.1 p.2)",
+   "calls": "Becoming.Kernel.Modal.exactSummary_iff_fibers"
+  },
+  {
+   "name": "Becoming.RobustReading.sound_withholds_iff",
+   "module": "Becoming.RobustReading",
+   "statement": "(∀ c : O → Prop, (∀ i w, c (obs i w) → R w) → ¬ c o) ↔ ¬ ∀ j w', obs j w' = o → R w' (the fiber box is the greatest sound certificate)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.RobustReading.complete_grants_iff",
+   "module": "Becoming.RobustReading",
+   "statement": "(∀ c : O → Prop, (∀ i w, R w → c (obs i w)) → c o) ↔ ∃ j w', obs j w' = o ∧ R w' (the fiber diamond is the least complete certificate)",
+   "calls": ""
+  },
+  {
+   "name": "Becoming.RobustReading.two_sided_erases",
+   "module": "Becoming.RobustReading",
+   "statement": "obs i w = o → obs j w' = o → R w → ¬ R w' → ∀ c : O → Prop, ((∀ i w, c (obs i w) → R w) → ¬ c o) ∧ ((∀ i w, R w → c (obs i w)) → c o) ∧ ¬ (complete ∧ sound)",
+   "calls": "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+  },
+  {
+   "name": "Becoming.RobustReading.each_model_exact_pool_erases",
+   "module": "Becoming.RobustReading",
+   "statement": "(∀ i, RobustExact (fun (_ : Unit) => flipObs i) IsTrue) ∧ ¬ RobustExact flipObs IsTrue ∧ (∀ c, (∀ i w, c (flipObs i w) → IsTrue w) → ∀ o, ¬ c o) ∧ (∀ c, (∀ i w, c (flipObs i w) → ¬ IsTrue w) → ∀ o, ¬ c o)",
+   "calls": "Becoming.RobustReading.robustExact_iff_cross_fibers, Becoming.RobustReading.two_sided_erases"
+  },
+  {
+   "name": "Becoming.RobustReading.robustExact_coded_iff",
+   "module": "Becoming.RobustReading",
+   "statement": "RobustExact (coded s) IsTrue ↔ ∀ n, s n = false (coded s none w = w, coded s (some n) w = cond (s n) (!w) w)",
+   "calls": "Becoming.RobustReading.robustExact_iff_cross_fibers"
+  },
+  {
+   "name": "Becoming.RobustReading.refutable_passes_at_sequences_iff_markov",
+   "module": "Becoming.RobustReading",
+   "statement": "Refutable (Passes (fun n (r : Run (Sequences.process Bool)) => r.act n)) ↔ Markov",
+   "calls": "Becoming.refutable_passes, Becoming.false_below_or_true, Becoming.Sequences.splice_agree, Becoming.Sequences.splice_after"
+  },
+  {
+   "name": "Becoming.RobustReading.refutable_robust_iff_markov",
+   "module": "Becoming.RobustReading",
+   "statement": "Refutable (fun r : Run (Sequences.process Bool) => RobustExact (coded r.act) IsTrue) ↔ Markov",
+   "calls": "Becoming.RobustReading.refutable_passes_at_sequences_iff_markov, Becoming.RobustReading.robustExact_coded_iff, Becoming.refutable_iff_refutableBy, Becoming.Ideals.RefutableBy.congr"
+  },
+  {
+   "name": "Becoming.RobustReading.adheres_not_robust",
+   "module": "Becoming.RobustReading",
+   "statement": "∀ r : Run (Sequences.process Bool), Adheres (fun r' => ¬ RobustExact (coded r'.act) IsTrue) r",
+   "calls": "Becoming.RobustReading.robustExact_coded_iff, Becoming.Sequences.splice_after, Becoming.Sequences.agree_iff"
+  },
+  {
+   "name": "Becoming.RobustReading.robust_not_verifiable",
+   "module": "Becoming.RobustReading",
+   "statement": "¬ Verifiable (fun r : Run (Sequences.process Bool) => RobustExact (coded r.act) IsTrue)",
+   "calls": "Becoming.Sequences.never_not_verifiable, Becoming.RobustReading.robustExact_coded_iff"
+  }
+ ],
+ "build": {
+  "runs": 11,
+  "unclean": "[]",
+  "with_axioms": "{}",
+  "theorem_count": 10,
+  "mathlib_clean": "n/a: this lane has no Mathlib-side file"
+ },
+ "tests": [
+  {
+   "test": "(1) Build: RobustReading.lean through scratch_build.py ends with unclean [] and with_axioms {}; no simp, decide, omega or funext",
+   "result": "passed",
+   "why": "The last build (build-RobustReading.json) has 10 theorems, 14 declarations, with_axioms {}, no warnings and no errors. A grep finds none of the four tactics, and no sorry, private, propext or Classical."
+  },
+  {
+   "test": "(2) Proof-term calls shown by the lister",
+   "result": "narrowed",
+   "why": "lister-RobustReading.txt shows every named call but one. Following F1, refutable_robust_iff_markov now calls refutable_passes_at_sequences_iff_markov, and that theorem is what calls refutable_passes and false_below_or_true directly. The join to Horizon is still by proof term, one step removed. All other named calls are present."
+  },
+  {
+   "test": "(3) No weakening",
+   "result": "passed",
+   "why": "Both erasure clauses are kept, and refutable_robust_iff_markov is still an iff at Sequences.process Bool. The only rename is IsTrue, as before."
+  },
+  {
+   "test": "(4) Refutable prediction: no core declaration gives a Markov calibration at one fixed process",
+   "result": "narrowed",
+   "why": "It holds on landed main for Horizon's Refutable. I searched main and every worktree's Becoming/ for '↔ Markov' and found only Horizon and SelectionHorizon. Row EV17's unlanded threshold_locating_band_failure_iff_markov is an iff with Markov at one fixed selection rule, but it is about locating a band failure for every schedule, not about refutability at a process. So it does not trigger withdrawal, and it is now cited."
+  },
+  {
+   "test": "(5) Telling: robust reading is told as an instance of the lumping law, with pointers and no Specker or Mermin–Peres seat",
+   "result": "passed",
+   "why": "This passed on the reader's independent read of the earlier text. The revised docstrings keep every pointer and add PartialReadout's channel model. No one but me has read the new wording."
+  },
+  {
+   "test": "Added: the docstrings' 'reduces to' and 'follows' claims checked as examples in Lister.lean",
+   "result": "passed",
+   "why": "Lean exits 0 on five examples. (a) refutable_passes_iff_markov.mp reduces to the plain calibration. (b) So does verifiable_compl_refutable_markov, along ¬Eventually ↔ Passes. (c) robust_not_verifiable follows from adheres_not_robust through not_verifiable_of_adheres. (d) A family reads robustly exactly where each two of its models do. (e) At the coded family, a confused pair exists exactly where some s n = true."
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "F1, taken:\n- The plain calibration is stated once, as refutable_passes_at_sequences_iff_markov, and the six-line (→) argument now lives there.\n- refutable_robust_iff_markov is its two-line transport along robustExact_coded_iff, through Ideals.RefutableBy.congr.\n- The docstring says the robust reading is, pointwise, Passes (equivalently ¬Eventually), that the strength is Horizon's, and that the robust cast adds only the coding.\n- Lister.lean checks in Lean that both stock proofs reduce to it.\n- Not done: moving it into Horizon. That would edit a landed file, so it is left to Horizon's owner.\n\nF2, taken:\n- The claim is now scoped to \"landed main, in Horizon's Refutable\".\n- It cites EV17's theorem by branch and SHA, as a calibration of another kind.\n- It credits the unstated instances inside refutable_passes_iff_markov.mp and verifiable_compl_refutable_markov.\n\nF3, taken, at a stronger end:\n- adheres_not_robust needs no robust premise: every run is adhered to by non-robust runs.\n- robust_not_verifiable stays the transport of never_not_verifiable. That keeps test (2)'s call and F1's transport pattern.\n- Its derivation through not_verifiable_of_adheres is checked in Lister.lean and told, not restated.\n\nF4, taken:\n- sound_withholds_iff and complete_grants_iff are the exact laws (fiber box and fiber diamond).\n- two_sided_erases is kept through the bus, for the kernel join in test (2). Its docstring says which world each clause needs.\n- Left: the witness still calls two_sided_erases, as test (2) requires, and uses clause (1) of each call.\n\nF5:\n- (a) Rewritten: the stock laws need a decided target and give existence, not a decision.\n- (b) Pointer added: robustness passes to subfamilies by restriction (not stated); in PartialReadout's cast, SoundWithin.mono.\n\nF6, rewritten:\n- A failure exhibits no pair.\n- At the coded family, a pair is exactly a negating model, which Markov gives.\n- Both steps, and the claim about each two models, are checked in Lister.lean.\n\nMy find, missed by critic and reader:\n- PartialReadout's channel model (signal_no_exact, signal_sound_silent, direct_exact_unreversed, paired_exact) is the same witness with Option-valued answers. It is now cited.\n- each_model_exact_pool_erases is kept, because the critic ruled modify.\n- No proof-term bridge to it: going from Prop certificates to Option answers would need a decision of c.",
+ "stacked_on": "",
+ "doubts": "- **The two new iffs call no stock theorem** (lister uses: []). They are direct six-line proofs. I saw by reading that the fiber box is Kernel I's Gfp of guardBoxOp under \"same observation\" (postFixed_guardBoxOp_iff, gfp_greatest), but that is neither called nor told.\n- **each_model_exact_pool_erases is in content PartialReadout's channel model**, recast with Prop certificates through the bus. A reader may judge it a re-cast and prefer telling it.\n- **The Lister.lean examples will not land.** The docstring says \"checked in Lean for row MP\"; at landing those checks need a home, for instance in Horizon by its owner.\n- **The module grew from 212 lines to 291**, against a target of about 120, mostly in pointers.\n- **The revised docstrings have had no independent read.**\n- **Load.** The load average was 50 to 90, with a gate and a core check running. The full suite was deliberately not run.\n- **The lister output** comes from the build before two docstring-only edits; the declarations are unchanged.",
+ "report": "Row MP, lane robustness: I pushed `Becoming.RobustReading` to the reader's end forms.\n\n**Build.** The module has 291 lines and 10 theorems, with `unclean []`, `with_axioms {}` and no warnings. The lane has now used 11 Lean runs through the queue: 5 before me and 6 of mine, which are 5 builds and 1 lister-and-checks run. The full suite was deliberately not run.\n\n**What changed.**\n- **F1.** The fixed-process calibration is now stated once, in Horizon's terms: `refutable_passes_at_sequences_iff_markov` says that at the process of Boolean sequences, the reading \"every move is false\" is refutable exactly under Markov's principle.\n  - `refutable_robust_iff_markov` is its transport along `robustExact_coded_iff`, through `Ideals.RefutableBy.congr`.\n  - The docstring says the robust run reading is Horizon's `Passes` (that is, `¬ Eventually`) pointwise, so robustness adds only the coding.\n  - Lister.lean checks in Lean that the stock `refutable_passes_iff_markov.mp` and `verifiable_compl_refutable_markov` both reduce to it, so Horizon's owner can move it there.\n- **F2.** The \"first fixed-process calibration\" claim is now scoped to landed main in Horizon's `Refutable`. It cites EV17's `threshold_locating_band_failure_iff_markov` (unlanded, at `b5eb20825`) as a fixed-rule calibration of another kind, and credits the unstated instances inside the two stock proofs.\n- **F3.** `adheres_not_robust`: every run, robust or not, is approached by runs that do not read robustly. This is stronger than the reader's form.\n  - `robust_not_verifiable` still transports `never_not_verifiable`, which keeps the frozen call.\n  - Its derivation through `not_verifiable_of_adheres` is checked in Lister.lean.\n- **F4.** Two exact laws:\n  - `sound_withholds_iff`: the fiber box is the greatest sound certificate.\n  - `complete_grants_iff`: the fiber diamond is the least complete one.\n  - `two_sided_erases` stays a case of the kernel bus. Its docstring says its first clause needs only the world outside, its second only the world inside, and only its third needs both.\n- **F5, F6.** Docstrings corrected:\n  - The finite-decision pointer now needs a decided target and gives existence, not a decision.\n  - \"Adding a model only adds confusions\" now has its pointer.\n  - A failure of robust reading exhibits no pair; at the coded family, finding one is exactly finding a negating model, which Markov gives. This, and \"a family reads robustly where each two of its models do\", are checked in Lister.lean.\n\n**My own find.** PartialReadout's channel model (`signal_no_exact`, `signal_sound_silent`, `direct_exact_unreversed`) is the same one-time-pad witness, with Option-valued answers. It is now cited. Because the critic ruled \"modify\", the theorem is kept, but a reader may call it a re-cast.\n\n**Tests.**\n- Build, no weakening and telling: passed.\n- Test (2) narrowed: `refutable_robust_iff_markov` reaches `refutable_passes` and `false_below_or_true` through the plain calibration rather than directly.\n- Test (4) narrowed to landed main, with EV17 cited.\n- The five added Lean checks pass.\n\nNo statement was found false, and nothing was stacked on another row's work."
+}

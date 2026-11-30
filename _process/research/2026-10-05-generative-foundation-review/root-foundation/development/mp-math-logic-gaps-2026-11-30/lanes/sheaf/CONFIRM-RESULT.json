@@ -1,0 +1,8 @@
+{
+ "lane": "sheaf (row MP, lane 14): third read, after the finishing fixer",
+ "unhandled": [],
+ "new_problems": [
+  "Nit (receipt wording): REGISTER.md's module table says DualGluing.lean's 8 theorems use 'only the three standard axioms', but run 22 (checks/DualGluingAxioms.lean) prints axioms for six of them. totals_apply and values_apply (both rfl) were not audited. Either say six, or add the two #print axioms lines. This does not change any result."
+ ],
+ "verdict": "ready"
+}

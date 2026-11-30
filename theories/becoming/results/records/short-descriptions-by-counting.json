@@ -1,0 +1,548 @@
+{
+  "schema_version": 2,
+  "id": "short-descriptions-by-counting",
+  "title": {
+    "en": "Short descriptions by counting"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "statement": {
+    "en": "A list without repetition whose members each have a description shorter than k bits, no word describing two, has fewer than 2ᵏ members, and such a code exists exactly below 2ᵏ; where description is weakly decided, of at least 2ᵏ members one with no short description is exhibited with no principle."
+  },
+  "laws": [
+    {
+      "en": "There are 2ᵏ − 1 words shorter than k bits, each listed once. A list without repetition each member of which has a description shorter than k, no description describing two members, has fewer than 2ᵏ members.",
+      "declarations": [
+        "Becoming.ShortDescriptions.shorter",
+        "Becoming.ShortDescriptions.mem_shorter_iff",
+        "Becoming.ShortDescriptions.shorter_length",
+        "Becoming.ShortDescriptions.distinct_shorter",
+        "Becoming.ShortDescriptions.shorter_lt",
+        "Becoming.ShortDescriptions.few_short_descriptions"
+      ]
+    },
+    {
+      "en": "For things of any type, a decoder from words giving each member of a list without repetition a description shorter than k exists exactly when the list has fewer than 2ᵏ members. So every relation in which no description describes two things fails to give each member a description shorter than k exactly when the list has at least 2ᵏ members.",
+      "declarations": [
+        "Becoming.ShortDescriptions.lookup",
+        "Becoming.ShortDescriptions.lookup_covers",
+        "Becoming.ShortDescriptions.lookup_mem",
+        "Becoming.ShortDescriptions.codable_of_lt",
+        "Becoming.ShortDescriptions.codable_iff",
+        "Becoming.ShortDescriptions.uncodable_iff"
+      ]
+    },
+    {
+      "en": "Of a list without repetition longer than a list ds, under a relation weakly decided on their members (its failure holds or is refuted) that relates no member of ds to two members, some member is related to no member of ds, with no principle of reasoning. Read at the words shorter than k: of at least 2ᵏ members, one with no description shorter than k is exhibited.",
+      "declarations": [
+        "Becoming.ShortDescriptions.exists_unmatched",
+        "Becoming.ShortDescriptions.exists_undescribed"
+      ]
+    },
+    {
+      "en": "Without the weak decision: that every list without repetition of at least 2ᵏ things, under every relation in which no description describes two members, has a member with no description shorter than k holds for every type, relation, list and k exactly where every proposition is weakly decided, which is weak excluded middle.",
+      "declarations": [
+        "Becoming.ShortDescriptions.undescribed_iff_weakly"
+      ]
+    },
+    {
+      "en": "Under every decoder from words to words, some word of n bits, and so some n-step record of a run of free branching on two values, has no description shorter than n bits. With U the number of words of n bits with no description shorter than k, 2ⁿ < U + 2ᵏ; for k ≤ n some decoder gives U + 2ᵏ = 2ⁿ + 1.",
+      "declarations": [
+        "Becoming.ShortDescriptions.incompressible_exists",
+        "Becoming.ShortDescriptions.incompressible_record",
+        "Becoming.ShortDescriptions.decodesTo",
+        "Becoming.ShortDescriptions.describedBelow",
+        "Becoming.ShortDescriptions.most_incompressible",
+        "Becoming.ShortDescriptions.most_incompressible_attained"
+      ]
+    },
+    {
+      "en": "Where the search from each description outputs at most one word at any steps, not every word of n bits is output from a description shorter than n, with no principle. Where moreover output by a step is decided, pointing for every such search, at any one length n + 1, at a word no search from a shorter description ever outputs is exactly LLPO for decided families; at length zero it holds outright.",
+      "declarations": [
+        "Becoming.ShortDescriptions.UndescribedBySearchAt",
+        "Becoming.ShortDescriptions.UndescribedBySearch",
+        "Becoming.ShortDescriptions.undescribedBySearchAt_zero",
+        "Becoming.ShortDescriptions.search_not_all_described",
+        "Becoming.ShortDescriptions.UndescribedBySearchAt.lower",
+        "Becoming.ShortDescriptions.UndescribedBySearchAt.at_one",
+        "Becoming.ShortDescriptions.UndescribedBySearchAt.of_llpo",
+        "Becoming.ShortDescriptions.undescribedBySearchAt_succ_iff",
+        "Becoming.ShortDescriptions.undescribedBySearch_iff_llpoForDecided",
+        "Becoming.ShortDescriptions.UndescribedBySearch.llpo"
+      ]
+    },
+    {
+      "en": "For every reading of words as readings, under a symmetric and transitive sameness whose map moves every value, the gaps of the first 2ᵏ stages of an unfolding family are not all read off words shorter than k bits. On the stock unfolding on Bool, one reading reads the gaps of the first 2ᵏ − 1 stages off such words.",
+      "declarations": [
+        "Becoming.ShortDescriptions.gaps_need_long_codes",
+        "Becoming.ShortDescriptions.first_two_gaps_need_a_bit",
+        "Becoming.ShortDescriptions.unfolding_gaps_codable"
+      ]
+    },
+    {
+      "en": "For every predictor of the next bit from the earlier bits, marking where it was right is one to one on the records of n bits, with replaying the predictor as its inverse. So the records it guesses right at least k times are exactly as many as the words of n bits with at least k ones, and they number, times 3ᵏ, at most 4ⁿ.",
+      "declarations": [
+        "Becoming.ShortDescriptions.rightMarks",
+        "Becoming.ShortDescriptions.replay",
+        "Becoming.ShortDescriptions.replay_rightMarks",
+        "Becoming.ShortDescriptions.rightMarks_replay",
+        "Becoming.ShortDescriptions.rightMarks_length",
+        "Becoming.ShortDescriptions.replay_length",
+        "Becoming.ShortDescriptions.well_predicted_count",
+        "Becoming.ShortDescriptions.few_well_predicted"
+      ]
+    },
+    {
+      "en": "Where 4ⁿ < 3ᵏ·2ʲ, the words of n bits with at least k ones have a code shorter than j bits, and so has every record of n bits that a given predictor guesses right at least k times: code its right-marks and decode by replaying the predictor.",
+      "declarations": [
+        "Becoming.ShortDescriptions.far_ahead_codable",
+        "Becoming.ShortDescriptions.predicted_codable",
+        "Becoming.ShortDescriptions.total_atLeast_one",
+        "Becoming.ShortDescriptions.rightMarks_true"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Descriptions are words of bits; things are of any type, listed without repetition. A description relation is any relation between words and things; the count and its witness ask that no word describe two listed members."
+    },
+    {
+      "en": "For the witness, whether a word describes a thing is weakly decided: its failure holds or is refuted. The two calibrations state weak excluded middle and LLPO for decided families as what their statements are equivalent to; neither is assumed."
+    },
+    {
+      "en": "For the search: a relation saying that the search from a description has output a word by a step, decided at every description, step and word, under which a description outputs at most one word at any steps."
+    },
+    {
+      "en": "For the diagonal: a reading of words as readings, a sameness on values that is symmetric and transitive, a map moving every value under it, and a family unfolding under the map."
+    },
+    {
+      "en": "For prediction: a predictor reads the earlier bits of a record and guesses the next; the records of n bits are the 2ⁿ courses of Typicality, counted with weights one."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "The count needs that no description describes two members: two different truth values both described by the empty word form a list without repetition, described below one bit, of two members.",
+      "kind": "non-implication",
+      "witness": "Becoming.ShortDescriptions.shared_description_breaks_count"
+    },
+    {
+      "en": "That premise is not necessary: where [true] alone describes, and describes both truth values, it fails, yet every list of truth values without repetition meets the count at every k.",
+      "kind": "converse",
+      "witness": "Becoming.ShortDescriptions.once_not_necessary"
+    },
+    {
+      "en": "The count needs the list without repetition: a member listed twice, described by the empty word with no word describing two things, makes a list of two described below one bit.",
+      "kind": "non-implication",
+      "witness": "Becoming.ShortDescriptions.repeated_member_breaks_count"
+    },
+    {
+      "en": "The pointing needs each description to output at most one word: where the empty description outputs every word at every step, every word of n + 1 bits is output from a shorter description.",
+      "kind": "non-implication",
+      "witness": "Becoming.ShortDescriptions.determinism_needed"
+    },
+    {
+      "en": "The equality of right guesses and ones needs the guess to read only the earlier bits: repeating the latest bit, read with the bit it guesses, is right once on both words of one bit, of which one has a one.",
+      "kind": "non-implication",
+      "witness": "Becoming.ShortDescriptions.peeking_breaks_count"
+    },
+    {
+      "en": "That a short code gives a predictor that guesses well, the converse of the prediction law, is not stated.",
+      "kind": "converse"
+    },
+    {
+      "en": "No universal machine is built, so no complexity function, invariance theorem, or Berry or Chaitin limit is stated, and nothing here is Kolmogorov's or Chaitin's theorem.",
+      "kind": "scope"
+    },
+    {
+      "en": "Which gap of an unfolding needs a long code is not exhibited, only that the first 2ᵏ are not all read off words shorter than k; under one reading on Bool the first 2ᵏ − 1 are.",
+      "kind": "scope",
+      "witness": "Becoming.ShortDescriptions.unfolding_gaps_codable"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Pure core, Init-only: the joint scratch build of row MP's modules over the core reports no unclean module and an empty axiom list for ShortDescriptions (64 theorems, 78 declarations). A call lister run on the lane's bytes before the join shows the stock laws each proof calls; the join removed one restating theorem and changed no remaining proof. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the source at landing."
+  },
+  "next_delta": {
+    "en": "State Identity's pairing and forcing laws for two types, so that the exact law for things of any type calls them; then the Occam bounds for the rules describable below k bits, by halving and by surviving draws, once those laws are in the core."
+  },
+  "correspondence": {
+    "en": "The counting argument for incompressibility (Solomonoff 1964; Kolmogorov 1965, Three approaches to the quantitative definition of information; Chaitin 1966; Li and Vitányi, An Introduction to Kolmogorov Complexity and Its Applications, the incompressibility theorem; locators unverified), stated for any description relation in which no word describes two things and any decoder, with no universal machine: the pigeonhole principle read at the 2ᵏ − 1 words shorter than k. Classically, under a universal machine, no procedure exhibits an incompressible word of each length, Berry's paradox in Chaitin's form (Chaitin 1974; locator unverified); with no machine built, only the constructive strength of pointing is stated, LLPO for decided families in the sense of constructive reverse mathematics (Ishihara 2006; with Bishop 1967 and Bridges and Richman 1987 for the principles). Marking where a predictor was right is the binary form of Shannon's guessing-game recoding (Shannon 1951, Prediction and entropy of printed English; locator unverified), by which good prediction gives compression. The diagonal in bits reads Lawvere's diagonal (1969) through a count of codes."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShortDescriptions.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "identity-across-steps",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "few_short_descriptions is length_le_of_matched (Prelude, among that record's references) with the words shorter than k as the second list; four_not_codable calls forced_iff_more, that record's law of forcing, with the three words shorter than two bits as the earlier list. The pairing and forcing laws pair lists of one type, so for things of any type they are cited, not called."
+      },
+      "interface": {
+        "output": {
+          "en": "A list without repetition each member of which is related to a member of a second list, no member of the second related to two, is no longer than the second; under every split-free continuation not every later formation continues an earlier one exactly when more are listed later."
+        },
+        "input": {
+          "en": "The words shorter than k bits, 2ᵏ − 1 of them listed once, as the second or earlier list, and the description relation as the matching."
+        },
+        "conditions": {
+          "en": "No description describes two members, and the members are listed without repetition."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShortDescriptions.lean"
+      }
+    },
+    {
+      "id": "typicality-by-counting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "far_ahead_codable and few_well_predicted call Typicality.few_far_ahead under counting weights; the words of n bits are Typicality's courses (courses_length, mem_courses_iff), read as records of runs by TypicalRuns.mem_courses_iff in incompressible_record."
+      },
+      "interface": {
+        "output": {
+          "en": "The courses of n steps with at least k ones number, times 3ᵏ, at most 4ⁿ; the courses of n steps are exactly the 2ⁿ lists of n values and the records of runs of free branching."
+        },
+        "input": {
+          "en": "The words of n bits with at least k ones, and, through the right-marks recoding, the records of n bits a predictor guesses right at least k times."
+        },
+        "conditions": {
+          "en": "Weights one on both values; the predictor reads only the earlier bits."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShortDescriptions.lean"
+      }
+    },
+    {
+      "id": "paced-stock-and-cadence-margin-sandwich",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "gaps_need_long_codes calls PacedStock.diagonal_covering_stock_le with the words shorter than k as the stock and 2ᵏ stages."
+      },
+      "interface": {
+        "output": {
+          "en": "Under a symmetric, transitive sameness whose map moves every value, where each of the first n gaps of an unfolding is read off some member of a stock, the stock has at least n members."
+        },
+        "input": {
+          "en": "The stock of words shorter than k bits, 2ᵏ − 1 of them, with n = 2ᵏ."
+        },
+        "conditions": {
+          "en": "The unfolding, moving, symmetry and transitivity premises, passed through unchanged."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShortDescriptions.lean"
+      }
+    },
+    {
+      "id": "lifting-where-branching-is-finite",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "undescribedBySearchAt_succ_iff calls eitherNever_iff_llpoForDecided, UndescribedBySearchAt.of_llpo calls eitherThroughout_iff_llpoForDecided, and UndescribedBySearch.llpo calls LLPO.of_forDecided: that record's laws that EitherNever and EitherThroughout are each exactly LLPO for decided families, which gives LLPO for Boolean sequences."
+      },
+      "interface": {
+        "output": {
+          "en": "EitherNever and EitherThroughout are each exactly LLPO for decided families, which gives LLPO for Boolean sequences."
+        },
+        "input": {
+          "en": "The search read off two decided families, outputting [true] where the first holds and [false] where the second does; and the decided, decreasing family of words not yet output by each step."
+        },
+        "conditions": {
+          "en": "The two families do not both hold somewhere; the search is decided and outputs at most one word from each description."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShortDescriptions.lean"
+      }
+    },
+    {
+      "id": "tests-fix-likeness-where-determined",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "UndescribedBySearchAt.of_llpo calls EitherThroughout.list, that record's law, to pass from a word of n bits not yet output at each step to one word never output; exists_unmatched calls Decided.exists_not_in (Decidedness, among that record's references)."
+      }
+    },
+    {
+      "id": "readings-within-what-they-read",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "gaps_need_long_codes is stated over that record's Diagonal.Unfolds and Diagonal.Moves, and first_two_gaps_need_a_bit applies it to the stock unfolding on Bool (Diagonal.unfolding_unfolds, Diagonal.flip_moves)."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "practical-judgment-under-living-significance",
+      "detail": {
+        "en": "undescribed_iff_weakly has the form of exists_undominated_iff_weakly (Decidedness): a witness asked of every relation is exactly weak excluded middle. Neither calls the other."
+      }
+    },
+    {
+      "id": "finite-aggregation-within-restorable-basic-losses",
+      "detail": {
+        "en": "incompressible_exists calls Frame.exists_fresh (LossMatching), the counting step by which strict loss matching finds a loss that is no image; that record's laws are not called."
+      }
+    },
+    {
+      "id": "counts-exist-where-decided",
+      "detail": {
+        "en": "The count needs no decision; the witness asks a weak one, and decides whether a member is related to some word of the shorter list by Decided.exists_mem, and in UndescribedBySearchAt.of_llpo whether a search has output a word by a step by Decided.exists_below, among that record's references."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShortDescriptions.lean",
+      "role": "proof",
+      "sha256": "f516028e87b13945acbc865fae94156d902b3865b4b2eb88da4f5cf5c95bdb90",
+      "declarations": [
+        "Becoming.ShortDescriptions.shorter",
+        "Becoming.ShortDescriptions.mem_shorter_iff",
+        "Becoming.ShortDescriptions.shorter_length",
+        "Becoming.ShortDescriptions.distinct_shorter",
+        "Becoming.ShortDescriptions.shorter_lt",
+        "Becoming.ShortDescriptions.few_short_descriptions",
+        "Becoming.ShortDescriptions.lookup",
+        "Becoming.ShortDescriptions.lookup_covers",
+        "Becoming.ShortDescriptions.lookup_mem",
+        "Becoming.ShortDescriptions.codable_of_lt",
+        "Becoming.ShortDescriptions.codable_iff",
+        "Becoming.ShortDescriptions.uncodable_iff",
+        "Becoming.ShortDescriptions.exists_unmatched",
+        "Becoming.ShortDescriptions.exists_undescribed",
+        "Becoming.ShortDescriptions.undescribed_iff_weakly",
+        "Becoming.ShortDescriptions.incompressible_exists",
+        "Becoming.ShortDescriptions.incompressible_record",
+        "Becoming.ShortDescriptions.decodesTo",
+        "Becoming.ShortDescriptions.describedBelow",
+        "Becoming.ShortDescriptions.most_incompressible",
+        "Becoming.ShortDescriptions.most_incompressible_attained",
+        "Becoming.ShortDescriptions.UndescribedBySearchAt",
+        "Becoming.ShortDescriptions.UndescribedBySearch",
+        "Becoming.ShortDescriptions.undescribedBySearchAt_zero",
+        "Becoming.ShortDescriptions.search_not_all_described",
+        "Becoming.ShortDescriptions.UndescribedBySearchAt.lower",
+        "Becoming.ShortDescriptions.UndescribedBySearchAt.at_one",
+        "Becoming.ShortDescriptions.UndescribedBySearchAt.of_llpo",
+        "Becoming.ShortDescriptions.undescribedBySearchAt_succ_iff",
+        "Becoming.ShortDescriptions.undescribedBySearch_iff_llpoForDecided",
+        "Becoming.ShortDescriptions.UndescribedBySearch.llpo",
+        "Becoming.ShortDescriptions.gaps_need_long_codes",
+        "Becoming.ShortDescriptions.first_two_gaps_need_a_bit",
+        "Becoming.ShortDescriptions.unfolding_gaps_codable",
+        "Becoming.ShortDescriptions.rightMarks",
+        "Becoming.ShortDescriptions.replay",
+        "Becoming.ShortDescriptions.replay_rightMarks",
+        "Becoming.ShortDescriptions.rightMarks_replay",
+        "Becoming.ShortDescriptions.rightMarks_length",
+        "Becoming.ShortDescriptions.replay_length",
+        "Becoming.ShortDescriptions.well_predicted_count",
+        "Becoming.ShortDescriptions.few_well_predicted",
+        "Becoming.ShortDescriptions.far_ahead_codable",
+        "Becoming.ShortDescriptions.predicted_codable",
+        "Becoming.ShortDescriptions.total_atLeast_one",
+        "Becoming.ShortDescriptions.rightMarks_true",
+        "Becoming.ShortDescriptions.shared_description_breaks_count",
+        "Becoming.ShortDescriptions.once_not_necessary",
+        "Becoming.ShortDescriptions.repeated_member_breaks_count",
+        "Becoming.ShortDescriptions.determinism_needed",
+        "Becoming.ShortDescriptions.peeking_breaks_count",
+        "Becoming.ShortDescriptions.at_most_two",
+        "Becoming.ShortDescriptions.distinct_bools",
+        "Becoming.ShortDescriptions.exists_distinct_part",
+        "Becoming.ShortDescriptions.four_not_codable",
+        "Becoming.ShortDescriptions.three_codable",
+        "Becoming.ShortDescriptions.repeatLast",
+        "Becoming.ShortDescriptions.repeatLast_round_trip",
+        "Becoming.ShortDescriptions.peekMarks"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "role": "proof",
+      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "declarations": [
+        "Becoming.length_le_of_matched",
+        "Becoming.not_not_all"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Identity.lean",
+      "role": "proof",
+      "sha256": "49869703e523b506b003dcb3acd9c426af8c370719b329415c492f7c11517c95",
+      "declarations": [
+        "Becoming.forced_iff_more"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LossMatching.lean",
+      "role": "proof",
+      "sha256": "78500ebbcb1796ede7fe03dd25341010cb810f3fc55ee2eadc208e4d4f3eeb66",
+      "declarations": [
+        "Becoming.Frame.exists_fresh"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Decidedness.lean",
+      "role": "proof",
+      "sha256": "44746bc95bc5dcc39a2c1b29aab9a84a384bf98e42f96d8d11c8b0e21b305018",
+      "declarations": [
+        "Becoming.WeaklyDecided",
+        "Becoming.Decided.weakly",
+        "Becoming.Decided.exists_not_in",
+        "Becoming.Decided.exists_mem",
+        "Becoming.Decided.exists_below"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean",
+      "role": "proof",
+      "sha256": "bcd46cbecbd4173232cba5ba15f11f9b22acebb44f65561e459955e5f7f5129f",
+      "declarations": [
+        "Becoming.LLPOForDecided",
+        "Becoming.eitherNever_iff_llpoForDecided",
+        "Becoming.eitherThroughout_iff_llpoForDecided",
+        "Becoming.EitherThroughout.list",
+        "Becoming.LLPO.of_forDecided"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
+      "role": "proof",
+      "sha256": "0b14f831060e163bb226c790ca1695ba2483fdfa322b55a71e8905cc3c63613c",
+      "declarations": [
+        "Becoming.PacedStock.diagonal_covering_stock_le"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean",
+      "role": "proof",
+      "sha256": "42305f66dc2b31408accad4055bd0a764f9a221bc3b9574c505e9659c6df399f",
+      "declarations": [
+        "Becoming.Typicality.courses",
+        "Becoming.Typicality.courses_length",
+        "Becoming.Typicality.mem_courses_iff",
+        "Becoming.Typicality.few_far_ahead"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TypicalRuns.lean",
+      "role": "proof",
+      "sha256": "6275413d0a64c1c9455ca41bee62a42db5397e1bd7d5dd6987ccfe4ff2ee6905",
+      "declarations": [
+        "Becoming.TypicalRuns.mem_courses_iff",
+        "Becoming.TypicalRuns.distinct_courses"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Diagonal.lean",
+      "role": "proof",
+      "sha256": "fa69845b19acb515713a85e09a258157c9f6ec7296a7e442b95ad7c5e297f221",
+      "declarations": [
+        "Becoming.Diagonal.Unfolds",
+        "Becoming.Diagonal.Moves",
+        "Becoming.Diagonal.unfolding_unfolds",
+        "Becoming.Diagonal.flip_moves"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-pieces-from-logic-topology-mathematics-philosophy.md",
+      "role": "provenance",
+      "sha256": "c652ba6ff224ecbb687e3b6a3ba6db70b43c55b7eadf005061ed2c1540163974"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShortDescriptions.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ShortDescriptions",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Identity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Identity",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LossMatching.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.LossMatching",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Decidedness.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Decidedness",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Likeness",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.PacedStock",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Typicality",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TypicalRuns.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.TypicalRuns",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Diagonal.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Diagonal",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP, lane kolmogorov, at Ren's word to add the pieces the map misses from logic, topology, other mathematics and philosophy of science (“let's add them all”, the provenance source). A scout and a critic fixed the targets before any Lean and cut the Berry and Chaitin limit, whose content lay wholly in its premise of a decoder universal for the system's own runs. An implementer built one Init-only core module. A first reader's nine findings were all taken, six pushed to stronger forms: an equality for every predictor, a general unmatched-witness law, the exact law over any type, LLPO at every single positive length, the premise weakened to a weak decision with an exact equivalence to weak excluded middle, and the attained bound. A second reader's five findings, all at the level of docstrings, were corrected or registered, one by weakening a premise of exists_unmatched to what its docstring said, and a confirmer's one nit was corrected in the module header; no statement was weakened."
+    },
+    {
+      "en": "At the join, words_uncodable_iff, the exact law restated over words and kept only for a frozen call of forced_iff_more, was folded out, as the lane register's first item asks; four_not_codable keeps that call. Owed outside the lane, in its register: Identity's pairing laws for two types, and the Occam corollaries after row PL lands."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/kolmogorov/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

@@ -1,0 +1,95 @@
+{
+ "lane": "perron",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "resolved",
+   "note": "mutation_converges now concludes ∀ g', Gap (run.1*m) (s*run.2) g' → N*g' ≤ run.1*m + s*run.2 from t ≥ w*N*q. The proof goes through mutation_deviation and Gap.unique, and the lister confirms both calls. The 0<m premise is gone. The old arithmetic form survives as the helper deviation_floor. mutation_not_uniform is the missing witness: for every T, a start ⟨1,d⟩ is still more than half its spread from the balance at T, so no T works for N = 2. The docstring now says the modulus is linear and the law geometric."
+  },
+  {
+   "id": "F2",
+   "status": "resolved",
+   "note": "mutation_below, mutation_above and mutation_deviation now hold for all counts, by induction on Mutation.run through mutation_below_step and mutation_above_step. The pool-derived forms are renamed *_through_pool. They and below_always_through_pool are labelled 'join witness, not a new result' in their docstrings and in the module docstring. below_always_through_pool's conclusion and hypothesis match the stock Mutation.below_always at k = w+s with positive m, w, d."
+  },
+  {
+   "id": "F3",
+   "status": "resolved",
+   "note": "bracket_closes is renamed bracket_width. Its docstring and the module bullet now say that (e/crossSum)^(t+1) is the one-step factor, an upper bound and not |λ2|/λ1 (1/3 against about 0.146, marked as a reading), and that it says nothing at v.carrier = 0. bracket_factor_lt_one_iff proves e < crossSum ↔ 0 < v.carrier under order.le v u. I checked that the order.le direction gives 0 < u.carrier. The optional 'width tends to 0' corollary is left, with a reason."
+  },
+  {
+   "id": "F4",
+   "status": "resolved",
+   "note": "The heading is now 'Forgetting, exactly where the rule is primitive or carriers vanish at once'. The bullet explains the u.carrier = v.carrier = 0 disjunct. I checked that within CarrierCounts primitivity is 0 < v.carrier."
+  },
+  {
+   "id": "F5",
+   "status": "resolved",
+   "note": "The header now names CarrierCounts.other_pos for u and for v, says that no pool rule transmits exactly and that select is treated apart, and ties the premise to factor_lt_one_iff. Its reverse direction is where other_pos is used, and the lister shows that call."
+  },
+  {
+   "id": "F6",
+   "status": "resolved",
+   "note": "le_rate_of_profile now takes v ≥ 0, v ≠ 0 and any lo, with lo < 0 handled by rate_nonneg. Its signature matches the end form. rate_between and rate_rowsum_between have no 0 ≤ lo. runaway_of_profile is generalized the same way. eigen_le_rate is added."
+  },
+  {
+   "id": "F7",
+   "status": "resolved",
+   "note": "pos_eigen_unique_of_primitive applies pos_eigen_unique at M^k through pow_mulVec_eigen, then gets σ = ρ from rate_eq_of_eigen twice. It is sound without 0 < k: k = 0 forces a 1×1 index. primitive_needs_nonneg (the 1×1 matrix −1 at power 2) meets 0 < k and M^k > 0 and fails only nonnegativity, as required."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "selectThenMix_up and selectThenMix_down prove the regions 2·other ≤ carrier and 2·carrier ≤ other invariant from every start. I checked that select x (proportional x x) = ⟨c², o²⟩, since proportional x _ := x. The two-start forms and selectThenMix_cross are corollaries."
+  },
+  {
+   "id": "F9",
+   "status": "resolved",
+   "note": "The module docstring (line 34) now says 'through rate_lt_one_iff_transpose (from which rate_transpose also follows)'. That matches the proof."
+  },
+  {
+   "id": "F10",
+   "status": "pushed-to-end",
+   "note": "I confirmed that the pinned Mathlib build has only Hermitian under Analysis/Matrix and no LinearAlgebra/Matrix/Irreducible directory, so neither bridge can be stated without a lake build. The module docstring names both bridges as owed at landing: rate (step M) = rate M in linftyOpNormedRing, and IsPrimitive ↔ the spelled-out premise. A related point: the header's parenthesis 'its operator norm is the matrix's ∞-operator norm' is proved here only for nonnegative matrices (norm_step_eq_ones gives the greatest row sum). For general real matrices it is the same owed bridge."
+  },
+  {
+   "id": "F11",
+   "status": "resolved",
+   "note": "No code change was needed. The report classes leslie_rate, neumann_rate, golden_rate and the scout's Lean predictions as met by construction. The docstrings call them 'Checks', not tests."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "ShareMixing module docstring, Walls bullet: 'forgetting is a law of rules that do not read the share'",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "Read as 'rules that do not read the share forget', the sentence is contradicted by results the same module proves. select, a fixed rule, keeps every gap (select_keeps_gap, in the same bullet). forgets_iff and no_return_keeps_gap give fixed pool rules with v.carrier = 0 < u.carrier that keep a gap equal to the spread for ever. Read as 'only such rules forget', it is unproved: the critic's Python had selectThenMix forgetting at K = 1 and K = 2. End form: 'uniform forgetting (uniform_forgetting) is proved for fixed pool rules with 0 < v.carrier; a rule that reads the share can escape it (selectThenMix_up/down at K = 4)'."
+  },
+  {
+   "theorem": "eigen_abs_le_rate (in the critic's amended P2 statement, 'also add, cheaply')",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "This target is part of the frozen amended statement but was not built. PerronCertificate lists it under 'What is not proved' and gives no obstacle. About 8 of the 25 runs were left. Consequence for landing: this lane closes 'the rate is the Perron root' for nonnegative webs with a positive eigenvector and for primitive webs. It does not close 'the rate is the spectral radius' (the record what-discrete-steps-and-whole-amounts-represent.md:36), and no page should cite it for that. The target looks within reach: from (M.map ofReal) *ᵥ z = λ • z with z ≠ 0, ‖λ‖^k‖z‖∞ ≤ ‖step (M^k)‖‖z‖∞ by the row absolute-sum bound, so ‖λ‖ ≤ rate (step M). Also not built: countReinforced_rises from the leaky-wall amendment. That one was optional by the critic's 'or' in test (a), but the ShareMixing docstring does not mention it."
+  },
+  {
+   "theorem": "PerronCertificate module docstring: 'so a primitive web vanishes exactly below its Perron root and runs away above it'",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "As worded, it compares the web with its own root. The intended content is vanishing exactly where the Perron root is below one and running away where it is above one. That follows from vanishes_iff (or vanishes_iff_eigen) and runaway_of_profile, read at primitive_rate_is_root's eigenvector. It is not stated as its own theorem. Reword the sentence and name those calls."
+  },
+  {
+   "theorem": "deviation_floor",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The docstring says the bound holds 'for every g up to the start's spread'. The statement takes dev : Gap (c*m) (s*d) g, so g is the start's own gap. The proof uses only dev.le_add, so either state the premise as g ≤ c*m + s*d or say 'for the start's gap g'."
+  },
+  {
+   "theorem": "bracket_factor_lt_one_iff",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The docstring says 'At v.carrier = 0 the factor is one'. order.le v u allows u.carrier = v.carrier = 0, and there e = crossSum = 0, so there is no ratio (the bracket's gap is 0). The module bullet has the same sentence. Fix: 'is one where 0 < u.carrier, as in mutation (k = w + s > 0)'."
+  }
+ ],
+ "telling": "In the core (Init only, no axioms), take two kinds in which every member leaves at least one other (CarrierCounts.other_pos). One generation of Drawn.pool u v multiplies the cross gap of two populations exactly by the rule's determinant gap e, and their spread by at least the rule's cross sum (pool_gap, through Drawn.cross and Drawn.rearrange_eq; course_gap). So every pair of courses forgets its start uniformly, to a 1/N share of the spread after 2N(e·e+1) generations, exactly where the others leave carriers or the carriers leave none (uniform_forgetting, forgets_iff). Where order.le v u, every course from step one lies between the courses from v and from u, with normalized width at most (e/crossSum)^(t+1), which is below one only where 0 < v.carrier (bracketed, bracket_width). One-way mutation is this pool with v.carrier = 0 at positive m, w, d (run_eq_course). With k = w + s, its deviation from the balance is multiplied by exactly w each generation for all counts. It therefore falls to a 1/N share of the spread from generation w·N·q when c·m + s·d ≤ q·c·m, and no single T does this for every start (mutation_deviation, mutation_converges, mutation_not_uniform). Selection by the proportional reading followed by the fixed mixing pool ⟨4,1⟩⟨1,4⟩ keeps 'carriers at least twice the others', and its mirror, for ever from every start, while that mixing alone forgets. On the Mathlib side, take a nonnegative real matrix acting on sup-norm profiles; the rate is Representation.rate of step M, and its bridge to Matrix.linftyOpNormedRing is owed at landing. A positive profile with lo·v ≤ Mv ≤ hi·v puts the rate between lo and hi, and the rate is the eigenvalue of any positive eigenvector. The rate is below one exactly where some positive right profile, or some positive left weighting, strictly falls; such a weighting is a Willems storage whose sublevels are viability kernels. A positive matrix, or a nonnegative one with M^k positive for some k > 0, has a positive eigenvector whose positive eigenvalue is the rate, and every nonnegative nonzero eigenvector is a positive multiple of it. Not proved: that complex eigenvalues are bounded by the rate, simplicity and dominance of the Perron root, the reducible case, and the settling of n-kind proportions.",
+ "verdict": "ready-with-register",
+ "summary": "I read, as the second reader and without building, the frozen brief (BRIEF.md in full, FREEZE.md, the perron line of LANES.md, and lanes/perron/SCOUT.json and CRITIC.json in full) and the files as they now stand:\n- overlay/Becoming/ShareMixing.lean (1049 lines, sha256 18981efd…6ba6ac23ebc90d672);\n- PerronCertificate.lean (787 lines, sha256 ea637843…6fd6976f39f3c27);\n- build-ShareMixing.json (unclean [], with_axioms {}, 94 theorems);\n- build-PerronCertificate.txt (exit 0, empty output);\n- lister-ShareMixing.txt.\n\nStock I opened:\n- RuleCapture: CarrierCounts, order, select and proportional (proportional x _ := x).\n- Reproduction: the Mutation section, including run and below_always.\n- Representation: rate, rate_bdd, rate_le, vanishes_iff (which needs NormOneClass), rate_nonneg and rate_smul.\n- WillemsDissipative: RelDissipative (storage need not be nonnegative) and ofDet.\n\nI also confirmed in the pinned Mathlib build that Analysis/Matrix holds only Hermitian and that LinearAlgebra/Matrix/Irreducible is absent. I grepped both files: no sorry, private, axiom or native_decide.\n\nStatus of the first reader's findings: F1–F9 and F11 are resolved, and F10 is pushed to landing.\n- mutation_converges now bounds the run's own deviation through mutation_deviation and Gap.unique, with mutation_not_uniform as the witness that no single T works.\n- The deviation law is unrestricted, by induction on Mutation.run.\n- The pool forms are labelled join witnesses.\n- The bracket docstrings are corrected, bracket_width replaces bracket_closes, and bracket_factor_lt_one_iff is added.\n- The headings and header are fixed.\n- The lower Collatz–Wielandt bound now holds for any lo and any nonnegative nonzero profile, with eigen_le_rate added.\n- Primitive uniqueness up to scale needs no 0 < k, and the −1 witness for nonnegativity is added.\n- selectThenMix_up and selectThenMix_down give invariant regions from every start.\n- The F9 docstring is corrected.\n- F10's two bridges cannot be stated without oleans that are absent at the pin; they are named in the docstring as owed at landing.\n\nNew findings, none of them a false statement:\n- Low: the Walls sentence 'forgetting is a law of rules that do not read the share' overclaims. select and the v.carrier = 0 pool rules are fixed rules that do not forget.\n- Low: eigen_abs_le_rate is in the critic's frozen amended statement but was not built. So this lane closes 'the rate is the Perron root', not 'the rate is the spectral radius'. The optional countReinforced_rises is also unbuilt and unmentioned.\n- Three nits:\n  - the garbled phrase 'vanishes exactly below its Perron root';\n  - deviation_floor's docstring says 'every g up to the spread' while the statement takes the start's gap;\n  - 'the factor is one at v.carrier = 0' fails in the degenerate case u.carrier = v.carrier = 0.\n\nVerdict: ready-with-register."
+}

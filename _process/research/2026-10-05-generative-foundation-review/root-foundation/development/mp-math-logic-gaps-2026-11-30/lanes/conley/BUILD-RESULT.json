@@ -1,0 +1,136 @@
+{
+ "lane": "conley",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/conley/overlay/Becoming/ConleySplit.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/conley/build-ConleySplit.json"
+ ],
+ "modules": [
+  "Becoming.ConleySplit"
+ ],
+ "theorems": [
+  {
+   "name": "level_where_returns",
+   "module": "Becoming.ConleySplit",
+   "statement": "For any law T and V : S → Nat with V (T x) ≤ V x for all x, Law.Returns T x → V (T x) = V x; no list, no decision.",
+   "calls": "Law.Returns.undo"
+  },
+  {
+   "name": "entry_split",
+   "module": "Becoming.ConleySplit",
+   "statement": "For a decided target that is absorbing under next and met by every course within n steps, hitTime target next (n+1) is ≤ n, never rises, is 0 exactly on the target, and falls along a step exactly off the target.",
+   "calls": "Lasting.hitTime_of_reaches, Lasting.hitTime_lowers, Lasting.reaches_iff_orbit, Lasting.hitTime_succ"
+  },
+  {
+   "name": "entry_descends / entry_time",
+   "module": "Becoming.ConleySplit",
+   "statement": "Off the target the count falls by exactly one; a configuration counted m is in the target after m steps and at no earlier step.",
+   "calls": "Lasting.hitTime_stable, Law.orbit_shift"
+  },
+  {
+   "name": "returning_split",
+   "module": "Becoming.ConleySplit",
+   "statement": "With DecidableEq S and every x listed, returnRank T every (hitTime at Law.Returns T, bound |all|+1) is ≤ |all|, never rises, is 0 exactly where x returns, and falls exactly where x does not return.",
+   "calls": "entry_split, Law.returning_absorbing, Law.enters_returning_within, Law.returns_iff_reachable_count (in returnsDecided)"
+  },
+  {
+   "name": "returnRank_entry",
+   "module": "Becoming.ConleySplit",
+   "statement": "The configuration returnRank T every x steps after x returns, and none before it does.",
+   "calls": "entry_time, returning_split"
+  },
+  {
+   "name": "split_enters",
+   "module": "Becoming.ConleySplit",
+   "statement": "With returning decided, if V (T x) < V x wherever x does not return, every course reaches a returning configuration within V s steps; no list.",
+   "calls": "RenewalBound.renewal_within_rank_bound"
+  },
+  {
+   "name": "no_split_off_return",
+   "module": "Becoming.ConleySplit",
+   "statement": "If the course from s never meets a returning configuration, no V : S → Nat never rises and falls exactly where the configuration does not return.",
+   "calls": "falls_not_recurring"
+  },
+  {
+   "name": "succ_no_split",
+   "module": "Becoming.ConleySplit",
+   "statement": "¬ ∃ V : Nat → Nat, (∀ x, V (x+1) ≤ V x) ∧ ∀ x, (V (x+1) < V x ↔ ¬ Law.Returns Nat.succ x).",
+   "calls": "no_split_off_return (hence falls_not_recurring), Law.succ_open"
+  },
+  {
+   "name": "split_needs_wem",
+   "module": "Becoming.ConleySplit",
+   "statement": "If every law on S has a never-rising V that falls exactly off the returning configurations, then ∀ x y, ¬ x = y ∨ ¬¬ x = y.",
+   "calls": "Law.returns_iff (via const_returns_iff)"
+  },
+  {
+   "name": "zero_split_decides",
+   "module": "Becoming.ConleySplit",
+   "statement": "If every law on S has V with V x = 0 ↔ Law.Returns T x, then ∀ x y, x = y ∨ ¬ x = y.",
+   "calls": "Law.returns_iff (via const_returns_iff)"
+  },
+  {
+   "name": "reach_along",
+   "module": "Becoming.ConleySplit",
+   "statement": "For a process on listed S with DecidableEq S and steps decided by edge, if Reach P x y then reachCount y ≤ reachCount x, with strict inequality exactly when ¬ Reach P y x.",
+   "calls": "same_reach_iff_returns, not_returns_iff_loses, Branching.leadsWithin_sound, leadsWithin_complete, leads_bound (via reachB_iff)"
+  },
+  {
+   "name": "reach_split",
+   "module": "Becoming.ConleySplit",
+   "statement": "Under the same premises reachCount x ≤ |all|, and for every step x → y reachCount y ≤ reachCount x, with strict inequality exactly when ¬ Reach P y x.",
+   "calls": "reach_along"
+  },
+  {
+   "name": "reachCount_component",
+   "module": "Becoming.ConleySplit",
+   "statement": "Under the same premises, configurations that reach each other have equal reachCount.",
+   "calls": "reach_along"
+  },
+  {
+   "name": "law_split",
+   "module": "Becoming.ConleySplit",
+   "statement": "With DecidableEq S and every x listed, every law T has ∃ V, V never rises and V (T x) < V x ↔ ¬ Law.Returns T x; this is reach_split at Law.process T.",
+   "calls": "reach_split, law_returns_iff_reach, lawEdge_decides"
+  },
+  {
+   "name": "Merge3/Cycle3/Chain4/Fork3 tests",
+   "module": "Becoming.ConleySplit",
+   "statement": "returnRank is (0,1,0) on Merge3, 0 on Cycle3, (2,1,0,3) on Chain4, with the strict pattern; reachCount is (3,2,1,4) on Chain4 and (3,3,1) on Fork3; in Fork3, q returns yet its step to r falls.",
+   "calls": "decide; reachB_iff, reach_split"
+  }
+ ],
+ "build": {
+  "runs": 4,
+  "unclean": "[]",
+  "with_axioms": "{}",
+  "theorem_count": 39,
+  "mathlib_clean": "n/a: no Mathlib-side file in this lane"
+ },
+ "tests": [
+  {
+   "test": "(f) returnRank on concrete laws by decide: Merge3 (0,1,0), Cycle3 0, Chain4 (2,1,0,3), plus where the step falls",
+   "result": "passed",
+   "why": "Merge3.ranks, Merge3.falls_only_at_b, Cycle3.ranks, Chain4.ranks and Chain4.falls_off_two compile by decide. The expected values were recomputed separately in Python and match. These checks test what the definition computes. The evidence for all laws is the general proof of returning_split."
+  },
+  {
+   "test": "(f, extended) reachCount on Chain4 (3,2,1,4) and Fork3 (3,3,1); Fork3.falls_from_returning",
+   "result": "passed",
+   "why": "Checked by decide. falls_from_returning uses reach_split and reachB_iff. It shows that a branching configuration can return and still have a step that cannot be undone, where the count falls."
+  },
+  {
+   "test": "(g) core build ends with unclean: [] and with_axioms: {}",
+   "result": "passed",
+   "why": "Final run 4: 39 theorems, 54 declarations, unclean [], with_axioms {}."
+  },
+  {
+   "test": "(a)-(e) of the handover SCOUT (Kelly, ergodicity, NFL, handover greps)",
+   "result": "not-run",
+   "why": "The lane line says to ignore every item in these files except ConleySplit."
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "Taken:\n- Every amended item: returnRank, returning_split, level_where_returns, succ_no_split and split_needs_wem, each with the statement the critic froze.\n- The relational better target. reach_along along any course, reach_split on steps, and reachCount_component (constant on what reaches each other). The relational target is the count reading of the landed Labelled.same_reach_iff_returns and not_returns_iff_loses. The deterministic split, law_split, is its case at Law.process T.\n- Critic item 6, the converse join: split_enters, via renewal_within_rank_bound.\n- The wall in general form: no_split_off_return. succ_no_split is its case.\n- Rule 6, pushing the calibration further: zero_split_decides. The zero clause of returning_split alone needs full decided equality, as numeric_needs_decision does. The split without the zero clause needs only WEM.\n- entry_split as the general law: returning_split is its case.\n\nLeft:\n- Separating chain components (idx·(|all|+1)+distance). The critic allowed renaming instead, so the results are named returning_split and reach_split, not complete. reachCount is constant on components, but distinct components can share a value.\n- The optional RecurrentCore restatement on SY's branch. It would mean stacking on unlanded work, and SY is closing.\n- The question whether WEM suffices, which stays open.\n- Everything else in SCOUT.json and CRITIC.json, per the lane line.",
+ "stacked_on": "",
+ "doubts": "1. succ_no_split reaches falls_not_recurring only through no_split_off_return, not directly.\n2. returnsDecided is marked @[reducible], because Lean warns about a definition of class type that is not.\n3. \"Finitely branching\" is read as configurations in a list, decided equality, and steps decided by a Bool edge with an iff. reachCount counts with the list's repetitions.\n4. The decide tests check computed values of the definitions, not the theorems.\n5. No lister run was made. The calls listed were read off the term-mode proofs; the only tactic blocks are one case of countTrue_lt and the tests.\n6. The module name contains Conley. The docstring says what is not proved: no topology, no chain recurrence, no separation of components.",
+ "report": "I built Becoming.ConleySplit. It is a finite, topology-free form of the split in Conley's decomposition. It imports only landed core modules: Lasting, Attraction, Renewal, RenewalBound, Junctures and Labelled. The final build (run 4 of the cap) ends with unclean [] and with_axioms {}: 39 theorems, 54 declarations.\n\nWhat is proved:\n- level_where_returns. Under any law, a reading that never rises is level at each step from a configuration that returns. This needs no list and no decision.\n- entry_split, the general law. For a decided absorbing target that every course meets within n steps, Lasting.hitTime is at most n, never rises, is 0 exactly on the target, and falls exactly off it. Off the target it falls by exactly one, and it is the first step at which the course is in the target.\n- returning_split. This is the critic's amended statement verbatim. It is entry_split at Law.Returns, by returning_absorbing and enters_returning_within. returnRank_entry says returnRank is the first step at which the course returns.\n- split_enters, by renewal_within_rank_bound. Any such reading brings every course back within V s steps, with no list.\n- no_split_off_return, by falls_not_recurring. succ_no_split is its case.\n- The calibration. split_needs_wem: a split of every law implies WEM on equality. zero_split_decides: the zero clause alone implies x = y ∨ ¬ x = y. Whether WEM suffices without the zero clause is open.\n- The relational target. reachCount is the number of listed configurations reached, decided through Branching.leadsWithin. Along any course it falls exactly where the course cannot be undone (reach_along). It is constant on configurations that reach each other (reachCount_component). On steps this is reach_split. It is the count reading of Labelled.same_reach_iff_returns and not_returns_iff_loses. law_split, the deterministic split, is its case.\n\nFrozen test (f) passes by decide: Merge3 (0,1,0), Cycle3 0, Chain4 (2,1,0,3), with the falling pattern. Extra checks also pass: Chain4 counts (3,2,1,4), Fork3 (3,3,1), and Fork3.falls_from_returning, where a configuration returns yet has a step that falls. These checks test the definitions' values; the general proofs are the evidence. No frozen statement was false.\n\nNot claimed: Conley's theorem. There is no topology, no chain recurrence, and components are not separated from one another."
+}

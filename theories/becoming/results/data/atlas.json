@@ -75357,7 +75357,7 @@
      "record": "generative-viability-core",
      "index": 1,
      "text": {
-      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), CognitiveFlow (125 thms / 261 decls), and LoveField (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), CognitiveFlow (125 thms / 261 decls), and NonPossessiveSupport (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
      }
     },
     {
@@ -75851,20 +75851,20 @@
    }
   },
   {
-   "id": "non-possessive-generative-coupling-and-love-field",
+   "id": "non-possessive-support",
    "name": {
-    "en": "Non-possessive generative coupling and the Love Field across L1, L2, and L3"
+    "en": "Non-possessive support across L1, L2, and L3"
    },
    "family": "H",
    "mechanism": {
     "en": "Bounds caring viability inside the two-sided duty-cycle care cone (P * dB <= give <= P * sA) with anti-martyrdom burnout collapse and coalition load-sharing; proves possessive capture and enabling autonomy agree identically on coupled reserves yet split on post-exit survival; separates destructive assimilation from plural complementarity and irreconcilable mixed-preference coexistence; contrasts sole-carer indispensability against self-effacing succession; upgrades strictNonDrainGate to the symmetric vulnerability-tolerant careFieldGate alongside the L2 stochastic capacity phase boundary pVuln <= sAct / (sAct + dVuln), L2 coarse Markov defect wall, L3 non-commutative intrusive-definition disturbance break, and universal evaluative firewall."
    },
    "records": [
-    "non-possessive-generative-coupling-and-love-field"
+    "non-possessive-support"
    ],
    "standing": [
     {
-     "record": "non-possessive-generative-coupling-and-love-field",
+     "record": "non-possessive-support",
      "status": "recorded-checked",
      "kind": "theorem"
     }
@@ -75881,21 +75881,21 @@
     "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
     "GenerativeViability.unguarded_field_predator_drain_wall",
     "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-    "GenerativeViability.loveField_evaluative_firewall",
+    "GenerativeViability.nonPossessiveSupport_evaluative_firewall",
     "GenerativeViability.three_class_mean_increment_identity_and_threshold",
-    "GenerativeViability.love_field_cross_layer_periodic_table"
+    "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
    ],
    "base": "any type",
    "hypotheses": [
     {
-     "record": "non-possessive-generative-coupling-and-love-field",
+     "record": "non-possessive-support",
      "index": 1,
      "text": {
-      "en": "GenerativeViability.LoveField imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms across all 33 theorems and 66 declarations; GenerativeViability.LoveFieldBridges imports Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "GenerativeViability.NonPossessiveSupport imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms across all 33 theorems and 66 declarations; GenerativeViability.NonPossessiveSupportWitnesses imports Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
      }
     },
     {
-     "record": "non-possessive-generative-coupling-and-love-field",
+     "record": "non-possessive-support",
      "index": 2,
      "text": {
       "en": "Discrete steps, natural-number reserves, draws, and periods in L1, real-valued population shares and finite-support distributions in L2, and finite-dimensional Type I matrix subalgebras in L3."
@@ -75910,16 +75910,16 @@
    "tests": [],
    "open": [
     {
-     "en": "Correlated vulnerability crises exceeding sAct / (sAct + dVuln), stealth vulnerability-flag spoofing below verification cadence (experiments/love-field-lab/RESULTS.md), affective phenomenology of human love, and endogenous emergence of unrestricted concern remain outside structural dynamics.",
+     "en": "Correlated vulnerability crises exceeding sAct / (sAct + dVuln), stealth vulnerability-flag spoofing below verification cadence (experiments/non-possessive-support-lab/RESULTS.md), affective phenomenology of human love, and endogenous emergence of unrestricted concern remain outside structural dynamics.",
      "source": "theories/becoming/chapters/07-SIGNIFICANCE.md#open"
     }
    ],
    "valence": "none asserted",
    "beyond": {
-    "en": "Zero-axiom L1 LoveField + Mathlib L2/L3 LoveFieldBridges inside Tier B #21 GenerativeViability."
+    "en": "Zero-axiom L1 NonPossessiveSupport + Mathlib L2/L3 NonPossessiveSupportWitnesses inside Tier B #21 GenerativeViability."
    },
    "sources": [
-    "theories/becoming/chapters/07-SIGNIFICANCE.md#r-non-possessive-generative-coupling-and-love-field"
+    "theories/becoming/chapters/07-SIGNIFICANCE.md#r-non-possessive-support"
    ],
    "standing_without_record": null,
    "premises": [
@@ -75959,7 +75959,7 @@
      ]
     },
     {
-     "law": "GenerativeViability.love_field_cross_layer_periodic_table",
+     "law": "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses",
      "takes": [
       "card-discrete-steps",
       "lf-two-sided-care-cone-and-symmetric-field-gate"
@@ -75987,9 +75987,9 @@
       "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
       "GenerativeViability.unguarded_field_predator_drain_wall",
       "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-      "GenerativeViability.loveField_evaluative_firewall",
+      "GenerativeViability.nonPossessiveSupport_evaluative_firewall",
       "GenerativeViability.three_class_mean_increment_identity_and_threshold",
-      "GenerativeViability.love_field_cross_layer_periodic_table"
+      "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
      ]
     },
     "no_row": {
@@ -114800,7 +114800,7 @@
     "GenerativeViability.assimilation_collapses_while_plurality_survives",
     "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
     "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-    "GenerativeViability.love_field_cross_layer_periodic_table"
+    "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
    ],
    "holds_in": [
     "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
@@ -114809,7 +114809,7 @@
     "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
     "GenerativeViability.unguarded_field_predator_drain_wall"
    ],
-   "home": "theories/becoming/results/records/non-possessive-generative-coupling-and-love-field.md#conditions--条件",
+   "home": "theories/becoming/results/records/non-possessive-support.md#conditions--条件",
    "seeded_from": [
     "Lean"
    ],
@@ -125405,7 +125405,7 @@
    },
    "kind": "domain",
    "summary": {
-    "en": "The account holds modern philosophy only for ethics, personal identity and environmental ethics (dossier P), plus one line of neighbours in 08 §9; Whitehead, Jonas, Spinoza, Hegel and ontic structural realism have one to three mentions each, Bergson, Marx and Simondon none. The entries are mostly fresh readings from AI knowledge, with no source text checked: for most of them the account does not state the connection. Agreement here is often with a thesis, a method section or a reader's join; where it is with a checked law it is with the form of a part (Whitehead's enduring object as a serial order, Parfit's fission without his claim that identity is not what matters, Sen's intersection in the finite two-valued case), and stops before the source's own point. Of Marx, only the boundless circuit and the rift have a law's form, and neither reads value. The sharpest refusals: élan, dialectical necessity, labour value, the wage relation read as a share, ought from being, Spinoza's necessity, Bergson's possible, a leap in place of widening."
+    "en": "The account holds modern philosophy only for ethics, personal identity and environmental ethics (dossier P), plus one line of neighbours in 08 §9; Whitehead, Jonas, Spinoza, Hegel and ontic structural realism have one to three mentions each, Bergson, Marx and Simondon none. The entries are mostly fresh readings from AI knowledge, with no source text checked: for most of them the account does not state the connection. Agreement here is often with a thesis, a method section or a reader's join; where it is with a checked law it is with the form of a part (Whitehead's enduring object as a serial order, Parfit's fission without his claim that identity is not what matters, Sen's intersection in the finite two-valued case), and stops before the source's own point, except Sen's Paretian liberal, proved in his own form (pareto-and-two-spheres-cycle). Of Marx, only the boundless circuit and the rift have a law's form, and neither reads value. The sharpest refusals: élan, dialectical necessity, labour value, the wage relation read as a share, ought from being, Spinoza's necessity, Bergson's possible, a leap in place of widening."
    },
    "read": [
     "cx-crosswalk/BRIEF.md, REPAIR.md, reads/CRITIC.md and check_entries.py",
@@ -125556,7 +125556,7 @@
       ]
      },
      {
-      "en": "Sen's capability approach, process freedom, adaptive preferences, positional objectivity, the Paretian liberal; 'capability' in 07 is reach, a different sense",
+      "en": "Sen's capability approach, process freedom, adaptive preferences, positional objectivity; 'capability' in 07 is reach, a different sense. The Paretian liberal is proved (pareto-and-two-spheres-cycle).",
       "searched": [
        "capabilit",
        "Sen",
@@ -125594,21 +125594,21 @@
    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/modern-philosophy.6-final.json",
    "entries": 62,
    "by_carried": {
-    "carried": 0,
+    "carried": 1,
     "carried-in-part": 12,
     "changed": 4,
-    "history-only": 2,
+    "history-only": 1,
     "not-carried": 2,
     "fresh-reading": 42
    },
    "by_relation": {
-    "agreement": 20,
+    "agreement": 21,
     "scope": 4,
     "divergence": 28,
     "contrary-reading": 6
    },
    "by_agreement_of": {
-    "law": 9,
+    "law": 10,
     "thesis-or-method": 4,
     "reading": 7
    }
@@ -125621,7 +125621,7 @@
    },
    "kind": "domain",
    "summary": {
-    "en": "Meadows's traps, Senge's archetypes, Forrester, Beer, Holling, Luhmann, second-order cybernetics, Ashby, Wiener and Ostrom, from AI knowledge with no source text checked. The live account itself names few of them: overshoot and the commons as restated in near-definitional arithmetic, requisite variety read on relations, the good regulator as not proved, Bateson's levels as a scheme with no law of possibility, autopoiesis as a neighbour its models lie below, Ostrom on boundary rules. Most other connections here are this crosswalk's proposals, labelled so. Agreement with a checked law's form is narrow: a count lock for success to the successful, delayed correction, qualitative requisite variety, and Ashby's recursion into basins. No law states burden-shifting, underinvestment, the adaptive cycle, viable-system structure, rival goals on one stock, a stock raised by reading the other's, evasion's learning or hysteresis. Divergence is kept as prominently: feedback as purpose; Beer's organs against constraints \"not survival axioms\"; a ranked list where no law ranks; \"more options are better\", where a ranking names the order its theorem takes, one meeting C or another, and no law gives one; constructivism; Luhmann, whose centrelessness stands as the contrary reading; self-governance."
+    "en": "Meadows's traps, Senge's archetypes, Forrester, Beer, Holling, Luhmann, second-order cybernetics, Ashby, Wiener and Ostrom, from AI knowledge with no source text checked. The live account itself names few of them: overshoot and the commons as restated in near-definitional arithmetic, requisite variety read on relations and proved in counting form, the good regulator's optimality as not proved beside a deterministic model necessity, Bateson's levels as a scheme with no law of possibility, autopoiesis as a neighbour its models lie below, Ostrom on boundary rules. Most other connections here are this crosswalk's proposals, labelled so. Agreement with a checked law's form is narrow: a count lock for success to the successful, delayed correction, requisite variety, qualitative and in counting form, and Ashby's recursion into basins. No law states burden-shifting, underinvestment, the adaptive cycle, viable-system structure, rival goals on one stock, a stock raised by reading the other's or evasion's learning; hysteresis has a band law on whole-number steps. Divergence is kept as prominently: feedback as purpose; Beer's organs against constraints \"not survival axioms\"; a ranked list where no law ranks; \"more options are better\", where a ranking names the order its theorem takes, one meeting C or another, and no law gives one; constructivism; Luhmann, whose centrelessness stands as the contrary reading; self-governance."
    },
    "read": [
     "cx-crosswalk/BRIEF.md, REPAIR.md and reads/CRITIC.md",
@@ -125687,14 +125687,14 @@
       "extent": "1 line in 05, 1 in review/SCIENCES.md, 1 record (own-count-misses-joint-excess); no system trap or later Meadows live. \"The leverage-point argument\" in target-capture's record is the meta-attractor's, of decisive nodes, not her list: a word match"
      },
      {
-      "what": "Ashby: requisite variety as a reading of the covering law and of regulation, verdict 'restates'; ultrastability once, in a record's correspondence",
+      "what": "Ashby: requisite variety as a reading of the covering law and of regulation, verdict 'restates', and its counting form proved; ultrastability once, in a record's correspondence",
       "where": "theories/becoming/chapters/03-KNOWING.md#r-a-response-common-over-a-reading",
-      "extent": "2 lines in 03, 2 in 08, 1 each in review/ALIGNMENT.md and review/SCIENCES.md, 4 records"
+      "extent": "3 lines in 03, 2 in 08, 1 each in review/ALIGNMENT.md and review/SCIENCES.md, 5 records"
      },
      {
-      "what": "Conant and Ashby 1970, as what is not proved",
+      "what": "Conant and Ashby 1970: optimality and simplicity as what is not proved, beside a deterministic model necessity for a regulator holding what it senses",
       "where": "theories/becoming/chapters/03-KNOWING.md#r-a-reading-kept-by-its-update",
-      "extent": "1 line in 03, 1 in 08, 1 record's does_not_show"
+      "extent": "2 lines in 03, 1 in 08, 2 records' does_not_show"
      },
      {
       "what": "Ostrom: a contrast to the entry-rule model, a name in one Open item, and record correspondences",
@@ -125766,7 +125766,7 @@
       ]
      },
      {
-      "en": "Holling's resilience, adaptive cycle and panarchy, and any law of hysteresis (the word appears only in two records' correspondence fields).",
+      "en": "Holling's resilience, adaptive cycle and panarchy. Hysteresis has a band law on whole-number steps with its loop on one witness (two-thresholds-on-the-draw-axis), joined to none of these.",
       "searched": [
        "Holling",
        "panarchy",
@@ -125851,7 +125851,7 @@
    },
    "kind": "domain",
    "summary": {
-    "en": "The account restates thresholds, rest, recurrence, merges and openness in discrete steps and whole amounts, by its own verdict restated, level or states less; where it agrees it is mostly with laws its records credit to the field. It states exact thresholds for the fold's form, a periphery fold and transcritical end, per-graph threshold laws, a critical-mass band in a constant, bounds on carried differences and cycle witnesses. It has no law of hysteresis or a path through a band, Hopf crossing, critical rate of a regime, escape time beyond geometric bounds, an absorbing-state transition, Turing's instability, self-organized criticality, percolation or dissipative structure; bounded chaos stands only in a history page. Compositions for hysteresis and rate stay here as proposals, not results. It diverges on the attractor, on a phase transition's word, on direction, and with a cycle under mutual support against Thomas's rule for flows. I looked for contrary reading and found none."
+    "en": "The account restates thresholds, rest, recurrence, merges and openness in discrete steps and whole amounts, by its own verdict restated, level or states less; where it agrees it is mostly with laws its records credit to the field. It states exact thresholds for the fold's form, a periphery fold and transcritical end, the fold's normal form with its two rests and the passage past it, per-graph threshold laws, positive association and kept-share monotonicity of connection events over ensembles of finite webs, a critical-mass band in a constant, a band between two exact thresholds on a draw axis with a path through it on whole-number steps, bounds on carried differences and cycle witnesses. It has no law of Hopf crossing, critical rate of a regime, escape time beyond geometric bounds, an absorbing-state transition, Turing's instability, self-organized criticality, a percolation threshold or dissipative structure; bounded chaos stands only in a history page. The stag-hunt composition for hysteresis and those for rate stay here as proposals, not results. It diverges on the attractor, on a phase transition's word, on direction, and with a cycle under mutual support against Thomas's rule for flows. I looked for contrary reading and found none."
    },
    "read": [
     "theories/becoming/review/SCIENCES.md S-04, S-05, S-06, S-12, S-16, S-23 (S-23's meaning and weaknesses)",
@@ -125919,7 +125919,7 @@
      {
       "what": "Thresholds on a given graph of waits",
       "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-thresholds-of-waiting",
-      "extent": "one record group with a triad witness and a web reading; tolerance-monotone beside it; no ensemble of graphs"
+      "extent": "one record group with a triad witness and a web reading; tolerance-monotone beside it; ensembles of webs with kept links and of starts beside them (rising-events-hold-together), with no threshold for a whole web"
      },
      {
       "what": "Critical slowing down and T6",
@@ -125934,7 +125934,7 @@
      {
       "what": "Named bifurcations",
       "where": "theories/becoming/chapters/03-KNOWING.md#r-slowing-down-before-an-own-end",
-      "extent": "fold and transcritical end in one periphery record; the word 'bifurcation' in 5 live lines and in 4 records, 3 of them saying none is stated or follows"
+      "extent": "fold and transcritical end in one periphery record, and the fold's two rests, their multipliers and the passage past it in a second (fold-rests-and-passage); the word 'bifurcation', counted before that record, in 5 live lines and in 4 records, 3 of them saying none is stated or follows"
      },
      {
       "what": "How much a difference grows, and whether a loop closes it",
@@ -125970,7 +125970,7 @@
       ]
      },
      {
-      "en": "Percolation: a sharp threshold of connection or tolerance over an ensemble of webs (per-graph threshold laws are present)",
+      "en": "Percolation's sharp threshold: a critical kept share for connection or tolerance over an ensemble of webs, the giant component and size scaling (per-graph threshold laws are present, and over ensembles of finite webs positive association and kept-share monotonicity of connection events, rising-events-hold-together)",
       "searched": [
        "percolat",
        "giant component",
@@ -125990,7 +125990,7 @@
       ]
      },
      {
-      "en": "A path through a hysteresis band in the live chapters. Two-way switching after a temporary parameter change is proved on the periphery (ConcernEmergence's bistable laws), and on a monotone law with two rests the least pushes down and up are exact (when-success-spends-its-reserve); no chapter law runs a parameter loop",
+      "en": "Hysteresis over the reals, from two folds' positions, and a draw moving through the band at a rate. A path through a band runs on whole-number steps (two-thresholds-on-the-draw-axis); two-way switching after a temporary parameter change is proved on the periphery (ConcernEmergence's bistable laws), and on a monotone law with two rests the least pushes down and up are exact (when-success-spends-its-reserve)",
       "searched": [
        "hysteres",
        "critical mass",
@@ -126087,20 +126087,20 @@
    "entries": 30,
    "by_carried": {
     "carried": 0,
-    "carried-in-part": 17,
+    "carried-in-part": 19,
     "changed": 4,
     "history-only": 1,
-    "not-carried": 5,
+    "not-carried": 3,
     "fresh-reading": 3
    },
    "by_relation": {
-    "agreement": 15,
+    "agreement": 17,
     "scope": 2,
     "divergence": 7,
     "contrary-reading": 0
    },
    "by_agreement_of": {
-    "law": 13,
+    "law": 15,
     "thesis-or-method": 0,
     "reading": 2
    }
@@ -126113,7 +126113,7 @@
    },
    "kind": "domain",
    "summary": {
-    "en": "The account holds population genetics and harvested renewal as laws in counts, by its own verdict restated and adding no new population-genetic prediction; what the fields state with quantities (rates, folds over the reals, relaxation times, measured r, b, c) it mostly does not state. Where an entry agrees with a checked law, the law is a form in counts under premises, mostly crediting the field itself: a threshold stands in a premise, evolutionary suicide has its pattern only, the major transitions themselves are listed as not shown, and no law of hysteresis stands. Extinction debt, evolutionary traps and Fisher's loop are readings proposed here, not stated. The theses go further and stand mixed: T1's need passed on one yeast experiment's regimes, held out from the fit and not the analyst, while on values not read before no frozen test of it has passed and no field test of a need measured in advance has run; T2 narrowed after failing in the flour beetle; three seabird tests did not reject T6, EW2 at low power, EW4 at moderate. Three of the plan's seeds did not hold as written: Allee's critical mass, suicide's witness, runaway as closed capture. Divergences are kept: Red Queen, runaway's cost, debt against T1, stage structure against T2's former wording, a full taker ending with the rest, persistence through patch turnover, the maximand, Gaia."
+    "en": "The account holds population genetics and harvested renewal as laws in counts, by its own verdict restated and adding no new population-genetic prediction; what the fields state with quantities (rates, folds over the reals, relaxation times, measured r, b, c) it mostly does not state. Where an entry agrees with a checked law, the law is a form in counts under premises, mostly crediting the field itself: a threshold stands in a premise, evolutionary suicide has its pattern only, the major transitions themselves are listed as not shown, and hysteresis stands only as a band law on whole-number steps with its loop on one witness, with no ecological case run. Extinction debt, evolutionary traps and Fisher's loop are readings proposed here, not stated. The theses go further and stand mixed: T1's need passed on one yeast experiment's regimes, held out from the fit and not the analyst, while on values not read before no frozen test of it has passed and no field test of a need measured in advance has run; T2 narrowed after failing in the flour beetle; three seabird tests did not reject T6, EW2 at low power, EW4 at moderate. Three of the plan's seeds did not hold as written: Allee's critical mass, suicide's witness, runaway as closed capture. Divergences are kept: Red Queen, runaway's cost, debt against T1, stage structure against T2's former wording, a full taker ending with the rest, persistence through patch turnover, the maximand, Gaia."
    },
    "read": [
     "theories/becoming/review/SCIENCES.md S-07 to S-16, S-21 and S-22, each item whole",
@@ -126208,7 +126208,7 @@
     ],
     "absent": [
      {
-      "en": "Alternative stable states with a parameter loop. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of ConcernEmergence on the periphery, and the exact pushes between two rests (when-success-spends-its-reserve); no ecological parameter loop is run",
+      "en": "Alternative stable states with a parameter loop on an ecological case. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of ConcernEmergence on the periphery, the exact pushes between two rests (when-success-spends-its-reserve), and a parameter loop through a band on whole-number steps (two-thresholds-on-the-draw-axis); no ecological case is run",
       "searched": [
        "alternative stable",
        "stable state",
@@ -126390,7 +126390,7 @@
    },
    "kind": "domain",
    "summary": {
-    "en": "Mostly credits, and each narrower than its source. The capture and commons laws name Goodhart, Stigler, Olson, Acemoglu and Robinson, Collingridge, Schelling, Granovetter, Hardin and Ostrom as nearest prior work, on count models without noise, and 07 credits Sen's intersection on finite listings. Agreement with the form of a checked law stands only for Stigler's shaping and staffing, Collingridge's second horn, Schelling's critical mass, Ostrom's entry rule and Sen's intersection; the agreements on Lucas, the Matthew effect and Granovetter are readings proposed here. What the sources care about most is mostly not stated: substitution of power, institutions causing prosperity, a few staying few, coalitions slowing a society, declining returns on organization, the cycle of states, capabilities valued by reasons. Arrow's and Sen's impossibilities stand only in a process study. Lucas against the capture laws' constants and Schelling's commitment against C's form are kept as contrary readings; I looked for divergence in each. Michels, Soros, Lucas, Tainter and Ibn Khaldun are named nowhere live. Every source is from AI knowledge, and no credit was checked here against the work."
+    "en": "Mostly credits, and each narrower than its source. The capture and commons laws name Goodhart, Stigler, Olson, Acemoglu and Robinson, Collingridge, Schelling, Granovetter, Hardin and Ostrom as nearest prior work, on count models without noise, and 07 credits Sen's intersection on finite listings. Agreement with the form of a checked law stands only for Stigler's shaping and staffing, Collingridge's second horn, Schelling's critical mass, Ostrom's entry rule, Sen's intersection, and Arrow's and Sen's impossibilities; the agreements on Lucas, the Matthew effect and Granovetter are readings proposed here. What the sources care about most is mostly not stated: substitution of power, institutions causing prosperity, a few staying few, coalitions slowing a society, declining returns on organization, the cycle of states, capabilities valued by reasons. Arrow's impossibility, with Gibbard–Satterthwaite derived from it, is proved on a finite electorate, and Sen's Paretian liberal with no finiteness. Lucas against the capture laws' constants and Schelling's commitment against C's form are kept as contrary readings; I looked for divergence in each. Michels, Soros, Lucas, Tainter and Ibn Khaldun are named nowhere live. Every source is from AI knowledge, and no credit was checked here against the work."
    },
    "read": [
     "BRIEF.md, REPAIR.md, reads/CRITIC.md; aa-attractor-atlas/PLAN.md sections 6.3 and 6.4; aa-attractor-atlas/readers-2026-11-04/correspondences.md",
@@ -126560,7 +126560,7 @@
       ]
      },
      {
-      "en": "The Paretian liberal (Sen). Arrow's impossibility is proved for decidable weak orders, a finite electorate and three alternatives (arrow-aggregation).",
+      "en": "The infinite electorate, where a free ultrafilter gives a rule meeting Arrow's conditions with no dictator, beyond the zero-axiom core. Arrow's impossibility is proved for decidable weak orders, a finite electorate and three alternatives (arrow-aggregation), Gibbard–Satterthwaite is derived from it on strict ballots (strategy-proof-choice-has-a-dictator), and Sen's Paretian liberal is proved with no finiteness (pareto-and-two-spheres-cycle).",
       "searched": [
        "Arrow",
        "impossibilit (one live line, unrelated)",
@@ -126607,21 +126607,21 @@
    "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/cx-crosswalk/reads/economics-politics-sociology.6-final.json",
    "entries": 25,
    "by_carried": {
-    "carried": 0,
+    "carried": 1,
     "carried-in-part": 10,
     "changed": 1,
-    "history-only": 1,
+    "history-only": 0,
     "not-carried": 3,
     "fresh-reading": 10
    },
    "by_relation": {
-    "agreement": 7,
+    "agreement": 8,
     "scope": 8,
     "divergence": 4,
     "contrary-reading": 2
    },
    "by_agreement_of": {
-    "law": 3,
+    "law": 4,
     "thesis-or-method": 0,
     "reading": 4
    }
@@ -126634,7 +126634,7 @@
    },
    "kind": "domain",
    "summary": {
-    "en": "Three fields in one row. Alignment and logic have their own dossiers and credits, and this row maps what those leave. Bostrom, Löb, Moloch and value lock-in go unnamed; natural selection among AIs, influence-seeking and gradual disempowerment are only asked about. Psychology is sparse by name: habit alone is credited, and the links offered for addiction, helplessness, confirmation bias and attachment are this crosswalk's proposals, not the account's. Agreement with a checked law's form stands only for habit's count, Lawvere's diagonal and the calibrations, none claimed as new mathematics; any other agreement is a reader's join. Divergences kept: Turner's theorem is a different question, helplessness's authors reversed the mechanism that fits, addiction's harm is no law's word, disempowerment's object is not ranked. No entry is a contrary reading; contrary evidence stays inside the entries: de Wit on human habit, Heyman, Franzén."
+    "en": "Three fields in one row. Alignment and logic have their own dossiers and credits, and this row maps what those leave. Bostrom, Moloch and value lock-in go unnamed; natural selection among AIs, influence-seeking and gradual disempowerment are only asked about. Psychology is sparse by name: habit alone is credited, and the links offered for addiction, helplessness, confirmation bias and attachment are this crosswalk's proposals, not the account's. Agreement with a checked law's form stands only for habit's count, Lawvere's diagonal, Löb's theorem in its derivability-condition form and the calibrations, none claimed as new mathematics; any other agreement is a reader's join. Divergences kept: Turner's theorem is a different question, helplessness's authors reversed the mechanism that fits, addiction's harm is no law's word, disempowerment's object is not ranked. No entry is a contrary reading; contrary evidence stays inside the entries: de Wit on human habit, Heyman, Franzén."
    },
    "read": [
     "No source text of this row: every source is from memory (ai-knowledge), unchecked against the text.",
@@ -126752,6 +126752,11 @@
       "what": "Self-reference and revision",
       "where": "theories/becoming/chapters/08-METHOD.md#describing-from-within",
       "extent": "Three laws: the diagonal, revision with an undecided value, self-reference does not certify itself"
+     },
+     {
+      "what": "Löb's theorem and the frame of provability logic",
+      "where": "theories/becoming/chapters/03-KNOWING.md#r-lob-axiom-where-every-branch-ends",
+      "extent": "Two records in 03 §6: Löb from six supplied derivability conditions, Curry its identity-box case; Löb's axiom on the kernel box where a point ends and transitivity holds from it, modalized fixed points, and FairBot and PrudentBot on the frame of finite depths"
      }
     ],
     "absent": [
@@ -126810,7 +126815,7 @@
       ]
      },
      {
-      "en": "Löb's theorem and tiling agents; Gödel only where one record says it lies outside its laws, and 03's note that coding and provability are not stated",
+      "en": "Tiling agents by name, and Löb's theorem in arithmetic: the derivability conditions and the Löb sentence are hypotheses (self-trust-only-for-what-is-proved), the successor obstacle a reading under the premises it names; Gödel only where one record says it lies outside its laws, and 03's note that coding and provability are not stated for the diagonal",
       "searched": [
        "Löb",
        "Gödel",
@@ -126838,11 +126843,11 @@
    "entries": 18,
    "by_carried": {
     "carried": 0,
-    "carried-in-part": 7,
+    "carried-in-part": 8,
     "changed": 1,
     "history-only": 0,
     "not-carried": 1,
-    "fresh-reading": 9
+    "fresh-reading": 8
    },
    "by_relation": {
     "agreement": 6,
@@ -126851,9 +126856,9 @@
     "contrary-reading": 0
    },
    "by_agreement_of": {
-    "law": 3,
+    "law": 4,
     "thesis-or-method": 0,
-    "reading": 3
+    "reading": 2
    }
   }
  ],
@@ -127838,7 +127843,7 @@
    "relation": "agreement",
    "agreement_of": "reading",
    "reading": {
-    "en": "Proposed here, form only: no live text reads capture channels so. It rests on differences carried between courses, not capture shares. A web coupled at every step vanishes below rate one and runs away above it; the record reads that rate as the spectral radius by Gelfand's formula, cited, and 08 says it is not shown to be the Perron root. A loop closes a difference only through a link giving back less. Capture passing between domains is listed Open."
+    "en": "Proposed here, form only: no live text reads capture channels so. It rests on differences carried between courses, not capture shares. A web coupled at every step vanishes below rate one and runs away above it; the record reads that rate as the spectral radius by Gelfand's formula, cited. For a nonnegative web the rate is the eigenvalue of every positive eigenvector, at least every complex eigenvalue's modulus, and below one exactly where some positive profile strictly falls, so where D⁻¹B is nonnegative with a positive eigenvector, as a primitive one has, ρ(D⁻¹B) is the rate that law reads. A loop closes a difference only through a link giving back less. Capture passing between domains is listed Open."
    },
    "targets": [
     {
@@ -127903,9 +127908,22 @@
     {
      "anchor": "theories/becoming/chapters/08-METHOD.md#known-results",
      "says": {
-      "en": "Row on loops: 'the periphery's rate decides vanishing and runaway' and 'is not shown to be the Perron root'."
+      "en": "Row on loops: 'the periphery's rate decides vanishing and runaway', and 'for a nonnegative web with a positive eigenvector, which every positive or primitive web has, it is that eigenvector's eigenvalue and bounds every eigenvalue's modulus'; 'a primitive one's root is simple and strictly dominates its other eigenvalues' is listed as not yet stated."
      },
      "role": "limit"
+    },
+    {
+     "record": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+     "anchor": "theories/becoming/chapters/08-METHOD.md#r-rate-of-a-nonnegative-web-read-off-positive-profiles",
+     "says": {
+      "en": "Theorem (periphery): for nonnegative M the rate is below one exactly where some positive profile strictly falls, and exactly where some positive weighting does; the rate is the eigenvalue of every positive eigenvector, and every complex eigenvalue has modulus at most the rate."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
     }
    ],
    "account_adds": {
@@ -137088,7 +137106,7 @@
    "relation": "agreement",
    "agreement_of": "law",
    "reading": {
-    "en": "The shelved sheaf reading is what the account has: what contexts show glues exactly where contexts agree where they meet, and some worlds glue nowhere, the possibilities local with no context-free reading. Its method also says a model represents selected relations. That is contradiction as absence of a global assignment, proved for listed claims and parity, not for an agent's memory. That an unfolding's readings glue is explicitly not shown."
+    "en": "The shelved sheaf reading is what the account has: what contexts show glues exactly where contexts agree where they meet, and some worlds glue nowhere, the possibilities local with no context-free reading. Its method also says a model represents selected relations. That is contradiction as absence of a global assignment, proved for listed claims: exactly under parity and under linear constraints over a decided field; for sums of contributions in any commutative amounts a contradiction excludes a global assignment, and a four-claim model has no global assignment and no such contradiction. None of it is for an agent's memory. That an unfolding's readings glue is explicitly not shown."
    },
    "targets": [
     {
@@ -137137,6 +137155,19 @@
      },
      "role": "carries",
      "part": "a model represents selected relations"
+    },
+    {
+     "record": "gluing-over-any-amounts",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-gluing-over-any-amounts",
+     "says": {
+      "en": "Theorem (any types; values in any commutative amounts; claims listed; no axiom): a list of contexts read through additive maps, totalling every claim's contributions to nothing while the required totals are not, is met by no context-free reading; over a decided field, each contribution a coefficient times the value, such weighted selections are 'the only obstruction'; four claims with a = b, b = c, c = d, d ∨ a and not both a and c have no context-free reading, 'yet no separable relaxation of their five contexts, over any commutative amounts, has a contradicting witness'."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "gluing-over-any-amounts",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
     }
    ],
    "account_adds": {
@@ -192490,7 +192521,7 @@
    "relation": "scope",
    "agreement_of": null,
    "reading": {
-    "en": "The form is asymmetry between way out and way back. Pieces hold: what is drawn in does not return; below an exact point a level ends with no giving from beyond; recovery takes net giving and does not guarantee maintenance. 习奢 has two forms: choices counted into the rule (value-free habit), two regions the course never leaves, so a way back comes only from outside, a standing score setting which side the line lies nearer; and a giver's drawing become a descendant's dependence. Since 10 November one law gives, under one draw, separated bounds for collapse and for leaving the inflow, the draws before deciding the level (the-draws-before), not distinct thresholds; no law says return is harder where it stays possible: the scope reaches only where return fails from within. 善 and 恶 carry no valence."
+    "en": "The form is asymmetry between way out and way back. Pieces hold: what is drawn in does not return; below an exact point a level ends with no giving from beyond; recovery takes net giving and does not guarantee maintenance. 习奢 has two forms: choices counted into the rule (value-free habit), two regions the course never leaves, so a way back comes only from outside, a standing score setting which side the line lies nearer; and a giver's drawing become a descendant's dependence. Under one draw, one law gives separated bounds for collapse and for leaving the inflow, the draws before deciding the level (the-draws-before); where the step keeps the order and falls as the draw rises, a second gives distinct exact thresholds, the way back needing a draw below the band and the way out one above it (two-thresholds-on-the-draw-axis). No law says return is slower where it stays possible. 善 and 恶 carry no valence."
    },
    "targets": [
     {
@@ -192602,7 +192633,7 @@
     "en": "An exact statement of when a late return finds nothing and of how many steps a recovery takes under net giving; where a dependence formed by descent comes from; and where a lock by counted choices lies."
    },
    "source_adds": {
-    "en": "The asymmetry as a general claim: that return is harder or slower even where it is possible, and that falling outpaces rising, with generations counted as evidence. A need raised by having within one life: the account's need drift runs along a lineage, by descents, with a bound, and its habit law is of choices, not needs. Hysteresis stands in the live account only as the correspondence of two records (webs-with-a-recent-giving, dormancy-over-a-stretch)."
+    "en": "The asymmetry as a general claim: that return is harder or slower even where it is possible, and that falling outpaces rising, with generations counted as evidence. A need raised by having within one life: the account's need drift runs along a lineage, by descents, with a bound, and its habit law is of choices, not needs. The account's hysteresis is a band law on whole-number steps with its loop on one witness (two-thresholds-on-the-draw-axis), with no count of generations."
    },
    "absence": null,
    "same_as": null,
@@ -207007,7 +207038,7 @@
    "relation": "agreement",
    "agreement_of": "reading",
    "reading": {
-    "en": "C has the first half: it decides no mixed comparison. The maximal route is stated: with the comparison weakly decided on the menu an undefeated option exists, and L leaves a response with one good and one bad outcome incomparable both ways. No live line joins these to Sen; that join is this reader's. They are laws of choice, not ethics: the maximal-choice law uses its stated decision premise, and §5 separately studies practical judgments under its named premises."
+    "en": "C has the first half: it decides no mixed comparison. The maximal route is stated: with the comparison weakly decided on the menu an undefeated option exists, and L leaves a response with one good and one bad outcome incomparable both ways. A live line now names Sen's acyclicity lemma for the finite choice law beside the maximal route, a listed menu choosing on every nonempty part exactly where it has no cycle (pareto-and-two-spheres-cycle); the join to his reasoned choice and comparative justice is this reader's. They are laws of choice, not ethics: the maximal-choice law uses its stated decision premise, and §5 separately studies practical judgments under its named premises."
    },
    "targets": [
     {
@@ -207069,38 +207100,34 @@
     "en": "Unrestricted domain, weak Pareto and a minimal liberty for each person over a personal sphere cannot all hold in a social choice with no cycle. Unanimity can conflict with even minimal rights."
    },
    "quote": null,
-   "carried": "history-only",
-   "relation": null,
-   "agreement_of": null,
+   "carried": "carried",
+   "relation": "agreement",
+   "agreement_of": "law",
    "reading": {
-    "en": "The account's unanimity is on admission, not preferences, so the theorem does not transfer directly. Nearest is 07 §4.4's standpoints route, a Pareto relation among self-concerned orders: 'an order ranking below every widening that adds nothing to its own', read there as positional concern, stops the relation, the shape of a meddling preference: a proposal here, no stated form. No personal sphere is stated, nor whether one can conflict with widening."
+    "en": "Sen's theorem transfers on ballots, not on the account's admission: weak Pareto and two distinct voters each decisive both ways over a pair of distinct alternatives give a social cycle at an explicit profile, whose members are a nonempty menu with no undominated member, wherever ballots hold the chains of two to four alternatives; nothing is asked of the social relation. 07 §4.4's standpoints route and rights read as lexical protection sit beside it, not joined by proof."
    },
-   "targets": [],
-   "account_adds": null,
+   "targets": [
+    {
+     "record": "pareto-and-two-spheres-cycle",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-pareto-and-two-spheres-cycle",
+     "says": {
+      "en": "Theorem. With ballots holding the chains of two to four distinct alternatives, a social relation meeting weak Pareto, with two distinct voters each decisive over a pair of distinct alternatives, has a cycle at some profile, and the cycle's members form a nonempty listed menu with no undominated member; nothing is asked of the social relation."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "pareto-and-two-spheres-cycle",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Walls showing both premises needed: one voter decisive over every pair, with Pareto, and two spheres on different pairs without Pareto each leave the relation acyclic. Beside it a choice law: on a listed menu with weakly decided comparisons, every nonempty part has an undominated member exactly where the relation has no cycle among its members."
+   },
    "source_adds": {
-    "en": "A proved limit on unanimity plus liberty. A study names it (foundation-assessment/GOVERNANCE-LITERATURE.md), and ig-integration-gaps/GAP-MAP.md §6.1 flags it, with Arrow, as unstated. P-04's question on rights and constraints is where it would go."
+    "en": "What the theorem is taken to show of rights: Sen's discussion of what to give up, and Gibbard's waivable rights (1974), are not stated; P-04's question on rights and constraints is where a reading of rights would go."
    },
-   "absence": {
-    "searched": [
-     "Paretian",
-     "liberal paradox",
-     "minimal liberal",
-     "Arrow",
-     "impossibility",
-     "Sen",
-     "liberty",
-     "right",
-     "autonomy",
-     "coerc"
-    ],
-    "read": [
-     "07 §4.4's standpoints route (cut at 1,800 characters)",
-     "P-24 (cut)",
-     "07 what the chapter does not show",
-     "GAP-MAP.md §6.1",
-     "GOVERNANCE-LITERATURE.md's citation line only"
-    ]
-   },
+   "absence": null,
    "same_as": [
     "cx-econ-arrow-sen-impossibility"
    ],
@@ -208481,7 +208508,7 @@
    "carried": "carried-in-part",
    "relation": "agreement",
    "reading": {
-    "en": "The account reads the covering law's failure as requisite variety on relations, a safety composition with a choice from readings as requisite variety along a loop, and 08 marks regulation as restating it. What it states is qualitative and exact: a common response exists where the acts' kernels cover the situations. Its counted neighbours, a reader's schedule and the pace law, count other things. Dossiers S and A both ask whether it adds anything."
+    "en": "The account reads the covering law's failure as requisite variety on relations, a safety composition with a choice from readings as requisite variety along a loop, and 08 marks regulation as restating it. What it states is exact. Qualitatively, a common response exists where the acts' kernels cover the situations. In counting form, where no response gives one outcome at two disturbances, distinct disturbances number at most the outcomes reached times the responses used, attained at every pair of sizes. Its other counted neighbours, a reader's schedule and the pace law, count other things. Dossiers S and A both ask whether it adds anything."
    },
    "targets": [
     {
@@ -208537,13 +208564,26 @@
      "says": {
       "en": "Regulation restates deadbeat control and requisite variety (Dahleh and Pearson 1987; Ashby 1956)."
      }
+    },
+    {
+     "record": "requisite-variety-and-the-held-regulator",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-requisite-variety-and-the-held-regulator",
+     "says": {
+      "en": "Theorem (any types; finite variety as lists without repetition). Where no response gives one outcome at two listed disturbances, they number at most the outcomes reached times the readings or responses used; the bound is attained at every pair of sizes and broken by one table without the premise. Where no column repeats an outcome, a held outcome makes the response one-to-one."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "requisite-variety-and-the-held-regulator",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
     }
    ],
    "account_adds": {
     "en": "That a task can lack a coarsest adequate reading; that success can change what the next success needs."
    },
    "source_adds": {
-    "en": "The quantitative law bounding outcomes by disturbances over regulator variety, its entropy form, and variety engineering by amplifying and attenuating. No live statement has that count; the reader's capacity and the pace law bound reading against conditions and states, not outcomes."
+    "en": "The law's entropy form, and variety engineering by amplifying and attenuating. The count is stated for finite lists, under Ashby's premise that no response gives one outcome at two disturbances; the reader's capacity and the pace law bound reading against conditions and states, not outcomes."
    },
    "absence": null,
    "labels": [
@@ -208578,7 +208618,7 @@
    "carried": "changed",
    "relation": "divergence",
    "reading": {
-    "en": "The account takes up regulation by what couples in and does not assert the conclusion. 03 and 08 both set this law apart from the theorem: a safety composition, not optimality, with nothing proved of a regulator's having to model what it regulates. A coarser reading can suffice where its further worlds ask compatible acts. That bears on the popular wider reading, not on their theorem."
+    "en": "The account takes up regulation by what couples in and does not assert the conclusion. 03 and 08 both set this law apart from the theorem: a safety composition, not optimality. Beside it a deterministic, possibilistic model necessity is proved: where the blanket's course fixes the world's start, a regulator holding what it senses has internal and active parts that, at held steps, determine the world's part, a relation the step carries; it runs from the regulator to the world, as in the internal model principle, and neither optimality nor simplicity is proved. A coarser reading can suffice where its further worlds ask compatible acts. That bears on the popular wider reading, not on their theorem."
    },
    "targets": [
     {
@@ -208590,6 +208630,19 @@
      "role": "carries",
      "standing": {
       "record": "a-reading-kept-by-its-update",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "requisite-variety-and-the-held-regulator",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-requisite-variety-and-the-held-regulator",
+     "says": {
+      "en": "Theorem (any types; a blanketed law). Where the blanket's course fixes the world's start, a regulator holding what it senses has internal and active parts that, at held steps, determine the world's part, and the step carries that relation onto the world's step. Reading [AI]: a deterministic, possibilistic form of the necessity half of the internal model principle; neither optimality nor simplicity is proved."
+     },
+     "role": "neighbour",
+     "standing": {
+      "record": "requisite-variety-and-the-held-regulator",
       "status": "recorded-checked",
       "kind": "theorem"
      }
@@ -208969,7 +209022,7 @@
     "en": "That a condition's statistics warn of its own end and not of a dependent's need (T6, its across-domains form conjectured); that a selection absorbing perturbations can still erode its support, as a reading."
    },
    "source_adds": {
-    "en": "Several domains with a law of shift between them, and resilience as a management aim; that suppressing variation erodes resilience. PLAN lists transitions between regions on the World, and hysteresis, among gaps; the word hysteresis stands only in two records' correspondence fields."
+    "en": "Several domains with a law of shift between them, and resilience as a management aim; that suppressing variation erodes resilience. PLAN lists transitions between regions on the World among gaps; hysteresis has a band law on whole-number steps, with its loop on one witness (two-thresholds-on-the-draw-axis), joined to no domain of Holling's."
    },
    "absence": null,
    "labels": [
@@ -210622,13 +210675,39 @@
       "status": "recorded-checked",
       "kind": "theorem"
      }
+    },
+    {
+     "record": "fold-rests-and-passage",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-fold-rests-and-passage",
+     "says": {
+      "en": "Theorem (periphery; the normal form x + h (m − x²) taken as a model): for h ≠ 0 the rests are ±√m where m ≥ 0 and none where m < 0; for h, m > 0 with h √m < 1 runs within an explicit radius of √m converge to it at an explicit geometric rate; for h > 0 and m < 0 the run from √(−m) is not below −√(−m) at any n ≤ 1/(h √(−m)) and is below it by some n ≤ 2/(h √(−m)) + 1. No global basin is stated, nor the form's genericity."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "fold-rests-and-passage",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "two-thresholds-on-the-draw-axis",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-two-thresholds-on-the-draw-axis",
+     "says": {
+      "en": "Theorem (whole numbers): under a standing draw H, on a window where giving stands at Y ≤ H ≤ b, the run from x stays at or above b for its first n + 1 values exactly when b + (H − Y) n ≤ x; a witness whose middle rest climbs to the held rest and vanishes, a whole-number picture of a saddle meeting a node, not the saddle-node theorem."
+     },
+     "role": "neighbour",
+     "standing": {
+      "record": "two-thresholds-on-the-draw-axis",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
     }
    ],
    "account_adds": {
-    "en": "Exactness in whole numbers under the regime's premises (short of the draw below y, nothing from nothing, meeting it at every z from y with z + H at most a top the step keeps, and 0 < H + y); rises of joint draws superadditive up to one; and `Notch`, a witness that without giving rising with what is left no level separates the fates. S-12 asks whether this adds anything to the continuous analysis; it is unanswered."
+    "en": "Exactness in whole numbers under the regime's premises (short of the draw below y, nothing from nothing, meeting it at every z from y with z + H at most a top the step keeps, and 0 < H + y); rises of joint draws superadditive up to one; and `Notch`, a witness that without giving rising with what is left no level separates the fates. Over the reals, for the normal form: the rests' multipliers, convergence near the node at an explicit rate within an explicit radius, and the passage past the fold bounded on both sides. S-12 asks whether this adds anything to the continuous analysis; it is unanswered."
    },
    "source_adds": {
-    "en": "Continuous theory states that the local form is generic, with its unfolding, and the bottleneck's inverse-square-root time. Here a level falls below b within any n with x < b + (H − Y)n: a bound inverse in the draw less the most given, not a passage law. The form is a model taken, not joined to the whole-number point. The record says the fold over the reals and the other order of a step are not stated, and yeast past its fold broke days before the constant-regime curve said."
+    "en": "Continuous theory states that the local form is generic, with its unfolding, and the bottleneck's passage time with its constant. For the discrete normal form the periphery bounds the passage from √(−m) on both sides by the inverse square root of the distance past the fold, without the constant; on the regime the passage across a plateau of giving is exact and inverse in the draw less that giving, not in a square root. The form is a model taken, not joined to the whole-number point. The margin record says the fold over the reals and the other order of a step are not stated, and yeast past its fold broke days before the constant-regime curve said."
    },
    "absence": null,
    "same_as": null,
@@ -210704,13 +210783,26 @@
       "status": "recorded-checked",
       "kind": "theorem"
      }
+    },
+    {
+     "record": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+     "anchor": "theories/becoming/chapters/08-METHOD.md#r-rate-of-a-nonnegative-web-read-off-positive-profiles",
+     "says": {
+      "en": "Theorem (periphery): the rate is the eigenvalue of every positive eigenvector, and such a web vanishes exactly where that eigenvalue is below one; a matrix with positive entries, or a nonnegative one some positive power of which has positive entries, has a positive eigenvector at a positive eigenvalue, which is its rate."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
     }
    ],
    "account_adds": {
     "en": "At rate one the law undecides: the identity is bounded and a shear carries 1 + n, both rate one. Stated in any normed ring. In whole-number factors nothing lies between closing at once and keeping, so decay below one belongs to the periphery's damping."
    },
    "source_adds": {
-    "en": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law and no chance of extinction is stated; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. 08's Loops row says the rate is not shown to be the Perron root; the record cites Gelfand's formula."
+    "en": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law and no chance of extinction is stated; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. That a web's rate is its spectral radius is cited from Gelfand's formula, and shown for nonnegative webs with a positive eigenvector, every positive or primitive one among them; the Perron root's dominance is not stated."
    },
    "absence": null,
    "same_as": null,
@@ -211100,34 +211192,47 @@
     "en": "Between two folds a system has two stable states, so a parameter that drives a collapse at one value must be taken back past a different value before recovery. Which state holds depends on the path of the parameter. A loop of forward and backward thresholds is the phenomenon; the width of the band sets how costly restoration is."
    },
    "quote": null,
-   "carried": "not-carried",
-   "relation": null,
-   "agreement_of": null,
+   "carried": "carried-in-part",
+   "relation": "agreement",
+   "agreement_of": "law",
    "reading": {
-    "en": "Proposal, not a result: no live law states this, and it stands as a candidate for the atlas to prove. In the stag hunt (shaping-read-by-readers-drawn-from-the-selected; c is a constant there, so moving it is the proposal) with lo ≤ hi, raising c past hi loses the shapers' lock; brought back within (lo, hi), the others' lock holds until c ≤ lo, given some shapers left: distinct thresholds, width hi − lo, whose edges are a critical mass meeting an end, not folds. In thresholds-of-waiting's triad tolerance zero collapses, one keeps either state, two restores. Both compositions are this crosswalk's. The records' word 'hysteresis' names memory in giving and a final ending."
+    "en": "The band law states the phenomenon's two thresholds for whole-number steps that keep the order of levels and fall as the draw rises: within a bound, a low level is kept under every course of draws in a band exactly when its keep threshold is at most the band's foot, a high level exactly when the band's top is below its loss threshold, and leaving either needs a draw past its threshold. On a witness whose middle rest climbs to the held rest and vanishes, the draws before decide which level holds in the band between. The regime's step is such a family where what is left with its giving does not fall. Moving the stag hunt's constant c past hi and back within (lo, hi) (shaping-read-by-readers-drawn-from-the-selected) stays this crosswalk's proposal, its edges a critical mass meeting an end, not folds. Elsewhere the records' word names memory in giving and a final ending."
    },
-   "targets": [],
+   "targets": [
+    {
+     "record": "two-thresholds-on-the-draw-axis",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-two-thresholds-on-the-draw-axis",
+     "says": {
+      "en": "Theorem (whole-number steps keeping the order of levels and falling as the draw rises; L ≤ U ≤ hi): under every course of draws in [L, U], a is kept exactly when its keep threshold is at most L, and b exactly when U is below its loss threshold; a rise needs a draw below the keep threshold and a fall a draw at or above the loss threshold; long enough beyond a draw with no middle rest a run settles and later draws in the band keep it, so on a witness the draws before decide the level."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "two-thresholds-on-the-draw-axis",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "the-draws-before",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-the-draws-before",
+     "says": {
+      "en": "Theorem (the regime, giving from nothing, the draw changing from step to step): a draw above every giving is enough for collapse and leaving the inflow needs a lower draw: 'separated bounds, not the least draw that breaks the band, nor a draw that brings recovery'."
+     },
+     "role": "neighbour",
+     "standing": {
+      "record": "the-draws-before",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
    "account_adds": {
-    "en": "Not the loop: the one-sided case, each with a witness. Below a need with no raising exchange a level does not return (Flow.never_returns_below); where nothing is given below the need, a level below it stays below whatever is drawn, so a later re-reading restores nothing (05, Optimum.gated_stays_below). That branch has no recovery threshold at all: the account's irreversible limit, not a band. An end absorbs while requirements do not loosen; a dissolved requirement is transformation, not recovery. Restoration by joint net giving is a law of every balanced flow."
+    "en": "Both thresholds computed within a bound by the law of exact thresholds, and, without a bound, deciding the loss threshold for every such family is equivalent to LPO. An edge law over any parameter type, of which the band law is a case, with walls showing the order and the fall in the draw each needed. The one-sided case stays the account's irreversible limit: where nothing is given below the need, a level below it stays below whatever is drawn (05, Optimum.gated_stays_below), a branch with no recovery threshold at all."
    },
    "source_adds": {
-    "en": "The phenomenon as a law: two thresholds of one path, a parameter run forward and back, the band's width as restoration's cost. No live text states these. On a renewing regime under a draw no band is stated; the plan's CY(b) would, and its hysteresis test holds until then, on a 'no law' the proposal above does not lift. Continuous theory gives the band from two folds' positions, which the whole-number regime with a standing draw does not, a run under a changing draw not being the regime."
+    "en": "The band from two folds' positions over the reals, and the band's width as how far restoration must go back: the band law is of whole-number steps and its loop is shown on one witness. Settling is shown only after at least the bound's number of steps at or beyond the collapse draw, so a brief excursion is not covered, and a draw moving at a rate is not treated. That a measured stock meets the order, the fall in the draw and the no-middle-rest premises is not shown; the plan's hysteresis test is designed and held, not run."
    },
-   "absence": {
-    "searched": [
-     "hysteres (0 live lines; 2 records, in correspondence fields only)",
-     "critical mass",
-     "never_returns_below",
-     "tolerance",
-     "forward and backward thresholds, by mechanism"
-    ],
-    "read": [
-     "02-MAP r-shaping-read-by-readers-drawn-from-the-selected, r-regulation-from-one-side-and-locally, r-threshold-in-the-state-plane, r-dormancy-over-a-stretch, r-webs-with-a-recent-giving and t1",
-     "05-COLLECTIVES r-thresholds-of-waiting",
-     "the correspondence fields of dormancy-over-a-stretch and webs-with-a-recent-giving",
-     "aa-attractor-atlas/PLAN.md, CY row and the hysteresis test"
-    ]
-   },
+   "absence": null,
    "same_as": null,
    "labels": [
     "AI reading"
@@ -211669,35 +211774,47 @@
     "en": "On a large random or lattice web a connected cluster spanning the system appears sharply at a threshold in the share of links or nodes kept. Removing nodes past it fragments the web, the threshold depending on the degree distribution. Sharpness belongs to the limit of large size."
    },
    "quote": null,
-   "carried": "not-carried",
-   "relation": null,
-   "agreement_of": null,
+   "carried": "carried-in-part",
+   "relation": "agreement",
+   "agreement_of": "law",
    "reading": {
-    "en": "The neighbours are per graph and exact, not statistical over an ensemble: a set relying on at most its tolerance outside it keeps giving; a cascade down chains of total dependence; points of no return not rising under mutual support. None gives a threshold in a share of links or a cluster's size. The next two entries take what per-graph form there is; the plan's 'percolation-like' tolerance gap names this."
+    "en": "What is carried are the finite laws the threshold arguments rest on. On every finite web whose links independent steps keep, each with its own weight, connection to a start is a rising event of the course, so connection events are positively correlated (Harris's inequality), and with one weight each one's share rises with the kept share. One tolerating formation over independent starts has a finite window in its tolerance. No law gives a critical kept share, a cluster's size or a threshold for a whole web; the per-graph neighbours, a kept set and cascades down chains of total dependence, stand beside it."
    },
-   "targets": [],
-   "account_adds": null,
+   "targets": [
+    {
+     "record": "rising-events-hold-together",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-rising-events-hold-together",
+     "says": {
+      "en": "Theorem (courses of independent steps with natural product weights, none assumed positive; one weight for the share laws; for connection, every formation listed): two rising events hold together at least as often as independence predicts, and with one weight every rising event's share is nondecreasing from p : q to p' : q' exactly where they are ordered. On a web whose links the steps keep, connection to the start is giving at the step equal to the length of a list of every formation, so connection events are positively correlated and their share rises with the kept share; one tolerating formation has a window at a margin."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "rising-events-hold-together",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "thresholds-of-waiting",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-thresholds-of-waiting",
+     "says": {
+      "en": "Theorem (any type; the web reading on the World): under the tolerating law a formation gives where all but its tolerance of what it waits on gave. A set giving at the start, each member waiting on at most its tolerance outside it, keeps giving whatever the rest does, and a thin withholding passes out in one step. In a triad one withholding spreads to all with tolerance zero and passes out with tolerance one, while total withholding is kept."
+     },
+     "role": "neighbour",
+     "standing": {
+      "record": "thresholds-of-waiting",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Each step of the induction is the account's two-point rearrangement, with no weight assumed positive; the share order is exact, every rising event's share rising from one kept share to another exactly where the two are ordered; and under the tolerating law a cascade makes independent starts strictly correlated one step later."
+   },
    "source_adds": {
-    "en": "The sharp threshold, its dependence on degree distribution, size scaling and the giant component. No law here reads an ensemble of webs. Plan 4.4 lists thresholds of tolerance on webs as a gap; what 05 states is per graph, a kept set and monotonicity."
+    "en": "The sharp threshold itself: a critical kept share for a whole web, its dependence on degree distribution, the giant component and size scaling, statements about limits in the web's size. Over ensembles the account states only finite laws: positive association, monotonicity in a kept share of one weight, and one formation's window."
    },
-   "absence": {
-    "searched": [
-     "percolat",
-     "giant component",
-     "connectivity threshold",
-     "interdependen",
-     "Erdos",
-     "bootstrap",
-     "k-core",
-     "tolerance",
-     "cascade"
-    ],
-    "read": [
-     "records coupled-webs, rest-on-coupled-webs, tolerance-monotone-across-laws, thresholds-of-waiting, a-pair-tolerates-only-within-a-window",
-     "05-COLLECTIVES r-thresholds-of-waiting",
-     "PLAN.md 4.2 and 4.4"
-    ]
-   },
+   "absence": null,
    "same_as": null,
    "labels": [
     "AI reading"
@@ -211777,7 +211894,7 @@
     "en": "From total withholding, restoring needs a formation sparing all it waits on, and without one total withholding stays; on a gift web support is a run of the law, with tolerance the number upstream less the need."
    },
    "source_adds": {
-    "en": "The global cascade window, distributed thresholds, degree distributions, fractions of neighbours and any ensemble. The record excludes amounts of giving, thresholds with memory and how tolerances form."
+    "en": "The global cascade window over random graphs, distributed thresholds, degree distributions and fractions of neighbours; over ensembles only positive association, kept-share monotonicity and one formation's window are stated (rising-events-hold-together). The record excludes amounts of giving, thresholds with memory and how tolerances form."
    },
    "absence": null,
    "same_as": null,
@@ -212102,7 +212219,7 @@
    "relation": "divergence",
    "agreement_of": null,
    "reading": {
-    "en": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A topology-free shadow of Conley's split seems near; that is my reading."
+    "en": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly at the steps that cannot be undone, exactly when no returning configuration takes such a step. It is not Conley's theorem: there is no chain recurrence, and the reading does not separate components."
    },
    "targets": [
     {
@@ -212127,6 +212244,19 @@
      "role": "neighbour",
      "standing": {
       "record": "basins-of-a-determined-law",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "falling-exactly-off-what-returns",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-falling-exactly-off-what-returns",
+     "says": {
+      "en": "Theorem (any type; any process): with returning decided, a determined law has a reading that never rises, is 0 exactly where the configuration returns and falls exactly where it does not, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly where a step cannot be undone exactly when no configuration is a juncture for itself. 'a finite form of Conley's split, not his theorem'."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "falling-exactly-off-what-returns",
       "status": "recorded-checked",
       "kind": "theorem"
      }
@@ -212521,7 +212651,7 @@
    "relation": "agreement",
    "agreement_of": "law",
    "reading": {
-    "en": "The ranking argument is carried, and whole numbers change the question most here: with a least loss a run arrives, so convergence becomes rest in finitely many steps, bounding how many falls, not when. Without a least loss a closed amount still approaches rest, the asymptotic case. Over the reals the periphery states a band's monotone convergence and damped and web thresholds. Rates appear twice: a multiplier in slowing down, and a web's rate in any normed ring, by Gelfand's formula, not shown the Perron root."
+    "en": "The ranking argument is carried, and whole numbers change the question most here: with a least loss a run arrives, so convergence becomes rest in finitely many steps, bounding how many falls, not when. Without a least loss a closed amount still approaches rest, the asymptotic case. Over the reals the periphery states a band's monotone convergence and damped and web thresholds. Rates appear twice: a multiplier in slowing down, and a web's rate in any normed ring, read as the spectral radius by Gelfand's formula, cited, and shown to be the Perron root of a nonnegative web with a positive eigenvector; there the rate is below one exactly where a positive weighting falls under the web, a linear storage whose sublevels no course leaves."
    },
    "targets": [
     {
@@ -212583,6 +212713,19 @@
      },
      "role": "carries",
      "part": "Rest needs a least loss row"
+    },
+    {
+     "record": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+     "anchor": "theories/becoming/chapters/08-METHOD.md#r-rate-of-a-nonnegative-web-read-off-positive-profiles",
+     "says": {
+      "en": "Theorem (periphery): for nonnegative M the rate is below one exactly where some positive weighting w strictly falls; a weighting that does not rise under the web is a storage of it in Willems's sense with supply zero, so from every nonnegative state within a sublevel of the weighted total no course of the web leaves that sublevel."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
     }
    ],
    "account_adds": {
@@ -213095,7 +213238,7 @@
     "en": "Proved in counts, for any giving law meeting the premises: the point's exactness, a witness that rising giving is needed, a joint draw's rise superadditive up to one. These locate an end and order nothing. The plane law's wording admits two positive rests under one law; the one witness of a positive lower rest I read has no upper rest. 02 keeps the words apart: 'a region ceasing, a state's departure and a strict bifurcation are not one \"phase transition\"'."
    },
    "source_adds": {
-    "en": "The loop: a parameter moved past a fold and back, return at a different value, the loop's width. No law of that path stands here (the dynamics row's hysteresis entry). Over the reals the fold as a bifurcation in a moving parameter (the margin record: 'The fold over the reals... neither is stated'), noise-driven shifts between states, which here stand only for shares, and measured lake and reef cases with their dispute. 'Hysteresis' appears only as a correspondence word in two records, 'bistable' in S-16's credit and one market record."
+    "en": "The loop over the reals: a parameter moved past a fold and back, return at a different value, the loop's width from two folds' positions. In whole numbers a band law stands, with its loop on one witness (two-thresholds-on-the-draw-axis; the dynamics row's hysteresis entry), and the fold's normal form over the reals is a periphery model (fold-rests-and-passage); the regime's own fold over the reals is not stated (the margin record: 'The fold over the reals... neither is stated'). Noise-driven shifts between states, which here stand only for shares, and measured lake and reef cases with their dispute. 'Bistable' appears in S-16's credit and one market record."
    },
    "absence": null,
    "labels": [
@@ -217523,34 +217666,63 @@
     "en": "Arrow: no rule for aggregating individual orderings meets a short list of reasonable requirements. Sen: over an unrestricted domain, a Pareto requirement conflicts with giving each person decisiveness over even one personal pair. Each is an incompatibility among stated requirements, not an impossibility of all collective decision."
    },
    "quote": null,
-   "carried": "history-only",
-   "relation": null,
+   "carried": "carried",
+   "relation": "agreement",
    "reading": {
-    "en": "Widening supplies one unanimity comparison; §5 studies practical judgment using additional premises. C asks nothing of mixed comparisons; the live text does not work through these impossibility theorems. It has neighbours only: the Pareto relation among standpoints, positional concern (nearest a meddlesome preference, mine), Askell 2018, May 1952. The theorems stand in a process study, which says a common causal foundation 'does not provide one uncontroversial ranking of everyone's futures'."
+    "en": "Both are proved as incompatibilities among stated requirements, on ballots, not on the account's admission. Arrow's: on a finite nonempty electorate with three distinct alternatives, a rule on every profile of decidable weak orders meeting Pareto and pairwise independence has a voter prevailing on every pair they rank strictly. Sen's: weak Pareto with two distinct voters each decisive over a pair cycles at an explicit profile. Widening, the account's unanimity comparison, and C's silence on mixed comparisons sit beside them, not joined by proof."
    },
-   "targets": [],
-   "account_adds": null,
+   "targets": [
+    {
+     "record": "arrow-aggregation",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-arrow-aggregation",
+     "says": {
+      "en": "Theorem. One fixed voter prevails on every pair they rank strictly if a finite nonempty electorate has at least three alternatives with decidable equality and a rule on all decidable weak-order profiles returns a decidable weak order, respects unanimous strict rankings and satisfies pairwise independence."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "arrow-aggregation",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "pareto-and-two-spheres-cycle",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-pareto-and-two-spheres-cycle",
+     "says": {
+      "en": "Theorem. With ballots holding the chains of two to four distinct alternatives, a social relation meeting weak Pareto, with two distinct voters each decisive over a pair of distinct alternatives, has a cycle at some profile, and the cycle's members form a nonempty listed menu with no undominated member; nothing is asked of the social relation."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "pareto-and-two-spheres-cycle",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "strategy-proof-choice-has-a-dictator",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-strategy-proof-choice-has-a-dictator",
+     "says": {
+      "en": "Theorem. Every onto choice rule on all strict ballots of a finite nonempty electorate, with three distinct alternatives and decidable equality, that is strategy-proof has a dictator, derived from Arrow's theorem; strategy-proofness is there exactly Maskin monotonicity."
+     },
+     "role": "neighbour",
+     "standing": {
+      "record": "strategy-proof-choice-has-a-dictator",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    }
+   ],
+   "account_adds": {
+    "en": "Gibbard–Satterthwaite derived from Arrow's theorem by proof: on strict ballots an onto strategy-proof rule has a dictator, strategy-proofness being exactly Maskin monotonicity; majority between two alternatives, the random dictatorship and the median of three set points escape it. Walls for Arrow (majority on two alternatives, Borda's reversal) and for Sen (one decisive voter; two spheres without Pareto)."
+   },
    "source_adds": {
-    "en": "Stands only in _process/research/2026-10-05-generative-foundation-review/foundation-assessment/GOVERNANCE-LITERATURE.md section 6. In the live text 'Arrow' is Arrow and Fisher 1974, and in two records the arrow of a course."
+    "en": "The free-ultrafilter rule meeting Arrow's conditions on an infinite electorate, which needs an assumption beyond the zero-axiom core, and what each source weighs giving up (domain, independence, the reach of rights), are not stated."
    },
-   "absence": {
-    "searched": [
-     "Arrow (live: Arrow and Fisher 1974; two records have Web.Arrow)",
-     "Paretian, social welfare: no hit",
-     "impossibilit (one live line, 08's 684, unrelated)",
-     "social choice (no live line, one record)"
-    ],
-    "read": [
-     "GOVERNANCE-LITERATURE.md section 6, as hit",
-     "07-SIGNIFICANCE line 345",
-     "07's what-would-give-c from does-not-show onward",
-     "the widening record's correspondence"
-    ]
-   },
+   "absence": null,
    "labels": [
     "AI reading"
    ],
-   "agreement_of": null,
+   "agreement_of": "law",
    "same_as": [
     "cx-modphil-sen-paretian-liberal"
    ],
@@ -217581,18 +217753,44 @@
    "carried": "changed",
    "relation": "divergence",
    "reading": {
-    "en": "The account uses the definition and drops the standing. An optimizer's order is supplied and read through its couplings, so 'best' is a relation formed by that order; existence is not shown; what learners do is a separate question, and the forecast failed for tabular learners (MQ1). The prisoner's dilemma is read as a menu with no claim about choosers. Labelling is uneven: 08 says 'that field's frame', 05 section 7 uses the term under its definitions."
+    "en": "The account uses the definition and drops the standing. An optimizer's order is supplied and read through its couplings, so 'best' is a relation formed by that order. Existence is shown for classes, not in general: under a bounded potential, or in a finite game with no improvement cycle, every better-response course comes to an equilibrium, and every two-by-two game with natural-number payoffs has a pure or a fully mixed one (where-unilateral-improvement-comes-to-rest); where backward induction reaches, every finite chain of decisions on finite nonempty menus wired in perfect sequence has one, and so do drawers in turn at every floor at most what is given; matching pennies has no pure one, read by unilateral moves, played at once, or with a later mover blind to the first. For several optimizers it is not shown in general. What learners do is a separate question, and the forecast failed for tabular learners (MQ1). The prisoner's dilemma is read as a menu with no claim about choosers, and as two decisions at once its only equilibrium is that both take. Labelling is uneven: 08 says 'that field's frame', 05 section 7 uses the term under its definitions."
    },
    "targets": [
     {
      "record": "several-optimizers-drain-by-their-joint-capacity",
      "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-several-optimizers-drain-by-their-joint-capacity",
      "says": {
-      "en": "'At a mutual best response of several optimizers, each optimizing alone by its own order'; 'Which formations optimize, by which order and with which capacity, is supplied'. 05 Not shown: 'That a mutual best response exists in general (no existence is shown, and none is shown to fail), or which of several self-consistent outcomes learners come to.'"
+      "en": "'At a mutual best response of several optimizers, each optimizing alone by its own order'; 'Which formations optimize, by which order and with which capacity, is supplied'. 05 Not shown: 'That a mutual best response of several optimizers exists in general, or which of several self-consistent outcomes learners come to; for games read by unilateral moves, existence is shown for classes and its failure by witnesses.'"
      },
      "role": "carries",
      "standing": {
       "record": "several-optimizers-drain-by-their-joint-capacity",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "equilibria-of-composed-open-games",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-equilibria-of-composed-open-games",
+     "says": {
+      "en": "Theorem: every finite chain of decisions on finite nonempty menus, wired in perfect sequence, has against each continuation a profile at equilibrium at every history; matching pennies has no equilibrium played at once, nor after a later mover blind to the first; on finitely listed menus two decisions at once are at equilibrium exactly at a pure Nash equilibrium."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "equilibria-of-composed-open-games",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "perfect-profiles-of-drawers-in-turn-exist",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-perfect-profiles-of-drawers-in-turn-exist",
+     "says": {
+      "en": "Theorem: drawers in turn have a perfect profile exactly where every floor is at most what is given, reached by revision from every start; a profile is perfect exactly where its rules keep their bounds and no drawer gains anywhere by changing its whole rule within its bounds."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "perfect-profiles-of-drawers-in-turn-exist",
       "status": "recorded-checked",
       "kind": "theorem"
      }
@@ -217644,7 +217842,7 @@
     "en": "Several in turn need not draw as one drawer would; a selection beyond the couplings is unreached whatever anyone's rationality. 05 Open: 'Revision that is not a best response'."
    },
    "source_adds": {
-    "en": "Mixed strategies and the existence theorem, absent in the pure core's natural-number setting; refinements other than perfection; restraint by repeated play, which 08 names as not stated, every horizon here finite."
+    "en": "The existence theorem in general (Nash, through a fixed point) and mixed existence beyond two-by-two games, the pure core's mixes being natural weights of one fixed total; refinements other than perfection; restraint by repeated play, which 08 names as not stated, every horizon here finite."
    },
    "absence": null,
    "labels": [
@@ -219106,7 +219304,7 @@
    },
    "targets": [],
    "account_adds": {
-    "en": "Nothing of Gödel's claim. Beside it: 08's 'a description within what it describes' bounds, by the diagonal and revision, how far such a description completes itself, in its own terms."
+    "en": "Nothing of Gödel's claim about arithmetic. Beside it: with the derivability conditions and a Löb sentence for falsity supplied, a theory proving its own consistency proves falsity (self-trust-only-for-what-is-proved, its first law at falsity); and 08's 'a description within what it describes' bounds, by the diagonal and revision, how far such a description completes itself, in its own terms."
    },
    "source_adds": {
     "en": "Arithmetization, the provability predicate, the diagonal lemma, both theorems. Also the true-but-unprovable distinction, which the account's undecided value does not carry, being what revision has not decided, not a third truth. The record readings-within-what-they-read holds the disclaimer."
@@ -219157,11 +219355,11 @@
     "en": "If a theory proves 'if P is provable then P', it proves P. So a theory trusts its own proofs of P only where it already proves P; this obstructs an agent trusting a successor reasoning as it does. Positively, the same theorem lets programs that read each other's source cooperate by proof."
    },
    "quote": null,
-   "carried": "fresh-reading",
+   "carried": "carried-in-part",
    "relation": "agreement",
-   "agreement_of": "reading",
+   "agreement_of": "law",
    "reading": {
-    "en": "Proposed here; 'Löb' is not in the account. Löb has Curry's form under a provability modality, a known remark, and the obstacle to self-trust fits 'self-reference does not certify itself', whose reading the record calls the AI's. A second neighbour, another mechanism: internal criticism does not tell a faithful sensor from a reversing one, an argument without Lean. Cooperation adds a contrast: a monotone self-reading with two truth-valued answers is settled by proof on the cooperative one, where publishing from the bottom reaches the least. It does not refute the sentence."
+    "en": "Carried in part. Löb's theorem is proved from six derivability conditions with the Löb sentence supplied: that P's provability implies P is proved exactly where P is, and Curry's form is its identity-box case. Its frame side is proved on the kernel box, pointwise and constructively. The obstacle to trusting a successor is the law read with the successor's provability as the box, under premises the record names; that a successor meets them is a recognition. Löbian cooperation stands on the frame of finite depths, not for programs in arithmetic. A neighbour of another mechanism stays: internal criticism does not tell a faithful sensor from a reversing one, an argument without Lean. The contrast stays too: a threshold response, unmodalized, has two right predictions, where a modalized self-reading on a frame that ends has one fixed-point value. It does not refute the sentence."
    },
    "targets": [
     {
@@ -219209,13 +219407,39 @@
       "status": "recorded-checked",
       "kind": "theorem"
      }
+    },
+    {
+     "record": "self-trust-only-for-what-is-proved",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-self-trust-only-for-what-is-proved",
+     "says": {
+      "en": "Theorem (any sentences; six derivability conditions and the Löb sentence supplied). If ψ is provably equivalent to box ψ ⇒ P and box P ⇒ P is proved, P is proved, so self-trust holds only for what is already proved. Curry is the identity-box case; necessitation and the 4-condition are each needed. Arithmetic, coding and the diagonal lemma are not stated."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "self-trust-only-for-what-is-proved",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "lob-axiom-where-every-branch-ends",
+     "anchor": "theories/becoming/chapters/03-KNOWING.md#r-lob-axiom-where-every-branch-ends",
+     "says": {
+      "en": "Theorem (any type and relation; no classical principle). Löb's axiom for the kernel box holds at a point for every predicate exactly where the relation is transitive on the triangles from it and it ends on every branch; a modalized self-reading has one fixed-point value where a point ends. On the frame of finite depths two FairBots, and PrudentBot with itself (the two copies one predicate) or with FairBot, solve their equations exactly where both cooperate at every depth, PrudentBot given the opponent's value against DefectBot; the reading as programs in arithmetic is not stated."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "lob-axiom-where-every-branch-ends",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
     }
    ],
    "account_adds": {
-    "en": "The form with no arithmetic: any Q from the supplied equivalence with hypothesis reuse; contraction admissible exactly where duplication is reachable, a condition of the process."
+    "en": "The form with no arithmetic: Löb from six supplied conditions and a supplied Löb sentence, necessitation and the 4-condition each shown needed, and Curry's any Q from the supplied equivalence as the identity-box case; the frame condition pointwise and constructive, ending on every branch as inductive accessibility, joined to ending and ceasing on the map; every modalized self-reading's fixed points agreeing at a point exactly where it ends; contraction admissible exactly where duplication is reachable, a condition of the process."
    },
    "source_adds": {
-    "en": "The theorem, the modal logic GL and a constructed fixed point, under which not any Q follows but only a Q the theory already proves; the obstacle for agents trusting successors; program equilibrium. L-28 already asks whether 08's conclusion follows; this adds a second reason to ask."
+    "en": "Arithmetic meeting the conditions, and the diagonal lemma constructing the Löb sentence; the modal logic GL as a syntax, with its fixed-point theorem and Solovay's arithmetic completeness, by which the depth-frame values are outcomes of proof-searching programs; the successor obstacle as a theorem about given successors; program equilibrium for bounded searchers. L-28 already asks whether 08's conclusion follows; this adds a second reason to ask."
    },
    "absence": null,
    "same_as": null,
@@ -219516,19 +219740,19 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "8115020416a603bcb1077065c83afe54daa4aac0",
-   "core_run": "20261130T063548.155827Z"
+   "commit": "492ee49e1ab429d284691037e3d0a9f9310e2fbd",
+   "core_run": "20261130T073411.538725Z"
   },
-  "core_sources_sha256": "0904bd8b8870347f0dcecaf6b28e0eae8aa84267a9c054bedcfa32e36c0f6ab7",
+  "core_sources_sha256": "ff9e5363fc3e04019ec117d7054fe9824a13bf0241f04cb741c4954571eede0a",
   "counts": {
-   "modules": 518,
-   "theorems": 24912,
-   "uses_without_row": 108
+   "modules": 545,
+   "theorems": 26217,
+   "uses_without_row": 109
   },
   "counted": {
-   "modules": 518,
-   "theorems": 24912,
-   "uses_without_row": 108
+   "modules": 545,
+   "theorems": 26217,
+   "uses_without_row": 109
   },
   "binds_receipt": true,
   "modules_behind": []

@@ -1,0 +1,713 @@
+{
+  "schema_version": 2,
+  "id": "gluing-over-any-amounts",
+  "title": {
+    "en": "When readings in context glue, for separable constraints"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "statement": {
+    "en": "Where contexts require sums of per-claim contributions in commutative amounts, additive readings annihilating every claim's contributions but not the totals exclude every context-free reading; over a decided field, contributions a coefficient times the value, they are the only obstruction."
+  },
+  "claim": {
+    "en": "Let the claims be listed and each context require that the contributions of the claims it counts, one per listed claim at its value and nothing for a claim it does not count, total a required amount in a commutative monoid. A witness is a list of contexts, repetition allowed, each read through an additive map into a commutative monoid, whose readings of every listed claim's contributions total nothing at every value; it contradicts where its readings of the required totals do not total nothing. No reading meets every context of a contradiction, so none lies within every context's possibilities and no world showing what each context counts and respecting them glues; with equality of totals decided, a context-free reading meets at most m − 1 of the m contexts, and every mixture does on average. Over a field with equality of weights and of claims decided, the claims listed without repetition and each contribution a coefficient times the value, for every list of contexts a context-free reading meets each or a weighted selection of them, read through scalings, contradicts; with the contexts listed, no context-free reading exists exactly where such a selection contradicts. Over any commutative amounts, a reading that every context of a witness allows, or reaches from three readings it allows by one exchange, defeats the witness."
+  },
+  "laws": [
+    {
+      "en": "Any commutative monoid is amounts under the order relating every two, and an additive reading, keeping nothing and addition, can be taken member by member or of the total. Weights whose alternatives commute are amounts whose totals are their weighted sums, and a reading of weightings that keeps their laws is an additive reading of these amounts.",
+      "declarations": [
+        "Becoming.Amounts.unordered",
+        "Becoming.Amounts.Additive",
+        "Becoming.Amounts.Additive.id",
+        "Becoming.Amounts.Additive.totalOf",
+        "Becoming.Amounts.totalOf_map",
+        "Becoming.Amounts.totalOf_perm",
+        "Becoming.Amounts.totalOf_const_length",
+        "Becoming.Weights.amounts",
+        "Becoming.Weights.totalOf_amounts",
+        "Becoming.Weights.Hom.additive"
+      ]
+    },
+    {
+      "en": "A linear system lists claims and gives each context the claims it counts, each claim's contribution at each value, nothing where uncounted, and a required total; its possibilities are local. A witness is a list of contexts with repetition, each read through an additive map; it annihilates where every listed claim's read contributions total nothing at every value, and contradicts where the read required totals do not.",
+      "declarations": [
+        "Becoming.LinearSystem",
+        "Becoming.LinearSystem.within",
+        "Becoming.LinearSystem.value",
+        "Becoming.LinearSystem.support",
+        "Becoming.LinearSystem.Annihilates",
+        "Becoming.LinearSystem.Contradicts",
+        "Becoming.LinearSystem.part_congr",
+        "Becoming.LinearSystem.local_"
+      ]
+    },
+    {
+      "en": "At every reading the read values of an annihilating witness total nothing. So no reading meets every context of a contradiction, no context-free reading lies within every context's possibilities, and no world showing what each context counts and respecting them glues.",
+      "declarations": [
+        "Becoming.LinearSystem.witness_value",
+        "Becoming.LinearSystem.not_all_met",
+        "Becoming.LinearSystem.contradicts_noGlobal",
+        "Becoming.LinearSystem.contradicts_not_glues"
+      ]
+    },
+    {
+      "en": "With equality of totals decided, every reading fails some context of a contradiction, found by checking each. A context-free reading meets at most m − 1 of its m contexts, and so does every mixture, readings counted with repetition, on average.",
+      "declarations": [
+        "Becoming.LinearSystem.decSupport",
+        "Becoming.LinearSystem.met",
+        "Becoming.LinearSystem.unmet_of_contradicts",
+        "Becoming.count_succ_le_of_false",
+        "Becoming.LinearSystem.met_le",
+        "Becoming.LinearSystem.mixture_le"
+      ]
+    },
+    {
+      "en": "A sum of a function of each argument obeys the exchange law, its values at the crossed corners of a rectangle adding alike. Where addition cancels, an equation between two sides that obey it, holding at three corners of a rectangle, holds at the fourth.",
+      "declarations": [
+        "Becoming.Amounts.SumExchange",
+        "Becoming.Amounts.exchange_of_sum",
+        "Becoming.Amounts.exchange_of_left",
+        "Becoming.Amounts.Cancellative",
+        "Becoming.Amounts.difunctional_of_exchange"
+      ]
+    },
+    {
+      "en": "Lists of readings that agree claim by claim up to order on the listed claims give a context the same total value; two and two, where four readings agree in crossed pairs, the first and third values add to the second and fourth. No cancellation is assumed.",
+      "declarations": [
+        "Becoming.LinearSystem.value_exchange_list",
+        "Becoming.LinearSystem.value_exchange"
+      ]
+    },
+    {
+      "en": "Where addition cancels, a context met by every reading of one list and of another one reading shorter is met by that reading, where the longer list and the shorter with it agree claim by claim up to order. Two and two, a context met by three readings crossed with a fourth is met by the fourth.",
+      "declarations": [
+        "Becoming.LinearSystem.support_exchange_list",
+        "Becoming.LinearSystem.support_exchange"
+      ]
+    },
+    {
+      "en": "A summand of a total of nothing has an opposite, and an amount with an opposite cancels; so every read value of an entry of an annihilating witness has an opposite, and read through that entry a context's possibilities are closed under exchange. Hence a reading that every context of a witness allows, or reaches from three readings it allows by one exchange, defeats the witness.",
+      "declarations": [
+        "Becoming.Amounts.Invertible",
+        "Becoming.Amounts.summand_of_mem",
+        "Becoming.Amounts.invertible_of_mem",
+        "Becoming.Amounts.invertible_totalOf",
+        "Becoming.Amounts.cancel_of_invertible",
+        "Becoming.LinearSystem.read_value_invertible",
+        "Becoming.LinearSystem.read_support_exchange",
+        "Becoming.LinearSystem.not_contradicts_of_exchange"
+      ]
+    },
+    {
+      "en": "A field's operations are a weighting whose addition and multiplication commute, with a negation, an inverse of everything but nothing, and one not nothing; its amounts cancel and scaling by a weight is an additive reading. A row is coefficients and a required total, and adding a multiple of one row to another adds the multiple of its value.",
+      "declarations": [
+        "Becoming.DiscreteField",
+        "Becoming.true_of_not_eq_false",
+        "Becoming.DiscreteField.amounts",
+        "Becoming.DiscreteField.scale",
+        "Becoming.DiscreteField.neg_add",
+        "Becoming.DiscreteField.inv_mul",
+        "Becoming.DiscreteField.add_cancel",
+        "Becoming.DiscreteField.cancellative",
+        "Becoming.DiscreteField.Row",
+        "Becoming.DiscreteField.value",
+        "Becoming.DiscreteField.comb",
+        "Becoming.DiscreteField.value_comb"
+      ]
+    },
+    {
+      "en": "With equality of claims and of weights decided and the claims listed without repetition, the claims are eliminated one at a time: for every list of rows either one reading meets each, or a weighted selection of them has coefficients totalling nothing on every listed claim and a required total not, a selection after an elimination carried back to the rows it came from.",
+      "declarations": [
+        "Becoming.DiscreteField.wsum",
+        "Becoming.DiscreteField.Linear",
+        "Becoming.DiscreteField.RowContradicts",
+        "Becoming.DiscreteField.wsum_zero",
+        "Becoming.DiscreteField.factor",
+        "Becoming.DiscreteField.eliminate",
+        "Becoming.DiscreteField.eliminate_coef",
+        "Becoming.DiscreteField.pulled_step",
+        "Becoming.DiscreteField.pull_back",
+        "Becoming.DiscreteField.met_or_contradicts"
+      ]
+    },
+    {
+      "en": "A system over a decided field gives each context coefficients and a required total. With equality of claims decided and the claims listed without repetition, for every list of contexts a context-free reading meets each or a weighted selection of them, read through scalings, contradicts; with the contexts listed, no context-free reading exists exactly where one contradicts, and some world showing what each context counts and respecting the possibilities glues exactly where none does.",
+      "declarations": [
+        "Becoming.DiscreteField.row",
+        "Becoming.DiscreteField.system",
+        "Becoming.DiscreteField.lift",
+        "Becoming.DiscreteField.global_or_contradicts",
+        "Becoming.DiscreteField.noGlobal_iff",
+        "Becoming.DiscreteField.glues_iff"
+      ]
+    },
+    {
+      "en": "Parities form a field, and a parity system is a linear system over it with the same values, possibilities and checks, a contradicting selection being a contradiction with each context read as itself. Gluing's obstruction, m − 1 and mixture bounds and elimination alternative are restated and proved as calls of these laws, and the World's difunctional conservation as one call of the exchange law at whole numbers.",
+      "declarations": [
+        "Becoming.boolField",
+        "Becoming.boolAmounts",
+        "Becoming.totalOf_bool",
+        "Becoming.decide_eq_not_addParity",
+        "Becoming.and_true_eq",
+        "Becoming.ParitySystem.toLinear",
+        "Becoming.ParitySystem.toLinear_value",
+        "Becoming.ParitySystem.toLinear_support",
+        "Becoming.ParitySystem.toLinear_met",
+        "Becoming.ParitySystem.selection",
+        "Becoming.ParitySystem.toLinear_contradicts",
+        "Becoming.ParitySystem.contradicts_noGlobal",
+        "Becoming.ParitySystem.met_le",
+        "Becoming.ParitySystem.mixture_le",
+        "Becoming.ParitySystem.trueEntries",
+        "Becoming.ParitySystem.trueEntries_sum",
+        "Becoming.ParitySystem.trueEntries_sub",
+        "Becoming.ParitySystem.global_or_contradicts",
+        "Becoming.World.conserves_difunctional"
+      ]
+    },
+    {
+      "en": "On pairs of parities added coordinatewise, take one claim, a context pinning it to (false, true), and a context whose contribution moves the value's second coordinate to the first place, required to be nothing. Each context can be met alone and reading their coordinates into two values contradicts, so no context-free reading exists, while no selection of contexts read as themselves contradicts.",
+      "declarations": [
+        "Becoming.Klein.add",
+        "Becoming.Klein.pair_congr",
+        "Becoming.Klein.kAmounts",
+        "Becoming.Klein.Ctx",
+        "Becoming.Klein.part",
+        "Becoming.Klein.target",
+        "Becoming.Klein.system",
+        "Becoming.Klein.each_met",
+        "Becoming.Klein.first",
+        "Becoming.Klein.second",
+        "Becoming.Klein.twice",
+        "Becoming.Klein.character_contradicts",
+        "Becoming.Klein.noGlobal",
+        "Becoming.Klein.snd_parts",
+        "Becoming.Klein.fst_targets",
+        "Becoming.Klein.no_selection_witness"
+      ]
+    },
+    {
+      "en": "One claim counted twice and required to total one, x + x = 1: over the integers, and over whole numbers, the parity reading contradicts, so no reading exists, while no selection of the context read as itself contradicts, n copies reading the contribution at one as n twos.",
+      "declarations": [
+        "Becoming.DoubleOne.parity",
+        "Becoming.DoubleOne.not_addParity",
+        "Becoming.DoubleOne.parity_add",
+        "Becoming.DoubleOne.reading",
+        "Becoming.DoubleOne.system",
+        "Becoming.DoubleOne.parity_double",
+        "Becoming.DoubleOne.parity_contradicts",
+        "Becoming.DoubleOne.noGlobal",
+        "Becoming.DoubleOne.left_zero",
+        "Becoming.DoubleOne.no_selection_witness",
+        "Becoming.DoubleOne.intAmounts",
+        "Becoming.DoubleOne.iparity",
+        "Becoming.DoubleOne.addParity_shift",
+        "Becoming.DoubleOne.addParity_four",
+        "Becoming.DoubleOne.parity_same",
+        "Becoming.DoubleOne.iparity_add",
+        "Becoming.DoubleOne.intReading",
+        "Becoming.DoubleOne.intSystem",
+        "Becoming.DoubleOne.int_parity_contradicts",
+        "Becoming.DoubleOne.int_noGlobal",
+        "Becoming.DoubleOne.int_rest",
+        "Becoming.DoubleOne.int_no_selection_witness"
+      ]
+    },
+    {
+      "en": "One claim contributing one at every value and required to total two, 1 = 2: no reading exists, yet no witness through any additive readings into any commutative amounts contradicts, since one that reads one to a total of nothing reads two, one and one, to a total of nothing too.",
+      "declarations": [
+        "Becoming.Offset.system",
+        "Becoming.Offset.noGlobal",
+        "Becoming.Offset.no_witness"
+      ]
+    },
+    {
+      "en": "Four claims with a = b, b = c, c = d, d ∨ a and not both a and c have local possibilities, no context forcing a claim and no context-free reading. For every linear system over any commutative amounts whose contexts each allow what one of these five allows, no witness into any commutative amounts contradicts, and no parity system so relaxing them has a contradicting selection.",
+      "declarations": [
+        "Becoming.FourCycle.Q",
+        "Becoming.FourCycle.Ctx",
+        "Becoming.FourCycle.within",
+        "Becoming.FourCycle.support",
+        "Becoming.FourCycle.local_",
+        "Becoming.FourCycle.bool_no",
+        "Becoming.FourCycle.noGlobal",
+        "Becoming.FourCycle.isQ",
+        "Becoming.FourCycle.only",
+        "Becoming.FourCycle.unforced",
+        "Becoming.FourCycle.aOnly",
+        "Becoming.FourCycle.both",
+        "Becoming.FourCycle.dOnly",
+        "Becoming.FourCycle.crossed",
+        "Becoming.FourCycle.no_witness",
+        "Becoming.FourCycle.no_parity_witness"
+      ]
+    },
+    {
+      "en": "Where the system's amounts cancel, every such relaxation is met by the reading all false, and d ∨ a is the possibilities of no separable constraint. Over or, which does not cancel, d and a each contributing their value make one constraint whose possibilities are exactly d ∨ a and which the reading all false does not meet.",
+      "declarations": [
+        "Becoming.FourCycle.relaxation_met",
+        "Becoming.FourCycle.da_not_separable",
+        "Becoming.FourCycle.orAmounts",
+        "Becoming.FourCycle.or_not_cancel",
+        "Becoming.FourCycle.isDA",
+        "Becoming.FourCycle.orDa",
+        "Becoming.FourCycle.or_or_false",
+        "Becoming.FourCycle.orDa_support",
+        "Becoming.FourCycle.orDa_unmet"
+      ]
+    },
+    {
+      "en": "On three values, nine cells whose rows total nothing and whose columns total nothing, nothing and one: each line can be met alone, the rows once and the columns twice read as themselves contradict, as do the rows weighted one and the columns weighted two, and with its lines listed the square is an instance of the field law.",
+      "declarations": [
+        "Becoming.Z3",
+        "Becoming.Z3.add",
+        "Becoming.Z3.mul",
+        "Becoming.Z3.neg",
+        "Becoming.z3Field",
+        "Becoming.Square3.Line",
+        "Becoming.Square3.same",
+        "Becoming.Square3.cells",
+        "Becoming.Square3.counts",
+        "Becoming.Square3.target",
+        "Becoming.Square3.coef",
+        "Becoming.Square3.system",
+        "Becoming.Square3.each_met",
+        "Becoming.Square3.selection",
+        "Becoming.Square3.selection_contradicts",
+        "Becoming.Square3.weights",
+        "Becoming.Square3.weighted_contradicts",
+        "Becoming.Square3.noGlobal",
+        "Becoming.Square3.lines",
+        "Becoming.Square3.every",
+        "Becoming.Square3.cells_distinct",
+        "Becoming.Square3.noGlobal_iff"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom; amounts are a commutative monoid read without its order, and readings are additive maps into any commutative amounts. Contributions are any function of the value; nothing assumes them additive."
+    },
+    {
+      "en": "The claims are listed; the obstruction and the gluing law need nothing more. The m − 1 and mixture bounds take equality of totals decided; a mixture is a list of readings counted with repetition."
+    },
+    {
+      "en": "Closure under exchange of a context's own possibilities takes cancellation in the system's amounts; closure as read through an entry of an annihilating witness takes none."
+    },
+    {
+      "en": "Elimination takes a field's operations with equality of weights and of claims decided, the claims listed without repetition and each contribution a coefficient times the value; the iff-laws take every context listed."
+    },
+    {
+      "en": "The cases are named models: parities as the two-valued field, pairs of parities added coordinatewise, whole numbers and the stock's integers, three values, and the four claims and five contexts of the four-cycle."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Without additive contributions the form of witness is incomplete even on one context: 1 = 2 has no reading and no contradicting witness.",
+      "kind": "non-implication",
+      "witness": "Becoming.Offset.no_witness"
+    },
+    {
+      "en": "Selections of contexts read as themselves are not complete beyond two values: the Klein four-group system has none, while coordinate readings contradict.",
+      "kind": "non-implication",
+      "witness": "Becoming.Klein.no_selection_witness"
+    },
+    {
+      "en": "Nor in a group with a contribution that is a multiple of the value: x + x = 1 over the integers has no selection witness, while the parity reading contradicts.",
+      "kind": "non-implication",
+      "witness": "Becoming.DoubleOne.int_no_selection_witness"
+    },
+    {
+      "en": "That no context-free reading exists does not give a separable witness: the four-cycle model has neither, for every separable relaxation over any commutative amounts.",
+      "kind": "converse",
+      "witness": "Becoming.FourCycle.no_witness"
+    },
+    {
+      "en": "Closure of a separable support under exchange needs cancellation: over or, d ∨ a is one constraint's possibilities, and the reading all false does not meet it.",
+      "kind": "non-implication",
+      "witness": "Becoming.FourCycle.orDa_unmet"
+    },
+    {
+      "en": "Completeness over amounts that are not a field, and for contributions that are linear maps rather than coefficients, is not stated in the core.",
+      "kind": "scope"
+    },
+    {
+      "en": "The Čech cohomology of the support presheaf is not built, and whether its invariant detects the four-cycle model is not shown.",
+      "kind": "scope"
+    },
+    {
+      "en": "Which contextual systems of an actual unfolding are separable, and whether the four-cycle model or the three-valued square has a physical realization.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional",
+    "decidability"
+  ],
+  "validation_scope": {
+    "en": "Pure core, Init-only: the payload's scratch build from the worktree, after the folds (payload-scratch-build.json) reports no unclean module and empty axiom lists for LinearGluing (29 theorems), FieldElimination (15) and LinearGluingCases (45), and for Gluing and WorldRepresentation, whose parity and conservation laws keep their statements and are proved as calls of the general law. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the sources at landing."
+  },
+  "next_delta": {
+    "en": "Make Gluing's parity laws and the World's conservation these proofs; give completeness in the core for contributions that are linear maps, vector-valued rows; and bridge the core's listed systems to the dual witnesses, making the Klein system an instance of the two-valued completeness."
+  },
+  "correspondence": {
+    "en": "The obstruction is the linear form of the all-versus-nothing argument for contextuality (Greenberger, Horne and Zeilinger 1989; Mermin 1990, 'Simple unified form for the major no-hidden-variables theorems'; Abramsky, Mansfield and Barbosa 2012, 'The cohomology of non-locality and contextuality', EPTCS 95, where the Čech-cohomological obstruction was introduced; Abramsky, Barbosa, Kishida, Lal and Mansfield 2015, 'Contextuality, cohomology and paradox', where all-versus-nothing witnesses are taken over a ring and set beside a Čech-cohomological obstruction; locators unverified). Field elimination is Gaussian elimination with the finite form of the Fredholm alternative: a linear system over a field has a solution exactly where no combination of its equations reads 0 = c with c not zero. The exchange law at many readings has the form of the finite cancellation conditions of additive conjoint measurement (Scott 1964; Krantz, Luce, Suppes and Tversky 1971, Foundations of Measurement, volume 1; locators unverified), and an equation of two sides obeying it is difunctional in Riguet's sense (1948; locator unverified). That cohomological witnesses can miss models with no global section is discussed in that literature (for example Carù 2017, 'On the cohomology of contextuality'; locator unverified); whether the four-cycle model is among its cases is not checked."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LinearGluing.lean",
+  "aliases": [
+    "when readings in context glue, for separable constraints",
+    "the linear law of gluing",
+    "gluing over any commutative amounts",
+    "the exchange law of separable values",
+    "field elimination for gluing",
+    "the four-cycle wall for separable witnesses"
+  ],
+  "dependencies": [
+    {
+      "id": "claims-shown-in-context",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Contextual, Contextual.Glues, Contextual.Respects, Contextual.not_glues, Local, NoGlobal and Unforced: a linear system's possibilities are local (LinearSystem.local_), so a contradiction gives no context-free reading and, through not_glues, no gluing; DiscreteField.glues_iff builds the gluing world; FourCycle.unforced states Unforced."
+      }
+    },
+    {
+      "id": "gluing-under-parity",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses ParitySystem with its values, possibilities, checks and contradictions, and addParity, oddOver and their laws, to read a parity system as a linear system over the two-valued field (ParitySystem.toLinear, toLinear_contradicts); FourCycle.no_parity_witness calls ParitySystem.contradicts_noGlobal. Gluing's contradicts_noGlobal, met_le, mixture_le and global_or_contradicts are restated verbatim and proved as calls of this record's laws, their own proofs standing until Gluing is rewired."
+      }
+    },
+    {
+      "id": "rest-theorem-in-any-amounts",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Every value, witness reading and exchange is a total by Amounts.totalOf, with totalOf_congr, totalOf_add, totalOf_zero, totalOf_swap and add_add_add_comm: witness_value and value_exchange_list exchange contexts or readings with claims by totalOf_swap. Amounts.whole carries x + x = 1, 1 = 2 and the conservation case."
+      }
+    },
+    {
+      "id": "sum-over-histories-exact",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "A field's operations extend Weights, and Weights.amounts, Weights.totalOf_amounts and Weights.Hom.additive read weightings whose alternatives commute as amounts, their totals as Weights.sum and a Weights.Hom as an additive reading."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "the-world-represented-both-ways",
+      "detail": {
+        "en": "Its World.conserves_difunctional is the whole-number case of the exchange law here: restated verbatim and proved as one call of Amounts.difunctional_of_exchange, its own proof standing until WorldRepresentation is rewired."
+      }
+    },
+    {
+      "id": "separation-loses-the-relation",
+      "detail": {
+        "en": "A separated description gives back the whole exactly where it is rectangular; here every separable support is closed under exchange where addition cancels, and an equation of separable sides is difunctional."
+      }
+    },
+    {
+      "id": "sums-over-histories-by-support-horizon-and-order",
+      "detail": {
+        "en": "Its Weights.sum_comm and Amounts.totalOf_swap coincide on lists in Type through Weights.totalOf_amounts, a reading: no theorem states it, Amounts.totalOf taking its lists in Type and Weights.sum_comm in every universe."
+      }
+    },
+    {
+      "id": "gluing-by-dual-witnesses",
+      "detail": {
+        "en": "The Mathlib-side statements of the same alternative for finite sums: over every field with contributions linear maps, and over groups of prime exponent with readings into ZMod p. No bridge between those systems and the listed systems here is proved."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LinearGluing.lean",
+      "role": "proof",
+      "sha256": "fd3c5a85fc79f79ad13e5494ea17c12f11e5ba0a53a8c32a3eda9964f7e0063a",
+      "declarations": [
+        "Becoming.Amounts.unordered",
+        "Becoming.Amounts.totalOf_map",
+        "Becoming.Amounts.Additive",
+        "Becoming.Amounts.Additive.id",
+        "Becoming.Amounts.Additive.totalOf",
+        "Becoming.Amounts.Cancellative",
+        "Becoming.Amounts.SumExchange",
+        "Becoming.Amounts.exchange_of_sum",
+        "Becoming.Amounts.exchange_of_left",
+        "Becoming.Amounts.difunctional_of_exchange",
+        "Becoming.Amounts.totalOf_perm",
+        "Becoming.Amounts.totalOf_const_length",
+        "Becoming.Amounts.Invertible",
+        "Becoming.Amounts.summand_of_mem",
+        "Becoming.Amounts.invertible_of_mem",
+        "Becoming.Amounts.invertible_totalOf",
+        "Becoming.Amounts.cancel_of_invertible",
+        "Becoming.Weights.amounts",
+        "Becoming.Weights.totalOf_amounts",
+        "Becoming.Weights.Hom.additive",
+        "Becoming.count_succ_le_of_false",
+        "Becoming.LinearSystem",
+        "Becoming.LinearSystem.within",
+        "Becoming.LinearSystem.value",
+        "Becoming.LinearSystem.support",
+        "Becoming.LinearSystem.Annihilates",
+        "Becoming.LinearSystem.Contradicts",
+        "Becoming.LinearSystem.part_congr",
+        "Becoming.LinearSystem.local_",
+        "Becoming.LinearSystem.witness_value",
+        "Becoming.LinearSystem.not_all_met",
+        "Becoming.LinearSystem.contradicts_noGlobal",
+        "Becoming.LinearSystem.contradicts_not_glues",
+        "Becoming.LinearSystem.decSupport",
+        "Becoming.LinearSystem.met",
+        "Becoming.LinearSystem.unmet_of_contradicts",
+        "Becoming.LinearSystem.met_le",
+        "Becoming.LinearSystem.mixture_le",
+        "Becoming.LinearSystem.value_exchange_list",
+        "Becoming.LinearSystem.value_exchange",
+        "Becoming.LinearSystem.support_exchange_list",
+        "Becoming.LinearSystem.support_exchange",
+        "Becoming.LinearSystem.read_value_invertible",
+        "Becoming.LinearSystem.read_support_exchange",
+        "Becoming.LinearSystem.not_contradicts_of_exchange"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FieldElimination.lean",
+      "role": "proof",
+      "sha256": "57e55e624e2f72ec06920516fba818ee35b45c6baf6dd0fa895bf853d0875016",
+      "declarations": [
+        "Becoming.DiscreteField",
+        "Becoming.true_of_not_eq_false",
+        "Becoming.DiscreteField.Row",
+        "Becoming.DiscreteField.amounts",
+        "Becoming.DiscreteField.scale",
+        "Becoming.DiscreteField.neg_add",
+        "Becoming.DiscreteField.inv_mul",
+        "Becoming.DiscreteField.add_cancel",
+        "Becoming.DiscreteField.cancellative",
+        "Becoming.DiscreteField.value",
+        "Becoming.DiscreteField.comb",
+        "Becoming.DiscreteField.value_comb",
+        "Becoming.DiscreteField.wsum",
+        "Becoming.DiscreteField.Linear",
+        "Becoming.DiscreteField.RowContradicts",
+        "Becoming.DiscreteField.wsum_zero",
+        "Becoming.DiscreteField.factor",
+        "Becoming.DiscreteField.eliminate",
+        "Becoming.DiscreteField.eliminate_coef",
+        "Becoming.DiscreteField.pulled_step",
+        "Becoming.DiscreteField.pull_back",
+        "Becoming.DiscreteField.met_or_contradicts",
+        "Becoming.DiscreteField.row",
+        "Becoming.DiscreteField.system",
+        "Becoming.DiscreteField.lift",
+        "Becoming.DiscreteField.global_or_contradicts",
+        "Becoming.DiscreteField.noGlobal_iff",
+        "Becoming.DiscreteField.glues_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LinearGluingCases.lean",
+      "role": "proof",
+      "sha256": "75e43506e78e2f629af51e953696f610940f7663ae8e978ff4ac5a8a99ca428a",
+      "declarations": [
+        "Becoming.Klein.add",
+        "Becoming.Klein.pair_congr",
+        "Becoming.Klein.kAmounts",
+        "Becoming.Klein.Ctx",
+        "Becoming.Klein.part",
+        "Becoming.Klein.target",
+        "Becoming.Klein.system",
+        "Becoming.Klein.each_met",
+        "Becoming.Klein.first",
+        "Becoming.Klein.second",
+        "Becoming.Klein.twice",
+        "Becoming.Klein.character_contradicts",
+        "Becoming.Klein.noGlobal",
+        "Becoming.Klein.snd_parts",
+        "Becoming.Klein.fst_targets",
+        "Becoming.Klein.no_selection_witness",
+        "Becoming.DoubleOne.parity",
+        "Becoming.DoubleOne.not_addParity",
+        "Becoming.DoubleOne.parity_add",
+        "Becoming.DoubleOne.reading",
+        "Becoming.DoubleOne.system",
+        "Becoming.DoubleOne.parity_double",
+        "Becoming.DoubleOne.parity_contradicts",
+        "Becoming.DoubleOne.noGlobal",
+        "Becoming.DoubleOne.left_zero",
+        "Becoming.DoubleOne.no_selection_witness",
+        "Becoming.DoubleOne.intAmounts",
+        "Becoming.DoubleOne.iparity",
+        "Becoming.DoubleOne.addParity_shift",
+        "Becoming.DoubleOne.addParity_four",
+        "Becoming.DoubleOne.parity_same",
+        "Becoming.DoubleOne.iparity_add",
+        "Becoming.DoubleOne.intReading",
+        "Becoming.DoubleOne.intSystem",
+        "Becoming.DoubleOne.int_parity_contradicts",
+        "Becoming.DoubleOne.int_noGlobal",
+        "Becoming.DoubleOne.int_rest",
+        "Becoming.DoubleOne.int_no_selection_witness",
+        "Becoming.Offset.system",
+        "Becoming.Offset.noGlobal",
+        "Becoming.Offset.no_witness",
+        "Becoming.FourCycle.Q",
+        "Becoming.FourCycle.Ctx",
+        "Becoming.FourCycle.within",
+        "Becoming.FourCycle.support",
+        "Becoming.FourCycle.local_",
+        "Becoming.FourCycle.bool_no",
+        "Becoming.FourCycle.noGlobal",
+        "Becoming.FourCycle.isQ",
+        "Becoming.FourCycle.only",
+        "Becoming.FourCycle.unforced",
+        "Becoming.FourCycle.aOnly",
+        "Becoming.FourCycle.both",
+        "Becoming.FourCycle.dOnly",
+        "Becoming.FourCycle.crossed",
+        "Becoming.FourCycle.relaxation_met",
+        "Becoming.FourCycle.da_not_separable",
+        "Becoming.FourCycle.no_witness",
+        "Becoming.FourCycle.orAmounts",
+        "Becoming.FourCycle.or_not_cancel",
+        "Becoming.FourCycle.isDA",
+        "Becoming.FourCycle.orDa",
+        "Becoming.FourCycle.or_or_false",
+        "Becoming.FourCycle.orDa_support",
+        "Becoming.FourCycle.orDa_unmet",
+        "Becoming.FourCycle.no_parity_witness",
+        "Becoming.Z3",
+        "Becoming.Z3.add",
+        "Becoming.Z3.mul",
+        "Becoming.Z3.neg",
+        "Becoming.z3Field",
+        "Becoming.Square3.Line",
+        "Becoming.Square3.same",
+        "Becoming.Square3.cells",
+        "Becoming.Square3.counts",
+        "Becoming.Square3.target",
+        "Becoming.Square3.coef",
+        "Becoming.Square3.system",
+        "Becoming.Square3.each_met",
+        "Becoming.Square3.selection",
+        "Becoming.Square3.selection_contradicts",
+        "Becoming.Square3.weights",
+        "Becoming.Square3.weighted_contradicts",
+        "Becoming.Square3.noGlobal",
+        "Becoming.Square3.lines",
+        "Becoming.Square3.every",
+        "Becoming.Square3.cells_distinct",
+        "Becoming.Square3.noGlobal_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Gluing.lean",
+      "role": "proof",
+      "sha256": "2aafad97caa59c3a8aacb5869423815bd38e5f8f7f32c35bef39ef122a02c499",
+      "declarations": [
+        "Becoming.boolField",
+        "Becoming.boolAmounts",
+        "Becoming.totalOf_bool",
+        "Becoming.decide_eq_not_addParity",
+        "Becoming.and_true_eq",
+        "Becoming.ParitySystem.toLinear",
+        "Becoming.ParitySystem.toLinear_value",
+        "Becoming.ParitySystem.toLinear_support",
+        "Becoming.ParitySystem.toLinear_met",
+        "Becoming.ParitySystem.selection",
+        "Becoming.ParitySystem.toLinear_contradicts",
+        "Becoming.ParitySystem.contradicts_noGlobal",
+        "Becoming.ParitySystem.met_le",
+        "Becoming.ParitySystem.mixture_le",
+        "Becoming.ParitySystem.trueEntries",
+        "Becoming.ParitySystem.trueEntries_sum",
+        "Becoming.ParitySystem.trueEntries_sub",
+        "Becoming.ParitySystem.global_or_contradicts"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WorldRepresentation.lean",
+      "role": "proof",
+      "sha256": "ef5526d9c36cd95fd11c55b33ce83cd6425b814d9caf000129c29cd16c786c03",
+      "declarations": [
+        "Becoming.World.conserves_difunctional"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-pieces-from-logic-topology-mathematics-philosophy.md",
+      "role": "provenance",
+      "sha256": "c652ba6ff224ecbb687e3b6a3ba6db70b43c55b7eadf005061ed2c1540163974"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LinearGluing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.LinearGluing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FieldElimination.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FieldElimination",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LinearGluingCases.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.LinearGluingCases",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Gluing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Gluing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WorldRepresentation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.WorldRepresentation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP, lane sheaf, on Ren's “let's add them all” to the pieces of logic, topology and mathematics a sweep found missing (the provenance source): added. A scout proposed and a critic amended the statements before any Lean, and three Init-only modules were built. A first reader's nine findings were taken or registered: the four-cycle wall freed of cancellation through the opposites a witness reads, the exchange laws stated for lists, the field given one not nothing, the three-valued square made an instance of the field law. The scout's claim that the square needs a weight other than one failed: its lines contradict as a selection read as themselves."
+    },
+    {
+      "en": "A second reader's findings were handled by a finishing pass: the offset 1 = 2 and x + x = 1 over the stock's integers added, the additivity premise named where completeness is read, and Lean's own Bool laws used in place of local copies. A confirmer found nothing unhandled."
+    },
+    {
+      "en": "Registered at the lane: Gluing's contradicts_noGlobal, met_le, mixture_le and global_or_contradicts and World.conserves_difunctional are restated in LinearGluingCases and proved as calls, their own proofs standing. Rewiring Gluing and WorldRepresentation onto these laws, which moves the parity reading into Gluing and deletes the five restatements, is the integrator's at landing; a universe-polymorphic Amounts.totalOf, with Weights.sum_comm its case, is the owners'."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/sheaf/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    }
+  ],
+  "text_versions": []
+}

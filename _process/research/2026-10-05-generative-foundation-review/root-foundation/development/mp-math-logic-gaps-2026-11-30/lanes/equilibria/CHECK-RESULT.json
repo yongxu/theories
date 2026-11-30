@@ -1,0 +1,95 @@
+{
+ "lane": "equilibria",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "pushed-to-end",
+   "note": "every_exact_ranks_hare is replaced by two theorems:\n- StagHunt.every_exact_is_huntPot: ∀ p, Φ p = huntPot p + Φ (true,false).\n- StagHunt.every_exact_tops_hare: hare-hare is the strict maximum, and Φ(f,f) = Φ(t,t) + 1.\n\nI checked the three deviation equations by hand against hunt's values (tt 3, tf 0, ft 2, ff 2): Φ(ff) = Φ(tf) + 2 = Φ(ft) + 2 and Φ(tt) = Φ(ft) + 1. The selection reading now rests on a proved maximiser. Blume and Young are marked as credited, not checked."
+  },
+  {
+   "id": "F2",
+   "status": "resolved",
+   "note": "The docstring of two_by_two_equilibrium now says half_mix is a case of mixed_nash_of_indifferent, not of this theorem. The new MatchingPennies.only_mixed is (two_by_two_equilibrium matcher mismatcher).resolve_left by no_equilibrium.2; its source confirms the call. The module docstring agrees. Its name says a little more than its statement (see new finding on only_mixed)."
+  },
+  {
+   "id": "F3",
+   "status": "resolved",
+   "note": "Taken by the reader's second option: it is told as an unfolding. The docstrings of localSearch_iff_betterResponse and of the module say that 'LocalSearch.rests_iff is rests_iff_equilibrium at one member' is told, not derived. They give the landing route: definitions below Training, with rests_iff proved as the case. The reason given is sound: the corollary's statement would be the stock theorem's own, which FREEZE rule 4 forbids."
+  },
+  {
+   "id": "F4",
+   "status": "pushed-to-end",
+   "note": "comes_to_equilibrium_within_slack now takes `marks : Marks Φ (Law.orbit next p)` and `bounded : ∀ n, Φ (orbit n) ≤ B`, both along the course only. The new marks_of_rising_steps supplies the mark from rising steps.\n\ntwo_comes_to_pureNash now asks the potential only from on-menu profiles and the bound only on the menus, through twoDev_orbit_on_menu. It keeps ∀ j, orbit (k + j) = orbit k.\n\nRestraint.course_takes is ∀ j, orbit (2 + j) = (true,true). The lister shows the deep call of stabilizes_within_slack. potential_still_within and comes_to_equilibrium keep global premises, but they are told as an instance and a corollary."
+  },
+  {
+   "id": "F5",
+   "status": "resolved",
+   "note": "rises_along is removed. improvements_le calls BoundedRankChain.strict_ascent_lower_bound directly, on the path's ranks clamped at L by Settling.extend (lister: direct). no_potential_of_cycle is now a case of acyclic_of_order. Restating the kernel lemma for any f is a Kernel edit outside this lane's write scope; it is kept as a landing item, and the doubts name it."
+  },
+  {
+   "id": "F6",
+   "status": "pushed-to-end",
+   "note": "All three parts are done:\n- The rest is at step rest.length, for x :: rest listing every profile. This is one less than the number listed and matches the docstring. The changes_lt arithmetic checks: Changes r id rest.length is rest.length + 1 changes, against a list of length rest.length + 1.\n- Existence without a rule: exists_equilibrium_of_acyclic, under weak decidedness. Its calibration is acyclic_existence_iff_weakly; I checked the Opposed witness: false is an equilibrium iff ¬p, true iff ¬¬p.\n- The converse: potential_iff_acyclic, with improvement decided by a Bool function. The potential is l.length − longest, and its proof checks.\n\nOne new problem is in no_long_path's docstring (see new findings)."
+  },
+  {
+   "id": "F7",
+   "status": "pushed-to-end",
+   "note": "bounded_existence_iff_lpo is the class-level iff, built from equilibrium_of_lpo and best_choice_iff_lpo at bit_potential. unbounded_no_equilibrium (Nat, every move open, Φ = id) shows the bound is needed. The axiom audit is empty."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "The adapters and unfoldings are labelled as such in their docstrings and are not counted as joins in the test table. MatchingPennies.no_potential names the alternative route through cycle and no_potential_of_cycle. no_potential_of_recurring calls not_marks directly (lister), so the not_marks test is met by a real join."
+  },
+  {
+   "id": "F9",
+   "status": "unresolved",
+   "note": "Deferred by design, not closed: LANES.md gives the reconciliation to a joiner. open-games/overlay/Becoming/OpenGamesOneShot.lean still has pennies_no_pureNash (line 65) and par_decisions_equil_iff_pureNash (line 34). Beside them here are MatchingPennies.no_equilibrium.2 and two_equilibrium_iff_pureNash. One of each pair should become the other's case at landing."
+  },
+  {
+   "id": "F10",
+   "status": "resolved",
+   "note": "mutualBest_of_indifferent is now the case of mixed_nash_of_indifferent with B := fun a b => pays b a. Its docstring says honestly that only the first chooser's half is used, twice. potential_still_within is told as an instance of still_within."
+  },
+  {
+   "id": "F11",
+   "status": "resolved",
+   "note": "The report field runs to 391 words by wc -w, under the 400-word cap. Its sentence 'half_mix is a case of it' is gone."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "Becoming.Equilibria.no_long_path",
+   "kind": "docstring-misstates-stock",
+   "severity": "low",
+   "detail": "The docstring says: '`changes_lt` itself is about a law's run, which a game with no rule given does not have'. The implementer's doubts repeat it. That is wrong. LastChange.changes_lt sits in LastChange's `section AnyProcess` (lines 57-296). It bounds the changes of a `Run P` of any `Process` (Frame.lean:65), not only Law.run.\n\nWhat keeps it from applying directly is different: a finite improving path is not an infinite run free of ChangesInLoop. The fix is the same clamp improvements_le already uses. Take the path clamped at L, as a run of the process whose every step is admissible; a loop with a change in it then yields an improvement cycle.\n\nAs it stands, the module counts the acyclic bound twice:\n- through acyclic_no_loop and rest_in_loop into changes_lt, for courses;\n- through revisits_within, for free paths.\n\nEnd form: either reword the reason ('changes_lt counts the changes of an infinite run; a finite path would first have to be clamped into one'), or route no_long_path through changes_lt on the clamped run."
+  },
+  {
+   "theorem": "Becoming.Equilibria.Restraint.every_exact_is_takers",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says: 'So what a better-response course climbs is the number taking, a property of the game and not of a chosen potential'. The theorem gives uniqueness up to a constant among exact potentials only. Generalized ordinal potentials are not unique here.\n\nΦ(ff)=0, Φ(tf)=1, Φ(ft)=5, Φ(tt)=6 is one. I checked its four improving moves by hand, not in Lean: ff→tf, ff→ft, tf→tt, ft→tt. It is the restraint analogue of StagHunt.stagPot. The sentence is unchanged since v1.\n\nWhat does hold of the game is that every improving move adds exactly one taker, because taking is strictly dominant. End form: say 'every exact potential measures the number taking', or state ∀ p q, Improves dev (byPay pay) p q → takers q = takers p + 1."
+  },
+  {
+   "theorem": "Becoming.Equilibria.StagHunt.rule_decides",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says: 'which is reached is fixed by the rule and the start, not by the pays'. The pays fix which rules are better-response rules at all. What the theorem shows is that two better-response rules reach different equilibria from the same start. So the pays do not fix the outcome alone. The sentence is unchanged since v1; 'not by the pays alone' is the proved reading."
+  },
+  {
+   "theorem": "Becoming.Equilibria.MatchingPennies.only_mixed",
+   "kind": "name-says-more-than-statement",
+   "severity": "low",
+   "detail": "The name and the bold docstring ('has a fully mixed equilibrium and no pure one') say more than the statement. The statement is only ∃ w v with positive weights and a PureNash of the mixed earnings on fixed-total menus. 'No pure one' is no_equilibrium.2, used inside the proof but not stated. End form: add ∧ ∀ x y, ¬ PureNash matcher mismatcher all all x y (one line from no_equilibrium.2), or reword the docstring."
+  },
+  {
+   "theorem": "Becoming.Equilibria.acyclic_existence_iff_weakly",
+   "kind": "duplicates-stock-argument",
+   "severity": "low",
+   "detail": "The forward direction re-runs the stock's Opposed case analysis on the two-element menu. The stock's own FrontierFrames.choice_exists_iff_weakly instead calls exists_undominated_iff_weakly.mp. It does call Opposed.irreflexive and Opposed.transitive, and the docstring and doubts tell the two theorems side by side, so this is honest.\n\nA call is harder here: it needs a game over a listed subtype of the menu, since `every : ∀ p, p ∈ x :: rest` must cover all profiles. The repetition is four lines. Leave it to landing."
+  }
+ ],
+ "telling": "For games given by each member's unilateral moves and its own order, a better-response rule rests exactly at the equilibria. A course along which some quantity rises at every improving step and stays at most B reaches an equilibrium within B − Φ(start) steps and stays there; this is proved through the kernel's bounded-rank chain. On listed profiles, a generalized ordinal potential gives an equilibrium through Requirement.frontier_exists. With no improvement cycle and the profiles listed by x :: rest, every better-response course is at an equilibrium at step rest.length (through LastChange.changes_lt). Where improvement is weakly decided an equilibrium exists with no rule given, and asked of every such game that is exactly weak excluded middle; where improvement is decided by a Boolean test, a generalized ordinal potential exists exactly where there is no improvement cycle. Over profiles enumerated by Nat, existence under a bounded potential is exactly LPO, and without the bound it fails. Every 2×2 game with Nat pays has a pure PureNash or a fully mixed one on weights of fixed totals, while rock-paper-scissors has no pure MutualBest; Sperner's lemma in one dimension is derived from Gluing.Cycle.telescope by a double count.",
+ "verdict": "ready-with-register",
+ "summary": "I am the second reader of the pushed Becoming.Equilibria (1466 lines; 90 theorems, unclean [], with_axioms {}). I read it in full against the frozen brief and the stock laws it calls. I built nothing and ran no Lean.\n\n**Build and lister.**\n- The sha256 of the built copy in the scratch build directory equals the overlay's (b6d2a186…).\n- lister-out.txt was produced after the final edit.\n- The lister confirms these calls by proof term:\n  - direct: stabilizes_within_slack, strict_ascent_lower_bound (through the Settling.extend clamp), changes_lt, still_within, still_of_fixed_at, frontier_exists, not_marks, revisits_within, Opposed.irreflexive and Opposed.transitive, telescope, oddOver_swap, value_pair;\n  - deep: not_marks from MatchingPennies.no_potential, and stabilizes_within_slack from two_comes_to_pureNash and Restraint.course_takes;\n  - TELESCOPE_TYPE_TWINS is [].\n\n**The findings.**\n- Resolved: F2, F3, F5, F8, F10, F11. F11: the report is 391 words.\n- Pushed to their end forms: F1, F4, F6, F7.\n  - F1: every exact stag-hunt potential is huntPot plus a constant. I checked the equations by hand.\n  - F4: the slack theorem and its uses now ask everything only along the course or on the menus, and keep 'and stays'.\n  - F6: the rest at rest.length, existence with no rule under weak decidedness with its calibration to weak excluded middle, and the converse potential_iff_acyclic.\n  - F7: the class-level LPO iff and an unbounded witness.\n- F9, the overlap with open-games, is open by design for the joiner.\n\n**Hand checks.** The 2×2 case analysis and its weights, the indifference weights (b − d, c − a), the ownScore and huntPot deviation equations, the LPO climb, the rule_iff_lpo rule, and the Opposed witness.\n\n**New findings, all low.**\n- no_long_path's docstring wrongly says changes_lt is about a law's run; it holds for a run of any process. A clamp would route it, and the acyclic count is now proved twice.\n- Restraint.every_exact_is_takers says 'what a better-response course climbs is the number taking, a property of the game'. That holds only among exact potentials; Φ = (0, 1, 5, 6) is a generalized ordinal potential not of that form.\n- StagHunt.rule_decides says 'not by the pays'; what is proved is 'not by the pays alone'.\n- MatchingPennies.only_mixed's name and docstring claim 'no pure one', but the statement is existence of a mixed one only.\n- acyclic_existence_iff_weakly re-runs the stock's Opposed argument rather than calling exists_undominated_iff_weakly.\n\n**Reading test (4).** I passed it on the revised docstrings, apart from those wording fixes:\n- 'Sperner's lemma in one dimension' names only the ends-differ corollary;\n- Monderer–Shapley is credited by content, with no lemma numbers;\n- Young is credited only for selection;\n- mixes are told as weights of one total;\n- the module docstring states that no existence is given for Optimum.MutualBest.\n\n**Register for landing.** The five wording fixes above, F9, and the implementer's own doubts:\n- mixes only on one fixed total;\n- an onto Nat enumeration for equilibrium_of_lpo;\n- the kernel lemma restated for any f;\n- potential_of_acyclic needs improvement decided by a Bool function.\n\nThe full suite and gates were deliberately not run, as the brief says."
+}

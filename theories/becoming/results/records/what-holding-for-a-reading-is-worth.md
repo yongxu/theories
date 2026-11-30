@@ -108,7 +108,7 @@ In counts: the worth of a reading telling the candidate is the perfect-informati
 - related, not a proved adapter: [when-holding-for-a-reading-stands-above-a-route](when-holding-for-a-reading-stands-above-a-route.md). Its balances, ties, thresholds and comparisons with an amount forgone are proved from that record's order of plans, holding for a rule a plan whose excess is the rule's shortfall (HeldForReading.excess_held).
 - related, not a proved adapter: [when-to-inquire-and-when-to-respond](when-to-inquire-and-when-to-respond.md). The fibre criterion asks for one suitable act throughout each reading class. In the weighted holding case, a suitable act is open and ties a supplied best policy on every positive-weight listed candidate in its class. This is a case by recognition.
 
-**Used by:** [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md) · [handoff-option-value-and-entry-screening](handoff-option-value-and-entry-screening.md) · [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md) · [when-to-inquire-and-when-to-respond](when-to-inquire-and-when-to-respond.md)
+**Used by:** [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md) · [equilibria-of-composed-open-games](equilibria-of-composed-open-games.md) · [handoff-option-value-and-entry-screening](handoff-option-value-and-entry-screening.md) · [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md) · [when-to-inquire-and-when-to-respond](when-to-inquire-and-when-to-respond.md)
 
 <a id="sources--来源"></a>
 ### Sources

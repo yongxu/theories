@@ -1,0 +1,38 @@
+import Lean
+import Becoming.Correlation
+import Becoming.WebEnsembles
+
+open Lean Meta
+
+/-- Constants used by a declaration's value, following auxiliary declarations under its own name. -/
+partial def deepUses (n : Name) : MetaM (Array Name) := do
+  let env ← getEnv
+  let rec go (todo : List Name) (seen : NameSet) (acc : Array Name) : Array Name :=
+    match todo with
+    | [] => acc
+    | c :: rest =>
+      if seen.contains c then go rest seen acc else
+      let seen := seen.insert c
+      match env.find? c with
+      | none => go rest seen acc
+      | some ci =>
+        let v? : Option Expr := match ci with
+          | .thmInfo t => some t.value | .defnInfo d => some d.value | _ => none
+        match v? with
+        | none => go rest seen acc
+        | some v =>
+          let cs := v.getUsedConstants
+          let aux := cs.filter (fun d => n.isPrefixOf d && d != n)
+          let acc := cs.foldl (fun a d => if (`Becoming).isPrefixOf d && !n.isPrefixOf d && !a.contains d then a.push d else a) acc
+          go (aux.toList ++ rest) seen acc
+  return go [n] {} #[]
+
+def show1 (n : Name) : MetaM Unit := do
+  let us ← deepUses n
+  IO.println ("DEEP " ++ toString n ++ " :: " ++ ", ".intercalate (us.toList.map toString))
+
+#eval show1 `Becoming.Correlation.harris
+#eval show1 `Becoming.Correlation.rising_share_mono
+#eval show1 `Becoming.Correlation.joint_of_pairwise
+#eval show1 `Becoming.WebEnsembles.toleratingB_course
+#eval show1 `Becoming.Correlation.mass_succ

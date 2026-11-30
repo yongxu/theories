@@ -1,0 +1,38 @@
+HOME DRAFT, row MP, lane kolmogorov (record short-descriptions-by-counting)
+
+Where it goes
+- Chapter: theories/becoming/chapters/03-KNOWING.md, section "## 6. 理: lumping".
+- Place: directly after the paragraph at #r-typicality-by-counting (line 256-257 on main as read) and before
+  <a id="r-conditioning-by-restriction"></a>, with a blank line before and after.
+- Why there: the prediction laws call that record's law (`Typicality.few_far_ahead`) and the words of n bits
+  are its courses; the diagonal law reads the unfolding of #r-readings-within-what-they-read, later in the
+  same section. 03 §6 already holds the count of courses and the diagonal; 08 §5 holds the calibrations,
+  which the optional edit below points here from.
+- Lean names are written as the neighbouring paragraphs write them (module prefix). Every name is in the
+  record's references. Nothing here is stated that the Lean does not state; the "Known" clause is a credit.
+
+Paragraph to insert (one paragraph)
+
+<a id="r-short-descriptions-by-counting"></a>
+**Theorem** (any type; descriptions are words of bits, under a relation in which no word describes two listed members; for the witness, description weakly decided; for the search, each description outputting at most one word, and for the calibration a decided search). *Short descriptions by counting.* There are `2 ^ k − 1` words shorter than `k` bits, so a list without repetition whose members each have a description shorter than `k`, no word describing two, has fewer than `2 ^ k` members: `length_le_of_matched` read at those words (`ShortDescriptions.few_short_descriptions`). For things of any type such a code exists exactly below `2 ^ k` (`ShortDescriptions.codable_iff`, `ShortDescriptions.uncodable_iff`). The premise that no word describes two members cannot be dropped and is not necessary (`ShortDescriptions.shared_description_breaks_count`, `ShortDescriptions.once_not_necessary`). Where whether a word describes a thing is weakly decided, its failure holding or refuted, of at least `2 ^ k` members one with no description shorter than `k` is exhibited with no principle of reasoning (`ShortDescriptions.exists_undescribed`, from `ShortDescriptions.exists_unmatched`); asked of every type and relation without that premise, the witness is exactly weak excluded middle (`ShortDescriptions.undescribed_iff_weakly`). Under every decoder some word of `n` bits, so some `n`-step record of a run of free branching, has no shorter description (`ShortDescriptions.incompressible_exists`, by `Frame.exists_fresh`; `ShortDescriptions.incompressible_record`); with `U` the number of words of `n` bits that have no description shorter than `k`, `2 ^ n < U + 2 ^ k`, attained for `k ≤ n` (`ShortDescriptions.most_incompressible`, `ShortDescriptions.most_incompressible_attained`). Where descriptions output their words by a search, that not every word of `n` bits is output from a shorter description needs no principle (`ShortDescriptions.search_not_all_described`), but pointing, for every decided such search and at any one length `n + 1`, at a word that no search from a shorter description ever outputs is exactly LLPO for decided families (`ShortDescriptions.undescribedBySearchAt_succ_iff`), and without the premise of one word per description it is refuted (`ShortDescriptions.determinism_needed`). Two more joins are by proof term. For every reading of words as readings, the gaps of the first `2 ^ k` stages of an unfolding ([below](#r-readings-within-what-they-read)) are not all read off words shorter than `k` (`ShortDescriptions.gaps_need_long_codes`, by `PacedStock.diagonal_covering_stock_le`). For every predictor of the next bit from the earlier bits, marking where it was right is one to one on the records of `n` bits, so the records it guesses right at least `k` times are exactly as many as the words of `n` bits with at least `k` ones, and times `3 ^ k` at most `4 ^ n` (`ShortDescriptions.well_predicted_count`, `ShortDescriptions.few_well_predicted`, by `Typicality.few_far_ahead`); each of them has a code shorter than `j` bits where `4 ^ n < 3 ^ k · 2 ^ j` (`ShortDescriptions.predicted_codable`), and a predictor that reads the bit it guesses breaks the equality (`ShortDescriptions.peeking_breaks_count`). Known: the counting argument for incompressibility (Kolmogorov 1965), here for any relation and decoder. No universal machine is built, so no complexity function, invariance theorem, or Berry or Chaitin limit is stated, and that a short code gives a predictor that guesses well is not ([record](../results/records/short-descriptions-by-counting.md)).
+
+Optional neighbouring edits, same batch (08-METHOD.md, §5 Calibrations table; each old string occurs once in the
+file, copied byte for byte from main as read). They add a pointer in the "Where" cell; the table's rows, its
+nine principles and the anchored laws after it are unchanged, so the crosswalk lines that describe the table
+(cxg-psychology-alignment-logic present 2; cx-pal-constructive-calibrations targets) stay true.
+
+1. Line 337.
+old:
+| LLPO | choosing a side of a fork that finite stages cannot settle | [the run construction](#r-lifting-where-branching-is-finite) |
+new:
+| LLPO | choosing a side of a fork that finite stages cannot settle | [the run construction](#r-lifting-where-branching-is-finite); pointing at a word no search from a shorter description outputs (`ShortDescriptions.undescribedBySearchAt_succ_iff`, [03](03-KNOWING.md#r-short-descriptions-by-counting)) |
+
+2. Line 340.
+old:
+| Weak excluded middle | where it is open whether one move betters another, no move need be known to be chosen | `exists_undominated_iff_weakly`; on frames `FrontierFrames.choice_exists_iff_weakly` ([07](07-SIGNIFICANCE.md#r-practical-judgment-under-living-significance)) |
+new:
+| Weak excluded middle | where it is open whether one move betters another, no move need be known to be chosen | `exists_undominated_iff_weakly`; on frames `FrontierFrames.choice_exists_iff_weakly` ([07](07-SIGNIFICANCE.md#r-practical-judgment-under-living-significance)); a member with no short description, asked of every relation (`ShortDescriptions.undescribed_iff_weakly`, [03](03-KNOWING.md#r-short-descriptions-by-counting)) |
+
+Not for this home (lane REGISTER items 2 to 4; owners named there): Identity's pairing laws for two types, the
+Occam corollaries after row PL lands, and a line on the kernel page, which the integrator decides with the
+landing.

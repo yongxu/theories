@@ -1,0 +1,64 @@
+{
+ "lane": "nofreesearch",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "pushed-to-end",
+   "note": "values_count, values_uniform, performance_eq, same_performance and mixed_performance now take FreshOnRuns, which asks for freshness only at `history next bs` with |bs| < |ks|. values_uniform_iff (under DecidableEq K) proves the condition exact. Forward direction: split on askedB; an unlisted key gives a 0 count by unlisted_unseen, and a repeated key gives a 0 count by asked_zero via run_reads, either of which contradicts 2^(|ks|-|bs|-1) > 0. Backward direction: values_uniform. fresh_on_runs gives Fresh → FreshOnRuns, and reached_only shows the weakening is strict. I checked reached_only by hand: [(1,true)] is the history of no value sequence."
+  },
+  {
+   "id": "F2",
+   "status": "resolved",
+   "note": "fresh_distinct proves FreshOnRuns → Distinct ks. It goes through history_keys at a sequence of |ks| values and distinct_of_cover, and the proof is correct. The docstring says that adding Distinct would give an equivalent statement, and the report withdraws 'strictly stronger'."
+  },
+  {
+   "id": "F3",
+   "status": "pushed-to-end",
+   "note": "revisit_wall now takes a ∈ ks and 2 ≤ |ks|. It concludes that the listed half holds at the policy's histories, ¬FreshOnRuns (via fresh [false] two), a 0 count by a call of asked_zero, and positivity. blind_needed is exactly the reader's end form. unlisted_zero and unlisted_wall were added. A residual gap in unlisted_wall is new finding N2."
+  },
+  {
+   "id": "F4",
+   "status": "resolved",
+   "note": "mixed_performance is now stated over openSteps (labelTables ks) coins with weight w z.2, the product convention of FreeMass.trials. The proof is total_joinMap, total_swap, then performance_eq at each coin. Its docstring says it adds no count beyond performance_eq."
+  },
+  {
+   "id": "F5",
+   "status": "resolved",
+   "note": "The unread_bit_from_half docstring now says the case relation holds of the statement only. FreeMass.unread_bit and record_half still rest on fair_half, which I confirmed at FreeMass.lean:289-340 and :362. LANES schedules the fold and the twin's retirement for after landing, and the report lists both as owed."
+  },
+  {
+   "id": "F6",
+   "status": "resolved",
+   "note": "The uniform_on_three docstring now says the rfl counts check the definitions, not the theorem. half_on_three uses E := (h 0 != h 2) at k = 1, which reads two other keys, with computed counts 4 and 2, plus the reading event's counts 4 and 4. In dependence_wall, the same_performance conjunct is replaced by the computed totals 6, 6 and the formula value 6. The frozen instance E := (h 0 == true) was dropped (nit N3)."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "module docstring (bullet on ordered_fresh) / narrowings paragraph",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The module docstring says: 'Every policy that asks the first unasked key of a history-dependent reordering of `ks` is `Fresh` (`ordered_fresh`)'. This drops ordered_fresh's premise Distinct ks. When ks repeats a key, no policy is Fresh (fresh_on_runs, then fresh_distinct), so the bullet is false there. The theorem's own docstring states the premise correctly. Fix: say 'of a list `ks` without repetition'. In the same spirit, 'every table on the listed keys is counted once' holds only for ks without repetition. That is harmless, because FreshOnRuns forces it, but it could say so."
+  },
+  {
+   "theorem": "unlisted_wall",
+   "kind": "stops-short",
+   "severity": "nit",
+   "detail": "Unlike revisit_wall, unlisted_wall has no conjunct showing that the policy meets the other half of FreshOnRuns. For |ks| ≥ 2 the constant policy j asks j again at its second query, so it fails both halves. It witnesses that the listed half is needed only because the m = 1 count reads the first query alone, or exactly at |ks| = 1. The docstring line 'asks nothing twice in its first query' is not in the statement. Sharp form: with Distinct ks, the policy 'j at [], otherwise ordered (fun _ => ks) d' never asks a key twice at the history of any sequence shorter than ks, is not FreshOnRuns, and shows [true] on 0 tables."
+  },
+  {
+   "theorem": "half_on_three",
+   "kind": "test-deviation",
+   "severity": "nit",
+   "detail": "The critic's amended item named the instance 'half_given_blind on 3 keys with E := (h a == true)'. The first implementer had it at k = 1. The push replaced it with the stronger E := (h 0 != h 2), as F6 suggested, instead of keeping it beside the new one. The test_verdict, which governs tests under FREEZE rule 3, says only 'add half_given_blind on 3 keys', so this is a report-level note, not a failed test."
+  },
+  {
+   "theorem": "half_given_blind / half_given_unread (LANES form)",
+   "kind": "narrowing-registered",
+   "severity": "low",
+   "detail": "LANES froze half_given_blind with 'does not read k' stated as ∀ h b, E (setLabel h k b) = E h. The leaf proves the count under agreement off k, which implies the setLabel form (unread_of_blind). It states the setLabel form only with an extensionality premise (half_given_unread). The narrowing is told in the module docstring and in the doubts. My reading supports the doubt, argued and not proved. When k is not the outermost key of labelTables (for example ks = [j, k]), the induction must commute two setLabels under E. An E that tells pointwise-equal tables apart, which is consistent without funext, can meet the setLabel premise and still break the count. Keep it on the register as a narrowing of the frozen form, possibly forced."
+  }
+ ],
+ "telling": "Becoming.NoFreeSearch is an Init-only leaf with no axioms. It sits on row PL's unlanded FreeMass, copied byte for byte from 20b15e84d. It proves a counting form of Wolpert–Macready (1997) Theorem 1 for Boolean values. Over the 2^|ks| tables of FreeMass.labelTables ks (fair independent labels; unlisted keys read false), a deterministic policy shows each value sequence of length m ≤ |ks| on exactly 2^(|ks|−m) tables if and only if it asks a listed key it has not asked before, at the history of every value sequence shorter than ks (values_uniform_iff, under DecidableEq K). Hence every natural-number score of the values seen has the same sum over the tables for all such policies (performance_eq, same_performance), and also over the joint ensemble of tables and an independent coin that picks the policy (mixed_performance). The induction step calls half_given_blind. At a listed key k, an event that takes the same value on tables agreeing off k holds with each label at k on exactly half of its tables. FreeMass.unread_bit's statement is proved from it, but the stock declaration keeps its own proof until a fold after landing. Walls show that an unlisted or repeated query, or an event that reads k, breaks the counts. On two dependent tables an adaptive policy beats the fixed order, an advantage that summing over all the tables removes.",
+ "verdict": "ready-with-register",
+ "summary": "I found no false statement in the leaf as it now stands. All 41 theorems of /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/overlay/Becoming/NoFreeSearch.lean (826 lines) are true as stated, and their premises are visible. I checked that the scratch build's copy has the same sha256 as the file (d2a3df1c…163d). The axiom audit covers all 55 declarations and gives with_axioms {}, unclean []. The three stacked files match 20b15e84d. I did not build anything.\n\nStatus of the first reader's findings:\n- **F1 (pushed to its end).** FreshOnRuns, values_uniform_iff, fresh_on_runs and reached_only are in place. I traced the converse of values_uniform_iff and it is correct.\n- **F2 (resolved).** fresh_distinct is proved.\n- **F3 (pushed to its end).** revisit_wall is restated, and unlisted_wall, unlisted_zero and blind_needed were added.\n- **F4, F5, F6 (resolved).**\n\nNew items:\n- **N1 (low).** The module docstring's ordered_fresh bullet drops its Distinct ks premise. With a repeated key the bullet is false.\n- **N2 (nit).** unlisted_wall does not show that the policy meets the other half of FreshOnRuns. For |ks| ≥ 2 the constant policy also asks its key again. A sharp form is within reach: ask j first, then ordered.\n- **N3 (nit).** The critic's literal 3-key test, E := (h 0 == true), was replaced by a stronger one instead of kept beside it.\n- **N4 (register).** The LANES form of blindness (setLabel) is proved only with an extensionality premise. My argument suggests this narrowing is forced. It is argued, not proved.\n\nOwed:\n- landing after PL's batch;\n- folding FreeMass.unread_bit onto half_given_blind and retiring the twin."
+}

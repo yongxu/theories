@@ -61,7 +61,7 @@ Generalizes Hume's is-ought separation across free evaluative parameters, Nat vs
 - **formal-reuse**: [what-would-give-c](what-would-give-c.md). Refactors ReadsNoOrder help-irrelevance theorems below EvaluativeIndependence.Independent.{implies_target, not_strictly_weaker, iff_of_weaker}.
 - **formal-reuse**: [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md). Reuses BellBlindness, IncompatibleObservables, and ObservationalFidelity in QuantumOperatorLayer.EvaluativeFirewallBridge.
 
-**Used by:** [concern-emergence-and-open-ontology-phases](concern-emergence-and-open-ontology-phases.md) · [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md) · [non-possessive-generative-coupling-and-love-field](non-possessive-generative-coupling-and-love-field.md) · [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md)
+**Used by:** [concern-emergence-and-open-ontology-phases](concern-emergence-and-open-ontology-phases.md) · [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md) · [meaningful-statements-by-scale-type](meaningful-statements-by-scale-type.md) · [non-possessive-support](non-possessive-support.md) · [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md) · [two-person-rankings-under-comparability](two-person-rankings-under-comparability.md)
 
 <a id="sources--来源"></a>
 ### Sources

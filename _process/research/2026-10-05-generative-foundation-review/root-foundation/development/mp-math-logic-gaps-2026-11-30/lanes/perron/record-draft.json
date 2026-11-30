@@ -1,0 +1,347 @@
+{
+  "schema_version": 2,
+  "id": "two-kinds-breeding-into-each-other-forget-their-start",
+  "title": {
+    "en": "Two kinds breeding into each other forget their start"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-29T21:32:38+00:00",
+  "statement": {
+    "en": "Where each carrier and each other leave fixed numbers of both kinds, every pair of courses has a cross gap within any share of its spread at a generation independent of the starts, exactly where the others leave carriers or the carriers leave none; one-way mutation is the case without return."
+  },
+  "laws": [
+    {
+      "en": "One generation multiplies the cross gap of two populations exactly by the rule's determinant gap e, with its sign where the rule's first cross product is at least its second; the images' spread is twice a part alike on both sides plus the rule's cross sum times their spread. Along courses the cross gap after t generations is e^t times the start's, the spread at least the cross sum to the t times the start's.",
+      "declarations": [
+        "Becoming.ShareMixing.Gap",
+        "Becoming.ShareMixing.spread",
+        "Becoming.ShareMixing.crossSum",
+        "Becoming.ShareMixing.course",
+        "Becoming.ShareMixing.pool_cross_left",
+        "Becoming.ShareMixing.pool_cross_right",
+        "Becoming.ShareMixing.cross_kept",
+        "Becoming.ShareMixing.gap_mul",
+        "Becoming.ShareMixing.pool_gap",
+        "Becoming.ShareMixing.pool_kept",
+        "Becoming.ShareMixing.pool_spread_eq",
+        "Becoming.ShareMixing.pool_spread",
+        "Becoming.ShareMixing.gap_along",
+        "Becoming.ShareMixing.course_spread",
+        "Becoming.ShareMixing.course_gap",
+        "Becoming.ShareMixing.course_kept"
+      ]
+    },
+    {
+      "en": "The one-step factor, e over the rule's cross sum, is below one exactly where both kinds leave carriers, and no smaller one-step factor holds over all pairs: for every c/d below it, some pair whose gap and spread are equal has, after one generation, a gap over spread above c/d.",
+      "declarations": [
+        "Becoming.ShareMixing.factor_lt_one_iff",
+        "Becoming.ShareMixing.spread_one_step",
+        "Becoming.ShareMixing.one_step_factor_sharp"
+      ]
+    },
+    {
+      "en": "Where the others leave carriers, two generations are one generation of the rule made of u's and v's own images, whose determinant gap e·e is below their cross sum, so after 2N(e·e + 1) generations every pair's cross gap is at most a 1/N share of its spread, whatever the starts. Any factor below one gives the same after N(e + 1) generations.",
+      "declarations": [
+        "Becoming.ShareMixing.bernoulli_floor",
+        "Becoming.ShareMixing.pow_floor",
+        "Becoming.ShareMixing.forgets_of_factor",
+        "Becoming.ShareMixing.pool_pool",
+        "Becoming.ShareMixing.course_two",
+        "Becoming.ShareMixing.two_step_factor",
+        "Becoming.ShareMixing.uniform_forgetting"
+      ]
+    },
+    {
+      "en": "For every N there is a number of generations at which every pair's cross gap is within a 1/N share of its spread, exactly where the others leave carriers or the carriers leave none. Where the others leave none and the carriers some, the courses from one carrier with one other and from one other alone keep a cross gap equal to their positive spread at every generation.",
+      "declarations": [
+        "Becoming.ShareMixing.carriers_gone",
+        "Becoming.ShareMixing.none_return",
+        "Becoming.ShareMixing.carriers_stay",
+        "Becoming.ShareMixing.no_return_keeps_gap",
+        "Becoming.ShareMixing.forgets_iff"
+      ]
+    },
+    {
+      "en": "Where each carrier's offspring stand to the carriers at least as each other's do, each generation lies between v and u in share, so every course from its first generation lies between the courses from v and from u. That bracket has cross gap e^(t+1) and spread at least the cross sum to the t + 1, a factor below one exactly where the others leave carriers.",
+      "declarations": [
+        "Becoming.ShareMixing.mediant_between",
+        "Becoming.ShareMixing.course_mono",
+        "Becoming.ShareMixing.bracketed",
+        "Becoming.ShareMixing.bracket_width",
+        "Becoming.ShareMixing.bracket_factor_lt_one_iff"
+      ]
+    },
+    {
+      "en": "One-way mutation, carriers leaving k carriers and m others and others w others, is the course of the rule ⟨k, m⟩, ⟨0, w⟩ wherever m, w and the start's others are positive; with k = w + s the balance ⟨s, m⟩ is carried to w + s times itself. For all counts, with k = w + s, the gap between the carriers times m and s times the others is multiplied by exactly w each generation, with its sign.",
+      "declarations": [
+        "Becoming.ShareMixing.run_parts",
+        "Becoming.ShareMixing.run_eq_course",
+        "Becoming.ShareMixing.balance_eigen",
+        "Becoming.ShareMixing.pool_scale",
+        "Becoming.ShareMixing.balance_course",
+        "Becoming.ShareMixing.mutation_below",
+        "Becoming.ShareMixing.mutation_above",
+        "Becoming.ShareMixing.mutation_deviation"
+      ]
+    },
+    {
+      "en": "At positive m, w and the start's others the same deviation law follows through the pool's determinant law, and so does the stock bound that a run starting at or below the balance stays at or below it.",
+      "declarations": [
+        "Becoming.ShareMixing.mutation_deviation_through_pool",
+        "Becoming.ShareMixing.mutation_below_through_pool",
+        "Becoming.ShareMixing.below_always_through_pool"
+      ]
+    },
+    {
+      "en": "With k = w + s, s and w positive and the start's c·m + s·d at most q·c·m, from generation w·N·q on a run's gap between its carriers times m and s times its others is at most a 1/N share of their sum. For a half share no number of generations does this for every start: with m positive too, for every T some start with one carrier still has, at T, a gap above half that sum.",
+      "declarations": [
+        "Becoming.ShareMixing.run_fst",
+        "Becoming.ShareMixing.deviation_floor",
+        "Becoming.ShareMixing.mutation_converges",
+        "Becoming.ShareMixing.mutation_not_uniform"
+      ]
+    },
+    {
+      "en": "Selection by a rule multiplies both cross products by the same factor and so keeps every gap over spread. Selection by the proportional reading followed by the fixed mixing ⟨4, 1⟩, ⟨1, 4⟩ keeps carriers at least twice the others at every generation from every start so placed, and the mirror, so two mirrored courses stay four to one apart in cross ratio, while that mixing alone forgets uniformly.",
+      "declarations": [
+        "Becoming.ShareMixing.select_keeps_gap",
+        "Becoming.ShareMixing.selectThenMix",
+        "Becoming.ShareMixing.selectThenMix_up",
+        "Becoming.ShareMixing.selectThenMix_down",
+        "Becoming.ShareMixing.selectThenMix_keeps_apart",
+        "Becoming.ShareMixing.selectThenMix_cross",
+        "Becoming.ShareMixing.mixing_alone_forgets"
+      ]
+    },
+    {
+      "en": "The fixed rule ⟨2, 1⟩, ⟨1, 2⟩ keeps more carriers than others at every generation from every start so placed and still forgets uniformly, ⟨2, 1⟩ falling below two carriers to one other in one generation. Under ⟨2, 1⟩, ⟨1, 1⟩, whose others leave carriers, no population keeps its share.",
+      "declarations": [
+        "Becoming.ShareMixing.symmetric_keeps_side",
+        "Becoming.ShareMixing.fixed_symmetric_keeps_side_and_forgets",
+        "Becoming.ShareMixing.golden_descent",
+        "Becoming.ShareMixing.golden_reduce",
+        "Becoming.ShareMixing.no_share_kept_golden"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Natural-number counts. A population is its carriers and its others, the others positive; a rule is u, what each carrier leaves, and v, what each other leaves, each leaving at least one other. One generation sends a population to its carriers times u plus its others times v, and a course is the orbit of that step."
+    },
+    {
+      "en": "The cross products of two populations are the first's carriers times the second's others and the second's carriers times the first's others; their difference is the cross gap and their sum the spread. The rule's determinant gap e and cross sum are the same of u and v."
+    },
+    {
+      "en": "Forgetting takes the others leaving carriers; the bracket takes each carrier's offspring standing to the carriers at least as each other's do."
+    },
+    {
+      "en": "One-way mutation is the stock run with k = w + s. Its identity with the pool takes m, w and the start's others positive; convergence takes s and w positive and a bound q on the start's sum over its carriers' part, and its non-uniformity s, w and m positive."
+    },
+    {
+      "en": "The share-read wall fixes the mixing ⟨4, 1⟩, ⟨1, 4⟩ after selection by the proportional reading; the calibration fixes the rule ⟨2, 1⟩, ⟨1, 1⟩."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "A fixed rule need not forget: where the others leave no carriers and the carriers some, two courses keep a cross gap equal to their spread at every generation.",
+      "kind": "non-implication",
+      "witness": "Becoming.ShareMixing.no_return_keeps_gap"
+    },
+    {
+      "en": "Exact transmission keeps every gap of shares, so a fixed selection without mixing does not forget.",
+      "kind": "non-implication",
+      "witness": "Becoming.ShareMixing.select_keeps_gap"
+    },
+    {
+      "en": "A rule that reads the share need not forget: selection by the proportional reading, then a mixing that alone forgets, keeps two mirrored courses four to one apart for ever.",
+      "kind": "non-implication",
+      "witness": "Becoming.ShareMixing.selectThenMix_cross"
+    },
+    {
+      "en": "One-way mutation's approach to the balance is not uniform in the start: for every number of generations some start with one carrier is still more than half its sum away.",
+      "kind": "non-implication",
+      "witness": "Becoming.ShareMixing.mutation_not_uniform"
+    },
+    {
+      "en": "Keeping a side for ever is not a lock: a fixed symmetric rule keeps more carriers than others from such starts and still forgets every start.",
+      "kind": "non-implication",
+      "witness": "Becoming.ShareMixing.fixed_symmetric_keeps_side_and_forgets"
+    },
+    {
+      "en": "The share the courses approach, its limit, a general rule's ratio of second to first eigenvalue and the projective-distance reading of gap over spread are not stated; under ⟨2, 1⟩, ⟨1, 1⟩ no population keeps its share.",
+      "kind": "scope",
+      "witness": "Becoming.ShareMixing.no_share_kept_golden"
+    },
+    {
+      "en": "The settling of proportions is stated for two kinds; more kinds, the threshold in the mixing strength for the share-read wall and a wall read from the counts are not stated.",
+      "kind": "scope"
+    },
+    {
+      "en": "That an actual population breeds by constant offspring counts per kind, without drift, density dependence or a reading of the share, is a correspondence the theorems do not show.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "Scratch builds of the core overlay through the lane queue, and the joint overlay build of row MP: Becoming.ShareMixing (94 theorems, 99 declarations) reports no unclean module and an empty axiom list at the hash bound here. A lister run shows the calls named in the dependencies. Two readers who did not write the Lean read it in full, and a confirming read checked the finishing pass. The scout's checks in Python, frozen before the build, sampled the exact gap law over 4000 rules. The core receipt is bound at landing."
+  },
+  "next_delta": {
+    "en": "The settling of proportions for any number of kinds in counts: under a nonnegative step some power of which has positive entries, every pair of courses has its cross gaps fall to any share of their spread, with the two-kind law its case."
+  },
+  "correspondence": {
+    "en": "The two-kind case of the convergence of proportions under a fixed primitive nonnegative step (Perron 1907; Frobenius 1912), and of strong ergodicity of population projection under a fixed step, by which a population forgets its initial structure (Sharpe and Lotka 1911; for matrices, Leslie 1945 with Perron–Frobenius); its time-varying counterpart, weak ergodicity (Coale 1957; Lopez 1961), is not stated. Gap over spread is tanh of half Hilbert's projective distance between two shares, a reading not proved; the one-step factor e over the cross sum is that reading of the image's projective diameter, and Birkhoff's contraction coefficient tanh(Δ/4) for the distance itself (Birkhoff 1957) is not stated. One-way mutation with balance s/(s + m) is mutation-selection balance (Haldane 1927), approached at the ratio w/(w + s) of the step's two eigenvalues, the deviation multiplied by w while the carriers' part grows by w + s. Locators unverified: from the AI's knowledge, not checked against the texts."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShareMixing.lean",
+  "aliases": [
+    "uniform forgetting of the start by two kinds",
+    "two-kind ergodic property of a fixed breeding rule",
+    "Becoming.ShareMixing.uniform_forgetting",
+    "Becoming.ShareMixing.forgets_iff"
+  ],
+  "dependencies": [
+    {
+      "id": "readers-drawn-from-the-selected",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses Drawn.pool as one generation, Drawn.cross and Drawn.rearrange_eq for the determinant law (pool_cross_left, pool_cross_right, cross_kept), and Drawn.pool_mono for the bracket (course_mono)."
+      },
+      "interface": {
+        "output": {
+          "en": "Two pools compare as a part alike on both sides plus a crosswise part, by one rearrangement of products, and the pool is monotone in the share where v is not above u."
+        },
+        "input": {
+          "en": "The cross products of two populations' images under one generation, and the share order of two courses."
+        },
+        "conditions": {
+          "en": "None for the expansion; v not above u in share for the bracket."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShareMixing.lean"
+      }
+    },
+    {
+      "id": "mutation-and-the-balance-it-sets",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Takes Reproduction.Mutation.run as one-way mutation, shows it a course of the pool by its definition (run_parts, run_eq_course), proves the deviation law by induction on it, and re-derives the statement of Mutation.below_always at positive counts through the pool."
+      }
+    },
+    {
+      "id": "capture-through-the-rule",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses CarrierCounts, whose other_pos makes the one-step factor below one exactly where both kinds leave carriers, the share order for the bracket, and select with proportional for the share-read wall."
+      }
+    },
+    {
+      "id": "free-energy-bound-in-counts",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reuses FreeEnergyCounting.bernoulli in bernoulli_floor, the floor behind the forgetting modulus and behind mutation_converges."
+      }
+    },
+    {
+      "id": "recurrence-without-premise",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "A course is Law.orbit of one generation; bracketed shifts it by Law.orbit_shift."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "rate-of-a-nonnegative-web-read-off-positive-profiles",
+      "detail": {
+        "en": "The same kind of step read as a real matrix of any size: its rate, positive eigenvector and Perron root; this record states in counts, for two kinds, the settling of proportions that one does not."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShareMixing.lean",
+      "role": "proof",
+      "sha256": "624dadf51274e09b7346d5c1b0b71b22913b676d2ec9814ee61f6f0eb2f2e813",
+      "declarations": [
+        "Becoming.ShareMixing.Gap",
+        "Becoming.ShareMixing.spread",
+        "Becoming.ShareMixing.crossSum",
+        "Becoming.ShareMixing.course",
+        "Becoming.ShareMixing.pool_cross_left",
+        "Becoming.ShareMixing.pool_cross_right",
+        "Becoming.ShareMixing.cross_kept",
+        "Becoming.ShareMixing.gap_mul",
+        "Becoming.ShareMixing.pool_gap",
+        "Becoming.ShareMixing.pool_kept",
+        "Becoming.ShareMixing.pool_spread_eq",
+        "Becoming.ShareMixing.pool_spread",
+        "Becoming.ShareMixing.gap_along",
+        "Becoming.ShareMixing.course_spread",
+        "Becoming.ShareMixing.course_gap",
+        "Becoming.ShareMixing.course_kept",
+        "Becoming.ShareMixing.factor_lt_one_iff",
+        "Becoming.ShareMixing.spread_one_step",
+        "Becoming.ShareMixing.one_step_factor_sharp",
+        "Becoming.ShareMixing.bernoulli_floor",
+        "Becoming.ShareMixing.pow_floor",
+        "Becoming.ShareMixing.forgets_of_factor",
+        "Becoming.ShareMixing.pool_pool",
+        "Becoming.ShareMixing.course_two",
+        "Becoming.ShareMixing.two_step_factor",
+        "Becoming.ShareMixing.uniform_forgetting",
+        "Becoming.ShareMixing.carriers_gone",
+        "Becoming.ShareMixing.none_return",
+        "Becoming.ShareMixing.carriers_stay",
+        "Becoming.ShareMixing.no_return_keeps_gap",
+        "Becoming.ShareMixing.forgets_iff",
+        "Becoming.ShareMixing.mediant_between",
+        "Becoming.ShareMixing.course_mono",
+        "Becoming.ShareMixing.bracketed",
+        "Becoming.ShareMixing.bracket_width",
+        "Becoming.ShareMixing.bracket_factor_lt_one_iff",
+        "Becoming.ShareMixing.run_parts",
+        "Becoming.ShareMixing.run_eq_course",
+        "Becoming.ShareMixing.balance_eigen",
+        "Becoming.ShareMixing.pool_scale",
+        "Becoming.ShareMixing.balance_course",
+        "Becoming.ShareMixing.mutation_below",
+        "Becoming.ShareMixing.mutation_above",
+        "Becoming.ShareMixing.mutation_deviation",
+        "Becoming.ShareMixing.mutation_deviation_through_pool",
+        "Becoming.ShareMixing.mutation_below_through_pool",
+        "Becoming.ShareMixing.below_always_through_pool",
+        "Becoming.ShareMixing.run_fst",
+        "Becoming.ShareMixing.deviation_floor",
+        "Becoming.ShareMixing.mutation_converges",
+        "Becoming.ShareMixing.mutation_not_uniform",
+        "Becoming.ShareMixing.select_keeps_gap",
+        "Becoming.ShareMixing.selectThenMix",
+        "Becoming.ShareMixing.selectThenMix_up",
+        "Becoming.ShareMixing.selectThenMix_down",
+        "Becoming.ShareMixing.selectThenMix_keeps_apart",
+        "Becoming.ShareMixing.selectThenMix_cross",
+        "Becoming.ShareMixing.mixing_alone_forgets",
+        "Becoming.ShareMixing.symmetric_keeps_side",
+        "Becoming.ShareMixing.fixed_symmetric_keeps_side_and_forgets",
+        "Becoming.ShareMixing.golden_descent",
+        "Becoming.ShareMixing.golden_reduce",
+        "Becoming.ShareMixing.no_share_kept_golden"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026, row MP, lane perron, among the gaps of topology, logic, mathematics and philosophy of science Ren asked to add. A scout proposed the statements and froze its tests before any build; a critic amended them; the lane built ShareMixing in the core overlay, with one-way mutation made the pool's case and the re-packings cut. A first reader's findings on this module were resolved (mutation's convergence restated on the run's own deviation with its non-uniformity witness, the deviation law made unrestricted, the pool forms labelled join witnesses, the bracket's bound stated as an upper bound, invariant regions for the share-read wall); a second reader's new findings were closed by docstring edits in a finishing pass, and a confirming read found nothing unhandled."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

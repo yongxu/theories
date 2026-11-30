@@ -1,0 +1,74 @@
+{
+ "lane": "percolation",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "pushed-to-end",
+   "note": "Correlation.rising_share_mono_iff (lines 632-649) is the iff of the end form. Its forward direction applies the hypothesis to entry · 0 at n = 1 (mass_entry_zero gives p and p'), then cancels p·p' with Naturals.le_of_add_le_add_left. The backward direction is rising_share_mono. Witness conjunct (iii) is gone. The lister's deep row confirms the calls."
+  },
+  {
+   "id": "F2",
+   "status": "resolved",
+   "note": "Conjunct (iv) is out of premises_needed. Witness.product_not_needed now checks every pair of rising events under agree over courses 2: agree_table is decided over all value tables meeting the four Below constraints of {0,1}^2. The docstrings now say product weights are sufficient, not necessary. One remainder, the first conjunct holding by construction, is new finding N1."
+  },
+  {
+   "id": "F3",
+   "status": "resolved",
+   "note": "The new inductive KeptReach has start, stay and link. reach_gives and kept_reach prove that, at every step t with every threshold 1, the Bool orbit of keptThreshold equals reach along at most t kept links. kept_reach recurses on t, and its forward step goes through exists_of_countTrue. The propext caught in run9 is gone (run10: with_axioms {}). The docstrings now cite kept_reach. What remains is bounded against unbounded reach (new finding N3)."
+  },
+  {
+   "id": "F4",
+   "status": "pushed-to-end",
+   "note": "ProductWeighting W P Q T gives step i its own weights P i : Q i, with whole T n. ProductWeighting.harris, harris_falling and rising_falling_anticorrelate are proved for every product weighting, with no positivity premise; the induction step still calls FreeEnergyCounting.rearrange (deep lister). The frozen one-weight forms are one-line cases at weight_product. ensemble_correlate and kept_correlate are generalized too. Left and reported: rising_share_mono, ensemble_share_mono and kept_share_mono stay one weight. The per-step form (∀ i, P i·Q' i ≤ P' i·Q i ⇒ mass_W A·T' n ≤ mass_W' A·T n) would use the same rearrange step and is what raising one link's reliability needs."
+  },
+  {
+   "id": "F5",
+   "status": "resolved",
+   "note": "weight_flip, zeros_flip, length_flip, total_flip and mass_flip give withholds_tail, which is Typicality.concentrated at q : p read through withholds_atLeast. threshold_below_exponential is renamed gives_tail. Both tails' docstrings say they are concentrated read through one inclusion, for every tolerance, with no window premise."
+  },
+  {
+   "id": "F6",
+   "status": "resolved",
+   "note": "hubGives now reads formation n, outside Undecided.upto n. The docstring says formation n is not among the n formations it waits on."
+  },
+  {
+   "id": "F7",
+   "status": "resolved",
+   "note": "The 1/√n line is labelled a reading that varies n. The triad's step-2 coincidence is a decided conjunct: (courses 3).all (triadGives 2 .first == triadGives 2 .second). The module opening names both kinds of ensemble. A new slip in that opening paragraph is new finding N2."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "threshold_above and threshold_below now say they are the stock fallsTo_bound and deviates_bound read on the formation's event through one inclusion each. They also say the join with Tolerance.tolerating is by the definition of toleratingB, not by a proof term. The lister agrees: neither calls toleratingB_iff or allBut_iff_count."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "Correlation.Witness.product_not_needed (first conjunct)",
+   "kind": "met-by-construction",
+   "severity": "low",
+   "detail": "The conjunct ¬ ∃ P Q T, ProductWeighting agree P Q T is true from agree [] = 0 alone, because ProductWeighting.nil requires W [] = 1. Any weighting that vanishes off the courses of two steps satisfies it, including the uniform product weight restricted to those courses. The proof goes through ProductWeighting.cross, which is the right reason, but the statement does not show that agree fails to be a product on two steps. End form: ¬ ∃ W P Q T, ProductWeighting W P Q T ∧ ∀ w, w ∈ Typicality.courses 2 → W w = agree w. The proof is unchanged: cross on the agreed values gives 2·2 = 1·1. The second conjunct (all rising pairs correlated) is a real check."
+  },
+  {
+   "theorem": "WebEnsembles module docstring (lines 12-17)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The paragraph says 'The first three bullets below hold for both kinds; the kept-link webs are of the first kind'. But the third bullet is the kept-link webs, so it should say 'first two'. The same paragraph says the courses are 'weighted by any product weighting of Correlation'. Only ensemble_correlate and kept_correlate are stated for every product weighting. ensemble_share_mono, kept_share_mono, the windows, the tails and the witnesses use one weight p : q, or p = q = 1."
+  },
+  {
+   "theorem": "WebEnsembles.kept_reach / kept_correlate and the module's 'connection events'",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "kept_reach proves 'gives at step t' is reach by a chain of at most t kept links. In percolation a connection event is reach by a chain of any length. On a web of N listed formations the two agree for t ≥ N − 1, but no lemma states it, so 'connection events are among its events' and the crosswalk's 'positive association of connection events' rest on that step by recognition. End form: for a list all containing every formation, KeptReach ups w s₀ t b → KeptReach ups w s₀ all.length b. Alternatively, word the claims as 'connection within t links'."
+  },
+  {
+   "theorem": "Correlation module docstring (lines 73-76)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "It says 'What this module does not state: a threshold in the kept share … or any limit in n; those need the reals'. No statement backs 'need the reals'. The companion WebEnsembles states a finite counting threshold window in the kept share for one formation (threshold_above/threshold_below). Reword to 'a threshold for a whole web … ; the limits in n need the reals'. This text predates the push and was in the run6 version."
+  }
+ ],
+ "telling": "Take courses of n independent true/false steps, where step i is weighted P i when true and Q i when false, with any natural weights and no positivity assumed. On them, two rising events (more true steps never undo them) satisfy mass A · mass B ≤ mass (A and B) · whole, and each step of the induction is the stock rearrangement FreeEnergyCounting.rearrange. Two falling events correlate the same way, a rising and a falling event anticorrelate, and the product of k rising events' masses bounds their joint mass from below. With one weight p : q at every step, every rising event's share is nondecreasing from p : q to p' : q' exactly when p·q' ≤ p'·q. On webs whose links are each kept by one step, a law that keeps inclusion and gives no less when more links are kept (through Lasting.below_orbit) makes 'formation b gives by step t' a rising event, so these events correlate under every product weighting and their share rises with the one kept share; with every threshold 1 they are exactly reach from the start along at most t kept links. For one formation tolerating f of n independent waits, the stock Chebyshev and exponential tails bound how often it gives below a window and withholds above it; nothing is stated about a giant component, a critical probability or limits in n.",
+ "verdict": "ready-with-register",
+ "summary": "I read the current overlay files in full: Correlation.lean (735 lines) and WebEnsembles.lean (651 lines). I also read build-*.json, run7 to run10, lister/calls2.txt, the diff against first-implementer-run6, and the stock definitions they rest on: Lasting.below_orbit and orbit_mono, Law.orbit and Law.run, Tolerance (AllBut, tolerating, countTrue, allBut_iff_count, Triad), and Typicality (courses, weight, atLeast, concentrated, total_le_mem). I did not build.\n\n**The build stands for these files.** run10 at 02:50:16 is after the last edits (Correlation 02:46:03, WebEnsembles 02:50:05). The scratch copies have the same sha256 as the overlay: 3d208112… for Correlation and 21fbfefa… for WebEnsembles. The result is unclean [] and with_axioms {} for both modules, with 44 and 38 theorems.\n\n**I rechecked by hand** the arithmetic and semantics of:\n- ProductWeighting.mass_step, harris, cross and whole;\n- rising_share_mono_iff, with the forward direction at entry · 0, n = 1;\n- the agree table's Below constraints;\n- kept_reach in both directions;\n- hubGives at formation n, the flip lemmas and withholds_tail through concentrated at q : p;\n- the star (2·2 < 1·8) and triad (16 = 16, 4 < 8, and one event at step 2) witnesses.\n\nThe calls the lister shows match the docstrings.\n\n**The eight findings:**\n- F1 and F4 are pushed to their ends: the iff, and Harris for every product weighting.\n- F2, F3, F5, F6, F7 and F8 are resolved.\n- What F4 leaves: share monotonicity is still one weight per step, and the implementer reported this.\n\n**New findings, all low:**\n- **N1.** The 'agree is no product weighting' conjunct holds just because agree [] = 0. Restate it as 'no product weighting agrees with agree on courses 2'.\n- **N2.** The WebEnsembles opening says 'first three bullets' where it means two. It also says 'any product weighting' where the share laws and windows use one weight.\n- **N3.** kept_reach gives reach within t links, not unbounded connection. 'Connection events' rests on the unstated step that within N−1 links equals connection on a web of N formations.\n- **N4.** Correlation's 'those need the reals' is unsupported, and sits beside WebEnsembles' finite window in the kept share.\n\n**Crosswalk.** Moving cx-dpc-percolation to carried in part is supported for positive association of reach-within-t events and for monotonicity in one kept share. Connection proper waits on N3.\n\nThe full suite and gate were deliberately not run, per the brief."
+}

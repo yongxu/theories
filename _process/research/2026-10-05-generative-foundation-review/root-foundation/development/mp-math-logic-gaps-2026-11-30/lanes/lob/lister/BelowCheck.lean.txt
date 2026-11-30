@@ -1,0 +1,9 @@
+import Becoming.LobFrame
+open Becoming.LobFrame
+-- `Below` is the ranked frame at `rank := id`: the general theorems apply to it as stated.
+example {F : (Nat → Prop) → Nat → Prop} (mod : Modalized Below F) {K : Nat → Prop} :
+    (∀ n, K n ↔ F K n) ↔ ∀ n, K n ↔ approx F (n + 1) n :=
+  modalized_fixed_iff_approx (rank := id) mod
+example {F : (Nat → Prop) → Nat → Prop} (mod : Modalized Below F) :
+    ∀ n, approx F (n + 1) n ↔ F (fun m => approx F (m + 1) m) n :=
+  modalized_fixed_exists (rank := id) mod

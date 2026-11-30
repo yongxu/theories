@@ -1,0 +1,108 @@
+{
+ "lane": "simpson",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "pushed-to-end",
+   "note": "among_for_of_rises_sized (any amount, any sizes, n a positive common multiple, summed within-by-factor premise) is stated and calls SelectionLevels.rises_iff_sized. reversal_forces_among_means now calls it, plus not_for_iff_not_above per group and selects_for_iff_above on the whole (uses.txt agrees with the source). The bridge means_by_one / means_lt_iff_among calls pairs_context, among_by_one and square_lt_iff. StockCase.among_for_of_rises_is_case in uses/PrintUses.lean restates the stock law word for word and derives it from the sized law, printed axiom-free. One step is still open, and it is a landing edit: the stock proof does not call the sized law. See new finding N1."
+  },
+  {
+   "id": "F2",
+   "status": "resolved",
+   "note": "The Siblings paragraph now names the real calls (covariation, rises_iff_sized, poolAll_le_of_alike) and says rises_iff_within_of_alike is 'pointed to there, not called'. That matches the source."
+  },
+  {
+   "id": "F3",
+   "status": "resolved",
+   "note": "def heavyWeight = u.part*y.whole + v.part*x.whole + v.part*y.whole + 1. heavy_weight_decides states the Below with this weight in place, via below_of_heavy and big_enough. heavy_pair_decides is its ∃ corollary. The arithmetic checks: (A+B+1)·A + B < (A+B+1)²."
+  },
+  {
+   "id": "F4",
+   "status": "resolved",
+   "note": "kept_every_positive_weighting_list_iff carries [DecidableEq K] and Distinct σ. ⇒ uses heavy_pair_decides at (t j, c i) beside the unweighted pools, through pool_bumped (total_le_at, le_total_of_mem). ⇐ is kept_under_every_weighting. The frozen two-strata iff is unchanged and is proved as its case at [true,false]. Distinct is not needed for the statement to be true (nit N5)."
+  },
+  {
+   "id": "F5",
+   "status": "resolved",
+   "note": "among_forced now concludes discordAmong < concordAmong, the stock's own among order, through means_lt_iff_among (m = 2). The data check: group 1 has 2/1 ≤ 3/1, group 2 has ⟨0,0⟩ ≤ ⟨0,2⟩, and the whole has others 3/3 below holder 2/1. One wording point is left (N2)."
+  },
+  {
+   "id": "F6",
+   "status": "resolved",
+   "note": "grounded_needed is now a ¬∀ of poolAll_le_of_alike without grounding, refuted at the listed shares, and is told as hygiene. Witness.alike_needed puts reversal_on_records to work: it refutes pooled_le_of_alike_record without alike, on the eight cells. Test (c) itself is still met only by construction (rfl stratum shares), and the report says so."
+  },
+  {
+   "id": "F7",
+   "status": "resolved",
+   "note": "EveryGroupAgainst.alike_needed refutes the alike-free statement at c ≡ 1, n = 5. Carriers are 4/5 against 1/5; each group has 8/4 < 3/1 and 0/1 < 4/4; the whole has 7/5 < 8/5. positive_multiple_needed is relabelled as representation hygiene. The critic's positivity-free form is false, and Lean checks the counterexample (FREEZE 6)."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "It is now Becoming.ConditionalWeights.Share.Same.trans, so h.trans resolves on a Share.Same proof. It is declared from PooledShares.lean into ConditionalWeights's namespace; where it lives is a landing choice (N7)."
+  },
+  {
+   "id": "F9",
+   "status": "resolved",
+   "note": "The theorem docstring and the module text now say 'does not select for carrying' for concord ≤ discord."
+  },
+  {
+   "id": "F10",
+   "status": "resolved",
+   "note": "uses.txt (02:51:42) was printed after the last writes: PooledShares 02:49:44, PooledSelection 02:51:24. The file sha256s match the report (1f819071…c9cf, 94674b49…c1bb). The audit counts match the final files: 43 theorems and 52 declarations, 27 and 34. USES and AAROW agree with the source on every claimed call."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "Becoming.PooledSelection (module docstring, sized-law bullet)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says the stock SelectionLevels.among_for_of_rises 'is then the case at factor one … That composition is checked outside the core'. The check is StockCase.among_for_of_rises_is_case, in tmp/…/lanes/simpson/uses/PrintUses.lean, which does not land. After landing, the core docstring would claim a case relation that no landed proof term carries. End form, at landing: move among_for_of_rises_sized, means_by_one and means_lt_iff_among into SelectionLevels and re-prove among_for_of_rises from them, as the receipt does. Otherwise word it as 'follows from … (not stated in the core)'."
+  },
+  {
+   "theorem": "Becoming.PooledSelection.AmongWinsCase.among_forced",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says 'the order follows from holding back losing in each group'. Nobody holds back in the second group: the carriers' mean share there is ⟨0,0⟩, and each_not_for is ≤. The premise actually met is 'holding back does not win in any group': it loses in the first group and is absent from the second."
+  },
+  {
+   "theorem": "Becoming.PooledSelection (module title) / reversal_forces_among_means (docstring title)",
+   "kind": "name-mismatch",
+   "severity": "low",
+   "detail": "The title 'the reversal in rates and the division of selection are one law' says more than what is proved. What is proved is an iff bridge for a binary amount (selects_for_iff_above, not_for_iff_not_above), an implication (reversal → the means term selects for), and a collapsibility case. The heavy-weight obstruction is not joined to the division. Also, 'A reversal in every group' misplaces the reversal, which lies between each group and the whole. End forms: 'the reversal in rates, read through the division of selection'; and 'every group not for, the whole for: the means term for'."
+  },
+  {
+   "theorem": "Becoming.PooledShares.pooled_le_of_independent_arm (docstring title) and Witness.reversal ('Every cell has positive weight')",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The bold title 'Randomized assignment supplies the common weights' names a recognition. The statement concerns a product weighting with the arm on one coordinate and the stratum on the other; whether an assignment yields such a weighting is a Rule 2 matter, and the Correspondence paragraph already says so. Separately, 'every cell positive' refers to the four stratum-arm wholes. Two of the eight listed Cells have count 0, so the word 'cell' is ambiguous."
+  },
+  {
+   "theorem": "Becoming.PooledShares (Siblings paragraph, Firewall-2 sentence)",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "The paragraph calls 'the pooled verdict holds under every weighting … the right side of kept_every_positive_weighting_list_iff'. That condition is the iff's left side (over positive weightings), and the iff shows it equivalent to the right side, cross-stratum dominance."
+  },
+  {
+   "theorem": "Becoming.PooledShares.kept_every_positive_weighting_list_iff",
+   "kind": "stops-short",
+   "severity": "nit",
+   "detail": "Distinct σ is a premise of the proof route, not of the statement's truth. A repeated stratum acts as a positive multiplicity. Bumping i by m_j·K and j by m_i·K puts the common weight m_i·m_j·K ≥ heavyWeight on the pair, and below_of_heavy still applies, because k ≥ A+B+1 gives k² > kA + B. The docstring says 'listed without repetition', so nothing is hidden. The end form drops Distinct."
+  },
+  {
+   "theorem": "Becoming.PooledShares.own_mix_beats_iff",
+   "kind": "stops-short",
+   "severity": "nit",
+   "detail": "The iff is proved for two contexts. The alignment reading ('beats a fixed rival exactly where one of its contexts lies above the rival') is worded for any number of contexts. The list form is in reach: ⇐ is own_mix_above with y := the pool of the rest, and ⇒ is poolAll_le with scale_le."
+  },
+  {
+   "theorem": "helpers: PooledSelection.zero_of_sum_zero, le_iff_of_balance, of_mem_whole; ConditionalWeights.Share.Same.trans placement",
+   "kind": "other",
+   "severity": "nit",
+   "detail": "zero_of_sum_zero is Becoming.Optimum.eq_zero_of_add with renamed variables, which FREEZE 4 forbids at helper level. le_iff_of_balance is the ≤ twin of SelectionTerm.lt_iff_of_balance and belongs beside it. of_mem_whole follows from Reproduction.mem_flatMap_cases. bump_pos, zero_of_sum_zero and the witnesses' binary/sized lack docstrings. Landing placement: Share.Same.trans should sit in ConditionalWeights.lean beside Share.le_trans, and among_for_of_rises_sized in SelectionLevels."
+  }
+ ],
+ "telling": "Shares are compared by cross-multiplication and pooled by adding their parts and their wholes. Over strata listed once, one arm's pool is at most the other's under every positive weighting of each arm's strata exactly when every stratum of the first arm is at most every stratum of the second. There is no premise on the shares, and an explicit natural weight on any strictly ordered pair decides the pool. Stratum-by-stratum comparisons carry over to the pool in two cases: where each stratum's whole is in the same proportion in both arms and the lower arm has no part over a zero whole, and under a product weighting with the arm on one coordinate and the stratum on the other, where restrict_independent supplies that proportion. For an amount that is one at a carrier and zero at the others, the whole selects for it exactly when the carriers' mean offspring is strictly above the others' (from covariation). Then, with n a positive common multiple of the group sizes, groups that do not select for an amount (summed by factor) and a whole that does force the term of the groups' means to select for it, for any amount (via rises_iff_sized). Groups alike in carrier share pass a 'carriers not above' verdict to the whole (via poolAll_le_of_alike), and Lean-checked counterexamples show that neither alike premise can be dropped.",
+ "verdict": "ready-with-register",
+ "summary": "All ten first-reader findings are closed: nine are resolved, and F1 is pushed to its end form. Its last step, making the stock among_for_of_rises proof call the sized law, is an edit to SelectionLevels left for the landing.\n\n**What I checked**\n- I read both modules in full against the frozen brief, the stock definitions and the receipts. The stock reads were SelectionLevels lines 200–540 and 1236–1360, SelectionTerm's lt_iff_of_balance and exceeds_iff, and ConditionalWeights' Share, le, Same, restrict_independent and share_zero_whole. I also read Weightings' widens_iff_every_positive and mixed_either_way, ClosedCapture's pool and pool_favours, Kernel/Modal's ParamIndep.entails_iff_universal_at_dep, and the EV17 names at b5eb20825.\n- Every statement is true as I read it, and the frozen forms are kept:\n  - share_split, the mediant lemmas, poolAll_le_of_alike (grounded on the lower arm), pooled_le_of_alike_record, pooled_le_of_independent_arm (no whole-weight premise), heavy_pair_decides, own_mix_above and the two-strata iff;\n  - the iff is now a case of the list form;\n  - pooled_not_above_of_alike adds 0 < n, and the critic's form without it is refuted in Lean.\n- I hand-checked the arithmetic for the heavy weight, the reversal data (2/6 < 4/6), EveryGroupAgainst (8/4 < 3/1, 0/1 < 4/4, 7/5 < 8/5) and the AmongWins data (2/1 ≤ 3/1, ⟨0,0⟩ ≤ ⟨0,2⟩, 3/3 below 2/1).\n- The receipts come after the final writes, the sha256s and audit counts match, and USES and AAROW agree with the source on every claimed call.\n- I built nothing and ran no Lean.\n\n**New findings, all low or nit, for the register**\n- **N1:** the PooledSelection docstring says the stock law is a case 'checked outside the core'. That check sits in tmp/ and does not land.\n- **N2:** among_forced's docstring says 'losing in each group', but nobody holds back in the second group.\n- **N3:** the module title ('… are one law') and the 'reversal in every group' title both say more than what is proved.\n- **Docstring nits:**\n  - the title 'Randomized assignment supplies the common weights' names a recognition;\n  - 'every cell positive' is ambiguous, since two of the eight Cells have count 0;\n  - the Firewall-2 sentence calls the iff's left side its right side.\n- **Stops-short nits:**\n  - Distinct σ in the list iff is not needed for the statement to be true;\n  - own_mix_beats_iff covers two contexts only, while its alignment reading is worded generally.\n- **Helper and placement nits:**\n  - zero_of_sum_zero restates Optimum.eq_zero_of_add;\n  - le_iff_of_balance and of_mem_whole have stock homes;\n  - a few helpers lack docstrings;\n  - Share.Same.trans and among_for_of_rises_sized are placed in the lane's files rather than their natural modules.\n\nThe full suite, core run and gate were deferred under the brief. This was a read-only second pass, not a full check."
+}

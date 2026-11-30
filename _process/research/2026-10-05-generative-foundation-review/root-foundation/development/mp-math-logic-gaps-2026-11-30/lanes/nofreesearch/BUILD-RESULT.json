@@ -1,0 +1,209 @@
+{
+ "lane": "nofreesearch",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/overlay/Becoming/NoFreeSearch.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/build-NoFreeSearch.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/overlay/Becoming/FreeMass.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/overlay/Becoming/UnseenOnAverage.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/overlay/Becoming/SurvivingDraws.lean"
+ ],
+ "modules": [
+  "Becoming.NoFreeSearch"
+ ],
+ "theorems": [
+  {
+   "name": "half_given_blind",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "k ∈ ks → (∀ h h', (∀ i, i ≠ k → h i = h' i) → E h = E h') → 2 * total (labelTables ks) (fun h => (E h && (h k == b)).toNat) = total (labelTables ks) (fun h => (E h).toNat)",
+   "calls": "FreeMass.tables_cons (PL); Becoming.total_congr, total_add, total_mul, mem_cons_cases"
+  },
+  {
+   "name": "unread_bit_from_half",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "FreeMass.unread_bit's statement: k ∈ ks → g blind at k → 2 * total (labelTables ks) (fun h => (g h != h k).toNat) = 2 ^ ks.length",
+   "calls": "half_given_blind (twice, at g and !g); FreeMass.tables_length (PL); total_add, total_ones"
+  },
+  {
+   "name": "values_uniform",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "Fresh ks next → m ≤ ks.length → bs.length = m → total (labelTables ks) (fun h => if (run next h m).map Prod.snd = bs then 1 else 0) = 2 ^ (ks.length - m)",
+   "calls": "values_count; Becoming.add_sub_of_le"
+  },
+  {
+   "name": "values_count",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "Fresh ks next → m + r = ks.length → bs.length = m → the count of tables showing bs is 2 ^ r (induction on m)",
+   "calls": "half_given_blind, values_stay, extend_indicator, history_listed; FreeMass.tables_length (PL); nil_of_length_zero, total_ones, Nat.eq_of_mul_eq_mul_left"
+  },
+  {
+   "name": "performance_eq",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "Fresh ks next → m ≤ ks.length → total (labelTables ks) (fun h => perf ((run next h m).map Prod.snd)) = 2 ^ (ks.length - m) * total (Typicality.courses m) perf",
+   "calls": "values_uniform; ConditionalWeights.mass_single, mass_eq_total; TypicalRuns.distinct_courses; Typicality.mem_courses_iff; total_swap, total_mul, total_congr_on"
+  },
+  {
+   "name": "same_performance",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "Fresh ks next → Fresh ks next' → m ≤ ks.length → the totals over labelTables ks of perf of the values seen by next and by next' are equal",
+   "calls": "performance_eq"
+  },
+  {
+   "name": "mixed_performance",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "(∀ c ∈ coins, Fresh ks (next c)) → m ≤ ks.length → total coins (fun c => w c * total (labelTables ks) (perf ∘ values of next c)) = total coins w * (2 ^ (ks.length - m) * total (courses m) perf)",
+   "calls": "performance_eq; Loops.total_mul_const; total_congr_on"
+  },
+  {
+   "name": "revisit_wall",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "total (labelTables ks) (fun h => if (run (fun _ => a) h 2).map Prod.snd = [true, false] then 1 else 0) = 0 ∧ 0 < 2 ^ (ks.length - 2)",
+   "calls": "Becoming.total_eq_zero; Naturals.two_pow_pos"
+  },
+  {
+   "name": "dependence_wall",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "on [(T,T,F),(F,F,T)] the adaptive policy finds a true within 2 queries on 2 tables and the fixed order 0,1 on 1; over labelTables [0,1,2] both total 6; adaptive asks [2,0] where fixed asks [1,0] on (F,F,T)",
+   "calls": "same_performance, performance_eq, adaptive_fresh, inOrder_fresh"
+  },
+  {
+   "name": "ordered_fresh",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "Distinct ks → (∀ past k, k ∈ order past → k ∈ ks) → (∀ past k, k ∈ ks → k ∈ order past) → Fresh ks (ordered order d)",
+   "calls": "firstNotIn_spec; Becoming.length_le_of_sub (Population); length_map"
+  },
+  {
+   "name": "half_given_unread",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "(∀ f g : K → Bool, (∀ i, f i = g i) → f = g) → k ∈ ks → (∀ h b, E (setLabel h k b) = E h) → 2 * total (labelTables ks) (fun h => (E h && (h k == b)).toNat) = total (labelTables ks) (fun h => (E h).toNat)",
+   "calls": "half_given_blind, blind_of_unread"
+  },
+  {
+   "name": "unread_of_blind",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "E blind at k (agreement off k) → ∀ h b, E (setLabel h k b) = E h",
+   "calls": ""
+  },
+  {
+   "name": "blind_of_unread",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "extensionality of K → Bool → (∀ h b, E (setLabel h k b) = E h) → E blind at k",
+   "calls": ""
+  },
+  {
+   "name": "values_stay",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "k ∉ keys of history next bs → h, h' agree off k → (run next h m).map snd = bs → (run next h' m).map snd = bs",
+   "calls": "run_history, run_agree; ListTests.mem_map_of"
+  },
+  {
+   "name": "extend_indicator",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "(if (run next h (m+1)).map snd = b :: bs then 1 else 0) = (decide ((run next h m).map snd = bs) && (h (next (history next bs)) == b)).toNat",
+   "calls": "run_history"
+  },
+  {
+   "name": "run_history",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "run next h m = history next ((run next h m).map Prod.snd)",
+   "calls": ""
+  },
+  {
+   "name": "run_agree",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "(∀ e ∈ run next h m, h' e.1 = h e.1) → run next h' m = run next h m",
+   "calls": ""
+  },
+  {
+   "name": "history_listed",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "Fresh ks next → bs.length ≤ ks.length → ∀ e ∈ history next bs, e.1 ∈ ks",
+   "calls": "history_length; mem_cons_cases"
+  },
+  {
+   "name": "values_length / history_length",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "((run next h m).map Prod.snd).length = m; (history next bs).length = bs.length",
+   "calls": ""
+  },
+  {
+   "name": "firstNotIn_spec",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "(firstNotIn asked d order ∈ order ∧ ∉ asked) ∨ ∀ x ∈ order, x ∈ asked",
+   "calls": "mem_of_askedB, not_mem_of_askedB"
+  },
+  {
+   "name": "mem_of_askedB / not_mem_of_askedB",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "askedB k l = true → k ∈ l; askedB k l = false → k ∉ l",
+   "calls": ""
+  },
+  {
+   "name": "three_distinct / swap_last",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "Distinct [0,1,2]; x ∈ [a,b,c] → x ∈ [a,c,b]",
+   "calls": "mem_cons_cases"
+  },
+  {
+   "name": "inOrder_fresh / adaptive_fresh",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "Fresh [0,1,2] inOrder; Fresh [0,1,2] adaptive (order [0,2,1] once 0 showed false, else [0,1,2])",
+   "calls": "ordered_fresh, three_distinct, swap_last"
+  },
+  {
+   "name": "uniform_on_three",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "computed: for inOrder and adaptive each length-3 value sequence is seen on 1 of 8 tables and each length-2 on 2; the constant policy 0 shows [true,false] on 0 tables",
+   "calls": ""
+  },
+  {
+   "name": "half_on_three",
+   "module": "Becoming.NoFreeSearch",
+   "statement": "half_given_blind at [0,1,2], k = 1, E := (h 0 == true), b = true; computed counts 4 and 2",
+   "calls": "half_given_blind"
+  }
+ ],
+ "build": {
+  "runs": 4,
+  "unclean": "[]",
+  "with_axioms": "{} for Becoming.NoFreeSearch (29 theorems, 41 declarations); also {} for the stacked SurvivingDraws, UnseenOnAverage and FreeMass audited in the same final run",
+  "theorem_count": 29,
+  "mathlib_clean": "n/a: this lane has no Mathlib-side file"
+ },
+ "tests": [
+  {
+   "test": "(e) values_uniform on 3 keys: the fixed order 0,1,2 and the adaptive policy each show every length-3 sequence on exactly 1 of 8 tables and every length-2 sequence on 2; revisiting (0,0) shows [true,false] on 0",
+   "result": "passed",
+   "why": "uniform_on_three, computed by rfl from the definitions of run, labelTables and the policies, without using the proofs; it would fail if a definition were wrong. Both policies' Fresh premise is proved (adaptive_fresh, inOrder_fresh)."
+  },
+  {
+   "test": "(e, critic's addition) half_given_blind on 3 keys with E := (h 0 == true)",
+   "result": "passed",
+   "why": "half_on_three: the theorem's instance at k = 1, b = true, plus computed counts 4 (E) and 2 (E and h 1 = true). The instance conjunct alone would be met by construction; the computed counts are the check."
+  },
+  {
+   "test": "revisit_wall (scout's statement, kept by the critic)",
+   "result": "passed",
+   "why": "Proved for every key list and key a: the constant policy shows [true,false] on no table, while 2^(|ks|-2) > 0. Also computed at [0,1,2]."
+  },
+  {
+   "test": "dependence_wall (scout's statement, kept by the critic)",
+   "result": "passed",
+   "why": "Computed: adaptive 2 and fixed 1 on the tables (T,T,F), (F,F,T). Over all 8 tables they tie, by a call of same_performance, and the common value 6 comes from performance_eq (2^1 * 3)."
+  },
+  {
+   "test": "Fresh premise over every history is satisfiable and not vacuous (critic)",
+   "result": "passed",
+   "why": "ordered_fresh proves it for any history-dependent reordering of a list without repetition; adaptive_fresh instantiates it."
+  },
+  {
+   "test": "(g) core build ends with unclean [] and with_axioms {}",
+   "result": "passed",
+   "why": "The final scratch_build output is saved as build-NoFreeSearch.json. Only the module scratch build ran. The full suite and gate were deliberately deferred under the machine rules."
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "Taken from the critic. The NoFreeSearch item as amended:\n- half_given_blind, the conditional unread_bit, with FreeMass.unread_bit's statement re-derived as its case (unread_bit_from_half, by proof term).\n- values_uniform, an induction whose step calls half_given_blind.\n- same_performance, revisit_wall and dependence_wall.\n- The narrowings, stated in the docstring.\n- The non-vacuity of the fresh premise (ordered_fresh, adaptive_fresh).\n\nAdded within the brief:\n- performance_eq, an explicit value from which same_performance follows.\n- mixed_performance, for stochastic policies as mixtures over a coin. UnseenOnAverage.independent_coins concerns missWeight on sample–coin pairs and does not fit this form; the docstring says so beside it.\n\nTwo changes from the frozen wording:\n1. half_given_blind takes the critic's extensional blindness (agreement off k), not the LANES form ∀ h b, E (setLabel h k b) = E h. The LANES form follows from it (unread_of_blind). The converse was proved only from extensionality of K → Bool (blind_of_unread), and half_given_unread states the LANES form under that premise.\n2. values_uniform drops the unused Distinct ks premise, which makes it strictly stronger.\n\nLeft:\n- Every other item in SCOUT.json and CRITIC.json (Kelly, ergodicity, Conley, SY notes), per LANES.md.\n- Tests (a) to (d) and (f), which belong to those items.\n- Finite value sets beyond Bool, as in Wolpert–Macready.\n- A fresh premise on reachable histories only.\n\nCut: nothing was built that the critic cut.",
+ "stacked_on": "Copied byte for byte from row PL's tip 20b15e84d (claude/probabilistic-learning-20261129) with git show 20b15e84d:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/<file>. None was edited.\n- FreeMass.lean: sha256 c3cd9a8fa4c8c353d9d5f695157ef236999cd888546e2ec132bcf7441fcafbe9, matching the c3cd9a8f…fbe9 in LANES.md.\n- UnseenOnAverage.lean: sha256 64ef7adba4646c680536f264fb5e65088eeb3fdfd4db1bb246bbf291008aa4e6.\n- SurvivingDraws.lean: sha256 54c93d90f6a1df1d05fa352175c99872ec82a56368538e284999571b26315e62.\n\nBetween main (now c0a8e77f4) and 20b15e84d, Becoming/ differs only in these three files plus SeekingOffSupport and VotedElimination, which the leaf does not import. All three audit with_axioms {}.",
+ "doubts": "- The claim that the LANES setLabel form needs extensionality is not proved. It is \"no proof without funext (Quot.sound) was found\". In an extensional reading the form is true, so it is not reported as false, and the core states it with an explicit extensionality premise.\n- The rfl tests check definitions by computation. They are independent of the proofs, but they test small instances only.\n- Fresh is required at every listed history shorter than ks, not only at histories the policy reaches. That is stronger than Wolpert–Macready need. ordered_fresh shows it is met by natural adaptive policies, but a reachable-only premise would give a stronger theorem. It was not attempted.\n- The values are Boolean only.\n- The leaf imports unlanded FreeMass, so it lands after PL's batch or in the same one. Folding FreeMass.unread_bit's own proof onto half_given_blind is a follow-up after both land; MP does it or tells PL.",
+ "report": "Lane nofreesearch built the leaf Becoming.NoFreeSearch: 587 lines, 29 theorems. It is stacked on row PL's tip 20b15e84d, with FreeMass, UnseenOnAverage and SurvivingDraws copied byte for byte. The last scratch build gives unclean [] and with_axioms {} for the leaf and for the three stacked modules. It took 4 Lean runs, through the queue. Only that build ran; the full suite and the gate are deliberately deferred.\n\n**What is proved**\n- **half_given_blind.** Take a listed key k and an event E that has the same value on any two tables agreeing off k. Over FreeMass.labelTables ks, twice the number of tables with E and label b at k equals the number of tables with E.\n- **unread_bit_from_half** proves FreeMass.unread_bit's statement with two calls of half_given_blind. The older theorem becomes its case, by proof term.\n- **values_uniform** (Wolpert–Macready 1997, Theorem 1, counting form). Take a Fresh policy: at every history shorter than ks whose keys are listed, it asks a listed key not yet asked. For m ≤ |ks|, each Boolean sequence of m values is seen on exactly 2^(|ks|−m) tables. Its induction (values_count) calls half_given_blind at the key that the fixed history asks next.\n- **performance_eq.** For any score of the values seen, the sum over the tables is 2^(|ks|−m) times the score's sum over Typicality.courses m (via ConditionalWeights.mass_single).\n- **same_performance** and **mixed_performance** (independent weighted coins) follow from it.\n- **Walls.** revisit_wall shows the non-revisiting premise is needed. dependence_wall: on two dependent tables the adaptive policy finds a true on 2 tables and the fixed order on 1. Over all 8 tables they tie at 6.\n- **ordered_fresh** shows the Fresh premise is met by any history-dependent reordering, so it is not vacuous.\n\n**Narrowings (in the docstring)**\n- Values are Boolean and labels are fair and independent.\n- Policies are deterministic and never ask a key twice.\n- Stochastic policies are mixtures over a coin. UnseenOnAverage.independent_coins does not fit, and the docstring says so beside it.\n- The leaf is credited beside FreeMass.record_half and fair_unread_error (Wolpert 1996).\n\n**Changes from the frozen wording**\n1. Blindness is stated as agreement off k: the critic's form, and unread_bit's premise. The LANES form ∀ h b, E (setLabel h k b) = E h follows from it. The converse was proved only from extensionality of K → Bool. So half_given_unread states the LANES form with extensionality as a premise. Lean's funext rests on Quot.sound, and no core proof without it was found. This is not a falsity, so there is no counterexample.\n2. values_uniform drops the unused Distinct ks premise, which makes it strictly stronger.\n\n**Tests**\n- (e) is computed by rfl. Both the fixed and the adaptive policy show each length-3 sequence on 1 table and each length-2 sequence on 2. Asking key 0 twice shows [true,false] on 0 tables.\n- half_given_blind on 3 keys gives counts 4 and 2.\n- (g) The build is clean.\n\n**Owed**\n- The leaf lands after PL's batch or in the same one.\n- Folding unread_bit's own proof onto half_given_blind follows after both land."
+}

@@ -1,6 +1,7 @@
 import Becoming.SelectionGap
 import Becoming.Exclusion
 import Becoming.Kernel.Enriched
+import Becoming.Unilateral
 
 /-!
 # Training: what a selection over act laws installs
@@ -61,8 +62,10 @@ and states what such a selection can install. No premise enters beyond what each
   (`Training.settled_stays`). Under a bounded reward an improving search rests within the bound
   from every start, so the basin of a start is where its orbit stands then
   (`Training.rested_or_risen`, `Training.comes_to_rest`). A local search over a neighbourhood
-  relation, the search's parameterization (`Training.LocalSearch`), rests exactly where no
-  neighbour is rewarded more (`Training.LocalSearch.rests_iff`), and with every candidate a
+  relation, the search's parameterization (`Training.LocalSearch`), is a better-response rule with
+  one member (`Training.LocalSearch.betterResponse`), so it rests exactly where no neighbour is
+  rewarded more (`Training.LocalSearch.rests_iff`, the one-member case of
+  `Equilibria.rests_iff_equilibrium` in `Becoming.Unilateral`), and with every candidate a
   neighbour exactly where the reward settles (`Training.LocalSearch.rests_iff_settles`): the rests
   a narrower neighbourhood adds are its implicit bias, not the reward's.
 * **Coupling into a condition installs nothing where the rest outruns it.** A reading that is the
@@ -671,14 +674,25 @@ theorem LocalSearch.improving {near : Θ → Θ → Prop} {reward : Θ → Nat} 
     | .inl same => .inl same
     | .inr ⟨_, up⟩ => .inr up
 
-/-- **A local search rests exactly where no neighbour is rewarded more.** -/
+/-- **A local search is a better-response rule with one member**: the member's moves are the
+neighbourhood and its pay is the reward (`Equilibria.BetterResponse`, `Equilibria.byPay`). -/
+theorem LocalSearch.betterResponse {near : Θ → Θ → Prop} {reward : Θ → Nat} {next : Θ → Θ}
+    (search : LocalSearch near reward next) :
+    Equilibria.BetterResponse (fun (_ : Unit) => near) (Equilibria.byPay (fun _ => reward)) next :=
+  ⟨fun θ => match search.1 θ with
+    | .inl same => .inl same
+    | .inr ⟨neighbour, up⟩ => .inr ⟨(), neighbour, up⟩,
+   fun θ θ' ⟨_, neighbour, up⟩ => search.2 θ θ' neighbour up⟩
+
+/-- **A local search rests exactly where no neighbour is rewarded more.** The case of
+`Equilibria.rests_iff_equilibrium` for the one-member rule `LocalSearch.betterResponse`: an
+equilibrium of one member is a candidate no neighbour of which is rewarded more. -/
 theorem LocalSearch.rests_iff {near : Θ → Θ → Prop} {reward : Θ → Nat} {next : Θ → Θ}
     (search : LocalSearch near reward next) {θ : Θ} :
     next θ = θ ↔ ∀ θ', near θ θ' → reward θ' ≤ reward θ :=
-  ⟨fun rests θ' neighbour => Nat.le_of_not_lt fun up => search.2 θ θ' neighbour up rests,
-   fun best => match search.1 θ with
-    | .inl same => same
-    | .inr ⟨neighbour, up⟩ => absurd (best _ neighbour) (Nat.not_le_of_gt up)⟩
+  (Equilibria.rests_iff_equilibrium search.betterResponse).trans
+    ⟨fun eq θ' neighbour => Nat.le_of_not_lt (eq () θ' neighbour),
+     fun best _ θ' neighbour up => Nat.not_le_of_gt up (best θ' neighbour)⟩
 
 /-- **With every candidate a neighbour, a local search rests exactly at what the reward settles
 on.** The rests a narrower neighbourhood adds are the parameterization's, not the reward's. -/
