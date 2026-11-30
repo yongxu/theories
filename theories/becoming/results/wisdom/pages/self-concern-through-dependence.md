@@ -8,9 +8,9 @@
 
 从己地持有，自我关切恰在诸中心彼此位于对方闭包之内处对每个立场都相同；在基底上，消耗者恰在其余者合起来给不出某步需求之处需要某供给者的给予，而汲取超出只从上方供给的层级，需要向其顶层的给予。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 23 | 20 | 5 | 13 | 3 | 6 | 14 | 0 | 0 of 23 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 23 | 20 | 5 | 13 | 3 | 6 | 0 | 14 | 0 | 0 of 23 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

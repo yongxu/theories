@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/division-across-permitted-conditions.md), recorded-checked). For distinct finite lists of formations and conditions with decidable equality and eligibility, a division of whole-number needs exists exactly when every group can reach enough provision to cover its combined need. A passing test constructs a division using only permitted conditions.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

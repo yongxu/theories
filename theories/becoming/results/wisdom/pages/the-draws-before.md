@@ -8,9 +8,9 @@
 
 汲取先取、且无中有给时，高于一切所给的汲取足以使条件落至此流入，离开它需要一次更低的汲取；在保持流入之上一带的同一汲取下，水平由先前之汲取决定。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 0 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

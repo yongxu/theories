@@ -8,9 +8,9 @@
 
 差错只扣留、双方连续两步都出错时，保持相互扣留的一对之律（窗口在内）自此扣留；读自加权进程，第 2k 步仍给出的进程之权至多为 ((p+q)^4)^k 中的 ((p+q)^4 − p^4)^k。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 1 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 2 | 2 | 0 | 0 | 0 | 2 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

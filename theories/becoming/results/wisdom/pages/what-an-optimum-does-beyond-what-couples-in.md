@@ -8,9 +8,9 @@
 
 每个随耦合入者升高的序，其最优恰在没有一个于之外高于另一者的合格结果在耦合入者上不被超过时处于之外最低水平（有余地即如此）；最优恰好打断某个结果所打断的之外依存；升高族即降低之外加损失；保持每个依存恰取余量。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 1 | 0 | 2 | 0 | 0 | 1 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 1 | 1 | 0 | 2 | 0 | 0 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

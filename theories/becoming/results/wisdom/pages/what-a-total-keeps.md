@@ -8,9 +8,9 @@
 
 只读两个坐标之总量的路由律预测，在总量相同的两个状态之一处误差至少为其耦合，保留一个坐标则恢复精确律；转移精确保持总量而隐去一个坐标的损失，总量的任何谓词都察觉不到。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 5 | 2 | 4 | 1 | 2 | 2 | 0 | 0 of 5 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 5 | 2 | 4 | 1 | 2 | 0 | 2 | 0 | 0 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

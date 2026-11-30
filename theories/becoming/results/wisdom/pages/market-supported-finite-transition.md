@@ -8,9 +8,9 @@
 
 一个起点持续 n 步，恰当有某个阶梯在第 n 层容纳它；市场的支持覆盖是必要底线的这样一个阶梯，在最坏份额下恰好，故对每个正状态都有某个 N，初始支持至少 K_N 即使它进入原有保护。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 2 | 0 | 0 | 2 | 0 | 0 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 1 | 2 | 0 | 0 | 0 | 2 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

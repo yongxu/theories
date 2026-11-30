@@ -8,9 +8,9 @@
 
 更新依存于所更新者之处，取尽所给且持续的形成，使任何比水平长一步的窗口中，没有其他形成每步都在取用：以取用为生者终结。联合地在所给之内取用则全都保持；被排除者终结之处，水平仍容纳它。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 6 | 2 | 5 | 1 | 0 | 7 | 0 | 1 of 8 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 6 | 2 | 5 | 1 | 0 | 0 | 7 | 0 | 1 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

@@ -8,9 +8,9 @@
 
 两部分之方案并为一个成对之方案，若每一共同之步投影为各部分之一步、共同之类在各方案所保持之类之上、每一分支上每对动作皆可用，则保持两项守护；每个保持守护之共同方案，其动作皆可用。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 2 | 1 | 3 | 0 | 3 | 0 | 0 | 0 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 2 | 1 | 3 | 0 | 3 | 0 | 0 | 0 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

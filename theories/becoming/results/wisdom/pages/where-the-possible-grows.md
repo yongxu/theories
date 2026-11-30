@@ -8,9 +8,9 @@
 
 相对于所持守者之可能，仅于改变所持守者之步上增长，仅当所持守者无尽地改变时持续扩大。沿一陈述之过程之进程，全部可能无所增，改变自身规则之规则与无顶之规则塔亦然。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 1 | 0 | 0 | 2 | 0 | 2 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 1 | 1 | 0 | 0 | 0 | 2 | 0 | 2 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

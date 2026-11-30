@@ -8,9 +8,9 @@
 
 选择的规则从它所选出的份额单调地读出时，回路锁定：份额与规则不再下降，保持方向的规则之值的改变被吸收，只有改变规则怎样读、或改变选择本身，才离开。没有起点条件则不成立。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 1 | 2 | 0 | 1 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 2 | 3 | 0 | 1 | 0 | 2 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

@@ -8,9 +8,9 @@
 
 把训练读作对动作律的选择，经每个律所生成的进程：它只沿律自身的进程、并在学习者的表示把它们归并所及之处安装律；经奖励，只在其耦合分开之处；在被选定的几个律中，由搜索的起点与邻域决定。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 3 | 0 | 0 | 3 | 0 | 0 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 1 | 3 | 0 | 0 | 0 | 3 | 0 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

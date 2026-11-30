@@ -8,9 +8,9 @@
 
 所需带上限时，水平使形成在所需与上限之间之带内；平衡之下此带两侧皆确切，部分以给予自下开之，以越过上限余地之给予自上阖之。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 12 | 12 | 7 | 10 | 0 | 6 | 9 | 0 | 6 of 15 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 12 | 7 | 10 | 0 | 6 | 0 | 9 | 0 | 6 of 15 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

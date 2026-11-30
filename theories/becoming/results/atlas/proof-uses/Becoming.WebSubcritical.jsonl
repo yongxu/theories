@@ -1,0 +1,44 @@
+{"name": "Becoming.WebSubcritical.Shortest.brecOn", "uses": []}
+{"name": "Becoming.WebSubcritical.Walls.degree_wall", "uses": ["Becoming.WebSubcritical.Walls.spoke_endpoints"]}
+{"name": "Becoming.WebSubcritical.Walls.shared_wall", "uses": []}
+{"name": "Becoming.WebSubcritical.Walls.spoke_endpoints", "uses": ["Becoming.ListTests.mem_map_iff"]}
+{"name": "Becoming.WebSubcritical.backward_length", "uses": ["Becoming.WebSubcritical.joined_length_le", "Becoming.length_map"]}
+{"name": "Becoming.WebSubcritical.backward_mem", "uses": ["Becoming.ListTests.mem_map_of", "Becoming.mem_joinMap"]}
+{"name": "Becoming.WebSubcritical.chain_edge", "uses": ["Becoming.WebSubcritical.chain_end_mem", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.WebSubcritical.chain_end_mem", "uses": []}
+{"name": "Becoming.WebSubcritical.chain_exists", "uses": ["Becoming.ListTests.not_true_iff", "Becoming.ListTests.or_cases", "Becoming.WebEnsembles.exists_of_countTrue", "Becoming.WebEnsembles.kept_reach", "Becoming.WebSubcritical.exact_of_link", "Becoming.bool_of_and_true"]}
+{"name": "Becoming.WebSubcritical.chain_facts", "uses": ["Becoming.ListTests.not_mem_nil", "Becoming.ListTests.not_true_iff", "Becoming.WebEnsembles.reach_gives", "Becoming.WebSubcritical.chain_edge", "Becoming.WebSubcritical.chain_reached", "Becoming.bool_and_true", "Becoming.bool_of_and_true"]}
+{"name": "Becoming.WebSubcritical.chain_link_at", "uses": []}
+{"name": "Becoming.WebSubcritical.chain_reached", "uses": ["Becoming.ListTests.mem_singleton_iff", "Becoming.WebEnsembles.kept_reach", "Becoming.bool_of_and_true", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.WebSubcritical.chain_vertex_at", "uses": []}
+{"name": "Becoming.WebSubcritical.connected_total_bound", "uses": ["Becoming.WebEnsembles.kept_connected", "Becoming.WebSubcritical.reached_total_bound"]}
+{"name": "Becoming.WebSubcritical.covered_mass_le", "uses": ["Becoming.ListTests.any_true_iff", "Becoming.SurvivingDraws.mass_any_le", "Becoming.WebSubcritical.listed_mass_le", "Becoming.mass_mono"]}
+{"name": "Becoming.WebSubcritical.cylinder_eq", "uses": ["Becoming.ConditionalWeights.mass_none", "Becoming.Correlation.mass_succ", "Becoming.Naturals.mul_mul_mul_comm", "Becoming.WebSubcritical.event_mass_congr", "Becoming.WebSubcritical.mem_shift", "Becoming.WebSubcritical.shift_distinct", "Becoming.WebSubcritical.shift_event", "Becoming.WebSubcritical.shift_length", "Becoming.add_mul_split", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.WebSubcritical.cylinder_le", "uses": ["Becoming.ConditionalWeights.mass_congr_mem", "Becoming.ConditionalWeights.mass_none", "Becoming.ListTests.all_mem", "Becoming.ListTests.all_true_iff", "Becoming.ListTests.false_iff_not", "Becoming.Typicality.mem_courses_iff", "Becoming.WebSubcritical.cylinder_eq", "Becoming.WebSubcritical.entry_lt"]}
+{"name": "Becoming.WebSubcritical.different_iff", "uses": ["Becoming.ListTests.contains_false_iff", "Becoming.ListTests.not_true_iff", "Becoming.bool_and_true", "Becoming.bool_of_and_true"]}
+{"name": "Becoming.WebSubcritical.entry_lt", "uses": []}
+{"name": "Becoming.WebSubcritical.event_mass_congr", "uses": ["Becoming.ConditionalWeights.mass_congr"]}
+{"name": "Becoming.WebSubcritical.exact_of_link", "uses": ["Becoming.ListTests.false_iff_not", "Becoming.ListTests.not_true_iff", "Becoming.WebEnsembles.kept_reach", "Becoming.WebEnsembles.reach_gives", "Becoming.bool_and_true"]}
+{"name": "Becoming.WebSubcritical.exists_exactly_of_sourceEvent", "uses": ["Becoming.ListTests.any_true_iff"]}
+{"name": "Becoming.WebSubcritical.first_moment", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.WebSubcritical.weighted_count", "Becoming.total_congr", "Becoming.total_swap"]}
+{"name": "Becoming.WebSubcritical.forward_length", "uses": ["Becoming.WebSubcritical.forward.eq_1", "Becoming.WebSubcritical.joined_length_le", "Becoming.length_map", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.WebSubcritical.forward_mem", "uses": ["Becoming.ListTests.mem_map_of", "Becoming.mem_joinMap"]}
+{"name": "Becoming.WebSubcritical.geometric_remainder", "uses": ["Becoming.add_mul_split", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.WebSubcritical.joined_length_le", "uses": ["Becoming.ListTests.length_append"]}
+{"name": "Becoming.WebSubcritical.keptAt_mass_le", "uses": ["Becoming.ConditionalWeights.mass_none", "Becoming.ListTests.decide_true_iff", "Becoming.WebSubcritical.cylinder_le", "Becoming.WebSubcritical.different_iff", "Becoming.WebSubcritical.event_mass_congr", "Becoming.bool_of_and_true"]}
+{"name": "Becoming.WebSubcritical.keptAt_of_chain", "uses": ["Becoming.ListTests.decide_true_iff", "Becoming.WebSubcritical.chain_facts", "Becoming.WebSubcritical.different_iff", "Becoming.bool_and_true"]}
+{"name": "Becoming.WebSubcritical.kept_chains_moment", "uses": ["Becoming.Loops.total_mul_const", "Becoming.WebSubcritical.cylinder_eq", "Becoming.WebSubcritical.first_moment", "Becoming.mul_assoc_nat", "Becoming.total_const", "Becoming.total_le"]}
+{"name": "Becoming.WebSubcritical.listed_mass_le", "uses": ["Becoming.Loops.total_mul_const", "Becoming.WebSubcritical.keptAt_mass_le", "Becoming.total_const", "Becoming.total_le"]}
+{"name": "Becoming.WebSubcritical.mem_shift", "uses": ["Becoming.ListTests.mem_cons_iff", "Becoming.mem_cons_cases"]}
+{"name": "Becoming.WebSubcritical.reached_mass_step", "uses": ["Becoming.ConditionalWeights.mass_split", "Becoming.WebEnsembles.kept_reach", "Becoming.WebEnsembles.reach_gives", "Becoming.WebSubcritical.event_mass_congr"]}
+{"name": "Becoming.WebSubcritical.reached_total_bound", "uses": ["Becoming.Loops.pow_le_pow_exp", "Becoming.Naturals.mul_right_comm", "Becoming.WebSubcritical.geometric_remainder", "Becoming.WebSubcritical.reached_mass_step", "Becoming.WebSubcritical.shell_mass_le", "Becoming.total_add", "Becoming.total_congr"]}
+{"name": "Becoming.WebSubcritical.shell_count_le", "uses": ["Becoming.GrammarLaws.distinct_keep", "Becoming.GrammarLaws.mem_keep", "Becoming.WebSubcritical.chain_exists", "Becoming.WebSubcritical.forward_mem", "Becoming.WebSubcritical.keptAt_of_chain", "Becoming.length_le_of_matched"]}
+{"name": "Becoming.WebSubcritical.shell_mass_le", "uses": ["Becoming.Naturals.mul_pow_eq", "Becoming.WebSubcritical.first_moment", "Becoming.WebSubcritical.forward_length", "Becoming.WebSubcritical.listed_mass_le", "Becoming.WebSubcritical.shell_count_le", "Becoming.mul_assoc_nat", "Becoming.total_le"]}
+{"name": "Becoming.WebSubcritical.shift_distinct", "uses": ["Becoming.WebSubcritical.mem_shift"]}
+{"name": "Becoming.WebSubcritical.shift_event", "uses": ["Becoming.ListTests.all_mem", "Becoming.ListTests.all_true_iff", "Becoming.ListTests.contains_true_iff", "Becoming.ListTests.or_right", "Becoming.WebSubcritical.mem_shift", "Becoming.bool_and_true", "Becoming.bool_eq_of_iff", "Becoming.bool_of_and_true"]}
+{"name": "Becoming.WebSubcritical.shift_length", "uses": ["Becoming.ListTests.contains_false_iff"]}
+{"name": "Becoming.WebSubcritical.shortest_chain", "uses": ["Becoming.WebSubcritical.chain_exists", "Becoming.WebSubcritical.chain_facts"]}
+{"name": "Becoming.WebSubcritical.sourceEvent_iff", "uses": ["Becoming.ListTests.any_true_iff", "Becoming.WebSubcritical.chain_exists", "Becoming.WebSubcritical.exists_exactly_of_sourceEvent", "Becoming.WebSubcritical.forward_mem"]}
+{"name": "Becoming.WebSubcritical.source_bound", "uses": ["Becoming.Naturals.mul_pow_eq", "Becoming.WebSubcritical.chain_exists", "Becoming.WebSubcritical.covered_mass_le", "Becoming.WebSubcritical.exists_exactly_of_sourceEvent", "Becoming.WebSubcritical.forward_length", "Becoming.WebSubcritical.forward_mem", "Becoming.WebSubcritical.keptAt_of_chain", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.WebSubcritical.target_bound", "uses": ["Becoming.Naturals.mul_pow_eq", "Becoming.WebSubcritical.backward_length", "Becoming.WebSubcritical.backward_mem", "Becoming.WebSubcritical.chain_exists", "Becoming.WebSubcritical.covered_mass_le", "Becoming.WebSubcritical.keptAt_of_chain", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.WebSubcritical.weighted_count", "uses": []}

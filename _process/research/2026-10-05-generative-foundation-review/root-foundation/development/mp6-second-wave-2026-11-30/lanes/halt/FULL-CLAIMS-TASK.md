@@ -1,0 +1,9 @@
+One more task for lane `halt`: landed records at their whole claims. Read tmp/mp-wave2-2026-11-30/FULL-CLAIMS.md first (what changed today, what "the whole claim" means, the rules) and follow it. No Lean change and no build.
+
+Your lane's `landed-record-edits.json` already edits these landed records of rows MP2 and MP4: `sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead` and `sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms`. For each of them, in that same file:
+1. Write `statement.en` out at its whole claim: every premise of every theorem the record's laws name, read from the Lean as it stands in the worktree (binders and hypotheses), led by what holds. The current statements were cut to fit 300 characters.
+2. Read each of the record's `laws` and `hypotheses` against the declarations it names and complete any that drops a premise.
+3. Bring `validation_scope.en` to what is now true (no cap), and `next_delta.en` to what is still open after this row.
+4. One history note per record for this completion (merge it with the history entry your file already adds for that record).
+Each field of a record is edited once: where the file already has an edit to a field you now rewrite (a `validation_scope` phrase, a `next_delta`), replace that edit. Keep every other edit. Every `old` value is the record's current value in the worktree, exactly. (The edits on `readings-within-what-they-read` are another row's record: leave them as they are.)
+Then write `tmp/mp-wave2-2026-11-30/lanes/halt/FULL-CLAIMS.md`: for each record, the old statement, the new statement, the premises that were missing with the Lean declaration each comes from, and what you changed in laws, hypotheses, scope and next step. Give its text as your final answer. The lane's reader, who did not write these, reads them next.

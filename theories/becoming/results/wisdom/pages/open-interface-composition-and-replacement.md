@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/open-interface-composition-and-replacement.md), recorded-checked). Port-split OpenComponents with InterfaceContracts compose via associative gluing and boundary hiding while preserving closed Viability kernels; ContractRefines and ReconfigProcess certify heterogeneous live replacement, while SlackDist max/sum lift product LaxSims.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 2 | 0 | 1 | 2 | 0 | 3 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 1 | 2 | 0 | 1 | 0 | 2 | 0 | 3 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

@@ -30,7 +30,7 @@
 
 - Showing an architecture is internally consistent in Lean never shows that any actual AI training pipeline, exchange, or institution satisfies WholeArchitecture's alarm, cap_within, or G_rises premises (Rule 2 recognition boundary).
 - Purely dynamical invariants leave unrestricted ethical significance unforced: wholeArchitecture_cannot_entail_unrestricted holds unconditionally for WholeArchitectureViableProp on any WholeArchitecture, while generic masterSpine_cannot_entail_unrestricted holds for any MasterLaw satisfied by some witness d (holds : MasterLaw d).
-- **Counterexample:** full_obstruction_and_sharpness_panorama and AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy exhibit exact finite witnesses failing whenever silence summation, monotonicity, causal non-leakage, cadence slack, or reciprocal gating is dropped. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean)
+- **Counterexample:** full_obstruction_and_sharpness_panorama and AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy exhibit exact finite witnesses failing when silence summation, monotonicity, causal non-leakage, cadence slack, or reciprocal gating is dropped. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean)
 - **Counterexample:** WholeBecomingWitness.wWideKids_below shows that whenever substrate stock falls below threshold 8, the wide lineage produces [] (0 offspring), replacing the former trivial Unit witness. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MasterSpine.lean)
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision. · The model omits relations; what it omits it neither shows nor rules out.
@@ -57,7 +57,7 @@ Reading: serves as the single top-level culmination of the 0-axiom Init core, jo
 <a id="dependencies--依赖"></a>
 ### Dependencies
 
-- **formal-reuse**: [master-alignment-spine-and-sharpness](master-alignment-spine-and-sharpness.md). Incorporates AlignmentSpine master_alignment_dichotomy and CE01-CE15 sharpness counter-models.
+- **formal-reuse**: [master-alignment-spine-and-sharpness](master-alignment-spine-and-sharpness.md). Incorporates AlignmentSpine master_alignment_dichotomy and the eleven counter-models (CE01a, CE01b, CE02-CE04, CE05b, CE08a, CE08b, CE09, CE10, CE14), each a failure mode of a premise the spine's theorems take, read directly from their witnesses: witnesses of separate failure modes, not premise-by-premise necessity on one fixed implication.
 - **formal-reuse**: [open-interface-composition-and-replacement](open-interface-composition-and-replacement.md). Uses OpenComposition compose, hide, closedProcess viability, and replace_right_viable.
 - **formal-reuse**: [polynomial-dynamic-interfaces-and-coupled-laxity](polynomial-dynamic-interfaces-and-coupled-laxity.md). Lifts uniform PolyComponent contracts to OpenComposition and applies coupled_closed_lax_kernel.
 - **formal-reuse**: [interventional-causal-abstraction-and-goodhart](interventional-causal-abstraction-and-goodhart.md). Instantiates exactCausal_exists_iff_causalGoAlike and lifts CausalImage onto the grammar.
@@ -88,6 +88,7 @@ Aliases: —
 
 - 24 November 2026 (Wave U5): added Becoming.MasterSpine (L2 direct, 0 axioms) integrating all U1-U4 pillars, all 5 shared_laws families, U1-U4 sharpness obstructions, K6 ethics firewall, and constructive WholeBecomingWitness. AI-written.
 - 25 November 2026 (core-surgery-2026-11-25): compressed WholeArchitecture from 214 to 136 fields via EndogenousOrder sub-structures and type_of% panoramas (-1,147L), de-stubbed WholeBecomingWitness.reproduces_when_viable onto substrate-gated wWideKids + wWideKids_below, added WholeArchitectureViableProp-specialized firewall wholeArchitecture_cannot_entail_unrestricted while keeping masterSpine_cannot_entail_unrestricted generic (196 declarations, 63 theorems, receipt 20261125T134442.125070Z). AI-written.
+- 30 November 2026 (row NPF, at Ren's word "continue and finish elegantly"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): AlignmentSpine's master_sharpness_suite_complete, which only projected named witnesses, is retired, and the panorama's AlignmentPanoramaProp now reads the eleven counter-models, their companions and the spine's firewall directly with type_of%; the dependency on master-alignment-spine-and-sharpness names eleven counter-models of separate failure modes, not CE01-CE15. The dependency says eleven counter-models, each a failure mode of a premise the spine's theorems take, in place of 'hypothesis-dropping', since CE14 drops no premise. AI-written.
 
 </details>
 

@@ -1,0 +1,36 @@
+{
+ "row": "MP6",
+ "lane": "web",
+ "made": "30 November 2026",
+ "what": "Narrow one scope item of row MP's landed record rising-events-hold-together, which this lane answers in part. That record is another row's: these edits are offered to its owner, not applied by this lane.",
+ "apply_after": "the installation of this lane's record reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree, which the new item names. The old values are those in the worktree claude/mp6-second-wave-20261130.",
+ "edits": [
+  {
+   "n": 1,
+   "file": "theories/becoming/results/records/rising-events-hold-together.json",
+   "record": "rising-events-hold-together",
+   "path": [
+    "does_not_show",
+    3,
+    "en"
+   ],
+   "op": "replace",
+   "old": "No threshold for a whole web, giant component, critical kept share, narrowing window of every symmetric monotone property or limit in the number of steps is stated; the window is for one formation.",
+   "new": "The tolerance window concerns one formation. A threshold for a whole web, a giant component, a critical kept share, a narrowing window for every symmetric monotone property and infinite-step limits remain open. The companion reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree treats threshold-one reach under common product weights p:q with one link up to reversal per position. At in-degree at most Δ, its fixed-target first-arrival upper bound decays geometrically when Δp<p+q. Under the same weighting and single-link premise, covering out-lists of length at most Δ, a list of S entries containing every start, and Δp<p+q, its expected number reached in a repetition-free formation list at any time is at most S(p+q)/(p+q−Δp).",
+   "why": "Credit the companion for the finite upper bounds while preserving the landed record’s scope."
+  },
+  {
+   "n": 2,
+   "file": "theories/becoming/results/records/rising-events-hold-together.json",
+   "record": "rising-events-hold-together",
+   "path": [
+    "history"
+   ],
+   "op": "append",
+   "new": {
+    "en": "30 November 2026, row MP6 web. The scope item now points to the fixed-target first-arrival and summed reach estimates in reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree. The companion uses kept_reach, reach_gives and kept_connected from this record. Offered to the record’s owner."
+   },
+   "why": "Each edit of a landed record gets one history entry."
+  }
+ ]
+}
