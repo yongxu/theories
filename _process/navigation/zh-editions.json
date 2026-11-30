@@ -15,21 +15,22 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-30",
-   "english": "e1ea9c47b3c3b845c69608d10ff144405ac500b805db039878020ada87cbbcd4",
-   "chinese": "fd26d69c915c1e2376b771d264cca1b2fe8c593303901d2d31821f2572401b52",
-   "english_commit": "5791b48e1e"
+   "english": "0d900675a421ca9ec0c5841800e250de783c4ca07013e971fd4f233842a2d724",
+   "chinese": "ad26620bf30678cb8969f9e2af42df30a652aa3c40733b75b85c2a4b871013b3",
+   "english_commit": "23ccb01586"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "68535f0c23185c99af4b233cb9ef36c34bd4f0b5a4f88d07c93e0ccdb53701ec",
-   "chinese": "bb6a0f8fd5de054d242bdbb0750676f981d4f0d7d7d27c0d31881fd4636b5c32",
-   "english_commit": "5791b48e1e"
+   "english": "ff2495380b969a4ee2fa1e723e9a722aa9818ca2fd2bf731fcf1d323cdcf9562",
+   "chinese": "53fae52c04b0de100cf9957a1cc85bfd17c26ce2eb2080cb74c44c87813a7fc7",
+   "english_commit": "a0b874163f",
+   "unchanged": "the English states its computed reading time, 23 to 31 minutes; the Chinese edition states its own"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
-   "english": "65ed5860108712456eee23c9baa633d53a88a010c27586c9467b0c41ca8ce07b",
-   "chinese": "cdea65203b519e763734fd6932e2e510c134c0e9f427643366cae36f203d531c",
-   "english_commit": "5791b48e1e"
+   "english": "d30ec7b32cd9dbefe37c97d09e3454c42fc01b34468a0cae81e7efbd721705d6",
+   "chinese": "c1b2bb709baeca3617560938756120c4adb6d0801099cf3c1711fe6893187c65",
+   "english_commit": "23ccb01586"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-11-30",

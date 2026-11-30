@@ -14,9 +14,9 @@
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 2. The cleared assessment exceeds the retained assessment exactly when some positive-rate liability is requested in at least two periods. (`Becoming.NamesLostInATotal.strict_excess_iff_recurrence`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-3. Starting with empty receipts and clearing them between periods, each registry entry contributes its rate once per period containing that name. (`Becoming.NamesLostInATotal.cleared_charges`)
+3. Starting with empty receipts and clearing them between periods, each registry entry contributes its rate once per period containing that name. (`Becoming.NamesLostInATotal.cleared_adds_per_period`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-4. Starting with any list of receipts and retaining them, each registry entry contributes its rate once if requested anywhere in the stream and absent from the initial receipts, and zero otherwise. (`Becoming.NamesLostInATotal.retained_charges`)
+4. Starting with any list of receipts and retaining them, each registry entry contributes its rate once if requested anywhere in the stream and absent from the initial receipts, and zero otherwise. (`Becoming.NamesLostInATotal.retained_adds_once`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 5. A name has a positive period count exactly when it occurs in the full request stream. (`Becoming.NamesLostInATotal.periodCount_pos_iff`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
@@ -82,7 +82,7 @@ Reading. In Huang Zongxi’s 明夷待訪錄·田制三, the Song levies 丁身�
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [NamesLostInATotal.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NamesLostInATotal.lean) | `Becoming.NamesLostInATotal.cleared_charges`, `Becoming.NamesLostInATotal.cleared_eq_retained_add_repeats`, `Becoming.NamesLostInATotal.periodCount_pos_iff`, `Becoming.NamesLostInATotal.retained_charges`, `Becoming.NamesLostInATotal.retained_single_request`, `Becoming.NamesLostInATotal.retained_two_requests`, `Becoming.NamesLostInATotal.retaining_eq_single_period`, `Becoming.NamesLostInATotal.strict_excess_iff_recurrence`, `Becoming.NamesLostInATotal.total_cannot_decide_receipt`, `Becoming.NamesLostInATotal.total_update_cannot_match_both`, `Becoming.NamesLostInATotal.two_renewals_add_two`, `Becoming.NamesLostInATotal.within_period_repeat_adds_no_excess`, `Becoming.NamesLostInATotal.zero_rate_recurrence` |
+| proof | [NamesLostInATotal.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NamesLostInATotal.lean) | `Becoming.NamesLostInATotal.cleared_adds_per_period`, `Becoming.NamesLostInATotal.cleared_eq_retained_add_repeats`, `Becoming.NamesLostInATotal.periodCount_pos_iff`, `Becoming.NamesLostInATotal.retained_adds_once`, `Becoming.NamesLostInATotal.retained_single_request`, `Becoming.NamesLostInATotal.retained_two_requests`, `Becoming.NamesLostInATotal.retaining_eq_single_period`, `Becoming.NamesLostInATotal.strict_excess_iff_recurrence`, `Becoming.NamesLostInATotal.total_cannot_decide_receipt`, `Becoming.NamesLostInATotal.total_update_cannot_match_both`, `Becoming.NamesLostInATotal.two_renewals_add_two`, `Becoming.NamesLostInATotal.within_period_repeat_adds_no_excess`, `Becoming.NamesLostInATotal.zero_rate_recurrence` |
 | proof | [Modal.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `Becoming.Kernel.Modal.exactSummary_iff_fibers` |
 | proof | [Prelude.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean) | `Becoming.total_congr`, `Becoming.total_pos` |
 | proof | [Flow.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean) | `Becoming.total_add`, `Becoming.total_pos_of_mem` |
@@ -99,6 +99,7 @@ Aliases: `Becoming.NamesLostInATotal.cleared_eq_retained_add_repeats`, `Becoming
 - Becoming.NamesLostInATotal.total_cannot_decide_receipt calls Becoming.Kernel.Modal.exactSummary_iff_fibers on the two singleton histories at line 210. Becoming.NamesLostInATotal.total_update_cannot_match_both applies the receipt result at line 223. The record what-a-total-keeps supplies the family and chapter home. Its transfer theorem is an analogy.
 - Becoming.NamesLostInATotal.cleared_eq_retained_add_repeats uses Becoming.total_congr from shared-laws-on-the-grammar and Becoming.total_add. Becoming.NamesLostInATotal.strict_excess_iff_recurrence uses Becoming.total_pos and Becoming.total_pos_of_mem to pass between a positive excess and one positive repeated charge.
 - 30 November 2026 (train TR-30B, row WT): installed from lean/L4/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written.
+- 30 November 2026 (row WT, for the next train): three names renamed at what they state, without a word of exchange (`newCharge` → `addedRate`, `cleared_charges` → `cleared_adds_per_period`, `retained_charges` → `retained_adds_once`); statements unchanged. AI-written.
 
 </details>
 

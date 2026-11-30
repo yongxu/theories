@@ -73,7 +73,7 @@ Formalizes non-possessive support between reserves (read with the text 《我想
 - related, not a proved adapter: [generative-viability-core](generative-viability-core.md). Upgrades strictNonDrainGate to the symmetric vulnerability-tolerant careFieldGate and extends Tier B #21 GenerativeViability to non-possessive dyadic and collective care dynamics.
 - related, not a proved adapter: [alignment-direction-under-widening](alignment-direction-under-widening.md). Maps non-possessive love structurally beside the conditional widening direction while preserving evaluative independence across not_entails.
 
-**Used by:** [concern-emergence-and-open-ontology-phases](concern-emergence-and-open-ontology-phases.md)
+**Used by:** [open-concern](open-concern.md)
 
 <a id="sources--来源"></a>
 ### Sources

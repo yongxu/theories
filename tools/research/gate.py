@@ -11,7 +11,8 @@ a stale one stops the gate, and neither lets a change past a check that reads it
 the render included (`gate.py hold`), take one of a few slots shared by every worktree of the repository; a slot
 is a lock the kernel frees when its holder dies. The gate's own heavy checks are single processes, so they take
 slots of a second kind and do not queue behind a Lean run; a run does GATE_JOBS checks at once, and a check that
-fails beside others is run again alone before it counts.
+fails beside others is run again alone before it counts. Before taking a slot a run looks at what the machine
+has left, its free disk and the swap in use, and waits where that is short (GATE_HEADROOM=off runs anyway).
 
 What writes (the core run, the render) runs before the gate and is committed; the strict check then fails on a
 page a render would change or a record bound to Lean bytes no receipt covers, and no cache here or in the
@@ -25,7 +26,8 @@ usage (from a clean worktree of the merged commit, never the shared checkout):
   python3 -B tools/research/gate.py run [--base main] [--full [--fresh]] [--only NAME ...] [--train BRANCH ...]
   python3 -B tools/research/gate.py hold -- COMMAND ...   run a heavy command in a slot (the core run, the render)
 settings: GATE_JOBS (checks one run does at once, 4), GATE_CHECK_SLOTS (heavy checks at once across worktrees, 4),
-GATE_SLOTS (runs held by `hold` at once, 2).
+GATE_SLOTS (runs held by `hold` at once, 2); GATE_MIN_FREE_DISK_GB (10), GATE_MAX_SWAP_GB (24), GATE_HEADROOM_WAIT
+(seconds a run waits for headroom before it is refused, 900), GATE_HEADROOM=off (no look at headroom).
   python3 -B tools/research/gate.py restated [--base main]
   python3 -B tools/research/gate.py status
 """
@@ -46,6 +48,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -401,8 +404,12 @@ CHECKS: tuple[Check, ...] = (
            'tools/research/wisdom.py', 'tools/research/stores.py'), added=True,
           note="row WS's wisdom store: passes, ids unique across passes, links resolving, stored texts verbatim by their "
                'named decoder, languages and scripts against the ISO tables; seconds'),
-    Check('board', (*PY, 'tools/research/gate.py', 'board'), (BOARD,),
-          note='the board parses, its Queue line loses nothing but the head clause, it does not shrink sharply'),
+    # Before row NS's cut-over the board is one tracked page; after it, files under _process/board/ and an untracked
+    # view (tools/research/board.py). Both reads are optional, so neither state is a stale rule.
+    Check('board', (*PY, 'tools/research/gate.py', 'board'), ('?' + BOARD, '?_process/board/**'),
+          note='the board: its files parse and assemble into the page; a row leaves only to closed/, a clause is never '
+               'deleted and a landed one never changes; each commit changes only its own row; before the cut-over, '
+               'the one page and its Queue line'),
     Check('frozen', (*PY, 'tools/research/gate.py', 'frozen'), (), derived='frozen_paths',
           note='every frozen file is the bytes its manifest names; nothing a pin froze has changed'),
     Check('receipt', (*PY, 'tools/research/gate.py', 'receipt'), (LEAN + '/**',),
@@ -623,7 +630,7 @@ def plan(base='main', checks=CHECKS, train=()) -> dict:
     before = [{'step': s.name, 'command': s.command, 'note': s.note} for s in STEPS
               if ((s.follows in selected) if s.follows else any(matches(p, s.reads) or not placed(p) for _, p in changed))
               or (s.when and globals()[s.when](start, changed))]
-    board_only = bool(changed) and all(p == BOARD for _, p in changed)
+    board_only = bool(changed) and all(p == BOARD or p.startswith('_process/board/') for _, p in changed)
     return {'base': base, 'changed': len(changed), 'unplaced': [p for _, p in changed if not placed(p)][:20],
             'board_only': board_only, 'stale_rules': stale_rules(checks), 'before_the_gate': before,
             'selected': selected, 'skipped': [c.name for c in checks if c.name not in selected],
@@ -730,6 +737,71 @@ def jobs_count() -> int:
     return _count('GATE_JOBS', 4)
 
 
+# --- headroom ---------------------------------------------------------------------------------------------------
+# On 30 November 2026 the machine stopped while heavy runs went on: its memory was full, the swap files had taken
+# the free disk, and the load average showed neither. So a run looks at both before it takes a slot. Free disk is
+# the early sign (swap grows into it); swap in use is read where the system tells it (`sysctl vm.swapusage`, macOS)
+# and is not judged where it does not.
+
+def _number(variable: str, default: float) -> float:
+    try:
+        return float(os.environ.get(variable, default))
+    except ValueError:
+        return default
+
+
+def headroom() -> dict:
+    """What the machine has left, read now: free disk on the repository's volume and swap in use, in GiB; None for
+    one that cannot be read."""
+    try:
+        free = round(shutil.disk_usage(ROOT).free / 2**30, 1)
+    except OSError:
+        free = None
+    swap = None
+    try:
+        said = subprocess.run(['sysctl', '-n', 'vm.swapusage'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                              text=True, timeout=10).stdout
+        found = re.search(r'used = ([0-9.]+)([MG])', said)
+        if found:
+            swap = round(float(found.group(1)) / (1024 if found.group(2) == 'M' else 1), 1)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return {'free_disk_gb': free, 'swap_used_gb': swap}
+
+
+def short_of(room: dict | None = None) -> list[str]:
+    """Why a heavy run should not start now, or [] where it may."""
+    if os.environ.get('GATE_HEADROOM', '').strip().lower() == 'off':
+        return []
+    room = headroom() if room is None else room
+    out = []
+    least, most = _number('GATE_MIN_FREE_DISK_GB', 10.0), _number('GATE_MAX_SWAP_GB', 24.0)
+    if room.get('free_disk_gb') is not None and room['free_disk_gb'] < least:
+        out.append(f'free disk {room["free_disk_gb"]} GiB is under {least:g}')
+    if room.get('swap_used_gb') is not None and room['swap_used_gb'] > most:
+        out.append(f'swap in use {room["swap_used_gb"]} GiB is over {most:g}')
+    return out
+
+
+def await_headroom(label: str, wait: float):
+    """Wait while the machine is short of headroom, saying so once a minute, and refuse the run if it still is after
+    GATE_HEADROOM_WAIT seconds: a heavy run started then makes the shortage worse for every session."""
+    limit = _number('GATE_HEADROOM_WAIT', 900.0)
+    start, said = time.monotonic(), None
+    while True:
+        short = short_of()
+        if not short:
+            return
+        waited = time.monotonic() - start
+        if waited >= limit:
+            raise ValueError(f'no headroom for {label}: {"; ".join(short)}. Stop heavy runs and free memory or disk '
+                             '(memory_pressure, sysctl vm.swapusage, df -h), or set GATE_HEADROOM=off to run anyway')
+        if said is None or waited - said >= 60:
+            print(f'gate: waiting for headroom for {label}: {"; ".join(short)} (gate.py status)', file=sys.stderr, flush=True)
+            said = waited
+        time.sleep(min(max(wait, 0.01), max(limit - waited, 0.01)))
+
+
 def holders() -> list[dict]:
     """What holds each slot now, of either kind. A lock whose holder died is free: the kernel releases it."""
     d = state_dir() / 'slots'
@@ -752,10 +824,11 @@ def holders() -> list[dict]:
 def slot(label: str, wait=None, kind='run'):
     """One of the slots of a kind, held while the body runs; a run identical to one held now (same tree, same
     command) is refused rather than started twice. A taker that finds none free looks again every `wait` seconds:
-    ten for a run, two for a check, which ends sooner."""
+    ten for a run, two for a check, which ends sooner. It first waits for the machine's headroom (`await_headroom`)."""
     d = state_dir() / 'slots'
     d.mkdir(exist_ok=True)
     wait = (10.0 if kind == 'run' else 2.0) if wait is None else wait
+    await_headroom(label, wait)
     prefix, count = SLOTS[kind][0], slot_count(kind)
     me = {'pid': os.getpid(), 'run': label, 'kind': kind, 'root': str(ROOT), 'tree': tree()}
     waited, said = 0.0, -60.0
@@ -1516,8 +1589,9 @@ def push(tip='HEAD', base=None) -> tuple[int, dict]:
 def status() -> dict:
     d = state_dir()
     kept = {p.name: len(list(p.glob('*.json'))) for p in sorted((d / 'passes').glob('*'))} if (d / 'passes').is_dir() else {}
+    room = headroom()
     return {'slots': slot_count(), 'check_slots': slot_count('check'), 'jobs': jobs_count(), 'held': holders(),
-            'passes_kept': kept, 'dir': str(d)}
+            'headroom': {**room, 'short': short_of(room)}, 'passes_kept': kept, 'dir': str(d)}
 
 
 def main(argv=None):
@@ -1557,7 +1631,8 @@ def main(argv=None):
     elif args.command == 'restated':
         result, code = restated(args.base), 0
     elif args.command == 'board':
-        result = board_check(args.base)
+        from tools.research import board
+        result = board.check(args.base) if board.Files(ROOT, 'HEAD').exists() else board_check(args.base)
         code = 1 if result['errors'] else 0
     elif args.command == 'frozen':
         result = frozen_check(args.base, args.all)

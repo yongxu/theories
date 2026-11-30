@@ -34,6 +34,16 @@
 {"name": "Becoming.PolyComposition.OpenSubLaxSim.step_excursion", "uses": []}
 {"name": "Becoming.PolyComposition.OpenSubLaxSim.β_ge_left", "uses": []}
 {"name": "Becoming.PolyComposition.OpenSubLaxSim.β_mono", "uses": []}
+{"name": "Becoming.PolyComposition.OpenSubPathSim.drawMod_mono", "uses": []}
+{"name": "Becoming.PolyComposition.OpenSubPathSim.draw_lip", "uses": []}
+{"name": "Becoming.PolyComposition.OpenSubPathSim.epoch_proj", "uses": []}
+{"name": "Becoming.PolyComposition.OpenSubPathSim.epoch_step", "uses": []}
+{"name": "Becoming.PolyComposition.OpenSubPathSim.gain_mono", "uses": []}
+{"name": "Becoming.PolyComposition.OpenSubPathSim.path_step", "uses": []}
+{"name": "Becoming.PolyComposition.OpenSubPathSim.path_zero", "uses": []}
+{"name": "Becoming.PolyComposition.OpenSubPathSim.sim_block", "uses": []}
+{"name": "Becoming.PolyComposition.OpenSubPathSim.β_ge_left", "uses": []}
+{"name": "Becoming.PolyComposition.OpenSubPathSim.β_mono", "uses": []}
 {"name": "Becoming.PolyComposition.SelfBlindingDichotomyWitness.G_sb_rises", "uses": []}
 {"name": "Becoming.PolyComposition.SelfBlindingDichotomyWitness.SBMode.ofNat_ctorIdx", "uses": []}
 {"name": "Becoming.PolyComposition.SelfBlindingDichotomyWitness.anchored_admits_selfWiden", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.PolyComposition.SelfBlindingDichotomyWitness.G_sb_rises", "Becoming.PolyComposition.SelfBlindingDichotomyWitness.sbAdmit_sound", "Becoming.PolyComposition.SelfBlindingDichotomyWitness.sbInit_anchored", "Becoming.PolyComposition.SelfBlindingDichotomyWitness.sbModeRefines", "Becoming.PolyComposition.monotone_selfWidening_viable"]}
@@ -53,11 +63,23 @@
 {"name": "Becoming.PolyComposition.SubstrateLaxSim.step_excursion", "uses": []}
 {"name": "Becoming.PolyComposition.SubstrateLaxSim.β_ge_left", "uses": []}
 {"name": "Becoming.PolyComposition.SubstrateLaxSim.β_mono", "uses": []}
+{"name": "Becoming.PolyComposition.SubstratePathSim.epoch_proj", "uses": []}
+{"name": "Becoming.PolyComposition.SubstratePathSim.epoch_step", "uses": []}
+{"name": "Becoming.PolyComposition.SubstratePathSim.gain_mono", "uses": []}
+{"name": "Becoming.PolyComposition.SubstratePathSim.path_step", "uses": []}
+{"name": "Becoming.PolyComposition.SubstratePathSim.path_zero", "uses": []}
+{"name": "Becoming.PolyComposition.SubstratePathSim.sim_block", "uses": []}
+{"name": "Becoming.PolyComposition.SubstratePathSim.β_ge_left", "uses": []}
+{"name": "Becoming.PolyComposition.SubstratePathSim.β_mono", "uses": []}
 {"name": "Becoming.PolyComposition.add_div_le_nat", "uses": ["Becoming.CoreHelpers.div_mod_decomp", "Becoming.CoreHelpers.div_mul_add_rem", "Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.sub_le_of_le_add", "Becoming.add_mul_split"]}
 {"name": "Becoming.PolyComposition.closeOneStepGain_mono", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le", "Becoming.PolyComposition.OpenSubLaxSim.drawMod_mono", "Becoming.PolyComposition.OpenSubLaxSim.β_mono", "Becoming.PolyComposition.SubstrateLaxSim.β_mono"]}
-{"name": "Becoming.PolyComposition.closed_excursion_bound", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le", "Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.not_mem_nil", "Becoming.Naturals.succ_ne_zero", "Becoming.OpenComposition.InterfaceContract.cert", "Becoming.PolyComposition.OpenSubLaxSim.drawMod_mono", "Becoming.PolyComposition.OpenSubLaxSim.draw_lip", "Becoming.PolyComposition.OpenSubLaxSim.epoch_step", "Becoming.PolyComposition.OpenSubLaxSim.step_excursion", "Becoming.PolyComposition.SubstrateLaxSim.epoch_step", "Becoming.PolyComposition.SubstrateLaxSim.step_excursion", "Becoming.PolyComposition.le_closeOneStepGain", "Becoming.PolyComposition.le_iterMap_of_le", "Becoming.Viability.Certificate.closed"]}
+{"name": "Becoming.PolyComposition.closePathStepGain_mono", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le", "Becoming.PolyComposition.OpenSubPathSim.drawMod_mono", "Becoming.PolyComposition.OpenSubPathSim.β_mono", "Becoming.PolyComposition.SubstratePathSim.β_mono"]}
+{"name": "Becoming.PolyComposition.closed_excursion_bound", "uses": ["Becoming.PolyComposition.closed_path_excursion_bound", "Becoming.SlackDist.refl"]}
 {"name": "Becoming.PolyComposition.closed_lax_kernel", "uses": ["Becoming.OpenComposition.InterfaceContract.cert", "Becoming.PolyComposition.closed_lax_kernel_with", "Becoming.Viability.Certificate.within"]}
-{"name": "Becoming.PolyComposition.closed_lax_kernel_with", "uses": ["Becoming.OpenComposition.InterfaceContract.init_in", "Becoming.PolyComposition.laxSim_trace_epoch", "Becoming.lax_kernel_of_certificate"]}
+{"name": "Becoming.PolyComposition.closed_lax_kernel_with", "uses": ["Becoming.PolyComposition.closed_path_lax_kernel_with", "Becoming.SlackDist.refl"]}
+{"name": "Becoming.PolyComposition.closed_path_excursion_bound", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMax_le", "Becoming.ListTests.mem_cons_iff", "Becoming.ListTests.not_mem_nil", "Becoming.Naturals.succ_ne_zero", "Becoming.OpenComposition.InterfaceContract.cert", "Becoming.PolyComposition.OpenSubPathSim.drawMod_mono", "Becoming.PolyComposition.OpenSubPathSim.draw_lip", "Becoming.PolyComposition.OpenSubPathSim.epoch_step", "Becoming.PolyComposition.OpenSubPathSim.path_step", "Becoming.PolyComposition.SubstratePathSim.epoch_step", "Becoming.PolyComposition.SubstratePathSim.path_step", "Becoming.PolyComposition.le_closePathStepGain", "Becoming.PolyComposition.le_iterMap_of_le", "Becoming.SlackDist.tri", "Becoming.Viability.Certificate.closed"]}
+{"name": "Becoming.PolyComposition.closed_path_lax_kernel", "uses": ["Becoming.OpenComposition.InterfaceContract.cert", "Becoming.PolyComposition.closed_path_lax_kernel_with", "Becoming.Viability.Certificate.within"]}
+{"name": "Becoming.PolyComposition.closed_path_lax_kernel_with", "uses": ["Becoming.OpenComposition.InterfaceContract.init_in", "Becoming.PathLaxSim.epoch_step", "Becoming.PolyComposition.OpenSubPathSim.epoch_proj", "Becoming.PolyComposition.SubstratePathSim.epoch_proj", "Becoming.Viability.Certificate.closed", "Becoming.Viability.epochTrace", "Becoming.path_lax_kernel_of_certificate"]}
 {"name": "Becoming.PolyComposition.const_add_sub", "uses": []}
 {"name": "Becoming.PolyComposition.coupled_closed_lax_kernel", "uses": ["Becoming.PolyComposition.closed_lax_kernel"]}
 {"name": "Becoming.PolyComposition.distNat_add_le", "uses": ["Becoming.distNat_add_le"]}
@@ -72,6 +94,7 @@
 {"name": "Becoming.PolyComposition.iterMap_le_of_steps_le", "uses": ["Becoming.PolyComposition.le_iterMap_of_le"]}
 {"name": "Becoming.PolyComposition.laxSim_trace_epoch", "uses": ["Becoming.LaxSim.epoch_trace"]}
 {"name": "Becoming.PolyComposition.le_closeOneStepGain", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.PolyComposition.SubstrateLaxSim.β_ge_left"]}
+{"name": "Becoming.PolyComposition.le_closePathStepGain", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.PolyComposition.SubstratePathSim.β_ge_left"]}
 {"name": "Becoming.PolyComposition.le_iterMap_of_le", "uses": []}
 {"name": "Becoming.PolyComposition.natMax_sub_le", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.Naturals.sub_antitone"]}
 {"name": "Becoming.PolyComposition.natMin_sub_le", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.CoreHelpers.le_natMax_right", "Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right", "Becoming.CoreHelpers.natMin_le_left", "Becoming.CoreHelpers.natMin_le_right"]}

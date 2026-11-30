@@ -249,7 +249,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CircleAggregation.lean",
       "role": "proof",
-      "sha256": "a71139f8e619e99e1e3c1b71d473b75dea1beb349698170a9d10bbb6c9cd706f",
+      "sha256": "98662f06c72b4b2986dee7a7026b9b3d507747f7c70bd005af3d0a2d84045be8",
       "declarations": [
         "Becoming.CircleAggregation.next",
         "Becoming.CircleAggregation.Near",
@@ -338,7 +338,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c2cc742b67f53c604c2d38c4af7bd1d628ac6d7ad09e88f6350f326a4bc3b29c",
+      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
       "declarations": []
     }
   ],
