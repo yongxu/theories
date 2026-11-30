@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 1 | 4 | 0 | 1 | 3 | 0 | 3 of 4 |
+| 3 | 3 | 1 | 3 | 0 | 1 | 2 | 0 | 3 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -40,11 +40,3 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, Claude (row DT), working rendering): <span lang="eng">The noble person keeps the mean; the petty person goes against it. The noble person&#x27;s mean is being timely in the mean; the petty person&#x27;s is having no restraint.</span>
   - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 时中. — Step 2: 时中, the mean that moves with the time, is part of the law that an act must move with the course (late_reading_margin_iff, a case of ReadingAge's drift-times-age law). What remains is a contrast of bearers and virtue: the gentleman keeps the mean in time, the petty man is without restraint. Step 3: adds, denies nothing: divergence. Earlier marked scope, as the second reader judged. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). Cases named on 30 Nov after train TR-30B installed row DT's records (main 93b628111): the records holding the theme paragraph's law the link was read against; relation unchanged. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
   - **checked** by a second reader
-
-#### chinese/daoist/laozi
-
-- <span lang="lzh-Hans">为学日益，为道日损。损之又损，以至于无为。无为而无不为。</span>  
-  《老子》, 四十八章, c. 4th c. BCE; stored, verbatim; saying `s-chinese-laozi-48-weidao-risun`, independent line 5
-  - rendering (eng, Claude (row DT), working rendering): <span lang="eng">In learning, one adds daily; in the Way, one subtracts daily. Subtract and subtract again, until there is no forcing; with no forcing, nothing is left undone.</span>
-  - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): 为道日损. — Step 1: it speaks to letting go, the theme's matter. Step 2: it states none of the reading-lag law (on courses moving at most d per step, acting on readings whose newest is a steps old errs by at least d·a); it asserts a practice, subtracting daily toward non-action, and a further claim, that non-action leaves nothing undone. Step 3: adds, denies nothing: divergence. Earlier marked scope as one narrow case; that was wider than the line. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). Cases named on 30 Nov after train TR-30B installed row DT's records (main 93b628111): the records holding the theme paragraph's law the link was read against; relation unchanged. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
-  - relation adopted from the second reader by the link's owner (The two named records are about error from readings of given age on a course moving at most d a step, quantities Laozi 48 never speaks of; chapter 06 reads its 损 against the coarsest split that carries a law, and against that law the saying adds 无为 (a notion no law defines) and the claim that with it nothing is left undone, without denying the floor.)

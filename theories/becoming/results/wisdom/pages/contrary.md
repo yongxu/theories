@@ -8,7 +8,7 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
 
 ## Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder
 
-[The law and its premises](../../records/evaluative-independence-universal.md); 36 sayings.
+[The law and its premises](../../records/evaluative-independence-universal.md); 37 sayings.
 
 - *the original is not stored here*  
   abrahamic/islamic/jurisprudence; Al-Ghazālī, al-Mustaṣfā, First aspect, introduction and discussion I, I.55–56; saying `s-abrahamic-ghazali-lawgiver`
@@ -145,6 +145,10 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   - **The part the law reads against:** Enjoyment during this embodied life is the proposed end
   - **Note:** The passage supplies an end one can value. The dynamics alone do not select an end.
   - second reader reads it as **divergence** (near)
+- *the original is not stored here*  
+  indian/lokayata/doxography; Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain; saying `s-indian-madhava-enjoyment`, read under wisdom `dt-flourishing-beyond-continuing`
+  - **Note:** A link of its own, as version 3's step 1 gives a law that speaks to the saying more exactly; round 4's blind reader (r-ws-second-reader-round-4-2026-11-30) named it. Read in its verse (Cowell and Gough, chapter I): 'While life is yours, live joyously; None can escape Death's searching eye: When once this frame of ours they burn, How shall it e'er again return?' On its plain reading it reads a course of action, enjoyment, off death's finality, a statement of the dynamics. Evaluative-independence-universal shows, within its premises, that a satisfiable law that does not vary with the valuation entails a target only where the target holds under every valuation; so no statement of the dynamics alone entails the command. Contrary-reading: the two read one matter against each other, and both readings are kept. The saying's stored locator ('reply concerning pleasure mixed with pain') places the line where the verse is not; it opens the chapter.
+  - **checked** by a second reader
 - <span lang="san-Latn">virodhe tv anapekṣaṃ syāt, asati hy anumānam</span>  
   indian/mimamsa; Mīmāṃsāsūtra, 1.3.2–4, ruling in 1.3.3; saying `s-indian-mimamsa-custom`
   - **The part the law reads against:** Defeasible inference from custom

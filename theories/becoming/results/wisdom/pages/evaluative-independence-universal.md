@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 49 | 35 | 12 | 23 | 0 | 1 | 12 | 36 | 13 of 49 |
+| 49 | 35 | 12 | 23 | 0 | 1 | 12 | 37 | 14 of 50 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -78,6 +78,11 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, E. B. Cowell and A. E. Gough (1882)): <span lang="eng">live joyously</span>
   - **contrary-reading**: Enjoyment during this embodied life is the proposed end. — The passage supplies an end one can value. The dynamics alone do not select an end. (read by WT-indian (Codex astra ultra))
   - second reader reads it as **divergence** (near): Judged from the fragment and the located passage: pleasure as man's end, to be taken despite the pain mixed with it, is asserted, not derived from a dynamics-only statement, and the law does not carry it.
+- *the original text is owed*  
+  Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain, c. 14th century CE; text owed; saying `s-indian-madhava-enjoyment`, independent line 618
+  - rendering (eng, E. B. Cowell and A. E. Gough (1882)): <span lang="eng">live joyously</span>
+  - **contrary-reading** (read under the wisdom `dt-flourishing-beyond-continuing`, of which this law is a case): A link of its own, as version 3's step 1 gives a law that speaks to the saying more exactly; round 4's blind reader (r-ws-second-reader-round-4-2026-11-30) named it. Read in its verse (Cowell and Gough, chapter I): 'While life is yours, live joyously; None can escape Death's searching eye: When once this frame of ours they burn, How shall it e'er again return?' On its plain reading it reads a course of action, enjoyment, off death's finality, a statement of the dynamics. Evaluative-independence-universal shows, within its premises, that a satisfiable law that does not vary with the valuation entails a target only where the target holds under every valuation; so no statement of the dynamics alone entails the command. Contrary-reading: the two read one matter against each other, and both readings are kept. The saying's stored locator ('reply concerning pleasure mixed with pain') places the line where the verse is not; it opens the chapter. (read by Claude (row DT), 30 Nov 2026, after round 4's blind reader (r-ws-second-reader-round-4-2026-11-30))
+  - **checked** by a second reader
 
 #### indian/mimamsa
 

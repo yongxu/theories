@@ -6,12 +6,12 @@ One page per law that sayings in some language and system of thought bear on, mo
 
 | Wisdom | Independent lines | Languages | Systems | Links |
 |---|---:|---:|---:|---:|
-| [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](evaluative-independence-universal.md) | 35 | 12 | 23 | 49 |
+| [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](evaluative-independence-universal.md) | 35 | 12 | 23 | 50 |
 | [Formation and inheritance of organizational rule differences](organizational-rule-inheritance.md) | 18 | 3 | 9 | 19 |
 | [Self-concern through dependence](self-concern-through-dependence.md) | 15 | 4 | 11 | 18 |
 | [What the dynamics leave open of the continuation condition, and what closes it](what-the-dynamics-leave-open.md) | 14 | 5 | 13 | 19 |
 | [Continuation relative to a class](continuation-relative-to-a-class.md) | 14 | 4 | 10 | 18 |
-| [Where a run turns](where-a-run-turns.md) | 13 | 4 | 13 | 18 |
+| [Where a run turns](where-a-run-turns.md) | 14 | 4 | 14 | 19 |
 | [What pooled coupling reaches](what-pooled-coupling-reaches.md) | 12 | 6 | 12 | 14 |
 | [Reviewers count by independent causes, not names](reviewers-count-by-independent-causes.md) | 12 | 3 | 9 | 12 |
 | [A need with a cap](a-need-with-a-cap.md) | 11 | 7 | 10 | 14 |
@@ -36,11 +36,9 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Best skill under independent copying](best-skill-under-independent-copying.md) | 4 | 3 | 4 | 4 |
 | [Re-optimizing above a renewal ends it](re-optimizing-above-a-renewal-ends-it.md) | 4 | 2 | 4 | 4 |
 | [Revision with an undecided value](revision-with-an-undecided-value.md) | 4 | 2 | 2 | 5 |
-| [Testing within the couplings](testing-within-couplings.md) | 4 | 2 | 2 | 4 |
 | [A race for position draws everything](a-race-for-position-draws-everything.md) | 4 | 1 | 4 | 4 |
 | [Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall](endogenous-order-scope-coevolution-and-nash.md) | 4 | 1 | 1 | 4 |
 | [On whom the loss falls](on-whom-the-loss-falls.md) | 4 | 1 | 1 | 4 |
-| [The cost of acting on old readings](the-cost-of-acting-on-old-readings.md) | 4 | 1 | 4 | 4 |
 | [What a total keeps and loses across scales](what-a-total-keeps.md) | 4 | 1 | 3 | 4 |
 | [What would give an order meeting C on a listing](what-would-give-c.md) | 4 | 1 | 2 | 4 |
 | [A pattern outlasting its carriers lasts through passing](a-pattern-lasts-through-passing.md) | 3 | 3 | 3 | 3 |
@@ -69,6 +67,8 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Open-interface composition, boundary hiding, structural replacement, and laxity](open-interface-composition-and-replacement.md) | 3 | 1 | 2 | 3 |
 | [Scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1–L3](scale-irreducibility-hierarchy.md) | 3 | 1 | 1 | 3 |
 | [Where seeking rests: more than now never does, above all others never for two](seeking-boundary.md) | 3 | 1 | 1 | 3 |
+| [Testing within the couplings](testing-within-couplings.md) | 3 | 1 | 1 | 3 |
+| [The cost of acting on old readings](the-cost-of-acting-on-old-readings.md) | 3 | 1 | 3 | 3 |
 | [Which selections survive and remain executable when the lumping changes](selection-when-the-lumping-changes.md) | 2 | 3 | 3 | 3 |
 | [A weighting falling faster than renewal ends the base](a-weighting-faster-than-renewal-ends-the-base.md) | 2 | 2 | 2 | 2 |
 | [Balance from conservation along a relation](balance-from-conservation-along-a-relation.md) | 2 | 2 | 2 | 2 |
@@ -132,7 +132,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Fixation with selection in the draw](fixation-with-selection.md) | 1 | 1 | 1 | 1 |
 | [Groups whose conditions are coupled](groups-whose-conditions-are-coupled.md) | 1 | 1 | 1 | 1 |
 | [Source histories constrain retained-content binding](historical-source-binding.md) | 1 | 1 | 1 | 1 |
-| [How much of a fresh reading keeps a margin](how-much-of-a-fresh-reading-keeps-a-margin.md) | 1 | 1 | 1 | 1 |
 | [Identification where bounded](identification-where-bounded.md) | 1 | 1 | 1 | 1 |
 | [Identity across steps](identity-across-steps.md) | 1 | 1 | 1 | 2 |
 | [Joint plans from a supported start](joint-plans-from-a-supported-start.md) | 1 | 1 | 1 | 1 |
@@ -160,6 +159,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Several optimizers drain by their joint capacity](several-optimizers-drain-by-their-joint-capacity.md) | 1 | 1 | 1 | 1 |
 | [The move alone does not fix the outcome](the-move-alone-underdetermines.md) | 1 | 1 | 1 | 1 |
 | [The rest outruns the renewal](the-rest-outruns-the-renewal.md) | 1 | 1 | 1 | 1 |
+| [The split that makes sense, and states read off a history](the-split-that-makes-sense.md) | 1 | 1 | 1 | 1 |
 | [The step index read off the relata's own courses](the-step-index-from-own-courses.md) | 1 | 1 | 1 | 1 |
 | [When drawing is favoured in a group and selected against in the whole](the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md) | 1 | 1 | 1 | 1 |
 | [The world an interleaving builds](the-world-an-interleaving-builds.md) | 1 | 1 | 1 | 1 |
