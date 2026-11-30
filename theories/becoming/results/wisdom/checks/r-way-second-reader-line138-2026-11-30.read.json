@@ -1,0 +1,37 @@
+{
+ "id": "r-way-second-reader-line138-2026-11-30",
+ "owner": "WAY",
+ "reader": "a fresh Opus agent started by row WAY3's session (the writer of pass r-way-theway); it wrote neither link, was told not to open the pass, and was given the saying, its place in THEWAY.md and the record to judge, with no relation, part or note",
+ "date": "2026-11-30",
+ "scope": "the two links of saying s-lineage-theway-complexity-without-fragility (line 138 of THEWAY.md) in pass r-way-theway, as the pass stood on main at d9a712330a: to record a-whole-of-every-part, read as on train TR-30I's branch at 8581ea5357 (the record that landed at d9a712330a), and to record coupled-webs; both, no draw",
+ "method": [
+  "Blind packet under version 5 of the definitions (registry.json on main at the time of the read, 30 November 2026, evening).",
+  "The rule was frozen before the read in a git-ignored file, not in a commit: tmp/theway-read-2026-11-30/line138/RULE.md, sha256 b30b5bad4290b099f353fdb0aaed534b22a0404550a308a09a8569c422faa1d2, written 2026-11-30T20:54:39+07:00; it carries the sha256 of the first reader's two relations (\"divergence|divergence\"), 17d5668752bf46a6de49e1d14d74cdd625900f2cf7789894976924c9297a3077, without showing them. The packet is beside it: blind-packet.jsonl, sha256 81c3410c1b1fa72d601fe74bad3f0c01b33e173ccba1bf7d9805547cdf42af7a; the reader's file verdicts-blind.jsonl, sha256 d20a7ee22d2ad36f07a4192d58c6a2c60e876f678f37ca5050293e4dbe6dafbf.",
+  "Verdicts computed afterwards against the links as they stood at d9a712330a: agree is the same relation and no other law named; near is agreement against scope or divergence against contrary-reading.",
+  "Row WAY3's landing (main 834a78a947) then set both links checked and rewrote their notes in version 5's terms from this read; the relations did not change."
+ ],
+ "absent": [],
+ "results": {
+  "WAY": {
+   "sample": 2,
+   "agree": 2,
+   "near": 0,
+   "disagree": 0,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 1.0,
+   "agree_of_judged": 1.0,
+   "cannot_judge_of_sample": 0.0,
+   "pass": true,
+   "note": "sample of 2, the whole unread population of the pass, smaller than 25; with it every link of r-way-theway is agreed by a blind reader or takes a blind reader's verdict"
+  }
+ },
+ "definition_points": [
+  "an item of a list that takes its mood from a sentence about what is desirable: read as a value and a demanded outcome with a can-claim under it; the reader decided at step 3 on all three",
+  "a record whose laws point both ways depending on how an undefined word of the saying (complexity) is read: the reader gave divergence, not scope and not contrary-reading, and asked that the record's limit say so (done in row WAY3's landing)",
+  "two records for one saying where one speaks only through reading a consequence (a cascade) as the saying's undefined word (fragility): the reader let both links stand and named the weaker"
+ ],
+ "summary": {
+  "en": "Both links of line 138 read blind under version 5: divergence for each, as the first reading had them (2 of 2 agree).",
+  "zh": "第138行的两条链接依第5版盲读：皆为相异，与初读相同（2条皆合）。"
+ }
+}

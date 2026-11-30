@@ -15,7 +15,13 @@ A prune removes only what a run makes again from sources:
 - a step entry neither read nor written for `--steps-days` (3): a checker that finds no entry for a step runs
   the step, so a removed entry costs the time of one Lean step and nothing else.
 It touches nothing outside the cache, never a receipt, a run folder, a salvage or a worktree. The worktrees are
-listed with whether each is clean and already on main; removing one is its owner's to do (`git worktree remove`).
+listed with whether each is clean and already on main; removing one is its owner's to do.
+
+Before a worktree is removed: `git worktree remove` refuses only where an untracked or changed file stands. A
+file git ignores, such as the worktree's own `tmp/` with its receipts, scripts and sketches, it deletes without
+a word (found on 30 November 2026, after owners had been told otherwise). So the report lists, for each
+worktree, the ignored paths that a run does not make again (`ignored_to_look_at`): copy out what exists only
+there, then remove the worktree, without --force.
 """
 from __future__ import annotations
 
@@ -155,9 +161,22 @@ def git(*args, root=None) -> str:
     return subprocess.run(['git', *args], cwd=root or ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True).stdout
 
 
+# Ignored paths a run makes again: Lake's folders, Python's caches, the board's generated view.
+MADE_AGAIN = re.compile(r'(^|/)(\.lake|__pycache__|\.pytest_cache)/$|(^|/)\.DS_Store$|^_process/BECOMING-WORKBOARD\.md$')
+
+
+def split_status(status: str) -> tuple[bool, list[str]]:
+    """From `git status --porcelain --ignored`: whether nothing is changed or untracked, and the ignored paths a
+    run does not make again. `git worktree remove` deletes those with the worktree and says nothing."""
+    lines = [line for line in status.splitlines() if line.strip()]
+    ignored = [line[3:].strip('"') for line in lines if line.startswith('!! ')]
+    return all(line.startswith('!! ') for line in lines), [path for path in ignored if not MADE_AGAIN.search(path)]
+
+
 def worktrees() -> list[dict]:
-    """The linked worktrees: when each was made, its branch, whether its files are exactly its commit and whether
-    that commit is already on main. One that is clean and on main holds nothing main lacks, bar ignored files."""
+    """The linked worktrees: when each was made, its branch, whether its files are exactly its commit, whether
+    that commit is already on main, and the ignored paths to look at before it is removed. One that is clean and
+    on main holds nothing main lacks except those."""
     out, entry = [], {}
     for line in git('worktree', 'list', '--porcelain').splitlines() + ['']:
         if line.startswith('worktree '):
@@ -175,11 +194,11 @@ def worktrees() -> list[dict]:
         path = Path(entry['path'])
         if not path.is_dir():
             continue
-        status = git('status', '--porcelain', '--untracked-files=normal', root=path)
+        clean, ignored = split_status(git('status', '--porcelain', '--untracked-files=normal', '--ignored', root=path))
         on_main = subprocess.run(['git', 'merge-base', '--is-ancestor', entry.get('head', ''), 'main'], cwd=main,
                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
         rows.append({'path': entry['path'], 'branch': entry.get('branch'), 'made': time.strftime('%m-%d %H:%M', time.localtime(path.stat().st_birthtime)),
-                     'clean': not status.strip(), 'on_main': on_main,
+                     'clean': clean, 'on_main': on_main, 'ignored_to_look_at': ignored,
                      'merge_in_progress': (Path(git('rev-parse', '--git-dir', root=path).strip() or '.') / 'MERGE_HEAD').is_file()})
     return rows
 
@@ -205,6 +224,7 @@ def report(cache: Path) -> dict:
         scratch[label][1] += size
     trees = worktrees()
     return {'free_disk_gb': gib(usage.free), 'cache': str(cache),
+            'before_removing_a_worktree': 'git worktree remove deletes ignored files without a word: copy out what ignored_to_look_at names and exists only there',
             'steps_by_last_read_or_write': {label: {'entries': n, 'gib': gib(size)} for label, (n, size) in steps.items()},
             'scratch_by_last_write': {label: {'folders': n, 'gib': gib(size)} for label, (n, size) in scratch.items()},
             'worktrees': {'count': len(trees), 'clean_and_on_main': [t['path'] for t in trees if t['clean'] and t['on_main']],
