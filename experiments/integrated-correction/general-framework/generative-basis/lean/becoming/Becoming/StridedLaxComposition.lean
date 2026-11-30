@@ -1,4 +1,5 @@
 import Becoming.SealedLaxComposition
+import Becoming.LaxCoarsening
 
 /-!
 # Strided lax composition: what the closings give with stride bound `Mstride ≥ 2`
@@ -49,6 +50,21 @@ paths of guarded macro states.
   `1` the gain is the fine gain (`SubstrateLaxSim.coarsenPath_gain_one`). Time-free epochs are the
   premise that settles the substrate epoch an open component reads at a fine step; every instance
   built has them. So parts simulated at stride `1` close together at a coarser common stride.
+* **The block step as a relation, clock-exact:** `heldRel RX L` is `L` steps of `RX` under one
+  held draw (`heldDraw`), with no determinism asked. Along a fine trace whose draws stay near
+  `hQ`, a substrate simulation at unit stride reaches, by one `heldRel` step, a macro state in the
+  macro epoch at the exact end time and within the iterated gain (`SubstrateLaxSim.block_chain`;
+  neither a deterministic macro step nor a time-free epoch is a premise). Under `det` a `heldRel` step is a `heldMacro` step
+  (`heldDraw_trace_det`, `heldRel_step_heldMacro`), and `SubstrateLaxSim.held_chain` is the case
+  of `block_chain` with a time-free macro epoch.
+* **Absorption of a coarsening.** Per part, a coarsened simulation absorbs at `Δ` exactly when its
+  source does (`SubstrateLaxSim.coarsenPath_absorb_iff`, `OpenSubLaxSim.coarsenPath_absorb_iff`),
+  and with a slack `c ≤ 1` the coarse form gives the fine one (`…coarsenPath_absorb_slack`): cases
+  of `iterMap_absorb_iff` and `iterMap_absorb_slack` (`Becoming.LaxCoarsening`). At the closing,
+  if the closing slack `max εX εC` is within `1` of each part's own slack, the coarse block
+  absorption of the two coarsened parts gives the stride-`1` absorption at the same `Δ`
+  (`coarsened_closed_absorb_unit`); at a gap of `2` the threshold law behind it fails
+  (`slack_two_contrast`). These are about absorption only.
 * **Witness `StrideTwoWitness`:** the same closed three-part system and start as
   `three_part_floor_le_of_stride_bound`, at block stride `2` (`σ k = 2k`) with two-step macros
   (`RX240x2`, `partMacro2`) and path simulations (`simX240x2`, `partPathSim`, the coarsenings at
@@ -63,7 +79,11 @@ paths of guarded macro states.
   stride `2` is needed: at `Δ = 7` the stride-`1` closing certifies `191`
   (`three_part_stride_one_seven`) and the stride-`2` path closing `190`; below `7` neither
   condition holds (`triple_absorb_fails_six`, `StrideTwoWitness.triple2_absorb_fails_six`). That
-  no other radius does better with this certificate is an argument outside Lean.
+  no other radius does better with this certificate is an argument outside Lean. Stride `2` does
+  not force `190`: the closed stride-`1` simulation `tripleClosedSim` read in blocks of two
+  (`LaxSim.coarsen` at `n = 1`, onto the deterministic, live macro step `tripleStep` iterated
+  twice) closes at `Δ = 7` with the floor `191` (`three_part_coarsened_certifies_191`, one call of
+  `LaxSim.coarsen_certifiesAt_iff`).
 
 All declarations have empty axiom reports.
 -/
@@ -497,12 +517,90 @@ def heldMacro {QX Ext : Type} (stepQ : QX → (Ext → Nat) → QX) (L : Nat) :
     Process QX ((Ext → Nat) × Unit) where
   step q a q' := q' = Viability.iterMap (fun y => stepQ y a.1) L q
 
+/-- A substrate macro process `RX` with its draw held at `hQ`: a step of `RX` under the draw
+`hQ`, with `RX`'s own label. -/
+def heldDraw {QX Ext BX : Type} (RX : Process QX ((Ext → Nat) × BX)) (hQ : Ext → Nat) :
+    Process QX BX where
+  step q b q' := RX.step q (hQ, b) q'
+
+/-- **`L` steps of `RX` under one held draw, as one macro step** (`heldRel`): a step from `q` to
+`q'` under the draw `a.1` is a trace of `heldDraw RX a.1` of length `L` from `q` to `q'`. It is
+relational and reads no clock: `RX` need not be deterministic and no epoch enters. Every `heldRel`
+step is a `heldMacro` step under `det` (an inclusion, `heldRel_step_heldMacro`). Equality is not
+claimed: when `RX` has no step, `heldRel RX (L + 1)` has none, while `heldMacro` has a step from
+every state (read off the definitions). -/
+def heldRel {QX Ext BX : Type} (RX : Process QX ((Ext → Nat) × BX)) (L : Nat) :
+    Process QX ((Ext → Nat) × Unit) where
+  step q a q' := ∃ bs : List BX, bs.length = L ∧ Trace (heldDraw RX a.1) q bs q'
+
+/-- **Under `det`, a trace under one held draw ends where the macro step iterated does**
+(`heldDraw_trace_det`): for `RX` whose step under the draw `h` is `stepQ q h` (`det`), a trace of
+`heldDraw RX hQ` of length `bs.length` from `q` ends at `stepQ · hQ` iterated `bs.length` times
+from `q`. -/
+theorem heldDraw_trace_det {QX Ext BX : Type} {RX : Process QX ((Ext → Nat) × BX)}
+    (stepQ : QX → (Ext → Nat) → QX)
+    (det : ∀ q h b q', RX.step q (h, b) q' → q' = stepQ q h) (hQ : Ext → Nat) :
+    ∀ {q q' : QX} {bs : List BX}, Trace (heldDraw RX hQ) q bs q' →
+      q' = Viability.iterMap (fun y => stepQ y hQ) bs.length q := by
+  intro q q' bs tr
+  induction tr with
+  | nil _ => rfl
+  | @cons q₀ q₁ _ b rest hstep _ ih =>
+    exact ih.trans
+      (congrArg (Viability.iterMap (fun y => stepQ y hQ) rest.length) (det q₀ hQ b q₁ hstep))
+
+/-- **Every `heldRel` step is a `heldMacro` step under `det`** (`heldRel_step_heldMacro`):
+`heldDraw_trace_det` at a trace of length `L`. -/
+theorem heldRel_step_heldMacro {QX Ext BX : Type} {RX : Process QX ((Ext → Nat) × BX)}
+    (stepQ : QX → (Ext → Nat) → QX)
+    (det : ∀ q h b q', RX.step q (h, b) q' → q' = stepQ q h) {L : Nat} {q q' : QX}
+    {a : (Ext → Nat) × Unit} (h : (heldRel RX L).step q a q') : (heldMacro stepQ L).step q a q' :=
+  match h with
+  | ⟨_, hlen, tr⟩ =>
+    (heldDraw_trace_det stepQ det a.1 tr).trans
+      (congrArg (fun m => Viability.iterMap (fun y => stepQ y a.1) m q) hlen)
+
+/-- **Fine steps chained into one relational block step, clock-exact**
+(`SubstrateLaxSim.block_chain`): for a substrate simulation at unit stride (`σ = id`), along a
+fine trace `w` from `x` (in the fine epoch at `t`, within `rX` of `qX`, in the macro epoch at `t`)
+whose draws stay within `rH` of one macro draw `hQ`, there is a macro state `qX'` reached from `qX`
+by one `heldRel RX w.length` step under `hQ`, in the macro epoch at `t + w.length`, with the end
+of `w` within the `w.length`-th iterate of `r ↦ gain r rH + ε` of `qX'`. One call of `sim_block`
+per step. Neither a deterministic macro step nor a time-free epoch is a premise. -/
+theorem SubstrateLaxSim.block_chain {Ext Env QX BX : Type} {G : Ext → (Ext → Nat) → Nat}
+    {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop} {RX : Process QX ((Ext → Nat) × BX)}
+    {πX : (Ext → Nat) → QX} {MX : SlackDist QX}
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX id MX) (hQ : Ext → Nat) (rH : Nat) :
+    ∀ {t : Nat} {x x' : Ext → Nat} {w : List ((Ext → Nat) × Env)} {qX : QX} {rX : Nat},
+      simX.EpochX t x → simX.EpochQX t qX → MX.d (πX x) qX ≤ rX →
+      (∀ a, a ∈ w → ∀ j, distNat (a.1 j) (hQ j) ≤ rH) →
+      Trace (SubstratePortProcess G envDraw jointAdm) x w x' →
+      ∃ qX', (heldRel RX w.length).step qX (hQ, ()) qX' ∧ simX.EpochQX (t + w.length) qX' ∧
+        MX.d (πX x') qX' ≤ Viability.iterMap (fun r => simX.gain r rH + simX.ε) w.length rX := by
+  intro t x x' w qX rX epX epQ dX hw tr
+  induction tr generalizing t qX rX with
+  | nil _ => exact ⟨qX, ⟨[], rfl, .nil qX⟩, epQ, dX⟩
+  | @cons x₀ x₁ _ a rest hstep _ ih =>
+    have hHead : ∀ a', a' ∈ [a] → ∀ j, distNat (a'.1 j) (hQ j) ≤ rH := fun a' ha' j => by
+      cases ListTests.mem_cons_iff.mp ha' with
+      | inl h => rw [h]; exact hw a (ListTests.mem_cons_iff.mpr (Or.inl rfl)) j
+      | inr h => exact False.elim (ListTests.not_mem_nil h)
+    obtain ⟨b, q₁, st₁, epQ₁, d₁⟩ := simX.sim_block t x₀ qX hQ rX rH [a] x₁ epX epQ dX hHead
+      (succ_sub_self t).symm (.cons hstep (.nil x₁))
+    obtain ⟨qX', ⟨bs, hbs, trQ⟩, epQ', d'⟩ := ih (t := t + 1) (qX := q₁)
+      (rX := simX.gain rX rH + simX.ε) (simX.epoch_step t x₀ a x₁ epX hstep) epQ₁ d₁
+      (fun a' ha' => hw a' (ListTests.mem_cons_iff.mpr (Or.inr ha')))
+    exact ⟨qX', ⟨b :: bs, congrArg (· + 1) hbs, .cons st₁ trQ⟩,
+      Eq.subst (motive := fun s => simX.EpochQX s qX') (Nat.succ_add t rest.length) epQ', d'⟩
+
 /-- **Fine blocks chained under one held draw** (`SubstrateLaxSim.held_chain`): for a substrate
 simulation at unit stride (`σ = id`) whose macro is the deterministic step `stepQ` and whose macro
 epoch does not read time, along a fine trace whose draws stay within `rH` of one macro draw `hQ`,
 the fine state stays within the `w.length`-th iterate of `r ↦ gain r rH + ε` of the macro state
-`stepQ` reaches under `hQ` in as many steps, and that macro state is in the epoch. One call of
-`sim_block` per step. -/
+`stepQ` reaches under `hQ` in as many steps, and that macro state is in the epoch. The case of
+`SubstrateLaxSim.block_chain`: under `det` its `heldRel` step is the iterated step
+(`heldRel_step_heldMacro`, through `heldDraw_trace_det`), and `epochQX_free` moves its epoch from
+`t + w.length` back to `t`. -/
 theorem SubstrateLaxSim.held_chain {Ext Env QX BX : Type} {G : Ext → (Ext → Nat) → Nat}
     {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop} {RX : Process QX ((Ext → Nat) × BX)}
     {πX : (Ext → Nat) → QX} {MX : SlackDist QX}
@@ -517,23 +615,13 @@ theorem SubstrateLaxSim.held_chain {Ext Env QX BX : Type} {G : Ext → (Ext → 
       Trace (SubstratePortProcess G envDraw jointAdm) x w x' →
       simX.EpochQX t (Viability.iterMap (fun y => stepQ y hQ) w.length qX) ∧
         MX.d (πX x') (Viability.iterMap (fun y => stepQ y hQ) w.length qX) ≤
-          Viability.iterMap (fun r => simX.gain r rH + simX.ε) w.length rX := by
-  intro t x x' w qX rX epX epQ dX hw tr
-  induction tr generalizing t qX rX with
-  | nil _ => exact ⟨epQ, dX⟩
-  | @cons x₀ x₁ _ a rest hstep _ ih =>
-    have hHead : ∀ a', a' ∈ [a] → ∀ j, distNat (a'.1 j) (hQ j) ≤ rH := fun a' ha' j => by
-      cases ListTests.mem_cons_iff.mp ha' with
-      | inl h => rw [h]; exact hw a (ListTests.mem_cons_iff.mpr (Or.inl rfl)) j
-      | inr h => exact False.elim (ListTests.not_mem_nil h)
-    obtain ⟨b, q₁, st₁, epQ₁, d₁⟩ := simX.sim_block t x₀ qX hQ rX rH [a] x₁ epX epQ dX hHead
-      (succ_sub_self t).symm (.cons hstep (.nil x₁))
-    have e₁ : q₁ = stepQ qX hQ := det qX hQ b q₁ st₁
-    rw [e₁] at epQ₁ d₁
-    have r := ih (t := t + 1) (qX := stepQ qX hQ) (rX := simX.gain rX rH + simX.ε)
-      (simX.epoch_step t x₀ a x₁ epX hstep) epQ₁ d₁
-      (fun a' ha' => hw a' (ListTests.mem_cons_iff.mpr (Or.inr ha')))
-    exact ⟨epochQX_free _ t _ r.1, r.2⟩
+          Viability.iterMap (fun r => simX.gain r rH + simX.ε) w.length rX :=
+  fun epX epQ dX hw tr =>
+    match simX.block_chain hQ rH epX epQ dX hw tr with
+    | ⟨_, hrel, epQ', d'⟩ =>
+      have e := heldRel_step_heldMacro stepQ det hrel
+      ⟨epochQX_free _ _ _ (Eq.subst (motive := simX.EpochQX _) e epQ'),
+        Eq.subst (motive := fun z => MX.d (πX _) z ≤ _) e d'⟩
 
 /-- **A stride-1 substrate simulation read in blocks of `n + 1` steps** (`SubstrateLaxSim.coarsenPath`):
 from a lax simulation `simX` of a substrate at unit stride (`σ = id`) whose macro is a deterministic
@@ -752,6 +840,197 @@ def OpenSubLaxSim.coarsenPath {S Obs Dist Int Ext QX QA BA : Type}
     rw [e₁] at d₁
     exact Nat.le_trans d₁ (Nat.add_le_add_right (CoreHelpers.le_natMax_right _ _) simA.ε)
 
+/-! ## Absorption of a coarsening: per part and at the closing -/
+
+/-- **A coarsened substrate simulation absorbs at `Δ` exactly when its source does**
+(`SubstrateLaxSim.coarsenPath_absorb_iff`): at every draw radius `rH`, the block gain of
+`SubstrateLaxSim.coarsenPath` at `n` plus its slack is at most `Δ` exactly when the fine gain plus
+slack is. The coarsened `gain Δ rH + ε` is the `n + 1`-th iterate of `r ↦ gain r rH + ε` from `Δ`
+(`Viability.iterMap_succ_apply`), so this is `iterMap_absorb_iff` at that monotone map. It is about
+absorption only. -/
+theorem SubstrateLaxSim.coarsenPath_absorb_iff {Ext Env QX BX : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat}
+    {jointAdm : Env → Prop} {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX}
+    {MX : SlackDist QX}
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX id MX) (stepQ : QX → (Ext → Nat) → QX)
+    (det : ∀ q h b q', RX.step q (h, b) q' → q' = stepQ q h)
+    (epochQX_free : ∀ k k' q, simX.EpochQX k q → simX.EpochQX k' q)
+    (epochQ_step : ∀ k q h, simX.EpochQX k q → simX.EpochQX k (stepQ q h)) (n Δ rH : Nat) :
+    (simX.coarsenPath stepQ det epochQX_free epochQ_step n).gain Δ rH +
+        (simX.coarsenPath stepQ det epochQX_free epochQ_step n).ε ≤ Δ ↔
+      simX.gain Δ rH + simX.ε ≤ Δ :=
+  have mono : ∀ {a b : Nat}, a ≤ b → simX.gain a rH + simX.ε ≤ simX.gain b rH + simX.ε :=
+    fun le => Nat.add_le_add_right (simX.gain_mono le (Nat.le_refl rH)) simX.ε
+  have e := Viability.iterMap_succ_apply (fun r => simX.gain r rH + simX.ε) n Δ
+  ⟨fun h => (iterMap_absorb_iff (g := fun r => simX.gain r rH + simX.ε) mono n Δ).mp
+      (Nat.le_trans (Nat.le_of_eq e) h),
+   fun h => Nat.le_trans (Nat.le_of_eq e.symm)
+      ((iterMap_absorb_iff (g := fun r => simX.gain r rH + simX.ε) mono n Δ).mpr h)⟩
+
+/-- **With a slack `c ≤ 1`, a coarsened substrate simulation absorbing at `Δ` gives its source
+absorbing at `Δ`** (`SubstrateLaxSim.coarsenPath_absorb_slack`): `iterMap_absorb_slack` at the
+map `r ↦ gain r rH + ε`. At `c = 2` the law behind it fails (`slack_two_contrast`). -/
+theorem SubstrateLaxSim.coarsenPath_absorb_slack {Ext Env QX BX : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat}
+    {jointAdm : Env → Prop} {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX}
+    {MX : SlackDist QX}
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX id MX) (stepQ : QX → (Ext → Nat) → QX)
+    (det : ∀ q h b q', RX.step q (h, b) q' → q' = stepQ q h)
+    (epochQX_free : ∀ k k' q, simX.EpochQX k q → simX.EpochQX k' q)
+    (epochQ_step : ∀ k q h, simX.EpochQX k q → simX.EpochQX k (stepQ q h)) (n Δ rH : Nat)
+    (c : Nat) (hc : c ≤ 1) :
+    (simX.coarsenPath stepQ det epochQX_free epochQ_step n).gain Δ rH + simX.ε + c ≤ Δ →
+      simX.gain Δ rH + simX.ε + c ≤ Δ := fun h =>
+  iterMap_absorb_slack (g := fun r => simX.gain r rH + simX.ε)
+    (fun le => Nat.add_le_add_right (simX.gain_mono le (Nat.le_refl rH)) simX.ε) n Δ c hc
+    (Nat.le_trans
+      (Nat.add_le_add_right
+        (Nat.le_of_eq (Viability.iterMap_succ_apply (fun r => simX.gain r rH + simX.ε) n Δ)) c)
+      h)
+
+/-- **A coarsened open part absorbs at `Δ` exactly when its source does**
+(`OpenSubLaxSim.coarsenPath_absorb_iff`): at every substrate radius `rX`, the block gain of
+`OpenSubLaxSim.coarsenPath` at `n` plus its slack is at most `Δ` exactly when the fine gain plus
+slack is; `iterMap_absorb_iff` at the monotone map `r ↦ gain r rX + ε`. It is about absorption
+only. -/
+theorem OpenSubLaxSim.coarsenPath_absorb_iff {S Obs Dist Int Ext QX QA BA : Type}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext}
+    {tol : Obs × Bool → Dist → Prop} {obs : (Ext → Nat) → Obs} {RA : Process QA (QX × BA)}
+    {πA : S → QA} {drawQA : QA → Ext → Nat} {MA : SlackDist QA} {MX : SlackDist QX}
+    {πX : (Ext → Nat) → QX} {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+    (simA : OpenSubLaxSim C tol obs RA πA drawQA id MA MX πX EpochX EpochQX)
+    (stepA : QA → QX → QA)
+    (det : ∀ q qX b q', RA.step q (qX, b) q' → q' = stepA q qX)
+    (epochX_free : ∀ t t' x, EpochX t x → EpochX t' x)
+    (epochQX_free : ∀ k k' q, EpochQX k q → EpochQX k' q)
+    (epochQ_free : ∀ k k' q, simA.EpochQ k q → simA.EpochQ k' q)
+    (epochQ_step : ∀ k q qX, simA.EpochQ k q → simA.EpochQ k (stepA q qX)) (n Δ rX : Nat) :
+    (simA.coarsenPath stepA det epochX_free epochQX_free epochQ_free epochQ_step n).gain Δ rX +
+        (simA.coarsenPath stepA det epochX_free epochQX_free epochQ_free epochQ_step n).ε ≤ Δ ↔
+      simA.gain Δ rX + simA.ε ≤ Δ :=
+  have mono : ∀ {a b : Nat}, a ≤ b → simA.gain a rX + simA.ε ≤ simA.gain b rX + simA.ε :=
+    fun le => Nat.add_le_add_right (simA.gain_mono le (Nat.le_refl rX)) simA.ε
+  have e := Viability.iterMap_succ_apply (fun r => simA.gain r rX + simA.ε) n Δ
+  ⟨fun h => (iterMap_absorb_iff (g := fun r => simA.gain r rX + simA.ε) mono n Δ).mp
+      (Nat.le_trans (Nat.le_of_eq e) h),
+   fun h => Nat.le_trans (Nat.le_of_eq e.symm)
+      ((iterMap_absorb_iff (g := fun r => simA.gain r rX + simA.ε) mono n Δ).mpr h)⟩
+
+/-- **With a slack `c ≤ 1`, a coarsened open part absorbing at `Δ` gives its source absorbing at
+`Δ`** (`OpenSubLaxSim.coarsenPath_absorb_slack`): `iterMap_absorb_slack` at the map
+`r ↦ gain r rX + ε`. -/
+theorem OpenSubLaxSim.coarsenPath_absorb_slack {S Obs Dist Int Ext QX QA BA : Type}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext}
+    {tol : Obs × Bool → Dist → Prop} {obs : (Ext → Nat) → Obs} {RA : Process QA (QX × BA)}
+    {πA : S → QA} {drawQA : QA → Ext → Nat} {MA : SlackDist QA} {MX : SlackDist QX}
+    {πX : (Ext → Nat) → QX} {EpochX : Nat → (Ext → Nat) → Prop} {EpochQX : Nat → QX → Prop}
+    (simA : OpenSubLaxSim C tol obs RA πA drawQA id MA MX πX EpochX EpochQX)
+    (stepA : QA → QX → QA)
+    (det : ∀ q qX b q', RA.step q (qX, b) q' → q' = stepA q qX)
+    (epochX_free : ∀ t t' x, EpochX t x → EpochX t' x)
+    (epochQX_free : ∀ k k' q, EpochQX k q → EpochQX k' q)
+    (epochQ_free : ∀ k k' q, simA.EpochQ k q → simA.EpochQ k' q)
+    (epochQ_step : ∀ k q qX, simA.EpochQ k q → simA.EpochQ k (stepA q qX)) (n Δ rX : Nat)
+    (c : Nat) (hc : c ≤ 1) :
+    (simA.coarsenPath stepA det epochX_free epochQX_free epochQ_free epochQ_step n).gain Δ rX +
+        simA.ε + c ≤ Δ →
+      simA.gain Δ rX + simA.ε + c ≤ Δ := fun h =>
+  iterMap_absorb_slack (g := fun r => simA.gain r rX + simA.ε)
+    (fun le => Nat.add_le_add_right (simA.gain_mono le (Nat.le_refl rX)) simA.ε) n Δ c hc
+    (Nat.le_trans
+      (Nat.add_le_add_right
+        (Nat.le_of_eq (Viability.iterMap_succ_apply (fun r => simA.gain r rX + simA.ε) n Δ)) c)
+      h)
+
+/-- `max a b + c ≤ d` from `a + c ≤ d` and `b + c ≤ d`. A generic `Nat` fact kept here for
+`coarsened_closed_absorb_unit`; its home is `CoreHelpers` (distinct from
+`CoreHelpers.natMax_add_le`, which bounds `max (a + c) (b + d)`). -/
+theorem natMax_add_le_of_add_le {a b c d : Nat} (ha : a + c ≤ d) (hb : b + c ≤ d) :
+    CoreHelpers.natMax a b + c ≤ d :=
+  match Nat.decLe a b with
+  | isTrue le => Nat.le_trans (Nat.add_le_add_right (Nat.le_of_eq (if_pos le)) c) hb
+  | isFalse notLe => Nat.le_trans (Nat.add_le_add_right (Nat.le_of_eq (if_neg notLe)) c) ha
+
+/-- **At the closing, with slack gaps at most `1`, the coarse block absorption gives the
+stride-`1` absorption** (`coarsened_closed_absorb_unit`): for a substrate simulation `simX` and an
+open part `simC` at unit stride, both coarsened to block length `n + 1`
+(`SubstrateLaxSim.coarsenPath`, `OpenSubLaxSim.coarsenPath`), if the closing slack
+`max εX εC` exceeds each part's own slack by at most `1` (`gapX`, `gapC`) and the coarse block
+gain of the closing (`closePathBlockGain` at drift `δ`, stride bound `n + 1`) plus that slack is
+at most `Δ`, then the stride-`1` closing condition holds at the same `Δ`: the substrate gain at
+the part's draw modulus at `Δ` and the part's gain at `(Δ, Δ)`, plus the slack, are at most `Δ`.
+The excursion radius plus `δ` is at least `Δ` (`le_closePathStepGain`), so each coarse gain is
+read at a radius at least `Δ`; each part's slack form (`coarsenPath_absorb_slack` at
+`c = max εX εC - ε`) brings it to one step; monotonicity lowers the radii to `Δ`. So, under
+these gaps, reading both parts in blocks (`coarsenPath` at a common `n`) makes no `Δ` absorb that
+does not already absorb at stride `1`. Path simulations at a coarser stride not obtained by
+`coarsenPath` of these two parts (e.g. `composeListPathSim` of per-part coarsenings, as
+`StrideTwoWitness.tripleSim2`) are not covered. At a gap of `2` the threshold law behind it fails
+(`slack_two_contrast`). This is about absorption only; the certificate's reachable set and the
+margin measured along paths remain routes by which a coarser stride may still close where the
+stride-`1` closing does not. `StrideTwoWitness.part_coarsened_closed_absorb_unit` is its case at
+`simX240` and one `partSim`, `n = 1`. -/
+theorem coarsened_closed_absorb_unit {Ext Env QX BX S Obs Dist Int QC BC : Type}
+    {G : Ext → (Ext → Nat) → Nat} {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop}
+    {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {MX : SlackDist QX}
+    {C : OpenComposition.OpenComponent S Obs Dist Int Ext} {tol : Obs × Bool → Dist → Prop}
+    {obs : (Ext → Nat) → Obs}
+    {RC : Process QC (QX × BC)} {πC : S → QC} {drawQ : QC → Ext → Nat} {MC : SlackDist QC}
+    (simX : SubstrateLaxSim G envDraw jointAdm RX πX id MX) (stepQ : QX → (Ext → Nat) → QX)
+    (detX : ∀ q h b q', RX.step q (h, b) q' → q' = stepQ q h)
+    (freeQX : ∀ k k' q, simX.EpochQX k q → simX.EpochQX k' q)
+    (stepQX : ∀ k q h, simX.EpochQX k q → simX.EpochQX k (stepQ q h))
+    (simC : OpenSubLaxSim C tol obs RC πC drawQ id MC MX πX simX.EpochX simX.EpochQX)
+    (stepA : QC → QX → QC)
+    (detC : ∀ q qX b q', RC.step q (qX, b) q' → q' = stepA q qX)
+    (freeX : ∀ t t' x, simX.EpochX t x → simX.EpochX t' x)
+    (freeQ : ∀ k k' q, simC.EpochQ k q → simC.EpochQ k' q)
+    (stepQC : ∀ k q qX, simC.EpochQ k q → simC.EpochQ k (stepA q qX))
+    (n δ Δ : Nat)
+    (gapX : CoreHelpers.natMax simX.ε simC.ε ≤ simX.ε + 1)
+    (gapC : CoreHelpers.natMax simX.ε simC.ε ≤ simC.ε + 1)
+    (absorb : closePathBlockGain (simX.coarsenPath stepQ detX freeQX stepQX n)
+        (simC.coarsenPath stepA detC freeX freeQX freeQ stepQC n) δ (n + 1) Δ +
+        CoreHelpers.natMax simX.ε simC.ε ≤ Δ) :
+    CoreHelpers.natMax (simX.gain Δ (simC.drawMod Δ)) (simC.gain Δ Δ) +
+      CoreHelpers.natMax simX.ε simC.ε ≤ Δ := by
+  let X' := simX.coarsenPath stepQ detX freeQX stepQX n
+  let C' := simC.coarsenPath stepA detC freeX freeQX freeQ stepQC n
+  let E := CoreHelpers.natMax simX.ε simC.ε
+  let ρ := Viability.iterMap (closePathStepGain X' C' δ) n Δ + δ
+  have hΔ : Δ ≤ ρ :=
+    Nat.le_trans (le_iterMap_of_le (le_closePathStepGain X' C' δ) n Δ) (Nat.le_add_right _ δ)
+  have hX : X'.gain Δ (simC.drawMod ρ) + E ≤ Δ :=
+    Nat.le_trans (Nat.add_le_add_right (CoreHelpers.le_natMax_left _ (C'.gain Δ ρ)) E) absorb
+  have hC : C'.gain Δ ρ + E ≤ Δ :=
+    Nat.le_trans (Nat.add_le_add_right (CoreHelpers.le_natMax_right (X'.gain Δ (simC.drawMod ρ)) _) E)
+      absorb
+  have eX : simX.ε + (E - simX.ε) = E := Naturals.add_sub_of_le (CoreHelpers.le_natMax_left _ _)
+  have eC : simC.ε + (E - simC.ε) = E := Naturals.add_sub_of_le (CoreHelpers.le_natMax_right _ _)
+  have aX : simX.gain Δ (simC.drawMod ρ) + simX.ε + (E - simX.ε) ≤ Δ :=
+    simX.coarsenPath_absorb_slack stepQ detX freeQX stepQX n Δ (simC.drawMod ρ) (E - simX.ε)
+      (Naturals.sub_le_of_le_add gapX)
+      (Nat.le_trans
+        (Nat.le_of_eq ((Nat.add_assoc (X'.gain Δ (simC.drawMod ρ)) simX.ε (E - simX.ε)).trans
+          (congrArg (X'.gain Δ (simC.drawMod ρ) + ·) eX))) hX)
+  have aC : simC.gain Δ ρ + simC.ε + (E - simC.ε) ≤ Δ :=
+    simC.coarsenPath_absorb_slack stepA detC freeX freeQX freeQ stepQC n Δ ρ (E - simC.ε)
+      (Naturals.sub_le_of_le_add gapC)
+      (Nat.le_trans
+        (Nat.le_of_eq ((Nat.add_assoc (C'.gain Δ ρ) simC.ε (E - simC.ε)).trans
+          (congrArg (C'.gain Δ ρ + ·) eC))) hC)
+  have fX : simX.gain Δ (simC.drawMod Δ) + E ≤ Δ :=
+    Nat.le_trans (Nat.add_le_add_right (simX.gain_mono (Nat.le_refl Δ) (simC.drawMod_mono hΔ)) E)
+      (Nat.le_trans
+        (Nat.le_of_eq ((congrArg (simX.gain Δ (simC.drawMod ρ) + ·) eX).symm.trans
+          (Nat.add_assoc (simX.gain Δ (simC.drawMod ρ)) simX.ε (E - simX.ε)).symm)) aX)
+  have fC : simC.gain Δ Δ + E ≤ Δ :=
+    Nat.le_trans (Nat.add_le_add_right (simC.gain_mono (Nat.le_refl Δ) hΔ) E)
+      (Nat.le_trans
+        (Nat.le_of_eq ((congrArg (simC.gain Δ ρ + ·) eC).symm.trans
+          (Nat.add_assoc (simC.gain Δ ρ) simC.ε (E - simC.ε)).symm)) aC)
+  exact natMax_add_le_of_add_le fX fC
+
 /-! ## Witness `StrideTwoWitness` -/
 
 namespace StrideTwoWitness
@@ -862,6 +1141,29 @@ def partPathSim (k : Nat) (bit : Bool) (init : Nat × Bool) (hInit : init.1 ≤ 
     (fun _ q _ ep => Nat.le_trans (div_mono_nat
       (Nat.add_le_add ep (CoreHelpers.natMin_le_left 240 _)) 3) (by decide)) 1
 
+/-- **The closing corollary at a built pair** (`part_coarsened_closed_absorb_unit`): the substrate
+`simX240` (`ε = 0`) and one part `partSim k bit init hInit` (`ε = 1`), both read in blocks of two
+(`simX240x2`, `partPathSim`), meet the gaps of `coarsened_closed_absorb_unit`; so wherever their
+coarse block absorption (`closePathBlockGain` at drift `δ`, stride bound `2`) plus the closing slack
+is at most `Δ`, the stride-`1` closing condition of the pair holds at the same `Δ`. One call of
+`coarsened_closed_absorb_unit` at `n = 1`. It is about this pair (one substrate, one part); the
+three-part closing composes the parts by `composeListPathSim`, which this does not cover. No `Δ`
+at which the hypothesis holds for this pair is exhibited here. -/
+theorem part_coarsened_closed_absorb_unit (k : Nat) (bit : Bool) (init : Nat × Bool)
+    (hInit : init.1 ≤ 121) (δ Δ : Nat)
+    (absorb : closePathBlockGain simX240x2 (partPathSim k bit init hInit) δ 2 Δ +
+        CoreHelpers.natMax simX240.ε (partSim k bit init hInit).ε ≤ Δ) :
+    CoreHelpers.natMax (simX240.gain Δ ((partSim k bit init hInit).drawMod Δ))
+        ((partSim k bit init hInit).gain Δ Δ) +
+      CoreHelpers.natMax simX240.ε (partSim k bit init hInit).ε ≤ Δ :=
+  coarsened_closed_absorb_unit simX240 (fun y h => subStep240 (fun _ => y) h ())
+    (fun _ _ _ _ st => st) (fun _ _ _ ep => ep) (fun _ q h ep => halfStep_le 240 q (h ()) ep)
+    (partSim k bit init hInit) (fun y qX => (y + CoreHelpers.natMin 240 qX) / 3)
+    (fun _ _ _ _ st => st) (fun _ _ _ ep => ep) (fun _ _ _ ep => ep)
+    (fun _ q _ ep => Nat.le_trans (div_mono_nat
+      (Nat.add_le_add ep (CoreHelpers.natMin_le_left 240 _)) 3) (by decide)) 1 δ Δ
+    (Nat.le_refl 1) (Nat.le_succ 1) absorb
+
 /-- The parts indexed by `(k, bit)`, all started at `(u, false)`, as path simulations. -/
 def partsPathSim (u : Nat) (hu : u ≤ 121) (p : Nat × Bool) :
     OpenSubPathSim (partsComp p) (partsContract u hu p).tol sgObs partMacro2 Prod.fst
@@ -940,9 +1242,12 @@ theorem triple2_absorb :
 /-- **Below `7` the stride-`2` condition fails** (`triple2_absorb_fails_six`): at drift `0`, for every
 `Δ ≤ 6` the block gain plus the slack exceeds `Δ` (the values `4, 5, 5, 5, 6, 6, 7` at
 `Δ = 0, …, 6`), by `decide`. So with the certificate at `tripleFix` the stride-`2` path closing
-certifies no floor above `198 - 8 = 190`, its radius at `Δ = 7` being `8` (`triple2_radius`)
+of the coarsened parts (`closed_path_lax_kernel` at `tripleSim2`) certifies no floor above
+`198 - 8 = 190`, its radius at `Δ = 7` being `8` (`triple2_radius`)
 (an argument outside Lean: any admissible `ρ` is at least `Δ`, so the margin at
-`tripleFix` must hold at substrate `198` minus the margin radius with every part at `99`). -/
+`tripleFix` must hold at substrate `198` minus the margin radius with every part at `99`). The
+closed stride-`1` simulation read in blocks of two certifies `191` with the same certificate
+(`three_part_coarsened_certifies_191`). -/
 theorem triple2_absorb_fails_six :
     ∀ Δ, Δ < 7 →
       Δ < closePathBlockGain simX240x2 tripleSim2 0 2 Δ +
@@ -1315,6 +1620,63 @@ theorem triple_absorb_fails_six :
     decide
   exact Nat.lt_irrefl Δ (Nat.lt_of_lt_of_le (table Δ (Nat.lt_succ_of_le hΔ))
     (Nat.le_trans (Nat.add_le_add_right (simX240.gain_mono (Nat.le_refl Δ) hMono) 1) hX))
+
+/-! ### The closed stride-`1` simulation read in blocks of two -/
+
+/-- The macro step of the closed three-part system: the substrate takes one step of `G240` under
+the parts' macro draw, every part one step of `partPath` at the substrate's macro value. -/
+def tripleStep (q : Nat × OpenComposition.ListCarrier Nat [(10, false), (10, false)]) :
+    Nat × OpenComposition.ListCarrier Nat [(10, false), (10, false)] :=
+  ((subStep240 (fun _ => q.1)
+      (composeListDrawQ (fun p => partDrawQ p.1) (4, true) [(10, false), (10, false)] q.2) (),
+    (partPath q.1 q.2.1, (partPath q.1 q.2.2.1, partPath q.1 q.2.2.2))) :
+    Nat × (Nat × (Nat × Nat)))
+
+/-- The closed three-part macro process is the deterministic step `tripleStep`. -/
+theorem tripleStep_det : ∀ q b q', (closedMacroProcess RX240
+    (listPortProcess (fun _ => partMacro) (4, true) [(10, false), (10, false)])
+    (composeListDrawQ (fun p => partDrawQ p.1) (4, true) [(10, false), (10, false)])).step q b q' →
+    q' = tripleStep q := by
+  intro q b q' step
+  obtain ⟨hqX, hqA, hqB, hqC⟩ := step
+  exact quad_eq q' hqX hqA hqB hqC
+
+/-- `tripleStep` is a step of the closed three-part macro process from every state. -/
+theorem tripleStep_live : ∀ q, ∃ b, (closedMacroProcess RX240
+    (listPortProcess (fun _ => partMacro) (4, true) [(10, false), (10, false)])
+    (composeListDrawQ (fun p => partDrawQ p.1) (4, true) [(10, false), (10, false)])).step
+    q b (tripleStep q) := fun _ =>
+  ⟨(((), ((), ((), ()))) : Unit × (Unit × (Unit × Unit))),
+    And.intro rfl (And.intro rfl (And.intro rfl rfl))⟩
+
+/-- **Stride `2` does not force `190`** (`three_part_coarsened_certifies_191`): the closed stride-`1`
+simulation of the three-part system (`tripleClosedSim`), read in blocks of two
+(`LaxSim.coarsen` at `n = 1`, a path simulation at `σ k = 2k` onto `tripleStep` iterated twice),
+closes at `Δ = 7` from `(198; (99, false)³)` with the floor `191`
+(`PathLaxSim.CertifiesAt`, which gives the kernel by `PathLaxSim.CertifiesAt.kernel`). One call of
+`LaxSim.coarsen_certifiesAt_iff` on the stride-`1` closing at `7` of `three_part_stride_one_seven`
+(certificate `tripleCert`, absorption `triple_absorb_seven` through `composeList_closed_absorb`,
+margin `triple_margin_seven`). The stride-`2` closing of `three_part_stride_two_lax_kernel`, which
+coarsens the parts before closing them, certifies `190` at the same `Δ`; this one, which coarsens
+the closed simulation, certifies `191`. It does not say what causes the `190` there. -/
+theorem three_part_coarsened_certifies_191 :
+    (tripleClosedSim.coarsen tripleStep tripleStep_det 1).CertifiesAt (fun u => ∀ k, 191 ≤ u.1 k)
+      (fun _ => 198, OpenComposition.composeListInit (fun _ => (99, false)) (4, true)
+        [(10, false), (10, false)]) 7 :=
+  have hab := composeList_closed_absorb strict_id 1 stride_id_le_one
+    (partsContract 99 (by decide)) sgObs sgChannel simX240 (partsSim 99 (by decide))
+    (4, true) [(10, false), (10, false)] 7 7 (Nat.le_refl 7) triple_absorb_seven
+  (LaxSim.coarsen_certifiesAt_iff tripleClosedSim tripleStep tripleStep_det tripleStep_live 1).mpr
+    (LaxSim.unitCertifiesAt_of_closing tripleClosedSim tripleCert 7 hab.1
+      (fun q u hq hd => triple_margin_seven q u.1
+        (composeListProj (fun _ : Nat × Bool => Prod.fst) (4, true) [(10, false), (10, false)] u.2)
+        hq (Nat.le_trans hd hab.2))
+      ⟨(by decide : (198 : Nat) ≤ 240),
+        composeListSim_epoch_init (partsContract 99 (by decide)) (partsSim 99 (by decide)) 0
+          [(10, false), (10, false)] (4, true) (fun _ _ => (by decide : (99 : Nat) ≤ 121)),
+        (OpenComposition.composeListContract (partsContract 99 (by decide)) (4, true)
+          [(10, false), (10, false)]).init_in⟩
+      rfl)
 
 end StrideTwoWitness
 
