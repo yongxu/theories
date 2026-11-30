@@ -17,8 +17,10 @@ finitely many members, what feeds it from within holds a loop of feeding; and wh
 back to the condition it takes from, every member is reached from a loop of two or more distinct
 formations. Where no consumed condition falls by `w` across `w` steps of one stretch, as under a
 capacity of `w - 1`, a loop is also found in time: feeding links at strictly increasing steps
-return to a member within every `length · w` steps of the stretch. On a condition a drain is
-certified on, no one's giving lets consumption outlast the stock. Ren, 29 November 2026: "harmony isn't in the western theory is a problem with the theory";
+return to a member within every `length · w` steps of the stretch. Grouped into wholes, the
+composition closes loops of wholes in time at the wholes' scale, from its members' premises alone;
+a loop of members is one of their wholes, and a whole can close one that none of its members is on.
+On a condition a drain is certified on, no one's giving lets consumption outlast the stock. Ren, 29 November 2026: "harmony isn't in the western theory is a problem with the theory";
 and of evolution, that it "is also about harmony and plurality and their coexistence".
 
 * **What consumes beyond its stock is given to from within.** Over `n` balanced steps on a condition
@@ -80,6 +82,25 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   `2 · cap + 1` steps, so at two members the capacity form's stretch cannot be one step shorter; from
   empty conditions it is `gift` steps for any `gift`, from which it follows that without a capacity
   no bound in the members and their starting stocks holds.
+* **Wholes close loops in time at their own scale.** Group the members into wholes by `q`, listing
+  the wholes so that each member's whole is listed and each listed whole holds a member. Read feeding
+  before through the grouping by the grammar's image (`WholesFeedBefore`, `«像»`): a whole feeds
+  another before a step where some member of the first feeds some member of the second; a link may
+  join two members of one whole, and the links of a loop of wholes (`WholeLoopInTime`) meet in a
+  whole, not necessarily in one member. From the members' premises alone, every listed whole at
+  every step `t` from `wholes.length · w` steps into the stretch through its end is the end of, or is
+  reached from the end of, a loop of wholes in time starting at most `wholes.length · w` steps before
+  `t` and ending by `t` (`wholes_loops_in_time`, the case of `FiniteCycles.returns_in_time` through
+  `FiniteCycles.PredecessorsWithin.regroup`), the first within the first `wholes.length · w` steps
+  (`whole_loop_in_time_within`); listed without repeats, the wholes are no more than the members, so
+  the bound is at most the members' (`FiniteCycles.groups_length_le`). Where no member gives, on the
+  stretch, to the consumed condition of a member of its own whole, every link of these loops joins
+  two distinct wholes (`wholes_plural_loops_in_time`). Every loop in time of members is one of their
+  wholes (`LoopInTime.whole`), and loops of wholes go up any tower of groupings
+  (`WholeLoopInTime.up`). Where no two members share a whole, a loop of wholes is a loop of members
+  (`WholeLoopInTime.lift`); where members are merged it need not be: read as one whole, the
+  exchange-once pair closes a loop of one link at step `stock` while no loop in time of members
+  exists (`FeedsBefore.whole_loop`, `exchange_once_whole_loop`).
 * **Where a drain is certified, nothing outlasts the stock.** A drain on a condition (`DrawGate`,
   `DrawGate.DrainedBy`): on the steps from its start to its deadline at which the condition meets its
   gate, the draw of a kind's members alone exceeds all giving, the consumers' own included, by at
@@ -462,6 +483,21 @@ before step `s'`. -/
 def LoopInTime (f : F) (s s' : Nat) : Prop :=
   «及» (FeedsBefore L W members) (f, s) (f, s')
 
+/-- **Wholes feed one another before a step**: feeding before read through a grouping `q` of
+formations into wholes, by the grammar's image (`«像»`). Whole `a.1` feeds whole `b.1` before step
+`b.2` where some member grouped into `a.1` feeds, from step `a.2`, some member grouped into `b.1`
+before step `b.2`. A link may join two members of one whole. The image keeps feeding within a whole;
+a flow summing each whole's gives and takes would also keep it, one netting them would not. -/
+def WholesFeedBefore {D : Type} (q : F → D) : D × Nat → D × Nat → Prop :=
+  «像» (fun a : F × Nat => (q a.1, a.2)) (FeedsBefore L W members)
+
+/-- **A loop of wholes in time**: wholes feeding one another before, at strictly increasing
+steps, from whole `d` at step `s` back to `d` before step `s'`. Successive links meet in a whole at a
+step, not necessarily in one of its members, so a single feeding between two members of one whole is
+already a loop of that whole (`FeedsBefore.whole_loop`). -/
+def WholeLoopInTime {D : Type} (q : F → D) (d : D) (s s' : Nat) : Prop :=
+  «及» (WholesFeedBefore L W members q) (d, s) (d, s')
+
 variable {L W members}
 
 /-- **Feeding before runs forward in time and, with time collapsed, is a path of feeding.** So a
@@ -473,6 +509,61 @@ theorem feedsBefore_reach {a b : F × Nat} (reach : «及» (FeedsBefore L W mem
   | one step => exact ⟨step.2.2.1, .one ⟨step.1, step.2.1, _, step.2.2.2⟩⟩
   | more step _ ih =>
     exact ⟨Nat.lt_trans step.2.2.1 ih.1, .more ⟨step.1, step.2.1, _, step.2.2.2⟩ ih.2⟩
+
+/-- **Every loop in time of members is a loop in time of their wholes**, along any grouping. -/
+theorem LoopInTime.whole {D : Type} (q : F → D) {f : F} {s s' : Nat}
+    (loop : LoopInTime L W members f s s') : WholeLoopInTime L W members q (q f) s s' :=
+  reach_image (fun a : F × Nat => (q a.1, a.2)) loop
+
+/-- **A link between two members of one whole is a loop of that whole.** -/
+theorem FeedsBefore.whole_loop {D : Type} (q : F → D) {a b : F × Nat}
+    (edge : FeedsBefore L W members a b) (same : q a.1 = q b.1) :
+    WholeLoopInTime L W members q (q a.1) a.2 b.2 :=
+  «及».one ⟨a, b, rfl, edge, congrArg (fun z => (z, b.2)) same.symm⟩
+
+/-- **Loops of wholes go up a tower.** Grouping the wholes by `p` groups the members by the
+composite; every loop in time of wholes along `q` is a loop in time of the larger wholes along the
+composite (`FiniteCycles.image_image`). -/
+theorem WholeLoopInTime.up {D E : Type} (q : F → D) (p : D → E) {d : D} {s s' : Nat}
+    (loop : WholeLoopInTime L W members q d s s') :
+    WholeLoopInTime L W members (fun f => p (q f)) (p d) s s' :=
+  «及之单调» (fun _ _ image => (image_image _ _).mp image) _ _
+    (reach_image (fun b : D × Nat => (p b.1, b.2)) loop)
+
+/-- **Where the grouping keeps members apart, a loop of wholes is a loop of members.** If no two
+distinct members share a whole, every loop in time of the whole of a member `f` is a loop in time of
+`f`. So a loop of a whole that is no member's needs members merged into one whole: a link into the
+whole ends at one member and the next leaves from another. -/
+theorem WholeLoopInTime.lift {D : Type} (q : F → D)
+    (apart : ∀ f g, f ∈ members → g ∈ members → q f = q g → f = g) {f : F} (member : f ∈ members)
+    {s s' : Nat} (loop : WholeLoopInTime L W members q (q f) s s') : LoopInTime L W members f s s' := by
+  have meet : ∀ {a a' : F × Nat} {x : D × Nat}, a.1 ∈ members → a'.1 ∈ members →
+      (q a.1, a.2) = x → (q a'.1, a'.2) = x → a = a' := by
+    intro a a' x listed listed' named named'
+    have same := Prod.mk.inj (named.trans named'.symm)
+    exact Prod.ext (apart _ _ listed listed' same.1) same.2
+  have lift : ∀ {x y : D × Nat}, «及» (WholesFeedBefore L W members q) x y →
+      ∀ a : F × Nat, a.1 ∈ members → (q a.1, a.2) = x →
+        ∃ b : F × Nat, b.1 ∈ members ∧ (q b.1, b.2) = y ∧ «及» (FeedsBefore L W members) a b := by
+    intro x y reach
+    induction reach with
+    | one link =>
+      intro a listed named
+      obtain ⟨a', b', named', edge, ended⟩ := link
+      have same : a = a' := meet listed edge.1 named named'
+      subst same
+      exact ⟨b', edge.2.1, ended, .one edge⟩
+    | more link _ ih =>
+      intro a listed named
+      obtain ⟨a', b', named', edge, ended⟩ := link
+      have same : a = a' := meet listed edge.1 named named'
+      subst same
+      obtain ⟨b, listed_b, ended_b, rest⟩ := ih b' edge.2.1 ended
+      exact ⟨b, listed_b, ended_b, .more edge rest⟩
+  obtain ⟨b, listed, ended, reach⟩ := lift loop (f, s) member rfl
+  have last : b = (f, s') := meet listed member ended rfl
+  subst last
+  exact reach
 
 section Window
 
@@ -525,6 +616,13 @@ theorem fed_within_window :
   rw [end_eq, Nat.add_assoc T (d + k)]
   exact Nat.add_le_add_left (Nat.add_le_add_right (Nat.le_add_right d k) w) T
 
+/-- **Feeding before has predecessors within every `w` steps of the stretch**: `fed_within_window`
+read as `FiniteCycles.PredecessorsWithin`. -/
+theorem predecessorsWithin_feedsBefore : PredecessorsWithin members (FeedsBefore L W members) T N w :=
+  fun f member t late within =>
+    match fed_within_window need closed balances consumes keeps f member t late within with
+    | ⟨g, k, _, before, near, feeds, _⟩ => ⟨g, T + k, feeds.1, before, near, feeds⟩
+
 /-- **What lasts lives from loops of feeding in time.** In a list closed under feeding whose
 members each consume, at every step of a stretch, a required condition that balances there and
 falls by less than `w` across any `w` steps of it, every member `f` at every step `t` from
@@ -536,9 +634,7 @@ theorem lasting_composition_loops_in_time :
       ∃ g s s', g ∈ members ∧ t ≤ s + members.length * w ∧ s' ≤ t ∧
         LoopInTime L W members g s s' ∧ «所闭» (FeedsBefore L W members) (g, s') (f, t) :=
   fun _ member _ late within =>
-    match returns_in_time (fun f member t late within =>
-        match fed_within_window need closed balances consumes keeps f member t late within with
-        | ⟨g, k, _, before, near, feeds, _⟩ => ⟨g, T + k, feeds.1, before, near, feeds⟩)
+    match returns_in_time (predecessorsWithin_feedsBefore need closed balances consumes keeps)
       member late within with
     | ⟨g, s, s', listed, early, _, ending, loop, onward⟩ => ⟨g, s, s', listed, early, ending, loop, onward⟩
 
@@ -546,14 +642,10 @@ theorem lasting_composition_loops_in_time :
 length, where the list has a member: `lasting_composition_loops_in_time` at `t = T + length · w`.
 At a later `t` the same theorem puts a loop within the `length · w` steps ending at `t`. -/
 theorem loop_in_time_within {f : F} (member : f ∈ members) (room : members.length * w ≤ N) :
-    ∃ g s s', T ≤ s ∧ s' ≤ T + members.length * w ∧ LoopInTime L W members g s s' := by
-  obtain ⟨g, s, s', _, bound, ending, loop, _⟩ :=
-    lasting_composition_loops_in_time need closed balances consumes keeps f member
-      (T + members.length * w) (Nat.le_refl _) (Nat.add_le_add_left room T)
-  have early : members.length * w + T ≤ members.length * w + s := by
-    rw [Nat.add_comm _ T, Nat.add_comm _ s]
-    exact bound
-  exact ⟨g, s, s', Naturals.le_of_add_le_add_left early, ending, loop⟩
+    ∃ g s s', T ≤ s ∧ s' ≤ T + members.length * w ∧ LoopInTime L W members g s s' :=
+  match returns_within (predecessorsWithin_feedsBefore need closed balances consumes keeps) member
+    room with
+  | ⟨g, s, s', _, early, _, ending, loop⟩ => ⟨g, s, s', early, ending, loop⟩
 
 /-- **Where no member gives to the condition it consumes, each member at each such step is, or is
 reached from the end of, a loop in time each of whose links joins two distinct formations**; the
@@ -576,6 +668,64 @@ theorem lasting_composition_plural_loops_in_time
             exact Nat.lt_irrefl 0
               (Nat.lt_of_lt_of_le gives (Nat.le_of_eq (noReturn _ member k inside))), feeds⟩)
       member late within
+
+/-- **Wholes close loops in time at their own scale, the bound counting the wholes.** Group the
+members into wholes listed in `wholes`, each member's whole listed and each listed whole holding a
+member. Every listed whole at every step `t` from `T + wholes.length · w` through `T + N` is the end
+of, or is reached by wholes feeding before from the end of, a loop of wholes in time that starts at
+most `wholes.length · w` steps before `t` and ends by `t`. Nothing is assumed at the scale of the
+wholes: the members' premises and the grouping suffice (`PredecessorsWithin.regroup`). Listed
+without repeats, the wholes are no more than the members (`FiniteCycles.groups_length_le`), so the
+bound is at most the members'; for one whole it says only that some member is given to within every
+`w` steps (`fed_within_window`). -/
+theorem wholes_loops_in_time {D : Type} (q : F → D) {wholes : List D}
+    (into : ∀ f, f ∈ members → q f ∈ wholes) (onto : ∀ d, d ∈ wholes → ∃ f, f ∈ members ∧ q f = d) :
+    ∀ d ∈ wholes, ∀ t, T + wholes.length * w ≤ t → t ≤ T + N →
+      ∃ e s s', e ∈ wholes ∧ t ≤ s + wholes.length * w ∧ s' ≤ t ∧
+        WholeLoopInTime L W members q e s s' ∧
+          «所闭» (WholesFeedBefore L W members q) (e, s') (d, t) :=
+  fun _ listed _ late within =>
+    match returns_in_time ((predecessorsWithin_feedsBefore need closed balances consumes keeps).regroup
+        q into onto) listed late within with
+    | ⟨e, s, s', listed', early, _, ending, loop, onward⟩ =>
+      ⟨e, s, s', listed', early, ending, loop, onward⟩
+
+/-- **A loop of wholes in time closes within the first `wholes.length · w` steps** of a stretch of
+at least that length, where `wholes` has a member. -/
+theorem whole_loop_in_time_within {D : Type} (q : F → D) {wholes : List D}
+    (into : ∀ f, f ∈ members → q f ∈ wholes) (onto : ∀ d, d ∈ wholes → ∃ f, f ∈ members ∧ q f = d)
+    {d : D} (listed : d ∈ wholes) (room : wholes.length * w ≤ N) :
+    ∃ e s s', T ≤ s ∧ s' ≤ T + wholes.length * w ∧ WholeLoopInTime L W members q e s s' :=
+  match returns_within ((predecessorsWithin_feedsBefore need closed balances consumes keeps).regroup
+      q into onto) listed room with
+  | ⟨e, s, s', _, early, _, ending, loop⟩ => ⟨e, s, s', early, ending, loop⟩
+
+/-- **Where no member gives, on the stretch, to the consumed condition `need f` of a member `f` of
+its own whole (itself included), loops of wholes run between distinct wholes.** Every listed whole at
+every step `t` from `T + wholes.length · w` through `T + N` is, or is reached from the end of, a loop
+of wholes in time each of whose links joins two distinct wholes, starting at most
+`wholes.length · w` steps before `t` and ending by `t`. -/
+theorem wholes_plural_loops_in_time {D : Type} (q : F → D) {wholes : List D}
+    (into : ∀ f, f ∈ members → q f ∈ wholes) (onto : ∀ d, d ∈ wholes → ∃ f, f ∈ members ∧ q f = d)
+    (noReturn : ∀ f ∈ members, ∀ g ∈ members, q g = q f → ∀ k, k < N →
+      L.give (T + k) g (need f) = 0) :
+    let feeds := fun a b : D × Nat => a.1 ≠ b.1 ∧ WholesFeedBefore L W members q a b
+    ∀ d ∈ wholes, ∀ t, T + wholes.length * w ≤ t → t ≤ T + N →
+      ∃ e s s', e ∈ wholes ∧ t ≤ s + wholes.length * w ∧ s < s' ∧ s' ≤ t ∧
+        «及» feeds (e, s) (e, s') ∧ «所闭» feeds (e, s') (d, t) :=
+  fun _ listed _ late within =>
+    returns_in_time (Q := fun a b : D × Nat => a.1 ≠ b.1 ∧ WholesFeedBefore L W members q a b)
+      (fun d listed t late within =>
+        match onto d listed with
+        | ⟨f, member, named⟩ =>
+          match fed_within_window need closed balances consumes keeps f member t late within with
+          | ⟨g, k, inside, before, near, feeds, gives⟩ =>
+            ⟨q g, T + k, into g feeds.1, before, near, ⟨fun same => by
+              change q g = d at same
+              exact Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le gives (Nat.le_of_eq
+                (noReturn f member g feeds.1 (same.trans named.symm) k inside))),
+              ⟨(g, T + k), (f, t), rfl, feeds, congrArg (fun z => (z, t)) named⟩⟩⟩)
+      listed late within
 
 end Window
 
@@ -764,6 +914,27 @@ theorem exchange_once_without_loop_in_time (stock gift cap : Nat) (low : stock �
     obtain ⟨_, next⟩ := «及之首步» rest
     exact Nat.lt_irrefl stock (Nat.lt_of_le_of_lt (Nat.le_of_eq (feedsBefore_at step).1.symm)
       (Nat.lt_of_lt_of_le step.2.2.1 (Nat.le_of_eq (feedsBefore_at next).1)))
+
+open ExchangeOnce in
+/-- **A whole closes a loop in time that none of its parts is on.** Read as one whole, the two
+formations of `ExchangeOnce` with a positive gift close a loop of the whole in time at step `stock`,
+of one link: one member's gift there feeds the other, a member of the same whole
+(`FeedsBefore.whole_loop`). No loop in time of members exists at all
+(`exchange_once_without_loop_in_time`). So a loop in time of a whole need not lift to its members
+where they are merged; where they are kept apart it does (`WholeLoopInTime.lift`). -/
+theorem exchange_once_whole_loop (stock gift : Nat) (positive : 0 < gift) :
+    WholeLoopInTime (flow stock gift) (web stock gift) [true, false] (fun _ => ()) () stock
+        (stock + 1) ∧
+      ¬ ∃ g s s', LoopInTime (flow stock gift) (web stock gift) [true, false] g s s' := by
+  have gives : 0 < (flow stock gift).give stock true false := by
+    show 0 < pulse stock gift stock
+    unfold pulse
+    rw [if_pos (Eq.refl stock)]
+    exact positive
+  exact ⟨FeedsBefore.whole_loop (fun _ => ()) (a := (true, stock)) (b := (false, stock + 1))
+      ⟨.head _, .tail _ (.head _), Nat.lt_succ_self stock, rfl, false, rfl, .head _, gives⟩ rfl,
+    (exchange_once_without_loop_in_time stock gift (stock + gift) (Nat.le_add_right stock gift)
+      (Nat.le_trans (Nat.le_add_left gift stock) (Nat.le_succ _))).2.2.2.2.2.2⟩
 
 end InTime
 

@@ -22,7 +22,11 @@ the end of, or is reached within the relation's closure from the end of, a loop 
 listed member at a later step, starts at most `length · w` steps before `t` and ends by `t`
 (`returns_in_time`): the predecessors
 traced back (`trace_back`) revisit a member within `length + 1` places (`revisits_within`), and the
-grammar's «线则及» and «线则所闭» give the reaches.
+grammar's «线则及» and «线则所闭» give the reaches. Along a grouping of members into groups, read
+through the grammar's image (`«像»`), predecessors pass to the groups (`PredecessorsWithin.regroup`),
+so the law holds for the groups with their number in place of the members'; a reach maps to a reach
+of the image (`reach_image`), images compose (`image_image`), and a grouping without repeated groups
+has no more groups than members (`groups_length_le`).
 
 Its cases: on feeding, a composition fed from within holds a loop of feeding, and where no member
 gives to the condition it consumes, one of two or more distinct formations
@@ -232,6 +236,66 @@ theorem returns_in_time (pred : PredecessorsWithin xs Q T N w) {x : α} (member 
     Eq.subst (motive := fun a => «及» Q (a, (h (i + (d + 1))).2) (h i)) same.symm
       («及之单调» (fun _ _ q => q.1) _ _ loop),
     «所闭之单调» (fun _ _ q => q.1) _ _ onward⟩
+
+/-- **Within the first `length · w` steps a loop returns.** The case of `returns_in_time` at
+`t = T + length · w`, where the list has a member and the stretch has at least that many steps. -/
+theorem returns_within (pred : PredecessorsWithin xs Q T N w) {x : α} (member : x ∈ xs)
+    (room : xs.length * w ≤ N) :
+    ∃ y s s', y ∈ xs ∧ T ≤ s ∧ s < s' ∧ s' ≤ T + xs.length * w ∧ «及» Q (y, s) (y, s') := by
+  obtain ⟨y, s, s', listed, bound, later, ending, loop, _⟩ :=
+    returns_in_time pred member (Nat.le_refl _) (Nat.add_le_add_left room T)
+  have early : xs.length * w + T ≤ xs.length * w + s := by
+    rw [Nat.add_comm _ T, Nat.add_comm _ s]
+    exact bound
+  exact ⟨y, s, s', listed, Naturals.le_of_add_le_add_left early, later, ending, loop⟩
+
+/-! ### Along a grouping
+
+A grouping maps members to groups. Read a relation on members at steps through it, by the grammar's
+image (`«像»`) along `(q a.1, a.2)` (the map `Web.groupEvent q` of `Becoming.Regrouping`): one group
+precedes another where some member of the first precedes some member of the second, at the same
+steps. Steps are kept; only members are merged. Images compose (`image_image`), so a grouping of
+groups is a grouping of members by the composite map, and the laws below hold along any tower of
+groupings. -/
+
+universe v w
+
+/-- **A reach maps to a reach of the image** along any map. The same induction gives
+`ContinuedClasses.line_image` and the forward half of «及之对应»; they are not yet calls of it. -/
+theorem reach_image {β : Type v} (π : α → β) {R : α → α → Prop} {a b : α} (reach : «及» R a b) :
+    «及» («像» π R) (π a) (π b) := by
+  induction reach with
+  | one r => exact .one ⟨_, _, rfl, r, rfl⟩
+  | more r _ ih => exact .more ⟨_, _, rfl, r, rfl⟩ ih
+
+/-- **Images compose**: the image along `p` of the image along `q` is the image along their
+composite. -/
+theorem image_image {β : Type v} {γ : Type w} (q : α → β) (p : β → γ) {R : α → α → Prop} {x y : γ} :
+    «像» p («像» q R) x y ↔ «像» (fun a => p (q a)) R x y :=
+  ⟨fun ⟨_, _, hs, ⟨a, b, ha, r, hb⟩, hu⟩ => ⟨a, b, (congrArg p ha).trans hs, r, (congrArg p hb).trans hu⟩,
+   fun ⟨a, b, ha, r, hb⟩ => ⟨q a, q b, ha, ⟨a, b, rfl, r, rfl⟩, hb⟩⟩
+
+/-- **A grouping without repeated groups has no more groups than members**: each listed group holds
+a listed member, and no member is in two groups (`length_le_of_matched`). -/
+theorem groups_length_le {β : Type v} {ys : List β} (q : α → β) (distinct : Distinct ys)
+    (onto : ∀ y, y ∈ ys → ∃ x, x ∈ xs ∧ q x = y) : ys.length ≤ xs.length :=
+  length_le_of_matched (S := fun y x => q x = y) distinct onto
+    (fun _ _ _ _ _ named named' => named.symm.trans named')
+
+/-- **Predecessors pass to a grouping.** Along a map `q` from the listed members into a list `ys`,
+every member of which is the group of some listed member, each listed group has a listed
+predecessor within the `w` steps before each step from `T + w` through `T + N`, in the image of `Q`:
+the group of a predecessor of one of its members. -/
+theorem PredecessorsWithin.regroup {β : Type v} {ys : List β} (q : α → β)
+    (pred : PredecessorsWithin xs Q T N w) (into : ∀ x, x ∈ xs → q x ∈ ys)
+    (onto : ∀ y, y ∈ ys → ∃ x, x ∈ xs ∧ q x = y) :
+    PredecessorsWithin ys («像» (fun a : α × Nat => (q a.1, a.2)) Q) T N w :=
+  fun y listed t late within =>
+    match onto y listed with
+    | ⟨x, member, named⟩ => match pred x member t late within with
+      | ⟨x', s, member', before, near, edge⟩ =>
+        ⟨q x', s, into x' member', before, near,
+          ⟨(x', s), (x, t), rfl, edge, congrArg (fun z => (z, t)) named⟩⟩
 
 end InTime
 
