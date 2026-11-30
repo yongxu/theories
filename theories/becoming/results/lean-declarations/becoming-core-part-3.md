@@ -4529,7 +4529,7 @@ Definitions and types:
 <a id="module-19eb7981563c"></a>
 
 <details>
-<summary>GridFixedPoint.lean — 117 explicit declarations</summary>
+<summary>GridFixedPoint.lean — 116 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp2-six-pieces-2026-11-30/README.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -4544,76 +4544,75 @@ Imports: `Becoming.CircleAggregation`, `Becoming.Population`, `Becoming.CausalGr
 | [Becoming.GridFixedPoint.boundary_same_of_flat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L136) | 136 |
 | [Becoming.GridFixedPoint.rowSum_eq_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L142) | 142 |
 | [Becoming.GridFixedPoint.sides_same_of_flat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L176) | 176 |
-| [Becoming.GridFixedPoint.loop_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L182) | 182 |
-| [Becoming.GridFixedPoint.boundary_rim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L190) | 190 |
-| [Becoming.GridFixedPoint.boundary_cell_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L202) | 202 |
-| [Becoming.GridFixedPoint.boundary_turns_zero_of_flat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L211) | 211 |
-| [Becoming.GridFixedPoint.flat_or_unflat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L218) | 218 |
-| [Becoming.GridFixedPoint.unflat_cell_of_sides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L232) | 232 |
-| [Becoming.GridFixedPoint.unflat_cell_of_boundary_turns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L240) | 240 |
-| [Becoming.GridFixedPoint.twoCorner_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L249) | 249 |
-| [Becoming.GridFixedPoint.boundary_needs_three_places](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L265) | 265 |
-| [Becoming.GridFixedPoint.closed_turns_once](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L279) | 279 |
-| [Becoming.GridFixedPoint.unflat_cell_once](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L323) | 323 |
-| [Becoming.GridFixedPoint.unflat_all_places](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L351) | 351 |
-| [Becoming.GridFixedPoint.unflat_cell_all_places](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L359) | 359 |
-| [Becoming.GridFixedPoint.signOf_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L397) | 397 |
-| [Becoming.GridFixedPoint.signOf_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L403) | 403 |
-| [Becoming.GridFixedPoint.one_le_signOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L409) | 409 |
-| [Becoming.GridFixedPoint.eq_of_signOf_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L415) | 415 |
-| [Becoming.GridFixedPoint.quadS_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L421) | 421 |
-| [Becoming.GridFixedPoint.bottom_avoids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L425) | 425 |
-| [Becoming.GridFixedPoint.right_avoids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L429) | 429 |
-| [Becoming.GridFixedPoint.top_avoids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L433) | 433 |
-| [Becoming.GridFixedPoint.left_avoids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L438) | 438 |
-| [Becoming.GridFixedPoint.lift_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L446) | 446 |
-| [Becoming.GridFixedPoint.side_turns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L453) | 453 |
-| [Becoming.GridFixedPoint.corner_lower_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L480) | 480 |
-| [Becoming.GridFixedPoint.corner_lower_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L483) | 483 |
-| [Becoming.GridFixedPoint.corner_upper_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L486) | 486 |
-| [Becoming.GridFixedPoint.corner_upper_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L489) | 489 |
-| [Becoming.GridFixedPoint.winding_once](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L495) | 495 |
-| [Becoming.GridFixedPoint.not_same_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L508) | 508 |
-| [Becoming.GridFixedPoint.sign_change_cell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L531) | 531 |
-| [Becoming.GridFixedPoint.zero_or_sign_change_cell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L588) | 588 |
-| [Becoming.GridFixedPoint.common_zero_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L621) | 621 |
-| [Becoming.GridFixedPoint.step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L642) | 642 |
-| [Becoming.GridFixedPoint.band_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L680) | 680 |
-| [Becoming.GridFixedPoint.band_le_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L688) | 688 |
-| [Becoming.GridFixedPoint.band_succ_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L696) | 696 |
-| [Becoming.GridFixedPoint.band_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L719) | 719 |
-| [Becoming.GridFixedPoint.band_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L723) | 723 |
-| [Becoming.GridFixedPoint.band_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L727) | 727 |
-| [Becoming.GridFixedPoint.band_le_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L732) | 732 |
-| [Becoming.GridFixedPoint.band_le_add_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L742) | 742 |
-| [Becoming.GridFixedPoint.band_up2_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L760) | 760 |
-| [Becoming.GridFixedPoint.band_near1_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L763) | 763 |
-| [Becoming.GridFixedPoint.stepOne_rise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L769) | 769 |
-| [Becoming.GridFixedPoint.stepOne_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L783) | 783 |
-| [Becoming.GridFixedPoint.signOf_eq_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L798) | 798 |
-| [Becoming.GridFixedPoint.near_of_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L807) | 807 |
-| [Becoming.GridFixedPoint.far_of_not_near](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L837) | 837 |
-| [Becoming.GridFixedPoint.forBelow_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L854) | 854 |
-| [Becoming.GridFixedPoint.orNot_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L863) | 863 |
-| [Becoming.GridFixedPoint.checkNearX_ok](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L890) | 890 |
-| [Becoming.GridFixedPoint.checkNearY_ok](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L892) | 892 |
-| [Becoming.GridFixedPoint.checkCell_ok](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L894) | 894 |
-| [Becoming.GridFixedPoint.nearX_of_bands](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L898) | 898 |
-| [Becoming.GridFixedPoint.nearY_of_bands](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L904) | 904 |
-| [Becoming.GridFixedPoint.cellFlat_of_bands](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L911) | 911 |
-| [Becoming.GridFixedPoint.nearZero_of_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L934) | 934 |
-| [Becoming.GridFixedPoint.quadrant_eq_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L937) | 937 |
-| [Becoming.GridFixedPoint.small_readings_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L950) | 950 |
-| [Becoming.GridFixedPoint.nearly_fixed_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1011) | 1011 |
-| [Becoming.GridFixedPoint.shift_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1026) | 1026 |
-| [Becoming.GridFixedPoint.shift_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1028) | 1028 |
-| [Becoming.GridFixedPoint.shift_no_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1051) | 1051 |
-| [Becoming.GridFixedPoint.fixed_free_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1070) | 1070 |
-| [Becoming.GridFixedPoint.one_is_least](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1081) | 1081 |
-| [Becoming.GridFixedPoint.upto_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1085) | 1085 |
-| [Becoming.GridFixedPoint.near_labels_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1105) | 1105 |
-| [Becoming.GridFixedPoint.nearly_fixed_on_line](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1131) | 1131 |
-| [Becoming.GridFixedPoint.nearly_fixed_on_line_of_grid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1165) | 1165 |
+| [Becoming.GridFixedPoint.boundary_rim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L184) | 184 |
+| [Becoming.GridFixedPoint.boundary_cell_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L196) | 196 |
+| [Becoming.GridFixedPoint.boundary_turns_zero_of_flat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L205) | 205 |
+| [Becoming.GridFixedPoint.flat_or_unflat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L212) | 212 |
+| [Becoming.GridFixedPoint.unflat_cell_of_sides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L226) | 226 |
+| [Becoming.GridFixedPoint.unflat_cell_of_boundary_turns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L234) | 234 |
+| [Becoming.GridFixedPoint.twoCorner_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L243) | 243 |
+| [Becoming.GridFixedPoint.boundary_needs_three_places](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L259) | 259 |
+| [Becoming.GridFixedPoint.closed_turns_once](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L273) | 273 |
+| [Becoming.GridFixedPoint.unflat_cell_once](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L317) | 317 |
+| [Becoming.GridFixedPoint.unflat_all_places](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L345) | 345 |
+| [Becoming.GridFixedPoint.unflat_cell_all_places](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L353) | 353 |
+| [Becoming.GridFixedPoint.signOf_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L391) | 391 |
+| [Becoming.GridFixedPoint.signOf_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L397) | 397 |
+| [Becoming.GridFixedPoint.one_le_signOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L403) | 403 |
+| [Becoming.GridFixedPoint.eq_of_signOf_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L409) | 409 |
+| [Becoming.GridFixedPoint.quadS_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L415) | 415 |
+| [Becoming.GridFixedPoint.bottom_avoids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L419) | 419 |
+| [Becoming.GridFixedPoint.right_avoids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L423) | 423 |
+| [Becoming.GridFixedPoint.top_avoids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L427) | 427 |
+| [Becoming.GridFixedPoint.left_avoids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L432) | 432 |
+| [Becoming.GridFixedPoint.lift_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L440) | 440 |
+| [Becoming.GridFixedPoint.side_turns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L447) | 447 |
+| [Becoming.GridFixedPoint.corner_lower_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L474) | 474 |
+| [Becoming.GridFixedPoint.corner_lower_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L477) | 477 |
+| [Becoming.GridFixedPoint.corner_upper_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L480) | 480 |
+| [Becoming.GridFixedPoint.corner_upper_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L483) | 483 |
+| [Becoming.GridFixedPoint.winding_once](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L489) | 489 |
+| [Becoming.GridFixedPoint.not_same_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L502) | 502 |
+| [Becoming.GridFixedPoint.sign_change_cell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L525) | 525 |
+| [Becoming.GridFixedPoint.zero_or_sign_change_cell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L582) | 582 |
+| [Becoming.GridFixedPoint.common_zero_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L615) | 615 |
+| [Becoming.GridFixedPoint.step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L636) | 636 |
+| [Becoming.GridFixedPoint.band_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L674) | 674 |
+| [Becoming.GridFixedPoint.band_le_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L682) | 682 |
+| [Becoming.GridFixedPoint.band_succ_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L690) | 690 |
+| [Becoming.GridFixedPoint.band_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L713) | 713 |
+| [Becoming.GridFixedPoint.band_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L717) | 717 |
+| [Becoming.GridFixedPoint.band_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L721) | 721 |
+| [Becoming.GridFixedPoint.band_le_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L726) | 726 |
+| [Becoming.GridFixedPoint.band_le_add_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L736) | 736 |
+| [Becoming.GridFixedPoint.band_up2_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L754) | 754 |
+| [Becoming.GridFixedPoint.band_near1_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L757) | 757 |
+| [Becoming.GridFixedPoint.stepOne_rise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L763) | 763 |
+| [Becoming.GridFixedPoint.stepOne_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L777) | 777 |
+| [Becoming.GridFixedPoint.signOf_eq_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L792) | 792 |
+| [Becoming.GridFixedPoint.near_of_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L801) | 801 |
+| [Becoming.GridFixedPoint.far_of_not_near](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L831) | 831 |
+| [Becoming.GridFixedPoint.forBelow_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L848) | 848 |
+| [Becoming.GridFixedPoint.orNot_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L857) | 857 |
+| [Becoming.GridFixedPoint.checkNearX_ok](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L884) | 884 |
+| [Becoming.GridFixedPoint.checkNearY_ok](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L886) | 886 |
+| [Becoming.GridFixedPoint.checkCell_ok](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L888) | 888 |
+| [Becoming.GridFixedPoint.nearX_of_bands](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L892) | 892 |
+| [Becoming.GridFixedPoint.nearY_of_bands](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L898) | 898 |
+| [Becoming.GridFixedPoint.cellFlat_of_bands](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L905) | 905 |
+| [Becoming.GridFixedPoint.nearZero_of_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L928) | 928 |
+| [Becoming.GridFixedPoint.quadrant_eq_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L931) | 931 |
+| [Becoming.GridFixedPoint.small_readings_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L944) | 944 |
+| [Becoming.GridFixedPoint.nearly_fixed_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1005) | 1005 |
+| [Becoming.GridFixedPoint.shift_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1020) | 1020 |
+| [Becoming.GridFixedPoint.shift_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1022) | 1022 |
+| [Becoming.GridFixedPoint.shift_no_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1045) | 1045 |
+| [Becoming.GridFixedPoint.fixed_free_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1064) | 1064 |
+| [Becoming.GridFixedPoint.one_is_least](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1075) | 1075 |
+| [Becoming.GridFixedPoint.upto_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1079) | 1079 |
+| [Becoming.GridFixedPoint.near_labels_needed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1099) | 1099 |
+| [Becoming.GridFixedPoint.nearly_fixed_on_line](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1125) | 1125 |
+| [Becoming.GridFixedPoint.nearly_fixed_on_line_of_grid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1159) | 1159 |
 
 Definitions and types:
 
@@ -4623,42 +4622,42 @@ Definitions and types:
 - `def` [Becoming.GridFixedPoint.topTurns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L157) (L157)
 - `def` [Becoming.GridFixedPoint.boundaryTurns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L161) (L161)
 - `def` [Becoming.GridFixedPoint.CellFlatAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L166) (L166)
-- `def` [Becoming.GridFixedPoint.twoCorner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L245) (L245)
-- `def` [Becoming.GridFixedPoint.twoGrid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L255) (L255)
-- `def` [Becoming.GridFixedPoint.cellTurns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L306) (L306)
-- `def` [Becoming.GridFixedPoint.CellFlat4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L311) (L311)
-- `def` [Becoming.GridFixedPoint.AllPlaces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L341) (L341)
-- `def` [Becoming.GridFixedPoint.signOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L373) (L373)
-- `def` [Becoming.GridFixedPoint.quadS](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L382) (L382)
-- `def` [Becoming.GridFixedPoint.quadrant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L394) (L394)
-- `def` [Becoming.GridFixedPoint.cutLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L443) (L443)
-- `def` [Becoming.GridFixedPoint.quadrantGrid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L514) (L514)
-- `def` [Becoming.GridFixedPoint.zeroReading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L615) (L615)
-- `def` [Becoming.GridFixedPoint.StepOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L640) (L640)
-- `structure` [Becoming.GridFixedPoint.GridMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L650) (L650)
-- `def` [Becoming.GridFixedPoint.NearlyFixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L661) (L661)
-- `def` [Becoming.GridFixedPoint.band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L669) (L669)
-- `def` [Becoming.GridFixedPoint.Up2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L707) (L707)
-- `def` [Becoming.GridFixedPoint.Near1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L710) (L710)
-- `def` [Becoming.GridFixedPoint.RiseUpTo2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L754) (L754)
-- `def` [Becoming.GridFixedPoint.MoveAtMostOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L757) (L757)
-- `def` [Becoming.GridFixedPoint.signOfBand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L792) (L792)
-- `def` [Becoming.GridFixedPoint.quadC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L817) (L817)
-- `def` [Becoming.GridFixedPoint.Far](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L820) (L820)
-- `def` [Becoming.GridFixedPoint.EdgeX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L826) (L826)
-- `def` [Becoming.GridFixedPoint.EdgeY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L829) (L829)
-- `def` [Becoming.GridFixedPoint.forBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L850) (L850)
-- `def` [Becoming.GridFixedPoint.checkNearX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L869) (L869)
-- `def` [Becoming.GridFixedPoint.checkNearY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L875) (L875)
-- `def` [Becoming.GridFixedPoint.checkCell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L881) (L881)
-- `def` [Becoming.GridFixedPoint.NearZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L929) (L929)
-- `def` [Becoming.GridFixedPoint.readFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1001) (L1001)
-- `def` [Becoming.GridFixedPoint.readSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1004) (L1004)
-- `def` [Becoming.GridFixedPoint.shiftFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1024) (L1024)
-- `def` [Becoming.GridFixedPoint.shiftMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1032) (L1032)
-- `def` [Becoming.GridFixedPoint.wallFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1091) (L1091)
-- `def` [Becoming.GridFixedPoint.wallSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1096) (L1096)
-- `def` [Becoming.GridFixedPoint.lineMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1152) (L1152)
+- `def` [Becoming.GridFixedPoint.twoCorner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L239) (L239)
+- `def` [Becoming.GridFixedPoint.twoGrid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L249) (L249)
+- `def` [Becoming.GridFixedPoint.cellTurns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L300) (L300)
+- `def` [Becoming.GridFixedPoint.CellFlat4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L305) (L305)
+- `def` [Becoming.GridFixedPoint.AllPlaces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L335) (L335)
+- `def` [Becoming.GridFixedPoint.signOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L367) (L367)
+- `def` [Becoming.GridFixedPoint.quadS](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L376) (L376)
+- `def` [Becoming.GridFixedPoint.quadrant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L388) (L388)
+- `def` [Becoming.GridFixedPoint.cutLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L437) (L437)
+- `def` [Becoming.GridFixedPoint.quadrantGrid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L508) (L508)
+- `def` [Becoming.GridFixedPoint.zeroReading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L609) (L609)
+- `def` [Becoming.GridFixedPoint.StepOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L634) (L634)
+- `structure` [Becoming.GridFixedPoint.GridMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L644) (L644)
+- `def` [Becoming.GridFixedPoint.NearlyFixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L655) (L655)
+- `def` [Becoming.GridFixedPoint.band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L663) (L663)
+- `def` [Becoming.GridFixedPoint.Up2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L701) (L701)
+- `def` [Becoming.GridFixedPoint.Near1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L704) (L704)
+- `def` [Becoming.GridFixedPoint.RiseUpTo2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L748) (L748)
+- `def` [Becoming.GridFixedPoint.MoveAtMostOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L751) (L751)
+- `def` [Becoming.GridFixedPoint.signOfBand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L786) (L786)
+- `def` [Becoming.GridFixedPoint.quadC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L811) (L811)
+- `def` [Becoming.GridFixedPoint.Far](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L814) (L814)
+- `def` [Becoming.GridFixedPoint.EdgeX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L820) (L820)
+- `def` [Becoming.GridFixedPoint.EdgeY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L823) (L823)
+- `def` [Becoming.GridFixedPoint.forBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L844) (L844)
+- `def` [Becoming.GridFixedPoint.checkNearX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L863) (L863)
+- `def` [Becoming.GridFixedPoint.checkNearY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L869) (L869)
+- `def` [Becoming.GridFixedPoint.checkCell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L875) (L875)
+- `def` [Becoming.GridFixedPoint.NearZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L923) (L923)
+- `def` [Becoming.GridFixedPoint.readFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L995) (L995)
+- `def` [Becoming.GridFixedPoint.readSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L998) (L998)
+- `def` [Becoming.GridFixedPoint.shiftFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1018) (L1018)
+- `def` [Becoming.GridFixedPoint.shiftMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1026) (L1026)
+- `def` [Becoming.GridFixedPoint.wallFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1085) (L1085)
+- `def` [Becoming.GridFixedPoint.wallSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1090) (L1090)
+- `def` [Becoming.GridFixedPoint.lineMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean#L1146) (L1146)
 
 </details>
 
