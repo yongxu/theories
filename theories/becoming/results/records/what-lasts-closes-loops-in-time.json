@@ -1,0 +1,261 @@
+{
+  "schema_version": 2,
+  "id": "what-lasts-closes-loops-in-time",
+  "title": {
+    "en": "What lasts closes loops of feeding in time",
+    "zh": "持续者在时间中闭合供给之环"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T09:30:00+00:00",
+  "statement": {
+    "en": "In a list closed under feeding whose members each consume, at every step of a stretch, a required condition that balances and falls by less than w across any w steps, as under a capacity of w−1, a loop of feeding in time closes within every length·w steps. Two members attain the bound.",
+    "zh": "在供给下闭合的列表中，若每个成员在区间的每一步都消耗一项所需条件，此条件在该处平衡且在任意 w 步内下降少于 w（如容量为 w−1 时），则每 length·w 步内都闭合一个时间中的供给之环。两成员时此界恰被取到。"
+  },
+  "laws": [
+    {
+      "en": "A finite line in time returns: for any relation on members at steps, where every listed member at each step from T+w through T+N has a listed predecessor at one of the w steps before, every member at a step t from T+length·w is reached from the end of a loop returning to one member at a later step and starting at most length·w steps before t.",
+      "zh": "时间中的有限之线必返：对成员与步上的任意关系，若每个列出的成员在 T+w 至 T+N 的每一步，于此前 w 步之一有列出的前驱，则在 T+length·w 及以后之步 t 的每个成员，都由一个回到同一成员的环之终点所达及，此环起于 t 之前至多 length·w 步。",
+      "declarations": [
+        "Becoming.FiniteCycles.PredecessorsWithin",
+        "Becoming.FiniteCycles.trace_back",
+        "Becoming.FiniteCycles.returns_in_time"
+      ]
+    },
+    {
+      "en": "Where no consumed condition falls by w across any w steps, each member is given to from within at one of every w steps, and every member from length·w steps in is reached by feeding before from the end of a loop in time starting at most length·w steps earlier; one closes within the first length·w steps. A capacity cap gives w = cap+1.",
+      "zh": "若被消耗的条件在任意 w 步内下降都少于 w，则每个成员在每 w 步中的某一步得到来自内部的给予；自第 length·w 步起，每个成员都经“先于而供给”由一个时间中的环之终点所达及，此环起于至多 length·w 步之前；前 length·w 步内必闭合一个。容量 cap 给出 w = cap+1。",
+      "declarations": [
+        "Becoming.WhatLasts.FeedsBefore",
+        "Becoming.WhatLasts.LoopInTime",
+        "Becoming.WhatLasts.feedsBefore_reach",
+        "Becoming.WhatLasts.fed_within_window",
+        "Becoming.WhatLasts.lasting_composition_loops_in_time",
+        "Becoming.WhatLasts.loop_in_time_within",
+        "Becoming.WhatLasts.keeps_of_capped",
+        "Becoming.WhatLasts.loop_in_time_within_capacity"
+      ]
+    },
+    {
+      "en": "Where no member gives to the condition it consumes, each member is reached from a loop in time whose every link joins two distinct formations. With time collapsed a loop in time is a loop of feeding. The steady pair closes one within every four steps.",
+      "zh": "若没有成员给予其所消耗的条件，每个成员都由一个时间中的环所达及，此环每一环节都连接两个不同的形成。时间折叠后，时间中的环即供给之环。稳态的一对在每四步内闭合一个。",
+      "declarations": [
+        "Becoming.WhatLasts.lasting_composition_plural_loops_in_time",
+        "Becoming.WhatLasts.steady_pair_loops_in_time"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Levels and transfers are natural numbers and steps are discrete; the flow balances on each consumed condition at every step of the stretch.",
+      "zh": "水平与转移量为自然数，步为离散；流在区间的每一步于每个被消耗的条件上平衡。"
+    },
+    {
+      "en": "The list is closed under feeding: whatever gives, at some step, to a condition a member then requires is a member.",
+      "zh": "列表在供给下闭合：凡在某一步给予某成员当时所需条件者，皆为成员。"
+    },
+    {
+      "en": "From a common start, each member requires its consumed condition, is present and takes a positive amount at every step of the stretch.",
+      "zh": "自共同起点起，每个成员在区间的每一步都需要其所消耗的条件、在场并汲取正量。"
+    },
+    {
+      "en": "No consumed condition falls by w or more across any w steps of the stretch; a capacity cap on each consumed condition gives this at w = cap + 1.",
+      "zh": "任何被消耗的条件在区间内任意 w 步中下降都不达 w；每个被消耗条件的容量 cap 在 w = cap + 1 时给出此点。"
+    },
+    {
+      "en": "For the plural form, no member gives to the condition it consumes during the stretch.",
+      "zh": "就多元形式而言，没有成员在区间内给予其所消耗的条件。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "A link of feeding before records a positive give, at an earlier step, to a condition the recipient requires at that step; it does not trace which units are given on, nor that one give causes the next.",
+      "zh": "“先于而供给”的环节记录在较早一步、给到受者在该步所需条件的一次正给予；不追踪哪些单位被传下，也不表明前一次给予导致后一次。",
+      "kind": "scope"
+    },
+    {
+      "en": "A loop in time ending at step s' says only that its last giving feeds the member before s'; nothing is asserted of the member at s'.",
+      "zh": "终于第 s' 步的时间中之环只表明其最后一次给予在 s' 之前供给该成员；对该成员在 s' 时的状况未作断言。",
+      "kind": "scope"
+    },
+    {
+      "en": "That an actual condition has a capacity, or falls by less than w across w steps, is a recognition, not a theorem.",
+      "zh": "实际条件是否有容量，或在 w 步内下降是否少于 w，是一种认定，而非定理。",
+      "kind": "scope"
+    },
+    {
+      "en": "A loop is found within each window; which loop comes first is not decided, and nothing says the same loop recurs.",
+      "zh": "每个窗口内都找到一个环；哪个环最先出现未被判定，也未表明同一个环反复出现。",
+      "kind": "scope"
+    },
+    {
+      "en": "The bound length·(cap+1) is shown attained at two members only; for more members it is an upper bound.",
+      "zh": "length·(cap+1) 之界只在两成员时被证明取到；成员更多时它只是上界。",
+      "kind": "scope"
+    },
+    {
+      "en": "Reading a loop in time as how parts first come to live as one is a reading on the map, not a theorem.",
+      "zh": "把时间中的环读作部分如何最初结合为一，是地图上的一种解读，而非定理。",
+      "kind": "non-implication"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "detail": {
+        "en": "Two formations giving gift units each to the other's condition once, across step stock, meet every premise for stock+gift steps, at most cap where stock ≤ cap and gift ≤ cap+1, with no loop in time, though with time collapsed they feed each other. At stock = cap, gift = cap+1 the capacity bound is attained.",
+        "zh": "两个形成仅在第 stock 步各给对方条件 gift 单位，在 stock+gift 步内满足所有前提，在 stock ≤ cap 且 gift ≤ cap+1 时至多为 cap，并无时间中的环，虽然时间折叠后它们互相供给。stock = cap、gift = cap+1 时容量之界被取到。"
+      },
+      "declarations": [
+        "Becoming.WhatLasts.ExchangeOnce.flow",
+        "Becoming.WhatLasts.ExchangeOnce.web",
+        "Becoming.WhatLasts.ExchangeOnce.feedsBefore_at",
+        "Becoming.WhatLasts.exchange_once_without_loop_in_time"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "detail": {
+        "en": "From empty conditions the same pair lasts gift steps with no loop in time, so without a capacity no bound in the members and their starting stocks holds.",
+        "zh": "从空条件出发，同一对形成持续 gift 步而无时间中的环；故若无容量，仅以成员及其起始存量为界的界不成立。"
+      },
+      "declarations": [
+        "Becoming.WhatLasts.exchange_once_without_loop_in_time"
+      ]
+    }
+  ],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The scratch build compiled Becoming.FiniteCycles (8 theorems, 12 declarations) and Becoming.WhatLasts (50 theorems, 63 declarations) with empty axiom lists; the environment audit of their generated constants admitted only the earlier DrawGate.mk.injEq on propext. An independent read checked each statement against its telling. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.FiniteCycles（8 项定理、12 项声明）与 Becoming.WhatLasts（50 项定理、63 项声明），公理列表均为空；生成常量的环境审计只放行此前已有的 DrawGate.mk.injEq（依赖 propext）。一次独立审读核对了每条陈述与其表述。回执与源码绑定留待下一班列车。"
+  },
+  "next_delta": {
+    "en": "Whether draining and renewing exhaust the courses at a horizon; how a loop in time, once closed, keeps the capacity it lives within; loops of compositions, where a whole formed by a loop in time is itself a member of a larger one.",
+    "zh": "在某时界，耗尽与更新是否穷尽所有进程；时间中的环一旦闭合，如何保持它赖以存在的容量；组合之环：由时间中的环形成的整体本身又是更大组合的成员。"
+  },
+  "correspondence": {
+    "en": "To read the theorem on a living composition (the members of a metabolic network, the species of an ecosystem, the parties to an exchange) a reader must recognise closure under feeding, balance, and a bounded store on each consumed condition, or more weakly that none falls by w across w steps. Then lasting length·w steps or longer requires that what each gives come back to it through the others. This corresponds to the cycling of matter in ecosystems and to hypercycles (Eigen and Schuster), here with no catalysis or fitness relation. Against the reading: a composition recognised as meeting the premises that lasts past the bound with no returning give would show a premise misrecognised.",
+    "zh": "要在一个活的组合（代谢网络的成员、生态系统的物种、交换的各方）上读出此定理，须认定供给下的闭合、平衡，以及每个被消耗条件的有界存储，或较弱地，任何条件在 w 步内下降都不达 w。此时持续 length·w 步或更久，就要求每方所给经由他方回到自身。这对应于生态系统中的物质循环与超循环（Eigen 与 Schuster），此处不含催化或适应度关系。反证此解读者：一个被认定满足前提、却超过此界而无回返之给予的组合，说明某个前提被误认。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+  "aliases": [
+    "loops of feeding in time",
+    "时间中的供给之环",
+    "how parts first come to live as one",
+    "Becoming.WhatLasts.lasting_composition_loops_in_time",
+    "Becoming.WhatLasts.loop_in_time_within_capacity",
+    "Becoming.FiniteCycles.returns_in_time"
+  ],
+  "dependencies": [
+    {
+      "id": "what-lasts-is-fed-from-within-through-a-loop",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "fed_within_window calls givenFromWithin_of_stock_lt on each window of w steps; a loop in time collapses to the loop of feeding that record proves.",
+        "zh": "fed_within_window 在每个 w 步的窗口上调用 givenFromWithin_of_stock_lt；时间中的环折叠后即该记录所证的供给之环。"
+      },
+      "interface": {
+        "output": {
+          "en": "A stretch longer than the starting level of a required condition forces a give from within to it.",
+          "zh": "长于所需条件起始水平的区间迫使来自内部的给予。"
+        },
+        "input": {
+          "en": "A condition falling by less than w across w steps makes every window of w steps such a stretch.",
+          "zh": "条件在 w 步内下降少于 w，使每个 w 步的窗口都成为这样的区间。"
+        },
+        "conditions": {
+          "en": "Balance, closure under feeding, and positive uptake on the window.",
+          "zh": "窗口上的平衡、供给下的闭合与正的汲取。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "what-lasts-is-fed-from-within-through-a-loop",
+      "detail": {
+        "en": "The loop of feeding with time collapsed, which a loop in time refines.",
+        "zh": "时间折叠后的供给之环；时间中的环是它的细化。"
+      }
+    },
+    {
+      "id": "where-a-formations-acts-return",
+      "detail": {
+        "en": "The other case of the finite cycle law, at affecting.",
+        "zh": "有限环定理的另一情形，在影响关系上。"
+      }
+    },
+    {
+      "id": "a-certified-drain-lets-nothing-outlast-its-stock",
+      "detail": {
+        "en": "The negative counterpart: on a drained condition nothing outlasts the stock.",
+        "zh": "反面对应：在被耗尽的条件上，无物能超过存量而持续。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "role": "proof",
+      "sha256": "e19f9dc943308f483f09ad5c18208b07fa7c0091e5bd522818392483d02cf664",
+      "declarations": [
+        "Becoming.WhatLasts.FeedsBefore",
+        "Becoming.WhatLasts.LoopInTime",
+        "Becoming.WhatLasts.feedsBefore_reach",
+        "Becoming.WhatLasts.fed_within_window",
+        "Becoming.WhatLasts.lasting_composition_loops_in_time",
+        "Becoming.WhatLasts.loop_in_time_within",
+        "Becoming.WhatLasts.lasting_composition_plural_loops_in_time",
+        "Becoming.WhatLasts.keeps_of_capped",
+        "Becoming.WhatLasts.loop_in_time_within_capacity",
+        "Becoming.WhatLasts.steady_pair_loops_in_time",
+        "Becoming.WhatLasts.ExchangeOnce.level",
+        "Becoming.WhatLasts.ExchangeOnce.pulse",
+        "Becoming.WhatLasts.ExchangeOnce.flow",
+        "Becoming.WhatLasts.ExchangeOnce.web",
+        "Becoming.WhatLasts.ExchangeOnce.level_step",
+        "Becoming.WhatLasts.ExchangeOnce.level_le",
+        "Becoming.WhatLasts.ExchangeOnce.balances",
+        "Becoming.WhatLasts.ExchangeOnce.feedsBefore_at",
+        "Becoming.WhatLasts.exchange_once_without_loop_in_time"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
+      "role": "proof",
+      "sha256": "edf7ea2bf0fe0a29b58bb08099733b03482888a8b51e1949378b98da7384a5ef",
+      "declarations": [
+        "Becoming.FiniteCycles.PredecessorsWithin",
+        "Becoming.FiniteCycles.trace_back",
+        "Becoming.FiniteCycles.returns_in_time"
+      ]
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.WhatLasts",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FiniteCycles",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. At Ren's word \"Please keep pushing the frontier\", after EV18 landed, row EV20 built the loop in time EV18 left open: where consumed conditions fall by less than w across w steps, as under a capacity, a lasting composition closes one within every length·w steps, from a timed form of the finite cycle law; two members attain the bound.",
+      "zh": "2026年11月30日，EV18 落地后，依 Ren“请继续推进前沿”之言，EV20 建立 EV18 留下的时间中之环：被消耗条件在 w 步内下降少于 w 时（如有容量），持续的组合在每 length·w 步内闭合一个，出自有限环定理的时间形式；两成员时此界被取到。"
+    }
+  ]
+}

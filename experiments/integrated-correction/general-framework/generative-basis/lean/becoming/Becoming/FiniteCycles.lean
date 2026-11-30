@@ -15,13 +15,23 @@ member steps to itself (`singleton_hasPredecessors_iff`). The proof is built fro
 return), with no decidable equality. With every vertex listed and reach decided, each vertex reaches
 some `c` such that everything `c` reaches reaches `c` (`exists_returnsAlong`).
 
+The same law read in time. For a relation on members at steps, where every listed member, at every
+step from `T + w` through `T + N`, has a listed predecessor at one of the `w` steps before
+(`PredecessorsWithin`), every listed member at a step `t` from `T + length · w` through `T + N` is
+reached, within the relation's closure, from the end of a loop that returns to one member at a
+later step and starts at most `length · w` steps before `t` (`returns_in_time`): the predecessors
+traced back (`trace_back`) revisit a member within `length + 1` places (`revisits_within`), and the
+grammar's «线则及» and «线则所闭» give the reaches.
+
 Its cases: on feeding, a composition fed from within holds a loop of feeding, and where no member
 gives to the condition it consumes, one of two or more distinct formations
 (`WhatLasts.lasting_composition_plural_loop`); on affecting, with the formations listed and reach
 decided, every formation's reach holds a formation whose acts return (`Flow.exists_reachReturns` in
-`Becoming.Centers`, the case of `exists_returnsAlong` at affecting). A cycle here is a cycle of
-the relation; where the relation is read off steps in time, its edges may be witnessed at different
-steps. No Lean axiom is used.
+`Becoming.Centers`, the case of `exists_returnsAlong` at affecting); in time, a lasting composition
+whose consumed conditions fall by less than `w` across any `w` steps closes a loop of feeding in
+time within every `length · w` steps (`WhatLasts.lasting_composition_loops_in_time`). A cycle of the
+first law is a cycle of the relation; where the relation is read off steps in time, its edges may be
+witnessed at different steps, and the law in time keeps their order. No Lean axiom is used.
 -/
 
 namespace Becoming
@@ -127,6 +137,100 @@ theorem singleton_hasPredecessors_iff (x : α) : HasPredecessors [x] R ↔ R x x
   ⟨fun predecessors => match predecessors x (.head _) with
     | ⟨_, listed, edge⟩ => ListTests.mem_singleton_iff.mp listed ▸ edge,
    fun self _ listed => ⟨x, .head _, (ListTests.mem_singleton_iff.mp listed).symm ▸ self⟩⟩
+
+/-! ## Loops in time
+
+A line of predecessors read in time. Where every listed member, at every step from `T + w`
+through `T + N`, has a listed predecessor at one of the `w` steps before, the predecessors traced
+back from a step `length · w` or more into the stretch revisit a member (`revisits_within`), and
+the stretch between the two visits is a loop returning to that member at a later step. The trace
+is a bounded form of «遍后则有线»: a predecessor is promised only while a step at least `w` into the
+stretch remains, so the line is built for `n` steps by recursion. Along it the grammar's «线则及» and
+«线则所闭» give the reaches. The untimed law's forward half follows from this one at `w = 1`, with `Q`
+read off `StepIn xs R` at consecutive steps (argued, not compiled); its own proof is kept. -/
+
+section InTime
+
+variable {α : Type u} {xs : List α} {Q : α × Nat → α × Nat → Prop} {T N w : Nat}
+
+/-- Every listed member, at every step from `T + w` through `T + N`, has a listed predecessor at
+one of the `w` steps before. -/
+def PredecessorsWithin (xs : List α) (Q : α × Nat → α × Nat → Prop) (T N w : Nat) : Prop :=
+  ∀ x, x ∈ xs → ∀ t, T + w ≤ t → t ≤ T + N → ∃ y s, y ∈ xs ∧ s < t ∧ t ≤ s + w ∧ Q (y, s) (x, t)
+
+/-- **Predecessors traced back `n` times from a step `n · w` or more into the stretch.** The line
+`h` starts at the given member and step; for each index below `n`, the next index is a listed
+predecessor of it at an earlier step; and every index up to `n` is a listed member at a step at
+most `n · w` before the start. -/
+theorem trace_back (pred : PredecessorsWithin xs Q T N w) :
+    ∀ n x t, x ∈ xs → T + n * w ≤ t → t ≤ T + N →
+      ∃ h : Nat → α × Nat, h 0 = (x, t) ∧ (∀ i, i ≤ n → (h i).1 ∈ xs ∧ t ≤ (h i).2 + n * w) ∧
+        ∀ i, i < n → Q (h (i + 1)) (h i) ∧ (h (i + 1)).2 < (h i).2
+  | 0, x, t, member, _, _ =>
+    ⟨fun _ => (x, t), rfl, fun _ _ => ⟨member, Nat.le_add_right t _⟩,
+      fun _ below => absurd below (Nat.not_lt_zero _)⟩
+  | n + 1, x, t, member, late, within => by
+    have late' : T + n * w + w ≤ t := by rw [Nat.add_assoc, ← Nat.succ_mul]; exact late
+    obtain ⟨y, s, listed, before, near, edge⟩ :=
+      pred x member t (Nat.le_trans (Nat.add_le_add_right (Nat.le_add_right T _) w) late') within
+    have late_s : w + (T + n * w) ≤ w + s := by
+      rw [Nat.add_comm w, Nat.add_comm w]
+      exact Nat.le_trans late' near
+    obtain ⟨h, start, held, steps⟩ := trace_back pred n y s listed
+      (Naturals.le_of_add_le_add_left late_s) (Nat.le_trans (Nat.le_of_lt before) within)
+    refine ⟨fun i => match i with | 0 => (x, t) | i + 1 => h i, rfl, ?_, ?_⟩
+    · intro i le
+      cases i with
+      | zero => exact ⟨member, Nat.le_add_right t _⟩
+      | succ i =>
+        have bound := held i (Nat.le_of_succ_le_succ le)
+        refine ⟨bound.1, ?_⟩
+        show t ≤ (h i).2 + (n + 1) * w
+        rw [Nat.succ_mul, ← Nat.add_assoc]
+        exact Nat.le_trans near (Nat.add_le_add_right bound.2 w)
+    · intro i below
+      cases i with
+      | zero =>
+        show Q (h 0) (x, t) ∧ (h 0).2 < t
+        rw [start]
+        exact ⟨edge, before⟩
+      | succ i => exact steps i (Nat.lt_of_succ_lt_succ below)
+
+/-- **A finite line in time returns.** Where every listed member has a listed predecessor within
+the `w` steps before each step from `T + w` through `T + N`, every listed member `x` at a step `t`
+from `T + length · w` through `T + N` is reached, within the closure of `Q`, from the end of a loop
+of `Q` whose steps run forward in time and which returns to one listed member `y`: the loop starts
+at `y` at step `s`, at most `length · w` steps before `t`, and ends at `y` at step `s'`, with
+`s < s' ≤ t`. Built from `revisits_within`, «线则及» and «线则所闭», with no decidable equality. -/
+theorem returns_in_time (pred : PredecessorsWithin xs Q T N w) {x : α} (member : x ∈ xs)
+    {t : Nat} (late : T + xs.length * w ≤ t) (within : t ≤ T + N) :
+    ∃ y s s', y ∈ xs ∧ t ≤ s + xs.length * w ∧ s < s' ∧ s' ≤ t ∧ «及» Q (y, s) (y, s') ∧
+      «所闭» Q (y, s') (x, t) := by
+  obtain ⟨h, start, held, steps⟩ := trace_back pred xs.length x t member late within
+  obtain ⟨i, j, lt, le, same⟩ := revisits_within xs (fun n => (h n).1) (fun n le => (held n le).1)
+  obtain ⟨d, gap⟩ := gap_of_lt lt
+  subst gap
+  have line : ∀ n, n < xs.length → «逆» (fun a b => Q a b ∧ a.2 < b.2) (h n) (h (n + 1)) := steps
+  obtain ⟨m, counted⟩ := «及即迭».mp («线则及» line d i le)
+  have loop : «及» (fun a b => Q a b ∧ a.2 < b.2) (h (i + (d + 1))) (h i) :=
+    «及即迭».mpr ⟨m, («迭之逆» (m + 1)).mp counted⟩
+  have onward : «所闭» (fun a b => Q a b ∧ a.2 < b.2) (h i) (h 0) :=
+    «所闭之逆».mp («线则所闭» line i (Nat.le_trans (Nat.le_add_right i _) le))
+  obtain ⟨_, first, rest⟩ := «及当且仅当一步而所闭».mp loop
+  have later : (h (i + (d + 1))).2 < (h i).2 :=
+    rest (fun z => (h (i + (d + 1))).2 < z.2) (fun _ _ before step => Nat.lt_trans before step.2)
+      first.2
+  have ending : (h i).2 ≤ (h 0).2 :=
+    onward (fun z => (h i).2 ≤ z.2) (fun _ _ before step => Nat.le_trans before (Nat.le_of_lt step.2))
+      (Nat.le_refl _)
+  rw [start] at ending onward
+  exact ⟨(h i).1, (h (i + (d + 1))).2, (h i).2, (held i (Nat.le_trans (Nat.le_add_right i _) le)).1,
+    (held _ le).2, later, ending,
+    Eq.subst (motive := fun a => «及» Q (a, (h (i + (d + 1))).2) (h i)) same.symm
+      («及之单调» (fun _ _ q => q.1) _ _ loop),
+    «所闭之单调» (fun _ _ q => q.1) _ _ onward⟩
+
+end InTime
 
 /-! ## Returning reach as another case of the finite cycle theorem -/
 

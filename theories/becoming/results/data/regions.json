@@ -331,6 +331,11 @@
       "base": "general",
       "note": "SelectionHorizon: read with the share a strict lock leaves the others below every bound; read against it both kinds keep a share exactly when the reading gaps are bounded"
     },
+    "what-lasts-closes-loops-in-time": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts: where no consumed condition falls by w across w steps (a capacity gives w = cap+1), a list closed under feeding closes a loop of feeding in time within every length·w steps; FiniteCycles.returns_in_time; the capacity bound is exact at two members"
+    },
     "what-lasts-is-fed-from-within-through-a-loop": {
       "region": "life",
       "base": "old-base",

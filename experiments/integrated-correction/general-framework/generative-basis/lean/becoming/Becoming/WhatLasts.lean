@@ -15,8 +15,10 @@ condition it depends on ends with it. This module proves the positive half. A co
 nothing beyond it feeds, and that consumes longer than its stocks allow, is fed from within; with
 finitely many members, what feeds it from within holds a loop of feeding; and where no member gives
 back to the condition it takes from, every member is reached from a loop of two or more distinct
-formations. On a condition a drain is certified on, no one's giving lets consumption outlast the
-stock. Ren, 29 November 2026: "harmony isn't in the western theory is a problem with the theory";
+formations. Where no consumed condition falls by `w` across `w` steps, as under a capacity of
+`w - 1`, the loop is one in time: feeding links at strictly increasing steps return to a member,
+within `length · w` steps and again in every span of that length. On a condition a drain is
+certified on, no one's giving lets consumption outlast the stock. Ren, 29 November 2026: "harmony isn't in the western theory is a problem with the theory";
 and of evolution, that it "is also about harmony and plurality and their coexistence".
 
 * **What consumes beyond its stock is given to from within.** Over `n` balanced steps on a condition
@@ -51,6 +53,27 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   starting levels already meet is supported at that horizon, where on every earlier step each
   condition it then requires balances and its giving covers its uptake (`members_supported_of_cover`,
   a finite-stretch generalization of `Flow.supported_of_within` and `Flow.level_kept`).
+* **What lasts closes loops of feeding in time.** A member feeds another before a step
+  (`FeedsBefore`) when it gives, at an earlier step, to a condition the other requires there; a loop
+  in time (`LoopInTime`) is a chain of such links at strictly increasing steps from a member back to
+  it, and with time collapsed it is a loop of feeding (`feedsBefore_reach`). In a list closed under
+  feeding whose members each consume, at every step of a stretch of `N` steps, a required condition
+  that balances there and falls by less than `w` across any `w` steps, each member is given to from
+  within at one of every `w` consecutive steps (`fed_within_window`), and every member at every step
+  `t` from `length · w` steps into the stretch through its end is the end of, or is reached by
+  feeding before from the end of, a loop in time that starts at most `length · w` steps before `t`
+  (`lasting_composition_loops_in_time`, the case of `FiniteCycles.returns_in_time`). So, where the
+  list has a member, a loop in time closes within the first `length · w` steps, and, the stretch's
+  start being any step, within every window of that length (`loop_in_time_within`); where no member
+  gives to the condition it consumes, each link of these loops joins two distinct formations
+  (`lasting_composition_plural_loops_in_time`). A capacity `cap` on each consumed condition gives the
+  window `cap + 1` (`keeps_of_capped`, `loop_in_time_within_capacity`); the steady pair closes a loop
+  in time within every four steps (`steady_pair_loops_in_time`). Two formations that exchange once,
+  `gift` units each across step `stock`, last `stock + gift` balanced steps with no loop in time,
+  though with time collapsed they feed each other (`exchange_once_without_loop_in_time`). At
+  `stock = cap` and `gift = cap + 1` that is one step short of the capacity bound at two members,
+  which is therefore attained; from empty conditions it is `gift` steps, so without a capacity no
+  bound in the members and their starting stocks holds.
 * **Where a drain is certified, nothing outlasts the stock.** A drain on a condition (`DrawGate`,
   `DrawGate.DrainedBy`): on the steps from its start to its deadline at which the condition meets its
   gate, the draw of a kind's members alone exceeds all giving, the consumers' own included, by at
@@ -405,6 +428,336 @@ theorem steady_pair_two_member_loop :
     | exact absurd rfl apartB
     | exact ⟨⟨cm, am, out⟩, ⟨bm, cm, back⟩⟩
     | exact ⟨⟨bm, cm, back⟩, ⟨cm, am, out⟩⟩
+
+/-! ## Loops in time
+
+A loop of feeding collapses time: its edges may be witnessed at any steps, in any order. A loop
+in time keeps the order. A member gives at a step to a condition another member requires there;
+that member gives at a later step; and so on, until a giving feeds the first member again. The
+links are givings at strictly increasing steps; which units are given on, and whether one giving
+makes the next, are not asked. Each link is feeding at one step (`Flow.FedBy`, feeding across steps
+at delay zero); carrying across steps (`Flow.FedAcross`) is not asked, since a flow where nothing
+stands after a step carries nothing to a later one. A loop in time is witnessed by givings and
+requirements, not by couplings carrying a difference around conditions (`Frequency.RoundTrip`). -/
+
+section InTime
+
+variable (L : Flow F C) (W : Web F C) (members : List F)
+
+/-- **A member feeds another before a step.** `a.1`, a member present at step `a.2`, gives there
+to some condition that `b.1`, a member, requires at `a.2`; and `a.2` is before `b.2`. Along a path,
+`b.2` is the step at which `b.1` gives next. -/
+def FeedsBefore (a b : F × Nat) : Prop :=
+  a.1 ∈ members ∧ b.1 ∈ members ∧ a.2 < b.2 ∧ L.FedBy W (b.1, a.2) a
+
+/-- **A loop of feeding in time**: feeding links at strictly increasing steps, from `f` giving at
+step `s`, through members each giving later than the one before, to a giving that feeds `f`
+before step `s'`. -/
+def LoopInTime (f : F) (s s' : Nat) : Prop :=
+  «及» (FeedsBefore L W members) (f, s) (f, s')
+
+variable {L W members}
+
+/-- **Feeding before runs forward in time and, with time collapsed, is a path of feeding.** So a
+loop in time is a loop of feeding (`PathIn members (Feeds L W) f f`) whose links are witnessed at
+strictly increasing steps. -/
+theorem feedsBefore_reach {a b : F × Nat} (reach : «及» (FeedsBefore L W members) a b) :
+    a.2 < b.2 ∧ PathIn members (Feeds L W) a.1 b.1 := by
+  induction reach with
+  | one step => exact ⟨step.2.2.1, .one ⟨step.1, step.2.1, _, step.2.2.2⟩⟩
+  | more step _ ih =>
+    exact ⟨Nat.lt_trans step.2.2.1 ih.1, .more ⟨step.1, step.2.1, _, step.2.2.2⟩ ih.2⟩
+
+section Window
+
+variable {T N w : Nat} (need : F → C)
+    (closed : L.FedClosed W (fun f => f ∈ members))
+    (balances : ∀ f ∈ members, ∀ k, k < N → L.BalancesOn W [need f] (T + k))
+    (consumes : ∀ f ∈ members, ∀ k, k < N →
+      W.requires (T + k) f (need f) ∧ f ∈ L.present (T + k) ∧ 0 < L.take (T + k) f (need f))
+    (keeps : ∀ f ∈ members, ∀ k, k + w ≤ N →
+      W.level (T + k) (need f) < W.level (T + k + w) (need f) + w)
+
+include closed balances consumes keeps
+
+/-- **Where no consumed condition falls by `w` across `w` steps, each member is fed from within at
+one of every `w` steps.** At every step `t` from `T + w` through `T + N`, a member gives positively,
+at one of the `w` steps before `t`, to `need f`, the condition `f` consumes: across those steps at
+least `w` units are taken from it and it falls by less (`givenFromWithin_of_stock_lt`). -/
+theorem fed_within_window :
+    ∀ f ∈ members, ∀ t, T + w ≤ t → t ≤ T + N →
+      ∃ g k, k < N ∧ T + k < t ∧ t ≤ T + k + w ∧
+        FeedsBefore L W members (g, T + k) (f, t) ∧ 0 < L.give (T + k) g (need f) := by
+  intro f member t late within
+  obtain ⟨d, start⟩ := Nat.le.dest late
+  have room : w + d ≤ N := by
+    apply Naturals.le_of_add_le_add_left (k := T)
+    rw [← Nat.add_assoc, start]
+    exact within
+  have inside : ∀ k, k < w → d + k < N := fun k below =>
+    Nat.lt_of_lt_of_le (Nat.add_lt_add_left below d)
+      (Nat.le_trans (Nat.le_of_eq (Nat.add_comm d _)) room)
+  have given := givenFromWithin_of_stock_lt (T := T + d) (n := w) closed member
+    (fun k below => by rw [Nat.add_assoc]; exact balances f member (d + k) (inside k below))
+    (fun k below => by rw [Nat.add_assoc]; exact (consumes f member (d + k) (inside k below)).1)
+    (fun k below => by
+      rw [Nat.add_assoc]
+      obtain ⟨_, present, takes⟩ := consumes f member (d + k) (inside k below)
+      exact total_pos_of_mem (q := fun h => L.take (T + (d + k)) h (need f)) present takes)
+    (keeps f member d (Nat.le_trans (Nat.le_of_eq (Nat.add_comm d w)) room))
+  obtain ⟨k, below, g, listed, present, gives⟩ := given
+  rw [Nat.add_assoc] at present gives
+  have end_eq : t = T + (d + w) := by
+    rw [← start, Nat.add_assoc, Nat.add_comm w d]
+  have before : T + (d + k) < t := by
+    rw [end_eq]
+    exact Nat.add_lt_add_left (Nat.add_lt_add_left below d) T
+  refine ⟨g, d + k, inside k below, before, ?_,
+    ⟨listed, member, before, rfl, need f, (consumes f member (d + k) (inside k below)).1, present,
+      gives⟩, gives⟩
+  rw [end_eq, Nat.add_assoc T (d + k)]
+  exact Nat.add_le_add_left (Nat.add_le_add_right (Nat.le_add_right d k) w) T
+
+/-- **What lasts lives from loops of feeding in time.** In a list closed under feeding whose
+members each consume, at every step of a stretch, a required condition that balances there and
+falls by less than `w` across any `w` steps of it, every member `f` at every step `t` from
+`T + length · w` through `T + N` is the end of, or is reached by feeding before from the end of, a
+loop in time of a member `g`, which starts at most `length · w` steps before `t` and ends by `t`.
+The case of `FiniteCycles.returns_in_time` at feeding before. -/
+theorem lasting_composition_loops_in_time :
+    ∀ f ∈ members, ∀ t, T + members.length * w ≤ t → t ≤ T + N →
+      ∃ g s s', g ∈ members ∧ t ≤ s + members.length * w ∧ s' ≤ t ∧
+        LoopInTime L W members g s s' ∧ «所闭» (FeedsBefore L W members) (g, s') (f, t) :=
+  fun _ member _ late within =>
+    match returns_in_time (fun f member t late within =>
+        match fed_within_window need closed balances consumes keeps f member t late within with
+        | ⟨g, k, _, before, near, feeds, _⟩ => ⟨g, T + k, feeds.1, before, near, feeds⟩)
+      member late within with
+    | ⟨g, s, s', listed, early, _, ending, loop, onward⟩ => ⟨g, s, s', listed, early, ending, loop, onward⟩
+
+/-- **A loop in time closes within the first `length · w` steps** of a stretch of at least that
+length, where the list has a member. `T` is any step at which the premises begin, so every window
+of `length · w` steps within such a stretch holds a loop in time. -/
+theorem loop_in_time_within {f : F} (member : f ∈ members) (room : members.length * w ≤ N) :
+    ∃ g s s', T ≤ s ∧ s' ≤ T + members.length * w ∧ LoopInTime L W members g s s' := by
+  obtain ⟨g, s, s', _, bound, ending, loop, _⟩ :=
+    lasting_composition_loops_in_time need closed balances consumes keeps f member
+      (T + members.length * w) (Nat.le_refl _) (Nat.add_le_add_left room T)
+  have early : members.length * w + T ≤ members.length * w + s := by
+    rw [Nat.add_comm _ T, Nat.add_comm _ s]
+    exact bound
+  exact ⟨g, s, s', Naturals.le_of_add_le_add_left early, ending, loop⟩
+
+/-- **Where no member gives to the condition it consumes, each member at each such step is reached
+from a loop in time whose every link joins two distinct formations**; the loop's first link leaves
+`g` for another formation. A member may still feed itself through another condition it requires.
+The case of `FiniteCycles.returns_in_time` at feeding before between distinct formations. -/
+theorem lasting_composition_plural_loops_in_time
+    (noReturn : ∀ f ∈ members, ∀ k, k < N → L.give (T + k) f (need f) = 0) :
+    let feeds := fun a b => a.1 ≠ b.1 ∧ FeedsBefore L W members a b
+    ∀ f ∈ members, ∀ t, T + members.length * w ≤ t → t ≤ T + N →
+      ∃ g s s', g ∈ members ∧ t ≤ s + members.length * w ∧ s < s' ∧ s' ≤ t ∧
+        «及» feeds (g, s) (g, s') ∧ «所闭» feeds (g, s') (f, t) :=
+  fun _ member _ late within =>
+    returns_in_time (Q := fun a b => a.1 ≠ b.1 ∧ FeedsBefore L W members a b)
+      (fun f member t late within =>
+        match fed_within_window need closed balances consumes keeps f member t late within with
+        | ⟨g, k, inside, before, near, feeds, gives⟩ =>
+          ⟨g, T + k, feeds.1, before, near, fun same => by
+            change g = f at same
+            subst same
+            exact Nat.lt_irrefl 0
+              (Nat.lt_of_lt_of_le gives (Nat.le_of_eq (noReturn _ member k inside))), feeds⟩)
+      member late within
+
+end Window
+
+/-- **A capacity keeps every window.** A condition holding at most `cap` at the start of a window of
+`cap + 1` steps falls by less than `cap + 1` across it. -/
+theorem keeps_of_capped {T N cap : Nat} {need : F → C}
+    (capped : ∀ f ∈ members, ∀ k, k < N → W.level (T + k) (need f) ≤ cap) :
+    ∀ f ∈ members, ∀ k, k + (cap + 1) ≤ N →
+      W.level (T + k) (need f) < W.level (T + k + (cap + 1)) (need f) + (cap + 1) :=
+  fun f member k room =>
+    Nat.lt_of_le_of_lt
+      (capped f member k (Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right (Nat.succ_pos cap)) room))
+      (Nat.lt_of_lt_of_le (Nat.lt_succ_self cap) (Nat.le_add_left (cap + 1) _))
+
+/-- **Under a capacity, a loop in time closes within the first `length · (cap + 1)` steps.** The
+case of `loop_in_time_within` where each consumed condition holds at most `cap` throughout the
+stretch (`keeps_of_capped`). -/
+theorem loop_in_time_within_capacity {T N : Nat} (need : F → C) (cap : Nat)
+    (closed : L.FedClosed W (fun f => f ∈ members))
+    (balances : ∀ f ∈ members, ∀ k, k < N → L.BalancesOn W [need f] (T + k))
+    (consumes : ∀ f ∈ members, ∀ k, k < N →
+      W.requires (T + k) f (need f) ∧ f ∈ L.present (T + k) ∧ 0 < L.take (T + k) f (need f))
+    (capped : ∀ f ∈ members, ∀ k, k < N → W.level (T + k) (need f) ≤ cap)
+    {f : F} (member : f ∈ members) (room : members.length * (cap + 1) ≤ N) :
+    ∃ g s s', T ≤ s ∧ s' ≤ T + members.length * (cap + 1) ∧ LoopInTime L W members g s s' :=
+  loop_in_time_within need closed balances consumes (keeps_of_capped capped) member room
+
+/-- **The steady pair closes a loop in time within every four steps.** Each of its two formations
+takes its own condition at every step and gives to the other's; the condition stays at one, so
+the capacity is one and `length · (cap + 1)` is four. -/
+theorem steady_pair_loops_in_time (t : Nat) :
+    ∃ g s s', t ≤ s ∧ s' ≤ t + 4 ∧ LoopInTime steadyFlow steadyWeb [true, false] g s s' := by
+  obtain ⟨balances, _, _, closed, _, lives⟩ := pair_lasts_without_self_return
+  exact loop_in_time_within_capacity (T := t) (N := 4) (fun f => f) 1 closed
+    (fun f _ k _ => balances.on [f] (t + k))
+    (fun f _ k _ => ⟨(lives (t + k) f).2.2.1, (lives (t + k) f).2.1, (lives (t + k) f).2.2.2.1⟩)
+    (fun f _ k _ => Nat.le_of_eq (lives (t + k) f).2.2.2.2)
+    (.head _) (Nat.le_refl _)
+
+/-! ### Two formations that exchange once
+
+Each starts with `stock` units of its own condition, takes one a step, and gives `gift` to the
+other's condition across step `stock` only. -/
+
+namespace ExchangeOnce
+
+/-- The common level: `stock`, falling by one a step to zero at step `stock`; then `gift - 1`,
+falling by one a step again. -/
+def level (stock gift t : Nat) : Nat := if t ≤ stock then stock - t else stock + gift - t
+
+/-- What each formation gives to the other's condition: `gift` across step `stock`, nothing
+otherwise. -/
+def pulse (stock gift t : Nat) : Nat := if t = stock then gift else 0
+
+/-- Two formations, present at every step, each taking one unit of its own condition and giving
+`pulse` to the other's. -/
+def flow (stock gift : Nat) : Flow Bool Bool :=
+  ⟨fun _ => [true, false], fun _ f c => if f = c then 1 else 0,
+    fun t f c => if f = c then 0 else pulse stock gift t⟩
+
+/-- Each formation requires its own condition at every step; both conditions stand at `level`. -/
+def web (stock gift : Nat) : Web Bool Bool :=
+  ⟨fun t _ => level stock gift t, fun _ _ => True, fun _ f c => c = f, fun _ _ _ => 1,
+    fun _ _ _ => True⟩
+
+theorem sub_succ_add_one {a t : Nat} (lt : t < a) : a - (t + 1) + 1 = a - t := by
+  obtain ⟨r, start⟩ := Nat.le.dest lt
+  subst start
+  rw [Naturals.add_sub_cancel_left (t + 1) r, Nat.add_assoc t 1 r,
+    Naturals.add_sub_cancel_left t (1 + r), Nat.add_comm r 1]
+
+theorem level_step (stock gift t : Nat) (within : t < stock + gift) :
+    level stock gift (t + 1) + 1 = level stock gift t + pulse stock gift t := by
+  unfold level pulse
+  match Nat.lt_or_ge t stock with
+  | .inl before =>
+    rw [if_pos (show t + 1 ≤ stock from before), if_pos (Nat.le_of_lt before),
+      if_neg (Nat.ne_of_lt before)]
+    exact sub_succ_add_one before
+  | .inr after =>
+    match Nat.eq_or_lt_of_le after with
+    | .inl same =>
+      subst same
+      match gift, within with
+      | 0, within => exact absurd within (Nat.lt_irrefl stock)
+      | q + 1, _ =>
+        rw [if_neg (show ¬ stock + 1 ≤ stock from Nat.not_succ_le_self stock),
+          if_pos (Nat.le_refl stock), if_pos (Eq.refl stock), Nat.sub_self, Nat.zero_add,
+          ← Nat.add_assoc, Naturals.succ_sub_succ, Naturals.add_sub_cancel_left]
+    | .inr later =>
+      rw [if_neg (Nat.not_le_of_gt (Nat.lt_succ_of_lt later)), if_neg (Nat.not_le_of_gt later),
+        if_neg (Nat.ne_of_gt later)]
+      exact sub_succ_add_one within
+
+theorem level_le {stock gift cap : Nat} (low : stock ≤ cap) (small : gift ≤ cap + 1) (t : Nat) :
+    level stock gift t ≤ cap := by
+  unfold level
+  match Nat.lt_or_ge stock t with
+  | .inl after =>
+    rw [if_neg (Nat.not_le_of_gt after)]
+    obtain ⟨r, start⟩ := Nat.le.dest after
+    subst start
+    rw [← Naturals.sub_sub, Nat.succ_eq_add_one, ← Naturals.sub_sub, Naturals.add_sub_cancel_left]
+    refine Nat.le_trans (Nat.sub_le _ r) ?_
+    match gift, small with
+    | 0, _ => exact Nat.zero_le cap
+    | q + 1, small =>
+      exact Nat.le_trans (Nat.le_of_eq (Naturals.add_sub_cancel q 1)) (Nat.le_of_succ_le_succ small)
+  | .inr before =>
+    rw [if_pos before]
+    exact Nat.le_trans (Nat.sub_le stock t) low
+
+theorem pulse_at {stock gift t : Nat} (positive : 0 < pulse stock gift t) : t = stock :=
+  match Nat.decEq t stock with
+  | .isTrue same => same
+  | .isFalse other => absurd positive (by unfold pulse; rw [if_neg other]; exact Nat.lt_irrefl 0)
+
+theorem balances (stock gift t : Nat) (within : t < stock + gift) (c : Bool) :
+    (flow stock gift).BalancesOn (web stock gift) [c] t := by
+  intro d _
+  have taken : (flow stock gift).taken t d = 1 := by cases d <;> rfl
+  have given : (flow stock gift).given t d = pulse stock gift t := by
+    cases d
+    · rfl
+    · exact Nat.zero_add _
+  show level stock gift (t + 1) + (flow stock gift).taken t d =
+    level stock gift t + (flow stock gift).given t d
+  rw [taken, given]
+  exact level_step stock gift t within
+
+/-- Each link of feeding before in the pair is at step `stock`, between the two formations. -/
+theorem feedsBefore_at {stock gift : Nat} {a b : Bool × Nat}
+    (step : FeedsBefore (flow stock gift) (web stock gift) [true, false] a b) :
+    a.2 = stock ∧ a.1 ≠ b.1 := by
+  obtain ⟨_, _, _, _, c, required, _, gives⟩ := step
+  obtain ⟨f, s⟩ := a
+  obtain ⟨g, u⟩ := b
+  change c = g at required
+  subst required
+  change 0 < (if f = c then 0 else pulse stock gift s) at gives
+  cases f <;> cases c <;> first
+    | exact absurd gives (Nat.lt_irrefl 0)
+    | exact ⟨pulse_at gives, fun same => Bool.noConfusion same⟩
+
+end ExchangeOnce
+
+open ExchangeOnce in
+/-- **Two formations last `stock + gift` balanced steps with no loop in time.** In `ExchangeOnce`
+the two formations form a list closed under feeding; each requires and takes one unit of its own
+condition at every step of the stretch and gives nothing to it; where `stock ≤ cap` and
+`gift ≤ cap + 1`, both conditions hold at most `cap` throughout; and no loop in time exists at any
+steps. Where the gift is positive they still feed each other with time collapsed. At
+`stock = cap`, `gift = cap + 1` the pair lasts `2 · cap + 1` steps, one fewer than
+`loop_in_time_within_capacity` needs at two members. At `stock = 0` it lasts `gift` steps from empty
+conditions. -/
+theorem exchange_once_without_loop_in_time (stock gift cap : Nat) (low : stock ≤ cap)
+    (small : gift ≤ cap + 1) :
+    (flow stock gift).FedClosed (web stock gift) (fun f => f ∈ [true, false]) ∧
+    (∀ f ∈ [true, false], ∀ k, k < stock + gift →
+      (flow stock gift).BalancesOn (web stock gift) [f] (0 + k)) ∧
+    (∀ f ∈ [true, false], ∀ k, k < stock + gift →
+      (web stock gift).requires (0 + k) f f ∧ f ∈ (flow stock gift).present (0 + k) ∧
+        0 < (flow stock gift).take (0 + k) f f) ∧
+    (∀ f ∈ [true, false], ∀ k, k < stock + gift → (web stock gift).level (0 + k) f ≤ cap) ∧
+    (∀ f ∈ [true, false], ∀ k, k < stock + gift → (flow stock gift).give (0 + k) f f = 0) ∧
+    (0 < gift → Feeds (flow stock gift) (web stock gift) true false ∧
+      Feeds (flow stock gift) (web stock gift) false true) ∧
+    ¬ ∃ g s s', LoopInTime (flow stock gift) (web stock gift) [true, false] g s s' := by
+  have member : ∀ g : Bool, g ∈ [true, false]
+    | true => .head _
+    | false => .tail _ (.head _)
+  have pulsed : pulse stock gift stock = gift := by unfold pulse; rw [if_pos (Eq.refl stock)]
+  refine ⟨fun _ f _ _ => member f, fun f _ k within => balances stock gift (0 + k) (by
+      rw [Nat.zero_add]; exact within) f,
+    fun f _ k _ => ⟨rfl, member f, by cases f <;> exact Nat.zero_lt_one⟩,
+    fun _ _ k _ => level_le low small (0 + k), fun f _ _ _ => by cases f <;> rfl,
+    fun positive => ⟨⟨stock, rfl, false, rfl, member true,
+        by show 0 < pulse stock gift stock; rw [pulsed]; exact positive⟩,
+      ⟨stock, rfl, true, rfl, member false,
+        by show 0 < pulse stock gift stock; rw [pulsed]; exact positive⟩⟩, ?_⟩
+  intro ⟨g, s, s', loop⟩
+  cases loop with
+  | one step => exact (feedsBefore_at step).2 rfl
+  | more step rest =>
+    obtain ⟨_, next⟩ := «及之首步» rest
+    exact Nat.lt_irrefl stock (Nat.lt_of_le_of_lt (Nat.le_of_eq (feedsBefore_at step).1.symm)
+      (Nat.lt_of_lt_of_le step.2.2.1 (Nat.le_of_eq (feedsBefore_at next).1)))
+
+end InTime
 
 /-! ## Draining kinds and shared conditions -/
 

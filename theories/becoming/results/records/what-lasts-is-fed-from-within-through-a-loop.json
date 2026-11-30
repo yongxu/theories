@@ -182,12 +182,12 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree receipt and source bindings are pending. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.",
-    "zh": "暂存构建已编译 Becoming.WhatLasts：40 项定理、50 项声明，公理列表均为空（tmp/ev18-1130/join/BUILD.json）。合并树的回执与源码绑定待补。"
+    "en": "The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.",
+    "zh": "暂存构建已编译 Becoming.WhatLasts：40 项定理、50 项声明，公理列表均为空（tmp/ev18-1130/join/BUILD.json）。合并树核心回执 `20261130T063548.155827Z` 绑定所引每个核心模块的源码哈希，自撰公理报告为空。"
   },
   "next_delta": {
-    "en": "Loops in time rather than with time collapsed; how parts first come to live as one composition; whether draining and renewing exhaust the courses at a horizon.",
-    "zh": "时间中的环，而非时间折叠后的环；部分如何最初结合为一个组合；在某时界，耗尽与更新是否穷尽所有进程。"
+    "en": "Whether draining and renewing exhaust the courses at a horizon; loops of compositions, where a whole fed through a loop is itself a member of a larger one. Loops in time are in what-lasts-closes-loops-in-time.",
+    "zh": "在某时界，耗尽与更新是否穷尽所有进程；组合之环：经由一个环供给的整体本身又是更大组合的成员。时间中的环见 what-lasts-closes-loops-in-time。"
   },
   "correspondence": {
     "en": "A composition is any finite list of formations on one flow: the members of a metabolic network, the species of an ecosystem, the parts of a training. To read the theorem on one, a reader must recognise that nothing outside the list gives to the conditions its members require, and that each member consumes its condition over a stretch longer than the condition's stock. The loop of feeding then corresponds to the closure studied as autocatalytic sets (Kauffman) and reflexively autocatalytic, food-generated sets (Hordijk and Steel), here without a catalysis relation and with time collapsed.",
@@ -298,6 +298,13 @@
   ],
   "related": [
     {
+      "id": "what-lasts-closes-loops-in-time",
+      "detail": {
+        "en": "The loop in time: where consumed conditions fall by less than w across w steps, a loop of feeding at strictly increasing steps closes within every length·w steps.",
+        "zh": "时间中的环：被消耗条件在 w 步内下降少于 w 时，每 length·w 步内闭合一个环节步次严格递增的供给之环。"
+      }
+    },
+    {
       "id": "a-certified-drain-lets-nothing-outlast-its-stock",
       "detail": {
         "en": "The negative counterpart: on a condition a drain is certified on, no one's giving carries consumption beyond the stock.",
@@ -316,7 +323,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "c699ad618461a319a1247815b0db2bf29e42422baca0d86608cc90548b4b5362",
+      "sha256": "e19f9dc943308f483f09ad5c18208b07fa7c0091e5bd522818392483d02cf664",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin",
         "Becoming.WhatLasts.Feeds",
@@ -347,7 +354,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
       "role": "proof",
-      "sha256": "70cb7ae0c3b6eafab8f043dbb9339667c018e656cbb3eec0d85d62ad15c4ffbb",
+      "sha256": "edf7ea2bf0fe0a29b58bb08099733b03482888a8b51e1949378b98da7384a5ef",
       "declarations": [
         "Becoming.FiniteCycles.StepIn",
         "Becoming.FiniteCycles.PathIn",
@@ -416,6 +423,10 @@
     {
       "en": "30 November 2026. At Ren's word \"no toy work … finish elegantly\", the general finite cycle law moved from WhatLasts into Becoming.FiniteCycles below Centers, and Centers' returning reach became its case; declarations re-pointed.",
       "zh": "2026年11月30日，依 Ren“不做玩具式工作……优雅收尾”之言，一般有限环定理由 WhatLasts 移入 Centers 之下的 Becoming.FiniteCycles，Centers 的回返可及成为其情形；声明随之改指。"
+    },
+    {
+      "en": "30 November 2026. Row EV20 answered this record's first next step, loops in time, in a record of its own; next steps and validation scope brought up to date.",
+      "zh": "2026年11月30日，EV20 以单独记录回答了本记录的第一个下一步“时间中的环”；下一步与验证范围随之更新。"
     }
   ]
 }
