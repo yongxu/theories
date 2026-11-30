@@ -16,15 +16,24 @@ This module supplies:
   inter-sample excursion slack `(β, η)`, tracked against epochs `Epoch` and `EpochQ`.
 * `lax_kernel_of_certificate`, `lax_kernel_of_kernel`, and `lax_keptFor_linear`: infinite-horizon
   and finite-horizon viability transfer for arbitrary `Becoming.Strict σ` (including `σ 0 > 0`),
-  specialized directly from `Becoming.Viability.{epochTrace, blockAdvance, blockTraceBound}`.
+  the infinite-horizon ones through the block set below (`Becoming.Viability.epochTrace`), the
+  finite-horizon one from `Becoming.Viability.blockTraceBound`.
 * `PathLaxSim`, `LaxSim.toPath` and `path_lax_kernel_of_certificate`: the excursion inside a
   block measured against a macro path `mid q i` instead of the block-start macro state `q`,
   with the start's macro epoch a premise in place of `epoch_proj`, and a margin asked only at
   offsets inside a block. `lax_kernel_of_certificate` is the case of the constant path
   (`LaxSim.toPath`).
+* `PathLaxSim.certifiedSet` and `PathLaxSim.blockSet`: the fine states within `Δ` of a macro state
+  in `K` at a block start, and what is reached inside a block from them. At every stride the block
+  set lies inside every fine invariant containing the certified set (`blockSet_least`); when `K` is
+  closed under the macro steps and `α Δ + ε ≤ Δ` it is itself a fine invariant
+  (`blockSet_invariant`), and from a macro certificate and a margin a fine
+  `Viability.Certificate` (`blockSet_certificate`), whose kernel at a start meeting
+  `certifiedSet_start`'s premises is `path_lax_kernel_of_certificate` (`Viability.Certificate.kernel`
+  gives a kernel at every state of the block set). At block stride one (`σ (k + 1) = σ k + 1`) the two sets
+  coincide, so the certified set is a fine certificate (`PathLaxSim.unit_stride_certificate`).
 * `LaxSim.certifiedSet`, `LaxSim.certifiedSet_start`, `LaxSim.certifiedSet_invariant` and
-  `LaxSim.unit_stride_certificate`: at block stride one (`σ (k + 1) = σ k + 1`), the fine states
-  within `Δ` of a macro certificate form a fine `Viability.Certificate`.
+  `LaxSim.unit_stride_certificate`: the same at the constant path `LaxSim.toPath`.
 * `LaxSim.comp` and `LaxSim.compAdditive`: vertical composition along multi-scale towers in both
   contractive and bounded-stride additive scale-1 modes, preserving `epoch_compat`, `μ₂`, and `β`
   (concrete `Becoming.Tower` adapters live in `Becoming.MultiScaleTowerBridge`).
@@ -315,6 +324,162 @@ def LaxSim.toPath {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
   sim_block := sim.sim_block
   excursion := sim.excursion
 
+/-! ## The certified set and the block set of a path lax simulation
+
+`PathLaxSim.certifiedSet K Δ` holds the fine states at a block start (in the fine epoch at some
+`σ k`) within `Δ` of a macro state `q` in the macro epoch at `k` with `K q`. `PathLaxSim.blockSet
+K Δ` holds what is reached inside a block from a certified block start: a fine trace from such a
+start, shorter than the block. At every stride the block set contains the certified set
+(`certifiedSet_sub_blockSet`) and lies inside every fine invariant that contains it
+(`blockSet_least`); when `K` is closed under the macro steps and `α Δ + ε ≤ Δ` it is itself a
+fine invariant (`blockSet_invariant`), so it is then the least fine invariant containing the
+certified set. A macro certificate and a margin at offsets inside a block make it a fine
+`Viability.Certificate` (`blockSet_certificate`); `path_lax_kernel_of_certificate` is its
+kernel at a start meeting `certifiedSet_start`'s premises (`Viability.Certificate.kernel` gives a
+kernel at every state of the block set). At unit stride (`σ (k + 1) = σ k + 1`) the two sets coincide
+(`blockSet_unit`), so the certified set is then a fine invariant and a fine certificate
+(`certifiedSet_invariant`, `unit_stride_certificate`). -/
+
+namespace PathLaxSim
+
+section BlockSets
+
+variable {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
+  {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
+
+/-- The fine states a path lax simulation places within `Δ` of a macro state in `K` at a block
+start: in their epoch at some sampled time `σ k`, with a macro state `q` in its epoch at `k`,
+`K q` and `M.d (π s) q ≤ Δ`. -/
+def certifiedSet (sim : PathLaxSim P R π σ M) (K : Q → Prop) (Δ : Nat) : S → Prop :=
+  fun s => ∃ k q, sim.Epoch (σ k) s ∧ sim.EpochQ k q ∧ K q ∧ M.d (π s) q ≤ Δ
+
+/-- The fine states reached inside a block from a certified block start: a start `s₀` in
+`certifiedSet K Δ` with its witnesses `k` and `q`, and a fine trace from `s₀` of length less
+than the block length `σ (k + 1) - σ k`. -/
+def blockSet (sim : PathLaxSim P R π σ M) (K : Q → Prop) (Δ : Nat) : S → Prop :=
+  fun s => ∃ (k : Nat) (q : Q) (s₀ : S) (w : List A), sim.Epoch (σ k) s₀ ∧ sim.EpochQ k q ∧ K q ∧ M.d (π s₀) q ≤ Δ ∧
+    w.length < σ (k + 1) - σ k ∧ Trace P s₀ w s
+
+/-- A trace shorter than one step stays where it starts. -/
+private theorem eq_of_trace_lt_one :
+    ∀ {s t : S} {w : List A}, w.length < 1 → Trace P s w t → s = t
+  | _, _, [], _, .nil _ => rfl
+  | _, _, _ :: _, lt, _ => absurd (Nat.le_of_succ_le_succ lt) (Nat.not_succ_le_zero _)
+
+/-- A bound is reached or is not yet reached. -/
+private theorem lt_or_eq_of_le_nat : ∀ {a b : Nat}, a ≤ b → a < b ∨ a = b
+  | _, _, .refl => .inr rfl
+  | _, _, .step le => .inl (Nat.lt_succ_of_le le)
+
+/-- At every stride the certified set lies in the block set: a block start is reached from
+itself by the empty trace, and the empty trace is shorter than every block. -/
+theorem certifiedSet_sub_blockSet (sim : PathLaxSim P R π σ M) {K : Q → Prop} {Δ : Nat} :
+    ∀ s, sim.certifiedSet K Δ s → sim.blockSet K Δ s :=
+  fun s ⟨k, q, ep, epQ, hK, hd⟩ =>
+    ⟨k, q, s, [], ep, epQ, hK, hd, Naturals.le_sub_of_add_le (sim.strict k), .nil s⟩
+
+/-- At unit stride (`σ (k + 1) = σ k + 1` for every `k`) the block set lies in the certified set:
+a trace shorter than a block of length one is empty. -/
+theorem blockSet_unit (sim : PathLaxSim P R π σ M) (unit : ∀ k, σ (k + 1) = σ k + 1)
+    {K : Q → Prop} {Δ : Nat} :
+    ∀ s, sim.blockSet K Δ s → sim.certifiedSet K Δ s :=
+  fun s ⟨k, q, s₀, w, ep, epQ, hK, hd, lt, tr⟩ =>
+    have one : σ (k + 1) - σ k = 1 :=
+      (congrArg (· - σ k) (unit k)).trans (succ_sub_self (σ k))
+    have same : s₀ = s :=
+      eq_of_trace_lt_one (Eq.subst (motive := fun n => w.length < n) one lt) tr
+    ⟨k, q, Eq.subst (motive := fun x => sim.Epoch (σ k) x) same ep, epQ, hK,
+      Eq.subst (motive := fun x => M.d (π x) q ≤ Δ) same hd⟩
+
+/-- A start in the fine epoch at `σ 0` and the macro epoch at `0`, whose reading lies in `K`, is in
+`certifiedSet K Δ`, at every stride and every radius. -/
+theorem certifiedSet_start (sim : PathLaxSim P R π σ M) {K : Q → Prop} (Δ : Nat) {s₀ : S}
+    (epoch₀ : sim.Epoch (σ 0) s₀) (epochQ₀ : sim.EpochQ 0 (π s₀)) (init : K (π s₀)) :
+    sim.certifiedSet K Δ s₀ :=
+  ⟨0, π s₀, epoch₀, epochQ₀, init, Nat.le_trans (Nat.le_of_eq (M.refl (π s₀))) (Nat.zero_le Δ)⟩
+
+/-- **The block set lies inside every fine invariant containing the certified set**, at every
+stride: what is reached from a certified block start stays in any set the fine steps keep and
+that holds at the start. -/
+theorem blockSet_least (sim : PathLaxSim P R π σ M) {K : Q → Prop} {Δ : Nat} {C : S → Prop}
+    (closed : Invariant P C) (contains : ∀ s, sim.certifiedSet K Δ s → C s) :
+    ∀ s, sim.blockSet K Δ s → C s :=
+  fun _ ⟨k, q, s₀, _, ep, epQ, hK, hd, _, tr⟩ =>
+    closed.trace tr (contains s₀ ⟨k, q, ep, epQ, hK, hd⟩)
+
+/-- **The block set is a fine invariant** at every stride, when `K` is closed under the macro
+steps and `α Δ + ε ≤ Δ`: a fine step from inside a block either stays inside it, or ends the
+block, where `sim_block` gives a macro step to some `q'` in the macro epoch at `k + 1`, in `K`,
+within `α Δ + ε ≤ Δ` of the fine state, which is in its epoch at `σ (k + 1)`: a new certified
+block start. -/
+theorem blockSet_invariant (sim : PathLaxSim P R π σ M) {K : Q → Prop} (closedK : Invariant R K)
+    (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ) : Invariant P (sim.blockSet K Δ) :=
+  fun s a t step ⟨k, q, s₀, w, ep, epQ, hK, hd, lt, tr⟩ =>
+    have tr' : Trace P s₀ (w ++ [a]) t := trace_append_iff.mpr ⟨s, tr, .cons step (.nil t)⟩
+    have len : (w ++ [a]).length = w.length + 1 := ListTests.length_append w [a]
+    match lt_or_eq_of_le_nat (lt : w.length + 1 ≤ σ (k + 1) - σ k) with
+    | .inl inside =>
+      ⟨k, q, s₀, w ++ [a], ep, epQ, hK, hd, Nat.lt_of_le_of_lt (Nat.le_of_eq len) inside, tr'⟩
+    | .inr ends =>
+      have full : (w ++ [a]).length = σ (k + 1) - σ k := len.trans ends
+      have ep' : sim.Epoch (σ (k + 1)) t :=
+        Eq.subst (motive := fun n => sim.Epoch n t)
+          ((congrArg (σ k + ·) full).trans (add_sub_of_le (Nat.le_of_lt (sim.strict k))))
+          (Viability.epochTrace (fun ep step => sim.epoch_step _ _ _ _ ep step) ep tr')
+      match sim.sim_block k s₀ q Δ (w ++ [a]) t ep epQ hd full tr' with
+      | ⟨b, q', stepR, epQ', hd'⟩ =>
+        ⟨k + 1, q', t, [], ep', epQ', closedK q b q' stepR hK, Nat.le_trans hd' absorb,
+          Naturals.le_sub_of_add_le (sim.strict (k + 1)), .nil t⟩
+
+/-- **The block set is a fine certificate** at every stride: from a macro
+`Viability.Certificate R guardQ K`, absorption `α Δ + ε ≤ Δ`, and a margin giving `guardS u`
+whenever `π u` is within `β Δ + η` of `sim.mid q i` for a guarded `q` and an offset `i` inside some
+block, `blockSet K Δ` lies inside `guardS` (by the excursion field at the trace's length) and is
+closed under the fine step (`blockSet_invariant`). -/
+theorem blockSet_certificate (sim : PathLaxSim P R π σ M) {guardQ K : Q → Prop} {guardS : S → Prop}
+    (cert : Viability.Certificate R guardQ K) (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ)
+    (margin : ∀ q i u, guardQ q → (∃ k, i < σ (k + 1) - σ k) → M.d (π u) (sim.mid q i) ≤ sim.β Δ + sim.η → guardS u) :
+    Viability.Certificate P guardS (sim.blockSet K Δ) :=
+  ⟨fun s ⟨k, q, s₀, w, ep, epQ, hK, hd, lt, tr⟩ =>
+      margin q w.length s (cert.within q hK) ⟨k, lt⟩ (sim.excursion k s₀ q Δ w s ep epQ hd lt tr),
+    blockSet_invariant sim cert.closed Δ absorb⟩
+
+/-- The certified set lies inside `guardS`, at every stride, when `K` lies inside `guardQ` and a
+margin gives `guardS u` whenever `π u` is within `β Δ + η` of `sim.mid q 0` for a guarded `q`: the
+excursion field at the empty trace bounds the distance to `sim.mid q 0`. -/
+theorem certifiedSet_within (sim : PathLaxSim P R π σ M) {guardQ K : Q → Prop} {guardS : S → Prop}
+    (within : ∀ q, K q → guardQ q) (Δ : Nat)
+    (margin : ∀ q u, guardQ q → M.d (π u) (sim.mid q 0) ≤ sim.β Δ + sim.η → guardS u) :
+    ∀ s, sim.certifiedSet K Δ s → guardS s :=
+  fun s ⟨k, q, ep, epQ, hK, hd⟩ =>
+    margin q s (within q hK)
+      (sim.excursion k s q Δ [] s ep epQ hd (Naturals.le_sub_of_add_le (sim.strict k)) (.nil s))
+
+/-- **At unit stride the certified set is a fine invariant** (`σ (k + 1) = σ k + 1` for every `k`,
+`K` closed under the macro steps, `α Δ + ε ≤ Δ`): the block set's invariance read through the two
+inclusions `certifiedSet_sub_blockSet` and `blockSet_unit`. -/
+theorem certifiedSet_invariant (sim : PathLaxSim P R π σ M) (unit : ∀ k, σ (k + 1) = σ k + 1)
+    {K : Q → Prop} (closedK : Invariant R K) (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ) :
+    Invariant P (sim.certifiedSet K Δ) :=
+  fun s a t step held =>
+    blockSet_unit sim unit t
+      (blockSet_invariant sim closedK Δ absorb s a t step (certifiedSet_sub_blockSet sim s held))
+
+/-- **At unit stride the certified set is a fine certificate**: with `σ (k + 1) = σ k + 1`, a macro
+`Viability.Certificate R guardQ K`, absorption `α Δ + ε ≤ Δ` and a margin at `sim.mid q 0`, the set
+`certifiedSet K Δ` lies inside `guardS` (`certifiedSet_within`) and is closed under the fine step
+(`certifiedSet_invariant`). -/
+theorem unit_stride_certificate (sim : PathLaxSim P R π σ M) (unit : ∀ k, σ (k + 1) = σ k + 1)
+    {guardQ K : Q → Prop} {guardS : S → Prop} (cert : Viability.Certificate R guardQ K) (Δ : Nat)
+    (absorb : sim.α Δ + sim.ε ≤ Δ)
+    (margin : ∀ q u, guardQ q → M.d (π u) (sim.mid q 0) ≤ sim.β Δ + sim.η → guardS u) :
+    Viability.Certificate P guardS (sim.certifiedSet K Δ) :=
+  ⟨certifiedSet_within sim cert.within Δ margin, certifiedSet_invariant sim unit cert.closed Δ absorb⟩
+
+end BlockSets
+
+end PathLaxSim
+
 /-! ## Viability kernel transfer theorems -/
 
 /-- **Certificate transfer with the excursion measured against a macro path**: a macro
@@ -323,7 +488,10 @@ def LaxSim.toPath {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
 margin giving `guardS u` whenever `π u` is within `sim.β Δ + sim.η` of `sim.mid q i` for a
 guarded `q` and an offset `i` inside some block, give a fine `Viability.Kernel` of `guardS`. The
 margin is asked only at offsets `i < σ (k + 1) - σ k`, the offsets the excursion field produces.
-Proved by `Viability.blockTraceBound`. -/
+Proved as the kernel of the fine certificate `PathLaxSim.blockSet_certificate` at the start, which
+lies in `PathLaxSim.certifiedSet` (`PathLaxSim.certifiedSet_start`) and hence in the block set.
+Each block start is certified again at radius `Δ` (`sim_block` at `Δ` and `absorb`), so this
+route uses neither `α_mono` nor `β_mono`; `strict` only makes each block non-empty. -/
 theorem path_lax_kernel_of_certificate {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
     (sim : PathLaxSim P R π σ M)
@@ -334,25 +502,9 @@ theorem path_lax_kernel_of_certificate {S : Type u} {A : Type v} {Q : Type w} {B
       M.d (π u) (sim.mid q i) ≤ sim.β Δ + sim.η → guardS u)
     {s₀ : S} (epoch₀ : sim.Epoch (σ 0) s₀) (epochQ₀ : sim.EpochQ 0 (π s₀))
     (init : K (π s₀)) :
-    Viability.Kernel P guardS s₀ := by
-  intro t ⟨w, tr⟩
-  obtain ⟨k, q_k, bs, _, _, _, _, trR, j, i, hi, d_ex⟩ :=
-    Viability.blockTraceBound
-      (near := fun s q r => M.d (π s) q ≤ r) (gain := fun x => sim.α x + sim.ε)
-      (after := fun u q r =>
-        ∃ k i, i < σ (k + 1) - σ k ∧ M.d (π u) (sim.mid q i) ≤ sim.β r + sim.η)
-      (strict_mono_le sim.strict)
-      (fun n => block_of_strict sim.strict (Nat.le_add_right (σ 0) n))
-      (fun ep step => sim.epoch_step _ _ _ _ ep step)
-      sim.sim_block
-      (fun k s q r w₁ u ep epQ d_le lt tr₁ =>
-        ⟨k, w₁.length, lt, sim.excursion k s q r w₁ u ep epQ d_le lt tr₁⟩)
-      epoch₀ epochQ₀ (Nat.le_of_eq (M.refl (π s₀))) tr
-  have hbound : Viability.iterMap (fun x => sim.α x + sim.ε) k 0 ≤ Δ :=
-    Viability.natOrderedScale.iterMap_le_of_absorb
-      (fun h => Nat.le_trans (Nat.add_le_add_right (sim.α_mono h) sim.ε) absorb) k (Nat.zero_le Δ)
-  exact margin q_k i t (cert.within q_k (cert.closed.reach ⟨bs, trR⟩ init)) ⟨j, hi⟩
-    (Nat.le_trans d_ex (Nat.add_le_add_right (sim.β_mono hbound) sim.η))
+    Viability.Kernel P guardS s₀ :=
+  (PathLaxSim.blockSet_certificate sim cert Δ absorb margin).kernel
+    (PathLaxSim.certifiedSet_sub_blockSet sim s₀ (PathLaxSim.certifiedSet_start sim Δ epoch₀ epochQ₀ init))
 
 /-- **Infinite-horizon certificate transfer**: a macro `Viability.Certificate` plus slack
     absorption `sim.α Δ + sim.ε ≤ Δ` and guard margin certifies a fine `Viability.Kernel`,
@@ -435,7 +587,9 @@ At block stride one (`σ (k + 1) = σ k + 1`) the fine states that a lax simulat
 `Δ` of a macro certificate are themselves closed under the fine step. A macro certificate, the
 absorption `α Δ + ε ≤ Δ` and the margin of `lax_kernel_of_certificate` then give an explicit fine
 `Viability.Certificate`; with `certifiedSet_start` and `Viability.Certificate.kernel` (or
-`Viability.kernel_iff_certificate`) it yields a fine kernel at every start it contains. -/
+`Viability.kernel_iff_certificate`) it yields a fine kernel at every start it contains. Each is
+proved as the `PathLaxSim` theorem of the same name at the constant path `sim.toPath`, whose
+certified set is this one (`certifiedSet_toPath`, by `rfl`). -/
 
 namespace LaxSim
 
@@ -446,38 +600,42 @@ def certifiedSet {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     (sim : LaxSim P R π σ M) (K : Q → Prop) (Δ : Nat) : S → Prop :=
   fun s => ∃ k q, sim.Epoch (σ k) s ∧ sim.EpochQ k q ∧ K q ∧ M.d (π s) q ≤ Δ
 
+/-- The certified set of a `LaxSim` is that of its constant-path reading `sim.toPath`, by
+definition. -/
+theorem certifiedSet_toPath {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
+    {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
+    (sim : LaxSim P R π σ M) (K : Q → Prop) (Δ : Nat) :
+    sim.toPath.certifiedSet K Δ = sim.certifiedSet K Δ := rfl
+
 /-- A start in its epoch at `σ 0` whose reading lies in `K` is in `certifiedSet K Δ`, at every
-stride and every radius. -/
+stride and every radius: `PathLaxSim.certifiedSet_start` at `sim.toPath`, with the start's macro
+epoch from `epoch_proj`. -/
 theorem certifiedSet_start {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
     (sim : LaxSim P R π σ M) {K : Q → Prop} (Δ : Nat)
     {s₀ : S} (epoch₀ : sim.Epoch (σ 0) s₀) (init : K (π s₀)) :
     sim.certifiedSet K Δ s₀ :=
-  ⟨0, π s₀, epoch₀, sim.epoch_proj 0 s₀ epoch₀, init,
-    Nat.le_trans (Nat.le_of_eq (M.refl (π s₀))) (Nat.zero_le Δ)⟩
+  PathLaxSim.certifiedSet_start sim.toPath Δ epoch₀ (sim.epoch_proj 0 s₀ epoch₀) init
 
 /-- **At block stride one the certified set is closed under the fine step**
 (`certifiedSet_invariant`): if `σ (k + 1) = σ k + 1` for every `k`, `K` is closed under the macro
-steps and `α Δ + ε ≤ Δ`, then `certifiedSet K Δ` is an `Invariant` of the fine process. -/
+steps and `α Δ + ε ≤ Δ`, then `certifiedSet K Δ` is an `Invariant` of the fine process. Proved as
+`PathLaxSim.certifiedSet_invariant` at `sim.toPath`. -/
 theorem certifiedSet_invariant {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
     (sim : LaxSim P R π σ M) (unit : ∀ k, σ (k + 1) = σ k + 1)
     {K : Q → Prop} (closedK : Invariant R K) (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ) :
     Invariant P (sim.certifiedSet K Δ) :=
-  fun s a t step ⟨k, q, ep, epQ, hK, hd⟩ =>
-    have len : [a].length = σ (k + 1) - σ k := by
-      rw [unit k]; exact (succ_sub_self (σ k)).symm
-    have ep' : sim.Epoch (σ (k + 1)) t := (unit k).symm ▸ sim.epoch_step (σ k) s a t ep step
-    match sim.sim_block k s q Δ [a] t ep epQ hd len (.cons step (.nil _)) with
-    | ⟨b, q', stepR, epQ', hd'⟩ =>
-      ⟨k + 1, q', ep', epQ', closedK q b q' stepR hK, Nat.le_trans hd' absorb⟩
+  PathLaxSim.certifiedSet_invariant sim.toPath unit closedK Δ absorb
 
 /-- **At block stride one a lax simulation turns a macro certificate into a fine certificate**
 (`unit_stride_certificate`): with `σ (k + 1) = σ k + 1`, a `Viability.Certificate R guardQ K`,
 absorption `α Δ + ε ≤ Δ` and the margin of `lax_kernel_of_certificate`, the set
 `certifiedSet K Δ` is a `Viability.Certificate P guardS`: inside `guardS` and closed under the
 fine step. With `certifiedSet_start` it contains every start whose epoch and initial premises
-(`epoch₀`, `init`) are those of `lax_kernel_of_certificate`. -/
+(`epoch₀`, `init`) are those of `lax_kernel_of_certificate`. Proved as
+`PathLaxSim.unit_stride_certificate` at `sim.toPath`: the margin is met at `sim.toPath.mid q 0 = q`,
+by the excursion field at the empty trace, so `β_ge_id` is not used. -/
 theorem unit_stride_certificate {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
     {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
     (sim : LaxSim P R π σ M) (unit : ∀ k, σ (k + 1) = σ k + 1)
@@ -486,10 +644,7 @@ theorem unit_stride_certificate {S : Type u} {A : Type v} {Q : Type w} {B : Type
     (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ)
     (margin : ∀ q u, guardQ q → M.d (π u) q ≤ sim.β Δ + sim.η → guardS u) :
     Viability.Certificate P guardS (sim.certifiedSet K Δ) :=
-  ⟨fun s ⟨_, q, _, _, hK, hd⟩ =>
-      margin q s (cert.within q hK)
-        (Nat.le_trans hd (Nat.le_trans (sim.β_ge_id Δ) (Nat.le_add_right _ sim.η))),
-    certifiedSet_invariant sim unit cert.closed Δ absorb⟩
+  PathLaxSim.unit_stride_certificate sim.toPath unit cert Δ absorb margin
 
 end LaxSim
 

@@ -6459,6 +6459,11 @@
       "base": "periphery",
       "note": "Mathlib periphery: dual (character) witnesses for gluing over fields and groups of prime exponent (row MP sheaf, 03)"
     },
+    "Becoming.LaxCoarsening": {
+      "region": "map",
+      "base": "general",
+      "note": "a unit-stride lax simulation with a deterministic, live macro step, read in blocks, closes at a radius exactly when its source does; the threshold law for iterated monotone gains (row CL2)"
+    },
     "Becoming.FamilyLaxViability": {
       "region": "map",
       "base": "general",
