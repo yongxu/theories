@@ -78,7 +78,8 @@
         "LayerJoins.DualClosed",
         "LayerJoins.ClosedCones",
         "LayerJoins.DiscCone",
-        "LayerJoins.QuantumCone"
+        "LayerJoins.QuantumCone",
+        "LayerJoins.GlobalTables"
       ]
     },
     "L2-continuous": {
