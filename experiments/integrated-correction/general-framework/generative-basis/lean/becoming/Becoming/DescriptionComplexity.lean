@@ -210,18 +210,22 @@ theorem word'_succ (e w : Nat) : word' e w + 1 = word (size e) (w * 2 ^ size e +
         ((congrArg (2 * (w * 2 ^ size e + e) * 2 ^ size e + ·) (Nat.one_mul _).symm).trans
           (add_mul_split (2 * (w * 2 ^ size e + e)) 1 (2 ^ size e)).symm)))
 
+/-- **An index packed under an input costs at most both sizes**: with `e` in the low `size e`
+bits and `w` above them, the size is at most `size w + size e`. Both self-delimiting pairings pack
+their index so (`word'_overhead` here, `DescriptionPairing.word''_overhead`). -/
+theorem size_pack_le (e w : Nat) : size (w * 2 ^ size e + e) ≤ size w + size e :=
+  size_le_iff.mpr (Nat.lt_of_lt_of_le (Nat.add_lt_add_left (size_bounds e).1 (w * 2 ^ size e))
+    (Nat.le_trans (Nat.le_of_eq (Nat.succ_mul w (2 ^ size e)).symm)
+      (Nat.le_trans (Nat.mul_le_mul_right _ (size_bounds w).1)
+        (Nat.le_of_eq (Naturals.pow_add 2 (size w) (size e)).symm))))
+
 /-- **`word'` has overhead `2 * size e + 1`**, linear in the bit length of the index. Through
-`word'_succ`, `size_word` and `size_mono`. -/
+`size_pack_le`, `word'_succ`, `size_word` and `size_mono`. -/
 theorem word'_overhead : Overhead word' (fun e => 2 * size e + 1) := fun e w =>
-  have inner : size (w * 2 ^ size e + e) ≤ size w + size e :=
-    size_le_iff.mpr (Nat.lt_of_lt_of_le (Nat.add_lt_add_left (size_bounds e).1 (w * 2 ^ size e))
-      (Nat.le_trans (Nat.le_of_eq (Nat.succ_mul w (2 ^ size e)).symm)
-        (Nat.le_trans (Nat.mul_le_mul_right _ (size_bounds w).1)
-          (Nat.le_of_eq (Naturals.pow_add 2 (size w) (size e)).symm))))
   Nat.le_trans (size_mono (Nat.le_succ (word' e w)))
     (Nat.le_trans (Nat.le_of_eq ((congrArg size (word'_succ e w)).trans
         (size_word (size e) (w * 2 ^ size e + e))))
-      (Nat.le_trans (Nat.add_le_add_right (Nat.add_le_add_right inner 1) (size e))
+      (Nat.le_trans (Nat.add_le_add_right (Nat.add_le_add_right (size_pack_le e w) 1) (size e))
         (Nat.le_of_eq ((Nat.add_assoc (size w + size e) 1 (size e)).trans
           ((Nat.add_assoc (size w) (size e) (1 + size e)).trans
             (congrArg (size w + ·) ((Nat.add_assoc (size e) 1 (size e)).symm.trans
