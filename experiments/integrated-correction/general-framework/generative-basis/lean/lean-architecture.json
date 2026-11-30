@@ -121,12 +121,13 @@
         "EntropyProduction",
         "Representation",
         "SlowingDown",
-        "DualGluing"
+        "DualGluing",
+        "KolmogorovCodes"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "additive-bridge",
-      "description": "Applied domain translations (free energy, linear blankets, entropy production, frequency representation and Perron certificates, slowing down and the fold, gluing by dual witnesses).",
+      "description": "Applied domain translations (free energy, linear blankets, entropy production, frequency representation, Perron certificates and the gap below the Perron root, slowing down and the fold, gluing by dual witnesses, a universal member among Mathlib's partial recursive codes).",
       "modules": [
         "FreeEnergyReals",
         "ExpectedFreeEnergyReals",
@@ -135,9 +136,11 @@
         "EntropyProduction",
         "Representation",
         "Representation.Perron",
+        "Representation.PerronGap",
         "SlowingDown",
         "FoldBifurcation",
-        "DualGluing"
+        "DualGluing",
+        "KolmogorovCodes"
       ]
     },
     "bridges-legacy": {
