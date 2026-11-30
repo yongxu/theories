@@ -2344,6 +2344,16 @@
         "sources/wenhehua-v9.0/PROVENANCE.json"
       ]
     },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp11-owed-2026-12-01/READ-CONFIRM.md": {
+      "title": "READ-CONFIRM.md",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp11-owed-2026-12-01/read-c-build.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Correlation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Hysteresis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebEnsembles.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean"
+      ]
+    },
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/mp2-six-pieces-2026-11-30/README.md": {
       "title": "The six pieces row MP left unproved, each in the form in reach (row MP2)",
       "local_links": [
