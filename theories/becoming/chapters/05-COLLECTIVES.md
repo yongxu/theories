@@ -50,6 +50,16 @@ In a minimal witness two takers end themselves and their renewer, one taker does
 
 For black-box `OpenLoop` assume-guarantee joint viability, `coupled_race_theorem`, and `unread_adaptive_joint_collapse` (`Becoming.AdaptiveLoops`), see [coupled-adaptive-loops-and-race](../results/records/coupled-adaptive-loops-and-race.md); for the `WayUnderARule` ↔ `Coupled.Indexed` stock-flow correspondence (`Becoming.StockFlowBridge`), see [unclamped-stock-flow-bridge](../results/records/unclamped-stock-flow-bridge.md).
 
+<a id="r-division-across-permitted-conditions"></a>
+**Theorem** (any finite lists; formations and conditions listed once, identity and eligibility decided; for the flow, the step's participants and gifts held). A formation may split its whole-number need among permitted conditions. A division exists exactly when every group of formations can reach enough provision for its combined need, counting each reachable condition once, and a passing test constructs such a division (`DivisionAcrossConditions.division_iff_reachable_provision`, `DivisionAcrossConditions.divisionOfReachableProvision`). With the participants and gifts fixed, the same test characterizes takes that meet every need exactly and keep the joint draw within what each listed condition gives; every positive draw by a participant is from a permitted listed condition. The construction uses the [exclusive-footprint plan](#r-division-by-exclusive-footprints) at each condition and preserves the takes at all other steps (`DivisionAcrossConditions.feasible_flow_iff_reachable_provision`) ([record](../results/records/division-across-permitted-conditions.md)).
+
+**Reading.** The finite question suggested by Xunzi’s *Wang zhi* is when division can meet all needs together. In the two-household reading of the *Guanzi*, each household needs one whole bag. If both can reach only the first bag, the second bag cannot help either household. [Xunzi passage](../history/CHINESE-SOURCES-AND-BECOMING.md#p-ru-xunzi-qun-fen-yi) · [國蓄 73](https://zh.wikisource.org/wiki/管子/第73篇國蓄)
+
+**Reading.** Erickson records reciprocal labour and overlapping seasonal needs in Huatta. In the three-field model, two fields need Tuesday even though the fields together can use all three days. Opening Monday to the second field makes the schedule feasible. [Huatta field study, §6.2.1.1, pp. 317–318](https://anthropology.sas.upenn.edu/sites/default/files/page/EricksonArchyInvestigationRaisedFieldAgTiticacaDiss1988.pdf#page=344)
+
+<!-- 06-CLASSICAL-TEXTS.md#ro-gaps — replace the row beginning 跨多个条件的“分”. -->
+| 跨多个条件的“分” | 《荀子·王制》“人何以能群？曰：分。” | 已证（[第五章](05-COLLECTIVES.md#r-division-across-permitted-conditions)）：形成与条件各列一次，能否从某条件支取可判定。各形成的需要与各条件的供给均按整份计。所有形成的需要能同时满足，当且仅当任取一组形成，它们获准支取的条件合起来供给不少于该组所需，每个条件只计一次。此准则可构造分配。 |
+
 <a id="mutual-dependence"></a>
 ## 2. Mutual dependence
 
