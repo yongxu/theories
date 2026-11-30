@@ -229,7 +229,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean",
       "role": "proof",
-      "sha256": "e8e9e4bdf54c7910cd80a4c5edce1e0dbf7230179b601f57b685340f81aec6e5",
+      "sha256": "5de4a3c244b86b61016ec1e97aff14648d1834cbf71cd2949f3c2ecd10d5547d",
       "declarations": [
         "Becoming.SelectionHorizon.carriers_gain",
         "Becoming.SelectionHorizon.others_gain",

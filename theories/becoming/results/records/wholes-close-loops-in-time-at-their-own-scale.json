@@ -10,8 +10,8 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-30T12:00:00+00:00",
   "statement": {
-    "en": "Group the members of a list with a member, meeting the premises of loops in time, into listed wholes, each member's whole listed and each listed whole holding a member. From the members' premises alone, every window of wholes·w steps of the stretch holds a loop of wholes in time.",
-    "zh": "把有成员且满足时间中之环前提的列表的成员分组为列出的整体，每个成员的整体被列出，每个列出的整体含一成员。仅凭成员的前提，区间内每个 wholes·w 步的窗口都含一个整体的时间之环。"
+    "en": "Group the members of a list with a member, meeting the premises of loops in time, into listed wholes, each member's whole listed and each whole holding a member. From the members' premises alone, every wholes·w-step window of the stretch holds a loop of wholes; one rotation per size shows it exact.",
+    "zh": "把有成员且满足时间中之环前提的列表成员分组为列出的整体，每个成员的整体被列出，每个整体含一成员。仅凭成员的前提，区间内每个 wholes·w 步的窗口都含一个整体之环；每种大小各一个轮转表明此界恰好。"
   },
   "laws": [
     {
@@ -78,8 +78,8 @@
       "kind": "scope"
     },
     {
-      "en": "For one whole the window bound says only that some member is given to within every w steps; the bound is not shown attained at any scale above the members'.",
-      "zh": "仅有一个整体时，窗口之界只表明每 w 步内有某成员得到给予；未证明此界在成员以上的任何尺度被取到。",
+      "en": "For one whole the window bound says only that some member is given to within every w steps. The bound is shown attained above the members' scale at every number of wholes and every common size, by one grouping each; for wholes of unequal sizes it is not shown attained.",
+      "zh": "仅有一个整体时，窗口之界只表明每 w 步内有某成员得到给予。此界在成员以上的尺度、每个整体数与每个共同大小下各由一种分组证明取到；对大小不等的整体未证明。",
       "kind": "scope"
     },
     {
@@ -114,6 +114,18 @@
       "declarations": [
         "Becoming.WhatLasts.two_wholes_loop_without_member_loop"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "detail": {
+        "en": "m·k formations round a circle, refilling k−1 times, grouped by place modulo k into k wholes, meet every premise of whole_loop_in_time_within under a capacity but its length, one step short, on k·(cap+1)−1 steps, with no loop of wholes: at every number of wholes k ≥ 1 and common size m ≥ 1 this grouping attains the bound (that each whole holds m members is argued).",
+        "zh": "m·k 个形成围成一圈，补给 k−1 次，按位置模 k 分为 k 个整体，在 k·(cap+1)−1 步内满足容量下 whole_loop_in_time_within 除长度外的全部前提（只差一步），且无整体之环：在每个整体数 k ≥ 1 与每个共同大小 m ≥ 1 下，此分组取到此界（每个整体含 m 个成员为论证）。"
+      },
+      "declarations": [
+        "Becoming.WhatLasts.rotation_wholes_without_loop_in_time",
+        "Becoming.WhatLasts.Rotation.phase_prev",
+        "Becoming.WhatLasts.Rotation.whole_link"
+      ]
     }
   ],
   "standard_boundaries": [
@@ -121,12 +133,12 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "The scratch build compiled Becoming.FiniteCycles (13 theorems, 17 declarations) and Becoming.WhatLasts (59 theorems, 74 declarations) with empty axiom lists; the environment audit of their generated constants admitted only the earlier DrawGate.mk.injEq on propext. Two independent reads are folded in. Receipts and source bindings are left to the next train. Row EV23 has since extended Becoming.WhatLasts (104 theorems), compiled with an empty axiom list by its scratch build.",
-    "zh": "暂存构建已编译 Becoming.FiniteCycles（13 项定理、17 项声明）与 Becoming.WhatLasts（59 项定理、74 项声明），公理列表均为空；生成常量的环境审计只放行此前已有的 DrawGate.mk.injEq（依赖 propext）。两次独立审读已采纳。回执与源码绑定留待下一班列车。此后 EV23 扩展了 Becoming.WhatLasts（104 项定理），其暂存构建编译，公理列表为空。"
+    "en": "The scratch build compiled Becoming.FiniteCycles (13 theorems, 17 declarations) and Becoming.WhatLasts with empty axiom lists; the environment audit of their generated constants admitted only the earlier DrawGate.mk.injEq on propext. Independent reads are folded in. Receipts and source bindings are left to the next train. Rows EV23 and EV24 have since extended Becoming.WhatLasts (126 theorems), compiled with empty axiom lists.",
+    "zh": "暂存构建已编译 Becoming.FiniteCycles（13 项定理、17 项声明）与 Becoming.WhatLasts，公理列表均为空；生成常量的环境审计只放行此前已有的 DrawGate.mk.injEq（依赖 propext）。独立审读已采纳。回执与源码绑定留待下一班列车。此后 EV23 与 EV24 扩展了 Becoming.WhatLasts（126 项定理），编译时公理列表为空。"
   },
   "next_delta": {
-    "en": "Whether the bound wholes·w is attained at any scale above the members'; which further laws of the members pass to the wholes' own flow (wholes-summed-into-a-flow-of-their-own).",
-    "zh": "wholes·w 之界在成员以上的尺度是否被取到；成员的哪些其他定律传至整体自身之流（见 wholes-summed-into-a-flow-of-their-own）。"
+    "en": "Whether the bound wholes·w is attained for groupings into wholes of unequal sizes; which further laws of the members pass to the wholes' own flow (wholes-summed-into-a-flow-of-their-own).",
+    "zh": "wholes·w 之界对大小不等的整体分组是否被取到；成员的哪些其他定律传至整体自身之流（见 wholes-summed-into-a-flow-of-their-own）。"
   },
   "correspondence": {
     "en": "To read the theorem across scales (cells and organs, organisms and populations, firms and markets) a reader must recognise the members' premises at the finest scale considered, through a stretch of at least wholes·w steps, and, at each coarser scale read, a grouping whose list holds every member's whole once, each with a member. Then, as a reading and not a derivation, at each such scale every window of wholes·w steps of the stretch holds a loop of wholes in time, a bound no larger than the members', with nothing further to recognise at that scale beyond the listing; and a loop seen at a coarse scale may be no loop of the parts. Against the reading: wholes so recognised through wholes·w steps with no chain of givings returning to a whole would show a premise misrecognised (a member's premise, a member's whole left unlisted, or a listed whole without a member). A coarse loop is no evidence of a loop among particular parts where the grouping merges them.",
@@ -193,7 +205,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "26105950b383270a74ca9634b8a32d6ad6f1714fdcb5dd588556ad090ca4c9af",
+      "sha256": "1bb99dcfb2331b71becd4b45c7a7b0c65c89232e5c208baed410dc08c3b8db54",
       "declarations": [
         "Becoming.WhatLasts.WholesFeedBefore",
         "Becoming.WhatLasts.WholeLoopInTime",
@@ -208,7 +220,10 @@
         "Becoming.WhatLasts.exchange_once_whole_loop",
         "Becoming.WhatLasts.TwoWholes.flow",
         "Becoming.WhatLasts.TwoWholes.link",
-        "Becoming.WhatLasts.two_wholes_loop_without_member_loop"
+        "Becoming.WhatLasts.two_wholes_loop_without_member_loop",
+        "Becoming.WhatLasts.rotation_wholes_without_loop_in_time",
+        "Becoming.WhatLasts.Rotation.whole_link",
+        "Becoming.WhatLasts.Rotation.phase_prev"
       ]
     },
     {
@@ -268,6 +283,10 @@
     {
       "en": "30 November 2026. Row EV22 added the two-whole loop that lifts to no loop of members, moved the reach of an image to the grammar's «保之及», and built the wholes' own flow in a record of its own.",
       "zh": "2026年11月30日，EV22 加入了不能提升为成员之环的两整体之环，把像的可及移入文法的「保之及」，并在单独记录中构建了整体自身之流。"
+    },
+    {
+      "en": "30 November 2026. At Ren's word \"Yeah, let's figure out all that's still open.\", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, a giving by one that does not require it blocks every certificate, and without that gating a drawn-down window can be followed by the condition's return; at every number of wholes and every common size, a rotation grouped by place modulo the number of wholes attains the wholes' bound; chains of shared needs join a closed list read either way, and read forward where the linked members all give; the common feeder of a shared need gives to it, and need not be fed back; in a closed list every giver to a required condition is a member.",
+      "zh": "2026年11月30日，依 Ren \"Yeah, let's figure out all that's still open.\" 之言，EV24 处理了 EV23 留下的四项：每个在场给予者都在门处需要该条件时，足够长且被某类耗下的窗口即为该类的已证实耗尽，不需要它者的一次给予即阻断一切证实，而无此门限时被耗下的窗口之后条件可以回升；在每个整体数与每个共同大小下，按位置模整体数分组的轮转取到整体之界；共享需要之链使闭合列表在双向读法下相连，链上成员都给予时亦在顺向读法下相连；共享需要的共同供给者给予该条件，且未必得到回馈；在闭合列表中，所需条件的每个给予者都是成员。"
     }
   ]
 }
