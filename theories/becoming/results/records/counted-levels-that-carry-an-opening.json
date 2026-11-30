@@ -1,0 +1,253 @@
+{
+  "schema_version": 2,
+  "id": "counted-levels-that-carry-an-opening",
+  "title": {
+    "en": "Counted levels that carry an opening"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F07",
+  "reviewed_at_utc": "2026-11-30T06:37:45+00:00",
+  "statement": {
+    "en": "Where admissions persist and every snapshot gains a later admission, a finite family whose equal configurations carry later admissions back exceeds every stock bound arbitrarily late. Under the first law, if listed without repetition, it receives a net gift from the rest or is open arbitrarily late."
+  },
+  "laws": [
+    {
+      "en": "On a tail where admissions persist, every snapshot is later exceeded, and equal readings carry later admissions back, for every n there are n steps between the start of the tail and a common later step with pairwise distinct readings.",
+      "declarations": [
+        "Becoming.distinct_carrier_values_of_opening"
+      ]
+    },
+    {
+      "en": "If a finite family has arbitrarily many distinct configurations anywhere on its course, its total stock exceeds each bound at arbitrarily late steps and rises across arbitrarily late steps.",
+      "declarations": [
+        "Becoming.Web.stock_unbounded_of_carrier_values",
+        "Becoming.Web.stock_rises_of_carrier_values"
+      ]
+    },
+    {
+      "en": "If a finite family has arbitrarily many distinct configurations and is listed without repetition, every gainless flow has arbitrarily late steps at which the rest gives the family more than it takes or the family fails closure.",
+      "declarations": [
+        "Becoming.Flow.from_rest_or_open_of_carrier_values"
+      ]
+    },
+    {
+      "en": "Where the cumulative record carries an opening on a tail, its value exceeds every bound and rises arbitrarily late. With the record counted as a level, for each duplicate-free family containing it and every gainless flow on the extended levels, the rest gives net or closure fails arbitrarily late.",
+      "declarations": [
+        "Becoming.Flow.counted_record_of_opening"
+      ]
+    },
+    {
+      "en": "Suppose the cumulative record carries the opening on a tail. If a duplicate-free family containing its new level is balanced and closed from some step on, then at arbitrarily late closed steps a participating formation gives the family more than it takes. This flow violates the first law.",
+      "declarations": [
+        "Becoming.Flow.closed_counted_record_breaks_first_law"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "On a tail from T, each admission persists and after every step there is a step admitting something absent at the first. Whenever two carrier values agree in time order on this tail, every later admission was already admitted at the earlier step."
+    },
+    {
+      "en": "The configuration lists the natural-number levels of a fixed finite family. Gainless means that on any duplicate-free closed family a participating formation gives at most what it takes. The rest is the residual in the flow with imbalance counted."
+    },
+    {
+      "en": "The record sums the prescribed natural writes of the participating formations up to each step. Equal cumulative records must carry later admissions back. In the extended web the new condition has this record as its level."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Two sides can exchange one unit each way, keep every level at one and remain closed under the first law while the held possible keeps widening on the uncounted uptake record.",
+      "kind": "non-implication",
+      "witness": "Becoming.RecordedExchange.opening_on_record"
+    },
+    {
+      "en": "Counting that same record can preserve balance and closure while the flow violates the first law at every step.",
+      "kind": "non-implication",
+      "witness": "Becoming.RecordedExchange.counted_swap"
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean",
+      "detail": {
+        "en": "In RecordedExchange.opening_on_record the levels agree at steps zero and one. The held possible admits one only at the second. The closed pair receives no net gift from the rest."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean",
+      "detail": {
+        "en": "In RecordedExchange.counted_swap counting cumulative uptake adds a second unit given by the first formation for the one taken at each step."
+      }
+    }
+  ],
+  "validation_scope": {
+    "en": "The row DT payload at 36cf73fab supplies the Lean sources. The combined core receipt and its declaration bindings are due at installation. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report."
+  },
+  "next_delta": {
+    "en": "Identify a counted record in a concrete system and test whether it carries the admissions claimed for it."
+  },
+  "correspondence": {
+    "en": "To apply the bound, identify which levels count and test whether equal values carry later admissions back. In the reciprocal swap this test separates the levels from their uptake record."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpeningCarrier.lean",
+  "aliases": [
+    "Becoming.distinct_carrier_values_of_opening",
+    "Becoming.Flow.counted_record_of_opening"
+  ],
+  "dependencies": [
+    {
+      "id": "returning-novelty-forgetting-on-levels",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The unbounded-stock proof applies the finite count of configurations within a stock bound."
+      },
+      "interface": {
+        "output": {
+          "en": "A list of pairwise distinct configurations longer than the finite number within a given bound contains a step above that bound."
+        },
+        "input": {
+          "en": "Apply the count at a bound covering the requested bound and all early stock to find a late step."
+        },
+        "conditions": {
+          "en": "A fixed finite family has natural-number levels and exhibits lists of distinct configurations of every length."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Novelty.lean"
+      }
+    },
+    {
+      "id": "where-novelty-gain-comes-from",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The flow conclusion applies Flow.rise_from_rest_or_open to the late rise in stock."
+      },
+      "interface": {
+        "output": {
+          "en": "Under the first law, a rise of a duplicate-free family entails a net gift from the rest or failure of closure."
+        },
+        "input": {
+          "en": "Apply the one-step alternative after each starting step."
+        },
+        "conditions": {
+          "en": "The flow is gainless and the family has no duplicate conditions."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/KeepingWidening.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "what-keeping-widening-needs",
+      "detail": {
+        "en": "Fixed requirements within the family make its levels carry the possible. Web.KeepsWidening.from_rest_or_open now applies the carrier theorem in this case."
+      }
+    }
+  ],
+  "references": [
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpeningCarrier.lean",
+      "sha256": "8006debca44ebcf4aed00d466d7b8b843eab36b1d97afba18f15fb7d0af37860",
+      "declarations": [
+        "Becoming.distinct_carrier_values_of_opening"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Novelty.lean",
+      "sha256": "7353e24fd77ac49c11d5a88fa1dbbfc4579aeeabbb2db49ede252e4a740a21ef",
+      "declarations": [
+        "Becoming.Web.stock_unbounded_of_carrier_values",
+        "Becoming.Web.stock_rises_of_carrier_values",
+        "Becoming.Web.exceeds_of_distinct_configs",
+        "Becoming.Web.unbounded_of_distinct_configs"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/KeepingWidening.lean",
+      "sha256": "505da707b73b22de02a06e8a1e3c3d3edbb0f06742d184ec30fae0991f6ff585",
+      "declarations": [
+        "Becoming.Flow.from_rest_or_open_of_carrier_values",
+        "Becoming.Web.KeepsWidening.from_rest_or_open"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Gain.lean",
+      "sha256": "e585a5eacc3dcfff847e87fcae4abfeef6fa1de8b1b47eed704f5e9d409ca7ce",
+      "declarations": [
+        "Becoming.Flow.rise_from_rest_or_open"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean",
+      "sha256": "1a28d3dd21dbd9e87498f550f00591a37ae18320182bb5a166dc3e9e464b7533",
+      "declarations": [
+        "Becoming.Flow.counted_record_of_opening",
+        "Becoming.Flow.closed_counted_record_breaks_first_law",
+        "Becoming.RecordedExchange.opening_on_record",
+        "Becoming.RecordedExchange.counted_swap"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpeningCarrier.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.OpeningCarrier",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Novelty.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Novelty",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/KeepingWidening.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.KeepingWidening",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Gain.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Gain",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RenewalOpening",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "English record drafted from row DT for installation with the combined core receipt. Chinese text is owed."
+    },
+    {
+      "en": "zh owed — title, statement, laws[0–4], hypotheses[0–2], does_not_show[0–1], counterexamples[0–1].detail, validation_scope, next_delta, correspondence, dependencies[0–1].detail, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, related[0].detail, history[0]. Every English sentence in these fields awaits Chinese.",
+      "zh": "下列字段中的英文均待补中文：title, statement, laws[0–4], hypotheses[0–2], does_not_show[0–1], counterexamples[0–1].detail, validation_scope, next_delta, correspondence, dependencies[0–1].detail, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, related[0].detail, history[0]。"
+    },
+    {
+      "en": "30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
+    }
+  ]
+}

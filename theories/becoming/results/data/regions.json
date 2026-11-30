@@ -331,6 +331,11 @@
       "base": "general",
       "note": "SelectionHorizon: read with the share a strict lock leaves the others below every bound; read against it both kinds keep a share exactly when the reading gaps are bounded"
     },
+    "what-lasts-is-fed-from-within-through-a-loop": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts: members consuming required conditions beyond their starting stocks in a list closed under feeding are reached from an internal feeding loop, plural where none gives back to its consumed condition"
+    },
     "causal-models-as-processes": {
       "region": "knowing",
       "base": "frame",
@@ -1901,6 +1906,11 @@
       "base": "old-base",
       "note": "SelectionHorizon: the drawers' selected rise ends their condition by a computed bound; the whole then selects against drawing where the holders' condition is their own, and every group ends where it is shared"
     },
+    "a-certified-drain-lets-nothing-outlast-its-stock": {
+      "region": "life",
+      "base": "old-base",
+      "note": "WhatLasts: after a certified drain starts, each stretch of positive uptake is bounded by its starting stock, and groups that need the shared condition at the failed gate leave no offspring"
+    },
     "selection-right-exactly-where-read": {
       "region": "knowing",
       "base": "general",
@@ -2549,7 +2559,7 @@
     "when-to-inquire-and-when-to-respond": {
       "region": "knowing",
       "base": "periphery",
-      "note": "InquiryChoice; core GuardHorizon choice from readings"
+      "note": "InquiryChoice, the choice criterion for readings in Becoming.Keeping, and its admissible-move case in GuardHorizon"
     },
     "where-a-formations-acts-return": {
       "region": "knowing",
@@ -3230,6 +3240,76 @@
       "region": "knowing",
       "base": "general",
       "note": "two runs kept related off what a difference reaches (row AU); four inductions of Testing, TimedResponse, Observation and Thresholds as cases"
+    },
+    "comparing-courses-by-keeping-widening": {
+      "region": "significance",
+      "base": "old-base",
+      "note": "priority for courses that keep widening, its compatibility with eventual widening, and what finite records can decide (row DT/S, 07)"
+    },
+    "counted-levels-that-carry-an-opening": {
+      "region": "significance",
+      "base": "general",
+      "note": "a carrier of retained and recurring new admissions takes arbitrarily many distinct values (row DT/R, 02)"
+    },
+    "how-much-of-a-fresh-reading-keeps-a-margin": {
+      "region": "knowing",
+      "base": "general",
+      "note": "fresh and retained weights determine an exact tracking margin and settling rate (row DT/F, 03)"
+    },
+    "renewal-from-an-opening": {
+      "region": "life",
+      "base": "frame",
+      "note": "widening of the held possible, recurring arising and ceasing, and the cost of a record counted as a level (row DT/R, 04)"
+    },
+    "the-cost-of-acting-on-old-readings": {
+      "region": "knowing",
+      "base": "general",
+      "note": "the sharp tracking cost of the newest reading's age and of the weighted mean age (row DT/F and J, 03)"
+    },
+    "what-does-not-end-holds-room": {
+      "region": "root",
+      "base": "old-base",
+      "note": "room left by lasting members of a bounded census and when withholding is invisible to a reader (row DT/F, 01)"
+    },
+    "when-an-older-reading-helps": {
+      "region": "knowing",
+      "base": "general",
+      "note": "the minimax width of an equal reading window and when such a window improves on the newest (row DT/N, 03)"
+    },
+    "where-two-classmates-split": {
+      "region": "root",
+      "base": "general",
+      "note": "refinement of kinds defined by future readings, the location of a split, and the widening of least-member names (row DT/K, 01)"
+    },
+    "division-across-permitted-conditions": {
+      "region": "collective",
+      "base": "general",
+      "note": "Hall's condition; division across conditions within every provision (row WT, 05, 荀子's 分)"
+    },
+    "how-many-reports-preserve-local-answers": {
+      "region": "knowing",
+      "base": "general",
+      "note": "k reports exactly where the conflict graph is k-colourable; two fail at a parity contradiction (row WT, 03)"
+    },
+    "one-end-when-forks-rejoin": {
+      "region": "root",
+      "base": "general",
+      "note": "one end whatever the order where steps lower a rank and forks rejoin (row WT)"
+    },
+    "when-clearing-receipts-raises-the-assessment": {
+      "region": "knowing",
+      "base": "general",
+      "note": "a ledger that clears names charges recurring liabilities again; Huang Zongxi's law (row WT, 05)"
+    },
+    "when-two-periodic-readings-meet": {
+      "region": "knowing",
+      "base": "general",
+      "note": "two periodic readings: which phases meet, once per lcm window; the kernel phase lemma as a case (row WT)"
+    },
+    "when-a-tree-can-supply-every-withdrawal": {
+      "region": "root",
+      "base": "general",
+      "note": "promised withdrawals through a branching canal exactly where each channel carries what lies below (row WT, 02)"
     }
   },
   "modules": {
@@ -3737,6 +3817,11 @@
       "region": "root",
       "base": "frame",
       "note": "situations are courses of one process"
+    },
+    "Becoming.FiniteCycles": {
+      "region": "root",
+      "base": "grammar",
+      "note": "row EV18: the finite cycle law on the grammar: every member of a list has a predecessor in it exactly when every member is reached from a cycle within it; Centers' returning reach and the feeding loops of a lasting composition are its cases"
     },
     "Becoming.Flow": {
       "region": "map",
@@ -5128,6 +5213,11 @@
       "base": "old-base",
       "note": "IV1/IV2 step of invariance; weightings rank widening"
     },
+    "Becoming.WhatLasts": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV18: what consumes beyond its stocks is fed from within, through a loop, plural where none gives back what it takes; a certified drain lets no one's giving carry consumption past the stock (04 §1, §5)"
+    },
     "Becoming.WholeAmounts": {
       "region": "method",
       "base": "old-base",
@@ -5356,7 +5446,7 @@
     "Becoming.MultiScaleViability": {
       "region": "map",
       "base": "general",
-      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical tower composition, and non-lumping 2-scale witness"
+      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical tower composition, and non-lumping 2-scale witness; at unit stride the certified set is a fine certificate"
     },
     "Becoming.OpenComposition": {
       "region": "map",
@@ -5727,12 +5817,17 @@
     "Becoming.OpenLaxComposition": {
       "region": "map",
       "base": "general",
-      "note": "N open components over one substrate as a fold of OpenSubLaxSim.compose closed by one law, part replacement by smaller moduli, and ThreePartWitness; block stride 1 in every instance"
+      "note": "N open components over one substrate as a fold of OpenSubLaxSim.compose closed by one law, part replacement by smaller moduli, and ThreePartWitness with its certified set as a fine certificate; block stride 1 in every instance"
     },
     "Becoming.SealedLaxComposition": {
       "region": "map",
       "base": "general",
-      "note": "a cluster with its own hidden substrate, sealed by hide, as one open component of an outer substrate with slack explicit in the inner moduli; per-level bound and depth-2 closing; SealedPairWitness; block stride 1 in every instance, one sampling schedule, no theorem over depth"
+      "note": "a cluster with its own hidden substrate, sealed by hide, as one open component of an outer substrate with slack explicit in the inner moduli; per-level bound; one closing over every finite tree of products and sealings, with depth 2 as its case; SealedPairWitness; NestedCellsWitness over every depth; block stride 1 in every instance, one sampling schedule"
+    },
+    "Becoming.StridedLaxComposition": {
+      "region": "map",
+      "base": "general",
+      "note": "obstruction at stride bound 2 or more: every closing's margin contains one drawn substrate step under any draw, so the three-part composite certifies no floor above 120; no coupled instance at stride 2 or more"
     },
     "Becoming.LockedReserve": {
       "region": "map",
@@ -5832,12 +5927,97 @@
     "Becoming.Soundness": {
       "region": "significance",
       "base": "general",
-      "note": "LG: soundness, a standard and what it is for: through a reading and its greatest fixed point, self-endorsement through a view, re-revisable by those it acts on"
+      "note": "LG: soundness, a standard and what it is for: through a reading and its greatest fixed point, self-endorsement through a view, restored by allowed moves (silenced, locked), in time as DeadlineCore's"
     },
     "Becoming.SelectionHorizon": {
       "region": "life",
       "base": "general",
       "note": "row EV17: on counts a strict rule read with or against its share (the lock, the band, Markov's principle); on the World the drawers' selected rise ends its condition by a computed bound (04 §5, §6)"
+    },
+    "Becoming.OpeningCarrier": {
+      "region": "map",
+      "base": "general",
+      "note": "a carrier of retained and recurring new admissions takes arbitrarily many distinct values (row DT/R, 02)"
+    },
+    "Becoming.RenewalOpening": {
+      "region": "life",
+      "base": "frame",
+      "note": "widening of the held possible, recurring arising and ceasing, and the cost of a record counted as a level (row DT/R, 04)"
+    },
+    "Becoming.FormedKinds": {
+      "region": "root",
+      "base": "general",
+      "note": "refinement of kinds defined by future readings, the location of a split, and the widening of least-member names (row DT/K, 01)"
+    },
+    "Becoming.RecordExtension": {
+      "region": "knowing",
+      "base": "frame",
+      "note": "extending finite prefixes with the tail of a member or a nonmember (row DT/S, 03)"
+    },
+    "Becoming.WideningOrder": {
+      "region": "significance",
+      "base": "old-base",
+      "note": "priority for courses that keep widening, its compatibility with eventual widening, and what finite records can decide (row DT/S, 07)"
+    },
+    "Becoming.ReadingAge": {
+      "region": "knowing",
+      "base": "general",
+      "note": "the sharp tracking cost of the newest reading's age and of the weighted mean age (row DT/F and J, 03)"
+    },
+    "Becoming.FixedShareReading": {
+      "region": "knowing",
+      "base": "general",
+      "note": "fresh and retained weights determine an exact tracking margin and settling rate (row DT/F, 03)"
+    },
+    "Becoming.CensusFirewall": {
+      "region": "root",
+      "base": "old-base",
+      "note": "room left by lasting members of a bounded census and when withholding is invisible to a reader (row DT/F, 01)"
+    },
+    "Becoming.ReadingNoise": {
+      "region": "knowing",
+      "base": "general",
+      "note": "the weighted mean squared error on a ramp under independent fair signed noise (row DT/N, 03)"
+    },
+    "Becoming.ReadingWindow": {
+      "region": "knowing",
+      "base": "general",
+      "note": "the minimax width of an equal reading window and when such a window improves on the newest (row DT/N, 03)"
+    },
+    "Becoming.RuleAndWeighing": {
+      "region": "knowing",
+      "base": "frame",
+      "note": "holding for a reading and replying after an inquiry as cases of the common-act criterion (row DT/J, 03)"
+    },
+    "Becoming.DivisionAcrossConditions": {
+      "region": "collective",
+      "base": "general",
+      "note": "Hall's condition; division across conditions within every provision (row WT, 05, 荀子's 分)"
+    },
+    "Becoming.StandpointReports": {
+      "region": "knowing",
+      "base": "general",
+      "note": "k reports exactly where the conflict graph is k-colourable; two fail at a parity contradiction (row WT, 03)"
+    },
+    "Becoming.OneEndWhateverOrder": {
+      "region": "root",
+      "base": "general",
+      "note": "one end whatever the order where steps lower a rank and forks rejoin (row WT)"
+    },
+    "Becoming.NamesLostInATotal": {
+      "region": "collective",
+      "base": "general",
+      "note": "a ledger that clears names charges recurring liabilities again; Huang Zongxi's law (row WT, 05)"
+    },
+    "Becoming.TwoCycles": {
+      "region": "root",
+      "base": "general",
+      "note": "two periodic readings: which phases meet, once per lcm window; the kernel phase lemma as a case (row WT)"
+    },
+    "Becoming.DeliveryThroughBranches": {
+      "region": "map",
+      "base": "general",
+      "note": "promised withdrawals through a branching canal exactly where each channel carries what lies below (row WT, 02)"
     }
   }
 }

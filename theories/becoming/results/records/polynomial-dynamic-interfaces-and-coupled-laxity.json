@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T12:08:33+00:00",
+  "reviewed_at_utc": "2026-11-30T06:37:45+00:00",
   "statement": {
     "en": "Mode-indexed polynomial components extend open composition across unbounded reconfiguration and keep viability kernels; anchored gates defeat self-blinding, serialization defeats concurrent conflicts, open lax simulations over one substrate close by one law, and a sealed cluster is again one part."
   },
@@ -211,6 +211,39 @@
         "Becoming.PolyComposition.SealedPairWitness.heavy_phase_absorb_fails",
         "Becoming.PolyComposition.SealedPairWitness.heavy_phase_leaves"
       ]
+    },
+    {
+      "en": "SealTree: over every finite tree of products (OpenSubLaxSim.compose) and sealings (OpenSubLaxSim.hide), the accumulated gain bound is bounded by the max of part gains and, at each seal, the hidden substrate's gain at the inner draw modulus (SealTree.gain_le, by induction with hide_gain_le as its seal step). Under one absorption condition, one outer excursion bound and one excursion bound per seal, the tree closes beside an outer substrate by one call of closed_lax_kernel_with (sealTree_closed_lax_kernel). hide_closed_absorb and hide_closed_lax_kernel are its case at pair (seal (leaf simC)) (leaf simD), with unchanged statements. NestedCellsWitness: for every n, a chain of n + 1 cells, each sealed with its own hidden substrate of range 240, keeps every level at or above 162 under every disturbance at Δ = ρ = 39, stride 1 (nest_lax_kernel). If every cell also leaks a constant 10 onto every kept site above, the absorption fails at 5 cells for every Δ ≤ 51 (leak_absorb_fails), and the outer level reaches 160 (leak_leaves).",
+      "declarations": [
+        "Becoming.PolyComposition.SealTree",
+        "Becoming.PolyComposition.SealTree.gain_le",
+        "Becoming.PolyComposition.sealTree_closed_absorb",
+        "Becoming.PolyComposition.sealTree_closed_lax_kernel",
+        "Becoming.PolyComposition.hide_closed_absorb",
+        "Becoming.PolyComposition.hide_closed_lax_kernel",
+        "Becoming.PolyComposition.NestedCellsWitness.nest_tree",
+        "Becoming.PolyComposition.NestedCellsWitness.nestCert",
+        "Becoming.PolyComposition.NestedCellsWitness.nest_absorb",
+        "Becoming.PolyComposition.NestedCellsWitness.nest_lax_kernel",
+        "Becoming.PolyComposition.NestedCellsWitness.leak_absorb_fails",
+        "Becoming.PolyComposition.NestedCellsWitness.leak_leaves"
+      ]
+    },
+    {
+      "en": "With a stride bound Mstride ≥ 2, whatever σ, every closing's margin contains one drawn substrate step from the start, under any draw, because step_excursion holds for every macro draw (SubstrateLaxSim.drawn_step_le_of_excursion; closed_margin_drawn_step, composeList_floor_drawn_step, hide_margin_drawn_step, hide_margin_hidden_drawn_step). Over G240 every step is at least 120 (g240_step_ge), so the three-part composite that three_part_lax_kernel keeps at 188 at stride 1 certifies no floor above 120 at any stride bound of 2 or more (three_part_floor_le_of_stride_bound).",
+      "declarations": [
+        "Becoming.PolyComposition.SubstrateLaxSim.drawn_step_le_of_excursion",
+        "Becoming.PolyComposition.closed_margin_drawn_step",
+        "Becoming.PolyComposition.composeList_floor_drawn_step",
+        "Becoming.PolyComposition.hide_margin_drawn_step",
+        "Becoming.PolyComposition.hide_margin_hidden_drawn_step",
+        "Becoming.PolyComposition.full_draw_step_le_of_rises",
+        "Becoming.PolyComposition.halfRestore_mono",
+        "Becoming.PolyComposition.StrideBoundWitness.g240_rises",
+        "Becoming.PolyComposition.StrideBoundWitness.g240_full_draw",
+        "Becoming.PolyComposition.StrideBoundWitness.g240_step_ge",
+        "Becoming.PolyComposition.StrideBoundWitness.three_part_floor_le_of_stride_bound"
+      ]
     }
   ],
   "hypotheses": [
@@ -235,7 +268,7 @@
       "kind": "scope"
     },
     {
-      "en": "The instance shows the N-part law applies, not that it is needed: the box x ∈ [194,198], u_i ∈ [97,100] is inductive (exhaustive enumeration, not Lean), floor 194 against 188; floor_not_inductive_under_caps is about the caps' box u ≤ 121.",
+      "en": "The instance shows the N-part theorem applies, not that it is needed. At unit stride no instance can show more: the set the theorem certifies is itself a fine certificate (unit_stride_certificate; for this instance three_part_fine_certificate, floor 188), and the box x ∈ [194,198], u_i ∈ [97,100] is inductive (exhaustive enumeration, not Lean), floor 194 against 188. floor_not_inductive_under_caps is about the caps' box u ≤ 121.",
       "kind": "non-implication",
       "witness": "Becoming.PolyComposition.ThreePartWitness.three_part_lax_kernel"
     },
@@ -245,11 +278,11 @@
       "witness": "Becoming.PolyComposition.ThreePartWitness.pair_lax_kernel"
     },
     {
-      "en": "Every instance has block stride 1, so the excursion accumulation (β, η, the iterate) is proved and not exercised.",
+      "en": "Every instance has block stride 1, so the excursion accumulation (β, η, the iterate, and SealTree's per-seal conditions) is proved and not exercised. At stride bound 2 or more each margin contains a fully drawn substrate step (closed_margin_drawn_step and its siblings), so over G240 the three-part composite certifies no floor above 120 (three_part_floor_le_of_stride_bound); no coupled instance at stride 2 or more is built. A fix would measure the substrate's excursion against a macro path within the block.",
       "kind": "scope"
     },
     {
-      "en": "Depth is stated at 2 only: deeper levels re-apply OpenSubLaxSim.hide and hide_gain_le, and no theorem quantifies over depth. One sampling schedule σ serves every level, the kept half of the inner epoch is existential in time, and the hidden sites receive no environment draw.",
+      "en": "One theorem covers every finite tree of sealings, but one sampling schedule σ serves every level, the kept half of the inner epoch is existential in time, and the hidden sites receive no environment draw. Gains and ε combine by max, and draw moduli add only within a level. Each seal passes inner draws outward only through its supplied kept modulus. In NestedCellsWitness that modulus is constant in depth by the instance's own lemma (nestKeep_lip), not by the tree; with the inner draw modulus in its place nothing absorbs below Δ = 400 for n = 1 to 9 (computed outside Lean).",
       "kind": "scope"
     },
     {
@@ -265,6 +298,11 @@
     {
       "en": "coupled_closed_laxSim keeps its declared type but not its field values: Epoch is now nested, EpochX ∧ (A ∧ B) ∧ (KA ∧ KB), EpochQ is X ∧ (A ∧ B), and β is in iterMap form, so a flat Epoch tuple no longer builds.",
       "kind": "non-implication"
+    },
+    {
+      "en": "The nested instance shows the theorem over depth applies, not that it is needed: enumeration outside Lean finds least level 193 at 1 to 4 cells, against the theorem's 162. The leak contrast shows a weight the macro omits, summed through the seals: one cell leaking 50 gives the same outer course.",
+      "kind": "non-implication",
+      "witness": "Becoming.PolyComposition.NestedCellsWitness.nest_lax_kernel"
     }
   ],
   "counterexamples": [
@@ -317,7 +355,7 @@
     "en": "Core run receipt 20261129T151032.225585Z (becoming-verification.json, status passed, 483 modules) binds OpenComposition (120 declarations, 47 theorems), PolyCompositionCore (30, 10), PolyComposition (214, 71), OpenLaxComposition (51, 27) and SealedLaxComposition (57, 24) by source hash, every declaration with an empty axiom report. The interval box beside the three-part instance and the box beside the sealed pair are checked by exhaustive enumeration outside Lean."
   },
   "next_delta": {
-    "en": "Depth beyond 2 as one theorem over depth, a sampling schedule per level, environment draws on hidden sites, and coupled instances with block stride at least 2 or where no small interval box closes, so that the N-part law or the depth-2 theorem is needed; then dynamic re-registration and coupled envelopes in the whole spine."
+    "en": "A sampling schedule per level (needs an open-boundary block coarsening), environment draws on hidden sites, a kept modulus computed by the tree, and a substrate excursion measured within a block, so that a coupled instance at stride 2 or more exists; \"needed\" for a family over a parameter; then dynamic re-registration and coupled envelopes in the whole spine."
   },
   "correspondence": {
     "en": "Reading: extends AlignmentSpine sharpness barriers CE05b (concurrent reconfiguration conflict), CE08b (coupled lax non-decoupling), and CE09 (self-modifying validator capture) with constructive L1 duals over mode-indexed polynomial interfaces."
@@ -544,7 +582,7 @@
         "Becoming.PolyComposition.ThreePartWitness.third_part_contrast",
         "Becoming.PolyComposition.ThreePartWitness.three_equal_parts_absorb_fails"
       ],
-      "sha256": "f3d553081ed44615562d2e0e7fe20bbe6dc1741f79d3161ce87b22c34bb9145e"
+      "sha256": "8c4947385a8fa41420d7d4e037a3c8d71ae5b21518ff1705ea26212822be92f4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SealedLaxComposition.lean",
@@ -606,9 +644,19 @@
         "Becoming.PolyComposition.SealedPairWitness.heavyCourse₂",
         "Becoming.PolyComposition.SealedPairWitness.heavyCourse₃",
         "Becoming.PolyComposition.SealedPairWitness.heavyCourse₄",
-        "Becoming.PolyComposition.SealedPairWitness.heavy_phase_leaves"
+        "Becoming.PolyComposition.SealedPairWitness.heavy_phase_leaves",
+        "Becoming.PolyComposition.SealTree",
+        "Becoming.PolyComposition.SealTree.gain_le",
+        "Becoming.PolyComposition.sealTree_closed_absorb",
+        "Becoming.PolyComposition.sealTree_closed_lax_kernel",
+        "Becoming.PolyComposition.NestedCellsWitness.nest_tree",
+        "Becoming.PolyComposition.NestedCellsWitness.nestCert",
+        "Becoming.PolyComposition.NestedCellsWitness.nest_absorb",
+        "Becoming.PolyComposition.NestedCellsWitness.nest_lax_kernel",
+        "Becoming.PolyComposition.NestedCellsWitness.leak_absorb_fails",
+        "Becoming.PolyComposition.NestedCellsWitness.leak_leaves"
       ],
-      "sha256": "007a9571b0eede2cf2b8812dbf9ce92129c9c50a654e9837e605581da5eae599"
+      "sha256": "10318a60c4ec65813a2d9dab0e805034a477226d4a3693a1e4df2d2e2d78fd40"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean",
@@ -630,8 +678,26 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StridedLaxComposition.lean",
+      "role": "proof",
+      "sha256": "52633337a46203bf2c57af274e73fbb34cf0c457e40a44956be8ce8771c4f06b",
+      "declarations": [
+        "Becoming.PolyComposition.SubstrateLaxSim.drawn_step_le_of_excursion",
+        "Becoming.PolyComposition.closed_margin_drawn_step",
+        "Becoming.PolyComposition.composeList_floor_drawn_step",
+        "Becoming.PolyComposition.hide_margin_drawn_step",
+        "Becoming.PolyComposition.hide_margin_hidden_drawn_step",
+        "Becoming.PolyComposition.full_draw_step_le_of_rises",
+        "Becoming.PolyComposition.halfRestore_mono",
+        "Becoming.PolyComposition.StrideBoundWitness.g240_rises",
+        "Becoming.PolyComposition.StrideBoundWitness.g240_full_draw",
+        "Becoming.PolyComposition.StrideBoundWitness.g240_step_ge",
+        "Becoming.PolyComposition.StrideBoundWitness.three_part_floor_le_of_stride_bound"
+      ]
     }
   ],
   "proof_bindings": [
@@ -669,6 +735,13 @@
       "sha256_pointer": "/source_sha256/Becoming.OpenComposition",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StridedLaxComposition.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.StridedLaxComposition",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -680,6 +753,9 @@
     },
     {
       "en": "29 November 2026 (second round): the closing theorem takes any floor predicate (closed_lax_kernel_with), and closed_lax_kernel is its call. Added Becoming.SealedLaxComposition with two laws (a cluster sealed with its own hidden substrate as one open component of an outer substrate, closed at depth 2; SealedPairWitness), its limits in does_not_show (depth 2 only, one σ, no environment on hidden sites; the instance shows the theorem applies, not that it is needed; hideContract with a never-warning inner contract has zero hidden caps, hide_silent_warn_forces_zero), a counterexample, and the sealed premises in the hypotheses; the breadth-only boundary is replaced. OpenComposition.lean enters the references for the shared cap lift and InterfaceContract.hide. Validation scope, the receipt counts and the source hashes of PolyComposition, OpenLaxComposition and the review note wait for the round's core run."
+    },
+    {
+      "en": "Row KJ, third round (Ren's word 'Yes, and explore'): SealTree, one closing over every depth of sealing, with depth 2 as its case and NestedCellsWitness over every n; StridedLaxComposition, the obstruction at stride bound 2 or more; at unit stride the certified set is a fine certificate, so 'needed' is withdrawn there."
     }
   ]
 }

@@ -53,6 +53,8 @@ Partitioning a resource: disjoint allocations within capacity.
 - **formal-reuse**: [what-taking-all-excludes](what-taking-all-excludes.md). Within the joint draw the level is kept, its law.
 - related, not a proved adapter: [civilization-thought-on-the-spine](civilization-thought-on-the-spine.md). States a gap its map found (entries xunzi-wangzhi-qun-fen-yi, hanfei-yongren-shi-bu-xiang-gan).
 
+**Used by:** [division-across-permitted-conditions](division-across-permitted-conditions.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

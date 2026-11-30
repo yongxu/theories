@@ -18,7 +18,8 @@ open lax simulation:
   `composeListSim_gain_eq_max`, `composeListSim_ε_eq_max`, `composeListSim_excursion_eq_max`),
   `composeListSim_epoch_init`, `composeList_closed_absorb` and `composeList_closed_lax_kernel`.
 * **Witness `ThreePartWitness`:** three parts with different draw laws and a disturbance on every
-  part over one substrate (`three_part_lax_kernel`), a state at the floor showing the floor is not
+  part over one substrate (`three_part_lax_kernel`), its floor `188` as the floor of an explicit
+  fine certificate (`tripleClosedSim`, `three_part_fine_certificate`), a state at the floor showing the floor is not
   inductive under the contracts' caps (`floor_not_inductive_under_caps`), the head replaced
   (`replaced_head_lax_kernel`), a pair of one part kind through the binary theorem
   (`pair_lax_kernel`), a third identical part breaking that pair's floor
@@ -767,6 +768,49 @@ theorem three_part_lax_kernel :
     sgChannel simX240 (partsSim 99 (by decide)) (4, true) [(10, false), (10, false)] tripleCert
     (fun _ => 188) 10 10 (Nat.le_refl 10) triple_absorb triple_margin
     (by decide : (198 : Nat) ≤ 240) (fun _ _ => (by decide : (99 : Nat) ≤ 121)) rfl
+
+/-- The closed three-part lax simulation of `three_part_lax_kernel`: `closed_laxSim` at stride one
+of `composeListSim` over the parts `(4, true)`, `(10, false)`, `(10, false)`. -/
+def tripleClosedSim := closed_laxSim strict_id 1 stride_id_le_one
+    (OpenComposition.composeListContract (partsContract 99 (by decide)) (4, true)
+      [(10, false), (10, false)])
+    (OpenComposition.composeListObs sgObs [(10, false), (10, false)]) sgChannel simX240
+    (composeListSim (partsContract 99 (by decide)) (partsSim 99 (by decide)) (4, true)
+      [(10, false), (10, false)])
+
+/-- **The three-part floor 188 is the floor of a fine certificate** (`three_part_fine_certificate`):
+the fine closed states in the epoch of `closed_laxSim` (substrate epoch, part epochs and the
+contracts' invariant `u_i ≤ 121`) whose reading `(x, u₁, u₂, u₃)` is within `10` of
+`tripleFix = (198; 99, 99, 99)`, itself in its macro epoch, are closed under the fine step and keep the substrate at or above `188`, and
+the start `(198; (99, false)³)` is among them. `LaxSim.unit_stride_certificate` of
+`tripleClosedSim` with `tripleCert`. -/
+theorem three_part_fine_certificate :
+    Viability.Certificate
+      (OpenComposition.closedProcess
+        (OpenComposition.composeListComponent partsComp (4, true) [(10, false), (10, false)])
+        (OpenComposition.composeListContract (partsContract 99 (by decide)) (4, true)
+          [(10, false), (10, false)])
+        (OpenComposition.composeListObs sgObs [(10, false), (10, false)])
+        sgChannel G240 sgEnvDraw sgJointAdm)
+      (fun u => ∀ k, 188 ≤ u.1 k)
+      (tripleClosedSim.certifiedSet (fun q => q = tripleFix) 10) ∧
+    tripleClosedSim.certifiedSet (fun q => q = tripleFix) 10
+      (fun _ => 198, OpenComposition.composeListInit (fun _ => (99, false)) (4, true)
+        [(10, false), (10, false)]) :=
+  have hab := composeList_closed_absorb strict_id 1 stride_id_le_one
+    (partsContract 99 (by decide)) sgObs sgChannel simX240 (partsSim 99 (by decide))
+    (4, true) [(10, false), (10, false)] 10 10 (Nat.le_refl 10) triple_absorb
+  ⟨LaxSim.unit_stride_certificate tripleClosedSim (fun _ => rfl) tripleCert 10 hab.1
+      (fun q u hq hd => triple_margin q u.1
+        (composeListProj (fun _ : Nat × Bool => Prod.fst) (4, true) [(10, false), (10, false)] u.2)
+        hq (Nat.le_trans hd hab.2)),
+    LaxSim.certifiedSet_start tripleClosedSim 10
+      ⟨(by decide : (198 : Nat) ≤ 240),
+        composeListSim_epoch_init (partsContract 99 (by decide)) (partsSim 99 (by decide)) 0
+          [(10, false), (10, false)] (4, true) (fun _ _ => (by decide : (99 : Nat) ≤ 121)),
+        (OpenComposition.composeListContract (partsContract 99 (by decide)) (4, true)
+          [(10, false), (10, false)]).init_in⟩
+      rfl⟩
 
 /-- A state at the floor, inside the contracts' invariant and within their draw caps (total 55),
 whose successor under the disturbance-free step is below the floor (`186 < 188`): the floor is

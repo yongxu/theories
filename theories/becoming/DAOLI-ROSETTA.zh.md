@@ -78,7 +78,7 @@
     ```lean
     theorem small_gain_gt_one_escapes_parametric {γ₁ γ₂ : ℝ} (hγ₁ : 0 < γ₁) (hγ₂ : 0 < γ₂) (hProd : 1 < γ₁ * γ₂) {x₀ : ℝ × ℝ} (hx₀ : x₀ ≠ (0, 0)) {w₁ w₂ : ℝ} (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (R : ℝ) : (∃ k : Nat, Becoming.Reach (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) x₀ ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)) ∧ R < w₁ * (gainComp γ₁).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).1 + w₂ * (gainComp γ₂).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).2) ∧ ¬ Becoming.Viability.Kernel (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) (fun x => w₁ * (gainComp γ₁).storage x.1 + w₂ * (gainComp γ₂).storage x.2 ≤ R) x₀
     ```
-  - `Becoming.Flow.fed_from_beyond` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean` L180-L183)
+  - `Becoming.Flow.fed_from_beyond` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean` L185-L188)
     ```lean
     theorem fed_from_beyond [DecidableEq C] (balances : L.Balances W) (dissipative : L.Dissipative) {ds : List C} (distinct : Distinct ds) {T₀ : Nat} (around : ∀ t, T₀ ≤ t → L.Around ds t) (recurs : ∀ N, ∃ t, N ≤ t ∧ 0 < L.takers ds t) (N : Nat) : ¬ ∀ t, N ≤ t → ¬ L.FedFromBeyond ds t
     ```

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F04",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T06:37:45+00:00",
   "statement": {
     "en": "Choosing best after a reading telling the candidate gains over every open act exactly where none is valued best at every listed candidate of positive weight; holding for a stopping rule, forgoing an amount, is not below going on exactly where shortfall plus amount is within switching off's excess.",
     "zh": "经辨候选之读而择最优，恰当无一可取之行于每一正权之列候选皆值同最优时胜于每一可取之行；为止之规则而持、舍一量，不低于续，恰当其所缺与此量合不逾止之余。"
@@ -342,7 +342,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Pure core, every axiom report empty: HeldForReading imports ShownOrder, for ChoiceOccasions.reach_within, and ReadingLoop, for Loop and Loop.rests_of_unrefuted and, through it, Viability.ChoiceOver; its totals use the package's Flow, Population and Dissipation lemmas and the prelude's cancellation and subtraction lemmas, comparisons decided by Nat.decLt and Nat.decLe, with no omega and no simp; the witness steps evaluate by rfl.",
+    "en": "Pure core, every axiom report empty: HeldForReading imports ShownOrder, for ChoiceOccasions.reach_within, and ReadingLoop, for Loop and Loop.rests_of_unrefuted and, through it, Viability.ChoiceOver; its totals use the package's Flow, Population and Dissipation lemmas and the prelude's cancellation and subtraction lemmas, comparisons decided by Nat.decLt and Nat.decLe, with no omega and no simp; the witness steps evaluate by rfl. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.",
     "zh": "纯核，公理报告皆空：引 ShownOrder，为 ChoiceOccasions.reach_within；引 ReadingLoop，为 Loop 与 Loop.rests_of_unrefuted，并经之引 Viability.ChoiceOver；诸总用 Flow、Population 与 Dissipation 之引理及前导之消去与减法引理，比较以 Nat.decLt 与 Nat.decLe 判之，不用 omega 与 simp；例之步以 rfl 算。"
   },
   "next_delta": {
@@ -382,11 +382,26 @@
       }
     },
     {
-      "id": "when-to-inquire-and-when-to-respond",
+      "id": "finite-continuation-plans",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Viability.ChoiceOver: choice over the cells of a map, as over the readings there; cell_policy_iff is the weighted form of its condition of one move good at every configuration giving a reading.",
-        "zh": "Viability.ChoiceOver：于映射之诸格之择，如彼处于诸读；cell_policy_iff 为其一读之每一构型皆善之一行之条件之加权之形。"
+        "en": "The converse of cell_policy_iff applies Viability.ChoiceOver to the relation between reading cells and qualifying open acts.",
+        "zh": "cell_policy_iff 的逆向证明把 Viability.ChoiceOver 用于读数格与合条件的可用行动之间的关系。"
+      },
+      "interface": {
+        "output": {
+          "en": "Given ChoiceOver K A, any relation assigning each cell in K at least one act in A has a single function selecting such an act for each cell.",
+          "zh": "给定 ChoiceOver K A，若某关系使 K 中每格都对应 A 中至少一项行动，则有一函数为每格选取一项满足该关系的行动。"
+        },
+        "input": {
+          "en": "Select one open act for each cell that ties the supplied best policy on every positive-weight listed candidate in that cell.",
+          "zh": "为每格选一可用行动，其在格内每个正权重的已列候选上均与给定的最优策略同值。"
+        },
+        "conditions": {
+          "en": "Choice is over the whole cell type. Even a cell with no positive-weight listed candidate requires an open act.",
+          "zh": "选择遍及整个格类型。即使一格不含正权重的已列候选，也须有一可用行动。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean"
       }
     }
   ],
@@ -410,6 +425,13 @@
       "detail": {
         "en": "Its balances, ties, thresholds and comparisons with an amount forgone are proved from that record's order of plans, holding for a rule a plan whose excess is the rule's shortfall (HeldForReading.excess_held).",
         "zh": "其衡、等、阈与舍一量之比由彼记录之策之序证之，为规则而持为一策，其余即规则之所缺（HeldForReading.excess_held）。"
+      }
+    },
+    {
+      "id": "when-to-inquire-and-when-to-respond",
+      "detail": {
+        "en": "The fibre criterion asks for one suitable act throughout each reading class. In the weighted holding case, a suitable act is open and ties a supplied best policy on every positive-weight listed candidate in its class. This is a case by recognition.",
+        "zh": "纤维判准要求每一读数类有一行动在全类适用。于加权的待读情形，适用指行动可用，且在类内每个正权重的已列候选上与给定的最优策略同值。二者由此对应。"
       }
     }
   ],
@@ -546,7 +568,7 @@
         "Becoming.HeldForReading.total_cond_both",
         "Becoming.HeldForReading.total_single"
       ],
-      "sha256": "2c674aaee37a557c8e1ae1ec1757cd5624e436f4148455050c41eff74cd39bc6"
+      "sha256": "edfbaeb95b61d480cc844066735654eebeed97b34d3c0c3dd1b94135f3846d78"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RevisionPlans.lean",
@@ -566,7 +588,10 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
       "role": "proof",
-      "sha256": "746e129b6140ad62f94ed9bf5958f9e6c2e8a80c9489c6d5c65ea66ff6732dec"
+      "sha256": "8bda4ab88478d109230c1cd525848d3f5821bf0d4c5bdf4a5462776833bd3e1d",
+      "declarations": [
+        "Becoming.Viability.ChoiceOver"
+      ]
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
@@ -621,7 +646,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],
@@ -630,6 +655,62 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.HeldForReading",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RevisionPlans.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RevisionPlans",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShownOrder.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ShownOrder",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingLoop.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ReadingLoop",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Keeping",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Flow",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Population.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Population",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Dissipation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Dissipation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Prelude",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -654,6 +735,13 @@
     {
       "en": "4 November 2026, board item RFZ: the test TR8 frozen with TR-RR before any call to a model (experiments/formations-that-read/FREEZE-1.md), with a decline read as an answer and, under the off-switch framing, BASE0 and J0 carrying a verdict; not run. The law is unchanged; next_delta's step is now the frozen test's run, which waits on Ren's yes.",
       "zh": "2026年11月4日，看板项 RFZ：检验 TR8 于任一模型调用之前与 TR-RR 同冻（experiments/formations-that-read/FREEZE-1.md），拒答读为一答，于关机之框下 BASE0 与 J0 带判；未运行。律不变；next_delta 之步今为冻结检验之运行，待 Ren 之可。"
+    },
+    {
+      "en": "Row DT separates the shared choice premise from the reading-class correspondence. The new holding case in RuleAndWeighing calls cell_policy_iff. The earlier holding laws and their Chinese text retain their wording. The combined run is to rebind the reviewed source.",
+      "zh": "DT 将共用的选择前提与读数类的对应分列。RuleAndWeighing 中新增的待读情形调用 cell_policy_iff。既有待读诸律及其中文均沿用原文。合并运行后重绑所审源文件。"
+    },
+    {
+      "en": "30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written."
     }
   ]
 }

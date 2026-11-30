@@ -72,7 +72,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-The source-bound ConcernEmergence receipt 20261129T170717.036898Z covers 7 modules, 178 theorems and 389 declarations, including 71 L1 theorems with zero authored axioms. The optimized suite passed 6 module controls, 17 probe controls, 32 localized mutations and 34 proof-body joins. The separate lab used 1,360 episodes on 240 tapes with 19 tests; its freeze file landed in the same commit as its results, so the test ledger lists it under no prediction. The Rule 2 experiments cover their registered regimes.
+The source-bound ConcernEmergence receipt 20261129T205009.403701Z covers 7 modules, 178 theorems and 389 declarations, including 71 L1 theorems with zero authored axioms. The optimized suite passed 6 module controls, 17 probe controls, 32 localized mutations and 34 proof-body joins. The separate lab used 1,360 episodes on 240 tapes with 19 tests; its freeze file landed in the same commit as its results, so the test ledger lists it under no prediction. The Rule 2 experiments cover their registered regimes.
 
 Canonical source: [ConcernEmergence.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence.lean)
 

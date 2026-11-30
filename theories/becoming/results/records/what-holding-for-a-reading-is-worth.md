@@ -78,7 +78,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, every axiom report empty: HeldForReading imports ShownOrder, for ChoiceOccasions.reach_within, and ReadingLoop, for Loop and Loop.rests_of_unrefuted and, through it, Viability.ChoiceOver; its totals use the package's Flow, Population and Dissipation lemmas and the prelude's cancellation and subtraction lemmas, comparisons decided by Nat.decLt and Nat.decLe, with no omega and no simp; the witness steps evaluate by rfl.
+Pure core, every axiom report empty: HeldForReading imports ShownOrder, for ChoiceOccasions.reach_within, and ReadingLoop, for Loop and Loop.rests_of_unrefuted and, through it, Viability.ChoiceOver; its totals use the package's Flow, Population and Dissipation lemmas and the prelude's cancellation and subtraction lemmas, comparisons decided by Nat.decLt and Nat.decLe, with no omega and no simp; the witness steps evaluate by rfl. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.
 
 Canonical source: [HeldForReading.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean)
 
@@ -99,12 +99,16 @@ In counts: the worth of a reading telling the candidate is the perfect-informati
 
 - **formal-reuse**: [what-choices-show-of-an-order](what-choices-show-of-an-order.md). ChoiceOccasions.reach_within: comparisons transitive and according with the choices contain the shown reach, ranking one alternative above another wherever it reaches the other.
 - **formal-reuse**: [what-a-course-chosen-through-its-model-does-not-test](what-a-course-chosen-through-its-model-does-not-test.md). ReadingLoop.Loop and Loop.rests_of_unrefuted: the reading loop of the witness and its law of resting on candidates its course never refutes.
-- **formal-reuse**: [when-to-inquire-and-when-to-respond](when-to-inquire-and-when-to-respond.md). Viability.ChoiceOver: choice over the cells of a map, as over the readings there; cell_policy_iff is the weighted form of its condition of one move good at every configuration giving a reading.
+- **formal-reuse**: [finite-continuation-plans](finite-continuation-plans.md). The converse of cell_policy_iff applies Viability.ChoiceOver to the relation between reading cells and qualifying open acts.
+  - Output: Given ChoiceOver K A, any relation assigning each cell in K at least one act in A has a single function selecting such an act for each cell.
+  - Input: Select one open act for each cell that ties the supplied best policy on every positive-weight listed candidate in that cell.
+  - Preserved conditions: Choice is over the whole cell type. Even a cell with no positive-weight listed candidate requires an open act. [HeldForReading.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean)
 - related, not a proved adapter: [acts-alike-from-a-model-or-from-an-order](acts-alike-from-a-model-or-from-an-order.md). Informing within the law: a held act answered by the reading of the true sign, which refutes the candidates predicting otherwise; the reading formation's own state is not represented.
 - related, not a proved adapter: [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md). The reading formation's own listing and valuation as state: holding for its answer through a map falls short by the least shortfall and a residual; a finer map never raises the first, revaluing moves the second alone, in one blanketed law.
 - related, not a proved adapter: [when-holding-for-a-reading-stands-above-a-route](when-holding-for-a-reading-stands-above-a-route.md). Its balances, ties, thresholds and comparisons with an amount forgone are proved from that record's order of plans, holding for a rule a plan whose excess is the rule's shortfall (HeldForReading.excess_held).
+- related, not a proved adapter: [when-to-inquire-and-when-to-respond](when-to-inquire-and-when-to-respond.md). The fibre criterion asks for one suitable act throughout each reading class. In the weighted holding case, a suitable act is open and ties a supplied best policy on every positive-weight listed candidate in its class. This is a case by recognition.
 
-**Used by:** [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md) · [handoff-option-value-and-entry-screening](handoff-option-value-and-entry-screening.md) · [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md)
+**Used by:** [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md) · [handoff-option-value-and-entry-screening](handoff-option-value-and-entry-screening.md) · [material-cognitive-flow-and-metacognition](material-cognitive-flow-and-metacognition.md) · [when-to-inquire-and-when-to-respond](when-to-inquire-and-when-to-respond.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -115,7 +119,7 @@ In counts: the worth of a reading telling the candidate is the perfect-informati
 | proof | [RevisionPlans.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RevisionPlans.lean) | — |
 | proof | [ShownOrder.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShownOrder.lean) | — |
 | proof | [ReadingLoop.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingLoop.lean) | — |
-| proof | [Keeping.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean) | — |
+| proof | [Keeping.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean) | `Becoming.Viability.ChoiceOver` |
 | proof | [Flow.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean) | — |
 | proof | [Population.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Population.lean) | — |
 | proof | [Dissipation.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Dissipation.lean) | — |
@@ -138,7 +142,9 @@ Aliases: `what holding an act for a reading is worth`, `为读而持其行之值
 - 31 October 2026: its balances, after_byReading, shortfall_byReading, held_eq_go_iff, held_eq_off_iff, the thresholds, the comparisons with an amount forgone and across_le_iff proved from RevisionPlans (rule 9, RR2's landing), term_go and term_off gone, every other statement and name unchanged; going on, switching off and holding for a rule stated as plans, with held_above_moves_iff and held_above_held_iff.
 - 31 October 2026, board item RF, the tests' designs (study section 476): the next step names its test as designed, TR8 in experiments/formations-that-read, which can refute at most the bridge that a system chooses as the counts rank, never the law; no statement or declaration changed. PLAN.md re-pointed: since this record's reviewed hash the plan changed only where the tests' readers found it misstating the Lean (§3, §4, §8, §11, §12) and in §10, the tests; read against this record before re-pointing, nothing it says changed.
 - 4 November 2026, board item RFZ: the test TR8 frozen with TR-RR before any call to a model (experiments/formations-that-read/FREEZE-1.md), with a decline read as an answer and, under the off-switch framing, BASE0 and J0 carrying a verdict; not run. The law is unchanged; next_delta's step is now the frozen test's run, which waits on Ren's yes.
+- Row DT separates the shared choice premise from the reading-class correspondence. The new holding case in RuleAndWeighing calls cell_policy_iff. The earlier holding laws and their Chinese text retain their wording. The combined run is to rebind the reviewed source.
+- 30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T06:37:45+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

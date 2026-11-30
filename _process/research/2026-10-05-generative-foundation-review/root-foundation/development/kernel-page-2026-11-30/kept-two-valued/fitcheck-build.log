@@ -1,0 +1,49 @@
+{
+  "tree": "/private/tmp/claude-501/-Users-ren--claude-spares-spare-KfmaeW/94997dac-ed6f-4423-9522-9fbf50718353/scratchpad/fitcheck",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/fitcheck-9ecd15b4eab62d70",
+  "modules": 16,
+  "ran": [
+    "Becoming.FitCheck.KeptTwoValued",
+    "BecomingFitCheckKeptTwoValuedAxiomAudit",
+    "Becoming.FitCheck.LobMeets",
+    "BecomingFitCheckLobMeetsAxiomAudit"
+  ],
+  "reused": 15,
+  "unclean": [],
+  "audits": {
+    "Becoming.FitCheck.KeptTwoValued": {
+      "theorems": 14,
+      "declarations": 20,
+      "with_axioms": {}
+    },
+    "Becoming.FitCheck.KeptAnyProp": {
+      "theorems": 1,
+      "declarations": 4,
+      "with_axioms": {
+        "Becoming.FitCheck.KeptAnyProp.propScale": [
+          "propext"
+        ],
+        "Becoming.FitCheck.KeptAnyProp.relDist": [
+          "propext"
+        ],
+        "Becoming.FitCheck.KeptAnyProp.truthDist": [
+          "propext"
+        ],
+        "Becoming.FitCheck.KeptAnyProp.kept_iff_dpi": [
+          "propext"
+        ]
+      }
+    },
+    "Becoming.FitCheck.LobMeets": {
+      "theorems": 5,
+      "declarations": 6,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.FitCheck.KeptTwoValued": 3.151,
+    "BecomingFitCheckKeptTwoValuedAxiomAudit": 0.356,
+    "Becoming.FitCheck.LobMeets": 0.392,
+    "BecomingFitCheckLobMeetsAxiomAudit": 0.399
+  }
+}

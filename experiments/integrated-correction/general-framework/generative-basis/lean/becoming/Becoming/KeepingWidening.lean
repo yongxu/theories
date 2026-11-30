@@ -1,5 +1,6 @@
 import Becoming.EventualWideningInstances
 import Becoming.Gain
+import Becoming.OpeningCarrier
 import Becoming.MapInstances
 import Becoming.Thresholds
 
@@ -22,8 +23,8 @@ occurs.
   keeping widening by name on the actual levels from `T`, every formation supported from `T` on
   requiring, fixed, only members of a family `cs` (`Web.RequiresWithin`). For every `n` it lists
   `n` steps at which the configurations of `cs` are pairwise distinct
-  (`Web.KeepsWidening.distinct_configs`). So, by the list form of novelty
-  (`Web.unbounded_of_distinct_configs`, in `Becoming.Novelty`), the stock of `cs` exceeds every
+  (`Web.KeepsWidening.distinct_configs`). By `Web.stock_unbounded_of_carrier_values`
+  in `Becoming.Novelty`, the stock of `cs` exceeds every
   bound at arbitrarily late steps (`Web.KeepsWidening.passes_every_bound`) and rises at arbitrarily
   late steps (`Web.KeepsWidening.rises_late`). Under the first law, with `cs` without repetition,
   at arbitrarily late steps the rest gives the family net or the family is not closed
@@ -245,11 +246,21 @@ theorem «全生成则生成» {α : Type _} {R L E : «际» α} {x : α} (h : 
      | ⟨u, v, hu, c⟩ =>
        ⟨u, v, «所及之传递» hz hu, «所及之传递» («所及之传递» hz hu) (.inr (.one c.1)), hu, c⟩⟩
 
+/-! ## The gain bridge: a range keeping widening passes every bound, and is fed from beyond -/
+
+/-- Under the first law, if the levels of a finite family without repetitions take
+arbitrarily many distinct configurations, arbitrarily late steps have a net gift from
+the rest or fail closure at the family's boundary. -/
+theorem Flow.from_rest_or_open_of_carrier_values {W : Web F C} {cs : List C} {L : Flow F C}
+    (values : UnboundedCarrierValues (W.config cs)) (gainless : L.Gainless)
+    (distinct : Distinct cs) (M : Nat) :
+    ∃ t, M ≤ t ∧ ((L.withImbalance W).NetGiver cs t none ∨ ¬ L.ClosedAt cs t) :=
+  match Web.stock_rises_of_carrier_values values M with
+  | ⟨t, late, up⟩ => ⟨t, late, Flow.rise_from_rest_or_open gainless distinct up⟩
+
 namespace Web
 
 variable {W : Web F C} {cs : List C}
-
-/-! ## The gain bridge: a range keeping widening passes every bound, and is fed from beyond -/
 
 /-- **Keeping widening lists steps of distinct configurations.** A course keeping widening by name
 on the actual levels from `T`, whose formations supported from `T` on each require, fixed, only
@@ -260,48 +271,29 @@ listed step, and what it requires reads the configuration. -/
 theorem KeepsWidening.distinct_configs {T : Nat} (keeps : W.KeepsWidening itself W.level T)
     (req : ∀ t f, T ≤ t → W.Supported t f → W.RequiresWithin cs f) :
     ∀ n, ∃ ss : List Nat, ∃ S, T ≤ S ∧ ss.length = n ∧ (∀ s, s ∈ ss → T ≤ s ∧ s ≤ S) ∧
-      Distinct (ss.map (W.config cs))
-  | 0 => ⟨[], T, Nat.le_refl T, rfl, (fun _ mem => nomatch mem), trivial⟩
-  | n + 1 => match KeepsWidening.distinct_configs keeps req n with
-    | ⟨ss, S, from_, length, within, distinct⟩ => match keeps.2 S from_ with
-      | ⟨U, later, exceeds⟩ => match (exceedsAcross_itself_iff later).mp exceeds with
-        | ⟨g, supported, before⟩ =>
-          ⟨U :: ss, U, Nat.le_trans from_ later, congrArg Nat.succ length,
-           fun s mem => match mem_cons_cases mem with
-            | .inl same => ⟨Eq.subst (motive := fun x => T ≤ x) same.symm
-                (Nat.le_trans from_ later), Nat.le_of_eq same⟩
-            | .inr mem => ⟨(within s mem).1, Nat.le_trans (within s mem).2 later⟩,
-           ⟨fun mem => match preimage_of_mem_map mem with
-              | ⟨s, listed, same⟩ =>
-                before ((includesAcross_itself_iff (within s listed).2).mp
-                  (keeps.1 s S (within s listed).1 (within s listed).2) g
-                  (supported_of_config (req U g (Nat.le_trans from_ later) supported) same
-                    supported)),
-            distinct⟩⟩
+      Distinct (ss.map (W.config cs)) :=
+  distinct_carrier_values_of_opening (Q := W.Supported)
+    (fun s t hs le => (includesAcross_itself_iff le).mp (keeps.1 s t hs le))
+    (fun s hs => match keeps.2 s hs with
+      | ⟨t, le, exceeds⟩ => ⟨t, le, (exceedsAcross_itself_iff le).mp exceeds⟩)
+    (fun _ _ hs le eq x hx => supported_of_config (req _ x (Nat.le_trans hs le) hx) eq hx)
 
 /-- **A course keeping widening passes every bound.** Keeping widening by name on the actual levels
 from `T`, its formations supported from `T` on each requiring, fixed, only members of `cs`, the
 stock of `cs` exceeds every bound at arbitrarily late steps: from every step it lists steps of
-distinct configurations of every length (`unbounded_of_distinct_configs`). No sequence is chosen
+distinct configurations of every length (`stock_unbounded_of_carrier_values`). No sequence is chosen
 and nothing is decided beyond the order of numbers at finitely many listed steps. -/
 theorem KeepsWidening.passes_every_bound {T : Nat} (keeps : W.KeepsWidening itself W.level T)
     (req : ∀ t f, T ≤ t → W.Supported t f → W.RequiresWithin cs f) (K M : Nat) :
     ∃ t, M ≤ t ∧ K < W.stock cs t :=
-  unbounded_of_distinct_configs (fun M' n =>
-      match KeepsWidening.distinct_configs (KeepsWidening.later (Nat.le_add_left T M') keeps)
-          (fun t f later => req t f (Nat.le_trans (Nat.le_add_left T M') later)) n with
-      | ⟨ss, _, _, length, within, distinct⟩ =>
-        ⟨ss, length, fun s mem => Nat.le_trans (Nat.le_add_right M' T) (within s mem).1, distinct⟩)
-    K M
+  Web.stock_unbounded_of_carrier_values (.of_distinct_steps (keeps.distinct_configs req)) K M
 
 /-- **A course keeping widening rises at arbitrarily late steps**, on a finite family fixing what
 its formations require. -/
 theorem KeepsWidening.rises_late {T : Nat} (keeps : W.KeepsWidening itself W.level T)
     (req : ∀ t f, T ≤ t → W.Supported t f → W.RequiresWithin cs f) (M : Nat) :
     ∃ t, M ≤ t ∧ W.stock cs t < W.stock cs (t + 1) :=
-  match keeps.passes_every_bound req (W.stock cs M) M with
-  | ⟨_, later, over⟩ => match rises_between (q := W.stock cs) later over with
-    | ⟨u, from_, _, up⟩ => ⟨u, from_, up⟩
+  Web.stock_rises_of_carrier_values (.of_distinct_steps (keeps.distinct_configs req)) M
 
 /-- **The gain bridge.** Under the first law, a course keeping widening by name on the actual
 levels, its formations supported from `T` on each requiring, fixed, only members of a family
@@ -312,8 +304,7 @@ theorem KeepsWidening.from_rest_or_open {L : Flow F C} {T : Nat}
     (req : ∀ t f, T ≤ t → W.Supported t f → W.RequiresWithin cs f)
     (gainless : L.Gainless) (distinct : Distinct cs) (M : Nat) :
     ∃ t, M ≤ t ∧ ((L.withImbalance W).NetGiver cs t none ∨ ¬ L.ClosedAt cs t) :=
-  match keeps.rises_late req M with
-  | ⟨t, later, up⟩ => ⟨t, later, Flow.rise_from_rest_or_open gainless distinct up⟩
+  Flow.from_rest_or_open_of_carrier_values (.of_distinct_steps (keeps.distinct_configs req)) gainless distinct M
 
 /-- **Balanced as well, the family is open at arbitrarily late steps**: where the flow balances on
 it from `T₀` on, the rest gives it nothing net there, so it is given across its boundary. -/

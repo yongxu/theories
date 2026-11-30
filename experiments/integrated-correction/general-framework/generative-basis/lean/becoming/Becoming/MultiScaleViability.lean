@@ -17,6 +17,9 @@ This module supplies:
 * `lax_kernel_of_certificate`, `lax_kernel_of_kernel`, and `lax_keptFor_linear`: infinite-horizon
   and finite-horizon viability transfer for arbitrary `Becoming.Strict σ` (including `σ 0 > 0`),
   specialized directly from `Becoming.Viability.{epochTrace, blockAdvance, blockTraceBound}`.
+* `LaxSim.certifiedSet`, `LaxSim.certifiedSet_start`, `LaxSim.certifiedSet_invariant` and
+  `LaxSim.unit_stride_certificate`: at block stride one (`σ (k + 1) = σ k + 1`), the fine states
+  within `Δ` of a macro certificate form a fine `Viability.Certificate`.
 * `LaxSim.comp` and `LaxSim.compAdditive`: vertical composition along multi-scale towers in both
   contractive and bounded-stride additive scale-1 modes, preserving `epoch_compat`, `μ₂`, and `β`
   (concrete `Becoming.Tower` adapters live in `Becoming.MultiScaleTowerBridge`).
@@ -345,6 +348,70 @@ theorem lax_keptFor_linear_of_kernel {S : Type u} {A : Type v} {Q : Type w} {B :
     ∀ w t, w.length < σ N - σ 0 → Trace P s₀ w t → guardS t :=
   match Viability.kernel_iff_certificate.mp kernelQ with
   | ⟨_, init, cert⟩ => lax_keptFor_linear sim lin cert N hN margin epoch₀ init
+
+/-! ## Unit stride: the certified set is a fine certificate
+
+At block stride one (`σ (k + 1) = σ k + 1`) the fine states that a lax simulation places within
+`Δ` of a macro certificate are themselves closed under the fine step. A macro certificate, the
+absorption `α Δ + ε ≤ Δ` and the margin of `lax_kernel_of_certificate` then give an explicit fine
+`Viability.Certificate`; with `certifiedSet_start` and `Viability.Certificate.kernel` (or
+`Viability.kernel_iff_certificate`) it yields a fine kernel at every start it contains. -/
+
+namespace LaxSim
+
+/-- The fine states a lax simulation places within `Δ` of a macro state in `K`: in their epoch at
+some sampled time `σ k`, with a macro state `q` in its epoch at `k`, `K q` and `M.d (π s) q ≤ Δ`. -/
+def certifiedSet {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
+    {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
+    (sim : LaxSim P R π σ M) (K : Q → Prop) (Δ : Nat) : S → Prop :=
+  fun s => ∃ k q, sim.Epoch (σ k) s ∧ sim.EpochQ k q ∧ K q ∧ M.d (π s) q ≤ Δ
+
+/-- A start in its epoch at `σ 0` whose reading lies in `K` is in `certifiedSet K Δ`, at every
+stride and every radius. -/
+theorem certifiedSet_start {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
+    {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
+    (sim : LaxSim P R π σ M) {K : Q → Prop} (Δ : Nat)
+    {s₀ : S} (epoch₀ : sim.Epoch (σ 0) s₀) (init : K (π s₀)) :
+    sim.certifiedSet K Δ s₀ :=
+  ⟨0, π s₀, epoch₀, sim.epoch_proj 0 s₀ epoch₀, init,
+    Nat.le_trans (Nat.le_of_eq (M.refl (π s₀))) (Nat.zero_le Δ)⟩
+
+/-- **At block stride one the certified set is closed under the fine step**
+(`certifiedSet_invariant`): if `σ (k + 1) = σ k + 1` for every `k`, `K` is closed under the macro
+steps and `α Δ + ε ≤ Δ`, then `certifiedSet K Δ` is an `Invariant` of the fine process. -/
+theorem certifiedSet_invariant {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
+    {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
+    (sim : LaxSim P R π σ M) (unit : ∀ k, σ (k + 1) = σ k + 1)
+    {K : Q → Prop} (closedK : Invariant R K) (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ) :
+    Invariant P (sim.certifiedSet K Δ) :=
+  fun s a t step ⟨k, q, ep, epQ, hK, hd⟩ =>
+    have len : [a].length = σ (k + 1) - σ k := by
+      rw [unit k]; exact (succ_sub_self (σ k)).symm
+    have ep' : sim.Epoch (σ (k + 1)) t := (unit k).symm ▸ sim.epoch_step (σ k) s a t ep step
+    match sim.sim_block k s q Δ [a] t ep epQ hd len (.cons step (.nil _)) with
+    | ⟨b, q', stepR, epQ', hd'⟩ =>
+      ⟨k + 1, q', ep', epQ', closedK q b q' stepR hK, Nat.le_trans hd' absorb⟩
+
+/-- **At block stride one a lax simulation turns a macro certificate into a fine certificate**
+(`unit_stride_certificate`): with `σ (k + 1) = σ k + 1`, a `Viability.Certificate R guardQ K`,
+absorption `α Δ + ε ≤ Δ` and the margin of `lax_kernel_of_certificate`, the set
+`certifiedSet K Δ` is a `Viability.Certificate P guardS`: inside `guardS` and closed under the
+fine step. With `certifiedSet_start` it contains every start whose epoch and initial premises
+(`epoch₀`, `init`) are those of `lax_kernel_of_certificate`. -/
+theorem unit_stride_certificate {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
+    {P : Process S A} {R : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
+    (sim : LaxSim P R π σ M) (unit : ∀ k, σ (k + 1) = σ k + 1)
+    {guardQ K : Q → Prop} {guardS : S → Prop}
+    (cert : Viability.Certificate R guardQ K)
+    (Δ : Nat) (absorb : sim.α Δ + sim.ε ≤ Δ)
+    (margin : ∀ q u, guardQ q → M.d (π u) q ≤ sim.β Δ + sim.η → guardS u) :
+    Viability.Certificate P guardS (sim.certifiedSet K Δ) :=
+  ⟨fun s ⟨_, q, _, _, hK, hd⟩ =>
+      margin q s (cert.within q hK)
+        (Nat.le_trans hd (Nat.le_trans (sim.β_ge_id Δ) (Nat.le_add_right _ sim.η))),
+    certifiedSet_invariant sim unit cert.closed Δ absorb⟩
+
+end LaxSim
 
 /-! ## Vertical composition along multi-scale towers -/
 

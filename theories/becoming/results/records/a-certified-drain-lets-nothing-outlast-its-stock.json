@@ -1,0 +1,267 @@
+{
+  "schema_version": 2,
+  "id": "a-certified-drain-lets-nothing-outlast-its-stock",
+  "title": {
+    "en": "A certified drain lets nothing outlast its stock",
+    "zh": "已证实的耗尽使无物能越过其存量"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T03:00:00+00:00",
+  "statement": {
+    "en": "Where a kind's draw alone exceeds all giving on a condition while it meets its gate, the stock left after n steps of positive uptake plus n is at most the stock at their start, whoever gives; from the drain's deadline on, every formation needing the condition at its gate is inactive.",
+    "zh": "若在条件满足门槛期间，某类的汲取单独就超过给予该条件的全部，则连续 n 步汲取为正后，剩余存量加 n 至多等于这段开始时的存量，不论谁给予；自耗尽的期限起，凡在门槛上需要该条件的形成都不活跃。"
+  },
+  "laws": [
+    {
+      "en": "A drain on a condition holds where, on the steps from its start to its deadline at which the condition meets its gate, the draw of a kind's members alone exceeds all giving, the consumers' own included, by at least loss; EV17's drawers, selected within their group, give one from the first step their guaranteed draw covers renewal plus loss.",
+      "zh": "若自起点至期限、在条件满足门槛的各步上，某一类成员的汲取单独就超过全部给予（含消耗者自己的给予）至少 loss，则该条件上有一次耗尽；EV17 中在组内被选择的汲取者，自其保证汲取覆盖补给加 loss 的第一步起，给出这样的证据。",
+      "declarations": [
+        "Becoming.WhatLasts.DrawGate.DrainedBy",
+        "Becoming.WhatLasts.drainedBy_of_drawingCourse",
+        "Becoming.WhatLasts.DrawGate.DrainedBy.below"
+      ]
+    },
+    {
+      "en": "On a balanced flow where only active formations give and activity needs support, from the start of a certified drain any n steps of positive uptake on the condition leave its level at most its start less n, whoever else gives: the covered step withinJoint_of_stock_lt would find and the drain's shortfall contradict at one step.",
+      "zh": "在只有活跃者给予且活跃需要支持的平衡流上，自已证实耗尽之起点起，该条件上任意 n 个汲取为正的步都使其水平至多为起始水平减 n，不论他人如何给予：withinJoint_of_stock_lt 所找到的覆盖之步与耗尽的缺口在同一步上相互矛盾。",
+      "declarations": [
+        "Becoming.WhatLasts.DrawGate.DrainedBy.stock_bound"
+      ]
+    },
+    {
+      "en": "Past the latest deadline of the listed drains, a formation still active refutes every listed drain on a condition it needs at the gate, and every formation needing a drained condition at the gate is inactive, so a group of them leaves no offspring.",
+      "zh": "过了所列耗尽的最晚期限，仍活跃的形成否定所列的、它在门槛上所需条件的每一次耗尽；凡在门槛上需要已耗尽条件的形成都不活跃，故由它们组成的组不留后代。",
+      "declarations": [
+        "Becoming.WhatLasts.compositionHorizon",
+        "Becoming.WhatLasts.active_excludes_listed_drain",
+        "Becoming.WhatLasts.inactive_of_listed_drain",
+        "Becoming.WhatLasts.draining_composition_childless"
+      ]
+    },
+    {
+      "en": "Where groups need a shared condition below its gate, each leaves no offspring, nothing is selected among them for any amount, and where they cover the generation every later one is empty.",
+      "zh": "若各组需要的共享条件低于其门槛，则每组都不留后代，对任何量都无组间选择；若这些组覆盖整代，则此后每一代都为空。",
+      "declarations": [
+        "Becoming.WhatLasts.shared_low_ends_generations",
+        "Becoming.WhatLasts.shared_drain_ends_groups",
+        "Becoming.WhatLasts.shared_crossing_ends_generations"
+      ]
+    },
+    {
+      "en": "The two substrate halves of ScopeDynamics' mutual-fate theorem are cases of deficit_while_met_ends and of Flow.joint_keeps_at, each on a one-member flow re-reading the pool's recursion; its witness webs are not Dependent.",
+      "zh": "ScopeDynamics 互命定理的两个底物部分，分别是 deficit_while_met_ends 与 Flow.joint_keeps_at 的情形，各在一条重读池递推的单成员流上；其见证网不满足 Dependent。",
+      "declarations": [
+        "Becoming.WhatLasts.mutual_fate_substrate_fit",
+        "Becoming.WhatLasts.narrow_pool_exhausts_by_drain",
+        "Becoming.WhatLasts.wide_pool_within_joint",
+        "Becoming.WhatLasts.witness_pool_webs_fail_dependence"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Levels and transfers are natural numbers; the flow balances; only active formations give; activity needs support.",
+      "zh": "水平与转移量为自然数；流平衡；只有活跃的形成给予；活跃需要支持。"
+    },
+    {
+      "en": "Every giver to the drained condition requires it at need at least the gate.",
+      "zh": "凡给予被耗尽条件者，都以至少门槛的需求需要它。"
+    },
+    {
+      "en": "From the drain's start to its deadline, at each step meeting the gate, the named kind's uptake alone exceeds all giving by at least a positive loss.",
+      "zh": "自耗尽起点至其期限，在每个满足门槛的步上，所指一类的汲取单独就超过全部给予至少一个正的 loss。"
+    },
+    {
+      "en": "The offspring conclusions use descent, with the groups' members in the generation.",
+      "zh": "后代方面的结论使用承袭关系，各组成员属于该代。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "No dichotomy of draining or renewing is proved: with the record of what lasts, these are two theorems read at one horizon.",
+      "zh": "未证明“耗尽或更新”的二分：与持续者一记录合观，这是在同一时界读出的两条定理。",
+      "kind": "non-implication"
+    },
+    {
+      "en": "The drain is a certificate supplied or derived from selected drawers; which conditions are drained in an actual system is a recognition.",
+      "zh": "耗尽是给定的或由受选择汲取者推出的证据；实际系统中哪些条件被耗尽，是一种认定。",
+      "kind": "scope"
+    },
+    {
+      "en": "The ScopeDynamics fit covers its two substrate halves on one-member flows; its lineage and transformation halves lie outside the fit.",
+      "zh": "与 ScopeDynamics 的契合只涵盖其两个底物部分，且在单成员流上；其世系与转化部分在契合之外。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "detail": {
+        "en": "The witness webs of the mutual-fate system are not Dependent: a formation active at step zero requires more than the stock, so laws of activity apply to its pools, not to those webs.",
+        "zh": "互命系统的见证网不满足 Dependent：第零步活跃的某个形成所需超过存量，故关于活跃的定律适用于其池，而不适用于这些网。"
+      },
+      "declarations": [
+        "Becoming.WhatLasts.witness_pool_webs_fail_dependence"
+      ]
+    }
+  ],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree receipt and source bindings are pending. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.",
+    "zh": "暂存构建已编译 Becoming.WhatLasts：40 项定理、50 项声明，公理列表均为空（tmp/ev18-1130/join/BUILD.json）。合并树的回执与源码绑定待补。"
+  },
+  "next_delta": {
+    "en": "A dichotomy of draining or renewing at a horizon, if one holds; the mutual-fate system's lineage half read through the drain.",
+    "zh": "若成立，则给出某时界上耗尽或更新的二分；借耗尽来读互命系统的世系部分。"
+  },
+  "correspondence": {
+    "en": "A drain corresponds to a kind whose draw on a condition, while the condition still meets the level others need, exceeds everything given to it: the tragedy of the commons in evolutionary biology (Rankin, Bargum and Kokko, 2007), overharvest of a shared stock, a training that consumes what sustains its evaluators. To read the theorem on one, a reader must recognise the gate, the kind's draw and all the giving to the condition at each step before the deadline.",
+    "zh": "耗尽对应于这样一类：在条件仍达到他者所需水平时，它对该条件的汲取超过给予该条件的一切。例如演化生物学中的公地悲剧（Rankin、Bargum 与 Kokko，2007），共享存量的过度采收，以及一次训练消耗了维系其评估者之物。要在某一系统上读出此定理，须认定门槛、该类的汲取，以及期限之前每一步给予该条件的全部量。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+  "aliases": [
+    "a certified drain bounds consumption",
+    "已证实的耗尽限定消耗",
+    "Becoming.WhatLasts.DrawGate.DrainedBy.stock_bound",
+    "Becoming.WhatLasts.active_excludes_listed_drain",
+    "Becoming.WhatLasts.shared_drain_ends_groups"
+  ],
+  "dependencies": [
+    {
+      "id": "the-verdict-on-a-kind-at-the-horizon-and-in-the-system",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The drain's crossing is EV17's deficit_while_met_ends through deficit_of_memberDraw; drainedBy_of_drawingCourse reads EV17's drawing course as a drain certificate.",
+        "zh": "耗尽的跌破来自 EV17 的 deficit_while_met_ends（经 deficit_of_memberDraw）；drainedBy_of_drawingCourse 把 EV17 的汲取进程读作耗尽证据。"
+      },
+      "interface": {
+        "output": {
+          "en": "The level is below the gate from the deadline on.",
+          "zh": "自期限起水平低于门槛。"
+        },
+        "input": {
+          "en": "The kind's draw covers giving plus loss at met steps.",
+          "zh": "在满足门槛的步上，该类的汲取覆盖给予加 loss。"
+        },
+        "conditions": {
+          "en": "Balance, gated giving and a positive loss.",
+          "zh": "平衡、按门槛给予，以及正的 loss。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
+      }
+    },
+    {
+      "id": "groups-whose-conditions-are-coupled",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The shared case calls GroupEnding.Flow.group_childless and GroupEnding.Flow.all_end at a condition below its gate.",
+        "zh": "共享情形在低于门槛的条件上调用 GroupEnding.Flow.group_childless 与 GroupEnding.Flow.all_end。"
+      },
+      "interface": {
+        "output": {
+          "en": "Groups needing the condition leave no offspring; covering groups leave an empty next generation.",
+          "zh": "需要该条件的组不留后代；覆盖整代的诸组使下一代为空。"
+        },
+        "input": {
+          "en": "The condition is below its gate.",
+          "zh": "条件低于其门槛。"
+        },
+        "conditions": {
+          "en": "Descent, only active formations giving, activity needing support.",
+          "zh": "承袭、只有活跃者给予、活跃需要支持。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
+      }
+    },
+    {
+      "id": "dynamical-scope-and-reciprocal-stability",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "mutual_fate_substrate_fit derives the narrow pool's exhaustion and the wide pool's floor in ScopeDynamics' mutual-fate system from deficit_while_met_ends and Flow.joint_keeps_at.",
+        "zh": "mutual_fate_substrate_fit 由 deficit_while_met_ends 与 Flow.joint_keeps_at 推出 ScopeDynamics 互命系统中窄池的耗尽与宽池的下界。"
+      },
+      "interface": {
+        "output": {
+          "en": "The narrow pool is empty from its x₀ on; the wide pool stays in its band.",
+          "zh": "窄池自其 x₀ 起为空；宽池保持在其区间内。"
+        },
+        "input": {
+          "en": "The pools' recursions read as one-member flows.",
+          "zh": "把各池的递推读作单成员流。"
+        },
+        "conditions": {
+          "en": "The system's own premises on renewal and demand.",
+          "zh": "该系统自身关于补给与需求的前提。"
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "what-lasts-is-fed-from-within-through-a-loop",
+      "detail": {
+        "en": "The positive counterpart: what consumes beyond its stocks has been fed from within, through a loop.",
+        "zh": "正面对应：消耗超过存量者已由内供给，经由一个环。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "role": "proof",
+      "sha256": "c699ad618461a319a1247815b0db2bf29e42422baca0d86608cc90548b4b5362",
+      "declarations": [
+        "Becoming.WhatLasts.DrawGate",
+        "Becoming.WhatLasts.DrawGate.deadline",
+        "Becoming.WhatLasts.DrawGate.RequiredAt",
+        "Becoming.WhatLasts.DrawGate.DrainedBy",
+        "Becoming.WhatLasts.drainedBy_of_drawingCourse",
+        "Becoming.WhatLasts.DrawGate.DrainedBy.below",
+        "Becoming.WhatLasts.DrawGate.DrainedBy.stock_bound",
+        "Becoming.WhatLasts.compositionHorizon",
+        "Becoming.WhatLasts.active_excludes_listed_drain",
+        "Becoming.WhatLasts.inactive_of_listed_drain",
+        "Becoming.WhatLasts.draining_composition_childless",
+        "Becoming.WhatLasts.shared_low_ends_generations",
+        "Becoming.WhatLasts.shared_drain_ends_groups",
+        "Becoming.WhatLasts.shared_crossing_ends_generations",
+        "Becoming.WhatLasts.mutual_fate_substrate_fit",
+        "Becoming.WhatLasts.narrow_pool_exhausts_by_drain",
+        "Becoming.WhatLasts.wide_pool_within_joint",
+        "Becoming.WhatLasts.witness_pool_webs_fail_dependence"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-is-it-a-better-theory-of-evolution.md",
+      "role": "provenance",
+      "sha256": "c23b58cc91311f8bfb7d9f59a4243e1d1da563f315bdbe22b99870702e1ed28d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.WhatLasts",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. At Ren's word after he asked whether the work is yet a better theory of evolution, EV18 proved the positive half of his point beside EV17's negative half: what consumes beyond its stocks is fed from within, through a loop, plural where none gives back what it takes. Built in three parallel lanes and one integration, with three independent reads folded in.",
+      "zh": "2026年11月30日，Ren 问这是否已是更好的演化理论，随后同意认领；EV18 在 EV17 的负面一半之旁证明了其论点的正面一半：消耗超过存量者由内供给，经由一个环，在无一回馈所取之处，此环为多元。三条并行线路与一次整合完成，三次独立审读均已采纳。"
+    }
+  ]
+}

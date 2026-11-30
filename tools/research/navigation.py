@@ -584,7 +584,8 @@ def start_here_lines(records, path, homes):
     # AG review, fifth pass: 07's Bases, not "two readings"; the ethics emerges from continuation (07 §4). Sixth pass
     # (messages 10 and 11 of 9 November: C as a second premise giving order was the mistake): 07's Bases as it now says it.
     # Seventh pass: 07 §4's own sentence, "takes" once (the sixth pass's verifier).
-    return lines + ['', 'No theorem here evaluates, and the ethics emerges from continuation; each ranking result names the hypotheses its theorem takes: '
+    return lines + ['', 'Every evaluation is with respect to something that formed, and no theorem here picks it ('
+                    + link(CHAPTERS + '/07-SIGNIFICANCE.md#with-respect-to', path, '07 §1') + '); the ethics emerges from continuation; each ranking result names the hypotheses its theorem takes: '
                     + link(CHAPTERS + '/07-SIGNIFICANCE.md#scope-and-order', path, 'the continuation condition, self-concern or `Comparison` (C)') + ', and any further premise it uses.', '']
 
 

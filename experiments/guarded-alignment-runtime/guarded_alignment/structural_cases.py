@@ -313,6 +313,14 @@ def diagnose_case(spec: Mapping[str, Any]) -> DiagnosisReport:
     lag = to_nonneg_frac(cad["review_lag_steps"], "cadence.review_lag_steps")
     switch_draw = to_nonneg_frac(cad["switchover_draw"], "cadence.switchover_draw")
     iface_draw = to_nonneg_frac(cad.get("interface_upkeep_draw", 0), "cadence.interface_upkeep_draw")
+    # The cadence arithmetic below is a net-drain review-lag bound evaluated once at the
+    # initial stock. The anchored PacedStock theorems need CoveredByBlocks, a gross per-step
+    # drop bound, a block length bound and a block-level viability kernel (and realizesDrop
+    # for the iff); this check computes none of them, so the anchor is a related theorem only.
+    cadence_anchor_note = (
+        " Related Lean theorem; its premises (block cover, per-step drop bound, "
+        "block-level kernel) are not computed by this check."
+    )
     breached_reserves: list[dict[str, str]] = []
     worst_cone_excess = Fraction(0)
     for r in reserves:
@@ -351,7 +359,10 @@ def diagnose_case(spec: Mapping[str, Any]) -> DiagnosisReport:
             CheckOutcome(
                 check_id="cadence_and_viability_cone",
                 status="OBSTRUCTED",
-                summary=f"{len(breached_reserves)} sustaining reserve(s) breach cadence headroom or safe-step renewal.",
+                summary=(
+                    f"{len(breached_reserves)} sustaining reserve(s) breach cadence headroom or "
+                    "safe-step renewal." + cadence_anchor_note
+                ),
                 evidence={"breached_reserves": breached_reserves, "max_shortfall": str(worst_cone_excess)},
                 constructive_exit=ex_msg,
                 lean_anchor="Becoming.PacedStock.slack_iff_of_drop_realized",
@@ -362,7 +373,10 @@ def diagnose_case(spec: Mapping[str, Any]) -> DiagnosisReport:
             CheckOutcome(
                 check_id="cadence_and_viability_cone",
                 status="GUARDED",
-                summary="Declared reserves satisfy cadence headroom and safe-step renewal inside the viability cone.",
+                summary=(
+                    "Declared reserves satisfy cadence headroom and safe-step renewal at the initial stock."
+                    + cadence_anchor_note
+                ),
                 evidence={"reserves_checked": len(reserves), "lag": str(lag), "interface_upkeep": str(iface_draw)},
                 constructive_exit="Keep post-switch reserve headroom monitored against burst shocks.",
                 lean_anchor="Becoming.PacedStock.slack_certifies_fine_kernel",
@@ -661,8 +675,11 @@ def format_anchor_verification_text(anchor_verification: Mapping[str, Any]) -> s
     ok = anchor_verification.get("verified", ())
     missing = anchor_verification.get("missing", ())
     total = len(ok) + len(missing)
-    suffix = f" (MISSING: {list(missing)})" if missing else " (all verified)"
-    return f"Lean Receipt Anchor Check: {len(ok)}/{total} exact matches in passed receipts{suffix}"
+    suffix = f" (MISSING: {list(missing)})" if missing else ""
+    return (
+        f"Lean Receipt Anchor Check: {len(ok)}/{total} theorem names found in passed receipts"
+        f"{suffix}; premises not checked against them"
+    )
 
 
 def format_diagnosis_text(

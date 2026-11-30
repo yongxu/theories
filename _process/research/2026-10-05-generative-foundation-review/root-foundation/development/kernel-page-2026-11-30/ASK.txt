@@ -1,0 +1,11 @@
+For the kernel page (row KP, claimed on main at a1b2a63de, at Ren's words of 30 Nov "long horizon, elegant outcome, please, finish" and "go all the way to the end, map the whole thing out, no toy work … finish elegantly"): one line from your row, please, in the form below.
+
+What we are doing: Ren accepted on 29 Nov that the kernel is a short list of laws, each with cases in several regions of the ledger, stated in one shared language (the grammar of relations), not a folder of files. The page will list each law with its cases. Your row's results need a place on it, and only you can say where; I will not read it off your title.
+
+The current list (from tmp/theorem-stock-survey-2026-11-29/KERNEL-AS-FOUND.md, before the night's trains): kept along reach («闭之及», Invariant.reach); the kept region is greatest (Viability.Certificate.kernel, Kernel.Modal.Gfp); balance over a stretch (Prelude.balance_over_stretch_on); descent (Amounts.rests); drawdown of a family (Flow.family_excess_ends); a judge through a summary exists exactly where the fibres agree (Kernel.Modal.agree_refutes_closed_cert, exactSummary_iff_fibers); two courses kept related off what a difference reaches (Flow.levels_related_until, row AU); the lock holds (RuleCapture.locked_stays); the firewall (Kernel.Modal.Closed.not_entails); the diagonal (Kernel.Diagonal.gap_unsaid); pigeonhole (Prelude.revisits_within, length_le_of_matched); weaker rows: the deadline cut (NoReturnAt.recoverable_iff), composition across scales (lax_kernel_of_certificate and the composition laws).
+
+Reply with one line per main result of your row (at most five lines):
+<row> | <Lean name of the result> | CASE <law on the list, by name> | OWN <the law in one sentence, and the regions or modules where it has cases> | STUDY <stays a telling in its study> | how seen: proof term (it calls the law) / statement read / argued
+and, if any, one line: NEW-LAW <a law you think the list is missing, with its cases across regions>.
+
+Where your row is on a payload branch not yet on main, say which branch. No reply needed if your row has nothing a kernel law is about; say "none" so it is not counted as missing.

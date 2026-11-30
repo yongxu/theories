@@ -71,6 +71,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_check = sub.add_parser(
         "check",
         help="Evaluate a declarative JSON pipeline, proposal, or structural_case spec file (exact Fraction parsing).",
+        description=(
+            "Exit codes: 0 top-level verdict not OBSTRUCTED, 3 OBSTRUCTED, "
+            "1 a Lean anchor missing from passed receipts; unreadable or invalid input raises an error."
+        ),
     )
     p_check.add_argument("spec_path", help="Path to JSON specification.")
     p_check.add_argument("--json", action="store_true", help="Emit JSON report.")
@@ -265,7 +269,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         report = evaluate_pipeline_spec(data)
         out_text, any_missing = _emit_reports([report], args.json, verify_lean=args.verify_lean)
         print(out_text)
-        return 1 if any_missing else 0
+        if any_missing:
+            return 1
+        return 3 if report.verdict.value == "OBSTRUCTED" else 0
 
     if args.command == "diagnose":
         target = args.target

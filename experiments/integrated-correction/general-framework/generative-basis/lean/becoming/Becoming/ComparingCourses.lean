@@ -30,8 +30,11 @@ there.
     (`Sides.keeping_over_alike_cycles`); without the exchange, a strict partial order containing
     widening can rank it so (`Sides.exchange_needed`). The reverse ranking is consistent with every
     premise (`Sides.reverse_consistent`), by scale alone among others (`Sides.scale_counts`).
-  - The static course admits infinitely many formations, and the cycle needs that: where a static
-    course's admissions are held by a list, ranking keeping widening by name over admitting alike
+  - The static course admits infinitely many formations. If a course returns arbitrarily late
+    within one bound on the number of distinct formations it admits together, it cannot include
+    on any tail a course that keeps widening by name (`Web.not_includesFrom_of_admission_bound`).
+    For a static course whose admissions a list holds, its length gives the bound
+    (`Web.not_listed_includes_keeping`). Ranking keeping widening by name over such a static course
     is a strict partial order containing widening on every web (`Web.ListedOrder.irrefl`,
     `Web.ListedOrder.trans`, `Web.ListedOrder.ranks`); on the two-sided web it ranks the growing
     course above the first formations of both sides, where widening or eventual widening is silent
@@ -224,17 +227,36 @@ def KeepingOverListedAlike (W : Web F C) (k s : Nat → C → Nat) : Prop :=
   W.KeepsWidening itself k 0 ∧ W.AdmitsAlikeFrom s 0 ∧ W.WidensUpTo 0 s k ∧ W.Mixed k s ∧
     ∃ xs : List F, ∀ f, W.Admits (s 0) 0 f → f ∈ xs
 
+/-- At arbitrarily late steps, every list of distinct formations admitted together has
+length at most the same bound. The formations may change from one such step to another. -/
+def ReturnsWithinAdmissionBound (W : Web F C) (course : Nat → C → Nat) : Prop :=
+  ∃ B, ∀ T, ∃ t, T ≤ t ∧ ∀ fs : List F, Distinct fs →
+    (∀ f, f ∈ fs → W.Admits (course t) t f) → fs.length ≤ B
+
+/-- If one course returns within an admission bound and a second keeps widening by name
+from some step, the first cannot include the second from any step onward. -/
+theorem not_includesFrom_of_admission_bound {outer inner : Nat → C → Nat} {T U : Nat}
+    (bounded : W.ReturnsWithinAdmissionBound outer) (keeps : W.KeepsWidening itself inner U) :
+    ¬ W.IncludesFrom T outer inner := by
+  intro includes
+  obtain ⟨B, returns⟩ := bounded
+  obtain ⟨fs, s, afterU, length, distinct, admitted⟩ := keeps.gathers (B + 1)
+  obtain ⟨t, afterSum, bound⟩ := returns (s + T)
+  have afterS := Nat.le_trans (Nat.le_add_right s T) afterSum
+  have afterT := Nat.le_trans (Nat.le_add_left T s) afterSum
+  have retain := (includesAcross_itself_iff afterS).mp (keeps.1 s t afterU afterS)
+  have small := bound fs distinct (fun f mem => includes t f afterT (retain f (admitted f mem)))
+  exact Nat.not_succ_le_self B (Eq.subst (motive := fun n => n ≤ B) length small)
+
 /-- A static course whose admissions a list holds includes no course keeping widening by name. -/
 theorem not_listed_includes_keeping {k s : Nat → C → Nat} (keeps : W.KeepsWidening itself k 0)
     (alike : W.AdmitsAlikeFrom s 0) (listed : ∃ xs : List F, ∀ f, W.Admits (s 0) 0 f → f ∈ xs)
     (includes : W.Includes s k) : False :=
   match listed with
-  | ⟨xs, within⟩ => match keeps.gathers (xs.length + 1) with
-    | ⟨_, S, _, length, distinct, all⟩ =>
-      Nat.not_succ_le_self xs.length
-        (Eq.subst (motive := fun n => n ≤ xs.length) length
-          (length_le_of_sub distinct fun f mem =>
-            within f ((alike S f (Nat.zero_le S)).mp (includes S f (all f mem)))))
+  | ⟨xs, within⟩ => not_includesFrom_of_admission_bound (T := 0) (outer := s)
+      ⟨xs.length, fun t => ⟨t, Nat.le_refl t, fun _ distinct all =>
+        length_le_of_sub distinct fun f mem => within f ((alike t f (Nat.zero_le t)).mp (all f mem))⟩⟩
+      keeps (fun t f _ => includes t f)
 
 /-- Widening, with every course including a course that keeps widening by name put above every
 course included in a listed static course of the class. -/

@@ -143,9 +143,55 @@ What the fork found (AI-written; a reading of pages and Lean statements already 
 
 The fork's reading (its own): the night's results are the same seam seen from the amounts' side (keeping against cancelling; 58 of 78 pairs of laws sharing nothing by proof), and add nothing at the root. What stays unknown, in the home's words or the fork's: whether amounts can be derived from relations (conceded open in 08 §9); what would break the tie with the rival; where the November kernel files and the 29 November laws stand against the root's edge, which nobody has counted; and, unchecked, whether the kernel's `VSimulation`, which has no instance, has `«有常»` as its two-valued case.
 
+## "Yes, count them"
+
+To the fork's question "Should I count where the November kernel laws stand against the root's edge?" Ren answered:
+
+> Yes, count them
+
+What the fork counted (AI-written; scratch, a lister and two prints, nothing built into the package, no board claim). It applied the rules of the 1 November record (`u4-one-root-to-its-edge/DESIGN-BOUNDARY.md` §2) to the thirteen laws of the 29 November proposal, ten named relatives, and the five kernel files. An independent reader (Opus, read-only) read the first draft and found three faults, all taken: reach had been counted to any grammar constant where the record's rule asks for a grammar law; "nothing uses the bridges" was false outside the kernel files; and the prints predated train TR-30N. The rerun, on main `e4b8fa24aa`, and the rewrite have had no second read.
+
+- **The thirteen laws, by first-named theorem:** one is a grammar law itself (`«闭之及»`); four are connected (the greatest kept region, descent, the lock, composition across scales); two have balance in their statements (the drawdown, alike off the closure of a difference); six are unplaced by rule, two of them read as counting (balance over a stretch, in the record's own word, and the pigeonhole) and four left without a standing (the judge, the firewall, the diagonal, turning too late). None is derived. Of the relatives, `Learning.goAlike_iff_lumped` is derived on the 1 November record.
+- **The five kernel files:** of 139 theorems, 2 reach a grammar law and 5 any grammar constant, and those five are the bridge theorems of `Modal`. No other theorem of the five files reaches a grammar constant or a bridge. The bridges are used outside those files (`Frame`, `Soundness`, `CommonResponse`, and three periphery packages).
+- **The root's own notions:** of the 47 theorems placed, continuation is reached by two and going alike by two; constancy, the core and the root theorem by none.
+
+What the count does not show, by the reader's finding and the record's own warning: for `Modal` the absence of reach is packaging, since `Box` is the grammar's "held of the converse" by `Iff.rfl` and `Closed` is `«闭»` with its arguments reordered. Whether a `Modal` law is a case of a grammar law, which is the record's *derived*, was not examined. No comparison with the record's 45 of 117 is made. The count is in `edge-count/EDGE-COUNT.md` in the tmp folder named below.
+
+## "Continue, please."
+
+After the machine's restart of that morning (a kernel panic at 05:44), at about 12:54, Ren wrote to the fork:
+
+> Continue, please.
+
+What the fork did (AI-written; scratch, one file, nothing built into the package, no board claim; read by an independent reader, Opus, read-only, before it was told, and the file's head rewritten to that read). It took up the two items its count had left: the unchecked lead on `VSimulation`, and whether a kernel law is a case of a law of the root. `RootJoins.lean` has 5 theorems and no axioms. **Both are unfoldings that need no new idea and save no proof, and the second was already in the home.**
+
+- **Constancy is plain self-simulation, the case of the kernel's `VSimulation` in which the radius is ignored** (`constancy_iff_self_simulation`). The right side is `«有常之逐点»` with the structure's other fields unused, so what the scale carries is thrown away: the kernel's notion is the more general one and the root has its degenerate case. On main `VSimulation` is named in no file but `Kernel/Enriched.lean`; landed, this would be its first instance. One call of the kernel's `VSimulation.trace_sim` then lifts constancy along a path (`constancy_along_traces`), a routine lifting.
+- **The kernel's judge law in its closed-fibre form against the common-response law** (`closed_fibres_iff_common_response`). The reader found this is the home's own lumping-law case, `«映应共应当且仅当同读同应»` in `Becoming.CommonResponse`, with `↔` in place of `=` on the acts; chapter 08's "Sameness" row already ties that theorem to `Learning.goAlike_iff_lumped`. So it is not a new join. The fork had again not looked in the home for it first.
+
+Neither makes a kernel law *derived* in the 1 November record's sense. The fork's first wording, "the same notion had been written twice", was wrong for the first (a generalization and its degenerate case) and not new for the second.
+
+## Amount
+
+In the first session, after its report that the home already names where the root stops (amounts represented, not derived), Ren wrote (dictated):
+
+> Not sure if amount is uh or your understanding or our understanding is right at the point, because when we think amount, there is a recognition of the existence of thing, and there is his structure, his modeling, his understanding with like a quantity of these things within is reality. So that's the cognitive system that itself creating a signal for the system to adjust. So that is amount. But in physics, there could be some other amount. But generally speaking, I think there should be a unified way of looking at this. Please dig into it.
+
+What the session did (AI-written; reading only, nothing built, no board claim). It read the home first: `chapters/01-ROOT.md` §7 (balance in the grammar), §8.4 to §8.6 (balance from physics, amounts by unit matchings, standings not read off the occurrence model) and §9.5 (counting), the October design `u1-balance-under-units/DESIGN.md`, and the register of row MP's measurement lane; and it opened the Lean those name.
+
+What the home already has, in four places not told as one:
+
+- A count exists exactly where membership is decided (`counts_iff_decided`), and counting a region's units reads the region as a test (`«计»`).
+- Counting tallies beginnings and endings: the list at the end with what ceased is the list at the start with what came (`Listed.over_stretch`), and that tally is the whole law of counting (`counting_laws`). `Listed.over_stretch_on` is a call of the prelude's `balance_over_stretch_on`, the same law the amounts' balance uses.
+- A flow balances exactly where its units pair one to one (`Flow.balances_iff_units`); read along a continuation, the census balance is exact where nothing splits and nothing merges (`Web.Census.balanceFrom_eq`); from physics, a quantity carried only by the exchanges balances exactly where no condition produces it (`balances_iff_unproduced`).
+- The World's selected relations read amounts only through sign, comparison and conservation's equation, so they agree at a finer unit and no reading of them gives the count (`World.standing_not_read`); in still worlds only sign and order are kept.
+
+The session's reading (its own, not his sentences, and not proved): an amount is a count of occurrences taken as alike under a class whose membership is decided, in a region, at a grain; its one law is the tally; a reader can count under any class, and a count is conserved where its units continue one to one along the relation; what the relations fix of an amount is its scale type, and the unit is the reader's. On this reading "amounts cannot be derived from relations" is shown only of the World's relations at the World's grain, where a level is a number and not a list of unit occurrences.
+
+What is not shown, by the home's own words: a root in which unit occurrences and their residence are fixed by relations independent of the counts; and "the World's amount laws are exactly the re-pairing invariants of unit lines", which the October design leaves a proposal, with a witness in which renaming, re-pairing and forgetting do not relate two matchings. Not read by the session: whether any statement joins a World level to an effect of the operational kernel, where an amount is the outcome of a reading that can disturb.
+
 ## Where the checks are
 
-The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11) and `Counted.lean` (16), each with its own build log, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
+The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11), `Counted.lean` (16) and `RootJoins.lean` (5), each with its own build log, and the count in `edge-count/`, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
 
 ## Reading (AI-written; this session's, not his sentences)
 
