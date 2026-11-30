@@ -55,9 +55,9 @@ DRAW_MIN = 10
 INTERPRETIVE_MIN = 3
 KINDS = ('formal-reuse', 'interpretive', 'application', 'related')
 W, H = 960, 960
-RING = 280            # the chapters' ring (250 until 30 November 2026; 262 on train TR-30N's tree, where the count 20 of
+RING = 286            # the chapters' ring (250 until 30 November 2026; 262 on train TR-30N's tree, where the count 20 of
                       # knowing to significance had no place that reads as its own at 250; 280 on train TR-30B's tree, with
-                      # the canvas widened from 900 to 960 so the chapters' labels keep main's margins: the picture is near
+                      # the canvas widened from 900 to 960 so the chapters' labels keep main's margins; 286 on train TR-30H's tree, where the count 22 of map to collective had no place at 280: the picture is near
                       # what this layout holds, and its owner may want another)
 CX, CY = W / 2, 470   # its centre; svg() sets the height below the header
 GR = 58               # the grammar's circle

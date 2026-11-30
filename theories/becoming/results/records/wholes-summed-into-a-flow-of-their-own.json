@@ -174,7 +174,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "1bb99dcfb2331b71becd4b45c7a7b0c65c89232e5c208baed410dc08c3b8db54",
+      "sha256": "c257ec3d7f629b2ceda57cc2e988c6506fc44115ce67a74dd08d78febdffa6dc",
       "declarations": [
         "Becoming.WhatLasts.WholeLoopInTime.flow",
         "Becoming.WhatLasts.wholes_flow_premises",
@@ -185,7 +185,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
       "declarations": []
     }
   ],

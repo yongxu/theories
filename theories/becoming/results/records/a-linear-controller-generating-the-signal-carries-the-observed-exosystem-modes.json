@@ -1,0 +1,233 @@
+{
+  "schema_version": 2,
+  "id": "a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes",
+  "title": {
+    "en": "Finite-dimensional linear signal generators carry excited, observed eigenvalues"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "statement": {
+    "en": "Over a field, the excited span is observable exactly when every polynomial killing the start of any linear controller matching the exosystem outputs at all times also kills the exosystem start. Under output matching, S w = μ • w and Γ w ≠ 0 make μ a root of every controller-start annihilator."
+  },
+  "laws": [
+    {
+      "en": "Over a field, let K(F^t z) = Γ(S^t w) at every t ≥ 0. Then K(p(F) z) = Γ(p(S) w) for every polynomial p, p(S) commutes with every S^t, and each p with p(F) z = 0 has Γ(S^t p(S) w) = 0 at every t.",
+      "declarations": [
+        "Becoming.LinearInternalModel.Generates",
+        "Becoming.LinearInternalModel.Generates.polynomial_output",
+        "Becoming.LinearInternalModel.aeval_apply_pow",
+        "Becoming.LinearInternalModel.Generates.annihilates_shifted_output"
+      ]
+    },
+    {
+      "en": "If K(F^t z) = Γ(S^t w) for all t, and the only u in M = span{S^t w} with Γ(S^t u) = 0 for all t is zero, then p(F)z = 0 implies p(S)w = 0. The minimal polynomial of S restricted to M divides every such p. For a finite-dimensional controller it divides the minimal polynomial of F, which kills w under S.",
+      "declarations": [
+        "Becoming.LinearInternalModel.cyclicSpan",
+        "Becoming.LinearInternalModel.ObservableOnOrbit",
+        "Becoming.LinearInternalModel.aeval_mem_cyclicSpan",
+        "Becoming.LinearInternalModel.Generates.annihilates_of_observable",
+        "Becoming.LinearInternalModel.Generates.minpoly_annihilates_of_observable",
+        "Becoming.LinearInternalModel.cyclicSpan_invariant",
+        "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd",
+        "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd_minpoly"
+      ]
+    },
+    {
+      "en": "The span M of the orbit consists of the states p(S)w. For any S, Γ and w, the shift on ℕ → U started at t ↦ Γ(S^t w) and read at zero generates that signal. Observability on M fails exactly when some p kills this sequence under the shift and p(S)w ≠ 0.",
+      "declarations": [
+        "Becoming.LinearInternalModel.mem_cyclicSpan_iff",
+        "Becoming.LinearInternalModel.signalShift",
+        "Becoming.LinearInternalModel.signalShift_pow_apply",
+        "Becoming.LinearInternalModel.signalShift_generates_at",
+        "Becoming.LinearInternalModel.not_observable_iff_shift_witness"
+      ]
+    },
+    {
+      "en": "If K(F^t z) = Γ(S^t w) at every t, S w = μ • w and Γ w ≠ 0, then every p with p(F)z = 0 has root μ. For a finite-dimensional controller, μ is an eigenvalue of F under the same signal and mode premises.",
+      "declarations": [
+        "Becoming.LinearInternalModel.Generates.isRoot_of_observed_mode",
+        "Becoming.LinearInternalModel.Generates.hasEigenvalue_of_observed_mode"
+      ]
+    },
+    {
+      "en": "If c(t+1) = F(c t) + G(e t) and e t = 0 at every t, then c t = F^t(c 0). With also x(t+1) = A(x t) + B(K(c t)) + E(S^t w), e t = C(x t) + D(S^t w), x t = Π(S^t w), B injective and Π(S(S^t w)) = A(Π(S^t w)) + B(Γ(S^t w)) + E(S^t w) at every t, the controller generates the signal from c 0.",
+      "declarations": [
+        "Becoming.LinearInternalModel.controller_of_zero_error",
+        "Becoming.LinearInternalModel.generates_of_zero_error_tracking"
+      ]
+    },
+    {
+      "en": "For the real quarter-turn S read by its first coordinate, the excited span is observable at every exosystem start. For each nonzero exosystem start, generation fails for every one-dimensional real linear controller, readout and controller start. The quarter-turn on the real plane with the same readout generates its own signal from each start.",
+      "declarations": [
+        "Becoming.LinearInternalModel.Plane",
+        "Becoming.LinearInternalModel.rotation",
+        "Becoming.LinearInternalModel.firstCoord",
+        "Becoming.LinearInternalModel.rotation_coords",
+        "Becoming.LinearInternalModel.rotation_observable",
+        "Becoming.LinearInternalModel.rotation_not_generated_in_dimension_one",
+        "Becoming.LinearInternalModel.rotation_generated_in_dimension_two"
+      ]
+    },
+    {
+      "en": "If Γ = 0 or w = 0, generation from z holds exactly when K(F^t z) = 0 for every t, hence every F,K works from z = 0. The scalar identity step and readout from 1 fail for (Γ,w) = (0,1) and (1,0) with S = 1. Further witnesses exhibit failed state transfer with a hidden second coordinate, a missing controller eigenvalue for an unobserved scalar mode, and failed generation on a tracked course with B = 0.",
+      "declarations": [
+        "Becoming.LinearInternalModel.generates_silent_iff",
+        "Becoming.LinearInternalModel.zero_start_generates_silent",
+        "Becoming.LinearInternalModel.silent_prescribed_start_fails",
+        "Becoming.LinearInternalModel.observation_wall",
+        "Becoming.LinearInternalModel.unobserved_mode_wall",
+        "Becoming.LinearInternalModel.noninjective_input_tracking_without_generation"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Linear steps and readouts on vector spaces over a field, using Mathlib with Lean's three standard axioms. The minimal-polynomial corollaries for F and the controller eigenvalue conclusion assume a finite-dimensional controller. The quarter-turn example uses real spaces of the stated dimensions."
+    },
+    {
+      "en": "Generation is exact equality of the two outputs at every natural time, including 0, from one controller start and one exosystem start, in discrete time."
+    },
+    {
+      "en": "Observability is asked only on the span of the exosystem's orbit from its start, not on the whole exosystem space."
+    },
+    {
+      "en": "For the closed loop: linear plant, controller and error maps; the exosystem course S^t w; the input K of the controller's state; zero error at every step from 0; the plant on the course Π(S^t w) at every step; B injective; the regulator equation along the exosystem's orbit."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Francis and Wonham's internal model principle: its premise is regulation that survives perturbation of the plant, with a stable closed loop; here regulation is exact on one course and nothing is perturbed.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "Generation alone does not force p(S)w = 0 when p(F)z = 0.",
+      "kind": "non-implication",
+      "witness": "Becoming.LinearInternalModel.observation_wall"
+    },
+    {
+      "en": "Generation with S w = μ • w and Γ w = 0 can leave μ outside the roots of a controller-start annihilator and outside the eigenvalues of a finite-dimensional controller.",
+      "kind": "non-implication",
+      "witness": "Becoming.LinearInternalModel.unobserved_mode_wall"
+    },
+    {
+      "en": "Without injective B, zero error on the tracked course need not give generation.",
+      "kind": "non-implication",
+      "witness": "Becoming.LinearInternalModel.noninjective_input_tracking_without_generation"
+    },
+    {
+      "en": "That every exosystem whose excited span is unobservable admits a finite-dimensional generating controller with a start annihilator p for which p(S)w ≠ 0.",
+      "kind": "converse"
+    },
+    {
+      "en": "That a loop reaches zero error or the tracked course, or that Π exists: both courses and the regulator equation are premises; nothing is said of stability or of designing F, G or K.",
+      "kind": "scope"
+    },
+    {
+      "en": "That the restricted minimal polynomial is zero for an infinite-dimensional excited span: argued in a docstring, not stated in Lean.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "The guarded Lean 4.30.0-rc2 compile with warnings as errors and the reimport audit both exited 0. The audit found 27 authored theorems plus two generated equations and only propext, Classical.choice and Quot.sound across all declarations. The independent reader checked the original statements and the revision. Two docstrings were reworded after that build. The row's payload compile of the bytes hashed here (payload-mathlib.txt) exited 0, warnings as errors, with the same three axioms. The periphery receipt is pending at landing."
+  },
+  "next_delta": {
+    "en": "For a finite-dimensional exosystem with an unobservable excited span, construct a finite-dimensional witness by taking the quotient of that span by the states with identically zero future output. Separately investigate regulation under plant perturbations."
+  },
+  "correspondence": {
+    "en": "Reading [AI]. This is the single-course algebraic necessity behind the internal model principle of Francis and Wonham (1975, Applied Mathematics and Optimization 2, and 1976, Automatica 12(5), locators unverified). Over a field, exact generation and observability on the excited span make the restricted exosystem minimal polynomial divide each controller-start annihilator. Under generation, S w = μ • w and Γ w ≠ 0 give a root of every such annihilator and, for a finite-dimensional controller, a controller eigenvalue. Robust regulation of a stable closed loop under plant perturbations and the output-channel multiplicity conclusion remain outside this result. The linear closed-loop argument assumes the regulator equation along the exosystem orbit (Francis 1977, SIAM Journal on Control and Optimization 15(3), locator unverified). Its zero-error run is read alongside the frozen run of a held regulator in row MP2."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean",
+  "aliases": [
+    "Finite-dimensional linear signal generators carry excited, observed eigenvalues",
+    "linear internal model, exact regulation on one course",
+    "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd",
+    "Becoming.LinearInternalModel.Generates.hasEigenvalue_of_observed_mode",
+    "Becoming.LinearInternalModel.not_observable_iff_shift_witness"
+  ],
+  "dependencies": [],
+  "related": [
+    {
+      "id": "a-held-regulator-runs-by-itself-and-the-world-is-read-off-it",
+      "detail": {
+        "en": "Reading [AI]. The linear update c(t+1) = F(c t) + G(e t) with e t = 0 at every t gives c t = F^t(c 0). In the blanketed model, holding o from step one gives the frozen run from that step. If two courses hold the same o and the blanket detects the world, equal frozen iterates give equal world parts at the corresponding times. The linear proofs use only Mathlib."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean",
+      "role": "proof",
+      "sha256": "8ed265c12aa15edc56a5bb516c2cfecbb3a00fa1be7171963872a2c745b5e7ca",
+      "declarations": [
+        "Becoming.LinearInternalModel.Generates",
+        "Becoming.LinearInternalModel.Generates.polynomial_output",
+        "Becoming.LinearInternalModel.aeval_apply_pow",
+        "Becoming.LinearInternalModel.Generates.annihilates_shifted_output",
+        "Becoming.LinearInternalModel.cyclicSpan",
+        "Becoming.LinearInternalModel.ObservableOnOrbit",
+        "Becoming.LinearInternalModel.aeval_mem_cyclicSpan",
+        "Becoming.LinearInternalModel.Generates.annihilates_of_observable",
+        "Becoming.LinearInternalModel.Generates.minpoly_annihilates_of_observable",
+        "Becoming.LinearInternalModel.cyclicSpan_invariant",
+        "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd",
+        "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd_minpoly",
+        "Becoming.LinearInternalModel.mem_cyclicSpan_iff",
+        "Becoming.LinearInternalModel.signalShift",
+        "Becoming.LinearInternalModel.signalShift_pow_apply",
+        "Becoming.LinearInternalModel.signalShift_generates_at",
+        "Becoming.LinearInternalModel.not_observable_iff_shift_witness",
+        "Becoming.LinearInternalModel.Generates.isRoot_of_observed_mode",
+        "Becoming.LinearInternalModel.Generates.hasEigenvalue_of_observed_mode",
+        "Becoming.LinearInternalModel.controller_of_zero_error",
+        "Becoming.LinearInternalModel.generates_of_zero_error_tracking",
+        "Becoming.LinearInternalModel.noninjective_input_tracking_without_generation",
+        "Becoming.LinearInternalModel.generates_silent_iff",
+        "Becoming.LinearInternalModel.zero_start_generates_silent",
+        "Becoming.LinearInternalModel.silent_prescribed_start_fails",
+        "Becoming.LinearInternalModel.observation_wall",
+        "Becoming.LinearInternalModel.unobserved_mode_wall",
+        "Becoming.LinearInternalModel.Plane",
+        "Becoming.LinearInternalModel.rotation",
+        "Becoming.LinearInternalModel.firstCoord",
+        "Becoming.LinearInternalModel.rotation_coords",
+        "Becoming.LinearInternalModel.rotation_observable",
+        "Becoming.LinearInternalModel.rotation_not_generated_in_dimension_one",
+        "Becoming.LinearInternalModel.rotation_generated_in_dimension_two"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
+      "role": "receipt",
+      "sha256": "3fcad26077651ed883e6d38a5e2e2203fc442c03d3639215a9f270b12057e732",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
+      "sha256_pointer": "/source_sha256/LinearInternalModel",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP4, lane lin, at Ren's word to go on to what stays unproved: a GPT Astra implementer wrote the Mathlib-side file against frozen targets; an independent Opus statement reader read it (walls stopping short of the conclusions they drop, missing docstrings, two statements to push), then the revision (two docstrings to reword); every finding was taken. The frozen wording about every controller generating a silent signal was corrected: zero start suffices, and a prescribed start works exactly when its entire output course vanishes."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the periphery receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/lin/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

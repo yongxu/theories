@@ -74,6 +74,16 @@ decided, `listedModel` is a function with no choice; for an unlisted regulator t
 constructs no function in general, since a search needs a bound on the step at which each state is
 first reached, which listing supplies, though for a particular law one may be given by hand, as
 `Ramp`'s internal part is); linear systems.
+
+**Since proved, in `Becoming.InternalModelSufficiency`.** The sufficiency half: a start whose
+sensed value is `o` and whose world part is a model's value, where the model commutes with the
+world's step and keeps the sensed value along the frozen orbit, holds `o` (`holds_of_model_along`).
+With it an equivalence: for a detecting blanket whose regulator parts are listed on the window with
+decided equality, holding from step one is carrying such a model from step one
+(`held_iff_model_from_one`). And the reason for the list: a model as a function for every held,
+detecting regulator with decided equality of its parts gives the limited principle of omniscience
+(`lpo_of_held_extension`). Outside the core, `LinearInternalModel` has a linear form under exact
+regulation on one course. Robustness is proved in neither.
 -/
 
 namespace Becoming

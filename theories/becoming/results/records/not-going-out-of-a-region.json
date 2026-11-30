@@ -212,7 +212,7 @@
     {
       "path": "theories/becoming/chapters/01-ROOT.md",
       "role": "statement",
-      "sha256": "c25153c568b2ec997746ad86ed17deddf302371bb915677460043deb4188b90b"
+      "sha256": "3fc32f21b08f0230c0af8258ed1019776cba343498d8fd330dab61e6d728a697"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-10-31-close-the-formal-gap.md",
@@ -222,7 +222,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
       "declarations": []
     }
   ],

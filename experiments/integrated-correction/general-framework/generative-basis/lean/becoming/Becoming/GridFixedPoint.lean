@@ -13,18 +13,23 @@ when `1 ≤ N` (`fixed_free_iff`, the shift `shiftMap`; `one_is_least`); at `N =
 fixed. The proof is the circle lane's
 degree argument, run on the grid of quadrant labels, through statements that each stand alone.
 
-* **One path-independence law.** For edge labels on the grid with every cell flat, the sum along
-  any up-and-right lattice path from `(x, y)` to a point `(x', y')` inside the grid, added to the
-  potential at `(x, y)`, is alike the potential at `(x', y')`; so two such paths with the same ends
-  have alike sums. The law
-  is the circle lane's (`CircleAggregation.path_potential`, `CircleAggregation.path_independent`).
-  This module calls it for the two sides law `boundary_same_of_flat` (bottom then right is alike
-  left then top). The circle lane's staircase law `stair_same_row_then_column`, the lemma under its
-  two-party obstruction (`anonymous_stair_turns_even_of_flat`), is a call of the same law at the
-  staircase path.
-* **The degree law of a grid square.** For a near grid on a cycle of at least three places with
-  flat cells, the walk once round the boundary, top and left sides walked backwards
-  (`turns_reverse`, from `move_reverse`), turns zero times (`boundary_turns_zero_of_flat`). So a
+* **Green's identity under the two sides law.** For any edge labels on a rectangle of the grid
+  with its corner at the origin (any other by shifting the labels), bottom then right is alike
+  left then top plus the sum of the cell turns (`CircleAggregation.green_identity`). This module's two sides law `boundary_same_of_flat` (on
+  flat cells, bottom then right is alike left then top) is its flat case on the square, a call of
+  `CircleAggregation.flat_square_sides`. The same flat case, on a strip one column wide, is the
+  lemma under the circle lane's path law: on flat cells the sum along any up-and-right lattice
+  path from `(x, y)` to a point `(x', y')` inside the grid, added to the potential at `(x, y)`, is
+  alike the potential at `(x', y')` (`CircleAggregation.path_potential`,
+  `CircleAggregation.path_independent`). The circle lane's staircase law
+  `stair_same_row_then_column`, the lemma under its two-party obstruction
+  (`anonymous_stair_turns_even_of_flat`), is a call of the path law at the staircase path. So the
+  two sides law and the obstruction rest on one law, `CircleAggregation.flat_rectangle_sides`.
+* **The degree law of a grid square.** For a near grid on a cycle of at least three places, flat
+  or not, the walk once round the boundary, top and left sides walked backwards (`turns_reverse`,
+  from `move_reverse`), is alike the sum of the cell turns (`boundary_cell_sum`, from
+  `CircleAggregation.rectangle_turns`). With flat cells every cell turn is alike zero, so the
+  walk turns zero times (`boundary_turns_zero_of_flat`). So a
   boundary walk that turns has a cell that is not flat, found by a bounded search
   (`unflat_cell_of_boundary_turns`, and `unflat_cell_of_sides` in the two-sides form). At two places
   the walk form fails (`boundary_needs_three_places`; the step back is not the swapped turn,
@@ -63,6 +68,15 @@ of continuous maps over the reals, which is not provable without a classical pri
 one-dimensional intermediate value theorem is equivalent to LLPO; cited, not proved here); the
 limit passage from grids to continuous maps; Kakutani's theorem; Nash equilibria beyond the stock's
 two-by-two games.
+
+Since proved elsewhere. Outside the core, `PlaneFixedPoint` takes the passage for the unit square,
+with the three standard axioms: two continuous real readings with the four side conditions have a
+common zero, and every continuous map of the square to itself has a fixed point
+(`poincare_miranda_square`, `brouwer_square`, through `zero_or_sign_change_cell`).
+`Becoming.GridSperner` reads Sperner's lemma off the same boundary walk for one triangulation: on
+the standard triangulation of the right triangle `x + y ≤ N`, with labels in three values, the three
+corners labelled differently and each side carrying only its two corners' labels, the number of
+small triangles carrying all three labels is odd (`triangle_sperner`).
 
 No premise beyond those stated; every declaration has an empty axiom report.
 -/
@@ -112,30 +126,16 @@ theorem turns_reverse {n : Nat} (three : 3 ≤ n) :
     exact (Integers.Same.refl _).add ih
 
 
-/-! ## The two sides of a grid square, from the path law -/
+/-! ## The two sides of a grid square, from Green's identity -/
 
 /-- **The degree law of a grid square, for any edge labels.** If every cell of the grid
 `0, …, N` is flat for the labels `h` (rightward) and `v` (upward), the sum along the bottom row
-and then up the last column is alike the sum up the first column and then along the top row. The
-case of `path_potential` at the path up then right, whose end's potential is the first sum. -/
+and then up the last column is alike the sum up the first column and then along the top row.
+A call of `CircleAggregation.flat_square_sides`, the flat case of Green's identity on the
+square. -/
 theorem boundary_same_of_flat {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v) :
-    Same (plus (rowSum h 0 N) (colSum v N N)) (plus (colSum v 0 N) (rowSum h N N)) := by
-  have endUp : pathEnd 0 0 (ups N) = (0, N) :=
-    (pathEnd_ups N 0 0).trans (congrArg (Prod.mk 0) (Nat.zero_add N))
-  have endPath : pathEnd 0 0 (ups N ++ rights N) = (N, N) := by
-    rw [pathEnd_append, endUp]
-    exact (pathEnd_rights N 0 N).trans (congrArg (fun z => (z, N)) (Nat.zero_add N))
-  have sumPath : pathSum h v 0 0 (ups N ++ rights N) = plus (colSum v 0 N) (rowSum h N N) := by
-    rw [pathSum_append, endUp]
-    have u := ups_sum h v 0 N 0
-    have r := rights_sum h v N N 0
-    rw [Nat.zero_add] at u r
-    exact congr (congrArg plus ((plus_zero_left _).symm.trans u))
-      ((plus_zero_left _).symm.trans r)
-  have hp := path_potential flat (ups N ++ rights N) 0 0 N N endPath (Nat.le_refl N)
-    (Nat.le_refl N)
-  rw [sumPath] at hp
-  exact ((Integers.Same.of_eq (plus_zero_left _)).symm.trans hp).symm
+    Same (plus (rowSum h 0 N) (colSum v N N)) (plus (colSum v 0 N) (rowSum h N N)) :=
+  flat_square_sides flat
 
 /-! ## The degree law of a near grid -/
 /-- Row sums along row `y` of a near grid are the outcome's turns along that row. -/
@@ -185,22 +185,33 @@ theorem loop_shift {X Y k : Nat × Nat} (h : Same X (plus Y k)) : Same (plus X (
     _ = Y.1 + k.1 + X.2 := h
     _ = k.1 + (X.2 + Y.1) := by rw [Nat.add_comm Y.1 k.1, Nat.add_assoc, Nat.add_comm Y.1 X.2]
 
+/-- For a near grid on at least three places, the boundary walk is alike the rim formed from the
+four forward side sums. The two backward sides are `turns_reverse`. -/
+theorem boundary_rim {N n : Nat} (hn : 3 ≤ n) (F : NearGrid N n) :
+    Same (boundaryTurns F) (rim (bottomTurns F) (rightTurns F) (leftTurns F) (topTurns F)) := by
+  have topBack := @turns_reverse n hn N (fun t => F.rule t N)
+    (fun t ht => F.nearFirst t N ht (Nat.le_refl _))
+  have leftBack := @turns_reverse n hn N (fun t => F.rule 0 t)
+    (fun t ht => F.nearSecond 0 t (Nat.zero_le _) ht)
+  exact (Integers.Same.refl _).add ((topBack.add leftBack).trans
+    (Integers.Same.of_eq (congrArg swap (plus_comm _ _))))
+
+/-- **The boundary walk is the sum of the cell turns.** For a near grid on at least three places,
+flat or not, the walk once round the boundary is alike the sum of all cell turns of its edge
+labels: `CircleAggregation.rectangle_turns` at the outcome's turns. -/
+theorem boundary_cell_sum {N n : Nat} (hn : 3 ≤ n) (F : NearGrid N n) :
+    Same (boundaryTurns F) (cellSum N N (cellTurn (hMove F) (vMove F))) := by
+  have rect := rectangle_turns (hMove F) (vMove F) N N
+  rw [rowSum_eq_at, rowSum_eq_at, colSum_eq, colSum_eq] at rect
+  exact (boundary_rim hn F).trans rect.symm
+
 /-- **The degree law: the boundary of flat cells turns zero times.** For a near grid into a cycle
 of at least three places whose cells are all flat, the walk once round the boundary turns zero
-times. The two backward sides are `turns_reverse`; the rest is `sides_same_of_flat`. -/
+times. The flat case of `boundary_cell_sum`: every cell turn is alike zero. -/
 theorem boundary_turns_zero_of_flat {N n : Nat} (three : 3 ≤ n) (F : NearGrid N n)
     (flat : CellsFlat F) : Same (boundaryTurns F) (0, 0) :=
-  have topBack : Same (turns n (fun t => F.rule (N - t) N) N) (swap (topTurns F)) :=
-    @turns_reverse n three N (fun t => F.rule t N) (fun t ht => F.nearFirst t N ht (Nat.le_refl N))
-  have leftBack : Same (turns n (fun t => F.rule 0 (N - t)) N) (swap (leftTurns F)) :=
-    @turns_reverse n three N (fun t => F.rule 0 t)
-      (fun t ht => F.nearSecond 0 t (Nat.zero_le N) ht)
-  have sides : Same (plus (bottomTurns F) (rightTurns F))
-      (plus (plus (topTurns F) (leftTurns F)) (0, 0)) :=
-    (sides_same_of_flat F flat).trans
-      (Integers.Same.of_eq ((plus_comm _ _).trans (plus_zero_right _).symm))
-  ((Integers.Same.refl _).add (topBack.add leftBack)).trans (loop_shift sides)
-
+  (boundary_cell_sum three F).trans (pairSum_zero N fun y hy =>
+    pairSum_zero N fun x hx => flat_iff_zero.mp flat x y hx hy)
 
 /-- **Every cell flat, or one found that is not.** For any near grid, a bounded search
 (`CausalGrowth.searchBelow`) gives either that every cell is flat or a cell that is not. -/

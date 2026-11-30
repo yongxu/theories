@@ -1,0 +1,412 @@
+{
+  "schema_version": 2,
+  "id": "a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle",
+  "title": {
+    "en": "Universal decoding for held, detecting regulators implies limited omniscience"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "statement": {
+    "en": "Total decoding for all held, detecting blankets with decidable regulator equality is equivalent to extending single-valued orbit readings on decidable-equality states into any world type, giving LPO. On optional natural numbers, extension into Booleans gives LLPO and into natural numbers gives LPO."
+  },
+  "laws": [
+    {
+      "en": "Given decidable state equality and an orbit-membership decision as data at every state, each reading w that agrees at equal iterates has a total decoder. At a visited state the decoder searches for a visiting step and returns w at that step. Elsewhere it returns w at step zero.",
+      "declarations": [
+        "Becoming.InternalModelSufficiency.orbitDecoder",
+        "Becoming.InternalModelSufficiency.orbitDecoder_reads",
+        "Becoming.Onward.search"
+      ]
+    },
+    {
+      "en": "Suppose that for every state type with decidable equality and every world type, each single-valued orbit reading has a total extension. This implies LPO and hence LLPO. For the stopping counter, a decoder that agrees at each iterate with its visited-state reading decides whether the stopped state is reached.",
+      "declarations": [
+        "Becoming.InternalModelSufficiency.OrbitExtensionAt",
+        "Becoming.InternalModelSufficiency.OrbitExtension",
+        "Becoming.InternalModelSufficiency.Visited",
+        "Becoming.InternalModelSufficiency.visit",
+        "Becoming.InternalModelSufficiency.membershipOfDecoder",
+        "Becoming.InternalModelSufficiency.Hit.step",
+        "Becoming.InternalModelSufficiency.Hit.counter_spec",
+        "Becoming.InternalModelSufficiency.Hit.visits_none_iff",
+        "Becoming.InternalModelSufficiency.lpo_of_orbit_extension",
+        "Becoming.InternalModelSufficiency.llpo_of_orbit_extension",
+        "Becoming.LPO",
+        "Becoming.LLPO"
+      ]
+    },
+    {
+      "en": "For Option Nat states, extension of every single-valued Nat reading implies LPO. In the hit-index reading a reached stop has the index of a true bit, so testing the bit at the decoder’s value settles existence. Extension of every single-valued Bool reading gives LLPO: for a sequence with at most one true bit, the parity reading at a reached stop determines a parity on which all bits are false.",
+      "declarations": [
+        "Becoming.InternalModelSufficiency.Hit.stopped_label",
+        "Becoming.InternalModelSufficiency.lpo_of_nat_orbit_extension",
+        "Becoming.InternalModelSufficiency.llpo_of_bool_orbit_extension"
+      ]
+    },
+    {
+      "en": "Every orbit on a state type with decidable equality has a detecting blanket with a start holding from step one. Its frozen reading relates ((), a) to e exactly when some iterate is a and its visit is e. Universal total decoding of held, detecting blankets with decidable regulator equality is equivalent to universal orbit extension for decidable-equality states and arbitrary worlds. Each implies LPO and LLPO.",
+      "declarations": [
+        "Becoming.InternalModelSufficiency.OrbitBlanket.advance",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.law",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.start",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.detects",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.course_at",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.held",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.frozen_reading_iff",
+        "Becoming.InternalModelSufficiency.HeldReadingExtension",
+        "Becoming.InternalModelSufficiency.held_extension_iff_orbit_extension",
+        "Becoming.InternalModelSufficiency.lpo_of_held_extension",
+        "Becoming.InternalModelSufficiency.llpo_of_held_extension",
+        "Becoming.InternalModel.FrozenReading",
+        "Becoming.InternalModel.world_of_frozen"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The core uses no axioms. Each implication assumes the extension or decoding principle on its stated types."
+    },
+    {
+      "en": "The universal orbit principle ranges over all state types in Type with decidable equality and all world types in Type. The fixed-pair principle takes the two types as given. Each reading must agree at equal iterates, and existence of its total extension is asserted in Prop."
+    },
+    {
+      "en": "For the decoder by search: membership in the orbit decided as data at every state."
+    },
+    {
+      "en": "For the blanket form: a blanketed law with decided equality on its internal and active parts, a course holding its sensed value from step 1, and a blanket whose course fixes the world's start."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "That LPO as a proposition gives the orbit principle: the decoder branches on membership decided as data, which a disjunction in Prop does not supply; this is neither derived nor refuted.",
+      "kind": "converse"
+    },
+    {
+      "en": "That extension of all Boolean readings on Option Nat states implies full LPO.",
+      "kind": "converse"
+    },
+    {
+      "en": "An equivalence of universal orbit extension with LPO, LLPO, or a classical choice principle.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "decidability"
+  ],
+  "validation_scope": {
+    "en": "The final guarded scratch build of the Init-only module reported 27 theorems, 41 audited declarations, no warnings and empty axiom reports. The independent AI reader gave a statement review and a confirmation review, then checked the final Nat-world revision while drafting the records. The receipt is for the module build. It does not certify a full core run, gate or human review."
+  },
+  "next_delta": {
+    "en": "Settle whether LPO gives the orbit principle, or calibrate the principle exactly, and whether Boolean worlds alone give LPO."
+  },
+  "correspondence": {
+    "en": "Reading [AI]. This is a calibration in the sense of constructive reverse mathematics (Bishop 1967, Bridges and Richman 1987, locators unverified). A listed, held, detecting regulator with decidable part equality admits a decoder by bounded search when its lists cover the required window. Requiring a total decoder for every held, detecting blanket with decidable regulator equality yields LPO through extension of single-valued orbit readings on decidable-equality state types, for all world types. In the stopping-counter construction, agreement at the visited states lets one value of the decoder settle whether a particular Boolean search succeeds. Equivalence with LPO is unresolved here."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean",
+  "aliases": [
+    "Universal decoding for held, detecting regulators implies limited omniscience",
+    "Becoming.InternalModelSufficiency.held_extension_iff_orbit_extension",
+    "Becoming.InternalModelSufficiency.lpo_of_orbit_extension",
+    "Becoming.InternalModelSufficiency.lpo_of_nat_orbit_extension",
+    "Becoming.InternalModelSufficiency.llpo_of_bool_orbit_extension"
+  ],
+  "dependencies": [
+    {
+      "id": "a-held-regulator-runs-by-itself-and-the-world-is-read-off-it",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The blanket principle uses FrozenReading. The implication from orbit extension uses world_of_frozen for single-valuedness. OrbitBlanket.frozen_reading_iff calls held_runs_frozen and OrbitBlanket.held, whose proof uses course_one_add."
+      },
+      "interface": {
+        "output": {
+          "en": "Under holding and detection, equal frozen iterates give equal world parts, so the world read through the frozen orbit is single-valued."
+        },
+        "input": {
+          "en": "The frozen orbit from step 1 as the orbit and the world at step 1 + k as the reading."
+        },
+        "conditions": {
+          "en": "Holding and detection."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean"
+      }
+    },
+    {
+      "id": "requisite-variety-and-the-held-regulator",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "OrbitBlanket.detects applies detects_of_apart and mark_apart to its comparison sensor. OrbitBlanket.course_at uses mark_self, and OrbitBlanket.held uses course_at."
+      },
+      "interface": {
+        "output": {
+          "en": "Where no column of the sensory step repeats at any sensed value, the blanket's course fixes the world's start."
+        },
+        "input": {
+          "en": "The orbit blanket's sensory step, mark of the visited state against the active part."
+        },
+        "conditions": {
+          "en": "Decided equality on the state type."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean"
+      }
+    },
+    {
+      "id": "where-a-run-goes-on",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Onward.search supplies a visiting step on a positive membership decision in orbitDecoder and a true index on proof of a hit in Hit.stopped_label."
+      },
+      "interface": {
+        "output": {
+          "en": "Given that some place passes a Boolean test, a place that passes, found by search through accessibility."
+        },
+        "input": {
+          "en": "The test of whether the k-th iterate is the queried state, or the Boolean sequence itself."
+        },
+        "conditions": {
+          "en": "A proof that some place passes."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean"
+      }
+    },
+    {
+      "id": "lifting-where-branching-is-finite",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Both universal LLPO corollaries apply LLPO.of_lpo to the corresponding conditional LPO theorem."
+      },
+      "interface": {
+        "output": {
+          "en": "LPO gives LLPO."
+        },
+        "input": {
+          "en": "LPO obtained by assuming OrbitExtension or HeldReadingExtension."
+        },
+        "conditions": {
+          "en": "The corresponding universal extension principle."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses",
+      "detail": {
+        "en": "For a held, detecting blanket with decidable regulator equality and both parts listed on its actual window, the listed decoder yields a model. This record asks what follows from total decoding for all held, detecting blankets with decidable regulator equality without a listing hypothesis."
+      }
+    },
+    {
+      "id": "the-last-change-of-a-run",
+      "detail": {
+        "en": "Another calibration at LPO, of settling; none of its laws is called."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean",
+      "role": "proof",
+      "sha256": "5555ffcfd1be2bd1f8b0a071fcfd94cd65f923267b996a17f71bc4cc55093529",
+      "declarations": [
+        "Becoming.InternalModelSufficiency.OrbitExtensionAt",
+        "Becoming.InternalModelSufficiency.OrbitExtension",
+        "Becoming.InternalModelSufficiency.Visited",
+        "Becoming.InternalModelSufficiency.visit",
+        "Becoming.InternalModelSufficiency.membershipOfDecoder",
+        "Becoming.InternalModelSufficiency.orbitDecoder",
+        "Becoming.InternalModelSufficiency.orbitDecoder_reads",
+        "Becoming.InternalModelSufficiency.Hit.step",
+        "Becoming.InternalModelSufficiency.Hit.counter_spec",
+        "Becoming.InternalModelSufficiency.Hit.visits_none_iff",
+        "Becoming.InternalModelSufficiency.Hit.stopped_label",
+        "Becoming.InternalModelSufficiency.llpo_of_bool_orbit_extension",
+        "Becoming.InternalModelSufficiency.lpo_of_nat_orbit_extension",
+        "Becoming.InternalModelSufficiency.lpo_of_orbit_extension",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.advance",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.law",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.start",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.detects",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.course_at",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.held",
+        "Becoming.InternalModelSufficiency.OrbitBlanket.frozen_reading_iff",
+        "Becoming.InternalModelSufficiency.HeldReadingExtension",
+        "Becoming.InternalModelSufficiency.held_extension_iff_orbit_extension",
+        "Becoming.InternalModelSufficiency.lpo_of_held_extension",
+        "Becoming.InternalModelSufficiency.llpo_of_orbit_extension",
+        "Becoming.InternalModelSufficiency.llpo_of_held_extension"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModel.lean",
+      "role": "proof",
+      "sha256": "7b8f9d1939aa89bad9bfc212a716bf3514b5cfc888908d0df5466fc4b84befa0",
+      "declarations": [
+        "Becoming.InternalModel.frozen",
+        "Becoming.InternalModel.course_one_add",
+        "Becoming.InternalModel.held_runs_frozen",
+        "Becoming.InternalModel.world_of_frozen",
+        "Becoming.InternalModel.FrozenReading"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean",
+      "role": "proof",
+      "sha256": "d7e1bbd5cf21f63f17b6eac1d69c72e8d1bd7a725609a0b2b93df8ba13499e90",
+      "declarations": [
+        "Becoming.RequisiteVariety.HeldAt",
+        "Becoming.RequisiteVariety.Detects",
+        "Becoming.RequisiteVariety.mark",
+        "Becoming.RequisiteVariety.mark_self",
+        "Becoming.RequisiteVariety.mark_apart",
+        "Becoming.RequisiteVariety.detects_of_apart"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
+      "role": "proof",
+      "sha256": "772cdae63f20f6ec5c42f84f090ebc4978083d4e00159e6aa9421d7b8a335458",
+      "declarations": [
+        "Becoming.Blanket.Blanketed",
+        "Becoming.Blanket.Parts",
+        "Becoming.Blanket.Blanketed.course"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Onward.lean",
+      "role": "proof",
+      "sha256": "09a666e8c005dff2d7f7de329cfc6db3fb13f7e894b748043e006269f99419a2",
+      "declarations": [
+        "Becoming.Onward.search"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Change.lean",
+      "role": "proof",
+      "sha256": "537e5f614427fbb047400d2dc901a1ead289724ad69d7fe1e803d5522e1248a9",
+      "declarations": [
+        "Becoming.LPO",
+        "Becoming.Clear.cases",
+        "Becoming.Clear.false_of_not",
+        "Becoming.Clear.not_both"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean",
+      "role": "proof",
+      "sha256": "bcd46cbecbd4173232cba5ba15f11f9b22acebb44f65561e459955e5f7f5129f",
+      "declarations": [
+        "Becoming.LLPO",
+        "Becoming.LLPO.of_lpo"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
+      "role": "proof",
+      "sha256": "3e88ad9f714b60ef56bdec298d89aa8b843c4d225f07993ee39f022af3016e05",
+      "declarations": [
+        "Becoming.Pulse.even",
+        "Becoming.Pulse.even_even",
+        "Becoming.Pulse.even_odd"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
+      "role": "proof",
+      "sha256": "9cbe2ac442a85f43a4f5208540bb543d427ae5bf311d3ac9d316100cbff85501",
+      "declarations": [
+        "Becoming.Law.orbit"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.InternalModelSufficiency",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModel.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.InternalModel",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RequisiteVariety",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Blanket.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Blanket",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Onward.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Onward",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Change.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Change",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Likeness",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Flow",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Recurrence",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. For row MP4 imp2, a GPT Astra implementer wrote the module against the frozen targets on row MP2's InternalModel. An independent Opus reader made eight findings in the statement review and two in the confirmation review. All were addressed. The reader checked the final Nat-world change while drafting the records, and the implementer independently checked the drafts against the final source."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/imp2/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

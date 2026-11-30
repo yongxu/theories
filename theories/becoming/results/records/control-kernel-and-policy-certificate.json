@@ -211,13 +211,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
       "role": "receipt",
-      "sha256": "a3e2c2b735245d33dc29f3584d3f4ac78854a9be368522086575f4e7a7dc7dd3",
+      "sha256": "f01b07af9678c2cbe81479563a2d62b7e3e1876b9bf649aaae82852d425aef14",
       "declarations": []
     }
   ],

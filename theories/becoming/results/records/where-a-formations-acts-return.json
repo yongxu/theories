@@ -181,7 +181,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
       "role": "proof",
-      "sha256": "84cd77901db85e0ddf96fe6ccda145851dd0544f720200bdffec6bc9cd07bc9a",
+      "sha256": "3c5088d5c3868c128700b86fd4cc6aa3364094b12a65c342d5e43db34a53b479",
       "declarations": [
         "Becoming.FiniteCycles.exists_returnsAlong",
         "Becoming.Flow.search"
@@ -200,7 +200,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
       "declarations": []
     },
     {

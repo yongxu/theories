@@ -26,15 +26,23 @@ grid is the discrete torus.
   exactly when it goes round a whole number of times (`closed_iff_turns_whole`). A closed walk with fewer steps than
   the cycle has places goes round zero times (`short_closed_turns_zero`). On at least three places
   a step back is the swapped turn (`move_reverse`); at two it is not (`move_reverse_fails_two`).
-* **Flat cells and a potential, for any labels.** For edge labels `h`, `v` on the grid, valued in
-  difference pairs, every cell is flat (`Flat`: right-then-up is alike up-then-right) exactly when
-  the labels are the differences of a potential on the grid (`flat_iff_potential`). Then, along
+* **Flat cells and a potential, for any labels.** For arbitrary difference-pair edge labels
+  on a rectangle, `green_identity` says bottom then right is alike left then top plus the sum
+  of the cell turns. For edge labels `h`, `v` on the grid, valued in difference pairs, every cell
+  is flat (`Flat`: right-then-up is alike up-then-right) exactly when the labels are the
+  differences of a potential on the grid (`flat_iff_potential`); the lemma under the potential,
+  `strip_same`, is the flat case of `green_identity` on a strip one column wide. Then, along
   any up-and-right lattice path inside the grid, the potential at the start plus the sum along the
   path is alike the potential at the end (`path_potential`), so two such paths with the same ends
   have alike sums (`path_independent`). The staircase sum is alike the row sum plus the column sum
   (`stair_same_row_then_column`), the case of `path_potential` at the staircase path. This
-  discrete Stokes step is stated once, over labels, so that other grids (a potential game's
-  four-cycle criterion) can be its cases.
+  discrete Stokes step is stated over labels, and other grids are its cases: a game of two
+  choosers on `0, …, N` with natural payoffs whose unit gains are flat on every cell has an exact
+  potential (`Equilibria.exact_of_flat`, through `flat_iff_potential`), and on a near grid into a
+  cycle of at least three places the walk round the boundary is alike the sum of the cell turns
+  (`GridFixedPoint.boundary_cell_sum`, through `rectangle_turns`). The flat square's rim law,
+  `flat_square_sides`, is `flat_rectangle_sides` on the square, and
+  `GridFixedPoint.boundary_same_of_flat` is a call of it.
 * **Turns add, without anonymity.** For a near rule on the torus whose cells are flat, the
   outcome's turns along the staircase are alike the first party's turns plus the second's
   (`stair_turns_same_row_add_column_of_flat`). Cells are flat on a cycle of at least five places
@@ -452,17 +460,180 @@ def Flat (N : Nat) (h v : Nat → Nat → Nat × Nat) : Prop :=
 def gridPotential (h v : Nat → Nat → Nat × Nat) (x y : Nat) : Nat × Nat :=
   plus (rowSum h 0 x) (colSum v x y)
 
+/-! ## Green’s identity on rectangular grids -/
+
+/-- Natural-number difference pairs used to label directed edges. -/
+abbrev Diff := Nat × Nat
+/-- Readings indexed by the two natural coordinates of the grid. -/
+abbrev GridLabels (α : Type) := Nat → Nat → α
+
+/-- Bottom then right, less left then top. -/
+def rim (b r l t : Diff) := plus (plus b r) (swap (plus l t))
+
+/-- The right-then-up sum less the up-then-right sum at the cell with lower-left corner (x, y). -/
+def cellTurn (h v : GridLabels Diff) (x y : Nat) :=
+  rim (h x y) (v (x + 1) y) (v x y) (h x (y + 1))
+
+/-- Following one difference pair and reversing an alike pair gives zero net turn. -/
+theorem loop_zero_of_same {p q : Diff} (h : Same p q) : Same (plus p (swap q)) (0, 0) := by
+  change p.1 + q.2 + 0 = 0 + (p.2 + q.1)
+  rw [Nat.zero_add, Nat.add_comm p.2 q.1]
+  exact h
+
+/-- A square grid with arbitrary edge labels is flat iff every in-bounds cell turn is alike zero. -/
+theorem flat_iff_zero {N : Nat} {h v : GridLabels Diff} :
+    Flat N h v ↔ ∀ x y, x < N → y < N → Same (cellTurn h v x y) (0, 0) :=
+  ⟨fun f x y hx hy => loop_zero_of_same (f x y hx hy),
+    fun f x y hx hy => same_of_loop (f x y hx hy)⟩
+
+/-- The core's natural-number total over indices strictly below the bound. -/
+def sumBelow (n : Nat) (f : Nat → Nat) := total (steps 0 n) f
+
+/-- Increasing the upper bound by one adds the natural-valued summand at the old bound. -/
+theorem sumBelow_succ (n : Nat) (f : Nat → Nat) :
+    sumBelow (n + 1) f = sumBelow n f + f n := by
+  unfold sumBelow
+  rw [total_steps_add f 0 n 1, Nat.zero_add]
+  rfl
+
+/-- The componentwise sum of the pairs at indices below n. -/
+def pairSum (n : Nat) (f : Nat → Diff) : Diff :=
+  (sumBelow n (fun i => (f i).1), sumBelow n (fun i => (f i).2))
+
+/-- Increasing the upper bound by one adds the difference pair at the old bound. -/
+theorem pairSum_succ (n : Nat) (f : Nat → Diff) :
+    pairSum (n + 1) f = plus (pairSum n f) (f n) :=
+  Prod.ext (sumBelow_succ n (fun i => (f i).1)) (sumBelow_succ n (fun i => (f i).2))
+
+/-- The sum over w columns in each of k rows, starting at the origin. -/
+def cellSum (w k : Nat) (f : GridLabels Diff) := pairSum k fun y => pairSum w fun x => f x y
+
+/-- The first two difference pairs in a right-associated sum may be exchanged. -/
+theorem plus_left_comm (a b c : Diff) : plus a (plus b c) = plus b (plus a c) :=
+  Prod.ext (Nat.add_left_comm _ _ _) (Nat.add_left_comm _ _ _)
+
+/-- A shared edge traversed in opposite directions contributes zero. -/
+theorem erase_edge (p e : Diff) : Same (plus p (plus e (swap e))) p := by
+  change p.1 + (e.1 + e.2) + p.2 = p.1 + (p.2 + (e.2 + e.1))
+  repeat rw [Nat.add_assoc]
+  rw [Nat.add_comm e.2 p.2, Nat.add_left_comm e.1 p.2, Nat.add_comm e.1 e.2]
+
+/-- Two side-by-side rims with the same vertical label on their shared edge sum to the outer rim. -/
+theorem glue_horizontal (a b c d e u v : Diff) :
+    Same (plus (rim a e c u) (rim b d e v)) (rim (plus a b) d c (plus u v)) := by
+  refine Integers.Same.trans ?_ (erase_edge _ e)
+  apply Integers.Same.of_eq
+  unfold rim
+  repeat rw [← swap_plus]
+  repeat rw [plus_assoc]
+  rw [plus_left_comm (swap u) b _,
+      plus_left_comm (swap c) b _,
+      plus_left_comm e b _,
+      plus_left_comm (swap u) d _,
+      plus_left_comm (swap c) d _,
+      plus_left_comm e d _,
+      plus_left_comm e (swap c) _,
+      plus_left_comm e (swap u) _,
+      plus_comm (swap e) (swap v),
+      plus_left_comm e (swap v) _]
+
+/-- Two stacked rims with the same horizontal label on their shared edge sum to the outer rim. -/
+theorem glue_vertical (a b c d e u v : Diff) :
+    Same (plus (rim a b c e) (rim e v u d)) (rim a (plus b v) (plus c u) d) := by
+  refine Integers.Same.trans ?_ (erase_edge _ e)
+  apply Integers.Same.of_eq
+  unfold rim
+  repeat rw [← swap_plus]
+  repeat rw [plus_assoc]
+  rw [plus_left_comm e v _,
+      plus_left_comm (swap e) v _,
+      plus_left_comm (swap c) v _,
+      plus_left_comm e (swap u) _,
+      plus_left_comm (swap e) (swap u) _,
+      plus_comm e (swap d),
+      plus_left_comm (swap e) (swap d) _,
+      plus_comm (swap e) e]
+
+/-- For arbitrary edge labels, the turns of the first w cells in row y sum to the rim of that strip. -/
+theorem strip_turns (h v : GridLabels Diff) (y : Nat) : ∀ w,
+    Same (pairSum w fun x => cellTurn h v x y)
+      (rim (rowSum h y w) (v w y) (v 0 y) (rowSum h (y + 1) w))
+  | 0 => by
+    change 0 + ((0 + (v 0 y).2) + ((v 0 y).1 + 0)) =
+      ((0 + (v 0 y).1) + ((v 0 y).2 + 0)) + 0
+    repeat rw [Nat.zero_add]
+    exact Nat.add_comm _ _
+  | w + 1 => by
+    rw [pairSum_succ]
+    exact ((strip_turns h v y w).add (Integers.Same.refl _)).trans (glue_horizontal _ _ _ _ _ _ _)
+
+/-- The sum of all cell turns is the oriented boundary of any rectangle. -/
+theorem rectangle_turns (h v : GridLabels Diff) (w : Nat) : ∀ k,
+    Same (cellSum w k (cellTurn h v))
+      (rim (rowSum h 0 w) (colSum v w k) (colSum v 0 k) (rowSum h k w))
+  | 0 => by
+    change 0 + (((rowSum h 0 w).2 + 0) + (0 + (rowSum h 0 w).1)) =
+      (((rowSum h 0 w).1 + 0) + (0 + (rowSum h 0 w).2)) + 0
+    repeat rw [Nat.zero_add]
+    exact Nat.add_comm _ _
+  | k + 1 => by
+    unfold cellSum
+    rw [pairSum_succ]
+    exact ((rectangle_turns h v w k).add (strip_turns h v k w)).trans (glue_vertical _ _ _ _ _ _ _)
+
+/-- For any rectangular grid with difference-pair edge labels, bottom then right represents
+the same difference as left then top plus all cell turns. -/
+theorem green_identity (h v : GridLabels Diff) (w k : Nat) :
+    Same (plus (rowSum h 0 w) (colSum v w k))
+      (plus (plus (colSum v 0 k) (rowSum h k w)) (cellSum w k (cellTurn h v))) := by
+  let p := plus (rowSum h 0 w) (colSum v w k)
+  let q := plus (colSum v 0 k) (rowSum h k w)
+  have reorder := plus_left_comm p q (swap q)
+  exact ((erase_edge p q).symm.trans (Integers.Same.of_eq reorder)).trans
+    ((Integers.Same.refl q).add (rectangle_turns h v w k).symm)
+
+/-- If every pair below n is alike zero, the sum below n is alike zero. -/
+theorem pairSum_zero {f : Nat → Diff} : ∀ n, (∀ i, i < n → Same (f i) (0, 0)) →
+    Same (pairSum n f) (0, 0)
+  | 0, _ => rfl
+  | n + 1, hz => by
+    rw [pairSum_succ]
+    exact (pairSum_zero n (fun i hi => hz i (Nat.lt_succ_of_lt hi))).add
+      (hz n (Nat.lt_succ_self _))
+
+/-- If right then up is alike up then right on every cell of a rectangle, its bottom and
+right sides sum to the same difference as its left and top sides. -/
+theorem flat_rectangle_sides {w k : Nat} {h v : GridLabels Diff}
+    (flat : ∀ i j, i < w → j < k →
+      Same (plus (h i j) (v (i + 1) j)) (plus (v i j) (h i (j + 1)))) :
+    Same (plus (rowSum h 0 w) (colSum v w k)) (plus (colSum v 0 k) (rowSum h k w)) :=
+  (green_identity h v w k).trans ((Integers.Same.refl _).add
+    (pairSum_zero k fun j hj => pairSum_zero w fun i hi => loop_zero_of_same (flat i j hi hj)))
+
+/-- If every cell of a square grid is flat for the given edge labels, bottom then right
+and left then top have alike sums. -/
+theorem flat_square_sides {N : Nat} {h v : GridLabels Diff} (flat : Flat N h v) :
+    Same (plus (rowSum h 0 N) (colSum v N N)) (plus (colSum v 0 N) (rowSum h N N)) :=
+  flat_rectangle_sides flat
+
+/-- Shifting the horizontal origin by x reads column i as column x + i at every height. -/
+theorem colSum_shift (v : GridLabels Diff) (x i : Nat) : ∀ k,
+    colSum (fun j => v (x + j)) i k = colSum v (x + i) k
+  | 0 => rfl
+  | k + 1 => congrArg (fun s => plus s (v (x + i) k)) (colSum_shift v x i k)
+
 theorem strip_same {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v) {x : Nat}
     (hx : x < N) :
     ∀ y, y ≤ N → Same (plus (colSum v x y) (h x y)) (plus (h x 0) (colSum v (x + 1) y))
-  | 0, _ => Integers.Same.of_eq (plus_comm _ _)
-  | y + 1, le =>
-    (Integers.Same.of_eq (plus_assoc (colSum v x y) (v x y) (h x (y + 1)))).trans
-      (((Integers.Same.refl (colSum v x y)).add (flat x y hx le).symm).trans
-        ((Integers.Same.of_eq (plus_assoc (colSum v x y) (h x y) (v (x + 1) y)).symm).trans
-          (((strip_same flat hx y (Nat.le_of_succ_le le)).add
-              (Integers.Same.refl (v (x + 1) y))).trans
-            (Integers.Same.of_eq (plus_assoc (h x 0) (colSum v (x + 1) y) (v (x + 1) y))))))
+  | y, hy => by
+    have sides := flat_rectangle_sides (w := 1) (k := y)
+      (h := fun i => h (x + i)) (v := fun i => v (x + i)) (fun i j hi hj => by
+        have ei : i = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hi)
+        subst i
+        exact flat x j hx (Nat.lt_of_lt_of_le hj hy))
+    change Same (plus (plus (0, 0) (h x 0)) _) (plus _ (plus (0, 0) (h x y))) at sides
+    rw [plus_zero_left, plus_zero_left, colSum_shift, colSum_shift] at sides
+    exact sides.symm
 
 /-- **Flat cells give a potential: its first differences.** On flat cells, the potential at
 `(x, y)` plus the label `h x y` is alike the potential at `(x + 1, y)`. -/

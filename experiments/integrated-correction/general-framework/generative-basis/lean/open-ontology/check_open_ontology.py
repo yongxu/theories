@@ -82,7 +82,7 @@ TAMPER_SCRIPT = PACKAGE_DIR / "test_open_ontology_tampers.py"
 REPO_ROOT = LEAN_ROOT.parents[4]
 FOUNDATION_FREEZE_FILE = REPO_ROOT / "_process" / "FOUNDATION-FREEZE-v1.json"
 FROZEN_CORE_RECEIPT = BECOMING_DIR / "becoming-verification.json"
-EXPECTED_FROZEN_CORE_RECEIPT_SHA256 = "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f"
+EXPECTED_FROZEN_CORE_RECEIPT_SHA256 = "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba"
 
 EXTERNAL_ROOTS = frozenset({"Init", "Std", "Lean", "Mathlib"})
 STANDARD_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})

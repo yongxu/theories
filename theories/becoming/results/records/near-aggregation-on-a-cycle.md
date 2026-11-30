@@ -78,8 +78,9 @@ Topological social choice. Chichilnisky ('Social choice and the topology of spac
 - related, not a proved adapter: [gluing-under-parity](gluing-under-parity.md). Gluing.Cycle.telescope counts the parities along the path 0, …, n as those of its two ends, the step by which a cycle of equal-or-differ relations with an odd number of differ relations contradicts, a gluing obstruction; the turns here count the rounds a near walk makes on a cycle. Joined by telling, not by proof term.
 - related, not a proved adapter: [readings-within-what-they-read](readings-within-what-they-read.md). Its law names the parity atom as Diagonal.two_ne_odd, a restatement of the kernel's Kernel.FiniteCounting.two_ne_odd; the odd law here calls the kernel's form directly.
 - related, not a proved adapter: [arrow-aggregation](arrow-aggregation.md). Arrow's theorem for weak orders, another obstruction to aggregation treating voters alike, reached by decisive coalitions rather than by turns. No proof-term join.
+- related, not a proved adapter: [a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns](a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns.md). For difference-pair labels flat on the N-square, x < N and y ≤ N, strip_same uses the one-column flat case of Green’s identity. The proofs of the rightward potential difference and, through it, the flat-to-potential direction and the in-bounds path law reach this strip.
 
-**Used by:** [a-grid-map-nearly-fixes-some-point](a-grid-map-nearly-fixes-some-point.md)
+**Used by:** [a-grid-map-nearly-fixes-some-point](a-grid-map-nearly-fixes-some-point.md) · [a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns](a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns.md) · [tricolored-triangles-count-the-boundary-rounds-on-three-places](tricolored-triangles-count-the-boundary-rounds-on-three-places.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -98,6 +99,7 @@ Aliases: `topological social choice, finite two-party form`, `discrete lifting l
 - draft; status set to recorded-checked with the core receipt at landing
 - 30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/chichilnisky/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written.
 - 30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently).
+- 30 November 2026 (row MP4, at row MP's owner's yes): Green's identity for a grid rectangle went into CircleAggregation as 22 declarations before strip_same, which is now a call of its flat case on a strip one column wide; every earlier statement of the module is unchanged. This record gains the identity's record as related. Nothing else in the record changed. AI-written.
 
 </details>
 

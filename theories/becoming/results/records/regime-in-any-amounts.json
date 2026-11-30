@@ -260,7 +260,7 @@
         "Becoming.RegimeMargin.Drawn.whole",
         "Becoming.RegimeMargin.Drawn.whole_run"
       ],
-      "sha256": "3e17a59141cc40d393186a41dd79c790736d1e3dc0ab9316a2d8596f1d74335c"
+      "sha256": "6282ca8176071e7ede6eefb26b8e36cde9d21cb439c9e237cd84509a052008ad"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean",
@@ -357,13 +357,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/regime/regime-reals-verification.json",
       "role": "receipt",
-      "sha256": "c56bfb950cc06ac1e362c0aa96bf847c12dab63784dd011b1eaa9be1bd3e6ef8",
+      "sha256": "978487113aa07369344098c6abeedae63282138b0abf66eb2b5ace1d1182e569",
       "declarations": []
     }
   ],

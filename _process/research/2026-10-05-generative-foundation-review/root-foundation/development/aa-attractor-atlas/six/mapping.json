@@ -50820,7 +50820,7 @@
     ],
     "takes_unbound": {}
   },
-  "QuantumOperatorLayer.three_layer_operator_synthesis": {
+  "QuantumOperatorLayer.chi2_data_processing": {
     "family": "H",
     "source": "source text",
     "binders": [],
@@ -50926,15 +50926,6 @@
       "qol-finite-type1-posdef": "definition"
     }
   },
-  "UniversalKernel.universalKernel_root_conjunction": {
-    "family": "H",
-    "source": "source text",
-    "binders": [],
-    "takes_unbound": {
-      "uk-tier0b-typed-metric-and-contractive-tube": "definition",
-      "qol-finite-type1-posdef": "definition"
-    }
-  },
   "GenerativeViability.inductiveRenewSafe_gives_certificate": {
     "family": "B",
     "source": "source text",
@@ -51011,7 +51002,7 @@
       "oo-open-morphism-anchor-and-condensation": "definition"
     }
   },
-  "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction": {
+  "OpenOntology.headroom_handoff_derives_kernel": {
     "family": "B",
     "source": "source text",
     "binders": [],
@@ -51063,7 +51054,7 @@
       "ce-open-concern-pullback-and-condensation": "definition"
     }
   },
-  "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction": {
+  "OpenConcern.openConcernChain_preserves_concern_and_kernel": {
     "family": "B",
     "source": "source text",
     "binders": [],

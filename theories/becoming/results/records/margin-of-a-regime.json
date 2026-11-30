@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T10:15:04+00:00",
+  "reviewed_at_utc": "2026-11-30T12:29:52+00:00",
   "statement": {
     "en": "Under a standing draw and each law's premises, the point of no return, the draw above the least level whose giving meets it, is exact up to a top the step keeps, more than the draw above the need where giving there falls short, and rises with the draw, superadditively for joint draws, up to one.",
     "zh": "在常设汲取下且各律前提成立时，不可回返点即所给满足汲取的最低水平加上汲取，在步所保持之上限内确切；在需求处所给不足汲取时高出需求不止一份汲取；随汲取升高，联合汲取下其升高在一单位之内超可加。"
@@ -279,10 +279,9 @@
         "Becoming.RegimeMargin.step",
         "Becoming.RegimeMargin.Adjusted.step_below",
         "Becoming.RegimeMargin.step_falls_by",
-        "Becoming.RegimeMargin.step_ge",
         "Becoming.RegimeMargin.Adjusted.step_holds"
       ],
-      "sha256": "3e17a59141cc40d393186a41dd79c790736d1e3dc0ab9316a2d8596f1d74335c"
+      "sha256": "6282ca8176071e7ede6eefb26b8e36cde9d21cb439c9e237cd84509a052008ad"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
@@ -307,7 +306,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
       "declarations": []
     }
   ],
@@ -395,6 +394,10 @@
     {
       "en": "30 November 2026 (UTC). Row MP3: RegimeMargin.orbit_ge, which no proof called after row MP's fold, is deleted. not_before has been proved, since that fold, as the case Y = 0 of regime_not_before, through the speed limit falls_at_most; the band's law now says so and names both, and no longer lists step_ge, which none of its proofs uses. No kept statement changes; the proofs are rebound at the next core run. AI-written.",
       "zh": "2026年11月30日（UTC）。行 MP3：行 MP 折入后无证明调用的 RegimeMargin.orbit_ge 删去。自那次折入起，not_before 已作为 regime_not_before 在 Y = 0 的情形证明，经速度之限 falls_at_most；区间之律今如是说并列出二者，不再列其证明皆不用的 step_ge。保留的陈述不变；证明在下一次核心运行重新绑定。AI 撰写。"
+    },
+    {
+      "en": "30 November 2026 (UTC). RegimeMargin.step_ge is deleted: its only caller was orbit_ge, deleted by row MP3, and no law of this record states it (row MP5). AI-written.",
+      "zh": "2026年11月30日（UTC）。删去 RegimeMargin.step_ge：其唯一调用者 orbit_ge 已由行 MP3 删去，本记录无一律陈述它（行 MP5）。AI 撰写。"
     }
   ]
 }

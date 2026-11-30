@@ -114,12 +114,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f"
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/hedge-verification.json",
       "role": "receipt",
-      "sha256": "d70b679239aff6abe7819e3a48fc49690c74aa5a9a015c63cfc7c90a3c35b427"
+      "sha256": "cdf218d326227ed2ee8c5c28738eb1a3a4c146a64ee5a270cdd30f00a43bb544"
     },
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",

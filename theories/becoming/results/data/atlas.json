@@ -68413,8 +68413,6 @@
     "ObservationalFidelity.sequential_kernel_tv_bound",
     "ObservationalFidelity.tvDist_prodDist_le",
     "ObservationalFidelity.independent_tensor_tv_bound",
-    "ObservationalFidelity.three_regime_error_contrast",
-    "ObservationalFidelity.three_regime_kernel_contrast",
     "ObservationalFidelity.rowDefect",
     "ObservationalFidelity.optimal_floor_le_rowDefect",
     "ObservationalFidelity.tvDist_pushKernel_dobrushin",
@@ -68601,8 +68599,6 @@
       "ObservationalFidelity.sequential_kernel_tv_bound",
       "ObservationalFidelity.tvDist_prodDist_le",
       "ObservationalFidelity.independent_tensor_tv_bound",
-      "ObservationalFidelity.three_regime_error_contrast",
-      "ObservationalFidelity.three_regime_kernel_contrast",
       "ObservationalFidelity.rowDefect",
       "ObservationalFidelity.optimal_floor_le_rowDefect",
       "ObservationalFidelity.tvDist_pushKernel_dobrushin",
@@ -73974,14 +73970,12 @@
     "QuantumOperatorLayer.widening_subalgebra_heals_blindness",
     "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
     "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two",
-    "QuantumOperatorLayer.three_layer_blindness_separation",
     "QuantumOperatorLayer.petz_is_cptp",
     "QuantumOperatorLayer.barnum_knill_petz_bound",
     "QuantumOperatorLayer.chi2_data_processing",
     "QuantumOperatorLayer.traceNorm_sq_le_chi2",
     "QuantumOperatorLayer.diagState_traceDist_eq_tvDist",
-    "QuantumOperatorLayer.petz_specializes_to_bayes_any",
-    "QuantumOperatorLayer.three_layer_operator_synthesis"
+    "QuantumOperatorLayer.petz_specializes_to_bayes_any"
    ],
    "base": "periphery",
    "hypotheses": [
@@ -74085,7 +74079,7 @@
      ]
     },
     {
-     "law": "QuantumOperatorLayer.three_layer_operator_synthesis",
+     "law": "QuantumOperatorLayer.chi2_data_processing",
      "takes": [
       "qol-finite-type1-posdef"
      ]
@@ -74112,14 +74106,12 @@
       "QuantumOperatorLayer.widening_subalgebra_heals_blindness",
       "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
       "QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two",
-      "QuantumOperatorLayer.three_layer_blindness_separation",
       "QuantumOperatorLayer.petz_is_cptp",
       "QuantumOperatorLayer.barnum_knill_petz_bound",
       "QuantumOperatorLayer.chi2_data_processing",
       "QuantumOperatorLayer.traceNorm_sq_le_chi2",
       "QuantumOperatorLayer.diagState_traceDist_eq_tvDist",
-      "QuantumOperatorLayer.petz_specializes_to_bayes_any",
-      "QuantumOperatorLayer.three_layer_operator_synthesis"
+      "QuantumOperatorLayer.petz_specializes_to_bayes_any"
      ]
     },
     "no_row": {
@@ -75141,8 +75133,7 @@
     "UniversalKernel.l3_full_quantum_violates_bell_local",
     "UniversalKernel.l3_no_universal_quantum_cloning",
     "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
-    "UniversalKernel.l3_mixDensity_contractive",
-    "UniversalKernel.universalKernel_root_conjunction"
+    "UniversalKernel.l3_mixDensity_contractive"
    ],
    "base": "periphery",
    "hypotheses": [
@@ -75252,13 +75243,6 @@
       "uk-tier0b-typed-metric-and-contractive-tube",
       "qol-finite-type1-posdef"
      ]
-    },
-    {
-     "law": "UniversalKernel.universalKernel_root_conjunction",
-     "takes": [
-      "uk-tier0b-typed-metric-and-contractive-tube",
-      "qol-finite-type1-posdef"
-     ]
     }
    ],
    "uses_between_proofs": {
@@ -75296,8 +75280,7 @@
       "UniversalKernel.l3_full_quantum_violates_bell_local",
       "UniversalKernel.l3_no_universal_quantum_cloning",
       "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
-      "UniversalKernel.l3_mixDensity_contractive",
-      "UniversalKernel.universalKernel_root_conjunction"
+      "UniversalKernel.l3_mixDensity_contractive"
      ]
     },
     "no_row": {
@@ -75452,7 +75435,6 @@
     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-    "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold",
     "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
    ],
    "base": "any type",
@@ -75521,7 +75503,6 @@
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-      "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold",
       "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
      ]
     },
@@ -75556,8 +75537,7 @@
     "Becoming.EvaluativeIndependence.coupled_orbit_invariant_beyond_obs",
     "Becoming.EvaluativeIndependence.feedback_support_exceeds_narrow",
     "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
-    "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis",
-    "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
+    "Becoming.EvaluativeBridge.evaluative_independence_spine_synthesis"
    ],
    "base": "any type",
    "hypotheses": [
@@ -75629,9 +75609,7 @@
     "not_read": {
      "theorems_of_the_receipt_without_row": [],
      "receipt_declarations_not_theorems": [],
-     "not_in_the_receipt_as_written": [
-      "QuantumOperatorLayer.three_layer_evaluative_independence_synthesis"
-     ]
+     "not_in_the_receipt_as_written": []
     },
     "no_row": {
      "in_modules_behind": [],
@@ -75692,7 +75670,6 @@
     "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
     "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
     "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
-    "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
     "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
     "GenerativeViability.bidirectional_material_attentional_coupling",
     "GenerativeViability.scale_inhibitory_hold_widens_headroom",
@@ -75776,7 +75753,7 @@
      ]
     },
     {
-     "law": "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
+     "law": "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
      "takes": [
       "card-discrete-steps",
       "cf-inhibitory-hold-and-tension-refinement"
@@ -75826,7 +75803,6 @@
       "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
       "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
       "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
-      "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
       "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
       "GenerativeViability.bidirectional_material_attentional_coupling",
       "GenerativeViability.scale_inhibitory_hold_widens_headroom",
@@ -75873,8 +75849,7 @@
     "GenerativeViability.unguarded_field_predator_drain_wall",
     "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
     "GenerativeViability.nonPossessiveSupport_evaluative_firewall",
-    "GenerativeViability.three_class_mean_increment_identity_and_threshold",
-    "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+    "GenerativeViability.three_class_mean_increment_identity_and_threshold"
    ],
    "base": "any type",
    "hypotheses": [
@@ -75950,7 +75925,7 @@
      ]
     },
     {
-     "law": "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses",
+     "law": "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue",
      "takes": [
       "card-discrete-steps",
       "lf-two-sided-care-cone-and-symmetric-field-gate"
@@ -75979,8 +75954,7 @@
       "GenerativeViability.unguarded_field_predator_drain_wall",
       "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
       "GenerativeViability.nonPossessiveSupport_evaluative_firewall",
-      "GenerativeViability.three_class_mean_increment_identity_and_threshold",
-      "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+      "GenerativeViability.three_class_mean_increment_identity_and_threshold"
      ]
     },
     "no_row": {
@@ -76030,8 +76004,7 @@
     "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
     "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
     "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
-    "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
-    "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
+    "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall"
    ],
    "base": "any type",
    "hypotheses": [
@@ -76105,7 +76078,7 @@
      ]
     },
     {
-     "law": "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction",
+     "law": "OpenOntology.headroom_handoff_derives_kernel",
      "takes": [
       "card-discrete-steps",
       "oo-open-morphism-anchor-and-condensation"
@@ -76143,8 +76116,7 @@
       "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
       "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
       "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
-      "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
-      "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
+      "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall"
      ]
     },
     "no_row": {
@@ -76194,8 +76166,7 @@
     "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
     "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
     "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
-    "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall",
-    "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction"
+    "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall"
    ],
    "base": "any type",
    "hypotheses": [
@@ -76269,7 +76240,7 @@
      ]
     },
     {
-     "law": "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction",
+     "law": "OpenConcern.openConcernChain_preserves_concern_and_kernel",
      "takes": [
       "card-discrete-steps",
       "ce-open-concern-pullback-and-condensation"
@@ -76307,8 +76278,7 @@
       "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
       "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
       "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
-      "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall",
-      "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction"
+      "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall"
      ]
     },
     "no_row": {
@@ -114535,7 +114505,7 @@
     "QuantumOperatorLayer.typeI_center_eq_span_centralProj",
     "QuantumOperatorLayer.bell_local_marginals_blind_and_global_orthogonal",
     "QuantumOperatorLayer.barnum_knill_petz_bound",
-    "QuantumOperatorLayer.three_layer_operator_synthesis"
+    "QuantumOperatorLayer.chi2_data_processing"
    ],
    "holds_in": [],
    "fails_in": [],
@@ -114683,8 +114653,7 @@
    "kind": "hypothesis of a law",
    "lean": [
     "UniversalKernel.ContractiveTube.certifies_kernel",
-    "UniversalKernel.l3_commutant_drain_viability_split",
-    "UniversalKernel.universalKernel_root_conjunction"
+    "UniversalKernel.l3_commutant_drain_viability_split"
    ],
    "holds_in": [],
    "fails_in": [],
@@ -114756,7 +114725,6 @@
     "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
     "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-    "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
     "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
     "GenerativeViability.bidirectional_material_attentional_coupling",
     "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
@@ -114791,7 +114759,7 @@
     "GenerativeViability.assimilation_collapses_while_plurality_survives",
     "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
     "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-    "GenerativeViability.nonPossessiveSupport_cross_layer_witnesses"
+    "GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue"
    ],
    "holds_in": [
     "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
@@ -114826,8 +114794,7 @@
     "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
     "OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold",
     "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
-    "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
-    "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
+    "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall"
    ],
    "holds_in": [
     "OpenOntology.openKeptNonSealingObsGrow_towerStep",
@@ -114865,7 +114832,7 @@
     "OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint",
     "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
     "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
-    "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction"
+    "OpenConcern.openConcernChain_preserves_concern_and_kernel"
    ],
    "holds_in": [
     "OpenConcern.concernKeptNonSealingEntitiesGrow_towerStep",
@@ -210793,7 +210760,7 @@
     "en": "At rate one the law undecides: the identity is bounded and a shear carries 1 + n, both rate one. Stated in any normed ring. In whole-number factors nothing lies between closing at once and keeping, so decay below one belongs to the periphery's damping."
    },
    "source_adds": {
-    "en": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law and no chance of extinction is stated; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. That a web's rate is its spectral radius is cited from Gelfand's formula, and shown for nonnegative webs with a positive eigenvector, every positive or primitive one among them."
+    "en": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law. A chance of surviving is stated for the binary tree whose links are kept independently with natural weights p and q, 0 < p + q, as a share of weighted configurations: the share joined to depth n keeps a positive floor at every depth exactly where kept outweighs dropped (tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped), and where dropped outweighs kept it falls at the mean rate 2p/(p+q) per depth, up to constants (tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants). The limit over depth, the extinction probability itself, is not stated, and no general branching process is; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. That a web's rate is its spectral radius is cited from Gelfand's formula, and shown for nonnegative webs with a positive eigenvector, every positive or primitive one among them."
    },
    "absence": null,
    "same_as": null,
@@ -212223,7 +212190,7 @@
    "relation": "divergence",
    "agreement_of": null,
    "reading": {
-    "en": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly at the steps that cannot be undone, exactly when no returning configuration takes such a step. At a resolution ε the separation is proved as well (mutual-reach-told-apart-at-a-resolution): on listed configurations, with equality and steps decided, a reading is equal exactly where configurations reach each other, and, with the scale's order decided, it holds for the process stepping from x to anything within ε of its image, d(T x, y) ≤ ε, at every ε; what returns at a coarse ε need not return at a finer one. It is not Conley's theorem: chains use ≤ ε, not < ε, and there is no compact space and no passage ε → 0."
+    "en": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. Counting on draws 0 and merges nothing, so a course escaping to infinity can be drawn in this sense. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations with equality and steps decided, a process has a nonincreasing reading that falls exactly at steps that cannot be undone and is zero exactly at returning configurations iff no returning configuration takes a step that cannot be undone. At a resolution ε the separation is proved as well (mutual-reach-told-apart-at-a-resolution): on listed configurations, with equality and steps decided, a reading is equal exactly where configurations reach each other, and, with the scale's order decided, it holds for the process stepping from x to anything within ε of its image, d(T x, y) ≤ ε, at every ε; what returns at a coarse ε need not return at a finer one. For a law on a covering list, assume a decided total scale preorder with a positive value, d(x,x) = 0 and d(x,y) ≤ 0 → x = y. One positive resolution isolates the points. Its strict code agrees with the law’s code on that list, falls along the law exactly off the returning set, and is equal at two points exactly when they reach one another by strict chains at every positive resolution (strict-chain-recurrence-is-return-on-listed-configurations). Return by strict chains at every positive resolution is law return. MP2’s three-point line shows the failure of the corresponding assertion for closed chains. The continuous Lyapunov function on a compact metric space remains outside these results."
    },
    "targets": [
     {
@@ -212274,6 +212241,19 @@
      "role": "carries",
      "standing": {
       "record": "mutual-reach-told-apart-at-a-resolution",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "strict-chain-recurrence-is-return-on-listed-configurations",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-strict-chain-recurrence-is-return-on-listed-configurations",
+     "says": {
+      "en": "For a law on a covering list with a decided total scale preorder having a positive value, zero diagonal and d(x,y) ≤ 0 → x = y, 'the chain-recurrent set is the returning set'. The code at a positive isolating resolution falls along the law exactly off this set and separates mutual strict reach at every positive resolution."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "strict-chain-recurrence-is-return-on-listed-configurations",
       "status": "recorded-checked",
       "kind": "theorem"
      }
@@ -219757,19 +219737,19 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "c648b35a9a984a2a39fa4c7609886d299adaa7a7",
-   "core_run": "20261130T120342.900379Z"
+   "commit": "ebf9865b581806a738c8565adb547af10a16364d",
+   "core_run": "20261130T132923.632938Z"
   },
-  "core_sources_sha256": "6268b319248eba4604f86a5c3a9bfae2bd1a313203d957a8fd9ad90a69bdc461",
+  "core_sources_sha256": "84b30b40d74c44fef92b16c340d01b6690d1a880dacbc65a4a6a022ee66781e2",
   "counts": {
-   "modules": 553,
-   "theorems": 26783,
-   "uses_without_row": 112
+   "modules": 559,
+   "theorems": 26943,
+   "uses_without_row": 113
   },
   "counted": {
-   "modules": 553,
-   "theorems": 26783,
-   "uses_without_row": 112
+   "modules": 559,
+   "theorems": 26943,
+   "uses_without_row": 113
   },
   "binds_receipt": true,
   "modules_behind": []

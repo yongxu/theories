@@ -291,7 +291,7 @@ SPEC = {
         'bridge_note': 'downstream imports only — 0-axiom core stays isolated',
         'l1b_head': 'TIER B  ·  CORE KERNEL II & 26-MODULE STACK (24 Mathlib incl. OperationalSpace, OpenOntology, Synthesis & Concern + 2 legacy)',
         'periph_leaf_title': 'Core II OperationalSpace (#24) · OpenOntology (#23) · Synthesis (#25) · Concern (#26)',
-        'periph_leaf_sub': 'Base-Norm DPI · DV/Willems · Open Ontology · 7 Pillars · Open Concern (L1–L3) · cross-layer conjunction',
+        'periph_leaf_sub': 'Base-Norm DPI · DV/Willems · Open Ontology · 7 Pillars · Open Concern (L1–L3)',
         'periph_boxes': [
             ('ObservationalFidelity', 'TV floor, Dobrushin, 0-TV split'),
             ('SurvivalDistinguishability', 'All mode words <= |S|-1'),

@@ -29,7 +29,7 @@
 ## Does not show
 
 - The code number's bit length is one measure of a code's size among others; that K equals the classical plain complexity up to an additive constant is a reading by the usual argument, not proved.
-- The bound under word' is linear in the bit length of the certifier's code number with factor four, not that bit length plus a constant.
+- The bound under word' is linear in the bit length of the certifier's code number with factor four, not that bit length plus a constant. In part in the record partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing: among Mathlib's partial recursive codes some member is universal under the length-first pairing word'' as well, and a code s sound for it outputs nothing at any n with size n + size s + 2·size(size s) + 1 ≤ n, its bit length plus logarithmic terms.
 - That K is not computable, prefix-free complexity, the halting probability, and the incompleteness of a formal theory, which needs its theorems enumerated by a member, are not stated.
 - That the core's size equals Mathlib's Nat.size is not proved.
 
@@ -45,7 +45,7 @@ Canonical source: [KolmogorovCodes.lean](../../../../experiments/integrated-corr
 <a id="next--下一步"></a>
 ## Next
 
-Land the file in the periphery under a checker with Mathlib's Computability built; then a formal theory whose theorems a member enumerates, giving the limit as the incompleteness of that theory.
+A formal theory whose theorems a member enumerates, giving the limit as the incompleteness of that theory.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -62,6 +62,8 @@ Kleene's enumeration of the partial recursive functions with a universal functio
   - Input: The family of partial recursive codes run with fuel, and the universal member under word or word' built here.
   - Preserved conditions: Fuel monotonicity (Code.evaln_mono); soundness of s with respect to K under that universal member. [KolmogorovCodes.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean)
 - related, not a proved adapter: [short-descriptions-by-counting](short-descriptions-by-counting.md). That record states no Berry or Chaitin limit; ShortDescriptions' module note names as the missing premise a decoder universal for the system's own runs with logarithmic overhead. exists_universal_word' gives one for Mathlib's codes, with overhead 2·size e + 1 in the bit length of the code number.
+
+**Used by:** [partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing](partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -84,6 +86,7 @@ Aliases: —
 - draft; status set to recorded-checked with the periphery receipt at landing
 - 30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/complexity/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written.
 - 30 November 2026 (train TR-30E, at the integrator's ask): the statement and the validation scope shortened to the record check's limit by a plain cut; no claim changed. AI-written.
+- 30 November 2026 (row MP4): the not-shown item on the bound's shape now says that KolmogorovPairing states the limit under the length-first pairing (record partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing). The file's landing under its checker, named in the next step, was done by train TR-30E. Nothing else in the record changed. AI-written.
 
 </details>
 

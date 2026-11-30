@@ -75,6 +75,11 @@ gap over spread, against the spread of `x / v`).
 of the peripheral spectrum); the second eigenvalue's exact modulus (the gap above is a bound, not
 the ratio of the two largest moduli); algebraic simplicity as a statement about the characteristic
 polynomial (what is proved is that the generalized eigenspace at `ρ` is the line through `v`).
+
+*Since proved, in `Representation.PerronPrimitive`.* For a nonnegative matrix with a positive
+power: the ratios of the whole sequence settle to `(w ⬝ᵥ x) / (w ⬝ᵥ v)`, for positive right and
+left eigenvectors `v`, `w` at one eigenvalue (`primitive_settles`), and every complex vector killed
+by a power of `M - ρ` is a multiple of `v` (`primitive_generalized`).
 -/
 
 open Matrix Filter Topology

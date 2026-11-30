@@ -1,0 +1,385 @@
+{
+  "status": "passed",
+  "utc": "20261130T123001.844874Z",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
+  "architecture_layer": "bridges-domain",
+  "package": "BecomingBridges",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261130T123001.844874Z",
+  "bridge_module": "LinearInternalModel",
+  "compile_order": [
+    "LinearInternalModel"
+  ],
+  "source_paths": {
+    "LinearInternalModel": "internal-model/LinearInternalModel.lean"
+  },
+  "source_sha256": {
+    "LinearInternalModel": "8ed265c12aa15edc56a5bb516c2cfecbb3a00fa1be7171963872a2c745b5e7ca"
+  },
+  "checker_sha256": {
+    "check_linear_internal_model.py": "83df0c817b882f7d1d0d88074131456a6b84a701b4413a8d444764ce759abfb9",
+    "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
+    "check_becoming.py": "62af0d24fb43b57f658904f8e36809e004b963fef0df71be393b834be43a8f96",
+    "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
+  },
+  "runner_sha256": "910d15d936795a3dbf508d022c90a4ba2b276d13431826452dd086b7f0db37b6",
+  "source_commit": {
+    "main": "56509c0a75e875e60a99bcbffaa749c85c8b3ea2",
+    "copied": [
+      "LinearInternalModel.lean",
+      "check_becoming.py",
+      "check_linear_internal_model.py"
+    ]
+  },
+  "scope": "Over a field let F and S be linear steps, K and Gamma linear output maps, and z and w the respective starts. Generation means K(F^t z) = Gamma(S^t w) at every natural time t including zero. Under generation the outputs agree for every polynomial in the step maps, and p(F)z = 0 implies Gamma(p(S) S^t w) = 0 for all t. Let M be the span of the S^t w. It consists of the p(S)w and is invariant under S. If the only u in M with Gamma(S^t u) = 0 for all t is zero, then under generation each p with p(F)z = 0 kills w under S and is divisible by the minimal polynomial of S restricted to M. Under the same generation and observability premises, the minimal polynomial of a finite-dimensional controller kills w under S and is divisible by that restricted minimal polynomial. The shift on output sequences started at t -> Gamma(S^t w) and read at index j generates the exosystem signal with readout Gamma composed with S^j. Observability on M fails exactly when some polynomial p kills the initial sequence under this shift and leaves p(S)w nonzero. Under generation, if S w = mu * w and Gamma w != 0, every polynomial killing z under F has root mu, and for a finite-dimensional controller mu is an eigenvalue of F. For the update c(t+1) = F(c(t)) + G(e(t)) with linear G and zero error at all times, c(t) = F^t c(0). With v(t) = S^t w, linear plant and error maps, x(t+1) = A(x(t)) + B(K(c(t))) + E(v(t)), e(t) = C(x(t)) + D(v(t)), x(t) = P(v(t)) for a linear P, B injective, and P(S v) = A(P v) + B(Gamma v) + E(v) at each v = v(t), this zero-error controller generates the signal. Witnesses exhibit failed state transfer on a hidden second coordinate, an unobserved scalar mode absent from both the roots of a start annihilator and the controller eigenvalues, and failure of generation under all the other closed-loop premises when B = 0. If Gamma = 0 or w = 0, generation holds exactly when the controller output vanishes at every step. For either silent signal every controller works from zero, while the scalar identity step and readout started at one fail for S = 1 with (Gamma,w) = (0,1) or (1,0). For the real quarter-turn read at its first coordinate, the first two samples detect any state. No one-dimensional real linear controller generates that signal from a nonzero exosystem start, and the rotation on the real plane with that readout generates it from every start. The general converse supplies no finite-dimensional witness guarantee. The infinite-dimensional cyclic-span explanation of a zero restricted minimal polynomial is argued in prose. Existence of tracking or regulation, stability, regulation under plant perturbations, and internal-model multiplicity per output channel are outside the proof.",
+  "lean_steps": {
+    "cache": "/Users/ren/.cache/becoming-lean",
+    "fresh": false,
+    "ran": [
+      "version.log",
+      "LinearInternalModel.log",
+      "LinearInternalModelAxiomAudit.log",
+      "LinearInternalModelSignatures.log"
+    ],
+    "reused": {},
+    "keys": {
+      "LinearInternalModel.log": "c41894ae09272997fcccfaf8f3e85bba1a0e7bba3264546bf1f46f0bce653c72",
+      "LinearInternalModelAxiomAudit.log": "59f72cd91d9f10a87a74a8a4bf874dfdcdf28df7301a1715b59f2378083bf598",
+      "LinearInternalModelSignatures.log": "63ced19eefc01b0c9d3898e29fcfdd952b3aa787af1ab82f452da1cf87b0c26b"
+    },
+    "seconds": {
+      "version.log": 0.053,
+      "LinearInternalModel.log": 11.073,
+      "LinearInternalModelAxiomAudit.log": 3.271,
+      "LinearInternalModelSignatures.log": 3.228
+    },
+    "wall_seconds": 14.412
+  },
+  "inherited_receipts": {},
+  "not_audited_by_name": {
+    "private": [],
+    "unnamed_instance_lines": []
+  },
+  "lean_resolution": "elan which lean",
+  "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
+  "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+  "source_unchanged_during_check": true,
+  "modules": [
+    {
+      "module": "LinearInternalModel",
+      "layer": "bridges-domain",
+      "theorems": 27,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "Becoming.LinearInternalModel.Generates"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.Generates.polynomial_output"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.aeval_apply_pow"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.Generates.annihilates_shifted_output"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.LinearInternalModel.cyclicSpan"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.LinearInternalModel.ObservableOnOrbit"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.aeval_mem_cyclicSpan"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.Generates.annihilates_of_observable"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.Generates.minpoly_annihilates_of_observable"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.cyclicSpan_invariant"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd_minpoly"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.mem_cyclicSpan_iff"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.LinearInternalModel.signalShift"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.signalShift_pow_apply"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.signalShift_generates_at"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.not_observable_iff_shift_witness"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.Generates.isRoot_of_observed_mode"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.Generates.hasEigenvalue_of_observed_mode"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.controller_of_zero_error"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.generates_of_zero_error_tracking"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.noninjective_input_tracking_without_generation"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.generates_silent_iff"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.zero_start_generates_silent"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.silent_prescribed_start_fails"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.observation_wall"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.unobserved_mode_wall"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.LinearInternalModel.Plane"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.LinearInternalModel.rotation"
+        },
+        {
+          "kind": "abbrev",
+          "name": "Becoming.LinearInternalModel.firstCoord"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.rotation_coords"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.rotation_observable"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.rotation_not_generated_in_dimension_one"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.LinearInternalModel.rotation_generated_in_dimension_two"
+        }
+      ],
+      "axiom_dependencies": {
+        "Becoming.LinearInternalModel.Generates": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.Generates.polynomial_output": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.aeval_apply_pow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.Generates.annihilates_shifted_output": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.cyclicSpan": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.ObservableOnOrbit": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.aeval_mem_cyclicSpan": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.Generates.annihilates_of_observable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.Generates.minpoly_annihilates_of_observable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.cyclicSpan_invariant": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.Generates.cyclic_minpoly_dvd_minpoly": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.mem_cyclicSpan_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.signalShift": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.signalShift_pow_apply": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.signalShift_generates_at": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.not_observable_iff_shift_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.Generates.isRoot_of_observed_mode": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.Generates.hasEigenvalue_of_observed_mode": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.controller_of_zero_error": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.generates_of_zero_error_tracking": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.noninjective_input_tracking_without_generation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.generates_silent_iff": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.zero_start_generates_silent": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.silent_prescribed_start_fails": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.observation_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.unobserved_mode_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.Plane": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.rotation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.firstCoord": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.rotation_coords": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.rotation_observable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.rotation_not_generated_in_dimension_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.LinearInternalModel.rotation_generated_in_dimension_two": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kernel_checked": true
+    }
+  ],
+  "artifact_sha256": {
+    "LinearInternalModel.lean": "8ed265c12aa15edc56a5bb516c2cfecbb3a00fa1be7171963872a2c745b5e7ca",
+    "LinearInternalModel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LinearInternalModelAxiomAudit.lean": "dbea76c725f7f2adc7091b274028676e6351cdb5463824762aef16a514cb1d36",
+    "LinearInternalModelAxiomAudit.log": "5088f866a9acfebdd663eb3b69f8e79f84e3f6463b1e053705aa0c6ee1c1875e",
+    "LinearInternalModelSignatures.lean": "7c2781343b839e28b09fc4890fa41d9fb296ba12650a64976580e423e504a2ec",
+    "LinearInternalModelSignatures.log": "9bbd19d5d79805028926ae017154bbf29c4dba067cc4bd4cbdd8de9632c84b80",
+    "check_becoming.py": "62af0d24fb43b57f658904f8e36809e004b963fef0df71be393b834be43a8f96",
+    "check_linear_internal_model.py": "83df0c817b882f7d1d0d88074131456a6b84a701b4413a8d444764ce759abfb9",
+    "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
+  }
+}

@@ -1,5 +1,0 @@
----
-item: NPC
-order: 8
----
-| **NPC: retire the cross-layer conjunctions** | Claude session (the formal vocabulary, row NP), 30 Nov; readers on Opus (AI-written) | Claimed 30 Nov 17:40 WIB at Ren's word "Retire the cross-layer conjunctions too" ([his words](../sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md)), after row NP closed with it among its open questions ([study](research/2026-10-05-generative-foundation-review/root-foundation/development/np-names/STAGE-B.md)). What it advances: each thing said once (rule 4). Theorems that only conjoin earlier theorems or fixed witnesses, with no step of their own, leave the Lean. What they assembled stays, and so do the bridge theorems with content. Their citations move to what they assembled. Before any edit: a survey of each candidate's proof term, callers, records, freezes and tests, the scope fixed by it and read by a second reader, and its cost stated here. | `claude/retire-conjunctions-20261130` in `.claude/worktrees/np-names-20261129` | Review §3 → Lean, records, atlas, fronts |

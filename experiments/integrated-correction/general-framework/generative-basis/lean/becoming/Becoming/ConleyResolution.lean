@@ -27,7 +27,11 @@ separation, and puts the split at a resolution `ε` of a distance, as chains.
   has a decision, `Nonempty (∀ x y, Decidable (…))` (`separating_iff_decided_mutual`, the case of
   `separating_iff_decided` for any equivalence). This stands beside `ConleySplit`'s calibration
   (`split_needs_wem`, `zero_level_decides`): the decision suffices and its `Prop` form is
-  necessary; whether the `Prop` form suffices is not settled here. `reach_separate` meets the
+  necessary; whether the `Prop` form suffices is not settled here (`Becoming.ConleyListed` shows
+  that, taken over all listed types of a universe at once, separating every equivalence decided
+  in `Prop` is equivalent to two-valued unique choice on listed types,
+  `separation_iff_bool_choice`; that choice principle therefore suffices for mutual reach, and
+  whether it holds without `Classical.choice` is not settled). `reach_separate` meets the
   decision through decided equality and decided steps (`reachB_iff`).
 * **Chains at a resolution.** For a law `T`, a distance `d : S → S → V` into an ordered scale `M`
   and a resolution `ε`, the chain process steps from `x` to any `y` with `d (T x) y ≤ ε`
@@ -61,7 +65,10 @@ an actual observer meets these premises is not claimed.
 
 **Not proved here.** The chain-recurrent set is usually defined as the intersection over `ε > 0`
 of the configurations that return by `ε`-chains (with `< ε`); that passage `ε → 0` is not taken
-here. Conley's theorem, that on a compact metric space a complete Lyapunov function exists
+here (`Becoming.ConleyListed` takes it on listed configurations, with strict chains, a decided
+total preorder on the scale with a positive value, `d x x = 0` and `d x y ≤ 0 → x = y`:
+`listed_complete`). Conley's theorem, that on
+a compact metric space a complete Lyapunov function exists
 (never rising, falling strictly off the chain-recurrent set, and separating its chain
 components), is not proved. Nor are attractor–repeller pairs and the Morse decomposition.
 The finite, computable route this module follows is that of Kalies, Mischaikow and VanderVorst

@@ -42,13 +42,17 @@ class Store:
     owner: str = ''                 # how a record's owner is read: 'read.json' (a pass's reader row), 'field:<name>' (JSON), 'front:<name>' (front matter), or ''
     link_base: str = ''             # the folder a record's relative links resolve from, where not its own
     notes: tuple = field(default_factory=tuple)
+    strict_skips_added: bool = False  # strict does not read a record added here: what an addition changes is only the
+                                      # six directory indexes, which a landing writes (row NS stage 3)
 
 
 STORES = (
     Store('results', ('theories/becoming/results/records/*.json',), 'result record', 'record', strict_skips=False,
           notes=('strict reads the records directly: they feed the register, the atlas and the record pages',)),
     Store('filings', ('sources/15-*/*.md', 'sources/16-*/*.md'), "Ren's words", 'record', strict_skips=False, verbatim=True,
-          notes=('strict may skip an added .md no record cites once row NS stage 3 lands; never a .lean file',)),
+          strict_skips_added=True,
+          notes=('strict reads a changed filing (records cite them) but not an added one, which no record can cite yet: '
+                 'a render with one added changes only the six directory indexes (row NS stage 3); never a .lean file',)),
     Store('wisdom-passes', ('theories/becoming/results/wisdom/passes/*/*',), 'reading pass', 'pass', strict_skips=True,
           verbatim=True, owner='read.json'),
     Store('wisdom-nodes', ('theories/becoming/results/wisdom/wisdoms/*.json', 'theories/becoming/results/wisdom/systems/*.json'),
@@ -76,6 +80,11 @@ def store_of(path):
         if any(fnmatch.fnmatchcase(p, g) for g in s.globs):
             return s
     return None
+
+
+def strict_unread_added():
+    """The globs whose additions strict does not read: every store it skips, and the stores whose additions it skips."""
+    return tuple(sorted(set(strict_unread()) | {g for s in STORES if s.strict_skips_added for g in s.globs}))
 
 
 def strict_unread():

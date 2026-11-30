@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
+  "reviewed_at_utc": "2026-11-30T13:31:41+00:00",
   "statement": {
     "en": "A whole active while every part is ends as soon as one part ends; between it and a whole of some part, the grade of listed parts gains what arises and loses what ceases, so a whole of at least j of them arises and ceases only through one, and the whole is diminished where some are active, not all.",
     "zh": "每个部分都活跃时才活跃的整体，一个部分终结即终结；它与某部分之整体之间，所列部分之等级增其生起者、减其止息者，故至少 j 个之整体只经由其一生起与止息，某些活跃而非全部时整体减损。"
@@ -90,6 +90,37 @@
         "Becoming.Rafters.grade_two",
         "Becoming.Rafters.taken"
       ]
+    },
+    {
+      "en": "Where every part of one family is a part of a larger one, the whole of every part of the larger is active only where the whole of every part of the smaller is.",
+      "zh": "若一族的每个部分都是更大一族的部分，则更大一族的「每个部分之整体」只在较小一族的「每个部分之整体」活跃之处活跃。",
+      "declarations": [
+        "Becoming.Web.AllWhole.active_of_more_parts"
+      ]
+    },
+    {
+      "en": "A count over a sublist is at most the count over the list. So where one listing is a sublist of another and no more are required of the longer, the whole of at least that many of the longer is active wherever the whole of at least as many of the shorter is.",
+      "zh": "子列表上的计数不超过列表上的计数。故若一列举是另一列举的子列表，且对较长者所要求的数目不更多，则较长者的「至少若干个之整体」在较短者的相应整体活跃之处皆活跃。",
+      "declarations": [
+        "Becoming.Web.counts_le_of_sublist",
+        "Becoming.Web.AtLeastWhole.active_of_sublist"
+      ]
+    },
+    {
+      "en": "The listed members of which a test holds and those of which it fails together number the listing. So where k listed parts are inactive at a step, the whole of at least j of them is active there exactly where j + k is at most the number listed.",
+      "zh": "所列成员中合于某检验者与不合者，合计为所列之数。故在某一步有 k 个所列部分不活跃之处，「至少 j 个之整体」在那里活跃，当且仅当 j + k 不超过所列之数。",
+      "declarations": [
+        "Becoming.Web.counts_add_not",
+        "Becoming.Web.AtLeastWhole.active_iff_inactive"
+      ]
+    },
+    {
+      "en": "Witness (Rafters): from the second step exactly one of three listed rafters is inactive; what is left, read where activity is decided as the whole of at least one, is active, and the house, read as the whole of all three, is not. The house is active only where one rafter is, and that rafter is active at a step where the house is not.",
+      "zh": "见证（椽之例）：自第二步起，所列三椽恰有一椽不活跃；所余者，在活跃性可判定之处读作「至少一个之整体」，是活跃的；屋，读作「三者皆具之整体」，则不活跃。屋只在某一椽活跃之处活跃，而该椽在屋不活跃的一步上活跃。",
+      "declarations": [
+        "Becoming.Rafters.tolerance",
+        "Becoming.Rafters.more_parts"
+      ]
     }
   ],
   "hypotheses": [
@@ -117,6 +148,11 @@
       "en": "That any of the three wholes is constitution rather than coincidence of activity.",
       "zh": "三种整体中任何一种是构成而非活动之相合。",
       "kind": "non-implication"
+    },
+    {
+      "en": "The laws that compare wholes do so at each step of one web, by the parts the wholes require, and they point both ways: listing more parts while requiring no more of them loses no activity, and requiring more parts can only lose it. Whether a growth in complexity is the first or the second is a reading. Nothing is said of a whole growing over time, fragility is not defined, and the needs that added parts bring are not counted.",
+      "zh": "比较整体的诸律，是在同一网的每一步上按整体所要求的部分来比较，且指向两边：所列部分增多而所要求者不增，活跃无所失；所要求的部分增多，则只会有所失。复杂性的增长属于前者还是后者，是一种读法。未涉及整体随时间增长，未定义脆弱，也未计入新增部分所带来的需要。",
+      "kind": "scope"
     }
   ],
   "counterexamples": [],
@@ -202,11 +238,14 @@
         "Becoming.Rafters.decided",
         "Becoming.Rafters.grade_two",
         "Becoming.Rafters.house",
+        "Becoming.Rafters.more_parts",
         "Becoming.Rafters.rafters",
         "Becoming.Rafters.remains",
         "Becoming.Rafters.taken",
+        "Becoming.Rafters.tolerance",
         "Becoming.Rafters.web",
         "Becoming.Web.AllWhole",
+        "Becoming.Web.AllWhole.active_of_more_parts",
         "Becoming.Web.AllWhole.active_of_none",
         "Becoming.Web.AllWhole.active_whole",
         "Becoming.Web.AllWhole.arises_part",
@@ -217,6 +256,8 @@
         "Becoming.Web.AllWhole.inactive_of_part",
         "Becoming.Web.AllWhole.persists_iff",
         "Becoming.Web.AtLeastWhole",
+        "Becoming.Web.AtLeastWhole.active_iff_inactive",
+        "Becoming.Web.AtLeastWhole.active_of_sublist",
         "Becoming.Web.AtLeastWhole.allWhole",
         "Becoming.Web.AtLeastWhole.arises_part",
         "Becoming.Web.AtLeastWhole.ceases_part",
@@ -241,10 +282,12 @@
         "Becoming.Web.Whole.needs_arising",
         "Becoming.Web.Whole.same_iff_inStep",
         "Becoming.Web.allWhole_self",
+        "Becoming.Web.counts_add_not",
+        "Becoming.Web.counts_le_of_sublist",
         "Becoming.Web.diminished_iff",
         "Becoming.Web.whole_self"
       ],
-      "sha256": "f02bb25d687755fd7fb88f7a405c3725eadc38fea58f06b38241d3493d183d07"
+      "sha256": "1b51f022aa47316aa471760dd29d49190a55fa2d473cebb224d0ba235edd5c3b"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -274,7 +317,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
       "declarations": []
     }
   ],
@@ -294,6 +337,14 @@
     },
     {
       "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
+    },
+    {
+      "en": "30 November 2026, row WAY2. At Ren's word \"please address them elegantly\", three laws comparing wholes by the parts they require were added in Becoming.Wholes, with two counting lemmas beside their use and two witnesses in Rafters.",
+      "zh": "2026年11月30日，WAY2 行。依 Ren 之言 \"please address them elegantly\"，在 Becoming.Wholes 中加入三条按所要求之部分比较整体的律，并在其用处旁加入两条计数引理，在椽之例中加入两个见证。"
+    },
+    {
+      "en": "30 November 2026, row WAY2. The limit on the laws comparing wholes says that they point both ways and hold at each step, as the blind second reader of the THEWAY.md pass's line 138 asked.",
+      "zh": "2026年11月30日，WAY2 行。关于比较整体诸律的限度一条，依 THEWAY.md 阅读批次第138行之盲读第二读者所请，写明它们指向两边、且于每一步成立。"
     }
   ]
 }

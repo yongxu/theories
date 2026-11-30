@@ -1,0 +1,92 @@
+--- CircleAggregation.lean at 68013e5032 (statements)
++++ CircleAggregation.lean on the payload (statements)
+@@ -146,6 +146,89 @@
+ ### gridPotential
+ def gridPotential (h v : Nat → Nat → Nat × Nat) (x y : Nat) : Nat × Nat
+ 
++### Diff
++abbrev Diff
++
++### GridLabels
++abbrev GridLabels (α : Type)
++
++### rim
++def rim (b r l t : Diff)
++
++### cellTurn
++def cellTurn (h v : GridLabels Diff) (x y : Nat)
++
++### loop_zero_of_same
++theorem loop_zero_of_same {p q : Diff} (h : Same p q) : Same (plus p (swap q)) (0, 0)
++
++### flat_iff_zero
++theorem flat_iff_zero {N : Nat} {h v : GridLabels Diff} :
++    Flat N h v ↔ ∀ x y, x < N → y < N → Same (cellTurn h v x y) (0, 0)
++
++### sumBelow
++def sumBelow (n : Nat) (f : Nat → Nat)
++
++### sumBelow_succ
++theorem sumBelow_succ (n : Nat) (f : Nat → Nat) :
++    sumBelow (n + 1) f = sumBelow n f + f n
++
++### pairSum
++def pairSum (n : Nat) (f : Nat → Diff) : Diff
++
++### pairSum_succ
++theorem pairSum_succ (n : Nat) (f : Nat → Diff) :
++    pairSum (n + 1) f = plus (pairSum n f) (f n)
++
++### cellSum
++def cellSum (w k : Nat) (f : GridLabels Diff)
++
++### plus_left_comm
++theorem plus_left_comm (a b c : Diff) : plus a (plus b c) = plus b (plus a c)
++
++### erase_edge
++theorem erase_edge (p e : Diff) : Same (plus p (plus e (swap e))) p
++
++### glue_horizontal
++theorem glue_horizontal (a b c d e u v : Diff) :
++    Same (plus (rim a e c u) (rim b d e v)) (rim (plus a b) d c (plus u v))
++
++### glue_vertical
++theorem glue_vertical (a b c d e u v : Diff) :
++    Same (plus (rim a b c e) (rim e v u d)) (rim a (plus b v) (plus c u) d)
++
++### strip_turns
++theorem strip_turns (h v : GridLabels Diff) (y : Nat) : ∀ w,
++    Same (pairSum w fun x => cellTurn h v x y)
++      (rim (rowSum h y w) (v w y) (v 0 y) (rowSum h (y + 1) w))
++
++### rectangle_turns
++theorem rectangle_turns (h v : GridLabels Diff) (w : Nat) : ∀ k,
++    Same (cellSum w k (cellTurn h v))
++      (rim (rowSum h 0 w) (colSum v w k) (colSum v 0 k) (rowSum h k w))
++
++### green_identity
++theorem green_identity (h v : GridLabels Diff) (w k : Nat) :
++    Same (plus (rowSum h 0 w) (colSum v w k))
++      (plus (plus (colSum v 0 k) (rowSum h k w)) (cellSum w k (cellTurn h v)))
++
++### pairSum_zero
++theorem pairSum_zero {f : Nat → Diff} : ∀ n, (∀ i, i < n → Same (f i) (0, 0)) →
++    Same (pairSum n f) (0, 0)
++
++### flat_rectangle_sides
++theorem flat_rectangle_sides {w k : Nat} {h v : GridLabels Diff}
++    (flat : ∀ i j, i < w → j < k →
++      Same (plus (h i j) (v (i + 1) j)) (plus (v i j) (h i (j + 1)))) :
++    Same (plus (rowSum h 0 w) (colSum v w k)) (plus (colSum v 0 k) (rowSum h k w))
++
++### flat_square_sides
++theorem flat_square_sides {N : Nat} {h v : GridLabels Diff} (flat : Flat N h v) :
++    Same (plus (rowSum h 0 N) (colSum v N N)) (plus (colSum v 0 N) (rowSum h N N))
++
++### colSum_shift
++theorem colSum_shift (v : GridLabels Diff) (x i : Nat) : ∀ k,
++    colSum (fun j => v (x + j)) i k = colSum v (x + i) k
++
+ ### strip_same
+ theorem strip_same {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v) {x : Nat}
+     (hx : x < N) :

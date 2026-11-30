@@ -238,17 +238,17 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "d29c8879bdcc5c7fe298dbd86627c93d3e59367ae3d24f3b6b4c80ee83b62d39"
+      "sha256": "3a91690a6c4820f0445ddea9e2914682c9319113d1f6220aa79e3b7af1df5d06"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "df47a74668c6a067de4141e9da02f96bc75190fd91f45c6aa33088a2c146effc"
+      "sha256": "ac880f2c7d718cfda29a0cef333134aa0582dfb58284a4d25621cbecaba03113"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/ONE-PAGE-GENERATIVE-CORE.md",
       "role": "review",
-      "sha256": "dd4da48034a248570ee8fdf11afb359c9755dfe5ec138745250b6ec125a3ec48"
+      "sha256": "952f1bff4779447ca8c8cdee65efc6fcde68f3baa8c7cc792c4babdfe3695b43"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/PAPER-ATTACK.md",
@@ -258,7 +258,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "eed252eff8c098b6a1359ab084e1e0d835a147caa2aaa1bb73cbe0481b0066d6",
+      "sha256": "fbcb8b6cd124aabec286a92a40da3c01573f6054617d146ff4f7ab6d01b8edec",
       "declarations": []
     }
   ],

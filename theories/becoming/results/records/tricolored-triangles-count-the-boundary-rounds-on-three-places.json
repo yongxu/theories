@@ -1,0 +1,249 @@
+{
+  "schema_version": 2,
+  "id": "tricolored-triangles-count-the-boundary-rounds-on-three-places",
+  "title": {
+    "en": "Sperner's lemma on the standard triangulation of a right triangle, by the winding of the boundary"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "statement": {
+    "en": "Cut unit squares from lower right to upper left. On a three-place near square grid with w whole boundary rounds either way, the tricolored count has parity w. On the grid triangle x + y ≤ N with labels 0, 1, 2, distinct corners and only endpoint labels on each side, the tricolored count is odd."
+  },
+  "laws": [
+    {
+      "en": "At each in-bounds cell of a three-place near grid, cut from lower right to upper left. A walk turn alike (3, 0) or (0, 3) gives one tricolored triangle. The only other turn is alike zero and gives zero or two. The edge-label turn is alike (3p, 3m), where p and m mark a forward and a backward round.",
+      "declarations": [
+        "Becoming.GridSperner.atCorners",
+        "Becoming.GridSperner.walkTurn",
+        "Becoming.GridSperner.rainbow",
+        "Becoming.GridSperner.triangles",
+        "Becoming.GridSperner.forward",
+        "Becoming.GridSperner.backward",
+        "Becoming.GridSperner.doubleHit",
+        "Becoming.GridSperner.on_corners",
+        "Becoming.GridSperner.three_place_cell",
+        "Becoming.GridSperner.cell_counts"
+      ]
+    },
+    {
+      "en": "On a three-place near square grid cut from lower right to upper left, let P and M count forward- and backward-turning cells and D count cells with two tricolored triangles. The boundary walk is alike (3P, 3M) and the triangle count is P + M + 2D. For w whole rounds forward, P = M + w; backward, M = P + w. Either way the count is 2j + (w % 2) for some natural j, hence even at zero and odd at one.",
+      "declarations": [
+        "Becoming.GridSperner.gridTotal",
+        "Becoming.GridSperner.sumBelow_congr",
+        "Becoming.GridSperner.gridTotal_congr",
+        "Becoming.GridSperner.gridTotal_add",
+        "Becoming.GridSperner.sum_scaled",
+        "Becoming.GridSperner.countCells",
+        "Becoming.GridSperner.grid_counts",
+        "Becoming.GridSperner.square_winding",
+        "Becoming.GridSperner.square_zero_rounds",
+        "Becoming.GridSperner.square_sperner"
+      ]
+    },
+    {
+      "en": "On the grid triangle x + y ≤ N cut from lower right to upper left, use labels 0, 1, 2, distinct corners and only the two endpoint labels on each side. The tricolored triangle count is odd. Counting full cells and hypotenuse half-cells, cells turning with the corner winding exceed cells turning against it by one.",
+      "declarations": [
+        "Becoming.GridSperner.two_label_side",
+        "Becoming.GridSperner.fill",
+        "Becoming.GridSperner.filledGrid",
+        "Becoming.GridSperner.triangleCount",
+        "Becoming.GridSperner.triangleCellTotal",
+        "Becoming.GridSperner.fill_cell_total",
+        "Becoming.GridSperner.fill_count",
+        "Becoming.GridSperner.corner_round",
+        "Becoming.GridSperner.triangle_sperner_signed",
+        "Becoming.GridSperner.triangle_sperner"
+      ]
+    },
+    {
+      "en": "For the standard grid triangulation, list vertex rows left to right, starting at the bottom. Rows (0,0), (1) on the unit triangle violate only the bottom-corner inequality and give zero tricolored triangles. Rows (0,2,1), (0,1), (2) at N = 2 violate only the bottom side condition and give two.",
+      "declarations": [
+        "Becoming.GridSperner.repeated_corner_wall",
+        "Becoming.GridSperner.bottomWallLabels",
+        "Becoming.GridSperner.bottom_side_wall"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom; pure core, Init only. Integers are difference pairs of naturals; places of the cycle of three are 0, 1, 2, every two of them near, a step to the next place turning (1, 0) and a step back (0, 1)."
+    },
+    {
+      "en": "The triangulation is the standard one: lines x = i, y = j and x + y = k, each unit cell cut from its lower-right to its upper-left corner. A small triangle is counted where all three of its corners satisfy x + y ≤ N, in both orientations."
+    },
+    {
+      "en": "The three-place square counts use grid labels below 3 on 0, …, N in both coordinates. The triangle laws need that bound only on x + y ≤ N. Copying each row’s hypotenuse label rightward into the square preserves the triangle count for every natural-valued labelling."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "On the standard unit triangle, bottom labels 0,0 and top label 1 give zero tricolored triangles while satisfying every premise except the inequality of the bottom corners.",
+      "kind": "non-implication",
+      "witness": "Becoming.GridSperner.repeated_corner_wall"
+    },
+    {
+      "en": "At N = 2 the vertex rows (0,2,1), (0,1), (2), read left to right from the bottom up, give two tricolored triangles while satisfying every premise except the bottom side condition.",
+      "kind": "non-implication",
+      "witness": "Becoming.GridSperner.bottom_side_wall"
+    },
+    {
+      "en": "Separate counterexamples dropping just the left side condition or just the hypotenuse condition remain unproved.",
+      "kind": "scope"
+    },
+    {
+      "en": "Arbitrary triangulations, simplices above two dimensions and Brouwer's theorem over the reals through Sperner's lemma are not stated.",
+      "kind": "scope"
+    },
+    {
+      "en": "Under the triangle hypotheses the odd count implies existence, but the general theorem gives no position and orientation for a tricolored small triangle.",
+      "kind": "scope"
+    },
+    {
+      "en": "The signed count is over cells and hypotenuse half-cells by the turn of their corner walk, not over triangles by the orientation of their labels.",
+      "kind": "scope"
+    },
+    {
+      "en": "Reading: if the three choices label the standard grid right triangle with distinct corners and endpoint-only sides, some small triangle exhibits all three choices at its vertices.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "The row's joint scratch build (payload-scratch-build.json) built the bytes hashed here: no unclean module, empty axiom reports, GridSperner at 34 declarations and 19 theorems. The lane's build.json covers the overlay before the header edits and before four boundary laws left the module. An independent reader checked the statements and all 81 corner labellings. A Python transcription of triangleCount agreed with a separate enumeration of the N² triangles and gave odd counts on 18,000 sampled labellings satisfying the triangle premises, for N = 1 through 6."
+  },
+  "next_delta": {
+    "en": "Sperner's lemma on Kuhn's triangulation of the cube in every dimension, and fixed points above two dimensions through it."
+  },
+  "correspondence": {
+    "en": "Classical correspondence: Sperner’s parity lemma (1928; historical locator unverified) counts fully labelled top-dimensional simplices in a triangulated simplex whose corners have distinct labels and whose vertices on each face take only labels of its corners. Here the formal parity result uses three labels, distinct corners and endpoint-only sides on the standard grid right triangle. Its signed excess counts full and clipped cells by their corner walks."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridSperner.lean",
+  "aliases": [
+    "Sperner's lemma on a triangulated right triangle",
+    "Becoming.GridSperner.triangle_sperner",
+    "Becoming.GridSperner.square_winding"
+  ],
+  "dependencies": [
+    {
+      "id": "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "grid_counts sums the three-place cell counts against GridFixedPoint.boundary_cell_sum, which applies CircleAggregation.rectangle_turns to hMove and vMove on a near square grid of at least three places. The three-place counts use cellTurn, pairSum_succ and sumBelow_succ."
+      }
+    },
+    {
+      "id": "a-grid-map-nearly-fixes-some-point",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "grid_counts calls GridFixedPoint.boundary_cell_sum and triangle_sperner_signed calls GridFixedPoint.boundary_rim: the boundary walk of a near grid on at least three places as the rim of its forward sides and as the sum of its cell turns, placed in that module by this row, where the degree law is their flat case; three_place_cell reads cellTurns; repeated_corner_wall uses upto_one."
+      }
+    },
+    {
+      "id": "near-aggregation-on-a-cycle",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The grid is the circle lane's NearGrid with hMove, vMove and colSum_eq; the finite checks run through below_three and upto_two; filledGrid's nearness is near_three; two_label_side uses move_self."
+      }
+    },
+    {
+      "id": "census-balance",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Counts are the core's totals over steps with mark: gridTotal_add calls total_add, sumBelow_congr calls total_congr_on, and fill_count calls mark_zero."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "sperner-on-a-line",
+      "detail": {
+        "en": "On a line with two available labels, the number of label changes is odd exactly when the endpoints differ. The two-dimensional parity result has a separate proof."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridSperner.lean",
+      "role": "proof",
+      "sha256": "ef95218164f6abefa1dd0088c6a52065d27fab4940a628554f69f64d17056704",
+      "declarations": [
+        "Becoming.GridSperner.atCorners",
+        "Becoming.GridSperner.walkTurn",
+        "Becoming.GridSperner.rainbow",
+        "Becoming.GridSperner.triangles",
+        "Becoming.GridSperner.forward",
+        "Becoming.GridSperner.backward",
+        "Becoming.GridSperner.doubleHit",
+        "Becoming.GridSperner.on_corners",
+        "Becoming.GridSperner.three_place_cell",
+        "Becoming.GridSperner.cell_counts",
+        "Becoming.GridSperner.gridTotal",
+        "Becoming.GridSperner.sumBelow_congr",
+        "Becoming.GridSperner.gridTotal_congr",
+        "Becoming.GridSperner.gridTotal_add",
+        "Becoming.GridSperner.sum_scaled",
+        "Becoming.GridSperner.countCells",
+        "Becoming.GridSperner.grid_counts",
+        "Becoming.GridSperner.square_winding",
+        "Becoming.GridSperner.square_zero_rounds",
+        "Becoming.GridSperner.square_sperner",
+        "Becoming.GridSperner.two_label_side",
+        "Becoming.GridSperner.fill",
+        "Becoming.GridSperner.filledGrid",
+        "Becoming.GridSperner.triangleCount",
+        "Becoming.GridSperner.triangleCellTotal",
+        "Becoming.GridSperner.fill_cell_total",
+        "Becoming.GridSperner.fill_count",
+        "Becoming.GridSperner.corner_round",
+        "Becoming.GridSperner.triangle_sperner_signed",
+        "Becoming.GridSperner.triangle_sperner",
+        "Becoming.GridSperner.repeated_corner_wall",
+        "Becoming.GridSperner.bottomWallLabels",
+        "Becoming.GridSperner.bottom_side_wall"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
+      "role": "provenance",
+      "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridSperner.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GridSperner",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP4, lane green, on Ren's \"let's go on to the next step, what stays unproved\" of the same day (the provenance reference). The Lean was written by a GPT Astra implementer against frozen targets; read by an independent Opus reader, whose findings were taken: the general winding form, the signed triangle form, walls for the corners and the bottom side, the flat walk laws, renames, headers and docstrings. The boundary-sum proof applies CircleAggregation.rectangle_turns to the near grid’s edge labels. Two confirm reads found them handled."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026, later. At row MP's owner's word that one proof is right, the two boundary laws (boundary_rim, boundary_cell_sum) moved down into GridFixedPoint, to be told by a-grid-map-nearly-fixes-some-point and no longer as a law of this record, and there the stock degree law boundary_turns_zero_of_flat became the flat case of boundary_cell_sum, and the two laws that restated stock statements (flat_boundary_walk, flat_forward_sides) were removed. No statement that stays changed. GridSperner is at 19 theorems and 34 declarations. An independent reader checked the move."
+    },
+    {
+      "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/green/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

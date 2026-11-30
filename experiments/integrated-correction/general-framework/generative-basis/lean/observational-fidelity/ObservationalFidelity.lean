@@ -2,15 +2,14 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic
 import FiniteProbKrylov
 import AlignmentReals
-import BecomingReals
 import Becoming.OplaxHistory
 import Becoming.OplaxHistoryBridges
 
 /-!
-# Observational Fidelity, Multi-Query Separation, & Three-Regime Error Contrast (`ObservationalFidelity`)
+# Observational Fidelity, Multi-Query Separation, & Multi-Step Kernel Error (`ObservationalFidelity`)
 
 `Wave U6`, 24 November 2026. Formalized with Lean 4.30.0-rc2 and Mathlib over `ℝ`,
-importing `AlignmentReals`, `BecomingReals`, and core module `Becoming.OplaxHistory`. Every
+importing `AlignmentReals` and core module `Becoming.OplaxHistory`. Every
 declaration depends only on Lean's three standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`), with `0` `sorryAx`, `0` `private` declarations, `0` `lemma`/`class`/unnamed
 `instance` declarations, and `0` forbidden market words.
@@ -31,11 +30,10 @@ viability obstructions:
    Per-query realizability (`∀ i ∃ ν_i`) strictly separates from simultaneous marginal realizability
    (`∃ ν ∀ i`), which strictly separates from joint distribution realizability (`tvDist ≥ 1/2` on uniform
    `Bool × Bool` vs diagonal support).
-4. **Finite Markov Kernels & Three-Regime Multi-Step Error Contrast (`v7 G.4a`, `G.4b`):**
-   Sequential composition accumulates per-step kernel TV linearly (`n * ε`); independent tensor kernels
-   add marginally (`ε₁ + ε₂`); contrasting open-loop linear growth, contractive closed-loop bounds
-   (`AlignmentReals.metricSlack`, `BecomingReals.iterVar_eq_metricSlack`), and coupled-feedback/concurrent
-   breach (`Becoming.OplaxHistory.C2CoupledAlignmentWitness` & `reserve_disjoint_vs_serial_reconfig`).
+4. **Finite Markov Kernels & Multi-Step Error (`v7 G.4a`, `G.4b`):**
+   Sequential composition accumulates per-step kernel TV linearly (`n * ε`,
+   `sequential_kernel_tv_bound`); independent tensor kernels add marginally (`ε₁ + ε₂`,
+   `independent_tensor_tv_bound`).
 5. **Oplax Row Defect, Dobrushin Contraction, & Lumpability:**
    One-step `rowDefect`, global Dobrushin contraction (`tvDist_pushKernel_dobrushin`,
    `tvDist_pushKernel_dobrushin_step`), `kernelMetricLaxSim`, `tvDist_pushKernel_iter_bound`,
@@ -417,7 +415,7 @@ theorem joint_marginal_not_implies_joint_dist :
     have h2 : ν.w (true, true) - 1 / 4 ≤ |ν.w (true, true) - 1 / 4| := le_abs_self _
     linarith
 
-/-! ## Part 4: Finite Markov Kernels & Three-Regime Multi-Step Error Contrast (`G.4a` / `G.4b`) -/
+/-! ## Part 4: Finite Markov Kernels & Multi-Step Error (`G.4a` / `G.4b`) -/
 
 /-- Finite stochastic transition kernel `X → Δ(Y)`. -/
 def FinKernel (X Y : Type*) [Fintype Y] : Type _ :=
@@ -567,58 +565,6 @@ theorem independent_tensor_tv_bound {X₁ X₂ Y₁ Y₂ : Type*} [Fintype Y₁]
     (h2 : ∀ x₂, tvDist (K₂ x₂) (L₂ x₂) ≤ ε₂) (x : X₁ × X₂) :
     tvDist (tensorKernel K₁ K₂ x) (tensorKernel L₁ L₂ x) ≤ ε₁ + ε₂ :=
   (tvDist_prodDist_le (K₁ x.1) (L₁ x.1) (K₂ x.2) (L₂ x.2)).trans (add_le_add (h1 x.1) (h2 x.2))
-
-/-- **Three-Regime Error Contrast (`three_regime_error_contrast`):**
-Unifying all three regimes in one cross-layer statement over `ObservationalFidelity`,
-`AlignmentReals`, `BecomingReals`, and `Becoming.OplaxHistory`:
-1. **Open-loop additive growth (`sequential_kernel_tv_bound`):** uniform per-step kernel error `ε`
-   gives linear upper bound `n * ε` from identical initial distributions.
-2. **Contractive closed-loop feedback tube (`AlignmentReals.metricSlack` & `BecomingReals.iterVar_eq_metricSlack`):**
-   whenever restoring contraction `0 ≤ α < 1` dominates per-step error `ε`, trajectories stay
-   uniformly inside `max r (ε / (1 - α))` for ALL `m : ℕ` (and match iterated AR(1) variance).
-3. **Coupled-substrate/phase breakdown (`Becoming.OplaxHistory`):**
-   zero macro observation TV (`tvDist = 0` on `C2CoupledAlignmentWitness`) fails to rule out an
-   immediate step-1 `Viability.Kernel` breach, and unserialized concurrent updates
-   (`ConcurrentSerialWitness`) breach their threshold in 3 steps even though each solo update preserves
-   viability forever (while `SerialReconfigProcess` rejects stale-epoch reconfigurations). -/
-theorem three_regime_error_contrast :
-    -- (1) Open-loop additive kernel composition
-    (∀ {X : Type} [Fintype X] (K L : FinKernel X X) {ε : ℝ},
-      (∀ x, tvDist (K x) (L x) ≤ ε) → ∀ (n : ℕ) (p₀ : FinDist X),
-      tvDist (iterKernel K n p₀) (iterKernel L n p₀) ≤ (n : ℝ) * ε) ∧
-    -- (2) Contractive closed-loop feedback tube via Becoming.AlignmentReals.metricSlack & Becoming.Reals.iterVar
-    (∀ {α a s ε r : ℝ}, 0 ≤ α → α < 1 → 0 ≤ ε → ∀ m : ℕ,
-      Becoming.AlignmentReals.metricSlack α ε m r ≤ α ^ m * r + ε / (1 - α) ∧
-      Becoming.AlignmentReals.metricSlack α ε m r ≤ max r (ε / (1 - α)) ∧
-      Becoming.Reals.iterVar a s m r = Becoming.AlignmentReals.metricSlack (a ^ 2) s m r) ∧
-    -- (3) Coupled-phase zero-TV split + unserialized concurrent reserve breakdown
-    ((c2FinProj c2FinCollapsed ≠ c2FinProj c2FinInPhase ∧
-      tvDist (pushforward c2FinProj (diracDist c2FinInPhase))
-        (pushforward c2FinProj (diracDist c2FinAntiPhase)) = 0 ∧
-      Becoming.OplaxHistory.FiberViabilitySplit c2FinProj c2FinViable) ∧
-     ((Becoming.PolyComposition.ConcurrentSerialWitness.concurrentOrbit 3).1 () = 0 ∧
-      ¬ Becoming.Viability.Kernel
-          Becoming.PolyComposition.ConcurrentSerialWitness.concurrentUnguardedProcess
-          (fun st => 3 ≤ st.1 ())
-          (Becoming.PolyComposition.ConcurrentSerialWitness.concurrentOrbit 0) ∧
-      Becoming.Viability.Kernel
-        Becoming.PolyComposition.ConcurrentSerialWitness.csProc
-        Becoming.PolyComposition.ConcurrentSerialWitness.csGuard
-        Becoming.PolyComposition.ConcurrentSerialWitness.st₀)) := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro X _ K L ε hε n p₀
-    have hb := sequential_kernel_tv_bound K L hε n p₀ p₀
-    rw [tvDist_self, zero_add] at hb
-    exact hb
-  · intro α a s ε r hα0 hα1 hε m
-    exact ⟨Becoming.AlignmentReals.metricSlack_le hα0 hα1 hε m r,
-           Becoming.AlignmentReals.metricSlack_le_max hα0 hα1 hε m r,
-           Becoming.Reals.iterVar_eq_metricSlack a s m r⟩
-  · refine ⟨⟨zero_tv_does_not_prevent_fiber_viability_split.1,
-             zero_tv_does_not_prevent_fiber_viability_split.2.1,
-             zero_tv_does_not_prevent_fiber_viability_split.2.2.2.1⟩, ?_⟩
-    have hconc := Becoming.OplaxHistory.reserve_disjoint_vs_serial_reconfig
-    exact ⟨hconc.2.2.2.1.2.2.2.1, hconc.2.2.2.1.2.2.2.2, hconc.2.2.2.2.2.2.2⟩
 
 /-! ## Part 5: Oplax Row Defect, Dobrushin Contraction, `MetricLaxSim`, Risk Transfer, & Controls -/
 
@@ -898,23 +844,6 @@ theorem feedback_destroys_openloop_contraction :
   refine ⟨fun _ _ => tvDist_self _, fun _ _ => tvDist_self _, hcl, ?_, fun n p => by
     induction n with | zero => rfl | succ n ih => simp [iterKernel, ih, hstep]⟩
   unfold tvDist FiniteProb.tvDist; simp [hcl, FiniteProb.diracDist]; norm_num
-
-/-- **Derived Three-Regime Kernel Error Contrast (`three_regime_kernel_contrast`):**
-Joins open-loop linear drift, kernel-derived `MetricLaxSim` contraction tubes, and feedback/coupled breakdowns. -/
-theorem three_regime_kernel_contrast :
-    (∀ {X : Type} [Fintype X] (K L : FinKernel X X) {ε : ℝ},
-      (∀ x, tvDist (K x) (L x) ≤ ε) → ∀ (n : ℕ) (p0 : FinDist X), tvDist (iterKernel K n p0) (iterKernel L n p0) ≤ (n : ℝ) * ε) ∧
-    (∀ {U O : Type} [Fintype U] [Fintype O] (f : U → O) (K : FinKernel U U) (L : FinKernel O O) {α ε : ℝ},
-      0 ≤ α → α < 1 → 0 ≤ ε → (∀ o o', tvDist (L o) (L o') ≤ α) → (∀ u, rowDefect f K L u ≤ ε) →
-      ∀ (n : ℕ) (p0 : FinDist U) (lam0 : FinDist O),
-        tvDist (pushforward f (iterKernel K n p0)) (iterKernel L n lam0) ≤ α ^ n * tvDist (pushforward f p0) lam0 + ε * (1 - α ^ n) / (1 - α)) ∧
-    (tvDist ((fun s : Bool => (if s then (fun _ => diracDist true) else (fun _ => diracDist false)) s) false)
-      ((fun s : Bool => (if s then (fun _ => diracDist true) else (fun _ => diracDist false)) s) true) = 1 ∧
-     Becoming.OplaxHistory.FiberViabilitySplit Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro
-       (Becoming.Viability.Kernel Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS)) :=
-  ⟨fun K L ε hε n p0 => by simpa [tvDist_self] using sequential_kernel_tv_bound K L hε n p0 p0,
-   fun f K L α ε hα0 hα1 hε0 hL hrow n p0 lam0 => (tvDist_pushKernel_iter_bound f K L hα0 hα1 hε0 hL hrow n p0 lam0).1,
-   ⟨feedback_destroys_openloop_contraction.2.2.2.1, Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_fiber_split⟩⟩
 
 /-- Zero one-step `rowDefect` on prescribed `(K, L)` holds iff every pushed micro row matches `L (f u)`. -/
 theorem rowDefect_eq_zero_iff_pushforward {U O : Type*} [Fintype U] [Fintype O]

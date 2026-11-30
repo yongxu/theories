@@ -5,7 +5,7 @@ import GenerativeViability.DynamicSubalgebraBoundary
 import UniversalKernel.Base
 
 /-!
-# Reserve-Coupled Reading over ℝ and Operators: Real Instances & Cross-Layer Witnesses (`GenerativeViability.ReserveCoupledReadingBridges`)
+# Reserve-Coupled Reading over ℝ and Operators: Real Instances (`GenerativeViability.ReserveCoupledReadingBridges`)
 
 27 November 2026 on branch `feat/cognitive-flow-10-10-20261127`.
 Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.ReserveCoupledReading` (`L1`),
@@ -46,13 +46,6 @@ Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.Re
    - Online plasticity curvature step-size window (`0 < η * L < 2` contraction vs. `2 < η * L`
      thrashing), multi-hop network wisdom propagation deadline vs. diameter drain, and offline
      imagination horizon error compounding wall.
-
-5. **`reserveCoupledReading_cross_layer_witnesses`:**
-   - Single machine-checked synthesis joining `L1` (inner ecology, flow steering, calibrated hold,
-     feature/trajectory/option synthesis, co-regulation, mutual & multi-hop network propagation,
-     imagination, and `natOrderedScale` parametric laws), `L2` (`realOrderedScale` + `CF2` +
-     plasticity/network/horizon walls), `L3` (commuting widening vs. non-commuting Pauli break),
-     and the evaluative firewall (`not_entails`).
 -/
 
 namespace GenerativeViability
@@ -418,7 +411,7 @@ theorem l2_fep_coarse_blindness_vs_refined_flow_viability
       le_rfl le_rfl le_rfl (by norm_num) (by norm_num) (by norm_num)
   exact ⟨u, hFineKern, hFineSave, hCoarseNotHead, hCoarseKern⟩
 
-/-! ## 2. Gap 3-L3: Parametric Subalgebra Flow & Non-Commuting cross-layer conjunction Wall -/
+/-! ## 2. Gap 3-L3: Parametric Subalgebra Flow & Non-Commuting Wall -/
 
 noncomputable def l3FlowSpec
     {n κ : Type} [Fintype n] [DecidableEq n] [Fintype κ]
@@ -1230,187 +1223,5 @@ theorem l2_imagination_horizon_error_compounding_iff
     ⟨by norm_num, by norm_num⟩⟩
   dsimp only [totalImagBurden]
   constructor <;> intro h <;> linarith
-
-/-! ## 4. Cross-Substrate `L1` / `L2` / `L3` cross-layer conjunction Synthesis -/
-
-theorem reserveCoupledReading_cross_layer_witnesses
-    (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)) :
-    (innerMetabolicOrbit 5 3 (totalMetabolicDraw [⟨2, 1, 4, 2⟩, ⟨2, 1, 4, 2⟩]) 4 < 2 ∧
-      (∀ s : Nat → Fin 3, ¬ (ReadingSchedule.Within s f3_0 2 ∧
-        ReadingSchedule.Within s f3_1 3 ∧ ReadingSchedule.Within s f3_2 7)) ∧
-      (∀ a : Nat, ¬ ReadingSchedule.Within
-        (habitFocus 1 2 Nat.two_pos ChoiceCountCapture.Witness.counts (fun _ => true)) false a) ∧
-      (∀ u : Nat, coregFocus 1 2 Nat.two_pos deepLockedCounts 2 (fun _ => true) (2 + u) = false) ∧
-      (∀ u : Nat, peerCoregFocus 1 2 Nat.two_pos deepLockedCounts ChoiceCountCapture.Witness.even
-        2 (fun _ => true) (2 + u) = false) ∧
-      (∀ t : Nat,
-        habitFocus 1 2 Nat.two_pos
-          (pooledSocietyCounts (specialistCounts3 0 0)
-            [specialistCounts3 0 1, specialistCounts3 0 2]) (fun _ => true) t = true ∧
-        networkNodeFocus 1 2 Nat.two_pos ringAdj3 (specialistCounts3 0)
-          2 2 2 (fun _ => true) (2 + t) = false)) ∧
-    ((epiphenomenalNarrativeOrbit witnessFlowParams 7 8).res < witnessFlowParams.floor ∧
-      HoldKeepsFloorSteerFalls witnessFlowParams 7 ∧
-      Viability.Kernel (flowProcess (inhibitoryHoldStep witnessFlowParams))
-        (fun st => witnessFlowParams.floor ≤ st.res)
-        (initFlowState witnessFlowParams
-          (confirmPreHoldReserve witnessFlowParams false 7 [true, false, true, false, true, false]))) ∧
-    (OpenedCorrection.OpensAlong
-        (closedLoopProcess cogTensionPlant cogXs cogActs cogIface [cogSynthProbe] false)
-        cogReading cogAcceptable cogExecutable
-        (initClosedState cogO₀ false 5)
-        (closedLoopStep cogTensionPlant cogXs cogActs cogIface [cogSynthProbe] false
-          (initClosedState cogO₀ false 5)) ∧
-      OpenedCorrection.OpensAlong
-        (closedLoopProcess xorPlant xsXor actsXor ifaceZeroXor [pXorJoint] false)
-        xorReading xorAcceptable xorExecutable
-        (initClosedState oConstXor (false, false) 5)
-        (closedLoopStep xorPlant xsXor actsXor ifaceZeroXor [pXorJoint] false
-          (initClosedState oConstXor (false, false) 5)) ∧
-      OpenedCorrection.OpensAlong
-        (closedLoopProcess delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false)
-        delayedReading delayedAcceptable delayedExecutable
-        (initClosedState delayedO₀ f3_1 4)
-        (closedLoopStep delayedTrapPlant xs3 acts2 delayedIfaceZero [pDelayed2] false
-          (initClosedState delayedO₀ f3_1 4)) ∧
-      (planPreSafe cliffPlant [true, true] f3_0 4 = true ∧
-        planPreSafe cliffPlant [false, false] f3_0 4 = false ∧
-        Viability.Kernel (optionProcess twoStepOptionPlant optionPrepareLeap)
-          (fun st => st.1 = false ∧ 3 ≤ st.2 ∧
-            planPreSafe twoStepOptionPlant optionPrepareLeap st.1 st.2 = true) (false, 3)) ∧
-      (∀ M : FinKernel (Fin 2) (Fin 2), ∀ α : ℝ, 0 ≤ α →
-        ∃ u : Fin 3, (1 / 8 : ℝ) ≤ rowDefect coarseProj32 refinedMicroKernel M u) ∧
-      ExtLt
-        (projMeasTotalBurden A_probe pauliZProj pauliZProj_isOrthoProjFamily (fun b => b)
-          [plusState] (fun _ _ => 0) pauliZ [plusState] 1)
-        (projMeasTotalBurden A_probe pauliZProj pauliZProj_isOrthoProjFamily (fun b => b)
-          [plusState] (fun _ _ => 0) pauliX [plusState] 1)) ∧
-    (¬ (∀ (pr : FlowParams × Nat),
-        HoldKeepsFloorSteerFalls pr.1 pr.2 → ∀ sig : Unit → Nat → Unit → Prop, Unrestricted sig)) ∧
-    ((let eco1 := natEcologySpec 1 4 3 1 (by decide)
-      let flow1 := natFlowSpec witnessFlowParams 0 0 0
-      Viability.Kernel (ecologyProcess eco1) (fun r => 1 ≤ r) 5 ∧
-      Viability.Kernel (scaleFlowProcess (scaleHoldStep flow1)) (fun st => 1 ≤ st.res)
-        ⟨f3_0, witnessFlowParams.lag, 7⟩ ∧
-      scaleHoldTotalDraw flow1 + (witnessFlowParams.lag - 1) * (witnessFlowParams.dFast - witnessFlowParams.dHold) ≤
-        scaleSteerTotalDraw flow1) ∧
-      ((∀ M : FinKernel (Fin 2) (Fin 2), ∀ α : ℝ, 0 ≤ α →
-          ∃ u : Fin 3,
-            let spec_fine := l2FlowSpec 1 3 3 1 1 1 1 0 0
-              (8 * rowDefect id refinedMicroKernel refinedMicroKernel u)
-              (by norm_num) (by norm_num) (by norm_num) le_rfl le_rfl
-              (mul_nonneg (by norm_num) (tvDist_nonneg _ _))
-            let spec_coarse := l2FlowSpec 1 3 3 1 1 1 1 0 0
-              (8 * rowDefect coarseProj32 refinedMicroKernel M u)
-              (by norm_num) (by norm_num) (by norm_num) le_rfl le_rfl
-              (mul_nonneg (by norm_num) (tvDist_nonneg _ _))
-            Viability.Kernel (scaleFlowProcess (scaleHoldStep spec_fine))
-              (fun st => (1 : ℝ) ≤ st.res) ⟨f3_0, 3, 7⟩ ∧
-            ¬ Viability.Kernel (scaleFlowProcess (scaleHoldStep spec_coarse))
-              (fun st => (1 : ℝ) ≤ st.res) ⟨f3_0, 3, 7⟩) ∧
-        (12 : ℝ) < 1 + (∑ w : Fin 12 → Bool, bernoulliProb 12 (9 / 20 : ℝ) w * preHoldDraw_1tick 12 1 w +
-            hazardHoldDraw_1tick 4 3 1 1) ∧
-        1 + (∑ w : Fin 12 → Bool, bernoulliProb 12 (9 / 20 : ℝ) w * preHoldDraw_2tick_reset 12 1 w +
-            hazardHoldDraw_2tick 4 3 1 1) ≤ (12 : ℝ) ∧
-        (6 : ℝ) < 1 + hazardHoldDraw_2tick 2 3 1 1) ∧
-      (let resP : ℝ := 7 + (Module.finrank ℂ A_probe : ℝ)
-       let spec_Z := l3FlowSpec A_probe pauliZProj pauliZProj_isOrthoProjFamily pauliZ
-         [plusState] 1 0 1 3 3 1 1 1 1 (by norm_num) (by norm_num) (by norm_num)
-       let spec_X := l3FlowSpec A_probe pauliZProj pauliZProj_isOrthoProjFamily pauliX
-         [plusState] 1 0 1 3 3 1 1 1 1 (by norm_num) (by norm_num) (by norm_num)
-       Viability.Kernel (scaleFlowProcess (scaleHoldStep spec_Z))
-         (fun st => (1 : ℝ) ≤ st.res) ⟨f3_0, 3, resP⟩ ∧
-       ¬ Viability.Kernel (scaleFlowProcess (scaleHoldStep spec_X))
-         (fun st => (1 : ℝ) ≤ st.res) ⟨f3_0, 3, resP⟩ ∧
-       QuantumOperatorLayer.comm (pauliZProj true) pauliX ≠ 0 ∧
-       (¬ ∃ G : Bool × Bool → Matrix (Fin 2) (Fin 2) ℂ,
-         (∀ ab, IsPosSemidef (G ab)) ∧
-         G (true, true) + G (true, false) = projZ0 ∧
-         G (false, true) + G (false, false) = projZ1 ∧
-         G (true, true) + G (false, true) = projXPlus ∧
-         G (true, false) + G (false, false) = projXMinus))) := by
-  have hOver := concurrent_thought_overload_witness
-  have hPin : ∀ s : Nat → Fin 3, ¬ (ReadingSchedule.Within s f3_0 2 ∧
-      ReadingSchedule.Within s f3_1 3 ∧ ReadingSchedule.Within s f3_2 7) :=
-    fun s => ReadingSchedule.no_two_three (s := s) (x := f3_0) (y := f3_1) (z := f3_2)
-      (by decide) (by decide) (by decide) 7
-  have hHab := (sensitized_habit_hijacks_attention_and_starves_rival
-    Nat.two_pos (x := ChoiceCountCapture.Witness.counts) (show 2 * 1 ≤ 1 * 3 by decide)
-    (fun _ => true)).2.2.2.1
-  have hCoreg := (dyadic_coregulation_scaffolds_and_withdraws_cleanly
-    Nat.two_pos (x := deepLockedCounts) 2 (fun _ => true) (show 1 * 5 < 2 * 3 by decide)
-    c3Pool (by decide) (by decide)).2.2.2.2.2.2.2
-  have hMutual := fun u => ((guardian_free_mutual_coregulation_echo_vs_bootstrap
-    Nat.two_pos (xA1 := deepLockedCounts) (xA2 := ChoiceCountCapture.Witness.even)
-    (xB1 := ChoiceCountCapture.Witness.even) (xB2 := deepLockedCounts)
-    (show 2 * 1 ≤ 1 * 5 by decide) (show 1 * 1 < 2 * 1 by decide)
-    (show 1 * 1 < 2 * 1 by decide) (show 2 * 1 ≤ 1 * 5 by decide)
-    2 (fun _ => true) (fun _ => true)
-    (show 1 * 5 < 2 * 3 by decide) (show 1 * 5 < 2 * 3 by decide)).2.2 u).1
-  have hNetBase := distributed_wisdom_majority_locks_while_scoped_network_propagates
-    (κc := 1) Nat.two_pos ringAdj3 (specialistCounts3 0) 0 0 1 2 (fun _ => true)
-    (.head _) (by decide) (by decide)
-  have hNet := fun (t : Nat) =>
-    And.intro (hNetBase.2.2.2.1 0 (.head _) t)
-      (hNetBase.2.2.2.2.2 0 (.head _) 2 (.tail _ (.tail _ (.head _))) t)
-  have hEpi := (epiphenomenal_narrative_trajectory_equivalence_and_crash witnessFlowParams 7).2
-    (by decide) (by decide)
-  have hCalHold := (calibrated_hold_cap_and_two_tick_confirm_rescue witnessFlowParams 1 8
-    (by decide) (by decide) (by decide) (by decide) (by decide)).2.2.2
-  have hOpenSynth := (endogenous_residual_synthesis_splits_without_probe_bank
-    cogTensionPlant cogXs cogO₀ false 1 (.head _) (.tail _ (.head _)) rfl
-    (.inr (by decide))).2.2.2
-  have hOpenXor := interaction_synthesis_escapes_xor_stall_and_opens_correction.2.2.2.2.2
-  have hOpenDelayed := (multi_step_trajectory_synthesis_resolves_delayed_trap
-    delayedTrapPlant xs3 delayedO₀ [false, false] 1 (.head _) (.tail _ (.head _)) rfl
-    (by decide)).2.2.2.2.2.2
-  have hImagOpt : planPreSafe cliffPlant [true, true] f3_0 4 = true ∧
-      planPreSafe cliffPlant [false, false] f3_0 4 = false ∧
-      Viability.Kernel (optionProcess twoStepOptionPlant optionPrepareLeap)
-        (fun st => st.1 = false ∧ 3 ≤ st.2 ∧
-          planPreSafe twoStepOptionPlant optionPrepareLeap st.1 st.2 = true) (false, 3) :=
-    ⟨imagination_transfer_creative_leap_and_delusion_wall.2.2.1,
-     imagination_transfer_creative_leap_and_delusion_wall.2.2.2.1,
-     macro_option_synthesis_rescues_perfect_observation_deadlock.2.2.2.2⟩
-  have hWall : ∀ (M : FinKernel (Fin 2) (Fin 2)) (α : ℝ), 0 ≤ α →
-      ∃ u : Fin 3, (1 / 8 : ℝ) ≤ rowDefect coarseProj32 refinedMicroKernel M u :=
-    fun M α hα =>
-      match refined_macro_kernel_certifies_viability.2.2.1 M α hα with
-      | ⟨u, hu, _⟩ => ⟨u, hu⟩
-  have hL3 := l3_noncommuting_measurement_disturbs_commuting_widens
-    A_probe (fun b => b) [plusState] (fun _ _ => 0) [plusState] (.head _) 1 (by decide)
-  have hFw := (reserveCoupledReading_evaluative_firewall () () (fun _ _ => False)
-    ⟨(), (), fun h => h⟩ 0 1 1).2.1
-  have hL1Eco := (nat_ecology_via_ordered_spec 1 5 4 3 1 (by decide)).1 (by decide) (by decide)
-  have hL1Flow := nat_flow_via_ordered_spec witnessFlowParams 7 0 0 0
-    (by decide) (by decide) (by decide) (by decide)
-  have hCf2 := cf2_precision_agility_tradeoff_l2 12 4 (9 / 20) 3 1 1 1 12
-  rcases hCf2.1.2.2.2.2.2 with ⟨_, _, hCf2_1tick, _, _, hCf2_reset⟩
-  have hL2Wall : ∀ M : FinKernel (Fin 2) (Fin 2), ∀ α : ℝ, 0 ≤ α →
-      ∃ u : Fin 3,
-        let spec_fine := l2FlowSpec 1 3 3 1 1 1 1 0 0
-          (8 * rowDefect id refinedMicroKernel refinedMicroKernel u)
-          (by norm_num) (by norm_num) (by norm_num) le_rfl le_rfl
-          (mul_nonneg (by norm_num) (tvDist_nonneg _ _))
-        let spec_coarse := l2FlowSpec 1 3 3 1 1 1 1 0 0
-          (8 * rowDefect coarseProj32 refinedMicroKernel M u)
-          (by norm_num) (by norm_num) (by norm_num) le_rfl le_rfl
-          (mul_nonneg (by norm_num) (tvDist_nonneg _ _))
-        Viability.Kernel (scaleFlowProcess (scaleHoldStep spec_fine))
-          (fun st => (1 : ℝ) ≤ st.res) ⟨f3_0, 3, 7⟩ ∧
-        ¬ Viability.Kernel (scaleFlowProcess (scaleHoldStep spec_coarse))
-          (fun st => (1 : ℝ) ≤ st.res) ⟨f3_0, 3, 7⟩ := by
-    intro M α hα
-    obtain ⟨u, _, _, _, _, hFineKern, _, _, _, hCoarseKern⟩ :=
-      l2_macro_refinement_flow_wall M α hα 1 7 3 3 1 1 1 1 0 0 0 8
-        (by decide) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-        le_rfl le_rfl le_rfl (by norm_num) (by norm_num) (by norm_num)
-    exact ⟨u, hFineKern, hCoarseKern⟩
-  exact ⟨⟨hOver.2.2.2.2, hPin, hHab, hCoreg, hMutual, hNet⟩,
-    ⟨hEpi.2.1, holdKeepsFloorSteerFalls_witness, hCalHold⟩,
-    ⟨hOpenSynth, hOpenXor, hOpenDelayed, hImagOpt, hWall, hL3.1.2.2⟩, hFw,
-    ⟨⟨hL1Eco.1, hL1Flow.1, hL1Flow.2.2⟩,
-      ⟨hL2Wall, hCf2_1tick, hCf2_reset, hCf2.2.1.2.2⟩,
-      ⟨hL3.2.2.2.2.1, hL3.2.2.2.2.2.2.1, hL3.2.2.2.2.2.2.2.1, hL3.2.2.2.2.2.2.2.2⟩⟩⟩
 
 end GenerativeViability

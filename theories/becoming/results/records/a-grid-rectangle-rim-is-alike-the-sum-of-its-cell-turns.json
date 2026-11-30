@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "id": "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns",
+  "title": {
+    "en": "Green's identity on the grid, for any edge labels"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "statement": {
+    "en": "For any difference-pair edge labels on a grid rectangle, bottom then right is alike left then top plus the sum of the cell turns (right then up less up then right). If every cell turn is alike zero, the two side sums are alike."
+  },
+  "laws": [
+    {
+      "en": "For edge labels h (rightward) and v (upward) valued in difference pairs on a grid of w columns and k rows of cells, w and k any, zero included: the cell turns summed row by row are alike the rim, bottom row plus right column less left column and top row; so bottom then right is alike left then top plus that sum. Strips glue because each shared edge enters once each way.",
+      "declarations": [
+        "Becoming.CircleAggregation.Diff",
+        "Becoming.CircleAggregation.GridLabels",
+        "Becoming.CircleAggregation.rim",
+        "Becoming.CircleAggregation.cellTurn",
+        "Becoming.CircleAggregation.sumBelow",
+        "Becoming.CircleAggregation.sumBelow_succ",
+        "Becoming.CircleAggregation.pairSum",
+        "Becoming.CircleAggregation.pairSum_succ",
+        "Becoming.CircleAggregation.cellSum",
+        "Becoming.CircleAggregation.plus_left_comm",
+        "Becoming.CircleAggregation.erase_edge",
+        "Becoming.CircleAggregation.glue_horizontal",
+        "Becoming.CircleAggregation.glue_vertical",
+        "Becoming.CircleAggregation.strip_turns",
+        "Becoming.CircleAggregation.rectangle_turns",
+        "Becoming.CircleAggregation.green_identity"
+      ]
+    },
+    {
+      "en": "Every cell of the square grid 0, …, N is flat, right then up alike up then right, exactly where every cell turn is alike zero. Where every cell of a rectangle is flat, bottom then right is alike left then top.",
+      "declarations": [
+        "Becoming.CircleAggregation.loop_zero_of_same",
+        "Becoming.CircleAggregation.flat_iff_zero",
+        "Becoming.CircleAggregation.pairSum_zero",
+        "Becoming.CircleAggregation.flat_rectangle_sides",
+        "Becoming.CircleAggregation.flat_square_sides"
+      ]
+    },
+    {
+      "en": "For difference-pair labels flat on the N-square, x < N and y ≤ N, up column x then right at height y is alike right at height 0 then up column x + 1. The proof applies the flat rectangle law to width 1, height y and labels shifted to column x.",
+      "declarations": [
+        "Becoming.CircleAggregation.colSum_shift",
+        "Becoming.CircleAggregation.strip_same"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom; pure core, Init only. Integers are difference pairs of naturals, (a, b) read as a − b and alike to (c, d) where a + d = c + b; in the rectangle identity the two edge labels are arbitrary functions of the two grid coordinates, with no nearness, flatness or bound assumed."
+    },
+    {
+      "en": "At (x, y) subtract the sum v(x, y) + h(x, y + 1) from h(x, y) + v(x + 1, y). For each y < k sum the turns over x < w, then sum those rows."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Only the rectangular grid with unit cells: other cell complexes, curved boundaries and Green's theorem for smooth fields over the reals are not stated.",
+      "kind": "scope"
+    },
+    {
+      "en": "Higher dimensions, Stokes' theorem on the faces of a cube or on chains of any dimension, are not stated.",
+      "kind": "scope"
+    },
+    {
+      "en": "That a balance of flows round a region is its internal circulation is a reading; whether an actual system meets the premises is not claimed.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "The lane's guarded build.json covers the overlay before the header edits; the row's joint scratch build (payload-scratch-build.json) built the bytes hashed here. Both report no unclean module and empty axiom reports for CircleAggregation (185 declarations, 136 theorems), GridFixedPoint, Equilibria, OpenGamesOneShot and GridSperner. An independent reader compared the fold with stock: all earlier CircleAggregation statements were byte-identical and among existing proofs only strip_same changed."
+  },
+  "next_delta": {
+    "en": "The identity on the faces of a cube, toward Sperner's lemma on Kuhn's triangulation in every dimension."
+  },
+  "correspondence": {
+    "en": "Classical correspondence: planar Green’s theorem relates the positively oriented boundary circulation to the integral of the curl for a sufficiently regular field and region (Green, 1828; historical locator unverified). Here circulation is a sum of arbitrary difference-pair edge labels on a grid rectangle and the curl of a unit cell is its four-edge turn. The proof uses finite sums."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CircleAggregation.lean",
+  "aliases": [
+    "discrete Green's identity on the grid",
+    "Becoming.CircleAggregation.green_identity",
+    "Becoming.CircleAggregation.rectangle_turns"
+  ],
+  "dependencies": [
+    {
+      "id": "near-aggregation-on-a-cycle",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The rectangle identity uses the stock rowSum and colSum. The square specialization uses Flat. The proof of flat_iff_zero uses same_of_loop, the gluing proofs use the difference-pair operations, and strip_same uses plus_zero_left."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "a-grid-map-nearly-fixes-some-point",
+      "detail": {
+        "en": "For flat difference-pair edge labels on the N-square, GridFixedPoint.boundary_same_of_flat equates the two side sums up to Same; it is a call of flat_square_sides, this identity's flat case on the square. For a near grid on at least three places GridFixedPoint.boundary_cell_sum applies rectangle_turns to hMove and vMove, and the degree law boundary_turns_zero_of_flat is its flat case."
+      }
+    },
+    {
+      "id": "tricolored-triangles-count-the-boundary-rounds-on-three-places",
+      "detail": {
+        "en": "For a near square grid on at least three places, the boundary-walk proof uses rectangle_turns. On three places this leads to odd tricolored parity on the standard grid right triangle with distinct corners and only endpoint labels on each side."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CircleAggregation.lean",
+      "role": "proof",
+      "sha256": "81d2b3864e8ae9f5542d1ead8c65d695def4a79000210f36db5de5b7e744a8d5",
+      "declarations": [
+        "Becoming.CircleAggregation.Diff",
+        "Becoming.CircleAggregation.GridLabels",
+        "Becoming.CircleAggregation.rim",
+        "Becoming.CircleAggregation.cellTurn",
+        "Becoming.CircleAggregation.sumBelow",
+        "Becoming.CircleAggregation.sumBelow_succ",
+        "Becoming.CircleAggregation.pairSum",
+        "Becoming.CircleAggregation.pairSum_succ",
+        "Becoming.CircleAggregation.cellSum",
+        "Becoming.CircleAggregation.plus_left_comm",
+        "Becoming.CircleAggregation.erase_edge",
+        "Becoming.CircleAggregation.glue_horizontal",
+        "Becoming.CircleAggregation.glue_vertical",
+        "Becoming.CircleAggregation.strip_turns",
+        "Becoming.CircleAggregation.rectangle_turns",
+        "Becoming.CircleAggregation.green_identity",
+        "Becoming.CircleAggregation.loop_zero_of_same",
+        "Becoming.CircleAggregation.flat_iff_zero",
+        "Becoming.CircleAggregation.pairSum_zero",
+        "Becoming.CircleAggregation.flat_rectangle_sides",
+        "Becoming.CircleAggregation.flat_square_sides",
+        "Becoming.CircleAggregation.colSum_shift",
+        "Becoming.CircleAggregation.strip_same"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
+      "role": "provenance",
+      "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CircleAggregation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.CircleAggregation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP4, lane green, on Ren's \"let's go on to the next step, what stays unproved\" of the same day (the provenance reference). The Lean was written by a GPT Astra implementer against frozen targets; read by an independent Opus reader, whose findings were taken. The identity first stood in a module of its own with GridFixedPoint's two-sides law folded onto it; that took the fixed point off the path law the staircase law shares, so at row MP's owner's yes it went into CircleAggregation below the path law instead, with strip_same, its statement unchanged, a call of its flat case. A confirm read found every earlier CircleAggregation statement byte-identical."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026, later. At row MP's owner's word that one proof is right, GridFixedPoint.boundary_same_of_flat became a call of flat_square_sides, and the degree law the flat case of boundary_cell_sum, moved down from GridSperner. The path law stays in CircleAggregation, resting on the same flat rectangle law through strip_same; the nearly fixed point no longer calls it. No statement changed. An independent reader checked the move."
+    },
+    {
+      "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/green/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

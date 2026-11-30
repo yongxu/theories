@@ -34,7 +34,6 @@ MODULES = (
     ("ScaleIrreducibility.Core", PKG_SRC_DIR / "Core.lean"),
     ("ScaleIrreducibility.ContinuousMargin", PKG_SRC_DIR / "ContinuousMargin.lean"),
     ("ScaleIrreducibility.OperatorBoundary", PKG_SRC_DIR / "OperatorBoundary.lean"),
-    ("ScaleIrreducibility.FourQuadrants", PKG_SRC_DIR / "FourQuadrants.lean"),
     ("ScaleIrreducibility.LearnedInterface", PKG_SRC_DIR / "LearnedInterface.lean"),
     ("ScaleIrreducibility", PACKAGE_DIR / "ScaleIrreducibility.lean"),
 )
@@ -169,7 +168,6 @@ def tamper_specs() -> list[tuple[str, Path, str, str]]:
     path_l1 = MODULES[0][1]
     path_l2 = MODULES[1][1]
     path_l3 = MODULES[2][1]
-    path_pt = MODULES[3][1]
     return [
         (
             "T1_drop_adversary_lift",
@@ -251,30 +249,24 @@ def tamper_specs() -> list[tuple[str, Path, str, str]]:
         ),
         (
             "T14_strengthen_chsh_separable_to_bell",
-            path_pt,
+            path_l3,
             "(2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧",
             "(3 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧",
         ),
     ]
 
 
-def run_rule9_four_quadrants_join_check(lean_command: list[str], lean_env: dict[str, str]) -> None:
+def run_rule9_operator_boundary_join_check(lean_command: list[str], lean_env: dict[str, str]) -> None:
     snippet_src = """import Lean
-import ScaleIrreducibility.FourQuadrants
+import ScaleIrreducibility.OperatorBoundary
 
 open Lean in
 #eval show MetaM Unit from do
   let env ← getEnv
-  let pt := `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold
   let op := `Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break
   let checks : List (Name × Name) := [
     (op, `UniversalKernel.l3_pauli_not_joint_povm_compatible),
-    (op, `UniversalKernel.l3_pauliZ_not_nondisturbing),
-    (pt, `UniversalKernel.ContractiveTube.certifies_kernel),
-    (pt, `UniversalKernel.l2_classical_universal_broadcastable),
-    (pt, `UniversalKernel.l3_full_quantum_violates_bell_local),
-    (pt, `UniversalKernel.l3_no_universal_quantum_cloning),
-    (pt, `UniversalKernel.l3_separable_bell_local)
+    (op, `UniversalKernel.l3_pauliZ_not_nondisturbing)
   ]
   for (caller, callee) in checks do
     let some info := env.find? caller
@@ -282,10 +274,10 @@ open Lean in
     let used := info.getUsedConstantsAsSet
     unless used.contains callee do
       throwError "Rule 9 violation: {caller} does not reference {callee}"
-  IO.println "PERIODIC_TABLE_RULE9_OK"
+  IO.println "OPERATOR_BOUNDARY_RULE9_OK"
 """
     with tempfile.TemporaryDirectory() as td:
-        snippet = Path(td) / "PeriodicTableRule9Check.lean"
+        snippet = Path(td) / "OperatorBoundaryRule9Check.lean"
         snippet.write_text(snippet_src, encoding="utf-8")
         res = subprocess.run(
             [*lean_command, str(snippet)],
@@ -295,10 +287,10 @@ open Lean in
             text=True,
         )
     require(
-        res.returncode == 0 and "PERIODIC_TABLE_RULE9_OK" in res.stdout,
-        f"cross-layer conjunction Rule 9 join check failed:\n{res.stdout}\n{res.stderr}",
+        res.returncode == 0 and "OPERATOR_BOUNDARY_RULE9_OK" in res.stdout,
+        f"OperatorBoundary Rule 9 join check failed:\n{res.stdout}\n{res.stderr}",
     )
-    print("[PASS] cross-layer conjunction Rule 9 downward dependencies verified.")
+    print("[PASS] OperatorBoundary Rule 9 downward dependencies verified.")
 
 
 def run_all_tampers(build_dir: Path, lean_command: list[str], ml_libs: list[Path]) -> None:
@@ -307,7 +299,7 @@ def run_all_tampers(build_dir: Path, lean_command: list[str], ml_libs: list[Path
         src = path.read_text(encoding="utf-8")
         scan_source_hygiene(mod_name, src)
         audit_module_axioms_exact(mod_name, src, build_dir, lean_command, lean_env)
-    run_rule9_four_quadrants_join_check(lean_command, lean_env)
+    run_rule9_operator_boundary_join_check(lean_command, lean_env)
     specs = tamper_specs()
     require(len(specs) == 14, f"Expected 14 tamper specs, found {len(specs)}")
     for name, src_path, target, replacement in specs:

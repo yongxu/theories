@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "id": "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants",
+  "title": {
+    "en": "Reach to depth n on the binary tree below the threshold: the mean rate, up to constants"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "statement": {
+    "en": "On the binary tree with natural product weights p for kept links and q for dropped links, suppose p < q and c + p = q. With m = 2p/(p+q), the share joined to depth n is at least [(2q+p)c/(2q²)]·m^n and at most m^n at every depth."
+  },
+  "laws": [
+    {
+      "en": "Where c + p = q, write t = p+q, T n for the whole weight and S n for the weight joined to depth n. At every n, (2p)^n·((2q+p)c·T n + pt·S n) ≤ 2q²·t^n·S n. Equality holds at depth zero since T 0 = S 0 = 1 and (2q+p)c + pt = 2q². The induction uses the factor f of p·S n in S (n+1), with 2p+c=t, f+p·S n=2t·T n and (2q+p)·T n≤f.",
+      "declarations": [
+        "Becoming.TreeSubcritical.coefficients_add",
+        "Becoming.TreeSubcritical.weighted_step",
+        "Becoming.TreeSubcritical.lower_with_remainder"
+      ]
+    },
+    {
+      "en": "Where c + p = q, (2q+p)c·(2p)^n·T n ≤ 2q²·S n·(p+q)^n at every depth. Where c + p = q and p < q, the numerator (2q+p)c and denominator 2q² are positive, and the lower bound holds together with S n·(p+q)^n ≤ (2p)^n·T n.",
+      "declarations": [
+        "Becoming.TreeSubcritical.first_moment_lower",
+        "Becoming.TreeSubcritical.subcritical_rate"
+      ]
+    },
+    {
+      "en": "Computed on the listing at depths 0, 1 and 2: at (p, q) = (1, 2), 5·2^n·T n ≤ 8·S n·3^n and S n·3^n ≤ 2^n·T n; at (1, 3), 14·2^n·T n ≤ 18·S n·4^n and S n·4^n ≤ 2^n·T n.",
+      "declarations": [
+        "Becoming.TreeSubcritical.Witness.bounds_one_two",
+        "Becoming.TreeSubcritical.Witness.bounds_one_three"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The tree, its listing of configurations, the product weights and the event of a line of kept links from the root to depth n are those of the record on the tree's floor; weights are natural numbers, none assumed positive."
+    },
+    {
+      "en": "The cross-multiplied lower bound takes c + p = q alone, including p = 0. Under that equation, p < q is equivalent to 0 < c and makes both parts of the lower prefactor positive. The stock first-moment upper inequality holds for all natural p and q."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "For 0 < p < q, whether the share divided by (2p/(p+q))^n never rises, and the value of its limit, remain open in this module.",
+      "kind": "scope"
+    },
+    {
+      "en": "For 0 < p < q, the largest lower prefactor valid at every depth remains undetermined.",
+      "kind": "scope"
+    },
+    {
+      "en": "At p = q the equation c + p = q forces the lower numerator to vanish, while the separate threshold result gives bounds of order 1/n for p = q > 0.",
+      "kind": "scope"
+    },
+    {
+      "en": "Only the binary tree with one kept share for every link: no other offspring law, lattice or whole web.",
+      "kind": "scope"
+    },
+    {
+      "en": "Reading the joined share as survival of a lineage assumes each member has two possible continuers kept independently with the same share p/(p+q), with p < q for the subcritical conclusion.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "The row's joint scratch build (payload-scratch-build.json) built the bytes hashed here: Becoming.TreeSubcritical (7 theorems, 7 declarations), importing only Becoming.TreeThreshold, with no unclean module and an empty axiom list; the lane's own build (build.json) came before one docstring sentence changed. The depth 0 to 2 cases are checked by decide on the listing, not through the theorems. A reader who did not write the Lean checked the algebra by hand and by exact arithmetic; the core receipt is bound at landing."
+  },
+  "next_delta": {
+    "en": "For 0 < p < q, prove that the normalized share S n·(p+q)^n / ((2p)^n·T n) is nonincreasing, identify its limit as the best uniform lower prefactor and seek sharper bounds on it."
+  },
+  "correspondence": {
+    "en": "Reading the tree as a Galton–Watson process from one ancestor gives binomial(2, κ) offspring, with κ = p/(p+q) and mean m = 2κ. For 0 < p < q the classical normalized survival probability tends to a positive limit. Kolmogorov (1938) proved positivity under a finite second moment, and Heathcote, Seneta and Vere-Jones (1967) gave the general x log x criterion. The finite tree result gives explicit two-sided bounds at every depth for p < q and c + p = q, including p = 0. By hand, for 0 < p < q the second-moment bound gives the smaller uniform lower prefactor (q−p)/q. The historical attributions follow [Lyons, Pemantle and Peres, Theorem B](https://arxiv.org/pdf/math/0404083)."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeSubcritical.lean",
+  "aliases": [
+    "subcritical binary branching survival in counting form",
+    "Becoming.TreeSubcritical.subcritical_rate"
+  ],
+  "dependencies": [
+    {
+      "id": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Under c + p = q, lower_with_remainder calls TreeThreshold.whole_zero, reached_zero, whole_succ, reached_succ_eq and branch_split. Under c + p = q and p < q, subcritical_rate calls TreeThreshold.share_le_first_moment for its upper bound."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "mean-and-typical-growth-on-a-course",
+      "detail": {
+        "en": "Reading independent steps as a single possible continuer per member, for p < q the all-kept share is (p/(p+q))^n. With two independently kept continuers per member and c + p = q, the binary-tree bounds for p < q instead use (2p/(p+q))^n."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeSubcritical.lean",
+      "role": "proof",
+      "sha256": "61615fb987491e1ce8f5159d142fb1e1c385d969ac8685c8c2e0f4ccb4dfc842",
+      "declarations": [
+        "Becoming.TreeSubcritical.coefficients_add",
+        "Becoming.TreeSubcritical.weighted_step",
+        "Becoming.TreeSubcritical.lower_with_remainder",
+        "Becoming.TreeSubcritical.first_moment_lower",
+        "Becoming.TreeSubcritical.subcritical_rate",
+        "Becoming.TreeSubcritical.Witness.bounds_one_two",
+        "Becoming.TreeSubcritical.Witness.bounds_one_three"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeSubcritical.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.TreeSubcritical",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026, row MP4, lane tree2: the rate below the tree's threshold that row MP2 left unproved. Written by a GPT Astra implementer against frozen targets (the lower bound with constant (2q+p)(q−p)/(2q²), both sides in one theorem, tests at depths 0 to 2 written before the build); read by an independent Opus reader, who found it ready and flagged one docstring sentence that said more than its theorem; the sentence was reworded."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/tree2/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

@@ -707,9 +707,6 @@ def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[st
         ("OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel", "GenerativeViability.viable_kernel_via_slack_refinement"),
         ("OpenOntology.ContinuousCondensation.fastSlow_induces_macro_contractive_tube", "UniversalKernel.ContractiveTube.certifies_kernel"),
         ("OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening", "QuantumOperatorLayer.widening_subalgebra_heals_blindness"),
-        ("OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction", "QuantumOperatorLayer.luders_nondisturb_iff_commute"),
-        ("OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction", "UniversalKernel.universalKernel_root_conjunction"),
-        ("OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction", "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"),
     ]
     for caller, callee in joins:
         require(caller.startswith("OpenOntology."), f"Rule 9 caller must be in OpenOntology.*: {caller}")

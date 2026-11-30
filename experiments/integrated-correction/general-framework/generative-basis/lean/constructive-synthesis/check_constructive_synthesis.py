@@ -26,8 +26,7 @@ non-stationary online tracking modules plus the umbrella root `ConstructiveSynth
 7. `ConstructiveSynthesis.NonStationarySGDTracking` (moving-target SGD eternal
    `Becoming.Viability.Kernel` certificate, stochastic RMS invariance, sharp overshoot wall
    `eta > 2 / L`, drift-ceiling escape wall).
-8. `ConstructiveSynthesis` (root umbrella module proving
-   `ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction`).
+8. `ConstructiveSynthesis` (root umbrella module, imports only).
 
 This checker is strictly `-O`-safe (zero bare `assert` statements; every verification invariant
 uses explicit runtime `require(...)`). It enforces:
@@ -151,7 +150,7 @@ SCOPE = (
     "binary KL DPI, Wald-Chernoff expected sample-time lower bound, passive-vs-active probe "
     "separation, stochastic competing-clocks impossibility), NonStationarySGDTracking (moving-target "
     "SGD Becoming.Viability.Kernel certificate, stochastic RMS invariance, sharp overshoot wall "
-    "eta > 2/L, drift-ceiling escape wall), and root ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction."
+    "eta > 2/L, drift-ceiling escape wall), and the import-only root ConstructiveSynthesis."
 )
 
 
@@ -275,6 +274,13 @@ def scan_constructive_module(name: str, data: bytes) -> list[dict[str, str]]:
         (name, "Disallowed token or declaration keyword in source", bad_tok.group(0) if bad_tok else None),
     )
 
+    # The root `ConstructiveSynthesis` is an import-only umbrella since row NPC retired its
+    # conjunction: it has no declaration to scan, and is accepted only if every line of its code
+    # (comments stripped) is an import.
+    if name == TARGET:
+        import_only = all(line.strip().startswith("import ") for line in code.splitlines() if line.strip())
+        require(import_only, (name, "Root umbrella must hold imports only"))
+        return []
     registry = mc.strict_scan(source, target=name)
     legacy = mc.normalized_legacy_scan(source)
     require(

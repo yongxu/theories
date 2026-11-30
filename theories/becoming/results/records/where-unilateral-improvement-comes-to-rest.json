@@ -398,7 +398,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean",
       "role": "proof",
-      "sha256": "712b2cc4f4fa18098f50b03170249634d9706b701e3a47c55604bb068de1f3cb",
+      "sha256": "dd71784b16d40810df6a055aa7edbf1288d4f8ed25a2cfb909790b29976a655a",
       "declarations": [
         "Becoming.Equilibria.localSearch_iff_betterResponse",
         "Becoming.Equilibria.BetterResponse.localSearch",
@@ -502,7 +502,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba",
       "declarations": []
     }
   ],
