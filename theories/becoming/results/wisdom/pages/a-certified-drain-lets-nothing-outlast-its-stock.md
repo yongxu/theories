@@ -10,11 +10,35 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
+| 4 | 4 | 2 | 3 | 0 | 1 | 3 | 0 | 1 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
+## Where the sayings meet it
+
+### Literary Chinese (`lzh`)
+
+#### chinese/military/sima-fa
+
+- <span lang="lzh-Hant">故國雖大，好戰必亡；天下雖安，忘戰必危。</span>  
+  司馬法, 仁本 (BI1-S-SM:3), Warring States, c. 4th–3rd century BCE; stored, verbatim; saying `s-chinese-sima-fa-restraint`, independent line 332
+  - **scope**: However large a state, fond of war it must perish. Restricted to the law's premises (a kind's draw exceeding all giving on a condition the state needs, while it meets its gate), it is a case of the record's second and third laws: any n steps of uptake leave the stock at most its start less n, whoever gives, and past the drain's deadline every formation needing the condition is inactive. However large the stock, the end comes. — That fondness for war is such a drain on what a state lives by is the saying's recognition, recorded here. The law says more than the saying: the stock bound step by step, whoever else gives, and the groups that leave no offspring. The sentence opens with 故, drawing on the chapter's principle of caring for the people (戰道：不違時，不歷民病…); that principle is the text's. (read by UR-L11 (Claude Opus))
+  - second reader reads it as **divergence** (disagree): 司馬法·仁本, stored: 故國雖大，好戰必亡；天下雖安，忘戰必危: though a state be great, if it loves war it must perish; though the world be at peace, if it forgets war it must be in danger. Two must-claims about the dynamics. Step 1: the first speaks to the law's matter: a draw beyond all giving ends what needs the drained condition, however large the stock (雖大). Step 2: that a war-loving state's draw exceeds all giving is a recognition, set aside; restricted to the drain's premises the first clause says the state ends whatever its size. Step 3: that clause is a case of the law's consequence (n steps of positive uptake lower the stock by n, and from the deadline every formation needing the condition at its gate is inactive), so taken alone it would be scope. The second clause (forgetting war in peace brings danger) is part of the quoted text and is about neglect of readiness, which the drain law neither proves nor denies. The quoted saying as a whole is not entailed, so the relation is divergence; the first clause alone would be scope (see the final report: the definitions do not say how to decide a quoted text of two clauses that the law decides differently).
+
 ## Where they diverge from it or read it contrary
+
+### Sanskrit (`san`)
+
+#### indian/jain
+
+- *the original text is owed*  
+  Tattvārthasūtra, 10.2–5; text owed; saying `s-indian-jain-tattvartha-10-2-5`, independent line 7
+  - **divergence**: From the absence of the causes of bondage and from wearing away, the destruction of all karma is release; with it go the dispositional states other than perfect faith, knowledge, vision and accomplishment; then the soul goes upward to the end of the world (Tattvārthasūtra 10.2–5, TITUS text). The stock part meets the record: with nothing given to the stock and positive uptake at each step, the level falls by at least one a step. — Read at TITUS (the packet's text was empty and the work is not among the stored editions). The source adds the definition of release, the survival of perfect knowledge and faith, and the soul's upward course, none of which the record has. Recognition set aside: karma read as a stock, inflow as giving, wearing away as uptake. The record does not prove that the wearing continues until the stock is empty, only that it cannot outlast it. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
+- <span lang="san-Latn">kr̥tsnakarmakṣayo mokṣaḥ</span>  
+  Tattvārthasūtra, 10.1–5, 10.3 excerpt, c. 2nd–5th century CE; cited; saying `s-indian-ts-release`, independent line 577
+  - **divergence**: Release is the destruction of all karma (Tattvārthasūtra 10.3, read with 10.2, which gives its means: the absence of the causes of bondage and the wearing away of what is bound). The complete exhaustion of a stock meets the record's matter: on a condition drawn with no giving to cover the draw, n steps of positive uptake leave the level at most its start less n. — The source's assertion is a definition: what release is. Exhaustion of a karmic stock is a recognition (karma read as a stock, binding as giving, wearing away as uptake). The record proves the stock falls at least one per step of uptake, so uptake cannot outlast the stock; it does not prove that the wearing goes on until nothing is left, and it names no state release. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
 
 ### Literary Chinese (`lzh`)
 

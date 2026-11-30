@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 3 | 2 | 3 | 1 | 2 | 1 | 0 | 0 of 4 |
+| 6 | 5 | 2 | 3 | 1 | 2 | 3 | 0 | 0 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -37,6 +37,19 @@ An independent line counts sayings that come from one another (translation, comm
   - not read by a second reader
 
 ## Where they diverge from it or read it contrary
+
+### Latin (`lat`)
+
+#### roman/law/justinianic
+
+- <span lang="lat-Latn">aer et aqua profluens et mare et per hoc litora maris</span>  
+  Justinian, Institutes, II.1.1, 533 CE; stored, verbatim; saying `s-roman-justinian-common-things`, independent line 541
+  - **divergence**: Institutes II.1.1 (stored Latin Library text): by natural law these are common to all: air, running water, the sea and thereby the shores of the sea; so no one is barred from approaching the shore, provided he keeps off villas, monuments and buildings. Met: the record's takers on one condition, each within what a step gives while together taking more. — The saying assigns a legal status on a ground (natural law) and draws a rule of access from it; both are asserted, not entailed. The matter it shares with the record is a condition open to all takers: the record proves that each can take within what is given while together they exceed it, and that joint excess cannot outlast what was held. The text says nothing of amounts taken; its limits concern building on the shore, not drawing. (read by UR-L07 (Claude Opus))
+  - not read by a second reader
+- <span lang="lat-Latn">per cautionem</span>  
+  Justinian, Institutes, II.4.2, 533 CE; stored, verbatim; saying `s-roman-justinian-consumables`, independent line 543
+  - **divergence**: Institutes II.4.2 (stored Latin Library text): things consumed by use (wine, oil, grain, clothing, coined money) admit no usufruct by natural or civil reason; the senate did not make a usufruct of them (nor could it) but through security (per cautionem) set up a quasi-usufruct, the legatee owning them and giving security to restore as much, or their estimated value, at death or loss of status. The part read: the senate's quasi-usufruct by security, with the reason why it could not make a usufruct. Met: law 1, taking within what is given keeps the level and a step of excess lowers it. — The saying reports an act of law (the senate's decree) and its legal reason. The impossibility it names meets the record: use that takes the thing with nothing given back lowers it, so use and keeping cannot both hold; the record proves that arithmetic and not the legal remedy. The remedy, restoring an equal amount or value later, keeps a total while the thing itself is gone, which what-a-total-keeps states of a transfer (a total kept exactly can hide the loss of a coordinate). (read by UR-L07 (Claude Opus))
+  - not read by a second reader
 
 ### English (`eng`)
 

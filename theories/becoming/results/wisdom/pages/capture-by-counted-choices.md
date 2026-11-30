@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 9 | 5 | 3 | 5 | 0 | 6 | 5 | 0 | 3 of 11 |
+| 10 | 6 | 4 | 5 | 0 | 7 | 5 | 0 | 3 of 12 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -48,6 +48,15 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">顧人之常情，由儉入奢易，由奢入儉難。</span>  
   訓儉示康, 訓儉示康, Zhang Wenjie’s answer about his household, 11th century CE; stored, verbatim; saying `s-chinese-sima-guang-acquired-habits`, independent line 382
   - **scope** (read under the wisdom `w-reversal`, of which this law is a case): The move back from luxury is harder once luxury is habitual. Counted choices and sensitized attention give cases in which returning to the former choice requires overcoming the weight of past use. — He asks what happens to dependants when the salary that paid for those habits ends. Re-read under the defined relations (registry at 2fabada680): Frugality and luxury are easier to pass between in one direction than the other, carrying the hysteresis point for acquired household habits without specifying the payoff thresholds. Version 2 re-read: step 1 — Sima Guang compares the ease of acquiring and shedding a spending habit, while the records on learning, hysteresis and recovery concern changed procedures, population shares or time until a need is met; case changed from concern-emergence-and-open-ontology-phases to []. Amended step 1: Searched for 由儉入奢易, 由奢入儉難, luxury, frugality, acquired habits, counted choices, devaluation and sensitized habit. In capture-by-counted-choices a change of score can switch the policy when read at once and leave it locked when read late. In the cognitive law a sensitized habit can hold attention despite the rival’s greater standing worth, and changing the counts can release it. The household comparison carries the asymmetry across a broader range than these mechanisms. Version 4 re-read: step 4, scope unchanged. 常情 describes a tendency. Count reinforcement and sensitized attention exhibit how a spending practice, once acquired, can resist reversal. The household saying supplies neither release conditions nor a schedule for recovering attention. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); amended step-1 re-read (astra); v4 re-read r-wd-v4-2026-11-30)
+  - not read by a second reader
+
+### Mandarin Chinese (`cmn`)
+
+#### science/project-history/relational-theory
+
+- *the original is withheld (copyright)*  
+  生生不息论, AI-drafted from Ren’s ideas, Chapter 19, continuing consequences of action, genealogy §2, 2026 CE; withheld (copyright); saying `s-science-project-karma-development`, independent line 639
+  - **scope**: 生生不息论 chapter 19 (withheld, read in the stored file) says that karma is the structural consequence an act leaves in oneself, others and the world; that act forms habit and habit shapes the next judgment; that each result becomes the next moment's cause; and that a good deed makes the next good one easier and a bad deed the next bad one. The last claim is the part read: for a chooser whose rule is read from the count of its own choices, choosing a policy by a rule favouring it strictly raises the share the rule reads, and the weighted rule is monotone in that share. — Recognition set aside: that a person's habits are a rule read from the count of their choices (the record's does_not_show says actual agents counting so is not shown). Good and bad only name which choice; deleting them leaves the claim. The source adds more than the record: consequences in others and in shared rules and institutions, and that karma is not fate (repair can stop an inherited pattern). The record states more: the threshold that once crossed is never left, and that the lock outlives an unread loss. (read by UR-L08 (Claude Opus))
   - not read by a second reader
 
 ## Where they diverge from it or read it contrary

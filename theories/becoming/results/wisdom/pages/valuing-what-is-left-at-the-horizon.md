@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
+| 3 | 3 | 2 | 2 | 0 | 0 | 3 | 0 | 2 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -24,3 +24,16 @@ An independent line counts sayings that come from one another (translation, comm
   Onondaga Nation, Little Hills and Beautiful Basket: The Story of Grand Council at Onondaga, “About the story,” ¶2, council members’ responsibility to the seventh generation., contemporary account; withheld (copyright), Onondaga Nation, English web edition; saying `s-indigenous-onondaga-seventh-generation`, independent line 675
   - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): Whose interests enter a long-horizon decision. — A terminal valuation can register future stock once those people’s interests have been specified. Re-read under the defined relations (registry at 2fabada680): With the text absent, the Onondaga Nation's Little Hills and Beautiful Basket, About the Story ¶2, makes the seventh generation the council's responsibility, a duty beyond valuing what a horizon leaves. Version 4 re-read: step 3, divergence unchanged. Valuing the terminal stock can change the optimum and leave some dependences broken. Neither choice of horizon valuation imposes the council's duty to consider the seventh generation. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
+- *the original is withheld (copyright)*  
+  Oren Lyons, An Iroquois Perspective, Pp. 173–174, excerpt on responsibilities to future generations, reproduced in Haraway, ch. 8 n. 16., 1980; withheld (copyright), In American Indian Environments (1980); passage read in Donna Haraway, Staying with the Trouble, ch. 8 n. 16; saying `s-indigenous-lyons-future-generations`, independent line 676
+  - **divergence**: Read at the excerpt reproduced in Haraway, Staying with the Trouble, ch. 8 n. 16 (pp. 173–174 of the 1980 chapter). The part read: one of the first mandates given to chiefs is to make every decision relate to the welfare and well-being of the seventh generation to come, with the questions where they are being taken and what they will have. It meets the law's matter: an order of courses that values what is left after the horizon alongside what is drawn. — The mandate is a duty laid on office-holders and names those whose welfare counts: a command, not entailed by any dynamics. The law adds what valuing what is left does and does not do under its premises: every optimum holds a level of greatest renewal to the horizon and the drain at the end is no longer forced, while an order by the draw alone does not keep it; yet a dependence above every level of greatest renewal is still broken at the first step. Lyons's concern for what the coming generations will have meets that last clause, which the law states and the mandate does not. (read by UR-L10 (Claude Opus))
+  - **checked** by a second reader
+
+### Spanish (`spa`)
+
+#### abrahamic/christian/catholic
+
+- *the original is withheld (copyright)*  
+  Francis, Laudato si’, §67, 2015; withheld (copyright), Vatican, official English edition; saying `s-abrahamic-garden-care`, independent line 165
+  - **divergence**: Laudato si' §67, read at its source (withheld): each community may take from the earth what it needs to live, and has a duty to protect it and keep it fruitful for the generations that follow. It meets the law's courses that draw on a renewing level: where what is left after the horizon is valued as much as what is drawn, every optimum holds a level of greatest renewal to the horizon and the drain at the end is no longer forced. — Francis demands a practice and states a duty, grounded in the earth being given and not owned; the law states no duty, and proves only what follows if what is left is valued: the optimal courses keep the level that renews most, and a dependence above every such level is still broken at the first step. Whether the coming generations' share is so valued is the encyclical's demand, not a consequence of the law. (read by UR-L01 (Claude Opus))
+  - not read by a second reader

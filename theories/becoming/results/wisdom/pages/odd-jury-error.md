@@ -6,13 +6,20 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 1 | 0 | 0 | 1 | 2 | 2 of 3 |
+| 5 | 4 | 2 | 3 | 0 | 0 | 3 | 2 | 2 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
 
 ### English (`eng`)
+
+#### abrahamic/islamic/scholarship
+
+- *the original is withheld (copyright)*  
+  Wael B. Hallaq, On the Authoritativeness of Sunni Consensus, pp. 427–28, 1986; withheld (copyright), International Journal of Middle East Studies 18; saying `s-abrahamic-hallaq`, independent line 237
+  - **divergence**: As Hallaq sets out the Sunni doctrine: rulings reached by analogy are only probable, and when the jurists agree on one it becomes certain and beyond dispute, consensus being treated as infallible on the ground of reports such as 'my community will not agree on an error'. Its matter, the reliability of many judges agreeing, meets the law: with independent votes of equal competence, each judge more often right than wrong, an odd majority's error share tends to zero as the jury grows, and where every later vote copies the first the majority keeps the first judge's error share. — Withheld (copyright): read at the article's opening as Cambridge Core displays it, in my own words; the full article was not reached. The doctrine claims certainty and grounds it in prophetic report, an authority the law does not include. The law proves a shrinking error share under independence and competence and no such gain under copying; it states no finite jury whose error is nil, and its does_not_show says equal individual error does not fix majority error under dependence. Whether the jurists' agreement is independent or copied is a recognition the doctrine does not make. (read by UR-L04 (Claude Opus))
+  - not read by a second reader
 
 #### european/norwegian-drama/ibsen
 
@@ -28,3 +35,12 @@ An independent line counts sayings that come from one another (translation, comm
   An Enemy of the People, Act IV, public meeting, Dr. Stockmann’s immediate reply to Billing, 1882 play, English translation; cited; saying `s-european-ibsen-majority-never`, independent line 32
   - **contrary-reading** (read under the wisdom `w-judging-together`, of which this law is a case): The majority never judges correctly. For 2k+1 independent equally competent binary judges with q≤p and p+q>0, JudgingTogether.jury_vs_one bounds the majority’s error share by one judge’s error. With correct:error weights 2:1, competence_and_tie_walls gives three judges 7/27 error, hence 20/27 correct. Even at 1:2 a majority is sometimes right. — Stockmann answers the claim about right and truth with a universal negative in a dispute over suppressing his findings. He can be right against his own town. If all copy a wrong source, copy_share preserves its error even for a large assembly. The play’s claim about the right to govern needs an argument about legitimacy. (read by astra (row WD))
   - second reader reads it as **divergence** (near): Dr Stockmann's reply: 'The majority never has right on its side.' Right has the same sense as in the line it answers: the majority's standing to be followed, a value. His speech goes on to ground it partly in the competence of the many. Step 1: odd-jury-error speaks to it. Step 3: the record proves no claim about a majority's right, nor its negation: divergence. Read as 'is never correct', it would be contrary-reading: for 0 < q < p the record proves that the majority's error share falls toward zero (jury_vanishes, in the full record), which gives cases where the majority is right.
+
+### Standard Arabic (`arb`)
+
+#### abrahamic/islamic/hadith
+
+- <span lang="arb-Arab" dir="rtl">فليلزم الجماعة</span>  
+  Adherence report transmitted through ʿUmar in al-Shāfiʿī’s al-Risāla, Bāb al-ijmāʿ, report cited, early 9th century CE (Risāla recension); stored, verbatim; saying `s-abrahamic-shafii-report`, independent line 237
+  - **divergence**: In ʿUmar's report in al-Risāla, the smallest part that says something: ألا فمن سره بحبحة الجنة فليلزم الجماعة, whoever would have the midst of Paradise, let him hold fast to the community, given with its reason, for Satan is with the one alone and further from two. The record's laws meet the matter of a group's judgment against one: with independent votes of equal competence better than chance, an odd majority errs no more than one judge and its error share falls toward zero as it grows (sixth and eighth laws), while a majority of reports that copy the first has exactly the first's error (ninth law). — The saying commands adherence to the community, justified by a purpose (Paradise) and a ground in an agent (Satan keeps company with the lone one). The account proves when a majority's judgment is more reliable than one judge's, and that adherence by copying adds nothing to reliability; it carries neither the command, nor the purpose, nor the agent. Al-Shāfiʿī's gloss in the same chapter (adherence means holding what the community holds, and heedlessness lies in division) is another saying of the work. The report distinguishes this adherence report from the non-deviation report in al-Tirmidhī. (read by UR-L03 (Claude Opus))
+  - not read by a second reader

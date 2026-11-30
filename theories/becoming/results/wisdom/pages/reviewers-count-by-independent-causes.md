@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 11 | 11 | 3 | 8 | 0 | 4 | 7 | 0 | 4 of 11 |
+| 12 | 12 | 4 | 9 | 0 | 4 | 8 | 0 | 4 of 12 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -102,3 +102,12 @@ An independent line counts sayings that come from one another (translation, comm
   theories/human-solutions-museum/README.md, Claims 79-81, 89; Found by reading item 16 · crosswalk cx-hsm-threshold-review, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-hsm-threshold-review`, independent line 130
   - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Open with a threshold: nomination, curators, two sources. — The governance loop of open nomination, public discussion, curatorial review and revision, and the honest refusal to simulate it in v0.1. Independence of causes as the count, where the source counts sources by type; and differently vulnerable as what a further check must be. Relation scope → divergence at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: Read in its source: openness does not mean no threshold, so each candidate exhibit must answer set questions, which is a criterion of admission, not the laws on independent reviewers or copies. Version 4 re-read: step 3, divergence unchanged. Copies and common causes explain why two nominal sources may add nothing. Nominations, curators and a threshold for admissible review are additional institutional choices. Points re-read r-wd-points-2026-11-30: divergence kept, on the saying's own words: 但开放不等于无门槛 says the open museum keeps a threshold of admission, a requirement its governance must meet (a design direction, README claim 80), so a demanded outcome. Neither the independent-causes law nor the copying law entails that admission must have a threshold, nor denies it. The version-4 re-read's remainder (nominations and curators) is another clause of the section (开放提名、公共讨论、策展审核、持续修订, and the six questions each candidate must answer), not this saying's; its third item, a threshold for admission, is the saying's own and carries the divergence. The two-reliable-sources rule (README claim 89) is another claim as well. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30; v4 re-read r-wd-v4-2026-11-30; points re-read r-wd-points-2026-11-30 (Opus))
   - relation adopted from the second reader by the link's owner (Read in its source: openness does not mean no threshold, so each candidate exhibit must answer set questions, which is a criterion of admission, not the laws on independent reviewers or copies.)
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/prophets
+
+- *the original text is owed*  
+  1 Kings, 22:6, 19–27, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-micaiah`, independent line 183
+  - **divergence**: 1 Kings 22:6, 19–23: about four hundred prophets all say go up; Micaiah says the LORD has put a lying spirit in the mouth of all these prophets. It meets the law: readiness follows causes, not names, and a shared cause the bounds omit can fail a whole roster at once. — The law proves that a roster whose members share one cause fails as one, however many names it has; Micaiah says this roster has one cause, a recognition no proof gives, and names the cause, a spirit sent by God, an agent the law does not include. The count of four hundred agreeing adds nothing against him under the law, which is what the narrative shows; the narrative's test is the outcome at Ramoth-gilead (22:28, 34–37). (read by UR-L01 (Claude Opus))
+  - not read by a second reader

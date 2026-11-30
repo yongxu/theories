@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 2 | 0 | 0 | 3 | 0 | 0 of 3 |
+| 4 | 4 | 2 | 3 | 0 | 0 | 4 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -34,4 +34,13 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">how does a large polity get accurate information upward under adversarial incentives?</span>  
   theories/human-solutions-museum/README.md, The older question underneath; Claims 12-14 · crosswalk cx-hsm-information-upward, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-hsm-information-upward`, independent line 128
   - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): How a large polity gets accurate information upward under adverse incentives. — The question as asked of actual polities; a recipient's false belief and the intention to cause one, which the account does not represent; what makes reports accurate under those incentives; how an institution revises its reading, which 03 lists as open. A bound on what any reader can reach, whatever its honesty; a condition under which witnesses can be told apart at all; and a second order, corruption of audit read as a loop reaching the routes of 明 [AI reading, 02 T7]. Re-read under the defined relations (registry at 2fabada680): The question asks how to get reliable reports to a political recipient despite incentives to mislead, adding an institutional problem beyond the separation of candidate answers by witnesses. Version 4 re-read: step 3, divergence unchanged. Fault envelopes say exactly when a complete report can distinguish two answers. They leave open how a polity gets accurate information to its leaders when reporting incentives are adverse. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
+  - not read by a second reader
+
+### Sanskrit (`san`)
+
+#### indian/nyaya
+
+- <span lang="san-Latn">āptopadeśaḥ śabdaḥ</span>  
+  Nyāyasūtra, 1.1.7, c. 2nd century BCE–4th century CE, layers disputed; cited; saying `s-indian-nyaya-testimony`, independent line 598
+  - **divergence**: Word, as a means of knowing, is the instruction of a reliable person (Nyāyasūtra 1.1.7). Knowing through another's report meets the record's matter: a complete report tells two answers apart exactly where the admitted fault sets leave a witness outside both. — The source defines testimony by the speaker's reliability (āpta: one who has known the thing and tells it). In the record, that a witness is faultless is a premise (an admitted fault envelope), so a saying that rests knowledge on reliability asserts what the record assumes. The source adds that such testimony is a distinct kind of means of knowing; the record speaks of rosters and fault sets, not kinds of pramāṇa. (read by UR-L08 (Claude Opus))
   - not read by a second reader

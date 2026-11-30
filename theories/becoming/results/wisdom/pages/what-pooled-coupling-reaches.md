@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 13 | 11 | 6 | 11 | 3 | 4 | 6 | 0 | 6 of 13 |
+| 15 | 13 | 7 | 13 | 3 | 4 | 8 | 0 | 6 of 15 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -84,6 +84,15 @@ An independent line counts sayings that come from one another (translation, comm
   - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): The earlier witness contrasts a ruler’s broad hearing with trust placed on one side. — Rival reports can uncover a fact that remains hidden from a dependent council. Re-read under the defined relations (registry at 2fabada680): Broad hearing can reveal what one-sided trust conceals, carrying the value of a distinct report for a ruler without adding a theory of how many independent reports suffice. Version 2 re-read: step 1, rejudged from step 2 at step 4 — Hearing across the council can reveal a difference missed on one side, without giving the exact criterion for a pooled hearing to distinguish two histories; case changed from a-pool-read-by-its-majority, fallible-witness-diagnosability, reviewers-count-by-independent-causes to what-pooled-coupling-reaches. Version 4 re-read: step 3, scope → divergence. The union of hearings makes a distinction available if some member has it. Wei Zheng explains the ruler's actual clarity or darkness by how he listens, beyond the availability of a distinction. Points re-read r-wd-points-2026-11-30 (row WD's review under version 5): divergence kept. 明 and 暗 here are the names Taizong asks about (何謂為明君暗君), praise and blame of rulers, which are never entailed. Read as perception alone (nothing kept from the ruler), the pooled-coupling laws would entail it: a selection through the pooled coupling separates exactly what some member separates (separates_all_iff_member), and one-sided trust leaves blind what the pool would separate (pool_adds), which gives scope. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30; points re-read r-wd-points-2026-11-30 (Opus))
   - not read by a second reader
 
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/presocratic/heraclitean
+
+- <span lang="grc-Grek">ξυνοῦ</span>  
+  Heraclitus, Fragments, DK 22 B2 (common logos and private understanding), c. 500 BCE; cited; saying `s-greek-heraclitus-b2`, independent line 404
+  - **divergence**: Heraclitus DK 22 B2 (Sextus' context, Diels text): though the logos is common, the many live as though they had a private understanding. Met: the record's comparison of a pool's selections with a member's own, a pool separating exactly what its members do not all couple alike, a member alone blind beyond its own closure. — The record proves that selections through pooled coupling separate whatever some member couples apart, and are a member's own only where whatever that member couples alike every member does. The saying asserts that an account is common (the logos, a notion no law defines) and recognizes that the many live by private understanding; neither is a consequence. The sentence before it in Sextus' report, therefore one must follow the common, is a demand and another claim. (read by UR-L07 (Claude Opus))
+  - not read by a second reader
+
 ### Ancient Hebrew (`hbo`)
 
 #### abrahamic/hebrew-bible/wisdom
@@ -119,3 +128,12 @@ An independent line counts sayings that come from one another (translation, comm
   Kauṭilya, Arthaśāstra, 1.15.32–41, qualification in 1.15.41, late first millennium BCE–early first millennium CE, composite; cited; saying `s-indian-kautilya-council`, independent line 626
   - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Deliberating alone, with one adviser or with two changes whose information the king can draw on. The counsel makes the choice turn on place, time, task and capacity. — The error bound assumes a specified pattern of competence and dependence. Re-read under the defined relations (registry at 2fabada680): The instruction to choose one adviser, two or none according to place, time, task and ability adds a rule for assembling counsel beyond the conditions for an informative jury. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Choosing the number of advisers by place, time, task and capacity adds a rule of consultation to the question of what additional judges contribute; case changed from odd-jury-error, fallible-witness-diagnosability, reviewers-count-by-independent-causes to odd-jury-error. Version 3 re-read: step 1, The king chooses whose counsel to draw on according to the task, a prescription about the pool of available readings that requires neither binary votes nor a majority; law odd-jury-error → what-pooled-coupling-reaches Version 4 re-read: step 3, divergence unchanged. A king acting alone or after consultation has different information available. The advice to choose his advisers according to place, time, task and capacity adds a decision rule. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v3 re-read r-wd-v3-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
+
+### Standard Arabic (`arb`)
+
+#### abrahamic/islamic/shafii
+
+- <span lang="arb-Arab" dir="rtl">فأما الجماعة فلا يمكن فيها كافة غفلة عن معنى كتاب ولا سنة ولا قياس، إن شاء الله.</span>  
+  Al-Shāfiʿī, al-Risāla, Bāb al-ijmāʿ, argument following the report, early 9th century CE; stored, verbatim; saying `s-abrahamic-shafii-consensus`, independent line 237
+  - **divergence**: Heedlessness is in the separated part; as for the community as a whole, it cannot be that all of them are heedless of the meaning of a text of the Book, a sunna or an analogy, God willing (al-Risāla, chapter on consensus). Its matter meets the law: a pool separates exactly what some member separates, so what any member reads the pool reads, and what no member reads the pool does not. — The law proves the union: the whole reads what any member reads. The saying asserts further that for every meaning some member reads it, so that the whole is never wholly heedless, and the same chapter says the sunan do not escape the generality of the community though they may escape some; this is a claim about the actual community the law does not entail, hedged by 'God willing' and given as the reason for following consensus, a demanded practice. Where members' readings were independent draws, unread-mass-and-singletons gives a positive mean mass unread by all, but the saying does not describe the community so, so no contrary-reading is drawn. Read in the stored Arabic of the Risāla (ar.wikisource). (read by UR-L04 (Claude Opus))
+  - not read by a second reader

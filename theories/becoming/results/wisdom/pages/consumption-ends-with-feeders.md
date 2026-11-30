@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 2 | 2 | 2 | 2 | 3 | 0 | 0 | 0 of 5 |
+| 10 | 7 | 6 | 7 | 2 | 4 | 4 | 0 | 1 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -49,4 +49,50 @@ An independent line counts sayings that come from one another (translation, comm
   Saʿdī, Gulistān, I, On the conduct of kings, story VI, the subjects who leave, 1258 CE; text owed; saying `s-persian-gulistan-exiles-and-treasury`, independent line 774
   - rendering (eng, Sir Richard Burton, as credited on the 1928 title page): <span lang="eng">the treasury remained empty</span>
   - **agreement**: The fiscal effect of losing contributors. — For a balanced treasury the law gives the exact threshold for keeping a reserve. The story explains why people leave and whom the exiles may support next. (read by WT-unopened (Codex astra ultra))
+  - not read by a second reader
+
+### Standard Arabic (`arb`)
+
+#### abrahamic/islamic/history
+
+- *the original text is owed*  
+  Ibn Khaldūn, al-Muqaddimah, III.41, 1377 CE, with later revisions; text owed; saying `s-abrahamic-khaldun-takings`, independent line 255
+  - **scope**: Muqaddimah III.41 in Rosenthal's numbering (Arabic edition: chapter 43, that injustice heralds the ruin of civilization): the part read is that when people withdraw from earning, markets stagnate and people scatter, and the state of the dynasty and the ruler is disordered with it, since the dynasty is the form of civilization and decays with the decay of its matter, necessarily. Restricted to the record's premises (a balanced flow, only active formations giving, activity needing support, a taker drawing from a condition that nothing supported gives to), the record proves, as consequences, that the taker stays active for at most as many consecutive steps as the condition's level, and that one keeping its own support can still end through its feeder (first and second laws). The saying states this case, the ruler's dynasty ending with the civilization that feeds it, not the bound by the level. — That the dynasty draws only on what its subjects produce, and that they have stopped giving, is the saying's recognition, set aside. The chapter's first claim, that seizing people's property takes away their hope of gain so that they stop seeking it, in proportion to the seizure, is a claim about why the feeders stop, which the account does not model; the moral (injustice ruins civilization), the story of the Mobedhan and the owls, and the ground that religious law forbids injustice to protect five goods are the source's. The account adds the bound: a larger stock lets the taker last longer before its end, which agrees with Ibn Khaldūn's remark, later in the chapter, that in large cities the damage shows only slowly. (read by UR-L03 (Claude Opus))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Literary Chinese (`lzh`)
+
+#### chinese/ritual/monthly-ordinances
+
+- <span lang="lzh-Hant">禁止伐木。毋覆巢，毋殺孩蟲、胎、夭、飛鳥，毋麛，毋卵。</span>  
+  禮記, 月令, 孟春, received Han collection, c. 2nd–1st century BCE; stored, verbatim; saying `s-chinese-liji-spring-nests`, independent line 391
+  - **divergence**: In the first month of spring: felling trees is forbidden; do not overturn nests, do not kill young insects, the unborn, the newly born or fledglings, do not take fawns, do not take eggs. The prohibition's matter is taking from the young through whom living things renew, the matter of the record's laws: a taker whose feeders go unsupported stays active only as long as the level lasts, and keeping its own support it can still end through its feeder. — A command in the monthly ordinances, with no purpose in the quoted sentence; the record's does_not_show says no ought follows. The law gives the mechanism the ordinance protects against, an ending through one's feeders; the ordinance adds the season, the list of creatures and the ruler's command, and the ordinance's frame sets them in the order of the five phases and the months. The same prohibition stands in the Lüshi chunqiu as s-chinese-lushi-spring-nests. (read by UR-L11 (Claude Opus))
+  - **checked** by a second reader
+
+#### chinese/syncretic/lushi-chunqiu
+
+- <span lang="lzh-Hant">無覆巢，無殺孩蟲胎夭飛鳥，無麛無卵</span>  
+  呂氏春秋, 孟春紀, 孟春, opening month, c. 239 BCE; stored, verbatim; saying `s-chinese-lushi-spring-nests`, independent line 392
+  - **divergence**: In the first month of spring: do not overturn nests, do not kill young insects, the unborn, the newly born or fledglings, do not take fawns or eggs. Its matter is taking from the young through whom living things renew, the matter of the record's laws: a taker whose feeders go unsupported stays active only as long as the level lasts, and keeping its own support it can still end through its feeder. — A command in the monthly ordinances; no ought follows from the record, as its does_not_show says. Gao You's interlinear gloss in the stored edition gives a purpose (蕃庶物也, to let creatures multiply), which is commentary and not the base text read here; with it the prohibition would be a practice justified by a purpose, still divergence. The same prohibition stands in the Liji's Yueling as s-chinese-liji-spring-nests. (read by UR-L11 (Claude Opus))
+  - not read by a second reader
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/platonic
+
+- *the original text is owed*  
+  Plato, Republic, III 416a–417b, 4th century BCE; text owed; saying `s-greek-plato-guardians`, independent line 421
+  - rendering (eng, Benjamin Jowett): <span lang="eng">savage tyrants instead of friends and allies</span>
+  - **divergence**: Republic III 416b: we must guard in every way that our auxiliaries, since they are stronger than the citizens, do not do such a thing to them and become like savage masters instead of kindly allies (the image before it: dogs who attack the flock and become like wolves). Met: a formation taking from those that feed it; the record's laws on a consumer whose feeders are unsupported. — Read on the stored Greek; the English rendering cited in the store is Jowett's. The saying is a demanded practice (guard against it), grounded in the guardians' greater strength; a demand is not entailed by the dynamics. The record speaks to the matter beneath it: a formation taking from a condition fed only by unsupported feeders stays active at most as many steps as that level, and, keeping its own support, can still end through its feeder (Overshoot). The saying does not state that ending. Plato states something close in another sentence (417a-b): guardians who acquire land, houses and money become hostile masters, and they and the city run nearest to ruin. (read by UR-L07 (Claude Opus))
+  - not read by a second reader
+
+### Latin (`lat`)
+
+#### abrahamic/christian/thomist
+
+- *the original text is owed*  
+  Thomas Aquinas, Summa theologiae, I.48.2, response and ad 3, c. 1265–1268 CE; text owed; saying `s-abrahamic-aquinas-perish`, independent line 270
+  - **divergence**: Summa I.48.2 ad 3: many goods would be taken away if God allowed no evil: fire would not be generated unless air were corrupted, nor the lion's life kept unless the ass were killed. It meets the law: under balance, a formation taking from a condition fed by nothing supported is active for at most as many consecutive steps as that level, so a consumer's continuation needs a feeder. — The law proves that the lion's life, as a formation taking at every step, needs its condition fed; it does not prove that the feeding must be another's ending. Aquinas adds that the perfection of the whole requires things that can fail and that sometimes fail, that what can fail sometimes does by nature (response and ad 3), and that the whole is better for it, a value and a ground in providence the law does not carry. (read by UR-L01 (Claude Opus))
   - not read by a second reader

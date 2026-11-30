@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 7 | 3 | 6 | 0 | 7 | 3 | 0 | 3 of 10 |
+| 14 | 11 | 6 | 10 | 0 | 8 | 6 | 0 | 3 of 14 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -48,6 +48,16 @@ An independent line counts sayings that come from one another (translation, comm
   - **scope**: Taking the later rule where equal-strength rules conflict, on the Kāśikā reading. — A maximum exists in a nonempty finite list. The grammar supplies applicability and the tie-breaking policy. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Metaphysics, XIV.1, 1088a22, 4th century BCE; text owed; saying `s-greek-aristotle-relative`, independent line 471
+  - rendering (eng, W. D. Ross): <span lang="eng">what is relative is least of all things a kind of entity or substance</span>
+  - **scope**: Metaphysics XIV.1, 1088a29-35: a sign that the relative is not a substance is that it has no change of its own: a thing becomes greater or less or equal without changing, when the other changes in quantity. Read with position as a part's amount counted against the family's, it meets the consequence that a part's change of position is the opposite of the change summed over the rest, whatever its own amount does. — The counting law proves the case Aristotle gives, a part's standing changing while its own amount stays, and states more (no change raises every position; a rise needs another's fall; a greatest part exists). Aristotle adds the inference he draws from it, that the relative is therefore not a substance; that inference is the claim read in the first link. (read by UR-L05 (Claude Opus))
+  - not read by a second reader
+
 ### English (`eng`)
 
 #### science/linguistics/sanskrit-grammar
@@ -75,6 +85,16 @@ An independent line counts sayings that come from one another (translation, comm
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The heir learns from a change in who holds the mandate. — Succession carries a responsibility whose continuation is conditional. Re-read under the defined relations (registry at 2fabada680): The shift of allegiance to Zhou is attributed to Heaven's changeable mandate, a ground for succession beyond adoption or handoff under a governance rule. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Shang’s loss of standing as Zhou gains it is attributed to Heaven’s changeable mandate, a ground the law about relative position does not supply; case changed from organizational-rule-inheritance to relative-position-is-zero-sum. Version 4 re-read: step 3, divergence unchanged. Shang's loss of standing and Zhou's rise bear on relative position. The ode attributes the change to Heaven's mandate, which the counting identity leaves open. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
 
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/historiography/thucydidean
+
+- *the original text is owed*  
+  Thucydides, History of the Peloponnesian War, I.23.6, late 5th century BCE; text owed; saying `s-greek-thucydides-spartan-alarm`, independent line 520
+  - rendering (eng, Richard Crawley): <span lang="eng">the alarm which this inspired in Lacedaemon</span>
+  - **divergence**: I.23.6: the truest cause, least spoken of, was that the Athenians, growing great and causing fear in the Lacedaemonians, compelled them to war. It meets the record's consequence that a part's position against the others is zero-sum by counting: its rise is the rest's summed fall, and no change raises every part's position. — The law speaks to the saying's matter, one power's growth set against the others', and proves that Athens's rise in relative position is, by counting, a fall in the others' summed position, whatever the amounts did. Thucydides adds a cause (fear) and a necessity (the growth compelled war) that the counting law does not carry; the record's own end-of-race law concerns ending through dependence on a drawn condition, not war. That Athens and Sparta are parts of one family read by power is a recognition. (read by UR-L05 (Claude Opus))
+  - not read by a second reader
+
 ### English (`eng`)
 
 #### ai-alignment/selection-on-cognition
@@ -83,3 +103,22 @@ An independent line counts sayings that come from one another (translation, comm
   theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing; claim 135; Found by reading, 'Cognitive versus cognition-selected constraint' · crosswalk cx-asc-positional-residual, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-positional-residual`, independent line 46
   - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): A residual knowledge does not reach: first place in a rubble field. — Armor as the design conclusion, burden-shifting, and positional preference as selected in principals. That with one drawer every profile is perfect: the race needs at least two. Re-read under the defined relations (registry at 2fabada680): Discounting is the wrong law because relative-position-is-zero-sum allows the greatest part to end with the others, while the player adds a preference for winning even in the ruins. Version 4 re-read: step 3, divergence unchanged. A positional gain is matched by losses in relative position elsewhere. Valuing first place even among ruins more than a lower place in a flourishing city supplies the player's preference. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
+
+### Standard Arabic (`arb`)
+
+#### abrahamic/islamic/quran
+
+- *the original text is owed*  
+  Qur’an, 2:275–279, early 7th century CE; text owed; saying `s-abrahamic-q-riba`, independent line 221
+  - **divergence**: If you repent, you have your principal: you do not wrong and you are not wronged (Q 2:279, after the command to leave what remains of ribā). Restricted to a loan, it meets the law's counting consequence: a part's rise in position is the rest's summed fall, so whatever the lender receives above the principal is the borrower's fall, and the principal returned alone moves neither. — The verse commands, threatens war from God and His messenger on those who do not desist, and calls the alternative a wrong done or suffered; 2:275 reports the claim that trade is like ribā and answers that God permitted trade and forbade ribā, and 2:276 says God blots out ribā and makes alms grow, a claim with an agent the saying adds. The law is counting and proves no wrong, no ruling and no difference between trade and ribā. Read in the stored Tanzil Arabic of 2:275–279. (read by UR-L04 (Claude Opus))
+  - not read by a second reader
+
+### Tamil (`tam`)
+
+#### indian/tamil/kural
+
+- <span lang="tam-Taml">பலகுடை நீழலும் தங்குடைக்கீழ்க் காண்பர்</span>  
+  Tiruvaḷḷuvar, Tirukkuṟaḷ, 1034, opening, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-shade`, independent line 627
+  - rendering (eng, G. U. Pope (1886)): <span lang="eng">O&#x27;er many a land they &#x27;ll see their monarch reign,</span>
+  - **divergence**: Those who have the shade of the grain-ears will see the shade of many parasols under their own king's parasol (Kuṟaḷ 1034, the packet's words being the first line, read with the second): a realm rich in cultivation brings other kings' realms under its own. A rise of one ruler's place against others. — The source adds a cause (cultivation's plenty) for political dominance, and praise of farming in the chapter on agriculture. The record proves that a part's rise in relative position needs another's fall by counting, whatever the amounts do; it gives no cause of a rise. Pope's rendering leaves the political sense implicit; the reading of the parasols as other kings' realms follows the traditional commentary. (read by UR-L08 (Claude Opus))
+  - not read by a second reader

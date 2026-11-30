@@ -10,11 +10,20 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/platonic
+
+- <span lang="grc-Grek">ἐπί γε τὰ κακὰ οὐδεὶς ἑκὼν ἔρχεται</span>  
+  Plato, Protagoras, 352b–358d, 4th century BCE; stored, verbatim; saying `s-greek-plato-unwilling-error`, independent line 433
+  - **divergence**: Protagoras 358c-d, Socrates with all agreeing: no one goes willingly toward bad things, nor toward what he believes bad, and it is not in human nature to want to go toward what one thinks bad instead of the good. Met against law 1: the reading formation's answer stops a cell exactly where its own weighted value of going on is below that of switching off. That an agent acts by its own valuation is how the record defines the answer, a premise, not a consequence. — Restricted to the record's premises the saying asserts what the law takes as its definition of the answer (the formation acts by its own weighted valuation), with the recognition that human nature is such a formation; that is not entailed. The record adds what the saying does not state: measured against a supplied reference, the answer falls short by the least shortfall through its map (what a coarse map cannot tell) plus a residual where its valuation is decided against the reference. Socrates' further claim in the same exchange (358c), that being weaker than oneself is nothing but ignorance, is a separate claim; the record's two-part split bears on it, since it gives a shortfall from the valuation as well as from the map. (read by UR-L07 (Claude Opus))
+  - not read by a second reader
 
 ### English (`eng`)
 

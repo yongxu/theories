@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 of 1 |
+| 3 | 3 | 2 | 3 | 0 | 1 | 2 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -24,3 +24,22 @@ An independent line counts sayings that come from one another (translation, comm
   theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claims 189-190 · crosswalk cx-asc-recursive-capture-threshold, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-recursive-capture-threshold`, independent line 47
   - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): When the selection rule continues to favor a practice as its share grows, a personnel change that preserves this feedback can leave the lock intact. The law specifies the starting and monotonicity premises for that persistence. — Version 3 re-read: several laws, The feedback between the practice’s share and the rule that promotes it gives a separate reason why replacing officeholders can leave the regime in place. Version 4 re-read: step 4, scope unchanged. From a locked start a change preserving the rule's direction can be absorbed by the share feedback. This gives the possibility that exchanging leaders leaves their selection environment intact, without the saying giving the monotonicity or escape result. (read by v3 re-read r-wd-v3-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - second reader reads it as **divergence** (disagree): The quoted clause hangs on the rest of its sentence through 'so ... therefore': 'Above 1 [R_cap = ab/(cd)], "none" and "all" are both stable and the inherited rules decide, so replacing leaders or models therefore need not replace the selection environment that promoted them.' In that sentence a practice's share x and its rule support r feed each other. Version 5 treats a clause hanging through 'therefore' as saying nothing alone, so the saying is the whole sentence. Step 1: organizational-rule-inheritance speaks to it. A quantity is kept along every ungated move, and in the declared protocol every move except adoption (entry and handoff included) keeps the rule, so a history without adoption inherits it. capture-through-the-rule and closed-capture speak to the share-rule loop more exactly: a rule read from the share locks, a change of the rule's value or of how it is read is absorbed, and only a change of the law leaves. Each would deserve a link of its own. Step 3: the final clause on its own is a case of a consequence: replacing members by entry or handoff keeps the rule, which proves the can-claim. But the bistability of none and all above a threshold in the x-r dynamics lies outside the protocol's premises and is not proved. Neither the whole saying nor its negation is entailed: divergence. Read without its 'therefore' antecedent, the clause would be scope.
+
+## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Politics, III.6–7, 1279a–b, 4th century BCE; text owed; saying `s-greek-aristotle-regime-benefit`, independent line 444
+  - rendering (eng, Benjamin Jowett): <span lang="eng">the private interest</span>
+  - **divergence**: When the one, the few or the many rule with a view to the common advantage, those constitutions are correct; those that rule with a view to the private interest of the one, the few or the many are deviations (Politics III.7, 1279a28-31). It meets the law's matter, a rule read from the share of those who hold it. — The law proves that a selection whose rule is read monotonically from the share it selects locks, the share and rule no longer falling; rule for the rulers' own interest is the source's version of the rule reading the rulers' share. The source's claim is a classification into correct constitutions and deviations by the aim of the rulers: names of praise and blame, which the law neither proves nor denies. Whether an actual regime's rule reads its rulers' share is a recognition the record leaves to application. (read by UR-L06 (Claude Opus))
+  - **checked** by a second reader
+
+#### greek/platonic
+
+- <span lang="grc-Grek">πρὸς τὸ αὑτῇ συμφέρον</span>  
+  Plato, Republic, I 338c–340e, 4th century BCE; stored, verbatim; saying `s-greek-plato-stronger`, independent line 418
+  - **divergence**: Republic I 338e, Thrasymachus speaking: each ruling body sets its laws toward its own advantage (democracy democratic laws, tyranny tyrannical) and, having set them, declares this just for the ruled and punishes whoever departs from it. Met: the record's premise ReadsShare, that the rule is read from the share of those it selects, which is where the winner shaping the rule enters. — The sentence reports Thrasymachus' view, which Socrates then tests. Restricted to the record's premises, that every rule is set from its rulers' own share is the premise ReadsShare and its recognition in every city; the record's does_not_show says no actual rule is shown to read its share. The saying adds a name (that this is what justice is) and a practice (punishing departures). The record adds what the saying does not state: where the rule so read favours its carriers, share and rule stop falling, a change of the rule's value that keeps its direction is absorbed, and only a change in how the rule reads, or in the selection, leaves. (read by UR-L07 (Claude Opus))
+  - not read by a second reader

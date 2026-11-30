@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 8 | 1 | 4 | 1 | 3 | 4 | 0 | 1 of 8 |
+| 12 | 11 | 3 | 7 | 1 | 3 | 8 | 0 | 1 of 12 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -67,4 +67,34 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">Protection and regeneration need different evidence.</span>  
   theories/architecture-for-a-living-earth/README.md, What would make it regenerative?; RESEARCH-AGENDA.md §4 · crosswalk cx-archearth-protection-and-regeneration, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-science-archearth-protection-and-regeneration`, independent line 150
   - **divergence** (read under the wisdom `w-reversal`, of which this law is a case): Protection and regeneration need different evidence. — The evidence itself: baselines and comparison areas, avoided harm as a third column; and preservation stated as valuable with no premise named. That recovery depends on a supported route and on history, on these models; and that whether retaining and adding count depends on the significance supplied, the continuation condition counting every continuation's, while ranking the course that adds above is an order's: self-concern's on a finite listing where the condition holds de se, or one a result names. Re-read under the defined relations (registry at 2fabada680): Requiring different evidence for protection and regeneration, including a baseline for ecological improvement, adds a standard of evidence beyond the conditions for actual recovery. Version 4 re-read: step 3, divergence unchanged. Enough joint net giving can attain a restoration target. Requiring different evidence for protecting an ecosystem and regenerating it adds a standard for recognizing those outcomes. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
+  - not read by a second reader
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/torah
+
+- *the original text is owed*  
+  Leviticus, 26:34–35, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-lev-exile-rest`, independent line 158
+  - **divergence**: Leviticus 26:34-35: then, all the days of the desolation while you are in your enemies' land, the land shall make up its sabbaths, it shall rest and make up its sabbaths; all the days of desolation it shall rest the rest it did not rest in your sabbaths when you dwelt on it. It meets the record's first law, a consequence for every balanced flow: where those who take from a condition stop and what is given exceeds what is taken over enough steps, its level rises to any target. — The source adds a covenantal reckoning: the rest withheld during settlement is owed and is paid back in kind during exile, as many rests as were missed, and the exile is the curse that brings it about. The account proves only that net giving over enough steps raises a condition to any target; it fixes no duration equal to the missed rests and knows no debt of rests, no curse and no agent who brings the exile. The saying speaks to a drawn condition recovering through a stretch without drawing, and asserts an accounting and a cause the law does not carry. The report calls the land's taking its missed rests a covenantal interpretation and notes that crop recovery rates are unstated. (read by UR-L03 (Claude Opus))
+  - not read by a second reader
+- <span lang="hbo-Hebr" dir="rtl">וְהֶחֱזַקְתָּ בּוֹ, גֵּר וְתוֹשָׁב וָחַי עִמָּךְ.</span>  
+  Leviticus, 25:35, cited in Gifts to the Poor 10:7, first millennium BCE; cited; saying `s-abrahamic-lev-strengthen`, independent line 202
+  - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">then thou shalt uphold him: as a stranger and a settler shall he live with thee.</span>
+  - **divergence**: "And if thy brother be waxen poor, and his means fail with thee, then thou shalt uphold him: as a stranger and a settler shall he live with thee" (25:35): support given while the brother's hand is failing, so that he goes on living beside you. It meets the law's matter: a supported contribution route with net giving restores a sustaining activity, while where both activities have lost support later contributions leave the level where it is. — Leviticus commands the upholding and gives its purpose (that he live with you); the law proves when support restores and when, support lost, it no longer can, and it does not say that anyone is to give. The source names the one helped as a brother and gives him the standing of a resident stranger; the verse does not itself say to act before the fall, though the law marks why the timing matters. The next verses (25:36-37) forbid taking interest from him. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+
+#### abrahamic/hebrew-bible/writings
+
+- *the original text is owed*  
+  2 Chronicles, 36:21, Persian to early Hellenistic period; text owed; saying `s-abrahamic-chron-land-rest`, independent line 158
+  - **divergence**: 2 Chronicles 36:21: to fulfil the word of the Lord by the mouth of Jeremiah, until the land had made up its sabbaths; all the days of desolation it rested, to fulfil seventy years. It meets the record's first law, a consequence for every balanced flow: where taking stops and giving exceeds taking over enough steps, a condition's level rises to any target. — The source reads the exile as the land's long-owed rest, its length set at seventy years by a prophetic word and the purpose of fulfilling that word. The account proves only that a stretch of net giving restores a level to any target given enough steps; it gives no length equal to missed sabbaths, no debt of rests and no prophetic word or divine agent that fixes the exile. The saying speaks to a drawn land recovering through a stretch without drawing and adds a reckoning, a duration and an agent. It paraphrases Leviticus 26:34-35 and draws on Jeremiah 25:11-12 and 29:10. (read by UR-L03 (Claude Opus))
+  - not read by a second reader
+
+### Literary Chinese (`lzh`)
+
+#### chinese/literary-thought/gong-zizhen
+
+- <span lang="lzh-Hant">以五年為期，必復之全之。</span>  
+  病梅館記, 病梅館記, the five-year pledge, 19th century CE; stored, verbatim; saying `s-chinese-gong-plums-pledge`, independent line 378
+  - **divergence**: Having vowed to treat the trees, free them and let them grow as they would, breaking the pots and planting them in the ground: with five years as the term, I will restore them and make them whole. It meets the record's first law, a consequence: joint net giving over enough steps raises a condition's level to any target. — The sentence is a vow (誓), an outcome Gong sets himself within a term. The law proves restoration where net giving goes on long enough, and its fourth law gives two histories with the same later inputs, one recovering and one not; it says nothing of five years and does not guarantee later keeping. The vow and its term are Gong's; the law gives what restoration needs. (read by UR-L11 (Claude Opus))
   - not read by a second reader

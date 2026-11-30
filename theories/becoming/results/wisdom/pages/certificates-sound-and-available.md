@@ -10,11 +10,21 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/platonic
+
+- *the original text is owed*  
+  Plato, Laws, XII 945b–946e, 4th century BCE; text owed; saying `s-greek-plato-examiners`, independent line 435
+  - rendering (eng, Benjamin Jowett): <span lang="eng">who will be a sufficient censor or examiner</span>
+  - **divergence**: Who would be a sufficient examiner of such officials? It is not easy to find a ruler over rulers excelling in virtue, yet we must try to find examiners who are divine; if the examiners are better than the officials and judge blamelessly, the whole city flourishes, and if not, justice dissolves and the city splits into factions (Laws XII 945b-e). It meets L1: a certificate over an envelope is sound wherever the actual fault set is admitted, whatever faithful domains outside the actual faults warrant holding. — The law proves soundness of a check only under a supplied premise that the checkers outside the actual faults are faithful; whether they are is exactly the source's question, who examines the examiners. The source answers with a demand (the examiners must be wonderful in every virtue, divine) and asserts outcomes (flourishing or dissolution) the law does not carry. The record states that whether an envelope matches the actual shared causes is supplied by an analysis the certificate does not check. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
 
 ### Mandarin Chinese (`cmn`)
 

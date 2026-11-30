@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 7 | 6 | 4 | 6 | 0 | 0 | 7 | 0 | 5 of 7 |
+| 8 | 7 | 5 | 7 | 0 | 0 | 8 | 0 | 5 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -51,6 +51,15 @@ An independent line counts sayings that come from one another (translation, comm
   Mishnah Eduyot, 1:5, c. 200 CE (compilation); stored, verbatim; saying `s-abrahamic-eduyot-reliance`, independent line 205
   - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): The majority rules while the record retains the minority opinion. — The present verdict and the material passed to later judges serve different purposes. Re-read under the defined relations (registry at 2fabada680): Beyond the majority's verdict, the Mishnah gives a later court a reason to preserve a lone opinion it might come to rely on. Version 2 re-read: step 1, rejudged from step 2 at step 3 — A later court may rely on the lone view lost in a majority ruling, which gives a reason to preserve that view beyond what the tally distinguishes; case changed from a-pool-read-by-its-majority, arrow-aggregation to a-pool-read-by-its-majority. Version 4 re-read: step 3, divergence unchanged. A larger count decides the ruling. Keeping the minority opinion for a future court to rely on is a purpose for recording it. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/platonic
+
+- <span lang="grc-Grek">τὸ δὲ πλῆθος μὴ συνοίεται</span>  
+  Plato, Theaetetus, 170e–171c, 4th century BCE; stored, verbatim; saying `s-greek-plato-dissenter`, independent line 430
+  - **divergence**: Theaetetus 171a, Socrates drawing out the measure doctrine: if Protagoras believed it but the multitude does not agree, then by as much as those to whom it does not seem outnumber those to whom it does, by so much more it is not than it is. Met: the record's majority reading of a pool, where shares decide what a reading taken from more than half the members separates. — The clause is a step of Socrates' reductio: it follows from the measure doctrine, not as Socrates' own claim. The record proves that taking what more than half the members read is a selection through the pooled coupling, going alike wherever more than half read alike, while the fewer left may tell the histories apart. The saying adds a graded being, more or less so in proportion to the count of believers, which no law states. The rest of the passage (171a-c), the self-refutation in which Protagoras must grant his opponents' belief that he is false, is another claim. (read by UR-L07 (Claude Opus))
+  - not read by a second reader
 
 ### Jewish Babylonian Aramaic (ca. 200-1200 CE) (`tmr`)
 

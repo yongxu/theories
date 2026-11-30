@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 2 | 0 | 2 | 1 | 0 | 0 of 3 |
+| 4 | 4 | 1 | 2 | 0 | 2 | 2 | 0 | 1 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -32,6 +32,13 @@ An independent line counts sayings that come from one another (translation, comm
 ## Where they diverge from it or read it contrary
 
 ### Ancient Greek (to 1453) (`grc`)
+
+#### greek/platonic/commentary
+
+- *the original text is owed*  
+  Anonymous Commentary on Plato’s Theaetetus, cols. VII.14–19 (justice and likeness to god), early Roman imperial era, dating disputed; text owed; saying `s-greek-commentator-likeness-to-god`, independent line 496
+  - **divergence**: Anonymous Commentary on the Theaetetus, col. VII.15-20 (Bastianini-Sedley text as quoted by Matoso in Archai, with its English): hence Plato did not base justice on affinity (oikeiosis), but on coming to be like god. Met: the record's graded significance, where two standpoints each weighting their own formation above the other's rank a mixed comparison in opposite orders. — Reached through the Greek and English of VII.15-20 quoted in a secondary article; the draft translation linked in the store was not reachable. The saying asserts a ground for justice (likeness to god) in place of graded attachment; a ground is not entailed by any statement of the dynamics. The commentator's preceding argument (VI.17-VII.14, the two shipwrecked sages, only one of whom can be saved) is close to the record's witness: standpoints that grade their own above the other's rank the same choice in opposite orders. The record shows that such grading cannot settle the case from every standpoint alike; it says nothing of god or of what justice rests on. (read by UR-L07 (Claude Opus))
+  - **checked** by a second reader
 
 #### greek/stoic/hieroclean
 

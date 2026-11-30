@@ -8,7 +8,7 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
 
 ## Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder
 
-[The law and its premises](../../records/evaluative-independence-universal.md); 36 sayings.
+[The law and its premises](../../records/evaluative-independence-universal.md); 38 sayings.
 
 - *the original is not stored here*  
   abrahamic/islamic/jurisprudence; Al-Ghazālī, al-Mustaṣfā, First aspect, introduction and discussion I, I.55–56; saying `s-abrahamic-ghazali-lawgiver`
@@ -60,6 +60,11 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   - **The part the law reads against:** Anatomical fit as work of a good maker and anatomical inquiry as a duty of reverence.
   - **Note:** Galen places purpose in the maker. Evaluative independence marks the added premise a duty of worship requires. The formal claim does not decide whether there is a maker.
   - **checked** by a second reader
+- *the original is not stored here*  
+  greek/peripatetic; Aristotle, Politics, I.4–6, 1254a–1255b; saying `s-greek-aristotle-slavery`
+  - **The part the law reads against:** Some are slaves by nature, and for them being ruled is both expedient and just (Politics I.4–6). The claim the law reads against is that a description of natures, who is fitted to rule and who to be ruled, entails what is just. For a statement that does not vary with the evaluative parameter, with a witness and a counter-parameter at the same dynamics, the law proves that it entails no such target.
+  - **Note:** The saying may still hold as a description of differences among people's capacities, which the law leaves open, and its 'expedient' is a claim about outcomes the law does not reach. The first reader found no law that speaks of slavery or of fitness to rule and read the saying as having no counterpart. The second reader read its matter as a norm read off nature, on the pattern of the registry's worked case of the Lüshi chunqiu omens, and gave the firewall law; the row's session takes that reading. Both readings are kept in the checks.
+  - not read by a second reader
 - <span lang="hbo-Hebr" dir="rtl">וְיִגַּ֥ל כַּמַּ֖יִם מִשְׁפָּ֑ט וּצְדָקָ֖ה כְּנַ֥חַל אֵיתָֽן׃</span>  
   abrahamic/hebrew-bible/prophets; Amos, 5:21–24; saying `s-abrahamic-amos-justice`
   - **The part the law reads against:** The ground for requiring justice
@@ -80,6 +85,11 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   - **The part the law reads against:** Heaven announces the order to which rulers should conform.
   - **Note:** The text supplies cosmic authority. The theorem blocks a universal normative implication when the same dynamics allow a countervaluation.
   - **checked** by a second reader
+- <span lang="lzh-Hant">伐秦繼周。木生火，故為火德。</span>  
+  chinese/historiography/hanshu; 漢書, 卷二十一下 律曆志, 世經, Han’s succession; saying `s-chinese-hanshu-han-fire`
+  - **The part the law reads against:** Han overthrew Qin and succeeded Zhou; wood generates fire, therefore Han holds the power of fire. The claim read against the law is that Han's standing as successor and its fire power follow (故) from the generative order of the phases. Under the law's premises, a satisfiable statement that does not vary with the valuation, with a valuation at the same dynamics that withholds the standing, cannot entail it.
+  - **Note:** The saying may still hold where Han's fire power is only a position in a cycle with no standing in it, a classification that a valuation could not withhold; then it is a claim about the cycle and no law is about the five phases. Read as the Han court read it, the power fixes the legitimate succession (Qin left out of it), colour and calendar, and the saying gives that standing as following from the cycle. The law keeps that standing open at the same dynamics. This follows the reading of the Lüshi chunqiu's omens against the same law.
+  - not read by a second reader
 - <span lang="lzh-Hant">更名河曰德水，以為水德之始。剛毅戾深，事皆決於法，刻削毋仁恩和義，然後合五德之數。</span>  
   chinese/statecraft/qin/five-powers; 史記, 卷六 秦始皇本紀, year 26, water and penal policy; saying `s-chinese-shiji-qin-water-rule`
   - **The part the law reads against:** Qin treats severity as fitted to the ascendant cosmic power.
@@ -191,6 +201,66 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   - **Note:** The commentator distinguishes those who teach a text from those who authored it.
   - second reader reads it as **divergence** (near)
 
+## Continuation relative to a class
+
+[The law and its premises](../../records/continuation-relative-to-a-class.md); 11 sayings.
+
+- *the original is not stored here*  
+  greek/neoplatonic; Plotinus, Enneads, V.2.1; saying `s-greek-plotinus-one`
+  - **The part the law reads against:** The One as source prior to being, intellect and intelligible relations.
+  - **Note:** Plotinus puts a source before the relations in which things acquire intelligible being. The theorem starts with a given relation and classifies occurrences within it.
+  - not read by a second reader
+- <span lang="grc-Grek">πᾶσα ἀπόκρισις</span>  
+  greek/platonic; Plato, Theaetetus, 181c–183b; saying `s-greek-plato-flux`
+  - **The part the law reads against:** The challenge to naming or answering under unrestricted qualitative and spatial change.
+  - **Note:** Socrates tests whether a universally changing object of discourse can be described. The model can classify persistence only after fixing a criterion of sameness.
+  - not read by a second reader
+- *the original is not stored here*  
+  greek/platonic; Plato, Cratylus, 402a; saying `s-greek-plato-river`
+  - **The part the law reads against:** Heraclitus says, as Socrates reports, that all things move and nothing stays, and likening beings to a river's flow says that you could not step twice into the same river (Cratylus 402a). Read as an always-claim (nothing abides) and a never-claim (never the same river twice), the law proves cases against both within its premises: positions depend on the class, an occurrence with a condition and a consequence abides under the coarsest class, and something can end under a finer class and not under a coarser one.
+  - **Note:** Under a fine class (this water, each occurrence under identity) the saying holds and the law agrees: there each occurrence begins and ends. It may still hold for whatever the reader takes to be the only right class. The account reads the river as continuing at a coarse grain while its waters are replaced, as in Heraclitus's own B12 (linked as agreement to generation-and-degeneration-at-two-grains). Both readings are kept.
+  - not read by a second reader
+- <span lang="grc-Grek">δόξας δ᾽ ἀπὸ τοῦδε βροτείας</span>  
+  greek/presocratic/eleatic; Parmenides, On Nature, DK 28 B8.50–61; saying `s-greek-parmenides-mortal-opinion`
+  - **The part the law reads against:** The change of register from truth to the ordering of mortal appearances.
+  - **Note:** The distinction in the poem leaves the standing of mortal cosmology disputed. The formal model presupposes a relation to interpret.
+  - **checked** by a second reader
+- <span lang="grc-Grek">γένεσις μὲν ἀπέσβεσται καὶ ἄπυστος ὄλεθρος</span>  
+  greek/presocratic/eleatic; Parmenides, On Nature, DK 28 B8.1–25, esp. 7–10 and 21; saying `s-greek-parmenides-no-origin`
+  - **The part the law reads against:** The denial of coming to be and perishing on the strict reading of B8.
+  - **Note:** The poem challenges the reality of the transitions the model accepts. Lean distinguishes beginnings and persistence relative to a relation and a criterion.
+  - not read by a second reader
+- <span lang="grc-Grek">ἔστι γὰρ εἶναι</span>  
+  greek/presocratic/eleatic; Parmenides, On Nature, DK 28 B6; saying `s-greek-parmenides-thought`
+  - **The part the law reads against:** The necessity of thinking and speaking what is on the way of truth.
+  - **Note:** The goddess gives the premise for denying real becoming. A conditional classification of beginnings cannot settle that premise.
+  - not read by a second reader
+- <span lang="grc-Grek">οὔτε φράσαις</span>  
+  greek/presocratic/eleatic; Parmenides, On Nature, DK 28 B2, esp. B2.8; saying `s-greek-parmenides-ways`
+  - **The part the law reads against:** The exclusion of what is not, which grounds the argument against an origin.
+  - **Note:** The poem argues for a limit on thought and speech. The theorem classifies occurrences once a relation and a criterion are supplied.
+  - not read by a second reader
+- <span lang="san-Deva">चैतन्ये कारणं नित्यो द्रष्टा पश्यति हि क्रियाः ॥</span>  
+  indian/ayurveda/caraka; Caraka Saṃhitā, Sūtrasthāna 1.56; saying `s-indian-caraka-unchanging-witness`
+  - **The part the law reads against:** An eternal, unaltered witness of the activities mediated by mind, senses and their objects.
+  - **Note:** Caraka affirms a self whose identity survives changes in its conditions. The theorem makes the continuation of an occurrence depend on a relation and a class.
+  - not read by a second reader
+- <span lang="san-Latn">utpādavyayadarśanāt</span>  
+  indian/nyaya; Nyāyasūtra, 4.1.47–49, sūtra 48; saying `s-indian-nyaya-produced`
+  - **The part the law reads against:** What is produced is not existent before its production, because its arising and perishing are seen (Nyāyasūtra 4.1.48, the reason for 4.1.47's claim). Read as: an occurrence with a condition has no predecessor, it begins. Under the class 'the one', where continuation is 缘 itself, an occurrence begins exactly where nothing conditions it, so a produced occurrence, having its conditions, abides and does not begin; the record proves the positions depend on the class.
+  - **Note:** The saying holds under identity: in a net without self-conditioning an occurrence with a condition and a consequence both begins and ends under identity, which is the arising and perishing Nyāya sees. The record reads the Nyāya and Sāṃkhya answers as two class readings of one net, with neither position standing by itself. The record also says that a class is warranted is not shown.
+  - not read by a second reader
+- <span lang="san-Latn">śaktasya śakyakaraṇātkāraṇabhāvācca satkāryam</span>  
+  indian/samkhya; Sāṃkhyakārikā, 9, close; saying `s-indian-sk-effect`
+  - **The part the law reads against:** The effect is existent [before its production], because the capable makes only what it is capable of making and because the effect has the nature of its cause (Sāṃkhyakārikā 9, close, with the verse's three other reasons before it). Read as: a produced occurrence always has a predecessor alike to it. The record proves a case against this within its premises: under identity, in a net without self-conditioning, an occurrence with a condition and a consequence begins and ends.
+  - **Note:** The saying holds under a class that makes the effect alike to its cause, which is what the reason 'the effect has the nature of the cause' names: under 'the one' an occurrence with a condition abides. So the record reads satkārya as true under that class and not under identity; positions do not stand by themselves. The source adds the reasons (only the capable makes what it can; no making of the non-existent) and the conclusion that the manifest pre-exists in prakṛti.
+  - not read by a second reader
+- <span lang="san-Latn">yathā sikatābhyastailotpattistasmātsataḥ karaṇādasti</span>  
+  indian/samkhya; Gauḍapāda, Sāṃkhyakārikābhāṣya, Gauḍapāda’s bhāṣya on 9, oil and sand illustration; saying `s-indian-sk-oil`
+  - **The part the law reads against:** Therefore, because only the existent is made, [the effect] exists before production (Gauḍapāda on Sāṃkhyakārikā 9, conclusion of the sentence in the packet). Read as: a produced occurrence always has a predecessor alike to it. Within the record's premises, under identity in a net without self-conditioning, an occurrence with a condition begins; the positions depend on the class.
+  - **Note:** The saying holds under a class that makes the product alike to what it comes from (under 'the one' an occurrence with a condition abides; oil as the oil already in the sesame). The record's rise_given (no rise without a giver) does not by itself give pre-existence: what the giver gives is an amount, not the formation that arises.
+  - not read by a second reader
+
 ## What the dynamics leave open of the continuation condition, and what closes it
 
 [The law and its premises](../../records/what-the-dynamics-leave-open.md); 10 sayings.
@@ -244,46 +314,6 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   chinese/poetry/zhou-odes; 詩經, 大雅·文王, stanza 4; saying `s-chinese-shijing-wenwang-command`
   - **The part the law reads against:** Shangdi’s command obliges a ruling house.
   - **Note:** The ode puts a speaker behind the demand on Zhou. The theorem sets a limit on what a law indifferent to significance could entail.
-  - not read by a second reader
-
-## Continuation relative to a class
-
-[The law and its premises](../../records/continuation-relative-to-a-class.md); 7 sayings.
-
-- *the original is not stored here*  
-  greek/neoplatonic; Plotinus, Enneads, V.2.1; saying `s-greek-plotinus-one`
-  - **The part the law reads against:** The One as source prior to being, intellect and intelligible relations.
-  - **Note:** Plotinus puts a source before the relations in which things acquire intelligible being. The theorem starts with a given relation and classifies occurrences within it.
-  - not read by a second reader
-- <span lang="grc-Grek">πᾶσα ἀπόκρισις</span>  
-  greek/platonic; Plato, Theaetetus, 181c–183b; saying `s-greek-plato-flux`
-  - **The part the law reads against:** The challenge to naming or answering under unrestricted qualitative and spatial change.
-  - **Note:** Socrates tests whether a universally changing object of discourse can be described. The model can classify persistence only after fixing a criterion of sameness.
-  - not read by a second reader
-- <span lang="grc-Grek">δόξας δ᾽ ἀπὸ τοῦδε βροτείας</span>  
-  greek/presocratic/eleatic; Parmenides, On Nature, DK 28 B8.50–61; saying `s-greek-parmenides-mortal-opinion`
-  - **The part the law reads against:** The change of register from truth to the ordering of mortal appearances.
-  - **Note:** The distinction in the poem leaves the standing of mortal cosmology disputed. The formal model presupposes a relation to interpret.
-  - **checked** by a second reader
-- <span lang="grc-Grek">γένεσις μὲν ἀπέσβεσται καὶ ἄπυστος ὄλεθρος</span>  
-  greek/presocratic/eleatic; Parmenides, On Nature, DK 28 B8.1–25, esp. 7–10 and 21; saying `s-greek-parmenides-no-origin`
-  - **The part the law reads against:** The denial of coming to be and perishing on the strict reading of B8.
-  - **Note:** The poem challenges the reality of the transitions the model accepts. Lean distinguishes beginnings and persistence relative to a relation and a criterion.
-  - not read by a second reader
-- <span lang="grc-Grek">ἔστι γὰρ εἶναι</span>  
-  greek/presocratic/eleatic; Parmenides, On Nature, DK 28 B6; saying `s-greek-parmenides-thought`
-  - **The part the law reads against:** The necessity of thinking and speaking what is on the way of truth.
-  - **Note:** The goddess gives the premise for denying real becoming. A conditional classification of beginnings cannot settle that premise.
-  - not read by a second reader
-- <span lang="grc-Grek">οὔτε φράσαις</span>  
-  greek/presocratic/eleatic; Parmenides, On Nature, DK 28 B2, esp. B2.8; saying `s-greek-parmenides-ways`
-  - **The part the law reads against:** The exclusion of what is not, which grounds the argument against an origin.
-  - **Note:** The poem argues for a limit on thought and speech. The theorem classifies occurrences once a relation and a criterion are supplied.
-  - not read by a second reader
-- <span lang="san-Deva">चैतन्ये कारणं नित्यो द्रष्टा पश्यति हि क्रियाः ॥</span>  
-  indian/ayurveda/caraka; Caraka Saṃhitā, Sūtrasthāna 1.56; saying `s-indian-caraka-unchanging-witness`
-  - **The part the law reads against:** An eternal, unaltered witness of the activities mediated by mind, senses and their objects.
-  - **Note:** Caraka affirms a self whose identity survives changes in its conditions. The theorem makes the continuation of an occurrence depend on a relation and a class.
   - not read by a second reader
 
 ## Classical definitions in the grammar
@@ -417,6 +447,26 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   - **Note:** Entry 149023 glosses the younger generation as inferior to the older. The repeated 一代 makes the comparison at each successive handoff when the expression is used as a general maxim. The novel applies it to the Jia family. For a single learner, one_learner_falls gives a lower expected score when a<b, including for a learner considered individually in a larger cohort. In repeated independent handoffs of the best, if all-loss weight b^N exceeds rise weight (a+b)^N−b^N for a nonempty cohort, lost_across_generations makes the share at or above the start tend to zero along odd horizons. Version 3 re-read: possibility and universal claims, A positive-weight rising handoff already refutes decline at every handoff, and first_rising_size supplies a countercase even to decline in expectation.
   - **checked** by a second reader
 
+## Coming to be and ceasing to be keep pace
+
+[The law and its premises](../../records/coming-and-ceasing-keep-pace.md); 1 saying.
+
+- <span lang="grc-Grek">γενομένῳ παντὶ φθορά ἐστιν</span>  
+  greek/platonic; Plato, Republic, VIII 546a–547b; saying `s-greek-plato-regime-births`
+  - **The part the law reads against:** Republic VIII 546a: since for everything that has come into being there is decay, not even such a constitution will remain for all time, but will be dissolved. The always-claim read against the record: in the world Accretion, proved in law 9 with no further premise, ever new formations arise and none ever ceases, so things that have come to be and never pass away are a case the record proves.
+  - **Note:** The saying may still hold wherever a thing's coming to be is tied to running down: the same record proves that in a finite family coming to be and ceasing to be keep pace (each recurs exactly when the other does), and bounded-census-keeps-pace gives that under a bounded census recurring arising needs recurring ceasing; finiteness does the work, and Accretion is an infinite family. The source adds the mechanism it gives for this dissolution (periods of fertility and barrenness, guardians mistiming births), which is another claim. Plato's claim is about every generated thing one by one; the record's laws count comings and ceasings in a family and say neither which members cease nor why.
+  - not read by a second reader
+
+## Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall
+
+[The law and its premises](../../records/endogenous-order-scope-coevolution-and-nash.md); 1 saying.
+
+- *the original is not stored here*  
+  greek/historiography/thucydidean; Thucydides, History of the Peloponnesian War, V.105, Athenian envoys; saying `s-greek-thucydides-melos-power`
+  - **The part the law reads against:** V.105, the Athenian envoys: of the gods we believe and of men we know that, by a necessity of nature, they rule wherever they can. Read as a must-claim about what parties able to take do, within the record's two-party courses: under a reciprocal gate that closes an overdrawing partner's port after a cutoff, with what deviation yields before the cutoff below restraint's yield over the horizon, mutual restraint is the unique pure Nash equilibrium on a menu that still holds deviation, so each party, able to take, does not.
+  - **Note:** The same record proves the Athenian claim's case beside it: on the widened menu without the gate, mutual taking is the unique pure Nash equilibrium (course_menu_widening_nash_obstruction), and drawers-in-turn-draw-everything gives another such case, where two drawers ranking their own draws take everything at every perfect profile. So the saying may still hold where no reciprocal check reaches the stronger party, which is the Athenians' situation as they describe it to Melos; whether being stopped later by the gate counts as not being able is a question of reading can. The gods are a bearer named, and the claim of a law of nature is the envoys' ground; both readings are kept.
+  - second reader could not judge (no reason given)
+
 ## Mean wealth and growth on a shared course
 
 [The law and its premises](../../records/mean-and-typical-growth-on-a-course.md); 1 saying.
@@ -446,3 +496,13 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   - **The part the law reads against:** Tan invokes the necessity of reversal at an extreme. A run already at a fixed extreme stays there under a step preserving its relation.
   - **Note:** The formal turn needs a mechanism and a specified observable. Re-read under the defined relations (registry at 2fabada680): The claim that reaching an extreme must bring reversal adds necessity where the laws identify the step or depletion mechanism that accounts for a turn. Version 2 re-read: step 3 — The universal 必 requires a reversal even though a relation-preserving step can keep a run in the relation indefinitely. Version 4 re-read: step 3, contrary-reading unchanged. 必 makes a turn necessary even at an extreme. The turn law includes a bounded order-preserving course at rest, hence an extreme can remain fixed. The reserve and concern cases impose other premises. Tan's feared mutual injury can still occur where the dynamics actually turn.
   - relation adopted from the second reader by the link's owner (reason in the pass)
+
+## What a finite history refutes
+
+[The law and its premises](../../records/what-a-finite-history-refutes.md); 1 saying.
+
+- *the original is not stored here*  
+  abrahamic/hebrew-bible/torah; Deuteronomy, 18:21–22; saying `s-abrahamic-deut-prophecy`
+  - **The part the law reads against:** The answer to "How shall we know the word the LORD has not spoken?": "when a prophet speaks in the name of the LORD and the thing does not happen and does not come, that is the word the LORD has not spoken" (18:21-22), read as a general claim that a word's not coming to pass can be known. For a word that names no time, read as the thing's occurring at some step, the law proves the negation within its premises (the process of all sequences): eventual occurrence is not refutable, since a course on which the thing never comes agrees at every horizon with a course on which it comes later, so no finite stretch shows that it did not come.
+  - **Note:** The saying holds for a word with a stated time or horizon: there the reading is fixed by a finite prefix and its failure is shown when the time has passed. It holds also where the hearers set a time themselves. Deuteronomy adds that such a prophet spoke presumptuously and is not to be feared, a practice the law does not touch. Read with Jeremiah 28:9, the account gives the asymmetry: a word's coming is verified at the stretch it comes, and its not coming is never shown by a stretch unless the word names when.
+  - not read by a second reader

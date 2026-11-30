@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 3 | 3 | 3 | 2 | 1 | 1 | 0 | 0 of 4 |
+| 6 | 5 | 4 | 5 | 2 | 1 | 3 | 0 | 0 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -40,6 +40,16 @@ An independent line counts sayings that come from one another (translation, comm
 
 ## Where they diverge from it or read it contrary
 
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Metaphysics, IX.8, 4th century BCE; text owed; saying `s-greek-aristotle-actuality`, independent line 470
+  - rendering (eng, W. D. Ross): <span lang="eng">actuality is prior to potency</span>
+  - **divergence**: Metaphysics IX.8, read at the sense of time Aristotle gives: from what is potentially, what is actually always comes to be through something actual (man from man, the musician through the musician). Restricted to the premises (a flow balanced across the step on a family holding the relatum, and only active formations giving), it meets the consequence that an embodied relatum arises only as another active formation gives to it. — The saying asserts that what comes to be actual is brought to be by something actual of the same kind (man from man, the musician by the musician). The law proves only that what arises is given by something active, not that the giver is of its kind. The law proves the restricted claim within one step and says more (the roles of formation and condition as one relatum, what the giver need not be), so the saying states a case. The saying adds what the law does not prove: that the producer is of the same kind (the record's limit says the giver need not be embodied or alike), and the priority of actuality in account and in substance, where actuality is the end and form; those senses are claims the law does not carry. That only active formations give is the law's premise, not its result. (read by UR-L05 (Claude Opus))
+  - not read by a second reader
+
 ### English (`eng`)
 
 #### cybernetics/community-protocols
@@ -47,4 +57,13 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">they can generate spirits, or holdings</span>  
   theories/spirit-space-token-and-yi-substrate/README.md, The actor turn; Claim 87; What was lost, item 2 · crosswalk cx-sty-generators, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-generators`, independent line 102
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The spirit that arises has a producer, a case of arising through another’s contribution. The runtime description further specifies when an input suffices for a spirit or holding to be returned. — A programmable producer as a kind of entity, authored output, and trade among producers. Balance around arising, and that its arising replenishes every family containing it. Re-read under the defined relations (registry at 2fabada680): Bounded inheritance is the wrong law for production because learned-procedure-transmission has a reconstruction that builds successors when its inputs suffice, while the saying gives authors the power to program what kind of entity is produced. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The proposal grants a programmable generator the power to create specified entities, beyond the law that an embodied entity’s arising requires another formation’s contribution; case changed from learned-procedure-transmission to life-as-condition-of-life. Version 3 re-read: step 2, practice described, The generator describes one entity bringing another into being, but also claims that satisfying a programmable input condition suffices to produce the specified output. Version 4 re-read: step 3, divergence unchanged. Arising requires another active formation to give. The runtime also claims that a programmable generator can produce specified entities and take part in exchanges. Points re-read r-wd-points-2026-11-30: divergence kept, on the saying's own words: 'they can generate spirits, or holdings' asserts a power of a kind of formation to bring relata into being. The statement gives a necessary condition of arising (whatever embodied relatum arises, another gave), not a producer's power, and does not speak to holdings, conditions that are not active; it entails neither, nor their negation. That this runtime has such generators is a recognition, set aside. The version-4 re-read's remainder (a programmable generator producing specified entities and taking part in exchanges) is another clause of the sentence (the input condition generators define in code, the output they return, and their trade), not this saying's; so are the version-2 and version-3 remainders (a programmable generator; a programmable input condition sufficing). (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v3 re-read r-wd-v3-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30; points re-read r-wd-points-2026-11-30 (Opus))
+  - not read by a second reader
+
+### Literary Chinese (`lzh`)
+
+#### chinese/philosophy/fan-zhen
+
+- <span lang="lzh-Hant">形者神之質，神者形之用</span>  
+  神滅論, opening dialogue, second answer, late 5th–early 6th century CE; stored, verbatim; saying `s-chinese-fan-zhen-form-function`, independent line 385
+  - **divergence**: In its sentence: form is the substance of spirit, spirit is the function of form; form names the substance and spirit the function, and form and spirit cannot differ. It meets the record's statement that formations and conditions are two roles of one relatum, which the record gives as a hypothesis (the one-kind identification: condition x is formation x) and, for embodiment, as a definition (standing as a condition at a positive level exactly while active). — Fan Zhen asserts the identity the record assumes, so the saying states a premise and the relation is divergence. The record proves from it what his next sentences claim (形存則神存，形謝則神滅; no sharpness without the blade): under Dependent, a formation depending on an embodied relatum is active only while that relatum is. Reading spirit, which he defines as what knows (有知之名), as a relatum's activity is a recognition, recorded here; the map has no notion of knowing in this record. (read by UR-L11 (Claude Opus))
   - not read by a second reader

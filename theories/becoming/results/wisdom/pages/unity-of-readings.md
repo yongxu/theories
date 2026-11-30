@@ -10,11 +10,31 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 1 | 1 | 1 | 0 | 0 | 2 | 0 | 1 of 2 |
+| 5 | 4 | 2 | 3 | 0 | 0 | 5 | 0 | 1 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/platonic
+
+- <span lang="grc-Grek">πάντων χρημάτων μέτρον ἄνθρωπον εἶναι</span>  
+  Plato, Theaetetus, 151e–152c, 4th century BCE; stored, verbatim; saying `s-greek-plato-measure`, independent line 430
+  - **divergence**: Theaetetus 152a-c, Socrates reporting Protagoras: a human being is the measure of all things, of those that are that they are and of those that are not that they are not, so that as each thing appears to me so it is for me, and as to you so for you (the wind cold to one who shivers and not to the other). Met: the record's readings in context, each claim read with its context, as relata of one world, and its statement that a context-free description exists just where the readings glue. — The sentence reports Protagoras' view through Plato's testimony. The record proves that claims read with their contexts are the relata of one world (law 0) and that a context-free description exists just where the readings glue, which they do for standing and exchange with the rest counted (law 2) and do not for what quantum measurements show. The saying asserts, for all things, that what is is what appears to each; the record neither proves that nor proves its negation, since it does not define truth or appearance. The record adds the condition, gluing, under which readings in context give one reading free of context. (read by UR-L07 (Claude Opus))
+  - not read by a second reader
+
+#### greek/presocratic/heraclitean
+
+- <span lang="grc-Grek">λόγον</span>  
+  Heraclitus, Fragments, DK 22 B1 (the logos and the ambiguity of “always”), c. 500 BCE; cited; saying `s-greek-heraclitus-b1`, independent line 403
+  - **divergence**: Heraclitus DK 22 B1, read on the Diels text at Bibliotheca Augustana: of this logos, which is always, people prove uncomprehending both before hearing and once they have heard; for though all things come to be according to this logos they are like the inexperienced. The part read: the clause holding the packet's word, that all things come to be according to this logos, with the sentence's main claim that people do not comprehend it. Met: the record's statement that, counting the rest, any level sequence and so any world runs by the law of exchange. — The record proves that every world, the rest counted, is a run of one law of exchange; Heraclitus' all things coming to be according to one account meets that matter. The saying adds a particular account (this logos, which he sets out), that it is always (the word's attachment is ambiguous, as Aristotle noted), and that people fail to grasp it even after hearing; the record proves none of these and denies none. It also does not claim that the law of exchange is the logos Heraclitus meant. (read by UR-L07 (Claude Opus))
+  - not read by a second reader
+- <span lang="grc-Grek">ἓν πάντα</span>  
+  Heraclitus, Fragments, DK 22 B50 (hearing that all things are one), c. 500 BCE; cited; saying `s-greek-heraclitus-b50`, independent line 405
+  - **divergence**: Heraclitus DK 22 B50: listening not to me but to the logos, it is wise to agree that all things are one. The saying is a name of praise (wise) given to agreeing with a claim; the claim agreed to, that all things are one, meets law 0: what a contextual system shows, each claim read with its context, are the relata of one world. — A name of praise is not entailed by the dynamics. The record proves that readings in context are relata of one world, and that a context-free description exists only where they glue (it does not for quantum measurements); the saying's all things are one goes beyond that, and the logos it asks us to hear is a notion no law defines. (read by UR-L07 (Claude Opus))
+  - not read by a second reader
 
 ### Japanese (`jpn`)
 

@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 3 | 0 | 1 | 2 | 0 | 3 of 3 |
+| 4 | 4 | 1 | 4 | 0 | 1 | 3 | 0 | 3 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -40,3 +40,10 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, Claude (row DT), working rendering): <span lang="eng">The noble person keeps the mean; the petty person goes against it. The noble person&#x27;s mean is being timely in the mean; the petty person&#x27;s is having no restraint.</span>
   - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 时中. — Step 2: 时中, the mean that moves with the time, is part of the law that an act must move with the course (late_reading_margin_iff, a case of ReadingAge's drift-times-age law). What remains is a contrast of bearers and virtue: the gentleman keeps the mean in time, the petty man is without restraint. Step 3: adds, denies nothing: divergence. Earlier marked scope, as the second reader judged. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). Cases named on 30 Nov after train TR-30B installed row DT's records (main 93b628111): the records holding the theme paragraph's law the link was read against; relation unchanged. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
   - **checked** by a second reader
+
+#### chinese/statecraft/qingzhong
+
+- <span lang="lzh-Hant">輕重無數。物發而應之，聞聲而乘之。</span>  
+  管子, 輕重甲 80, opening reply, late Warring States to Han, c. 3rd–1st century BCE; stored, verbatim; saying `s-chinese-guanzi-qingzhong-no-fixed-calculation`, independent line 336
+  - **divergence**: Respond as things arise, seize on them as soon as they are heard. It meets the record's first law, a consequence: on a course moving at most d a step, every rule from readings whose newest is a steps old errs by d·a on some course, and returning the newest reading keeps within d·a. — The law gives what is lost by acting on old readings; the Guanzi gives a practice, responding at once to what arises, justified by the claim before it that there is no fixed number. The practice and its use in the ruler's interest are the text's; the law does not demand it, and it does not say that responding at once suffices to manage prices. (read by UR-L11 (Claude Opus))
+  - not read by a second reader

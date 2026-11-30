@@ -10,11 +10,30 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
+| 3 | 3 | 3 | 3 | 0 | 0 | 3 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/torah
+
+- <span lang="hbo-Hebr" dir="rtl">כִּי שִׁבְעָתַיִם, יֻקַּם-קָיִן; וְלֶמֶךְ, שִׁבְעִים וְשִׁבְעָה.</span>  
+  Genesis, 4:23–24, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-gen-lamech`, independent line 168
+  - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">If Cain shall be avenged sevenfold, truly Lamech seventy and sevenfold.</span>
+  - **divergence**: "I have slain a man for wounding me, and a young man for bruising me; if Cain shall be avenged sevenfold, truly Lamech seventy and sevenfold" (4:23-24): a retaliation that gives back many times what it received, seventy-sevenfold against Cain's sevenfold. It meets the law's matter: around a loop of links multiplying by whole-number factors, a product of at least two exceeds every bound, product one keeps the difference, product zero closes it. — Lamech states the factor of his own link, which in the law is a premise (each link's factor), and he boasts of it; he does not state what the loop does. The law proves that a loop whose links give back more than they receive never closes and, with whole factors of product two or more, runs away; it says nothing of whether vengeance is due (its does-not-show: closing is not ranked above widening). The source adds the boast, the threat in it and the comparison with Cain. Matthew 18:22's seventy-seven times of forgiveness and Leviticus 19:18's ban on vengeance stand on the other side. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+
+### English (`eng`)
+
+#### african/ubuntu
+
+- *the original is withheld (copyright)*  
+  Mogobe B. Ramose, Reconciliation and Reconfiliation in South Africa, Abstract, critique of models of reconciliation and proposal of voluntary reconfiliation., 2012; withheld (copyright), Journal on African Philosophy, abstract; saying `s-african-ramose-reconfiliation`, independent line 694
+  - **divergence**: Read at the 2012 abstract (Journal on African Philosophy page). The part read: the bookkeeping and the theological models of reconciliation that dominate South African nation-building reinforce the gap between rich and poor, so reconciliation enacted as law was stillborn, and a voluntary reconfiliation without legal foundation is the better path. It meets the law's matter: whether a process keeps, widens or closes a difference (the gap), and the consequence that a loop closes a difference only through a link that gives back less than it received. — The abstract adds a cause (the two models), a verdict on them and a proposed practice (voluntary reconfiliation), none of which a statement of the dynamics entails. The law adds what any closing of the gap would need: where every link gives on at least what it receives the difference never falls below where it began, so a settlement that closes the gap must contain a link giving back less than it received; one that only returns what each side holds keeps the gap. The abstract does not describe the models' mechanism, so whether they are such loops is not stated by the source. (read by UR-L10 (Claude Opus))
+  - not read by a second reader
 
 ### Mandarin Chinese (`cmn`)
 

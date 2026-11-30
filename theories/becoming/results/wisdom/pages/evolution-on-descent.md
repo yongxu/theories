@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 2 | 2 | 1 | 1 | 0 | 0 | 0 of 2 |
+| 4 | 4 | 2 | 2 | 1 | 2 | 1 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -25,6 +25,11 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, R. P. Hardie and R. K. Gaye): <span lang="eng">such things survived, being organized spontaneously in a fitting way</span>
   - **scope**: An interlocutor proposes fitness by coincidence as an explanation of surviving forms. — The support theorem excludes descent without necessary support. Aristotle tests the inference from survival to an account of regular organization. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
+- *the original text is owed*  
+  Aristotle, Physics, II.8, 198b, report of the man-faced oxen, 4th century BCE; text owed; saying `s-greek-aristotle-empedocles-oxen`, independent line 475
+  - rendering (eng, R. P. Hardie and R. K. Gaye): <span lang="eng">man-faced ox-progeny</span>
+  - **scope**: Those not so constituted perished and still perish, as Empedocles says of the man-faced ox-progeny (Physics II.8, 198b29-32), the clause Aristotle reports of the view he then rejects; 'so' refers back to being suitably constituted. It meets L4 as a consequence: where only active formations give and activity needs support, a formation unsupported at a step leaves no descendant across it. — Restricted to the law's premises, a kind not constituted to meet its support does not continue through descent: entailed, and only one of the record's laws, so scope. The rest of the reported sentence is other claims: that the parts came together by spontaneity and that the survivors look as if made for an end; the law gives no origin of forms and defines no fitness. Reading 'suitably constituted' as meeting support is the recognition. Aristotle reports the view only to reject it (II.8, 198b34ff). (read by UR-L06 (Claude Opus))
+  - not read by a second reader
 
 ### Latin (`lat`)
 
@@ -33,4 +38,16 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lat-Latn">nec reperire cibum nec iungi per Veneris res</span>  
   Lucretius, De rerum natura, V.837–877, 1st century BCE; stored, verbatim; saying `s-roman-lucretius-reproductive-support`, independent line 490
   - **agreement**: Failure of feeding or mating prevents some kinds from leaving descendants. — The theorem requires parental activity for a contribution and support for activity. Lucretius names food, mating and human protection among the different routes to continuation. (read by WT-greek-roman (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Physics, II.8, reply from regularity, 4th century BCE; text owed; saying `s-greek-aristotle-natural-ends`, independent line 477
+  - rendering (eng, R. P. Hardie and R. K. Gaye): <span lang="eng">action for an end</span>
+  - **divergence**: These and all natural things come about always or for the most part, and nothing that comes by chance or spontaneity does; so, since they are neither by coincidence nor by spontaneity, they are for the sake of something, and the 'for the sake of' is present in what comes to be and is by nature (Physics II.8, 198b34-199a8). It meets the law's matter: regularity in what descends and persists, which the law reads off support and descent. — The law proves that only supported formations leave descendants and that what is transmitted within a bound was selected within it, a source of regularity in descent with no end acting; its record defines no fitness and no goal. Aristotle infers from regularity an end as a cause in nature: a cause the law neither includes nor excludes. a-goal-along-a-lineage states when a goal, if carried, passes down a lineage and does not derive that any goal passes; it was searched and gives no proof either way. (read by UR-L06 (Claude Opus))
   - not read by a second reader

@@ -10,9 +10,53 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 2 | 2 | 0 | 0 | 4 | 0 | 1 of 4 |
+| 14 | 13 | 5 | 9 | 0 | 5 | 9 | 0 | 2 of 14 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
+
+## Where the sayings meet it
+
+### Sanskrit (`san`)
+
+#### indian/brahmanical/bhagavad-gita
+
+- <span lang="san-Latn">sa śāntim āpnoti na kāmakāmī</span>  
+  Bhagavad Gītā, 2.70, excerpt, c. 200 BCE–200 CE; cited; saying `s-indian-gita-ocean`, independent line 558
+  - **scope**: He into whom all desires enter as waters enter the ocean, filled yet unmoved, attains peace, not the desirer of desires (Gītā 2.70, the packet's words being the last quarter). Read as rest: a seeker whose target is more than now is never at rest where it meets it (more_never_rests); a state the inflows leave unchanged and that meets its target is one the orbit stays at (fixed_rests). Both are consequences. — Reading śānti (peace) as rest is the step a second reader should test: śānti and śāmyati share the root of ceasing, and the verse gives the image of an unmoved level, which is the record's unchanged state. Recognition set aside: that the sage's state is such a fixed state and the desirer's target is more than now. The source adds the ocean image and praise of the sage; the record states more (the iff under a determined law, openness, above all others). (read by UR-L08 (Claude Opus))
+  - not read by a second reader
+
+#### indian/dharmasastra
+
+- <span lang="san-Latn">na jātu kāmaḥ kāmānām upabhogena śāmyati</span>  
+  Manusmṛti, 2.94, first half, c. 200 BCE–300 CE; cited; saying `s-indian-manu-desire-fire`, independent line 572
+  - **scope**: Desire is never stilled by enjoying what it desires (Manu 2.94, first half, read in its verse). Restricted to a seeker whose target is more than now, this is the consequence that no step at which the orbit or run rests meets that target: getting more is met only by change, so meeting it never brings rest. — Recognition set aside: that kāma is a target of the form more than now. Manu adds the second half of the verse (desire grows the more, like fire fed with ghee), a mechanism of how the target grows that the record leaves unmodelled (how a target forms is not modelled), and 2.95 ranks giving up all desires above obtaining them, a value. The record states more: rest under a determined law exactly at an unchanged state meeting the target, that more than now needs an open world, and that above all others never holds of two. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
+
+#### indian/epic/mahabharata
+
+- <span lang="san-Latn">na jātu kāmaḥ kāmānām upabhogena śāmyati</span>  
+  Mahābhārata, Ādiparvan, 1.80.9d, starred addition *840.1–2, first half, epic compiled c. 400 BCE–400 CE; starred reading undated; cited; saying `s-indian-yayati-fire`, independent line 573
+  - **scope**: Desire is never stilled by enjoying what it desires (Ādiparvan 1.80.9d *840.1, Yayāti speaking after a thousand years of enjoyment). Restricted to a seeker whose target is more than now, the record proves that no step at which the run rests meets that target, so enjoyment does not bring it to rest. — Recognition set aside: that Yayāti's desire is a more-than-now target. The starred passage goes on to say that all the earth's grain, gold, cattle and women are not enough for one and that therefore thirst should be abandoned: a demanded practice, and a claim about a cap that where-a-rising-take-ends reaches only for a rising take from a bounded giving. The record states more than the saying: rest exactly at a fixed state meeting the target, openness, and the above-all-others law. (read by UR-L08 (Claude Opus))
+  - second reader reads it as **contrary-reading** (disagree): Mahābhārata 1.80.9d, starred *840.1–2, first half (GRETIL): na jātu kāmaḥ kāmānām upabhogena śāmyati: desire is never quenched by enjoying the objects of desire. A never-claim about seeking. Step 1: it speaks to the law's matter, where seeking rests. Step 2: restricted to the premises, a seeking with any target (the record's target is any condition on the configuration), enjoyment being the target met; the second half of the śloka (it grows the more, like fire fed with ghee) is another claim and is not counted. Step 3: the law proves, within its premises, cases in which seeking does rest: where a state the law leaves unchanged meets the target, the orbit stays there and meets it at every step (fixed_rests), and under a determined law seeking rests exactly there. A never-claim over every desire meets such a case: contrary-reading. Both readings kept: where kāma is desire for more than now, as the ghee simile suggests, the law agrees that it is never met at rest (more_never_rests) and the clause would be scope. Which reading kāma takes is the point the definitions did not decide (see the final report).
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Politics, I.8–10, 1256b–1258a, 4th century BCE; text owed; saying `s-greek-aristotle-acquisition`, independent line 442
+  - rendering (eng, Benjamin Jowett): <span lang="eng">riches and property have no limit</span>
+  - **scope**: There is another kind of acquisition, rightly called the art of wealth-getting, for which there seems to be no limit of wealth and property (Politics I.9, 1256b40-1257a1), read with 1257b23-25: of this art there is no limit to the end, its end being such wealth, so that all who make money increase their coin without limit. It meets L4 as a consequence: more than now is met only by change; no step at which the sequence rests meets it. — Restricted to the law's premises, a seeking whose target is more than now comes to no rest where its target is met; the saying states this of money-making and not the law's other results, so scope. The law adds what the source does not: under a census with what stands running down, rising without end is ruled out (L8), a limit from the stock side. Aristotle contrasts natural acquisition, limited because the tools of a household are finite, and blames limitless acquisition: a value the law does not carry. That money-makers seek more than now is a recognition. (read by UR-L06 (Claude Opus))
+  - not read by a second reader
+
+### Standard Arabic (`arb`)
+
+#### abrahamic/islamic/history
+
+- *the original text is owed*  
+  Ibn Khaldūn, al-Muqaddimah, II.16, 1377 CE, with later revisions; text owed; saying `s-abrahamic-khaldun-rule`, independent line 247
+  - **scope**: Muqaddimah II.16 (Arabic edition: chapter 17, that the goal to which group feeling runs is royal authority): the holder of group feeling, on reaching a rank, seeks what is above it; having reached leadership and following and found a way to domination he does not leave it, since the soul desires it; and so on always, until its power matches the dynasty's in its senility. Read as a seeking of more than now that rests only where it is impeded. It meets the record's fourth law, a consequence: more than now is met only by change, and no step at which a sequence or the orbit of a law rests meets it. The saying states this for one kind of seeker, not the record's other laws (rest exactly at a fixed state meeting the target; rising without end needs steps that do not run down). — The goal ascribed (domination, desired by the soul) is read as what the group pursues, a claim about the dynamics. Ibn Khaldūn adds the mechanism by which it grows (a group that defeats another absorbs it and adds its strength), the outcome (it takes the dynasty when the dynasty is senile, or is enrolled among its supporters), and that when obstacles stop it, it halts where it stands until God decides; the account proves none of these. A second clause of the same passage, that within one tribe some group feeling must be stronger than all and subsume the rest or division and conflict follow, meets the record's sixth law, which proves that at most one seeker stands above all others and no rest meets that target for two; the necessity of one, and the conflict otherwise, are his further claims. The report notes that group solidarity enables the founding of royal power. (read by UR-L03 (Claude Opus))
+  - not read by a second reader
 
 ## Where they diverge from it or read it contrary
 
@@ -32,6 +76,44 @@ An independent line counts sayings that come from one another (translation, comm
   Saṁyutta Nikāya · Vibhaṅgasutta, SN 12.2 §14.2, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-ignorance-four-truths`, independent line 282
   - **divergence**: Ignorance as lacking knowledge of the truths. — The discourse specifies the content of ignorance. The map characterizes when seeking can come to rest with its target met. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader
+
+### Sanskrit (`san`)
+
+#### indian/brahmanical/bhagavad-gita
+
+- <span lang="san-Latn">duṣpūreṇānalena ca</span>  
+  Bhagavad Gītā, 3.37–39, close of 3.39, c. 200 BCE–200 CE; cited; saying `s-indian-gita-desire-fire`, independent line 559
+  - **divergence**: Knowledge is covered by desire, the constant enemy of the knower, an insatiable fire (Gītā 3.39; the packet's words are the closing attribute and the sentence is read whole). The attribute insatiable meets the consequence that a more-than-now target is never met at rest; the sentence's claim is that this desire veils knowledge and is the wise one's enemy. — The source adds a mechanism (desire covers knowledge) and a name of blame (enemy). The record has no reading or knowledge that desire covers; it proves only of the target that it is met only by change. Recognition set aside: that desire is a more-than-now target. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
+- <span lang="san-Latn">ātmany evātmanā tuṣṭaḥ sthitaprajñas tadocyate</span>  
+  Bhagavad Gītā, 2.54–72, 2.55 excerpt, c. 200 BCE–200 CE; cited; saying `s-indian-gita-steady`, independent line 558
+  - **divergence**: When one gives up all desires in the mind and is content in the self by the self, then one is called steady in wisdom (Gītā 2.55; the packet holds the second half, read in its verse). This names who counts as sthitaprajña; contentment with nothing further sought touches the record's rest at a state that meets its target. — The source gives a name of praise and a definition of the steady sage by renunciation and self-contentment. The record proves where seeking rests and gives no name to the one who rests or any value to resting. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
+
+#### indian/epic/mahabharata
+
+- <span lang="san-Latn">haviṣā kṛṣṇavartmeva bhūya evābhivardhate</span>  
+  Mahābhārata, Ādiparvan, 1.70.44b, starred addition *693.6–7, second half, epic compiled c. 400 BCE–400 CE; starred reading undated; cited; saying `s-indian-yayati-fire-parallel`, independent line 574
+  - **divergence**: Like fire fed with ghee, desire only grows the more (the second half of Yayāti's verse at 1.70.44b *693.7, read with its first half). That a more-than-now quantity rises is what MoreThanNow means, a definition of the record; that enjoyment is what makes the desire itself grow is a mechanism of how the target forms. — The source adds the cause: enjoyment feeds desire as an offering feeds fire. The record says how a target forms or is revised is not modelled and it does not derive that a seeker pursues a target; more_rises proves only that a quantity meeting more than now at every step rises. The first half of the same line (never stilled by enjoyment) is read as scope in s-indian-yayati-fire and s-indian-manu-desire-fire. (read by UR-L08 (Claude Opus))
+  - not read by a second reader
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/epicurean
+
+- *the original text is owed*  
+  Epicurus, Letter to Menoeceus, 127–130, 4th–3rd century BCE; text owed; saying `s-greek-epicurus-natural-desires`, independent line 487
+  - rendering (eng, R. D. Hicks): <span lang="eng">some are natural, others are groundless</span>
+  - **divergence**: Letter to Menoeceus 127: one must reckon that of desires some are natural and others empty, and of the natural some necessary and some natural only (with 128: once freedom from pain and fear is had, the animal no longer goes toward something lacking). It meets the record's consequence that, under a determined law, seeking rests exactly at an unchanged state meeting its target, while more than now is never met at rest. — The law speaks to the saying's matter, which seeking can come to rest, and draws a line near Epicurus's: a target met at a fixed state can be rested at, more than now never. It does not classify desires as natural or empty, and Epicurus commands the reckoning (ἀναλογιστέον) as the way to the blessed life; the classification and the demanded practice are what the law does not prove. (read by UR-L05 (Claude Opus))
+  - not read by a second reader
+
+#### greek/epicurean/scholia
+
+- *the original text is owed*  
+  Scholion on Epicurus, Principal Doctrines, Scholion to KD 29, Diogenes X.149, antique scholion, transmitted by 3rd century CE; text owed; saying `s-greek-scholion-crowns`, independent line 484
+  - rendering (eng, R. D. Hicks): <span lang="eng">desires for crowns</span>
+  - **divergence**: The scholion to Principal Doctrines 29 (Diogenes X.149): desires neither natural nor necessary, such as for crowns and the setting up of statues. Read as desires for honours that set one above others, it meets the record's consequence that above all others is met by at most one seeker, so no state the law leaves unchanged meets it for every seeker of a family holding two. — The law speaks to seeking to stand above others and proves that such seeking cannot rest for two. The scholion classifies these desires as neither natural nor necessary, a classification of Epicurus's that the law does not prove, and its reading of crowns as seeking to stand above others is the restriction to the premises. KD 30's claim that intense desire for what brings no pain if unmet comes from empty opinion is another claim, not read here. (read by UR-L05 (Claude Opus))
+  - **checked** by a second reader
 
 ### Literary Chinese (`lzh`)
 
