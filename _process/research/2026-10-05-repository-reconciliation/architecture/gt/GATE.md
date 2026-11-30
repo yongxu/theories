@@ -287,6 +287,8 @@ Of the step entries, 40 GiB had been read by no run for three days. The file sys
 
 Nothing in the gate, the disk tool or the worktree tool removes a package; the remover was a leftover process and the link gave it the way.
 
+**How it was made whole, by row NW's session, at 19:00 WIB.** Nothing was downloaded. Lake runs of other sessions had cloned Mathlib's source back, since Lake clones a package it finds missing. Row NW staged a copy-on-write copy of another worktree's Mathlib source, ran `lake +leanprover/lean4:v4.30.0-rc2 exe cache get` in it, and found all 8,015 `.ltar` files of the pinned revision already in `~/.cache/mathlib`: they unpacked in 14 seconds. Once no clone was running into the shared folder, the staged `.lake/build` was renamed into place (renames only). Mathlib then held 8,022 compiled files where it had held about 3,650, and a file importing `Mathlib.Data.Real.Basic` and `UniversalKernel` compiled in 5 seconds. So while `~/.cache/mathlib` stands (417 MB), a loss of Mathlib's compiled files is a repair of seconds; `tools/machine/disk.py` reads and prunes only the Lean step cache and never that folder, and no other prune should take it.
+
 **What changed.**
 
 - `worktree.py --lake` clones `.lake/packages` and `.lake/build` file by file and never links them. A clone shares the disk blocks and nothing else, so whatever removes or rebuilds a package in one worktree leaves every other as it was. It clones nothing where files cannot be cloned, and it does not clone a main checkout whose Mathlib has no compiled `Mathlib/Init.olean`.
@@ -294,12 +296,12 @@ Nothing in the gate, the disk tool or the worktree tool removes a package; the r
 
 **What stands open, for whoever holds each.**
 
-- The worktrees that still link (seven when counted) are to be given a clone in place of the link once the shared packages are whole again: remove the link itself, never a path through it, then clone.
+- The worktrees that still link (six after the first was converted) are to be given a clone in place of the link: remove the link itself (`unlink`, never `rm -r` or a path through it), then clone, as `worktree.py`'s `lake_ready` does.
 - The shared packages could be made read-only once whole, so that anything trying to remove or rebuild them fails at once; not done.
 - Before replacing a folder a process may still be writing, look for that process: a time-out that ends a parent does not end its children.
 - Row NW has, on its own branch, a check in `test_universal_kernel_tampers` that fails at once with instructions when the packages or the built library are missing, so Lake is never started where it would clone.
 
-**Checked:** eight tests of the worktree tool, among them the removal of a package inside a worktree leaving the main checkout's whole, and a main checkout without a built Mathlib not being cloned. **Not measured:** the time to clone the real packages, since they were not whole when this was written.
+**Checked:** eight tests of the worktree tool, among them the removal of a package inside a worktree leaving the main checkout's whole, and a main checkout without a built Mathlib not being cloned. **Measured once the packages were whole:** one worktree's link replaced by a clone, 120,302 files in 27.9 seconds at load 50, 0.03 GiB taken against 7.9 GiB shown; the main checkout's packages were not touched.
 
 ## 4. Part 3: trains
 
