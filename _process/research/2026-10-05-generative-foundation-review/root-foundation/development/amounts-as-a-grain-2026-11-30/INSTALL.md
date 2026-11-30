@@ -1,5 +1,7 @@
 # Row AM: hand-over for the train
 
+*Landed by its owner on 30 November 2026, in a gap, under Ren's word on faster landings; this page was written for a train and is kept as written.*
+
 Branch `claude/amounts-in-a-unit-20261130`, cut from main at `7d12c5574e`. Docs only: no `.lean`, no core run owed by this branch.
 
 ## What it changes
