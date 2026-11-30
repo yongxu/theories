@@ -8,9 +8,9 @@
 
 在一步不可及的水平之下，下一水平与加权增益都随水平上升时，远见之序的每个最优都按更新尽快重建基础、不抽取，并恢复其需要为上升水平所满足的每个依存。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 1 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 2 | 2 | 0 | 0 | 0 | 2 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

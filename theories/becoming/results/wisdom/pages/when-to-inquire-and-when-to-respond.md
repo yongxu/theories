@@ -8,9 +8,9 @@
 
 在读数上有选择时，由读数选出的好动作存在，恰当每个读数都有一个在给出它的每个构形上都好的动作。探究能化解一个读数之内的冲突，却改变回应所在的历史，如所检查的给药例所示。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 8 | 4 | 5 | 2 | 4 | 2 | 0 | 2 of 8 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 8 | 4 | 5 | 2 | 4 | 0 | 2 | 0 | 2 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

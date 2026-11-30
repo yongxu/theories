@@ -8,9 +8,9 @@
 
 被允许故障集之包络上的证书，在实际故障集被允许处皆可靠；对每个被允许故障集都可用，恰当每两个之外都留有一域；汇集模型保持可靠而可能失去可用；被中断的搜索为未决。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 2 | 2 | 0 | 0 | 0 | 2 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

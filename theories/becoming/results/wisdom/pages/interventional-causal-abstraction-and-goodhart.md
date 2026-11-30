@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/interventional-causal-abstraction-and-goodhart.md), recorded-checked). CausalSystem, ExactCausalAbs, and LaxCausalAbs unify interventions across Mechanism, Experiment, ExchangeLaw, and OpenComposition, transfer Viability kernels across scales and policies, separate passive lumping from Causal Goodhart, and lift GrammarLaws and Sensitive closure.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 2 | 2 | 0 | 2 | 0 | 0 | 0 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

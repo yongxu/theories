@@ -8,9 +8,9 @@
 
 每个成员的律都经其耦合而读时，一组以其动作所决定的是经其合起来之耦合的选择；一组耦合闭包之内无物回应留在闭包之外的差别。耦合精确地界定回应，而不确定回应。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 3 | 4 | 0 | 0 | 4 | 0 | 2 of 4 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 4 | 3 | 4 | 0 | 0 | 0 | 4 | 0 | 2 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

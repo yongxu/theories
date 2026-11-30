@@ -8,9 +8,9 @@
 
 平衡网上的单一见证表明，给出可带来超出其从给者所汲取之支持的两条路：一对之内的需求不对称（其在家族与其外之间的余量之界），或从外部带入的补给；读作其外无依存被打断时一条线之上升的因子，受其外余量与流入约束。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 7 | 7 | 4 | 6 | 0 | 4 | 3 | 0 | 0 of 7 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 7 | 4 | 6 | 0 | 4 | 0 | 3 | 0 | 0 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

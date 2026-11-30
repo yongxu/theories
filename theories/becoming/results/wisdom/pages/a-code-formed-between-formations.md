@@ -8,9 +8,9 @@
 
 只经听取而变的编码，恰经封闭的听取保持相合；所成之形由起点与次序固定；编码相合处可互读；既不特许形式也不特许形成者的律不能解决对称的分歧；强加的与写回的编码保持。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 2 | 4 | 0 | 1 | 3 | 0 | 0 of 4 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 4 | 2 | 4 | 0 | 1 | 0 | 3 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

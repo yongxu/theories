@@ -8,9 +8,9 @@
 
 旧归并为等价关系时，经它的每个选择都能经新归并表达，恰当新的不可分辨蕴含旧的；存量与一个过程联合运行时，所执行的恰是存量覆盖且该过程容许的历程；在 Revising 中，区分、支持与执行彼此分开。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 2 | 3 | 3 | 3 | 0 | 0 | 0 | 0 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 2 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

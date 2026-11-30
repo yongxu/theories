@@ -8,9 +8,9 @@
 
 视野之后所留与所抽取同等计值时，每个最优都在视野内保持在最大更新的水平，终了的抽干不再被迫；高于每个这样水平的依存仍在第一步被打破。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 2 | 0 | 0 | 3 | 0 | 2 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 2 | 2 | 0 | 0 | 0 | 3 | 0 | 2 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

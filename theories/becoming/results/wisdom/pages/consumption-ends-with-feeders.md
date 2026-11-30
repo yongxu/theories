@@ -8,9 +8,9 @@
 
 在平衡、只有活跃者给予、活动需要支持之下，没有被支持者向一个条件给予时（供给者都不被支持时就是这样），从它取用的形成至多连续活跃该条件水平那么多步；保住自身支持的形成，仍可经其供给者终结。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 7 | 6 | 7 | 2 | 4 | 4 | 0 | 1 of 10 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 7 | 6 | 7 | 2 | 4 | 0 | 4 | 0 | 1 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

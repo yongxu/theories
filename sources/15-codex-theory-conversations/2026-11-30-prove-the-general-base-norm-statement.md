@@ -27,3 +27,7 @@ and, while the round's claim waited on the landing queue:
 > Now prove it for cones that are not finitely generated
 
 *What the session answered before building (AI-written; a reading, nothing compiled).* In finite dimension a model carried onto a finite classical one has a finitely generated cone, so the statement for other cones is that all pairs of effects compatible forces the cone to be finitely generated: a cone that is not, such as the cone over a disc, has an incompatible pair. The premises under which this is true, stated with functionals only since the repository's spaces carry no topology: finite dimension; the cone is its own double dual; the states are bounded. The proof set out: induction on dimension through an extreme positive functional, a joint table forced to be its multiple, and the cone split as a pyramid over a face. Named beforehand as not attempted: infinite dimension.
+
+*What the session did (AI-written).* It proved that statement for a finite-dimensional base-norm space whose cone is its own double dual and whose states are bounded, with the cone over a disc as a case, and reported that the positive semidefinite cone of a quantum system had not been checked against the two premises. On 1 December 2026 Ren said:
+
+> Now prove it for the quantum positive semidefinite cone, but token is a bit low - use gpt astra for most of the work

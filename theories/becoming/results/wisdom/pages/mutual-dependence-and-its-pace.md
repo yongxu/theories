@@ -8,9 +8,9 @@
 
 相互依存（每个影响闭包都是整体）严格介于共享条件与相互供给之间，并使有界的意义成为延续条件（跨所有步来读）。在每步都作用的耦合回路上，能到达的最大差别两边都是指数。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 3 | 1 | 3 | 0 | 3 | 2 | 0 | 0 of 5 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 3 | 1 | 3 | 0 | 3 | 0 | 2 | 0 | 0 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

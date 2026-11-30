@@ -8,9 +8,9 @@
 
 给出等待给出之处：有记忆时，一处扣留永久结束它所及之族的一切给出；无记忆时，扣留在没有足够长的等待链处消散，并沿每个回路复返。等待越多，给出不增。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 8 | 7 | 8 | 0 | 3 | 7 | 0 | 1 of 10 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 8 | 7 | 8 | 0 | 3 | 0 | 7 | 0 | 1 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

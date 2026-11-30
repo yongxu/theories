@@ -8,9 +8,9 @@
 
 自第 k 员起（含第 k 员），每员于每一前行之列皆不论其耦合而同行，则池之行于第 k 员前诸员之耦合无别之二世界皆同：其所载不逾彼诸员之所耦合入，后继者多寡不论。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 2 | 0 | 2 | 1 | 0 | 1 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 1 | 2 | 0 | 2 | 0 | 1 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

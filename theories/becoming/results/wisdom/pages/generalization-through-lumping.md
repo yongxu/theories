@@ -8,9 +8,9 @@
 
 在经归并同去的函数中，与某观察输入归并之输入处的值由数据决定，有两个值、数据为列表且归并之值可判定相等时只在此处；拟合在那里正确，恰当世界在那里重复所观察之值。结构与变化是同一个归并；训练经数据选择。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 6 | 2 | 5 | 4 | 5 | 1 | 0 | 1 of 10 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 6 | 2 | 5 | 4 | 5 | 0 | 1 | 0 | 1 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

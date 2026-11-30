@@ -8,9 +8,9 @@
 
 在一个构造的情境中，基本条件优先与 C 及生生之意义同时成立，而 C 与生生之意义也与一个把增益排在保护之上的排序并存；每个满足 C 的自然数评分都把某些增益排在保护之上，而一个有界评分表示该优先。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 2 | 2 | 2 | 0 | 2 | 2 | 0 | 1 of 4 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 2 | 2 | 2 | 0 | 2 | 0 | 2 | 0 | 1 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

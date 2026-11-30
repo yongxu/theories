@@ -8,9 +8,9 @@
 
 自所耦合者之折叠而择者经其耦合而选，共享折叠之择者经其合耦合而选；规则读自其所择之计数，常立评分之下起时同步，则永不离其门槛所定之域，逆其评分亦然，且久于其所不读之损失；于择时计后验，则其份额每步皆降。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 11 | 7 | 5 | 6 | 0 | 9 | 4 | 0 | 3 of 13 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11 | 7 | 5 | 6 | 0 | 9 | 0 | 4 | 0 | 3 of 13 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

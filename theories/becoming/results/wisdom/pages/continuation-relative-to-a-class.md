@@ -8,9 +8,9 @@
 
 对每个载体与关系，续是缘与类之合；其诸位依于类，对缘有常之类其续永不终了，一条线自身之规律是其类之核；World 模型之生起、终止、世系与传是其实例。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 28 | 22 | 4 | 13 | 1 | 5 | 11 | 11 | 3 of 28 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 28 | 22 | 4 | 13 | 1 | 5 | 0 | 11 | 11 | 3 of 28 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

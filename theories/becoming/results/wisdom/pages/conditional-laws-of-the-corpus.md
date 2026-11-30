@@ -8,9 +8,9 @@
 
 语料归为丙一之 219 条中，128 条入 22 族，每律写成“Y 当且仅当 Z”或“Z 则 Y”，各有 Z 不成立而 Y 亦不成立之网：103 条之律成立，6 条依读法不成立，19 条是前提；其余 33 条转于评价，53 条表达不了，5 条是定义。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 8 | 2 | 2 | 1 | 3 | 4 | 0 | 0 of 8 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 8 | 2 | 2 | 1 | 3 | 0 | 4 | 0 | 0 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

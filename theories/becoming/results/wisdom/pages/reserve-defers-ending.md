@@ -8,9 +8,9 @@
 
 储备推迟终结，终结仍会到来：Dependent（活动只在有支持处）是零储备；储备可以是所持的条件；衰减的储备沿任意长的依存之链逐环界定共灭。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | 6 | 4 | 6 | 0 | 2 | 4 | 0 | 2 of 6 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 6 | 4 | 6 | 0 | 2 | 0 | 4 | 0 | 2 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

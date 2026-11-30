@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/the-cost-of-acting-on-old-readings.md), recorded-checked). On a natural-valued course moving at most d per step, the least worst-case error from noiseless readings whose newest is a steps old is d·a. For a weighted mean of positive total weight, the worst error is d times the weighted mean age.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 1 | 4 | 0 | 1 | 3 | 0 | 3 of 4 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 4 | 1 | 4 | 0 | 1 | 0 | 3 | 0 | 3 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

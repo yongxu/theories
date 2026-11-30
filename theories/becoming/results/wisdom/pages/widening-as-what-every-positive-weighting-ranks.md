@@ -8,9 +8,9 @@
 
 在有限列举上，一条进程扩大另一条，恰当每个给每个所列项大于零之权重的可加加权都把它排得更高，也恰当含这些加权且把每个扩大排得更高的任一类序中每个序都如此；混合的比较两个方向都能决定；零权持平。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 7 | 5 | 3 | 4 | 0 | 2 | 5 | 0 | 1 of 7 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 5 | 3 | 4 | 0 | 2 | 0 | 5 | 0 | 1 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

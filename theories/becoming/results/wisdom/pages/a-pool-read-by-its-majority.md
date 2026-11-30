@@ -8,9 +8,9 @@
 
 取过半成员之所读，是经合用之耦合之选择，所分开者不多于池；过半成员对两历程读法相同处，余下不足半数之成员或能分开二者，其读皆同：份额决定其所分开者。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 7 | 5 | 7 | 0 | 0 | 8 | 0 | 5 of 8 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 7 | 5 | 7 | 0 | 0 | 0 | 8 | 0 | 5 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
