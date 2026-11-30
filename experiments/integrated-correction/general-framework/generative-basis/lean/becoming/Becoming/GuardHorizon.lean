@@ -54,7 +54,8 @@ the kernel asks that no course leave the guard.
   configuration keeping the guard stays within it, returns exactly the value and accepts
   (`recomputed_composition`, `recomputed_kept`, `recomputed_choice_accepts`,
   `recomputed_accepts`).
-* **Choosing from readings.** A choice made from a reading of the configurations
+* **Choosing from readings.** The general choice theorem and its common-response form live in
+  `Becoming.Keeping`. A choice made from a reading of the configurations
   (`UniformPolicy`) needs one move good at every configuration of each reading (`FiberFeasible`);
   the converse needs choice over the readings (`Viability.ChoiceOver`), named as a hypothesis
   (`uniform_policy_iff_fiber_feasible`, `uniform_iff`). Given choice over the readings and every
@@ -686,46 +687,6 @@ theorem recomputed_accepts (next : S → A → S) {reward : S → A → Int} {V 
      fun x allowed => best.2 x ((dViable_iff guard next n _).mp allowed)⟩
 
 /-! ## Choosing from readings -/
-
-/-- A choice of good moves made from a reading of the configurations. -/
-def UniformPolicy {O : Type} (obs : S → O) (good : S → A → Prop) : Prop :=
-  ∃ policy : O → A, ∀ s, good s (policy (obs s))
-
-/-- Each reading has one move good at every configuration giving it. -/
-def FiberFeasible {O : Type} (obs : S → O) (good : S → A → Prop) : Prop :=
-  ∀ o, ∃ a, ∀ s, obs s = o → good s a
-
-/-- **A choice from readings gives each reading one good move.** -/
-theorem fiber_of_uniform {O : Type} (obs : S → O) (good : S → A → Prop)
-    (uniform : UniformPolicy obs good) : FiberFeasible obs good :=
-  match uniform with
-  | ⟨policy, valid⟩ => fun o => ⟨policy o, fun s hs => hs ▸ valid s⟩
-
-/-- **A choice from readings exists exactly where each reading has one good move**, given choice
-over the readings. -/
-theorem uniform_policy_iff_fiber_feasible {O : Type} (choice : Viability.ChoiceOver O A)
-    (obs : S → O) (good : S → A → Prop) :
-    UniformPolicy obs good ↔ FiberFeasible obs good :=
-  ⟨fiber_of_uniform obs good,
-   fun feasible => match choice (fun o a => ∀ s, obs s = o → good s a) feasible with
-    | ⟨f, chosen⟩ => ⟨f, fun s => chosen (obs s) s rfl⟩⟩
-
-/-- **Given choice over the readings and every reading given by some configuration, a choice
-from readings exists exactly where a response common over the reading's sameness does**: the core's
-law of a common response (`«自反传递则共应当且仅当承遍»`) read at a map. -/
-theorem uniform_policy_iff_common {O : Type} (choice : Viability.ChoiceOver O A)
-    (obs : S → O) (given : ∀ o, ∃ s, obs s = o) (good : S → A → Prop) :
-    UniformPolicy obs good ↔ ∃ J, «共应» (fun s s' => obs s = obs s') (fun a s => good s a) J :=
-  have fibers : FiberFeasible obs good ↔
-      ∀ s, ∃ a, «承» («逆» (fun s s' : S => obs s = obs s')) (fun s => good s a) s :=
-    ⟨fun feasible s => match feasible (obs s) with
-      | ⟨a, held⟩ => ⟨a, fun s' same => held s' same.symm⟩,
-     fun each o => match given o with
-      | ⟨s, at_o⟩ => match each s with
-        | ⟨a, held⟩ => ⟨a, fun s' at_o' => held s' (at_o.trans at_o'.symm)⟩⟩
-  (uniform_policy_iff_fiber_feasible choice obs good).trans
-    (fibers.trans («自反传递则共应当且仅当承遍» (E := fun s s' : S => obs s = obs s') (fun _ => rfl)
-      (fun _ _ _ xy yz => xy.trans yz) (fun a s => good s a)).symm)
 
 /-- **A reading no configuration gives, with no move at all, leaves a common response without a
 choice from readings**: with no configuration and no move, choice over the one reading holds, the reading is

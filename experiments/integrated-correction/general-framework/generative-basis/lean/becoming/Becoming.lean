@@ -107,8 +107,6 @@ import Becoming.Exclusion
 import Becoming.Exhaustion
 import Becoming.Regions
 import Becoming.EventualWidening
-import Becoming.EventualWideningInstances
-import Becoming.ComparingCourses
 import Becoming.ReachableRanges
 import Becoming.HeldPossible
 import Becoming.Tasks
@@ -159,6 +157,7 @@ import Becoming.Testing
 import Becoming.Runaway
 import Becoming.Response
 import Becoming.TimedResponse
+import Becoming.CensusFirewall
 import Becoming.Latency
 import Becoming.FiniteCycles
 import Becoming.Centers
@@ -253,6 +252,10 @@ import Becoming.HistoryLanguages
 import Becoming.HistoryIdeals
 import Becoming.HistoryIdealsTraces
 import Becoming.Verification
+import Becoming.RecordExtension
+import Becoming.EventualWideningInstances
+import Becoming.ComparingCourses
+import Becoming.WideningOrder
 import Becoming.Coverage
 import Becoming.Presentations
 import Becoming.Carriers
@@ -265,6 +268,7 @@ import Becoming.JoiningContexts
 import Becoming.JoiningCodes
 import Becoming.JoiningRoles
 import Becoming.Postponement
+import Becoming.OpeningCarrier
 import Becoming.Novelty
 import Becoming.Reading
 import Becoming.PlaceTransitionNets
@@ -284,6 +288,10 @@ import Becoming.ConditionalWeights
 import Becoming.Situations
 import Becoming.Propagation
 import Becoming.Regulation
+import Becoming.ReadingAge
+import Becoming.FixedShareReading
+import Becoming.ReadingNoise
+import Becoming.ReadingWindow
 import Becoming.ReadingSchedule
 import Becoming.BandRest
 import Becoming.RegimeMargin
@@ -304,6 +312,7 @@ import Becoming.Frequency
 import Becoming.MutualDependence
 import Becoming.Gain
 import Becoming.KeepingWidening
+import Becoming.RenewalOpening
 import Becoming.SelectionShift
 import Becoming.LineageRegions
 import Becoming.LineageRegimes
@@ -393,6 +402,7 @@ import Becoming.VotedElimination
 import Becoming.ReadingLoop
 import Becoming.RevisionPlans
 import Becoming.HeldForReading
+import Becoming.RuleAndWeighing
 import Becoming.ListingValuation
 import Becoming.SecuredContent
 import Becoming.ProfileReach
@@ -486,6 +496,7 @@ import Becoming.WayStepCore
 import Becoming.StockFlowCore
 import Becoming.SelectionPoolCore
 import Becoming.DeadlineCore
+import Becoming.FormedKinds
 import Becoming.ExtensionOverExchange
 import Becoming.RuinAndTime
 import Becoming.JudgingTogether
@@ -1649,6 +1660,12 @@ tagged instance or application.
   order of a lag for each admission (`EachLagDrops.eachLag_not_keeping`), and leaves the two-sided
   pair unranked both ways (`Sides.keeping_reading`). Each law is near-definitional. A leaf:
   alternative comparisons and their witnesses, which no module uses (board item UE9).
+* `Becoming.WideningOrder` (L2): a strict partial order ranks every course that keeps widening
+  above every course that stops and agrees with eventual widening within each status
+  (`Web.widensByKeeping_order`, `Web.widensByKeeping_iff_of_same`). On a family this priority
+  can preserve every eventual widening exactly when no stopping course eventually widens one
+  that keeps widening (`Web.ranksWideningOnTail_iff`). If both statuses occur, every finite
+  record extends to either (`Web.widening_neither`).
 * `Becoming.ReachableRanges` (L1): what a course keeps reachable, read on any process through what
   each configuration admits. Covering (`Reaching.Covers`) is a preorder and widening what can be
   reached (`Reaching.Widens`) is irreflexive, transitive and not covered back
@@ -1740,6 +1757,20 @@ tagged instance or application.
   end holds as well (`RaisedEveryOther.both`). Each law is near-definitional or a witness. Imported
   by `Becoming.Tasks`, `Becoming.CausalGrowth`, `Becoming.WideningOnTheMap` and `Becoming.RoomRuns`
   (board items UE11, GW, OU7).
+* `Becoming.RenewalOpening` (L2): under finite covers, decidable activity and kind equality,
+  realization of possible kinds and admission of arising kinds, a course keeps widening exactly
+  when admissions persist and kinds arise arbitrarily late outside every finite list
+  (`Reaching.keepsWidening_iff_kindsAriseOutside`). With an exact census returning within one
+  bound, widening of the held possible brings recurring ceasing (`Run.renewal_of_held_opening`).
+  A cumulative record carrying the opening exceeds every bound when counted as a level
+  (`Flow.counted_record_of_opening`). A reciprocal swap keeps the exchanging levels constant
+  while its record grows (`RecordedExchange.opening_on_record`).
+* `Becoming.FormedKinds` (L2): kinds are classes of configurations with identical future readings.
+  Under refinement, settled earlier membership and a finite separating reading, earlier classmates
+  split exactly when a pair on their joint new orbit still shares an earlier kind and the new
+  reading or step separates them (`Law.split_iff_read_or_step_on_orbit`). With decidably
+  comparable readings, uniformly locating a split from refuted agreement is equivalent to
+  Markov's principle for binary streams (`LocatingKindChange.locating_splits_iff_markov`).
 * `Becoming.Tasks` (L1): constructor theory's tasks and what performs them, read on any process
   divided into a performing part (`part`) and a substrate (`sub`), a task a relation on the
   substrate (`Tasks.Input`). A region `K` of the part performs a task (`Tasks.Performs`) where it is
@@ -2229,6 +2260,12 @@ tagged instance or application.
   only, the union of the members' reach closures. Beyond it every formation registers and
   exchanges alike. The readings are the AI's, adopted on Ren's delegation of 15 October 2026.
 * `Becoming.TimedResponse` (L1): Response through exchanges in their order.
+* `Becoming.CensusFirewall` (L1): in a census bounded by `B`, `k` distinct lasting members
+  leave room for at most `B − k` active outsiders (`Web.Census.room_after_lasting`).
+  When lasting members fill the census until a reading, withholding a disjoint part from the
+  same start preserves every readout through coupled history, given balance, `Taking`, `Acting`
+  and no earlier active member of the part reaching the reader in time
+  (`Web.Census.read_alike_of_full_after`).
 * `Becoming.Latency` (L1): what a reader can come to know of an act, step by step. Routes
   counted by coupling links (`TimedResponse.Linked`): where every source step is at `S` or later,
   a potential route reaches a condition at step `t` only within `t - S` links, so under
@@ -3436,6 +3473,15 @@ tagged instance or application.
   it its balances, its ties, its thresholds and its comparisons with an amount forgone, holding for a
   rule being a plan whose excess is the rule's shortfall (`HeldForReading.excess_held`). Imported by `Becoming.ListingValuation` (board items RF,
   RR2).
+* `Becoming.RuleAndWeighing` (L1): holding for a supplied best policy is a case of the fibre
+  criterion by recognition through `HeldForReading.cell_policy_iff`. Each cell needs an open
+  act, including an empty cell. Given choice, holding gains over every open rule exactly when
+  the cells cannot all match the best value on their positive-weight listed candidates
+  (`HoldingReadingFit.held_reading_gains_iff`). Inquiry is a case by proof term.
+  `InquiryReadingFit.inquiry_reply_iff` applies `GuardHorizon.uniform_policy_iff_fiber_feasible`
+  to inquiry steps grouped by initial reading and new observation. With choice on these pairs,
+  a good reply exists exactly when the inquiry is enabled at every designated start and each
+  pair admits one good act across its reachable successors.
 * `Becoming.ListingValuation` (L1): the valuation as state, informing and revaluing, in
   natural-number counts. A reading formation's answer through a map, by its own model and valuation,
   stops a cell exactly where the weighted value of going on is below that of switching off
@@ -3553,7 +3599,10 @@ tagged instance or application.
   keeps; a certificate with a move usable throughout keeps every class within it for every
   horizon. Two parts' plans run together keep both guards where joint steps project onto the
   parts and the joint moves are usable throughout, and every joint plan that keeps a guard has
-  them usable.
+  them usable. Given choice from readings into acts, a uniform policy exists exactly when each
+  reading admits an act good throughout its fibre (`GuardHorizon.uniform_policy_iff_fiber_feasible`).
+  When every reading occurs, this is also equivalent to a common response over configurations
+  with the same reading (`GuardHorizon.uniform_policy_iff_common`, through `Becoming.CommonResponse`).
 * `Becoming.ReflexivePrediction` (L1): a prediction read by what it predicts. Right exactly where the
   response leaves it (`ReflexivePrediction.Right`); none right where the response moves every value,
   whatever the predictor reads (`ReflexivePrediction.no_predictor_right`); on the chain `0` to `n`,
@@ -3896,14 +3945,12 @@ tagged instance or application.
   prefer the wrong branch (`stale_value_shield_suboptimal`).
 * `Becoming.GuardHorizon` (application): keeping a guard by a choice of moves, over a horizon, from
   readings (choice over the readings named where used): the controlled reading of `Viability`
-  (`viable_succ_iff`, `certificate_viable`, `kernel_viable`); Bellman values bound every course
-  kept within the guard (`bellman_bounds_safe`); a choice uniform on readings exists exactly where
-  each reading has one good move, the converse with `Viability.ChoiceOver`
-  (`uniform_policy_iff_fiber_feasible`), and, every reading given by some configuration, exactly
-  where a response common over the reading's sameness does (`uniform_policy_iff_common`, through
-  `Becoming.CommonResponse`), a reading no configuration gives, with no move at all, can leave a
-  common response with no choice from readings (`ungiven_reading_not_uniform`); endpoint access can hide a gap that an
-  overlapping handoff closes (`endpoint_access_hides_gap`, `overlapping_handoff_keeps_access`).
+  (`viable_succ_iff`, `certificate_viable`, `kernel_viable`). Bellman values bound every course
+  kept within the guard (`bellman_bounds_safe`). The fibre criterion from `Becoming.Keeping`
+  specializes to choosing admissible moves from readings (`uniform_iff`). With no move and a
+  reading no configuration gives, a common response can exist without a uniform policy
+  (`ungiven_reading_not_uniform`). Endpoint access can hide a gap that an overlapping handoff
+  closes (`endpoint_access_hides_gap`, `overlapping_handoff_keeps_access`).
 * `Becoming.OpenedCorrection` (application): a revision of a reading that opens a correction, along one
   process. Correctable at a configuration: a fitting uniform policy exists through the reading in
   force there, its acts acceptable and executable (`OpenedCorrection.Correctable`); a course of the
@@ -4095,6 +4142,10 @@ tagged instance or application.
   finds against its hull; a refutable reading refuted by no stretch excludes nothing; a practice
   keeping verdicts within a favoured reading, never refuted by the record, exists exactly where
   that reading is dense.
+* `Becoming.RecordExtension` (L1): every finite prefix on the process of all sequences extends
+  to the tail of a given sequence (`Sequences.dense_of_tail`). If eventual agreement preserves
+  a property and examples lie on both sides, every prefix has extensions on both sides, so no
+  finite stretch verifies or refutes it (`Sequences.neither_of_tail`).
 * `Becoming.Coverage` (application): a placement course and the global cover it builds (no premise): a
   course of placements covers a board exactly where its tiles and the rest make up the board up to
   order, with no event order; where allowed tiles join opposite colours the balance is kept, so
@@ -4148,6 +4199,10 @@ tagged instance or application.
   its postponement exactly where it is determined up to likeness: what linear tests do not see is
   exactly where the unfolding branches.
 
+* `Becoming.OpeningCarrier` (L1): suppose admissions persist on a tail, something new opens
+  after every step, and equality of two carrier values carries later admissions back. Then for
+  every `n` there are `n` steps on that tail with pairwise distinct carrier values
+  (`distinct_carrier_values_of_opening`).
 * `Becoming.Novelty` (L1): returning, novelty and forgetting on the levels alone, with no premise.
   Each law's condition is a state of the part written into it: a family whose stock stays within a
   bound returns; a family whose configurations differ pairwise at as many listed steps as there are
@@ -4346,6 +4401,27 @@ tagged instance or application.
   Overcorrecting never rests at m; formations each opposing on their own condition make the joint
   exchange regulate it, and a family whose conditions are each so regulated settles in total with
   nothing reading the total.
+* `Becoming.ReadingAge` (L1): on natural-valued courses moving at most `d` per step, returning
+  the newest noiseless reading attains the smallest uniform margin, `d` times its age. For a
+  weighted average with positive total weight the sharp margin is `d` times the weighted mean
+  age (`ReadingAge.newest_and_weighted_margins`). A rule acting once on the initial reading
+  keeps a fixed margin for all time on every such course exactly when `d = 0`
+  (`TimedReadingFit.initial_reading_margin_iff`).
+* `Becoming.FixedShareReading` (L1): mixing `f` shares of the new reading with `r` retained
+  shares preserves margin `M` under each move of size at most `d` exactly when `r*d ≤ f*M`
+  (`mix_keeps_margin_iff`). With one fresh share and `p` retained shares, initial error at most
+  `p*d + C` is at most `p*d + C*(p/(p+1))^n` after `n` steps. A rising ramp attains the bound
+  (`fixed_share_settles`, `fixed_share_ramp_attains`).
+* `Becoming.ReadingNoise` (L1): under independent, equally likely reading errors `±e`, a
+  weighted average with positive total weight has mean squared error on a ramp equal to its
+  squared lag plus `e²` times the sum of squared normalized weights
+  (`ReadingNoiseCourse.weighted_ramp_error`). The ramp attains the worst case among courses
+  with the same step bound (`ReadingNoiseCourse.weighted_error_le_ramp`).
+* `Becoming.ReadingWindow` (L1): under step bound `d` and independent fair noise `±e`, a
+  window of `w` readings has worst mean squared error `[d(w−1)/2]² + e²/w`, attained on
+  a ramp. Adjacent-width comparisons give all minimizing widths, including ties
+  (`ReadingWindow.minimax_window_iff`). Some equal window improves on the newest reading
+  exactly when `d² < 2e²` (`ReadingWindow.improves_newest_iff`).
 * `Becoming.ReadingSchedule` (L1): one reader, several conditions. A schedule reads one
   condition a step, and a drawer on a condition is withdrawn `ℓ` steps after a step that reads
   it: the selection only withdraws. With `(a + ℓ) d ≤ m < (a + 1 + ℓ) d`, a schedule keeps a
