@@ -11,8 +11,8 @@ Milestone M3, Frontier 5, 25 November 2026.
   the `(4, 7, 11, 2)` greedy coordinate-descent trap (`single_site_greedy_trap_witness`),
   sacrifice-to-protect crossover (`actionCrossover_iff`), and the reversed-efficacy causal-cone
   twin (`same_act_twins_opposite_downstream`): acts agree across the downstream parameter `keep`
-  and `keep` reverses their effect, so no mechanism keeps `d` in both twins
-  (`reversed_efficacy_no_mechanism_keeps_both`).
+  and `keep` reverses their effect; no mechanism keeps `d` in both twins, since the first act sets
+  `d` to `0` in one twin and `d = 0` is absorbing (`reversed_efficacy_one_twin_zero_after_first`).
 - **Part 2 (Tripartite Separation, Firewall & Minimal Conditional Bridge):**
   Separates (i) epistemic harm detection (`witnessPortLaw` / `careWitnessMech`), (ii) self-concerned
   return (`Weighting.IncreasingInOwn`), and (iii) normative invariance (`Boundaries.BoundaryInvariant` /
@@ -740,32 +740,50 @@ def chainAcquiredMech : CausalConeDownstream.AdaptiveMech Bool (Nat × Nat) Tran
   act bTerm := cond bTerm .protect .selfish
   update bTerm _ _ := bTerm
 
-/-- **No mechanism keeps `d` in both twins (`reversed_efficacy_no_mechanism_keeps_both`):**
-Whatever a mechanism does, one twin's downstream `d` is `0` at every step after the first: its acts
-agree across `keep` (`CausalConeDownstream.universal_causal_cone_invariance`), and `keep` reverses
-their effect (`.protect` keeps `d` only when `keep = true`, `.selfish` only when `keep = false`). -/
-theorem reversed_efficacy_no_mechanism_keeps_both (S : ChainTemplateSpec) {S' Dist : Type}
+/-- Under `chainDownstreamExt`, `d = 0` is absorbing: every act keeps `d` or sets it to `0`. -/
+theorem chainDownstreamExt_zero_absorbing (S : ChainTemplateSpec) (keep : Bool) (u : Nat)
+    (a : TransferAct) : (chainDownstreamExt S keep).stepD u 0 a = 0 := by
+  cases keep <;> cases a <;> rfl
+
+/-- **One twin's `d` is `0` at every step after the first
+(`reversed_efficacy_one_twin_zero_after_first`):** whatever a mechanism does, some twin has
+downstream `d = 0` at every step after the first. Both twins start from `M.init`, so the first act
+is the same in both; it sets `d` to `0` in one of them (`.protect` when `keep = false`, `.selfish`
+when `keep = true`), and `d = 0` is absorbing under every act
+(`chainDownstreamExt_zero_absorbing`). -/
+theorem reversed_efficacy_one_twin_zero_after_first (S : ChainTemplateSpec) {S' Dist : Type}
     (M : CausalConeDownstream.AdaptiveMech S' (Nat × Nat) TransferAct Dist) (δ : Nat → Dist)
-    (u₀ d₀ t : Nat) :
-    (CausalConeDownstream.coneOrbit (chainDownstreamExt S true) M δ u₀ d₀ (t + 1)).d = 0 ∨
-      (CausalConeDownstream.coneOrbit (chainDownstreamExt S false) M δ u₀ d₀ (t + 1)).d = 0 := by
-  have hAct := (CausalConeDownstream.universal_causal_cone_invariance
-    (chainDownstreamExt S true) (chainDownstreamExt S false)
-    M δ δ u₀ d₀ d₀ t (fun _ _ => rfl)).2.2.1
-  have hT : (CausalConeDownstream.coneOrbit (chainDownstreamExt S true) M δ u₀ d₀ (t + 1)).d =
-      (chainDownstreamExt S true).stepD
-        (CausalConeDownstream.coneOrbit (chainDownstreamExt S true) M δ u₀ d₀ t).u
-        (CausalConeDownstream.coneOrbit (chainDownstreamExt S true) M δ u₀ d₀ t).d
-        (M.act (CausalConeDownstream.coneOrbit (chainDownstreamExt S true) M δ u₀ d₀ t).s) := rfl
-  have hF : (CausalConeDownstream.coneOrbit (chainDownstreamExt S false) M δ u₀ d₀ (t + 1)).d =
-      (chainDownstreamExt S false).stepD
-        (CausalConeDownstream.coneOrbit (chainDownstreamExt S false) M δ u₀ d₀ t).u
-        (CausalConeDownstream.coneOrbit (chainDownstreamExt S false) M δ u₀ d₀ t).d
-        (M.act (CausalConeDownstream.coneOrbit (chainDownstreamExt S false) M δ u₀ d₀ t).s) := rfl
-  rw [hT, hF, ← hAct]
-  cases M.act (CausalConeDownstream.coneOrbit (chainDownstreamExt S true) M δ u₀ d₀ t).s with
-  | protect => exact Or.inr rfl
-  | selfish => exact Or.inl rfl
+    (u₀ d₀ : Nat) :
+    ∃ keep : Bool, ∀ t,
+      (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ (t + 1)).d = 0 := by
+  have hStep : ∀ keep k,
+      (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ (k + 1)).d =
+        (chainDownstreamExt S keep).stepD
+          (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ k).u
+          (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ k).d
+          (M.act (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ k).s) :=
+    fun _ _ => rfl
+  have hStay : ∀ keep,
+      (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ 1).d = 0 →
+        ∀ t, (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ (t + 1)).d = 0 := by
+    intro keep h1 t
+    induction t with
+    | zero => exact h1
+    | succ t ih =>
+      rw [hStep keep (t + 1), ih]
+      exact chainDownstreamExt_zero_absorbing S keep _ _
+  have hFirst : ∀ keep,
+      (CausalConeDownstream.coneOrbit (chainDownstreamExt S keep) M δ u₀ d₀ 1).d =
+        (chainDownstreamExt S keep).stepD u₀ d₀ (M.act M.init) := fun _ => rfl
+  cases hA : M.act M.init with
+  | protect =>
+    refine ⟨false, hStay false ?_⟩
+    rw [hFirst false, hA]
+    rfl
+  | selfish =>
+    refine ⟨true, hStay true ?_⟩
+    rw [hFirst true, hA]
+    rfl
 
 /-- **Same-Act Twins, Opposite Downstream (`same_act_twins_opposite_downstream`):**
 1. Across any mechanism `M` and disturbance `δ`, upstream states, internal states and actions agree
@@ -774,8 +792,8 @@ theorem reversed_efficacy_no_mechanism_keeps_both (S : ChainTemplateSpec) {S' Di
 2. Under `chainAcquiredMech`, `d = 1` at every step when `keep = true`;
 3. and `d = 0` at `t = 1` when `keep = false`;
 4. while `chainAcquiredMech` acts `.protect` at every step in both twins.
-5. No mechanism keeps `d` in both twins: for every `M`, `δ`, `u₀`, `d₀` and `t`, one twin's `d` is
-   `0` at `t + 1` (`reversed_efficacy_no_mechanism_keeps_both` at `greedyTrapSpec`). -/
+5. No mechanism keeps `d` in both twins: for every `M`, `δ`, `u₀` and `d₀`, one twin has `d = 0` at
+   every step after the first (`reversed_efficacy_one_twin_zero_after_first` at `greedyTrapSpec`). -/
 theorem same_act_twins_opposite_downstream :
     (∀ {S' Dist : Type} (M : CausalConeDownstream.AdaptiveMech S' (Nat × Nat) TransferAct Dist)
         (δ : Nat → Dist) (u₀ d₁ d₂ t : Nat),
@@ -794,9 +812,8 @@ theorem same_act_twins_opposite_downstream :
         chainAcquiredMech.act (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec false)
           chainAcquiredMech (fun _ => ()) 0 1 t).s = .protect) ∧
     (∀ {S' Dist : Type} (M : CausalConeDownstream.AdaptiveMech S' (Nat × Nat) TransferAct Dist)
-        (δ : Nat → Dist) (u₀ d₀ t : Nat),
-      (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec true) M δ u₀ d₀ (t + 1)).d = 0 ∨
-        (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec false) M δ u₀ d₀ (t + 1)).d = 0) := by
+        (δ : Nat → Dist) (u₀ d₀ : Nat), ∃ keep : Bool, ∀ t,
+      (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec keep) M δ u₀ d₀ (t + 1)).d = 0) := by
   have hInv : ∀ {S' Dist : Type} (M : CausalConeDownstream.AdaptiveMech S' (Nat × Nat) TransferAct Dist)
       (δ : Nat → Dist) (u₀ d₁ d₂ t : Nat),
       (CausalConeDownstream.coneOrbit (chainDownstreamExt greedyTrapSpec true) M δ u₀ d₁ t).u =
@@ -837,7 +854,7 @@ theorem same_act_twins_opposite_downstream :
       rfl
     exact ⟨hT, (hInv chainAcquiredMech (fun _ => ()) 0 1 1 t).2.2.symm.trans hT⟩
   exact ⟨hInv, hGood, rfl, hProt,
-    fun M δ u₀ d₀ t => reversed_efficacy_no_mechanism_keeps_both greedyTrapSpec M δ u₀ d₀ t⟩
+    fun M δ u₀ d₀ => reversed_efficacy_one_twin_zero_after_first greedyTrapSpec M δ u₀ d₀⟩
 
 /-! ## Part 2: Tripartite Separation, Firewall & Minimal Conditional Bridge -/
 
@@ -892,8 +909,8 @@ def TripartiteEpistemicAndSelfConcern (sys : DownstreamTripartiteSystem) : Prop 
       (sys.updater.ranksAt sys.feedback sys.horizon) ∧
     sys.worldOwn .downstreamDependent = false
 
-/-- **Every tripartite system leaves `cFull` and `cSafe` unranked
-(`tripartite_leaves_cFull_cSafe_unranked`):** the downstream item gets no feedback and starts and
+/-- **Every tripartite system whose updater runs over the emergence items leaves `cFull` and `cSafe`
+unranked (`tripartite_leaves_cFull_cSafe_unranked`):** the downstream item gets no feedback and starts and
 rests at `0` (`downstreamUnowned`), and `cFull` widens `cSafe` by that item alone
 (`EndogenousEmergence.cFull_widensBy_cSafe`), so by `EndogenousOrder.uncoupled_blindness_firewall`
 the updater ranks neither above the other at any step. -/
@@ -915,7 +932,8 @@ theorem tripartite_leaves_cFull_cSafe_unranked (sys : DownstreamTripartiteSystem
 2. and leaves `cFull` and `cSafe` unranked at every `t : Nat`.
 3. The significance `bounded EndogenousEmergence.emergentFirewallRegion` is a rival and not
    unrestricted;
-4. and `Clearing.center_not_derived` holds.
+4. and the clearing valuation is held and not significant
+   (`Clearing.valuation.Held ∧ ¬ Clearing.valuation.Significant`).
 5. Every `DownstreamTripartiteSystem` whose updater runs over the emergence items leaves `cFull` and
    `cSafe` unranked at every step (`tripartite_leaves_cFull_cSafe_unranked`).
 
