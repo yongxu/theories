@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "reviewed_at_utc": "2026-11-30T09:43:11+00:00",
   "statement": {
     "en": "A finite chain of decisions on finite nonempty menus in perfect sequence has against each continuation a profile at equilibrium at every history; with a selection of the earlier part, a perfect composite has an equilibrium exactly where the later part has one strategy at equilibrium at each history."
   },
@@ -50,7 +50,7 @@
     {
       "en": "In an entry game the threat to fight after entry, a history never reached, is at equilibrium at the history played and not in the perfect form. The perfect profiles are exactly entering and yielding after either move, the profile composed from the two decisions' selections is that one, and none plays what the threat plays.",
       "declarations": [
-        "Becoming.OpenGames.Entry.pay",
+        "Becoming.OpenGames.Entry.utility",
         "Becoming.OpenGames.Entry.first",
         "Becoming.OpenGames.Entry.second",
         "Becoming.OpenGames.Entry.close",
@@ -81,7 +81,7 @@
     {
       "en": "Matching pennies has no equilibrium in parallel though each part has a uniform selection; with the second seeing the first, perfect sequence has one. In matching pennies a later mover not reading the history has a strategy at equilibrium at each history and none at all of them, and after the first neither sequential composite has an equilibrium, though both parts have selections.",
       "declarations": [
-        "Becoming.OpenGames.Pennies.pay",
+        "Becoming.OpenGames.Pennies.utility",
         "Becoming.OpenGames.Pennies.first",
         "Becoming.OpenGames.Pennies.blind",
         "Becoming.OpenGames.Pennies.sees",
@@ -113,8 +113,8 @@
         "Becoming.OpenGames.par_decisions_equil_iff_equilibrium",
         "Becoming.OpenGames.full_menu_lists",
         "Becoming.OpenGames.par_restraint_iff",
-        "Becoming.OpenGames.pennies_pay_fst",
-        "Becoming.OpenGames.pennies_pay_snd",
+        "Becoming.OpenGames.pennies_utility_fst",
+        "Becoming.OpenGames.pennies_utility_snd",
         "Becoming.OpenGames.pennies_no_pureNash"
       ]
     }
@@ -269,7 +269,7 @@
         "Becoming.OpenGames.PITerm.eval",
         "Becoming.OpenGames.PITerm.select",
         "Becoming.OpenGames.PITerm.perfect_exists",
-        "Becoming.OpenGames.Entry.pay",
+        "Becoming.OpenGames.Entry.utility",
         "Becoming.OpenGames.Entry.first",
         "Becoming.OpenGames.Entry.second",
         "Becoming.OpenGames.Entry.close",
@@ -290,7 +290,7 @@
         "Becoming.OpenGames.Entry.firstSel",
         "Becoming.OpenGames.Entry.secondSel",
         "Becoming.OpenGames.Entry.selected_enters",
-        "Becoming.OpenGames.Pennies.pay",
+        "Becoming.OpenGames.Pennies.utility",
         "Becoming.OpenGames.Pennies.first",
         "Becoming.OpenGames.Pennies.blind",
         "Becoming.OpenGames.Pennies.sees",
@@ -318,8 +318,8 @@
         "Becoming.OpenGames.full_menu_lists",
         "Becoming.OpenGames.par_restraint_iff",
         "Becoming.OpenGames.par_decisions_equil_iff_equilibrium",
-        "Becoming.OpenGames.pennies_pay_fst",
-        "Becoming.OpenGames.pennies_pay_snd",
+        "Becoming.OpenGames.pennies_utility_fst",
+        "Becoming.OpenGames.pennies_utility_snd",
         "Becoming.OpenGames.pennies_no_pureNash"
       ]
     },
@@ -358,6 +358,9 @@
     },
     {
       "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    },
+    {
+      "en": "30 November 2026 (UTC). Row MP3: OpenGames' declarations named with a word of exchange take 'utility' (Entry.pay to Entry.utility, Pennies.pay to Pennies.utility, pennies_pay_fst to pennies_utility_fst, pennies_pay_snd to pennies_utility_snd); the declaration lists follow the names. No statement changes but in its names; the proofs are rebound at the next core run. AI-written."
     }
   ],
   "text_versions": []

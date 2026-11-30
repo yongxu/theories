@@ -8,15 +8,15 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T10:15:04+00:00",
   "statement": {
     "zh": "每个语境要求奇偶、主张列举不重复且其相等可判定、语境被列出时，有不依语境的读法，恰当没有语境的选择矛盾；m 个语境矛盾时，不依语境之读法的混合平均至多满足其中 m − 1 个，而按语境各给一个在其可能性之内的赋值来读，满足全部 m 个。",
     "en": "Where each context requires a parity, claims listed once and compared decidedly, contexts listed, a context-free reading exists exactly where no selection of contexts contradicts; where m do, context-free mixtures meet at most m − 1 on average, a reading per context within its possibilities all m."
   },
   "laws": [
     {
-      "zh": "奇偶上的算术：两个奇偶相加（addParity）与一个量在列表上的奇偶（oddOver）；结合、交换、自消，奇偶在映射与逐项相加下的传递，及计数之界。",
-      "en": "Arithmetic of parity: parities added (addParity) and the parity of a quantity over a list (oddOver); association, exchange and self-cancelling, parity carried through maps and termwise addition, and the bounds on counting.",
+      "zh": "奇偶上的算术：两个奇偶相加（addParity）与一个量在列表上的奇偶（oddOver）；结合、交换、自消，奇偶在映射与逐项相加下的传递，及每项都通过时列表的计数。",
+      "en": "Arithmetic of parity: parities added (addParity) and the parity of a quantity over a list (oddOver); association, exchange and self-cancelling, parity carried through maps and termwise addition, and the count of a list whose every member passes.",
       "declarations": [
         "Becoming.addParity",
         "Becoming.oddOver",
@@ -25,10 +25,7 @@
         "Becoming.addParity_assoc",
         "Becoming.addParity_swap",
         "Becoming.addParity_and",
-        "Becoming.addParity_solve",
-        "Becoming.addParity_cancel",
         "Becoming.true_of_ne_false",
-        "Becoming.cond_le_one",
         "Becoming.and_congr_of",
         "Becoming.oddOver_add",
         "Becoming.oddOver_and",
@@ -37,35 +34,29 @@
         "Becoming.oddOver_swap",
         "Becoming.oddOver_map",
         "Becoming.preimage_of_mem_map",
-        "Becoming.count_le_length",
-        "Becoming.count_all",
-        "Becoming.met_step",
-        "Becoming.even_le_of_odd"
+        "Becoming.count_all"
       ]
     },
     {
-      "zh": "奇偶约束给所计的主张与所要求的奇偶；约束相加仍是约束；一组约束矛盾，指它们相加后不计任何所列主张而要求奇；矛盾时每个赋值不满足其中奇数个。",
-      "en": "A parity constraint gives the claims it counts and the parity it requires; constraints added are a constraint; a list of constraints contradicts where, added, it counts no listed claim and requires odd; where they contradict, every assignment fails an odd number of them.",
+      "zh": "奇偶约束给所计的主张与所要求的奇偶；一组约束矛盾，指它们相加后不计任何所列主张而要求奇；矛盾时每个赋值不满足其中奇数个。",
+      "en": "A parity constraint gives the claims it counts and the parity it requires; a list of constraints contradicts where, added, it counts no listed claim and requires odd; where they contradict, every assignment fails an odd number of them.",
       "declarations": [
         "Becoming.ParityConstraint",
         "Becoming.ParityConstraint.value",
-        "Becoming.ParityConstraint.add",
-        "Becoming.ParityConstraint.value_add",
         "Becoming.ParityConstraint.Contradicts",
         "Becoming.ParityConstraint.value_even",
         "Becoming.ParityConstraint.unmet_odd"
       ]
     },
     {
-      "zh": "消去：主张的相等可判定、列举不重复时，逐一消去所列主张，如在两个值上解线性方程；对每组约束，或有赋值满足每一个，或其中一组矛盾，消去后找到的矛盾带回它所来自的约束。",
-      "en": "Elimination: with equality of claims decided and the claims listed without repetition, the listed claims are eliminated one at a time, as in solving linear equations over two values; for every list of constraints either an assignment meets each or a selection of them contradicts, a contradiction found after an elimination carried back to the constraints it came from.",
+      "zh": "两个值上的消去：奇偶成域（boolField），下面的奇偶律是可判定域上的消去律（DiscreteField.global_or_contradicts）在此域上的情形，矛盾的选择取权重为 true 的语境；在该律的前提下，对一组约束，或有赋值满足每一个，或其中一个选择矛盾，是该律在以这些约束为语境之系统上的情形。",
+      "en": "Elimination at two values: parities form a field (boolField), and the parity law below is the elimination law over a decided field (DiscreteField.global_or_contradicts) at it, the contradicting selection keeping the contexts weighted true; under that law's premises, for a list of constraints either an assignment meets each or a selection of them contradicts, that law at the system whose contexts are the constraints.",
       "declarations": [
-        "Becoming.ParityConstraint.eliminate",
-        "Becoming.ParityConstraint.counts_after",
-        "Becoming.ParityConstraint.eliminate_counts",
-        "Becoming.ParityConstraint.met_after",
-        "Becoming.ParityConstraint.pulled",
-        "Becoming.ParityConstraint.pull_back",
+        "Becoming.boolField",
+        "Becoming.DiscreteField.global_or_contradicts",
+        "Becoming.ParitySystem.trueEntries",
+        "Becoming.ParitySystem.trueEntries_sum",
+        "Becoming.ParitySystem.trueEntries_sub",
         "Becoming.ParityConstraint.met_or_contradicts"
       ]
     },
@@ -100,7 +91,6 @@
       "zh": "唯一的障碍：主张的相等可判定、列举不重复时，对每个语境列表，或有不依语境的赋值满足其中每个语境，或其中某个选择矛盾；所以语境被列出时，没有不依语境的读法恰当有选择矛盾，有显示每个语境所计者、尊重其可能、在其配置粘合的世界恰当没有。",
       "en": "The only obstruction: with equality of claims decided and the claims listed without repetition, for every list of contexts a context-free assignment meets each or a selection contradicts; so, the contexts listed, no context-free reading exists exactly where a selection contradicts, and a world showing what each context counts, respecting the possibilities and gluing, exists exactly where none does.",
       "declarations": [
-        "Becoming.ParitySystem.lift_selection",
         "Becoming.ParitySystem.global_or_contradicts",
         "Becoming.ParitySystem.noGlobal_iff",
         "Becoming.ParitySystem.glues_iff"
@@ -298,8 +288,8 @@
       "id": "more-needs-renewers",
       "relation": "formal-reuse",
       "detail": {
-        "zh": "复用 total、total_le、total_add、total_ones、count、Distinct、search、mem_cons_cases 与 mem_map_of：列表上的计数与核对。",
-        "en": "Reuses total, total_le, total_add, total_ones, count, Distinct, search, mem_cons_cases and mem_map_of: counting and checking along a list."
+        "zh": "复用 total、total_congr、total_map、length_map、Distinct 与 search：列表上的计数与核对。",
+        "en": "Reuses total, total_congr, total_map, length_map, Distinct and search: counting and checking along a list."
       },
       "interface": {
         "output": {
@@ -307,8 +297,8 @@
           "en": "Totals and counts over a list; a list without repetition; checking one by one."
         },
         "input": {
-          "zh": "混合的平均之界；消去中逐个核对。",
-          "en": "The mixture's average bound; checking one by one in elimination."
+          "zh": "m − 1 之界与混合的平均之界；逐个核对找到不满足的语境。",
+          "en": "The m − 1 bound and the mixture's average bound; finding a failed context by checking each."
         },
         "conditions": {
           "zh": "无。",
@@ -347,8 +337,6 @@
         "Becoming.addParity_assoc",
         "Becoming.addParity_swap",
         "Becoming.addParity_and",
-        "Becoming.addParity_solve",
-        "Becoming.addParity_cancel",
         "Becoming.true_of_ne_false",
         "Becoming.and_congr_of",
         "Becoming.oddOver_add",
@@ -357,24 +345,14 @@
         "Becoming.oddOver_false",
         "Becoming.oddOver_swap",
         "Becoming.oddOver_map",
-        "Becoming.count_le_length",
         "Becoming.count_all",
-        "Becoming.met_step",
-        "Becoming.even_le_of_odd",
         "Becoming.ParityConstraint",
         "Becoming.ParityConstraint.value",
-        "Becoming.ParityConstraint.add",
-        "Becoming.ParityConstraint.value_add",
         "Becoming.ParityConstraint.Contradicts",
         "Becoming.ParityConstraint.value_even",
         "Becoming.ParityConstraint.unmet_odd",
-        "Becoming.ParityConstraint.eliminate",
-        "Becoming.ParityConstraint.counts_after",
-        "Becoming.ParityConstraint.eliminate_counts",
-        "Becoming.ParityConstraint.met_after",
-        "Becoming.ParityConstraint.pulled",
-        "Becoming.ParityConstraint.pull_back",
         "Becoming.ParityConstraint.met_or_contradicts",
+        "Becoming.boolField",
         "Becoming.ParitySystem",
         "Becoming.ParitySystem.constraint",
         "Becoming.ParitySystem.within",
@@ -390,7 +368,9 @@
         "Becoming.ParitySystem.met_le",
         "Becoming.ParitySystem.mixture_le",
         "Becoming.ParitySystem.indexed_met",
-        "Becoming.ParitySystem.lift_selection",
+        "Becoming.ParitySystem.trueEntries",
+        "Becoming.ParitySystem.trueEntries_sum",
+        "Becoming.ParitySystem.trueEntries_sub",
         "Becoming.ParitySystem.global_or_contradicts",
         "Becoming.ParitySystem.noGlobal_iff",
         "Becoming.ParitySystem.glues_iff",
@@ -455,11 +435,11 @@
       "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
       "declarations": [
         "Becoming.preimage_of_mem_map",
-        "Becoming.mem_cons_cases",
-        "Becoming.cond_le_one",
         "Becoming.beq_self",
         "Becoming.Distinct",
         "Becoming.total",
+        "Becoming.total_congr",
+        "Becoming.length_map",
         "Becoming.ListTests.beq_false_of_ne"
       ]
     },
@@ -504,10 +484,7 @@
       "role": "proof",
       "sha256": "3e88ad9f714b60ef56bdec298d89aa8b843c4d225f07993ee39f022af3016e05",
       "declarations": [
-        "Becoming.count",
-        "Becoming.total_le",
-        "Becoming.total_add",
-        "Becoming.total_ones"
+        "Becoming.total_map"
       ]
     },
     {
@@ -515,8 +492,7 @@
       "role": "proof",
       "sha256": "ff6f2ba5ddcb739270d987a8ddc145ff6075df55a987f7debddd75fe90796a2f",
       "declarations": [
-        "Becoming.search",
-        "Becoming.mem_map_of"
+        "Becoming.search"
       ]
     },
     {
@@ -564,6 +540,14 @@
       ]
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FieldElimination.lean",
+      "role": "proof",
+      "sha256": "57e55e624e2f72ec06920516fba818ee35b45c6baf6dd0fa895bf853d0875016",
+      "declarations": [
+        "Becoming.DiscreteField.global_or_contradicts"
+      ]
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
       "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
@@ -603,6 +587,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ParityReadings.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.ParityReadings",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FieldElimination.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.FieldElimination",
       "success_pointer": "/status",
       "success_value": "passed"
     },
@@ -675,6 +666,10 @@
     {
       "en": "6 November 2026, board item LM: the helper lemmas this record lists are stated once now, in Prelude, Flow, Change or Laws, or are Lean's own and dropped from the lists; the names changed and no law did.",
       "zh": "2026年11月6日，工作板条目 LM：此记录所列辅助引理现只陈述一次，在 Prelude、Flow、Change 或 Laws，或即 Lean 自有者而从列表除去；改其名，诸律不变。"
+    },
+    {
+      "en": "30 November 2026 (UTC). Row MP3: the declarations row MP's folds left uncalled are deleted from Gluing.lean: the two-valued elimination's steps (ParityConstraint.add, value_add, eliminate, counts_after, eliminate_counts, met_after, pulled and pull_back, with addParity_solve and addParity_cancel), the old bound's steps (count_le_length, met_step, even_le_of_odd) and ParitySystem.lift_selection. The elimination law now names its proof as it stands: the elimination over a decided field, DiscreteField.global_or_contradicts, at boolField, the selection keeping the contexts weighted true (ParitySystem.trueEntries and its two laws), with ParityConstraint.met_or_contradicts its case at the system of the constraints; FieldElimination.lean is cited. The helper lists follow the proofs: cond_le_one, Flow's count, total_le, total_add and total_ones, Population's mem_map_of and Prelude's mem_cons_cases, which no proof here calls, are dropped, and total_congr, total_map and length_map, which met_le and mixture_le call, are named. No kept statement changes; the proofs are rebound at the next core run. AI-written.",
+      "zh": "2026年11月30日（UTC）。行 MP3：行 MP 的折入使之无人调用的声明从 Gluing.lean 删去：两个值上消去的各步（ParityConstraint.add、value_add、eliminate、counts_after、eliminate_counts、met_after、pulled 与 pull_back，及 addParity_solve 与 addParity_cancel），旧界的各步（count_le_length、met_step、even_le_of_odd），以及 ParitySystem.lift_selection。消去之律今写明其现有证明：可判定域上的消去 DiscreteField.global_or_contradicts 在 boolField 上，选择保留权重为 true 的语境（ParitySystem.trueEntries 及其两条规律），ParityConstraint.met_or_contradicts 是它在以约束为语境之系统上的情形；引用 FieldElimination.lean。辅助列表随证明：此处无证明调用的 cond_le_one、Flow 的 count、total_le、total_add 与 total_ones、Population 的 mem_map_of 与 Prelude 的 mem_cons_cases 除去，met_le 与 mixture_le 所调用的 total_congr、total_map 与 length_map 列入。保留的陈述不变；证明在下一次核心运行重新绑定。AI 撰写。"
     }
   ],
   "text_versions": [
