@@ -64,6 +64,15 @@ one-dimensional intermediate value theorem is equivalent to LLPO; cited, not pro
 limit passage from grids to continuous maps; Kakutani's theorem; Nash equilibria beyond the stock's
 two-by-two games.
 
+Since proved elsewhere. Outside the core, `PlaneFixedPoint` takes the passage for the unit square,
+with the three standard axioms: two continuous real readings with the four side conditions have a
+common zero, and every continuous map of the square to itself has a fixed point
+(`poincare_miranda_square`, `brouwer_square`, through `zero_or_sign_change_cell`).
+`Becoming.GridSperner` reads Sperner's lemma in two dimensions off the same boundary walk: on the
+standard triangulation of the right triangle `x + y ≤ N`, with labels in three values, the three
+corners labelled differently and each side carrying only its two corners' labels, the number of
+small triangles carrying all three labels is odd (`triangle_sperner`).
+
 No premise beyond those stated; every declaration has an empty axiom report.
 -/
 

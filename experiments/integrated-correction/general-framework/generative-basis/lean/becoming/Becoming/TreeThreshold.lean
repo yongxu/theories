@@ -28,7 +28,9 @@ joined (`reached_add_cut`). The share of being joined is `reached : whole`.
   depth `n` is exactly `(2p)^n·whole n / (p+q)^n` (`moment_closed`, through `mass_product`), and
   being joined weighs at most it (`reached_le_moment`, through `ConditionalWeights.
   mass_le_of_entries`). So `reached n · (p+q)^n ≤ (2p)^n · whole n` for all `p`, `q`, `n`
-  (`share_le_first_moment`): where `2p < p + q` the share falls geometrically.
+  (`share_le_first_moment`): where `2p < p + q` the share falls geometrically. The matching lower
+  bound is in `Becoming.TreeSubcritical`: for `p < q`, with `c + p = q`, the share at depth `n` is
+  at least `(2q+p)c/(2q²)` times `(2p/(p+q))^n` (`subcritical_rate`).
 * **Above: a floor** (target 3). Where `q < p`, written `c + q = p`,
   `c·(p+q)·whole n ≤ p²·reached n` at every depth (`share_floor`): the share never falls below
   `(p−q)(p+q)/p²`. **The two bounds squeeze the share to the floor** (the limit itself is not

@@ -1,0 +1,189 @@
+{
+ "schema_version": 2,
+ "id": "strict-chain-recurrence-is-return-on-listed-configurations",
+ "title": {
+  "en": "When strict chain recurrence is law return on a listed space"
+ },
+ "kind": "theorem",
+ "status": "open",
+ "family": "F01",
+ "reviewed_at_utc": "2026-11-30T10:37:05+00:00",
+ "statement": {
+  "en": "For a law on listed points, assume a decided total scale preorder with a positive value, d(x,x) = 0 and d(x,y) ≤ 0 → x = y. Strict chain recurrence equals law return. One code falls along the law exactly off this set and is equal exactly for mutual strict reach at every positive resolution."
+ },
+ "laws": [
+  {
+   "en": "A strict step at ε goes from x to any y with d(T x, y) < ε, the strict part of the scale's preorder. It is a ≤ step at ε, and a ≤ step at ε is a strict step at every δ with ε < δ, by transitivity alone; for a natural-number distance, strict at ε + 1 is ≤ at ε.",
+   "declarations": [
+    "Becoming.ConleyListed.strictProcess",
+    "Becoming.ConleyListed.strict_step_closed",
+    "Becoming.ConleyListed.closed_step_strict",
+    "Becoming.ConleyListed.nat_strict_succ_iff_closed"
+   ]
+  },
+  {
+   "en": "On a covering list with a decided total scale preorder and d(x,y) ≤ 0 → x = y, a positive isolating ε exists iff the scale has a positive value. Here d(x,y) < ε forces x = y. Given a positive value, ε can be chosen as a least positive pair distance if one occurs. Otherwise all distances are at most zero, and equal zero if they are nonnegative and the order is antisymmetric.",
+   "declarations": [
+    "Becoming.ConleyListed.least_weight",
+    "Becoming.ConleyListed.Isolates",
+    "Becoming.ConleyListed.listed_resolution_preorder",
+    "Becoming.ConleyListed.isolating_iff_positive",
+    "Becoming.ConleyListed.TotalOrder",
+    "Becoming.ConleyListed.listed_resolution"
+   ]
+  },
+  {
+   "en": "With d(x,x) = 0 every law step is strict at every positive resolution. If a positive ε also isolates the points, strict reach at ε is law reach and is equivalent to strict reach at every positive resolution. Nonempty strict return at every positive resolution is then equivalent to law return.",
+   "declarations": [
+    "Becoming.ConleyListed.law_step_strict",
+    "Becoming.ConleyListed.strict_reach_iff_law",
+    "Becoming.ConleyListed.ChainRecurrent",
+    "Becoming.ConleyListed.chain_recurrent_iff_returns",
+    "Becoming.ConleyListed.reach_iff_every_positive"
+   ]
+  },
+  {
+   "en": "For a law on a covering list with a decided total scale preorder, a positive scale value, d(x,x) = 0 and d(x,y) ≤ 0 → x = y, some positive ε isolates the points. Its strict code equals the law’s code pointwise on that list, never rises along T, falls exactly off the chain-recurrent set, and is equal at two points exactly when they reach one another by strict chains at every positive resolution.",
+   "declarations": [
+    "Becoming.ConleyListed.strictEdge",
+    "Becoming.ConleyListed.strictEdge_decides",
+    "Becoming.ConleyListed.distanceEq",
+    "Becoming.ConleyListed.strict_code_eq_law",
+    "Becoming.ConleyListed.listed_complete"
+   ]
+  }
+ ],
+ "hypotheses": [
+  {
+   "en": "A law T : S → S, a distance d : S → S → V into an ordered scale M, and a list holding every configuration. Given decided scale comparison, zero diagonal and a positive isolating ε, distanceEq supplies decidable configuration equality."
+  },
+  {
+   "en": "The scale preorder is total and its comparisons are decided as data. A positive scale value is supplied to construct the cutoff. The stronger conclusion that all distances equal zero in the absence of a positive pair distance uses nonnegativity and antisymmetry."
+  },
+  {
+   "en": "The closed cutoff at zero is d(x,y) ≤ 0 → x = y. For the dynamics d(x,x) = 0. The strict comparison is StrictTransport.Strict M.le, so a < b means a ≤ b and ¬ b ≤ a. No triangle law is assumed."
+  }
+ ],
+ "does_not_show": [
+  {
+   "en": "With ≤ ε chains the passage fails: on a three-point line meeting every premise, the first point returns by ≤ chains at every positive resolution, yet is not strictly chain-recurrent and does not return under the law.",
+   "kind": "non-implication",
+   "witness": "Becoming.ConleyListed.closed_line_wall"
+  },
+  {
+   "en": "The compact metric space theorem, a continuous Lyapunov function there, attractor–repeller pairs and the Morse decomposition are outside this result.",
+   "kind": "correspondence"
+  }
+ ],
+ "counterexamples": [],
+ "standard_boundaries": [
+  "no-ethical-premise",
+  "no-evaluation",
+  "discrete-steps"
+ ],
+ "validation_scope": {
+  "en": "The guarded lane build of Becoming.ConleyListed reported 18 theorems, 27 declarations, no warnings and empty axiom reports (build.json). The reader checked the frozen targets and confirmed the revised proofs, including the three verdicts at the first point of the line. The header and calibration docstring were edited after confirmation; this draft review compared the current source with the claims. The row's joint scratch build (payload-scratch-build.json) built the bytes hashed here: the same counts, no unclean module, empty axiom reports."
+ },
+ "next_delta": {
+  "en": "Bind the integrated core receipt to the checked source. Then Conley's theorem on a compact metric space: chain recurrence at every ε > 0 with < ε chains, and a continuous reading falling strictly off it and separating its chain components."
+ },
+ "correspondence": {
+  "en": "A listed-space counterpart to Conley’s complete Lyapunov function (C. Conley, Isolated Invariant Sets and the Morse Index, 1978, locator unverified). With a covering list, a decided total scale preorder having a positive value, zero diagonal and d(x,y) ≤ 0 → x = y, the closed cutoff at zero already gives the law’s separating code. The positive strict cutoff identifies that code pointwise on the same list and characterizes mutual strict reach at every positive resolution. Its codomain is Nat. Continuity on a compact metric space is outside the statement."
+ },
+ "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConleyListed.lean",
+ "aliases": [
+  "Becoming.ConleyListed.listed_complete",
+  "Becoming.ConleyListed.chain_recurrent_iff_returns"
+ ],
+ "dependencies": [
+  {
+   "id": "mutual-reach-told-apart-at-a-resolution",
+   "relation": "formal-reuse",
+   "detail": {
+    "en": "listed_complete calls ConleyResolution.exact_law_separate at closed resolution zero and chain_reach_iff_law, and reads the strict code through reachB_eq and bits_congr; strict_code_eq_law uses the same two; closed_line_wall calls chain_returns_mono and the three-point line's witnesses (coarse_returns, law_not_returns, line_exact)."
+   }
+  },
+  {
+   "id": "falling-exactly-off-what-returns",
+   "relation": "formal-reuse",
+   "detail": {
+    "en": "strict_code_eq_law calls ConleySplit.lawEdge_decides. The call to ConleyResolution.exact_law_separate in listed_complete also uses ConleySplit.law_returns_iff_reach through that stock proof. The wall uses ConleySplit.Merge3.every."
+   }
+  },
+  {
+   "id": "finite-trace-transport",
+   "relation": "formal-reuse",
+   "detail": {
+    "en": "strict_reach_iff_law, chain_recurrent_iff_returns and reach_iff_every_positive use Becoming.Reach.map, whose proof in Frame.lean calls Generative.trace_map."
+   }
+  },
+  {
+   "id": "finite-aggregation-within-restorable-basic-losses",
+   "relation": "formal-reuse",
+   "detail": {
+    "en": "Strict is StrictTransport.Strict M.le, and closed_step_strict is StrictTransport.strict_below_trans."
+   }
+  },
+  {
+   "id": "tests-fix-likeness-where-determined",
+   "relation": "formal-reuse",
+   "detail": {
+    "en": "listed_resolution_preorder lists the pairs of configurations by pairsOf and mem_pairsOf."
+   }
+  }
+ ],
+ "related": [
+  {
+   "id": "separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice",
+   "detail": {
+    "en": "Over all listed types in a universe, separation of every propositionally decided equivalence by Nat labels is equivalent to two-valued unique choice."
+   }
+  }
+ ],
+ "references": [
+  {
+   "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConleyListed.lean",
+   "role": "proof",
+   "sha256": "250d1bf6eee191349226c5ba9ac493ea159acf65da9839544ec4ca0b3f877cfd",
+   "declarations": [
+    "Becoming.ConleyListed.ChainRecurrent",
+    "Becoming.ConleyListed.Isolates",
+    "Becoming.ConleyListed.Strict",
+    "Becoming.ConleyListed.TotalOrder",
+    "Becoming.ConleyListed.chain_recurrent_iff_returns",
+    "Becoming.ConleyListed.closed_line_wall",
+    "Becoming.ConleyListed.closed_step_strict",
+    "Becoming.ConleyListed.distanceEq",
+    "Becoming.ConleyListed.isolating_iff_positive",
+    "Becoming.ConleyListed.law_step_strict",
+    "Becoming.ConleyListed.least_weight",
+    "Becoming.ConleyListed.listed_complete",
+    "Becoming.ConleyListed.listed_resolution",
+    "Becoming.ConleyListed.listed_resolution_preorder",
+    "Becoming.ConleyListed.nat_strict_succ_iff_closed",
+    "Becoming.ConleyListed.reach_iff_every_positive",
+    "Becoming.ConleyListed.strictEdge",
+    "Becoming.ConleyListed.strictEdge_decides",
+    "Becoming.ConleyListed.strictProcess",
+    "Becoming.ConleyListed.strict_code_eq_law",
+    "Becoming.ConleyListed.strict_reach_iff_law",
+    "Becoming.ConleyListed.strict_step_closed"
+   ]
+  },
+  {
+   "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
+   "role": "provenance",
+   "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+  }
+ ],
+ "proof_bindings": [],
+ "history": [
+  {
+   "en": "30 November 2026. Row MP4's conley2 lane took up the strict-chain passage left open in row MP2 at Ren’s request to go on to what stays unproved. A GPT Astra implementer wrote the module against the frozen targets. An independent reader confirmed the revised proofs. A subsequent draft check made explicit the cutoff premises, the choice of a least distance and the all-resolutions quantifier."
+  },
+  {
+   "en": "draft; status set to recorded-checked with the core receipt at landing"
+  }
+ ],
+ "text_versions": []
+}

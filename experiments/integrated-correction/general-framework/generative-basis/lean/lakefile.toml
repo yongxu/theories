@@ -196,7 +196,7 @@ roots = ["EntropyProduction"]
 [[lean_lib]]
 name = "Representation"
 srcDir = "representation"
-roots = ["Representation", "Representation.Perron", "Representation.PerronGap"]
+roots = ["Representation", "Representation.Perron", "Representation.PerronGap", "Representation.PerronPrimitive"]
 
 [[lean_lib]]
 name = "SlowingDown"
@@ -211,7 +211,17 @@ roots = ["DualGluing"]
 [[lean_lib]]
 name = "KolmogorovCodes"
 srcDir = "description-complexity"
-roots = ["KolmogorovCodes"]
+roots = ["KolmogorovCodes", "KolmogorovPairing"]
+
+[[lean_lib]]
+name = "LinearInternalModel"
+srcDir = "internal-model"
+roots = ["LinearInternalModel"]
+
+[[lean_lib]]
+name = "PlaneFixedPoint"
+srcDir = "fixed-point"
+roots = ["PlaneFixedPoint"]
 
 # --- Legacy Pre-Spine Bridges (No Mathlib) ---
 
