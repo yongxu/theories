@@ -1,0 +1,490 @@
+{
+  "schema_version": 2,
+  "id": "two-thresholds-on-the-draw-axis",
+  "title": {
+    "en": "Two thresholds on the draw axis and the band between them"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "statement": {
+    "en": "Where whole-number steps keep the order of levels and fall as the draw rises, each level has, within a bound, an exact draw from which a step keeps it from rising and one from which a step lowers it; a band of draws holds a level exactly as these say, and the draws before can decide which holds."
+  },
+  "laws": [
+    {
+      "en": "Over any carrier and parameter type, where every step keeps a transitive relation and every admissible draw gives a step related to the step at an admissible edge, a level is kept in its down-set under every admissible course exactly when it is related to itself and one step at the edge keeps it. Every history under admissible draws stays related, step by step, to the edge's orbit from a level it starts related to.",
+      "declarations": [
+        "Becoming.Hysteresis.history_const",
+        "Becoming.Hysteresis.history_add",
+        "Becoming.Hysteresis.clip",
+        "Becoming.Hysteresis.history_clip",
+        "Becoming.Hysteresis.history_below_orbit",
+        "Becoming.Hysteresis.history_below_orbit_upto",
+        "Becoming.Hysteresis.history_below_iff_edge",
+        "Becoming.Viability.below_closed",
+        "Becoming.Viability.kept_below_iff"
+      ]
+    },
+    {
+      "en": "Within a bound hi on the draws, the keep threshold of a level a ends the leading run of draws at which one step lifts a, and the loss threshold of b ends the leading run at which one step holds b, both by the law of exact thresholds. Where the step falls as the draw rises, a draw up to hi keeps a for one step exactly when it is at least the keep threshold, and holds b exactly when below the loss threshold.",
+      "declarations": [
+        "Becoming.Hysteresis.lowKeptFrom",
+        "Becoming.Hysteresis.highLostAt",
+        "Becoming.Hysteresis.lowKeptFrom_exact",
+        "Becoming.Hysteresis.highLostAt_exact",
+        "Becoming.Hysteresis.highLostAt_le"
+      ]
+    },
+    {
+      "en": "For L ≤ U, where the family keeps the order and falls as the draw rises: with L ≤ hi, a level a is kept at or below a under every course of draws in [L, U] exactly when its keep threshold is at most L; with U ≤ hi, b is kept at or above b exactly when U is below its loss threshold. The forward directions need only the fall in the draw.",
+      "declarations": [
+        "Becoming.Hysteresis.band_low_forward",
+        "Becoming.Hysteresis.band_high_forward",
+        "Becoming.Hysteresis.band_low_iff",
+        "Becoming.Hysteresis.band_high_iff",
+        "Becoming.Hysteresis.band_iff_thresholds"
+      ]
+    },
+    {
+      "en": "Where the family keeps the order and falls as the draw rises, a level at or below a that is later above it had, in between, a draw below the keep threshold of a, where that threshold is at most hi; a level at or above b that is later below it had a draw at or above the loss threshold of b. No premise on rests is used.",
+      "declarations": [
+        "Becoming.Hysteresis.rise_needs_draw_below",
+        "Becoming.Hysteresis.fall_needs_draw_at_least"
+      ]
+    },
+    {
+      "en": "Where the family keeps the order and falls as the draw rises, and the step at a draw Hc keeps levels up to hi within hi, does not raise b ≤ hi and has no rest above a and at most b: at least hi steps of draws at or above Hc take every level at most b to at most a, and later draws at least L, with L ≤ hi at or above the keep threshold of a, keep it there. The mirror holds at a draw Hr.",
+      "declarations": [
+        "Becoming.Hysteresis.rest_from",
+        "Becoming.Hysteresis.orbit_le_start",
+        "Becoming.Hysteresis.start_le_orbit",
+        "Becoming.Hysteresis.orbit_within",
+        "Becoming.Hysteresis.history_within",
+        "Becoming.Hysteresis.settles_low",
+        "Becoming.Hysteresis.settles_high",
+        "Becoming.Hysteresis.band_loop_low",
+        "Becoming.Hysteresis.band_loop_high"
+      ]
+    },
+    {
+      "en": "The regime's step, read as a family in the draw, keeps the order and falls as the draw rises where what is left with its giving does not fall as what is left rises. Then every step is at least the inflow, the thresholds of the inflow and of a held level are read off giving, the draws-before level is the family's history, and, with the inflow at most hi, leaving the inflow is upward and needs a draw below a keep threshold at most the inflow.",
+      "declarations": [
+        "Becoming.Hysteresis.regime",
+        "Becoming.Hysteresis.regime_order",
+        "Becoming.Hysteresis.inflow_floor",
+        "Becoming.Hysteresis.regime_history_floor",
+        "Becoming.Hysteresis.regime_inflow_kept_iff",
+        "Becoming.Hysteresis.regime_held_iff",
+        "Becoming.Hysteresis.regime_lowKeptFrom_iff",
+        "Becoming.Hysteresis.regime_highLostAt_iff",
+        "Becoming.Hysteresis.underDraws_eq_history",
+        "Becoming.Hysteresis.inflow_left_upward"
+      ]
+    },
+    {
+      "en": "Without a bound on the draws, that for every whole-number family keeping the order and falling as the draw rises, and every level, either some least draw separates the draws that hold the level for one step, all below it, or every draw holds it, is equivalent to the limited principle of omniscience.",
+      "declarations": [
+        "Becoming.Hysteresis.lost_draw_decided_iff_lpo"
+      ]
+    },
+    {
+      "en": "Where each step lowers a level at or above b by at most d, a start x with b + d n ≤ x is at least b after n steps. Under a standing draw H ≥ Y, with giving at least Y wherever b ≤ z + H, the regime's run stays at or above b while b + (H − Y) n ≤ x; where giving stands at Y on the window from b to x and Y ≤ H ≤ b, the run stays at or above b for its first n + 1 values exactly when b + (H − Y) n ≤ x.",
+      "declarations": [
+        "Becoming.RegimeMargin.falls_at_most",
+        "Becoming.RegimeMargin.regime_not_before",
+        "Becoming.Hysteresis.plateau_step",
+        "Becoming.Hysteresis.plateau_orbit",
+        "Becoming.Hysteresis.plateau_above",
+        "Becoming.Hysteresis.plateau_passage"
+      ]
+    },
+    {
+      "en": "Witness: giving 1, 2, 3, 4, 4, 3, 2, 1 from nothing to seven and nothing from eight, on levels up to eight. One is kept from draw one on and eight lost from draw five on; under draws two to four a middle rest separates starts going to one from those going to eight. Under draws of two the level from eight stays at least eight; after eight steps at draw five and then draws of two it is one from step eight on, and the level from one, after eight steps at no draw and then draws of two, is eight from step eight on.",
+      "declarations": [
+        "Becoming.Hysteresis.all_of_check",
+        "Becoming.Hysteresis.iff_of_check",
+        "Becoming.Hysteresis.Hump.giving",
+        "Becoming.Hysteresis.Hump.top",
+        "Becoming.Hysteresis.Hump.phi_tail",
+        "Becoming.Hysteresis.Hump.ordered",
+        "Becoming.Hysteresis.Hump.keeps",
+        "Becoming.Hysteresis.Hump.thresholds",
+        "Becoming.Hysteresis.Hump.rests",
+        "Becoming.Hysteresis.Hump.basins",
+        "Becoming.Hysteresis.Hump.runs",
+        "Becoming.Hysteresis.Hump.up",
+        "Becoming.Hysteresis.Hump.down",
+        "Becoming.Hysteresis.Hump.loop",
+        "Becoming.Hysteresis.Hump.leaving_needs",
+        "Becoming.Hysteresis.Hump.firstRise",
+        "Becoming.Hysteresis.Hump.first_rise"
+      ]
+    },
+    {
+      "en": "Witness: giving two from nothing, one from one and from two, and nothing from three, with what is left and its giving not falling. The keep threshold of its inflow two is one, so under every schedule a level that leaves the inflow had a draw of nothing before, where the draws-before bound asks only for a draw below two.",
+      "declarations": [
+        "Becoming.Hysteresis.Sharper.giving",
+        "Becoming.Hysteresis.Sharper.top",
+        "Becoming.Hysteresis.Sharper.phi_tail",
+        "Becoming.Hysteresis.Sharper.ordered",
+        "Becoming.Hysteresis.Sharper.leaving_needs_zero_draw"
+      ]
+    },
+    {
+      "en": "Walls: the edge law fails without transitivity, the edge's admissibility or the domination, and the level related to itself cannot be dropped. Without the order the band law's backward direction fails; without the fall in the draw both directions do. The loop giving of the draws before keeps neither premise, has no loss threshold on the draw axis and keeps both levels on a band where the threshold condition fails.",
+      "declarations": [
+        "Becoming.Hysteresis.LoopWall.no_draw_threshold",
+        "Becoming.Hysteresis.LoopWall.regime_unordered",
+        "Becoming.Hysteresis.LoopWall.band_law_fails",
+        "Becoming.Hysteresis.LoopWall.edge_check_passes_yet_breaks",
+        "Becoming.Hysteresis.Walls.jumpLevel",
+        "Becoming.Hysteresis.Walls.jump",
+        "Becoming.Hysteresis.Walls.order_needed",
+        "Becoming.Hysteresis.Walls.dip",
+        "Becoming.Hysteresis.Walls.dip_mono",
+        "Becoming.Hysteresis.Walls.dominated_needed",
+        "Becoming.Hysteresis.Walls.lowering_needed",
+        "Becoming.Hysteresis.Walls.rise",
+        "Becoming.Hysteresis.Walls.rise_mono",
+        "Becoming.Hysteresis.Walls.lowering_needed_back",
+        "Becoming.Hysteresis.Walls.falseRel",
+        "Becoming.Hysteresis.Walls.toFalse",
+        "Becoming.Hysteresis.Walls.self_needed",
+        "Becoming.Hysteresis.Walls.Three",
+        "Becoming.Hysteresis.Walls.Three.next",
+        "Becoming.Hysteresis.Walls.Three.rel",
+        "Becoming.Hysteresis.Walls.trans_needed",
+        "Becoming.Hysteresis.Walls.up1",
+        "Becoming.Hysteresis.Walls.edge_needed"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom. Whole-number levels and draws; a family of steps f x H applied under a schedule of draws that may change at every step; a bound hi within which the thresholds are computed."
+    },
+    {
+      "en": "The order (x ≤ y gives f x H ≤ f y H) and the fall in the draw (H ≤ H′ gives f x H′ ≤ f x H), each taken only by the laws that name it; L ≤ U ≤ hi for a band [L, U]."
+    },
+    {
+      "en": "For the edge law, any carrier and parameter type, a transitive relation that every step keeps, an admissible edge, and every admissible draw's step related at every state to the edge's step."
+    },
+    {
+      "en": "For the loop, a draw at which the step keeps levels up to hi within hi, does not raise the high level (low side) or lower the low level (high side), and has no rest between the two levels on that side, held for at least hi steps."
+    },
+    {
+      "en": "For the regime's case, the regime's step, what the draw leaves plus the giving read off it, with what is left plus its giving not falling as what is left rises."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Without the order: a step sending two to three and three to nothing meets both threshold conditions on a band, yet two draws of nothing take two to nothing.",
+      "kind": "non-implication",
+      "witness": "Becoming.Hysteresis.Walls.order_needed"
+    },
+    {
+      "en": "Without the fall in the draw: a step that sends every level to nothing at one draw keeps both levels under a one-draw band whose loss threshold, read off that lower draw, says otherwise.",
+      "kind": "non-implication",
+      "witness": "Becoming.Hysteresis.Walls.lowering_needed"
+    },
+    {
+      "en": "Without the edge dominating every admissible step: a dip at an inner draw breaks a band whose two edges each keep the level.",
+      "kind": "non-implication",
+      "witness": "Becoming.Hysteresis.Walls.dominated_needed"
+    },
+    {
+      "en": "The edge law from the edge step alone: a transitive relation failing at the level itself leaves the level outside the kernel although one step at the edge keeps it related.",
+      "kind": "non-implication",
+      "witness": "Becoming.Hysteresis.Walls.self_needed"
+    },
+    {
+      "en": "For the loop giving of the draws before, whose regime keeps neither premise, both levels are kept on a band where the loss threshold condition fails, and no least draw separates the draws keeping eight.",
+      "kind": "non-implication",
+      "witness": "Becoming.Hysteresis.LoopWall.band_law_fails"
+    },
+    {
+      "en": "That the level is set by the side from which the draw last left the band: settling is shown only after at least hi steps at or beyond the collapse draw, and a briefer excursion is not covered.",
+      "kind": "scope"
+    },
+    {
+      "en": "That the witness's meeting rests are the saddle-node theorem: they are a whole-number picture of a saddle meeting a node.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "That a measured stock meets the order, the fall in the draw and the no-middle-rest premises: recognizing that is not a theorem.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Focused scratch builds through the queue: the payload's scratch build from the worktree, after the folds (payload-scratch-build.json) reports no unclean module and empty axiom reports for the module's 69 theorems and 88 declarations, and for Viability and RegimeMargin, which now hold the edge law and the speed limit. Two reads by models that did not write it read the Lean in full and recomputed every witness and wall by bounded scripts, and a confirming read checked that their findings were handled. The receipts are in the row's lane folder; the core receipt is bound at landing."
+  },
+  "next_delta": {
+    "en": "Move the edge law into the viability module so that OpenComposition's one-step certificate at its edge draw becomes a call of it, and the speed limit below the regime so that RegimeMargin.not_before is its case Y = 0; then a band law for draws that move at a rate."
+  },
+  "correspondence": {
+    "en": "Hysteresis between two folds: a parameter that drives a collapse at one value must be taken back past another before the state returns, and which state holds depends on the path of the parameter (Noy-Meir, J. Ecol. 63, 1975; May, Nature 269, 1977; Ludwig, Jones and Holling, J. Anim. Ecol. 47, 1978; Scheffer and others, Nature 413, 2001). Here the two values are exact thresholds on the draw axis computed within a bound, the band law says when a band keeps both levels, and the loop is shown on a whole-number witness whose middle rest climbs to the held rest and vanishes. The edge law is the comparison principle of monotone systems read on a disturbed process (Smith, Monotone Dynamical Systems, 1995; Angeli and Sontag, IEEE Trans. Autom. Control 48, 2003), with viability theory's invariance kernel and certificate (Aubin, Viability Theory, 1991). The calibration places the unbounded search for a loss threshold at the limited principle of omniscience (Bishop 1967; Bridges and Richman 1987). Sources from the AI's knowledge; locators unverified."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Hysteresis.lean",
+  "aliases": [
+    "hysteresis band",
+    "two thresholds on the draw axis",
+    "the loop through the band",
+    "Becoming.Hysteresis.band_iff_thresholds",
+    "Becoming.Viability.kept_below_iff",
+    "Becoming.Hysteresis.Hump.loop"
+  ],
+  "dependencies": [
+    {
+      "id": "the-draws-before",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "DrawHistory.underDraws is the regime family's history (underDraws_eq_history); DrawHistory.to_inflow is called in the inflow's keep law and in the loop-giving wall, and DrawHistory.Loop.giving is that wall's family. inflow_left_upward sharpens leaving_needs_a_lower_draw under the order premise; it does not call it."
+      }
+    },
+    {
+      "id": "threshold-in-the-state-plane",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The law of exact thresholds, RegimeMargin.leading_exact, gives both thresholds on the draw axis, through RegimeMargin.leading; LoopWall.no_draw_threshold is the draw-axis mirror of RegimeMargin.Notch.no_threshold, read, not called."
+      }
+    },
+    {
+      "id": "margin-of-a-regime",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The regime's step, RegimeMargin.step, read as a family in the draw, is the regime case and the witnesses' family; the bounded checks call RegimeMargin.below_spec. RegimeMargin.not_before is the case Y = 0 of regime_not_before, a reading until the speed limit moves below RegimeMargin."
+      }
+    },
+    {
+      "id": "where-a-run-turns",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "BandRest.rests_on_band gives the rest from step hi on (rest_from), and BandRest.keeps_one_way the one-way runs under the collapse and recovery draws (orbit_le_start, start_le_orbit)."
+      }
+    },
+    {
+      "id": "market-finite-support-obstruction",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Lasting.below_orbit, at the step of the edge, gives the comparison of every admissible history with the edge's orbit (history_below_orbit)."
+      }
+    },
+    {
+      "id": "market-protected-continuation",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The band law states membership in Viability.Kernel of the disturbed process, and the edge law's sufficiency is a Viability.Certificate of the down-set (through Viability.certificate_disturbed_iff)."
+      }
+    },
+    {
+      "id": "a-response-common-over-a-reading",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Viability.Certificate.kernel turns the down-set certificate into membership of the kernel in kept_below_iff and in the walls LoopWall.band_law_fails and Walls.edge_needed."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "slowing-down-before-an-own-end",
+      "detail": {
+        "en": "Critical slowing down at the fold's form over the reals; here thresholds in whole numbers and an exact passage across a plateau of giving, inverse in the draw less that giving."
+      }
+    },
+    {
+      "id": "fold-rests-and-passage",
+      "detail": {
+        "en": "The fold's normal form over the reals: its two rests, their multipliers, convergence near the node and the passage past the fold. The whole-number witness here is not joined to it."
+      }
+    },
+    {
+      "id": "open-interface-composition-and-replacement",
+      "detail": {
+        "en": "Its one-step certificate at the edge draw makes the edge law's argument inline, through OpenComposition.indexedStep_antitone_H and indexedStep_mono; that proof does not call this law."
+      }
+    },
+    {
+      "id": "a-history-read-off-its-finite-stretches",
+      "detail": {
+        "en": "The calibration is the principle of HistoryIdeals.cut_decided_iff_lpo read on the draw axis; its proof calls HistoryIdeals.least_true_or_below and the Clear laws, not that theorem."
+      }
+    },
+    {
+      "id": "where-a-run-of-a-regime-comes-to-rest",
+      "detail": {
+        "en": "Giving rising with what is left keeps the regime's order there; the premise here, what is left with its giving not falling, is weaker and also gives the fall in the draw."
+      }
+    },
+    {
+      "id": "two-sided-regulation-and-late-reading",
+      "detail": {
+        "en": "The relay's dead band, whose rest is set by its entry, is a neighbour by reading only."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Hysteresis.lean",
+      "role": "proof",
+      "sha256": "ef46a6c73b7d6a7cb79f498da06e1d07eb513643869caeb7c4d242e866523dfb",
+      "declarations": [
+        "Becoming.Hysteresis.history_const",
+        "Becoming.Hysteresis.history_add",
+        "Becoming.Hysteresis.clip",
+        "Becoming.Hysteresis.history_clip",
+        "Becoming.Hysteresis.history_below_orbit",
+        "Becoming.Hysteresis.history_below_orbit_upto",
+        "Becoming.Hysteresis.history_below_iff_edge",
+        "Becoming.Hysteresis.rest_from",
+        "Becoming.Hysteresis.orbit_le_start",
+        "Becoming.Hysteresis.start_le_orbit",
+        "Becoming.Hysteresis.orbit_within",
+        "Becoming.Hysteresis.history_within",
+        "Becoming.Hysteresis.lowKeptFrom",
+        "Becoming.Hysteresis.highLostAt",
+        "Becoming.Hysteresis.highLostAt_exact",
+        "Becoming.Hysteresis.lowKeptFrom_exact",
+        "Becoming.Hysteresis.highLostAt_le",
+        "Becoming.Hysteresis.rise_needs_draw_below",
+        "Becoming.Hysteresis.fall_needs_draw_at_least",
+        "Becoming.Hysteresis.band_low_forward",
+        "Becoming.Hysteresis.band_high_forward",
+        "Becoming.Hysteresis.band_low_iff",
+        "Becoming.Hysteresis.band_high_iff",
+        "Becoming.Hysteresis.band_iff_thresholds",
+        "Becoming.Hysteresis.settles_low",
+        "Becoming.Hysteresis.settles_high",
+        "Becoming.Hysteresis.band_loop_low",
+        "Becoming.Hysteresis.band_loop_high",
+        "Becoming.Hysteresis.regime",
+        "Becoming.Hysteresis.regime_order",
+        "Becoming.Hysteresis.inflow_floor",
+        "Becoming.Hysteresis.regime_history_floor",
+        "Becoming.Hysteresis.regime_inflow_kept_iff",
+        "Becoming.Hysteresis.regime_held_iff",
+        "Becoming.Hysteresis.regime_lowKeptFrom_iff",
+        "Becoming.Hysteresis.regime_highLostAt_iff",
+        "Becoming.Hysteresis.underDraws_eq_history",
+        "Becoming.Hysteresis.inflow_left_upward",
+        "Becoming.Hysteresis.lost_draw_decided_iff_lpo",
+        "Becoming.Hysteresis.plateau_step",
+        "Becoming.Hysteresis.plateau_orbit",
+        "Becoming.Hysteresis.plateau_above",
+        "Becoming.Hysteresis.plateau_passage",
+        "Becoming.Hysteresis.all_of_check",
+        "Becoming.Hysteresis.iff_of_check",
+        "Becoming.Hysteresis.Hump.giving",
+        "Becoming.Hysteresis.Hump.top",
+        "Becoming.Hysteresis.Hump.phi_tail",
+        "Becoming.Hysteresis.Hump.ordered",
+        "Becoming.Hysteresis.Hump.keeps",
+        "Becoming.Hysteresis.Hump.thresholds",
+        "Becoming.Hysteresis.Hump.rests",
+        "Becoming.Hysteresis.Hump.basins",
+        "Becoming.Hysteresis.Hump.runs",
+        "Becoming.Hysteresis.Hump.up",
+        "Becoming.Hysteresis.Hump.down",
+        "Becoming.Hysteresis.Hump.loop",
+        "Becoming.Hysteresis.Hump.leaving_needs",
+        "Becoming.Hysteresis.Hump.firstRise",
+        "Becoming.Hysteresis.Hump.first_rise",
+        "Becoming.Hysteresis.Sharper.giving",
+        "Becoming.Hysteresis.Sharper.top",
+        "Becoming.Hysteresis.Sharper.phi_tail",
+        "Becoming.Hysteresis.Sharper.ordered",
+        "Becoming.Hysteresis.Sharper.leaving_needs_zero_draw",
+        "Becoming.Hysteresis.LoopWall.no_draw_threshold",
+        "Becoming.Hysteresis.LoopWall.regime_unordered",
+        "Becoming.Hysteresis.LoopWall.band_law_fails",
+        "Becoming.Hysteresis.LoopWall.edge_check_passes_yet_breaks",
+        "Becoming.Hysteresis.Walls.jumpLevel",
+        "Becoming.Hysteresis.Walls.jump",
+        "Becoming.Hysteresis.Walls.order_needed",
+        "Becoming.Hysteresis.Walls.dip",
+        "Becoming.Hysteresis.Walls.dip_mono",
+        "Becoming.Hysteresis.Walls.dominated_needed",
+        "Becoming.Hysteresis.Walls.lowering_needed",
+        "Becoming.Hysteresis.Walls.rise",
+        "Becoming.Hysteresis.Walls.rise_mono",
+        "Becoming.Hysteresis.Walls.lowering_needed_back",
+        "Becoming.Hysteresis.Walls.falseRel",
+        "Becoming.Hysteresis.Walls.toFalse",
+        "Becoming.Hysteresis.Walls.self_needed",
+        "Becoming.Hysteresis.Walls.Three",
+        "Becoming.Hysteresis.Walls.Three.next",
+        "Becoming.Hysteresis.Walls.Three.rel",
+        "Becoming.Hysteresis.Walls.trans_needed",
+        "Becoming.Hysteresis.Walls.up1",
+        "Becoming.Hysteresis.Walls.edge_needed"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
+      "role": "proof",
+      "sha256": "1811fb7d6930627c57a1b4bd5d6c3fc0f03d820e2f7ef1f7f73afdc3d4b6a411",
+      "declarations": [
+        "Becoming.Viability.below_closed",
+        "Becoming.Viability.kept_below_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RegimeMargin.lean",
+      "role": "proof",
+      "sha256": "d3f8b0ebda5495814c1c1ad54f749ccfcee5451f4c4a33015cea4e29fa74f676",
+      "declarations": [
+        "Becoming.RegimeMargin.falls_at_most",
+        "Becoming.RegimeMargin.regime_not_before"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Hysteresis.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Hysteresis",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Viability",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RegimeMargin.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RegimeMargin",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP's bifurcation lane, among the gaps in mathematics, logic and philosophy of science that Ren asked to add (“let's add them all”), built the module on DrawHistory and HistoryIdeals; a critic of the scout's plan added the two necessity laws. Two reads by models that did not write it read the Lean in full and recomputed every witness and wall by bounded scripts. Their findings (the edge law first stated with reflexivity, walls aimed at the one-step check instead of the band law, overstated docstrings, a name reading as its opposite) were fixed, pushed to their end or registered. A confirming read found a case of the edge law claimed without its proof term and a bound left out of a summary; both docstrings were fixed before the joint scratch build of the row's overlay, which audits the module clean. Those final bytes were built, not read again."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/bifurcation/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

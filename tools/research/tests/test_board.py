@@ -100,7 +100,7 @@ class InARepository(unittest.TestCase):
         os.environ.update(ENV)
         self.root = Path(tempfile.mkdtemp(prefix='board-'))
         git(self.root, 'init', '-q', '-b', 'main')
-        for rel in ('tools/research/board.py', 'tools/research/__init__.py'):
+        for rel in ('tools/research/board.py', 'tools/research/stores.py', 'tools/research/__init__.py'):
             write(self.root, rel, (REPO / rel).read_text(encoding='utf-8'))
         write(self.root, board.BOARD, PAGE)
         write(self.root, '_process/RESULT-WORKFLOW.md', '# Workflow\n\n## Integration and concurrent sessions\n')

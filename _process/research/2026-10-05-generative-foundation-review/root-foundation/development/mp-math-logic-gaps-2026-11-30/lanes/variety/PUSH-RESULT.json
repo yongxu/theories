@@ -1,0 +1,234 @@
+{
+ "lane": "variety",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/overlay/Becoming/RequisiteVariety.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/build-RequisiteVariety.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/run6.out",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/run7.out",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/lister/ListRequisiteVariety.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/lister/lister.out",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/round1/RequisiteVariety.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/variety/round1/lister.out"
+ ],
+ "modules": [
+  "Becoming.RequisiteVariety"
+ ],
+ "theorems": [
+  {
+   "name": "outcomes_times_readings",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "ColumnsApartOn outcome ds → Distinct ds → (∀ d ∈ ds, outcome d (respond (read d)) ∈ os) → (∀ d ∈ ds, read d ∈ ys) → ¬ os.length * ys.length < ds.length (Ashby's count, column premise only on the listed disturbances)",
+   "calls": "Becoming.Kernel.FiniteCounting.no_injective_into_shorter_list, Becoming.mem_pairsOf, Becoming.length_pairsOf"
+  },
+  {
+   "name": "outcomes_times_responses",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "ColumnsApartOn outcome ds → Distinct ds → outcomes of ρ in os → responses in rs → ¬ os.length * rs.length < ds.length",
+   "calls": "outcomes_times_readings (read := ρ, respond := id)"
+  },
+  {
+   "name": "held_needs_readings",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "ColumnsApartOn outcome ds → (∀ d ∈ ds, outcome d (respond (read d)) = o) → Distinct ds → readings in ys → ¬ ys.length < ds.length",
+   "calls": "outcomes_times_readings (os := [o])"
+  },
+  {
+   "name": "markBy_self / mark_self",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "mark s s = none",
+   "calls": ""
+  },
+  {
+   "name": "markBy_apart / mark_apart",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "∀ s s', mark s r = mark s' r → s = s'",
+   "calls": "Becoming.ListTests.none_ne_some"
+  },
+  {
+   "name": "attain_apart",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "ColumnsApart attain",
+   "calls": "mark_apart"
+  },
+  {
+   "name": "mem_pairedWith_cases / mem_pairsOf_cases",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "x ∈ pairsOf l m → x.1 ∈ l ∧ x.2 ∈ m (converse of mem_pairsOf)",
+   "calls": "Becoming.mem_cons_cases"
+  },
+  {
+   "name": "distinct_pairedWith / distinct_pairsOf",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "Distinct rs → Distinct bs → Distinct (pairsOf bs rs)",
+   "calls": ""
+  },
+  {
+   "name": "attained",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "Distinct bs → Distinct rs → ColumnsApart attain ∧ Distinct (pairsOf bs rs) ∧ outcomes in bs.map (·, none) ∧ responses in rs ∧ length = product",
+   "calls": "attain_apart, distinct_pairsOf, mark_self, mem_pairsOf_cases, Becoming.length_pairsOf, Becoming.length_map, Becoming.ListTests.mem_map_of"
+  },
+  {
+   "name": "columns_needed",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "∃ one table, read, respond, o, ds, ys: ¬ ColumnsApartOn outcome ds, every other premise of the count at os := [o], 1·|ys| < |ds|, held at o, |ys| < |ds|, response not one-to-one",
+   "calls": "Becoming.mem_cons_cases"
+  },
+  {
+   "name": "common_response_iff_apart",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "covers → (each act acceptable at one situation at most) → ((∃ J, «共应» (read-sameness) G J) ↔ read injective)",
+   "calls": "Becoming.«静之共应当且仅当遍», Becoming.«共应之细»"
+  },
+  {
+   "name": "held_responds_apart",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "ColumnsApart outcome → (∀ d, outcome d (respond (read d)) = o) → respond ∘ read injective",
+   "calls": "common_response_iff_apart, Becoming.«依读而应则共应»"
+  },
+  {
+   "name": "held_reads_apart",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "same premises → read injective",
+   "calls": "held_responds_apart"
+  },
+  {
+   "name": "detects_of_apart",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "(∀ s, ColumnsApart (fun e a => b.nextSensory s a e)) → Detects b",
+   "calls": "Becoming.Blanket.congr3"
+  },
+  {
+   "name": "held_world_through_agent",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "Detects b → x, y agree on internal, sensory, active → both held at o → x.external = y.external",
+   "calls": "Becoming.Blanket.Blanketed.agent_through_sensory"
+  },
+  {
+   "name": "held_from",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "HeldAt b o x → HeldAt b o (b.course x t)",
+   "calls": "Becoming.Law.orbit_add"
+  },
+  {
+   "name": "model_of_held",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "Detects b → x, y held at o → equal internal and active parts at t+1, t'+1 → equal external parts there",
+   "calls": "held_world_through_agent, held_from"
+  },
+  {
+   "name": "model_steps",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "same premises as model_of_held → at t+2, t'+2 internal and active parts equal, and (b.course x (t+1+1)).external = b.nextExternal o (active y (t'+1)) (external y (t'+1)) (the commuting square)",
+   "calls": "Becoming.Blanket.congr3, model_of_held"
+  },
+  {
+   "name": "active_is_model",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "ColumnsApart (sensory table at o) → x, y held at o → equal active parts at t+1, t'+1 → equal external parts",
+   "calls": "Becoming.Blanket.congr3"
+  },
+  {
+   "name": "held_needs_actives",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "ColumnsApart (sensory table at o) → HeldAt b o x → Distinct ts → world parts at t+1 pairwise different on ts → active parts at t+1 in as → ¬ as.length < ts.length",
+   "calls": "held_needs_readings, Becoming.Blanket.congr3"
+  },
+  {
+   "name": "agent_new",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "Detects b → HeldAt b o x → world never returns → (internal, active) pairs at steps t+1 pairwise unequal",
+   "calls": "model_of_held"
+  },
+  {
+   "name": "held_leaves_list_within",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "Detects b → HeldAt b o x → ∀ N, world at N+t+1 does not return for t ≤ |is|·|as| → ¬ ∀ t ≤ |is|·|as|, internal ∈ is ∧ active ∈ as at N+t+1",
+   "calls": "Becoming.revisits_within, Becoming.length_pairsOf, Becoming.mem_pairsOf, model_of_held"
+  },
+  {
+   "name": "unreturning_needs_unlisted_agent",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "Detects b → HeldAt b o x → world never returns → ¬ ∀ t, internal ∈ is ∧ active ∈ as",
+   "calls": "Becoming.Kernel.FiniteCounting.stock_unheld (same := Eq), agent_new, Becoming.mem_pairsOf"
+  },
+  {
+   "name": "counting_external / counting_unreturning",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "nextExternal s a e = e + 1 → external at t = start + t; the world never returns",
+   "calls": "Becoming.Naturals.ne_of_lt, Becoming.Naturals.add_left_cancel"
+  },
+  {
+   "name": "detects_needed",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "∃ b x y (drift): one agent start, both held, different worlds, world never returns, agent in [()], ¬ Detects b, ¬ ColumnsApart (sensory table at ())",
+   "calls": "unreturning_needs_unlisted_agent, held_needs_actives, counting_unreturning, counting_external"
+  },
+  {
+   "name": "held_needed",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "∃ b x: Detects b, world never returns, agent in [()], ∀ o, ¬ HeldAt b o x",
+   "calls": "detects_of_apart, unreturning_needs_unlisted_agent, counting_unreturning"
+  },
+  {
+   "name": "Ramp.course_eq / detects / held / unreturning / internal_is_external / unlisted",
+   "module": "Becoming.RequisiteVariety",
+   "statement": "counter regulator beside counter world: course = ⟨t, none, t, t⟩; Detects; HeldAt none; world never returns; internal = external; no lists hold its parts",
+   "calls": "detects_of_apart, mark_apart, mark_self, counting_unreturning, unreturning_needs_unlisted_agent"
+  }
+ ],
+ "build": {
+  "runs": 9,
+  "unclean": "[]",
+  "with_axioms": "{}",
+  "theorem_count": 37,
+  "mathlib_clean": "n/a: no Mathlib-side file in this lane"
+ },
+ "tests": [
+  {
+   "test": "T1: scratch build of Becoming.RequisiteVariety, unclean [] and with_axioms {}, no sorry, no warnings",
+   "result": "passed",
+   "why": "Run 7 (build-RequisiteVariety.json): unclean [], with_axioms {}, 37 theorems, 48 declarations. scratch_build counts any warning as unclean. Both builds in this push were clean on the first try."
+  },
+  {
+   "test": "T2 (amended): proof terms checked with the aaRow lister",
+   "result": "passed",
+   "why": "lister.out, rerun on the final bytes. Every frozen call is there: no_injective_into_shorter_list; «静之共应当且仅当遍» and «共应之细»; «依读而应则共应» with common_response_iff_apart; agent_through_sensory; orbit_add; stock_unheld with agent_new. New calls: held_needs_actives uses held_needs_readings. model_steps uses model_of_held. held_leaves_list_within uses revisits_within and model_of_held. detects_needed uses held_needs_actives."
+  },
+  {
+   "test": "T3a: attained meets every premise of the count, with equality",
+   "result": "passed",
+   "why": "Unchanged. It proves the global ColumnsApart attain, which gives the new local premise at every list."
+  },
+  {
+   "test": "T3b: columns_needed meets every premise except the column premise and breaks the bound",
+   "result": "passed",
+   "why": "It now refutes the local ColumnsApartOn at ds = [false, true]. The same table also breaks held_needs_readings and the one-to-one conclusion of held_responds_apart (F5)."
+  },
+  {
+   "test": "T3c: detects_needed on a drifting world",
+   "result": "passed",
+   "why": "As before. It now also derives ¬ ColumnsApart of the sensory table at (), by calling held_needs_actives at steps [0, 1], so the new theorem's column premise is shown to do work."
+  },
+  {
+   "test": "T3d: Ramp.detects, Ramp.held and Ramp.unreturning hold together",
+   "result": "passed",
+   "why": "Unchanged. Ramp.detects now goes through the restated detects_of_apart: mark_apart is the sensory table's column premise."
+  },
+  {
+   "test": "Extra: held_needed",
+   "result": "passed",
+   "why": "Unchanged; it uses the restated detects_of_apart."
+  },
+  {
+   "test": "T4: an independent reader checks the docstrings",
+   "result": "not-run",
+   "why": "This needs a reader who did not write the module. The docstrings changed in this push: model_steps now states commutation, the header reading on the internal model principle was rewritten, and F4 (a) and (b) were applied. A reader must check them."
+  }
+ ],
+ "failed_statements": [],
+ "taken_and_left": "F1, taken. New held_leaves_list_within: from any step N, within is.length*as.length+1 held steps on which the world does not return, the regulator leaves is or as. It goes through Becoming.revisits_within and model_of_held, and needs non-return only on the window. unreturning_needs_unlisted_agent keeps its proof through stock_unheld and agent_new, because frozen T2 names that call; its docstring says the window form at N := 0 gives it too. Left: a list-of-steps form under Detects. Deriving the window from it needs Distinct (upto n), which lives only in SituationTraces and PacedStock, both heavy imports, and I did not want to reprove it.\nF2, taken. detects_of_apart's premise is now ∀ s, ColumnsApart of the sensory step's table, definitionally the old premise. active_is_model now needs the column premise only at the held value o. New held_needs_actives calls held_needs_readings at that table: the active parts at held steps where the world differs need at least that many values. This is a proof-term join from section 1 to section 4. Under Detects alone, the dynamic count is held_leaves_list_within.\nF3, taken. New model_steps gives the commuting square from determinism plus model_of_held. The header now states commutation as proved and adds a difference: the world here is driven by the active part, while the principle's exosystem runs on its own.\nF4, taken. (a) The header says only that the pair never returns, and agent_new says nothing of either part alone. (b) The docstring now reads \"at one situation at most\". (c) My report carries Detects.\nF5, taken. A local ColumnsApartOn now appears in outcomes_times_readings, outcomes_times_responses and held_needs_readings, which needs holding only on ds. The held witness is merged into columns_needed. For non-vacuity I point to mark_apart and mark_self rather than add a re-packing. Left: held_responds_apart keeps the global premise, because its route through common_response_iff_apart is global.\nF6, no Lean. The docstring keeps \"not joined by proof term\". The fold into Kernel/FiniteCounting is left because it edits the kernel. From the critic's list, (3) SY cross-reference and (6) possibilistic Conant–Ashby stay left as before. Nothing was cut.",
+ "stacked_on": "",
+ "doubts": "1. The window form and the infinite form overlap. Both are kept only because frozen T2 names stock_unheld for the infinite one.\n2. Signatures changed. The {ds} argument now comes before apart, and the counts take ColumnsApartOn. Nothing outside the lane calls them yet.\n3. Detects is still a strong global premise.\n4. In model_steps, the first two conjuncts are determinism only. Calling it the necessity half of the internal model principle is a reading, not a theorem.\n5. The lister shows uses [] for brecOn helpers.\n6. T4 is still owed.\n7. Owed at landing: ReadingLoop's \"no model necessity is proved\" sentence, crosswalk entries cx-syscyb-ashby-requisite-variety and cx-syscyb-good-regulator, and REST-TR4-TR5's internal-model line. Rows SY and RF should be told.",
+ "report": "I pushed Becoming.RequisiteVariety (core, Init-only, 646 lines, 37 theorems) through the reader's findings F1 to F6. Run 7 is clean: unclean [] and with_axioms {}. This push used 4 Lean runs through the queue (2 builds and 2 lister runs), 9 for the lane in all. I did not run the full suite or the core run, on purpose. The first implementer's files are kept in lanes/variety/round1/.\n\nWhat it now proves:\n1. Ashby's count in list form, as a case of no_injective_into_shorter_list. The column premise is needed only on the listed disturbances (ColumnsApartOn). The bound is attained at every pair of sizes. A single table that violates the column premise breaks the count, the held-readings bound and the one-to-one conclusion together.\n2. A held outcome makes the response one-to-one. This is the covering law read at regulation, through «依读而应则共应» and the dual iff.\n3. On a blanketed law, the sensory step is a table: the world's part is the disturbance, the active part the response, the next sensed value the outcome. Under its column premise at the held value, the active part fixes the world (active_is_model). Over held steps where the world differs, the active part needs at least that many values (held_needs_actives). This is held_needs_readings at that table, a proof-term join of the count with the blanket half. The same premise at every sensed value gives Detects.\n4. Where the blanket detects the world, the world's part at held steps is a function of the regulator's internal and active parts (model_of_held). That function carries the regulator's step onto the world's step (model_steps, the commuting square).\n5. The obstruction, finite and infinite. Where the blanket detects the world and the world does not return within is.length·as.length + 1 held steps from any step N, the regulator leaves its lists within that window (held_leaves_list_within, through revisits_within). Where the blanket detects the world and the world never returns, no finitely listed regulator holds its sensed value (stock_unheld).\n\nWitnesses: attained, columns_needed, detects_needed (now also refutes the sensory column premise by calling held_needs_actives), held_needed and Ramp.\n\nNo statement turned out false. T1 to T3 passed. T2 was checked with the lister on the final file. T4, an independent read of the docstrings, is still owed, and it matters more now because model_steps states commutation."
+}

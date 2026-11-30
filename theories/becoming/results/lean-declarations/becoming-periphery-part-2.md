@@ -11,24 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 2
 
-<a id="module-c57b8c1269db"></a>
-
-<details>
-<summary>LoveFieldBridges.lean — 2 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean`
-
-Imports: `GenerativeViability.Core`, `GenerativeViability.LoveField`, `GenerativeViability.ContinuousFEPBridge`, `GenerativeViability.DynamicSubalgebraBoundary`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [GenerativeViability.three_class_mean_increment_identity_and_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean#L48) | 48 |
-| [GenerativeViability.love_field_cross_layer_periodic_table](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/LoveFieldBridges.lean#L75) | 75 |
-
-</details>
-
 <a id="module-faea6a3ebb58"></a>
 
 <details>
@@ -2565,30 +2547,30 @@ Imports: `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus`, `Mat
 | [Becoming.Representation.every_carried](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L350) | 350 |
 | [Becoming.Representation.every_bounded_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L358) | 358 |
 | [Becoming.Representation.every_vanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L374) | 374 |
-| [Becoming.Representation.rate_bdd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L393) | 393 |
-| [Becoming.Representation.rate_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L396) | 396 |
-| [Becoming.Representation.pow_rate_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L400) | 400 |
-| [Becoming.Representation.unbounded_of_one_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L406) | 406 |
-| [Becoming.Representation.vanishes_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L412) | 412 |
-| [Becoming.Representation.rate_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L445) | 445 |
-| [Becoming.Representation.webCarried_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L460) | 460 |
-| [Becoming.Representation.web_polynomial_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L471) | 471 |
-| [Becoming.Representation.every_vanishes_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L503) | 503 |
-| [Becoming.Representation.dampedWeb_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L530) | 530 |
-| [Becoming.Representation.dampedWeb_vanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L549) | 549 |
-| [Becoming.Representation.rate_pow_le_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L576) | 576 |
-| [Becoming.Representation.dampedWeb_unbounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L585) | 585 |
-| [Becoming.Representation.rate_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L617) | 617 |
-| [Becoming.Representation.rate_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L621) | 621 |
-| [Becoming.Representation.subexponential](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L631) | 631 |
-| [Becoming.Representation.rate_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L643) | 643 |
-| [Becoming.Representation.shear_pow_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L652) | 652 |
-| [Becoming.Representation.shear_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L658) | 658 |
-| [Becoming.Representation.expected_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L684) | 684 |
-| [Becoming.Representation.RandomEnd.rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L698) | 698 |
-| [Becoming.Representation.RandomEnd.summable_weighted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L704) | 704 |
-| [Becoming.Representation.RandomEnd.expected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L714) | 714 |
-| [Becoming.Representation.RandomEnd.rest_not_in_expectation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L726) | 726 |
+| [Becoming.Representation.rate_bdd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L394) | 394 |
+| [Becoming.Representation.rate_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L397) | 397 |
+| [Becoming.Representation.pow_rate_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L401) | 401 |
+| [Becoming.Representation.unbounded_of_one_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L407) | 407 |
+| [Becoming.Representation.vanishes_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L413) | 413 |
+| [Becoming.Representation.rate_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L446) | 446 |
+| [Becoming.Representation.webCarried_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L461) | 461 |
+| [Becoming.Representation.web_polynomial_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L472) | 472 |
+| [Becoming.Representation.every_vanishes_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L504) | 504 |
+| [Becoming.Representation.dampedWeb_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L531) | 531 |
+| [Becoming.Representation.dampedWeb_vanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L550) | 550 |
+| [Becoming.Representation.rate_pow_le_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L577) | 577 |
+| [Becoming.Representation.dampedWeb_unbounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L586) | 586 |
+| [Becoming.Representation.rate_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L618) | 618 |
+| [Becoming.Representation.rate_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L622) | 622 |
+| [Becoming.Representation.subexponential](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L632) | 632 |
+| [Becoming.Representation.rate_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L644) | 644 |
+| [Becoming.Representation.shear_pow_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L653) | 653 |
+| [Becoming.Representation.shear_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L659) | 659 |
+| [Becoming.Representation.expected_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L685) | 685 |
+| [Becoming.Representation.RandomEnd.rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L699) | 699 |
+| [Becoming.Representation.RandomEnd.summable_weighted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L705) | 705 |
+| [Becoming.Representation.RandomEnd.expected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L715) | 715 |
+| [Becoming.Representation.RandomEnd.rest_not_in_expectation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L727) | 727 |
 
 Definitions and types:
 
@@ -2601,12 +2583,89 @@ Definitions and types:
 - `def` [Becoming.Representation.Oscillation.course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L161) (L161)
 - `def` [Becoming.Representation.carried](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L290) (L290)
 - `def` [Becoming.Representation.Polynomial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L295) (L295)
-- `def` [Becoming.Representation.rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L390) (L390)
-- `def` [Becoming.Representation.webCarried](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L454) (L454)
-- `def` [Becoming.Representation.dampedWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L523) (L523)
-- `def` [Becoming.Representation.shear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L650) (L650)
-- `def` [Becoming.Representation.RandomEnd.level](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L695) (L695)
-- `def` [Becoming.Representation.RandomEnd.weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L702) (L702)
+- `def` [Becoming.Representation.rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L391) (L391)
+- `def` [Becoming.Representation.webCarried](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L455) (L455)
+- `def` [Becoming.Representation.dampedWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L524) (L524)
+- `def` [Becoming.Representation.shear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L651) (L651)
+- `def` [Becoming.Representation.RandomEnd.level](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L696) (L696)
+- `def` [Becoming.Representation.RandomEnd.weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L703) (L703)
+
+</details>
+
+<a id="module-3782cd3dfeeb"></a>
+
+<details>
+<summary>Perron.lean — 58 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean) · [Theory](../../chapters/08-METHOD.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean`
+
+Imports: `Representation`, `OperationalSpace.WillemsDissipative`, `Mathlib.Topology.Algebra.Module.FiniteDimension`, `Mathlib.LinearAlgebra.Matrix.ToLin`, `Mathlib.Analysis.Normed.Operator.NormedSpace`, `Mathlib.Analysis.Convex.StdSimplex`, `Mathlib.LinearAlgebra.Matrix.Notation`, `Mathlib.Tactic.FinCases`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.Representation.Perron.step_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L91) | 91 |
+| [Becoming.Representation.Perron.step_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L94) | 94 |
+| [Becoming.Representation.Perron.step_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L98) | 98 |
+| [Becoming.Representation.Perron.step_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L101) | 101 |
+| [Becoming.Representation.Perron.step_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L107) | 107 |
+| [Becoming.Representation.Perron.mulVec_nonneg'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L118) | 118 |
+| [Becoming.Representation.Perron.mulVec_mono'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L123) | 123 |
+| [Becoming.Representation.Perron.pow_entry_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L127) | 127 |
+| [Becoming.Representation.Perron.pow_mulVec_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L139) | 139 |
+| [Becoming.Representation.Perron.pow_mulVec_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L155) | 155 |
+| [Becoming.Representation.Perron.pow_mulVec_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L172) | 172 |
+| [Becoming.Representation.Perron.norm_step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L182) | 182 |
+| [Becoming.Representation.Perron.one_div_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L210) | 210 |
+| [Becoming.Representation.Perron.rate_le_of_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L214) | 214 |
+| [Becoming.Representation.Perron.le_rate_of_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L248) | 248 |
+| [Becoming.Representation.Perron.rate_between](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L280) | 280 |
+| [Becoming.Representation.Perron.rate_rowsum_between](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L288) | 288 |
+| [Becoming.Representation.Perron.eigen_le_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L302) | 302 |
+| [Becoming.Representation.Perron.rate_eq_of_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L307) | 307 |
+| [Becoming.Representation.Perron.vanishes_iff_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L315) | 315 |
+| [Becoming.Representation.Perron.runaway_of_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L321) | 321 |
+| [Becoming.Representation.Perron.rate_lt_one_iff_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L326) | 326 |
+| [Becoming.Representation.Perron.abs_entry_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L376) | 376 |
+| [Becoming.Representation.Perron.norm_step_le_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L387) | 387 |
+| [Becoming.Representation.Perron.norm_transpose_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L403) | 403 |
+| [Becoming.Representation.Perron.tendsto_transpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L413) | 413 |
+| [Becoming.Representation.Perron.rate_lt_one_iff_transpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L422) | 422 |
+| [Becoming.Representation.Perron.scale_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L428) | 428 |
+| [Becoming.Representation.Perron.lt_of_transpose_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L439) | 439 |
+| [Becoming.Representation.Perron.rate_transpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L446) | 446 |
+| [Becoming.Representation.Perron.norm_step_eq_ones](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L453) | 453 |
+| [Becoming.Representation.Perron.pow_entry_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L474) | 474 |
+| [Becoming.Representation.Perron.rate_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L487) | 487 |
+| [Becoming.Representation.Perron.rate_lt_one_iff_left_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L506) | 506 |
+| [Becoming.Representation.Perron.weighted_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L523) | 523 |
+| [Becoming.Representation.Perron.storage_of_left_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L544) | 544 |
+| [Becoming.Representation.Perron.falling_storage_of_rate_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L552) | 552 |
+| [Becoming.Representation.Perron.abs_rowsum_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L569) | 569 |
+| [Becoming.Representation.Perron.norm_step_le_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L592) | 592 |
+| [Becoming.Representation.Perron.norm_complex_mulVec_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L610) | 610 |
+| [Becoming.Representation.Perron.complex_pow_mulVec_eigen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L622) | 622 |
+| [Becoming.Representation.Perron.eigen_abs_le_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L633) | 633 |
+| [Becoming.Representation.Perron.rate_is_spectral_radius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L658) | 658 |
+| [Becoming.Representation.Perron.mulVec_pos_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L674) | 674 |
+| [Becoming.Representation.Perron.bound_of_simplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L687) | 687 |
+| [Becoming.Representation.Perron.exists_pos_eigen_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L702) | 702 |
+| [Becoming.Representation.Perron.pos_eigen_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L774) | 774 |
+| [Becoming.Representation.Perron.exists_pos_eigen_of_primitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L813) | 813 |
+| [Becoming.Representation.Perron.pos_eigen_unique_of_primitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L835) | 835 |
+| [Becoming.Representation.Perron.primitive_needs_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L847) | 847 |
+| [Becoming.Representation.Perron.primitive_needs_positive_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L859) | 859 |
+| [Becoming.Representation.Perron.primitive_rate_is_root](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L869) | 869 |
+| [Becoming.Representation.Perron.leslie_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L881) | 881 |
+| [Becoming.Representation.Perron.neumann_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L887) | 887 |
+| [Becoming.Representation.Perron.golden_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L893) | 893 |
+
+Definitions and types:
+
+- `def` [Becoming.Representation.Perron.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L87) (L87)
+- `abbrev` [Becoming.Representation.Perron.Profiles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L520) (L520)
+- `def` [Becoming.Representation.Perron.linearComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean#L533) (L533)
 
 </details>
 
@@ -3086,6 +3145,37 @@ Imports: `UniversalKernel.Base`
 Definitions and types:
 
 - `abbrev` [UniversalKernel.ContractiveTube.tubeSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/UniversalLaws.lean#L69) (L69)
+
+</details>
+
+<a id="module-daa761f686b4"></a>
+
+<details>
+<summary>FoldBifurcation.lean — 15 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean`
+
+Imports: `SlowingDown`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.FoldBifurcation.foldStep_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L45) | 45 |
+| [Becoming.FoldBifurcation.foldStep_hasDerivAt_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L48) | 48 |
+| [Becoming.FoldBifurcation.foldStep_rest_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L58) | 58 |
+| [Becoming.FoldBifurcation.fold_no_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L71) | 71 |
+| [Becoming.FoldBifurcation.fold_two_rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L77) | 77 |
+| [Becoming.FoldBifurcation.fold_node_multiplier_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L98) | 98 |
+| [Becoming.FoldBifurcation.fold_rests_stability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L111) | 111 |
+| [Becoming.FoldBifurcation.foldStep_sub_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L132) | 132 |
+| [Becoming.FoldBifurcation.foldStep_add_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L139) | 139 |
+| [Becoming.FoldBifurcation.fold_node_draws_closer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L149) | 149 |
+| [Becoming.FoldBifurcation.fold_node_step_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L164) | 164 |
+| [Becoming.FoldBifurcation.fold_node_attracts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L182) | 182 |
+| [Becoming.FoldBifurcation.fold_saddle_pushes_away](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L233) | 233 |
+| [Becoming.FoldBifurcation.fold_bottleneck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L249) | 249 |
+| [Becoming.FoldBifurcation.fold_bottleneck_exits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean#L285) | 285 |
 
 </details>
 

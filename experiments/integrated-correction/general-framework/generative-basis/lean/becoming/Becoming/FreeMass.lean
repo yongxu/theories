@@ -5,7 +5,8 @@ import Becoming.FinerTraces
 
 /-!
 # What an independent sample leaves unread
-AI-written (row PL, 29 November 2026).
+AI-written (row PL, 29 November 2026; `half_given_blind` and its two helpers by row MP,
+30 November 2026).
 
 The record fixes a lumped fit at the lumps it reaches. In the full Boolean lumped
 class, a fit can miss on every unread lump at once. This identifies the largest
@@ -32,8 +33,10 @@ error compatible with the record and gives its exact mean under independent draw
   when later draws copy the first. Good (1953) credited Turing for the estimator.
 * With independent fair lump labels, the mean mass of misses on unread lumps is
   half the mean unread mass. `record_half` fixes the raw record, `fair_unread_error`
-  averages over independent draws and coins, and `unread_bit` calls
-  `UnseenOnAverage.fair_half` on the queried lump. `shared_label_example`
+  averages over independent draws and coins, and `record_half` calls `unread_bit` at the
+  queried lump. `unread_bit` is a case of `half_given_blind`: at a listed key, an event
+  that takes the same value on tables agreeing off that key holds with each label on
+  exactly half of its tables. `shared_label_example`
   gives zero misses when two lumps share one fair label. The no-free-lunch
   lineage is Wolpert (1996) and Schaffer (1994).
 * `shattering_wall` fixes one realizable target on 2m distinct shattered questions.
@@ -284,41 +287,60 @@ theorem tables_length (ks : List K) : (labelTables ks).length = 2 ^ ks.length :=
   | cons k ks ih =>
     rw [← total_ones, tables_cons, total_const, ih, List.length_cons, Nat.pow_succ]
 
-/-- Every guess invariant under changes at k misses half the label tables
-at k. At the branch assigning k, the two children are the paired completions. -/
-theorem unread_bit (ks : List K) (k : K) (listed : k ∈ ks) (g : (K → Bool) → Bool)
-    (blind : ∀ h h', (∀ i, i ≠ k → h i = h' i) → g h = g h') :
-    2 * total (labelTables ks) (fun h => (g h != h k).toNat) = 2 ^ ks.length := by
-  induction ks generalizing g with
+/-- Blindness at `k` gives the other form of "does not read `k`": setting the label at `k`
+does not change `E`. -/
+theorem unread_of_blind {k : K} {E : (K → Bool) → Bool}
+    (blind : ∀ h h', (∀ i, i ≠ k → h i = h' i) → E h = E h') :
+    ∀ h b, E (setLabel h k b) = E h :=
+  fun h b => blind (setLabel h k b) h fun _ ne => if_neg ne
+
+/-- **At the first listed key, the setLabel form suffices.** Let `E` satisfy
+`∀ h b, E (setLabel h k b) = E h`. For either label `b`, twice the number of tables of
+`labelTables (k :: js)` with `E` and label `b` at `k` is the number of tables with `E`.
+No extensionality is needed: these tables are `setLabel h k true` and `setLabel h k false`, to
+which the premise applies. `half_given_blind` calls this at its first listed key. -/
+theorem half_given_unread_head (k : K) (js : List K) (E : (K → Bool) → Bool)
+    (unread : ∀ h b, E (setLabel h k b) = E h) (b : Bool) :
+    2 * total (labelTables (k :: js)) (fun h => (E h && (h k == b)).toNat) =
+      total (labelTables (k :: js)) (fun h => (E h).toNat) := by
+  have both (h : K → Bool) : E (setLabel h k true) = E (setLabel h k false) :=
+    (unread h true).trans (unread h false).symm
+  have pair (h : K → Bool) :
+      (E (setLabel h k true) && (setLabel h k true k == b)).toNat +
+          (E (setLabel h k false) && (setLabel h k false k == b)).toNat =
+        (E (setLabel h k false)).toNat := by
+    rw [both h, show setLabel h k true k = true from if_pos rfl,
+      show setLabel h k false k = false from if_pos rfl]
+    cases E (setLabel h k false) <;> cases b <;> rfl
+  have whole (h : K → Bool) :
+      (E (setLabel h k true)).toNat + (E (setLabel h k false)).toNat =
+        2 * (E (setLabel h k false)).toNat := by
+    rw [both h, Nat.two_mul]
+  rw [tables_cons, tables_cons, total_congr pair, total_congr whole, total_mul]
+
+/-- **Half the tables with a blind event carry each label at an unread key.** Let `k` be
+listed in `ks`, and let `E` take the same value on any two tables that agree off `k`. For
+either label `b`, twice the number of tables of `labelTables ks` with `E` and label `b` at `k`
+is the number of tables with `E`. -/
+theorem half_given_blind (ks : List K) (k : K) (listed : k ∈ ks) (E : (K → Bool) → Bool)
+    (blind : ∀ h h', (∀ i, i ≠ k → h i = h' i) → E h = E h') (b : Bool) :
+    2 * total (labelTables ks) (fun h => (E h && (h k == b)).toNat) =
+      total (labelTables ks) (fun h => (E h).toNat) := by
+  induction ks generalizing E with
   | nil => cases listed
   | cons j js ih =>
     cases decEq k j with
     | isTrue same =>
       subst j
-      let ts := labelTables js
-      let guess := fun h : K → Bool => g (setLabel h k false)
-      have paired : total (labelTables (k :: js)) (fun h => (g h != h k).toNat) =
-          UnseenOnAverage.missWeight ts (fun _ => 1) 1 1 (fun h => some (guess h)) := by
-        change total ((openSteps ts [true, false]).map _) _ = _
-        rw [total_map]
-        unfold UnseenOnAverage.missWeight UnseenOnAverage.completionMass
-        rw [mass_eq_total]
-        apply total_congr _ (openSteps ts [true, false])
-        intro ⟨h, b⟩
-        have both : g (setLabel h k b) = guess h :=
-          blind _ _ fun i ne => (if_neg ne).trans (if_neg ne).symm
-        change (g (setLabel h k b) != setLabel h k b k).toNat =
-          if decide (Misses (some (guess h)) b) then 1 * (bif b then 1 else 1) else 0
-        rw [both, show setLabel h k b k = b from if_pos rfl]
-        cases b <;> cases guess h <;> rfl
-      rw [paired, UnseenOnAverage.fair_half, UnseenOnAverage.whole_completions,
-        total_ones, tables_length, List.length_cons, Nat.pow_succ]
+      exact half_given_unread_head k js E (unread_of_blind blind) b
     | isFalse ne =>
       have mem : k ∈ js := (mem_cons_cases listed).resolve_left ne
-      have child (b : Bool) : 2 * total (labelTables js)
-          (fun h => (g (setLabel h j b) != setLabel h j b k).toNat) = 2 ^ js.length := by
-        rw [total_congr (fun h => congrArg (fun v => (g (setLabel h j b) != v).toNat)
-          (show setLabel h j b k = h k from if_neg ne)) (labelTables js)]
+      have child (c : Bool) :
+          2 * total (labelTables js)
+              (fun h => (E (setLabel h j c) && (setLabel h j c k == b)).toNat) =
+            total (labelTables js) (fun h => (E (setLabel h j c)).toNat) := by
+        rw [total_congr (fun h => congrArg (fun v => (E (setLabel h j c) && (v == b)).toNat)
+          (show setLabel h j c k = h k from if_neg ne)) (labelTables js)]
         apply ih mem
         intro h h' agree
         apply blind
@@ -327,7 +349,24 @@ theorem unread_bit (ks : List K) (k : K) (listed : k ∈ ks) (g : (K → Bool) �
         cases decEq i j with
         | isTrue eq => rw [if_pos eq, if_pos eq]
         | isFalse diff => rw [if_neg diff, if_neg diff, agree i other]
-      rw [tables_cons, total_add, Nat.mul_add, child true, child false, List.length_cons, Nat.pow_succ, Nat.mul_two]
+      rw [tables_cons, tables_cons, total_add, total_add, Nat.mul_add, child true, child false]
+
+/-- Every guess invariant under changes at k misses half the label tables
+at k. It is the case of `half_given_blind` at the events `g` and `!g`: the misses are the
+tables where `g` holds with label `false` at `k`, and those where `!g` holds with `true`. -/
+theorem unread_bit (ks : List K) (k : K) (listed : k ∈ ks) (g : (K → Bool) → Bool)
+    (blind : ∀ h h', (∀ i, i ≠ k → h i = h' i) → g h = g h') :
+    2 * total (labelTables ks) (fun h => (g h != h k).toNat) = 2 ^ ks.length := by
+  have split (h : K → Bool) : (g h != h k).toNat =
+      (g h && (h k == false)).toNat + ((!g h) && (h k == true)).toNat := by
+    cases g h <;> cases h k <;> rfl
+  have flipped : ∀ h h', (∀ i, i ≠ k → h i = h' i) → (!g h) = (!g h') :=
+    fun h h' agree => congrArg (fun v => !v) (blind h h' agree)
+  have one (h : K → Bool) : (g h).toNat + (!g h).toNat = 1 := by
+    cases g h <;> rfl
+  rw [total_congr split, total_add, Nat.mul_add, half_given_blind ks k listed g blind false,
+    half_given_blind ks k listed (fun h => !g h) flipped true, ← total_add, total_congr one,
+    total_ones, tables_length]
 
 end Labels
 

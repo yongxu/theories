@@ -1,0 +1,134 @@
+{
+ "lane": "open-games",
+ "read": "Frozen brief: BRIEF.md, FREEZE.md, LANES.md (the open-games line), lanes/open-games/SCOUT.json and CRITIC.json, all read in full. Lane files: overlay/Becoming/OpenGames.lean, OpenGamesOneShot.lean and PerfectInTurn.lean, every declaration and docstring; build-OpenGames.json, build-OpenGamesOneShot.json, build-PerfectInTurn.json; lister/Lister.lean and lister/lister-out.txt. The sha256 of all three files matches the report, and each build is newer than its file's last edit. Stock opened (L/becoming/Becoming): HeldForReading.lean 260-330 (BestAt, bestOf, bestOf_best); Kernel/Modal.lean 100-210 (factorizing_cert_iff_closed, agree_refutes_closed_cert, ContextEq, ExactSummary, exactSummary_iff_fibers); EndogenousOrder.lean 2470-2500 (PureNash, sym_pureNash_iff_mutualBest) and every PureNash use (all have one menu for both choosers); RoutesToC.lean 530-610 (MutualBest, Restraint.ownScore/wide/wide_best_iff); Optimum.lean 485-510 (module doc) and 8130-8510 (InTurn pass/next/drawn/later/Revises/Perfect/floors_perfect/bestUpTo/bestUpTo_le/bestUpTo_max/best_from/revise/revise_revises/revised/revised_leaves/revised_at_floors); PremiseRecognition.lean 360-375 (mem_false_true); EventualWideningInstances.lean :432/:700 (listed); DoubleKernel.lean StrictDoubleCat. Also constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean: the namespace ConstructiveSynthesis.APS and the names one_shot_deviation_principle (:586, read), static_nash_in_selfGenSet, coop_grim_trigger_coalition2_step and coop_in_selfGenSet_of_threshold. stmts.jsonl was searched by shape: [false, true], bestUpTo, pass rules, later G, revised G, Perfect G low, ¬ MutualBest, ¬ PureNash, ¬ ∃ x y, ∃ rules … Perfect, Perfect … ↔, BestAt, bestOf, ∃ σ. A grep -rIl over landed .lean under L (with .lake excluded) for coplay, subgame, backward induction, Pennies, one-shot deviation and selection function found only Optimum.lean's module doc and APSSelfGeneration. The equilibria lane folder holds only SCOUT and CRITIC so far, with no Lean. No Lean was built or run.",
+ "findings": [
+  {
+   "id": "F1",
+   "theorem": "Becoming.Optimum.InTurn.perfect_exists",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "True as stated. But its only premise, floors (∀ d t a, low d t a ≤ a), is also necessary: Perfect's first conjunct gives low d t a ≤ rules d t a ≤ a at every d t a, so any perfect profile yields floors in one Nat.le_trans. So the existence theorem is exactly an iff, and only one direction is stated. This is the lane's flagship existence, and the brief's 'premise is needed' witness is missing.",
+   "end_form": "theorem perfect_exists_iff : (∃ rules, Perfect G low rules k N) ↔ ∀ d t a, low d t a ≤ a := ⟨fun ⟨_, p⟩ d t a => Nat.le_trans (p.1 d t a).1 (p.1 d t a).2, fun floors => perfect_exists floors⟩"
+  },
+  {
+   "id": "F2",
+   "theorem": "Becoming.Optimum.InTurn.revised_perfect",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "Proved, and sound: it calls revise_revises, settles_from_end and later_congr, from any start with only floors. It stops at one round, N*k+1, and at 'some perfect profile'. The settling argument gives more, with the same lemmas (revise_congr and the rank induction of settles_step). (a) Every round m ≥ N*k+1 is perfect, and so is round N*k whenever 0 < m or start meets floors. (b) Coordinates with d<k, t<N read only such coordinates. The rank-0 coordinate (k-1, N-1) reads nothing. So revised start m and revised start' m agree on every coordinate of rank < m, for all starts: revision from every start reaches one and the same profile, the backward-induction profile. That is the general form of the stock's revised_at_floors ('revising from any profile comes to the floor profile'). With floors_perfect, and the fact that bestUpTo keeps the first maximum (so revise fixes low wherever low is perfect), the first conjunct of revised_at_floors becomes a case, under the bound N*k instead of p*N and without its starts premise. The stock's p*N bound is the better one where k > p, so this is a case only up to the round bound. State it, at least as the start-independence lemma.",
+   "end_form": "theorem revised_forgets_start (start start' : Nat → Nat → Nat → Nat) : ∀ m d t a, t < N → d < k → (N - 1 - t) * k + (k - 1 - d) < m → revised G low k N start m d t a = revised G low k N start' m d t a; and revised_perfect stated ∀ m, N * k + 1 ≤ m → Perfect G low (revised G low k N start m) k N"
+  },
+  {
+   "id": "F3",
+   "theorem": "Becoming.Optimum.InTurn.perfect_resists_rule_change",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "True as stated, checked by hand. It uses pass_split and pass_congr, then the IH, then perfect.2, and gives the sufficiency half of a one-shot deviation principle (one-step check implies no whole-rule deviation gains), only from step-start nodes (t, level z). The docstring goes further: 'It is what licenses reading Perfect as subgame perfection.' That reading needs both directions, at every node where drawer d is given an amount a at step t, and those nodes include amounts that pass rules t 0 d z never reaches. Both directions are in reach with lemmas already in the file. Forward: later G dev k d j t b ≤ later G rules k d j t b by this theorem at t+1, then Perfect. Converse: a one-point dev (rules except dev d t a = b), with later_congr showing later G dev = later G rules. Until the converse is proved, the 'licenses' sentence is a reading, not a statement.",
+   "end_form": "theorem perfect_iff_no_rule_change (leaves : ∀ d t a, low d t a ≤ rules d t a ∧ rules d t a ≤ a) : Perfect G low rules k N ↔ ∀ d, d < k → ∀ dev, (∀ e, e ≠ d → ∀ t a, dev e t a = rules e t a) → (∀ t a, low d t a ≤ dev d t a ∧ dev d t a ≤ a) → ∀ t j a, t + j + 1 = N → a - dev d t a + later G dev k d j t (dev d t a) ≤ a - rules d t a + later G rules k d j t (rules d t a)"
+  },
+  {
+   "id": "F4",
+   "theorem": "Becoming.OpenGames.seqPerfect_selection / Pennies.seq_needs_uniform",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "For the perfect wiring, the uniformity premise on H is exactly necessary, not only sufficient. (seqPerfect G H).Equil x k p contains ∀ y, H.Equil y k p.2. So where G is pointwise solvable, a perfect composite exists at (x,k) iff H has one strategy at equilibrium at every history for k. With blind_not_uniform this gives directly that seqPerfect first blindAfter has no equilibrium. Separately, seq_needs_uniform refutes the universal with ∃-form premises. That is the weaker negation, since Selection implies the ∃ form. The witness, built through blindAfter_selection, supports the stronger negation with Type-valued Selection premises (conclusion in ∃ form).",
+   "end_form": "theorem seqPerfect_exists_iff (sG : Selection G) : (∃ p, (seqPerfect G H).Equil x k p) ↔ ∃ τ, ∀ y, H.Equil y k τ; and seq_needs_uniform with premises Selection G → Selection H"
+  },
+  {
+   "id": "F5",
+   "theorem": "Becoming.OpenGames.par_decisions_equil_iff_pureNash",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The bridge is correct: both par conjuncts unfold to PureNash's third and fourth conjuncts by defeq, with lists converting the menus. But oneShot gives both decisions the same list, so the bridge covers only PureNash r₁ r₂ menu menu. EndogenousOrder.PureNash takes two menus menu₁ menu₂. Every stock use found is diagonal, so the join covers the stock's uses. Still, the module sentence 'So the stock's PureNash … is the case of parallel wiring of decisions' holds only with one menu for both choosers. The two-list generalization is a definitional change.",
+   "end_form": "oneShot₂ (a₁ : A) (as₁ : List A) (a₂ : A) (as₂ : List A) := par (decision Prod.fst (fun _ => a₁) (fun _ => as₁)) (decision Prod.snd (fun _ => a₂) (fun _ => as₂)), with (lists₁ : ∀ z, menu₁ z = true ↔ z ∈ a₁ :: as₁) (lists₂ …) ⊢ … ↔ PureNash r₁ r₂ menu₁ menu₂ (p.1 ()) (p.2 ()); or narrow the module sentence to 'one menu for both'"
+  },
+  {
+   "id": "F6",
+   "theorem": "Becoming.OpenGames.mem_false_true; Becoming.OpenGames.wide_lists / all_lists",
+   "kind": "already-in-stock",
+   "severity": "low",
+   "detail": "mem_false_true restates Becoming.PremiseRecognition.mem_false_true (b : Bool) : b ∈ [false, true], same name and same proof (also EventualWideningInstances.listed, twice). OpenGames does not import PremiseRecognition, so the local copy may be kept to spare the import, but the docstring should point to it (FREEZE rule 4). wide_lists and all_lists are one statement: Weighting.Restraint.wide is fun _ => true, so all_lists is wide_lists by defeq.",
+   "end_form": "Point to PremiseRecognition.mem_false_true (or import it if already in the closure); keep one of wide_lists/all_lists"
+  },
+  {
+   "id": "F7",
+   "theorem": "Becoming.OpenGames: seqPerfect_uniform, seq_selection, seqPerfect_equil_imp_seq, seq_assoc_iff, seqPerfect_assoc_iff, PITerm.perfect_exists; Entry.no_closed_cert, Entry.no_play_certificate",
+   "kind": "trivial-or-repacking",
+   "severity": "low",
+   "detail": "The P1 composition laws are definitional. Each is an And re-pairing or a subtype projection. PITerm.perfect_exists is ⟨(t.select k).1, (t.select k).2⟩, and its content is the recursion in PITerm.select. The assoc lemmas only re-associate. Entry.no_closed_cert is (Kernel.Modal.agree_refutes_closed_cert …).2.2 with the Entry witnesses, and no_play_certificate is exactSummary_iff_fibers instantiated. Their content is nash_not_read_off_play and perfect_not_read_off_play. The critic asked for them, but LANES.md put P4 into a docstring; a joiner may fold them. The real joins are bestOf_best (decision_uniform, blindAfter_selection), the kernel bus, wide_best_iff and par_none (OneShot), and revise_revises (PerfectInTurn). The lister confirms each call.",
+   "end_form": ""
+  },
+  {
+   "id": "F8",
+   "theorem": "Becoming.OpenGames.Pennies.wiring_decides_existence (first conjunct); Entry.selected_enters; frozen tests (2) and (5)",
+   "kind": "test-met-by-construction",
+   "severity": "low",
+   "detail": "The first conjunct of wiring_decides_existence is ((seqPerfect_uniform firstSel seesSel) closeSeq).2, the selection's own proof, so test (2) rests on par_none alone. selected_enters is rfl, a computation, and it also follows from perfect_iff. Test (5), seqPerfect_assoc_iff, cannot fail. The implementer says all three; none is counted as evidence here. Tests (1), (3), (4 as amended), (6)/(8) and (7) are real. (4) requires the call to wide_best_iff, which does the Bool case work; sym_pureNash_iff_mutualBest is Iff.rfl.",
+   "end_form": ""
+  },
+  {
+   "id": "F9",
+   "theorem": "Becoming.OpenGames module docstring (DoubleKernel sentence)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "'open games compose only up to re-bracketing of strategy types, so they are no strict double category (DoubleKernel)' is told as fact. Nothing proves it, and in Lean the equality of the types (A × B) × C and A × (B × C) is neither provable nor refutable in general. OpenGame also lives in Type 1, while StrictDoubleCat's H is a Type, so 'not an instance in this encoding' is the honest wording.",
+   "end_form": "'In this encoding seq is associative only up to re-bracketing (seq_assoc_iff), so OpenGame is not given as a DoubleKernel.StrictDoubleCat instance; no theorem says it cannot be one.'"
+  },
+  {
+   "id": "F10",
+   "theorem": "Becoming.Optimum.InTurn.later_congr / later_congr_needs_drawer",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The critic's frozen later_congr, without d < k, is false. The Lean counterexample is right: with k=0, d=0, N=2, t=0, j=1, G=id-like, rules=0, rules'=id and b=1, later is 1 against 0. The form with d < k is proved, and every use meets it, so FREEZE rule 6 was followed. The exact boundary is only remarked: for fixed (k, d, j), the universal statement holds iff d < k ∨ j = 0. This has little value, since d ≥ k is a drawer that does not exist; it is recorded for completeness.",
+   "end_form": "(∀ G rules rules' N t, t + j + 1 = N → agree → ∀ b, later … = later …) ↔ d < k ∨ j = 0"
+  }
+ ],
+ "sound": [
+  "Becoming.OpenGames.decision_uniform (calls HeldForReading.bestOf_best; BestAt reads the policy only at x)",
+  "Becoming.OpenGames.seqPerfect_uniform",
+  "Becoming.OpenGames.seqPerfect_selection",
+  "Becoming.OpenGames.seqPerfect_equil_imp_seq",
+  "Becoming.OpenGames.seq_selection",
+  "Becoming.OpenGames.seq_assoc_iff (defeq And re-association checked)",
+  "Becoming.OpenGames.seqPerfect_assoc_iff (inhabitant G.play σ x)",
+  "Becoming.OpenGames.blindAfter_selection (calls bestOf_best)",
+  "Becoming.OpenGames.PITerm.select",
+  "Becoming.OpenGames.PITerm.perfect_exists (one shared outcome O forced by the andThen typing; each decision its own utility)",
+  "Becoming.OpenGames.Entry.threat_nash (hand-evaluated: 1≥0 for first; 3≥2 after stay-out)",
+  "Becoming.OpenGames.Entry.threat_not_perfect (0 against 1 after entry)",
+  "Becoming.OpenGames.Entry.yield_after_entry / yield_after_out / enter_first / enter_best / yield_best",
+  "Becoming.OpenGames.Entry.perfect_iff",
+  "Becoming.OpenGames.Entry.threat_play_unperfect",
+  "Becoming.OpenGames.Entry.nash_not_read_off_play",
+  "Becoming.OpenGames.Entry.perfect_not_read_off_play",
+  "Becoming.OpenGames.Entry.no_closed_cert (calls Kernel.Modal.agree_refutes_closed_cert)",
+  "Becoming.OpenGames.Entry.no_play_certificate (calls Kernel.Modal.exactSummary_iff_fibers)",
+  "Becoming.OpenGames.Entry.selected_enters",
+  "Becoming.OpenGames.Pennies.no_mutual_best (all four cases checked)",
+  "Becoming.OpenGames.Pennies.par_none (par continuations unfold to the matcher/differ values)",
+  "Becoming.OpenGames.Pennies.wiring_decides_existence",
+  "Becoming.OpenGames.Pennies.par_does_not_keep_selection",
+  "Becoming.OpenGames.Pennies.blind_not_uniform",
+  "Becoming.OpenGames.Pennies.seq_blind_none",
+  "Becoming.OpenGames.Pennies.seq_needs_uniform",
+  "Becoming.OpenGames.par_decisions_equil_iff_pureNash",
+  "Becoming.OpenGames.par_restraint_iff (calls sym_pureNash_iff_mutualBest and Weighting.Restraint.wide_best_iff)",
+  "Becoming.OpenGames.pennies_no_pureNash (calls Pennies.par_none through the bridge)",
+  "Becoming.OpenGames.wide_lists / all_lists",
+  "Becoming.Optimum.InTurn.bestUpTo_congr",
+  "Becoming.Optimum.InTurn.pass_congr",
+  "Becoming.Optimum.InTurn.drawn_congr",
+  "Becoming.Optimum.InTurn.later_congr (with d < k)",
+  "Becoming.Optimum.InTurn.later_congr_needs_drawer",
+  "Becoming.Optimum.InTurn.revise_congr",
+  "Becoming.Optimum.InTurn.settles_step (induction on e checked: the t<t' case by after, the same-step d<d' case by IH with k ≤ d'+e)",
+  "Becoming.Optimum.InTurn.settles_from_end",
+  "Becoming.Optimum.InTurn.revised_settles (critic's rank form)",
+  "Becoming.Optimum.InTurn.revised_perfect (calls revise_revises; later_congr transfers Revises to Perfect)",
+  "Becoming.Optimum.InTurn.perfect_exists",
+  "Becoming.Optimum.InTurn.pass_add",
+  "Becoming.Optimum.InTurn.pass_split",
+  "Becoming.Optimum.InTurn.perfect_resists_rule_change"
+ ],
+ "summary": "I read the code without building or running Lean. All 45 statements are true as stated, and their proofs hold up when worked through by hand; I reproduced every witness evaluation in the Entry and Pennies games.\n\nEvery call the implementer claims to make by proof term is in the proof text, and the lister output agrees: bestOf_best, agree_refutes_closed_cert, exactSummary_iff_fibers, wide_best_iff, par_none through the bridge, and revise_revises. seq and par match the deterministic Ghani–Hedges–Winschel–Zahn forms. The docstrings disclose that seqPerfect checks the later game at every history of its input type. The critic's later_congr without d < k is false, and the Lean counterexample is right; the amended form is proved and every use meets it. File hashes match the report, and each build is newer than its file's last edit.\n\nMain findings, all stops-short. (F1) InTurn.perfect_exists should be an iff with floors, because Perfect's first conjunct already forces low ≤ rules ≤ a; the converse takes one line. (F2) revised_perfect stops at one round and at \"some perfect profile\". The same settling lemmas give that revision from every start reaches one and the same profile, and that every later round is perfect. That is the general form of the stock's revised_at_floors, which becomes a case of it up to the round bound. (F3) perfect_resists_rule_change proves only the sufficiency half of a one-shot deviation principle, from step-start subgames. The node-form iff is within reach. Until it is proved, the docstring's \"licenses reading Perfect as subgame perfection\" is a reading, not a statement.\n\nLow findings. seqPerfect existence is an iff with the later part's uniform solvability. seq_needs_uniform proves a weaker negation than its witness supports. The PureNash bridge covers one shared menu only, though every stock use found has one menu. mem_false_true restates PremiseRecognition.mem_false_true, and wide_lists and all_lists are one statement. P1's composition laws are definitional, and the two kernel-instance Entry theorems are re-packings of kernel theorems; LANES.md had put P4 into a docstring. Test (2)'s first conjunct, selected_enters and test (5) are met by construction; tests (1), (3), (4 as amended), (6)/(8) and (7) are real. The DoubleKernel sentence is stated as fact but is unproved.\n\nStock sweep. Not found in what was read: an earlier statement that a pure equilibrium does not exist (Optimum.TwoTakers.restrained_not_mutual refutes only one profile), or a general existence of a perfect profile. No Lean was built or run; build evidence is the implementer's scratch builds only."
+}

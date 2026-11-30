@@ -1,0 +1,86 @@
+{
+ "lane": "nofreesearch",
+ "read": "BRIEF.md (all), FREEZE.md, the nofreesearch line of LANES.md (and the other lane lines), and the NoFreeSearch, Conley and Kelly items of SCOUT.json and CRITIC.json (proposal, decision, amended_statement, test (e), test_verdict, missed_by_scout). I read all 587 lines of overlay/Becoming/NoFreeSearch.lean: every declaration, docstring and proof. From the stacked FreeMass.lean I read the header, setLabel, labelTables, tables_cons, tables_length, unread_bit, record_half and fair_unread_error. From UnseenOnAverage.lean I read the header, completionMass, missWeight, paired_misses, next_value, fair_half and independent_coins. I read build-NoFreeSearch.json. I checked the sha256 of the three stacked files against `git show 20b15e84d:…`, and all three match. I opened the statements of the stock lemmas the proofs call: ConditionalWeights.mass_single and mass_eq_total, Typicality.courses and mem_courses_iff, TypicalRuns.distinct_courses, Population.length_le_of_sub and total_congr_on, Loops.total_mul_const, and Prelude total_congr, total_eq_zero, nil_of_length_zero, add_sub_of_le and two_pow_pos. Flow has total_add, total_mul, total_swap and total_ones. I searched stmts.jsonl by shape: the agreement-off-k premise, `2 ^ (… length - …)`, values-seen equalities, labelTables/setLabel and unasked keys. I also grepped .claude/worktrees, tmp and experiments for half_given, values_uniform, NoFreeSearch and Macready. Nothing on main or on another row matches a search NFL, and nothing was found in what was read. No Lean was built or run.",
+ "findings": [
+  {
+   "id": "F1",
+   "theorem": "values_uniform / values_count (premise Fresh)",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "Fresh asks for freshness at every listed history shorter than ks, but the proof uses it only at histories `history next bs`. It is called at line 289 in values_count and at line 170 in history_listed. So the theorem holds under the weaker premise of freshness on reached histories, with a near-identical proof. The weaker premise is also the exact condition. Suppose a reached bs (length m < |ks|) leads the policy to an unlisted key. That key's label is false on every table of labelTables ks, which is a one-line induction on setLabel. Then `true :: bs` is shown on 0 tables, not 2^(|ks|-m-1) ≥ 1. If the policy instead asks a key it already asked, that label is fixed by bs, since run entries are (key, h key) and run h m = history bs. Then one extension again has count 0. With DecidableEq K both cases are decided, so the converse is constructive. The implementer's doubts name this weaker premise and say it was not attempted. revisit_wall and a missing wall for unlisted keys would become cases of the converse.",
+   "end_form": "theorem values_uniform_iff [DecidableEq K] (ks : List K) (next : List (K × Bool) → K) : (∀ m, m ≤ ks.length → ∀ bs : List Bool, bs.length = m → total (labelTables ks) (fun h => if (run next h m).map Prod.snd = bs then 1 else 0) = 2 ^ (ks.length - m)) ↔ ∀ bs : List Bool, bs.length < ks.length → next (history next bs) ∈ ks ∧ ¬ next (history next bs) ∈ (history next bs).map Prod.fst   (Fresh ks next implies the right side)"
+  },
+  {
+   "id": "F2",
+   "theorem": "values_uniform (report's change 2)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The report says dropping `Distinct ks` makes values_uniform 'strictly stronger'. It does not. With DecidableEq K, Fresh ks next already implies Distinct ks. If ks repeats a key, take as `past` its deduplicated keys, each with any Bool. That history is shorter than ks and all its keys are listed, yet no listed key is left unasked, so Fresh fails. The two statements are therefore equivalent. The docstring's own line ('its proof does not use one') is accurate. Only the report's 'strictly stronger' is wrong.",
+   "end_form": "Say 'equivalent: Fresh implies Distinct ks', or prove `fresh_distinct : Fresh ks next → Distinct ks` beside it."
+  },
+  {
+   "id": "F3",
+   "theorem": "revisit_wall (and the blindness premise of half_given_blind)",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "revisit_wall holds for every ks and a. To be a witness that the non-revisiting half of Fresh is needed, the policy must also meet the other half and m = 2 must be in range. The statement shows neither: it does not state a ∈ ks (so every query is listed) or 2 ≤ |ks|. No wall shows the listed-key half is needed, and none shows half_given_blind's blindness premise is needed. Example: E := (h k == true) at a listed k gives 2·2^(|ks|-1) ≠ 2^(|ks|-1). F1's converse would cover both halves of Fresh.",
+   "end_form": "revisit_wall (ks) (a) (listed : a ∈ ks) (two : 2 ≤ ks.length) : (∀ past, (fun _ => a) past ∈ ks) ∧ ¬ Fresh ks (fun _ => a) ∧ count[true,false] = 0 ∧ 0 < 2 ^ (ks.length - 2); plus blind_needed: k ∈ ks → 2 * total (labelTables ks) (fun h => ((h k == true) && (h k == true)).toNat) ≠ total (labelTables ks) (fun h => (h k == true).toNat)"
+  },
+  {
+   "id": "F4",
+   "theorem": "mixed_performance",
+   "kind": "trivial-or-repacking",
+   "severity": "low",
+   "detail": "The proof is performance_eq under total_congr_on and Loops.total_mul_const, which is linearity. The docstring presents it as treating stochastic policies. A stochastic policy is a coin drawn independently of the table, and its natural statement is over the joint (table, coin) ensemble. That is the product convention of UnseenOnAverage.independent_coins and FreeMass.trials. The statement gives only the coin-weighted sum of deterministic totals. True as stated; one total_swap / Routes.total_joinMap short of the stochastic-policy form.",
+   "end_form": "total (openSteps (labelTables ks) coins) (fun z => w z.2 * perf ((run (next z.2) z.1 m).map Prod.snd)) = total coins w * (2 ^ (ks.length - m) * total (Typicality.courses m) perf)"
+  },
+  {
+   "id": "F5",
+   "theorem": "unread_bit_from_half",
+   "kind": "join-not-by-proof-term",
+   "severity": "low",
+   "detail": "The statement matches FreeMass.unread_bit word for word, premise form included. Its proof calls half_given_blind twice (line 238-239), so that join is by proof term. The stock declaration FreeMass.unread_bit is a different matter. It and record_half, which calls it, still rest on their own proof through UnseenOnAverage.fair_half. So the docstring's 'the older theorem is its case' holds for the statement only, not for the declaration. The leaf now also holds a second copy of a stock statement. LANES asks for exactly this twin, and the report lists the fold as owed, so this is no defect now. After both land, unread_bit should be folded and the twin retired, so that it is said once.",
+   "end_form": "After landing: FreeMass.unread_bit := unread_bit_from_half's proof (or unread_bit moved below half_given_blind), and unread_bit_from_half removed."
+  },
+  {
+   "id": "F6",
+   "theorem": "uniform_on_three, half_on_three, dependence_wall (tests)",
+   "kind": "test-met-by-construction",
+   "severity": "low",
+   "detail": "uniform_on_three computes counts by rfl, without the proofs. Even so, values_uniform together with inOrder_fresh and adaptive_fresh implies every one of them. They check the definitions, for example that labelTables lists 8 pointwise-distinct tables. They do not check the theorem, which is the reading the critic accepted. half_on_three's first conjunct is an instance of half_given_blind, so it holds by construction, as the implementer says. Its computed counts 4 and 2 come from an event that reads one key, which is a weak check. A stronger one would use an event that reads two other keys, such as E := (h 0 != h 2) at k = 1, or a blindness wall (F3). In dependence_wall, conjunct 5 is a call of same_performance and holds by construction. Conjuncts 1–4 and the value 6 are real computations and are the actual wall.",
+   "end_form": ""
+  }
+ ],
+ "sound": [
+  "half_given_blind",
+  "unread_bit_from_half",
+  "unread_of_blind",
+  "blind_of_unread",
+  "half_given_unread",
+  "values_length",
+  "history_length",
+  "run_history",
+  "run_agree",
+  "values_stay",
+  "extend_indicator",
+  "history_listed",
+  "values_count",
+  "values_uniform",
+  "performance_eq",
+  "same_performance",
+  "mixed_performance",
+  "revisit_wall",
+  "mem_of_askedB",
+  "not_mem_of_askedB",
+  "firstNotIn_spec",
+  "ordered_fresh",
+  "three_distinct",
+  "swap_last",
+  "inOrder_fresh",
+  "adaptive_fresh",
+  "uniform_on_three",
+  "half_on_three",
+  "dependence_wall"
+ ],
+ "summary": "I found no false statement. All 29 theorems in /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/overlay/Becoming/NoFreeSearch.lean are true as stated, with every premise visible.\n\n**What I checked.** I traced each proof's logic step by step:\n- half_given_blind: the k = j split pairs the two completions. The k ≠ j case recurses with E pre-composed by setLabel j c.\n- values_count: the step goes extend_indicator, then half_given_blind at the fresh key next (history bs), then the induction hypothesis.\n- performance_eq: mass_single, then total_swap, then values_uniform.\n- ordered_fresh: via length_le_of_sub.\n\nEvery claimed call by proof term is in the text. half_given_blind is called by unread_bit_from_half (twice), values_count, half_given_unread and half_on_three. FreeMass.tables_cons, tables_length and the stock total lemmas are used as reported.\n\n**Stacking and stock.** The three stacked files match 20b15e84d byte for byte. No search NFL was found in stmts.jsonl, the worktrees or tmp, so the leaf is new. Stating blindness as agreement off k is the premise of FreeMass.unread_bit itself, which makes the twin's statement exactly unread_bit's. The setLabel form follows from it without funext (unread_of_blind). The converse is proved only from extensionality, and an inductive proof without funext gets stuck on swapping two setLabels. The implementer's doubt is honest.\n\n**Findings.**\n- **F1 (medium, stops short).** Fresh is required at every listed history, but the proof uses it only at reached histories `history next bs`. Freshness on reached histories is the exact condition: uniform values for all m ≤ |ks| hold if and only if, at every reached history, the policy asks a listed key it has not asked. The converse is constructive under DecidableEq. Unlisted keys read false, and a revisited key's value is fixed by bs.\n- **F2 (low).** The report says dropping Distinct makes values_uniform \"strictly stronger\". With DecidableEq, Fresh already implies Distinct, so the two are equivalent.\n- **F3 (low).** revisit_wall does not state a ∈ ks or 2 ≤ |ks|. No wall shows the listed-key premise or half_given_blind's blindness premise is needed.\n- **F4 (low).** mixed_performance is linearity of performance_eq. It is one swap short of the joint table–coin form.\n- **F5 (low).** The case relation to the stock FreeMass.unread_bit holds for its statement only until the fold. The report lists the fold as owed.\n- **F6 (low).** The rfl tests are computations the proved theorems already imply, so they check the definitions rather than the claims. Only the computed counts in half_on_three and dependence_wall are genuine checks."
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": 2,
+  "id": "fold-rests-and-passage",
+  "title": {
+    "en": "The fold step's two rests and the passage past them"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "statement": {
+    "en": "For the fold step x + h(m − x²) over the reals with h > 0, the rests are ±√m where m ≥ 0 and none where m < 0; where m > 0 and h√m < 1 runs near √m converge to it geometrically, and past the fold the run from √(−m) first falls below −√(−m) after more than 1/(h√(−m)) steps and by 2/(h√(−m)) + 1."
+  },
+  "laws": [
+    {
+      "en": "The fold step x + h (m − x²) has derivative 1 − 2 h x at every x.",
+      "declarations": [
+        "Becoming.FoldBifurcation.foldStep_eq",
+        "Becoming.FoldBifurcation.foldStep_hasDerivAt_at"
+      ]
+    },
+    {
+      "en": "For h ≠ 0, x is a rest exactly where x² = m: there is none for m < 0, and for m ≥ 0 the rests are √m and −√m, one rest at m = 0.",
+      "declarations": [
+        "Becoming.FoldBifurcation.foldStep_rest_iff",
+        "Becoming.FoldBifurcation.fold_no_rest",
+        "Becoming.FoldBifurcation.fold_two_rests"
+      ]
+    },
+    {
+      "en": "For h, m > 0, the multiplier 1 − 2 h √m at √m has absolute value below one exactly when h √m < 1; where also h √m < 1, √m and −√m are rests with derivatives 1 − 2 h √m and 1 + 2 h √m, the second above one.",
+      "declarations": [
+        "Becoming.FoldBifurcation.fold_node_multiplier_iff",
+        "Becoming.FoldBifurcation.fold_rests_stability"
+      ]
+    },
+    {
+      "en": "The step factors through each rest: f x − √m = (x − √m)(1 − h (x + √m)) and f x + √m = (x + √m)(1 − h (x − √m)), for m ≥ 0. So each x ≠ √m with 0 < h (x + √m) < 2 is strictly closer to √m after one step, and for h > 0 each x < √m other than −√m is strictly farther from −√m.",
+      "declarations": [
+        "Becoming.FoldBifurcation.foldStep_sub_sqrt",
+        "Becoming.FoldBifurcation.foldStep_add_sqrt",
+        "Becoming.FoldBifurcation.fold_node_draws_closer",
+        "Becoming.FoldBifurcation.fold_saddle_pushes_away"
+      ]
+    },
+    {
+      "en": "For h, m > 0 and h √m < 1, with c = (1 + |1 − 2 h √m|) / 2 < 1 and r = (1 − |1 − 2 h √m|) / (2 h) > 0, every run from within r of √m has |fⁿ x − √m| ≤ cⁿ |x − √m| at every n and converges to √m.",
+      "declarations": [
+        "Becoming.FoldBifurcation.fold_node_step_bound",
+        "Becoming.FoldBifurcation.fold_node_attracts"
+      ]
+    },
+    {
+      "en": "For h > 0 and m < 0, the run from √(−m) is at or above −√(−m) at every n with n · 2 h (−m) ≤ 2 √(−m), that is n ≤ 1 / (h √(−m)), and below it at some n ≤ 2 / (h √(−m)) + 1: on that window each step falls by at least h (−m) and at most 2 h (−m).",
+      "declarations": [
+        "Becoming.FoldBifurcation.fold_bottleneck",
+        "Becoming.FoldBifurcation.fold_bottleneck_exits"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Periphery: Mathlib reals, with Lean's standard axioms (propext, Classical.choice, Quot.sound)."
+    },
+    {
+      "en": "Discrete steps of one real variable under the normal form x + h (m − x²), a chosen model, with h the step length and m the margin; each law states the signs of h and m it takes."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "That the normal form is generic among smooth one-parameter families, or its unfolding versal: the fold is taken as a model.",
+      "kind": "scope"
+    },
+    {
+      "en": "A global basin of √m: convergence is shown from within the explicit radius r only.",
+      "kind": "scope"
+    },
+    {
+      "en": "That one step's push away from −√m keeps a run away from it for good, or sends it to √m.",
+      "kind": "scope"
+    },
+    {
+      "en": "Noise: the runs are noise-free, so they do not reach the stationary variance or lag-1 autocorrelation of the linearized step.",
+      "kind": "scope"
+    },
+    {
+      "en": "The passage time's constant, or the passage from starts other than √(−m): only the two bounds are shown.",
+      "kind": "scope"
+    },
+    {
+      "en": "A margin that moves from step to step, as in a fold ramped slowly, and the delay of tipping past it.",
+      "kind": "scope"
+    },
+    {
+      "en": "That a measured system follows the normal form near a break: recognizing it in data is not a theorem.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "A single-file compile under Lean 4.30.0-rc2 with the pinned Mathlib, through the queue, exits 0 with no messages, and axiom prints on a scratch copy show only propext, Classical.choice and Quot.sound for each of the 15 theorems. Two reads by models that did not write it read the file in full; the convergence laws were added after the second, and a confirming read found nothing unhandled. The warning package's build and receipt are bound at landing. Bound at landing to the package receipt `20261130T074538.974100Z`."
+  },
+  "next_delta": {
+    "en": "A basin of √m beyond the explicit radius, a bound on the linearization's error near the fold that carries the stationary statistics to the nonlinear runs, and the passage under a margin that moves."
+  },
+  "correspondence": {
+    "en": "The saddle-node (fold) bifurcation: a stable and an unstable fixed point approach as the parameter falls to its critical value, meet and vanish, and just past it a run lingers in a bottleneck whose passage time grows as the inverse square root of the distance past the fold (Guckenheimer and Holmes, Nonlinear Oscillations, Dynamical Systems and Bifurcations of Vector Fields, 1983; Strogatz, Nonlinear Dynamics and Chaos, 1994; Kuznetsov, Elements of Applied Bifurcation Theory, 1995, 2nd edition 1998). Here the map x + h (m − x²), the Euler step of x′ = m − x², is a chosen model: its rests and multipliers are exact, convergence near the node has an explicit rate and radius, and the passage from √(−m) to below −√(−m) is bounded below by 1/(h√(−m)) and above by 2/(h√(−m)) + 1, without its constant. Sources from the AI's knowledge; locators unverified."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean",
+  "aliases": [
+    "saddle-node normal form",
+    "the fold's bottleneck",
+    "Becoming.FoldBifurcation.fold_node_attracts",
+    "Becoming.FoldBifurcation.fold_bottleneck_exits"
+  ],
+  "dependencies": [
+    {
+      "id": "slowing-down-before-an-own-end",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The module reads SlowingDown.foldStep and calls SlowingDown.foldStep_rest for the rest √m. SlowingDown.foldStep_hasDerivAt, at √m, is the case of foldStep_hasDerivAt_at there, a reading until that law moves into SlowingDown."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "two-thresholds-on-the-draw-axis",
+      "detail": {
+        "en": "In whole numbers, two exact thresholds on the draw axis, a loop on a witness whose middle rest meets the held rest, and an exact passage across a plateau of giving, inverse in the fall per step; it is not joined to this normal form."
+      }
+    },
+    {
+      "id": "margin-of-a-regime",
+      "detail": {
+        "en": "The regime's time to break lies in a band inverse in the draw less the most given; that record states no fold of the regime over the reals, and this normal form is not joined to its whole-number point."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean",
+      "role": "proof",
+      "sha256": "fe3c4de30a6731178aa47f0f51bec87b1e9656d8b04a7a738e5b27c85fafba8c",
+      "declarations": [
+        "Becoming.FoldBifurcation.foldStep_eq",
+        "Becoming.FoldBifurcation.foldStep_hasDerivAt_at",
+        "Becoming.FoldBifurcation.foldStep_rest_iff",
+        "Becoming.FoldBifurcation.fold_no_rest",
+        "Becoming.FoldBifurcation.fold_two_rests",
+        "Becoming.FoldBifurcation.fold_node_multiplier_iff",
+        "Becoming.FoldBifurcation.fold_rests_stability",
+        "Becoming.FoldBifurcation.foldStep_sub_sqrt",
+        "Becoming.FoldBifurcation.foldStep_add_sqrt",
+        "Becoming.FoldBifurcation.fold_node_draws_closer",
+        "Becoming.FoldBifurcation.fold_node_step_bound",
+        "Becoming.FoldBifurcation.fold_node_attracts",
+        "Becoming.FoldBifurcation.fold_saddle_pushes_away",
+        "Becoming.FoldBifurcation.fold_bottleneck",
+        "Becoming.FoldBifurcation.fold_bottleneck_exits"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/fold-bifurcation-verification.json",
+      "role": "receipt",
+      "sha256": "abdc84ab82bb36bbe99a69be8890c0604905118474bca0d203b9e792ade0ebd4",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/fold-bifurcation-verification.json",
+      "sha256_pointer": "/source_sha256/FoldBifurcation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP's bifurcation lane, among the gaps Ren asked to add (“let's add them all”), built this Mathlib-side module beside the core Hysteresis module, importing the landed SlowingDown. Two reads by models that did not write it read it in full; the second read's finding that convergence stopped short at one-step facts was pushed to its end (fold_node_step_bound, fold_node_attracts), and a confirming read found nothing unhandled in it."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the warning package's receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/bifurcation/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

@@ -70,7 +70,7 @@ Quantities represent the specified market relations and supports; essential desi
 - related, not a proved adapter: [market-partial-correction-boundary](market-partial-correction-boundary.md). The new result relaxes the correction parameter; the original scope remains preserved and reusable.
 - related, not a proved adapter: [market-finite-support-obstruction](market-finite-support-obstruction.md). Completed finite-support obstruction preserving this record’s narrower result.
 
-**Used by:** [a-response-common-over-a-reading](a-response-common-over-a-reading.md) · [data-processing-as-dissipation](data-processing-as-dissipation.md) · [market-finite-support-obstruction](market-finite-support-obstruction.md) · [market-model-share-margin-and-ends](market-model-share-margin-and-ends.md) · [market-partial-correction-boundary](market-partial-correction-boundary.md) · [market-supported-finite-transition](market-supported-finite-transition.md) · [succession-on-a-funded-carrier](succession-on-a-funded-carrier.md)
+**Used by:** [a-response-common-over-a-reading](a-response-common-over-a-reading.md) · [data-processing-as-dissipation](data-processing-as-dissipation.md) · [market-finite-support-obstruction](market-finite-support-obstruction.md) · [market-model-share-margin-and-ends](market-model-share-margin-and-ends.md) · [market-partial-correction-boundary](market-partial-correction-boundary.md) · [market-supported-finite-transition](market-supported-finite-transition.md) · [succession-on-a-funded-carrier](succession-on-a-funded-carrier.md) · [two-thresholds-on-the-draw-axis](two-thresholds-on-the-draw-axis.md)
 
 <a id="sources--来源"></a>
 ### Sources

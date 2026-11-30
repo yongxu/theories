@@ -1,0 +1,20 @@
+{"name": "Becoming.DiscreteField.add_cancel", "uses": ["Becoming.DiscreteField.add_neg", "Becoming.Weights.add_assoc", "Becoming.Weights.add_zero"]}
+{"name": "Becoming.DiscreteField.add_comm", "uses": []}
+{"name": "Becoming.DiscreteField.add_neg", "uses": []}
+{"name": "Becoming.DiscreteField.cancellative", "uses": ["Becoming.DiscreteField.add_cancel"]}
+{"name": "Becoming.DiscreteField.eliminate_coef", "uses": ["Becoming.DiscreteField.add_neg", "Becoming.DiscreteField.inv_mul", "Becoming.Weights.mul_assoc", "Becoming.Weights.mul_one"]}
+{"name": "Becoming.DiscreteField.global_or_contradicts", "uses": ["Becoming.Amounts.Additive.totalOf", "Becoming.Amounts.totalOf_congr", "Becoming.Amounts.totalOf_map", "Becoming.DiscreteField.lift", "Becoming.DiscreteField.met_or_contradicts", "Becoming.DiscreteField.mul_comm", "Becoming.Weights.mul_assoc", "Becoming.Weights.mul_zero", "Becoming.mem_map_of"]}
+{"name": "Becoming.DiscreteField.glues_iff", "uses": ["Becoming.DiscreteField.global_or_contradicts", "Becoming.LinearSystem.contradicts_not_glues"]}
+{"name": "Becoming.DiscreteField.inv_mul", "uses": ["Becoming.DiscreteField.mul_comm", "Becoming.DiscreteField.mul_inv"]}
+{"name": "Becoming.DiscreteField.lift", "uses": ["Becoming.preimage_of_mem_map"]}
+{"name": "Becoming.DiscreteField.met_or_contradicts", "uses": ["Becoming.Amounts.totalOf_congr", "Becoming.DiscreteField.add_cancel", "Becoming.DiscreteField.eliminate_coef", "Becoming.DiscreteField.mul_comm", "Becoming.DiscreteField.mul_inv", "Becoming.DiscreteField.neg_add", "Becoming.DiscreteField.pull_back", "Becoming.DiscreteField.value_comb", "Becoming.DiscreteField.wsum_zero", "Becoming.Weights.add_assoc", "Becoming.Weights.add_zero", "Becoming.Weights.mul_assoc", "Becoming.Weights.one_mul", "Becoming.Weights.zero_add", "Becoming.Weights.zero_mul", "Becoming.mem_map_of", "Becoming.preimage_of_mem_map", "Becoming.search"]}
+{"name": "Becoming.DiscreteField.mul_comm", "uses": []}
+{"name": "Becoming.DiscreteField.mul_inv", "uses": []}
+{"name": "Becoming.DiscreteField.neg_add", "uses": ["Becoming.DiscreteField.add_comm", "Becoming.DiscreteField.add_neg"]}
+{"name": "Becoming.DiscreteField.noGlobal_iff", "uses": ["Becoming.DiscreteField.global_or_contradicts", "Becoming.LinearSystem.contradicts_noGlobal"]}
+{"name": "Becoming.DiscreteField.nontrivial", "uses": []}
+{"name": "Becoming.DiscreteField.pull_back", "uses": ["Becoming.DiscreteField.pulled_step", "Becoming.preimage_of_mem_map"]}
+{"name": "Becoming.DiscreteField.pulled_step", "uses": ["Becoming.Weights.add_assoc", "Becoming.Weights.left_distrib", "Becoming.Weights.mul_assoc"]}
+{"name": "Becoming.DiscreteField.value_comb", "uses": ["Becoming.Amounts.Additive.totalOf", "Becoming.Amounts.totalOf_add", "Becoming.Amounts.totalOf_congr", "Becoming.Weights.mul_assoc", "Becoming.Weights.right_distrib"]}
+{"name": "Becoming.DiscreteField.wsum_zero", "uses": ["Becoming.Amounts.totalOf_congr", "Becoming.Amounts.totalOf_zero", "Becoming.Weights.mul_zero"]}
+{"name": "Becoming.true_of_not_eq_false", "uses": []}

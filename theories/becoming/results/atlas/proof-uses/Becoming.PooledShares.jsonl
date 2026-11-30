@@ -1,0 +1,50 @@
+{"name": "Becoming.PooledShares.Witness.alike_keeps", "uses": ["Becoming.PooledShares.below_of_ble"]}
+{"name": "Becoming.PooledShares.Witness.alike_needed", "uses": ["Becoming.PooledShares.Witness.reversal_on_records", "Becoming.PooledShares.not_le_of_below"]}
+{"name": "Becoming.PooledShares.Witness.grounded_needed", "uses": ["Becoming.PooledShares.below_of_ble", "Becoming.PooledShares.not_le_of_below"]}
+{"name": "Becoming.PooledShares.Witness.reversal", "uses": ["Becoming.PooledShares.below_of_ble"]}
+{"name": "Becoming.PooledShares.Witness.reversal_on_records", "uses": ["Becoming.PooledShares.Witness.reversal", "Becoming.PooledShares.share_split"]}
+{"name": "Becoming.PooledShares.above_or_all_le", "uses": []}
+{"name": "Becoming.PooledShares.alike_complement", "uses": ["Becoming.Naturals.add_left_cancel", "Becoming.add_mul_split"]}
+{"name": "Becoming.PooledShares.below_of_ble", "uses": []}
+{"name": "Becoming.PooledShares.below_of_heavy", "uses": ["Becoming.Naturals.mul_mul_mul_comm", "Becoming.PooledShares.expand"]}
+{"name": "Becoming.PooledShares.below_of_scaled", "uses": ["Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.PooledShares.big_enough", "uses": []}
+{"name": "Becoming.PooledShares.bump_pos", "uses": []}
+{"name": "Becoming.PooledShares.expand", "uses": ["Becoming.Naturals.mul_mul_mul_comm", "Becoming.add_mul_split", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.PooledShares.extra_at", "uses": []}
+{"name": "Becoming.PooledShares.grounded_share", "uses": ["Becoming.ConditionalWeights.share_within"]}
+{"name": "Becoming.PooledShares.heavy_pair_decides", "uses": ["Becoming.PooledShares.heavy_weight_decides"]}
+{"name": "Becoming.PooledShares.heavy_weight_at_least_decides", "uses": ["Becoming.PooledShares.below_of_heavy", "Becoming.PooledShares.big_enough"]}
+{"name": "Becoming.PooledShares.heavy_weight_decides", "uses": ["Becoming.PooledShares.heavy_weight_at_least_decides"]}
+{"name": "Becoming.PooledShares.kept_every_positive_weighting_iff", "uses": ["Becoming.PooledShares.kept_every_positive_weighting_list_iff"]}
+{"name": "Becoming.PooledShares.kept_every_positive_weighting_list_iff", "uses": ["Becoming.PooledShares.bump_pos", "Becoming.PooledShares.kept_under_every_weighting", "Becoming.PooledShares.not_le_of_below", "Becoming.PooledShares.turned_with"]}
+{"name": "Becoming.PooledShares.kept_under_every_weighting", "uses": ["Becoming.PooledShares.poolAll_le_of_cross", "Becoming.PooledShares.scale_le_scale", "Becoming.preimage_of_mem_map"]}
+{"name": "Becoming.PooledShares.le_mul_of_pos", "uses": []}
+{"name": "Becoming.PooledShares.le_of_ble", "uses": []}
+{"name": "Becoming.PooledShares.le_pool", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.PooledShares.le_poolAll", "uses": ["Becoming.PooledShares.le_pool"]}
+{"name": "Becoming.PooledShares.le_pool_iff", "uses": ["Becoming.Naturals.le_of_add_le_add_left", "Becoming.add_mul_split"]}
+{"name": "Becoming.PooledShares.listed_pos", "uses": ["Becoming.le_total_of_mem"]}
+{"name": "Becoming.PooledShares.not_le_of_below", "uses": []}
+{"name": "Becoming.PooledShares.own_mix_above", "uses": ["Becoming.PooledShares.below_of_scaled", "Becoming.PooledShares.heavy_pair_decides"]}
+{"name": "Becoming.PooledShares.own_mix_beats_iff", "uses": ["Becoming.PooledShares.own_mix_beats_list_iff"]}
+{"name": "Becoming.PooledShares.own_mix_beats_list_iff", "uses": ["Becoming.PooledShares.above_or_all_le", "Becoming.PooledShares.below_of_scaled", "Becoming.PooledShares.bump_pos", "Becoming.PooledShares.heavy_weight_at_least_decides", "Becoming.PooledShares.le_mul_of_pos", "Becoming.PooledShares.listed_pos", "Becoming.PooledShares.not_le_of_below", "Becoming.PooledShares.poolAll_le", "Becoming.PooledShares.pool_bumped", "Becoming.PooledShares.scale_le", "Becoming.preimage_of_mem_map"]}
+{"name": "Becoming.PooledShares.parts_le", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.PooledShares.poolAll_le", "uses": ["Becoming.PooledShares.pool_le"]}
+{"name": "Becoming.PooledShares.poolAll_le_of_alike", "uses": ["Becoming.PooledShares.parts_le", "Becoming.PooledShares.term_le_of_alike"]}
+{"name": "Becoming.PooledShares.poolAll_le_of_cross", "uses": ["Becoming.PooledShares.le_poolAll", "Becoming.PooledShares.poolAll_le"]}
+{"name": "Becoming.PooledShares.poolAll_map", "uses": []}
+{"name": "Becoming.PooledShares.pool_bumped", "uses": ["Becoming.PooledShares.poolAll_map", "Becoming.PooledShares.total_bump"]}
+{"name": "Becoming.PooledShares.pool_comm", "uses": []}
+{"name": "Becoming.PooledShares.pool_le", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.PooledShares.pool_le_iff", "uses": ["Becoming.add_mul_split", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.PooledShares.pooled_le_of_alike_record", "uses": ["Becoming.ConditionalWeights.whole_restrict", "Becoming.PooledShares.alike_complement", "Becoming.PooledShares.grounded_share", "Becoming.PooledShares.poolAll_le_of_alike", "Becoming.PooledShares.share_split"]}
+{"name": "Becoming.PooledShares.pooled_le_of_independent_arm", "uses": ["Becoming.ConditionalWeights.Share.Same.trans", "Becoming.ConditionalWeights.mass_restrict_le", "Becoming.ConditionalWeights.restrict_independent", "Becoming.PooledShares.pooled_le_of_alike_record", "Becoming.PooledShares.same_of_zero_whole"]}
+{"name": "Becoming.PooledShares.same_of_zero_whole", "uses": ["Becoming.ConditionalWeights.Share.zero_whole", "Becoming.ConditionalWeights.share_zero_whole"]}
+{"name": "Becoming.PooledShares.scale_le", "uses": ["Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.PooledShares.scale_le_scale", "uses": ["Becoming.Naturals.mul_mul_mul_comm"]}
+{"name": "Becoming.PooledShares.share_split", "uses": ["Becoming.ConditionalWeights.mass_restrict", "Becoming.ConditionalWeights.mass_split", "Becoming.Naturals.add_congr"]}
+{"name": "Becoming.PooledShares.term_le_of_alike", "uses": ["Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.PooledShares.total_bump", "uses": ["Becoming.PooledShares.total_extra", "Becoming.add_mul_split", "Becoming.total_add", "Becoming.total_congr"]}
+{"name": "Becoming.PooledShares.total_extra", "uses": ["Becoming.Naturals.mul_right_comm", "Becoming.PooledShares.extra_at", "Becoming.total_congr", "Becoming.total_mul"]}
+{"name": "Becoming.PooledShares.turned_with", "uses": ["Becoming.Naturals.mul_right_comm", "Becoming.PooledShares.heavy_weight_at_least_decides", "Becoming.PooledShares.le_mul_of_pos", "Becoming.PooledShares.listed_pos", "Becoming.PooledShares.pool_bumped"]}

@@ -1,0 +1,122 @@
+import Lean
+import Becoming.ScaleTypes
+import Becoming.LevelComparability
+
+/-! Lister for row MP, lane measurement: which package theorems each proof term uses (not declarations of the modules). -/
+
+open Lean Meta
+
+partial def aaStrip : Expr → Expr
+  | .lam _ _ b _ => aaStrip b
+  | .mdata _ e => aaStrip e
+  | e => e
+
+def aaRow (n : Name) : MetaM String := do
+  let env ← getEnv
+  match env.find? n with
+  | none => return "{\"law\": " ++ (toString n).quote ++ ", \"missing\": true}"
+  | some ci =>
+    let kind := match ci with
+      | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .inductInfo _ => "inductive" | .ctorInfo _ => "ctor"
+      | .axiomInfo _ => "axiom" | .opaqueInfo _ => "opaque" | .recInfo _ => "recursor" | _ => "other"
+    let val : Option Expr := match ci with
+      | .thmInfo t => some t.value | _ => none
+    let hd := match val with
+      | some v => match (aaStrip v).getAppFn.constName? with | some c => (toString c).quote | none => "null"
+      | none => "null"
+    let uses := match val with
+      | some v => v.getUsedConstants.filter (fun c => (`Becoming).isPrefixOf c && match env.find? c with
+          | some (.thmInfo _) => c != n | _ => false)
+      | none => #[]
+    forallTelescope ci.type fun xs _ => do
+      let mut parts : Array String := #[]
+      let mut i := 0
+      for x in xs do
+        i := i + 1
+        let t ← inferType x
+        if ← isProp t then
+          let d ← x.fvarId!.getDecl
+          let s := toString (← ppExpr t)
+          let bi := match d.binderInfo with
+            | .default => "explicit" | .implicit => "implicit" | .strictImplicit => "strict" | .instImplicit => "instance"
+          parts := parts.push ("{\"name\": " ++ (toString d.userName).quote ++ ", \"position\": " ++ toString i
+            ++ ", \"info\": " ++ bi.quote ++ ", \"type\": " ++ s.quote ++ "}")
+      return "{\"law\": " ++ (toString n).quote ++ ", \"kind\": " ++ kind.quote ++ ", \"arity\": " ++ toString xs.size
+        ++ ", \"head\": " ++ hd ++ ", \"uses\": [" ++ ", ".intercalate (uses.toList.map (fun c => (toString c).quote))
+        ++ "], \"binders\": [" ++ ", ".intercalate parts.toList ++ "]}"
+
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.OrdinalMove.step))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.OrdinalMove.sign_iff_zero))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.ordinalMove_of_step))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.OrdinalMove.le_self))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.OrdinalMove.undone_iff))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.OrdinalMove.inverse_iff))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.IntervalMove.ordinal))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.IntervalMove.comp))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.RatioMove.comp))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.successor_not_undone))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.Meaningful.of_wider))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.affine_le))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.affine_eq3))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.ladder_strict))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.Represents.total_preorder))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.represents_rescale))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.Represents.of_rescale))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.rescaled_not_entails))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.rescaled_paramIndep))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.rescaled_not_entails_dep))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.meaningful_iff_order_closed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.meaningful_fixed_by_order))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.listed_represented))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.represented_iff_total_preorder))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.nat_score_safe_iff_nested))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.no_representation_above_ascent))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.listing_needed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.finite_difference_not_interval_unique))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.spaced_fit))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.equally_spaced_interval_unique))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.IntervalMove.diffAgree))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.difference_closed_meaningful))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.ratioThree_interval))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.ScaleTypes.interval_meaningful_not_difference_closed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.leximin_or_leximax))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.only_permutations_indifferent))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.ordinal_admissible_iff))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.weak_iff_not_lex))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.ordinal_rung_verdict))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.ordinal_rung_both_verdicts))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.leximin_forward))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.leximax_forward))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.no_tie_four))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.no_tie_three))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.no_min_four_max_three))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.no_max_four_min_three))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.leximin_meets))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.leximax_meets))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.lexiMinBetter_ordinal))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.lexiMaxBetter_ordinal))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.sumBetter_reversed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.sumBetter_interval))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.sortedDom_of_dominates))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.totality_needed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.transitivity_needed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.pareto_needed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.weak_pareto_not_enough))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.anonymity_needed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.invariance_needed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.ordinal_level_not_entails_either))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.leximin_no_whole_score))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.tri_cross))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.leximax_whole_score))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.leximax_score_place))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.unit_key))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.sum_key))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.sum_of_unit_comparability))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.unit_rung_total_preorder))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.sum_meets_unit))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.unit_admissible_iff))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.unit_reflexivity_needed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.unit_anonymity_needed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.unit_pareto_needed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.unit_invariance_needed))
+#eval show MetaM Unit from do IO.println ("AAROW " ++ (← aaRow `Becoming.LevelComparability.comparability_fixes_verdict))

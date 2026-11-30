@@ -1,0 +1,103 @@
+{
+ "lane": "sheaf (row MP, lane 14): second read of Becoming.LinearGluing, Becoming.FieldElimination, Becoming.LinearGluingCases and DualGluing.lean as they now stand after the push",
+ "per_finding": [
+  {
+   "id": "F1",
+   "status": "resolved",
+   "note": "FourCycle.no_witness now has no Cancellative premise on M or N, and the lister shows it is one call of LinearSystem.not_contradicts_of_exchange. That call goes through read_support_exchange, read_value_invertible, invertible_of_mem, invertible_totalOf and cancel_of_invertible, all of which I checked by hand. The OR-monoid witness is built: or_not_cancel, orDa_support and orDa_unmet. Together they refute relaxation_met and da_not_separable at M = orAmounts, K = Unit, ctx = da, though neither refutation is packaged as a negation."
+  },
+  {
+   "id": "F2",
+   "status": "pushed-to-end",
+   "note": "The meanwhile end form exists as the general noGlobal_iff_two_witness for ZMod 2-modules. It covers Klein only as a reading, since no bridge from Bool × Bool is proved. The character form into Q/Z stays blocked at the pin. The theorem put forward as closing the gap, noGlobal_iff_additive_witness, is the cokernel's universal property and adds little (new finding N1). Completeness with a witness group fixed in advance is still owed."
+  },
+  {
+   "id": "F3",
+   "status": "unresolved",
+   "note": "By the lane's write rule this is owed at landing. The five verbatim duplicates stand: the lister shows them alpha-equal to the stock statements, and each calls the general law. Gluing's own proofs and its Z2 elimination are unchanged. The docstrings of LinearGluingCases now say these are overlay joins and name the move (toLinear, boolField, totalOf_bool and trueEntries into Gluing, then delete the four). The overclaim is fixed; the duplication is not."
+  },
+  {
+   "id": "F4",
+   "status": "resolved",
+   "note": "Weights.sum_comm_of_swap is gone (grep confirms). The universe-polymorphic fold is recorded as owed. One leftover sentence, 'Weights.sum_comm and Amounts.totalOf_swap are one law', is now unbacked by any theorem (nit N8)."
+  },
+  {
+   "id": "F5",
+   "status": "resolved",
+   "note": "Klein's docstrings now name the Klein four-group and the contribution that is not a multiple of the value, and the bullet says 'selections read as themselves'. A companion was added, but over Nat rather than the critic's Int, which makes it weaker (N3). The Z4 remark is kept as a reading but omits the additivity premise (N2)."
+  },
+  {
+   "id": "F6",
+   "status": "resolved",
+   "note": "The intro now says what is proved: with cancellation every separable support is closed under exchange and a relaxation contains the exchange closure; without cancellation, read through a witness entry. It cites support_exchange_list, read_support_exchange and not_contradicts_of_exchange."
+  },
+  {
+   "id": "F7",
+   "status": "resolved",
+   "note": "DiscreteField now extends Weights with nontrivial : ¬ one = zero, and both instances supply it. The docstring says decided equality is a separate premise."
+  },
+  {
+   "id": "F8",
+   "status": "resolved",
+   "note": "Square3.system is now z3Field.system cells coef target. Square3.noGlobal_iff is the instance of DiscreteField.noGlobal_iff, with cells_distinct and every checked. It is reported honestly as met by construction. DiscreteField.glues_iff is built from contradicts_not_glues and global_or_contradicts and mirrors Gluing's glues_iff. Vector-valued rows are left and recorded."
+  },
+  {
+   "id": "F9",
+   "status": "resolved",
+   "note": "value_exchange_list is built, with List.Perm on each listed claim. support_exchange_list carries an explicit length premise. value_exchange is now their two-and-two case, by a lister-confirmed call, and its swap premise is restricted to listed claims, which is stronger."
+  }
+ ],
+ "new_findings": [
+  {
+   "theorem": "DualGluing.noGlobal_iff_additive_witness (and the DualGluing module headline)",
+   "kind": "trivial-or-repacking",
+   "severity": "medium",
+   "detail": "NoGlobal here is exactly 'target ∉ range (totals part)'. The forward proof takes N := (K → M) ⧸ range and χ_k := mk ∘ single k, which is the universal property of the cokernel. The theorem therefore carries no information beyond non-membership in the range, and the witness group is built from the system itself. It is true and correctly premised, and the docstring says the group varies. But the module title 'the only separable obstruction, over every abelian group' and the push report's 'This closes reader F2's gap without CharacterModule' overclaim. The lane's headline completeness, with a witness group fixed in advance (characters into Q/Z, or for finite M its dual, or integer selections over finite cyclic M), is not stated. End form: tell it as the cokernel restatement, and keep the fixed-group form owed until CharacterModule builds at the pin."
+  },
+  {
+   "theorem": "LinearSystem.Annihilates completeness premise; LinearGluingCases module docstring ('selections do suffice over the cyclic groups of finite order ... is a reading')",
+   "kind": "hidden-premise",
+   "severity": "low",
+   "detail": "LinearSystem allows any part, not only additive ones, and Annihilates requires each claim's contributions to total nothing at every value, constant offsets included. So the core form of witness is incomplete even on one unsatisfiable context. Example: one claim over Amounts.whole with constant contribution 1 and required total 2 ('1 = 2'). NoGlobal holds, yet every witness has Σχ_w(1) = 0 and so Σχ_w(2) = 0. Over Z3, g ↦ g·g with total 2 behaves the same way. Hence the cyclic-group reading is false unless contributions are additive (offset-free). The telling of FourCycle as the place where separable witnesses fail should say that its content is the relaxation framing. Without additivity, failure is cheap. All completeness theorems (FieldElimination, DualGluing) carry the right premises, and no theorem is false. End form: add 'with additive contributions' to the reading. Optionally record the '1 = 2' example, or note that over groups offsets can be moved into the target."
+  },
+  {
+   "theorem": "Becoming.DoubleOne.no_selection_witness",
+   "kind": "test-weaker-than-told",
+   "severity": "low",
+   "detail": "Over Nat a total of nothing forces every summand to be nothing. A selection with identity readings therefore annihilates only if every listed contribution vanishes at every value, so the result mostly records that Nat has no opposites. The critic's Int companion, using Becoming.Integers, would isolate the intended point: a scalar contribution in a group, where only the empty multiplicity annihilates. The docstring's sentence is true. The point is weaker than the F5 companion asked for."
+  },
+  {
+   "theorem": "DualGluing module docstring, 'Over groups in which everything doubled is nothing' bullet",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "It says flatly that 'Klein's system is of this kind: its witness ... is an instance of a complete form'. The same docstring earlier calls this a reading, since no bridge from the core's Bool × Bool and no Klein instance is proved. The two should agree."
+  },
+  {
+   "theorem": "Becoming.FourCycle.no_parity_witness (docstring)",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "It says 'relaxing the four contexts'. There are four claims and five contexts (ab, bc, cd, da, ac), and the statement's ctx ranges over all five."
+  },
+  {
+   "theorem": "Becoming.FourCycle.or_assoc', or_comm', or_not_self",
+   "kind": "trivial-or-repacking",
+   "severity": "nit",
+   "detail": "These restate stock helpers with renamed variables: Becoming.CoreHelpers.bool_or_assoc (CoreHelpers is the brief's named helper module), Becoming.SharedCodes.TwoFormations.bor_comm and Becoming.Limit.Sequences.or_not_self, found by statement in stmts.jsonl. Under FREEZE rule 4, import or cite them at landing."
+  },
+  {
+   "theorem": "Becoming.LinearGluing module docstring (commutative amounts bullet)",
+   "kind": "docstring-overclaims",
+   "severity": "nit",
+   "detail": "'Through Weights.totalOf_amounts, Weights.sum_comm and Amounts.totalOf_swap are one law' is now a reading: the theorem that stated it was deleted under F4. Say they coincide on lists in Type by totalOf_amounts, with no theorem stating it."
+  },
+  {
+   "theorem": "Mathlib-side receipts (build-DualGluing.txt; runs 14, 16, 17, 18, 19)",
+   "kind": "process",
+   "severity": "low",
+   "detail": "The recorded command is a bare 'leanq.sh lake env lean', against BRIEF's explicit rule to name +leanprover/lean4:v4.30.0-rc2. L's lean-toolchain pins 4.30.0-rc2, so elan probably resolved correctly. The olean losses in runs 14 and 16 coincide with the integrator's rebuild (batteries Alias.olean at 03:15, aesop Queue.olean at 03:17). No damage is shown, but the integrator should know. The receipt's clean status rests on a command the brief disallows."
+  }
+ ],
+ "telling": "For constraints whose value in each context is a sum of per-claim contributions in any commutative monoid, a witness excludes every context-free reading. A witness here is a list of contexts read through additive maps that sends every listed claim's contributions to nothing but not the required totals. Under a witness a context-free reading meets at most m−1 of its m contexts, as does any mixture on average, and no world respecting the possibilities glues. In the overlay, Gluing's parity laws and World.conserves_difunctional are restated verbatim and proved as calls of these laws, while Gluing's own proofs still stand. Over a field with decided equality, for systems whose contributions are coefficients times values and whose listed claims are distinct, elimination gives either a context-free reading or a weighted contradicting selection, hence NoGlobal and glues iff-laws with 0 axioms. On the Mathlib side the same alternative holds over any field and, with readings into ZMod 2, for ZMod 2-modules; the 'every abelian group' form only restates that the targets lie outside the range, with the witness read into the cokernel. Selections of contexts read as themselves miss a Klein four-group system and x + x = 1 over Nat, which other additive readings catch. The four-claim model a=b, b=c, c=d, d∨a, ¬(a∧c) has no global reading and no forced claim, yet no witness of any separable relaxation contradicts it over any commutative monoids, because a witness reads every contribution to something with an opposite. With cancellation every such relaxation is met by the all-false reading and d∨a is not separable, and the or-monoid shows that both of these need cancellation.",
+ "verdict": "ready-with-register",
+ "summary": "I found no false statement. Every theorem I read again says what its name and docstring claim, and its premises are visible. The receipts show unclean [] and with_axioms {} for the three core modules (run 20, 29 + 15 + 55 theorems), and DualGluing.lean compiles clean with only the three standard axioms (runs 18 and 19). The lister confirms each claimed call by proof term, and that the five rederived stock statements are alpha-equal to their originals.\n\nFindings F1, F4 and F6 to F9 are resolved. F1's key change holds: FourCycle.no_witness needs no cancellation, because every read contribution in an annihilating witness has an opposite. F2 is pushed as far as the pin allows: noGlobal_iff_two_witness covers ZMod 2-modules, and the fixed-group character form is blocked. F3 is unresolved by rule: the duplicates of Gluing stand until a landing rewires Gluing, and the docstrings now say so.\n\nNew findings:\n- N1, medium: noGlobal_iff_additive_witness is the cokernel's universal property, not the completeness the lane aimed at, so the claim that it closes F2 overreaches.\n- N2, low: the core form of witness is incomplete even on one context, such as '1 = 2', once contributions are not additive, and the cyclic-group reading omits that premise.\n- N3, low: DoubleOne over Nat is weaker than the Int companion the critic asked for.\n- Nits: a 'four contexts' slip in no_parity_witness, three Bool helpers duplicated from the stock, two docstring sentences stated as fact that are readings, and Mathlib runs made with a bare lake against the brief's rule.\n\nRegister for the landing: rewire Gluing and delete the duplicates; fold to a universe-polymorphic totalOf; bridge the Mathlib side and the core; state the fixed-group completeness when CharacterModule builds; add the additivity premise to the reading; and take the helper duplicates from the stock.\n\nFiles read: /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/overlay/Becoming/{LinearGluing,FieldElimination,LinearGluingCases}.lean, /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/DualGluing.lean, /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/sheaf/lister/{SheafLister.lean,lister-out.txt}, the build-*.json and build-DualGluing.txt receipts, and the run logs. I ran no Lean."
+}

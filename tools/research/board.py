@@ -437,38 +437,17 @@ def check(base='main', root=ROOT) -> dict:
             'clauses': len(head.under('queue')), 'flagged': len(flagged)}
 
 
-ROW = re.compile(r'^\s*(?:claim\s+)?row\s+([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*)\b', re.I)
-
-
 def owner_flags(merge_base: str, root=ROOT) -> list[tuple[str, str, str]]:
-    """The owner check over the branch's own commits. Git cannot tell sessions apart (every commit is authored by Ren),
-    so it reads the row a commit's subject names ("Row WT: …", "Claim row DT: …"). It flags each existing row file the
-    commit changes whose `item` is another row; where the subject names no row, a commit that changes row files of two
-    or more items. Additions are never flagged, and a "Reason:" line in the message lets a commit pass. Row WS's
-    store library (`stores.py`, on its branch until it lands) states the same rule for every store; once it lands, the
-    board's stores are declared there and this becomes a call of it."""
+    """The store owner check (tools/research/stores.py) over the branch's own commits, for the board's files: a commit
+    that changes an existing row file whose `item` is not the row its subject names is flagged, unless its message gives
+    a "Reason:" line; with no row in the subject, one that changes rows of two or more items."""
+    sys.path.insert(0, str(ROOT))
+    from tools.research import stores
     out = []
     for rev in git('rev-list', '--no-merges', f'{merge_base}..HEAD', root=root).split():
-        message = git('log', '-1', '--format=%B', rev, root=root)
-        if re.search(r'^\s*Reason:', message, re.M):
-            continue
-        m = ROW.match(message.split('\n', 1)[0])
-        row = m.group(1).upper() if m else None
-        changed = []
-        for line in git('diff-tree', '--no-commit-id', '-r', '--name-status', '--no-renames', f'{rev}^', rev, root=root).splitlines():
-            status, path = line.split('\t', 1)
-            if status.startswith('A') or not path.startswith((FOLDER + '/rows/', FOLDER + '/closed/')):
-                continue
-            try:
-                owner = parse(git('show', f'{rev}^:{path}', root=root))[0].get('item')
-            except (ValueError, RuntimeError):
-                owner = Path(path).stem
-            changed.append((path, owner))
-        if row:
-            out += [(rev, p, f'owned by row {o}, changed under row {row}') for p, o in changed if o and o.upper() != row]
-        elif len({o for _, o in changed}) > 1:
-            owners = ', '.join(sorted({o for _, o in changed}))
-            out += [(rev, p, f'one commit with no row in its subject changes rows {owners}') for p, _ in changed]
+        for path, _owner, why in stores.owner_flags(rev, root=str(root)):
+            if path.startswith(FOLDER + '/'):
+                out.append((rev, path, why))
     return out
 
 

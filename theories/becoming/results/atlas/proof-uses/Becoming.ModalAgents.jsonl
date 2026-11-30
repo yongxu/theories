@@ -1,0 +1,14 @@
+{"name": "Becoming.ModalAgents.FairPair'.left", "uses": []}
+{"name": "Becoming.ModalAgents.FairPair'.right", "uses": []}
+{"name": "Becoming.ModalAgents.fairBot_vs_cooperateBot", "uses": []}
+{"name": "Becoming.ModalAgents.fairBot_vs_defectBot", "uses": []}
+{"name": "Becoming.ModalAgents.fairPair_cooperates", "uses": ["Becoming.LobFrame.ends_below", "Becoming.LobFrame.lob_rule_iff", "Becoming.ModalAgents.FairPair'.left", "Becoming.ModalAgents.FairPair'.right"]}
+{"name": "Becoming.ModalAgents.fairPair_iff", "uses": ["Becoming.ModalAgents.fairPair_cooperates"]}
+{"name": "Becoming.ModalAgents.fairPair_unique", "uses": ["Becoming.LobFrame.ends_ranked", "Becoming.LobFrame.modalized_fixed_unique", "Becoming.ModalAgents.pairPred_fixed", "Becoming.ModalAgents.pairStep_modalized"]}
+{"name": "Becoming.ModalAgents.pairPred_fixed", "uses": ["Becoming.ModalAgents.FairPair'.left", "Becoming.ModalAgents.FairPair'.right"]}
+{"name": "Becoming.ModalAgents.pairStep_modalized", "uses": []}
+{"name": "Becoming.ModalAgents.prudentBot_fairBot_cooperate", "uses": ["Becoming.LobFrame.ends_below", "Becoming.LobFrame.lob_rule_iff"]}
+{"name": "Becoming.ModalAgents.prudentBot_pair_cooperates", "uses": ["Becoming.LobFrame.ends_below", "Becoming.LobFrame.lob_rule_iff"]}
+{"name": "Becoming.ModalAgents.prudentBot_vs_cooperateBot", "uses": []}
+{"name": "Becoming.ModalAgents.prudentBot_vs_defectBot", "uses": []}
+{"name": "Becoming.ModalAgents.reflexive_fairPair_two", "uses": []}
