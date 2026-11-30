@@ -19,7 +19,7 @@ bridging `Becoming.Frame`, `Becoming.Viability`, `Becoming.OpenComposition`,
 `Becoming.RevisionRoutes`, `Becoming.EvaluativeIndependence`, and `GenerativeViability.Core`.
 `NonPossessive` is defined in group 2; groups 1, 3, 4 and 5 are its companions (not martyring
 oneself, not defining the other, not being indispensable, and the shared gate), and group 6 is
-the evaluative firewall:
+their joint witness:
 
 1. **Two-Sided Care Cone, Anti-Martyrdom Wall & Coalition Load-Sharing:**
    - `martyrdom_overgiving_crashes_giver_and_dependent`: giving above own net renewal surplus
@@ -73,12 +73,11 @@ the evaluative firewall:
      rejecting over-allowance draws, and stabilizing wide non-possessive carers under mediated
      complementarity return (`EvaluativeIndependence.feedback_support_exceeds_narrow`).
 
-6. **Universal Metaethical Firewall (`nonPossessiveSupport_evaluative_firewall`):**
-   - `careKeepsFloorsOnlyEnablingSurvivesExit_witness` & `nonPossessiveSupport_evaluative_firewall`: the
-     conjunction `CareKeepsFloorsOnlyEnablingSurvivesExit` holds at `witnessNonPossessiveSupportParams` and
+6. **Joint Witness (`careKeepsFloorsOnlyEnablingSurvivesExit_witness`):**
+   - the conjunction `CareKeepsFloorsOnlyEnablingSurvivesExit` holds at
+     `witnessNonPossessiveSupportParams`; that witness is what the core `not_entails` schemas (`Becoming.dynamicsLaw_admits_rival`, `dynamicsLaw_cannot_entail_unrestricted`, `EvaluativeIndependence.nonWindowMyopic_not_entails`, `bothSupported_preference_not_entails`, `risk_attitude_not_entails_both`) take, so it
      entails neither `Unrestricted` concern, `NonWindowMyopic` weights, `BothSupported`
-     preference, nor stochastic risk attitude (`not_entails`); the ethics stays an open offer,
-     not a theorem.
+     preference, nor stochastic risk attitude; the ethics stays an open offer, not a theorem.
 -/
 
 namespace GenerativeViability
@@ -1088,7 +1087,7 @@ theorem symmetric_careFieldGate_admits_vulnerability_and_blocks_predation
     EvaluativeIndependence.feedback_support_exceeds_narrow m hMedRet,
     (EvaluativeIndependence.scope_continuation_gap_grows m).2 hMedRet⟩
 
-/-! ## 6. Universal Metaethical Firewall (`not_entails`) -/
+/-! ## 6. Joint Witness (what the core `not_entails` schemas take) -/
 
 structure NonPossessiveSupportWitnessParams where
   care : CarePairParams
@@ -1146,51 +1145,5 @@ theorem careKeepsFloorsOnlyEnablingSurvivesExit_witness : CareKeepsFloorsOnlyEna
   exact ⟨hDuty.1, hAutoEnab, hNotPoss,
     hField.2.1 rfl (by decide) witnessNonPossessiveSupportParams.fieldR0 (Nat.le_refl _),
     hField.2.2.2.2.1⟩
-
-/-- **Evaluative firewall for `CareKeepsFloorsOnlyEnablingSurvivesExit` (`0` axioms):**
-the statement holds at `witnessNonPossessiveSupportParams` (duty-cycle care keeps both floors; only the
-enabling coupling keeps partner B at its floor after exit; the care-field gate admits a
-vulnerable member's draw; the shared pool keeps its start level and floor), and it entails
-neither `Unrestricted` concern, nor `NonWindowMyopic` weights, nor `BothSupported` preference,
-nor either stochastic risk attitude (`not_entails`). -/
-
-theorem nonPossessiveSupport_evaluative_firewall {F Pos : Type}
-    (p : Pos) (f : F) (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f')
-    (T N K : Nat) :
-    (CareKeepsFloorsOnlyEnablingSurvivesExit witnessNonPossessiveSupportParams ∧
-      Rival (Pos := Pos) (F := F) (bounded region) ∧
-      ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
-    ¬ (∀ lp : NonPossessiveSupportWitnessParams,
-        CareKeepsFloorsOnlyEnablingSurvivesExit lp → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
-    ¬ (∀ (lp : NonPossessiveSupportWitnessParams) (w : Pos → Nat → F → Nat),
-        CareKeepsFloorsOnlyEnablingSurvivesExit lp →
-        EvaluativeIndependence.PositiveWeight w →
-        EvaluativeIndependence.NonWindowMyopic w T N K) ∧
-    ¬ (∀ (lp : NonPossessiveSupportWitnessParams)
-         (ord : EvaluativeIndependence.TwoPartyProfile → EvaluativeIndependence.TwoPartyProfile → Prop),
-        CareKeepsFloorsOnlyEnablingSurvivesExit lp →
-        EvaluativeIndependence.StrictOrder ord →
-        EvaluativeIndependence.StrictParetoMonotone ord →
-        ∀ a b, EvaluativeIndependence.BothSupported b → ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
-    (¬ (∀ (lp : NonPossessiveSupportWitnessParams)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        CareKeepsFloorsOnlyEnablingSurvivesExit lp →
-        EvaluativeIndependence.StrictOrder pref →
-        EvaluativeIndependence.SwapInvariant pref →
-        EvaluativeIndependence.StochasticDominanceMonotone pref →
-        pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
-     ¬ (∀ (lp : NonPossessiveSupportWitnessParams)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        CareKeepsFloorsOnlyEnablingSurvivesExit lp →
-        EvaluativeIndependence.StrictOrder pref →
-        EvaluativeIndependence.SwapInvariant pref →
-        EvaluativeIndependence.StochasticDominanceMonotone pref →
-        pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) := by
-  have hInh := careKeepsFloorsOnlyEnablingSurvivesExit_witness
-  exact ⟨Becoming.dynamicsLaw_admits_rival (law := CareKeepsFloorsOnlyEnablingSurvivesExit) hInh outside,
-    Becoming.dynamicsLaw_cannot_entail_unrestricted (law := CareKeepsFloorsOnlyEnablingSurvivesExit) hInh p f,
-    EvaluativeIndependence.nonWindowMyopic_not_entails (law := CareKeepsFloorsOnlyEnablingSurvivesExit) hInh T N K,
-    (EvaluativeIndependence.bothSupported_preference_not_entails (law := CareKeepsFloorsOnlyEnablingSurvivesExit) hInh).2,
-    EvaluativeIndependence.risk_attitude_not_entails_both (law := CareKeepsFloorsOnlyEnablingSurvivesExit) hInh⟩
 
 end GenerativeViability

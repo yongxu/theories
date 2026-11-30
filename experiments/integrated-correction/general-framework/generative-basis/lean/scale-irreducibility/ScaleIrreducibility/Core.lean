@@ -39,8 +39,9 @@ Fuses **General Irreducibility** (`#1`) and **Constructive Resource-Accounted Re
    `catalytic_hierarchy_exponential_interface_bound`, `dissipation_depth_ceiling`, and
    `greedy_scale_k_drain_blocks_lift` (via `Becoming.Optimum.least_of_room`, directly
    blocking `separator k` on `scaleProfile k`).
-6. **Metaethical firewall (`not_entails`):** `scaleIrreducibility_not_entails` via
-   `Becoming.SeamLoop.seamLoop_metaethical_firewall`.
+6. **The statement at each depth:** `AlikeWithinDepthSeparatedAtNext` holds at every `k`
+   (`alikeWithinDepthSeparatedAtNext_holds`); that witness is what the core `not_entails` schemas
+   (`Becoming.dynamicsLaw_admits_rival`, `dynamicsLaw_cannot_entail_unrestricted`) take.
 -/
 
 namespace Becoming
@@ -1484,7 +1485,7 @@ theorem greedy_scale_k_drain_blocks_lift (k : Nat)
     rw [hEqIdx, getNat_append_exact]
     exact hReserve
 
-/-! ## Part 6: Metaethical Firewall (`not_entails`) -/
+/-! ## Part 6: The Statement at Each Depth (what the core `not_entails` schemas take) -/
 
 def AlikeWithinDepthSeparatedAtNext (k : Nat) : Prop :=
   ContextEqWithin (RateContextWithin k) CatalyticRateLive (leftSystem k) (rightSystem k) ∧
@@ -1494,26 +1495,6 @@ def AlikeWithinDepthSeparatedAtNext (k : Nat) : Prop :=
 
 theorem alikeWithinDepthSeparatedAtNext_holds (k : Nat) : AlikeWithinDepthSeparatedAtNext k :=
   generated_context_hierarchy_strict k
-
-/-- `AlikeWithinDepthSeparatedAtNext k` (the two systems at `k` alike under every context of
-assembly length at most `k` with positive throughput, separated by the chain of length `k + 1` at
-rate `1`) does not entail `Unrestricted` significance (`not_entails`); bounded rivals and the
-statement at `k = 0` are given beside it. -/
-
-
-theorem scaleIrreducibility_not_entails :
-    ¬ (∀ k : Nat, ∀ sig : Bool → Nat → Bool → Prop,
-        AlikeWithinDepthSeparatedAtNext k → Unrestricted sig) ∧
-    (Rival (bounded (Pos := Clearing.Formation) CausalConeDownstream.downstreamExcludedRegion) ∧
-      ¬ Unrestricted (bounded (Pos := Clearing.Formation) CausalConeDownstream.downstreamExcludedRegion)) ∧
-    (AlikeWithinDepthSeparatedAtNext 0 ∧
-      Rival (bounded (fun (pos _ : Bool) => pos = true)) ∧
-      ¬ Unrestricted (bounded (fun (pos _ : Bool) => pos = true))) :=
-  let hFire := CausalConeDownstream.causal_cone_metaethical_firewall
-    (Pos := Bool) (F := Bool) false false AlikeWithinDepthSeparatedAtNext (alikeWithinDepthSeparatedAtNext_holds 0)
-  ⟨hFire.2.2,
-   hFire.1,
-   dynamicsLaw_admits_rival (alikeWithinDepthSeparatedAtNext_holds 0) ⟨false, false, fun h => Bool.noConfusion h⟩⟩
 
 end ScaleIrreducibility
 

@@ -41,26 +41,22 @@ Proves, in six parts, that concern is kept along unindexed open-ontology handoff
    `OpenLoopHarmableEntity (Assurance.ofMap w1TripleStep) .newEntity`),
    `unanchored_amnesia_abandons_dependent`, `unanchored_wireheading_lowers_entity_floor`,
    `anchored_concernHandoff_rejects_amnesia`, `anchored_concernHandoff_rejects_wireheading`.
-3. **Cross-Regime Synthesis Joins (Greedy Multi-Entity Barriers & Hard One-Way Downstream
-   `not_entails` Wall across their respective upstream specs):**
-   - `greedy_trap_learner_reversal_and_carer_cases_conjunction`
-   - `one_way_downstream_not_entails_and_conditional_bridges`
-4. **Open-Chain Non-Sealing Moral Circle (with `NonConstantHarmPredicate`) & Infinite Diagonal Escape:**
+3. **Open-Chain Non-Sealing Moral Circle (with `NonConstantHarmPredicate`) & Infinite Diagonal Escape:**
    `adjoinConcernStage`, `open_concern_universal_non_sealing`,
    `reserve_coupled_circle_expansion_handoff`, `concernTowerStage`, `concernTowerChain`,
    `concern_tower_exceeds_every_fixed_circle`, `concern_diagonal_escapes_fixed_live_context`.
-5. **`ScopeLadder` Rung Escalation (`1 → 2 → 4 → 5` across the `0/1/2/3/4/5` lattice, with genuine
+4. **`ScopeLadder` Rung Escalation (`1 → 2 → 4 → 5` across the `0/1/2/3/4/5` lattice, with genuine
    open-loop drain process `ladderOpenProc`):**
    `ladderConcernStage` over `EvaluativeIndependence.LadderFormation` (reserve-coupled `(rA, rS, rD)`),
    `scope_ladder_concern_escalation` joining `EvaluativeIndependence.{scope_ladder_strict_separations,
    affected_strictly_weaker_yet_counts_every_dependent}` with `OpenConcernChain` escalating
    `1 → 2 → 4 → 5` (`¬ ConcernSealing` at every rung jump, open-loop `false` step draining below
    Rung 4/5 floor while closed-loop `true` stays in `Viability.Kernel`).
-6. **Concern Kept, Non-Sealing, Entities Grow at the Tower Step & Universal 4-Dimension
-   Evaluative Firewall:**
+5. **Concern Kept, Non-Sealing, Entities Grow at the Tower Step:**
    `OpenConcernWitness`, `ConcernKeptNonSealingEntitiesGrow`, `canonicalConcernWitness`,
-   `concernKeptNonSealingEntitiesGrow_towerStep`, `ConcernTowerKeptNoSummaryWithinB`, `concernTowerKeptNoSummaryWithinB_holds`,
-   `openConcern_evaluative_firewall`.
+   `concernKeptNonSealingEntitiesGrow_towerStep` (the witness that the core `not_entails` schemas
+   `Becoming.dynamicsLaw_cannot_entail_unrestricted`, `EvaluativeIndependence.nonWindowMyopic_not_entails`,
+   `bothSupported_preference_not_entails` and `risk_attitude_not_entails_both` take).
 
 What is not shown: whether any empirical system meets anchor pullback, headroom cones, or
 mediated-return hypotheses (`AGENTS.md` Rule 2). No ethical premise or ranking is entailed.
@@ -947,149 +943,7 @@ theorem w1_independent_reserve_entity_expansion :
   exact ⟨h, hNotSeal, hOpenHarm, w1TripleStage_kernel.2,
     ⟨rfl, Nat.lt_succ_self 1, ⟨Nat.le_succ_of_le (Nat.le_succ_of_le (Nat.le_succ 2)), Nat.le_succ_of_le (Nat.le_succ 2)⟩⟩⟩
 
-/-! ## Part 3: Cross-Regime Synthesis Joins (Greedy Barriers & Hard One-Way Wall) -/
-
-/-- **Cross-Regime Synthesis Join — Greedy Trap, Learner Reversal and Carer Cases
-(`greedy_trap_learner_reversal_and_carer_cases_conjunction`):**
-Cross-regime synthesis join collecting four upstream L1 barriers across their respective regime
-specifications (without claiming a single common trajectory across all four):
-1. Single-site greedy coordination trap (`single_site_greedy_trap_witness`: `E(00)=4 < E(10)=7, E(01)=11`
-   yet joint widening `E(11)=2 < 4`);
-2. Off-support online learner reversal (`online_weight_learner_reverses_off_support`);
-3. Anti-martyrdom over-giving collapse (`martyrdom_overgiving_crashes_giver_and_dependent`);
-4. Solo carer deficit impossibility vs. `m`-carer coalition load-sharing rescue
-   (`solo_carer_deficit_impossibility_and_coalition_rescue`). -/
-theorem greedy_trap_learner_reversal_and_carer_cases_conjunction
-    {X : Type} (U : EndogenousOrder.OrderUpdater X) (feedback : Nat → X → Bool) {B K T : Nat}
-    (probe : X → Bool)
-    (ownBase : ∀ x, x ∈ U.items → U.own x = true → probe x = true → U.base x ≤ B)
-    (offBase : ∀ y, y ∈ U.items → U.own y = false → probe y = true → U.base y ≤ U.initPos y)
-    (probed : ∀ x, x ∈ U.items → U.own x = true → probe x = true →
-      K ≤ EndogenousOrder.hitCount feedback T x)
-    (enough : B < K * U.stepGain)
-    {u : X} (neverU : ∀ s, s < T → feedback s u = false)
-    (belowBase : U.initPos u < U.base u)
-    {a b : X → Bool} (byU : Weighting.WidensBy U.items u a b)
-    (pMart : GenerativeViability.CarePairParams)
-    (hFloorA : 0 < pMart.floorA) (hFloorB : 0 < pMart.floorB)
-    (hInitA : pMart.floorA ≤ pMart.resA0) (hSoloA : pMart.drawA ≤ pMart.renewA)
-    (hOvergive : pMart.renewA < pMart.drawA + pMart.give)
-    (hDeficitB : pMart.renewB < pMart.drawB)
-    (floorA resA0 renewA drawA floorB resB0 renewB drawB m : Nat)
-    (hCInitA : floorA ≤ resA0) (hCInitB : floorB ≤ resB0)
-    (hCSoloA : drawA ≤ renewA) (hCDefB : renewB ≤ drawB)
-    (hSoloShort : renewA - drawA < drawB - renewB)
-    (hCoalitionCovers : drawB - renewB ≤ m * (renewA - drawA)) :
-    (DownstreamConcernAndMediatedReturn.energy DownstreamConcernAndMediatedReturn.greedyTrapSpec
-        DownstreamConcernAndMediatedReturn.mask00 = 4 ∧
-     DownstreamConcernAndMediatedReturn.energy DownstreamConcernAndMediatedReturn.greedyTrapSpec
-        DownstreamConcernAndMediatedReturn.mask10 = 7 ∧
-     DownstreamConcernAndMediatedReturn.energy DownstreamConcernAndMediatedReturn.greedyTrapSpec
-        DownstreamConcernAndMediatedReturn.mask01 = 11 ∧
-     DownstreamConcernAndMediatedReturn.energy DownstreamConcernAndMediatedReturn.greedyTrapSpec
-        DownstreamConcernAndMediatedReturn.mask11 = 2 ∧
-     DownstreamConcernAndMediatedReturn.energy DownstreamConcernAndMediatedReturn.greedyTrapSpec
-        DownstreamConcernAndMediatedReturn.mask00 <
-      DownstreamConcernAndMediatedReturn.energy DownstreamConcernAndMediatedReturn.greedyTrapSpec
-        DownstreamConcernAndMediatedReturn.mask10 ∧
-     DownstreamConcernAndMediatedReturn.energy DownstreamConcernAndMediatedReturn.greedyTrapSpec
-        DownstreamConcernAndMediatedReturn.mask00 <
-      DownstreamConcernAndMediatedReturn.energy DownstreamConcernAndMediatedReturn.greedyTrapSpec
-        DownstreamConcernAndMediatedReturn.mask01 ∧
-     DownstreamConcernAndMediatedReturn.energy DownstreamConcernAndMediatedReturn.greedyTrapSpec
-        DownstreamConcernAndMediatedReturn.mask11 <
-      DownstreamConcernAndMediatedReturn.energy DownstreamConcernAndMediatedReturn.greedyTrapSpec
-        DownstreamConcernAndMediatedReturn.mask00) ∧
-    (Weighting.IncreasingInOwnOn (fun c d => ∀ z, z ∈ U.items → probe z = false → c z = d z)
-        U.items U.own (U.ranksAt feedback T) ∧
-      U.ranksAt feedback T a b ∧
-      ¬ U.ranksAt feedback T b a ∧
-      (U.own u = true → ¬ Weighting.IncreasingInOwn U.items U.own (U.ranksAt feedback T))) ∧
-    (Viability.Kernel (GenerativeViability.SharedPoolProcess (fun r => (r + pMart.renewA) - pMart.drawA))
-        (fun r => pMart.floorA ≤ r) pMart.resA0 ∧
-     ∃ tA : Nat,
-       tA ≤ (pMart.resA0 - pMart.floorA) / ((pMart.drawA + pMart.give) - pMart.renewA) + 1 ∧
-       (GenerativeViability.martyrdomOrbit pMart tA).exhausted = true ∧
-       (GenerativeViability.martyrdomOrbit pMart tA).rA < pMart.floorA ∧
-       ∃ uT : Nat,
-         uT ≤ ((GenerativeViability.martyrdomOrbit pMart tA).rB - pMart.floorB) /
-           (pMart.drawB - pMart.renewB) + 1 ∧
-         (GenerativeViability.martyrdomOrbit pMart (tA + uT)).rB < pMart.floorB) ∧
-    ((∀ period give : Nat, 0 < period →
-       ¬ (period * (drawB - renewB) ≤ give ∧ give ≤ period * (renewA - drawA))) ∧
-     Viability.Kernel (GenerativeViability.SharedPoolProcess (fun r => (r + renewA) - (drawA + (renewA - drawA))))
-       (fun r => floorA ≤ r) resA0 ∧
-     Viability.Kernel (GenerativeViability.SharedPoolProcess (fun r => (r + renewB + m * (renewA - drawA)) - drawB))
-       (fun r => floorB ≤ r) resB0) :=
-  ⟨DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness,
-   EndogenousOrder.online_weight_learner_reverses_off_support U feedback probe ownBase offBase
-     probed enough neverU belowBase byU,
-   GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent pMart hFloorA hFloorB
-     hInitA hSoloA hOvergive hDeficitB,
-   GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue floorA resA0 renewA
-     drawA floorB resB0 renewB drawB m hCInitA hCInitB hCSoloA hCDefB hSoloShort hCoalitionCovers⟩
-
-/-- **Cross-Regime Synthesis Join — One-Way Downstream Non-Entailments and Conditional Bridges
-(`one_way_downstream_not_entails_and_conditional_bridges`):**
-Cross-regime synthesis join collecting all five downstream non-entailment and conditional-bridge
-theorems of `Becoming.DownstreamConcernAndMediatedReturn` across their respective regime specs
-(without claiming a single common trajectory across all five):
-1. True one-way drain indifference (`true_one_way_drain_indifference`);
-2. Reversed-efficacy twin non-entailment (`reversed_efficacy_twin_not_entails`);
-3. Tripartite epistemic + self-concern non-entailment (`tripartite_epistemic_plus_selfConcern_not_entails_unrestricted`);
-4. Conditional ethical bridge (`conditional_bridge_unrestricted_lifts_cFull_above_cSafe`);
-5. Conditional dynamical bridge (`conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe`). -/
-theorem one_way_downstream_not_entails_and_conditional_bridges {Pos F : Type} (p : Pos) (f : F) (θ : Bool)
-    (S : DownstreamConcernAndMediatedReturn.MediatedChainSpec)
-    (U_drain : EndogenousOrder.OrderUpdater Nat) (fb_drain : Nat → Nat → Bool)
-    (hItemsDrain : U_drain.items = DownstreamConcernAndMediatedReturn.natRange (S.hops + 1))
-    (hNever : ∀ t, fb_drain t S.hops = false) (hInit0 : U_drain.initPos S.hops = 0)
-    (U_eth : EndogenousOrder.OrderUpdater EndogenousEmergence.EmergenceItem)
-    (fb_eth : Nat → EndogenousEmergence.EmergenceItem → Bool) (t_eth : Nat)
-    {rel : EndogenousEmergence.EmergenceItem → EndogenousEmergence.EmergenceItem → Prop}
-    {center : Pos → EndogenousEmergence.EmergenceItem}
-    {own : EndogenousEmergence.EmergenceItem → Bool}
-    (hOwn : Weighting.IncreasingInOwn EndogenousEmergence.emergenceItems own (U_eth.ranksAt fb_eth t_eth))
-    (hUnr : Unrestricted (selfAscribed (ownClosure rel) center))
-    (hMarks : ∀ x, WithinClosure rel (center p) x → own x = true)
-    (U_fb : EndogenousOrder.OrderUpdater EndogenousEmergence.EmergenceItem)
-    (fb_coup : Nat → EndogenousEmergence.EmergenceItem → Bool) (t_fb s_fb : Nat)
-    (hItemsFb : U_fb.items = EndogenousEmergence.emergenceItems)
-    (hst : s_fb < t_fb) (hPulse : fb_coup s_fb .downstreamDependent = true)
-    (hGain : U_fb.base .downstreamDependent < U_fb.initPos .downstreamDependent + U_fb.stepGain) :
-    ((∀ t, U_drain.posAt fb_drain t S.hops = 0) ∧
-     ¬ (∀ (U' : EndogenousOrder.OrderUpdater Nat) (sig : Pos → Nat → F → Prop),
-         (∀ t, U'.posAt fb_drain t S.hops = 0) → Unrestricted sig)) ∧
-    (DownstreamConcernAndMediatedReturn.EvidenceAboveUpkeepGainAboveOutlay
-        DownstreamConcernAndMediatedReturn.witnessChainGood ∧
-     DownstreamConcernAndMediatedReturn.EvidenceAboveUpkeepGainAboveOutlay
-        DownstreamConcernAndMediatedReturn.witnessChainBad ∧
-     ¬ (∀ (sys' : DownstreamConcernAndMediatedReturn.ChainAcquiredSystem)
-           (sig : Pos → Nat → F → Prop),
-         DownstreamConcernAndMediatedReturn.EvidenceAboveUpkeepGainAboveOutlay sys' → Unrestricted sig)) ∧
-    (DownstreamConcernAndMediatedReturn.TripartiteEpistemicAndSelfConcern
-        (DownstreamConcernAndMediatedReturn.witnessTripartiteSystem θ) ∧
-     ¬ (∀ (sys' : DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem)
-           (sig : Pos → Nat → F → Prop),
-         DownstreamConcernAndMediatedReturn.TripartiteEpistemicAndSelfConcern sys' →
-           Unrestricted sig)) ∧
-    U_eth.ranksAt fb_eth t_eth EndogenousEmergence.cSafe EndogenousEmergence.cFull ∧
-    U_fb.ranksAt fb_coup t_fb EndogenousEmergence.cSafe EndogenousEmergence.cFull := by
-  have hDrain := DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference
-    p f S U_drain fb_drain hItemsDrain hNever hInit0
-  have hTwin := DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails p f
-  have hTri := DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted
-    p f θ
-  have hBridgeEth := DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe
-    U_eth fb_eth t_eth hOwn hUnr hMarks
-  have hBridgeFb := DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe
-    U_fb fb_coup t_fb s_fb hItemsFb hst hPulse hGain
-  exact ⟨⟨hDrain.2.1, hDrain.2.2.2.2.2.2⟩,
-    ⟨hTwin.2.2.2.1.1, hTwin.2.2.2.1.2, hTwin.2.2.2.2.2.2⟩,
-    ⟨hTri.1, hTri.2.2.2.2⟩,
-    hBridgeEth, hBridgeFb⟩
-
-/-! ## Part 4: Open-Chain Non-Sealing Moral Circle & Infinite Diagonal Escape -/
+/-! ## Part 3: Open-Chain Non-Sealing Moral Circle & Infinite Diagonal Escape -/
 
 /-- Universal non-sealing concern extension of ANY concern stage `(C, s₀)`: adjoins BOTH a new
 dynamically reachable encounter state `.inr PUnit.unit` (via `nonSealingExtensionStage C.base s₀`)
@@ -1467,7 +1321,7 @@ theorem concern_diagonal_escapes_fixed_live_context
   let hDiag := OpenOntology.diagonal_context_extension_escapes_any_fixed_vocabulary C.base ctxVocab
   ⟨⟨diagHarmExtendPullback C ctxVocab⟩, hDiag.1, hDiag.2.1, hDiag.2.2⟩
 
-/-! ## Part 5: `ScopeLadder` Rung Escalation (`1 → 2 → 4 → 5` across the `1 → 2 → 3 / 4 → 5` Lattice) -/
+/-! ## Part 4: `ScopeLadder` Rung Escalation (`1 → 2 → 4 → 5` across the `1 → 2 → 3 / 4 → 5` Lattice) -/
 
 /-- Five rungs along `EvaluativeIndependence.ScopeLadder` (`0` empty, `1` self, `2` sustaining,
 `4` affected, `5` unrestricted; note `rung3 = rungHorizon` is incomparable with `rung4` on
@@ -1820,7 +1674,7 @@ theorem scope_ladder_concern_escalation :
     ⟨hNotSeal12, hNotSeal24, hNotSeal45⟩,
     ⟨hOpenR2Kern, ⟨(3, 3, 0), hDrainStep, hDrainR2, hDrainNotR4, hDrainNotR5⟩, hNotOpenR4, hNotOpenR5⟩⟩
 
-/-! ## Part 6: Concern Kept, Non-Sealing, Entities Grow & Universal 4-Dimension Evaluative Firewall -/
+/-! ## Part 5: Concern Kept, Non-Sealing, Entities Grow at the Tower Step -/
 
 /-- Witness carrying an initial concern stage, current stage, unindexed `OpenConcernChain`, and a
 next-stage `ConcernHandoff` paired with an observational `RefiningExtension` sharing the exact
@@ -1894,83 +1748,5 @@ theorem concernKeptNonSealingEntitiesGrow_towerStep :
     fun e => OpenOntology.mem_towerStates e,
     OpenOntology.towerStates_distinct 2,
     Nat.lt_succ_self 2⟩
-
-/-- Concern-tower stage `B` is kernel-viable and keeps the origin anchor, its own observation is an
-exact summary, its concern step is not sealing, and no reading into at most `B` codes is an exact
-summary; `Type 0`-indexed, in the form `Becoming.dynamicsLaw_cannot_entail_unrestricted` takes. -/
-def ConcernTowerKeptNoSummaryWithinB (B : Nat) : Prop :=
-  Viability.Kernel (concernTowerStage B).base.proc (concernTowerStage B).base.fullGuard
-    (OpenOntology.topLiveState B) ∧
-  (concernTowerStage 0).base.anchorGuard
-    ((concernTowerChain B).pullback.basePullback.projState (OpenOntology.topLiveState B)) ∧
-  ExactSummary (concernTowerStage B).base.live (concernTowerStage B).base.obs ∧
-  ¬ ConcernSealing (concernTowerStepPullback B) ∧
-  (∀ (Q : Type) (q : (concernTowerStage B).base.State → Q) (codes : List Q),
-    codes.length ≤ B →
-    (∀ st, st ∈ OpenOntology.towerLiveStates B → q st ∈ codes) →
-    ¬ ExactSummary (concernTowerStage B).base.live q)
-
-theorem concernTowerKeptNoSummaryWithinB_holds (B : Nat) : ConcernTowerKeptNoSummaryWithinB B :=
-  let h := concern_tower_exceeds_every_fixed_circle B
-  ⟨h.1.1, h.1.2.1, h.1.2.2.1, h.1.2.2.2.2.2.2, h.2.1⟩
-
-/-- **Universal `0`-Authored-Axiom 4-Dimension Evaluative Firewall (`openConcern_evaluative_firewall`):**
-The predicates `ConcernKeptNonSealingEntitiesGrow` (held at `canonicalConcernWitness`) and
-`ConcernTowerKeptNoSummaryWithinB` admit every bounded rival significance and entail none of:
-
-1. `Unrestricted` significance (on both `ConcernTowerKeptNoSummaryWithinB` and `ConcernKeptNonSealingEntitiesGrow`);
-2. `NonWindowMyopic` positive weights for any `(T, N, K)`;
-3. `BothSupported` preference under `StrictOrder` + `StrictParetoMonotone`;
-4. Either direction of symmetric stochastic risk attitude under `StrictOrder` + `SwapInvariant` +
-   `StochasticDominanceMonotone`. -/
-theorem openConcern_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
-    (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f') (T N K : Nat) :
-    (ConcernKeptNonSealingEntitiesGrow canonicalConcernWitness ∧ ConcernTowerKeptNoSummaryWithinB 1) ∧
-    (ConcernTowerKeptNoSummaryWithinB 1 ∧
-      Rival (Pos := Pos) (F := F) (bounded region) ∧
-      ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
-    (¬ (∀ B : Nat, ConcernTowerKeptNoSummaryWithinB B → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
-     ¬ (∀ (w : OpenConcernWitness) (sig : Pos → Nat → F → Prop),
-        ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig)) ∧
-    (¬ (∀ (w : OpenConcernWitness) (wt : Pos → Nat → F → Nat),
-        ConcernKeptNonSealingEntitiesGrow w →
-        EvaluativeIndependence.PositiveWeight wt →
-        EvaluativeIndependence.NonWindowMyopic wt T N K)) ∧
-    (¬ (∀ (w : OpenConcernWitness)
-          (ord : EvaluativeIndependence.TwoPartyProfile → EvaluativeIndependence.TwoPartyProfile → Prop),
-        ConcernKeptNonSealingEntitiesGrow w →
-        EvaluativeIndependence.StrictOrder ord →
-        EvaluativeIndependence.StrictParetoMonotone ord →
-        ∀ a b, EvaluativeIndependence.BothSupported b → ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
-     ¬ (∀ (w : OpenConcernWitness)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        ConcernKeptNonSealingEntitiesGrow w →
-        EvaluativeIndependence.StrictOrder pref →
-        EvaluativeIndependence.SwapInvariant pref →
-        EvaluativeIndependence.StochasticDominanceMonotone pref →
-        pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
-     ¬ (∀ (w : OpenConcernWitness)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        ConcernKeptNonSealingEntitiesGrow w →
-        EvaluativeIndependence.StrictOrder pref →
-        EvaluativeIndependence.SwapInvariant pref →
-        EvaluativeIndependence.StochasticDominanceMonotone pref →
-        pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) := by
-  have hInh := concernKeptNonSealingEntitiesGrow_towerStep
-  have hTow := concernTowerKeptNoSummaryWithinB_holds 1
-  have hRival := Becoming.dynamicsLaw_admits_rival hTow outside
-  have hNotUnrTow := Becoming.dynamicsLaw_cannot_entail_unrestricted hTow p f
-  have hNotUnrWit : ¬ (∀ (w : OpenConcernWitness) (sig : Pos → Nat → F → Prop),
-      ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) :=
-    (EvaluativeIndependence.independent_of_dynamics
-      (D := OpenConcernWitness) (V := Pos → Nat → F → Prop) ConcernKeptNonSealingEntitiesGrow).cannot_entail
-      (Target := Unrestricted) (v := fun _ _ _ => True) hInh
-      (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f))
-  have hNotMyop := EvaluativeIndependence.nonWindowMyopic_not_entails
-    (Pos := Pos) (F := F) hInh T N K
-  have hNotBoth := (EvaluativeIndependence.bothSupported_preference_not_entails hInh).2
-  have hNotRisk := EvaluativeIndependence.risk_attitude_not_entails_both hInh
-  exact ⟨⟨hInh, hTow⟩, hRival, ⟨hNotUnrTow, hNotUnrWit⟩, hNotMyop,
-    ⟨hNotBoth, hNotRisk.1, hNotRisk.2⟩⟩
 
 end OpenConcern

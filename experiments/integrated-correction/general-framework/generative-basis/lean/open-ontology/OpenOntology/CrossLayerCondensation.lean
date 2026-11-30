@@ -7,7 +7,7 @@ import GenerativeViability.Core
 import QuantumOperatorLayer.EvaluativeFirewallBridge
 
 /-!
-# The W1 Cross-Layer Condensation & Multi-Dimensional Firewall (`OpenOntology.CrossLayerCondensation`)
+# The W1 Cross-Layer Condensation (`OpenOntology.CrossLayerCondensation`)
 
 Track A `#23 OpenOntology`, 28 November 2026. cross-layer synthesis joining
 `OpenOntology.Core` (`L1`, `0` authored axioms), `OpenOntology.ScaleCondensation` (`L1`, `0`
@@ -54,12 +54,12 @@ authored axioms), `OpenOntology.ContinuousCondensation` (`L2`, Mathlib),
   contrasted against classical `L2` non-disturbance (`l2_classical_extension_nondisturbing`),
   qubit/Bell non-commutative walls (`Fin 2` / `Fin 2 × Fin 2`),
   and commutative classical recovery (`I = J = Unit`).
-- **Normative boundary (`L0–L3`):**
-  cross-layer-coupled 3-layer witness (`ThreeLayerOpenOntologyWitness` /
-  `OpenOntologyCondensesAcrossThreeLayers`, `openOntologyCondensesAcrossThreeLayers_canonical`,
-  `openOntology_three_layer_combined_firewall`), parametric 4-dimension firewall
-  (`openOntology_multi_dim_firewall`), and coupled `Independent` firewall
-  (`openOntology_coupled_firewall_of_independent`).
+- **Cross-layer-coupled 3-layer witness (`L1–L3`):**
+  `ThreeLayerOpenOntologyWitness` / `OpenOntologyCondensesAcrossThreeLayers`, held at
+  `canonicalThreeLayerWitness` (`openOntologyCondensesAcrossThreeLayers_canonical`); that witness is
+  what the core `not_entails` schemas (`EvaluativeIndependence.independent_of_dynamics`,
+  `nonWindowMyopic_not_entails`, `real_myopia_not_entails`, `bothSupported_preference_not_entails`,
+  `risk_attitude_not_entails_both`) take.
 
 Every declaration depends only on Lean's three standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`), with zero `sorry`, zero `private`, zero `lemma`/`class`/unnamed `instance`,
@@ -241,7 +241,7 @@ theorem openOntology_l2_metricLaxSim_tube
     f K L C.hLamNonneg C.hLamLtOne C.hDeltaNonneg C.hMacroContract C.hRowDefect
     cert d₀ hd0 hguard lam₀ dist0 init
 
-/-! ## Section 2: Cross-Layer-Coupled 3-Layer Witness & Multi-Dimensional Firewalls -/
+/-! ## Section 2: Cross-Layer-Coupled 3-Layer Witness -/
 
 /-- **Exact `L3 → L2 → L1` Distribution Compatibility on W1 (`w1_l3_edgeLaw_matches_w1_condensation`):**
 Transporting the stage-`2 → 1` classical edge-law pushforward of `towerPlusState 2` along
@@ -586,220 +586,5 @@ theorem openOntologyCondensesAcrossThreeLayers_canonical :
       tower_edgeLaw_condensation_compatibility 1,
       towerEmbedStep_injective 1, hL3Ctr.2.2.2.1, hL3Jump.2.2,
       hL3Dist.2.2.2.2.2.2.2.2.2⟩⟩
-
-/-- **Combined Single-Witness 3-Layer Evaluative Firewall (`openOntology_three_layer_combined_firewall`):**
-Proves all four evaluative dimensions (`Unrestricted`, `NonWindowMyopic` in `Nat` and `ℝ`,
-`BothSupported` / mixed-course Pareto aggregation, and symmetric stochastic risk attitude in both
-directions) plus coupled `EvaluativeIndependence.Independent` universal entailment directly over
-the inhabited 3-layer statement `OpenOntologyCondensesAcrossThreeLayers`. -/
-
-theorem openOntology_three_layer_combined_firewall
-    {Pos F : Type} (p : Pos) (f : F)
-    (T N K : Nat) (Kr : ℝ) (hKr : 0 < Kr) :
-    OpenOntologyCondensesAcrossThreeLayers canonicalThreeLayerWitness ∧
-    (∀ Target : (Pos → Nat → F → Prop) → Prop,
-      (∀ (w : ThreeLayerOpenOntologyWitness) (sig : Pos → Nat → F → Prop),
-        OpenOntologyCondensesAcrossThreeLayers w → Target sig) ↔ ∀ sig, Target sig) ∧
-    ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (sig : Pos → Nat → F → Prop),
-        OpenOntologyCondensesAcrossThreeLayers w → Unrestricted sig) ∧
-    ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (wt : Pos → Nat → F → Nat),
-        OpenOntologyCondensesAcrossThreeLayers w →
-        EvaluativeIndependence.PositiveWeight wt →
-        EvaluativeIndependence.NonWindowMyopic wt T N K) ∧
-    ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (wt : Nat → ℝ),
-        OpenOntologyCondensesAcrossThreeLayers w →
-        RealPositiveWeight wt →
-        ∃ N' : Nat, 1 ≤ N' ∧ RealNonWindowMyopic wt T N' Kr) ∧
-    ¬ (∀ (w : ThreeLayerOpenOntologyWitness)
-          (ord : EvaluativeIndependence.TwoPartyProfile →
-            EvaluativeIndependence.TwoPartyProfile → Prop),
-        OpenOntologyCondensesAcrossThreeLayers w →
-        EvaluativeIndependence.StrictOrder ord →
-        EvaluativeIndependence.StrictParetoMonotone ord →
-        ∀ a b, EvaluativeIndependence.BothSupported b →
-          ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
-    ¬ (∀ (w : ThreeLayerOpenOntologyWitness)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery →
-            EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        OpenOntologyCondensesAcrossThreeLayers w →
-        EvaluativeIndependence.StrictOrder pref →
-        EvaluativeIndependence.SwapInvariant pref →
-        EvaluativeIndependence.StochasticDominanceMonotone pref →
-        pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
-    ¬ (∀ (w : ThreeLayerOpenOntologyWitness)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery →
-            EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        OpenOntologyCondensesAcrossThreeLayers w →
-        EvaluativeIndependence.StrictOrder pref →
-        EvaluativeIndependence.SwapInvariant pref →
-        EvaluativeIndependence.StochasticDominanceMonotone pref →
-        pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery) := by
-  have hInh := openOntologyCondensesAcrossThreeLayers_canonical
-  have hInd := EvaluativeIndependence.independent_of_dynamics
-    (D := ThreeLayerOpenOntologyWitness) (V := Pos → Nat → F → Prop) OpenOntologyCondensesAcrossThreeLayers
-  have hGeo := real_geometric_positive_yet_arbitrarily_myopic T Kr hKr
-  have hNotReal : ¬ (∀ (w : ThreeLayerOpenOntologyWitness) (wt : Nat → ℝ),
-      OpenOntologyCondensesAcrossThreeLayers w → RealPositiveWeight wt →
-      ∃ N' : Nat, 1 ≤ N' ∧ RealNonWindowMyopic wt T N' Kr) := by
-    intro hEnt
-    rcases hEnt canonicalThreeLayerWitness (fun t => (1 / (Kr + 2)) ^ t) hInh hGeo.1 with ⟨N', _, hNM⟩
-    exact hNM (hGeo.2 N')
-  have hRisk := EvaluativeIndependence.risk_attitude_not_entails_both hInh
-  exact ⟨hInh,
-    fun Target => hInd.entails_iff_universal (v := fun _ _ _ => True) hInh,
-    hInd.cannot_entail (Target := Unrestricted) (v := fun _ _ _ => True) hInh
-      (v₀ := fun _ _ _ => False) (fun hU => hU (p, 0, f)),
-    EvaluativeIndependence.nonWindowMyopic_not_entails (Pos := Pos) (F := F) hInh T N K,
-    hNotReal,
-    (EvaluativeIndependence.bothSupported_preference_not_entails hInh).2,
-    hRisk.1, hRisk.2⟩
-
-/-- **Inhabited 4-Dimension Evaluative Firewall Across `L1`–`L3` (`openOntology_multi_dim_firewall`):**
-For any inhabited predicate `law` on open-ontology witnesses (`hInhab : ∃ w, law w`) and inhabited
-tower predicate `towerLaw` (`hTowerInhab : ∃ B, towerLaw B`), establishes non-entailment across all
-four evaluative dimensions:
-1. `Unrestricted` concern,
-2. `NonWindowMyopic` time valuation (both `L1` `Nat` and `L2`/`L3` `ℝ` via `real_myopia_not_entails`),
-3. `BothSupported` / mixed-course Pareto aggregation, and
-4. Symmetric stochastic risk attitude (both directions, joined with `real_stochastic_expected_vs_floor_reversal`). -/
-theorem openOntology_multi_dim_firewall
-    {Pos F : Type} (p : Pos) (f : F)
-    (law : OpenOntologyWitness → Prop)
-    (towerLaw : Nat → Prop)
-    (hInhab : ∃ w, law w)
-    (hTowerInhab : ∃ B, towerLaw B)
-    (T N K : Nat) (Kr : ℝ) (hKr : 0 < Kr) :
-    (¬ (∀ (w : OpenOntologyWitness) (sig : Pos → Nat → F → Prop),
-          law w → Unrestricted sig) ∧
-     ¬ (∀ (B : Nat) (sig : Pos → Nat → F → Prop),
-          towerLaw B → Unrestricted sig)) ∧
-    (¬ (∀ (w : OpenOntologyWitness) (wt : Pos → Nat → F → Nat),
-          law w →
-          EvaluativeIndependence.PositiveWeight wt →
-          EvaluativeIndependence.NonWindowMyopic wt T N K) ∧
-     ¬ (∀ (B : Nat) (wt : Nat → ℝ),
-          towerLaw B →
-          RealPositiveWeight wt →
-          ∃ N' : Nat, 1 ≤ N' ∧ RealNonWindowMyopic wt T N' Kr) ∧
-     ¬ (∀ (w : OpenOntologyWitness) (wt : Nat → ℝ),
-          law w →
-          RealPositiveWeight wt →
-          ∃ N' : Nat, 1 ≤ N' ∧ RealNonWindowMyopic wt T N' Kr)) ∧
-    (¬ (∀ (w : OpenOntologyWitness)
-          (ord : EvaluativeIndependence.TwoPartyProfile →
-            EvaluativeIndependence.TwoPartyProfile → Prop),
-          law w →
-          EvaluativeIndependence.StrictOrder ord →
-          EvaluativeIndependence.StrictParetoMonotone ord →
-          ∀ a b, EvaluativeIndependence.BothSupported b →
-            ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
-     ¬ (∀ (w : OpenOntologyWitness)
-          (ord : EvaluativeIndependence.TwoPartyProfile →
-            EvaluativeIndependence.TwoPartyProfile → Prop),
-          law w →
-          EvaluativeIndependence.StrictOrder ord →
-          EvaluativeIndependence.StrictParetoMonotone ord →
-          ord EvaluativeIndependence.courseA EvaluativeIndependence.courseB) ∧
-     ¬ (∀ (w : OpenOntologyWitness)
-          (ord : EvaluativeIndependence.TwoPartyProfile →
-            EvaluativeIndependence.TwoPartyProfile → Prop),
-          law w →
-          EvaluativeIndependence.StrictOrder ord →
-          EvaluativeIndependence.StrictParetoMonotone ord →
-          ord EvaluativeIndependence.courseB EvaluativeIndependence.courseA)) ∧
-    ((¬ (∀ (w : OpenOntologyWitness)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery →
-            EvaluativeIndependence.TwoOutcomeLottery → Prop),
-          law w →
-          EvaluativeIndependence.StrictOrder pref →
-          EvaluativeIndependence.SwapInvariant pref →
-          EvaluativeIndependence.StochasticDominanceMonotone pref →
-          pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
-      ¬ (∀ (w : OpenOntologyWitness)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery →
-            EvaluativeIndependence.TwoOutcomeLottery → Prop),
-          law w →
-          EvaluativeIndependence.StrictOrder pref →
-          EvaluativeIndependence.SwapInvariant pref →
-          EvaluativeIndependence.StochasticDominanceMonotone pref →
-          pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) ∧
-     (¬ (∀ (B : Nat)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery →
-            EvaluativeIndependence.TwoOutcomeLottery → Prop),
-          towerLaw B →
-          EvaluativeIndependence.StrictOrder pref →
-          EvaluativeIndependence.SwapInvariant pref →
-          EvaluativeIndependence.StochasticDominanceMonotone pref →
-          pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
-      ¬ (∀ (B : Nat)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery →
-            EvaluativeIndependence.TwoOutcomeLottery → Prop),
-          towerLaw B →
-          EvaluativeIndependence.StrictOrder pref →
-          EvaluativeIndependence.SwapInvariant pref →
-          EvaluativeIndependence.StochasticDominanceMonotone pref →
-          pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) ∧
-     fairLotteryExpected EvaluativeIndependence.riskyLottery = 5 ∧
-     fairLotteryExpected EvaluativeIndependence.safeLottery = 3 ∧
-     fairLotteryFloor EvaluativeIndependence.riskyLottery <
-       fairLotteryFloor EvaluativeIndependence.safeLottery) := by
-  rcases hInhab with ⟨w₀, hw₀⟩
-  rcases hTowerInhab with ⟨B₀, hB₀⟩
-  have hNotUnrLaw : ¬ (∀ (w : OpenOntologyWitness) (sig : Pos → Nat → F → Prop),
-      law w → Unrestricted sig) :=
-    (EvaluativeIndependence.independent_of_dynamics
-      (D := OpenOntologyWitness) (V := Pos → Nat → F → Prop) law).cannot_entail
-      (Target := Unrestricted) (v := fun _ _ _ => True) hw₀
-      (v₀ := fun _ _ _ => False) (fun hU => hU (p, 0, f))
-  have hNotUnrTow : ¬ (∀ (B : Nat) (sig : Pos → Nat → F → Prop),
-      towerLaw B → Unrestricted sig) :=
-    fun hEnt => Becoming.dynamicsLaw_cannot_entail_unrestricted hB₀ p f (fun B hB sig => hEnt B sig hB)
-  have hNotNatMyop := EvaluativeIndependence.nonWindowMyopic_not_entails
-    (Pos := Pos) (F := F) hw₀ T N K
-  have hNotRealMyopTow := real_myopia_not_entails hB₀ T Kr hKr
-  have hGeo := real_geometric_positive_yet_arbitrarily_myopic T Kr hKr
-  have hNotRealMyopLaw : ¬ (∀ (w : OpenOntologyWitness) (wt : Nat → ℝ),
-      law w → RealPositiveWeight wt →
-      ∃ N' : Nat, 1 ≤ N' ∧ RealNonWindowMyopic wt T N' Kr) := by
-    intro hEnt
-    rcases hEnt w₀ (fun t => (1 / (Kr + 2)) ^ t) hw₀ hGeo.1 with ⟨N', _, hNM⟩
-    exact hNM (hGeo.2 N')
-  have hNotBoth := (EvaluativeIndependence.bothSupported_preference_not_entails hw₀).2
-  have hNotAgg := EvaluativeIndependence.aggregation_rule_not_entails_both hw₀
-  have hNotRiskLaw := EvaluativeIndependence.risk_attitude_not_entails_both hw₀
-  have hRev := real_stochastic_expected_vs_floor_reversal
-  have hNotRiskTow := hRev.2.2 towerLaw hB₀
-  exact ⟨⟨hNotUnrLaw, hNotUnrTow⟩,
-    ⟨hNotNatMyop, hNotRealMyopTow, hNotRealMyopLaw⟩,
-    ⟨hNotBoth, hNotAgg.1, hNotAgg.2⟩,
-    ⟨hNotRiskLaw, hNotRiskTow, hRev.2.1.1, hRev.2.1.2.1, hRev.2.1.2.2.1⟩⟩
-
-/-- **Coupled Evaluative Firewall Under `EvaluativeIndependence.Independent`
-(`openOntology_coupled_firewall_of_independent`):**
-Any inhabited predicate `law` on open-ontology witnesses and significances satisfying
-`EvaluativeIndependence.Independent law` entails `Target` iff `Target` holds universally, cannot
-entail `Unrestricted`, and remains
-
-compatible with every bounded rival significance. -/
-theorem openOntology_coupled_firewall_of_independent
-    {Pos F : Type} (p : Pos) (f : F)
-    (law : OpenOntologyWitness → (Pos → Nat → F → Prop) → Prop)
-    (hInd : EvaluativeIndependence.Independent law)
-    (hInhab : ∃ w sig, law w sig) :
-    (∀ Target : (Pos → Nat → F → Prop) → Prop,
-      (∀ w sig, law w sig → Target sig) ↔ ∀ sig, Target sig) ∧
-    ¬ (∀ w sig, law w sig → Unrestricted sig) ∧
-    (∀ (region : Pos → F → Prop), (∃ p' f', ¬ region p' f') →
-      ∃ w, law w (bounded region) ∧
-        Rival (Pos := Pos) (F := F) (bounded region) ∧
-        ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) := by
-  rcases hInhab with ⟨w₀, sig₀, hHold⟩
-  refine ⟨fun Target => hInd.entails_iff_universal hHold, ?_, ?_⟩
-  · exact hInd.cannot_entail (Target := Unrestricted) hHold
-      (v₀ := fun _ _ _ => False) (fun hU => hU (p, 0, f))
-  · intro region hOut
-    have hHoldB : law w₀ (bounded region) := hInd w₀ sig₀ (bounded region) hHold
-    have hRiv := Becoming.dynamicsLaw_admits_rival (law := fun _ : Unit => True) (d := ()) trivial hOut
-    exact ⟨w₀, hHoldB, hRiv.2.1, hRiv.2.2⟩
 
 end OpenOntology.CrossLayerCondensation

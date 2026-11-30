@@ -46,7 +46,7 @@ and meta-cognition):
      `(lag - 1) * (dFast - dHold) > 0` reserve, rescues states where unpaused reflection crashes,
      and joins to `HeldForReading` (`観`) where refining partitions lowers decision `shortfall`.
 
-3. **Pillar III — Refining the Reading Partition (read as meta-cognition) & Evaluative Firewall:**
+3. **Pillar III — Refining the Reading Partition (read as meta-cognition) & Hold Witness:**
    - `metacognitive_diagonal_tower_breaches_cone`: chasing complete self-transparency along
      `Diagonal.unfolding_open` breaches every finite material ceiling `R_max`, whereas interior
      sweet-spot self-reflection (`c1_coarse_viable_fine_sandwich`) stays viable by leaving diagonal
@@ -57,9 +57,8 @@ and meta-cognition):
    - `flow_tension_metacog_births_concept_and_opens_correction`: dynamical post-step reserve
      divergence inside one coarse concept triggers `splitBy`, witnesses `OpenedCorrection.OpensAlong`
      directly on `closedLoopProcess`, and certifies `Viability.Kernel`.
-   - `reserveCoupledReading_evaluative_firewall`: inhabited `HoldKeepsFloorSteerFalls` (`witnessFlowParams`)
-     admits bounded rivals and never entails `Unrestricted`, `NonWindowMyopic`, `BothSupported`
-     preference, or risk attitude (`Becoming.EvaluativeIndependence`).
+   - `HoldKeepsFloorSteerFalls` holds at `witnessFlowParams`; that witness is what
+     the core `not_entails` schemas (`Becoming.dynamicsLaw_admits_rival`, `dynamicsLaw_cannot_entail_unrestricted`, `EvaluativeIndependence.nonWindowMyopic_not_entails`, `bothSupported_preference_not_entails`, `risk_attitude_not_entails_both`) take.
 
 4. **Wave 2 — Four Open Frontiers (`L1`, `0` axioms):**
    - **Frontier 1 (Precision-Calibrated `止` Under False Alarms):**
@@ -1852,7 +1851,7 @@ theorem inhibitory_hold_buys_reading_witness :
     rfl
   exact ⟨hCoup.2.1.2.2.2.2.1, hCrash.1, hCrash.2, hHeadO0, hHeadO', hGain, by decide⟩
 
-/-! ## 3. Refining the Reading Partition (read as meta-cognition) & Evaluative Firewall -/
+/-! ## 3. Refining the Reading Partition (read as meta-cognition) & Hold Witness -/
 
 theorem metacognitive_diagonal_tower_breaches_cone
     {Idx : Type} (read : Idx → Nat → Bool) (rep : Nat → List Idx)
@@ -2116,46 +2115,6 @@ theorem holdKeepsFloorSteerFalls_witness :
   have hMain := inhibitory_hold_strictly_widens_steerable_headroom
     witnessFlowParams 7 (by decide) (by decide) (by decide) (by decide)
   exact ⟨by decide, by decide, by decide, by decide, hMain.2.2.1, hMain.2.2.2.2.2⟩
-
-theorem reserveCoupledReading_evaluative_firewall {F Pos : Type}
-    (p : Pos) (f : F) (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f')
-    (T N K : Nat) :
-    (HoldKeepsFloorSteerFalls witnessFlowParams 7 ∧
-      Rival (Pos := Pos) (F := F) (bounded region) ∧
-      ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
-    ¬ (∀ (pr : FlowParams × Nat),
-        HoldKeepsFloorSteerFalls pr.1 pr.2 → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
-    ¬ (∀ (pr : FlowParams × Nat) (w : Pos → Nat → F → Nat),
-        HoldKeepsFloorSteerFalls pr.1 pr.2 →
-        EvaluativeIndependence.PositiveWeight w →
-        EvaluativeIndependence.NonWindowMyopic w T N K) ∧
-    ¬ (∀ (pr : FlowParams × Nat)
-         (ord : EvaluativeIndependence.TwoPartyProfile → EvaluativeIndependence.TwoPartyProfile → Prop),
-        HoldKeepsFloorSteerFalls pr.1 pr.2 →
-        EvaluativeIndependence.StrictOrder ord →
-        EvaluativeIndependence.StrictParetoMonotone ord →
-        ∀ a b, EvaluativeIndependence.BothSupported b → ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
-    (¬ (∀ (pr : FlowParams × Nat)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        HoldKeepsFloorSteerFalls pr.1 pr.2 →
-        EvaluativeIndependence.StrictOrder pref →
-        EvaluativeIndependence.SwapInvariant pref →
-        EvaluativeIndependence.StochasticDominanceMonotone pref →
-        pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
-     ¬ (∀ (pr : FlowParams × Nat)
-          (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
-        HoldKeepsFloorSteerFalls pr.1 pr.2 →
-        EvaluativeIndependence.StrictOrder pref →
-        EvaluativeIndependence.SwapInvariant pref →
-        EvaluativeIndependence.StochasticDominanceMonotone pref →
-        pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) := by
-  have hInh : HoldKeepsFloorSteerFalls (witnessFlowParams, 7).1 (witnessFlowParams, 7).2 :=
-    holdKeepsFloorSteerFalls_witness
-  exact ⟨Becoming.dynamicsLaw_admits_rival (law := fun pr : FlowParams × Nat => HoldKeepsFloorSteerFalls pr.1 pr.2) hInh outside,
-    Becoming.dynamicsLaw_cannot_entail_unrestricted (law := fun pr : FlowParams × Nat => HoldKeepsFloorSteerFalls pr.1 pr.2) hInh p f,
-    EvaluativeIndependence.nonWindowMyopic_not_entails (law := fun pr : FlowParams × Nat => HoldKeepsFloorSteerFalls pr.1 pr.2) hInh T N K,
-    (EvaluativeIndependence.bothSupported_preference_not_entails (law := fun pr : FlowParams × Nat => HoldKeepsFloorSteerFalls pr.1 pr.2) hInh).2,
-    EvaluativeIndependence.risk_attitude_not_entails_both (law := fun pr : FlowParams × Nat => HoldKeepsFloorSteerFalls pr.1 pr.2) hInh⟩
 
 /-! ## 4. Frontier 1 — Precision-Calibrated Inhibitory Hold (`止`) Under Pre-Hazard False Alarms -/
 

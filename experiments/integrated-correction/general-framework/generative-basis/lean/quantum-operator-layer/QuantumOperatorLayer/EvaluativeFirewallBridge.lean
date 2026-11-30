@@ -37,15 +37,6 @@ Layer 2 (`ObservationalFidelity` and `ℝ`-valued discounting/risk rules), and L
      under common actions), proves trajectory blindness and `quantum_local_marginal_cannot_split_bell_action`
      (neither opposite boolean split `(true, false)` nor `(false, true)` occurs at any step `t`)
      despite `traceDist bellPhiPlus bellPhiMinus = 1` and `(bellPhiPlus.mat * bellPhiMinus.mat).trace = 0`.
-4. **Quantum Incompatible-POVM vs. Commuting Classical Contrast & Qubit Firewall (`quantum_incompatible_povm_and_evaluative_firewall`):**
-   - For ANY qubit law `law : DensityState (Fin 2) → Prop` satisfied at some state `ρ₀` (`holds : law ρ₀`):
-     1) **What breaks under non-commutation:** unrestricted Pauli `(Z, X)` admit no joint PSD POVM
-        (`pauli_xz_no_joint_povm`) and `pauliZ` Lüders measurement disturbs `pauliX` on `|+⟩⟨+|`;
-     2) **What commutes classically:** classical queries on `FinDist V` commute, admit an exact
-        joint Born law, and have non-disturbing Lüders measurement;
-     3) **What stays invariant (`Independent`):** `law` entails any target over quantum
-        context-indexed valuations `qsig : Bool → DensityState (Fin 2) → Prop` iff `Target` holds
-        universally, and leaves unrestricted quantum continuation `(∀ c ρ', qsig c ρ')` unentailed.
 -/
 
 namespace QuantumOperatorLayer
@@ -458,56 +449,5 @@ theorem quantum_local_marginal_cannot_split_bell_action {V : Type}
   have hSame := ((quantum_local_marginal_coupled_value_blind v₀ pol upd dynStep hStep).1 t).2.2
   rcases hSplit with ⟨hPlus, hMinus⟩ | ⟨hPlus, hMinus⟩ <;> rw [hPlus, hMinus] at hSame <;>
     exact Bool.noConfusion hSame
-
-/-- **Commuting vs. Non-Commuting Measurement Contrast & Qubit Parameter-Independence Firewall (`L3`):**
-    Unites what changes under operator non-commutation with what stays invariant for any satisfiable
-    qubit law `law : DensityState (Fin 2) → Prop` holding at `ρ₀` (`holds : law ρ₀`):
-    1. **What breaks under non-commutation:** Pauli `(Z, X)` admit NO joint PSD POVM recovering
-       `(projZ0, projZ1)` and `(projXPlus, projXMinus)` (`pauli_xz_no_joint_povm`), and ideal
-       `pauliZ` Lüders measurement strictly disturbs `pauliX` on `|+⟩⟨+|` (`1 ≠ 0`);
-    2. **What commutes classically (`L2` / commuting sector):** unrestricted classical queries
-       commute, admit exact joint Born distributions, and preserve diagonal states under Lüders;
-    3. **Parameter-independence biconditional (`Independent`):** `law` entails any target over
-       quantum valuations `qsig : Bool → DensityState (Fin 2) → Prop` iff `Target` holds
-       universally;
-    4. **Unrestricted continuation unentailed:** `law` cannot entail `(∀ c ρ', qsig c ρ')`. -/
-theorem quantum_incompatible_povm_and_evaluative_firewall
-    {law : DensityState (Fin 2) → Prop} {ρ₀ : DensityState (Fin 2)} (holds : law ρ₀) :
-    ((¬ ∀ ρ : DensityState (Fin 2), law ρ →
-        ∃ G : Bool × Bool → Matrix (Fin 2) (Fin 2) ℂ,
-          (∀ ab, IsPosSemidef (G ab)) ∧
-          G (true, true) + G (true, false) = projZ0 ∧
-          G (false, true) + G (false, false) = projZ1 ∧
-          G (true, true) + G (false, true) = projXPlus ∧
-          G (true, false) + G (false, false) = projXMinus) ∧
-      (pauliX * plusState.mat).trace = 1 ∧
-      (pauliX * (ludersChannel pauliZProj pauliZProj_isOrthoProjFamily).apply plusState.mat).trace = 0) ∧
-    (∀ {V O₁ O₂ : Type} [Fintype V] [DecidableEq V] [Fintype O₁] [DecidableEq O₁]
-        [Fintype O₂] [DecidableEq O₂]
-        (q₁ : V → O₁) (q₂ : V → O₂) (μ : ObservationalFidelity.FinDist V),
-      (∀ o₁ o₂, classicalProj q₁ o₁ * classicalProj q₂ o₂ =
-        classicalProj q₂ o₂ * classicalProj q₁ o₁) ∧
-      commutingJointDist (classicalProj q₁) (classicalProj_isOrthoProjFamily q₁)
-        (classicalProj q₂) (classicalProj_isOrthoProjFamily q₂)
-        (classicalProj_comm q₁ q₂) (diagDensity μ) =
-        ObservationalFidelity.pushforward (fun v => (q₁ v, q₂ v)) μ ∧
-      (ludersChannel (classicalProj q₁) (classicalProj_isOrthoProjFamily q₁)).apply
-        (diagDensity μ).mat = (diagDensity μ).mat) ∧
-    (∀ (Target : (Bool → DensityState (Fin 2) → Prop) → Prop),
-        (∀ ρ qsig, law ρ → Target qsig) ↔ ∀ qsig, Target qsig) ∧
-    (¬ ∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),
-        law ρ → ∀ c ρ', qsig c ρ') := by
-  have ind : Becoming.EvaluativeIndependence.Independent
-      (D := DensityState (Fin 2)) (V := Bool → DensityState (Fin 2) → Prop)
-      (fun ρ _ => law ρ) :=
-    Becoming.EvaluativeIndependence.independent_of_dynamics law
-  refine ⟨⟨fun entails => pauli_xz_no_joint_povm (entails ρ₀ holds),
-      pauli_luders_disturbs_x.1, pauli_luders_disturbs_x.2.1⟩,
-    fun q₁ q₂ μ => classical_vs_quantum_incompatibility_contrast.1 q₁ q₂ μ,
-    fun Target => ind.entails_iff_universal (d := ρ₀) (v := fun _ _ => True) holds,
-    ind.cannot_entail
-      (Target := fun qsig : Bool → DensityState (Fin 2) → Prop => ∀ c ρ', qsig c ρ')
-      (d := ρ₀) (v := fun _ _ => True) holds
-      (v₀ := fun _ _ => False) (fun hall => hall true ρ₀)⟩
 
 end QuantumOperatorLayer
