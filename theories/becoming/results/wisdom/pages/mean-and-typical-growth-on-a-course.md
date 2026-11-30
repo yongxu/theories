@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 7 | 7 | 3 | 7 | 0 | 2 | 5 | 1 | 0 of 8 |
+| 7 | 7 | 3 | 7 | 0 | 2 | 5 | 1 | 4 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -34,21 +34,21 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   What every investor ought to know, Numbered observation 2, heading. Faber quotes the maxim to challenge it., 2002 witness; withheld (copyright), Marc Faber, The Gloom, Boom & Doom Report, March 2002, Investment Wisdom; saying `s-economics-stocks-always-rise`, independent line 27
   - **contrary-reading** (read under the wisdom `w-ruin-and-time`, of which this law is a case): A long holding period guarantees that wealth ends above its start. RuinAndTime.below_every_fraction considers independent, equally weighted rounds with wealth multipliers 15/10 and 6/10. Their arithmetic mean is 1.05 and their product is 0.90. For each fixed positive integer f, the share ending below 1/f of the starting wealth tends to one as the horizon grows. — Faber reports and challenges the belief in guaranteed long-run growth. With holding factors (c,c), RuinAndTime.bet_hedging gives a setting where growth is typical. Whenever the investment’s geometric block exceeds holding’s on shared independent draws, wealth ends above its start on a share tending to one, whatever the arithmetic mean. (read by astra (row WD))
-  - not read by a second reader
+  - **checked** by a second reader
 
 #### economics/portfolio-theory
 
 - *the original is withheld (copyright)*  
   Portfolio Selection, p. 77, opening paragraph, first proposed rule, prescriptive reading. Markowitz examines and rejects it., 1952 witness; withheld (copyright), Harry Markowitz, The Journal of Finance 7(1), March 1952, pp. 77–91; saying `s-economics-discounted-mean-rule`, independent line 28
   - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): The rule chooses the portfolio with the greatest expected discounted return. When all options have the same positive discount factor at the horizon, this ranks them by the arithmetic mean used in RuinAndTime.mean_max_n. — Markowitz examines a rule that prescribes the mean as the investor’s objective. The course theorem leaves discounting, financial preferences and the choice of objective open. It compares mean wealth with typical wealth. For independent even-money draws with weights p>q>0, a positive horizon and fixed stakes on the p+q grid, RuinAndTime.mean_max_n gives all-in as the unique maximizer of the arithmetic mean. The allIn stake survives on a share (p/(p+q))^n. By kelly_ahead, the Kelly stake p−q beats it on a share tending to one. (read by astra (row WD))
-  - not read by a second reader
+  - **checked** by a second reader
 
 #### economics/practical-risk
 
 - <span lang="eng-Latn">never stake what you cannot lose</span>  
   Unattributed English maxim in the WD brief, WD shared brief, §1, opening English gloss. An independent dated witness for this wording is owed., undated; recalled; saying `s-economics-irreplaceable-stake`, independent line 117
   - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): The maxim singles out a loss the actor cannot bear. — The course model measures the share of paths on which a stake shrinks. Re-read under the defined relations (registry at 2fabada680): An all-in stake can be wiped out, but forbidding any stake whose loss one cannot bear adds a limit on what risk the actor should accept. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The maxim prohibits an exposure whose loss the actor cannot bear, adding a limit on acceptable risk to the comparison of all-in and fractional stakes; case changed from mean-and-typical-growth-on-a-course, reserve-defers-ending to mean-and-typical-growth-on-a-course. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader
 
 #### philosophy/selfishness-and-value-frames
 
@@ -65,7 +65,7 @@ An independent line counts sayings that come from one another (translation, comm
   Thucydides, History of the Peloponnesian War, V.103, Athenian envoys, late 5th century BCE; text owed; saying `s-greek-thucydides-melos-hope`, independent line 526
   - rendering (eng, Richard Crawley): <span lang="eng">Hope, danger&#x27;s comforter</span>
   - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): The envoys distinguish risking surplus from risking everything. — Their warning to the Melians supplies neither the probabilities nor an impartial evaluation of surrender. Re-read under the defined relations (registry at 2fabada680): With the text absent, Thucydides V.103 gives the Athenian envoys a warning about staking everything on hope, counsel to the Melians beyond the difference between risking a surplus and risking ruin. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The envoys distinguish staking a surplus from staking everything and warn against trusting hope with the latter, a judgment beyond the comparison of stakes; case changed from mean-and-typical-growth-on-a-course, reserve-defers-ending to mean-and-typical-growth-on-a-course. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### Latin (`lat`)
 
@@ -74,4 +74,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lat-Latn">audentis Fortuna iuuat.</span>  
   Aeneid, 10.284, end of Turnus’ address, 1st c. BCE; cited; saying `s-roman-turnus-fortune`, independent line 29
   - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): Turnus’ maxim about those who dare includes a staker who repeatedly chooses whether and how much to risk. RuinAndTime.kelly_ahead compares two such choices, a positive Kelly stake and all-in. — Turnus commends courage on the occasion of a battle. His maxim leaves stake size and the measure of success open. The account distinguishes mean wealth from a typical outcome under independent, favorable even-money draws with p>q>0 and denominator p+q. RuinAndTime.kelly_ahead puts the Kelly stake p−q ahead of all-in on a share tending to one. Measured by mean wealth under the same odds, all-in comes first by mean_max_n. (read by astra (row WD))
-  - not read by a second reader
+  - second reader reads it as **contrary-reading** (near): Fortune helping the bold, as a general claim, is denied where the law proves the boldest all-in stake survives only on all-win courses and the Kelly stake beats every bolder fixed stake on a share tending to one.

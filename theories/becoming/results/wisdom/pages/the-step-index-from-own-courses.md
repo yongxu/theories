@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,4 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   Kyle Whyte, Time as Kinship, Introduction and “Last Reflections: Kinship and Responsibility,” the time of changing responsibilities across relations., 2021; withheld (copyright), Author’s April 2021 manuscript; saying `s-indigenous-whyte-kinship-time`, independent line 703
   - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): Whyte tells the history of climate disruption through changes in relationships of responsibility. The laws give a case of telling time from the participants’ own exchanges, preserving their shared order across different numberings. — Future stock alone misses this use of time. Re-read under the defined relations (registry at 2fabada680): With the text absent, Whyte's Time as Kinship, introduction and last reflections, understands time through changing responsibilities among kin, an account beyond remaining stock or the number of steps it can sustain. Version 2 re-read: step 1 — The cited passage concerns time understood through changing responsibilities among kin, which the records on timed dependence, interleaving and bounded responsibility do not state; case changed from horizon-optima-hold-the-greatest-renewal, reserve-defers-ending to []. Amended step 1: Searched for kinship, responsibility, linear time, local time, own courses, interleaving and order of exchanges. In chapter 01 §9.6 a completed interleaving supplies a step index from the local courses, reorderings preserve the order of joined exchanges, and readings at the touched participants agree under renumbering. Whyte’s ‘Last Reflections’ identifies the relations whose changes matter and calls for repairing consent, reciprocity and shared responsibility. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); amended step-1 re-read (astra))
-  - not read by a second reader
+  - **checked** by a second reader

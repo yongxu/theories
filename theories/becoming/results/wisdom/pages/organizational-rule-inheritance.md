@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 18 | 18 | 3 | 9 | 1 | 6 | 12 | 0 | 3 of 19 |
+| 18 | 18 | 3 | 9 | 1 | 6 | 12 | 0 | 7 of 19 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,7 +23,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">replacing leaders or models therefore need not replace the selection environment that promoted them.</span>  
   theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claims 189-190 · crosswalk cx-asc-recursive-capture-threshold, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-recursive-capture-threshold`, independent line 47
   - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): Recursive capture: a threshold above which inherited rules decide. — A closed threshold in decay and conversion rates, rule decay as a lever (rules lapsing unless re-justified), and reversal time depending on the lever (a review's sketch). Noise leaves either lock; a shared part going to those near the shapers selects them through assortment; below the mass the lock is the other way, not freedom from lock. Re-read under the defined relations (registry at 2fabada680): Independent copying is the wrong law because organizational-rule-inheritance covers a handoff that leaves the governing rule intact, with nothing further in the claim that changing leaders need not change the selection environment. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - not read by a second reader
+  - **checked** by a second reader
 
 #### cybernetics/community-protocols
 
@@ -78,11 +78,11 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">the consent record always exists, *even for the founder&#x27;s own agent*</span>  
   theories/spirit-space-token-and-yi-substrate/README.md, The social layer; Claims 133, 136; open questions 36-37 · crosswalk cx-sty-consent-door, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-consent-door`, independent line 100
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): One consent door, with the founder inside the rules. — A procedure of admission binding the founder; a record kept regardless of outcome; consent as the political core. By the source's own S6 a founder's control then flows from ownership, a tension the folder leaves standing. That a gate's law holds for any process and grants nothing (a gate on moves is not an authorization: it locates change), and that with two participants a technical decision can pass where revision of governance fails. Re-read under the defined relations (registry at 2fabada680): Recording consent even for the founder's agent and even on refusal adds a coverage requirement beyond recording a proposal at successful adoption. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - not read by a second reader
+  - **checked** by a second reader
 - <span lang="eng-Latn">Forking preserves lineage without granting the source continuing control</span>  
   theories/spirit-space-token-and-yi-substrate/README.md, What the whole thing is for; Claims 21, 89, 128, 295-296 · crosswalk cx-sty-fork-without-amnesia, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-fork-without-amnesia`, independent line 101
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Leaving with one's history: portable worlds and forks that keep lineage. — Exit as a mechanism of correction distinct from reading, the threat of leaving disciplining a host; lineage with no continuing control; graduation in place of schism, which §12 lists as not modelled. That operational adaptation, replacing a dependency and changed control over later adaptation each need separate evidence. Re-read under the defined relations (registry at 2fabada680): The fork's inheritance of lineage leaves the further claim that the source has no continuing control over the new branch. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - not read by a second reader
+  - **checked** by a second reader
 - <span lang="eng-Latn">an Admin token authorises `defineRule`/`issueToken`</span>  
   theories/spirit-space-token-and-yi-substrate/README.md, Claim 36; open question 46 · crosswalk cx-sty-rules-governing-themselves, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-rules-governing-themselves`, independent line 108
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The token system governs its own rules by its own means. — Multi-signature rule change and governed Kind revision as actual procedures. An exact lever at a step: where rule-making gives nothing back to the rule-makers alone and costs them, the capacity falls. Capable assistance to whoever shapes the rule does not lower the selection for control. Re-read under the defined relations (registry at 2fabada680): Using an Admin token to authorize changes to the token system's own rules adds a particular bearer and mechanism of authority to gated revision. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
@@ -101,7 +101,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">A change to a shared commitment follows the authority already delegated by the community</span>  
   theories/evolving-community-swarms/next-vision/VISION.md, The user experience; also ARCHITECTURE sections 3 and 5; PLAN Decisions to make · crosswalk cx-ecs-authority-as-standing, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-ecs-authority-as-standing`, independent line 90
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Adoption is the gate for changing a shared commitment. The design assigns that gate to the community’s delegates and directs unresolved cases back for a domain decision. — A working use of authority in adoption decisions, a responsible owner for every module, and what to do when delegated authority does not settle a question: ask for a domain decision. A demand that wording not confer standing, authority named as a premise wherever a law uses it, and an obstruction among symmetric parties. Re-read under the defined relations (registry at 2fabada680): Changing a shared commitment under authority already delegated by the community carries the adoption gate for this class of decisions, with no further claim about how every handoff works. Version 3 re-read: practice demanded, The vision directs a system to use delegated authority and seek a domain decision when that authority runs out, a rule about who should authorize adoption beyond the location of the gate. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v3 re-read r-wd-v3-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### Ancient Hebrew (`hbo`)
 

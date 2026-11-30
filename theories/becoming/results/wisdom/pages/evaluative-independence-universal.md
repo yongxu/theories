@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 49 | 35 | 12 | 23 | 0 | 1 | 12 | 36 | 12 of 49 |
+| 49 | 35 | 12 | 23 | 0 | 1 | 12 | 36 | 13 of 49 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -184,7 +184,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">These are not necessarily moral questions at first. They are questions about the dynamics of existence. And I suspect that much of what we understand as goodness emerges from our experience of these relationships, although the dynamics alone cannot establish every ethical conclusion.</span>  
   THEWAY.md, line 105, 27 November 2026; stored, verbatim; saying `s-lineage-theway-dynamics-and-goodness`, independent line 20
   - **divergence**: the dynamics alone cannot establish every ethical conclusion. — Step 1: the saying is about what statements of the dynamics alone settle, the law's matter. Step 2: its last clause states part of the law, more weakly (the law: a satisfiable statement that does not vary with a parameter entails a target on it only if the target holds for every value); what remains is a further claim, that much of what we understand as goodness emerges from our experience of these relationships. Step 3: it adds; it does not read a norm off the dynamics: divergence. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
-  - not read by a second reader
+  - **checked** by a second reader
 
 #### science/ecology/deep-ecology
 

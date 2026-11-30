@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">The objective is dependable life when one part is unavailable.</span>  
   theories/architecture-for-a-living-earth/chiang-mai-2025/CITY-DESIGN.md, Underground movement without an underground citywide slab; chiang-mai-2025/README.md, Afternoon rain · crosswalk cx-archearth-part-failure-kept-local, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-science-archearth-part-failure-kept-local`, independent line 148
   - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Dependable life when one part is out. — The design itself: compartments, alternates, local autonomy, repair knowledge held in public. That separation must be of causes and conditions, read at the grain of the family, and that fault bounds are supplied, not found. Re-read under the defined relations (registry at 2fabada680): Keeping life dependable when part of a city fails is an engineering objective beyond the roster's certificate for specified failure causes. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Keeping the city livable through the loss of a part is a proposed protection objective under a disturbance, whose engineering feasibility the saying leaves open; case changed from reviewers-count-by-independent-causes to market-protected-continuation. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader

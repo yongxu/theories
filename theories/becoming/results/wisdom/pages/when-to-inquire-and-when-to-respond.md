@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 8 | 4 | 5 | 2 | 4 | 2 | 0 | 1 of 8 |
+| 8 | 8 | 4 | 5 | 2 | 4 | 2 | 0 | 2 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -77,4 +77,4 @@ An independent line counts sayings that come from one another (translation, comm
   《孟子·离娄上》, 4A17, c. 300 BCE; stored, verbatim; saying `s-chinese-mengzi-4a17-quan`, independent line 1
   - rendering (eng, Claude (row DT), working rendering): <span lang="eng">Not to rescue a drowning sister-in-law is to be a wolf. That men and women do not touch hands in giving and receiving is the rite; to pull a drowning sister-in-law out by the hand is weighing (quan).</span>
   - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 经与权. — Step 1: the case speaks to the fibre law (GuardHorizon.uniform_policy_iff_fiber_feasible): the rite is a rule through one reading (man or woman), the drowning a situation in that reading's class where the rule's act is not good, and 权 acts on the finer reading. Step 2: what remains is 嫂溺不援，是豺狼也, a name of blame, which version 2 counts as a remainder. Step 3: adds, denies nothing: divergence. Round 2's blind reader read scope at step 4 and named no remainder; kept as divergence for the name of blame. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
-  - second reader reads it as **scope** (near): The drowning sister-in-law is one case where the rite's class has no single act good throughout and acting on a finer reading (quan) is needed, a case of the law rather than its general statement.
+  - **checked** by a second reader

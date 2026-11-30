@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -20,4 +20,4 @@ An independent line counts sayings that come from one another (translation, comm
   《老子》, 四十八章, c. 4th c. BCE; stored, verbatim; saying `s-chinese-laozi-48-weidao-risun`, independent line 5
   - rendering (eng, Claude (row DT), working rendering): <span lang="eng">In learning, one adds daily; in the Way, one subtracts daily. Subtract and subtract again, until there is no forcing; with no forcing, nothing is left undone.</span>
   - **divergence** (read under the wisdom `dt-ending-and-letting-go`, of which this law is a case): 为道日损. — Step 1: it speaks to letting go, the theme's matter. Step 2: it states none of the reading-lag law (on courses moving at most d per step, acting on readings whose newest is a steps old errs by at least d·a); it asserts a practice, subtracting daily toward non-action, and a further claim, that non-action leaves nothing undone. Step 3: adds, denies nothing: divergence. Earlier marked scope as one narrow case; that was wider than the line. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). Cases named on 30 Nov after train TR-30B installed row DT's records (main 93b628111): the records holding the theme paragraph's law the link was read against; relation unchanged. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
-  - **checked** by a second reader
+  - relation adopted from the second reader by the link's owner (The two named records are about error from readings of given age on a course moving at most d a step, quantities Laozi 48 never speaks of; chapter 06 reads its 损 against the coarsest split that carries a law, and against that law the saying adds 无为 (a notion no law defines) and the claim that with it nothing is left undone, without denying the floor.)

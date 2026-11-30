@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 1 | 2 | 0 | 0 of 3 |
+| 3 | 3 | 2 | 3 | 0 | 1 | 2 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -34,7 +34,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">The deeper continuity is not the preservation of form, but the preservation and enrichment of the capacity to form.</span>  
   THEWAY.md, line 73, 27 November 2026; stored, verbatim; saying `s-lineage-theway-capacity-to-form`, independent line 15
   - **divergence**: not the preservation of form, but the preservation and enrichment of the capacity to form. — Step 1: the saying is about what continuing consists in, the law's matter (where parts are brief, or end with finitely many active at once, a persisting whole needs its parts to keep arising). Step 2: it states part of it, that continuity is not the keeping of the same form; what remains is 'enrichment' and 'deeper', a further claim and a ranking the law does not carry (a whole can persist by parts arising with nothing enriched). Step 3: adds, denies nothing: divergence. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### Mandarin Chinese (`cmn`)
 

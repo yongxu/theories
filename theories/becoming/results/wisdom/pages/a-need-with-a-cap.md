@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 11 | 11 | 7 | 10 | 0 | 10 | 4 | 0 | 3 of 14 |
+| 11 | 11 | 7 | 10 | 0 | 10 | 4 | 0 | 4 of 14 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -91,7 +91,7 @@ prasannātmendriyamanāḥ svastha ity abhidhīyate ||41||</span>
 - <span lang="pli-Latn">Yadā pana te, soṇa, vīṇāya tantiyo na accāyatā honti nātisithilā same guṇe patiṭṭhitā, api nu te vīṇā tasmiṁ samaye saravatī vā hoti kammaññā vā”ti? “Evaṁ, bhante”. “Evamevaṁ kho, soṇa, accāraddhavīriyaṁ uddhaccāya saṁvattati, atisithilavīriyaṁ kosajjāya saṁvattati.</span>  
   Aṅguttara Nikāya · Soṇasutta, AN 6.55 §6.1–7.1, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim through `bilara` at `exact`; saying `s-buddhist-lute-and-effort`, independent line 297
   - **scope** (read under the wisdom `w-measure`, of which this law is a case): Overstraining and slackening effort lead to restlessness and laziness respectively. — The two walls here concern the cultivation of practice. Re-read under the defined relations (registry at 2fabada680): The strings sound and serve when properly tensioned and effort fails at either extreme, a case carrying the two-sided band's whole point without an additional claim about delayed feedback. Version 2 re-read: step 1, rejudged from step 2 at step 4 — The lute and effort both work within limits on either side, without the balance equation for how a contribution opens or closes the band; case changed from a-need-with-a-cap, two-sided-regulation-and-late-reading to a-need-with-a-cap. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader
 
 ## Where they diverge from it or read it contrary
 
@@ -128,4 +128,4 @@ prasannātmendriyamanāḥ svastha ity abhidhīyate ||41||</span>
 - <span lang="eng-Latn">more is always better</span>  
   Civilization at the Brink of Collapse, Challenging the Myths That Blind Us, paragraph beginning “Finally”, line 29. The author reports and criticizes this assumption., 2025 project corpus; stored, verbatim; saying `s-economics-more-always-better`, independent line 34
   - **divergence** (read under the wisdom `w-measure`, of which this law is a case): The preference for more consumption ranks a larger intake above a smaller one. Measure.flank_least examines what an order rising with an intake proxy selects, and Flow.fitsBand_iff_within_margins_at considers how much a capped need can accept. — The essay reports a value ranking that a chooser can hold throughout the feasible range. The account asks how the condition served by consumption changes with intake. On the rising side of a strict peak, a larger intake improves the grade. On a finite intake grid where the condition grade peaks strictly at m and the proxy rises strictly from m to the bound B, every optimum of an order rising with the proxy takes the least eligible grade on that flank. With m<B there are strictly better grades on the flank. For a capped need in a balanced flow, a gift beyond the upper margin lies outside the band. (read by astra (row WD))
-  - not read by a second reader
+  - second reader reads it as **contrary-reading** (near): 'More is always better' is denied by a proved case in each record: doses past u do strictly worse, and levels above the cap no longer keep a formation within its band.

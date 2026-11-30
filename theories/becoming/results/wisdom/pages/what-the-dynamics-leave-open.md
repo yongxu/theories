@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 18 | 14 | 5 | 13 | 0 | 0 | 9 | 10 | 5 of 19 |
+| 18 | 14 | 5 | 13 | 0 | 0 | 9 | 10 | 6 of 19 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -91,7 +91,7 @@ An independent line counts sayings that come from one another (translation, comm
   Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain, c. 14th century CE; text owed; saying `s-indian-madhava-enjoyment`, independent line 618
   - rendering (eng, E. B. Cowell and A. E. Gough (1882)): <span lang="eng">live joyously</span>
   - **divergence** (read under the wisdom `dt-flourishing-beyond-continuing`, of which this law is a case): Swept in the map's own words: chapter 06 records 'pleasure and pain as valued' (作为有值之苦乐) among the evaluations a saying asserts and the map does not force, and 07 §1 says every evaluation is with respect to something, a life's concern among them; the law whose statement speaks to a value asserted of a life is what-the-dynamics-leave-open (no satisfiable statement reading only the dynamics excludes a rival significance). Step 2: 'live joyously', in the reply on pleasure mixed with pain, states none of that law and asserts a value, enjoyment as what a life is for. Step 3: the law leaves such a significance open and the line reads it off nothing: divergence, as Epictetus and the Lüshi's forced life against the same law. Earlier no-counterpart, from a search in the saying's own words only. (read by Claude (row DT), 30 Nov 2026, swept in the map's own words under version 3's amended step 1 (registry.json, e20cf05d5))
-  - second reader reads it as **no-counterpart** (disagree): 'Live joyously' commands enjoyment and says nothing of levels carrying an opening, widening possibility or new kinds; it shares only the theme's word 'flourishing', and I know no law in the stock that states pleasure as the good.
+  - **checked** by a second reader
 
 #### indian/samkhya
 

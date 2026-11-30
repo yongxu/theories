@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 2 | 0 | 0 | 2 | 0 | 0 of 2 |
+| 2 | 2 | 1 | 2 | 0 | 0 | 2 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -30,4 +30,4 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   Onondaga Nation, Little Hills and Beautiful Basket: The Story of Grand Council at Onondaga, “About the story,” ¶2, council members’ responsibility to the seventh generation., contemporary account; withheld (copyright), Onondaga Nation, English web edition; saying `s-indigenous-onondaga-seventh-generation`, independent line 675
   - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): Whose interests enter a long-horizon decision. — A terminal valuation can register future stock once those people’s interests have been specified. Re-read under the defined relations (registry at 2fabada680): With the text absent, the Onondaga Nation's Little Hills and Beautiful Basket, About the Story ¶2, makes the seventh generation the council's responsibility, a duty beyond valuing what a horizon leaves. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - second reader could not judge (No text in any form is given (withheld for copyright), and I do not know the passage verbatim.)
+  - **checked** by a second reader

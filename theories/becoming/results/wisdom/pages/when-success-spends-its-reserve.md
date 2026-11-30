@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 3 | 3 | 0 | 0 | 0 | 3 | 0 of 3 |
+| 3 | 3 | 3 | 3 | 0 | 0 | 0 | 3 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -19,7 +19,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">infinite growth on a finite planet</span>  
   Civilization at the Brink of Collapse, Challenging the Myths That Blind Us, paragraph beginning “Finally”, line 29. The author reports and criticizes this assumption., 2025 project corpus; stored, verbatim; saying `s-economics-infinite-growth-finite-planet`, independent line 33
   - **contrary-reading** (read under the wisdom `w-reversal`, of which this law is a case): The reported claim allows material take to keep increasing indefinitely. In Reversal.funded_turn both stocks balance, demand increases strictly with success, initial demand b and the first two reserves are positive, and inflow through a positive reserve prefix is at most b. Take is the lesser of demand and reserve plus b, adds to success, and stops at empty reserve. Every such course reaches zero take by r(0)+1. In rises_until_empty the takes 1, 2, 4 and 7 precede zero. — The critic reports the belief. At a finite reserve, constant demand and matching supply d with 0 < d ≤ b can sustain unbounded cumulative success at constant take. For ever-increasing take, Reversal.matching_inflow shows how each request can be filled when the cap on inflow is lifted. Version 3 re-read: possibility and universal claims, Indefinitely rising take is impossible on every course satisfying funded_turn, which is stronger than a single course that runs dry. (read by astra (row WD); v3 re-read r-wd-v3-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### Literary Chinese (`lzh`)
 
@@ -37,4 +37,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="cmn-Hans">否极泰来</span>  
   否极泰来, received idiom, Modern citation beside the 否 and 泰 hexagrams, line 3175, undated idiom, modern citation; stored, verbatim; saying `s-chinese-pi-tai`, independent line 82
   - **contrary-reading** (read under the wisdom `w-reversal`, of which this law is a case): Reaching the worst must bring prosperity. Read as a claim that drawing must resume after depletion, Reversal.empty_absorbs gives a case against it: initial reserve 5, demand success+1, unit supply and identity release leave reserve and take at zero from step 4. Reversal.funded_turn supplies the first depletion under balanced stocks, rising demand and capped inflow. — The idiom fits the course with replenishment and restart. In Reversal.cycle, after depletion at step n, positive capacity M, positive initial demand, strictly rising demand and the specified reset, refill and restart rules return the system to its initial state at multiples of n+M. Version 3 re-read: possibility and universal claims, The absorbing empty reserve is one proved continuation with no recovery, sufficient against the idiom’s unconditional promise of prosperity. (read by astra (row WD); v3 re-read r-wd-v3-2026-11-30 (astra))
-  - second reader reads it as **divergence** (near): The idiom speaks to reversal and adds that extreme adversity is followed by prosperity, a further claim with values (否, 泰) that the law neither states nor shows false: it locates where a turn comes from without showing that one comes.
+  - relation adopted from the second reader by the link's owner (The named record's reserve, take and supply quantities are not what 否极泰来 speaks of; against where-a-run-turns its plain reading, that adversity at its extreme always turns, is denied by the proved laws that a step keeping a relation never turns a run and a step keeping order brings runs to rest.)

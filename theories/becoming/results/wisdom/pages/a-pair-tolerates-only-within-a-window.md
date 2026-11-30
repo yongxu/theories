@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 0 | 3 | 0 | 1 of 3 |
+| 3 | 3 | 2 | 3 | 0 | 0 | 3 | 0 | 2 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -30,7 +30,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">Defection cannot be eliminated</span>  
   theories/the-fork-and-cooperative-infrastructure/README.md, Claim 42; Open questions 4 and 5 · crosswalk cx-fork-defection-correction, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-economics-fork-defection-correction`, independent line 113
   - **divergence** (read under the wisdom `w-repair`, of which this law is a case): The proposed design responds when a participant continues to defect. The pair law distinguishes answering a constant withholder from restoring giving after an isolated breach. — Correction by surrounding intelligence tested by systemic effect, the enforcement antinomy, and a response that recognizes, dampens and stands down. Sanctions are not modelled in 05 §12, and the account offers no defence against informed harm either. The price of tolerance in a pair, and that the withholding laws are sign-neutral. Re-read under the defined relations (registry at 2fabada680): The possibility that errors keep a pair withholding leaves the broader assertion that defection cannot be eliminated, beyond laws that take an error pattern or its weights as given. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The claim that defection cannot be eliminated goes beyond the persistence of withholding under specified errors and calls for correction by others; case changed from thresholds-of-waiting, errors-by-chance-in-a-pair-keeping-mutual-withholding to errors-by-chance-in-a-pair-keeping-mutual-withholding. Version 3 re-read: step 1, Coordinating a response to destabilizing conduct bears on answering a persistent withholder, while the source adds a design goal and makes a claim about defection beyond withholding errors; law errors-by-chance-in-a-pair-keeping-mutual-withholding → a-pair-tolerates-only-within-a-window. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v3 re-read r-wd-v3-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### Ancient Greek (to 1453) (`grc`)
 

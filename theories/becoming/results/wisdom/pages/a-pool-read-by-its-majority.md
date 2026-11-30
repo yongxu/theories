@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 7 | 5 | 7 | 0 | 1 | 7 | 0 | 5 of 8 |
+| 8 | 7 | 5 | 7 | 0 | 1 | 7 | 0 | 6 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -61,7 +61,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="hbo-Hebr" dir="rtl">שֶׁאִם יִרְאֶה בֵית דִּין אֶת דִּבְרֵי הַיָּחִיד וְיִסְמֹךְ עָלָיו</span>  
   Mishnah Eduyot, 1:5, c. 200 CE (compilation); stored, verbatim; saying `s-abrahamic-eduyot-reliance`, independent line 205
   - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): The majority rules while the record retains the minority opinion. — The present verdict and the material passed to later judges serve different purposes. Re-read under the defined relations (registry at 2fabada680): Beyond the majority's verdict, the Mishnah gives a later court a reason to preserve a lone opinion it might come to rely on. Version 2 re-read: step 1, rejudged from step 2 at step 3 — A later court may rely on the lone view lost in a majority ruling, which gives a reason to preserve that view beyond what the tally distinguishes; case changed from a-pool-read-by-its-majority, arrow-aggregation to a-pool-read-by-its-majority. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### Jewish Babylonian Aramaic (ca. 200-1200 CE) (`tmr`)
 

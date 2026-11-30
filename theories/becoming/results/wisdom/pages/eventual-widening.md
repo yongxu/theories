@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">It is toward an ever-richer capacity for becoming together.</span>  
   THEWAY.md, line 165, 27 November 2026; stored, verbatim; saying `s-lineage-theway-ever-richer`, independent line 26
   - **divergence**: an ever-richer capacity for becoming together. — Step 1: the saying is about a course whose widening keeps on, the law's matter (eventual widening is first-order widening on late tails; widening sees neither keeping widening nor what carries a range). Step 2: it states none of the law; it asserts a direction, 'the deepest', toward widening that keeps widening. The record says the second-order direction of widening stays open and that ranking it higher is a requirement someone states. Step 3: adds a value and a direction, denies nothing: divergence. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
-  - not read by a second reader
+  - **checked** by a second reader

@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">This is the root cause we need equality</span>  
   theories/human-solutions-museum/README.md, Claim 4; The older question underneath; In Ren's own words 3 · crosswalk cx-hsm-value-systems-regulate, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-hsm-value-systems-regulate`, independent line 131
   - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Value systems as regulators; equality as stability. — The historical explanation of longevity; value systems rather than entry rules or count models as the regulator; equality as a stability reason. The one law on equal shares (least-parts-and-equal-shares) concerns meeting needs, not stability. Positions sum to zero, so a rise needs a fall (05 §3): conflict stays real and no rule removes it. A regulator lags wherever the world changes faster than it reads [AI reading]. Re-read under the defined relations (registry at 2fabada680): The claim that societies need equality to regulate compounding selfishness adds a political requirement beyond the bound for a stabilizing response. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The passage credits social regulation with checking compounding advantage and argues for equality on those grounds, adding a social end to the condition for interrupting the rise; case changed from two-sided-regulation-and-late-reading to a-reading-against-the-share-does-not-ratchet. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader

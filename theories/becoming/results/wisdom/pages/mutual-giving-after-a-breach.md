@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 10 | 8 | 10 | 0 | 3 | 6 | 1 | 1 of 10 |
+| 10 | 10 | 8 | 10 | 0 | 3 | 6 | 1 | 4 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -48,14 +48,14 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   Desmond Tutu, Sydney Peace Lecture, Passage on restorative justice, ubuntu and a wrongdoer’s capacity to change., 1999; withheld (copyright), Sydney Peace Foundation, 1999 lecture in English; saying `s-african-tutu-ubuntu-restoration`, independent line 702
   - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Tutu treats the wrongdoer as capable of change and the relationship as worth restoring. — A model of renewed giving supplies a behavioral comparison. Re-read under the defined relations (registry at 2fabada680): With the text absent, Tutu's Sydney Peace Lecture passage on restorative justice grounds restoring a relationship in ubuntu and the wrongdoer's capacity to change, beyond the conditions for resumed giving. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The cited lecture grounds restoration after wrongdoing in ubuntu and the offender’s capacity to change, beyond the conditions for resuming mutual giving; case changed from mutual-giving-after-a-breach, thresholds-of-waiting to mutual-giving-after-a-breach. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - not read by a second reader
+  - **checked** by a second reader
 
 #### european/english-proverb
 
 - <span lang="eng-Latn">Time heals all wounds</span>  
   Morning Star, Chapter II, The Promise of the God, Pharaoh welcomes his estranged brother Abi, 1910 witness; cited; saying `s-european-time-heals-quarrel`, independent line 36
   - **contrary-reading** (read under the wisdom `w-repair`, of which this law is a case): Every breach eventually heals. Consider an independent pair starting from mutual withholding, with positive total round weight B. At g=0 (no pardon), PairForgiveness.zero_pardon_trap and strict_joint give zero weight to renewed mutual giving at every horizon. At q=0 (no clean delivery), zero_clean sends every supported round to mutual withholding. — Pharaoh greets his estranged brother Abi with the proverb. Healing here means reaching mutual giving again. For g>0 and q>0, miss_return bounds the share missing mutual giving throughout n rounds from any start by ((B−U)/B)^n, with U=(qg)². The bound tends to zero, so nearly all courses reach mutual giving as the horizon grows. (read by astra (row WD))
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### Ancient Greek (to 1453) (`grc`)
 
@@ -75,7 +75,7 @@ An independent line counts sayings that come from one another (translation, comm
   Exodus, 21:23–25, first millennium BCE (composition and transmission); cited; saying `s-abrahamic-ex-talion`, independent line 159
   - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">eye for eye, tooth for tooth, hand for hand, foot for foot,</span>
   - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Redress takes its measure from the injury received. In a repeated pair, strict answering likewise takes withholding on one move as grounds to withhold on the next (g=0). — Exodus prescribes what the injured party is owed. Proportionate redress can govern a judicial award even if the parties never resume exchange. Row WD asks whether answering each injury in kind restores mutual giving. At zero pardon weight, PairForgiveness.zero_pardon_trap keeps mutual withholding fixed on every supported round. With independent draws of positive total weight, strict_joint gives zero endpoint share for mutual giving from any start after a breach. (read by astra (row WD))
-  - not read by a second reader
+  - **checked** by a second reader
 
 ### Mandarin Chinese (`cmn`)
 
