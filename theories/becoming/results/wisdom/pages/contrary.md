@@ -148,7 +148,7 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
 - *the original is not stored here*  
   indian/lokayata/doxography; Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain; saying `s-indian-madhava-enjoyment`, read under wisdom `dt-flourishing-beyond-continuing`
   - **Note:** A link of its own, as version 3's step 1 gives a law that speaks to the saying more exactly; round 4's blind reader (r-ws-second-reader-round-4-2026-11-30) named it. Read in its verse (Cowell and Gough, chapter I): 'While life is yours, live joyously; None can escape Death's searching eye: When once this frame of ours they burn, How shall it e'er again return?' On its plain reading it reads a course of action, enjoyment, off death's finality, a statement of the dynamics. Evaluative-independence-universal shows, within its premises, that a satisfiable law that does not vary with the valuation entails a target only where the target holds under every valuation; so no statement of the dynamics alone entails the command. Contrary-reading: the two read one matter against each other, and both readings are kept. The saying's stored locator ('reply concerning pleasure mixed with pain') places the line where the verse is not; it opens the chapter. Round 6's reader (r-ws-second-reader-round-6-2026-11-30) agreed, but not blind: the round's rule text named this link's relation, as its read.json records; so the link stays unchecked until a blind read.
-  - **checked** by a second reader
+  - second reader reads it as **divergence** (near)
 - <span lang="san-Latn">virodhe tv anapekṣaṃ syāt, asati hy anumānam</span>  
   indian/mimamsa; Mīmāṃsāsūtra, 1.3.2–4, ruling in 1.3.3; saying `s-indian-mimamsa-custom`
   - **The part the law reads against:** Defeasible inference from custom
@@ -379,7 +379,7 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   european/norwegian-drama/ibsen; An Enemy of the People, Act IV, public meeting, Dr. Stockmann’s immediate reply to Billing; saying `s-european-ibsen-majority-never`, read under wisdom `w-judging-together`
   - **The part the law reads against:** The majority never judges correctly. For 2k+1 independent equally competent binary judges with q≤p and p+q>0, JudgingTogether.jury_vs_one bounds the majority’s error share by one judge’s error. With correct:error weights 2:1, competence_and_tie_walls gives three judges 7/27 error, hence 20/27 correct. Even at 1:2 a majority is sometimes right.
   - **Note:** Stockmann answers the claim about right and truth with a universal negative in a dispute over suppressing his findings. He can be right against his own town. If all copy a wrong source, copy_share preserves its error even for a large assembly. The play’s claim about the right to govern needs an argument about legitimacy.
-  - **checked** by a second reader
+  - second reader reads it as **divergence** (near)
 
 ## Tasks and what performs them
 

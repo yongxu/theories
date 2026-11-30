@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 11 | 11 | 3 | 8 | 0 | 4 | 7 | 0 | 3 of 11 |
+| 11 | 11 | 3 | 8 | 0 | 4 | 7 | 0 | 4 of 11 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -55,7 +55,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">the discriminator is the oracle</span>  
   theories/context-as-existence-runtimes/README.md, Composition is the guard; Claims I.120, I.125, I.130, S.317; W.423-424 · crosswalk cx-ctxrt-discriminator-oracle, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-ctxrt-discriminator-oracle`, independent line 50
   - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Guards false while green; the discriminator is the oracle. — Every surviving gate having a source of truth outside the tree under test, as a discipline for checks; the mechanical red test, a planted violation for every gate, declared against observed composition, and that a stale corpus 'keeps answering'. Exact conditions on witnesses and certificates, with the caveat that a witness merely agreeing, without copying, is not shown to add nothing. Re-read under the defined relations (registry at 2fabada680): Requiring each gate to have an oracle outside the system it tests adds a verification practice to the result about reviewers that can fail from a shared cause. Version 4 re-read: step 3, divergence unchanged. Shared failure causes explain how a passing test can miss an error. Requiring a discriminator with authority outside the system adds a rule for constructing tests. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
-  - not read by a second reader
+  - **checked** by a second reader
 
 #### ai-alignment/zhishan
 

@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 10 | 8 | 10 | 0 | 1 | 8 | 1 | 6 of 10 |
+| 10 | 10 | 8 | 10 | 0 | 1 | 8 | 1 | 8 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -19,7 +19,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="cmn-Hans">宽恕</span>  
   《至善》白皮书 v0.2, § containing 纠偏是实在进入系统的方式, line 222, list of forms of correction, 21st c. CE; stored, verbatim; saying `s-chinese-kuanshu`, independent line 80
   - **scope** (read under the wisdom `w-repair`, of which this law is a case): Forgiveness figures among ways correction can enter a relationship. — The pair model specifies how giving can resume after withholding. Re-read under the defined relations (registry at 2fabada680): In its list of forms correction can take, forgiveness names the possibility of pardon after a breach, carrying only that ingredient of restoration with nothing further about its probability. Version 4 re-read: step 4, scope unchanged. In a list of forms correction can take, forgiveness names a possibility. The pair's restoration from mutual withholding with pardons and clean delivery exhibits it, without the list giving the probability floor or exact one-round condition. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v4 re-read r-wd-v4-2026-11-30)
-  - not read by a second reader
+  - **checked** by a second reader
 
 ## Where they diverge from it or read it contrary
 
@@ -66,7 +66,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lat-Latn">Venia est poenae meritae remissio</span>  
   Seneca, De clementia, II.7, 1st century CE; cited; saying `s-roman-seneca-clemency`, independent line 536
   - **divergence** (read under the wisdom `w-repair`, of which this law is a case): Seneca defines pardon as remission of deserved punishment. The pair's pardon can restore giving after a withholding. — Remitting a penalty already judged due is a different act for Seneca. Relation divergence → scope at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: 'Pardon is the remission of a deserved punishment' matches the law's pardon as giving where strict answering would withhold, which it shows is needed to restore mutual giving. Version 4 re-read: step 3, scope → divergence. Pardon is a move in the pair's recovery from withholding. Seneca predicates desert of the punishment that is remitted, which cannot be deleted without changing his definition. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30; v4 re-read r-wd-v4-2026-11-30)
-  - second reader reads it as **scope** (disagree): 'Pardon is the remission of a deserved punishment' matches the law's pardon as giving where strict answering would withhold, which it shows is needed to restore mutual giving.
+  - **checked** by a second reader
 
 ### Mandarin Chinese (`cmn`)
 

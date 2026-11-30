@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 18 | 14 | 5 | 13 | 0 | 0 | 9 | 10 | 6 of 19 |
+| 18 | 14 | 5 | 13 | 0 | 0 | 9 | 10 | 5 of 19 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -91,7 +91,7 @@ An independent line counts sayings that come from one another (translation, comm
   Mādhava, Sarvadarśanasaṃgraha, I, reply concerning pleasure mixed with pain, c. 14th century CE; text owed; saying `s-indian-madhava-enjoyment`, independent line 618
   - rendering (eng, E. B. Cowell and A. E. Gough (1882)): <span lang="eng">live joyously</span>
   - **divergence** (read under the wisdom `dt-flourishing-beyond-continuing`, of which this law is a case): Swept in the map's own words: chapter 06 records 'pleasure and pain as valued' (作为有值之苦乐) among the evaluations a saying asserts and the map does not force, and 07 §1 says every evaluation is with respect to something, a life's concern among them; the law whose statement speaks to a value asserted of a life is what-the-dynamics-leave-open (no satisfiable statement reading only the dynamics excludes a rival significance). Step 2: 'live joyously', in the reply on pleasure mixed with pain, states none of that law and asserts a value, enjoyment as what a life is for. Step 3: the law leaves such a significance open and the line reads it off nothing: divergence, as Epictetus and the Lüshi's forced life against the same law. Earlier no-counterpart, from a search in the saying's own words only. Agreed by round 4's blind reader (r-ws-second-reader-round-4-2026-11-30). (read by Claude (row DT), 30 Nov 2026, swept in the map's own words under version 3's amended step 1 (registry.json, e20cf05d5); agreed by round 4's blind reader (r-ws-second-reader-round-4-2026-11-30))
-  - **checked** by a second reader
+  - relation adopted from the second reader by the link's owner (Sarvadarśanasaṃgraha I, in Cowell and Gough's translation. The words 'live joyously' occur once, in the opening verse that the majority hold as a refrain: 'While life is yours, live joyously; None can escape Death's searching eye: When once this frame of ours they burn, How shall it e'er again return?' They do not occur in the reply about pleasure mixed with pain that the locator names. The saying is 'While life is yours, live joyously': an imperative, asserting a value (enjoyment as the end) and demanding a practice. The ground (death ends all, with no return) is another claim of the verse, so the practice is justified by a principle that stands outside the quoted words. Step 1: evaluative-independence-universal speaks to it: whether a law of the dynamics alone entails an evaluative target. Step 3: a value or a demanded practice is never entailed (not_entails). A contrary-reading would need the saying itself to claim that the dynamics entail it. The clause does not, although the verse offers the dynamics as its ground. The law proves that a satisfiable dynamics-only law entails a target only where the target holds universally; that bears on the verse's ground, not on the imperative. Divergence.)
 
 #### indian/samkhya
 

@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 2 | 0 | 1 | 1 | 0 | 1 of 2 |
+| 2 | 2 | 1 | 2 | 0 | 1 | 1 | 0 | 2 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,7 +23,7 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">Correct transmission alone can enact an outdated aim</span>  
   theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md, Revising a task already in progress · crosswalk cx-ma-task-revision, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-ma-task-revision`, independent line 61
   - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): A revised instruction can reach its destination after its conditions for execution have changed. In the pending task, completion needs a clearing report and sufficient stock for review and action. — Version 3 re-read: several laws, The same sentence also says that a later change in conditions can defeat a revised practice, a question of execution after revision. Version 4 re-read: step 4, scope unchanged. Faithful delivery can leave a revised action pending or expose it to a new risk. The endpoint witnesses exhibit that later defeat even after successful delivery. The sentence does not give the exact work and clearance requirements. (read by v3 re-read r-wd-v3-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
-  - not read by a second reader
+  - **checked** by a second reader
 
 ## Where they diverge from it or read it contrary
 
