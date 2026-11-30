@@ -70,7 +70,9 @@
         "LayerJoins.SharpCompatibility",
         "LayerJoins.ContextJoin",
         "LayerJoins.DiagonalImage",
-        "LayerJoins.ClassicalFamilies"
+        "LayerJoins.ClassicalFamilies",
+        "LayerJoins.PairwiseTables",
+        "LayerJoins.GeneratedCones"
       ]
     },
     "L2-continuous": {
