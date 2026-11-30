@@ -80,7 +80,7 @@
 | **带有终结框架的自指**（Löb 定理，与对角化并列） | 在载荷分支上，其案例在文法、可证性以及相互读取的主体之中 |
 | **局部读法粘合成一个全局读法，当且仅当没有任何一组约束加起来构成矛盾**（`Contextual.glues_iff_agree` 与 `Gluing` 的奇偶定律是它在主线上的案例） | 一个在任意交换群上、在离散域上完全、并在其下推出奇偶定律的一般形式，在一个载荷分支上；一个相邻的形式（k 份报告保持每个语境的答案，当且仅当冲突图可 k 着色）在另一个分支上 |
 | **沿运行保持的对称** | 其案例重述已合入的定律，且比它们更长：一次识认 |
-| **反排序定律**（`Kernel.Enriched.total_refutes_crossed_relations`、`total_safe_iff_nested`）、**`VSimulation`**、**`gfp_step_viability_iff_cert`** | 已陈述，在另一区域中没有案例：反排序定律只在一个包中被调用（`ScaleIrreducibility` 的两处重述），RA 行的探查者在别处没有找到真正的实例；`VSimulation` 与 `gfp_step_viability_iff_cert` 没有调用者；一条未核查的线索是：`VSimulation` 的一步，形状上是文法的 `«有常之逐点»` 带一个半径 |
+| **反排序定律**（`Kernel.Enriched.total_refutes_crossed_relations`、`total_safe_iff_nested`）、**`VSimulation`**、**`gfp_step_viability_iff_cert`** | 已陈述，在另一区域中没有案例：反排序定律只在一个包中被调用（`ScaleIrreducibility` 的两处重述），RA 行的探查者在别处没有找到真正的实例；`VSimulation` 与 `gfp_step_viability_iff_cert` 没有调用者；一个在草稿中编译、尚未合入的检查表明：文法的常 `«有常»` 是忽略半径时的 `VSimulation`（单纯的自模拟）的一个情形，它不省去任何证明（研究文件夹中的适配检查） |
 
 上述定律都在其证明所在之处点名。没有任何一条被移入 `Becoming.Kernel.*`：把 `Prelude` 或 `Continuation` 中的定理改名移进内核文件只是搬迁，既不缩短证明，也不连接两个结果。
 

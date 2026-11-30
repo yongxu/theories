@@ -35,3 +35,11 @@ That keeping "sits with" the non-expansion laws more than with the accounting la
 - Thirteen laws by first-named theorem: 1 a grammar law (`«闭之及»`); 4 connected (`Certificate.kernel`, `Amounts.rests`, `locked_stays`, `lax_kernel_of_certificate`); 2 balance in their statements (`Flow.family_excess_ends`, `Flow.alike_within_closed`); 6 without a standing by rule (`balance_over_stretch_on` and `revisits_within` read as counting; the judge, the firewall, the diagonal, the deadline cut). None derived.
 - Five kernel files, 139 theorems: only the bridges reach the grammar (`closed_closure`, `gfp_guardBoxOp_iff_within_closure`; `closed_iff_grammar_closed`, `box_iff_grammar_held`, `contextEq_is_grammar_class`). The dissipation, distance, diagonal and counting files have none.
 - Not to be compared with the record's "45 of 117": the measures are unlike.
+
+## Constancy as self-simulation (`RootJoins.lean`)
+
+*Passed on by the same fork session afterwards; sha256 `bebd149512a61428…`, 5 theorems, empty axiom report, built alone on main `8fd11bc7eb`; an independent reader read it and its head was rewritten to that read. Scratch only.*
+
+- `constancy_iff_self_simulation`: for the process whose steps are a relation's pairs and any ordered scale, the grammar's constancy `«有常» R E` holds exactly when some `VSimulation` of that process by itself has `E` as its nearness, whatever the radius. Constancy is plain self-simulation: the case of `VSimulation` in which the radius, the gain and their monotonicity are unused. It needs no new idea and saves no proof; it would be `VSimulation`'s first instance outside `Kernel/Enriched.lean`.
+- `constancy_along_traces` is one call of `VSimulation.trace_sim` at that instance; `core_iff_self_simulation` restates `«核»`'s definition through it.
+- The file's second half restates `CommonResponse`'s `«映应共应当且仅当同读同应»` and adds nothing for the page.
