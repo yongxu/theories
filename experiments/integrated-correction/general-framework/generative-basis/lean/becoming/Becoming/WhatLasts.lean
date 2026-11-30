@@ -108,8 +108,10 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   (`SharesNeed.of_totals`). On that witness's web, the flow in which all four renew the shared
   condition, one unit each, has the same formations taking part, the same takes and the same totals,
   so the same shared needs, and is one piece read forward (`same_needs_apart_forward`,
-  `no_link_condition_decides_forward`): joining read forward turns on who gives, which the totals and
-  the needs do not show. Shared needs pass to wholes as images (`SharesNeed.wholes`). In a list closed
+  `no_shared_need_condition_decides_forward`): joining read forward turns on who gives, which the totals and
+  the needs do not show; every two members share a need in both flows. Over wholes listed without
+  repeats holding every formation taking part, a shared need of two members whose wholes are listed
+  passes to the wholes as an image (`SharesNeed.wholes`). In a list closed
   under feeding, every present giver to a condition a member requires is a member feeding it
   (`giver_within`); so at a step where a balanced condition a member requires loses less than is taken
   from it, as wherever it rises, something is given to it, all by members (`given_from_within_at`). A
@@ -235,10 +237,11 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   one-way loss: where a renewer that does not require a condition gives to it, on a flow that
   balances with only active givers and supported activity, a window meeting every other premise of the
   certificate is followed by the condition's return to the gate (`renewed_without_gating`). A certified
-  drain passes to wholes: certified among the members by a kind made of whole wholes, it is certified
-  among the wholes' own flow by that kind of wholes, at the same gate, start and loss, under a reading of
-  a whole's need covering each present giver's (`DrawGate.DrainedBy.wholes`, through
-  `memberDraw_wholes`).
+  drain passes to wholes: over wholes listed without repeats holding every formation taking part,
+  certified among the members by a kind made of whole wholes, it is certified in the wholes' own flow by
+  that kind of wholes, at the same gate, start and loss, under a reading of a whole's need covering each
+  present giver's (`DrawGate.DrainedBy.wholes`, through `memberDraw_wholes`); only the certificate
+  passes, its conclusions on levels being the members' already.
 * **Where a drain is certified, nothing outlasts the stock.** A drain on a condition (`DrawGate`,
   `DrawGate.DrainedBy`): on the steps from its start to its deadline at which the condition meets its
   gate, the draw of a kind's members alone exceeds all giving, the consumers' own included, by at
@@ -773,19 +776,21 @@ theorem SharesNeed.of_totals {L L' : Flow F C} {W : Web F C} {members : List F}
       requires, fun k below => by rw [← taken]; exact uptake k below, beyond⟩
 
 /-- **Shared needs pass to the wholes, as images.** Over wholes listed without repeats holding every
-formation taking part, a shared need of two members is a shared need of their wholes in the wholes' own
-flow, under any reading of a whole's need, among wholes holding every listed member: the condition
-balances there as it does among the members, each whole requires it through its member, and what is
-taken from it is what the members take (`Flow.wholes_balancesOn_iff`, `Flow.wholes_taken`). With
-`shared_needs_join` on that flow, chains of shared needs join the wholes read either way. -/
+formation taking part, a shared need of two members whose wholes are listed is a shared need of their
+wholes in the wholes' own flow, under any reading of a whole's need: the condition balances there as it
+does among the members, each whole requires it through its member, and what is taken from it is what
+the members take (`Flow.wholes_balancesOn_iff`, `Flow.wholes_taken`). Two members of one whole sharing
+a need make a link from that whole to itself. With `shared_needs_join` on that flow, whose list of
+wholes is closed under feeding (`Flow.wholes_fedClosed`), chains of shared needs join the wholes read
+either way (argued; no theorem composes them). -/
 theorem SharesNeed.wholes {L : Flow F C} {W : Web F C} {members : List F} {D : Type} [DecidableEq D]
     {q : F → D} {ws : List D} {nd : Nat → D → C → Nat} (distinct : Distinct ws)
-    (into : ∀ t f, f ∈ L.present t → q f ∈ ws) (listed : ∀ f, f ∈ members → q f ∈ ws) {f g : F}
+    (into : ∀ t f, f ∈ L.present t → q f ∈ ws) {f g : F} (listedF : q f ∈ ws) (listedG : q g ∈ ws)
     (shares : SharesNeed L W members f g) :
     SharesNeed (L.wholes q ws) (W.wholesWith q nd) ws (q f) (q g) :=
   match shares with
-  | ⟨inF, inG, c, T, n, balances, requires, uptake, beyond⟩ =>
-    ⟨listed f inF, listed g inG, c, T, n,
+  | ⟨_, _, c, T, n, balances, requires, uptake, beyond⟩ =>
+    ⟨listedF, listedG, c, T, n,
       fun k below => (Flow.wholes_balancesOn_iff distinct (into (T + k))).mpr (balances k below),
       fun k below => ⟨⟨f, rfl, (requires k below).1⟩, ⟨g, rfl, (requires k below).2⟩⟩,
       fun k below => by rw [Flow.wholes_taken distinct (into (T + k))]; exact uptake k below, beyond⟩
@@ -1097,12 +1102,15 @@ theorem same_needs_apart_forward :
 
 /-- **No condition on the totals and the links of shared needs decides one piece read forward.** No
 condition on what is taken and what is given in total at every step and on which members share a
-need, reading each only up to equal values and equivalent links, holds of exactly those balanced flows
-on `PairsSharing`'s web whose members lie within each other's feeding closures: the two flows of
-`same_needs_apart_forward` give it the same values and links and differ in joining. On one web the
-links are read off the totals (`SharesNeed.of_totals`), so this is that witness put as the answer to
-whether the links decide. -/
-theorem no_link_condition_decides_forward :
+need (`SharesNeed`), reading each only up to equal values and equivalent links, holds of exactly those
+balanced flows on `PairsSharing`'s web whose members lie within each other's feeding closures: the two
+flows of `same_needs_apart_forward` give it the same values and links, every two members sharing a
+need in both, and differ in joining. On one web the links are read off the totals
+(`SharesNeed.of_totals`), so this is that witness put as the answer to whether the links decide. The
+links of a condition both members give to (`SharesGiving`) do differ between the two flows, and the
+two also meet only active formations giving and taking, activity needing support and closure of the
+list (argued), which the condition is not given. -/
+theorem no_shared_need_condition_decides_forward :
     ¬ ∃ P : (Nat → PairsSharing.Cond → Nat) → (Nat → PairsSharing.Cond → Nat) →
         (PairsSharing.Member → PairsSharing.Member → Prop) → Prop,
       (∀ a a' b b' R R', (∀ t x, a t x = a' t x) → (∀ t x, b t x = b' t x) →
@@ -2844,13 +2852,15 @@ theorem memberDraw_wholes {D : Type} [DecidableEq D] {q : F → D} {ws : List D}
   exact total_regroup distinct (fun f => bif kind (q f) then L.take t f c else 0) into
 
 /-- **A certified drain passes to the wholes.** A drain certified among the members by a kind made of
-whole wholes (each member read by its whole's kind) is certified among the wholes' own flow, by that
+whole wholes (each member read by its whole's kind) is certified in the wholes' own flow, by that
 kind of wholes, at the same gate, start and loss, under a reading of a whole's need covering what
 each present giver to the condition needs of it. Over wholes listed without repeats holding every
 formation taking part, what is given and the kind's draw are the members' (`Flow.wholes_given`,
 `memberDraw_wholes`); a whole gives only through a member that gives (`grouped_pos`), which requires
 the condition at the gate, and so does its whole under such a reading. The summed reading covers
-every listed member (`Web.wholes_covers`). -/
+every listed member (`Web.wholes_covers`). Only the certificate passes: what a drain concludes of levels
+(`DrawGate.DrainedBy.below`, `DrawGate.DrainedBy.stock_bound`) the members' certificate already gives,
+the levels being the members'. -/
 theorem DrawGate.DrainedBy.wholes {D : Type} [DecidableEq D] {gate : DrawGate C} {q : F → D}
     {ws : List D} {nd : Nat → D → C → Nat} {kind : D → Bool}
     (drain : gate.DrainedBy L W (fun f => kind (q f))) (distinct : Distinct ws)
