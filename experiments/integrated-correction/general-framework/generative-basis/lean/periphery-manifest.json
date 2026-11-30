@@ -608,6 +608,20 @@
       "record": "pairwise-tables-and-independent-generating-points"
     },
     {
+      "module": "LayerJoins.GlobalTables",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/GlobalTables.lean",
+      "receipt": "layer-joins/global-tables-verification.json",
+      "checker": "layer-joins/check_global_tables.py",
+      "record": "one-picture-across-contexts"
+    },
+    {
       "module": "GenerativeViability",
       "region": "knowing",
       "layer": "L1-L3-constructive",
