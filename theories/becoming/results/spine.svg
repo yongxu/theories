@@ -122,7 +122,7 @@
 <circle cx="480" cy="1173.5" r="57.2" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="480" y="1181.5" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">05</text>
 <text x="480" y="1252.8" font-size="16" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">Collectives</text>
-<text x="480" y="1269.8" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">91 results · 97 within</text>
+<text x="480" y="1269.8" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">91 results · 98 within</text>
 <text x="480" y="1286.8" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">4 of 54 modules on the grammar</text>
 <circle cx="277.8" cy="1089.8" r="24" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="277.8" y="1096.3" font-size="18" font-weight="bold" text-anchor="middle" fill="#57534e">06</text>
@@ -223,8 +223,8 @@
 <text x="506" y="1486.8" font-size="14" text-anchor="start" fill="#1c1917">written where it is 15 or more. The result records</text>
 <text x="506" y="1504.8" font-size="14" text-anchor="start" fill="#1c1917">assign this label. The registry checks that an</text>
 <text x="506" y="1522.8" font-size="14" text-anchor="start" fill="#1c1917">interface has its fields and cites a file among</text>
-<text x="506" y="1540.8" font-size="14" text-anchor="start" fill="#1c1917">the record’s hashed references (on 1,014 of all</text>
-<text x="506" y="1558.8" font-size="14" text-anchor="start" fill="#1c1917">1,802 such edges; each cites a Lean file); this</text>
+<text x="506" y="1540.8" font-size="14" text-anchor="start" fill="#1c1917">the record’s hashed references (on 1,015 of all</text>
+<text x="506" y="1558.8" font-size="14" text-anchor="start" fill="#1c1917">1,803 such edges; each cites a Lean file); this</text>
 <text x="506" y="1576.8" font-size="14" text-anchor="start" fill="#1c1917">check does not establish a Lean proof dependency.</text>
 <line x1="470" y1="1593.8" x2="496" y2="1593.8" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
 <text x="506" y="1598.8" font-size="14" text-anchor="start" fill="#1c1917">The same, darker where an earlier chapter’s</text>

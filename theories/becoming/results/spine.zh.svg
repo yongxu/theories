@@ -119,7 +119,7 @@
 <circle cx="480" cy="1099.5" r="57.2" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="480" y="1107.5" font-size="22" font-weight="bold" text-anchor="middle" fill="#57534e">05</text>
 <text x="480" y="1178.8" font-size="16" font-weight="bold" text-anchor="middle" fill="#1c1917" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">联合活动与选择</text>
-<text x="480" y="1195.8" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">91 项结果 · 章内使用 97</text>
+<text x="480" y="1195.8" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">91 项结果 · 章内使用 98</text>
 <text x="480" y="1212.8" font-size="13" text-anchor="middle" fill="#57534e" stroke="#fcfcfb" stroke-width="3" paint-order="stroke">54 个模块中 4 个在文法上</text>
 <circle cx="277.8" cy="1015.8" r="24" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
 <text x="277.8" y="1022.3" font-size="18" font-weight="bold" text-anchor="middle" fill="#57534e">06</text>
@@ -214,8 +214,8 @@
 <text x="506" y="1358.8" font-size="14" text-anchor="start" fill="#1c1917">的那一章；曲线旁的数字为其使用次数，15 次</text>
 <text x="506" y="1376.8" font-size="14" text-anchor="start" fill="#1c1917">及以上才标出。结果记录标明这一类别。登记检</text>
 <text x="506" y="1394.8" font-size="14" text-anchor="start" fill="#1c1917">查核对接口具备其字段、且其所引是记录中带散</text>
-<text x="506" y="1412.8" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 1802 条这样的边中有</text>
-<text x="506" y="1430.8" font-size="14" text-anchor="start" fill="#1c1917">1014 条，所引的都是 Lean 文件）；这项检查</text>
+<text x="506" y="1412.8" font-size="14" text-anchor="start" fill="#1c1917">列的参考文献之一（全部 1803 条这样的边中有</text>
+<text x="506" y="1430.8" font-size="14" text-anchor="start" fill="#1c1917">1015 条，所引的都是 Lean 文件）；这项检查</text>
 <text x="506" y="1448.8" font-size="14" text-anchor="start" fill="#1c1917">不验证所引结果是否用于 Lean 证明。</text>
 <line x1="470" y1="1465.8" x2="496" y2="1465.8" stroke="#1c1917" stroke-width="3.2" marker-end="url(#back)"/>
 <text x="506" y="1470.8" font-size="14" text-anchor="start" fill="#1c1917">同上；章序在前的一章的结果使用章序在后的一</text>
