@@ -117,6 +117,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What holding an act for a reading is worth](what-holding-for-a-reading-is-worth.md) | 2 | 2 | 2 | 2 |
 | [What the step across standpoints reaches](what-the-step-across-standpoints-reaches.md) | 2 | 2 | 2 | 2 |
 | [When success empties its reserve](when-success-spends-its-reserve.md) | 2 | 2 | 2 | 2 |
+| [Where a run of a regime comes to rest](where-a-run-of-a-regime-comes-to-rest.md) | 2 | 2 | 3 | 4 |
 | [Acquired goal revision enters a pending task](acquired-revision-of-pending-task.md) | 2 | 1 | 2 | 2 |
 | [Arrow’s theorem for weak orders](arrow-aggregation.md) | 2 | 1 | 2 | 2 |
 | [Causal-cone downstream impossibility, latency dichotomy, and return channels](causal-cone-downstream-impossibility.md) | 2 | 1 | 1 | 2 |

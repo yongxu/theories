@@ -12,8 +12,9 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 |---|---:|---:|
 | agreement | 46 | 5% |
 | scope | 223 | 22% |
+| situational | 7 | 1% |
 | divergence | 505 | 50% |
-| contrary-reading | 108 | 11% |
+| contrary-reading | 101 | 10% |
 | no-counterpart | 128 | 13% |
 
 ## Each wisdom node: how much of it the laws prove
@@ -24,10 +25,10 @@ A wisdom node gathers sayings of many traditions on one matter, read against the
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `w-passing-on` | 43 | 10 | 49 | 6 | 43 | 0 | 0 |
 | `w-judging-together` | 39 | 9 | 42 | 6 | 34 | 2 | 0 |
-| `w-ruin-and-time` | 35 | 8 | 36 | 7 | 26 | 3 | 0 |
-| `w-reversal` | 33 | 7 | 42 | 4 | 31 | 7 | 0 |
+| `w-ruin-and-time` | 35 | 8 | 36 | 7 | 26 | 1 | 0 |
+| `w-reversal` | 33 | 7 | 42 | 4 | 31 | 3 | 0 |
 | `w-measure` | 26 | 8 | 26 | 2 | 21 | 0 | 3 |
-| `w-repair` | 25 | 9 | 28 | 2 | 23 | 1 | 2 |
+| `w-repair` | 25 | 9 | 28 | 2 | 23 | 0 | 2 |
 | `dt-ending-and-letting-go` | 8 | 4 | 10 | 0 | 10 | 0 | 0 |
 | `dt-practical-wisdom` | 7 | 4 | 7 | 1 | 4 | 0 | 2 |
 | `dt-flourishing-beyond-continuing` | 4 | 2 | 8 | 0 | 8 | 0 | 0 |
@@ -42,7 +43,7 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [where-a-formations-acts-return](../../records/where-a-formations-acts-return.md) | 18 | 0 | 18 | 0 |
 | [organizational-rule-inheritance](../../records/organizational-rule-inheritance.md) | 22 | 5 | 17 | 0 |
 | [self-concern-through-dependence](../../records/self-concern-through-dependence.md) | 23 | 9 | 14 | 0 |
-| [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 13 | 6 |
+| [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 13 | 2 |
 | [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 28 | 6 | 11 | 11 |
 | [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 20 | 0 | 10 | 10 |
 | [a-need-with-a-cap](../../records/a-need-with-a-cap.md) | 15 | 6 | 9 | 0 |
@@ -51,7 +52,7 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [a-pool-read-by-its-majority](../../records/a-pool-read-by-its-majority.md) | 8 | 0 | 8 | 0 |
 | [basins-of-a-determined-law](../../records/basins-of-a-determined-law.md) | 9 | 0 | 8 | 1 |
 | [learned-procedure-transmission](../../records/learned-procedure-transmission.md) | 8 | 0 | 8 | 0 |
-| [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) | 10 | 1 | 8 | 1 |
+| [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) | 10 | 1 | 8 | 0 |
 | [reviewers-count-by-independent-causes](../../records/reviewers-count-by-independent-causes.md) | 12 | 4 | 8 | 0 |
 | [supported-renewal-recovery](../../records/supported-renewal-recovery.md) | 12 | 4 | 8 | 0 |
 | [what-pooled-coupling-reaches](../../records/what-pooled-coupling-reaches.md) | 15 | 7 | 8 | 0 |
@@ -63,6 +64,78 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [relative-position-is-zero-sum](../../records/relative-position-is-zero-sum.md) | 14 | 8 | 6 | 0 |
 | [unceasing-generation-needs-renewal](../../records/unceasing-generation-needs-renewal.md) | 7 | 1 | 6 | 0 |
 | [a-loss-read-before-its-point-of-no-return](../../records/a-loss-read-before-its-point-of-no-return.md) | 10 | 5 | 5 | 0 |
+
+## The laws' maps not yet whole
+
+Each of these laws is mapped in part; the rest of its record is not yet mapped.
+
+- [recurrence-without-premise](../../records/recurrence-without-premise.md): Only the region that row WD's maps of other records cite. The rest of this record's laws are not yet mapped.
+- [where-a-run-of-a-regime-comes-to-rest](../../records/where-a-run-of-a-regime-comes-to-rest.md): Only the region that row WD's maps of other records cite. The rest of this record's laws are not yet mapped.
+
+## Regions of the laws' maps no saying is placed on
+
+What the laws prove here, no saying in the store yet speaks to: a place to look in the traditions.
+
+- [a-race-for-position-draws-everything](../../records/a-race-for-position-draws-everything.md) `race-breaks-what-depends`: As in race-draws-all, with a horizon of at least one step, and a web whose base condition's level at every step up to the horizon is the profile's level from a start s; a formation depending on the base at the first step, whose need there is met at the start and lies above what stands from nothing at the first step (G 0 0 below the need).
+- [basins-of-a-determined-law](../../records/basins-of-a-determined-law.md) `courses-meet`: Any determined law (a step on configurations of any kind, finitely or infinitely many, with no list), and any configurations x, y, z. The courses of two configurations meet where, at some steps n and m, they are at one configuration.
+- [basins-of-a-determined-law](../../records/basins-of-a-determined-law.md) `basin-reaches-return`: Any determined law, with no list; a configuration x whose course meets that of a configuration b, where b returns: the course from b is at b again after some positive number of steps.
+- [coupled-regimes](../../records/coupled-regimes.md) `order-kept`: Two conditions in any amounts with a draw (amounts linearly ordered, with a truncated difference: what is left of a once b is taken, nothing where b is not within a). Each draw takes first, as much as there is; each condition's next level is what its draw leaves of it with what it gives, and each giving is a law of what the draws leave of both. Mutual support: each giving rises with what is left of each. For the ending clause: a part of the state that keeps the order of states (for example either level), and a state at or below another in both levels.
+- [coupled-regimes](../../records/coupled-regimes.md) `order-broken`: Whole numbers, draws of one each. The first gives one where at least one is left of it and nothing of the second, otherwise nothing; the second gives one where nothing is left of the first and at least one of it, otherwise nothing. Each giving falls as what is left of the other rises; there is no mutual support.
+- [coupled-regimes](../../records/coupled-regimes.md) `partner-within-draw-drains`: Any amounts with a draw. The second gives nothing wherever nothing is left of the first, whatever is left of the second. A state whose first level is within the first's draw (at most H₁).
+- [coupled-regimes](../../records/coupled-regimes.md) `ends-after-partner`: Whole numbers. The second gives nothing wherever nothing is left of the first. For the first two clauses: the first stays within its draw at every step from step N on. For the last clause: the second's draw H₂ positive and the first ending.
+- [coupled-regimes](../../records/coupled-regimes.md) `end-together`: Whole numbers. Each condition gives nothing wherever nothing is left of the other; both draws positive.
+- [coupled-regimes](../../records/coupled-regimes.md) `reads-only-itself`: Whole numbers. The first's giving is a law g of what is left of it alone; the second's giving and both draws are any.
+- [coupled-regimes](../../records/coupled-regimes.md) `fixed-state-stays`: Whole numbers, any givings and draws. A state the coupled step leaves as it is.
+- [coupled-regimes](../../records/coupled-regimes.md) `roles-exchanged`: Two conditions in any amounts with a draw, each draw taken first, as much as there is, each giving a law of what the draws leave of both; any start.
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `identical-factors-tie`: A type whose up and down factors are both the holding factor c, at any weights p, q and any horizon n.
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `all-in-lives-only-on-all-wins`: An even-money stake of everything (factor 2 on a win, 0 on a loss), at any weights p (win) and q (loss) and any horizon n, every course present with product weights.
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `edge-all-in-max-mean`: An even-money fixed stake a out of c with a ≤ c (factors c+a and c−a), and the win weight strictly above the loss weight: q < p.
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `fair-weights-mean-tie`: One stated case: equal weights p = q = 1; staking nothing (factors 1 and 1) against staking everything (factors 2 and 0).
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `reserve-stays-positive`: An even-money fixed stake a out of c that keeps a reserve: a < c (factors c+a and c−a).
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `reserve-no-floor`: One stated case: a stake of 1 out of 3 (factors 4 and 2) on the course of losses only.
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `kelly-stake-attains`: An even-money stake a out of c with a ≤ c, win weight at least loss weight (q ≤ p), S = p+q, and (p+q)·a = c·(p−q).
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `other-stake-below-kelly`: An even-money stake a out of c with a ≤ c, q ≤ p, S = p+q, and (p+q)·a ≠ c·(p−q).
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `kelly-ahead-on-grid`: The two-environment course model on the grid c = p+q, with q ≤ p; the Kelly stake p−q (factors 2p and 2q) against any other fixed even-money stake a ≤ p+q, a ≠ p−q.
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `kelly-equation-below-edge`: One stated case outside q ≤ p: p = 1, q = 2, c = 3, stake 0.
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `numeraire-bound`: A positive grid size c > 0; a stake rule that chooses the amount staked out of c from the earlier course, every stake at most c, with wealth numerator A(w); K(w) the course weight with factors 2p and 2q; any weights p, q (no edge or grid premise), any horizon n and natural r.
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `numeraire-attained`: One stated case: p = q = c = 1, staking everything at every step.
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `numeraire-walls`: Two stated one-step cases at p = q = 1: grid size c = 0 with stake 0; and c = 1 with a stake of 2, above the cap.
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `copied-draw`: One stated case outside fresh draws: staking everything at p = 2, q = 1 over two steps, once with two fresh draws and once with one draw used twice.
+- [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `restoring-round`: One round of the pair's step (each player gives if the partner last gave or the player pardons, unless the player errs), in which neither player errs and both pardon; any two last actions at the start.
+- [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `other-round-from-withholding`: One round of the pair's step from mutual withholding, in which at least one player errs or at least one player refuses to pardon.
+- [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `no-weight`: The pair's step with four independent draws a round (two error bits of error weight p and clean weight q, two pardon bits of pardon weight g and refusal weight h, the same weights for both players, natural numbers multiplied across players, draw types and rounds), where p and q are both zero or g and h are both zero.
+- [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `no-pardon-kept-clean`: The pair's step with four independent draws a round (error:clean weights p:q, pardon:refusal weights g:h, the same for both players, multiplied across players, draw types and rounds), where pardon and error have no weight (g = 0, p = 0) and clean delivery and refusal do (q > 0, h > 0); the start is mutual giving.
+- [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `unit-weights-two-rounds`: All four weights one (p = q = g = h = 1), from mutual withholding, over two rounds.
+- [odd-jury-error](../../records/odd-jury-error.md) `even-jury-ties`: One stated case outside the odd-size premise: two judges, correct weight 2, error weight 1, a tie counted as an error (at least one error).
+- [odd-jury-error](../../records/odd-jury-error.md) `majority-cycle`: One stated profile: three voters with the strict rankings A>B>C, B>C>A and C>A>B over three alternatives.
+- [recurrence-without-premise](../../records/recurrence-without-premise.md) `counting-on-never-returns`: One law with no list of every configuration: counting on, n ↦ n + 1, on the whole numbers.
+- [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `drawing-take-falls`: The reserve course model Reversal.course q M: it starts drawing at success zero with reserve M; while drawing, the take is the lesser of demand q(success) and reserve plus b = q(0), b entering reserve at each drawing step; success rises by the take, the reserve after is reserve + b − take, and drawing continues exactly while that reserve is positive; while released, release clears success to zero, adds one unit to reserve, and restarts drawing once the reserve reaches M. Demand rises strictly with success. Steps t and t + 1 are both drawing, and r(t) + 2b < 2a(t).
+- [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `request-exceeds-stock`: The reserve course model Reversal.course q M as in drawing-take-falls, demand rising strictly with success, steps t and t + 1 both drawing, and the request at t + 1 above what is available: r(t + 1) + b < q(s(t + 1)).
+- [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `uncleared-restart`: One course: the reserve course model with demand one above success, supply one per drawing step, capacity five, and the release refill 5 changed to keep accumulated success instead of clearing it.
+- [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `upward-push-smaller`: A step g on whole-number levels up to H > 0 as in two-rests-low, its threshold θ, with 2θ ≤ H. A downward push by d ≤ H moves the state from H to H − d; an upward push by d ≤ H moves it from 0 to d.
+- [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `pushes-tie`: A step g on whole-number levels up to H > 0 as in two-rests-low, its threshold θ, with neither H + 1 < 2θ nor 2θ ≤ H, that is 2θ = H + 1.
+- [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `downward-push-smaller`: A step g on whole-number levels up to H > 0 as in two-rests-low, its threshold θ, with H + 1 < 2θ.
+- [where-a-run-turns](../../records/where-a-run-turns.md) `turning-run`: A run of a determined law on any carrier (which may carry history), from a start x under a step g, with a relation decided on every pair of states, where the relation holds from x to g x and fails from the run's state at some step n to its state at n + 1.
+- [where-a-run-turns](../../records/where-a-run-turns.md) `turning-levels`: Whole-number levels with their order, a step g, and a run from x whose first step does not lower it (x ≤ g x) and which falls at some step n (its state at n + 1 is below its state at n).
+- [where-a-run-turns](../../records/where-a-run-turns.md) `turning-regime`: A regime on whole-number levels under a standing draw H with giving g: the draw is taken first, what is left being x − H in natural subtraction, and the next level is what is left plus g of it, (x − H) + g(x − H); a run from x whose first step does not lower it and which falls at some step n.
+
+## What sayings credit, beside what the laws show decides
+
+Credited, not yet judged: what each saying says brings its outcome. Where its link maps what decides, the laws are the judge; a credited condition may be a law to prove, a value, a recognition, or simply wrong.
+
+- `s-european-ibsen-billing-majority-truth` ([w-judging-together](w-judging-together.md)): The majority: that a view is held by the most is what gives it truth.
+- `s-european-ibsen-majority-never` ([w-judging-together](w-judging-together.md)): The majority: being the many is what keeps it from being right. His speech grounds this in what the many are made of ('the stupid are the overwhelming majority').
+- `s-european-time-heals-quarrel` ([w-repair](w-repair.md)): Time: the passing of time is what the proverb says heals every wound.
+- `s-chinese-extremes` ([w-reversal](w-reversal.md)): The extreme itself: a thing's having developed to its utmost (極) is what brings the turn to the opposite.
+- `s-chinese-pi-image` ([w-reversal](w-reversal.md)): Obstruction's coming to its end (否終): its having run to its extreme is what topples it; the question 何可長也 adds that its length cannot last.
+- `s-chinese-pi-tai` ([w-reversal](w-reversal.md)): Obstruction's reaching its extreme (否极): the extreme itself is what brings flow (泰).
+- `s-chinese-pi-tai` ([w-reversal](w-reversal.md)): Obstruction's reaching its extreme (否极): the extreme itself is what brings flow (泰).
+- `s-economics-infinite-growth-finite-planet` ([w-reversal](w-reversal.md)): Nothing beyond growth itself. The noun phrase names no condition that would carry growth on without end. In the reporter's paragraph the holders take 'more' as 'always better' and treat Earth's resources as boundless, which denies the saying's own condition, a finite planet.
+- `s-greek-empedocles-love-and-strife` ([w-reversal](w-reversal.md)): Love, as the power by which all things unite in one (and, in the sentence's other item, Strife as the power that bears them apart): an agent the saying adds.
+- `s-greek-polybius-cycle` ([w-reversal](w-reversal.md)): Nature's arrangement (φύσεως οἰκονομία): the constitutions' own course of change, in VI.4–9 each form degenerating into the next.
+- `s-ai-alignment-asc-horizon-and-slack` ([w-ruin-and-time](w-ruin-and-time.md)): Winning itself: having won is what puts the winner under the obligation. The paragraph gives the mechanism as rivalry: winnings are inputs to the next round, and a winner who does not redeploy them is overtaken.
+- `s-economics-stocks-always-rise` ([w-ruin-and-time](w-ruin-and-time.md)): The long run: holding long enough is what the maxim gives as bringing the rise.
+- `s-economics-wamo-rational-ruin` ([w-ruin-and-time](w-ruin-and-time.md)): Rivalry: that a competitor stands after me and will take what I leave is what makes my restraint useless. In the full line, the competitor's price advantage is another clause.
 
 ## Sayings no law speaks to, by system
 
