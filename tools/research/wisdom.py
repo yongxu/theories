@@ -986,6 +986,61 @@ def pages_behind(conn, pages_dir, root=ROOT):
     return sorted(f for f in set(want) | set(have) if want.get(f) != have.get(f))
 
 
+DECL_KINDS = ('theorem', 'lemma', 'def', 'abbrev', 'structure', 'class', 'inductive', 'instance', 'example', 'axiom', 'opaque')
+_DECL_HEAD = r'^[ \t]*(?:@\[[^\]]*\][ \t]*)?(?:(?:private|protected|noncomputable|partial|unsafe)[ \t]+)*({})[ \t]+(?:[^\s(:]*\.)?{}(?=[\s(:{{\[]|$)'
+
+
+def _declaration(name, sources, root):
+    """The kind and file of a Lean declaration, found by its last name component in the record's bound sources; None
+    where the builder cannot tell (not found, or found under more than one head)."""
+    if not isinstance(name, str) or not name:
+        return None
+    pat = re.compile(_DECL_HEAD.format('|'.join(DECL_KINDS), re.escape(name.rsplit('.', 1)[-1])), re.M)
+    hits = []
+    for src in sources:
+        p = os.path.join(root, src)
+        if os.path.isfile(p):
+            with open(p, encoding='utf-8') as fh:
+                hits += [(m.group(1), src) for m in pat.finditer(fh.read())]
+    return {'kind': hits[0][0], 'file': hits[0][1]} if len(hits) == 1 else None
+
+
+def packet_record(rid, root=ROOT):
+    """A case record whole, as a second reader's packet carries it (version 6, step 3): statement, hypotheses, every law
+    with its declarations (each with its kind and file where the builder can tell), does_not_show with its kinds, and
+    counterexamples. It leaves out the correspondence, history, references and receipts, which are readings or
+    provenance: no relation rests on them. None if there is no such record."""
+    p = os.path.join(root, 'theories', 'becoming', 'results', 'records', f'{rid}.json') if rid else None
+    if not p or not os.path.isfile(p):
+        return None
+    r = _json(p)
+    en = lambda v: v.get('en') if isinstance(v, dict) else v
+    sources = [b.get('source') for b in r.get('proof_bindings') or [] if isinstance(b, dict) and b.get('source')]
+
+    def decl(name):
+        found = _declaration(name, sources, root)
+        return {'name': name, **found} if found else {'name': name}
+
+    def law(x):
+        if not isinstance(x, dict):
+            return {'law': x}
+        return {'law': en(x), 'declarations': [decl(n) for n in x.get('declarations') or []]}
+
+    def unshown(x):
+        return {'claim': en(x), **({'kind': x['kind']} if isinstance(x, dict) and x.get('kind') else {})}
+
+    def counter(x):
+        if not isinstance(x, dict):
+            return {'detail': x}
+        return {'detail': en(x.get('detail')), **({'file': x['path']} if x.get('path') else {})}
+
+    return {'id': rid, 'title': en(r.get('title')), 'statement': en(r.get('statement')),
+            'hypotheses': [en(x) for x in r.get('hypotheses') or []],
+            'laws': [law(x) for x in r.get('laws') or []],
+            'does_not_show': [unshown(x) for x in r.get('does_not_show') or []],
+            'counterexamples': [counter(x) for x in r.get('counterexamples') or []]}
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] not in ('check', 'pages', 'index'):
