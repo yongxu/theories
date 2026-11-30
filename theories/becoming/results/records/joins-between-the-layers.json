@@ -95,7 +95,7 @@
       "kind": "non-implication"
     },
     {
-      "en": "On a general base-norm space it is not shown that pairwise compatible effects make the state space a simplex. The statement on pairwise compatibility is proved in the quantum model and in one basis.",
+      "en": "In the finite quantum model, every pair of effects has a joint table if and only if the index type has at most one element. For a family containing every computational-basis projector, every pair in the family has a joint table if and only if every member is diagonal in that basis. The record pairwise-tables-and-independent-generating-points characterizes when every pair of effects has a joint table on a finite-dimensional real base-norm space with a dual-closed positive cone and bounded states. Its characterization by equivalence to a finite classical model covers only finite dimension.",
       "kind": "scope"
     },
     {
@@ -138,7 +138,7 @@
     "en": "Each of the five modules has a verification receipt recording its compiled declarations, source hash and axiom dependencies: Lean's three standard axioms, and none for the classical statement at a point. One independent reader, who wrote none of the modules, read every headline statement against the definitions it rests on."
   },
   "next_delta": {
-    "en": "Prove on a general base-norm space that pairwise compatible effects make the state space a simplex, and derive the two-level incompatibility theorem of the operator model from the commutation law."
+    "en": "Beyond the square, seek a proof that if every pair of effects in a model has a joint table, then every finite family of effects in that model has one joint table for the whole family. Determine under what assumptions the absence of a single assignment consistent with every context forces some pair of effects to lack a joint table. Derive the operator model's two-level incompatibility theorem from the commutation law."
   },
   "correspondence": {
     "en": "Kochen and Specker (1967) for the theorem; Mermin (1990) and Peres (1990) for the square. That a projection and an effect are jointly measurable exactly under commutation, and that almost-sure invariance of a finite Markov chain depends on its support graph alone, are standard results, cited here from recollection with no source read in the repository. The fronts call the three sides L1, L2 and L3. The statement at a point of a classical model is a recognition: respecting the possibilities there is a global assignment."
