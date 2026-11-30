@@ -5,7 +5,7 @@
   "authorship": "AI-written",
   "created_utc": "2026-11-25",
   "baseline_commit": "772ee41b0",
-  "core_receipt_utc": "20261130T132923.632938Z",
+  "core_receipt_utc": "20261130T144821.220152Z",
   "paths": {
     "charter_markdown": "_process/FOUNDATION-FREEZE-v1.md",
     "core_verification": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
@@ -160,7 +160,7 @@
           "GenerativeCore"
         ],
         "producer_script": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/check_becoming.py",
-        "expected_core_receipt_utc": "20261130T132923.632938Z"
+        "expected_core_receipt_utc": "20261130T144821.220152Z"
       },
       "tier_b": {
         "expected_entries": 46,
