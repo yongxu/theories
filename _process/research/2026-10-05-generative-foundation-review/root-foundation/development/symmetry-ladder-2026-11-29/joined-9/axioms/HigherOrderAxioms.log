@@ -1,0 +1,244 @@
+'SymmetryLadderLogic.HOL.Ty' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Ty.prop' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Ty.bool' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Ty.base' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Ty.arr' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Var' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Var.vz' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Var.vs' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Prim' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Prim.bot' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Prim.imp' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Prim.conj' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Prim.disj' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Prim.all' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Prim.ex' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Prim.eq' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Prim.bit' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Prim.cond' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Tm' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Tm.var' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Tm.prim' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Tm.app' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Tm.lam' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Tm.someTy' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Ren' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Sub' does not depend on any axioms
+'SymmetryLadderLogic.HOL.liftRen' does not depend on any axioms
+'SymmetryLadderLogic.HOL.rename' does not depend on any axioms
+'SymmetryLadderLogic.HOL.wk' does not depend on any axioms
+'SymmetryLadderLogic.HOL.liftSub' does not depend on any axioms
+'SymmetryLadderLogic.HOL.subst' does not depend on any axioms
+'SymmetryLadderLogic.HOL.single' does not depend on any axioms
+'SymmetryLadderLogic.HOL.inst' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Form' does not depend on any axioms
+'SymmetryLadderLogic.HOL.bot' does not depend on any axioms
+'SymmetryLadderLogic.HOL.imp' does not depend on any axioms
+'SymmetryLadderLogic.HOL.conj' does not depend on any axioms
+'SymmetryLadderLogic.HOL.disj' does not depend on any axioms
+'SymmetryLadderLogic.HOL.neg' does not depend on any axioms
+'SymmetryLadderLogic.HOL.all_' does not depend on any axioms
+'SymmetryLadderLogic.HOL.ex_' does not depend on any axioms
+'SymmetryLadderLogic.HOL.equal' does not depend on any axioms
+'SymmetryLadderLogic.HOL.bit' does not depend on any axioms
+'SymmetryLadderLogic.HOL.branch' does not depend on any axioms
+'SymmetryLadderLogic.HOL.v0' does not depend on any axioms
+'SymmetryLadderLogic.HOL.v1' does not depend on any axioms
+'SymmetryLadderLogic.HOL.v2' does not depend on any axioms
+'SymmetryLadderLogic.HOL.WEM' does not depend on any axioms
+'SymmetryLadderLogic.HOL.EM' does not depend on any axioms
+'SymmetryLadderLogic.HOL.DNE' does not depend on any axioms
+'SymmetryLadderLogic.HOL.DecEqAt' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Separation' does not depend on any axioms
+'SymmetryLadderLogic.HOL.closedRen' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.hyp' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.theory' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.impI' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.impE' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.conjI' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.conjL' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.conjR' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.disjL' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.disjR' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.disjE' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.botE' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.allI' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.allE' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.exI' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.exE' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.someTyI' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.someTyE' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.refl' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.eqE' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.beta' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.eta' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.funext' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.propext' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.bits' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.casesBit' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.condTrue' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.condFalse' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Derives.weaken' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.Derives.cut' does not depend on any axioms
+'SymmetryLadderLogic.HOL.derives_nn_em_instance' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.derives_nn_wem_instance' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.derives_all_nn_wem_instance' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.derives_em_of_decEq_prop' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.Obj' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Obj.mk' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Obj.F' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Obj.res' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Obj.id' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Obj.comp' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Mor' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Mor.mk' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Mor.act' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Mor.nat' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Local' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Local.mk' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Local.act' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Local.nat' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Local.ext' depends on axioms: [Quot.sound]
+'SymmetryLadderLogic.HOL.arrow' does not depend on any axioms
+'SymmetryLadderLogic.HOL.prod' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.curry' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.Truth' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Truth.mk' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Truth.holds' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Truth.mono' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Truth.ext' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.omega' does not depend on any axioms
+'SymmetryLadderLogic.HOL.discrete' does not depend on any axioms
+'SymmetryLadderLogic.HOL.bitsObj' does not depend on any axioms
+'SymmetryLadderLogic.HOL.denote' does not depend on any axioms
+'SymmetryLadderLogic.HOL.context' depends on axioms: [Quot.sound]
+'SymmetryLadderLogic.HOL.Env' depends on axioms: [Quot.sound]
+'SymmetryLadderLogic.HOL.extend' depends on axioms: [Quot.sound]
+'SymmetryLadderLogic.HOL.res_extend' depends on axioms: [Quot.sound]
+'SymmetryLadderLogic.HOL.close' does not depend on any axioms
+'SymmetryLadderLogic.HOL.binary' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.andM' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.orM' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.impM' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.eqM' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.allM' does not depend on any axioms
+'SymmetryLadderLogic.HOL.exM' does not depend on any axioms
+'SymmetryLadderLogic.HOL.condM' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.primVal' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.res_prim' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.eval' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.val' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.val_var' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.val_app' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.val_lam' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.pull' depends on axioms: [Quot.sound]
+'SymmetryLadderLogic.HOL.pull_lift' depends on axioms: [Quot.sound]
+'SymmetryLadderLogic.HOL.eval_rename' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.eval_wk' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.assign' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.assign_lift' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.res_assign' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.eval_subst' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.eval_inst' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.Forces' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_res' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.persists' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_bot' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_conj' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_disj' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_imp' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_neg' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_eq' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_all' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_ex' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_someTy' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_wk' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_inst' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.emptyEnv' depends on axioms: [Quot.sound]
+'SymmetryLadderLogic.HOL.env_nil' depends on axioms: [Quot.sound]
+'SymmetryLadderLogic.HOL.Valid' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.Satisfies' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.sat_cons' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.sat_res' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.sat_wk' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.apply_at_extension' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.soundness' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.valid_of_derives' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.heytingValue' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.heyting_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.neverAt' does not depend on any axioms
+'SymmetryLadderLogic.HOL.forces_wem' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.principal' does not depend on any axioms
+'SymmetryLadderLogic.HOL.fork_refutes_at' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.Node' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Node.mk' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Node.path' does not depend on any axioms
+'SymmetryLadderLogic.HOL.nodeOrder' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.tree_nowhere_wem' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.tree_forces_neg_wem' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.not_derives_nn_wem' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.top_valid_wem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.get_res' depends on axioms: [Quot.sound]
+'SymmetryLadderLogic.HOL.get_vz' depends on axioms: [Quot.sound]
+'SymmetryLadderLogic.HOL.get_vs' depends on axioms: [Quot.sound]
+'SymmetryLadderLogic.HOL.valid_decEqAt_iff' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.chain_invalid_decEq_prop' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.not_derives_decEq_of_wem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.maximal_boolean_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.cofinal_maxima_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.finite_kripke_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.ForkWorld' does not depend on any axioms
+'SymmetryLadderLogic.HOL.forkFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.fork_root_not_wem' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.not_derives_wem_of_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.StepTy' does not depend on any axioms
+'SymmetryLadderLogic.HOL.WeightTy' does not depend on any axioms
+'SymmetryLadderLogic.HOL.xorTerm' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Potential' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Soluble' does not depend on any axioms
+'SymmetryLadderLogic.HOL.iffTerm' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Represents' does not depend on any axioms
+'SymmetryLadderLogic.HOL.SOLV' does not depend on any axioms
+'SymmetryLadderLogic.HOL.SS' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Sys' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Sys.mk' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Sys.step' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Sys.mono' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Sys.wt' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Sys.nat' does not depend on any axioms
+'SymmetryLadderLogic.HOL.HasPotential' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Edges' does not depend on any axioms
+'SymmetryLadderLogic.HOL.Costs' does not depend on any axioms
+'SymmetryLadderLogic.HOL.asSys' does not depend on any axioms
+'SymmetryLadderLogic.HOL.val_branch' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.val_xor' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_all3imp' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_bits_eq' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.potential_iff' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.soluble_iff' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.potential_from_top' does not depend on any axioms
+'SymmetryLadderLogic.HOL.soluble_res_iff' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.top_valid_ss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.forces_iffTerm' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.represents_iff' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.solv_iff' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.chain_no_top_only_process' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.chain_invalid_solv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.not_derives_solv_of_ss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.tabulate' does not depend on any axioms
+'SymmetryLadderLogic.HOL.edgeTruth' does not depend on any axioms
+'SymmetryLadderLogic.HOL.gateEdges' does not depend on any axioms
+'SymmetryLadderLogic.HOL.gateCost' does not depend on any axioms
+'SymmetryLadderLogic.HOL.gated' does not depend on any axioms
+'SymmetryLadderLogic.HOL.gate_step' does not depend on any axioms
+'SymmetryLadderLogic.HOL.gate_weight' does not depend on any axioms
+'SymmetryLadderLogic.HOL.gated_soluble_iff' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.fork_le_iff' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.leafGate' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.never_leafGate' depends on axioms: [propext]
+'SymmetryLadderLogic.HOL.fork_two_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.fork_valid_solv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.fork_root_not_dne' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.HOL.not_derives_wem_of_solv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.HOL.not_derives_dne_of_solv' depends on axioms: [propext, Classical.choice, Quot.sound]
