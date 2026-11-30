@@ -1173,10 +1173,12 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
                 nres = self._run_lean_with_mathlib([str(nf)], extra_lean_paths=[bridge_tmp])
                 self.assertNotEqual(nres.returncode, 0, msg)
 
-            # Mutated-copy tamper check on ReserveCoupledReadingBridges.lean lag = 2 burst wall:
+            # Mutated-copy tamper check on ReserveCoupledReadingBridges.lean lag = 2 burst wall, in the
+            # statement of `cf2_precision_agility_tradeoff_l2` (its second copy left with the retired
+            # cross-layer witnesses, row NPC):
             old_wall = "(6 : ℝ) < 1 + hazardHoldDraw_2tick 2 3 1 1"
             new_wall = "1 + hazardHoldDraw_2tick 2 3 1 1 ≤ (6 : ℝ)"
-            self.assertEqual(self.bridge_source.count(old_wall), 2)
+            self.assertEqual(self.bridge_source.count(old_wall), 1)
             mutated_bridge = self.bridge_source.replace(old_wall, new_wall, 1)
             mut_file = bridge_tmp / "CognitiveBridgesMut.lean"
             mut_file.write_text(mutated_bridge, encoding="utf-8")

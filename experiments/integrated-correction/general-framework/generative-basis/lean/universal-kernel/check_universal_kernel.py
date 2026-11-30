@@ -243,7 +243,10 @@ def scan_module(name: str, data: bytes) -> dict:
 
     unclosed = [s for s in scopes if s[0] != "section"]
     require(not unclosed, (name, "Unclosed namespace/mutual scope", unclosed))
-    require(bool(named), (name, "No public declarations found"))
+    # The root `UniversalKernel` is an import-only umbrella since row NPC retired its conjunction:
+    # it may hold no declaration only if every line of its code (comments stripped) is an import.
+    import_only = all(line.strip().startswith("import ") for line in code.splitlines() if line.strip())
+    require(bool(named) or (name == TARGET and import_only), (name, "No public declarations found"))
     require(len({item["name"] for item in named}) == len(named), (name, "Duplicate declaration name"))
     require(not private, (name, "Private declarations are forbidden", private))
     require(not unnamed, (name, "Unnamed instances are forbidden", unnamed))
