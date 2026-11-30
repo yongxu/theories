@@ -96,6 +96,10 @@
       "kind": "non-implication"
     },
     {
+      "en": "In the finite quantum model, every pair of effects has a joint table if and only if the index type has at most one element. For a family containing every computational-basis projector, every pair in the family has a joint table if and only if every member is diagonal in that basis. The record pairwise-tables-and-independent-generating-points characterizes when every pair of effects has a joint table on a finite-dimensional real base-norm space with a dual-closed positive cone and bounded states. Its characterization by equivalence to a finite classical model covers only finite dimension.",
+      "kind": "scope"
+    },
+    {
       "en": "The basis-family criterion concerns a specified family of quantum effects. The whole-space equivalence with a finite classical model assumes finite dimension, a dual-closed cone and bounded states.",
       "kind": "scope"
     },
