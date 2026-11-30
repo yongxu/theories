@@ -88,18 +88,18 @@ Lane (e) and lane (d) are longer than the design estimates: about 600 lines agai
 
 ## Second round: (c) and (a), built by hand
 
-The second design round started with subagents. It stopped before any output when the account's weekly limit for subagents was reached. At the user's word ("Let's do it now. Keep pushing frontier.") this session did the round itself, following the first verdict's specification for each item. Every number below that Lean does not prove was checked by a short computation outside Lean. No independent reader read this round; a reader is owed before landing (see below).
+The second design round started with subagents. It stopped before any output when the account's weekly limit for subagents was reached. At the user's word ("Let's do it now. Keep pushing frontier.") this session did the round itself, following the first verdict's specification for each item. Every number below that Lean does not prove was checked by a short computation outside Lean. An independent read was then done on Codex (gpt-6.2-astra, high effort, read-only); see "Checked, second round".
 
 ### (c) The hidden substrate charged the hidden sites only
 
 Changed: `SealedLaxComposition`.
 
 - **The charge.** `hide` charges the hidden substrate the cluster's whole draw modulus `simC.drawMod`, which also counts the kept sites. This round lets it be charged a modulus of the cluster's draws on the hidden sites only.
-  - `hideOneStepGainWith`, `hide_excursion_bound`, `OpenSubLaxSim.hideEnv`, `hide_gain_le` and the `SealTree` constructor `sealEnv` take `drawModHide` with its Lipschitz premise on the hidden sites (`draw_lip_hide`).
+  - `hideOneStepGainWith` takes `drawModHide` as a number function. `hide_excursion_bound`, `OpenSubLaxSim.hideEnv`, `hide_gain_le` and the `SealTree` constructor `sealEnv` take it together with its Lipschitz premise on the hidden sites (`draw_lip_hide`).
   - The new `OpenSubLaxSim.hideWith` and `SealTree.sealWith` carry it at no world draw.
   - `hideOneStepGain`, `OpenSubLaxSim.hide` and the theorem `SealTree.seal` keep their statements. They are the case at `simC.drawMod`, by their proof terms.
-- **The nest.** `NestedCellsWitness` charges each sealing the nest's draw on the sealed site (`nestHideMod`, `nestHide_lip`, `nestCellHide_lip`). That draw is the top cell's `u / 3` plus the inner nest's kept draw on its parent. For every depth the nest closes at Δ = ρ = 20 and keeps every level at or above **181** (`nest_lax_kernel`; it was 39 and 162).
-- **Contrast.** Charged the whole modulus, as `SealTree.seal` charges it, the top hidden term fails at every Δ ≤ 38 from 2 cells (`whole_hidden_absorb_fails`). Outside Lean, the least closing radius is then 39, against 20 with the hidden-site charge, at every depth checked (0 to 6).
+- **The nest.** `NestedCellsWitness` charges each sealing the nest's draw on the sealed site (`nestHideMod`, `nestHide_lip`, `nestCellHide_lip`). At depth 0 that draw is the leaf cell's `u / 3 + u / 20`. Above it, the draw is the top cell's `u / 3` plus the inner nest's kept draw on its parent. For every depth the nest closes at Δ = ρ = 20 and keeps every level at or above **181** (`nest_lax_kernel`; it was 39 and 162).
+- **Contrast.** Charged the whole modulus, as `SealTree.seal` charges it, the top hidden term fails at every Δ ≤ 38 from 2 cells (`whole_hidden_absorb_fails`). Outside Lean, the least closing radius is then 39 at depths 1 to 6 (2 to 7 cells), against 20 with the hidden-site charge. At depth 0 (one cell) both close at 20.
 - **The leak contrast.** Its outside-Lean radii were recomputed for the hidden-site charge: 20, 36, 53, 69, 86, 102, 117 for 1 to 7 cells, where they had been 20, 39, 57, 75, 93, 111, 129. `leak_absorb_fails` and `leak_leaves` are unchanged.
 - **What (c) does not do.** The verdict asked for a modulus computed by the tree. Here the hidden-site modulus is still supplied per sealing. For the nest it is proved by hand (`nestHide_lip`), by the same recursion a tree-level law would carry: compose adds per site, and a sealing passes kept draws outward. The general per-site laws (`SiteLip`) that would compute it from the leaves are not built. Those laws alone change no number, which is why the verdict did not freeze them by themselves. The pair-distance lemma question does not arise.
 
@@ -107,14 +107,16 @@ Changed: `SealedLaxComposition`.
 
 Changed: `StridedLaxComposition`.
 
-- **The coarsenings.** `SubstrateLaxSim.coarsenPath` and `OpenSubLaxSim.coarsenPath` take a lax simulation at unit stride whose macro is a deterministic step and whose epochs do not read time. They give a path simulation at block stride `n + 1`, onto that step held under one draw (`heldMacro`) or held at one substrate macro value (`heldMacroOpen`).
+- **The coarsenings.** `SubstrateLaxSim.coarsenPath` and `OpenSubLaxSim.coarsenPath` take a lax simulation at unit stride whose macro is a deterministic step (`det`) that keeps the macro epoch (`epochQ_step`). Time is moved only where the proofs need it. The substrate construction needs a macro epoch that does not read time. The open construction needs this for its own macro epoch and for the substrate's fine and macro epochs. The simulated system's own fine epoch may read time. They give a path simulation at block stride `n + 1`, onto that step held under one draw (`heldMacro`) or held at one substrate macro value (`heldMacroOpen`).
   - A block is within the `(n+1)`-th iterate of `r ↦ gain r _ + ε` (`held_chain`, one `sim_block` per fine step).
   - One step along the path is within `max r (gain r _) + ε`.
   - At block length 1 the gain is the fine gain (`coarsenPath_gain_one`, `rfl`).
 - **(d)'s instance as a case.** `StrideTwoWitness.simX240x2` and `partPathSim`, hand-built in (d), are now the coarsenings at `n = 1` of the stride-1 simulations `simX240` and `partSim`, by their proof terms. The stride-2 kernel (floor 190) and the drift-1 kernel (189) check through them unchanged. So parts simulated at stride 1 close together at a coarser common stride, and that closing beats the block-start form's 120. This is the per-level instance the verdict asked for, and per-level here means coarsened to a common stride, as the verdict said it must.
 - **The boundary decision.** Time-free epochs settle which substrate epoch an open component reads at a fine step. The coarsening needs `EpochX` at the exact time, and the letter carries `∃ t`. Neither a time-exact letter hypothesis nor `PhaseFree` was added to the structures. The premise is on the epochs, every instance built meets it, and it is stated on the theorems.
 - **What (a) does not do.**
-  - Coarsenings for simulations whose macro is relational (not deterministic), or whose epochs read time.
+  - Coarsenings for simulations whose macro is relational (not deterministic), or whose required epochs (as listed above) read time.
+  - The verdict's general schedule `σ ∘ ρ`. Only `id` coarsened to `k ↦ (n + 1) k` is built.
+  - Step-equivalence of the macro at block length 1, both ways. `det` allows a disabled transition, while `heldMacro` always has a successor, so only the gain identity is proved (`coarsenPath_gain_one`). The two concrete macros are total and satisfy the identity.
   - Path versions of `hide` and `SealTree`, so a sealed level is not coarsened.
   - A closing where levels keep different strides without a common coarsening.
   - The withdrawn `closed_lax_kernel_held` stays withdrawn.
@@ -124,7 +126,7 @@ Changed: `StridedLaxComposition`.
 - A scratch build of `SealedLaxComposition` and its importer `StridedLaxComposition`: nothing unclean, empty axiom reports. `SealedLaxComposition` has 80 theorems and 177 declarations; `StridedLaxComposition` has 44 and 62.
 - The environment audit: the only axiom is `propext` on `NestOuter.mk.injEq`, as before.
 - No module was added, so CORE and the rule-nine pin are unchanged.
-- **Not done: an independent read.** It is owed before landing. The subagent limit resets 5 December, or another session can read the two commits on `claude/cl-round2-20261130` (`a5313f5b0`, `6567d5c3d`).
+- **An independent read, on Codex** (gpt-6.2-astra, high effort, read-only, session `01a22beb`), of the two commits and this note. It found no unsound step. The three promised signatures are byte-identical, both stride-2 witnesses call the coarsenings, and the stride-2 fields agree with the hand-built ones after unfolding. Its own searches reproduced every outside-Lean figure. It found seven tellings that said more, or other, than the Lean: a depth range for the whole-modulus radius, docstrings still naming the whole-modulus charge, the coarsenings' premises stated too broadly, two names (`hide` / `seal` for `hideWith` / `sealWith`), the step-equivalence and `σ ∘ ρ` gaps against the verdict, and "all declarations have empty axiom reports" beside a `propext` `.injEq`. All are fixed in the commit after its read.
 - Not run: the core run, `proof_uses.py`, the records ([record-drafts-2.md](record-drafts-2.md)), the render.
 
 ## What remains open

@@ -39,7 +39,9 @@ paths of guarded macro states.
 
 * **A stride-1 simulation read in blocks: a path simulation at any stride.**
   `SubstrateLaxSim.coarsenPath` and `OpenSubLaxSim.coarsenPath` take a lax simulation at unit
-  stride whose macro is a deterministic step and whose epochs do not read time, and give a path
+  stride whose macro is a deterministic step (`det`) that keeps the macro epoch (`epochQ_step`), and
+  whose macro epochs (and, for an open component, the substrate's fine epoch) do not read time,
+  and give a path
   simulation at block stride `n + 1` onto that step held under one draw (`heldMacro`) or at one
   substrate macro value (`heldMacroOpen`) for `n + 1` steps: the path is the step iterated, a block
   is within the `n + 1`-th iterate of `r ↦ gain r _ + ε` (`SubstrateLaxSim.held_chain`,
@@ -538,8 +540,8 @@ step keeps the macro epoch (`epochQ_step`), the substrate has a path simulation 
 path is `stepQ` iterated under the held draw; one step along it is within `max rX (gain rX rH) + ε`
 (one call of `sim_block`); a block is within the `n + 1`-th iterate of `r ↦ gain r rH + ε`
 (`held_chain`). The one-step bound is measured against the path, not the block start, so the fully
-drawn step that `StridedLaxComposition`'s obstruction puts in every margin under the block-start
-form does not enter. `StrideTwoWitness.simX240x2` is its case at `simX240`, `n = 1`. -/
+drawn step that the block-start form forces into every guarded margin is no longer forced there; a
+particular guarded path may still pass near it. `StrideTwoWitness.simX240x2` is its case at `simX240`, `n = 1`. -/
 def SubstrateLaxSim.coarsenPath {Ext Env QX BX : Type} {G : Ext → (Ext → Nat) → Nat}
     {envDraw : Env → Ext → Nat} {jointAdm : Env → Prop} {RX : Process QX ((Ext → Nat) × BX)}
     {πX : (Ext → Nat) → QX} {MX : SlackDist QX}

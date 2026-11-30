@@ -24,7 +24,7 @@ explicit function of the inner data.
   `hide_excursion_bound`: a trace of the sealed component `OpenComponent.hideEnv` splits into a
   trace of `C` and a trace of the hidden substrate, whose environment is the disturbance, of the
   same length, with the distance to the block-start macro state after `n` steps at most the `n`-th
-  iterate of `hideOneStepGain`. These two lemmas and `hide_gain_le` are stated for `hideEnv`; they
+  iterate of `hideOneStepGainWith` at the hidden-site modulus. These two lemmas and `hide_gain_le` are stated for `hideEnv`; they
   replace the earlier statements over `hide`, which are not kept as cases.
 * **The sealed simulation:** `OpenSubLaxSim.hideEnv`, an open lax simulation of
   `OpenComponent.hideEnv C G_hide wireObs envHide` onto `sealedMacroProcess RC RH drawQC` relative
@@ -88,7 +88,8 @@ sampling schedule `σ` serves every level. `hideContract`, whose invariant carri
 is not widened to world draws. The depth-2 theorems are the case of the theorems over trees at
 `pair (seal (leaf simC)) (leaf simD)`, by their proof terms.
 
-All declarations have empty axiom reports.
+All declarations have empty axiom reports except the generated `NestOuter.mk.injEq`, which
+depends on `propext`, as the core's audit of generated `.injEq` constants admits.
 -/
 
 namespace Becoming.PolyComposition
@@ -183,8 +184,8 @@ def SubstrateLaxSim.drawShift {Ext Env QX BX : Type}
 
 /-- The gain and the one-step excursion of `drawShift` are the undrawn simulation's at the hidden
 radius shifted by `E`, by `rfl`. In `SealTree.sealEnv` with `simH := simH₀.drawShift E env_le`,
-the sealing's gain term `simH.gain Δ (simC.drawMod ρ)` is `simH₀.gain Δ (simC.drawMod ρ + E)`, and
-the hidden term of `hideOneStepGain` is `simH₀.β r (simC.drawMod r + E) + simH₀.η`. -/
+the sealing's gain term `simH.gain Δ (drawModHide ρ)` is `simH₀.gain Δ (drawModHide ρ + E)`, and
+the hidden term of `hideOneStepGainWith` is `simH₀.β r (drawModHide r + E) + simH₀.η`. -/
 theorem SubstrateLaxSim.drawShift_gain_β {Ext Env QX BX : Type} {G : Ext → (Ext → Nat) → Nat}
     {RX : Process QX ((Ext → Nat) × BX)} {πX : (Ext → Nat) → QX} {σ : Nat → Nat}
     {MX : SlackDist QX}
@@ -395,8 +396,9 @@ theorem hide_port_step_split
 `OpenComponent.hideEnv C G_hide wireObs envHide` whose outer boundary values stay in the outer
 epoch and within `rY` of `qY` splits into a port trace of `C` and a trace of the hidden substrate,
 whose environment is the disturbance (`tol_admH`), of the same length; after the trace the cluster
-and hidden levels are within the `w.length`-th iterate of `hideOneStepGain simH simC rY` from `r`,
-every hidden draw of `C` before the last step is within `drawModHide` of the previous iterate
+and hidden levels are within the `w.length`-th iterate of `hideOneStepGainWith simH simC
+drawModHide rY` from `r`, every hidden draw of `C` along the trace, the last included, is within
+`drawModHide` of the iterate before it
 (the cluster's draws on the hidden sites are within `drawModHide` by `draw_lip_hide`),
 and every boundary value `C` reads is in the split epoch and within `max rY` (previous iterate) of
 `(qY, q.2)`. This statement replaces the earlier one over `OpenComponent.hide` with environment
@@ -780,8 +782,9 @@ def OpenSubLaxSim.hide
     drawModKeep_mono draw_lip_keep simC.drawMod simC.drawMod_mono
     (fun t s q r j ep hd => simC.draw_lip t s q r (Sum.inr j) ep hd)
 /-- **The per-level bound** (`hide_gain_le`): with the outer radius `rY ≤ ρ` and the inner
-excursion `Mstride - 1` iterates of `hideOneStepGain simH simC ρ` from `r` at most `ρ`, the sealed
-simulation's gain at `(r, rY)` is at most `max (simC.gain r ρ) (simH.gain r (simC.drawMod ρ))`;
+excursion `Mstride - 1` iterates of `hideOneStepGainWith simH simC drawModHide ρ` from `r` at most
+`ρ`, the sealed simulation's gain at `(r, rY)` is at most
+`max (simC.gain r ρ) (simH.gain r (drawModHide ρ))`;
 its `β`, `η`, `ε` and `drawMod` are its definitions. This bounds the closing condition at one level
 in the moduli of the level inside it; it is the sealing step of `SealTree.gain_le`, which applies
 it at every level of a tree. Stated for `OpenSubLaxSim.hideEnv`, whose hidden substrate may carry
@@ -843,7 +846,7 @@ outer radius `ρ`:
   `ρ`. `SealTree.seal` records the whole draw modulus `simC.drawMod ρ` there.
 
 The hidden substrate of a `sealEnv` may carry a world draw through the disturbance; with
-`simH := simH₀.drawShift E env_le` its gain term is `simH₀.gain Δ (simC.drawMod ρ + E)`
+`simH := simH₀.drawShift E env_le` its gain term is `simH₀.gain Δ (drawModHide ρ + E)`
 (`SubstrateLaxSim.drawShift_gain_β`). The theorem `SealTree.seal` is the earlier constructor, with
 its signature, at no world draw (`OpenSubLaxSim.hide`). One sampling schedule `σ` and one stride
 bound `Mstride` serve every level. Gains and `ε` combine by max. Draw moduli add
@@ -2472,8 +2475,10 @@ theorem nestCellHide_lip (a : Bool) {F : Type} (isPar : F → Bool) (u q r : Nat
     (Nat.add_le_add (cond_div_lip true u q r 3 hd) (cond_div_lip true u q r 20 hd))
 
 /-- **The nest's draw on its own site** (`nestHide_lip`): within `nestHideMod a m r` of its macro
-draw there, with its macro state within `r`. At depth `m + 1` it is `nestKeep_lip_mod` of the
-inner nest at its parent site plus the top cell's `u / 3`. -/
+draw there, with its macro state within `r`. At depth `0` the leaf cell draws `u / 3 + u / 20`,
+within `(r + 2) / 3 + (r + 19) / 20` (`nestCellHide_lip`). At depth `m + 1` the inner nest's kept
+draw on its parent is within `nestKeepMod a m r` (`nestKeep_lip_mod`) and the top cell's draw
+`u / 3` within `(r + 2) / 3`. -/
 theorem nestHide_lip (a : Bool) (m : Nat) :
     ∀ {F : Type} (isPar : F → Bool) (s : NestS m) (q : NestQ m) (r : Nat) (j : Unit),
       (nestMetric m).d (nestProj m s) q ≤ r →
@@ -2511,7 +2516,8 @@ theorem nestObs_split (m : Nat) {F : Type} (parF : F) (y : F → Nat) (xh : Unit
   cases m <;> rfl
 
 /-- **The nest's open lax simulation** (`nestSim`): at depth `0` the cell's, at depth `m + 1` the
-sealing `OpenSubLaxSim.hide` of the inner nest's simulation, with the hidden substrate `simX240`,
+sealing `OpenSubLaxSim.hideWith` of the inner nest's simulation, charging the hidden substrate
+`nestHideMod a m`, with the hidden substrate `simX240`,
 stride `1` and kept modulus `nestKeepMod a m`, composed with the top cell's. -/
 def nestSim (a : Bool) (m : Nat) {F : Type} (parF : F) (isPar : F → Bool) (O : NestOuter F parF) :
     OpenSubLaxSim (nestComp a m isPar) (nestContract a m isPar).tol (nestObs m parF)
@@ -2531,7 +2537,7 @@ def nestSim (a : Bool) (m : Nat) {F : Type} (parF : F) (isPar : F → Bool) (O :
       (fun _ s q r j _ hd => nestHide_lip a m nestInnerPar s q r j hd)).compose
       (nestCellSim a false parF isPar O)
 
-/-- The gain bound of the nest's tree: the recursion of `SealTree` at `pair (seal ..) (leaf ..)`. -/
+/-- The gain bound of the nest's tree: the recursion of `SealTree` at `pair (sealWith ..) (leaf ..)`. -/
 def nestG (a : Bool) (m : Nat) {F : Type} (parF : F) (isPar : F → Bool) (O : NestOuter F parF) :
     Nat → Nat → Nat :=
   match m with
@@ -2555,7 +2561,7 @@ def nestInner (a : Bool) (m : Nat) {F : Type} (parF : F) (O : NestOuter F parF) 
 
 /-- **The nest is a tree of products and sealings** (`nest_tree`): `SealTree` of `nestSim a m`
 with gain bound `nestG a m` and inner conditions `nestInner a m`, by recursion on the depth,
-`pair (seal .. (nest_tree a m ..) ..) (leaf _)`. -/
+`pair (sealWith .. (nest_tree a m ..) ..) (leaf _)`. -/
 theorem nest_tree (a : Bool) (m : Nat) :
     ∀ {F : Type} (parF : F) (isPar : F → Bool) (O : NestOuter F parF),
       SealTree 1 stride_id_le_one (nestSim a m parF isPar O) (nestG a m parF isPar O)
@@ -2816,7 +2822,7 @@ def nestCert (n : Nat) : Viability.Certificate
 /-- The closing condition at `Δ = ρ = 20` for every depth `n`, each sealing charging its hidden
 substrate the nest's draw on the sealed site only (`nestHideMod`): outer substrate
 `(20 + (11 + 7) + 1) / 2 = 19` (`nestKeepMod false n 20 = 11` for every `n`), the nest's gain bound
-at most `19` (`nestG_le`), the top sealed level at most `(20 + (11 + 7) + 1) / 2 = 19`
+at most `19` (`nestG_le`), the top hidden substrate's gain at most `(20 + (11 + 7) + 1) / 2 = 19`
 (`nestHideMod_le`), the part `(20 + 20 + 2) / 3 = 14`, slack at most `1`: `19 + 1 ≤ 20`. -/
 theorem nest_absorb (n : Nat) :
     CoreHelpers.natMax (simX240.gain 20 ((nestTopSim false n).drawMod 20)) (nestTopG false n 20 20) +
@@ -2850,8 +2856,8 @@ each charges its hidden substrate the nest's draw on the sealed site only (`nest
 is the instance's own bound (`nestKeep_lip`), not computed by the tree. Charged the whole modulus,
 as `SealTree.seal` charges it, the same nest's top hidden term fails at every `Δ ≤ 38` for
 `n ≥ 1` (`whole_hidden_absorb_fails`); from computation outside Lean the least radius that
-closes is then `39` (floor `162`), against `20` here. The theorem applies and is not needed: from
-computation outside Lean, 1 to 5 cells reach 62, 264, 1206, 5672 and 27118 states (45, 183, 817,
+closes is then `39` (floor `162`) from 2 cells, against `20` here; at 1 cell both close at `20`.
+For 1 to 5 cells the theorem applies and is not needed: from computation outside Lean, they reach 62, 264, 1206, 5672 and 27118 states (45, 183, 817,
 3791 and 17969 up to the part's phase bit), and the least level over all sites is 193 against the
 certified 181. -/
 theorem nest_lax_kernel (n : Nat) :
@@ -2885,8 +2891,8 @@ theorem nest_lax_kernel (n : Nat) :
 /-- **Charged the whole draw modulus, the nest's top hidden term fails at every radius `Δ ≤ 38`**
 (`whole_hidden_absorb_fails`): for every depth `m + 1`, every `ρ ≥ Δ` and `Δ ≤ 38`, the hidden
 substrate's gain at the sealed cluster's whole draw modulus, plus the slack `1`, exceeds `Δ`. That
-term is the one `SealTree.seal` (that is, `SealTree.sealWith` at `simC.drawMod`) records at the top
-sealing of the nest; `nest_absorb` closes at `20` because `SealTree.sealWith` there charges only the
+gain is the term `SealTree.seal` (that is, `SealTree.sealWith` at `simC.drawMod`) records inside its
+gain bound at the top sealing of the nest, to which the closing condition adds the slack; `nest_absorb` closes at `20` because `SealTree.sealWith` there charges only the
 draw on the sealed site (`nestHideMod false (m + 1) ρ = nestKeepMod false m ρ + (ρ + 2) / 3`, while the
 whole modulus adds the top cell's `nestCellMod ρ`, which counts its constant `10` on its parent).
 Proved by the monotonicity of the gain and the draw modulus in `ρ` and a table of the `39` values
@@ -2919,8 +2925,8 @@ here is an argument outside Lean (at the macro fixed point the unmodelled outer 
 `181` needs `ρ ≤ 20`, and at stride `1` the excursion condition is `Δ ≤ ρ`, so `Δ ≤ 51` covers
 every radius at which that certificate could give `181`. From computation outside Lean, with each
 sealing charging the sealed site only: at `ρ = Δ` the least radius that closes is
-`20, 36, 53, 69, 86, 102, 117` for `n = 0` to `6`; at `n = 4` it is `86`, where the theorem
-certifies `115`, and that floor holds (least outer level 158 over 6329 reachable states, 4017 up
+`20, 36, 53, 69, 86, 102, 117` for `n = 0` to `6`; at `n = 4` it is `86`, where the theorem would
+certify `201 - 86 = 115` (no kernel of the leaking nest is proved here), and that floor holds (least outer level 158 over 6329 reachable states, 4017 up
 to the part's phase bit); the condition at `20` fails from 2 cells. -/
 theorem leak_absorb_fails :
     ∀ Δ ρ g : Nat, Δ ≤ 51 →
