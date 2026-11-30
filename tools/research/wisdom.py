@@ -970,6 +970,10 @@ def write_pages(out_dir, conn, root=ROOT):
         listing.append(f"| [{(rec.get('title') or {}).get('en', wisdom)}]({wisdom}.md) | {lines} | {langs} | {systems} | {links} |")
     with open(os.path.join(out_dir, 'README.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(listing) + '\n')
+    written = {w + '.md' for w, *_ in rows} | {'README.md', 'contrary.md'}
+    for f in os.listdir(out_dir):                     # the folder is the writer's: a page no law reaches now goes
+        if f.endswith('.md') and f not in written:
+            os.remove(os.path.join(out_dir, f))
     return len(rows)
 
 

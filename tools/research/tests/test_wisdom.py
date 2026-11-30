@@ -211,6 +211,9 @@ class IndexAndPages(unittest.TestCase):
             (out / 'law-x.md').write_text('edited by hand\n', encoding='utf-8')
             (out / 'old-law.md').write_text('left over\n', encoding='utf-8')
             self.assertEqual(wisdom.pages_behind(conn, str(out), d), ['law-x.md', 'old-law.md'])
+            wisdom.write_pages(str(out), conn, d)
+            self.assertEqual(wisdom.pages_behind(conn, str(out), d), [])
+            self.assertFalse((out / 'old-law.md').exists())
 
     def test_contrary_page_lists_every_contrary_reading_by_its_law_with_where_it_fails(self):
         with tempfile.TemporaryDirectory() as d:
