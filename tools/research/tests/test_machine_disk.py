@@ -1,0 +1,124 @@
+"""The disk tool (tools/machine/disk.py) on a made-up cache in a temporary folder: a prune names and removes only
+scratch folders not written for the given hours and step entries neither read nor written for the given days,
+removes nothing without --apply, and touches nothing else in the cache."""
+import contextlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import time
+import unittest
+from unittest import mock
+
+REPOSITORY = Path(__file__).resolve().parents[3]
+TOOL = REPOSITORY / 'tools/machine/disk.py'
+OLD, NEW = 'a' * 64, 'b' * 64
+NOTE_ONLY = 'c' * 64
+
+
+class Case(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.cache = Path(temporary.name).resolve() / 'cache'
+        spec = importlib.util.spec_from_file_location('machine_disk_under_test', TOOL)
+        self.disk = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.disk)
+        patcher = mock.patch.dict(os.environ, {'BECOMING_LEAN_CACHE': str(self.cache)})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.now = time.time()
+        day = 86400
+        self.step(OLD, age=10 * day)
+        self.step(NEW, age=0.5 * day)
+        self.step(NOTE_ONLY, age=10 * day, products=False)
+        self.scratch('tree-old', age=2 * day)
+        self.scratch('tree-new', age=3600)
+        for kept in ('runs/r1', 'salvage/s1', 'locks', 'slots'):
+            (self.cache / kept).mkdir(parents=True)
+        (self.cache / 'runs/r1/receipt.json').write_text('{}')
+        (self.cache / 'notes.txt').write_text('not a step')
+        self.aged(self.cache / 'notes.txt', 30 * day)
+        self.aged(self.cache / 'runs/r1/receipt.json', 30 * day)
+
+    def aged(self, path, age):
+        os.utime(path, (self.now - age, self.now - age))
+
+    def step(self, key, age, products=True):
+        self.cache.mkdir(parents=True, exist_ok=True)
+        (self.cache / (key + '.json')).write_text('{"outputs": []}')
+        self.aged(self.cache / (key + '.json'), age)
+        if products:
+            (self.cache / key).mkdir()
+            (self.cache / key / 'M.olean').write_bytes(b'x' * 4096)
+            self.aged(self.cache / key / 'M.olean', age)
+            self.aged(self.cache / key, age)
+
+    def scratch(self, name, age):
+        folder = self.cache / 'scratch' / name
+        (folder / 'Becoming').mkdir(parents=True)
+        (folder / 'Becoming' / 'M.olean').write_bytes(b'x' * 4096)
+        for path in (folder / 'Becoming' / 'M.olean', folder / 'Becoming', folder):
+            self.aged(path, age)
+
+    def run_tool(self, *arguments):
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            code = self.disk.main(list(arguments))
+        return code, json.loads(said.getvalue())
+
+    def names(self):
+        return sorted(str(p.relative_to(self.cache)) for p in self.cache.rglob('*'))
+
+
+class PruneTests(Case):
+    def test_without_apply_it_names_what_would_go_and_removes_nothing(self):
+        before = self.names()
+        code, out = self.run_tool('prune')
+        self.assertEqual((code, out['applied']), (0, False))
+        self.assertEqual((out['scratch']['remove'], out['scratch']['keep']), (1, 1))
+        self.assertEqual((out['steps']['remove'], out['steps']['keep']), (2, 1))
+        self.assertEqual(self.names(), before)
+
+    def test_apply_removes_the_old_scratch_folder_and_the_unread_steps_and_nothing_else(self):
+        code, out = self.run_tool('prune', '--apply')
+        self.assertEqual((code, out['applied'], out['removed']), (0, True, {'scratch': 1, 'steps': 2, 'errors': []}))
+        left = self.names()
+        for gone in (OLD, OLD + '.json', NOTE_ONLY + '.json', 'scratch/tree-old'):
+            self.assertNotIn(gone, left)
+        for kept in (NEW, NEW + '.json', NEW + '/M.olean', 'scratch/tree-new/Becoming/M.olean', 'runs/r1/receipt.json',
+                     'salvage/s1', 'locks', 'slots', 'notes.txt'):
+            self.assertIn(kept, left)
+
+    def test_a_step_read_lately_stays_however_long_ago_it_was_made(self):
+        product = self.cache / OLD / 'M.olean'
+        os.utime(product, (self.now - 3600, self.now - 10 * 86400))  # read an hour ago, written ten days ago
+        code, out = self.run_tool('prune', '--apply')
+        self.assertEqual(out['removed']['steps'], 1)
+        self.assertTrue(product.is_file())
+
+    def test_the_ages_are_the_callers_to_set(self):
+        code, out = self.run_tool('prune', '--scratch-hours', '0.5', '--steps-days', '0.25')
+        self.assertEqual((out['scratch']['remove'], out['steps']['remove']), (2, 3))
+        code, out = self.run_tool('prune', '--scratch-hours', '100', '--steps-days', '100')
+        self.assertEqual((out['scratch']['remove'], out['steps']['remove']), (0, 0))
+
+    def test_a_name_that_is_no_key_or_folder_is_refused(self):
+        planned = self.disk.plan(self.cache, 12, 3)
+        planned['steps']['remove'].append('../runs')
+        planned['scratch']['remove'].append('../runs')
+        removed = self.disk.apply(self.cache, planned)
+        self.assertEqual(len(removed['errors']), 2)
+        self.assertTrue((self.cache / 'runs/r1/receipt.json').is_file())
+
+    def test_a_cache_that_is_not_there_gives_an_empty_plan(self):
+        with mock.patch.dict(os.environ, {'BECOMING_LEAN_CACHE': str(self.cache / 'absent')}):
+            code, out = self.run_tool('prune', '--apply')
+        self.assertEqual((code, out['scratch']['remove'], out['steps']['remove']), (0, 0, 0))
+
+
+if __name__ == '__main__':
+    unittest.main()

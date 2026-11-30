@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | 6 | 4 | 4 | 2 | 4 | 0 | 0 | 0 of 6 |
+| 8 | 8 | 4 | 5 | 2 | 4 | 2 | 0 | 2 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -61,3 +61,20 @@ An independent line counts sayings that come from one another (translation, comm
   Caraka Saṃhitā, Sūtrasthāna 18.42–47, especially 18.44, Layered early Common Era compendium with later redaction; cited; saying `s-indian-caraka-unnamed-disorder`, independent line 721
   - **scope**: A physician can act without a disease name by considering its nature, location and cause. — The source says what to investigate. The theorem asks whether the resulting observations distinguish all cases that require incompatible actions. (read by WT-medicine (Codex astra ultra))
   - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Literary Chinese (`lzh`)
+
+#### chinese/confucian/mencian
+
+- <span lang="lzh-Hans">子莫‘执中’，执中为近之。执中无权，犹执一也。所恶执一者，为其贼道也，举一而废百也。</span>  
+  《孟子·尽心上》, 7A26, c. 300 BCE; stored, verbatim; saying `s-chinese-mengzi-7a26-zhizhong-wuquan`, independent line 2
+  - rendering (eng, Claude (row DT), working rendering): <span lang="eng">Zimo holds the middle, and holding the middle is nearer. But holding the middle without weighing is like holding to one point. What is hateful in holding to one point is that it robs the Way: it lifts up one and discards a hundred.</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 执中无权. — Step 2: holding a middle without weighing is holding one point, which lifts one and discards a hundred: a fixed act failing what moves, part of initial_reading_margin_iff (a fixed act keeps a margin on every course moving at most d per step only when d = 0), there over positions rather than times. What remains is an evaluation: it is hated because it injures the way. Step 3: adds, denies nothing: divergence. Earlier marked scope; the second reader read agreement. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). Cases named on 30 Nov after train TR-30B installed row DT's records (main 93b628111): the records holding the theme paragraph's law the link was read against; relation unchanged. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
+  - **checked** by a second reader
+- <span lang="lzh-Hans">曰：“嫂溺不援，是豺狼也。男女授受不亲，礼也。嫂溺援之以手者，权也。”</span>  
+  《孟子·离娄上》, 4A17, c. 300 BCE; stored, verbatim; saying `s-chinese-mengzi-4a17-quan`, independent line 1
+  - rendering (eng, Claude (row DT), working rendering): <span lang="eng">Not to rescue a drowning sister-in-law is to be a wolf. That men and women do not touch hands in giving and receiving is the rite; to pull a drowning sister-in-law out by the hand is weighing (quan).</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): 经与权. — Step 1: the case speaks to the fibre law (GuardHorizon.uniform_policy_iff_fiber_feasible): the rite is a rule through one reading (man or woman), the drowning a situation in that reading's class where the rule's act is not good, and 权 acts on the finer reading. Step 2: what remains is 嫂溺不援，是豺狼也, a name of blame, which version 2 counts as a remainder. Step 3: adds, denies nothing: divergence. Round 2's blind reader read scope at step 4 and named no remainder; kept as divergence for the name of blame. Agreed by round 4's blind reader (r-ws-second-reader-round-4-2026-11-30). (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 4's blind reader (r-ws-second-reader-round-4-2026-11-30))
+  - **checked** by a second reader

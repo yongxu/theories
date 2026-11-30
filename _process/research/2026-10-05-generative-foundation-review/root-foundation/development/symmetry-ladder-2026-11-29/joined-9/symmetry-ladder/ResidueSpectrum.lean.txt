@@ -1,0 +1,587 @@
+import ResiduePeriod
+import PeripheralSpectrum
+import Mathlib.Dynamics.PeriodicPts.Defs
+import Mathlib.RingTheory.RootsOfUnity.Complex
+
+/-!
+# The residue group's order in the spectrum (row RS, row SY's join J6)
+
+AI-written draft, 30 November 2026, at Ren's word "push the frontier: build the residue order in
+the spectrum". Not landed; it stays in row SY's study until a row of the kernel page asks for it.
+
+Row SY built two things that its register says would meet in one place only. One is the residue
+group of a law on what returns: at an idempotent scale `m + 1` the law permutes its core, the
+order of that permutation is the least period `j + 1` of the law there
+(`leastPeriodOf_iff_orderOf_corePerm`), and `ZMod (j + 1)` acts faithfully on the core
+(`SymmetryLadderResidue.residue_period`). The other is the peripheral spectrum of a channel
+(`SymmetryLadderI.Peripheral.peripheral`). Register entry J6 asked for the residue group's order in
+the spectrum of the channel a determined law gives, in one direction: every nonzero eigenvalue `c`
+of composition with the law has `c ^ (j + 1) = 1` (`comp_eigen_pow_least`, its end form, below).
+This module pushes it to an equivalence. The premise throughout is that some number `N` of steps
+brings every configuration onto a cycle (`OntoCycles T N`). An idempotent scale gives it
+(`ontoCycles_of_scale`), and every law on a finite configuration space has one
+(`exists_ontoCycles`). No injectivity is assumed: the law may merge configurations.
+
+* **The nonzero spectrum of composition with a law.** Where `OntoCycles T N`, a nonzero `c` is an
+  eigenvalue of `f ↦ f ∘ T` (`CompEigen`, an eigenfunction exists) exactly where `c ^ d = 1` for
+  the cycle length `d` of some configuration that returns (`compEigen_iff_of_onto`; on a finite
+  space `compEigen_iff`). One way, an eigenfunction is not zero somewhere; `N` steps carry that
+  point onto a cycle, where going round once multiplies the value by `c ^ d`
+  (`exists_cycle_of_compEigen`). The other way, the eigenfunction is built: `ζ ^ k` at the
+  configuration `k` steps after a returning `x`, `0` off its cycle (`cycleReading`), read after the
+  `N` steps, so that it reaches the configurations that flow into a cycle without returning
+  (`compEigen_of_root`).
+* **Periods are spectral exponents.** Where `OntoCycles T N`, a number of steps is a period of the
+  law on what returns exactly where it is a common exponent of the nonzero eigenvalues of
+  composition (`period_iff_spectral_exponent_of_onto`; on a finite space
+  `period_iff_spectral_exponent`).
+* **The residue group's order is the spectrum's exponent.** At an idempotent scale `m + 1` with
+  least period `j + 1` on the core, on any configuration space: `j + 1` divides `r` exactly where
+  `c ^ r = 1` for every nonzero eigenvalue `c` of composition (`residue_order_spectral`), so
+  `j + 1`, the order of the core permutation, is the least common exponent of the nonzero spectrum
+  of composition (`residue_order_least_exponent`). On a finite space this holds at the scale
+  `finite_residue_period` finds, where `ZMod (j + 1)` acts faithfully on the core
+  (`finite_residue_spectrum`).
+* **The classical channel of a law.** On a finite space with decided equality, the channel with
+  Kraus operators `|T s⟩⟨s|` (`classicalChannel`) has a dual map that sends every matrix `A` to the
+  diagonal matrix of `s ↦ A (T s) (T s)` (`classical_adjoint`). So an eigenvector of it for a
+  nonzero eigenvalue is diagonal (`classical_eigenvector_diagonal`), and its nonzero eigenvalues
+  are those of composition (`classical_eigen_iff`); in Mathlib's spectrum of the dual map as a linear map
+  (`mem_spectrum_adjointLin_iff`), its nonzero spectrum is exactly the roots of unity of the
+  cycle lengths of what returns, all of modulus one (`classical_spectrum_iff`,
+  `classical_eigen_peripheral`). The residue group's order is the least positive common exponent
+  of its peripheral spectrum (`residue_order_peripheral_exponent`,
+  `residue_order_least_peripheral_exponent`), and the least positive number of steps of the dual
+  map that fixes its peripheral part, which the dual map keeps (`classical_peripheral_order`,
+  `classical_peripheral_least_order`, with `adjoint_mem_peripheral`); its decaying part is
+  exactly the matrices whose diagonal vanishes at every configuration that returns
+  (`classical_decaying_iff`).
+
+*Reading (not a theorem as a whole).* On a finite space with decided equality, the nonzero
+spectrum of the law's channel is the union, over the cycle lengths `d` of what returns, of the
+`d`-th roots of unity (`classical_spectrum_iff`); every nonzero element of it has modulus one
+(`classical_eigen_peripheral`), and the least positive common exponent of those of modulus one is
+the order of the residue group (`residue_order_least_peripheral_exponent`). That this order is the
+least common multiple of the cycle lengths is `SymmetryLadderResidue.finite_residue_lcm`, stated
+there for the cycle type of the core permutation; that the group the spectrum generates is cyclic
+of that order is a reading, not stated in Lean. The spectrum sees the cycle lengths only up to
+divisors, and does not count cycles.
+
+*Not built here (register J6, recorded).* The peripheral part of the classical channel as a set of
+diagonal matrices (those of the functions `g ∘ T^[N]` for `g` on what returns), and the
+identification of its stable set with the peripheral part.
+
+Mathlib side: at most the standard axioms. Nothing here edits a landed module.
+-/
+
+namespace SymmetryLadderResidueSpectrum
+
+open Becoming Becoming.CoarserSteps Becoming.RecurrentCore SymmetryLadderResidue
+open Function
+
+universe u
+
+section Composition
+
+open Classical
+
+variable {S : Type u}
+
+/-- `c` is an eigenvalue of composition with `T`: some complex function on the configurations,
+not zero, has `f (T s) = c * f s` at every `s`. -/
+def CompEigen (T : S → S) (c : ℂ) : Prop :=
+  ∃ f : S → ℂ, f ≠ 0 ∧ ∀ s, f (T s) = c * f s
+
+/-- `N` steps of `T` bring every configuration onto a cycle. -/
+def OntoCycles (T : S → S) (N : ℕ) : Prop := ∀ y, T^[N] y ∈ periodicPts T
+
+/-- A configuration returns, in the repository's sense (`Law.Returns`), exactly where it is a
+periodic point in Mathlib's. -/
+theorem returns_iff_mem_periodicPts {T : S → S} {x : S} :
+    Law.Returns T x ↔ x ∈ periodicPts T := by
+  rw [Law.returns_iff, mem_periodicPts]
+  constructor
+  · rintro ⟨p, pos, back⟩
+    exact ⟨p, pos, show T^[p] x = x from (orbit_eq_iterate T x p).symm.trans back⟩
+  · rintro ⟨p, pos, back⟩
+    exact ⟨p, pos, (orbit_eq_iterate T x p).trans back⟩
+
+/-- An idempotent scale `k` brings every configuration onto a cycle in `k` steps. -/
+theorem ontoCycles_of_scale {T : S → S} {k : ℕ} (scale : IdempotentScale T k) :
+    OntoCycles T k := fun y => by
+  have hret := (inCore_iff_returns scale).mp (scale.2 y)
+  rw [returns_iff_mem_periodicPts] at hret
+  simpa [coarser, orbit_eq_iterate] using hret
+
+/-- On a finite configuration space some number of steps brings every configuration onto a cycle
+(at the idempotent scale of `finite_residue_period`). -/
+theorem exists_ontoCycles [Finite S] (T : S → S) : ∃ N, OntoCycles T N := by
+  obtain ⟨m, j, scale, -⟩ := finite_residue_period T
+  exact ⟨m + 1, ontoCycles_of_scale scale⟩
+
+/-- Along `n` steps an eigenfunction is multiplied by `c ^ n`. -/
+theorem eigen_iterate {T : S → S} {c : ℂ} {f : S → ℂ} (h : ∀ s, f (T s) = c * f s) :
+    ∀ n s, f (T^[n] s) = c ^ n * f s
+  | 0, s => by simp
+  | n + 1, s => by rw [iterate_succ_apply', h, eigen_iterate h n s, pow_succ]; ring
+
+/-- **A nonzero eigenvalue of composition is a root of unity of some cycle's length**, where `N`
+steps bring every configuration onto a cycle. -/
+theorem exists_cycle_of_compEigen {T : S → S} {N : ℕ} (onto : OntoCycles T N) {c : ℂ}
+    (hc : c ≠ 0) (h : CompEigen T c) : ∃ x, x ∈ periodicPts T ∧ c ^ minimalPeriod T x = 1 := by
+  obtain ⟨f, hf, eig⟩ := h
+  obtain ⟨y, hy⟩ := Function.ne_iff.mp hf
+  replace hy : f y ≠ 0 := hy
+  have hx : f (T^[N] y) ≠ 0 := by
+    rw [eigen_iterate eig N y]
+    exact mul_ne_zero (pow_ne_zero _ hc) hy
+  refine ⟨T^[N] y, onto y, ?_⟩
+  have back := eigen_iterate eig (minimalPeriod T (T^[N] y)) (T^[N] y)
+  rw [iterate_minimalPeriod] at back
+  have zero : (c ^ minimalPeriod T (T^[N] y) - 1) * f (T^[N] y) = 0 := by
+    rw [sub_mul, ← back, one_mul, sub_self]
+  exact sub_eq_zero.mp ((mul_eq_zero.mp zero).resolve_right hx)
+
+/-- The reading along the cycle of `x`: `ζ ^ k` at the configuration first reached after `k` steps
+from `x`, and `0` at a configuration no number of steps from `x` reaches. -/
+noncomputable def cycleReading (T : S → S) (x : S) (ζ : ℂ) (z : S) : ℂ :=
+  if h : ∃ k, T^[k] x = z then ζ ^ Nat.find h else 0
+
+/-- On the cycle of a returning `x`, with `ζ ^ d = 1` for its cycle length `d`, the reading at
+`k` steps after `x` is `ζ ^ k`. -/
+theorem cycleReading_iterate {T : S → S} {x : S} (hx : x ∈ periodicPts T) {ζ : ℂ}
+    (hζ : ζ ^ minimalPeriod T x = 1) (k : ℕ) : cycleReading T x ζ (T^[k] x) = ζ ^ k := by
+  have h : ∃ i, T^[i] x = T^[k] x := ⟨k, rfl⟩
+  unfold cycleReading
+  rw [dif_pos h]
+  have e : T^[Nat.find h] x = T^[k] x := Nat.find_spec h
+  have le : Nat.find h ≤ k := Nat.find_min' h rfl
+  have hper : IsPeriodicPt T (k - Nat.find h) (T^[Nat.find h] x) := by
+    show T^[k - Nat.find h] (T^[Nat.find h] x) = T^[Nat.find h] x
+    rw [← iterate_add_apply, Nat.sub_add_cancel le, e]
+  have dvd : minimalPeriod T x ∣ k - Nat.find h := by
+    rw [← minimalPeriod_apply_iterate hx (Nat.find h)]
+    exact hper.minimalPeriod_dvd
+  obtain ⟨q, hq⟩ := dvd
+  calc ζ ^ Nat.find h = ζ ^ Nat.find h * (ζ ^ minimalPeriod T x) ^ q := by
+        rw [hζ, one_pow, mul_one]
+    _ = ζ ^ k := by rw [← pow_mul, ← hq, ← pow_add, Nat.add_sub_cancel' le]
+
+/-- Off the orbit of `x` the reading is `0`. -/
+theorem cycleReading_off {T : S → S} {x : S} {ζ : ℂ} {z : S} (h : ¬ ∃ k, T^[k] x = z) :
+    cycleReading T x ζ z = 0 := by
+  unfold cycleReading
+  rw [dif_neg h]
+
+/-- At a configuration that returns, one step multiplies the cycle reading by `ζ`: on the cycle
+of `x` by `cycleReading_iterate`, and off it because a returning configuration one step before
+the cycle of `x` is on it. -/
+theorem cycleReading_step {T : S → S} {x : S} (hx : x ∈ periodicPts T) {ζ : ℂ}
+    (hζ : ζ ^ minimalPeriod T x = 1) {z : S} (hz : z ∈ periodicPts T) :
+    cycleReading T x ζ (T z) = ζ * cycleReading T x ζ z := by
+  by_cases h : ∃ k, T^[k] x = z
+  · obtain ⟨k, rfl⟩ := h
+    rw [← iterate_succ_apply' T k x, cycleReading_iterate hx hζ, cycleReading_iterate hx hζ,
+      pow_succ, mul_comm]
+  · have h' : ¬ ∃ k, T^[k] x = T z := by
+      rintro ⟨k, hk⟩
+      apply h
+      refine ⟨k + (minimalPeriod T z - 1), ?_⟩
+      have pz := minimalPeriod_pos_of_mem_periodicPts hz
+      rw [add_comm, iterate_add_apply, hk, ← iterate_succ_apply, Nat.succ_eq_add_one,
+        Nat.sub_add_cancel pz, iterate_minimalPeriod]
+    rw [cycleReading_off h, cycleReading_off h', mul_zero]
+
+/-- **Every root of unity of a cycle's length is an eigenvalue of composition**, where `N` steps
+bring every configuration onto a cycle. For a returning `x` with cycle length `d` and `ζ ^ d = 1`,
+the cycle reading taken after those `N` steps is an eigenfunction for `ζ`, also where the law
+merges. -/
+theorem compEigen_of_root {T : S → S} {N : ℕ} (onto : OntoCycles T N) {x : S}
+    (hx : x ∈ periodicPts T) {ζ : ℂ} (hζ : ζ ^ minimalPeriod T x = 1) : CompEigen T ζ := by
+  have dpos : 0 < minimalPeriod T x := minimalPeriod_pos_of_mem_periodicPts hx
+  have hζ0 : ζ ≠ 0 := by
+    rintro rfl
+    rw [zero_pow dpos.ne'] at hζ
+    exact zero_ne_one hζ
+  refine ⟨fun y => cycleReading T x ζ (T^[N] y), ?_, fun s => ?_⟩
+  · intro hf
+    have hx0 := congrFun hf x
+    simp only [Pi.zero_apply] at hx0
+    rw [cycleReading_iterate hx hζ] at hx0
+    exact pow_ne_zero N hζ0 hx0
+  · show cycleReading T x ζ (T^[N] (T s)) = ζ * cycleReading T x ζ (T^[N] s)
+    rw [← iterate_succ_apply, iterate_succ_apply', cycleReading_step hx hζ (onto s)]
+
+/-- **The nonzero spectrum of composition with a law**, where `N` steps bring every configuration
+onto a cycle: a nonzero `c` is an eigenvalue of `f ↦ f ∘ T` exactly where `c ^ d = 1` for the
+cycle length `d` of some configuration that returns. -/
+theorem compEigen_iff_of_onto {T : S → S} {N : ℕ} (onto : OntoCycles T N) (c : ℂ) :
+    (c ≠ 0 ∧ CompEigen T c) ↔ ∃ x, Law.Returns T x ∧ c ^ minimalPeriod T x = 1 := by
+  constructor
+  · rintro ⟨hc, h⟩
+    obtain ⟨x, hx, hroot⟩ := exists_cycle_of_compEigen onto hc h
+    exact ⟨x, returns_iff_mem_periodicPts.mpr hx, hroot⟩
+  · rintro ⟨x, hx, hroot⟩
+    have hx' := returns_iff_mem_periodicPts.mp hx
+    refine ⟨?_, compEigen_of_root onto hx' hroot⟩
+    rintro rfl
+    rw [zero_pow (minimalPeriod_pos_of_mem_periodicPts hx').ne'] at hroot
+    exact zero_ne_one hroot
+
+/-- **The nonzero spectrum of composition with a law, on a finite configuration space**: a nonzero
+`c` is an eigenvalue of `f ↦ f ∘ T` exactly where `c ^ d = 1` for the cycle length `d` of some
+configuration that returns. -/
+theorem compEigen_iff [Finite S] (T : S → S) (c : ℂ) :
+    (c ≠ 0 ∧ CompEigen T c) ↔ ∃ x, Law.Returns T x ∧ c ^ minimalPeriod T x = 1 :=
+  let ⟨_, onto⟩ := exists_ontoCycles T
+  compEigen_iff_of_onto onto c
+
+/-- **Periods are spectral exponents**, where `N` steps bring every configuration onto a cycle:
+`r` steps fix every configuration that returns exactly where `c ^ r = 1` for every nonzero
+eigenvalue `c` of composition with the law. -/
+theorem period_iff_spectral_exponent_of_onto {T : S → S} {N : ℕ} (onto : OntoCycles T N)
+    (r : ℕ) :
+    (∀ x, Law.Returns T x → T^[r] x = x) ↔ ∀ c : ℂ, c ≠ 0 → CompEigen T c → c ^ r = 1 := by
+  constructor
+  · intro per c hc h
+    obtain ⟨x, hx, hroot⟩ := exists_cycle_of_compEigen onto hc h
+    have dvd : minimalPeriod T x ∣ r :=
+      isPeriodicPt_iff_minimalPeriod_dvd.mp (per x (returns_iff_mem_periodicPts.mpr hx))
+    obtain ⟨q, hq⟩ := dvd
+    rw [hq, pow_mul, hroot, one_pow]
+  · intro exp x hx
+    have hx' := returns_iff_mem_periodicPts.mp hx
+    have dpos := minimalPeriod_pos_of_mem_periodicPts hx'
+    have prim := Complex.isPrimitiveRoot_exp (minimalPeriod T x) dpos.ne'
+    have hr := exp _ (prim.ne_zero dpos.ne') (compEigen_of_root onto hx' prim.pow_eq_one)
+    exact isPeriodicPt_iff_minimalPeriod_dvd.mpr ((prim.pow_eq_one_iff_dvd r).mp hr)
+
+/-- **Periods are spectral exponents, on a finite configuration space.** -/
+theorem period_iff_spectral_exponent [Finite S] (T : S → S) (r : ℕ) :
+    (∀ x, Law.Returns T x → T^[r] x = x) ↔ ∀ c : ℂ, c ≠ 0 → CompEigen T c → c ^ r = 1 :=
+  let ⟨_, onto⟩ := exists_ontoCycles T
+  period_iff_spectral_exponent_of_onto onto r
+
+/-- At an idempotent scale, a number of steps is a period of the law on its core exactly where it
+fixes every configuration that returns. -/
+theorem periodOf_core_iff_returns {T : S → S} {k : ℕ} (scale : IdempotentScale T k) (r : ℕ) :
+    PeriodOf (coreLaw T k) r ↔ ∀ x, Law.Returns T x → T^[r] x = x := by
+  constructor
+  · intro per x hx
+    have e := congrArg Subtype.val (per ⟨x, (inCore_iff_returns scale).mpr hx⟩)
+    rw [coreLaw_orbit] at e
+    exact (orbit_eq_iterate T x r).symm.trans e
+  · intro h z
+    apply Subtype.ext
+    rw [coreLaw_orbit, orbit_eq_iterate]
+    exact h z.val ((inCore_iff_returns scale).mp z.property)
+
+/-- **The residue group's order in the spectrum**, on any configuration space. At an idempotent
+scale `m + 1` with least period `j + 1` of the law on its core, `j + 1` divides `r` exactly where
+`c ^ r = 1` for every nonzero eigenvalue `c` of composition with the law. -/
+theorem residue_order_spectral {T : S → S} {m j : ℕ}
+    (scale : IdempotentScale T (m + 1)) (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1))
+    (r : ℕ) : (j + 1) ∣ r ↔ ∀ c : ℂ, c ≠ 0 → CompEigen T c → c ^ r = 1 := by
+  rw [← period_iff_spectral_exponent_of_onto (ontoCycles_of_scale scale) r,
+    ← periodOf_core_iff_returns scale r, ← corePerm_pow_eq_one,
+    ← (leastPeriodOf_iff_orderOf_corePerm.mp least).2, orderOf_dvd_iff_pow_eq_one]
+
+/-- **Register J6's end form.** At an idempotent scale `m + 1` with least period `j + 1` on the
+core, every nonzero eigenvalue `c` of composition with the law has `c ^ (j + 1) = 1`. -/
+theorem comp_eigen_pow_least {T : S → S} {m j : ℕ} (scale : IdempotentScale T (m + 1))
+    (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) (f : S → ℂ) (hf : f ≠ 0) (c : ℂ)
+    (hc : c ≠ 0) (h : ∀ s, f (T s) = c * f s) : c ^ (j + 1) = 1 :=
+  (residue_order_spectral scale least (j + 1)).mp (dvd_refl _) c hc ⟨f, hf, h⟩
+
+/-- **The order of the core permutation is the least common exponent of the nonzero spectrum of
+composition**, on any configuration space. At an idempotent scale `m + 1` with least period
+`j + 1` on the core: `j + 1` is the order of the core permutation, every nonzero eigenvalue `c` of
+composition has `c ^ (j + 1) = 1`, and no smaller positive `r` has `c ^ r = 1` for them all. -/
+theorem residue_order_least_exponent {T : S → S} {m j : ℕ}
+    (scale : IdempotentScale T (m + 1)) (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) :
+    orderOf (corePerm T m) = j + 1 ∧
+      (∀ c : ℂ, c ≠ 0 → CompEigen T c → c ^ (j + 1) = 1) ∧
+      ∀ r, 1 ≤ r → (∀ c : ℂ, c ≠ 0 → CompEigen T c → c ^ r = 1) → j + 1 ≤ r :=
+  ⟨(leastPeriodOf_iff_orderOf_corePerm.mp least).2,
+   (residue_order_spectral scale least (j + 1)).mp (dvd_refl _),
+   fun r pos exp => Nat.le_of_dvd pos ((residue_order_spectral scale least r).mpr exp)⟩
+
+/-- **On every finite configuration space.** Some scale `m + 1` is idempotent, the law on its core
+has a least period `j + 1`, `ZMod (j + 1)` acts faithfully on the core (two residues give the same
+steps on every core configuration exactly where they are equal), `j + 1` is the order of the core
+permutation, and `j + 1` divides `r` exactly where `r` is a common exponent of the nonzero
+eigenvalues of composition with the law. -/
+theorem finite_residue_spectrum [Finite S] (T : S → S) :
+    ∃ m j, IdempotentScale T (m + 1) ∧ LeastPeriodOf (coreLaw T (m + 1)) (j + 1) ∧
+      (∀ a b : ZMod (j + 1),
+        (∀ z, Law.orbit (coreLaw T (m + 1)) z a.val = Law.orbit (coreLaw T (m + 1)) z b.val) ↔
+          a = b) ∧
+      orderOf (corePerm T m) = j + 1 ∧
+      ∀ r, (j + 1) ∣ r ↔ ∀ c : ℂ, c ≠ 0 → CompEigen T c → c ^ r = 1 := by
+  obtain ⟨m, j, scale, -, -, -, least, -, -, -, zmod, -⟩ := finite_residue_period T
+  exact ⟨m, j, scale, least, zmod, (leastPeriodOf_iff_orderOf_corePerm.mp least).2,
+    residue_order_spectral scale least⟩
+
+end Composition
+
+section Spectrum
+
+open Matrix QuantumOperatorLayer SymmetryLadderI
+open scoped Matrix
+
+variable {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
+
+/-- **The spectrum of a channel's dual map is its eigenvalues**: `μ` lies in Mathlib's spectrum of
+the dual map as a linear map exactly where some nonzero matrix `A` has `Φ.adjoint A = μ • A`. -/
+theorem mem_spectrum_adjointLin_iff (Φ : KrausChannel ι n n) (μ : ℂ) :
+    μ ∈ spectrum ℂ (adjointLin Φ) ↔ ∃ A : Matrix n n ℂ, A ≠ 0 ∧ Φ.adjoint A = μ • A := by
+  rw [← Module.End.hasEigenvalue_iff_mem_spectrum]
+  constructor
+  · intro h
+    obtain ⟨v, hv⟩ := h.exists_hasEigenvector
+    obtain ⟨hv1, hv0⟩ := Module.End.hasEigenvector_iff.mp hv
+    exact ⟨v, hv0, Module.End.mem_eigenspace_iff.mp hv1⟩
+  · rintro ⟨A, hA, h⟩
+    exact Module.End.hasEigenvalue_of_hasEigenvector
+      (Module.End.hasEigenvector_iff.mpr ⟨Module.End.mem_eigenspace_iff.mpr h, hA⟩)
+
+end Spectrum
+
+section Channel
+
+open Matrix QuantumOperatorLayer SymmetryLadderI SymmetryLadderI.Peripheral Filter Topology
+open scoped Matrix
+
+variable {S : Type u} [Fintype S] [DecidableEq S]
+
+/-- **The classical channel of a law**: one Kraus operator `|T s⟩⟨s|` for each configuration `s`.
+It is trace-preserving because every `s` is sent somewhere. -/
+noncomputable def classicalChannel (T : S → S) : KrausChannel S S S where
+  kraus s := single (T s) s 1
+  tp := by
+    simp only [conjTranspose_single, star_one, single_mul_single_same, mul_one]
+    exact sum_single_one
+
+/-- **The dual map of the classical channel** sends a matrix `A` to the diagonal matrix of
+`s ↦ A (T s) (T s)`: it reads the diagonal after one step of the law and forgets the rest. -/
+theorem classical_adjoint (T : S → S) (A : Matrix S S ℂ) :
+    (classicalChannel T).adjoint A = diagonal fun s => A (T s) (T s) := by
+  simp only [KrausChannel.adjoint, classicalChannel, conjTranspose_single, star_one,
+    single_mul_mul_single, one_mul, mul_one]
+  exact sum_single_eq_diagonal _
+
+/-- `k + 1` steps of the classical channel's dual map send `A` to the diagonal matrix of
+`s ↦ A (T^[k + 1] s) (T^[k + 1] s)`. -/
+theorem classical_iterate_adjoint (T : S → S) (A : Matrix S S ℂ) :
+    ∀ k, (classicalChannel T).adjoint^[k + 1] A =
+      diagonal fun s => A (T^[k + 1] s) (T^[k + 1] s)
+  | 0 => by rw [iterate_one, classical_adjoint, iterate_one]
+  | k + 1 => by
+    rw [iterate_succ_apply', classical_iterate_adjoint T A k, classical_adjoint]
+    congr 1
+    funext s
+    rw [diagonal_apply_eq, ← iterate_succ_apply]
+
+/-- **An eigenvector of the classical channel's dual map for a nonzero eigenvalue is diagonal.** -/
+theorem classical_eigenvector_diagonal (T : S → S) {c : ℂ} (hc : c ≠ 0) {A : Matrix S S ℂ}
+    (h : (classicalChannel T).adjoint A = c • A) : A = diagonal fun s => A s s := by
+  ext i j
+  by_cases hij : i = j
+  · subst hij
+    rw [diagonal_apply_eq]
+  · rw [diagonal_apply_ne _ hij]
+    have e := congrFun (congrFun h i) j
+    rw [classical_adjoint, diagonal_apply_ne _ hij, Matrix.smul_apply, smul_eq_mul] at e
+    exact (mul_eq_zero.mp e.symm).resolve_left hc
+
+/-- **The classical channel's nonzero eigenvalues are those of composition.** For `c ≠ 0`, the
+dual map has an eigenvector for `c` exactly where composition with the law has an eigenfunction
+for `c`: an eigenvector for `c` is `c⁻¹` times a diagonal matrix, so it is diagonal, and its
+diagonal is the eigenfunction. -/
+theorem classical_eigen_iff (T : S → S) {c : ℂ} (hc : c ≠ 0) :
+    (∃ A : Matrix S S ℂ, A ≠ 0 ∧ (classicalChannel T).adjoint A = c • A) ↔ CompEigen T c := by
+  constructor
+  · rintro ⟨A, hA, h⟩
+    refine ⟨fun s => A s s, fun hd => hA ?_, fun s => ?_⟩
+    · have zero : (classicalChannel T).adjoint A = 0 := by
+        rw [classical_adjoint]
+        ext i j
+        have : A (T i) (T i) = 0 := congrFun hd (T i)
+        simp [diagonal_apply, this]
+      rw [zero] at h
+      exact (smul_eq_zero.mp h.symm).resolve_left hc
+    · have e := congrFun (congrFun h s) s
+      rw [classical_adjoint, diagonal_apply_eq] at e
+      simpa using e
+  · rintro ⟨f, hf, eig⟩
+    refine ⟨diagonal f, fun h => hf (funext fun s => ?_), ?_⟩
+    · have e := congrFun (congrFun h s) s
+      simpa using e
+    · rw [classical_adjoint]
+      ext i j
+      by_cases hij : i = j
+      · subst hij
+        simp [eig]
+      · simp [diagonal_apply_ne _ hij]
+
+/-- **Every nonzero eigenvalue of the classical channel's dual map is peripheral**: it has modulus
+one, and its eigenvectors lie in the peripheral part (`SymmetryLadderI.Peripheral.peripheral`). -/
+theorem classical_eigen_peripheral (T : S → S) {c : ℂ} (hc : c ≠ 0) {A : Matrix S S ℂ}
+    (h : (classicalChannel T).adjoint A = c • A) (hA : A ≠ 0) :
+    ‖c‖ = 1 ∧ A ∈ peripheral (classicalChannel T) := by
+  obtain ⟨x, hx, hroot⟩ := (compEigen_iff T c).mp ⟨hc, (classical_eigen_iff T hc).mp ⟨A, hA, h⟩⟩
+  have dpos := minimalPeriod_pos_of_mem_periodicPts (returns_iff_mem_periodicPts.mp hx)
+  have norm1 := Complex.norm_eq_one_of_pow_eq_one hroot dpos.ne'
+  exact ⟨norm1, mem_peripheral_of_eigen (classicalChannel T) norm1 h⟩
+
+/-- **The classical channel's nonzero spectrum.** A nonzero `μ` lies in the spectrum of the
+classical channel's dual map exactly where `μ ^ d = 1` for the cycle length `d` of some
+configuration that returns. That every such `μ` has modulus one is `classical_eigen_peripheral`,
+not this statement. -/
+theorem classical_spectrum_iff (T : S → S) (μ : ℂ) :
+    (μ ≠ 0 ∧ μ ∈ spectrum ℂ (adjointLin (classicalChannel T))) ↔
+      ∃ x, Law.Returns T x ∧ μ ^ minimalPeriod T x = 1 := by
+  rw [mem_spectrum_adjointLin_iff, ← compEigen_iff T μ]
+  constructor
+  · rintro ⟨hμ, eig⟩
+    exact ⟨hμ, (classical_eigen_iff T hμ).mp eig⟩
+  · rintro ⟨hμ, comp⟩
+    exact ⟨hμ, (classical_eigen_iff T hμ).mpr comp⟩
+
+/-- **The residue group's order is the exponent of the classical channel's peripheral spectrum.**
+At an idempotent scale `m + 1` with least period `j + 1` of the law on its core, `j + 1` divides
+`r` exactly where `μ ^ r = 1` for every `μ` of modulus one in the spectrum of the classical
+channel's dual map. -/
+theorem residue_order_peripheral_exponent {T : S → S} {m j : ℕ}
+    (scale : IdempotentScale T (m + 1)) (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1))
+    (r : ℕ) :
+    (j + 1) ∣ r ↔
+      ∀ μ ∈ spectrum ℂ (adjointLin (classicalChannel T)), ‖μ‖ = 1 → μ ^ r = 1 := by
+  rw [residue_order_spectral scale least r]
+  constructor
+  · intro exp μ hspec norm1
+    have hμ : μ ≠ 0 := by
+      rintro rfl
+      simp at norm1
+    exact exp μ hμ ((classical_eigen_iff T hμ).mp ((mem_spectrum_adjointLin_iff _ μ).mp hspec))
+  · intro exp c hc comp
+    obtain ⟨A, hA, h⟩ := (classical_eigen_iff T hc).mpr comp
+    exact exp c ((mem_spectrum_adjointLin_iff _ c).mpr ⟨A, hA, h⟩)
+      (classical_eigen_peripheral T hc h hA).1
+
+/-- **The least positive common exponent of the classical channel's peripheral spectrum is the
+residue group's order.** At an idempotent scale `m + 1` with least period `j + 1` on the core:
+every `μ` of modulus one in the spectrum of the dual map has `μ ^ (j + 1) = 1`, and no smaller
+positive `r` has `μ ^ r = 1` for them all. -/
+theorem residue_order_least_peripheral_exponent {T : S → S} {m j : ℕ}
+    (scale : IdempotentScale T (m + 1)) (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) :
+    (∀ μ ∈ spectrum ℂ (adjointLin (classicalChannel T)), ‖μ‖ = 1 → μ ^ (j + 1) = 1) ∧
+      ∀ r, 1 ≤ r →
+        (∀ μ ∈ spectrum ℂ (adjointLin (classicalChannel T)), ‖μ‖ = 1 → μ ^ r = 1) → j + 1 ≤ r :=
+  ⟨(residue_order_peripheral_exponent scale least (j + 1)).mp (dvd_refl _),
+   fun r pos h => Nat.le_of_dvd pos ((residue_order_peripheral_exponent scale least r).mpr h)⟩
+
+/-- **The residue group's order is the order of the dual map on the peripheral part.** At an
+idempotent scale `m + 1` with least period `j + 1` of the law on its core, `r` steps of the
+classical channel's dual map fix every matrix of its peripheral part exactly where `j + 1`
+divides `r`. The dual map keeps the peripheral part (`adjoint_mem_peripheral`). -/
+theorem classical_peripheral_order {T : S → S} {m j : ℕ}
+    (scale : IdempotentScale T (m + 1)) (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1))
+    (r : ℕ) :
+    (∀ A ∈ peripheral (classicalChannel T), (classicalChannel T).adjoint^[r] A = A) ↔
+      (j + 1) ∣ r := by
+  rw [residue_order_spectral scale least r]
+  constructor
+  · intro fix c hc comp
+    obtain ⟨A, hA, h⟩ := (classical_eigen_iff T hc).mpr comp
+    have e := fix A (classical_eigen_peripheral T hc h hA).2
+    rw [iterate_adjoint_of_eigen (classicalChannel T) h r] at e
+    have zero : (c ^ r - 1) • A = 0 := by rw [sub_smul, e, one_smul, sub_self]
+    exact sub_eq_zero.mp ((smul_eq_zero.mp zero).resolve_right hA)
+  · intro exp A hA
+    have hA' : A ∈ ⨆ μ : {μ : ℂ // ‖μ‖ = 1}, (adjointLin (classicalChannel T)).eigenspace μ := hA
+    refine Submodule.iSup_induction _ (motive := fun B => (classicalChannel T).adjoint^[r] B = B)
+      hA' (fun μ B hB => ?_) (iterate_adjoint_zero _ r)
+      (fun B C hB hC => by
+        show (classicalChannel T).adjoint^[r] (B + C) = B + C
+        rw [iterate_adjoint_add, hB, hC])
+    have hBe : (classicalChannel T).adjoint B = (μ : ℂ) • B := Module.End.mem_eigenspace_iff.mp hB
+    show (classicalChannel T).adjoint^[r] B = B
+    by_cases hB0 : B = 0
+    · rw [hB0]
+      exact iterate_adjoint_zero _ r
+    · have hμ : (μ : ℂ) ≠ 0 := by
+        intro h0
+        have := μ.2
+        rw [h0, norm_zero] at this
+        exact zero_ne_one this
+      rw [iterate_adjoint_of_eigen (classicalChannel T) hBe r,
+        exp μ hμ ((classical_eigen_iff T hμ).mp ⟨B, hB0, hBe⟩), one_smul]
+
+/-- **The least positive number of steps of the classical channel's dual map that fixes its
+peripheral part is the residue group's order.** At an idempotent scale `m + 1` with least period
+`j + 1` on the core: `j + 1` steps fix every peripheral matrix, and no smaller positive number of
+steps does. -/
+theorem classical_peripheral_least_order {T : S → S} {m j : ℕ}
+    (scale : IdempotentScale T (m + 1)) (least : LeastPeriodOf (coreLaw T (m + 1)) (j + 1)) :
+    (∀ A ∈ peripheral (classicalChannel T), (classicalChannel T).adjoint^[j + 1] A = A) ∧
+      ∀ r, 1 ≤ r →
+        (∀ A ∈ peripheral (classicalChannel T), (classicalChannel T).adjoint^[r] A = A) →
+          j + 1 ≤ r :=
+  ⟨(classical_peripheral_order scale least (j + 1)).mpr (dvd_refl _),
+   fun r pos h => Nat.le_of_dvd pos ((classical_peripheral_order scale least r).mp h)⟩
+
+/-- **The classical channel's decaying part**, on a finite space with decided equality. A matrix's
+iterates under the classical channel's dual map tend to `0` exactly where its diagonal vanishes at
+every configuration that returns. -/
+theorem classical_decaying_iff (T : S → S) (A : Matrix S S ℂ) :
+    A ∈ decaying (classicalChannel T) ↔ ∀ z, Law.Returns T z → A z z = 0 := by
+  rw [mem_decaying]
+  obtain ⟨N, onto⟩ := exists_ontoCycles T
+  constructor
+  · intro ht z hz
+    have hz' := returns_iff_mem_periodicPts.mp hz
+    have ppos : 0 < minimalPeriod T z := minimalPeriod_pos_of_mem_periodicPts hz'
+    have entry : Tendsto (fun k : ℕ => ((classicalChannel T).adjoint^[k] A) z z) atTop (𝓝 0) := by
+      simpa using ((continuous_id.matrix_elem z z).tendsto 0).comp ht
+    have sub : Tendsto (fun i : ℕ => minimalPeriod T z * (i + 1)) atTop atTop :=
+      tendsto_atTop_atTop.mpr fun b => ⟨b, fun i hi =>
+        le_trans hi (le_trans (Nat.le_succ i) (Nat.le_mul_of_pos_left (i + 1) ppos))⟩
+    have comp : Tendsto (fun i : ℕ =>
+        ((classicalChannel T).adjoint^[minimalPeriod T z * (i + 1)] A) z z) atTop (𝓝 0) :=
+      entry.comp sub
+    have const : (fun i : ℕ =>
+        ((classicalChannel T).adjoint^[minimalPeriod T z * (i + 1)] A) z z) = fun _ => A z z := by
+      funext i
+      obtain ⟨k, hk⟩ : ∃ k, minimalPeriod T z * (i + 1) = k + 1 :=
+        ⟨minimalPeriod T z * (i + 1) - 1, by
+          have : 1 ≤ minimalPeriod T z * (i + 1) := Nat.mul_pos ppos (Nat.succ_pos i)
+          omega⟩
+      have back : T^[minimalPeriod T z * (i + 1)] z = z :=
+        (isPeriodicPt_minimalPeriod T z).mul_const (i + 1)
+      rw [hk] at back ⊢
+      rw [classical_iterate_adjoint, diagonal_apply_eq, back]
+    rw [const] at comp
+    exact tendsto_const_nhds_iff.mp comp
+  · intro h
+    apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_ge_atTop (N + 1)] with k hk
+    obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+    have hz : ∀ s, A (T^[k' + 1] s) (T^[k' + 1] s) = 0 := fun s => by
+      apply h
+      rw [returns_iff_mem_periodicPts]
+      obtain ⟨q, hq, hper⟩ := mem_periodicPts.mp (onto s)
+      have e : T^[k' + 1] s = T^[k' + 1 - N] (T^[N] s) := by
+        rw [← iterate_add_apply, Nat.sub_add_cancel (by omega)]
+      rw [e]
+      exact mk_mem_periodicPts hq (hper.apply_iterate _)
+    rw [classical_iterate_adjoint]
+    ext i j
+    by_cases hij : i = j
+    · subst hij
+      rw [diagonal_apply_eq, hz, Matrix.zero_apply]
+    · rw [diagonal_apply_ne _ hij, Matrix.zero_apply]
+
+end Channel
+
+end SymmetryLadderResidueSpectrum

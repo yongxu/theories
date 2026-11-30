@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">A society can be internally coordinated while degrading the ecological conditions upon which it depends.</span>  
   THEWAY.md, line 87, 27 November 2026; stored, verbatim; saying `s-lineage-theway-society-and-ecology`, independent line 18
   - **scope**: internally coordinated while degrading the ecological conditions upon which it depends. — Step 1: a case of the law's matter: several optimizers at a mutual best response and a condition beyond every one's family. Step 2: the saying states part of it, that parts well answered to one another lower a condition they depend on (the law: the condition falls by their joint capacity, as under one optimizer of that capacity; on a web a dependence on it breaks where its need exceeds the level left); it does not state the amount nor the equivalence with one optimizer. Nothing of another kind remains. Step 4: some of it, in one case: scope. First linked to selection-through-couplings; the blind second reader (Claude Opus, 30 Nov 2026, second-read/RULE.md sha256 5ec46c6e…) read scope against this law: the saying speaks of neither selection nor blindness, and a condition the society depends on is not simply beyond its coupling closure. Adopted. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits; revised 30 Nov 2026 after the blind second read (second-read/verdicts.jsonl))
-  - not read by a second reader
+  - **checked** by a second reader
