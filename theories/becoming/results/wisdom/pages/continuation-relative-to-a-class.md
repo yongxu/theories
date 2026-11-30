@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 17 | 13 | 4 | 9 | 1 | 4 | 5 | 7 | 1 of 17 |
+| 18 | 14 | 4 | 10 | 1 | 4 | 6 | 7 | 1 of 18 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -114,6 +114,24 @@ An independent line counts sayings that come from one another (translation, comm
   - **contrary-reading**: An eternal, unaltered witness of the activities mediated by mind, senses and their objects. — Caraka affirms a self whose identity survives changes in its conditions. The theorem makes the continuation of an occurrence depend on a relation and a class. (read by WT-medicine (Codex astra ultra))
   - not read by a second reader
 
+### Literary Chinese (`lzh`)
+
+#### buddhist/madhyamaka
+
+- <span lang="lzh-Hant">空亦復空。但為引導眾生故，
+以假名說，離有無二邊，故名為中道。</span>  
+  中論, commentary attributed to Qingmu, Chinese witness translated by Kumārajīva, T1564, ch. 24, commentary on 24.18, Chinese translation c. 409 CE; stored, verbatim; saying `s-buddhist-qingmu-emptiness-too`, independent line 315
+  - **divergence**: Emptiness itself is empty. — Supplying a relation and a likeness specifies continuation. The source also asks what standing the designation itself has. (read by WT-buddhist (Codex astra ultra))
+  - not read by a second reader
+
+#### chinese/daoist/zhuangzi
+
+- <span lang="lzh-Hans">彼是，方生之说也。虽然，方生方死，方死方生，方可方不可，方不可方可。</span>  
+  《庄子·齐物论》, 彼是方生之说, c. 4th–3rd c. BCE; stored, verbatim; saying `s-chinese-zhuangzi-fangsheng-fangsi`, independent line 4
+  - rendering (eng, Claude (row DT), working rendering): <span lang="eng">&#x27;That&#x27; and &#x27;this&#x27; are the saying of arising together. Even so: just as arising, just as dying; just as dying, just as arising; just as allowable, just as not; just as not, just as allowable.</span>
+  - **divergence** (read under the wisdom `dt-flourishing-beyond-continuing`, of which this law is a case): 方生方死. — Relinked at step 1: the line is said of 彼 and 是 arising together, not of a whole persisting or a census, so the earlier links to whole-persists-through-generation and bounded-census-keeps-pace named laws whose matter it does not speak to. Its matter is the law's: no position stands by itself, positions depend on the class, and under identity an occurrence with a condition and a consequence both begins and ends (continuation-relative-to-a-class, law 1), as 方生方死，方死方生. Step 2: what remains is that the allowable and the not turn over with it (方可方不可), a claim about judgment the law does not carry. Step 3: adds, denies nothing: divergence. Agreed by round 2's blind reader (r-ws-second-reader-round-2-2026-11-30). (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30))
+  - not read by a second reader
+
 ### Tibetan (`bod`)
 
 #### buddhist/tibet/geluk
@@ -126,14 +144,4 @@ An independent line counts sayings that come from one another (translation, comm
 སྟོང་པས་མེད་མཐའ་སེལ་ཞིང་སྟོང་པ་ཉིད། །</span>  
   Tsongkhapa, Three Principal Aspects of the Path, vv. 9–13, quoted v. 13ab, late 14th–early 15th century CE; cited; saying `s-buddhist-tsongkhapa-two-extremes`, independent line 315
   - **divergence**: Emptiness dispels the extreme of nonexistence. — The map can specify a relation and likeness. Tsongkhapa explains how dependent appearance and emptiness bear on two errors about existence. (read by WT-buddhist (Codex astra ultra))
-  - not read by a second reader
-
-### Literary Chinese (`lzh`)
-
-#### buddhist/madhyamaka
-
-- <span lang="lzh-Hant">空亦復空。但為引導眾生故，
-以假名說，離有無二邊，故名為中道。</span>  
-  中論, commentary attributed to Qingmu, Chinese witness translated by Kumārajīva, T1564, ch. 24, commentary on 24.18, Chinese translation c. 409 CE; stored, verbatim; saying `s-buddhist-qingmu-emptiness-too`, independent line 315
-  - **divergence**: Emptiness itself is empty. — Supplying a relation and a likeness specifies continuation. The source also asks what standing the designation itself has. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader

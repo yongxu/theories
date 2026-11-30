@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">Harmony without plurality would eventually become uniformity. Plurality without harmony could eventually become fragmentation. But when the two generate and sustain each other, something entirely different emerges: a world that is continuously becoming, without destroying the conditions of its own becoming.</span>  
   THEWAY.md, line 11, 27 November 2026; stored, verbatim; saying `s-lineage-theway-pair`, independent line 8
   - **divergence**: a world that is continuously becoming, without destroying the conditions of its own becoming. — Step 1: the saying's claim is about change that does not end, which is the law's matter (enclosure excludes endless change: over enclosed steps any change of standing lowers the total). Step 2: it states none of the law; what it asserts is a source the law does not carry, that such a world emerges when harmony and plurality generate and sustain each other. The law puts the condition elsewhere: continued change needs openness. Step 3: it adds and denies nothing: divergence. Harmony and plurality themselves are notions of no law in the stock (see absent); the first two sentences, on uniformity and fragmentation, were read against a-rule-read-with-or-against-its-share and separation-loses-the-relation and speak to neither's statement (a rule read from a share; a whole described by its parts). The blind second reader (Claude Opus, 30 Nov 2026, second-read/RULE.md sha256 5ec46c6e…) agreed and names renewing-consuming-formation as closer for the last clause (formation within the renewal rate keeps its capacity; formation persistently beyond it forms a bounded total and ends). (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
-  - not read by a second reader
+  - **checked** by a second reader

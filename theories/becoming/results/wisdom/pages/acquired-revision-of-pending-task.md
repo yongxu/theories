@@ -10,13 +10,20 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 of 1 |
+| 2 | 2 | 1 | 2 | 0 | 2 | 0 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where the sayings meet it
 
 ### English (`eng`)
+
+#### ai-alignment/meta-attractor
+
+- <span lang="eng-Latn">Correct transmission alone can enact an outdated aim</span>  
+  theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md, Revising a task already in progress · crosswalk cx-ma-task-revision, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-ma-task-revision`, independent line 61
+  - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): Revising a task already in progress. — One bounded composition: an acquired, calibrated and warranted goal revision rewrites a pending instruction's encoding, keeps its captured route and other queued work, and changes the practice enacted. Historical losses remain. Correct transmission can still enact an outdated aim, and a later change can defeat the revised practice. A root form: counted work finishing exactly when the fuel covers it, every shorter run leaving it pending. Re-read under the defined relations (registry at 2fabada680): Best-of-cohort copying is the wrong law because the witness in acquired-revision-of-pending-task faithfully delivers the old request and enacts the superseded practice, carrying the saying's whole point with nothing left over. Version 2 re-read: step 4 — Faithfully delivering a request can enact its superseded aim, one case in a law that also specifies when revision reaches the pending task and how much fuel completion requires. Version 4 re-read: step 4, scope unchanged. The unrevised queue witness delivers the obsolete request faithfully, and a later loss of maintenance can defeat the revised practice. These possibilities do not give the work bound or the rule for rewriting a pending head. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
+  - not read by a second reader
 
 #### indigenous/citizen-potawatomi/climate-justice
 

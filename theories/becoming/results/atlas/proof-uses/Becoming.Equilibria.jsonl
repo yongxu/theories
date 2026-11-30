@@ -69,9 +69,9 @@
 {"name": "Becoming.Equilibria.longest_lt", "uses": ["Becoming.Equilibria.no_long_path", "Becoming.Equilibria.path_of_le_longest"]}
 {"name": "Becoming.Equilibria.loop_zero", "uses": ["Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.same_cancel_left", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.trans"]}
 {"name": "Becoming.Equilibria.marks_of_rising_steps", "uses": []}
-{"name": "Becoming.Equilibria.mixPays_of_indifferent", "uses": ["Becoming.add_mul_split"]}
-{"name": "Becoming.Equilibria.mixPays_transpose", "uses": ["Becoming.Equilibria.transpose_arith"]}
-{"name": "Becoming.Equilibria.mixed_nash_of_indifferent", "uses": ["Becoming.Equilibria.mixPays_of_indifferent", "Becoming.Equilibria.mixPays_transpose", "Becoming.beq_self"]}
+{"name": "Becoming.Equilibria.mixUtility_of_indifferent", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.Equilibria.mixUtility_transpose", "uses": ["Becoming.Equilibria.transpose_arith"]}
+{"name": "Becoming.Equilibria.mixed_nash_of_indifferent", "uses": ["Becoming.Equilibria.mixUtility_of_indifferent", "Becoming.Equilibria.mixUtility_transpose", "Becoming.beq_self"]}
 {"name": "Becoming.Equilibria.mutualBest_of_indifferent", "uses": ["Becoming.Equilibria.mixed_nash_of_indifferent"]}
 {"name": "Becoming.Equilibria.no_long_path", "uses": ["Becoming.gap_of_lt", "Becoming.revisits_within"]}
 {"name": "Becoming.Equilibria.no_potential_of_cycle", "uses": ["Becoming.Equilibria.acyclic_of_order", "Becoming.Naturals.lt_irrefl"]}

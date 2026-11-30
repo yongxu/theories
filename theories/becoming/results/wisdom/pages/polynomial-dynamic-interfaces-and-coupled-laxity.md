@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -19,4 +19,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">What is a whole at one level becomes a plurality of interacting wholes at another.</span>  
   THEWAY.md, line 45, 27 November 2026; stored, verbatim; saying `s-lineage-theway-whole-and-plurality`, independent line 14
   - **scope**: a whole at one level becomes a plurality of interacting wholes at another. — The recheck this pass owed, made after train TR-30B landed row KJ's round 3. Step 1: the law's matter is a cluster of parts being one part of a larger whole. Step 2: the saying states part of it: a cluster with its own hidden substrate, sealed, is one open component of an outer substrate (law 10), and one theorem closes every finite tree of products and sealings (law 12); it states none of the gains, moduli or the absorption condition under which this holds. Nothing of another kind remains. Step 4: some of it: scope. Agreed by the second independent reader (Claude Opus, second-read-2/, version 3 with step 1 as amended), who names a-network-of-dissipative-parts-is-one-part and lax-multi-scale-viability as laws that could carry links of their own. Line 47, 'no final level', is not a saying of this pass; the law holds for every finite tree, under its condition at each seal. (read by Claude (Fable 5.2), 30 Nov 2026; first read under version 2, searched again in the map's own words and re-read under version 3 of row WS's relation definitions (registry.json, e20cf05d58); set as two independent readers read it)
-  - not read by a second reader
+  - **checked** by a second reader

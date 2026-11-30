@@ -10,20 +10,9 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 1 | 0 | 1 | 1 | 0 | 0 of 2 |
+| 2 | 2 | 1 | 1 | 0 | 0 | 2 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
-
-## Where the sayings meet it
-
-### English (`eng`)
-
-#### lineage/theway
-
-- <span lang="eng-Latn">So harmony cannot be understood solely from within a particular boundary.</span>  
-  THEWAY.md, line 89, 27 November 2026; stored, verbatim; saying `s-lineage-theway-within-a-boundary`, independent line 19
-  - **scope**: cannot be understood solely from within a particular boundary. — Step 1: the law's matter is what lies beyond a region when courses are compared over nested regions. Step 2: the saying states part of it, that a reading from within one boundary leaves out what lies beyond it (the smaller the region the more lies beyond it; nothing lies beyond the whole); it does not state the order on regions nor the clearer's witness. 'Harmony' names what is being read. Step 4: some of it: scope. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
-  - not read by a second reader
 
 ## Where they diverge from it or read it contrary
 
@@ -34,4 +23,8 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">Something that appears harmonious at one scale may be destructive at another. Something that appears disruptive at one scale may enable a richer harmony at another.</span>  
   THEWAY.md, line 83, 27 November 2026; stored, verbatim; saying `s-lineage-theway-scales-differ`, independent line 16
   - **divergence**: harmonious at one scale may be destructive at another. — Step 1: the saying is about a verdict within a scale and what lies beyond it, the law's matter (compared over nested regions, the smaller the region the more lies beyond it). Step 2: it states part of it, that what holds within can close what lies beyond; what remains is the converse clause (a disruption at one scale enabling a richer harmony at another) and the names of praise and blame. Step 3: adds, denies nothing: divergence. First read as scope against selection-within-and-among-groups; the blind second reader (Claude Opus, 30 Nov 2026, second-read/RULE.md sha256 5ec46c6e…) read divergence against this law: the selection law is about a structure the saying does not mention, and the value words and the converse are a remainder. Adopted. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits; revised 30 Nov 2026 after the blind second read (second-read/verdicts.jsonl))
-  - not read by a second reader
+  - **checked** by a second reader
+- <span lang="eng-Latn">So harmony cannot be understood solely from within a particular boundary.</span>  
+  THEWAY.md, line 89, 27 November 2026; stored, verbatim; saying `s-lineage-theway-within-a-boundary`, independent line 19
+  - **divergence**: cannot be understood solely from within a particular boundary. — Step 1: the saying speaks to what a reading from within one boundary leaves out, the law's matter (compared over nested regions, the smaller the region the more lies beyond it; nothing lies beyond the whole). Step 2: it is asserted of harmony, a notion no law defines, and what a saying asserts of such a notion is a remainder. Step 3: the law's statement entails neither that harmony cannot be understood within a boundary nor its negation: divergence. First read as scope, 'harmony' taken as naming what is read; round 4's blind reader (r-ws-second-reader-round-4-2026-11-30, version 3 of the definitions) read divergence for that remainder. Taken. (read by Claude (Fable 5.2), 30 Nov 2026; re-read that evening under version 4 of row WS's relation definitions (the entailment test) after round 4's blind read, and after rows EV21 and EV22 landed the laws of kinds and of loops in time)
+  - relation adopted from the second reader by the link's owner (That understanding within a boundary does not suffice speaks to the law (a smaller region leaves more beyond it, and nothing lies beyond only the whole), but it is asserted of harmony, a notion no law defines.)

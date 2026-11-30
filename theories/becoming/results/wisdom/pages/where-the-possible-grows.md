@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 1 | 0 | 0 | 2 | 0 | 0 of 2 |
+| 2 | 2 | 1 | 1 | 0 | 0 | 2 | 0 | 2 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,8 +23,8 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">Harmony gives rise to new possibilities of differentiation. Differentiation gives rise to new possibilities of harmony. Neither is a final state.</span>  
   THEWAY.md, line 39, 27 November 2026; stored, verbatim; saying `s-lineage-theway-mutual-generation`, independent line 12
   - **divergence**: gives rise to new possibilities. — Step 1: the saying is about where new possibilities come from, the law's matter (the possible relative to what is held grows only across steps changing what is held, and keeps widening only where what is held changes without end). Step 2: it states none of that; it asserts a source the law does not carry, that harmony and differentiation give rise to each other's new possibilities; 'neither is a final state' meets the law's 'changes without end' in part. Step 3: adds, denies nothing: divergence. First linked to where-novelty-gain-comes-from; the blind second reader (Claude Opus, 30 Nov 2026, second-read/RULE.md sha256 5ec46c6e…) read the same relation against this law, since the gain law is about a family's stock and gain, which the saying does not mention. Adopted. The gain law and what-keeping-widening-needs stand beside it (novelty and endless new formation need gain; renewal alone does not give widening): read together, the mutual giving the saying names does not by itself supply what the laws require. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits; revised 30 Nov 2026 after the blind second read (second-read/verdicts.jsonl))
-  - not read by a second reader
+  - **checked** by a second reader
 - <span lang="eng-Latn">It is also not necessarily an optimal path in the mathematical sense, because the space of possibilities itself is continuously transforming.</span>  
   THEWAY.md, line 111, 27 November 2026; stored, verbatim; saying `s-lineage-theway-no-optimal-path`, independent line 21
   - **divergence**: the space of possibilities itself is continuously transforming. — Step 1: the saying is about whether what is possible changes along a course, the law's matter. Step 2: it states part of it if 'the space of possibilities' is the possible relative to what is held, which grows only across steps changing what is held; what remains is the inference that there is therefore no optimal path, which the law does not carry. Step 3: adds: divergence. To be read by a second reader with care: within the law's premise of a stated process nothing is added to the whole possible, a rule changing its own rule and a tower of rules with no top included, so read of the whole possible the clause asserts what the law shows false there, and the relation would be contrary-reading. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
-  - not read by a second reader
+  - **checked** by a second reader

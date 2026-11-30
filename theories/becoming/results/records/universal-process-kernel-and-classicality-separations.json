@@ -319,12 +319,12 @@
     {
       "path": "tools/research/tests/test_universal_kernel_tampers.py",
       "role": "provenance",
-      "sha256": "ecd0953d3ce68a1d1593fa634245011be9dbf3e1ab0065e59144b64fb55c3229"
+      "sha256": "e28671992983b04cef7175b169c0679a8b39f8d773082fb9b60ff4d3aea73529"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
       "role": "receipt",
-      "sha256": "9e9762df0ceb90663fce30b7e1fe96bb9edc9131895c48f2b2748fedfe420adb",
+      "sha256": "77ea8c4d348ea415d3cc3ba9e9811ddb6afa9df1514707a6193093b53f847f0f",
       "declarations": []
     },
     {
@@ -349,7 +349,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "6b95fa302f50246f44f52e4976fe29de8e1f1983bc6dc876b6417b4b16be18b8"
+      "sha256": "32f10c5502f2cf047090c4d007f1e74e3d5cf50904bac12da78008899c427665"
     }
   ],
   "proof_bindings": [

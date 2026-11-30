@@ -19,21 +19,14 @@
 {"name": "Becoming.Gluing.Cycle.telescope", "uses": ["Becoming.Gluing.Cycle.shift", "Becoming.addParity_self"]}
 {"name": "Becoming.Gluing.Cycle.value_pair", "uses": ["Becoming.Gluing.Cycle.pick", "Becoming.addParity_and", "Becoming.oddOver_add", "Becoming.oddOver_congr"]}
 {"name": "Becoming.Gluing.Cycle.walk_meets", "uses": ["Becoming.Gluing.Cycle.eq_of_even", "Becoming.Gluing.Cycle.lt_of_mem_down", "Becoming.Gluing.Cycle.returns", "Becoming.Gluing.Cycle.value_pair", "Becoming.addParity_false", "Becoming.preimage_of_mem_map"]}
-{"name": "Becoming.ParityConstraint.counts_after", "uses": []}
-{"name": "Becoming.ParityConstraint.eliminate_counts", "uses": ["Becoming.ParityConstraint.counts_after"]}
-{"name": "Becoming.ParityConstraint.met_after", "uses": ["Becoming.ParityConstraint.value_add", "Becoming.addParity_cancel", "Becoming.addParity_solve"]}
 {"name": "Becoming.ParityConstraint.met_or_contradicts", "uses": ["Becoming.ParitySystem.global_or_contradicts"]}
-{"name": "Becoming.ParityConstraint.pull_back", "uses": ["Becoming.ParityConstraint.pulled", "Becoming.preimage_of_mem_map"]}
-{"name": "Becoming.ParityConstraint.pulled", "uses": ["Becoming.addParity_assoc"]}
 {"name": "Becoming.ParityConstraint.unmet_odd", "uses": ["Becoming.ParityConstraint.value_even", "Becoming.oddOver_add"]}
-{"name": "Becoming.ParityConstraint.value_add", "uses": ["Becoming.addParity_and", "Becoming.oddOver_add", "Becoming.oddOver_congr"]}
 {"name": "Becoming.ParityConstraint.value_even", "uses": ["Becoming.oddOver_and", "Becoming.oddOver_congr", "Becoming.oddOver_false", "Becoming.oddOver_swap"]}
 {"name": "Becoming.ParitySystem.contradicts_iff", "uses": ["Becoming.oddOver_map"]}
 {"name": "Becoming.ParitySystem.contradicts_noGlobal", "uses": ["Becoming.LinearSystem.contradicts_noGlobal", "Becoming.ParitySystem.toLinear_contradicts", "Becoming.ParitySystem.toLinear_support"]}
 {"name": "Becoming.ParitySystem.global_or_contradicts", "uses": ["Becoming.Amounts.totalOf_map", "Becoming.DiscreteField.global_or_contradicts", "Becoming.ParitySystem.trueEntries_sub", "Becoming.ParitySystem.trueEntries_sum", "Becoming.and_true_eq", "Becoming.oddOver_congr", "Becoming.totalOf_bool", "Becoming.true_of_ne_false"]}
 {"name": "Becoming.ParitySystem.glues_iff", "uses": ["Becoming.Contextual.not_glues", "Becoming.ParitySystem.contradicts_noGlobal", "Becoming.ParitySystem.global_or_contradicts", "Becoming.ParitySystem.local_"]}
 {"name": "Becoming.ParitySystem.indexed_met", "uses": ["Becoming.addParity_self", "Becoming.count_all"]}
-{"name": "Becoming.ParitySystem.lift_selection", "uses": ["Becoming.preimage_of_mem_map"]}
 {"name": "Becoming.ParitySystem.local_", "uses": ["Becoming.and_congr_of", "Becoming.oddOver_congr"]}
 {"name": "Becoming.ParitySystem.met_le", "uses": ["Becoming.LinearSystem.met_le", "Becoming.ParitySystem.toLinear_contradicts", "Becoming.ParitySystem.toLinear_met", "Becoming.length_map", "Becoming.total_congr", "Becoming.total_map"]}
 {"name": "Becoming.ParitySystem.mixture_le", "uses": ["Becoming.LinearSystem.mixture_le", "Becoming.ParitySystem.toLinear_contradicts", "Becoming.ParitySystem.toLinear_met", "Becoming.length_map", "Becoming.total_congr", "Becoming.total_map"]}
@@ -62,18 +55,13 @@
 {"name": "Becoming.Square.three_iff", "uses": []}
 {"name": "Becoming.addParity_and", "uses": []}
 {"name": "Becoming.addParity_assoc", "uses": []}
-{"name": "Becoming.addParity_cancel", "uses": []}
 {"name": "Becoming.addParity_false", "uses": []}
 {"name": "Becoming.addParity_self", "uses": []}
-{"name": "Becoming.addParity_solve", "uses": []}
 {"name": "Becoming.addParity_swap", "uses": []}
 {"name": "Becoming.and_congr_of", "uses": []}
 {"name": "Becoming.and_true_eq", "uses": []}
 {"name": "Becoming.count_all", "uses": []}
-{"name": "Becoming.count_le_length", "uses": ["Becoming.cond_le_one"]}
 {"name": "Becoming.decide_eq_not_addParity", "uses": []}
-{"name": "Becoming.even_le_of_odd", "uses": ["Becoming.count_le_length", "Becoming.met_step"]}
-{"name": "Becoming.met_step", "uses": []}
 {"name": "Becoming.oddOver_add", "uses": ["Becoming.addParity_swap"]}
 {"name": "Becoming.oddOver_and", "uses": ["Becoming.addParity_and"]}
 {"name": "Becoming.oddOver_congr", "uses": []}

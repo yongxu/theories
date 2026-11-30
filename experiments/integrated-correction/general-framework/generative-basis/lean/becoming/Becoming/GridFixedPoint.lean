@@ -14,8 +14,9 @@ fixed. The proof is the circle lane's
 degree argument, run on the grid of quadrant labels, through statements that each stand alone.
 
 * **One path-independence law.** For edge labels on the grid with every cell flat, the sum along
-  any up-and-right lattice path from `(x, y)` to `(x', y')`, added to the potential at `(x, y)`, is
-  alike the potential at `(x', y')`; so two such paths with the same ends have alike sums. The law
+  any up-and-right lattice path from `(x, y)` to a point `(x', y')` inside the grid, added to the
+  potential at `(x, y)`, is alike the potential at `(x', y')`; so two such paths with the same ends
+  have alike sums. The law
   is the circle lane's (`CircleAggregation.path_potential`, `CircleAggregation.path_independent`).
   This module calls it for the two sides law `boundary_same_of_flat` (bottom then right is alike
   left then top). The circle lane's staircase law `stair_same_row_then_column`, the lemma under its

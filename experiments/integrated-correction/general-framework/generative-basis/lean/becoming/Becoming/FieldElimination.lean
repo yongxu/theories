@@ -5,9 +5,8 @@ import Becoming.LinearGluing
 
 `Becoming.LinearGluing` shows that a weighted selection of contexts adding up to `0 = c` with
 `c` not nothing excludes every context-free reading. This module shows that over a field with
-decided equality it is the only obstruction, by eliminating the listed claims one at a time, as
-`Becoming.Gluing` once eliminated over two values; this law generalizes that elimination. Gluing's
-laws are its two-valued case: `ParitySystem.global_or_contradicts` and
+decided equality it is the only obstruction, by eliminating the listed claims one at a time.
+Gluing's laws are its two-valued case: `ParitySystem.global_or_contradicts` and
 `ParityConstraint.met_or_contradicts` are proved in `Becoming.Gluing` by a call of
 `DiscreteField.global_or_contradicts` at parities (Gluing's `boolField`).
 

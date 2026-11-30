@@ -238,7 +238,6 @@
 {"name": "Becoming.RegimeMargin.lowered_raises_strictly", "uses": ["Becoming.RegimeMargin.lowered_raises"]}
 {"name": "Becoming.RegimeMargin.meets_of_below", "uses": ["Becoming.RegimeMargin.below_spec"]}
 {"name": "Becoming.RegimeMargin.not_before", "uses": ["Becoming.RegimeMargin.regime_not_before"]}
-{"name": "Becoming.RegimeMargin.orbit_ge", "uses": ["Becoming.RegimeMargin.step_ge"]}
 {"name": "Becoming.RegimeMargin.regime_not_before", "uses": ["Becoming.CoreHelpers.le_sub_add_nat", "Becoming.Naturals.add_sub_of_le", "Becoming.RegimeMargin.falls_at_most"]}
 {"name": "Becoming.RegimeMargin.rests_within", "uses": ["Becoming.BandRest.rests_on_band", "Becoming.RegimeMargin.step_mono"]}
 {"name": "Becoming.RegimeMargin.rises_by_draw", "uses": ["Becoming.RegimeMargin.root_mono", "Becoming.add_sub_of_le"]}

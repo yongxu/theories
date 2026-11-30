@@ -295,7 +295,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ShortDescriptions.lean",
       "role": "proof",
-      "sha256": "324266e43d633618bd9eba2f6805c42da75b91c16c1913ccec95a76d867aee00",
+      "sha256": "4bab8abb11850c5834443a0c8bc81b19254b891dc19cd2149b9488d3dcc5500a",
       "declarations": [
         "Becoming.ShortDescriptions.shorter",
         "Becoming.ShortDescriptions.mem_shorter_iff",
@@ -454,7 +454,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
+      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
       "declarations": []
     }
   ],
