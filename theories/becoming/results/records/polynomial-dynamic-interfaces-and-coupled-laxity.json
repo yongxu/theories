@@ -270,7 +270,7 @@
       ]
     },
     {
-      "en": "Measured along a path within the block, the substrate's excursion no longer forces a fully drawn step into every margin. SubstratePathSim and OpenSubPathSim carry a path for each macro block, a drift δ bounding its moves, and a margin asked only along the paths of guarded macro states. closed_path_excursion_bound, closed_pathLaxSim and closed_path_lax_kernel_with close a component over a substrate in this form. closed_excursion_bound and closed_lax_kernel_with keep their statements and are its calls at the block-start path (toPath, δ = 0), and the type of closed_laxSim is unchanged. OpenSubPathSim.compose and composeListPathSim give the products. StrideTwoWitness: the closed three-part system and start that the block-start form caps at 120 certify floor 191 at block stride 2 (three_part_stride_two_lax_kernel; δ = 0, Δ = 7, one-point certificate at the fixed point tripleFix), and 191 with a path that moves inside the block (three_part_drift_one_lax_kernel; δ = 1, Δ = 7). At the whole-epoch drift δ = 120, this sufficient condition fails at every Δ ≤ 122 (uniform_drift_absorb_fails).",
+      "en": "Measured along a path within the block, the substrate's excursion no longer forces a fully drawn step into every margin. SubstratePathSim and OpenSubPathSim supply the two paths. The coupled closing bounds their directed distances from the block-start values by δ at every offset i < Mstride from a state in the certificate set, and asks for the fine guard margin along paths from guarded macro states. closed_path_excursion_bound, closed_pathLaxSim and closed_path_lax_kernel_with close a component over a substrate in this form. closed_excursion_bound and closed_lax_kernel_with keep their statements and are its calls at the block-start path (toPath, δ = 0), and the type of closed_laxSim is unchanged. OpenSubPathSim.compose and composeListPathSim give the products. StrideTwoWitness: the closed three-part system and start that the block-start form caps at 120 certify floor 191 at block stride 2 (three_part_stride_two_lax_kernel; δ = 0, Δ = 7, one-point certificate at the fixed point tripleFix), and 191 with a path that moves inside the block (three_part_drift_one_lax_kernel; δ = 1, Δ = 7). At the whole-epoch drift δ = 120, this sufficient condition fails at every Δ ≤ 122 (uniform_drift_absorb_fails).",
       "declarations": [
         "Becoming.PolyComposition.SubstratePathSim",
         "Becoming.PolyComposition.OpenSubPathSim",
@@ -329,7 +329,7 @@
       ]
     },
     {
-      "en": "With the slack inside the excursion max, closing coarsened parts reaches what the unit closing reaches. For any path simulations each part's η is added to every one-step path radius of the closing (add_eta_le_closePathStepGain), and where one step of the closing's path gain keeps Δ every iterate from Δ is Δ (closePathStepGain_iterMap_eq_of_le, the radius law; triple2_radius and pair2_radius are its calls). For two coarsened parts the iterates of the closing's path gain are the peak of the iterates of the larger of the two parts' fine one-step gains with their slacks (closePathStepGain_coarsenPath_eq_peakIter, a call of iterMap_eq_peakIter). The stride-1 closing at Δ, with coupling inputs raised by the drift δ, gives the closing of the coarsened parts at Δ with in-block radius Δ, with no slack-gap premise (coarsened_closing_of_unit). At drift 0 with slack gaps at most 1, the closing of the coarsened parts absorbs at Δ exactly when the unit closing does (coarsened_closing_absorb_iff; coarsened_closed_absorb_unit is its one direction), and exactly when the closed unit simulation read in blocks does, with both in-block radii Δ under absorption (close_coarsen_absorb_iff), evaluated at Δ = 7 on the three parts read as one part (StrideTwoWitness.three_part_close_coarsen_seven, on tripleCoarse). These compare closing data, not macro certificates (held inputs against the iterated closed step); at δ > 0 no iff is proved.",
+      "en": "With slack inside the excursion maximum, the unit absorption bound at Δ, evaluated with coupling inputs at Δ + δ, gives coarse absorption at Δ and in-block radius Δ for the two coarsened parts without a slack-gap premise (coarsened_closing_of_unit). For any path simulations each part's η is added to every one-step path radius of the closing (add_eta_le_closePathStepGain), and where one step of the closing's path gain keeps Δ every iterate from Δ is Δ (closePathStepGain_iterMap_eq_of_le, the radius law; triple2_radius and pair2_radius are its calls). For two coarsened parts the iterates of the closing's path gain are the peak of the iterates of the larger of the two parts' fine one-step gains with their slacks (closePathStepGain_coarsenPath_eq_peakIter, a call of iterMap_eq_peakIter). At drift 0 with slack gaps at most 1, the closing of the coarsened parts absorbs at Δ exactly when the unit closing does (coarsened_closing_absorb_iff; coarsened_closed_absorb_unit is its one direction), and exactly when the closed unit simulation read in blocks does, with both in-block radii Δ under absorption (close_coarsen_absorb_iff), evaluated at Δ = 7 on the three parts read as one part (StrideTwoWitness.three_part_close_coarsen_seven, on tripleCoarse). These compare closing data, not macro certificates (held inputs against the iterated closed step).",
       "declarations": [
         "Becoming.PolyComposition.add_eta_le_closePathStepGain",
         "Becoming.PolyComposition.closePathStepGain_iterMap_eq_of_le",
@@ -342,7 +342,7 @@
       ]
     },
     {
-      "en": "Domination by the coarsening formula, and a sealed level read in blocks. An open path simulation is within the coarsening of a unit-stride part (OpenSubPathSim.CoarseLe) when its gain, slack, one-step path bound and draw modulus are at most those coarsenPath gives that part at block length n + 1; coarsenings meet it by definition (OpenSubLaxSim.coarsenPath_coarseLe), and it passes to products and list composites (CoarseLe.compose, composeListPathSim_coarseLe). The stride-1 closing then gives the coarse closing of any such simulation (coarsened_closing_of_coarseLe; coarsened_closing_of_unit is its case), so the parts-first stride-2 closings of the three-part system at drift 0 and 1 are calls on stride-1 evaluations (tripleSim2_coarseLe, triple2_closing, pair2_closing); the converse is not proved for CoarseLe parts. At stride bound 1 a tree of products and sealings has its inner conditions on and above the diagonal and its gain bound exact on it (SealTree.inner_at_unit, SealTree.gain_eq_at_unit); at every drift the coarse absorption gives the tree's premise at ρ = Δ under slack gaps at most 1 (sealTree_coarsened_absorb_unit), the premise at ρ ≥ Δ + δ gives the coarse closing at drift δ (sealTree_coarsened_closing), and at drift 0 they are an iff (sealTree_coarsened_absorb_iff). Determinism composes through sealed and paired macros (sealedMacroProcess_det, pairPortProcess_det); no law composing coarsenPath's epoch premises is built. SealedStrideWitness: the sealed pair read in blocks absorbs at 11 at drift 0 and fails at 10 at every drift (sealed_pair_coarse_closing); with phase weight 30 it fails at every Δ ≤ 77 at every drift and absorbs at 78 at drift 0 (heavy_phase_coarse_threshold), at every block length. These are statements about the absorption premise; no kernel at any block length is built.",
+      "en": "Domination by the coarsening formula, and a sealed level read in blocks. An open path simulation is within the coarsening of a unit-stride part (OpenSubPathSim.CoarseLe) when its gain, slack, one-step path bound and draw modulus are at most those coarsenPath gives that part at block length n + 1; coarsenings meet it by definition (OpenSubLaxSim.coarsenPath_coarseLe), and it passes to products and list composites (CoarseLe.compose, composeListPathSim_coarseLe). At the common block schedule and stride bound n + 1, the unit absorption bound with coupling inputs at Δ + δ gives coarse absorption and in-block radius Δ for any such simulation (coarsened_closing_of_coarseLe; coarsened_closing_of_unit is its case), so the parts-first stride-2 closings of the three-part system at drift 0 and 1 are calls on stride-1 evaluations (tripleSim2_coarseLe, triple2_closing, pair2_closing). At stride bound 1 a tree of products and sealings has its inner conditions on and above the diagonal and its gain bound exact on it (SealTree.inner_at_unit, SealTree.gain_eq_at_unit); at every drift the coarse absorption gives the tree's premise at ρ = Δ under slack gaps at most 1 (sealTree_coarsened_absorb_unit), the premise at ρ ≥ Δ + δ gives the coarse closing at drift δ (sealTree_coarsened_closing), and at drift 0 they are an iff (sealTree_coarsened_absorb_iff). Determinism composes through sealed and paired macros (sealedMacroProcess_det, pairPortProcess_det). SealedStrideWitness: the sealed pair read in blocks absorbs at 11 at drift 0 and fails at 10 at every drift (sealed_pair_coarse_closing); with phase weight 30 it fails at every Δ ≤ 77 at every drift and absorbs at 78 at drift 0 (heavy_phase_coarse_threshold), at every block length. These are statements about the absorption premise; no kernel at any block length is built.",
       "declarations": [
         "Becoming.PolyComposition.OpenSubPathSim.CoarseLe",
         "Becoming.PolyComposition.OpenSubLaxSim.coarsenPath_coarseLe",
@@ -362,6 +362,66 @@
         "Becoming.PolyComposition.SealedStrideWitness.sealed_pair_coarse_closing",
         "Becoming.PolyComposition.SealedStrideWitness.heavy_phase_coarse_threshold"
       ]
+    },
+    {
+      "en": "At any drift δ and block length n + 1, a unit substrate and open part meeting the coarsening premises absorb after coarsening at radius Δ iff the unit bound holds with coupling inputs raised to Δ + δ, provided the closing slack exceeds each unit slack by at most one (coarsened_closing_absorb_iff_drift). For a nonempty list of contracted parts on the common block schedule of length n + 1 over the coarsened substrate, a lower comparison of each path to its unit coarsening formula in gain, slack and draw modulus (OpenSubPathSim.CoarseGe) gives the coarse-to-unit implication at any stride bound, with a gap of at most one for the substrate and every member (composeList_coarsened_closed_absorb_unit). With the upper comparison CoarseLe as well, the list absorption conditions are equivalent at bound n + 1 (composeList_coarsened_closing_absorb_iff). For the three-part system, composing the coarsened open parts and coarsening their open composite give equivalent absorption conditions at every drift and radius (three_part_routes_absorb_iff). At stride two the parts-first bound fails at every radius below seven at every drift (triple2_absorb_fails_below_seven). At drift zero and radius ten, a member gap of two permits parts-first absorption while both the unit and composite-first bounds fail (SlackGapWitness.parts_first_strict_at_gap_two, composite_first_fails_at_ten). A held step determines the macro transitions and preserves a time-independent macro epoch. These premises pass through products, bounded draw shift, and sealing a cluster with a hidden substrate under the observation, tolerance, stride and draw premises of the seal. Coarsening also takes the outer substrate's time-independent epochs. At every block length, the sealed pair absorbs at 11 for δ ≤ 8 and fails there at δ = 9, while its tree bound at 11 fails for every outer radius ρ ≥ 13 (sealed_pair_drift_closing). At every depth and block length the leak-free nest absorbs at 20 with in-block radius 20 at drift zero. At every block length the five-cell leaking nest fails at every Δ ≤ 51 and every drift. With hidden environment draw bounded by 12 the sealed pair absorbs at 39 with in-block radius 39 at drift zero and fails at every Δ ≤ 38 and every drift (nest_coarse_closing, leak_coarse_absorb_fails, env_pair_coarse_closing).",
+      "declarations": [
+        "Becoming.PolyComposition.OpenSubPathSim.CoarseGe",
+        "Becoming.PolyComposition.OpenSubLaxSim.coarsenPath_coarseGe",
+        "Becoming.PolyComposition.OpenSubPathSim.CoarseGe.absorb_unit",
+        "Becoming.PolyComposition.le_listMax_of_mem",
+        "Becoming.PolyComposition.listMax_add_le_iff",
+        "Becoming.PolyComposition.listSum_le_listSum",
+        "Becoming.PolyComposition.composeListPathSim_gain_eq_max",
+        "Becoming.PolyComposition.composeListPathSim_ε_eq_max",
+        "Becoming.PolyComposition.composeListPathSim_drawMod_eq_sum",
+        "Becoming.PolyComposition.coarsened_closed_absorb_unit_of_reflect",
+        "Becoming.PolyComposition.coarsened_closed_absorb_unit_drift",
+        "Becoming.PolyComposition.coarsened_closing_absorb_iff_drift",
+        "Becoming.PolyComposition.composeList_coarsened_closed_absorb_unit",
+        "Becoming.PolyComposition.composeList_coarsened_closing_absorb_iff",
+        "Becoming.PolyComposition.OpenSubLaxSim.HeldStep",
+        "Becoming.PolyComposition.SubstrateLaxSim.HeldStep",
+        "Becoming.PolyComposition.pairPortStep",
+        "Becoming.PolyComposition.OpenSubLaxSim.HeldStep.compose",
+        "Becoming.PolyComposition.SubstrateLaxSim.HeldStep.drawShift",
+        "Becoming.PolyComposition.OpenSubLaxSim.HeldStep.hideEnv",
+        "Becoming.PolyComposition.OpenSubLaxSim.HeldStep.hideWith",
+        "Becoming.PolyComposition.OpenSubLaxSim.raise",
+        "Becoming.PolyComposition.SubstrateLaxSim.raise",
+        "Becoming.PolyComposition.StrideTwoWitness.triple2_absorb_fails_below_seven",
+        "Becoming.PolyComposition.StrideTwoWitness.three_part_routes_absorb_iff",
+        "Becoming.PolyComposition.SlackGapWitness.simXslack2",
+        "Becoming.PolyComposition.SlackGapWitness.gapGain",
+        "Becoming.PolyComposition.SlackGapWitness.gapEps",
+        "Becoming.PolyComposition.SlackGapWitness.gapPartSim",
+        "Becoming.PolyComposition.SlackGapWitness.gapPartPath",
+        "Becoming.PolyComposition.SlackGapWitness.simXslack2x2",
+        "Becoming.PolyComposition.SlackGapWitness.gapPairPath",
+        "Becoming.PolyComposition.SlackGapWitness.gapPairStep",
+        "Becoming.PolyComposition.SlackGapWitness.gapPair_det",
+        "Becoming.PolyComposition.SlackGapWitness.gapPair_epochStep",
+        "Becoming.PolyComposition.SlackGapWitness.gapCoarse",
+        "Becoming.PolyComposition.SlackGapWitness.parts_first_strict_at_gap_two",
+        "Becoming.PolyComposition.SlackGapWitness.composite_first_fails_at_ten",
+        "Becoming.PolyComposition.SealedStrideWitness.simX240Held",
+        "Becoming.PolyComposition.SealedStrideWitness.cellHeld",
+        "Becoming.PolyComposition.SealedStrideWitness.partHeld",
+        "Becoming.PolyComposition.SealedStrideWitness.sealedRootHeld",
+        "Becoming.PolyComposition.SealedStrideWitness.sealed_pair_drift_closing",
+        "Becoming.PolyComposition.NestedStrideWitness.nestStep",
+        "Becoming.PolyComposition.NestedStrideWitness.nestCellHeld",
+        "Becoming.PolyComposition.NestedStrideWitness.nestHeld",
+        "Becoming.PolyComposition.NestedStrideWitness.nestTopStep",
+        "Becoming.PolyComposition.NestedStrideWitness.nestTopHeld",
+        "Becoming.PolyComposition.NestedStrideWitness.nestTopPath",
+        "Becoming.PolyComposition.NestedStrideWitness.nest_coarse_closing",
+        "Becoming.PolyComposition.NestedStrideWitness.leak_coarse_absorb_fails",
+        "Becoming.PolyComposition.SealedStrideWitness.envRootSim",
+        "Becoming.PolyComposition.SealedStrideWitness.envRootHeld",
+        "Becoming.PolyComposition.SealedStrideWitness.envRootPath",
+        "Becoming.PolyComposition.SealedStrideWitness.env_pair_coarse_closing"
+      ]
     }
   ],
   "hypotheses": [
@@ -369,7 +429,7 @@
       "en": "No axiom (Init-only L1 core). Dynamic mode viability requires ModeGuard step preservation and c.K-guarded warning detection; anchored self-modification requires immutable AnchoredBase, AnchoredInit, and sound AnchoredModeAdmit/fallback gates."
     },
     {
-      "en": "Serialized reconfiguration requires Transactions.fresh gating, reserve headroom ≥ slack, mode lag/silence/warning bounds, and non-expansive stepBoth transitions; the closing law requires SubstrateLaxSim/OpenSubLaxSim moduli with α Δ + ε ≤ Δ of closed_laxSim (for two parts coupledBlockGain Δ + max ε ≤ Δ); N parts are indexed by one type with common state types; the sealed closing requires observations that split through wireObs (obs_split), outer tolerances that lift (tol_lifts), a kept-site draw modulus, one sampling schedule for every level, and no environment draw on the hidden sites."
+      "en": "Serialized reconfiguration requires Transactions.fresh gating, reserve headroom ≥ slack, mode lag/silence/warning bounds, and non-expansive stepBoth transitions; the closing law requires SubstrateLaxSim/OpenSubLaxSim moduli with α Δ + ε ≤ Δ of closed_laxSim (for two parts coupledBlockGain Δ + max ε ≤ Δ); N parts are indexed by one type with common state types; the sealed closing requires observations that split through wireObs (obs_split), outer tolerances that lift (tol_lifts), a kept-site draw modulus, one common sampling schedule, and zero hidden environment draw for hideWith. The hideEnv variant admits hidden environment draws when outer tolerance implies hidden admissibility and the supplied draw bounds hold."
     }
   ],
   "does_not_show": [
@@ -396,11 +456,11 @@
       "witness": "Becoming.PolyComposition.ThreePartWitness.pair_lax_kernel"
     },
     {
-      "en": "Under the block-start excursion, every margin at stride bound 2 or more contains a fully drawn substrate step (closed_margin_drawn_step and its siblings), so over G240 the three-part composite certifies no floor above 120 (three_part_floor_le_of_stride_bound). Measured along a path within the block, the same system certifies 191 at stride 2 (StrideTwoWitness). That instance shows the path closing applies, not that stride 2 is needed: at Δ = 7 stride 1 certifies 191 (three_part_stride_one_seven), and the closed stride-1 system read in blocks of two certifies 191 at stride 2 (three_part_coarsened_certifies_191). SealTree's per-seal conditions and the hidden draw's + E are proved and not exercised (stride 1).",
+      "en": "Under the block-start excursion, every margin at stride bound 2 or more contains a fully drawn substrate step (closed_margin_drawn_step and its siblings), so over G240 the three-part composite certifies no floor above 120 (three_part_floor_le_of_stride_bound). Measured along a path within the block, the same system certifies 191 at stride 2 (StrideTwoWitness). That instance shows the path closing applies, not that stride 2 is needed: at Δ = 7 stride 1 certifies 191 (three_part_stride_one_seven), and the closed stride-1 system read in blocks of two certifies 191 at stride 2 (three_part_coarsened_certifies_191). The unit-stride seal has a trivial per-seal excursion iterate. The hidden-draw pair uses E = 12 in its hidden gain (env_pair_absorb), and env_pair_coarse_closing transfers its absorption test to every positive block length.",
       "kind": "scope"
     },
     {
-      "en": "One theorem covers every finite tree of sealings. Levels share one sampling schedule unless their simulations are coarsened to a common stride: coarsenPath needs a deterministic macro and epochs that do not read time, and sealed levels have no path form. The kept half of the inner epoch is existential in time. Gains and ε combine by max, and draw moduli add only within a level. Each seal passes inner draws outward through its supplied kept modulus, and charges its hidden substrate a supplied hidden-site modulus. In NestedCellsWitness both are the instance's own lemmas (nestKeep_lip, nestHide_lip), not computed by the tree. With the inner draw modulus as kept modulus, nothing absorbs below Δ = 400 for n = 1 to 9 (computed outside Lean).",
+      "en": "One theorem covers every finite tree of sealings. Levels share one sampling schedule unless their simulations are coarsened to a common stride: the held-step laws supply the sealed part’s deterministic macro step and time-independent, step-preserved macro epoch. Coarsening the root also uses the outer substrate’s time-independent fine and macro epochs. The kept half of the inner epoch is existential in time. Gains and ε combine by max, and draw moduli add only within a level. Each seal passes inner draws outward through its supplied kept modulus, and charges its hidden substrate a supplied hidden-site modulus. In NestedCellsWitness both are the instance's own lemmas (nestKeep_lip, nestHide_lip), not computed by the tree. With the inner draw modulus as kept modulus, nothing absorbs below Δ = 400 for n = 1 to 9 (computed outside Lean).",
       "kind": "scope"
     },
     {
@@ -428,7 +488,7 @@
       "witness": "Becoming.PolyComposition.NestedCellsWitness.nest_lax_kernel"
     },
     {
-      "en": "coarsened_closed_absorb_unit is about absorption only, for one substrate and one open part coarsened at a common n; the three-part closing by composeListPathSim is not covered, and the certificate's reachable set and the margin measured along paths remain routes by which a coarser stride might close where stride 1 does not. At drift 0 the parts-first data feed closed_path_lax_kernel only for certificates whose states one fine macro step fixes (read off that kernel's drift premise; not a Lean statement). On the three-part system at δ = 120 and Δ = 7, the closed system read in blocks absorbs and the parts-first closing of tripleCoarse does not (arithmetic outside Lean).",
+      "en": "The drift and list equivalences compare absorption of the declared gains. Kernel transfer still needs a macro certificate, a drift bound on its paths and the fine guard margin. The three-part routes agree on absorption at every drift. A member gap of two can separate them on a different pair. At drift zero, closed_path_lax_kernel requires that, from each macro state in the certificate set and at every offset i < Mstride, the held substrate and component path values each have directed distance zero to their respective block-start values. At stride two and radius seven, the coarsened closed system absorbs (three_part_close_coarsen_seven). At drift 120 the closing with the separately coarsened open parts fails (uniform_drift_absorb_fails), and so does the closing with their coarsened open composite tripleCoarse (three_part_routes_absorb_iff).",
       "kind": "scope"
     }
   ],
@@ -479,10 +539,10 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Core run receipt 20261129T151032.225585Z (becoming-verification.json, status passed, 483 modules) binds OpenComposition (120 declarations, 47 theorems), PolyCompositionCore (30, 10), PolyComposition (214, 71), OpenLaxComposition (51, 27) and SealedLaxComposition (57, 24) by source hash, every declaration with an empty axiom report. The interval box beside the three-part instance and the box beside the sealed pair are checked by exhaustive enumeration outside Lean."
+    "en": "The retained core receipt for run 20261129T151032.225585Z (verification.json, status passed, 483 modules) records the historical versions of OpenComposition (120 declarations, 47 theorems), PolyCompositionCore (30, 10), PolyComposition (214, 71), OpenLaxComposition (51, 27) and SealedLaxComposition (57, 24) by source hash, every declaration with an empty axiom report. The interval box beside the three-part instance and the box beside the sealed pair are checked by exhaustive enumeration outside Lean. The joined scratch build checks StridedLaxComposition (175 declarations, 125 theorems) with empty axiom reports. Its environment audit found no axiom dependencies among the module’s constants."
   },
   "next_delta": {
-    "en": "The converse of domination for CoarseLe parts (parts-first coarse absorption gives the unit one); epoch-composition laws through hideEnv and compose, with the block-length transfer for every sealed witness; an iff at drift δ > 0; then dynamic re-registration and coupled envelopes in the whole spine."
+    "en": "Compare parts-first absorption with coarsening the already closed system at positive drift. Extend domination to the substrate side and compose held-step premises for lists. Dynamic re-registration and coupled envelopes remain open."
   },
   "correspondence": {
     "en": "Reading: extends AlignmentSpine sharpness barriers CE05b (concurrent reconfiguration conflict), CE08b (coupled lax non-decoupling), and CE09 (self-modifying validator capture) with constructive L1 duals over mode-indexed polynomial interfaces."
@@ -917,7 +977,62 @@
         "Becoming.PolyComposition.SealedStrideWitness.simX240Path",
         "Becoming.PolyComposition.SealedStrideWitness.sealedRootPath",
         "Becoming.PolyComposition.SealedStrideWitness.sealed_pair_coarse_closing",
-        "Becoming.PolyComposition.SealedStrideWitness.heavy_phase_coarse_threshold"
+        "Becoming.PolyComposition.SealedStrideWitness.heavy_phase_coarse_threshold",
+        "Becoming.PolyComposition.OpenSubPathSim.CoarseGe",
+        "Becoming.PolyComposition.OpenSubLaxSim.coarsenPath_coarseGe",
+        "Becoming.PolyComposition.OpenSubPathSim.CoarseGe.absorb_unit",
+        "Becoming.PolyComposition.le_listMax_of_mem",
+        "Becoming.PolyComposition.listMax_add_le_iff",
+        "Becoming.PolyComposition.listSum_le_listSum",
+        "Becoming.PolyComposition.composeListPathSim_gain_eq_max",
+        "Becoming.PolyComposition.composeListPathSim_ε_eq_max",
+        "Becoming.PolyComposition.composeListPathSim_drawMod_eq_sum",
+        "Becoming.PolyComposition.coarsened_closed_absorb_unit_of_reflect",
+        "Becoming.PolyComposition.coarsened_closed_absorb_unit_drift",
+        "Becoming.PolyComposition.coarsened_closing_absorb_iff_drift",
+        "Becoming.PolyComposition.composeList_coarsened_closed_absorb_unit",
+        "Becoming.PolyComposition.composeList_coarsened_closing_absorb_iff",
+        "Becoming.PolyComposition.OpenSubLaxSim.HeldStep",
+        "Becoming.PolyComposition.SubstrateLaxSim.HeldStep",
+        "Becoming.PolyComposition.pairPortStep",
+        "Becoming.PolyComposition.OpenSubLaxSim.HeldStep.compose",
+        "Becoming.PolyComposition.SubstrateLaxSim.HeldStep.drawShift",
+        "Becoming.PolyComposition.OpenSubLaxSim.HeldStep.hideEnv",
+        "Becoming.PolyComposition.OpenSubLaxSim.HeldStep.hideWith",
+        "Becoming.PolyComposition.OpenSubLaxSim.raise",
+        "Becoming.PolyComposition.SubstrateLaxSim.raise",
+        "Becoming.PolyComposition.StrideTwoWitness.triple2_absorb_fails_below_seven",
+        "Becoming.PolyComposition.StrideTwoWitness.three_part_routes_absorb_iff",
+        "Becoming.PolyComposition.SlackGapWitness.simXslack2",
+        "Becoming.PolyComposition.SlackGapWitness.gapGain",
+        "Becoming.PolyComposition.SlackGapWitness.gapEps",
+        "Becoming.PolyComposition.SlackGapWitness.gapPartSim",
+        "Becoming.PolyComposition.SlackGapWitness.gapPartPath",
+        "Becoming.PolyComposition.SlackGapWitness.simXslack2x2",
+        "Becoming.PolyComposition.SlackGapWitness.gapPairPath",
+        "Becoming.PolyComposition.SlackGapWitness.gapPairStep",
+        "Becoming.PolyComposition.SlackGapWitness.gapPair_det",
+        "Becoming.PolyComposition.SlackGapWitness.gapPair_epochStep",
+        "Becoming.PolyComposition.SlackGapWitness.gapCoarse",
+        "Becoming.PolyComposition.SlackGapWitness.parts_first_strict_at_gap_two",
+        "Becoming.PolyComposition.SlackGapWitness.composite_first_fails_at_ten",
+        "Becoming.PolyComposition.SealedStrideWitness.simX240Held",
+        "Becoming.PolyComposition.SealedStrideWitness.cellHeld",
+        "Becoming.PolyComposition.SealedStrideWitness.partHeld",
+        "Becoming.PolyComposition.SealedStrideWitness.sealedRootHeld",
+        "Becoming.PolyComposition.SealedStrideWitness.sealed_pair_drift_closing",
+        "Becoming.PolyComposition.NestedStrideWitness.nestStep",
+        "Becoming.PolyComposition.NestedStrideWitness.nestCellHeld",
+        "Becoming.PolyComposition.NestedStrideWitness.nestHeld",
+        "Becoming.PolyComposition.NestedStrideWitness.nestTopStep",
+        "Becoming.PolyComposition.NestedStrideWitness.nestTopHeld",
+        "Becoming.PolyComposition.NestedStrideWitness.nestTopPath",
+        "Becoming.PolyComposition.NestedStrideWitness.nest_coarse_closing",
+        "Becoming.PolyComposition.NestedStrideWitness.leak_coarse_absorb_fails",
+        "Becoming.PolyComposition.SealedStrideWitness.envRootSim",
+        "Becoming.PolyComposition.SealedStrideWitness.envRootHeld",
+        "Becoming.PolyComposition.SealedStrideWitness.envRootPath",
+        "Becoming.PolyComposition.SealedStrideWitness.env_pair_coarse_closing"
       ]
     },
     {
@@ -1001,6 +1116,9 @@
     },
     {
       "en": "1 December 2026 (row CL4): domination by the coarsening formula (coarsened_closing_of_coarseLe; the parts-first stride-2 closings become calls on stride-1 evaluations), and a sealed level read in blocks (the tree bound exact at unit stride, the coarse closing of a tree's root iff its own premise at drift 0, the sealed pair's 11/10 and 77/78 at every block length). AI-written."
+    },
+    {
+      "en": "1 December 2026 (row CL5): coarse absorption reflects to the unit bound at coupling radius Δ + δ at every drift under the lower comparison and slack gaps. A gap of two separates the list routes. Held steps compose through sealing and transfer absorption tests to every block length for the sealed pair, the nest and the hidden-draw pair. AI-written."
     }
   ]
 }

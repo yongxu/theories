@@ -223,7 +223,7 @@
       ]
     },
     {
-      "en": "PathLaxSim measures a lax simulation's excursion along a path within each macro block, with a drift δ bounding the path's moves and a margin asked only at offsets inside a block. path_lax_kernel_of_certificate carries a macro certificate to a fine kernel under α Δ + ε ≤ Δ and that margin. lax_kernel_of_certificate keeps its statement and is its call at LaxSim.toPath, the block-start path with δ = 0. It is the kernel of PathLaxSim.blockSet_certificate at the start.",
+      "en": "PathLaxSim bounds fine excursions against mid at offsets inside each block. Given a macro certificate, α Δ + ε ≤ Δ, and the fine guard margin along the paths from guarded macro states, path_lax_kernel_of_certificate gives the fine kernel from a start in its initial fine epoch whose reading lies in the initial macro epoch and the certificate set. lax_kernel_of_certificate keeps its statement and is its call at LaxSim.toPath, the constant block-start path. It is the kernel of PathLaxSim.blockSet_certificate at the start.",
       "declarations": [
         "Becoming.PathLaxSim",
         "Becoming.LaxSim.toPath",
@@ -328,7 +328,7 @@
       ]
     },
     {
-      "en": "The stride question in the class of path closings along the iterates of a held macro step (StrideTube). IterCertifies holds the path closings at block stride n + 1 onto stepQ iterated n + 1 times whose in-block path is the iterates of stepQ; the epochs, gains, certificate and radius are free. A closing in the class at some radius exists exactly when, at some D, every fine course stays time for time within D in reading of the orbit of stepQ from the start's reading (ReadingTube) and every state within D of that orbit meets the guard (OrbitMargin) (iterCertifies_iff_tube); neither condition mentions the stride, so closability in the class does not depend on it (iterCertifies_stride_iff). The converse is built with constant gains (tubeSim), which make absorption vacuous, so this closing notion measures no contraction. A path closing along the orbit gives the tube at its margin radius, with every premise asked only on the orbit (PathLaxSim.certifiesAt_tube). A unit-stride lax simulation onto a deterministic step must restart from every fine reading (LaxSim.unit_step, a call of unit_chain; unit_restart_defect; UnitCertifiesAt.restart_defect). On SwitchedDrainWitness, for member true and the held fine step swapQ (whose square is the macro there), stride two certifies and no unit-stride lax simulation onto a process stepping by swapQ closes in the sense of UnitCertifiesAt at any radius with any epochs and gains (swap_unit_never_closes, stride_needed_for_swap_step): in the lax class a coarser stride is needed for that step; with the identity as the fine step the unit stride closes (narrow_unit_certifies). A unit-stride lax simulation onto a deterministic step, with the start in its fine epoch at 0 and absorbing Δ, keeps the reading tube at radius Δ from every reached state (LaxSim.restart_tube), so every restart defect along the reach is a radius the closing's margin must hold (LaxSim.UnitCertifiesAt.restart_margin; restart_defect and swap_unit_never_closes are its calls). At unit stride, onto a deterministic step, with every reached state live, a lax closing in the sense of UnitCertifiesAt with epochs, gains and certificate free exists exactly when a monotone α and ε absorbing Δ, the cross-restart bound CrossRestart and the orbit margin hold (unitCertifiesAt_iff_crossRestart; necessity by LaxSim.crossRestart and UnitCertifiesAt.orbitMargin, the converse built by restartSim); that the cross-restart bound does not measure contraction is argued, not proved. With the macro free, under the drop distance, a floor of a reading in Nat that the fine process keeps closes at unit stride at radius 0 onto the constant step (LaxSim.floor_unitCertifies). On PhaseWitness, whose reading 40 recurs at two phases with different two-step outcomes, stride two closes onto the held coarse macro stepR (grid_certifies), no unit step whose second iterate agrees with stepR at the start's reading gives a unit lax closing (root_unit_never_closes), nor does any relational unit macro whose two-step traces from 40 end at 41 (root_relational_never_closes, through LaxSim.restart_relational), and the floor step closes at unit stride (stride_needed_for_macro): needed relative to the held coarse macro, not to the process.",
+      "en": "The stride question in the class of path closings along the iterates of a held macro step (StrideTube). IterCertifies holds the path closings at block stride n + 1 onto stepQ iterated n + 1 times whose in-block path is the iterates of stepQ; the epochs, gains, certificate and radius are free. A closing in the class at some radius exists exactly when, at some D, every fine course stays time for time within D in reading of the orbit of stepQ from the start's reading (ReadingTube) and every state within D of that orbit meets the guard (OrbitMargin) (iterCertifies_iff_tube); neither condition mentions the stride, so closability in the class does not depend on it (iterCertifies_stride_iff). The converse is built with constant gains (tubeSim), which make absorption vacuous, so this closing notion measures no contraction. A path closing along the orbit gives the tube at its margin radius, with every premise asked only on the orbit (PathLaxSim.certifiesAt_tube). For a unit-stride lax simulation whose macro transitions agree with stepQ, a fine step s → s′ from s in its epoch has restart defect at most α 0 + ε (LaxSim.unit_restart_defect, via LaxSim.unit_step). Along the reach of a unit closing at Δ, that defect is at most Δ (LaxSim.UnitCertifiesAt.restart_defect). On SwitchedDrainWitness, for member true and the held fine step swapQ (whose square is the macro there), stride two certifies and no unit-stride lax simulation onto a process stepping by swapQ closes in the sense of UnitCertifiesAt at any radius with any epochs and gains (swap_unit_never_closes, stride_needed_for_swap_step): in the lax class a coarser stride is needed for that step; with the identity as the fine step the unit stride closes (narrow_unit_certifies). A unit-stride lax simulation onto a deterministic step, with the start in its fine epoch at 0 and absorbing Δ, keeps the reading tube at radius Δ from every reached state (LaxSim.restart_tube), so every restart defect along the reach is a radius the closing's margin must hold (LaxSim.UnitCertifiesAt.restart_margin). restart_defect calls restart_tube on a one-step course, and swap_unit_never_closes calls restart_margin. At every strict schedule σ a lax closing onto any relational macro exists iff some monotone α, β, slacks ε, η and radius Δ satisfy r ≤ β r for all r and α Δ + ε ≤ Δ, there is a restart-closed family containing every reached block-start reading, and the guard holds within β Δ + η of every macro state reachable from the initial reading (laxCertifies_iff_blockRestartClosed). Such a family exists iff the greatest fixed point of BlockRestartOp is restart-closed (blockRestartClosed_gfp_iff). For a total deterministic step the family condition is equivalent to the full-block and shorter-excursion bounds along orbits restarted at reached block readings. With the same gains, slacks and absorption the remaining condition is the initial-orbit margin at β Δ + η (laxCertifies_iff_blockCross). At unit stride a closing exists iff some monotone α, slack ε and radius Δ satisfy α Δ + ε ≤ Δ, the one-step CrossRestart bound and OrbitMargin at Δ (unitCertifiesAt_iff_crossRestart), including when a reached fine state has no successor. For a partial macro whose steps agree with a function, a unit closing can coexist with failure of the function's orbit margin (LiveWitness.live_needed). With the macro free, under the drop distance, a floor of a reading in Nat that the fine process keeps closes at unit stride at radius 0 onto the constant step (LaxSim.floor_unitCertifies). On PhaseWitness, whose reading 40 recurs at two phases with different two-step outcomes, stride two closes onto the held coarse macro stepR (grid_certifies), and PhaseWitness.grid_restart reconstructs its closing from the restarted orbits using boundary radius 0 and orbit margin 1, no unit step whose second iterate agrees with stepR at the start's reading gives a unit lax closing (root_unit_never_closes), nor does any relational unit macro whose two-step traces from 40 end at 41 (root_relational_never_closes, through LaxSim.restart_relational), and the floor step closes at unit stride (stride_needed_for_macro): needed relative to the held coarse macro, not to the process.",
       "declarations": [
         "Becoming.ReadingTube",
         "Becoming.OrbitMargin",
@@ -357,8 +357,6 @@
         "Becoming.CrossRestart",
         "Becoming.LaxSim.crossRestart",
         "Becoming.LaxSim.UnitCertifiesAt.orbitMargin",
-        "Becoming.restartSim",
-        "Becoming.restartSim_certifiesAt",
         "Becoming.unitCertifiesAt_iff_crossRestart",
         "Becoming.LaxSim.floorSim",
         "Becoming.LaxSim.floor_unitCertifies",
@@ -378,7 +376,32 @@
         "Becoming.PhaseWitness.root_unit_never_closes",
         "Becoming.PhaseWitness.root_relational_never_closes",
         "Becoming.PhaseWitness.root_iter_never_closes",
-        "Becoming.PhaseWitness.stride_needed_for_macro"
+        "Becoming.PhaseWitness.stride_needed_for_macro",
+        "Becoming.BlockRestartOp",
+        "Becoming.blockRestartOp_mono",
+        "Becoming.BlockRestartClosed",
+        "Becoming.ReachMargin",
+        "Becoming.LaxSim.blockRestartClosed",
+        "Becoming.LaxSim.UnitCertifiesAt.reachMargin",
+        "Becoming.restartClosedSim",
+        "Becoming.restartClosedSim_certifies",
+        "Becoming.laxCertifies_iff_blockRestartClosed",
+        "Becoming.blockRestartClosed_gfp_iff",
+        "Becoming.BlockCross",
+        "Becoming.BlockRestartClosed.orbit",
+        "Becoming.BlockRestartClosed.blockCross",
+        "Becoming.blockOrbits",
+        "Becoming.BlockCross.blockRestartClosed",
+        "Becoming.blockCross_iff_blockRestartClosed",
+        "Becoming.reachMargin_detProcess_iff",
+        "Becoming.LaxSim.blockCross",
+        "Becoming.laxCertifies_iff_blockCross",
+        "Becoming.BlockCross.crossRestart_id",
+        "Becoming.CrossRestart.blockCross_id",
+        "Becoming.unitCertifiesAt_iff_certifies",
+        "Becoming.LiveWitness.P",
+        "Becoming.LiveWitness.live_needed",
+        "Becoming.PhaseWitness.grid_restart"
       ]
     }
   ],
@@ -429,7 +452,7 @@
       "kind": "scope"
     },
     {
-      "en": "LaxSim.coarsen_certifiesAt_iff is about this coarsening of a unit-stride source with a deterministic, live macro step at a fixed radius; it says nothing about simulations given directly at a coarser stride. Whether a coarser stride is ever needed for one process and one guard, with the epochs and gains free, is settled only in two classes: in the class of path closings along the iterates of a held step closability does not depend on the stride (iterCertifies_stride_iff, a closing notion that measures no contraction), and in the lax class it is needed for SwitchedDrainWitness's held fine step swapQ (swap_unit_never_closes); at unit stride onto a deterministic step with every reached state live, an iff for lax closings is proved (unitCertifiesAt_iff_crossRestart); the stride-(n+1) lax iff with an excursion gain and an iff for relational unit macros are not proved; that live is necessary is not shown; on SwitchedDrainWitness's member true, with the macro, reading and metric held, it is needed only relative to the epoch domain.",
+      "en": "LaxSim.coarsen_certifiesAt_iff compares a particular coarsening to its unit source at a fixed radius and assumes a live deterministic macro. The every-schedule restart criterion instead quantifies over simulations. Its deterministic block and unit forms use a total macro step. For a partial macro, the reach margin need only cover states reachable by its transitions (LiveWitness.live_needed). A criterion for branching macros stated solely in terms of traces, without quantifying over a restart-closed family or using its greatest fixed point, remains open. The phase witness needs its stride relative to the held coarse macro at the initial reading.",
       "kind": "scope"
     },
     {
@@ -447,10 +470,10 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Core run receipt 20261129T151032.225585Z (becoming-verification.json, status passed, 483 modules) binds the five cited Lean sources by hash: MultiScaleViability (82 declarations, 41 theorems), MultiScaleTowerBridge (20, 11), Tower (9, 6), LaxChain (12, 8) and LaxChainWitness (91, 57), every declaration with an empty axiom report."
+    "en": "The retained core receipt for run 20261129T151032.225585Z (verification.json, status passed, 483 modules) records the historical versions of these five Lean sources by hash: MultiScaleViability (82 declarations, 41 theorems), MultiScaleTowerBridge (20, 11), Tower (9, 6), LaxChain (12, 8) and LaxChainWitness (91, 57), every declaration with an empty axiom report. The joined scratch build checks StrideTube (87 declarations, 63 theorems) with empty axiom reports. Its environment audit found no axiom dependencies among the module’s constants."
   },
   "next_delta": {
-    "en": "The stride-(n+1) lax iff with an excursion gain; an iff for relational unit macros; vertical composition with a lower path simulation by path transport; real or stochastic contraction bounds in a Mathlib periphery module."
+    "en": "Determine whether lax closability is monotone in the stride. Test independence of the block excursion bound and seek a trace criterion for branching macros. For vertical composition with a lower path simulation, find a transport premise and a witness beyond coarsening a composite."
   },
   "correspondence": {
     "en": "Reading: coarse oversight need not satisfy exact state lumping so long as block boundaries track a contractive macro model within slack Δ and inter-sample excursion stays inside the margin β Δ + η."
@@ -667,8 +690,6 @@
         "Becoming.traces_of_live",
         "Becoming.LaxSim.crossRestart",
         "Becoming.LaxSim.UnitCertifiesAt.orbitMargin",
-        "Becoming.restartSim",
-        "Becoming.restartSim_certifiesAt",
         "Becoming.unitCertifiesAt_iff_crossRestart",
         "Becoming.LaxSim.floorSim",
         "Becoming.LaxSim.floor_unitCertifies",
@@ -698,7 +719,32 @@
         "Becoming.PhaseWitness.root_relational_never_closes",
         "Becoming.PhaseWitness.cyc_reach",
         "Becoming.PhaseWitness.root_iter_never_closes",
-        "Becoming.PhaseWitness.stride_needed_for_macro"
+        "Becoming.PhaseWitness.stride_needed_for_macro",
+        "Becoming.BlockRestartOp",
+        "Becoming.blockRestartOp_mono",
+        "Becoming.BlockRestartClosed",
+        "Becoming.ReachMargin",
+        "Becoming.LaxSim.blockRestartClosed",
+        "Becoming.LaxSim.UnitCertifiesAt.reachMargin",
+        "Becoming.restartClosedSim",
+        "Becoming.restartClosedSim_certifies",
+        "Becoming.laxCertifies_iff_blockRestartClosed",
+        "Becoming.blockRestartClosed_gfp_iff",
+        "Becoming.BlockCross",
+        "Becoming.BlockRestartClosed.orbit",
+        "Becoming.BlockRestartClosed.blockCross",
+        "Becoming.blockOrbits",
+        "Becoming.BlockCross.blockRestartClosed",
+        "Becoming.blockCross_iff_blockRestartClosed",
+        "Becoming.reachMargin_detProcess_iff",
+        "Becoming.LaxSim.blockCross",
+        "Becoming.laxCertifies_iff_blockCross",
+        "Becoming.BlockCross.crossRestart_id",
+        "Becoming.CrossRestart.blockCross_id",
+        "Becoming.unitCertifiesAt_iff_certifies",
+        "Becoming.LiveWitness.P",
+        "Becoming.LiveWitness.live_needed",
+        "Becoming.PhaseWitness.grid_restart"
       ],
       "sha256": "9aa1a086833af61b7581c857729766d8ac55ad9d8ad9c639936851af58791da4"
     },
@@ -1059,6 +1105,9 @@
     },
     {
       "en": "1 December 2026 (row CL4): the restart tube and the unit lax iff (unitCertifiesAt_iff_crossRestart) in StrideTube, with a phase witness where a held coarse macro needs the stride while the process closes onto a floor; a lax causal abstraction restricted to a menu, and a stride-2 instance whose macros depend on the intervention. AI-written."
+    },
+    {
+      "en": "1 December 2026 (row CL5): restart closure characterizes lax closings at every strict schedule. The total deterministic case gives the block cross bounds and the unit iff without fine liveness. A partial macro separates reach and orbit margins, and restarted block orbits reconstruct the phase closing. AI-written."
     }
   ]
 }
