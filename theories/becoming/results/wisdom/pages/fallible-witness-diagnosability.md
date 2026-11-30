@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 1 | 0 | 0 | 2 | 0 | 0 of 2 |
+| 3 | 3 | 1 | 2 | 0 | 0 | 3 | 0 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -27,4 +27,11 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   U’mista Cultural Centre, The History of the Potlatch Collection, “Potlatch: a strict law bids us to dance,” opening paragraphs on guests witnessing a change and receiving presents., contemporary account of 20th-century and continuing history; withheld (copyright), U’mista Cultural Centre, English web edition; saying `s-indigenous-umista-potlatch-witness`, independent line 656
   - **divergence**: The public witness to a name, marriage or change of office. — The formal test distinguishes incompatible reports under given fault sets. U’mista explains who bears responsibility for remembering a change and why they receive gifts. (read by WT-indigenous-african (Codex astra ultra))
+  - not read by a second reader
+
+#### philosophy/human-solutions-museum
+
+- <span lang="eng-Latn">how does a large polity get accurate information upward under adversarial incentives?</span>  
+  theories/human-solutions-museum/README.md, The older question underneath; Claims 12-14 · crosswalk cx-hsm-information-upward, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-hsm-information-upward`, independent line 128
+  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): How a large polity gets accurate information upward under adverse incentives. — The question as asked of actual polities; a recipient's false belief and the intention to cause one, which the account does not represent; what makes reports accurate under those incentives; how an institution revises its reading, which 03 lists as open. A bound on what any reader can reach, whatever its honesty; a condition under which witnesses can be told apart at all; and a second order, corruption of audit read as a loop reaching the routes of 明 [AI reading, 02 T7]. Re-read under the defined relations (registry at 2fabada680): The question asks how to get reliable reports to a political recipient despite incentives to mislead, adding an institutional problem beyond the separation of candidate answers by witnesses. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
   - not read by a second reader

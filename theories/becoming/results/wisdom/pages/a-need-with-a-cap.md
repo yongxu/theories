@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 2 | 3 | 0 | 4 | 0 | 0 | 0 of 4 |
+| 11 | 11 | 7 | 10 | 0 | 10 | 4 | 0 | 3 of 14 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -33,6 +33,19 @@ An independent line counts sayings that come from one another (translation, comm
   - **scope**: The example of fitting food and activity, allowing harm from excess as well as deficiency. — A capped need supplies a structural upper limit. Aristotle sets the fitting mean relative to the person and practical judgment. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
 
+### Classical Nahuatl (`nci`)
+
+#### mesoamerican/nahua/florentine-codex
+
+- <span lang="nci-Latn">çan tlanepantla in viloa, in nemoa.</span>  
+  Florentine Codex, Nahua contributors with Bernardino de Sahagún, VI.19, fol. 83v, the mother’s counsel from her elders, completed 1577; cited; saying `s-mesoamerican-florentine-ridge-counsel`, independent line 785
+  - **scope** (read under the wisdom `w-measure`, of which this law is a case): The ridge has a drop on each side. — Walking the middle is counsel addressed to her daughter. Re-read under the defined relations (registry at 2fabada680): Once the drops on either side of the ridge are accounted for, the mother's counsel to her daughter to walk the middle remains. Version 2 re-read: step 4 — Life on the ridge requires staying between its two edges, which carries the admission condition alone. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - relation adopted from the second reader by the link's owner ('Only in the middle does one go, does one live' (abysses on either side) states the record's first point, that a formation is admitted only within its band, as a case of one's course, without the balance law of what opens and closes the band.)
+- <span lang="nci-Latn">çan tlanepantla in viloa, in nemoa.</span>  
+  Florentine Codex, Nahua contributors with Bernardino de Sahagún, VI.19, fol. 83v, the mother’s counsel from her elders, completed 1577; cited; saying `s-mesoamerican-florentine-ridge-counsel`, independent line 785
+  - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): Going and living are possible only along the middle of the ridge. — Walking the middle is counsel addressed to her daughter. Relation scope → divergence at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: 'Only in the middle does one go, does one live' is counsel of measure on a narrow ridge; its passing from the elders is the occasion, and the transmission laws do not carry its content. Version 2 re-read: step 1, rejudged from step 2 at step 4 — Living only on the ridge states admission within a band for one course and leaves out how giving opens or closes its margins; case changed from learned-procedure-transmission, support-passed-on to a-need-with-a-cap. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30; v2 re-read r-wd-v2-2026-11-30 (astra))
+  - second reader reads it as **no-counterpart** (disagree): The words 'only in the middle does one go, does one live' speak of the middle course, not of passing on procedures or support (that the counsel came from the elders lies in the locator, not the text); I searched the transmission and support records and found none holding it, and a-need-with-a-cap speaks to its matter (a formation admitted only within its band).
+
 ### Sanskrit (`san`)
 
 #### indian/ayurveda/susruta
@@ -45,4 +58,74 @@ prasannātmendriyamanāḥ svastha ity abhidhīyate ||41||</span>
 - <span lang="san-Latn">doṣādīnāṃ tv asamatām anumānena lakṣayet |</span>  
   Suśruta Saṃhitā, Sūtrasthāna 15.37–40, especially 15.39, Layered ancient and early medieval Sanskrit compendium; cited; saying `s-indian-susruta-inferring-imbalance`, independent line 729
   - **scope**: Health and the patient's condition inform judgments of balance. — Suśruta describes what the examiner can infer about imbalance. The formal result takes justified limits and measured exchanges as inputs to its calculation. (read by WT-medicine (Codex astra ultra))
+  - not read by a second reader
+
+### Tamil (`tam`)
+
+#### indian/tamil/kural
+
+- <span lang="tam-Taml">பீலிபெய் சாகாடும் அச்சிறும்</span>  
+  Tiruvaḷḷuvar, Tirukkuṟaḷ, 475, excerpt, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-axle`, independent line 630
+  - rendering (eng, G. U. Pope (1886)): <span lang="eng">the axle snaps in twain</span>
+  - **scope** (read under the wisdom `w-measure`, of which this law is a case): The axle has a finite load limit. — The band and reserve cases let one ask which load the carrier can still bear. Re-read under the defined relations (registry at 2fabada680): The feather load breaks the axle once it exceeds the cap, carrying the upper side of the band alone with no further claim about a minimum load. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **checked** by a second reader
+- <span lang="tam-Taml">பீலிபெய் சாகாடும் அச்சிறும்</span>  
+  Tiruvaḷḷuvar, Tirukkuṟaḷ, 475, excerpt, early first millennium CE, dating disputed; stored, verbatim; saying `s-indian-kural-axle`, independent line 630
+  - rendering (eng, G. U. Pope (1886)): <span lang="eng">the axle snaps in twain</span>
+  - **scope** (read under the wisdom `w-ruin-and-time`, of which this law is a case): An additional small load may cause the loss of the whole cart. — The band and reserve cases let one ask which load the carrier can still bear. Re-read under the defined relations (registry at 2fabada680): Reserve depletion is the wrong law because a-need-with-a-cap captures the upper load limit crossed by a cartful of feathers, which leaves nothing further about how long activity can continue without support. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - not read by a second reader
+
+### Literary Chinese (`lzh`)
+
+#### chinese/confucian/analects
+
+- <span lang="lzh-Hans">过犹不及。</span>  
+  《論語》, 先進 11.16, 師與商, Warring States compilation; stored, verbatim; saying `s-chinese-excess-defect`, independent line 72
+  - **scope** (read under the wisdom `w-measure`, of which this law is a case): Confucius compares two pupils. — Both excess and deficiency miss the fitting measure, just as either wall can be crossed in a bounded band. Re-read under the defined relations (registry at 2fabada680): The two pupils miss the fitting measure on opposite sides, carrying the whole two-sided test in a single comparison with nothing left over. Version 2 re-read: step 1, rejudged from step 2 at step 4 — The two pupils miss the fitting range on opposite sides, without the law’s accounting of what moves a level across a bound; case changed from a-need-with-a-cap, two-sided-regulation-and-late-reading to a-need-with-a-cap. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - not read by a second reader
+
+### Pali (`pli`)
+
+#### buddhist/pali/anguttara
+
+- <span lang="pli-Latn">Yadā pana te, soṇa, vīṇāya tantiyo na accāyatā honti nātisithilā same guṇe patiṭṭhitā, api nu te vīṇā tasmiṁ samaye saravatī vā hoti kammaññā vā”ti? “Evaṁ, bhante”. “Evamevaṁ kho, soṇa, accāraddhavīriyaṁ uddhaccāya saṁvattati, atisithilavīriyaṁ kosajjāya saṁvattati.</span>  
+  Aṅguttara Nikāya · Soṇasutta, AN 6.55 §6.1–7.1, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim through `bilara` at `exact`; saying `s-buddhist-lute-and-effort`, independent line 297
+  - **scope** (read under the wisdom `w-measure`, of which this law is a case): Overstraining and slackening effort lead to restlessness and laziness respectively. — The two walls here concern the cultivation of practice. Re-read under the defined relations (registry at 2fabada680): The strings sound and serve when properly tensioned and effort fails at either extreme, a case carrying the two-sided band's whole point without an additional claim about delayed feedback. Version 2 re-read: step 1, rejudged from step 2 at step 4 — The lute and effort both work within limits on either side, without the balance equation for how a contribution opens or closes the band; case changed from a-need-with-a-cap, two-sided-regulation-and-late-reading to a-need-with-a-cap. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/epicurean
+
+- *the original text is owed*  
+  Epicurus, Principal Doctrines, 15, 4th–3rd century BCE; text owed; saying `s-greek-epicurus-wealth`, independent line 483
+  - rendering (eng, R. D. Hicks): <span lang="eng">wealth of vain fancies</span>
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Natural wealth has a limit, while opinion makes the pursuit indefinite. — Identifying the relevant desire precedes calculating a stopping point. Re-read under the defined relations (registry at 2fabada680): With the text absent, Principal Doctrines 15 gives natural wealth a limit but makes opinion the source of an unlimited pursuit, an explanation beyond the bounded benefit in the intake law. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Epicurus distinguishes wealth sufficient for natural needs from the unbounded demands produced by opinion, an explanation of desire beyond a bound on what suffices; case changed from stopping-at-a-peak-of-intake to a-need-with-a-cap. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - not read by a second reader
+
+#### greek/medicine/hippocratic
+
+- *the original text is owed*  
+  On Ancient Medicine, §9, measuring appropriate nourishment, Late 5th–early 4th century BCE; text owed; saying `s-greek-ancient-medicine-bodily-measure`, independent line 743
+  - rendering (eng, Francis Adams (1849)): <span lang="eng">unless it be the sensation of the body</span>
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Both underfeeding and overfeeding can harm. — The author looks to the patient’s bodily experience to judge the amount. Re-read under the defined relations (registry at 2fabada680): With the text absent, On Ancient Medicine §9 locates the measure of nourishment in the patient's bodily experience, a practical criterion left over after allowing for harm on either side. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **checked** by a second reader
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Nicomachean Ethics, II.6, 1106a–1107a, 4th century BCE; text owed; saying `s-greek-aristotle-mean`, independent line 452
+  - rendering (eng, W. D. Ross): <span lang="eng">the mean relative to us</span>
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): The same ration can be too small for Milo and too large for a novice. — The recipient helps determine both bounds. Re-read under the defined relations (registry at 2fabada680): With the text absent, Nicomachean Ethics II.6, 1106a–1107a, makes the mean relative to the agent and determined by reason in virtuous choice, beyond the example of a ration missing either bound. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **checked** by a second reader
+
+### English (`eng`)
+
+#### economics/growth
+
+- <span lang="eng-Latn">more is always better</span>  
+  Civilization at the Brink of Collapse, Challenging the Myths That Blind Us, paragraph beginning “Finally”, line 29. The author reports and criticizes this assumption., 2025 project corpus; stored, verbatim; saying `s-economics-more-always-better`, independent line 34
+  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): The preference for more consumption ranks a larger intake above a smaller one. Measure.flank_least examines what an order rising with an intake proxy selects, and Flow.fitsBand_iff_within_margins_at considers how much a capped need can accept. — The essay reports a value ranking that a chooser can hold throughout the feasible range. The account asks how the condition served by consumption changes with intake. On the rising side of a strict peak, a larger intake improves the grade. On a finite intake grid where the condition grade peaks strictly at m and the proxy rises strictly from m to the bound B, every optimum of an order rising with the proxy takes the least eligible grade on that flank. With m<B there are strictly better grades on the flank. For a capped need in a balanced flow, a gift beyond the upper margin lies outside the band. (read by astra (row WD))
   - not read by a second reader

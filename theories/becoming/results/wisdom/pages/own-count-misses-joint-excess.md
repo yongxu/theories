@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 2 | 1 | 2 | 1 | 2 | 0 | 0 | 0 of 3 |
+| 4 | 3 | 2 | 3 | 1 | 2 | 1 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -34,4 +34,15 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lat-Latn">salva rerum substantia</span>  
   Justinian, Institutes, II.4 pr., 533 CE; stored, verbatim; saying `s-roman-justinian-usufruct`, independent line 540
   - **scope**: The holder’s duty to preserve the substance of the thing used. — The theorem supplies an accounting condition under which a stock does not fall. The legal definition fixes a right and an obligation. (read by WT-greek-roman (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### English (`eng`)
+
+#### ai-alignment/selection-on-cognition
+
+- <span lang="eng">自利 against 自私</span>  
+  theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing, first paragraph; claim 132 · crosswalk cx-asc-self-interest-selfishness, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-self-interest-selfishness`, independent line 48
+  - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): 自利 against 自私: collectively selfish, individually self-interested. — The distinction itself, 自利 against 自私: a moral-economic line with a value stance attached, which no live text draws. Also 'correction-time' as a substrate, and selfishness along the time axis. A far-sighted optimizer as a counterexample to the self-interest pole; a tie between two optima, one keeping a dependent, one breaking it. Re-read under the defined relations (registry at 2fabada680): The distinction between self-interest and selfishness evaluates whether pursuit of an advantage consumes the shared conditions for enjoying it, an assessment beyond an optimum of the supplied draw order. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Individually sustainable choices can together consume the conditions for continuing, and the saying judges this collective effect selfish; case changed from horizon-optima-hold-the-greatest-renewal to own-count-misses-joint-excess. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
   - not read by a second reader

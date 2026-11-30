@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 of 1 |
+| 2 | 2 | 2 | 2 | 0 | 1 | 1 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,15 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">其德在人者，死必求其嗣而奉之，故封建非聖人意也，勢也。</span>  
   柳宗元《封建論》, 封建論, opening reconstruction, 全唐文 582, late 8th–early 9th century CE; stored, verbatim; saying `s-chinese-liu-zongyuan-enfeoffment`, independent line 363
   - **scope**: Dispute settlement gives people reasons to seek an adjudicator. — If all arrangements lacking a feature can be improved, every undefeated arrangement in the stated finite range possesses it. Liu adds persistence of allegiance after death as his explanation of heredity. (read by WT-chinese-beyond (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### English (`eng`)
+
+#### ai-alignment/meta-attractor
+
+- <span lang="eng-Latn">shared capability → distributed agency → plural observation, criticism, maintenance and repair</span>  
+  theories/meta-attractor/README.md, The exit, and the constraint; claim 229; open question 23 · crosswalk cx-ma-positive-recursion, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-ma-positive-recursion`, independent line 58
+  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): The positive recursion, as material as the negative. — The loop, its material carriers, and the commons-carrier counterexample to itself; concentration is not capture and related distinctions, as claim 262 states them. The start condition for giving, the premise-conditional case for building shared capacity, and its counterexample: overbuilding that depletes the living basis. Re-read under the defined relations (registry at 2fabada680): Distributed agency, plural criticism and repair are proposed as a path from shared capability back to greater cooperation, a mechanism beyond giving when enough others have given. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The passage calls for building shared capacity and specifies distributed agency, plural criticism and repair as the route by which that capacity should reproduce itself; case changed from thresholds-of-waiting to organizational-formation-from-generative-comparison. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
   - not read by a second reader

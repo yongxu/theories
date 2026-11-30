@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 7 | 5 | 2 | 5 | 3 | 3 | 1 | 0 | 1 of 7 |
+| 13 | 11 | 6 | 11 | 3 | 6 | 4 | 0 | 2 of 13 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -27,6 +27,13 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">知彼知己，百戰不殆</span>  
   孫子兵法, 謀攻第三, conclusion (BI1-S-SZ:23), c. 5th–3rd century BCE, received text; stored, verbatim; saying `s-chinese-sunzi-self-and-other`, independent line 331
   - **scope**: What a second source of information can distinguish. — The chapter values knowledge of both sides. A pooled reading adds a distinction if the observer alone lacks it and someone else registers it. This establishes no guarantee of victory. (read by WT-chinese-beyond (Codex astra ultra))
+  - not read by a second reader
+
+#### chinese/statecraft/remonstrance
+
+- <span lang="lzh-Hant">君之所以明者，兼聽也；其所以暗者，偏信也。</span>  
+  吳兢《貞觀政要》, 卷一·君道，魏徵答太宗, early 8th c. CE, reporting a 7th-century exchange; cited; saying `s-chinese-wei-zheng-wide-hearing`, independent line 89
+  - **scope** (read under the wisdom `w-judging-together`, of which this law is a case): The earlier witness contrasts a ruler’s broad hearing with trust placed on one side. — Rival reports can uncover a fact that remains hidden from a dependent council. Re-read under the defined relations (registry at 2fabada680): Broad hearing can reveal what one-sided trust conceals, carrying the value of a distinct report for a ruler without adding a theory of how many independent reports suffice. Version 2 re-read: step 1, rejudged from step 2 at step 4 — Hearing across the council can reveal a difference missed on one side, without giving the exact criterion for a pooled hearing to distinguish two histories; case changed from a-pool-read-by-its-majority, fallible-witness-diagnosability, reviewers-count-by-independent-causes to what-pooled-coupling-reaches. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
   - not read by a second reader
 
 #### chinese/syncretic/huainanzi
@@ -56,6 +63,25 @@ An independent line counts sayings that come from one another (translation, comm
   - **agreement**: A locally visible difference can reach the joint planning meeting. — The pool gains a possible decision test if villages distinguish two situations the manager alone cannot. The field account identifies who brings and challenges each report. (read by WT-unopened (Codex astra ultra))
   - not read by a second reader
 
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Politics, III.11, 1281a–b, 4th century BCE; text owed; saying `s-greek-aristotle-many-judge`, independent line 445
+  - rendering (eng, Benjamin Jowett): <span lang="eng">a feast to which many contribute</span>
+  - **scope** (read under the wisdom `w-judging-together`, of which this law is a case): Each may contribute a share of practical judgment. — The jury case instead specifies how accuracy changes with independent votes of a given quality. Re-read under the defined relations (registry at 2fabada680): With the text absent, Politics III.11, 1281a–b, gives the many an advantage through the contributions of several judges, carrying the pooling point without specifying an error rate or adding a rule of consultation. Version 2 re-read: step 1, rejudged from step 2 at step 4 — Each diner’s contribution illustrates how the assembled judges can bring together distinctions unavailable to one judge, without giving the limit of pooled discernment; case changed from odd-jury-error, a-pool-read-by-its-majority, fallible-witness-diagnosability to what-pooled-coupling-reaches. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - not read by a second reader
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/wisdom
+
+- <span lang="hbo-Hebr" dir="rtl">צַדִּ֣יק הָרִאשׁ֣וֹן בְּרִיב֑וֹ</span>  
+  Proverbs, 18:17, first millennium BCE (composition and transmission); stored, verbatim; saying `s-abrahamic-prov-hearing`, independent line 197
+  - **scope** (read under the wisdom `w-judging-together`, of which this law is a case): A second party can examine the first account. — The diagnostic value comes from a different line of questioning. Re-read under the defined relations (registry at 2fabada680): The first litigant seems right until the other examines him, which gives one instance of a distinct witness changing what the hearing can distinguish and adds nothing about a duty to hear him. Version 2 re-read: step 1, rejudged from step 2 at step 4 — Cross-examination can disclose a difference the first account concealed, a case of two hearings separating what one hearing alone cannot; case changed from copied-witnesses-change-nothing, fallible-witness-diagnosability to what-pooled-coupling-reaches. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - not read by a second reader
+
 ## Where they diverge from it or read it contrary
 
 ### English (`eng`)
@@ -65,4 +91,31 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">And plurality is not merely something that harmony must accommodate. It is what makes richer forms of harmony possible.</span>  
   THEWAY.md, line 25, 27 November 2026; stored, verbatim; saying `s-lineage-theway-plurality-enables`, independent line 10
   - **divergence**: It is what makes richer forms of harmony possible. — Step 1: the saying speaks to what difference among those who select together makes possible, the law's matter. Step 2: it states part of it: the selections through a pool are one member's exactly when whatever that member couples alike every member couples alike (law 5), so the pool has more than a member exactly where the members do not couple alike; where a list holds exactly the members and each coupling is decided, a pool separates exactly what some member separates (law 3). What remains is 'harmony' and 'richer forms', a notion no law defines and a ranking. Step 3: adds, denies nothing: divergence. First read as no-counterpart (as the first blind reader (Claude Opus, second-read/, version 2) also read it, both searching in the saying's words); then scope against the gathered node; the second independent reader (Claude Opus, second-read-2/, version 3 with step 1 as amended) read divergence, with only this law speaking to it. Taken. Limits the law's neighbours set on the saying: what adds is not being a copy and not failing together, which is independence and not difference of kind (odd-jury-error: independent votes of equal competence lower a majority's error, copies of the first do not; reviewers-count-by-independent-causes), and a pool can do worse than a member (a-pool-read-by-its-majority; arrow-aggregation; pooled models can lose availability in certificates-sound-and-available). (read by Claude (Fable 5.2), 30 Nov 2026; first read under version 2, searched again in the map's own words and re-read under version 3 of row WS's relation definitions (registry.json, e20cf05d58); set as two independent readers read it)
+  - not read by a second reader
+
+### Jewish Babylonian Aramaic (ca. 200-1200 CE) (`tmr`)
+
+#### abrahamic/rabbinic/bavli
+
+- *the original text is owed*  
+  Babylonian Talmud, Eruvin, 13b:11, c. 5th–6th century CE (redaction); text owed; saying `s-abrahamic-eruvin-hillel`, independent line 207
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): By teaching both houses’ words Hillel passes on distinctions available from either house. The pool retains a distinction supplied by either member, including one the first member alone misses. — The narrative gives this conduct a role in the authority of their ruling. Re-read under the defined relations (registry at 2fabada680): With the text absent, Eruvin 13b:11 makes teaching the other house's view before one's own a mark of the school entitled to rule, beyond faithful transmission of either teaching. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Hillel’s school passes on its rivals’ teaching as well as its own and is said to merit authority through the humility shown in teaching the rivals first; case changed from learned-procedure-transmission, organizational-rule-inheritance to learned-procedure-transmission. Round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), taken: divergence → no-counterpart; law ['learned-procedure-transmission'] → []. Its reason: The passage (13b:11, read from the stored Hebrew) says Beit Hillel merited the ruling because they were humble and taught Beit Shammai's words with and before their own; the named law concerns reconstruction of learned networks through performance, and no law found speaks to humility or inclusion of a rival view as the ground of which reading becomes the rule (searched learned-procedure-transmission, transmission-is-inheritance-and-need, a-goal-along-a-lineage, historical-source-binding, a-pool-read-by-its-majority, taking-what-most-hold, what-pooled-coupling-reaches, a-code-formed-between-formations, a-reading-against-the-share-does-not-ratchet, readers-drawn-from-the-selected, non-possessive-generative-coupling-and-love-field). Amended step 1: Searched for humility, teaching a rival first, dissent, pooled readings, difference and reconstruction. The Hebrew of Eruvin 13b:11 explicitly describes rehearsing both teachings. What-pooled-coupling-reaches gives the condition under which adding the second account lets a hearer distinguish more. The passage also puts Shammai first and gives humility and this practice as reasons Hillel merited the ruling. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); round-3 blind reader r-ws-second-reader-round-3-2026-11-30; amended step-1 re-read (astra))
+  - second reader reads it as **no-counterpart** (disagree): The passage (13b:11, read from the stored Hebrew) says Beit Hillel merited the ruling because they were humble and taught Beit Shammai's words with and before their own; the named law concerns reconstruction of learned networks through performance, and no law found speaks to humility or inclusion of a rival view as the ground of which reading becomes the rule (searched learned-procedure-transmission, transmission-is-inheritance-and-need, a-goal-along-a-lineage, historical-source-binding, a-pool-read-by-its-majority, taking-what-most-hold, what-pooled-coupling-reaches, a-code-formed-between-formations, a-reading-against-the-share-does-not-ratchet, readers-drawn-from-the-selected, non-possessive-generative-coupling-and-love-field).
+
+### Literary Chinese (`lzh`)
+
+#### chinese/military/wuzi
+
+- <span lang="lzh-Hant">今寡人不才而群臣莫及者，楚國其殆矣。</span>  
+  吳子, 圖國第一, Wu Qi recounting King Zhuang’s reply (BI1-S-WZ:11), Warring States, c. 4th–3rd century BCE; stored, verbatim; saying `s-chinese-wuzi-unrivalled-ruler`, independent line 333
+  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): The absence of a better answer troubles the king. — A council adds information only where someone can contribute a distinguishable report. Re-read under the defined relations (registry at 2fabada680): The king takes his courtiers' inability to surpass his own poor counsel as a sign that Chu is in danger, a political diagnosis beyond the informational limit of repeating a first reader. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The king takes a council that contributes no better judgment than his own as a sign of danger to Chu, a political diagnosis beyond the limits of its pooled information; case changed from fallible-witness-diagnosability, a-cascade-at-the-histories-reached, readers-reading-readers to what-pooled-coupling-reaches. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - **checked** by a second reader
+
+### Sanskrit (`san`)
+
+#### indian/artha/statecraft
+
+- <span lang="san-Latn">deśa.kāla.kārya.vaśena tv ekena saha dvābhyām eko vā yathā.sāmarthyaṃ mantrayeta</span>  
+  Kauṭilya, Arthaśāstra, 1.15.32–41, qualification in 1.15.41, late first millennium BCE–early first millennium CE, composite; cited; saying `s-indian-kautilya-council`, independent line 626
+  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): Deliberating alone, with one adviser or with two changes whose information the king can draw on. The counsel makes the choice turn on place, time, task and capacity. — The error bound assumes a specified pattern of competence and dependence. Re-read under the defined relations (registry at 2fabada680): The instruction to choose one adviser, two or none according to place, time, task and ability adds a rule for assembling counsel beyond the conditions for an informative jury. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Choosing the number of advisers by place, time, task and capacity adds a rule of consultation to the question of what additional judges contribute; case changed from odd-jury-error, fallible-witness-diagnosability, reviewers-count-by-independent-causes to odd-jury-error. Version 3 re-read: step 1, The king chooses whose counsel to draw on according to the task, a prescription about the pool of available readings that requires neither binary votes nor a majority; law odd-jury-error → what-pooled-coupling-reaches. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v3 re-read r-wd-v3-2026-11-30 (astra))
   - not read by a second reader

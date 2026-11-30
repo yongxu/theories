@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 1 | 3 | 0 | 0 | 0 | 0 of 3 |
+| 4 | 4 | 2 | 2 | 3 | 0 | 1 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -32,3 +32,15 @@ An independent line counts sayings that come from one another (translation, comm
   Dharmakīrti, Nyāyabindu, II.12, c. 7th century CE; cited; saying `s-buddhist-unseen-pot`, independent line 321
   - **agreement**: The absence of a pot where it would have been seen. — Dharmakīrti supplies a test of detectability. In the theorem the claim of presence is excluded exactly when it fails in every observationally compatible history. (read by WT-buddhist (Codex astra ultra))
   - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Standard Arabic (`arb`)
+
+#### abrahamic/islamic/sufi
+
+- *the original text is owed*  
+  Al-Ghazālī, al-Munqidh min al-ḍalāl, Sufism, p. 42, early 12th century CE; text owed; saying `s-abrahamic-ghazali-renunciation`, independent line 246
+  - rendering (eng, Claud Field): <span lang="eng">and practising renouncement</span>
+  - **divergence** (read under the wisdom `dt-practical-wisdom`, of which this law is a case): Read in its sentence (Field, p. 42): 'there is a considerable difference between knowing renouncement, comprehending its conditions and causes, and practising renouncement and detachment from the things of this world'; what he lacked 'belonged to the domain, not of instruction, but of ecstasy and initiation', after the doctor who knows drunkenness and the drunk who is in it. Swept in the map's own words: that knowing a thing by its description and by being in it differ is the matter of testing-within-couplings, under its own premises: a claim about level histories is excluded at a step only where no history meeting it is alike with the actual one through the formation's couplings (law 2), and in the witness Clearing the dweller excludes at the third step a claim the clearer's couplings exclude at no step (law 9). Step 2: the sentence states part of it, that instruction and practice let different things be told apart, and adds a practice (renunciation and detachment) and a further claim (Sufism consists in experiences). Step 3: adds, denies nothing: divergence. Earlier no-counterpart, read from the fragment alone. Re-worded on 30 Nov to the record's own premises; relation unchanged. (read by Claude (row DT), 30 Nov 2026, swept in the map's own words under version 3's amended step 1 (registry.json, e20cf05d5))
+  - second reader reads it as **no-counterpart** (disagree): Practising renunciation names a practice of the Sufi path and says nothing of when one rule acting through a reading serves every case or how to act where it fails, so it does not speak to this law's matter; a law on letting go might sit nearer, but I know none in the stock that states renunciation itself.

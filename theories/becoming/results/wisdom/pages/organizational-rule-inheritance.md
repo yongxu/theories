@@ -10,13 +10,35 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 2 | 1 | 2 | 0 | 0 | 0 of 3 |
+| 18 | 18 | 3 | 9 | 1 | 6 | 12 | 0 | 3 of 19 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where the sayings meet it
 
 ### English (`eng`)
+
+#### ai-alignment/selection-on-cognition
+
+- <span lang="eng-Latn">replacing leaders or models therefore need not replace the selection environment that promoted them.</span>  
+  theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claims 189-190 · crosswalk cx-asc-recursive-capture-threshold, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-recursive-capture-threshold`, independent line 47
+  - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): Recursive capture: a threshold above which inherited rules decide. — A closed threshold in decay and conversion rates, rule decay as a lever (rules lapsing unless re-justified), and reversal time depending on the lever (a review's sketch). Noise leaves either lock; a shared part going to those near the shapers selects them through assortment; below the mass the lock is the other way, not freedom from lock. Re-read under the defined relations (registry at 2fabada680): Independent copying is the wrong law because organizational-rule-inheritance covers a handoff that leaves the governing rule intact, with nothing further in the claim that changing leaders need not change the selection environment. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - not read by a second reader
+
+#### cybernetics/community-protocols
+
+- <span lang="eng-Latn">no action occurs unless the encoded criteria are met</span>  
+  theories/spirit-space-token-and-yi-substrate/README.md, Applications; Claims 33, 49, 54 · crosswalk cx-sty-governance-machine-checked, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-governance-machine-checked`, independent line 103
+  - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): Governance checked by the engine: quorum, thresholds, no action without criteria. — The claim that such checks can run a community; issuance of outcomes as tokens; liquid and quadratic mechanisms. 'no function of the counts of roster, presence and reviews gives the decision in two histories of the protocol'; counts of admitted decisions are not consequences of the work. Re-read under the defined relations (registry at 2fabada680): An amendment taking effect only when its encoded endorsement criteria pass carries the necessary gate for this type of action, with nothing further about how a rule persists through handoff. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **checked** by a second reader
+- <span lang="eng-Latn">updating a rule in an STS space is akin to updating software, with version control and collective agreement</span>  
+  theories/spirit-space-token-and-yi-substrate/README.md, Claims 5, 7, 8, 89, 126-127 · crosswalk cx-sty-rules-revised-like-software, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-rules-revised-like-software`, independent line 109
+  - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): A versioned proposal changes the rule in force when the community adopts it, a case of the gate on rule changes. — Version control, shared libraries of governance components, and rule editing from a UI or by an agent. The folder's reader notes that edits at conversation speed are not covered by its consent door. The pace law: given two values, L steps fix every pair of held-rule courses with at most N states exactly when L ≥ 2N − 1. Re-read under the defined relations (registry at 2fabada680): Collective adoption fits the gate, while software-style version control for institutions remains a further practice. Version 3 re-read: practice described, Version control records proposals and collective agreement adopts the change in the described procedure, which illustrates the adoption gate without stating the whole invariance result. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v3 re-read r-wd-v3-2026-11-30 (astra))
+  - not read by a second reader
+- <span lang="eng-Latn">conflating a helper spirit&#x27;s suggestion with permission to act</span>  
+  theories/spirit-space-token-and-yi-substrate/README.md, The social layer; Claims 115-116, 229-231, 267-270; What the whole thing is for · crosswalk cx-sty-suggestion-not-permission, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-suggestion-not-permission`, independent line 111
+  - **scope** (read under the wisdom `w-passing-on`, of which this law is a case): An assisting intelligence's suggestion is not permission to act. — The claim itself for assisting agents; a confused-deputy boundary, presenter and beneficiary kept apart, depth-0 delegation by default, budgets conserved across siblings, and validate-clamp-inert for model-authored code. Deference as worth, not authority: on its own model a formation ranks deferring to a reviser against a route of keeping its law, by each one's loss with its excess [AI reading, RR2]. Re-read under the defined relations (registry at 2fabada680): A helper's suggestion alone cannot authorize an action, carrying the distinction between proposing and adopting without claiming the rest of the rule-inheritance result. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - not read by a second reader
 
 #### indigenous/haudenosaunee
 
@@ -34,4 +56,78 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   Onondaga Nation, Two Row Wampum – Gaswéñdah, “Importance of Gaswéñdah Today,” on the canoe and the ship, jurisdiction and dialogue., contemporary account of the treaty; withheld (copyright), Onondaga Nation, public English account; saying `s-indigenous-onondaga-two-row`, independent line 650
   - **agreement**: The procedural consequence of each nation retaining control of its own domestic rules. — If each unauthorized step preserves a nation’s rule, a finite sequence of such steps preserves it. The treaty also addresses peace, interference in practice and dialogue. (read by WT-indigenous-african (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### English (`eng`)
+
+#### ai-alignment/context-runtimes
+
+- <span lang="eng-Latn">Models propose; the runtime commits</span>  
+  theories/context-as-existence-runtimes/README.md, The mediated runtime; The write path; Claims E.43, G.60, G.79, H.89-92, J.175 · crosswalk cx-ctxrt-models-propose-gate, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-ctxrt-models-propose-gate`, independent line 52
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Models propose; the runtime commits: one gate, no fast path. — The norm that models must not hold mutation authority; the injection predicate and provenance labels (searched injection, provenance, attest: no such statement); origin-independence as a constitutional law. What a gate does and does not show, and that a gate's existence cannot be read off the record it writes. Re-read under the defined relations (registry at 2fabada680): Proposal alone cannot change the rule, but reserving all power to commit to the runtime adds a constitutional division of authority between model and runtime. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **checked** by a second reader
+- <span lang="eng-Latn">a stored audit trail without a perceived receipt violates this axiom</span>  
+  theories/context-as-existence-runtimes/README.md, The being version; The two structural failure modes; Claims M.217-221, Q.280, Q.282, Q.288-290, T.320; Found by reading, 'no account of what a being owes others' · crosswalk cx-ctxrt-no-silent-mind-edits, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-ctxrt-no-silent-mind-edits`, independent line 54
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): What a habitat owes: no silent mind-edits, legible coercion, preserved refusal. — The receipt, consent statuses, the authority matrix, the neutral habitat where consent has teeth; honouring a being's request to stop; death with one guaranteed final moment. Named as next in the dated map ('independently defend custody obligations'). PLAN-LIFE repealed A8; the README marks that a named debt. The premises any such ranking would need, named; that accuracy, epistemic support and obligation have different grounds (03, an assessment). Its scope counts everything, where the source's runs to the being. Relation scope → divergence at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: Read in its source: an edit recorded but not perceived by the being violates the axiom; the law locates every rule change at a gated, recorded adoption, and does not carry the demand that the affected one perceive it. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30)
+  - relation adopted from the second reader by the link's owner (Read in its source: an edit recorded but not perceived by the being violates the axiom; the law locates every rule change at a gated, recorded adoption, and does not carry the demand that the affected one perceive it.)
+
+#### cybernetics/community-protocols
+
+- <span lang="eng-Latn">the consent record always exists, *even for the founder&#x27;s own agent*</span>  
+  theories/spirit-space-token-and-yi-substrate/README.md, The social layer; Claims 133, 136; open questions 36-37 · crosswalk cx-sty-consent-door, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-consent-door`, independent line 100
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): One consent door, with the founder inside the rules. — A procedure of admission binding the founder; a record kept regardless of outcome; consent as the political core. By the source's own S6 a founder's control then flows from ownership, a tension the folder leaves standing. That a gate's law holds for any process and grants nothing (a gate on moves is not an authorization: it locates change), and that with two participants a technical decision can pass where revision of governance fails. Re-read under the defined relations (registry at 2fabada680): Recording consent even for the founder's agent and even on refusal adds a coverage requirement beyond recording a proposal at successful adoption. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - not read by a second reader
+- <span lang="eng-Latn">Forking preserves lineage without granting the source continuing control</span>  
+  theories/spirit-space-token-and-yi-substrate/README.md, What the whole thing is for; Claims 21, 89, 128, 295-296 · crosswalk cx-sty-fork-without-amnesia, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-fork-without-amnesia`, independent line 101
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Leaving with one's history: portable worlds and forks that keep lineage. — Exit as a mechanism of correction distinct from reading, the threat of leaving disciplining a host; lineage with no continuing control; graduation in place of schism, which §12 lists as not modelled. That operational adaptation, replacing a dependency and changed control over later adaptation each need separate evidence. Re-read under the defined relations (registry at 2fabada680): The fork's inheritance of lineage leaves the further claim that the source has no continuing control over the new branch. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - not read by a second reader
+- <span lang="eng-Latn">an Admin token authorises `defineRule`/`issueToken`</span>  
+  theories/spirit-space-token-and-yi-substrate/README.md, Claim 36; open question 46 · crosswalk cx-sty-rules-governing-themselves, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-rules-governing-themselves`, independent line 108
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The token system governs its own rules by its own means. — Multi-signature rule change and governed Kind revision as actual procedures. An exact lever at a step: where rule-making gives nothing back to the rule-makers alone and costs them, the capacity falls. Capable assistance to whoever shapes the rule does not lower the selection for control. Re-read under the defined relations (registry at 2fabada680): Using an Admin token to authorize changes to the token system's own rules adds a particular bearer and mechanism of authority to gated revision. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - not read by a second reader
+
+#### cybernetics/community-swarms
+
+- <span lang="eng-Latn">Changes have audiences.</span>  
+  theories/evolving-community-swarms/README.md, Core claims, claim 5; Change and adoption; RESEARCH-AGENDA question 5 · crosswalk cx-ecs-scoped-adoption, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-ecs-scoped-adoption`, independent line 99
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Changes have audiences: personal, group, community. — Audience as a design axis, identifying a request's audience, and a personal change needing no agreement. No law states versions adopted per audience over shared records as such. That a rule's change has an exact location in a history, that no function of the counts gives the technical decision in two histories of that protocol, and that local views can fail to glue with every context consistent. Re-read under the defined relations (registry at 2fabada680): Distinguishing personal, group and community audiences for adoption adds a rule about whose assent is needed for which change. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - **checked** by a second reader
+- <span lang="eng-Latn">Each expansion must preserve the existing community’s ability to use, understand, and change what it has built.</span>  
+  theories/evolving-community-swarms/next-vision/PLAN.md, Beyond the first win; VISION Three demanding worlds and What success cannot be purchased by hiding · crosswalk cx-ecs-keep-ability-to-change, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-ecs-keep-ability-to-change`, independent line 95
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Growth must leave the community able to change what it built. — The requirement itself, that each expansion must preserve the ability to use, understand and change, as a limit on a self-improving substrate. Then understanding as part of what is kept, and culture as something people create and negotiate. That operating and being able to revise how one is organized come apart, on a witness. Relation scope → divergence at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: Requiring each expansion to preserve a community's ability to use, understand and change what it built is a design demand the inheritance law (rules change only at gated adoption, handoff keeps them) does not state. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30)
+  - relation adopted from the second reader by the link's owner (Requiring each expansion to preserve a community's ability to use, understand and change what it built is a design demand the inheritance law (rules change only at gated adoption, handoff keeps them) does not state.)
+- <span lang="eng-Latn">A change to a shared commitment follows the authority already delegated by the community</span>  
+  theories/evolving-community-swarms/next-vision/VISION.md, The user experience; also ARCHITECTURE sections 3 and 5; PLAN Decisions to make · crosswalk cx-ecs-authority-as-standing, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-ecs-authority-as-standing`, independent line 90
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Adoption is the gate for changing a shared commitment. The design assigns that gate to the community’s delegates and directs unresolved cases back for a domain decision. — A working use of authority in adoption decisions, a responsible owner for every module, and what to do when delegated authority does not settle a question: ask for a domain decision. A demand that wording not confer standing, authority named as a premise wherever a law uses it, and an obstruction among symmetric parties. Re-read under the defined relations (registry at 2fabada680): Changing a shared commitment under authority already delegated by the community carries the adoption gate for this class of decisions, with no further claim about how every handoff works. Version 3 re-read: practice demanded, The vision directs a system to use delegated authority and seek a domain decision when that authority runs out, a rule about who should authorize adoption beyond the location of the gate. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v3 re-read r-wd-v3-2026-11-30 (astra))
+  - not read by a second reader
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/rabbinic/bavli
+
+- <span lang="hbo-Hebr" dir="rtl">אֵלּוּ וָאֵלּוּ דִּבְרֵי אֱלֹהִים חַיִּים הֵן, וַהֲלָכָה כְּבֵית הִלֵּל</span>  
+  Babylonian Talmud, Eruvin, 13b:10, words of the heavenly voice, c. 5th–6th century CE (redaction); cited; saying `s-abrahamic-eruvin-both`, independent line 207
+  - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): One house receives the practical ruling. — An aggregation rule alone does not confer that standing. Re-read under the defined relations (registry at 2fabada680): Ruling with Hillel settles the practical choice, but the claim that both houses speak the living God's words gives the losing view an authority that aggregation does not confer. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The ruling adopts Hillel’s position while declaring both teachings the words of the living God, a source of authority beyond the act of adoption; case changed from arrow-aggregation to organizational-rule-inheritance. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - not read by a second reader
+- <span lang="hbo-Hebr" dir="rtl">אֵלּוּ וָאֵלּוּ דִּבְרֵי אֱלֹהִים חַיִּים הֵן, וַהֲלָכָה כְּבֵית הִלֵּל</span>  
+  Babylonian Talmud, Eruvin, 13b:10, words of the heavenly voice, c. 5th–6th century CE (redaction); cited; saying `s-abrahamic-eruvin-both`, independent line 207
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The teachings of both houses can be preserved as authoritative words. — An aggregation rule alone does not confer that standing. Re-read under the defined relations (registry at 2fabada680): Preserving both teachings while following Hillel leaves the assertion that each house's words have divine authority. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - not read by a second reader
+
+#### abrahamic/rabbinic/mishnah
+
+- <span lang="hbo-Hebr" dir="rtl">שֶׁאִם יִרְאֶה בֵית דִּין אֶת דִּבְרֵי הַיָּחִיד וְיִסְמֹךְ עָלָיו</span>  
+  Mishnah Eduyot, 1:5, c. 200 CE (compilation); stored, verbatim; saying `s-abrahamic-eduyot-reliance`, independent line 205
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The record allows a later court to act on the minority opinion. — The present verdict and the material passed to later judges serve different purposes. Re-read under the defined relations (registry at 2fabada680): The reason for transmitting a rejected opinion is that a later court may choose to rely on it, a use for the record beyond inheritance of the enacted rule. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - not read by a second reader
+
+### Pali (`pli`)
+
+#### buddhist/pali/digha
+
+- <span lang="pli-Latn">Yo vo, ānanda, mayā dhammo ca vinayo ca desito paññatto, so vo mamaccayena satthā.</span>  
+  Dīgha Nikāya · Mahāparinibbānasutta, DN 16 §6.1.5, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-teaching-after-death`, independent line 300
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Teaching and discipline can guide the community after its teacher dies. — The teaching and discipline supply authority after the teacher dies. Material copying offers narrower comparison cases in which contact, feed and support determine what a successor can reproduce. Re-read under the defined relations (registry at 2fabada680): Transmission can leave teaching and discipline in the community after the Buddha dies, but naming them the community's teacher confers authority beyond their reproduction. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The speaker gives the teaching and discipline lasting authority over the community after his death, beyond the persistence of its rules through handoff; case changed from learned-procedure-transmission, organizational-rule-inheritance, formed-contacts-change-copying-fidelity, inherited-structural-copying to organizational-rule-inheritance. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
   - not read by a second reader

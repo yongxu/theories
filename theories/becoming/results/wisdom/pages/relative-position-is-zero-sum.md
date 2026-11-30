@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 7 | 5 | 2 | 3 | 0 | 7 | 0 | 0 | 0 of 7 |
+| 10 | 7 | 3 | 6 | 0 | 7 | 3 | 0 | 0 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -55,4 +55,31 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   Paul Kiparsky, Reparsing Pāṇini, Article abstract and discussion of the interpretation of Aṣṭādhyāyī 1.4.2, 2026 CE; withheld (copyright), Cracow Indological Studies 28.1, English article; saying `s-science-kiparsky-rule`, independent line 635
   - **scope**: The interpretation of rule priority. — The modern dispute concerns which ordering the grammar supplies, a premise of the mathematical comparison. (read by WT-indian (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Literary Chinese (`lzh`)
+
+#### chinese/confucian/mencian
+
+- <span lang="lzh-Hans">上帝既命，侯于周服。侯服于周，天命靡常。</span>  
+  孟子, 離婁上 4A7, quotation from 文王 (R02:478), 4th–3rd century BCE; stored, verbatim; saying `s-chinese-mengzi-cites-wenwang`, independent line 353
+  - **divergence** (read under the wisdom `w-reversal`, of which this law is a case): 诗: 天命靡常 and 殷鑒不远, holding does not secure, and a predecessor's end as a mirror. — The moral tie of conduct to loss, which no law here carries. 仁不可为众: the capture laws' counts are of readers, a different count, so this neither supports nor conflicts. And, stored and in no fragment, the same claim with a mechanism: 史墨 at 左传 昭公三十二年, 鲁君世从其失，季氏世修其勤，民忘君矣, 社稷无常奉, citing 诗's 高岸为谷, a hold passing by generations of giving, read by those under it; 乐祁 at 昭公二十五年, 无民而能逞其志者，未之有也. That a hold may outlive any loss it does not read; an exact window, in a count model, for when a reading still turns it; that position does not protect where a need goes unmet; and that learning from one occasion needs a projection, which a record alone does not confirm. Re-read under the defined relations (registry at 2fabada680): Mengzi's citation grounds the transfer of Shang allegiance to Zhou in the High God's mandate, and its appeal to benevolent rule survives removal of the bare fact that success can turn. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Shang loses the place Zhou gains, but the verse makes Heaven the giver of political standing, an agency the positional law does not assert; case changed from when-success-spends-its-reserve to relative-position-is-zero-sum. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - second reader reads it as **no-counterpart** (disagree): 'Heaven's mandate is not constant' says rule passed from Shang to Zhou by Heaven's decree and speaks nothing of take, reserve or depletion under capped inflow; I searched for laws on whether a leading position lasts, on lineage, succession and position, and relative-position-is-zero-sum speaks to its matter (those ahead end through their dependence, not their position).
+
+#### chinese/poetry/zhou-odes
+
+- <span lang="lzh-Hant">侯服于周，天命靡常。</span>  
+  詩經, 大雅·文王, stanza 5, Western Zhou, c. 11th–8th century BCE; stored, verbatim through `mediawiki` at `exact`; saying `s-chinese-shijing-wenwang-changing-mandate`, independent line 353
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The heir learns from a change in who holds the mandate. — Succession carries a responsibility whose continuation is conditional. Re-read under the defined relations (registry at 2fabada680): The shift of allegiance to Zhou is attributed to Heaven's changeable mandate, a ground for succession beyond adoption or handoff under a governance rule. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Shang’s loss of standing as Zhou gains it is attributed to Heaven’s changeable mandate, a ground the law about relative position does not supply; case changed from organizational-rule-inheritance to relative-position-is-zero-sum. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - not read by a second reader
+
+### English (`eng`)
+
+#### ai-alignment/selection-on-cognition
+
+- <span lang="eng-Latn">first place in a rubble field</span>  
+  theories/alignment-selection-on-cognition/README.md, Why the 'we' is missing; claim 135; Found by reading, 'Cognitive versus cognition-selected constraint' · crosswalk cx-asc-positional-residual, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-positional-residual`, independent line 46
+  - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): A residual knowledge does not reach: first place in a rubble field. — Armor as the design conclusion, burden-shifting, and positional preference as selected in principals. That with one drawer every profile is perfect: the race needs at least two. Re-read under the defined relations (registry at 2fabada680): Discounting is the wrong law because relative-position-is-zero-sum allows the greatest part to end with the others, while the player adds a preference for winning even in the ruins. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
   - not read by a second reader

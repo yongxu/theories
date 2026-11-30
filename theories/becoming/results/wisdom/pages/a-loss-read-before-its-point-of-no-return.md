@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 3 | 1 | 3 | 3 | 2 | 0 | 0 | 0 of 5 |
+| 7 | 5 | 3 | 5 | 3 | 2 | 3 | 0 | 0 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -45,4 +45,33 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">是故聖人不治已病治未病，不治已亂治未亂，此之謂也。</span>  
   Huangdi neijing, Suwen, Juan 1, ch. 2, closing comparison with government and digging a well, Han through Tang strata, received edition by 762 CE; stored, verbatim; saying `s-chinese-suwen-treat-before-illness`, independent line 711
   - **agreement**: Action before established illness, when a distinguishing sign still leaves a feasible remedy. — The physician attends to what can still be saved. The law puts the first distinguishable signal strictly before the first irrecoverable prefix. (read by WT-medicine (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Literary Chinese (`lzh`)
+
+#### chinese/medicine/neijing
+
+- <span lang="lzh-Hant">是故聖人不治已病治未病，不治已亂治未亂，此之謂也。</span>  
+  Huangdi neijing, Suwen, Juan 1, ch. 2, closing comparison with government and digging a well, Han through Tang strata, received edition by 762 CE; stored, verbatim; saying `s-chinese-suwen-treat-before-illness`, independent line 711
+  - **divergence** (read under the wisdom `w-reversal`, of which this law is a case): The sage treats illness and disorder before they have taken hold. The next comparison asks whether digging a well after becoming thirsty already comes too late. — The threshold and recovery cases specify circumstances in which waiting changes the work required. Re-read under the defined relations (registry at 2fabada680): The sage is directed to treat illness and disorder before they take hold, a duty of prevention beyond the threshold for loss and the conditions of recovery. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The saying prescribes treating illness and disorder before they are established, turning a window for timely action into a medical and political practice; case changed from thresholds-beyond-a-band, supported-renewal-recovery to a-loss-read-before-its-point-of-no-return. Version 3 re-read: practice and purpose, The sage’s practice is justified in the passage by the lateness of acting once illness or disorder is established, which supplies a reason to act early. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v3 re-read r-wd-v3-2026-11-30 (astra))
+  - not read by a second reader
+
+### Mandarin Chinese (`cmn`)
+
+#### ai-alignment/zhishan
+
+- <span lang="cmn-Hans">纠偏必须快于伤害，举证责任在加速的一方</span>  
+  theories/zhishan-intelligence-must-be-good/README.md, From prohibition to mechanism; claims 67, 102, 193, 194, 201 · crosswalk cx-zhishan-pacing-invariant, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-zhishan-pacing-invariant`, independent line 67
+  - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): Correction must be faster than harm; waiting is not neutral. — The burden of proof, role-specific margins and the asymmetry of errors; the source also says irreversibility is not itself the danger (claim 185). A window with an exact edge, and that it can stay open where control is selected. Re-read under the defined relations (registry at 2fabada680): Correction arriving before irreversible damage fits the drawdown window, but assigning the burden of proof to whoever accelerates remains a further obligation. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The window for correction closes at irreversible harm, and the sentence assigns the burden of proof to whoever accelerates; case changed from re-optimizing-above-a-renewal-ends-it to a-loss-read-before-its-point-of-no-return. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
+  - not read by a second reader
+
+### No linguistic content (`zxx`)
+
+#### ai-alignment/selection-on-cognition
+
+- <span lang="zxx-Latn">τ_eval + τ_decide + τ_reverse &lt; T_irreversible</span>  
+  theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claims 188, 196 · crosswalk cx-asc-latency-window, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-latency-window`, independent line 44
+  - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): The source puts evaluation, decision and reversal on one clock. Where the last feasible alternative disappears at the deadline, the selection must first distinguish the threatened loss before then. — The ratio C/A and its finite crossing time; the three latencies as one budget (serial, deterministic clocks, a review notes); uniform speed-up only rescaling; a release schedule shorter than evaluation substituting absence of observed failure for evidence. That a warning itself may be unavailable from what couples in, whatever the speed of correction. Re-read under the defined relations (registry at 2fabada680): A switch must arrive while the need can still be kept, but the strict deadline for three serial delays of evaluation, decision and reversal adds a timing model beyond the drawdown bound. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Correction must precede the loss of the last feasible alternative, and the formula adds that evaluation, decision and reversal take three successive intervals; case changed from re-optimizing-above-a-renewal-ends-it to a-loss-read-before-its-point-of-no-return. Version 3 re-read: step 2, The inequality times completion of the whole correction, adding serial decision and reversal time to the law’s requirement that the first informative reading precede the last feasible alternative. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v3 re-read r-wd-v3-2026-11-30 (astra))
   - not read by a second reader

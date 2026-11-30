@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 2 | 2 | 2 | 2 | 1 | 0 | 0 | 0 of 3 |
+| 4 | 3 | 3 | 3 | 2 | 1 | 1 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -37,3 +37,14 @@ An independent line counts sayings that come from one another (translation, comm
   雜阿含經 (Saṃyuktāgama), T99, Discourse 288, Chinese translation c. 435–443 CE; stored, verbatim; saying `s-buddhist-three-reeds`, independent line 301
   - **agreement**: Removing one or two of the three standing reeds. — Under a positive need for an embodied support at that step, loss travels along dependence. The reed simile supplies the withdrawal and its Buddhist application. (read by WT-buddhist (Codex astra ultra))
   - second reader reads it as **scope** (near): The reeds' mutual support and coextinction instance the law's one-kind reading, in which each relatum is both formation and condition and Dependent is kept, rather than stating the law itself.
+
+## Where they diverge from it or read it contrary
+
+### English (`eng`)
+
+#### cybernetics/community-protocols
+
+- <span lang="eng-Latn">they can generate spirits, or holdings</span>  
+  theories/spirit-space-token-and-yi-substrate/README.md, The actor turn; Claim 87; What was lost, item 2 · crosswalk cx-sty-generators, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-generators`, independent line 102
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The spirit that arises has a producer, a case of arising through another’s contribution. The runtime description further specifies when an input suffices for a spirit or holding to be returned. — A programmable producer as a kind of entity, authored output, and trade among producers. Balance around arising, and that its arising replenishes every family containing it. Re-read under the defined relations (registry at 2fabada680): Bounded inheritance is the wrong law for production because learned-procedure-transmission has a reconstruction that builds successors when its inputs suffice, while the saying gives authors the power to program what kind of entity is produced. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The proposal grants a programmable generator the power to create specified entities, beyond the law that an embodied entity’s arising requires another formation’s contribution; case changed from learned-procedure-transmission to life-as-condition-of-life. Version 3 re-read: step 2, practice described, The generator describes one entity bringing another into being, but also claims that satisfying a programmable input condition suffices to produce the specified output. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v3 re-read r-wd-v3-2026-11-30 (astra))
+  - not read by a second reader

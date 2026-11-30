@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | 6 | 1 | 2 | 1 | 3 | 2 | 0 | 0 of 6 |
+| 8 | 8 | 1 | 4 | 1 | 3 | 4 | 0 | 0 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -53,4 +53,18 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   Kaitiakitanga – mana whenua and the environment, “Whakapapa,” on shared descent, belonging and a duty of care., contemporary account; withheld (copyright), Tiaki Tāmaki Makaurau, public English account from a mana whenua perspective; saying `s-indigenous-tamaki-whakapapa`, independent line 667
   - **divergence**: The authority and duty behind care for waters and lands. — The source grounds responsibility in shared descent. The recovery bound specifies what happens to a measured stock under net renewal. (read by WT-indigenous-african (Codex astra ultra))
+  - not read by a second reader
+
+#### philosophy/selfishness-and-value-frames
+
+- <span lang="eng-Latn">systems whose outputs are other systems&#x27; inputs</span>  
+  theories/selfishness-spiral-and-narrative-value-frames/README.md, The responses; claim 138; Terms; Relations: becoming · crosswalk cx-sspiral-regenerative-interdependence, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-sspiral-regenerative-interdependence`, independent line 144
+  - **divergence** (read under the wisdom `w-reversal`, of which this law is a case): Regenerative interdependence as the replacement pattern. — The design programme (co-ops, Doughnut, commons law), restoration as a goal, and measurement beyond GDP. Three grades of closure, what keeping and what restoring each require, and where, on a listing, self-concern does what C asks. Re-read under the defined relations (registry at 2fabada680): Feeding one system's outputs into another is proposed as the arrangement that restores their capacity to produce, a design for regeneration beyond sufficient net giving along an already supported route. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - not read by a second reader
+
+#### science/ecology/architecture-for-a-living-earth
+
+- <span lang="eng-Latn">Protection and regeneration need different evidence.</span>  
+  theories/architecture-for-a-living-earth/README.md, What would make it regenerative?; RESEARCH-AGENDA.md §4 · crosswalk cx-archearth-protection-and-regeneration, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-science-archearth-protection-and-regeneration`, independent line 150
+  - **divergence** (read under the wisdom `w-reversal`, of which this law is a case): Protection and regeneration need different evidence. — The evidence itself: baselines and comparison areas, avoided harm as a third column; and preservation stated as valuable with no premise named. That recovery depends on a supported route and on history, on these models; and that whether retaining and adding count depends on the significance supplied, the continuation condition counting every continuation's, while ranking the course that adds above is an order's: self-concern's on a finite listing where the condition holds de se, or one a result names. Re-read under the defined relations (registry at 2fabada680): Requiring different evidence for protection and regeneration, including a baseline for ecological improvement, adds a standard of evidence beyond the conditions for actual recovery. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
   - not read by a second reader
