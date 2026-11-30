@@ -260,9 +260,10 @@ theorem «所闭之闭» (R : «际» α) (x : α) : «闭» R («所闭» R x) 
 pulls back along `φ` to a region closed under `R`. Where `φ` takes steps to steps (through
 `«缘在所闭»`) it is the closure's counterpart of `«保之及»`; along the identity it is `«所闭之单调»`. Its
 other calls: a correspondence's closure (`«所闭之对应»`), the feeding closure read with time
-(`withinFeeding_of_upTo`), the closure in time (`WithinTime.withinReach`), chains of shared conditions
-(`WhatLasts.shared_given_join`, `WhatLasts.wholes_shared_needs_join`) and the feeding closure of
-wholes (`Flow.wholes_withinFeeding`, `Flow.wholesNet_withinFeeding`). -/
+(`Flow.withinFeeding_of_upTo`), the closure in time (`Flow.WithinTime.withinReach`,
+`Flow.WithinTimeEither.coupled`), chains of shared conditions (`WhatLasts.shared_given_join`,
+`WhatLasts.wholes_shared_needs_join`) and the feeding closure of wholes
+(`Flow.wholes_withinFeeding`). -/
 theorem «保之所闭» {β : Type v} {R : «际» α} {S : «际» β} (φ : α → β)
     (keeps : ∀ x y, R x y → «所闭» S (φ x) (φ y)) {x y : α} (within : «所闭» R x y) :
     «所闭» S (φ x) (φ y) :=

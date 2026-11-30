@@ -7,7 +7,8 @@ or a law: the module imports only Init, and every module of the core reaches it 
 `Becoming.Frame`.
 
 * **Natural numbers.** Cancellation, subtraction and the order (`add_right_cancel`,
-  `add_sub_of_le`, `le_dest`, `exists_add_of_le`, `sub_eq_zero_of_le`, `add_sub_turn`), products
+  `add_sub_of_le`, `le_dest`, `exists_add_of_le`, `sub_eq_zero_of_le`, `add_sub_turn`; two bookings of
+  one change agreeing where their takes and gives differ alike, `book_iff`), products
   (`mul_assoc_nat`, `mul_turn`, `add_mul_split`) and equality tests (`beq_self`) in the root
   namespace, and the lemmas of `Naturals`.
 * **Truth values, lists and options** (`ListTests`): how `&&`, `||`, `!`, `==`, `all`, `any`,

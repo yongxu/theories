@@ -211,11 +211,14 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   a whole gives to its representative's condition (`wholes_flow_loops_in_time`,
   `wholes_flow_plural_loops_in_time`); under that listing each loop of wholes read off the members is
   a loop of that flow (`WholeLoopInTime.flow`). Which further laws of the members pass to that flow,
-  and under which readings of a whole's need, `Becoming.WholeFlows` states. The members' lasting
-  premises pass to that flow at representatives (`wholes_lasting_premises`); where no formation taking
-  part whose whole is of a listed whole's kind gives, on its representative's stretch, to the
-  representative's condition, every listed whole is fed by a whole of another kind and reached from a
-  loop of wholes changing kind at every link (`wholes_fed_by_other_kinds`, `wholes_kinds_loop`).
+  and under which readings of a whole's need, `Becoming.WholeFlows` states. A member's balance and
+  consumption at a step are its whole's (`wholes_at_member`), so the members' lasting premises pass
+  to that flow at representatives (`wholes_lasting_premises`): over wholes listed without repeats, each
+  holding a representative that consumes a balanced condition beyond its starting stock on its stretch,
+  every formation taking part there in a listed whole, where no formation taking part whose whole is of
+  a listed whole's kind gives to its representative's condition on the stretch, every listed whole is
+  fed by a whole of another kind and reached from a loop of wholes changing kind at every link
+  (`wholes_fed_by_other_kinds`, `wholes_kinds_loop`).
 * **Fed within every window, or unfed.** In a list closed under feeding whose members each require a
   condition at every step of a stretch, where something gives to each member's condition within
   every `w` steps, every member at every step from `w` steps in is fed before by a member giving
@@ -573,6 +576,22 @@ theorem distinct_feeding_loop_has_two_members {c : F}
 
 end Feeding
 
+/-- **A member's balance and consumption at a step are its whole's.** Over wholes listed without repeats
+holding every formation taking part at step `t`, under any reading of a whole's need: where a condition
+balances across the step among the formations, it does among the wholes (`Flow.wholes_balancesOn_iff`);
+where a member of a listed whole requires, takes part in and takes from it, the whole does
+(`grouped_pos_of_mem`). -/
+theorem wholes_at_member {D : Type} [DecidableEq D] {L : Flow F C} {W : Web F C} {q : F → D}
+    {ws : List D} {nd : Nat → D → C → Nat} (distinct : Distinct ws) {t : Nat}
+    (into : ∀ f, f ∈ L.present t → q f ∈ ws) {g : F} {d : D} {c : C} (named : q g = d)
+    (listed : d ∈ ws) (balances : L.BalancesOn W [c] t)
+    (consumes : W.requires t g c ∧ g ∈ L.present t ∧ 0 < L.take t g c) :
+    (L.wholes q ws).BalancesOn (W.wholesWith q nd) [c] t ∧
+      ((W.wholesWith q nd).requires t d c ∧ d ∈ (L.wholes q ws).present t ∧
+        0 < (L.wholes q ws).take t d c) :=
+  ⟨(Flow.wholes_balancesOn_iff distinct into).mpr balances, ⟨g, named, consumes.1⟩, listed,
+    grouped_pos_of_mem (g := fun f => L.take t f c) consumes.2.1 named consumes.2.2⟩
+
 /-! ## Lasting compositions -/
 
 section Lasting
@@ -643,28 +662,25 @@ theorem members_fed_by_others
 
 omit closed in
 /-- **The members' lasting premises pass to the wholes' own flow at representatives.** Over wholes listed
-without repeats that hold every formation taking part, each listed whole `d` holding a member `rep d`:
-on the wholes' flow, under any reading of a whole's need, each listed whole's representative's
-condition balances on its stretch (`Flow.wholes_balancesOn_iff`), the whole requires it, takes part
-and takes from it there (`grouped_pos_of_mem`), and its starting level is below the stretch's length.
+without repeats, each listed whole `d` holding a member `rep d` and every formation taking part on its
+stretch lying in a listed whole: on the wholes' flow, under any reading of a whole's need, each listed
+whole's representative's condition balances on its stretch, the whole requires it, takes part and takes
+from it there (`wholes_at_member`), and its starting level is below the stretch's length.
 The members' closure is not used: the listed wholes are closed under feeding in their flow
 (`Flow.wholes_fedClosed`). -/
 theorem wholes_lasting_premises {D : Type} [DecidableEq D] (q : F → D) {ws : List D}
-    (distinct : Distinct ws) (into : ∀ t f, f ∈ L.present t → q f ∈ ws)
-    (rep : D → F) (reps : ∀ d, d ∈ ws → rep d ∈ members ∧ q (rep d) = d) (nd : Nat → D → C → Nat) :
+    (distinct : Distinct ws) (rep : D → F) (reps : ∀ d, d ∈ ws → rep d ∈ members ∧ q (rep d) = d)
+    (into : ∀ d, d ∈ ws → ∀ k, k < length (rep d) → ∀ f, f ∈ L.present (T + k) → q f ∈ ws)
+    (nd : Nat → D → C → Nat) :
     (∀ d ∈ ws, ∀ k, k < length (rep d) →
       (L.wholes q ws).BalancesOn (W.wholesWith q nd) [need (rep d)] (T + k)) ∧
     (∀ d ∈ ws, ∀ k, k < length (rep d) → (W.wholesWith q nd).requires (T + k) d (need (rep d)) ∧
       d ∈ (L.wholes q ws).present (T + k) ∧ 0 < (L.wholes q ws).take (T + k) d (need (rep d))) ∧
     (∀ d ∈ ws, (W.wholesWith q nd).level T (need (rep d)) < length (rep d)) :=
-  ⟨fun d listed k below => (Flow.wholes_balancesOn_iff distinct (into (T + k))).mpr
-      (balances (rep d) (reps d listed).1 k below),
-    fun d listed k below =>
-      match consumes (rep d) (reps d listed).1 k below with
-      | ⟨required, present, takes⟩ =>
-        ⟨⟨rep d, (reps d listed).2, required⟩, listed,
-          grouped_pos_of_mem (g := fun f => L.take (T + k) f (need (rep d))) present
-            (reps d listed).2 takes⟩,
+  ⟨fun d listed k below => (wholes_at_member distinct (into d listed k below) (reps d listed).2 listed
+      (balances (rep d) (reps d listed).1 k below) (consumes (rep d) (reps d listed).1 k below)).1,
+    fun d listed k below => (wholes_at_member distinct (into d listed k below) (reps d listed).2 listed
+      (balances (rep d) (reps d listed).1 k below) (consumes (rep d) (reps d listed).1 k below)).2,
     fun d listed => beyond (rep d) (reps d listed).1⟩
 
 omit closed in
@@ -677,13 +693,13 @@ another kind: `members_fed_by_other_kinds` on that flow (`wholes_lasting_premise
 this one read through the grouping, since a whole gives nothing exactly where none of its members
 taking part does (`Flow.wholes_give_eq_zero_iff`). -/
 theorem wholes_fed_by_other_kinds {D K : Type} [DecidableEq D] (q : F → D) {ws : List D}
-    (distinct : Distinct ws) (into : ∀ t f, f ∈ L.present t → q f ∈ ws)
-    (rep : D → F) (reps : ∀ d, d ∈ ws → rep d ∈ members ∧ q (rep d) = d)
+    (distinct : Distinct ws) (rep : D → F) (reps : ∀ d, d ∈ ws → rep d ∈ members ∧ q (rep d) = d)
+    (into : ∀ d, d ∈ ws → ∀ k, k < length (rep d) → ∀ f, f ∈ L.present (T + k) → q f ∈ ws)
     (nd : Nat → D → C → Nat) (kind : D → K)
     (noReturn : ∀ d ∈ ws, ∀ k, k < length (rep d) → ∀ g, g ∈ L.present (T + k) →
       kind (q g) = kind d → L.give (T + k) g (need (rep d)) = 0) :
     ∀ d ∈ ws, ∃ e, e ∈ ws ∧ kind e ≠ kind d ∧ Feeds (L.wholes q ws) (W.wholesWith q nd) e d :=
-  match wholes_lasting_premises need length balances consumes beyond q distinct into rep reps nd with
+  match wholes_lasting_premises need length balances consumes beyond q distinct rep reps into nd with
   | ⟨balanced, consuming, below⟩ =>
     members_fed_by_other_kinds (L := L.wholes q ws) (W := W.wholesWith q nd) (members := ws)
       (fun d => need (rep d)) (fun d => length (rep d)) Flow.wholes_fedClosed balanced consuming below
@@ -712,22 +728,20 @@ theorem lasting_composition_kinds_loop {K : Type} (kind : F → K)
 
 omit closed in
 /-- **At the wholes' scale, every whole is reached from a loop of wholes changing kind at every link**,
-under the premises of `wholes_fed_by_other_kinds`: `lasting_composition_kinds_loop` on the wholes'
-flow (`wholes_lasting_premises`). -/
+under the premises of `wholes_fed_by_other_kinds`: its conclusion read through
+`hasPredecessors_iff_reached_from_cycle`, as `lasting_composition_kinds_loop` reads
+`members_fed_by_other_kinds`. -/
 theorem wholes_kinds_loop {D K : Type} [DecidableEq D] (q : F → D) {ws : List D}
-    (distinct : Distinct ws) (into : ∀ t f, f ∈ L.present t → q f ∈ ws)
-    (rep : D → F) (reps : ∀ d, d ∈ ws → rep d ∈ members ∧ q (rep d) = d)
+    (distinct : Distinct ws) (rep : D → F) (reps : ∀ d, d ∈ ws → rep d ∈ members ∧ q (rep d) = d)
+    (into : ∀ d, d ∈ ws → ∀ k, k < length (rep d) → ∀ f, f ∈ L.present (T + k) → q f ∈ ws)
     (nd : Nat → D → C → Nat) (kind : D → K)
     (noReturn : ∀ d ∈ ws, ∀ k, k < length (rep d) → ∀ g, g ∈ L.present (T + k) →
       kind (q g) = kind d → L.give (T + k) g (need (rep d)) = 0) :
     let edge := fun e d => kind e ≠ kind d ∧ Feeds (L.wholes q ws) (W.wholesWith q nd) e d
     ∀ d ∈ ws, ∃ e, PathIn ws edge e e ∧ PathIn ws edge e d :=
-  match wholes_lasting_premises need length balances consumes beyond q distinct into rep reps nd with
-  | ⟨balanced, consuming, below⟩ =>
-    lasting_composition_kinds_loop (L := L.wholes q ws) (W := W.wholesWith q nd) (members := ws)
-      (fun d => need (rep d)) (fun d => length (rep d)) Flow.wholes_fedClosed balanced consuming below
-      kind (fun d listed _ _ same k below => Flow.wholes_give_eq_zero_iff.mpr fun g present named =>
-        noReturn d listed k below g present (named ▸ same))
+  hasPredecessors_iff_reached_from_cycle.mp
+    (wholes_fed_by_other_kinds need length balances consumes beyond q distinct rep reps into nd kind
+      noReturn)
 
 /-- **If each such member gives nothing back to its consumed condition, every member is
 reached from an internal feeding loop along edges between distinct formations.** Every
@@ -1587,14 +1601,10 @@ theorem wholes_flow_premises {D : Type} [DecidableEq D] (q : F → D) {ws : List
       d ∈ (L.wholes q ws).present (T + k) ∧ 0 < (L.wholes q ws).take (T + k) d (need (rep d))) ∧
     (∀ d ∈ ws, ∀ k, k + w ≤ N → (W.wholes q fs).level (T + k) (need (rep d)) <
       (W.wholes q fs).level (T + k + w) (need (rep d)) + w) :=
-  ⟨fun d listed k below => (Flow.wholes_balancesOn_iff distinct (into k below)).mpr
-      (balances (rep d) (reps d listed).1 k below),
-   fun d listed k below =>
-      match consumes (rep d) (reps d listed).1 k below with
-      | ⟨required, present, takes⟩ =>
-        ⟨⟨rep d, (reps d listed).2, required⟩, listed,
-          grouped_pos_of_mem (g := fun f => L.take (T + k) f (need (rep d))) present
-            (reps d listed).2 takes⟩,
+  ⟨fun d listed k below => (wholes_at_member distinct (into k below) (reps d listed).2 listed
+      (balances (rep d) (reps d listed).1 k below) (consumes (rep d) (reps d listed).1 k below)).1,
+   fun d listed k below => (wholes_at_member distinct (into k below) (reps d listed).2 listed
+      (balances (rep d) (reps d listed).1 k below) (consumes (rep d) (reps d listed).1 k below)).2,
    fun d listed k room => keeps (rep d) (reps d listed).1 k room⟩
 
 omit closed in

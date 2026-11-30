@@ -61,7 +61,9 @@ unfolding as amounts that the formations taking part in each step take and give
   (`More.replenishment_unbounded`). When each formation gives at most a fixed amount
   (`Capacity`), the number of formations giving grows in the same averaged sense
   (`Balances.renewers_over`) and has no eventual bound (`More.renewers_unbounded`); it
-  can still be zero at infinitely many steps (`Pulse`). If uptake could become
+  can still be zero at infinitely many steps (`Pulse`). A flow whose takers are bounded, as one with
+  boundedly many formations taking part, is never more without end (`not_more_of_bounded`, through
+  `count_le_length`). If uptake could become
   arbitrarily small, more takers would not need more replenishment (argued, not
   formalized: the core has natural numbers only).
 * The premises are consistent with more without end: renewers and growers arise
@@ -771,13 +773,12 @@ theorem More.renewers_unbounded {cs : List C} {g : Nat} (balances : L.Balances W
     ¬ ∀ t, T₀ ≤ t → L.renewers cs t ≤ M :=
   more.renewers_unbounded_from (fun t _ => balances.on cs t) capacity M
 
-/-- **A flow with boundedly many formations taking part is never more without end**: its takers are at
-most the formations taking part (`count_le_length`). -/
-theorem not_more_of_bounded {n : Nat} (bounded : ∀ t, (L.present t).length ≤ n) (cs : List C) :
+/-- **A flow whose takers are bounded is never more without end**; so is a flow with boundedly many
+formations taking part, its takers being at most those (`count_le_length`). -/
+theorem not_more_of_bounded {cs : List C} {n : Nat} (bounded : ∀ t, L.takers cs t ≤ n) :
     ¬ L.More cs :=
   fun more => match more (n + 1) with
-    | ⟨T, many⟩ => Nat.not_succ_le_self n
-        (Nat.le_trans (many T (Nat.le_refl T)) (Nat.le_trans (count_le_length _ _) (bounded T)))
+    | ⟨T, many⟩ => Nat.not_succ_le_self n (Nat.le_trans (many T (Nat.le_refl T)) (bounded T))
 
 end Flow
 

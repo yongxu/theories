@@ -61,36 +61,47 @@ whole's need, and which do not.
   as its listed members' and can be stronger.
 * **A level read against a whole, by halves.** Under a bounded reading a level meeting each member's
   need meets the whole's, and a level short of the whole's is short of a member's
-  (`Web.met_of_bounded`, `Web.unmet_of_bounded`); under a covering reading the converse two
-  (`Web.met_of_covers`, `Web.unmet_of_covers`). So, with every formation of the whole requiring the
-  condition as the kind: a kept dependence passes down under a covering reading and up under a bounded
-  one (`Web.kept_of_whole`, `Web.wholesWith_kept`); a renewed condition likewise, the readings holding at
-  every whole and step (`Web.renewed_of_whole`, `Web.wholesWith_renewed`); a consumed condition the
-  other way, down under bounded readings and up under covering ones (`Web.consumed_of_whole`,
-  `Web.wholesWith_consumed`). Under the summed reading, which covers, kept and renewed pass down and
-  consumed up. Under the reading of the neediest requirer, a whole's dependence is broken across a
-  step exactly where some member requires the condition, every requiring member's is met at the step,
-  and some requiring member's is not met after it (`Web.wholesWith_broken_iff`), and a condition lost
-  for the wholes is lost for the formations (`Web.lost_of_whole`).
+  (`Web.met_of_bounded`, `Web.unmet_of_bounded`, through `Web.NeedBounded.attained`: a positive bounded
+  need is at most some member's); under a covering reading the converse two (`Web.met_of_covers`,
+  `Web.unmet_of_covers`). So, for members of any kind requiring the condition: a kept dependence passes
+  down under a covering reading and up under a bounded one (`Web.kept_of_whole`, `Web.wholesWith_kept`);
+  a renewed condition likewise, the readings holding at every whole and step (`Web.renewed_of_whole`,
+  `Web.wholesWith_renewed`); a consumed condition the other way, down under bounded readings and up
+  under covering ones (`Web.consumed_of_whole`, `Web.wholesWith_consumed`). The summed reading over a
+  list holding every formation requiring the condition covers, with the kind being listed
+  (`Web.wholes_covers`), so under it kept and renewed pass down and consumed up (argued from the
+  statements). Under the reading of the neediest of a kind, a whole's dependence is broken across a
+  step exactly where each of its members of the kind requiring the condition is met at the step and one
+  of their dependences is broken (`Web.wholesWith_broken_iff`). Under a reading attaining a positive
+  need at a requiring member, a condition lost for the wholes is lost for the formations
+  (`Web.lost_of_whole`). The dependence laws above keep their own premises: `Web.supported_of_bound`'s
+  bounding formation need not be a member of the whole, so they are not cases of these.
 * **Counting.** The wholes' flow is never more without end, by construction: it lists the same finitely
-  many wholes at every step (`Flow.wholes_not_more`, the case of `Flow.not_more_of_bounded`). Over
-  wholes listed without repeats holding every formation taking part, the members' takers are the sum
-  over the wholes of each whole's taking members (`Flow.wholes_takers_regroup`), so where the members
-  are more without end no one number bounds, for every listed whole at every step, how many of its
-  members take (`Flow.More.wholes_unbounded`); on a balanced flow no one bound caps what every whole
-  gives the family at every step (`Flow.More.wholes_no_capacity`). A bound `g` on what each formation
-  gives passes as `g · m` where at most `m` members of each whole give (`Flow.wholes_capacity`), and not
-  at `g` itself (`capacity_not_kept`).
+  many wholes at every step (`Flow.wholes_not_more`, the case of `Flow.not_more_of_bounded`), so laws
+  premised on more without end are vacuous at the wholes' own scale. Over wholes listed without repeats
+  holding every formation taking part, the members' takers are the sum over the wholes of each whole's
+  taking members (`Flow.wholes_takers_regroup`), so where the members are more without end no one number
+  bounds, for every listed whole at every step, how many of its members take
+  (`Flow.More.wholes_unbounded`); on a balanced flow no one bound caps what every whole gives the family
+  at every step (`Flow.More.wholes_no_capacity`). Upper bounds pass: no more wholes take, or give, than
+  formations do (`Flow.wholes_takers_le`, `Flow.wholes_renewers_le`, through `count_grouped_le`). A bound
+  `g` on what each formation gives passes as `g · m` where at most `m` members of each whole give
+  (`Flow.wholes_capacity`, through `total_grouped_swap`), and need not pass at `g` itself
+  (`capacity_not_kept`).
 * **Kinds.** A whole gives nothing exactly where none of its members taking part does
   (`Flow.wholes_give_eq_zero_iff`), so the premise that none of a kind gives to a condition, for a kind
-  of wholes, is that premise for the members whose whole is of the kind. With the wholes' lasting
-  premises taken at representatives (`WhatLasts.wholes_lasting_premises`), each listed whole is fed by a
-  whole of another kind, and reached from a loop of wholes changing kind at every link
-  (`WhatLasts.wholes_fed_by_other_kinds`, `WhatLasts.wholes_kinds_loop`). Over wholes listed without
-  repeats holding every formation taking part and every listed member, chains of shared needs join
-  wholes, and so kinds, read either way in their own flow (`WhatLasts.wholes_shared_needs_join`); two
-  kinds every two of whose members share a need need not be one piece read forward
-  (`WhatLasts.kinds_joined_not_forward`).
+  of wholes, is that premise for the members whose whole is of the kind. A member's balance and
+  consumption at a step are its whole's (`WhatLasts.wholes_at_member`), so the members' lasting
+  premises pass at representatives (`WhatLasts.wholes_lasting_premises`). Over wholes listed without
+  repeats, each holding a representative that consumes a balanced condition beyond its starting stock
+  on its stretch, every formation taking part there in a listed whole, where no formation taking part
+  whose whole is of a listed whole's kind gives to its representative's condition on the stretch,
+  every listed whole is fed by a whole of another kind and reached from a loop of wholes changing kind
+  at every link (`WhatLasts.wholes_fed_by_other_kinds`, `WhatLasts.wholes_kinds_loop`). Over wholes
+  listed without repeats holding every formation taking part and every listed member, chains of shared
+  needs join wholes, and so kinds, read either way in their own flow
+  (`WhatLasts.wholes_shared_needs_join`); two kinds every two of whose members share a need need not be
+  one piece read forward (`WhatLasts.kinds_joined_not_forward`).
 * **A certified drain and shared needs pass.** Over wholes listed without repeats holding every
   formation taking part: a drain certified among the members by a kind made of whole wholes is
   certified in the wholes' own flow by that kind, under a reading covering its givers, only the
@@ -114,14 +125,16 @@ whole's need, and which do not.
   closures lie within the summed flow's (`Flow.wholesNet_withinFeeding`). It can hide feeding within a
   whole: two formations each taking from their own condition and giving to the other's make a whole
   fed by itself in the summed flow and by nothing in the netted one, the netted flow still balancing
-  (`netting_hides_feeding`); there the netted whole takes nothing, so the consuming premise of the
-  lasting laws does not pass to it. Read as a whole seen from outside, by its exchange with what lies
+  and the netted whole taking nothing (`netting_hides_feeding`), so the consuming premise of the lasting
+  laws does not pass to it. Read as a whole seen from outside, by its exchange with what lies
   beyond it: a reading, not a theorem, since netting cancels a whole's gives against its takes on a
   condition whether or not the counterpart lies within the whole.
 * **What is left.** Whether the dependence bound is exact jointly with balance; a flow whose wholes
   arise, its list varying with the step; which laws of feeding and loops in time hold of the netted
   flow, and whether netting hides feeding between distinct wholes (argued that it can: a whole taking
-  from a condition at least what it gives feeds no requirer in the netted flow).
+  from a condition at least what it gives feeds no requirer in the netted flow); whether lost
+  dependence passes up (argued that it need not: a member's may be lost while another requiring
+  member's is unmet already, so the whole's was never met).
 
 So, argued from the statements: over wholes listed without repeats holding every formation taking part,
 every theorem of the core whose premises are exactly balance, only active formations giving and
@@ -350,10 +363,11 @@ theorem Flow.wholes_give_eq_zero_iff {t : Nat} {d : D} {c : C} :
       | isFalse other => by rw [if_neg other]⟩
 
 /-- **The wholes' flow is never more without end**, by construction: it lists the same finitely many
-wholes at every step (`Flow.not_more_of_bounded`). A flow whose wholes arise, its list varying with the
-step, is not built. -/
+wholes at every step (`Flow.not_more_of_bounded`, `count_le_length`), so laws premised on more without
+end are vacuous at the wholes' own scale. A flow whose wholes arise, its list varying with the step, is
+not built. -/
 theorem Flow.wholes_not_more (cs : List C) : ¬ (L.wholes q ws).More cs :=
-  Flow.not_more_of_bounded (n := ws.length) (fun _ => Nat.le_refl _) cs
+  Flow.not_more_of_bounded (fun _ => count_le_length _ ws)
 
 /-- **The members' takers are the sum over the wholes of each whole's taking members**, over wholes
 listed without repeats that hold every formation taking part (`total_regroup`). -/
@@ -391,26 +405,72 @@ theorem Flow.More.wholes_unbounded {cs : List C} (more : L.More cs) (distinct : 
               ((congrArg (m * ·) (total_ones ws)).trans (Nat.mul_comm m ws.length)))))
       Nat.not_succ_le_self _ (Nat.le_trans (many T (Nat.le_refl T)) bounded)
 
+/-- **A whole's amount on a family is the sum of its members' amounts on it**: totals over conditions
+and members taken in either order (`total_swap`). -/
+theorem total_grouped_swap {xs : List F} {d : D} (g : F → C → Nat) (cs : List C) :
+    total cs (fun c => total xs (fun f => if q f = d then g f c else 0)) =
+      total xs (fun f => if q f = d then total cs (g f) else 0) :=
+  (total_swap (fun c f => if q f = d then g f c else 0) xs cs).trans
+    (total_congr (fun f => match decEq (q f) d with
+      | isTrue named => by
+          rw [if_pos named]
+          exact total_congr (fun c => if_pos named) cs
+      | isFalse other => by
+          rw [if_neg other]
+          exact (total_congr (fun c => if_neg other) cs).trans (total_zero cs)) xs)
+
+/-- A positive total has a sign no more than how many of its summands are positive. -/
+theorem sign_total_le_count {α : Type} (h : α → Nat) (as : List α) : sign (total as h) ≤ count as h :=
+  match Nat.eq_zero_or_pos (total as h) with
+  | .inl zero => by rw [zero]; exact Nat.le_trans (sign_le 0) (Nat.zero_le _)
+  | .inr positive => match total_pos as positive with
+    | ⟨_, listed, pos⟩ => Nat.le_trans (sign_le_one _)
+        (Nat.le_trans (Nat.le_of_eq (sign_eq_one pos).symm)
+          (le_total_of_mem (q := fun a => sign (h a)) listed))
+
+/-- **Grouping counts no more than it groups.** Over wholes listed without repeats that hold every
+listed formation, the wholes at which a grouped amount is positive are no more than the formations at
+which it is (`sign_total_le_count`, `total_regroup`). -/
+theorem count_grouped_le {xs : List F} (distinct : Distinct ws) (into : ∀ f, f ∈ xs → q f ∈ ws)
+    (h : F → Nat) :
+    count ws (fun d => total xs (fun f => if q f = d then h f else 0)) ≤ count xs h :=
+  Nat.le_trans (total_le ws fun d _ => Nat.le_trans (sign_total_le_count _ xs)
+      (Nat.le_of_eq (total_congr (fun f => match decEq (q f) d with
+        | isTrue named => by
+            show sign (if q f = d then h f else 0) = (if q f = d then sign (h f) else 0)
+            rw [if_pos named, if_pos named]
+        | isFalse other => by
+            show sign (if q f = d then h f else 0) = (if q f = d then sign (h f) else 0)
+            rw [if_neg other, if_neg other]
+            exact Nat.eq_zero_of_le_zero (sign_le 0)) xs)))
+    (Nat.le_of_eq (total_regroup distinct (fun f => sign (h f)) into))
+
+/-- **Upper bounds on takers pass to the wholes**: over wholes listed without repeats holding every
+formation taking part, no more wholes take from a family than formations do (`total_grouped_swap`,
+`count_grouped_le`). -/
+theorem Flow.wholes_takers_le {cs : List C} (distinct : Distinct ws) {t : Nat}
+    (into : ∀ f, f ∈ L.present t → q f ∈ ws) : (L.wholes q ws).takers cs t ≤ L.takers cs t :=
+  Nat.le_trans (Nat.le_of_eq (total_congr (fun d =>
+      congrArg sign (total_grouped_swap (xs := L.present t) (d := d) (L.take t) cs)) ws))
+    (count_grouped_le distinct into (fun f => total cs (L.take t f)))
+
+/-- **Upper bounds on renewers pass to the wholes**, as `Flow.wholes_takers_le`. -/
+theorem Flow.wholes_renewers_le {cs : List C} (distinct : Distinct ws) {t : Nat}
+    (into : ∀ f, f ∈ L.present t → q f ∈ ws) : (L.wholes q ws).renewers cs t ≤ L.renewers cs t :=
+  Nat.le_trans (Nat.le_of_eq (total_congr (fun d =>
+      congrArg sign (total_grouped_swap (xs := L.present t) (d := d) (L.give t) cs)) ws))
+    (count_grouped_le distinct into (fun f => total cs (L.give t f)))
+
 /-- **A capacity passes to the wholes multiplied by how many members of a whole give.** Where each
 formation gives a family at most `g` a step and at most `m` members of each whole give to it at each
-step, each whole gives it at most `g · m` (`total_le_count`). At the same bound it need not pass
-(`capacity_not_kept`). -/
+step, each whole gives it at most `g · m` (`total_grouped_swap`, `total_le_count`). At the same bound it
+need not pass (`capacity_not_kept`). -/
 theorem Flow.wholes_capacity {cs : List C} {g m : Nat} (capacity : L.Capacity cs g)
     (sizes : ∀ t d, d ∈ ws →
       count (L.present t) (fun f => if q f = d then total cs (L.give t f) else 0) ≤ m) :
     (L.wholes q ws).Capacity cs (g * m) :=
   fun t d listed =>
-    have pieces : ∀ f, total cs (fun c => if q f = d then L.give t f c else 0) =
-        (if q f = d then total cs (L.give t f) else 0) :=
-      fun f => match decEq (q f) d with
-        | isTrue named => by
-            rw [if_pos named]
-            exact total_congr (fun c => if_pos named) cs
-        | isFalse other => by
-            rw [if_neg other]
-            exact (total_congr (fun c => if_neg other) cs).trans (total_zero cs)
-    Nat.le_trans (Nat.le_of_eq ((total_swap (fun c f => if q f = d then L.give t f c else 0)
-        (L.present t) cs).trans (total_congr pieces _)))
+    Nat.le_trans (Nat.le_of_eq (total_grouped_swap (xs := L.present t) (L.give t) cs))
       (Nat.le_trans (total_le_count (L.present t) fun f present => match decEq (q f) d with
           | isTrue named => by rw [if_pos named]; exact capacity t f present
           | isFalse other => by rw [if_neg other]; exact Nat.zero_le g)
@@ -545,13 +605,22 @@ theorem Web.met_of_covers {P : Nat → F → Prop} {t : Nat} {d : D} {c : C} {l 
     ∀ f, q f = d → P t f → W.requires t f c → W.need t f c ≤ l :=
   fun f named holds requires => Nat.le_trans (covers f named holds requires) le
 
-/-- **A level short of a whole's need is short of a member's, under a bounded reading.** -/
+/-- **A positive bounded need is at most some member's.** Under a reading bounded by a member, a whole
+needing a condition at all needs no more than one of its members of the kind requiring it needs. -/
+theorem Web.NeedBounded.attained {P : Nat → F → Prop} {t : Nat} {d : D} {c : C}
+    (bounded : W.NeedBounded q nd P t d c) (positive : 0 < nd t d c) :
+    ∃ f, q f = d ∧ P t f ∧ W.requires t f c ∧ nd t d c ≤ W.need t f c :=
+  match bounded with
+  | .inl zero => absurd positive (by rw [zero]; exact Nat.lt_irrefl 0)
+  | .inr found => found
+
+/-- **A level short of a whole's need is short of a member's, under a bounded reading**
+(`Web.NeedBounded.attained`). -/
 theorem Web.unmet_of_bounded {P : Nat → F → Prop} {t : Nat} {d : D} {c : C} {l : Nat}
     (bounded : W.NeedBounded q nd P t d c) (short : l < nd t d c) :
     ∃ f, q f = d ∧ P t f ∧ W.requires t f c ∧ l < W.need t f c :=
-  match bounded with
-  | .inl zero => absurd short (by rw [zero]; exact Nat.not_lt_zero l)
-  | .inr ⟨f, named, holds, requires, le⟩ => ⟨f, named, holds, requires, Nat.lt_of_lt_of_le short le⟩
+  match bounded.attained (Nat.lt_of_le_of_lt (Nat.zero_le l) short) with
+  | ⟨f, named, holds, requires, le⟩ => ⟨f, named, holds, requires, Nat.lt_of_lt_of_le short le⟩
 
 /-- **A level short of a member's need is short of its whole's, under a covering reading.** -/
 theorem Web.unmet_of_covers {P : Nat → F → Prop} {t : Nat} {d : D} {c : C} {l : Nat}
@@ -561,93 +630,103 @@ theorem Web.unmet_of_covers {P : Nat → F → Prop} {t : Nat} {d : D} {c : C} {
   | ⟨f, named, holds, requires, lt⟩ => Nat.lt_of_lt_of_le lt (covers f named holds requires)
 
 /-- **Under the reading of its neediest active member, a whole is supported exactly where its active
-members are** (`Web.met_of_covers`, `Web.met_of_bounded`, with activity as the kind). -/
+members are** (`Web.met_of_covers`, `Web.met_of_bounded`, with activity as the kind), the reading
+asked only at the conditions the whole requires. -/
 theorem Web.wholesWith_supported_iff {t : Nat} {d : D}
-    (reads : ∀ c, W.ReadsNeediest q nd W.active t d c) :
+    (reads : ∀ c, (W.wholesWith q nd).requires t d c → W.ReadsNeediest q nd W.active t d c) :
     (W.wholesWith q nd).Supported t d ↔ ∀ f, q f = d → W.active t f → W.Supported t f :=
   ⟨fun whole f named active c requires =>
-      Web.met_of_covers (reads c).2 (whole c ⟨f, named, requires⟩) f named active requires,
-    fun members c _ => Web.met_of_bounded (reads c).1
+      Web.met_of_covers (reads c ⟨f, named, requires⟩).2 (whole c ⟨f, named, requires⟩) f named
+        active requires,
+    fun members c required => Web.met_of_bounded (reads c required).1
       fun f named active requires => members f named active c requires⟩
 
 /-- **Kept dependence passes down under a covering reading**: where a whole's dependence on a condition
-is kept across a step, so is each requiring member's (`Web.met_of_covers` at both levels). -/
-theorem Web.kept_of_whole {t : Nat} {d : D} {c : C}
-    (covers : W.NeedCovers q nd (fun _ _ => True) t d c) (kept : (W.wholesWith q nd).Kept t d c) :
-    ∀ f, q f = d → W.requires t f c → W.Kept t f c :=
-  fun f named requires => ⟨Web.met_of_covers covers kept.1 f named trivial requires,
-    Web.met_of_covers covers kept.2 f named trivial requires⟩
+is kept across a step, so is that of each of its members of the kind requiring it
+(`Web.met_of_covers` at both levels). -/
+theorem Web.kept_of_whole {P : Nat → F → Prop} {t : Nat} {d : D} {c : C}
+    (covers : W.NeedCovers q nd P t d c) (kept : (W.wholesWith q nd).Kept t d c) :
+    ∀ f, q f = d → P t f → W.requires t f c → W.Kept t f c :=
+  fun f named holds requires => ⟨Web.met_of_covers covers kept.1 f named holds requires,
+    Web.met_of_covers covers kept.2 f named holds requires⟩
 
-/-- **Kept dependence passes up under a bounded reading**: where each requiring member keeps its
-dependence on a condition across a step, so does the whole (`Web.met_of_bounded` at both levels). -/
-theorem Web.wholesWith_kept {t : Nat} {d : D} {c : C}
-    (bounded : W.NeedBounded q nd (fun _ _ => True) t d c)
-    (kept : ∀ f, q f = d → W.requires t f c → W.Kept t f c) : (W.wholesWith q nd).Kept t d c :=
-  ⟨Web.met_of_bounded bounded fun f named _ requires => (kept f named requires).1,
-    Web.met_of_bounded bounded fun f named _ requires => (kept f named requires).2⟩
+/-- **Kept dependence passes up under a bounded reading**: where each member of the kind requiring a
+condition keeps its dependence on it across a step, so does the whole (`Web.met_of_bounded` at both
+levels). -/
+theorem Web.wholesWith_kept {P : Nat → F → Prop} {t : Nat} {d : D} {c : C}
+    (bounded : W.NeedBounded q nd P t d c)
+    (kept : ∀ f, q f = d → P t f → W.requires t f c → W.Kept t f c) :
+    (W.wholesWith q nd).Kept t d c :=
+  ⟨Web.met_of_bounded bounded fun f named holds requires => (kept f named holds requires).1,
+    Web.met_of_bounded bounded fun f named holds requires => (kept f named holds requires).2⟩
 
 /-- **A renewed condition passes down under readings covering every whole at every step**
-(`Web.kept_of_whole`). -/
-theorem Web.renewed_of_whole {c : C} (covers : ∀ t d, W.NeedCovers q nd (fun _ _ => True) t d c)
-    (renewed : (W.wholesWith q nd).Renewed c) : W.Renewed c :=
-  fun t g requires => Web.kept_of_whole (covers t (q g)) (renewed t (q g) ⟨g, rfl, requires⟩) g rfl
-    requires
+(`Web.kept_of_whole`): every dependence on it of a formation of the kind is kept. -/
+theorem Web.renewed_of_whole {P : Nat → F → Prop} {c : C}
+    (covers : ∀ t d, W.NeedCovers q nd P t d c) (renewed : (W.wholesWith q nd).Renewed c) :
+    ∀ t g, P t g → W.requires t g c → W.Kept t g c :=
+  fun t g holds requires => Web.kept_of_whole (covers t (q g)) (renewed t (q g) ⟨g, rfl, requires⟩) g
+    rfl holds requires
 
 /-- **A renewed condition passes up under readings bounded at every whole and step**
-(`Web.wholesWith_kept`). -/
-theorem Web.wholesWith_renewed {c : C} (bounded : ∀ t d, W.NeedBounded q nd (fun _ _ => True) t d c)
-    (renewed : W.Renewed c) : (W.wholesWith q nd).Renewed c :=
-  fun t d _ => Web.wholesWith_kept (bounded t d) fun f _ requires => renewed t f requires
+(`Web.wholesWith_kept`): where every dependence on it of a formation of the kind is kept, every whole's
+is. -/
+theorem Web.wholesWith_renewed {P : Nat → F → Prop} {c : C}
+    (bounded : ∀ t d, W.NeedBounded q nd P t d c)
+    (renewed : ∀ t g, P t g → W.requires t g c → W.Kept t g c) : (W.wholesWith q nd).Renewed c :=
+  fun t d _ => Web.wholesWith_kept (bounded t d) fun f _ holds requires => renewed t f holds requires
 
 /-- **A consumed condition passes down under readings bounded at every whole and step**: a whole's
-need unmet at every later step is a member's (`Web.unmet_of_bounded`, at the step after). -/
-theorem Web.consumed_of_whole {c : C} (bounded : ∀ t d, W.NeedBounded q nd (fun _ _ => True) t d c)
-    (consumed : (W.wholesWith q nd).Consumed c) : W.Consumed c :=
+need unmet at every later step is at most a requiring member's (`Web.NeedBounded.attained`), unmet
+then too. -/
+theorem Web.consumed_of_whole {P : Nat → F → Prop} {c : C}
+    (bounded : ∀ t d, W.NeedBounded q nd P t d c) (consumed : (W.wholesWith q nd).Consumed c) :
+    W.Consumed c :=
   match consumed with
   | ⟨d, T, _, later⟩ =>
-    match bounded T d with
-    | .inl zero => absurd (later (T + 1) (Nat.lt_succ_self T))
-        (by show ¬ W.level (T + 1) c < nd T d c; rw [zero]; exact Nat.not_lt_zero _)
-    | .inr ⟨f, _, _, requires, le⟩ =>
-      ⟨f, T, requires, fun t after => Nat.lt_of_lt_of_le (later t after) le⟩
+    match (bounded T d).attained (Nat.lt_of_le_of_lt (Nat.zero_le _) (later (T + 1)
+        (Nat.lt_succ_self T))) with
+    | ⟨f, _, _, requires, le⟩ => ⟨f, T, requires, fun t after => Nat.lt_of_lt_of_le (later t after) le⟩
 
 /-- **A consumed condition passes up under readings covering every whole and step**
-(`Web.unmet_of_covers`). -/
-theorem Web.wholesWith_consumed {c : C} (covers : ∀ t d, W.NeedCovers q nd (fun _ _ => True) t d c)
-    (consumed : W.Consumed c) : (W.wholesWith q nd).Consumed c :=
+(`Web.unmet_of_covers`), where a formation consuming it is of the kind at that step. -/
+theorem Web.wholesWith_consumed {P : Nat → F → Prop} {c : C}
+    (covers : ∀ t d, W.NeedCovers q nd P t d c)
+    (consumed : ∃ g T, P T g ∧ W.requires T g c ∧ ∀ t, T < t → W.level t c < W.need T g c) :
+    (W.wholesWith q nd).Consumed c :=
   match consumed with
-  | ⟨g, T, requires, later⟩ => ⟨q g, T, ⟨g, rfl, requires⟩, fun t after =>
-      Web.unmet_of_covers (covers T (q g)) ⟨g, rfl, trivial, requires, later t after⟩⟩
+  | ⟨g, T, holds, requires, later⟩ => ⟨q g, T, ⟨g, rfl, requires⟩, fun t after =>
+      Web.unmet_of_covers (covers T (q g)) ⟨g, rfl, holds, requires, later t after⟩⟩
 
-/-- **Under the reading of the neediest requirer, a whole's dependence is broken across a step exactly
-where some member requires the condition, every requiring member's is met at the step, and some
-requiring member's is not met after it.** So a member's broken dependence breaks its whole's exactly
-where every other requiring member's is met before the step. -/
-theorem Web.wholesWith_broken_iff {t : Nat} {d : D} {c : C}
-    (reads : W.ReadsNeediest q nd (fun _ _ => True) t d c) :
-    (W.wholesWith q nd).Broken t d c ↔ (∃ f, q f = d ∧ W.requires t f c) ∧
-      (∀ f, q f = d → W.requires t f c → W.need t f c ≤ W.level t c) ∧
-      ∃ f, q f = d ∧ W.requires t f c ∧ W.level (t + 1) c < W.need t f c :=
-  ⟨fun ⟨requires, met, unmet⟩ =>
-      ⟨requires, fun f named req => Web.met_of_covers reads.2 met f named trivial req,
-        match Web.unmet_of_bounded reads.1 unmet with
-        | ⟨f, named, _, req, lt⟩ => ⟨f, named, req, lt⟩⟩,
-    fun ⟨requires, all, ⟨f, named, req, lt⟩⟩ =>
-      ⟨requires, Web.met_of_bounded reads.1 fun g named' _ req' => all g named' req',
-        Web.unmet_of_covers reads.2 ⟨f, named, trivial, req, lt⟩⟩⟩
+/-- **Under the reading of the neediest of a kind, a whole's dependence is broken across a step exactly
+where each of its members of the kind requiring the condition is met at the step and the dependence
+of one of them is broken.** -/
+theorem Web.wholesWith_broken_iff {P : Nat → F → Prop} {t : Nat} {d : D} {c : C}
+    (reads : W.ReadsNeediest q nd P t d c) :
+    (W.wholesWith q nd).Broken t d c ↔
+      (∀ f, q f = d → P t f → W.requires t f c → W.need t f c ≤ W.level t c) ∧
+        ∃ f, q f = d ∧ P t f ∧ W.Broken t f c :=
+  ⟨fun ⟨_, met, unmet⟩ =>
+      have all := Web.met_of_covers reads.2 met
+      ⟨all, match Web.unmet_of_bounded reads.1 unmet with
+        | ⟨f, named, holds, requires, lt⟩ =>
+          ⟨f, named, holds, requires, all f named holds requires, lt⟩⟩,
+    fun ⟨all, ⟨f, named, holds, requires, _, lt⟩⟩ =>
+      ⟨⟨f, named, requires⟩, Web.met_of_bounded reads.1 all,
+        Web.unmet_of_covers reads.2 ⟨f, named, holds, requires, lt⟩⟩⟩
 
-/-- **Under the reading of the neediest requirer at every step, a condition lost for the wholes is lost
-for the formations**: the neediest requiring member of the whole whose dependence was broken, met at
-that step by the covering and unmet ever after by the bound. -/
-theorem Web.lost_of_whole {c : C} (reads : ∀ t d, W.ReadsNeediest q nd (fun _ _ => True) t d c)
+/-- **A condition lost for the wholes is lost for the formations, under a reading that attains a positive
+need at a requiring member**: the member whose need the whole's equals, at the step the whole's
+dependence was broken, is met there and unmet ever after. The reading of the neediest requirer attains
+so (argued from `Web.NeedBounded.attained` and the covering). -/
+theorem Web.lost_of_whole {c : C}
+    (attains : ∀ t d, 0 < nd t d c → ∃ f, q f = d ∧ W.requires t f c ∧ nd t d c = W.need t f c)
     (lost : (W.wholesWith q nd).Lost c) : W.Lost c :=
   match lost with
   | ⟨d, T, ⟨_, met, unmet⟩, later⟩ =>
-    match (reads T d).1 with
-    | .inl zero => absurd unmet (by show ¬ W.level (T + 1) c < nd T d c; rw [zero]; exact Nat.not_lt_zero _)
-    | .inr ⟨f, named, _, requires, le⟩ =>
-      ⟨f, T, ⟨requires, Nat.le_trans ((reads T d).2 f named trivial requires) met,
-        Nat.lt_of_lt_of_le unmet le⟩, fun t after => Nat.lt_of_lt_of_le (later t after) le⟩
+    match attains T d (Nat.lt_of_le_of_lt (Nat.zero_le _) unmet) with
+    | ⟨f, _, requires, same⟩ =>
+      ⟨f, T, ⟨requires, same ▸ met, same ▸ unmet⟩, fun t after => same ▸ later t after⟩
 
 /-- **The summed reading covers every listed member's need**: a summand is at most the total. So under
 it support passes down to each listed member (`Web.supported_of_whole`), and dependence passes down
@@ -797,6 +876,7 @@ theorem netting_hides_feeding :
       (∀ t, (cycle.wholes (fun _ => ()) [()]).FedBy (web.wholes (fun _ => ()) [true, false])
         ((), t) ((), t)) ∧
       (cycle.wholesNet (fun _ => ()) [()]).Balances (web.wholes (fun _ => ()) [true, false]) ∧
+      (∀ t c, (cycle.wholesNet (fun _ => ()) [()]).take t () c = 0) ∧
       ∀ t a, ¬ (cycle.wholesNet (fun _ => ()) [()]).FedBy (web.wholes (fun _ => ()) [true, false])
         ((), t) a := by
   have balances : cycle.Balances web := fun _ c => by cases c <;> rfl
@@ -805,7 +885,8 @@ theorem netting_hides_feeding :
     · exact ⟨rfl, false, rfl, .head _, Nat.zero_lt_one⟩
     · exact ⟨rfl, true, rfl, .tail _ (.head _), Nat.zero_lt_one⟩
   refine ⟨balances, fed, fun t => (Flow.wholes_fedBy_iff (fun _ _ => .head _)).mpr
-      ⟨true, false, rfl, rfl, fed t true⟩, fun t c => ?_, fun _ ⟨⟨⟩, _⟩ ⟨_, c, _, _, gives⟩ => ?_⟩
+      ⟨true, false, rfl, rfl, fed t true⟩, fun t c => ?_, fun _ c => by cases c <;> rfl,
+      fun _ ⟨⟨⟩, _⟩ ⟨_, c, _, _, gives⟩ => ?_⟩
   · exact (Flow.wholesNet_balancesOn_iff (cs := [c])).mpr
       ((Flow.wholes_balancesOn_iff (ws := [()])
         (show Distinct [()] from ⟨(fun none => nomatch none), trivial⟩)

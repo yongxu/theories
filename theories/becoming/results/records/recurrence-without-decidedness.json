@@ -311,7 +311,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
       "role": "proof",
-      "sha256": "bb2fd28d2f02926d8b41d6a366828bbb246c7032edc053801d7a6db3736a2f33",
+      "sha256": "1c5572b1787e8c9dc8c36a1cd047a7a75127f35d397d7b7d0971408616de8f56",
       "declarations": [
         "Becoming.«间无亡则间生不过所覆»",
         "Becoming.«间无生则间亡不过所覆»"

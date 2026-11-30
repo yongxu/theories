@@ -75,8 +75,8 @@
       ]
     },
     {
-      "en": "Kinds join as members do. Over wholes listed without repeats holding every formation taking part and every listed member, chains of shared needs join the members' wholes, kinds among them, read either way in their own summed flow; read as two kinds under any reading of their need, two pairs every two of whose members share a need are joined so and are not one piece read forward.",
-      "zh": "类之相连如成员。整体不重复列出且含每个参与的形成与每个列出成员时，共享需要之链使成员所在的整体（类亦在其中）在其自身汇总之流中双向相连；在任何需量读法下读作两类时，每两个成员都共享某项需要的两对如此相连，而在顺向读法下不合一。",
+      "en": "Kinds join as members do. Over wholes listed without repeats holding every formation taking part and every listed member, chains of shared needs join the members' wholes, kinds among them, read either way in their own summed flow; read as two kinds under any reading of their need, the two pairs sharing a third condition are joined so and are not one piece read forward.",
+      "zh": "类之相连如成员。整体不重复列出且含每个参与的形成与每个列出成员时，共享需要之链使成员所在的整体（类亦在其中）在其自身汇总之流中双向相连；在任何需量读法下读作两类时，共享第三个条件的两对如此相连，而在顺向读法下不合一。",
       "declarations": [
         "Becoming.WhatLasts.wholes_shared_needs_join",
         "Becoming.WhatLasts.kinds_joined_not_forward",
@@ -144,8 +144,8 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds compiled Becoming.GrammarLaws and Becoming.WhatLasts (150 theorems) with the modules they import, all with empty axiom lists and no warnings; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads, two of row EV26's work and one of row EV27's among them, are folded in. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.GrammarLaws 与 Becoming.WhatLasts（150 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。独立审读（其中两次审读 EV26、一次审读 EV27 的工作）已采纳。回执与源码绑定留待下一班列车。"
+    "en": "Scratch builds compiled Becoming.GrammarLaws and Becoming.WhatLasts (151 theorems) with the modules they import, all with empty axiom lists and no warnings; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads, two each of rows EV26's and EV27's work among them, are folded in. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.GrammarLaws 与 Becoming.WhatLasts（151 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。独立审读（其中 EV26 与 EV27 的工作各两次）已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
     "en": "Whether a condition on who gives to shared needs, weaker than every linked member giving, suffices for one piece read forward.",
@@ -205,7 +205,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "d9f39723c020e34ba16d11f91d29eea208966e3de67a9a676b288a58d5c34da8",
+      "sha256": "562530e7e1c3005621af5f1a9829bfb50de20a85990f463bfef403551146443e",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin.common_feeder",
         "Becoming.WhatLasts.GivenFromWithin.fedFrom",
@@ -248,7 +248,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
       "role": "proof",
-      "sha256": "bb2fd28d2f02926d8b41d6a366828bbb246c7032edc053801d7a6db3736a2f33",
+      "sha256": "1c5572b1787e8c9dc8c36a1cd047a7a75127f35d397d7b7d0971408616de8f56",
       "declarations": [
         "Becoming.«保之所闭»"
       ]
