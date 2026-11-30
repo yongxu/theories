@@ -21,7 +21,7 @@
       ]
     },
     {
-      "en": "Possessive capture vs. enabling autonomy (L1): manufactured dependence and K-step enabling share identical coupled reserve orbits yet split on unilateral exit, so the first is Possessive (kept while coupled, below its floor after some exit), the second NonPossessive, and no certificate that respects coupled-reserve agreement is sound and complete for Possessive (possessive_vs_enabling_coupled_reserve_fiber_split); boundary hiding protects hidden interiors inside Viability.Kernel (openInterface_preserves_internal_autonomy).",
+      "en": "Possessive capture vs. enabling autonomy (L1): dependence and K-step enabling share, by construction, one coupled reserve orbit yet split on unilateral exit, so the first is Possessive (kept while coupled, below its floor after some exit), the second NonPossessive, and no certificate that respects coupled-reserve agreement is sound and complete for Possessive (possessive_vs_enabling_coupled_reserve_fiber_split); boundary hiding protects hidden interiors inside Viability.Kernel (openInterface_preserves_internal_autonomy).",
       "declarations": [
         "GenerativeViability.possessive_vs_enabling_coupled_reserve_fiber_split",
         "GenerativeViability.openInterface_preserves_internal_autonomy"

@@ -16,7 +16,10 @@ Proves six groups of L1 theorems on support between floored reserves (opened fro
 《我想象中的爱场》 that Ren shared on 28 November 2026, and read with Laozi 51),
 bridging `Becoming.Frame`, `Becoming.Viability`, `Becoming.OpenComposition`,
 `Becoming.HandoffOptionEntry`, `Becoming.SharedCodes`, `Becoming.FrontierWorlds`,
-`Becoming.RevisionRoutes`, `Becoming.EvaluativeIndependence`, and `GenerativeViability.Core`:
+`Becoming.RevisionRoutes`, `Becoming.EvaluativeIndependence`, and `GenerativeViability.Core`.
+`NonPossessive` is defined in group 2; groups 1, 3, 4 and 5 are its companions (not martyring
+oneself, not defining the other, not being indispensable, and the shared gate), and group 6 is
+the evaluative firewall:
 
 1. **Two-Sided Care Cone, Anti-Martyrdom Wall & Coalition Load-Sharing:**
    - `martyrdom_overgiving_crashes_giver_and_dependent`: giving above own net renewal surplus
@@ -30,10 +33,10 @@ bridging `Becoming.Frame`, `Becoming.Viability`, `Becoming.OpenComposition`,
      sustain both solo, whereas an `m`-carer coalition (`dB ≤ m * sA`) certifies joint viability.
 
 2. **Possession Is Unseen While Coupled (Exit-Viability Fibre Split):**
-   - `possessive_vs_enabling_coupled_reserve_fiber_split`: possessive coupling (manufactured
-     dependence, `soloRenewPoss < drawB`) and enabling coupling (building `drawB ≤ soloRenewEnab`
-     within `K` steps) produce *identical* coupled reserve trajectories at every step while staying
-     above `floorB`, yet yield opposite fates upon unilateral exit (`Viability.Kernel` forever vs.
+   - `possessive_vs_enabling_coupled_reserve_fiber_split`: possessive coupling (dependence,
+     `soloRenewPoss < drawB`) and enabling coupling (building `drawB ≤ soloRenewEnab` within `K`
+     steps) share, by construction, one coupled reserve orbit, at or above `floorB` at every
+     step, yet yield opposite fates upon unilateral exit (`Viability.Kernel` forever vs.
      finite-time collapse). With `Possessive` (kept at the floor at every tick while coupled, below
      it after some exit) and `NonPossessive` (kept while coupled and after every exit), the first
      mode is possessive, the second non-possessive, and no certificate that respects coupled-reserve
@@ -608,7 +611,8 @@ def PostExitAutonomous (cp : DyadicCouplingParams) (m : CouplingMode) : Prop :=
 while coupled, yet after some exit at or after `scaffoldSteps` it falls below its floor: its
 keeping holds only through the coupling. -/
 def Possessive (cp : DyadicCouplingParams) (m : CouplingMode) : Prop :=
-  (∀ t : Nat, cp.floorB ≤ coupledReserveOrbit cp m t) ∧ ¬ PostExitAutonomous cp m
+  (∀ t : Nat, cp.floorB ≤ coupledReserveOrbit cp m t) ∧
+  ∃ tExit : Nat, cp.scaffoldSteps ≤ tExit ∧ ∃ u : Nat, postExitSoloOrbit cp m tExit u < cp.floorB
 
 /-- Support under mode `m` is *non-possessive* when the partner is kept at its floor at every
 tick while coupled and, after every exit at or after `scaffoldSteps`, at every tick after it. -/
@@ -703,13 +707,13 @@ theorem possessive_vs_enabling_coupled_reserve_fiber_split (cp : DyadicCouplingP
     rw [Nat.add_zero, Nat.add_zero] at huLe
     exact ⟨u, huLe, huLt⟩
   have hYes : PostExitAutonomous cp couplingEnabling := fun tExit hGe u => (hEnabViable tExit hGe).2 u
-  have hNo : ¬ PostExitAutonomous cp couplingPossessive := by
-    intro hAuto
+  have hPoss : Possessive cp couplingPossessive := by
     obtain ⟨u, _, huLt⟩ := hPossCrash cp.scaffoldSteps
-    exact Nat.not_lt_of_le (hAuto cp.scaffoldSteps (Nat.le_refl _) u) huLt
-  have hPoss : Possessive cp couplingPossessive := ⟨hCoupledFloor, hNo⟩
+    exact ⟨hCoupledFloor, cp.scaffoldSteps, Nat.le_refl _, u, huLt⟩
   have hNonPoss : NonPossessive cp couplingEnabling := ⟨hCoupledFloor, hYes⟩
-  have hNotPossEnab : ¬ Possessive cp couplingEnabling := fun h => h.2 hYes
+  have hNotPossEnab : ¬ Possessive cp couplingEnabling := by
+    rintro ⟨_, tExit, hGe, u, huLt⟩
+    exact Nat.not_lt_of_le (hYes tExit hGe u) huLt
   refine ⟨fun t => ⟨rfl, hCoupledFloor t⟩, hEnabViable, hPossCrash, ⟨hPoss, hNonPoss⟩,
     fun cert hResp =>
       Becoming.agree_refutes_factorizing_cert (u₁ := couplingPossessive) (u₂ := couplingEnabling)
