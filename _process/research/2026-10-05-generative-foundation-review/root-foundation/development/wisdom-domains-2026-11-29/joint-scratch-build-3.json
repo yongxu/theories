@@ -1,0 +1,39 @@
+{
+  "tree": "/Users/ren/theories/tmp/wisdom-domains-2026-11-29/joint3/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-b3f15271340f6c5e",
+  "modules": 127,
+  "ran": [
+    "Becoming.RuinAndTime",
+    "BecomingRuinAndTimeAxiomAudit",
+    "BecomingRuinAndTimeSignatures",
+    "Becoming.PassingOn",
+    "BecomingPassingOnAxiomAudit",
+    "BecomingPassingOnSignatures",
+    "Becoming.RuinAndTime.PreludeOnly",
+    "Becoming.PassingOn.PreludeOnly"
+  ],
+  "reused": 250,
+  "unclean": [],
+  "audits": {
+    "Becoming.RuinAndTime": {
+      "theorems": 34,
+      "declarations": 37,
+      "with_axioms": {}
+    },
+    "Becoming.PassingOn": {
+      "theorems": 33,
+      "declarations": 43,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.RuinAndTime": 1.198,
+    "BecomingRuinAndTimeAxiomAudit": 0.507,
+    "BecomingRuinAndTimeSignatures": 0.473,
+    "Becoming.PassingOn": 1.05,
+    "BecomingPassingOnAxiomAudit": 0.549,
+    "BecomingPassingOnSignatures": 0.991,
+    "Becoming.RuinAndTime.PreludeOnly": 1.634,
+    "Becoming.PassingOn.PreludeOnly": 0.745
+  }
+}

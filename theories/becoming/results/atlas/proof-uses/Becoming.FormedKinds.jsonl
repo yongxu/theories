@@ -1,0 +1,26 @@
+{"name": "Becoming.ChangedKindCases.change_keeps_classes", "uses": ["Becoming.Law.sameFuture_coarsest", "Becoming.Law.sameFuture_id_iff"]}
+{"name": "Becoming.ChangedKindCases.exchange_without_reading", "uses": ["Becoming.Law.sameFuture_id_iff"]}
+{"name": "Becoming.ChangedKindCases.exchanged_bits_separate_later", "uses": ["Becoming.Law.sameFuture_id_iff"]}
+{"name": "Becoming.ChangedKindCases.reading_separates_now", "uses": ["Becoming.Law.sameFuture_id_iff"]}
+{"name": "Becoming.ChangedKindCases.split_first_appears_later", "uses": []}
+{"name": "Becoming.Law.MovedClass.split_with_same_first_members", "uses": ["Becoming.Law.firstOfKind_exists", "Becoming.Law.sameFuture_id_iff"]}
+{"name": "Becoming.Law.ReadingThrough.first_iff", "uses": ["Becoming.Law.sameFuture_id_iff"]}
+{"name": "Becoming.Law.ReadingThrough.widening_with_only_zero_active", "uses": ["Becoming.Law.ReadingThrough.first_iff", "Becoming.Law.sameFuture_id_iff", "Becoming.ListTests.mem_singleton_iff", "Becoming.Reaching.keepsWidening_iff_kindsAriseOutside", "Becoming.mem_downFrom"]}
+{"name": "Becoming.Law.break_by_separating_reading", "uses": ["Becoming.Law.orbit_add", "Becoming.first_of_decided"]}
+{"name": "Becoming.Law.firstOfKind_arises_iff_read_or_step", "uses": ["Becoming.Law.firstOfKind_exists", "Becoming.Law.firstOfKind_opening", "Becoming.Law.newFirstOfKind_iff_split", "Becoming.Law.strictRefinement_iff_read_or_step"]}
+{"name": "Becoming.Law.firstOfKind_at_one_iff_equality_decision", "uses": ["Becoming.Law.sameFuture_id_iff"]}
+{"name": "Becoming.Law.firstOfKind_exists", "uses": ["Becoming.Clear.false_before", "Becoming.Clear.first_of_true", "Becoming.Clear.not_both"]}
+{"name": "Becoming.Law.firstOfKind_opening", "uses": ["Becoming.Law.firstOfKind_exists", "Becoming.Law.newFirstOfKind_iff_split", "Becoming.Reaching.keepsWidening_iff_admissions_arise_outside"]}
+{"name": "Becoming.Law.listed_strictRefinement_iff_read_or_step", "uses": ["Becoming.Law.sameFuture_or_parts_before", "Becoming.Law.strictRefinement_iff_read_or_step"]}
+{"name": "Becoming.Law.newFirstOfKind_iff_split", "uses": []}
+{"name": "Becoming.Law.sameFuture_id_iff", "uses": ["Becoming.Law.sameFuture_coarsest"]}
+{"name": "Becoming.Law.sameFuture_iff_read_and_carry_on_orbit", "uses": ["Becoming.Law.KeepsRelation.run", "Becoming.Law.sameFuture_coarsest"]}
+{"name": "Becoming.Law.sameFuture_or_parts_before", "uses": ["Becoming.Decided.exists_below", "Becoming.Decided.not", "Becoming.Decided.of_not_not", "Becoming.Law.orbit_held", "Becoming.Law.sameFuture_iff_classes"]}
+{"name": "Becoming.Law.sameKinds_iff_read_and_carry", "uses": ["Becoming.Law.sameFuture_coarsest"]}
+{"name": "Becoming.Law.split_iff_read_or_step_on_orbit", "uses": ["Becoming.Law.break_by_separating_reading", "Becoming.Law.sameFuture_iff_read_and_carry_on_orbit"]}
+{"name": "Becoming.Law.split_iff_read_or_visible_step", "uses": ["Becoming.Law.break_by_separating_reading", "Becoming.Law.orbit_shift"]}
+{"name": "Becoming.Law.strictRefinement_iff_read_or_step", "uses": ["Becoming.Law.sameFuture_coarsest", "Becoming.Law.split_iff_read_or_step_on_orbit"]}
+{"name": "Becoming.LocatingKindChange.locating_split_iff_equality_decision", "uses": ["Becoming.Law.sameFuture_id_iff"]}
+{"name": "Becoming.LocatingKindChange.locating_splits_iff_markov", "uses": ["Becoming.Law.break_by_separating_reading", "Becoming.LocatingKindChange.locating_stream_split_iff_true"]}
+{"name": "Becoming.LocatingKindChange.locating_stream_split_iff_true", "uses": []}
+{"name": "Becoming.Reaching.keepsWidening_iff_admissions_arise_outside", "uses": ["Becoming.Reaching.KeepsWidening.opens_outside", "Becoming.arises_within"]}

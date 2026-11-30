@@ -271,7 +271,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean",
       "role": "proof",
-      "sha256": "a3f5e409cbdf62ac7448a79dcdd95233191a8fd3a5f77e2eeb7e339e13f06f15",
+      "sha256": "7346945b5920f72574c1c40beeb31c6c67da699d83b2d609351d98cd3be569c9",
       "declarations": [
         "Becoming.Flow.Conveys",
         "Becoming.Flow.FedFromBeyond",
@@ -383,7 +383,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],

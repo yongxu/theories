@@ -24,6 +24,8 @@
    - *Shared laws, by Lean dependency:* no shared law's anchor; its declarations reach the grammar.
 7. The rule's converse, at any type: given a choice over the readings and every reading given by some situation, a rule from readings meeting the requirement exists exactly where a response common over the reading's sameness does; with that choice, no situation and no act, a common response exists with no such rule, so the readings' being given cannot simply be dropped. (`Becoming.GuardHorizon.uniform_policy_iff_common`, `Becoming.GuardHorizon.ungiven_reading_not_uniform`)
    - *Shared laws, by Lean dependency:* no shared law's anchor; its declarations reach the grammar.
+8. Fix reading and act types in Type. Turning a common response over equal readings into a good rule for every configuration type in Type, every surjective reading and every requirement is equivalent to choice from the reading type into the act type. (`Becoming.InquiryReadingFit.common_to_rule_iff_choice`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -37,7 +39,6 @@
 ## Does not show
 
 - Which requirement is right or better: the requirement is supplied, and no law here ranks requirements.
-- That a rule fixed for each reading from a common response needs the choice over the readings: the seventh law takes it as a hypothesis, and that such choice cannot be dropped is shown for plans (Viability.plans_iff_choice), not for this rule.
 - That every situation having an act whose requirement holds at every situation the reading relates to it gives a common response, for a reading that is not both reflexive and transitive (here reflexive and symmetric, not transitive). Witness: `Becoming.«共应之例».NotTransitive.none`.
 - That an act at every situation, or one shared by every two situations, gives a common response. Witness: `Becoming.«共应之例».PairsNotCommon.none`.
 - How a reading forms or is revised, or what a response's outcome is worth: a common response meets the requirement and no more.
@@ -47,7 +48,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Checked by the core checker with Lean 4.29.1 from the prelude: Becoming.CommonResponse at receipt 20261101T112708.430596Z (36 theorems) and Viability, whose two kernel laws are proved from the leaf with their statements unchanged; the seventh law in the ring module Becoming.GuardHorizon at receipt 20261102T051236.940686Z (34 theorems); every axiom report empty. Read by independent AI reviewers, the design, the Lean and the map, and the landing texts twice, each finding verified, every confirmed one taken.
+Checked by the core checker with Lean 4.29.1 from the prelude: Becoming.CommonResponse at receipt 20261101T112708.430596Z (36 theorems) and Viability, whose two kernel laws are proved from the leaf with their statements unchanged; the seventh law at receipt 20261102T051236.940686Z in its original module Becoming.GuardHorizon (34 theorems); every axiom report empty. The seventh law now lives in Becoming.Keeping under the same declaration name. Read by independent AI reviewers, the design, the Lean and the map, and the landing texts twice, each finding verified, every confirmed one taken.
 
 Canonical source: [CommonResponse.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean)
 
@@ -68,9 +69,12 @@ At a process's steps the kernel is what discrete-time viability theory (Aubin 19
 
 - **formal-reuse**: [shared-laws-on-the-grammar](shared-laws-on-the-grammar.md). Reuses the grammar's closure, «承», «闭» and «闭含所闭», and the lumping law «像定后当且仅当同行»: the kernel and the one-act law are proved from them.
 - **formal-reuse**: [market-protected-continuation](market-protected-continuation.md). Reuses Viability's kernel and a process's steps: kernel_iff_held reads the kernel as the grammar's, and that record's two kernel laws are proved from this record's first law, their statements unchanged.
-- **interpretive**: [finite-continuation-plans](finite-continuation-plans.md). A rule fixed in advance from a common response asks for a choice over the readings; Viability.plans_iff_choice shows that such choice cannot be dropped for plans, cited by analogy and not re-proved for this rule.
+- **interpretive**: [finite-continuation-plans](finite-continuation-plans.md). Viability.plans_iff_choice gives the analogous choice requirement for plans. The common-response case is proved in Becoming.RuleAndWeighing.
 - **interpretive**: [testing-within-couplings](testing-within-couplings.md). States on the grammar its sentence that a judgment through the couplings is a common response over the class alike through them.
 - **formal-reuse**: [when-to-inquire-and-when-to-respond](when-to-inquire-and-when-to-respond.md). The seventh law reads that record's uniform policy: uniform_policy_iff_common is its uniform_policy_iff_fiber_feasible with, every reading given, the condition rearranged into this record's covering law, and its example statewise_not_uniform is re-proved from this record's witness, its statement unchanged.
+  - Output: Given choice from readings into acts, a good rule on readings exists exactly when every reading has one act good throughout its fibre.
+  - Input: For a surjective reading, fibre feasibility is equivalent to common response, so choice supplies a rule for each common response.
+  - Preserved conditions: The reading and act types are fixed. Each reading is attained, and the same requirement applies throughout the comparison. [Keeping.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean)
 - related, not a proved adapter: [readings-a-response-needs](readings-a-response-needs.md). Its three routes, each pair with a common route and the three with none, are this record's pairs witness at a model.
 - related, not a proved adapter: [generalization-through-lumping](generalization-through-lumping.md). Learning.Lumped of a map and an act map is the condition of the one-act law at an act map, unfolded.
 
@@ -83,7 +87,9 @@ At a process's steps the kernel is what discrete-time viability theory (Aubin 19
 |---|---|---|
 | proof | [CommonResponse.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean) | `Becoming.«共应»`, `Becoming.«自反则承在内»`, `Becoming.«诸承在内当且仅当自反»`, `Becoming.«传递则承闭»`, `Becoming.«诸承闭当且仅当传递»`, `Becoming.«闭在内则在承»`, `Becoming.«所闭之承在内»`, `Becoming.«所闭之承闭»`, `Becoming.«闭在内则在所闭之承»`, `Becoming.«所闭之承最大»`, `Becoming.«共应当且仅当所闭之承遍»`, `Becoming.«自反传递则共应当且仅当承遍»`, `Becoming.«共应之细»`, `Becoming.«静之共应当且仅当遍»`, `Becoming.«一之共应当且仅当一应遍»`, `Becoming.«依读而应则共应»`, `Becoming.«应际»`, `Becoming.«读应»`, `Becoming.«应际同行当且仅当同读同应»`, `Becoming.«遍定应共应当且仅当同读同应»`, `Becoming.«遍定应共应当且仅当像定后»`, `Becoming.«映应共应当且仅当同读同应»`, `Becoming.«共应之例».NotReflexive.trans`, `Becoming.«共应之例».NotReflexive.held_each`, `Becoming.«共应之例».NotReflexive.none`, `Becoming.«共应之例».NotTransitive.refl`, `Becoming.«共应之例».NotTransitive.symm`, `Becoming.«共应之例».NotTransitive.held_each`, `Becoming.«共应之例».NotTransitive.none`, `Becoming.«共应之例».EachNotCommon.each`, `Becoming.«共应之例».EachNotCommon.none`, `Becoming.«共应之例».PairsNotCommon.pairs`, `Becoming.«共应之例».PairsNotCommon.none`, `Becoming.«共应之例».NotCovering.fixed`, `Becoming.«共应之例».NotCovering.none`, `Becoming.«共应之例».NotOne.common`, `Becoming.«共应之例».NotOne.differ`, `Becoming.«共应之例».OneCarrier.fixed`, `Becoming.«共应之例».OneCarrier.none` |
 | proof | [Viability.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean) | `Becoming.Viability.kernel_iff_held`, `Becoming.Viability.Certificate.kernel`, `Becoming.Viability.kernel_certificate`, `Becoming.Viability.Kernel`, `Becoming.Viability.Certificate` |
-| proof | [GuardHorizon.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean) | `Becoming.GuardHorizon.uniform_policy_iff_common`, `Becoming.GuardHorizon.ungiven_reading_not_uniform`, `Becoming.GuardHorizon.statewise_not_uniform` |
+| proof | [Keeping.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean) | `Becoming.GuardHorizon.uniform_policy_iff_common` |
+| proof | [GuardHorizon.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean) | `Becoming.GuardHorizon.ungiven_reading_not_uniform`, `Becoming.GuardHorizon.statewise_not_uniform` |
+| proof | [RuleAndWeighing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean) | `Becoming.InquiryReadingFit.common_to_rule_iff_choice` |
 | provenance | [DESIGN.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/sj-edge-and-judgement/DESIGN.md) | — |
 | review | [REVIEW-2.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/sj-edge-and-judgement/REVIEW-2.md) | — |
 | review | [REVIEW-3.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/sj-edge-and-judgement/REVIEW-3.md) | — |
@@ -96,7 +102,10 @@ Aliases: `a response common over a reading`, `共应`, `judgment is viability in
 
 - 1 November 2026, board item SJ (SJ1): added from SJ's design after three reviews (REVIEW-1, four lenses on the design; REVIEW-2, three on the Lean and the map; REVIEW-3, four on the landing texts, each with a verifier), every confirmed finding taken; Viability's two kernel laws re-proved from it with their statements unchanged; GuardHorizon's bridge left to a ring slot.
 - 2 November 2026, board item SJ's last parts: the seventh law, GuardHorizon's bridge (uniform_policy_iff_common and its witness ungiven_reading_not_uniform), with statewise_not_uniform re-proved from the sixth law's witness; checked at core receipt 20261102T051236.940686Z; the map of what a response takes in at 08 §7 and one sentence in 07 §5 land with it.
+- Row DT. Added the choice equivalence from RuleAndWeighing. Its proof applies the common-response theorem for the identity reading and the surjective-reading rule theorem now in Keeping. The train owes Chinese for the additions and the combined core receipt.
+- zh owed — laws[7], dependencies[4].interface.output, dependencies[4].interface.input, dependencies[4].interface.conditions, history[2]. Every English sentence in these fields awaits Chinese.
+- 30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written.
 
 </details>
 
-Documentary review UTC: `2026-11-02T05:15:44+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T06:37:45+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

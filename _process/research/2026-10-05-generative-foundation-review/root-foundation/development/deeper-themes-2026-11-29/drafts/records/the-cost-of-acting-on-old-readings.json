@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "id": "the-cost-of-acting-on-old-readings",
+  "title": {
+    "en": "The cost of acting on old readings"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F11",
+  "reviewed_at_utc": "2026-11-29T20:16:33+00:00",
+  "statement": {
+    "en": "On a natural-valued course moving at most d per step, the least worst-case error from noiseless readings whose newest is a steps old is d·a. For a weighted mean of positive total weight, the worst error is d times the weighted mean age."
+  },
+  "laws": [
+    {
+      "en": "For any nonempty list of dates whose newest is a steps old, every rule returning a nonnegative rational from the listed readings has error at least d·a on some course with step bound d, and returning the newest reading keeps error at most d·a on every such course.",
+      "declarations": [
+        "Becoming.ReadingAge.newest_and_weighted_margins"
+      ]
+    },
+    {
+      "en": "For any finite list of natural weights and dates through the present, a bound covers the absolute error numerator of the weighted sum on every course with step bound d through the present exactly when it covers d times the weighted sum of the ages. The ramp x(t) = base + d·t attains this lag.",
+      "declarations": [
+        "Becoming.ReadingWeight.tracks_all_courses_iff",
+        "Becoming.ReadingWeight.lag_eq_weighted_age"
+      ]
+    },
+    {
+      "en": "With every sample dated at or before t, write W for total weight. At t+a the least extra numerator beyond W·d·a needed on all courses of step bound d is d times the sum of the ages at t, weighted by the sample weights.",
+      "declarations": [
+        "Becoming.ReadingWeight.tracks_with_excess_iff"
+      ]
+    },
+    {
+      "en": "On a stretch of n successive rises of d, the equal mean of its n+1 readings trails the last reading by n·d/2. If d is positive and n exceeds 2B, the mean since the start of the stretch trails by more than B.",
+      "declarations": [
+        "Becoming.ReadingLag.window_mean_lag",
+        "Becoming.ReadingLag.whole_mean_eventually_exceeds"
+      ]
+    },
+    {
+      "en": "There exists a rule that acts on a single reading a steps old and keeps margin b at every evaluation on every course of step bound d exactly when d·a ≤ b. There exists a rule that chooses its act once from the initial level and keeps that margin at all times on every such course exactly when d = 0.",
+      "declarations": [
+        "Becoming.TimedReadingFit.late_reading_margin_iff",
+        "Becoming.TimedReadingFit.initial_reading_margin_iff"
+      ]
+    },
+    {
+      "en": "For a given course and a given fixed act, some finite margin holds at every time exactly when the course is bounded above.",
+      "declarations": [
+        "Becoming.TimedReadingFit.fixed_margin_iff_bounded"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Courses have natural levels at natural times. The dated readings give the levels themselves. Error is absolute distance to the present level."
+    },
+    {
+      "en": "For the comparison among all rules, the list includes a designated reading at its latest date. The rule can choose its positive denominator from the readings."
+    },
+    {
+      "en": "Weights and margins in the numerator inequalities are natural. Interpreting the weighted sum as a mean requires positive total weight."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "The newest weight can tend to zero as a share of the total while the error stays strictly below d on every course with positive step bound d.",
+      "kind": "non-implication",
+      "witness": "Becoming.ReadingWeight.vanishing_newest_share_with_bounded_lag"
+    },
+    {
+      "en": "A moving course can stay within a fixed act’s margin at every time.",
+      "kind": "non-implication",
+      "witness": "Becoming.TimedReadingFit.changing_with_fixed_margin"
+    },
+    {
+      "en": "Zero total weight gives a numerator identity only.",
+      "kind": "scope"
+    },
+    {
+      "en": "The sharp age bound compares noiseless readings.",
+      "kind": "scope"
+    }
+  ],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "counterexamples": [
+    {
+      "detail": {
+        "en": "At time n+1, put weight 1 on today and n+1 on yesterday. The newest share is 1/(n+2) and the sharp error is d·(n+1)/(n+2)."
+      },
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingAge.lean"
+    },
+    {
+      "detail": {
+        "en": "The alternating course moves two units per step and stays exactly one unit from the fixed act one."
+      },
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingAge.lean"
+    }
+  ],
+  "validation_scope": {
+    "en": "Natural-number inequalities compare absolute errors after multiplication by the denominators. The cited declarations are in the frozen payload."
+  },
+  "next_delta": {
+    "en": "Determine how dependence between observation errors changes the worst error for a given set of dates and weights."
+  },
+  "correspondence": {
+    "en": "For a record of a changing level, applying the margin requires dates, exact level readings and a bound on each relevant change. The fixed-act example distinguishes following one bounded course from following every course with a given step bound."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingAge.lean",
+  "aliases": [
+    "Becoming.ReadingAge.newest_and_weighted_margins",
+    "Becoming.TimedReadingFit.initial_reading_margin_iff"
+  ],
+  "dependencies": [
+    {
+      "id": "how-much-difference-arrives",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The proofs use the gap triangle inequality over time and the bound on the gap of finite sums."
+      },
+      "interface": {
+        "output": {
+          "en": "The gap between two natural amounts obeys the triangle inequality, and the gap of two sums is at most the sum of the gaps."
+        },
+        "input": {
+          "en": "The temporal bound adds the intervening step gaps. The weighted estimate sums those bounds after scaling by the weights."
+        },
+        "conditions": {
+          "en": "The time interval and sample list are finite, with natural amounts and weights."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingAge.lean"
+      }
+    },
+    {
+      "id": "two-sided-regulation-and-late-reading",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The fixed-act witness reads the existing alternating course."
+      },
+      "interface": {
+        "output": {
+          "en": "Overshooting alternates between two levels two units apart."
+        },
+        "input": {
+          "en": "The act one stays at distance one from either level."
+        },
+        "conditions": {
+          "en": "Use the level of the supplied Overshooting web at its unique condition."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingAge.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "learning-through-a-map-is-tracking-in-the-limit",
+      "detail": {
+        "en": "That result asks whether a guess eventually agrees with the target. Here an absolute error is bounded at a supplied time."
+      }
+    },
+    {
+      "id": "when-to-inquire-and-when-to-respond",
+      "detail": {
+        "en": "The single delayed reading is a uniform-policy case. Its threshold uses the age bounds directly."
+      }
+    }
+  ],
+  "references": [
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingAge.lean",
+      "sha256": "c0fbd5d0927326c8063487e4fa14056115a764745aa13f7a34d7d8ca19d52387",
+      "declarations": [
+        "Becoming.ReadingAge.newest_and_weighted_margins",
+        "Becoming.ReadingWeight.tracks_all_courses_iff",
+        "Becoming.ReadingWeight.lag_eq_weighted_age",
+        "Becoming.ReadingWeight.tracks_with_excess_iff",
+        "Becoming.ReadingLag.window_mean_lag",
+        "Becoming.ReadingLag.whole_mean_eventually_exceeds",
+        "Becoming.TimedReadingFit.late_reading_margin_iff",
+        "Becoming.TimedReadingFit.initial_reading_margin_iff",
+        "Becoming.TimedReadingFit.fixed_margin_iff_bounded",
+        "Becoming.ReadingWeight.vanishing_newest_share_with_bounded_lag",
+        "Becoming.TimedReadingFit.changing_with_fixed_margin"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Propagation.lean",
+      "sha256": "63f4de5abe36b4bb7d84a22b8a7083f38eb5f15e642aa54dfb415ac689257350",
+      "declarations": [
+        "Becoming.gap_triangle",
+        "Becoming.gap_total"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regulation.lean",
+      "sha256": "50b891a9e3918e9b54f15144d01c9cd16aca4d7688abe93423f855e466cd0d1c",
+      "declarations": [
+        "Becoming.Regulation.Overshooting.web",
+        "Becoming.Regulation.Overshooting.high",
+        "Becoming.Regulation.Overshooting.amount"
+      ]
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "Row DT draft for the chapter on knowing. The train supplies the Chinese text and binds the proof to the combined core run."
+    },
+    {
+      "en": "zh owed — title, statement, laws[0–5], hypotheses[0–2], does_not_show[0–3], counterexamples[0–1].detail, validation_scope, next_delta, correspondence, dependencies[0–1].detail, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, related[0–1].detail, history[0]. Every English sentence in these fields awaits Chinese.",
+      "zh": "下列字段中的英文均待补中文：title, statement, laws[0–5], hypotheses[0–2], does_not_show[0–3], counterexamples[0–1].detail, validation_scope, next_delta, correspondence, dependencies[0–1].detail, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, related[0–1].detail, history[0]。"
+    }
+  ]
+}

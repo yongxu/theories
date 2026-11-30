@@ -1,0 +1,26 @@
+{
+  "tree": "/Users/ren/theories/tmp/wisdom-domains-2026-11-29/joint2/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-05948f3ddd27ee23",
+  "modules": 126,
+  "ran": [],
+  "reused": 129,
+  "unclean": [],
+  "audits": {
+    "Becoming.RuinAndTime": {
+      "theorems": 34,
+      "declarations": 37,
+      "with_axioms": {}
+    },
+    "Becoming.JudgingTogether": {
+      "theorems": 20,
+      "declarations": 30,
+      "with_axioms": {}
+    },
+    "Becoming.PassingOn": {
+      "theorems": 33,
+      "declarations": 43,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {}
+}

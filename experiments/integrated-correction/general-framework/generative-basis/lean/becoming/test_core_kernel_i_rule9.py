@@ -10,7 +10,7 @@ AI-written (Wave 2 Stage 2B, 28 November 2026). Strictly `-O`-safe `unittest` su
      strictly closed under transitive imports (`sorted(closure(index, KERNEL)) == sorted(KERNEL)`).
    - `Becoming.Viability` stays strictly inside `KERNEL` and never transitively imports
      `Becoming.World` or `Becoming.Witnesses`.
-   - All 5 `Becoming.Kernel.*` modules are registered in `check_becoming.CORE` (`477` modules),
+   - All 5 `Becoming.Kernel.*` modules are registered in `check_becoming.CORE` (`496` modules),
      have `AI-written` header provenance, zero private declarations, zero unnamed instances, and
      zero forbidden `MARKET_WORDS`.
    - AST check covers both this suite and the receipt checker.
@@ -110,7 +110,7 @@ class TestCoreKernelIClosureAndHygiene(unittest.TestCase):
             self.assertIn(mod, core.KERNEL, f"{mod} missing from check_becoming.KERNEL")
             self.assertIn(mod, core.CORE, f"{mod} missing from check_becoming.CORE")
             self.assertEqual(len(index.get(mod, [])), 1, f"{mod} must resolve uniquely in module_index")
-        self.assertEqual(len(core.CORE), 477, f"Expected 477 CORE modules, got {len(core.CORE)}")
+        self.assertEqual(len(core.CORE), 496, f"Expected 496 CORE modules, got {len(core.CORE)}")
         kernel_closure = core.closure(index, core.KERNEL)
         self.assertEqual(
             sorted(kernel_closure),

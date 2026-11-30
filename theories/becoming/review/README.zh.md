@@ -4,7 +4,25 @@
 
 从[自己熟悉的领域](#请审什么)选一条来看。定理用到的前提，正文有没有遗漏？回到古文的上下文，这样读还讲得通吗？两种解释都说得通时，怎样的观察能分出高下？每份材料都列出可供核对的原文、证明或观测。只答一条也欢迎。
 
-**试用一个新案例。** 读完[中文一页](../ONE-PAGE.zh.md)，选一个不熟悉的情境。写下你会怎样决定、依据什么信息、什么实际观察会让你改变决定。可以试试[修车合作社（中文）](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER.zh.md)，或[两张裁切台（英文）](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER.md)。也欢迎用自己领域里的案例作答。先保存第一次作答，再用[修车合作社评分说明（中文）](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER-KEY.zh.md)或[裁切台评分说明（英文）](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER-KEY.md)核对自己的推理。
+<a id="first-attempt"></a>
+## 首次作答
+
+先读[一页道理图](../ONE-PAGE.zh.md)，再用自己的话完成[修车合作社练习](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER.zh.md)。首次作答只用这两页。
+
+复制下面的表单，原样保存首次作答，即使没有答完。
+
+```text
+作答语言
+此前对这张图或这个案例的接触情况
+首次作答原文
+我能核实什么
+我卡在哪里
+我得到了什么帮助
+```
+
+保存首次作答后，可以对照[评分标准](../../../experiments/wenli-reading-transfer/REPAIR-COOP-TRANSFER-KEY.zh.md)。
+
+想继续练习，可以做[两张裁切台（英文）](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER.md)，也可以用自己领域里的案例。做完裁切台练习，先保存作答，再看[评分标准（英文）](../../../experiments/wenli-reading-transfer/PUBLIC-MAP-TRANSFER-KEY.md)。
 
 ## 这是什么理论
 

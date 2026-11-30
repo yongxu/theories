@@ -1062,7 +1062,7 @@
         "Becoming.Law.step_fixed",
         "Becoming.Law.steps_orbit"
       ],
-      "sha256": "d8e06c08f0765bb7e57cda49e9cb98e2ffa1ce02a6edb16ae2d8263c44c50e6f"
+      "sha256": "9cbe2ac442a85f43a4f5208540bb543d427ae5bf311d3ac9d316100cbff85501"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Attraction.lean",
@@ -1261,7 +1261,7 @@
       "declarations": [
         "Becoming.Web.inactive_of_not_arising"
       ],
-      "sha256": "904f4c8c4433a37611d80071f89fbd749adc2bcb8ab4a51b656b3de4afbfc82b"
+      "sha256": "828fe5700101afefff852049a5cb5f1d9b06651cbe96f62290660764b4da173f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Wholes.lean",
@@ -1528,7 +1528,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "3034537b1e9e78acde2b1675ea589ed10aeb3195a8786ce8a8f57487a7b2fe94",
+      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
       "declarations": []
     }
   ],

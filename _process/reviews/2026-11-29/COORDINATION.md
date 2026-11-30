@@ -1,5 +1,7 @@
 # Coordination and six independent decisions
 
+[30 November decisions and the mathematical re-review](../2026-11-30/SIX-DECISIONS.md)
+
 AI-written working record, 29 November 2026. [Ren’s instruction](../../../sources/15-codex-theory-conversations/2026-11-29-english-coordinator-six-reviews.md) · [direction](../../DIRECTION.md) · [queue and ownership](../../BECOMING-WORKBOARD.md). The coordinator is the Codex chat that received the instruction. English is the operational language. Choose effort to suit the decision and reuse verified evidence where its inputs match. Public editions retain their intended languages.
 
 ## What must be shown

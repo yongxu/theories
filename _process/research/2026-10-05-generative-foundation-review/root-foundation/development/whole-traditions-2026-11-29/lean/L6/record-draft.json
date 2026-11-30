@@ -1,0 +1,167 @@
+{
+  "schema_version": 2,
+  "id": "when-a-tree-can-supply-every-withdrawal",
+  "title": {
+    "en": "When a tree can supply every withdrawal"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "statement": {
+    "en": "A finite outward tree with one source, no loss or storage and whole-unit flows can meet every withdrawal in one period exactly when the root supply covers total demand and each edge can carry the sum of withdrawals in its downstream subtree."
+  },
+  "laws": [
+    {
+      "en": "Delivery from the root alone exists exactly when the supply covers total withdrawals and each edge’s capacity covers the sum of withdrawals in its child’s subtree. The source may leave supply unused.",
+      "declarations": [
+        "Becoming.DeliveryThroughBranches.delivery_iff"
+      ]
+    },
+    {
+      "en": "Sending the sum promised in each child's subtree along its parent edge exactly balances the local withdrawal and the amounts sent to that child's own children. The root draws the sum promised in the whole tree.",
+      "declarations": [
+        "Becoming.DeliveryThroughBranches.subtree_balances"
+      ]
+    },
+    {
+      "en": "Whenever inflow at each vertex equals its withdrawal plus the amounts sent to its children, its inflow equals the sum promised in its subtree. Thus local balance fixes every edge amount and the root draw.",
+      "declarations": [
+        "Becoming.DeliveryThroughBranches.inflow_eq_subtree"
+      ]
+    },
+    {
+      "en": "Locally balanced edge amounts give a balancing transfer from stock concentrated at the root to withdrawals at the sites. The total is conserved on every family closed under adjacency. On the whole tree this identifies the root's subtree sum with the sum of all listed withdrawals.",
+      "declarations": [
+        "Becoming.DeliveryThroughBranches.balancing_of_local",
+        "Becoming.DeliveryThroughBranches.conserved_of_local",
+        "Becoming.DeliveryThroughBranches.root_sum_eq_total"
+      ]
+    },
+    {
+      "en": "A source and common inlet of capacity three can supply one unit to the junction farm and one to each of its two terminal farms when the two final edges each carry one.",
+      "declarations": [
+        "Becoming.DeliveryThroughBranches.Fork.three_farms_supplied"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Vertex equality is decidable. A finite list contains every vertex exactly once. The root has no parent, each other vertex has one parent, and a natural-number rank strictly decreases from parent to child."
+    },
+    {
+      "en": "All withdrawals, flows, capacities and the supply bound are nonnegative whole numbers. Each edge has a capacity, and the root may draw any amount up to the supply bound."
+    },
+    {
+      "en": "All promises are due in the same period. The root is the sole inlet and flow runs outward. At every vertex its inflow equals its exact withdrawal plus its total outflow, with no loss or storage. The second-inlet example adds one unit locally at the junction."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Even with two units available at the root, two farms promised one unit each behind a common inlet of capacity one cannot both be served in one period.",
+      "kind": "non-implication",
+      "witness": "Becoming.DeliveryThroughBranches.Fork.two_farms_exceed_inlet"
+    },
+    {
+      "en": "With a second inlet supplying one unit at the junction, both farms receive one even though their shared parent edge has capacity one and the subtree needs two.",
+      "kind": "non-implication",
+      "witness": "Becoming.DeliveryThroughBranches.Fork.second_inlet_supplies_shortfall"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The focused Lean scratch build checked the module and its three finite fork examples. Its axiom report was empty. The lane note and independent reader's report document the scope of the proof."
+  },
+  "next_delta": {
+    "en": "Formalize Gale’s capacitated supply–demand criterion for finite networks and derive the single-source tree criterion by reducing the cut inequalities to subtree bounds."
+  },
+  "correspondence": {
+    "en": "Reading. Two villages at Soprong took water on different days from a shared lateral. The study reports some storage and ample overall capacity during observation. The one-period fork uses that shared-channel question. Its numbers and second inlet are hypothetical. [Ounvichit et al., pp. 150–52, 155–56](https://kyoto-seas.org/pdf/46/1/460105.pdf) In the Balinese subak simulation, groups copied planting schedules. This motivates asking when farms need water together. [Lansing and Kremer, figs. 7–10](https://www.islandsoforder.com/uploads/4/3/4/1/43417789/lansing_1993_amanthropol_v95_p97.pdf)"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean",
+  "aliases": [
+    "Becoming.DeliveryThroughBranches.delivery_iff",
+    "Becoming.DeliveryThroughBranches.subtree_balances",
+    "Becoming.DeliveryThroughBranches.inflow_eq_subtree"
+  ],
+  "dependencies": [
+    {
+      "id": "balance-from-conservation-along-a-relation",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The balance-to-conservation implication gives the equality between the root draw and total withdrawals used in both directions of the delivery criterion."
+      },
+      "interface": {
+        "output": {
+          "en": "A balancing transfer conserves total stock on each family closed under adjacency."
+        },
+        "input": {
+          "en": "Applied to the whole tree, this identifies the root's subtree sum with the total of all listed withdrawals."
+        },
+        "conditions": {
+          "en": "Every vertex is listed once. The locally balanced transfers start with the draw concentrated at the root and end with each site's withdrawal."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DeliveryThroughBranches.lean",
+      "sha256": "cbc1878eaf9b23660c5bddf30a9afa0abd7375cc1ce43e9920daf46720b822a9",
+      "declarations": [
+        "Becoming.DeliveryThroughBranches.delivery_iff",
+        "Becoming.DeliveryThroughBranches.subtree_balances",
+        "Becoming.DeliveryThroughBranches.inflow_eq_subtree",
+        "Becoming.DeliveryThroughBranches.balancing_of_local",
+        "Becoming.DeliveryThroughBranches.conserved_of_local",
+        "Becoming.DeliveryThroughBranches.root_sum_eq_total",
+        "Becoming.DeliveryThroughBranches.Fork.three_farms_supplied",
+        "Becoming.DeliveryThroughBranches.Fork.two_farms_exceed_inlet",
+        "Becoming.DeliveryThroughBranches.Fork.second_inlet_supplies_shortfall"
+      ]
+    },
+    {
+      "role": "proof",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuity.lean",
+      "sha256": "dee6b943a980b47ff2db107c8c3898755f9fcb6019971b213c66d6e6f51bdca8",
+      "declarations": [
+        "Becoming.Continuity.balancing_iff",
+        "Becoming.Continuity.conserved_of_balancing",
+        "Becoming.Continuity.total_edge"
+      ]
+    },
+    {
+      "role": "review",
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/lean/L6/READER.md",
+      "sha256": "22a4104e2212f456862db0ce30e911e88c2f66ab2d903d0b73e27bf44a67262e"
+    },
+    {
+      "role": "provenance",
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/whole-traditions-2026-11-29/reads/unopened.md",
+      "sha256": "df5eac68bf52f338569aeacc32389b3e5a85e86cf04a32ac8b77a71d08724d49"
+    },
+    {
+      "role": "provenance",
+      "path": "sources/15-codex-theory-conversations/2026-11-29-whole-traditions-onto-the-map.md",
+      "sha256": "4459aa340d406585099887e85368b4112abe1a716d662046d0f8be2e2cf32271"
+    },
+    {
+      "role": "provenance",
+      "path": "sources/15-codex-theory-conversations/2026-11-30-long-horizon-elegant-outcome-finish.md",
+      "sha256": "7b54d57aecab7f4c5a4cec509a319bfa783f0de208d6b579059ea90e94617eff"
+    }
+  ],
+  "history": [
+    {
+      "en": "Row WT, lane L6. Ren’s direction to map the whole traditions and to finish is filed in sources/15-codex-theory-conversations/2026-11-29-whole-traditions-onto-the-map.md and sources/15-codex-theory-conversations/2026-11-30-long-horizon-elegant-outcome-finish.md."
+    },
+    {
+      "en": "The proof calls Becoming.Continuity.balancing_iff in the balance-to-conservation direction (Becoming.Continuity.conserved_of_balancing) and uses Becoming.Continuity.total_edge for stock concentrated at one site. Rule 9 records this as a leaf. The general capacitated network criterion is the fold owed."
+    }
+  ]
+}

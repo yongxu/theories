@@ -1,5 +1,6 @@
 import Becoming.Entropy
 import Becoming.Imbalance
+import Becoming.OpeningCarrier
 
 /-!
 # Novelty: returning, novelty and forgetting, read on the levels alone
@@ -21,8 +22,11 @@ each change.
   configurations are pairwise distinct, longer than the number of configurations of its members
   totalling at most `K`, holds a step with stock above `K` (`Web.exceeds_of_distinct_configs`). The
   steps need be neither consecutive nor in order, and the step is found by checking the stock at
-  each of them; nothing infinite is decided. A family with such lists of every length from every
-  step on exceeds every bound at arbitrarily late steps (`Web.unbounded_of_distinct_configs`).
+  each of them; nothing infinite is decided. If the family takes arbitrarily many distinct
+  configurations anywhere on the course, its stock exceeds every bound and rises arbitrarily late
+  (`Web.stock_unbounded_of_carrier_values`, `Web.stock_rises_of_carrier_values`). The version with
+  lists of every length from every step on uses only the lists supplied at step zero
+  (`Web.unbounded_of_distinct_configs`).
   Consecutive steps are a case: a family whose configurations at the steps `T, …, T + N` are all
   different, where `N` counts the configurations of its members totalling at most `K`, has stock
   above `K` at one of those steps (`Web.exceeds_of_new`), and a family new at every step exceeds
@@ -127,19 +131,38 @@ theorem exceeds_of_distinct_configs {K : Nat} {ss : List Nat}
               same (config_within (within s listed))))
       (Nat.not_le_of_gt long)
 
+/-- If a finite family's levels take arbitrarily many distinct configurations anywhere
+on the course, its total stock exceeds each bound at arbitrarily late steps. -/
+theorem stock_unbounded_of_carrier_values (values : UnboundedCarrierValues (W.config cs))
+    (K M : Nat) : ∃ t, M ≤ t ∧ K < W.stock cs t := by
+  let earlyStock := total (downFrom M) (W.stock cs)
+  let bound := K + earlyStock
+  let count := (configurationsWithin cs.length bound).length
+  obtain ⟨ss, len, distinct⟩ := values (count + 1)
+  obtain ⟨t, _, over⟩ := Web.exceeds_of_distinct_configs (K := bound) distinct
+    (Nat.lt_of_lt_of_le (Nat.lt_succ_self count) (Nat.le_of_eq len.symm))
+  have late : M ≤ t := Nat.le_of_not_gt fun early => Nat.not_lt_of_ge
+    (Nat.le_trans (le_total_of_mem (mem_downFrom (Nat.le_of_lt early))) (Nat.le_add_left earlyStock K)) over
+  exact ⟨t, late, Nat.lt_of_le_of_lt (Nat.le_add_right K earlyStock) over⟩
+
+/-- If a finite family's levels take arbitrarily many distinct configurations, its
+total stock rises across arbitrarily late steps. -/
+theorem stock_rises_of_carrier_values (values : UnboundedCarrierValues (W.config cs))
+    (M : Nat) : ∃ t, M ≤ t ∧ W.stock cs t < W.stock cs (t + 1) :=
+  match Web.stock_unbounded_of_carrier_values values (W.stock cs M) M with
+  | ⟨_, later, over⟩ => match rises_between (q := W.stock cs) later over with
+    | ⟨t, late, _, up⟩ => ⟨t, late, up⟩
+
 /-- **Distinct configurations without end exceed every bound.** A family that has, from every step
 on, lists of every length of later steps at which its configurations are pairwise distinct exceeds
-every bound at arbitrarily late steps. -/
+every bound at arbitrarily late steps. The proof uses only the lists from step zero and their
+distinct configurations. The lateness premise is unused. -/
 theorem unbounded_of_distinct_configs
     (lists : ∀ M n, ∃ ss : List Nat, ss.length = n ∧ (∀ s, s ∈ ss → M ≤ s) ∧
       Distinct (ss.map (W.config cs))) (K M : Nat) :
     ∃ t, M ≤ t ∧ K < W.stock cs t :=
-  match lists M ((configurationsWithin cs.length K).length + 1) with
-  | ⟨_, length, late, distinct⟩ =>
-    match exceeds_of_distinct_configs distinct
-        (Eq.subst (motive := fun n => (configurationsWithin cs.length K).length < n) length.symm
-          (Nat.lt_succ_self _)) with
-    | ⟨s, mem, over⟩ => ⟨s, late s mem, over⟩
+  stock_unbounded_of_carrier_values (fun n => match lists 0 n with
+    | ⟨ss, len, _, distinct⟩ => ⟨ss, len, distinct⟩) K M
 
 /-- Steps read along a list of indices without repetition, at which the configurations are apart
 whenever the indices are in order, have pairwise distinct configurations. -/

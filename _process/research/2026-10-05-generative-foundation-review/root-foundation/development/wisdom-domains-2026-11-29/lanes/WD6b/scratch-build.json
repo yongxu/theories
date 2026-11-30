@@ -1,0 +1,27 @@
+{
+  "tree": "/Users/ren/theories/tmp/wisdom-domains-2026-11-29/WD6b-generations/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-aead9dacb1306125",
+  "modules": 125,
+  "ran": [
+    "Becoming.PassingOn",
+    "BecomingPassingOnAxiomAudit"
+  ],
+  "reused": 125,
+  "unclean": [],
+  "audits": {
+    "Becoming.JudgingTogether": {
+      "theorems": 20,
+      "declarations": 30,
+      "with_axioms": {}
+    },
+    "Becoming.PassingOn": {
+      "theorems": 33,
+      "declarations": 43,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.PassingOn": 3.002,
+    "BecomingPassingOnAxiomAudit": 0.407
+  }
+}

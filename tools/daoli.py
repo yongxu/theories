@@ -203,7 +203,10 @@ def _handle_check(args: argparse.Namespace, repo_root: Path) -> int:
         print(json.dumps(payload, indent=2, ensure_ascii=False))
     else:
         print(text)
-    return 1 if missing else 0
+    if missing:
+        return 1
+    verdict = payload.get("verdict", payload.get("overall_structural_status"))
+    return 3 if verdict == "OBSTRUCTED" else 0
 
 
 def _handle_diagnose(args: argparse.Namespace, repo_root: Path) -> int:
@@ -384,6 +387,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_check = sub.add_parser(
         "check",
         help="Auto-dispatch and check a pipeline, alignment proposal, or structural_case JSON spec.",
+        description=(
+            "Exit codes: 0 top-level verdict not OBSTRUCTED, 3 OBSTRUCTED, "
+            "1 a Lean anchor missing from passed receipts, 2 bad input."
+        ),
     )
     p_check.add_argument("spec_path", help="Path to JSON specification file.")
     p_check.add_argument("--verify-lean", action="store_true", help="Verify Lean anchors against passed receipts.")

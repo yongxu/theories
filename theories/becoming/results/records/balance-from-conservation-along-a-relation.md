@@ -75,6 +75,8 @@ Network flows: a flow on a finite graph with prescribed divergence exists exactl
 - related, not a proved adapter: [premises-read-off-the-exchange](premises-read-off-the-exchange.md). There balance holds by reading a world off an exchange, with the rest counted; here balance along a given relation is equivalent to conservation on the families it closes.
 - related, not a proved adapter: [amounts-by-unit-matchings](amounts-by-unit-matchings.md). There balance is represented by selected matchings of units, given as data, not derived from the unfolding, and Flow.balances_iff_units pairs a flow's units at one condition under the one, with what is given and taken among them. Here the levels read as units on their relata pair under each closure exactly where its count is kept; reading only those counts, this pairing derives no balance from the unfolding either.
 
+**Used by:** [when-a-tree-can-supply-every-withdrawal](when-a-tree-can-supply-every-withdrawal.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

@@ -21,7 +21,6 @@
 {"name": "Becoming.GuardHorizon.discriminating_reading_uniform", "uses": []}
 {"name": "Becoming.GuardHorizon.empty_requirement_hides_loss", "uses": []}
 {"name": "Becoming.GuardHorizon.endpoint_access_hides_gap", "uses": []}
-{"name": "Becoming.GuardHorizon.fiber_of_uniform", "uses": []}
 {"name": "Becoming.GuardHorizon.iter_iff_viable", "uses": ["Becoming.GuardHorizon.choice_mono", "Becoming.Iteration.iter_iff_stages"]}
 {"name": "Becoming.GuardHorizon.kept_return_le", "uses": ["Becoming.GuardHorizon.bellman_bounds_safe", "Becoming.GuardHorizon.pathSafe_iff"]}
 {"name": "Becoming.GuardHorizon.kernel_viable", "uses": ["Becoming.GuardHorizon.closed_viable", "Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans"]}
@@ -52,8 +51,6 @@
 {"name": "Becoming.GuardHorizon.ungiven_reading_not_uniform", "uses": []}
 {"name": "Becoming.GuardHorizon.uniform_finer", "uses": []}
 {"name": "Becoming.GuardHorizon.uniform_iff", "uses": ["Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible"]}
-{"name": "Becoming.GuardHorizon.uniform_policy_iff_common", "uses": ["Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible", "Becoming.«自反传递则共应当且仅当承遍»"]}
-{"name": "Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible", "uses": ["Becoming.GuardHorizon.fiber_of_uniform"]}
 {"name": "Becoming.GuardHorizon.uniform_viable", "uses": []}
 {"name": "Becoming.GuardHorizon.viable_closed", "uses": ["Becoming.GuardHorizon.viable_guard", "Becoming.GuardHorizon.viable_persists"]}
 {"name": "Becoming.GuardHorizon.viable_guard", "uses": []}

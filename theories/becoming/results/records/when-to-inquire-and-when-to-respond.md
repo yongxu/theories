@@ -24,19 +24,27 @@
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 7. A second guard, checking that the dose the largest loss needs can be given, keeps the useful inquiry and refuses the one that stops; an immediate dose it selects is admissible for every loss in the range, and where it selects inquiry every loss in the range has an admissible dose and the level stays nonnegative through the reading step. (`InquiryChoice.guarded_inquiry_has_feasible_correction`, `InquiryChoice.guarded_immediate_is_robust`, `InquiryChoice.repaired_selection_retains_useful_inquiry`, `InquiryChoice.repaired_selection_rejects_insufficient_support`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
+8. Suppose a policy is best among the open acts at each listed candidate. If the reading cells do not all admit an open act tying its value at every positive-weight listed candidate in the cell, its weighted total strictly exceeds that of every rule choosing an open act at each reading. Given choice from cells into acts, this condition is also necessary. (`Becoming.HoldingReadingFit.held_reading_gains_of_not_all_cells_match`, `Becoming.HoldingReadingFit.held_reading_gains_iff`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+9. Call a reply rule successful when the inquiry is enabled at every designated start and its reply is good at every successor reached from each. Given choice from reading pairs into acts, such a rule exists exactly when the inquiry is enabled at every designated start and each pair of initial reading and step observation admits an act good at all successors reached with it. (`Becoming.InquiryReadingFit.inquiry_reply_iff`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 
 <a id="conditions--条件"></a>
 ## Conditions
 
 - The process, the readings, the guard, the horizon and which moves are good are supplied; the core equivalence takes a choice over the readings as a named hypothesis (ChoiceOver).
 - The dosing model is supplied: a constant loss per step, recorded exactly by the reading step, an additive dose bounded by what is left to give, a two-step horizon, the target and the work each step draws; the selectors are supplied rules, and selecting draws no work.
+- The holding comparison uses a list of candidates with natural weights, a list of open acts and natural values. The supplied policy chooses an open act of maximal value at every listed candidate. Even a reading cell with no positive-weight listed candidate requires an open act.
+- The inquiry, designated starts, step relation, initial reading, observation of the step and requirement on its successor are supplied. A reply rule is defined on every reading pair, including pairs that no such step produces.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
 - How to acquire the observation classes or a choice over infinitely many readings: the equivalence assumes the choice, and existence of a policy is not an algorithm for it.
 - That inquiry is better than immediate response, or the reverse: each wins in one checked case, and the selector that picks between them can pick an inquiry that stops. Witness: `InquiryChoice.selected_inquiry_can_lack_support`.
-- Anything about other losses, horizons or dose laws: the dosing results are witnesses on named numbers.
+- The numbered dosing examples use fixed parameter values. The guarded selector’s guarantee covers every loss in the supplied interval if it selects inquiry or an immediate dose under the given two-step dose law.
+- The new inquiry law concerns one supplied inquiry. Selecting among inquiries and pricing the wait lie outside the comparison.
+- The proposed union of the selection, move, own-act and holding proofs was withdrawn. The holding case uses its own weighted tie law. The inquiry case invokes the fibre theorem on pairs of readings.
 - **Counterexample:** The first selector chooses inquiry with only 4 to give, and the run stops at level 2, below the target (selected_inquiry_can_lack_support); the second guard refuses it. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/InquiryChoice.lean)
 - **Counterexample:** One reading of two configurations, each needing a different move: each has a good move and no choice from the reading is good at both (statewise_not_uniform). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean)
 
@@ -45,14 +53,14 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked: GuardHorizon and Keeping by the consolidated core checker (Lean 4.29.1, receipt 20261025T212948.819150Z), empty axiom reports; InquiryChoice by its package checker (Lean 4.30.0-rc2 with Mathlib), axioms as named; current bytes bound. Read against the Lean for this record; not independently reviewed.
+The previous core receipt covers the policy declarations before their move. The combined core run must bind Keeping, GuardHorizon and the new RuleAndWeighing source. The independent InquiryChoice package receipt still binds the dosing results. The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.
 
 Canonical source: [InquiryChoice.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/InquiryChoice.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-State the dosing case on the core: inquiry as a move of a process whose readings are formed by its own steps, so that when inquiry serves the response is read from the reachable readings rather than from named numbers.
+Compare several available inquiries, including what each wait costs. The general one-step law can be specialized to the dosing process by identifying its step relation, observations and replies.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -64,21 +72,29 @@ Choosing from observation classes is an observation-based (memoryless) policy fo
 <a id="dependencies--依赖"></a>
 ### Dependencies
 
-- none
-- related, not a proved adapter: [finite-continuation-plans](finite-continuation-plans.md). Viability for n steps is a plan branching on observations, and given a choice over observations the equivalence holds for any type; here the one-step choice from readings and its use for a guard.
+- **formal-reuse**: [finite-continuation-plans](finite-continuation-plans.md). Viability for n steps is a plan branching on observations, and given a choice over observations the equivalence holds for any type; here the one-step choice from readings and its use for a guard.
+  - Output: Viability.Seen gives the successors reached by an act from the designated starts at one supplied observation. Viability.ChoiceOver states choice from observations into acts.
+  - Input: The cell of successors sharing the initial reading and observation of the inquiry step, and the choice hypothesis used to assemble its reply.
+  - Preserved conditions: Instantiate the observation at a step from s to t by the pair consisting of the initial reading at s and the observation of that step. [RuleAndWeighing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean)
+- **formal-reuse**: [what-holding-for-a-reading-is-worth](what-holding-for-a-reading-is-worth.md). HoldingReadingFit uses after_le_after and after_eq_after_iff to compare an open rule with the best policy, then cell_policy_iff for the converse. This weighted case meets the fibre description by recognition.
+  - Output: An open rule totals at most a policy best at each listed candidate, equal exactly when they tie on positive-weight candidates; with choice over cells, a tying cell rule exists where each cell admits one.
+  - Input: The total bound and tie criterion give strict gain when the cells cannot all match the best policy. The tying cell rule proves the converse.
+  - Preserved conditions: Use the same candidate list, weights, values and open acts for both policies. A supplied policy is best at every listed candidate. The converse uses choice from cells into acts. [RuleAndWeighing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean)
 - related, not a proved adapter: [testing-within-couplings](testing-within-couplings.md). The judgment that a distinction matters where histories compatible with the evidence need incompatible responses.
 - related, not a proved adapter: [risk-certificate-outcome-distinction](risk-certificate-outcome-distinction.md). A judgment through a projection is right only where it does not merge what must be told apart; here the same limit for choosing moves.
 - related, not a proved adapter: [a-response-common-over-a-reading](a-response-common-over-a-reading.md). Its seventh law reads law 1's equivalence, with every reading given by some configuration, with the condition as a response common over the reading's sameness.
 
-**Used by:** [a-prediction-read-by-what-it-predicts](a-prediction-read-by-what-it-predicts.md) · [a-reading-kept-by-its-update](a-reading-kept-by-its-update.md) · [a-response-common-over-a-reading](a-response-common-over-a-reading.md) · [a-revision-that-opens-a-correction](a-revision-that-opens-a-correction.md) · [outstanding-commitments-through-handoff](outstanding-commitments-through-handoff.md) · [what-holding-for-a-reading-is-worth](what-holding-for-a-reading-is-worth.md)
+**Used by:** [a-prediction-read-by-what-it-predicts](a-prediction-read-by-what-it-predicts.md) · [a-reading-kept-by-its-update](a-reading-kept-by-its-update.md) · [a-response-common-over-a-reading](a-response-common-over-a-reading.md) · [a-revision-that-opens-a-correction](a-revision-that-opens-a-correction.md) · [outstanding-commitments-through-handoff](outstanding-commitments-through-handoff.md)
 
 <a id="sources--来源"></a>
 ### Sources
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [GuardHorizon.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean) | `Becoming.GuardHorizon.UniformPolicy`, `Becoming.GuardHorizon.FiberFeasible`, `Becoming.GuardHorizon.fiber_of_uniform`, `Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible`, `Becoming.GuardHorizon.statewise_not_uniform`, `Becoming.GuardHorizon.discriminating_reading_uniform`, `Becoming.GuardHorizon.uniform_finer`, `Becoming.GuardHorizon.Admissible`, `Becoming.GuardHorizon.uniform_iff`, `Becoming.GuardHorizon.uniform_viable` |
-| proof | [Keeping.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean) | `Becoming.Viability.ChoiceOver`, `Becoming.Viability.choiceOver_fin` |
+| proof | [GuardHorizon.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean) | `Becoming.GuardHorizon.statewise_not_uniform`, `Becoming.GuardHorizon.discriminating_reading_uniform`, `Becoming.GuardHorizon.uniform_finer`, `Becoming.GuardHorizon.Admissible`, `Becoming.GuardHorizon.uniform_iff`, `Becoming.GuardHorizon.uniform_viable` |
+| proof | [Keeping.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Keeping.lean) | `Becoming.GuardHorizon.UniformPolicy`, `Becoming.GuardHorizon.FiberFeasible`, `Becoming.GuardHorizon.fiber_of_uniform`, `Becoming.GuardHorizon.uniform_policy_iff_fiber_feasible`, `Becoming.Viability.ChoiceOver`, `Becoming.Viability.choiceOver_fin`, `Becoming.Viability.Seen` |
+| proof | [RuleAndWeighing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleAndWeighing.lean) | `Becoming.HoldingReadingFit.held_reading_gains_of_not_all_cells_match`, `Becoming.HoldingReadingFit.held_reading_gains_iff`, `Becoming.InquiryReadingFit.inquiry_reply_iff` |
+| proof | [HeldForReading.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldForReading.lean) | `Becoming.HeldForReading.after_le_after`, `Becoming.HeldForReading.after_eq_after_iff`, `Becoming.HeldForReading.cell_policy_iff` |
 | proof | [InquiryChoice.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/InquiryChoice.lean) | `InquiryChoice.observed_class_policy_iff`, `InquiryChoice.indistinguishable_conflict`, `InquiryChoice.two_losses_have_no_common_immediate_dose`, `InquiryChoice.low_loss_inquiry`, `InquiryChoice.high_loss_inquiry`, `InquiryChoice.inquiry_can_cross_floor_before_response`, `InquiryChoice.early_response_keeps_floor`, `InquiryChoice.shared_evidence_selects_inquiry`, `InquiryChoice.wide_tolerance_selects_immediate`, `InquiryChoice.immediate_is_robust_with_wider_tolerance`, `InquiryChoice.immediate_uses_less_work`, `InquiryChoice.selected_inquiry_can_lack_support`, `InquiryChoice.guarded_inquiry_has_feasible_correction`, `InquiryChoice.guarded_immediate_is_robust`, `InquiryChoice.repaired_selection_retains_useful_inquiry`, `InquiryChoice.repaired_selection_rejects_insufficient_support` |
 | receipt | [inquiry-choice-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/inquiry-choice-verification.json) | — |
 | statement | [03-KNOWING.md](../../chapters/03-KNOWING.md) | — |
@@ -96,7 +112,12 @@ Aliases: `when to inquire and when to respond`, `何时探究，何时回应`, `
 - 2 November 2026: statewise_not_uniform (law 2) re-proved from the core's witness «共应之例».EachNotCommon, its statement unchanged; GuardHorizon gains uniform_policy_iff_common: with every reading given by some configuration, law 1's equivalence with the condition read as a response common over the reading's sameness, recorded as the seventh law of a-response-common-over-a-reading.
 - Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 26 November 2026 (AI-written): added the finite worker-handoff correspondence. The policy is exported from the separately checked EndogenousHeadroomDP prototype. The common-response law here supplies the comparison question.
+- Previous next step. State the dosing case on the core: inquiry as a move of a process whose readings are formed by its own steps, so that when inquiry serves the response is read from the reachable readings rather than from named numbers.
+- Row DT adds the holding and inquiry cases of the fibre law. The fibre theorem keeps its name in Becoming.Keeping. The Chinese for the additions, validation_scope and next_delta is owed. Bind the core proofs to the combined run at install.
+- Replaced the dosing scope sentence in English; its Chinese is owed. The earlier wording covered only the numbered examples. Earlier wording: Anything about other losses, horizons or dose laws: the dosing results are witnesses on named numbers.
+- zh owed — laws[7–8], hypotheses[2–3], does_not_show[2–4], validation_scope, next_delta, dependencies[0–1].interface.output, dependencies[0–1].interface.input, dependencies[0–1].interface.conditions, dependencies[1].detail, history[5]. Every English sentence in these fields awaits Chinese.
+- 30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T06:37:45+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

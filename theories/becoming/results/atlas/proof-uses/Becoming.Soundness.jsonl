@@ -1,9 +1,13 @@
-{"name": "Becoming.Soundness.ReRevisable.change_by_actedOn", "uses": ["Becoming.Gated.KeptByAt.change_passes", "Becoming.Soundness.ReRevisable.only"]}
-{"name": "Becoming.Soundness.ReRevisable.not_of_failure_kernel", "uses": ["Becoming.Kernel.Modal.gfp_step_viability", "Becoming.Soundness.ReRevisable.repairs"]}
-{"name": "Becoming.Soundness.ReRevisable.not_of_locked", "uses": ["Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.postFixed_guardBoxOp_iff", "Becoming.Soundness.ReRevisable.not_of_failure_kernel"]}
-{"name": "Becoming.Soundness.ReRevisable.not_of_ruleCapture", "uses": ["Becoming.RuleCapture.turn_locked", "Becoming.Soundness.ReRevisable.not_of_locked"]}
-{"name": "Becoming.Soundness.ReRevisable.only", "uses": []}
-{"name": "Becoming.Soundness.ReRevisable.repairs", "uses": []}
+{"name": "Becoming.Soundness.ReRevisable.change_by_actedOn", "uses": ["Becoming.Soundness.ReRevisableBy.change_by_allowed"]}
+{"name": "Becoming.Soundness.ReRevisable.not_of_silenced", "uses": ["Becoming.Soundness.ReRevisableBy.not_of_silenced"]}
+{"name": "Becoming.Soundness.ReRevisableBy.change_by_allowed", "uses": ["Becoming.Gated.KeptByAt.change_passes", "Becoming.Soundness.ReRevisableBy.only"]}
+{"name": "Becoming.Soundness.ReRevisableBy.not_of_failure_kernel", "uses": ["Becoming.Kernel.Modal.gfp_step_viability", "Becoming.Soundness.ReRevisableBy.repairs"]}
+{"name": "Becoming.Soundness.ReRevisableBy.not_of_locked", "uses": ["Becoming.Kernel.Modal.gfp_greatest", "Becoming.Kernel.Modal.postFixed_guardBoxOp_iff", "Becoming.Soundness.ReRevisableBy.not_of_failure_kernel"]}
+{"name": "Becoming.Soundness.ReRevisableBy.not_of_ruleCapture", "uses": ["Becoming.RuleCapture.turn_locked", "Becoming.Soundness.ReRevisableBy.not_of_locked"]}
+{"name": "Becoming.Soundness.ReRevisableBy.not_of_silenced", "uses": ["Becoming.Soundness.ReRevisableBy.not_of_locked", "Becoming.Soundness.ReRevisableBy.only"]}
+{"name": "Becoming.Soundness.ReRevisableBy.only", "uses": []}
+{"name": "Becoming.Soundness.ReRevisableBy.repairs", "uses": []}
+{"name": "Becoming.Soundness.ReRevisableBy.repairs_in_time", "uses": ["Becoming.Soundness.ReRevisableBy.repairs", "Becoming.Soundness.recoverableBy_courses_iff_before"]}
 {"name": "Becoming.Soundness.SoundFor.chain", "uses": ["Becoming.Soundness.SoundFor.within_best"]}
 {"name": "Becoming.Soundness.SoundFor.lost_coarser", "uses": ["Becoming.Soundness.SoundFor.refuses_blurred"]}
 {"name": "Becoming.Soundness.SoundFor.pool", "uses": []}
@@ -13,14 +17,35 @@
 {"name": "Becoming.Soundness.best_iff_closure", "uses": ["Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure"]}
 {"name": "Becoming.Soundness.best_soundFor", "uses": ["Becoming.Kernel.Modal.gfp_postfixed", "Becoming.Kernel.Modal.guardBoxOp_mono", "Becoming.Soundness.soundFor_iff_postFixed"]}
 {"name": "Becoming.Soundness.capture_selfEndorsement_cannot_authorize", "uses": ["Becoming.ClosedCapture.unread_course", "Becoming.Soundness.selfEndorsement_cannot_authorize_of_reads"]}
+{"name": "Becoming.Soundness.courseProcess_keeps_past", "uses": ["Generative.Trace.brecOn"]}
+{"name": "Becoming.Soundness.eraseDupsBy_loop_length", "uses": ["Becoming.Soundness.reverseAux_length"]}
 {"name": "Becoming.Soundness.exact_chain_closed", "uses": []}
 {"name": "Becoming.Soundness.frontier_cannot_entail", "uses": ["Becoming.Kernel.Modal.Closed.cannot_entail", "Becoming.Soundness.frontier_closed"]}
 {"name": "Becoming.Soundness.frontier_closed", "uses": []}
+{"name": "Becoming.Soundness.governance_of_no_yes_voters", "uses": ["Becoming.Soundness.eraseDupsBy_loop_length"]}
+{"name": "Becoming.Soundness.governance_of_nobody_present", "uses": ["Becoming.RuleHandoff.voters_absent", "Becoming.Soundness.governance_of_no_yes_voters"]}
+{"name": "Becoming.Soundness.handoff_to_none_not_reRevisable", "uses": ["Becoming.Soundness.ReRevisableBy.not_of_locked", "Becoming.Soundness.nobody_present_keeps_rule"]}
+{"name": "Becoming.Soundness.mem_of_mem_eraseDupsBy_loop", "uses": ["Becoming.Soundness.mem_of_mem_reverseAux"]}
+{"name": "Becoming.Soundness.mem_of_mem_reverseAux", "uses": []}
+{"name": "Becoming.Soundness.nobody_present_among", "uses": ["Becoming.RuleHandoff.cond_of_ite", "Becoming.RuleHandoff.voters_absent", "Becoming.Soundness.ReRevisableBy.not_of_silenced", "Becoming.Soundness.nobody_present_silent", "Becoming.Soundness.ruleWithRoster_kept_unless_members_vote"]}
+{"name": "Becoming.Soundness.nobody_present_keeps_rule", "uses": ["Becoming.RuleHandoff.adoption_uses_recorded_proposal", "Becoming.RuleHandoff.cond_of_ite", "Becoming.RuleHandoff.handoff_step_eq", "Becoming.RuleHandoff.handoff_step_keeps", "Becoming.RuleHandoff.no_participation_no_integration", "Becoming.Soundness.governance_of_nobody_present"]}
+{"name": "Becoming.Soundness.nobody_present_silent", "uses": ["Becoming.RuleHandoff.voters_absent", "Becoming.Soundness.nobody_present_keeps_rule"]}
+{"name": "Becoming.Soundness.reRevisable_iff_among", "uses": ["Becoming.Soundness.ReRevisableBy.only", "Becoming.Soundness.ReRevisableBy.repairs"]}
 {"name": "Becoming.Soundness.reRevisable_never_settles", "uses": []}
+{"name": "Becoming.Soundness.recoverableBy_courses_iff", "uses": ["Becoming.Soundness.courseProcess_keeps_past"]}
+{"name": "Becoming.Soundness.recoverableBy_courses_iff_before", "uses": ["Becoming.NoReturnAt.recoverable_iff", "Becoming.Soundness.recoverableBy_courses_iff"]}
 {"name": "Becoming.Soundness.required_reaches", "uses": ["Becoming.Soundness.frontier_closed"]}
+{"name": "Becoming.Soundness.reverseAux_length", "uses": []}
+{"name": "Becoming.Soundness.revised_handed_to_none", "uses": ["Becoming.RuleHandoff.handoff_step_eq", "Becoming.RuleHandoff.handoff_without_participation", "Becoming.Soundness.handoff_to_none_not_reRevisable"]}
+{"name": "Becoming.Soundness.revised_handed_to_none_among", "uses": ["Becoming.RuleHandoff.handoff_step_eq", "Becoming.RuleHandoff.handoff_step_keeps", "Becoming.Soundness.nobody_present_among"]}
+{"name": "Becoming.Soundness.ruleWithRoster_kept_unless_members_vote", "uses": ["Becoming.RuleHandoff.admitted_requires_review", "Becoming.RuleHandoff.adoption_uses_recorded_proposal", "Becoming.RuleHandoff.handoff_step_keeps", "Becoming.RuleHandoff.some_of_ite", "Becoming.Soundness.voter_on_roster", "Becoming.Soundness.yesVoter_of_governance"]}
+{"name": "Becoming.Soundness.rule_kept_unless_voted", "uses": ["Becoming.RuleHandoff.adoption_uses_recorded_proposal", "Becoming.RuleHandoff.rule_kept", "Becoming.Soundness.governance_of_no_yes_voters"]}
 {"name": "Becoming.Soundness.selfEndorsement_authorizes_iff", "uses": ["Becoming.Soundness.SoundFor.within_best", "Becoming.Soundness.best_soundFor"]}
 {"name": "Becoming.Soundness.selfEndorsement_cannot_authorize_of_reads", "uses": ["Becoming.Soundness.SoundFor.refuses_blurred"]}
 {"name": "Becoming.Soundness.selfEndorsement_sound_witness", "uses": []}
 {"name": "Becoming.Soundness.selfEndorsement_trivial", "uses": ["Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep"]}
+{"name": "Becoming.Soundness.silenced_needs_only", "uses": []}
 {"name": "Becoming.Soundness.soundFor_iff_postFixed", "uses": ["Becoming.Kernel.Modal.postFixed_guardBoxOp_iff"]}
+{"name": "Becoming.Soundness.voter_on_roster", "uses": ["Becoming.ListTests.mem_filter_iff", "Becoming.Soundness.mem_of_mem_eraseDupsBy_loop"]}
+{"name": "Becoming.Soundness.yesVoter_of_governance", "uses": ["Becoming.Soundness.governance_of_no_yes_voters"]}
 {"name": "Becoming.Web.best_readOffCouplings", "uses": ["Becoming.Soundness.SoundFor.within_best", "Becoming.Soundness.best_soundFor", "Becoming.Web.readOffCouplings_iff_closed"]}

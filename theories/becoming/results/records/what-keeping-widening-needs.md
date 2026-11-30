@@ -67,7 +67,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- A comparison of two courses: no law here compares two, so the second-order direction of widening stays open and eventual widening's lag stays undecided.
+- No law here compares two courses. The record comparing-courses-by-keeping-widening compares two. Eventual widening leaves the lag undecided.
 - That renewal gives widening: on the kind relay 全生成 at two orders of grain and renewal without end hold while what it can form by name only returns, and beginnings recur on a reading that opens nothing. Witness: `Becoming.KindRelay.Runs.beginnings_without_opening`.
 - That a part under dissipation is sustained by supply from beyond: the fed relay's required conditions conserve, its loss paid by fuel no formation requires. Witness: `Becoming.KindRelay.Fed.conserving_on_part`.
 - A third part against the TAP equation, assembly theory or Jones 1995: each leaves conservation or upkeep out as stated, and its own variants or neighbours supply it.
@@ -116,6 +116,7 @@ Open systems (Prigogine; Schrödinger) and finite recurrence; open-ended evoluti
 - related, not a proved adapter: [eventual-widening](eventual-widening.md). Its first carrier form is superseded by the recency form here; its witnesses are restated for it.
 - related, not a proved adapter: [comparing-two-courses-on-what-they-admit](comparing-two-courses-on-what-they-admit.md). Comparing two courses on what they admit, which no law here does.
 - related, not a proved adapter: [what-a-course-keeps-reachable](what-a-course-keeps-reachable.md). What a course keeps reachable: covering implies inclusion now, so it puts a range that keeps widening above one wider now that starts a course only read with a lag, and not every such pair.
+- related, not a proved adapter: [comparing-courses-by-keeping-widening](comparing-courses-by-keeping-widening.md). The keeper-first order ranks every course that keeps widening above every course that does not and agrees with eventual widening within each status.
 
 **Used by:** [degeneration-from-a-horizon](degeneration-from-a-horizon.md) · [keeping-widening-is-generation-losing-nothing](keeping-widening-is-generation-losing-nothing.md) · [the-selection-term-and-a-lineages-fate](the-selection-term-and-a-lineages-fate.md) · [transformative-viability-order](transformative-viability-order.md)
 
@@ -162,7 +163,9 @@ Aliases: `What keeping widening needs, and what carries it`, `持续扩大需要
 - 30 October 2026: wording only, for the twenty-first review's item 13 (生生 in one sense): the grammar's «生生» marked in the Chinese of law 15 and of the second item it does not show, as the English and KindRelay.renews_without_end state; nothing the record states changed.
 - 3 November 2026, CD (board item CD): in what the record does not show, "全生成 at two orders" reads "at two orders of grain", the phrase of 02 §1's law of orders: one 全生成 already reads two grains, and the relay's law gives it at orders 0 and 1 over three; under the glossary's one sense, order alone says which course is better. A related line says what the lagged order on what a course keeps reachable puts above. The claim is unchanged.
 - 9 November 2026, board item WB: 'the second-order direction of 生生' re-said as the second-order direction of widening, since 生生 is read as the continuation of life and widening is not its measure; no change to the claim, its hypotheses or its Lean.
+- Row DT updates the scope in English and Chinese. The cited validation describes the earlier core run. The changed proof sources await rebinding after the combined core run. All existing laws retain both language versions.
+- 30 November 2026 (train TR-30B, row DT's install step 2): installed from drafts/records; status recorded-checked; proofs bound to core receipt 20261130T063548.155827Z. AI-written.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T06:37:45+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
