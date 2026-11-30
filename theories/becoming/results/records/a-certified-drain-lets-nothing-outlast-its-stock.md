@@ -32,7 +32,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- No dichotomy of draining or renewing is proved: with the record of what lasts, these are two theorems read at one horizon.
+- The dichotomy proved (a-composition-runs-down-or-renews-in-time) is of unfed windows and loops in time; no dichotomy of certified drains and renewal is proved.
 - The drain is a certificate supplied or derived from selected drawers; which conditions are drained in an actual system is a recognition.
 - The ScopeDynamics fit covers its two substrate halves on one-member flows; its lineage and transformation halves lie outside the fit.
 - **Counterexample:** The witness webs of the mutual-fate system are not Dependent: a formation active at step zero requires more than the stock, so laws of activity apply to its pools, not to those webs. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
@@ -49,7 +49,7 @@ Canonical source: [WhatLasts.lean](../../../../experiments/integrated-correction
 <a id="next--下一步"></a>
 ## Next
 
-A dichotomy of draining or renewing at a horizon, if one holds; the mutual-fate system's lineage half read through the drain.
+A dichotomy with certified drains in place of observed falls; the mutual-fate system's lineage half read through the drain.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -73,6 +73,7 @@ A drain corresponds to a kind whose draw on a condition, while the condition sti
   - Output: The narrow pool is empty from its x₀ on; the wide pool stays in its band.
   - Input: The pools' recursions read as one-member flows.
   - Preserved conditions: The system's own premises on renewal and demand. [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
+- related, not a proved adapter: [a-composition-runs-down-or-renews-in-time](a-composition-runs-down-or-renews-in-time.md). Unfed windows or loops in time at every window, with unfed windows in place of certified drains.
 - related, not a proved adapter: [what-lasts-is-fed-from-within-through-a-loop](what-lasts-is-fed-from-within-through-a-loop.md). The positive counterpart: what consumes beyond its stocks has been fed from within, through a loop.
 
 <a id="sources--来源"></a>
@@ -90,6 +91,7 @@ Aliases: `a certified drain bounds consumption`, `已证实的耗尽限定消耗
 ### History
 
 - 30 November 2026. At Ren's word after he asked whether the work is yet a better theory of evolution, EV18 proved the positive half of his point beside EV17's negative half: what consumes beyond its stocks is fed from within, through a loop, plural where none gives back what it takes. Built in three parallel lanes and one integration, with three independent reads folded in.
+- 30 November 2026. Row EV22 proved a dichotomy of unfed windows and loops in time; this record's statement of what is not shown and its next step were brought to it.
 
 </details>
 

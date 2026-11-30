@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [中文](CANONICAL-MAP.zh.md) · [Formal Kernel](KERNEL.md) · [Wisdom Kernel](WISDOM-KERNEL.md) · [One page](ONE-PAGE.md) · [Map of Wisdom](THE-MAP-OF-WISDOM.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [Breakage Atlas](BREAKAGE-ATLAS.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Atlas](results/atlas/ATLAS.md) · [Results](../../RESULTS.md)
 
-*Verification ledger synced to core receipt `20261130T092030.410040Z`; the map begins at [§1](#quick-tour) and the ledger is [§6](#live-repository-ledger). Twenty-three to thirty-one minutes to read.*
+*Verification ledger synced to core receipt `20261130T103157.364240Z`; the map begins at [§1](#quick-tour) and the ledger is [§6](#live-repository-ledger). Twenty-three to thirty-one minutes to read.*
 
 ---
 
@@ -63,7 +63,7 @@ The [formal kernel](KERNEL.md) gives the relational and operational theorems wit
 
 ![Theory of Becoming verification stack and epistemic boundaries](results/architecture.svg)
 
-*Generated deterministically by `python3 -B tools/research/architecture_map.py` (receipt `20261130T092030.410040Z`; stdlib only).*
+*Generated deterministically by `python3 -B tools/research/architecture_map.py` (receipt `20261130T103157.364240Z`; stdlib only).*
 
 | Layer | Flagship Modules (`28` Landed: `22` Core + `6` Periphery) | Role in One Sentence | Semantic Substrate |
 |---|---|---|---|
@@ -146,9 +146,9 @@ A statement reading only the dynamics says **what lasts, what locks, and what br
 
 | Component | Verified State | Authority & Pointers |
 |---|---|---|
-| **Core Lean Spine (Tier A, `0` axioms)** | `552` core closure modules (`530` core, `16` `L0-kernel` anchored on `Becoming.Kernel.*`, `3` foundation, `12` instance, `7` application); `25,612` theorems (`24,450` core); `36,586` authored declarations (`leanprover/lean4:v4.30.0-rc2`, core receipt `20261130T092030.410040Z`); `0` extension `K3` findings (`59/59`) | [KERNEL.md](KERNEL.md), [RESULTS.md](../../RESULTS.md), [ALIGNMENT-FOUNDATION.md](ALIGNMENT-FOUNDATION.md) |
+| **Core Lean Spine (Tier A, `0` axioms)** | `553` core closure modules (`531` core, `16` `L0-kernel` anchored on `Becoming.Kernel.*`, `3` foundation, `12` instance, `7` application); `25,669` theorems (`24,507` core); `36,675` authored declarations (`leanprover/lean4:v4.30.0-rc2`, core receipt `20261130T103157.364240Z`); `0` extension `K3` findings (`59/59`) | [KERNEL.md](KERNEL.md), [RESULTS.md](../../RESULTS.md), [ALIGNMENT-FOUNDATION.md](ALIGNMENT-FOUNDATION.md) |
 | **Verified Periphery (Tier B)**<a id="pl-tier-b"></a> | `35/35` fresh modules on `leanprover/lean4:v4.30.0-rc2` (`stale_count: 0`): `33` Mathlib `v4.30.0-rc2` (`ea11ccc`) modules (`2` `L0-universal` [`OperationalSpace` `#24`, `UniversalKernel` `#20`] + `5` `L1-L3-constructive` [`GenerativeViability` `#21`, `ScaleIrreducibility` `#22`, `OpenOntology` `#23`, `ConstructiveSynthesis` `#25`, `OpenConcern` `#26`] + `13` `L2-continuous` (including four `ProbabilisticLearning` modules, one checker each) + `1` `L3-operator` `QuantumOperatorLayer` `#19` + `12` `bridges-domain`) + `2` non-Mathlib `v4.30.0-rc2` (`bridges-legacy`: `Becoming.FallibleInquiry`, `RenewalBridge`) | [periphery-manifest.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json), [lakefile.toml](../../experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml), [lean-architecture.json](../../experiments/integrated-correction/general-framework/generative-basis/lean/lean-architecture.json) |
-| **Atlas, Records & Crosswalk** | `696` records (`665` `recorded-checked`, `20` `reviewed-scoped`, `3` `open`, `7` `superseded`, `1` `withdrawn`); `256` dynamics (`1,793` premises); [test coverage and atlas bindings](results/atlas/JOINS.md#tests); `1,183` wisdom entries across `28` groups; frozen `2026-11-23` snapshot in [history/results-map-2026-11-23/](history/results-map-2026-11-23/README.md) | [ATLAS.md](results/atlas/ATLAS.md), [PREMISES.md](results/atlas/PREMISES.md), [JOINS.md](results/atlas/JOINS.md), [COMPLETION.md](results/completion/COMPLETION.md), [CROSSWALK.md](results/atlas/CROSSWALK.md), [results/map/README.md](results/map/README.md) |
+| **Atlas, Records & Crosswalk** | `699` records (`668` `recorded-checked`, `20` `reviewed-scoped`, `3` `open`, `7` `superseded`, `1` `withdrawn`); `256` dynamics (`1,793` premises); [test coverage and atlas bindings](results/atlas/JOINS.md#tests); `1,183` wisdom entries across `28` groups; frozen `2026-11-23` snapshot in [history/results-map-2026-11-23/](history/results-map-2026-11-23/README.md) | [ATLAS.md](results/atlas/ATLAS.md), [PREMISES.md](results/atlas/PREMISES.md), [JOINS.md](results/atlas/JOINS.md), [COMPLETION.md](results/completion/COMPLETION.md), [CROSSWALK.md](results/atlas/CROSSWALK.md), [results/map/README.md](results/map/README.md) |
 
 **Three Active Frontiers Next:**
 1. **Continue codebase compression:** Fold the remaining queued leaf modules below the Flagship Spine and apply clause-level boilerplate premise normalization from [`PREMISE-NORMALIZATION-PLAN.md`](../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/flagship-spine-compression-2026-11-27/PREMISE-NORMALIZATION-PLAN.md). The continuous neural open-representation experiment is deferred to a later run on another machine ([source](../../sources/15-codex-theory-conversations/2026-11-29-lean-elegant-completion-roadmap-and-pause-neural-c.md)).

@@ -10,7 +10,7 @@ from a profile by changing only its own part (`dev i p q`), and for each member 
 
 * `Improves dev better p q`: some member can move from `p` to `q` alone, and `q` is better for it.
 * `Equilibrium dev better p`: no member can move alone from `p` to something better for it.
-* `byPay pay`: each member's order read from its pay in `Nat`.
+* `byUtility pay`: each member's order read from its utility in `Nat`.
 * `BetterResponse dev better next`: a rule that stays or moves to an improvement, and moves wherever
   an improvement exists.
 
@@ -36,9 +36,9 @@ def Improves (dev : I → P → P → Prop) (better : I → P → P → Prop) (p
 def Equilibrium (dev : I → P → P → Prop) (better : I → P → P → Prop) (p : P) : Prop :=
   ∀ i q, dev i p q → ¬ better i q p
 
-/-- Each member's order read from its pay: `q` is better for `i` than `p` where `i` is paid more at
-`q`. -/
-abbrev byPay (pay : I → P → Nat) : I → P → P → Prop := fun i q p => pay i p < pay i q
+/-- Each member's order read from its utility: `q` is better for `i` than `p` where `i`'s utility is
+greater at `q`. -/
+abbrev byUtility (pay : I → P → Nat) : I → P → P → Prop := fun i q p => pay i p < pay i q
 
 /-- A better-response rule: from each profile it stays or moves to an improvement, and it moves
 wherever an improvement exists. -/

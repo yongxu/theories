@@ -21,6 +21,12 @@ prelude with the modules it imports, as the checker does. Every such step is the
 own, so the checker reuses it. This is a working build, not a receipt: nothing is retained,
 and the environment audit and the controls run only in the checker. Writes only into
 TREE/.build and the cache.
+
+A build's products go to a folder of its own in the cache (`scratch/<tree>-<digest>`), up to
+0.9 GiB of copies of step products the cache also holds. Each build removes the folders
+beside its own that no build has written for `BECOMING_SCRATCH_KEEP_HOURS` (12; a negative
+value removes none): a later build of that tree restores them from the cache in seconds.
+On 30 November 2026, with none ever removed, 255 of them held 41 GiB.
 """
 from datetime import datetime, timezone
 import argparse
@@ -29,8 +35,10 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import sys
 import threading
+import time
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
@@ -59,6 +67,32 @@ def _default_build_dir(tree: Path) -> Path:
     """Place scratch .olean/driver products in external cache rather than polluting working trees."""
     digest = hashlib.sha256(str(tree).encode("utf-8")).hexdigest()[:16]
     return cb.CACHE / "scratch" / f"{tree.name}-{digest}"
+
+
+# Hours a scratch folder is kept after its last write.
+SCRATCH_KEEP_HOURS = float(os.environ.get("BECOMING_SCRATCH_KEEP_HOURS", "12"))
+
+
+def prune_scratch(root: Path, keep: Path, hours: float = SCRATCH_KEEP_HOURS, now: float | None = None) -> list:
+    """Remove the scratch folders in `root`, other than `keep`, that nothing has written for `hours`,
+    and return their names. A folder's last write is the newest of its own and its top entries' times."""
+    if hours < 0 or not root.is_dir():
+        return []
+    now = time.time() if now is None else now
+    removed = []
+    for item in sorted(os.scandir(root), key=lambda entry: entry.name):
+        path = Path(item.path)
+        if not item.is_dir(follow_symlinks=False) or path == keep:
+            continue
+        try:
+            last = max([item.stat(follow_symlinks=False).st_mtime,
+                        *(entry.stat(follow_symlinks=False).st_mtime for entry in os.scandir(path))])
+        except OSError:
+            continue
+        if now - last >= hours * 3600:
+            shutil.rmtree(path, ignore_errors=True)
+            removed.append(item.name)
+    return removed
 
 
 def _parse_args(argv):
@@ -124,6 +158,8 @@ def main(argv=None):
               "retained": "scratch build, not retained: " + str(tree)}
     report = {"tree": str(tree), "build_dir": str(build), "modules": len(order), "ran": [], "reused": 0, "unclean": [], "audits": {},
               "seconds": {}}
+    if not build_dir_arg:  # only the cache's own scratch folders, never a folder the caller named
+        report["scratch_folders_removed"] = len(prune_scratch(build.parent, build))
     registries = {name: cb.declarations(sources[name]) for name in targets}
     # Named modules the checker's core closure holds (with TREE's modules in place) are compiled from the
     # prelude too, each with the modules it imports.

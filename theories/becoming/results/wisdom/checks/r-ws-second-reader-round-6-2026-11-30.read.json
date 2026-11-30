@@ -1,0 +1,53 @@
+{
+ "id": "r-ws-second-reader-round-6-2026-11-30",
+ "owner": "WS",
+ "reader": "a sixth fresh Opus agent session, started by row WD's session because row WS's capacity for such readers was spent until 5 December; it had seen none of rounds 1 to 5, the owners' revisions or the wording check, and was given row WS's brief word for word (plus one line on what to do if writing were refused, which did not come into play). The packets, keys and verdicts are row WS's.",
+ "date": "2026-11-30",
+ "scope": "the samples of the round-6 rule frozen in row WS's PLAN.md (sha256 60fa81f984eb3b4d5ebff9dee7a5dcc309e05cfc20bce14bd7da58a67fbcdcf9, committed at 8517ec101 before any read), at a43da51c0a: row WD's main pass, 29 of its 207 links re-read under version 4; row DT's 2 links no reader had read with their present relation",
+ "method": [
+  "Blind packets under version 4 of the definitions (registry.json at 5d93a0c80); each verdict line names its cases.",
+  "Two leaks, disclosed by the reader: the round-6 rule's own text names Mādhava's relation (contrary-reading), so that link was not read blind; and a packet whose link names no law tells the reader its writer gave no-counterpart (Qur'an 55:9 and the trust saying), as packets are built. The reader searched both anyway."
+ ],
+ "absent": [],
+ "results": {
+  "WD": {
+   "sample": 29,
+   "agree": 22,
+   "near": 0,
+   "disagree": 7,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 0.759,
+   "agree_of_judged": 0.759,
+   "cannot_judge_of_sample": 0.0,
+   "pass": false
+  },
+  "DT": {
+   "sample": 2,
+   "agree": 2,
+   "near": 0,
+   "disagree": 0,
+   "cannot_judge": 0,
+   "agree_or_near_of_judged": 1.0,
+   "agree_of_judged": 1.0,
+   "cannot_judge_of_sample": 0.0,
+   "pass": true,
+   "note": "sample of 2, the whole unread population, smaller than 25"
+  }
+ },
+ "definition_points": [
+  "the line between restating a premise (not entailed) and stating a close consequence of it (entailed): four of the reader's scopes sit near it",
+  "whether a universal conditional (a step keeping a relation holds it at each step) counts as entailing a case against an always-claim",
+  "whether a recognition in the saying (that the actual West is such a case) is set aside by the restriction or is an asserted further claim",
+  "demanded outcomes and success criteria, beside demanded practices",
+  "a saying mostly about an undefined notion that also carries one claim about composition or feedback",
+  "the line between a named law speaking loosely and not speaking at all (other_law)",
+  "what marks a tendency (基本上来说)",
+  "the deletion test for a word like evaluation",
+  "a definition (势 ≡ d化/d时): a term or a saying"
+ ],
+ "summary": {
+  "en": "Row WD's main pass, re-read under version 4, does not yet pass: agree or near 75.9% of judged, agree 75.9% (29 links). All 7 disagreements run one way, row WD's divergence against the reader's scope, most on the line between restating a premise and stating its close consequence. Row DT's two links agree (2 of 2), but Mādhava's was not read blind: the rule's own text named its relation.",
+  "zh": "WD 主批次在第四版下重读后尚未通过：已判断者中同意或相近 75.9%，同意 75.9%（29 条）。7 条不同方向一致：WD 为分歧，读者为范围，多数落在“重述前提”与“陈述其近邻结论”之间。DT 的两条皆同意，但摩陀婆一条并非盲读：规则正文写出了它的关系。"
+ },
+ "recheck": []
+}

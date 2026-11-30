@@ -1,0 +1,9 @@
+{"name": "Becoming.Flow.wholes_balancesOn_iff", "uses": ["Becoming.Flow.wholes_given", "Becoming.Flow.wholes_taken"]}
+{"name": "Becoming.Flow.wholes_fedBy_iff", "uses": ["Becoming.total_pos", "Becoming.total_pos_of_mem"]}
+{"name": "Becoming.Flow.wholes_fedClosed", "uses": []}
+{"name": "Becoming.Flow.wholes_given", "uses": ["Becoming.total_regroup"]}
+{"name": "Becoming.Flow.wholes_taken", "uses": ["Becoming.total_regroup"]}
+{"name": "Becoming.exchange_feeds_whole_itself", "uses": ["Becoming.Flow.wholes_fedBy_iff"]}
+{"name": "Becoming.support_does_not_pass", "uses": []}
+{"name": "Becoming.total_regroup", "uses": ["Becoming.total_add", "Becoming.total_single", "Becoming.total_zero"]}
+{"name": "Becoming.total_single", "uses": ["Becoming.total_eq_zero"]}
