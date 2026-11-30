@@ -208,7 +208,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "1a1dccf9771db2a9507b895792f7cc9a9b49947cfaaa27e1772c825896d93e4c",
+      "sha256": "0ad414b07da76a28c9b6f90c9a7d8bb969d9cdcdccf03dc5c4e9a030dfe9966f",
       "declarations": [
         "Becoming.WhatLasts.WholesFeedBefore",
         "Becoming.WhatLasts.WholeLoopInTime",

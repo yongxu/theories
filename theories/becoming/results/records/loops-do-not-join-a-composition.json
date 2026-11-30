@@ -84,8 +84,8 @@
       ]
     },
     {
-      "en": "Chains of shared needs oriented from giver to receiver, both requiring the condition and the other giving to it, join read forward. In a closed list whose members give only to conditions they require, they are exactly joining read forward. Where members give to what they do not need, gifts join read forward with no shared need: two formations each giving only to the other's condition.",
-      "zh": "由给予者指向接受者的共享需要之链（二者都需要该条件，且对方给予它）使其顺向相连。在成员只给予自身所需条件的闭合列表中，此类链恰即顺向读法下的相连。成员给予自身不需之物时，馈赠无需共享需要即可顺向相连：两个形成各只给予对方的条件。",
+      "en": "Chains of shared needs each giving member also requiring (both require the condition and the second gives to it) join read forward; in a list closed under feeding whose members give only to conditions they then require, from a member, they are exactly joining read forward, near-definitionally. Otherwise gifts can join with no shared need: two formations each giving once only to the other's condition (relations only).",
+      "zh": "每个给予成员也需要该条件的共享需要之链（二者都需要该条件，且后者给予它）使其顺向相连；在供给下闭合、成员只给予当时所需条件的列表中，自某成员起，此类链恰即顺向相连，近乎依定义。否则馈赠无需共享需要即可相连：两个形成各只给予对方条件一次（仅为关系之见证）。",
       "declarations": [
         "Becoming.WhatLasts.SharesFrom",
         "Becoming.WhatLasts.shares_from_join_forward",
@@ -155,8 +155,8 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds compiled Becoming.GrammarLaws and Becoming.WhatLasts (154 theorems) with the modules they import, all with empty axiom lists and no warnings; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads of rows EV26's and EV27's work are folded in; row EV28's reads follow. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.GrammarLaws 与 Becoming.WhatLasts（154 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。EV26 与 EV27 工作的独立审读已采纳；EV28 的审读随后。回执与源码绑定留待下一班列车。"
+    "en": "Scratch builds compiled Becoming.GrammarLaws and Becoming.WhatLasts (157 theorems) with the modules they import, all with empty axiom lists and no warnings; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads of rows EV26's and EV27's work are folded in; one read of row EV28's, a second following. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.GrammarLaws 与 Becoming.WhatLasts（157 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。EV26 与 EV27 工作的独立审读已采纳；EV28 的一次审读已采纳，第二次随后。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
     "en": "How wholes are founded by several parts, and how parts first come to live as one.",
@@ -216,7 +216,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "1a1dccf9771db2a9507b895792f7cc9a9b49947cfaaa27e1772c825896d93e4c",
+      "sha256": "0ad414b07da76a28c9b6f90c9a7d8bb969d9cdcdccf03dc5c4e9a030dfe9966f",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin.common_feeder",
         "Becoming.WhatLasts.GivenFromWithin.fedFrom",
@@ -314,8 +314,8 @@
       "zh": "2026年11月30日，依 Ren \"Yes, take them up and finish elegantly.\" 之言，EV27 表明类之相连如成员：共享需要之链借文法沿映射保持闭包，使整体（类亦在其中）在其自身汇总之流中双向相连；每两个成员都共享某项需要的两类，未必在顺向读法下合一。"
     },
     {
-      "en": "30 November 2026. At Ren's word \"please, push to the end, find the full theory\", row EV28 settled joining read forward: chains of shared needs oriented from giver to receiver join read forward, exactly so where members give only what they need, and gifts join with no shared need.",
-      "zh": "2026年11月30日，依 Ren \"please, push to the end, find the full theory\" 之言，EV28 解决了顺向读法下的相连：由给予者指向接受者的共享需要之链使其顺向相连，成员只给予所需时恰是如此，而馈赠无需共享需要即可相连。"
+      "en": "30 November 2026. At Ren's word \"please, push to the end, find the full theory\", row EV28 answered EV27's question on joining read forward: one giver per link suffices, such a link being a feeding, and where members give only to conditions they require such chains are exactly it; shared needs are not necessary, gifts joining without any.",
+      "zh": "2026年11月30日，依 Ren \"please, push to the end, find the full theory\" 之言，EV28 回答了 EV27 关于顺向相连的问题：每个连结有一个给予者即足够，因此类连结即是供给；成员只给予所需条件时此类链恰即相连；共享需要并非必要，馈赠可无需共享需要而相连。"
     }
   ]
 }
