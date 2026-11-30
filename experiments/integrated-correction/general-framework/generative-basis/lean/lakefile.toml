@@ -221,7 +221,7 @@ roots = ["KolmogorovCodes", "KolmogorovPairing", "KolmogorovHalting"]
 [[lean_lib]]
 name = "LinearInternalModel"
 srcDir = "internal-model"
-roots = ["LinearInternalModel", "RobustInternalModel"]
+roots = ["LinearInternalModel", "RobustInternalModel", "LearnedInternalModel"]
 
 [[lean_lib]]
 name = "PlaneFixedPoint"

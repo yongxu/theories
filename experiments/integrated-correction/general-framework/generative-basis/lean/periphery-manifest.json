@@ -286,6 +286,20 @@
       "record": "regulation-under-every-coupling-forces-the-exosystem-into-the-controller"
     },
     {
+      "module": "LearnedInternalModel",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "domain-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "internal-model/LearnedInternalModel.lean",
+      "receipt": "internal-model/learned-internal-model-verification.json",
+      "checker": "internal-model/check_learned_internal_model.py",
+      "record": "a-controller-comes-to-carry-the-model-by-growing-an-error-driven-copy-learned-within-a-bound"
+    },
+    {
       "module": "PlaneFixedPoint",
       "region": "knowing",
       "layer": "bridges-domain",
