@@ -1,4 +1,4 @@
-import UniversalKernel.PeriodicTable
+import UniversalKernel.ClassicalitySeparations
 import Becoming.SeamLoop
 import OperationalSpace.Models.ClassicalL2
 import OperationalSpace.Models.QuantumL3

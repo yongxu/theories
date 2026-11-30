@@ -31,20 +31,20 @@ import check_becoming as core  # noqa: E402
 import module_checker as mc  # noqa: E402
 import check_concern_emergence as checker  # noqa: E402
 
-PKG_SRC_DIR = PACKAGE_DIR / "ConcernEmergence"
+PKG_SRC_DIR = PACKAGE_DIR / "OpenConcern"
 MODULES = (
-    ("ConcernEmergence.Core", PKG_SRC_DIR / "Core.lean"),
-    ("ConcernEmergence.ScaleConcern", PKG_SRC_DIR / "ScaleConcern.lean"),
-    ("ConcernEmergence.ContinuousPhase", PKG_SRC_DIR / "ContinuousPhase.lean"),
-    ("ConcernEmergence.QuantumConcern", PKG_SRC_DIR / "QuantumConcern.lean"),
-    ("ConcernEmergence.PeriodicTable", PKG_SRC_DIR / "PeriodicTable.lean"),
-    ("ConcernEmergence.CompositionalOpen", PKG_SRC_DIR / "CompositionalOpen.lean"),
-    ("ConcernEmergence", PACKAGE_DIR / "ConcernEmergence.lean"),
+    ("OpenConcern.Core", PKG_SRC_DIR / "Core.lean"),
+    ("OpenConcern.HarmAwareCondensation", PKG_SRC_DIR / "HarmAwareCondensation.lean"),
+    ("OpenConcern.ReplicatorThresholds", PKG_SRC_DIR / "ReplicatorThresholds.lean"),
+    ("OpenConcern.OperatorConcern", PKG_SRC_DIR / "OperatorConcern.lean"),
+    ("OpenConcern.CrossLayerCondensation", PKG_SRC_DIR / "CrossLayerCondensation.lean"),
+    ("OpenConcern.NetworkHandoffs", PKG_SRC_DIR / "NetworkHandoffs.lean"),
+    ("OpenConcern", PACKAGE_DIR / "OpenConcern.lean"),
 )
 NON_ROOT_MODULES = MODULES[:-1]
 CORE_ONLY_MODULES = frozenset({
-    "ConcernEmergence.Core",
-    "ConcernEmergence.ScaleConcern",
+    "OpenConcern.Core",
+    "OpenConcern.HarmAwareCondensation",
 })
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 DISCARDED_HAVE_JOIN = checker.DISCARDED_HAVE_JOIN
@@ -52,7 +52,7 @@ DISCARDED_HAVE_JOIN = checker.DISCARDED_HAVE_JOIN
 
 def require(cond: bool, msg: object = "") -> None:
     if not cond:
-        raise RuntimeError(str(msg) if msg else "ConcernEmergence tamper/hygiene check failed")
+        raise RuntimeError(str(msg) if msg else "OpenConcern tamper/hygiene check failed")
 
 
 def scan_source_hygiene(label: str, src: str) -> None:
@@ -84,7 +84,7 @@ def scan_source_hygiene(label: str, src: str) -> None:
         DISCARDED_HAVE_JOIN.search(stripped) is None,
         f"[{label}] Forbidden discarded `have _ :=` join found",
     )
-    if label == "ConcernEmergence":
+    if label == "OpenConcern":
         for idx, line in enumerate(stripped.splitlines(), start=1):
             s = line.strip()
             if not s or s.startswith("import "):
@@ -208,7 +208,7 @@ def audit_module_axioms_exact(
     lean_command: list[str],
     lean_env: dict[str, str],
 ) -> dict:
-    if mod_name == "ConcernEmergence":
+    if mod_name == "OpenConcern":
         return {"theorems": 0, "declarations": 0, "with_axioms": {}}
     reg = mc.strict_scan(src, mod_name)
     full_names: list[tuple[str, str]] = [(item["kind"], item["name"]) for item in reg]
@@ -414,9 +414,9 @@ def countermodel_probe_specs() -> list[dict]:
         {
             "name": "CM1_countermodel_drop_embed_inj_admits_aliasing",
             "probe_kind": "semantic_countermodel",
-            "module": "ConcernEmergence.Core",
+            "module": "OpenConcern.Core",
             "src_path": path_core,
-            "end_marker": "end ConcernEmergence",
+            "end_marker": "end OpenConcern",
             "target_decl": "cm1_drop_embed_inj_admits_entity_aliasing",
             "positive_snippet": """
 structure ConcernPullbackNoInj (C₁ : ConcernStage.{u}) (C₂ : ConcernStage.{v}) : Type (max u v) where
@@ -467,9 +467,9 @@ theorem cm1_drop_embed_inj_admits_entity_aliasing :
         {
             "name": "CM2_countermodel_drop_entity_reserve_le_admits_relabel",
             "probe_kind": "semantic_countermodel",
-            "module": "ConcernEmergence.Core",
+            "module": "OpenConcern.Core",
             "src_path": path_core,
-            "end_marker": "end ConcernEmergence",
+            "end_marker": "end OpenConcern",
             "target_decl": "cm2_drop_entity_reserve_le_admits_relabel_probeB",
             "positive_snippet": """
 structure ConcernPullbackNoResLe (C₁ : ConcernStage.{u}) (C₂ : ConcernStage.{v}) : Type (max u v) where
@@ -516,13 +516,13 @@ def tamper_specs() -> list[dict]:
     path_pt = MODULES[4][1]
     path_open = MODULES[5][1]
     return [
-        # T1-T5: ConcernEmergence/Core.lean
+        # T1-T5: OpenConcern/Core.lean
         {
             "name": "T1_drop_embed_inj_in_aliasing_rejection",
-            "module": "ConcernEmergence.Core",
+            "module": "OpenConcern.Core",
             "src_path": path_core,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence",
+            "end_marker": "end OpenConcern",
             "target_decl": "anchored_concernHandoff_rejects_entity_aliasing_probe",
             "mutation_summary": "Drop anti-aliasing embed_inj on w1AliasCollapseStage (where all 4 other ConcernPullback obligations hold) inside positive-controlled probe",
             "positive_snippet": """
@@ -557,10 +557,10 @@ theorem anchored_concernHandoff_rejects_entity_aliasing_probe
         },
         {
             "name": "T2_drop_entity_reserve_le_in_relabel_rejection",
-            "module": "ConcernEmergence.Core",
+            "module": "OpenConcern.Core",
             "src_path": path_core,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence",
+            "end_marker": "end OpenConcern",
             "target_decl": "anchored_concernHandoff_rejects_relabel_probe",
             "mutation_summary": "Drop entity_reserve_le on non-vacuous w1RelabelProbeBStage at (4,4) -> (5,4) (where base AdmissibleHandoff succeeds) inside positive-controlled probe",
             "positive_snippet": """
@@ -595,7 +595,7 @@ theorem anchored_concernHandoff_rejects_relabel_probe
         },
         {
             "name": "T3_drop_concerned_premise_in_concern_monotone_obligations",
-            "module": "ConcernEmergence.Core",
+            "module": "OpenConcern.Core",
             "src_path": path_core,
             "mode": "replace",
             "target_decl": "concernHandoff_preserves_concern_obligations",
@@ -605,7 +605,7 @@ theorem anchored_concernHandoff_rejects_relabel_probe
         },
         {
             "name": "T4_flip_non_sealing_to_concern_sealing",
-            "module": "ConcernEmergence.Core",
+            "module": "OpenConcern.Core",
             "src_path": path_core,
             "mode": "replace",
             "target_decl": "open_concern_universal_non_sealing",
@@ -615,7 +615,7 @@ theorem anchored_concernHandoff_rejects_relabel_probe
         },
         {
             "name": "T5_inflate_concern_tower_entity_count",
-            "module": "ConcernEmergence.Core",
+            "module": "OpenConcern.Core",
             "src_path": path_core,
             "mode": "replace",
             "target_decl": "concern_tower_exceeds_every_fixed_circle",
@@ -623,13 +623,13 @@ theorem anchored_concernHandoff_rejects_relabel_probe
             "target": "     (OpenOntology.towerStates B).length = B + 1 ∧",
             "replacement": "     (OpenOntology.towerStates B).length = B + 2 ∧",
         },
-        # T6-T11: ConcernEmergence/ScaleConcern.lean
+        # T6-T11: OpenConcern/HarmAwareCondensation.lean
         {
             "name": "T6_drop_stabilization_in_harmBehavRefineEq",
-            "module": "ConcernEmergence.ScaleConcern",
+            "module": "OpenConcern.HarmAwareCondensation",
             "src_path": path_scale,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence.ScaleConcern",
+            "end_marker": "end OpenConcern.HarmAwareCondensation",
             "target_decl": "harmBehavRefineEq_stabilized_congruent_probe",
             "mutation_summary": "Drop stabilization premise hStab inside positive-controlled harmBehavRefineEq_stabilized_congruent_probe (0 downstream spill)",
             "positive_snippet": """
@@ -651,10 +651,10 @@ theorem harmBehavRefineEq_stabilized_congruent_probe
         },
         {
             "name": "T7_drop_harm_invariance_in_condensationConcernHandoff",
-            "module": "ConcernEmergence.ScaleConcern",
+            "module": "OpenConcern.HarmAwareCondensation",
             "src_path": path_scale,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence.ScaleConcern",
+            "end_marker": "end OpenConcern.HarmAwareCondensation",
             "target_decl": "condensationConcernHandoff_probe",
             "mutation_summary": "Drop intra-fiber harm invariance premise hHarmResp inside positive-controlled condensationConcernHandoff_probe (0 downstream spill)",
             "positive_snippet": """
@@ -687,7 +687,7 @@ def condensationConcernHandoff_probe (C : ConcernStage.{0}) (dom : List C.base.S
         },
         {
             "name": "T8_tighten_w3_sharp_cone_ceiling",
-            "module": "ConcernEmergence.ScaleConcern",
+            "module": "OpenConcern.HarmAwareCondensation",
             "src_path": path_scale,
             "mode": "replace",
             "target_decl": "concern_scale_cone_necessity",
@@ -699,7 +699,7 @@ def condensationConcernHandoff_probe (C : ConcernStage.{0}) (dom : List C.base.S
         },
         {
             "name": "T9_relax_w3_partition_uniqueness_ceiling",
-            "module": "ConcernEmergence.ScaleConcern",
+            "module": "OpenConcern.HarmAwareCondensation",
             "src_path": path_scale,
             "mode": "replace",
             "target_decl": "concern_unique_viable_partition_of_dom4",
@@ -713,10 +713,10 @@ def condensationConcernHandoff_probe (C : ConcernStage.{0}) (dom : List C.base.S
         },
         {
             "name": "T10_relax_w3_micro_exhaustion_careIface",
-            "module": "ConcernEmergence.ScaleConcern",
+            "module": "OpenConcern.HarmAwareCondensation",
             "src_path": path_scale,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence.ScaleConcern",
+            "end_marker": "end OpenConcern.HarmAwareCondensation",
             "target_decl": "w3MicroConeStage_exhausts_at_reserve_5_probe",
             "mutation_summary": "Relax micro care-interface draw from iDraw = 7 to condensed iDraw = 2 inside positive-controlled w3MicroConeStage_exhausts_at_reserve_5_probe",
             "positive_snippet": """
@@ -733,7 +733,7 @@ theorem w3MicroConeStage_exhausts_at_reserve_5_probe
         },
         {
             "name": "T11_flip_careField_vulnerable_flag_to_false",
-            "module": "ConcernEmergence.ScaleConcern",
+            "module": "OpenConcern.HarmAwareCondensation",
             "src_path": path_scale,
             "mode": "replace",
             "target_decl": "careField_concern_handoff_admits_vulnerable_and_rejects_predator",
@@ -741,13 +741,13 @@ theorem w3MicroConeStage_exhausts_at_reserve_5_probe
             "target": "    let Cvuln := careFieldCoalitionStage floor R₀ Y dBase vulnCap dV cV true",
             "replacement": "    let Cvuln := careFieldCoalitionStage floor R₀ Y dBase vulnCap dV cV false",
         },
-        # T12-T16: ConcernEmergence/ContinuousPhase.lean
+        # T12-T16: OpenConcern/ReplicatorThresholds.lean
         {
             "name": "T12_weaken_supercritical_assort_strict_ineq",
-            "module": "ConcernEmergence.ContinuousPhase",
+            "module": "OpenConcern.ReplicatorThresholds",
             "src_path": path_cont,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence.ContinuousPhase",
+            "end_marker": "end OpenConcern.ReplicatorThresholds",
             "target_decl": "assortOrbit_kernel_to_one_of_lt_coupling_probe",
             "mutation_summary": "Weaken strict supercritical inequality c < effectiveCoupling * b to ≤ inside positive-controlled assortOrbit_kernel_to_one_of_lt_coupling_probe",
             "positive_snippet": """
@@ -766,10 +766,10 @@ theorem assortOrbit_kernel_to_one_of_lt_coupling_probe
         },
         {
             "name": "T13_weaken_bistable_tipping_ineq_in_hysteresis",
-            "module": "ConcernEmergence.ContinuousPhase",
+            "module": "OpenConcern.ReplicatorThresholds",
             "src_path": path_cont,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence.ContinuousPhase",
+            "end_marker": "end OpenConcern.ReplicatorThresholds",
             "target_decl": "bistable_hysteresis_irreversibility_probe",
             "mutation_summary": "Weaken strict basin separation tippingPoint S_low < x_init to ≤ inside positive-controlled bistable_hysteresis_irreversibility_probe (0 downstream spill)",
             "positive_snippet": """
@@ -781,14 +781,14 @@ theorem bistable_hysteresis_irreversibility_probe
       0 < x_mid ∧ x_mid < tippingPoint S_low ∧
       Becoming.Viability.Kernel (detProcess (synergyStep S_low)) (fun x => 0 < x ∧ x ≤ x_mid) x_mid ∧
       (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → synergyOrbit S_low x_mid n < ε) :=
-  (bistable_hysteresis_irreversibility S_low S_high hLow hHigh).1
+  (bistable_hysteresis_basin_kept_after_parameter_return S_low S_high hLow hHigh).1
 """,
             "target": "(hLow : tippingPoint S_low < x_init)",
             "replacement": "(hLow : tippingPoint S_low ≤ x_init)",
         },
         {
             "name": "T14_weaken_discount_threshold_strict_ineq",
-            "module": "ConcernEmergence.ContinuousPhase",
+            "module": "OpenConcern.ReplicatorThresholds",
             "src_path": path_cont,
             "mode": "replace",
             "target_decl": "discount_myopia_phase_threshold_iff",
@@ -800,7 +800,7 @@ theorem bistable_hysteresis_irreversibility_probe
         },
         {
             "name": "T15_tighten_silent_breach_harm_threshold",
-            "module": "ConcernEmergence.ContinuousPhase",
+            "module": "OpenConcern.ReplicatorThresholds",
             "src_path": path_cont,
             "mode": "replace",
             "target_decl": "excess_harm_leakage_breaks_minority_protection_witness",
@@ -810,7 +810,7 @@ theorem bistable_hysteresis_irreversibility_probe
         },
         {
             "name": "T16_tighten_exact_one_eighth_leakage_sharpness",
-            "module": "ConcernEmergence.ContinuousPhase",
+            "module": "OpenConcern.ReplicatorThresholds",
             "src_path": path_cont,
             "mode": "replace",
             "target_decl": "paramLeakyHarmKernel_viability_iff",
@@ -820,10 +820,10 @@ theorem bistable_hysteresis_irreversibility_probe
             "replacement": "    Becoming.Viability.Kernel (detProcess (pushKernel (paramLeakyHarmKernel δ hδ0 hδHalf)))\n"
                            "      (minoritySafe (1 / 4)) (diracDist false) ↔ δ ≤ 1 / 9 := by",
         },
-        # T17-T19: ConcernEmergence/QuantumConcern.lean
+        # T17-T19: OpenConcern/OperatorConcern.lean
         {
             "name": "T17_weaken_quantumConcernStage_commutant_d_pos",
-            "module": "ConcernEmergence.QuantumConcern",
+            "module": "OpenConcern.OperatorConcern",
             "src_path": path_quant,
             "mode": "replace",
             "target_decl": "quantumConcernStage_commutant_blind_then_healed",
@@ -833,7 +833,7 @@ theorem bistable_hysteresis_irreversibility_probe
         },
         {
             "name": "T18_flip_quantumConcernStage_noncommuting_harm",
-            "module": "ConcernEmergence.QuantumConcern",
+            "module": "OpenConcern.OperatorConcern",
             "src_path": path_quant,
             "mode": "replace",
             "target_decl": "quantumConcernStage_noncommuting_monitoring_harms_other",
@@ -843,7 +843,7 @@ theorem bistable_hysteresis_irreversibility_probe
         },
         {
             "name": "T19_inflate_bell_chsh_bound_above_tsirelson",
-            "module": "ConcernEmergence.QuantumConcern",
+            "module": "OpenConcern.OperatorConcern",
             "src_path": path_quant,
             "mode": "replace",
             "target_decl": "l3_entangled_relational_concern_wall",
@@ -851,13 +851,13 @@ theorem bistable_hysteresis_irreversibility_probe
             "target": "    (2 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧\n    ¬ IsSeparable bellPhiPlus ∧\n    ¬ IsSeparable bellPhiMinus ∧\n    ¬ UniversalBellLocality",
             "replacement": "    (3 : ℝ) < (bellPhiPlus.mat * bellChshOp).trace.re ∧\n    ¬ IsSeparable bellPhiPlus ∧\n    ¬ IsSeparable bellPhiMinus ∧\n    ¬ UniversalBellLocality",
         },
-        # T20-T24: ConcernEmergence/PeriodicTable.lean
+        # T20-T24: OpenConcern/CrossLayerCondensation.lean
         {
             "name": "T20_coupled_core_rejects_zero_observable",
-            "module": "ConcernEmergence.PeriodicTable",
+            "module": "OpenConcern.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence.PeriodicTable",
+            "end_marker": "end OpenConcern.CrossLayerCondensation",
             "target_decl": "coupled_core_nonzero_obs_probe",
             "mutation_summary": "Set l1MacroConcernObs := fun _ => 0 on CoupledThreeLayerCoreWitness (verifying NonConstantCondensesAcrossThreeLayers kills the 0-observable loophole)",
             "positive_snippet": """
@@ -874,10 +874,10 @@ theorem coupled_core_nonzero_obs_probe :
         },
         {
             "name": "T21_coupled_core_rejects_constant_macro_step",
-            "module": "ConcernEmergence.PeriodicTable",
+            "module": "OpenConcern.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence.PeriodicTable",
+            "end_marker": "end OpenConcern.CrossLayerCondensation",
             "target_decl": "coupled_core_nonconst_step_probe",
             "mutation_summary": "Replace w2ToggleMacroStep with constant fun _ => macroBlockFalse (verifying NonConstantCondensesAcrossThreeLayers rejects constant macro dynamics)",
             "positive_snippet": """
@@ -893,10 +893,10 @@ theorem coupled_core_nonconst_step_probe :
         },
         {
             "name": "T22_coupled_core_rejects_constant_l3_state",
-            "module": "ConcernEmergence.PeriodicTable",
+            "module": "OpenConcern.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence.PeriodicTable",
+            "end_marker": "end OpenConcern.CrossLayerCondensation",
             "target_decl": "coupled_core_state_indexed_l3_probe",
             "mutation_summary": "Replace state-indexed l3StateOf with constant fun _ => towerPlusState 2 (verifying NonConstantCondensesAcrossThreeLayers rejects broken L3 state agreement)",
             "positive_snippet": """
@@ -911,53 +911,53 @@ theorem coupled_core_state_indexed_l3_probe :
         },
         {
             "name": "T23_drop_inhabited_witness_on_multi_dim_firewall",
-            "module": "ConcernEmergence.PeriodicTable",
+            "module": "OpenConcern.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence.PeriodicTable",
-            "target_decl": "concernEmergence_multi_dim_firewall_probe",
-            "mutation_summary": "Drop (hInhab : ∃ w, law w) inside positive-controlled concernEmergence_multi_dim_firewall_probe (0 downstream spill)",
+            "end_marker": "end OpenConcern.CrossLayerCondensation",
+            "target_decl": "openConcern_multi_dim_firewall_probe",
+            "mutation_summary": "Drop (hInhab : ∃ w, law w) inside positive-controlled openConcern_multi_dim_firewall_probe (0 downstream spill)",
             "positive_snippet": """
-theorem concernEmergence_multi_dim_firewall_probe
+theorem openConcern_multi_dim_firewall_probe
     {Pos F : Type} (p : Pos) (f : F)
-    (law : ConcernEmergenceWitness → Prop)
+    (law : OpenConcernWitness → Prop)
     (towerLaw : Nat → Prop)
     (hInhab : ∃ w, law w)
     (hTowerInhab : ∃ B, towerLaw B)
     (T N K : Nat) (Kr : ℝ) (hKr : 0 < Kr) (P : DiscountParams) :
-    ¬ (∀ (w : ConcernEmergenceWitness) (sig : Pos → Nat → F → Prop),
+    ¬ (∀ (w : OpenConcernWitness) (sig : Pos → Nat → F → Prop),
         law w → Unrestricted sig) :=
-  (concernEmergence_multi_dim_firewall p f law towerLaw hInhab hTowerInhab T N K Kr hKr P).1.1
+  (openConcern_multi_dim_firewall p f law towerLaw hInhab hTowerInhab T N K Kr hKr P).1.1
 """,
             "target": "(hInhab : ∃ w, law w)",
             "replacement": "(hInhab : True)",
         },
         {
             "name": "T24_drop_independent_on_coupled_firewall",
-            "module": "ConcernEmergence.PeriodicTable",
+            "module": "OpenConcern.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence.PeriodicTable",
-            "target_decl": "concernEmergence_coupled_firewall_of_independent_probe",
-            "mutation_summary": "Drop (hInd : EvaluativeIndependence.Independent law) inside positive-controlled concernEmergence_coupled_firewall_of_independent_probe (0 downstream spill)",
+            "end_marker": "end OpenConcern.CrossLayerCondensation",
+            "target_decl": "openConcern_coupled_firewall_of_independent_probe",
+            "mutation_summary": "Drop (hInd : EvaluativeIndependence.Independent law) inside positive-controlled openConcern_coupled_firewall_of_independent_probe (0 downstream spill)",
             "positive_snippet": """
-theorem concernEmergence_coupled_firewall_of_independent_probe
+theorem openConcern_coupled_firewall_of_independent_probe
     {Pos F : Type} (p : Pos) (f : F)
-    (law : ConcernEmergenceWitness → (Pos → Nat → F → Prop) → Prop)
+    (law : OpenConcernWitness → (Pos → Nat → F → Prop) → Prop)
     (hInd : EvaluativeIndependence.Independent law)
     (hInhab : ∃ w sig, law w sig) :
     ¬ (∀ w sig, law w sig → Unrestricted sig) :=
-  (concernEmergence_coupled_firewall_of_independent p f law hInd hInhab).2.1
+  (openConcern_coupled_firewall_of_independent p f law hInd hInhab).2.1
 """,
             "target": "(hInd : EvaluativeIndependence.Independent law)",
             "replacement": "(hInd : True)",
         },
         {
             "name": "T25_remove_verified_inflow",
-            "module": "ConcernEmergence.ContinuousPhase",
+            "module": "OpenConcern.ReplicatorThresholds",
             "src_path": path_cont,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence.ContinuousPhase",
+            "end_marker": "end OpenConcern.ReplicatorThresholds",
             "target_decl": "verified_inflow_probe",
             "positive_snippet": """
 theorem verified_inflow_probe (r : ℝ) :
@@ -970,7 +970,7 @@ theorem verified_inflow_probe (r : ℝ) :
         },
         {
             "name": "T26_shift_sharp_tube",
-            "module": "ConcernEmergence.ContinuousPhase",
+            "module": "OpenConcern.ReplicatorThresholds",
             "src_path": path_cont,
             "mode": "replace",
             "target_decl": "measured_error_tube_attained",
@@ -980,7 +980,7 @@ theorem verified_inflow_probe (r : ℝ) :
         },
         {
             "name": "T27_reverse_lower_basin_drift",
-            "module": "ConcernEmergence.ContinuousPhase",
+            "module": "OpenConcern.ReplicatorThresholds",
             "src_path": path_cont,
             "mode": "replace",
             "target_decl": "synergyODE_basin_drift",
@@ -990,7 +990,7 @@ theorem verified_inflow_probe (r : ℝ) :
         },
         {
             "name": "T28_put_weight_on_fourth_sector",
-            "module": "ConcernEmergence.PeriodicTable",
+            "module": "OpenConcern.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "replace",
             "target_decl": "w3_tower_unused_mass",
@@ -1000,7 +1000,7 @@ theorem verified_inflow_probe (r : ℝ) :
         },
         {
             "name": "T29_merge_ft_with_itself",
-            "module": "ConcernEmergence.PeriodicTable",
+            "module": "OpenConcern.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "replace",
             "target_decl": "w3_merge_ff_ft_breaks_trace",
@@ -1010,7 +1010,7 @@ theorem verified_inflow_probe (r : ℝ) :
         },
         {
             "name": "T30_hide_asynchronous_boundary_escape",
-            "module": "ConcernEmergence.CompositionalOpen",
+            "module": "OpenConcern.NetworkHandoffs",
             "src_path": path_open,
             "mode": "replace",
             "target_decl": "asynchronous_boundary_step",
@@ -1020,10 +1020,10 @@ theorem verified_inflow_probe (r : ℝ) :
         },
         {
             "name": "T31_forget_port_compatibility",
-            "module": "ConcernEmergence.CompositionalOpen",
+            "module": "OpenConcern.NetworkHandoffs",
             "src_path": path_open,
             "mode": "append_probe_replace",
-            "end_marker": "end ConcernEmergence.CompositionalOpen",
+            "end_marker": "end OpenConcern.NetworkHandoffs",
             "target_decl": "network_wiring_probe",
             "mutation_summary": "Require only local port matching when lifting a harm witness to the joint process.",
             "positive_snippet": """
@@ -1040,10 +1040,10 @@ def network_wiring_probe (S : ConcernInterpretation N) (T : ConcernInterpretatio
         },
         {
             "name": "T32_require_unaffordable_micro_for_row",
-            "module": "ConcernEmergence.PeriodicTable",
+            "module": "OpenConcern.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "replace",
-            "end_marker": "end ConcernEmergence.PeriodicTable",
+            "end_marker": "end OpenConcern.CrossLayerCondensation",
             "target_decl": "dualCoreConstructiveRow_decoder_probe",
             "mutation_summary": "Condition the row theorem on affordability of the full micro partition. The proof body still checks. The original consumer can no longer project the decoder using the stated affordability premise alone.",
             "target": "theorem dualCoreConstructiveRow_holds : dualCoreConstructiveRow.Holds",
@@ -1061,57 +1061,57 @@ theorem dualCoreConstructiveRow_decoder_probe (O : GenerativeViability.Partition
 
 
 def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[str, str]) -> list[dict]:
-    """Verify the pinned downward proof-body joins from `ConcernEmergence.*` onto upstream packages.
+    """Verify the pinned downward proof-body joins from `OpenConcern.*` onto upstream packages.
 
     Inspects `ci.value? (allowOpaque := true)` (proof body) and `ci.type` separately via
     `Expr.getUsedConstantsAsSet`, requiring `in_value = True` (`in_proof_body = True`), caller owned
-    by `ConcernEmergence.*`, and callee owned by an upstream package (zero upstream-to-upstream,
+    by `OpenConcern.*`, and callee owned by an upstream package (zero upstream-to-upstream,
     zero same-file, zero type-only).
     """
     joins: list[tuple[str, str]] = [
-        ("ConcernEmergence.concernHandoff_preserves_concern_obligations", "OpenOntology.admissibleHandoff_preserves_source_obligation"),
-        ("ConcernEmergence.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"),
-        ("ConcernEmergence.greedy_multi_entity_concern_barrier", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"),
-        ("ConcernEmergence.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"),
-        ("ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable", "Becoming.«定后遍后则核为其内最粗同行之类»"),
-        ("ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall", "Becoming.unresolved_fiber_forces_joint_action"),
-        ("ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall", "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"),
-        ("ConcernEmergence.ScaleConcern.concern_scale_cone_necessity", "GenerativeViability.boundary_sweet_spot_sandwich"),
-        ("ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop", "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff"),
-        ("ConcernEmergence.ScaleConcern.open_careFieldGate_coalition_phase_transition", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"),
-        ("ConcernEmergence.ScaleConcern.careField_concern_handoff_admits_vulnerable_and_rejects_predator", "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"),
-        ("ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube", "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel"),
-        ("ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube", "ObservationalFidelity.viability_risk_transfer_bound"),
-        ("ConcernEmergence.QuantumConcern.l3_noncommuting_care_disturbance_wall", "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall"),
-        ("ConcernEmergence.QuantumConcern.l3_entangled_relational_concern_wall", "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action"),
-        ("ConcernEmergence.PeriodicTable.concern_emergence_periodic_table", "UniversalKernel.universal_kernel_periodic_table_synthesis"),
-        ("ConcernEmergence.PeriodicTable.concern_emergence_periodic_table", "OpenOntology.PeriodicTable.open_ontology_periodic_table"),
-        ("ConcernEmergence.PeriodicTable.concern_emergence_periodic_table", "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"),
-        ("ConcernEmergence.PeriodicTable.openFuture_condensation_iff", "OpenOntology.ScaleCondensation.condensedProcess_trace_lift"),
-        ("ConcernEmergence.PeriodicTable.openFuture_condensation_iff", "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff"),
-        ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "Becoming.Kernel.Modal.exactSummary_iff_fibers"),
-        ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"),
-        ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2"),
-        ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"),
-        ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_target_choice"),
-        ("ConcernEmergence.ContinuousPhase.measured_error_tube", "discrete_gronwall_prod_general"),
-        ("ConcernEmergence.ContinuousPhase.replicatorODE_local_exists", "IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt"),
-        ("ConcernEmergence.ContinuousPhase.storage_antitone_of_supply_nonpos", "antitoneOn_of_deriv_nonpos"),
-        ("ConcernEmergence.ContinuousPhase.storage_le_gronwallBound", "le_gronwallBound_of_liminf_deriv_right_le"),
-        ("ConcernEmergence.PeriodicTable.w3_post_channel_row", "QuantumOperatorLayer.kernelToKraus_applyDensity_diag"),
-        ("ConcernEmergence.CompositionalOpen.network_sublevel_and_components_certify", "OperationalSpace.Willems.CyclicNetwork.sublevel_certifies_kernel"),
-        ("ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel", "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel"),
-        ("ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape", "OperationalSpace.Willems.small_gain_gt_one_escapes_parametric"),
-        ("ConcernEmergence.PeriodicTable.w3_tower_label_trace", "QuantumOperatorLayer.centralProj_mul_trace_eq"),
+        ("OpenConcern.concernHandoff_preserves_concern_obligations", "OpenOntology.admissibleHandoff_preserves_source_obligation"),
+        ("OpenConcern.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"),
+        ("OpenConcern.greedy_trap_learner_reversal_and_carer_cases_conjunction", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"),
+        ("OpenConcern.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"),
+        ("OpenConcern.HarmAwareCondensation.harmContextEq_core_is_coarsest_harm_lumpable", "Becoming.«定后遍后则核为其内最粗同行之类»"),
+        ("OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall", "Becoming.unresolved_fiber_forces_joint_action"),
+        ("OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall", "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"),
+        ("OpenConcern.HarmAwareCondensation.concern_scale_cone_necessity", "GenerativeViability.boundary_sweet_spot_sandwich"),
+        ("OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop", "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff"),
+        ("OpenConcern.HarmAwareCondensation.coalition_gate_regimes_conjunction", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"),
+        ("OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator", "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"),
+        ("OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube", "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel"),
+        ("OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube", "ObservationalFidelity.viability_risk_transfer_bound"),
+        ("OpenConcern.OperatorConcern.l3_noncommuting_care_disturbance_wall", "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall"),
+        ("OpenConcern.OperatorConcern.l3_entangled_relational_concern_wall", "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action"),
+        ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "UniversalKernel.universalKernel_root_conjunction"),
+        ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"),
+        ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"),
+        ("OpenConcern.CrossLayerCondensation.openFuture_condensation_iff", "OpenOntology.ScaleCondensation.condensedProcess_trace_lift"),
+        ("OpenConcern.CrossLayerCondensation.openFuture_condensation_iff", "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff"),
+        ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.Kernel.Modal.exactSummary_iff_fibers"),
+        ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"),
+        ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2"),
+        ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"),
+        ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_target_choice"),
+        ("OpenConcern.ReplicatorThresholds.measured_error_tube", "discrete_gronwall_prod_general"),
+        ("OpenConcern.ReplicatorThresholds.replicatorODE_local_exists", "IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt"),
+        ("OpenConcern.ReplicatorThresholds.storage_antitone_of_supply_nonpos", "antitoneOn_of_deriv_nonpos"),
+        ("OpenConcern.ReplicatorThresholds.storage_le_gronwallBound", "le_gronwallBound_of_liminf_deriv_right_le"),
+        ("OpenConcern.CrossLayerCondensation.w3_post_channel_row", "QuantumOperatorLayer.kernelToKraus_applyDensity_diag"),
+        ("OpenConcern.NetworkHandoffs.network_sublevel_and_components_certify", "OperationalSpace.Willems.CyclicNetwork.sublevel_certifies_kernel"),
+        ("OpenConcern.NetworkHandoffs.quadratic_handoff_certifies_kernel", "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel"),
+        ("OpenConcern.NetworkHandoffs.asynchronous_small_gain_escape", "OperationalSpace.Willems.small_gain_gt_one_escapes_parametric"),
+        ("OpenConcern.CrossLayerCondensation.w3_tower_label_trace", "QuantumOperatorLayer.centralProj_mul_trace_eq"),
     ]
     require(set(joins) == checker.EXPECTED_RULE9_JOINS, "Rule 9 dependency registry mismatch")
     for caller, callee in joins:
-        require(caller.startswith("ConcernEmergence."), f"Rule 9 caller must be in ConcernEmergence.*: {caller}")
-        require(not callee.startswith("ConcernEmergence."), f"Rule 9 callee must be upstream: {callee}")
+        require(caller.startswith("OpenConcern."), f"Rule 9 caller must be in OpenConcern.*: {caller}")
+        require(not callee.startswith("OpenConcern."), f"Rule 9 callee must be upstream: {callee}")
 
     pair_lits = ",\n    ".join(f"(`{c}, `{d})" for c, d in joins)
     snippet_src = f"""import Lean
-import ConcernEmergence
+import OpenConcern
 
 open Lean in
 #eval show MetaM Unit from do
@@ -1155,7 +1155,7 @@ open Lean in
         )
     require(
         res.returncode == 0 and "CONCERN_EMERGENCE_RULE9_OK" in res.stdout,
-        f"ConcernEmergence Rule 9 proof-body kernel join check failed:\n{res.stdout}\n{res.stderr}",
+        f"OpenConcern Rule 9 proof-body kernel join check failed:\n{res.stdout}\n{res.stderr}",
     )
     rows: list[dict] = []
     for line in res.stdout.splitlines():
@@ -1175,7 +1175,7 @@ open Lean in
             "passed": True,
         })
     require(len(rows) == len(joins), f"Rule 9 row count mismatch: expected {len(joins)}, got {len(rows)}")
-    print(f"[PASS] ConcernEmergence Rule 9 proof-body downward joins verified ({len(rows)}/{len(joins)}).", flush=True)
+    print(f"[PASS] OpenConcern Rule 9 proof-body downward joins verified ({len(rows)}/{len(joins)}).", flush=True)
     return rows
 
 
@@ -1232,8 +1232,8 @@ def run_all_tampers(build_dir: Path, lean_command: list[str], ml_libs: list[Path
         env = core_lean_env if mod_name in CORE_ONLY_MODULES else full_lean_env
         axioms_by_module[mod_name] = audit_module_axioms_exact(mod_name, src, lean_command, env)
     print(
-        f"[PASS] Exact per-declaration axiom audits verified across all {len(MODULES)} ConcernEmergence modules "
-        "(0 authored axioms in Core & ScaleConcern).",
+        f"[PASS] Exact per-declaration axiom audits verified across all {len(MODULES)} OpenConcern modules "
+        "(0 authored axioms in Core & HarmAwareCondensation).",
         flush=True,
     )
 
@@ -1257,12 +1257,12 @@ def run_all_tampers(build_dir: Path, lean_command: list[str], ml_libs: list[Path
     require(all_diag_loc, "Not all tamper diagnostics were strictly localized inside target_line_span")
 
     print(
-        f"[PASS] All {len(tampers)}/{len(specs)} ConcernEmergence negative semantic tampers rejected "
+        f"[PASS] All {len(tampers)}/{len(specs)} OpenConcern negative semantic tampers rejected "
         f"with 100% ALL-diagnostic localization!",
         flush=True,
     )
     return {
-        "package": "ConcernEmergence",
+        "package": "OpenConcern",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "all_diagnostics_localized": all_diag_loc,
@@ -1290,7 +1290,7 @@ def main() -> int:
     lean_command, _, lean_version = checker.resolve_lean_binary()
     _, ml_libs = checker.mathlib_paths()
     lake_lib = LEAN_WS / ".lake/build/lib/lean"
-    if (lake_lib / "ConcernEmergence.olean").is_file():
+    if (lake_lib / "OpenConcern.olean").is_file():
         report = run_all_tampers(lake_lib, lean_command, ml_libs)
         report["lean_version"] = lean_version
         print(json.dumps(report, indent=2))

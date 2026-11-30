@@ -1,6 +1,6 @@
 import UniversalKernel.Base
 import UniversalKernel.UniversalLaws
-import UniversalKernel.PeriodicTable
+import UniversalKernel.ClassicalitySeparations
 import UniversalKernel.Instances
 
 /-!
@@ -24,7 +24,7 @@ open QuantumOperatorLayer
 /-- Master root synthesis joining Tier 0b universal DPI / contractive viability certificates,
 Tier 0a-backed `L3` commutant-drain split and widening healing, standalone metaethical firewall,
 Tier +1 non-commutative separations, downward `L2` TV-DPI from `L3`, and strict `L3` contraction. -/
-theorem universal_kernel_periodic_table_synthesis :
+theorem universalKernel_root_conjunction :
     (∀ (S : Type) (dS : Distinguishability S) (f : AdmissibleMap S S),
       IsNonExpansiveDPI dS dS f →
       ∀ (n : ℕ) (x y : S), dS.dist (Nat.iterate f.apply n x) (Nat.iterate f.apply n y) ≤ dS.dist x y) ∧

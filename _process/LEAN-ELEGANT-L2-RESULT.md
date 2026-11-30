@@ -4,7 +4,7 @@ AI-written, 29 November 2026. Names below are relative to the namespace in each 
 
 ## Coordinated network handoffs
 
-The network state is a dependent product. Its entities form a tagged sum. A target port tuple must satisfy the actual wiring. The constructed handoff retains an allowed tuple with sufficient headroom. [CompositionalOpen.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/CompositionalOpen.lean)
+The network state is a dependent product. Its entities form a tagged sum. A target port tuple must satisfy the actual wiring. The constructed handoff retains an allowed tuple with sufficient headroom. [CompositionalOpen.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean)
 
 | Theorems or constructions | Guarantee and boundary |
 |---|---|
@@ -15,7 +15,7 @@ The network state is a dependent product. Its entities form a tagged sum. A targ
 
 ## Measured handoffs and continuous time
 
-The reserve model uses a separate reading and true reserve. The flow theorems quantify over intervals on which solutions satisfy the indicated ODE. [ContinuousPhase.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean)
+The reserve model uses a separate reading and true reserve. The flow theorems quantify over intervals on which solutions satisfy the indicated ODE. [ContinuousPhase.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean)
 
 | Theorems or constructions | Guarantee and boundary |
 |---|---|
@@ -37,7 +37,7 @@ The reserve model uses a separate reading and true reserve. The flow theorems qu
 
 ## Three harm blocks across L1, L2 and L3
 
-The closed micro step and its macro quotient both update with probability 3/4 and stay with probability 1/4. The quantum law uses the measured output of a Kraus realization of that kernel. [PeriodicTable.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean)
+The closed micro step and its macro quotient both update with probability 3/4 and stay with probability 1/4. The quantum law uses the measured output of a Kraus realization of that kernel. [PeriodicTable.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean)
 
 | Theorems | Guarantee and boundary |
 |---|---|
@@ -47,7 +47,7 @@ The closed micro step and its macro quotient both update with probability 3/4 an
 
 ## Method §12
 
-These finite-model corollaries have empty axiom reports. [ScaleConcern.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean)
+These finite-model corollaries have empty axiom reports. [ScaleConcern.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean)
 
 | Theorems | Guarantee and boundary |
 |---|---|
@@ -56,18 +56,18 @@ These finite-model corollaries have empty axiom reports. [ScaleConcern.lean](../
 
 ## Verification of the L2 source branch
 
-At `66583410d`, all 14 promoted suites passed under optimized Python and all 26 periphery entries were fresh. Core Kernel II passed 13 tests. ConcernEmergence verified 6 module controls, 16 probe controls, 31 localized mutations and 36 proof-body dependency checks. All 72 L1 theorem axiom reports were empty. Both L2 modules had zero transitive project-L3 imports.
+At `66583410d`, all 14 promoted suites passed under optimized Python and all 26 periphery entries were fresh. Core Kernel II passed 13 tests. OpenConcern verified 6 module controls, 16 probe controls, 31 localized mutations and 36 proof-body dependency checks. All 72 L1 theorem axiom reports were empty. Both L2 modules had zero transitive project-L3 imports.
 
-The L2 run kept the L1 core Lean sources intact. Its exact promoted receipts are available with `git show 66583410d:<receipt-path>`. The [Core Kernel II receipt](../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json) and [ConcernEmergence receipt](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) follow the integrated library.
+The L2 run kept the L1 core Lean sources intact. Its exact promoted receipts are available with `git show 66583410d:<receipt-path>`. The [Core Kernel II receipt](../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json) and [OpenConcern receipt](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) follow the integrated library.
 
 ## Integrated verification
 
 The eleven downward folds retain all 262 public signatures in the three affected Core I modules. The fresh Tier A run `20261128T235219.484476Z` elaborated 1,896 steps from 474 source files with zero cache reuse. All 32,560 authored declaration reports were axiom-free. The proof-use print covers 23,727 theorem rows. [Tier A receipt](../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) · [Proof-use index](../theories/becoming/results/atlas/proof-uses/INDEX.json)
 
-The integrated ConcernEmergence proof has 36 checked dependency pairs with module ownership. Six module controls and seventeen probe controls compile. All 32 mutations fail at the intended consumer or declaration. T32 adds the full micro-partition affordability premise to the row producer. Its proof still compiles, while the original consumer loses access to the decoder field under its original premises. [Attack ledger and diagnostic locations](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md)
+The integrated OpenConcern proof has 36 checked dependency pairs with module ownership. Six module controls and seventeen probe controls compile. All 32 mutations fail at the intended consumer or declaration. T32 adds the full micro-partition affordability premise to the row producer. Its proof still compiles, while the original consumer loses access to the decoder field under its original premises. [Attack ledger and diagnostic locations](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md)
 
 Claude Opus independently read the mathematical changes. It found no blocking error in the Lean statements and identified a missing initial condition in the method chapter. The corrected passage now requires an initial population share in [0,1] for the assortment-drift claim. The kernel edition identifies the W3 counterfactual harm mark, the measured reserve bound and the independent Bell and plant witnesses. [Method](../theories/becoming/chapters/08-METHOD.md) · [Kernel](../theories/becoming/KERNEL.md)
 
-The closing read-only Opus review at `6917fd217` reported zero P0 and P1 findings. Its inflow wording correction is reflected in the [result record](../theories/becoming/results/records/concern-emergence-and-open-ontology-phases.json).
+The closing read-only Opus review at `6917fd217` reported zero P0 and P1 findings. Its inflow wording correction is reflected in the [result record](../theories/becoming/results/records/open-concern.json).
 
 All 26 periphery packages passed on current sources. All 14 promoted suites passed under optimized Python. ConeHandoff initially expected a literal placeholder to reach the kernel after source scanning. Its corrected fixture checks the scanner rejection and the kernel axiom report separately. K1–K7 recorded zero findings, with 59 of 59 extension declarations covered. [Promoted suite list](FOUNDATION-FREEZE-v1.json) · [Completion](../theories/becoming/results/completion/COMPLETION.md)

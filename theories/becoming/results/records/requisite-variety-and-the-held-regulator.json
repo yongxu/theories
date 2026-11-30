@@ -131,7 +131,7 @@
       "kind": "correspondence"
     },
     {
-      "en": "The internal model principle with an autonomous exosystem: here the world's step takes the regulator's active part, with no linear systems and no robustness.",
+      "en": "The internal model principle with an autonomous exosystem: here the world's step takes the regulator's active part, with no linear systems and no robustness. In part in the record a-held-regulator-runs-by-itself-and-the-world-is-read-off-it: where the sensed value stays fixed the regulator's parts run by one map of their own, and, where the blanket also detects the world, for a world that steps by itself, with the regulator's parts listed and their equality decided, the regulator's step on the states it reaches factors through a constructed reading into the world's step. Sufficiency, robustness and linear systems are not shown there either.",
       "kind": "correspondence"
     },
     {
@@ -139,7 +139,7 @@
       "kind": "scope"
     },
     {
-      "en": "A function from the regulator's parts to the world's part: only the relation on held configurations is proved, and none is constructed.",
+      "en": "A function from the regulator's parts to the world's part: only the relation on held configurations is proved here, and none is constructed. In part in the same record: where the blanket detects the world, the sensed value is held, and the regulator's parts are listed with their equality decided, a function built by search gives the world's part at each held step from the regulator's state at that step; for a regulator that is not listed none is constructed.",
       "kind": "scope"
     }
   ],
@@ -257,7 +257,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean",
       "role": "proof",
-      "sha256": "3c18b2b62d72cfbdd1dd7a6b90f205e2c3dc829f3c7f94b1ea799ee89d4f2b3b",
+      "sha256": "abfa0b63c385726c5931e84da5b764d04d9aa9e5143e7abf974ab8c9fc22f6c0",
       "declarations": [
         "Becoming.RequisiteVariety.ColumnsApart",
         "Becoming.RequisiteVariety.ColumnsApartOn",
@@ -316,7 +316,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CommonResponse.lean",
       "role": "proof",
-      "sha256": "0fc43c3bb366b5d085844e694afeb6f2a50e15ebe69539d3e405a5a0ee1225a0",
+      "sha256": "feb9900107acd8b10740999fc6a980503fac04999294a4ce587cdc692a5409d9",
       "declarations": [
         "Becoming.«依读而应则共应»",
         "Becoming.«静之共应当且仅当遍»",
@@ -362,7 +362,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
       "declarations": []
     }
   ],
@@ -426,6 +426,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/variety/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP2, at row MP's owner's yes): the not-shown items on the internal model principle with a world that steps by itself, and on a function from the regulator's parts to the world's part, now say that row MP2's InternalModel answers them in part (record a-held-regulator-runs-by-itself-and-the-world-is-read-off-it). Nothing else in the record changed. AI-written."
     }
   ],
   "text_versions": []

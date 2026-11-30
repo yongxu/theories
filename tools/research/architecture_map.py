@@ -291,7 +291,7 @@ SPEC = {
         'bridge_note': 'downstream imports only — 0-axiom core stays isolated',
         'l1b_head': 'TIER B  ·  CORE KERNEL II & 26-MODULE STACK (24 Mathlib incl. OperationalSpace, OpenOntology, Synthesis & Concern + 2 legacy)',
         'periph_leaf_title': 'Core II OperationalSpace (#24) · OpenOntology (#23) · Synthesis (#25) · Concern (#26)',
-        'periph_leaf_sub': 'Base-Norm DPI · DV/Willems · Open Ontology · 7 Pillars · Concern Emergence (L1–L3) · Periodic Table',
+        'periph_leaf_sub': 'Base-Norm DPI · DV/Willems · Open Ontology · 7 Pillars · Open Concern (L1–L3) · cross-layer conjunction',
         'periph_boxes': [
             ('ObservationalFidelity', 'TV floor, Dobrushin, 0-TV split'),
             ('SurvivalDistinguishability', 'All mode words <= |S|-1'),
@@ -396,7 +396,7 @@ SPEC = {
         'bridge_note': '仅向下游单向引入 —— 零公理核心保持严格隔离',
         'l1b_head': '层级 B  ·  Core Kernel II 与 26 模块扩展（24 Mathlib 含 OperationalSpace、OpenOntology、Synthesis 与 Concern + 2 遗留）',
         'periph_leaf_title': 'Core II OperationalSpace (#24) · OpenOntology (#23) · Synthesis (#25) · Concern (#26)',
-        'periph_leaf_sub': '基范数 DPI · DV/Willems · 开放本体 · 七支柱 · 关切涌现 (L1–L3) · 元素周期表',
+        'periph_leaf_sub': '基范数 DPI · DV/Willems · 开放本体 · 七支柱 · 关切涌现 (L1–L3) · 元素跨层合取',
         'periph_boxes': [
             ('ObservationalFidelity', 'TV 下界、Dobrushin、零TV分裂'),
             ('SurvivalDistinguishability', '长度 <= |S|-1 之全部模态词'),

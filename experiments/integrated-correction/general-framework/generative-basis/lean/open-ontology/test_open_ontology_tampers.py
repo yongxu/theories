@@ -41,7 +41,7 @@ MODULES = (
     ("OpenOntology.ScaleCondensation", PKG_SRC_DIR / "ScaleCondensation.lean"),
     ("OpenOntology.ContinuousCondensation", PKG_SRC_DIR / "ContinuousCondensation.lean"),
     ("OpenOntology.OperatorTower", PKG_SRC_DIR / "OperatorTower.lean"),
-    ("OpenOntology.PeriodicTable", PKG_SRC_DIR / "PeriodicTable.lean"),
+    ("OpenOntology.CrossLayerCondensation", PKG_SRC_DIR / "CrossLayerCondensation.lean"),
     ("OpenOntology", PACKAGE_DIR / "OpenOntology.lean"),
 )
 NON_ROOT_MODULES = MODULES[:5]
@@ -593,10 +593,10 @@ theorem fastSlow_exact_decay_to_manifold_probe {Macro Fast : Type*}
             "target": "theorem l3_inductive_typeI_center_growth (m k : ℕ) (hm : 1 ≤ m) :",
             "replacement": "theorem l3_inductive_typeI_center_growth (m k : ℕ) (hm : 0 ≤ m) :",
         },
-        # T15-T16: OpenOntology/PeriodicTable.lean
+        # T15-T16: OpenOntology/CrossLayerCondensation.lean
         {
             "name": "T15_drop_inhabited_witness_on_multi_dim_firewall",
-            "module": "OpenOntology.PeriodicTable",
+            "module": "OpenOntology.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "replace",
             "target_decl": "openOntology_multi_dim_firewall",
@@ -606,7 +606,7 @@ theorem fastSlow_exact_decay_to_manifold_probe {Macro Fast : Type*}
         },
         {
             "name": "T16_drop_independent_on_coupled_firewall",
-            "module": "OpenOntology.PeriodicTable",
+            "module": "OpenOntology.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "replace",
             "target_decl": "openOntology_coupled_firewall_of_independent",
@@ -698,18 +698,18 @@ def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[st
         ("OpenOntology.stageOfEpoch_kernel_of_cert", "Becoming.OpenEndedComposition.switchoverChain_viability_kernel_on_K"),
         ("OpenOntology.unitEpoch_recovers_openChain", "Becoming.OpenEndedComposition.unitEpochFamily"),
         ("OpenOntology.openOntology_evaluative_firewall", "Becoming.EvaluativeIndependence.independent_of_dynamics"),
-        ("OpenOntology.PeriodicTable.openOntology_multi_dim_firewall", "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails"),
+        ("OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall", "Becoming.EvaluativeIndependence.nonWindowMyopic_not_entails"),
         ("OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class", "Becoming.«定后遍后则核为其内最粗同行之类»"),
         ("OpenOntology.ScaleCondensation.condense_commutes_macroNext", "Becoming.ProjectedLaws.reduced_law_exists_iff"),
         ("OpenOntology.ScaleCondensation.condensation_two_wall_necessity_cone", "GenerativeViability.boundary_sweet_spot_sandwich"),
         ("OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier", "Becoming.ScaleIrreducibility.exactSummary_card_lower_bound"),
-        ("OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube", "ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim"),
+        ("OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube", "ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim"),
         ("OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel", "GenerativeViability.viable_kernel_via_slack_refinement"),
         ("OpenOntology.ContinuousCondensation.fastSlow_induces_macro_contractive_tube", "UniversalKernel.ContractiveTube.certifies_kernel"),
         ("OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening", "QuantumOperatorLayer.widening_subalgebra_heals_blindness"),
-        ("OpenOntology.PeriodicTable.open_ontology_periodic_table", "QuantumOperatorLayer.luders_nondisturb_iff_commute"),
-        ("OpenOntology.PeriodicTable.open_ontology_periodic_table", "UniversalKernel.universal_kernel_periodic_table_synthesis"),
-        ("OpenOntology.PeriodicTable.open_ontology_periodic_table", "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"),
+        ("OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction", "QuantumOperatorLayer.luders_nondisturb_iff_commute"),
+        ("OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction", "UniversalKernel.universalKernel_root_conjunction"),
+        ("OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction", "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"),
     ]
     for caller, callee in joins:
         require(caller.startswith("OpenOntology."), f"Rule 9 caller must be in OpenOntology.*: {caller}")

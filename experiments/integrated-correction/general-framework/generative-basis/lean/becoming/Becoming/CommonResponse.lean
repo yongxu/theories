@@ -41,7 +41,15 @@ the reading: `«承» («逆» E) P s` is `∀ s', E s s' → P s'`.
   For a monotone step whose values lie in the start and a list covering the start, the iterate at
   the list's length is `Kernel.Modal.Gfp` of the step, by `iter_largest` (`Iteration.iter_iff_gfp`);
   `held_iff_iter` is that law at the region step together with the kernel's
-  `Kernel.Modal.gfp_guardBoxOp_iff_within_closure`.
+  `Kernel.Modal.gfp_guardBoxOp_iff_within_closure`. The premise that the step's values lie in the
+  start is used only at the start and at classes inside their own step: for a monotone step that
+  takes its start into itself, with a list covering the start, the iterate and the kernel agree at
+  every state exactly when every class inside its own step lies inside the start
+  (`Iteration.iter_iff_gfp_iff_bounded`), and
+  `iter_iff_gfp` is one call of `Iteration.iter_iff_gfp_of_bounded`. Under the premises of
+  `iter_iff_gfp`, if the start is decided and the step carries decided classes to decided ones,
+  membership of the kernel is decided (`Iteration.gfpDecidable`); the region step carries them so
+  where each state's successors are listed (`regionStepDecidable`).
   If a list of length n + 1 covers every state, n steps suffice (`held_iff_iter_pred_length`).
   From a target, `reachStep` adds states with a successor in the preceding predicate. Under the
   same exhaustive listing, n steps give exactly the states whose closure meets the target
@@ -164,18 +172,55 @@ theorem «所闭之承最大» (E : «际» α) (P : α → Prop) :
 
 namespace Iteration
 
+/-- Let a monotone step take its start into itself, let every class inside its own step lie inside
+the start, and let a list hold every state of the start. Then a state is in the iterate at the
+list's length exactly when some class the step preserves holds it: `Kernel.Modal.Gfp` of the step.
+From `iter_largest`. -/
+theorem iter_iff_gfp_of_bounded {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop}
+    (mono : MonotoneStep Φ) (start : ∀ y, Φ V₀ y → V₀ y)
+    (bounded : ∀ K : S → Prop, (∀ y, K y → Φ K y) → ∀ y, K y → V₀ y)
+    {all : List S} (within : ∀ x, V₀ x → x ∈ all) (y : S) :
+    iter Φ V₀ all.length y ↔ Kernel.Modal.Gfp Φ y :=
+  match iter_largest mono start within with
+  | ⟨_, post, largest⟩ =>
+    ⟨fun kept => ⟨iter Φ V₀ all.length, post, kept⟩,
+     fun ⟨K, postK, held⟩ => largest K (bounded K postK) postK y held⟩
+
+/-- **The exact boundary.** For a monotone step that takes its start into itself, with a list
+holding every state of the start: the iterate at the list's length and `Kernel.Modal.Gfp` of the
+step agree at every state exactly when every class inside its own step lies inside the start. -/
+theorem iter_iff_gfp_iff_bounded {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop}
+    (mono : MonotoneStep Φ) (start : ∀ y, Φ V₀ y → V₀ y)
+    {all : List S} (within : ∀ x, V₀ x → x ∈ all) :
+    (∀ y, iter Φ V₀ all.length y ↔ Kernel.Modal.Gfp Φ y) ↔
+      ∀ K : S → Prop, (∀ y, K y → Φ K y) → ∀ y, K y → V₀ y :=
+  ⟨fun agree K postK y held =>
+     match iter_largest mono start within with
+     | ⟨inStart, _, _⟩ => inStart y ((agree y).mpr ⟨K, postK, held⟩),
+   fun bounded => iter_iff_gfp_of_bounded mono start bounded within⟩
+
 /-- If a monotone step yields only states of the start and a list holds every state of the start,
 a state is in the iterate at the list's length exactly when some class the step preserves holds
-it: `Kernel.Modal.Gfp` of the step. From `iter_largest`. -/
+it: `Kernel.Modal.Gfp` of the step. The case of `iter_iff_gfp_of_bounded` where the step's values
+lie in the start, so every class inside its own step does. -/
 theorem iter_iff_gfp {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop}
     (mono : MonotoneStep Φ) (inside : ∀ (X : S → Prop) (y : S), Φ X y → V₀ y)
     {all : List S} (within : ∀ x, V₀ x → x ∈ all) (y : S) :
     iter Φ V₀ all.length y ↔ Kernel.Modal.Gfp Φ y :=
-  match iter_largest mono (inside V₀) within with
-  | ⟨_, post, largest⟩ =>
-    ⟨fun kept => ⟨iter Φ V₀ all.length, post, kept⟩,
-     fun ⟨K, postK, held⟩ =>
-       largest K (fun z hz => inside K z (postK z hz)) postK y held⟩
+  iter_iff_gfp_of_bounded mono (inside V₀) (fun K postK z hz => inside K z (postK z hz)) within y
+
+/-- **On a listed start the kernel is decided.** Let a monotone step yield only states of the
+start, let a list hold every state of the start, let the start be decided at each state, and let
+the step take classes decided at each state to such classes. Then membership of
+`Kernel.Modal.Gfp` of the step is decided at each state: it is decided for the iterate at the
+list's length (`iterDecidable`) and carried over by `iter_iff_gfp`. -/
+def gfpDecidable {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop}
+    (mono : MonotoneStep Φ) (inside : ∀ (X : S → Prop) (y : S), Φ X y → V₀ y)
+    {all : List S} (within : ∀ x, V₀ x → x ∈ all) (start : ∀ y, Decidable (V₀ y))
+    (step : ∀ X : S → Prop, (∀ y, Decidable (X y)) → ∀ y, Decidable (Φ X y)) (y : S) :
+    Decidable (Kernel.Modal.Gfp Φ y) :=
+  @decidable_of_decidable_of_iff _ _ (iterDecidable start step all.length y)
+    (iter_iff_gfp mono inside within y)
 
 end Iteration
 
@@ -192,6 +237,15 @@ def regionStep (X : S → Prop) (s : S) : Prop := Q s ∧ ∀ t, R s t → X t
 /-- The region step is monotone in the predicate allowed for successors. -/
 theorem region_mono : MonotoneStep (regionStep R Q) :=
   fun sub _ ⟨inside, later⟩ => ⟨inside, fun t rel => sub t (later t rel)⟩
+
+/-- If a list holds exactly the R-successors of each state and Q is decided at each state, the
+region step takes classes decided at each state to classes decided at each state. -/
+def regionStepDecidable {next : S → List S} (succ : ∀ s t, R s t ↔ t ∈ next s)
+    (decQ : ∀ y, Decidable (Q y)) (X : S → Prop) (decX : ∀ y, Decidable (X y)) (s : S) :
+    Decidable (regionStep R Q X s) :=
+  @instDecidableAnd _ _ (decQ s)
+    (@decidable_of_decidable_of_iff _ _ (@List.decidableBAll _ X decX (next s))
+      ⟨fun each t rel => each t ((succ s t).mp rel), fun each t mem => each t ((succ s t).mpr mem)⟩)
 
 /-- If all states in Q are listed, Q holds throughout the closure of R from s exactly when s
 lies in the region step's iterate (`Iteration.iter`) from Q at the list length. -/

@@ -33,7 +33,7 @@ The account holds population genetics and harvested renewal as laws in counts, b
 
 **Absent:**
 
-- Alternative stable states with a parameter loop on an ecological case. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of ConcernEmergence on the periphery, the exact pushes between two rests (when-success-spends-its-reserve), and a parameter loop through a band on whole-number steps (two-thresholds-on-the-draw-axis); no ecological case is run
+- Alternative stable states with a parameter loop on an ecological case. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of OpenConcern on the periphery, the exact pushes between two rests (when-success-spends-its-reserve), and a parameter loop through a band on whole-number steps (two-thresholds-on-the-draw-axis); no ecological case is run
 - Extinction debt and relaxation time, by name and as a measured lag
 - Evolutionary and ecological traps and biological mismatch by name; the form of a preference held against its score stands in capture-by-counted-choices
 - Red Queen, coevolution and arms races by name; a loop's bound and an escalation reading stand, no reciprocal selection

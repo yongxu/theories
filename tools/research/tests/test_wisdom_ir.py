@@ -181,7 +181,7 @@ class WisdomIRTests(unittest.TestCase):
 
     def test_scale_irreducibility_inline_axioms_and_let_signature_extraction(self) -> None:
         targets = [
-            "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
+            "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold",
             "ConstructiveSynthesis.ReflectiveCapture.active_self_blinding_rewrite_witness",
         ]
         res, miss = la.resolve_anchors_with_signatures(targets, repo_root=ROOT)

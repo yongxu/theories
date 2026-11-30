@@ -1,0 +1,52 @@
+{"name": "Becoming.JoinClosed.pooled_kernel", "uses": ["Becoming.JoinClosed.inOne"]}
+{"name": "Becoming.LaxSim.FamilyNeeded.of_every_set", "uses": []}
+{"name": "Becoming.LaxSim.familyNeeded_iff", "uses": ["Becoming.Viability.kernel_iff_certificate"]}
+{"name": "Becoming.LaxSim.family_unit_stride_certificate", "uses": ["Becoming.LaxSim.certifiedSet_invariant", "Becoming.LaxSim.unit_stride_certificate", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.certificate_pooled_iff"]}
+{"name": "Becoming.LaxSim.uniform_kernel", "uses": ["Becoming.lax_kernel_of_certificate"]}
+{"name": "Becoming.LaxSim.unit_stride_not_needed", "uses": ["Becoming.LaxSim.familyNeeded_iff", "Becoming.LaxSim.unit_stride_pooled_kernel"]}
+{"name": "Becoming.LaxSim.unit_stride_pooled_kernel", "uses": ["Becoming.LaxSim.certifiedSet_start", "Becoming.LaxSim.family_unit_stride_certificate", "Becoming.Viability.Certificate.kernel"]}
+{"name": "Becoming.SwitchedDrainWitness.beq_not_self", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.block_drop", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.block_eq", "uses": ["Becoming.SwitchedDrainWitness.cond_twice", "Becoming.SwitchedDrainWitness.next_even", "Becoming.SwitchedDrainWitness.next_odd", "Becoming.SwitchedDrainWitness.odd_succ_of_even"]}
+{"name": "Becoming.SwitchedDrainWitness.common", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.cond_twice", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.drain", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans", "Becoming.SwitchedDrainWitness.beq_not_self"]}
+{"name": "Becoming.SwitchedDrainWitness.dwellStep_even", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.dwellStep_odd", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.dwell_block", "uses": ["Becoming.SwitchedDrainWitness.dwellStep_even", "Becoming.SwitchedDrainWitness.dwellStep_odd", "Becoming.SwitchedDrainWitness.odd_succ_of_even"]}
+{"name": "Becoming.SwitchedDrainWitness.dwell_kernel", "uses": ["Becoming.SwitchedDrainWitness.floor", "Becoming.SwitchedDrainWitness.kcert", "Becoming.lax_kernel_of_certificate"]}
+{"name": "Becoming.SwitchedDrainWitness.floor", "uses": ["Becoming.CoreHelpers.le_sub_add_nat"]}
+{"name": "Becoming.SwitchedDrainWitness.kcert", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.lax_needed", "uses": ["Becoming.SwitchedDrainWitness.needed", "Becoming.SwitchedDrainWitness.uniform"]}
+{"name": "Becoming.SwitchedDrainWitness.member_certificate", "uses": ["Becoming.SwitchedDrainWitness.orbit_bounds", "Becoming.SwitchedDrainWitness.orbit_next"]}
+{"name": "Becoming.SwitchedDrainWitness.member_floor_attained", "uses": ["Becoming.Reach.of_step"]}
+{"name": "Becoming.SwitchedDrainWitness.member_kernel", "uses": ["Becoming.LaxSim.uniform_kernel", "Becoming.SwitchedDrainWitness.uniform"]}
+{"name": "Becoming.SwitchedDrainWitness.needed", "uses": ["Becoming.LaxSim.familyNeeded_iff", "Becoming.SwitchedDrainWitness.pooled_leaves"]}
+{"name": "Becoming.SwitchedDrainWitness.next_even", "uses": ["Becoming.SwitchedDrainWitness.push_even"]}
+{"name": "Becoming.SwitchedDrainWitness.next_odd", "uses": ["Becoming.SwitchedDrainWitness.push_odd"]}
+{"name": "Becoming.SwitchedDrainWitness.not_joinClosed", "uses": ["Becoming.JoinClosed.pooled_kernel", "Becoming.LaxSim.familyNeeded_iff", "Becoming.SwitchedDrainWitness.member_kernel", "Becoming.SwitchedDrainWitness.needed"]}
+{"name": "Becoming.SwitchedDrainWitness.odd_succ_of_even", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.odd_two_mul", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.orbit_bounds", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.orbit_cert", "uses": ["Becoming.SwitchedDrainWitness.orbit_bounds"]}
+{"name": "Becoming.SwitchedDrainWitness.orbit_floor", "uses": ["Becoming.CoreHelpers.le_sub_add_nat"]}
+{"name": "Becoming.SwitchedDrainWitness.orbit_macro", "uses": ["Becoming.SwitchedDrainWitness.orbit_macro_values"]}
+{"name": "Becoming.SwitchedDrainWitness.orbit_macro_values", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.orbit_next", "uses": ["Becoming.SwitchedDrainWitness.orbit_values"]}
+{"name": "Becoming.SwitchedDrainWitness.orbit_not_common", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.orbit_values", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.orbit_weak_needed", "uses": ["Becoming.SwitchedDrainWitness.needed", "Becoming.SwitchedDrainWitness.orbit_cert", "Becoming.SwitchedDrainWitness.orbit_floor"]}
+{"name": "Becoming.SwitchedDrainWitness.pooled_leaves", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.push_even", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.push_odd", "uses": []}
+{"name": "Becoming.SwitchedDrainWitness.step_drop", "uses": ["Becoming.CoreHelpers.sub_le_add_sub_nat", "Becoming.SwitchedDrainWitness.sub_pred_le"]}
+{"name": "Becoming.SwitchedDrainWitness.stride_needed", "uses": ["Becoming.LaxSim.unit_stride_not_needed", "Becoming.SwitchedDrainWitness.needed"]}
+{"name": "Becoming.SwitchedDrainWitness.stride_two", "uses": ["Becoming.Naturals.add_sub_cancel_left"]}
+{"name": "Becoming.SwitchedDrainWitness.sub_pred_le", "uses": ["Becoming.succ_sub_self"]}
+{"name": "Becoming.SwitchedDrainWitness.uniform", "uses": ["Becoming.SwitchedDrainWitness.common", "Becoming.SwitchedDrainWitness.floor", "Becoming.SwitchedDrainWitness.kcert"]}
+{"name": "Becoming.Viability.certificate_pooled_iff", "uses": ["Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
+{"name": "_private.Becoming.FamilyLaxViability.0.Becoming.SwitchedDrainWitness.lt_two", "uses": []}
+{"name": "_private.Becoming.FamilyLaxViability.0.Becoming.SwitchedDrainWitness.nil_of_lt_one", "uses": []}
+{"name": "_private.Becoming.FamilyLaxViability.0.Becoming.SwitchedDrainWitness.pair_of_length", "uses": []}
+{"name": "_private.Becoming.FamilyLaxViability.0.Becoming.SwitchedDrainWitness.single_of_length", "uses": []}
+{"name": "_private.Becoming.FamilyLaxViability.0.Becoming.SwitchedDrainWitness.trace_end", "uses": ["Becoming.Viability.trace_disturbed_iff"]}

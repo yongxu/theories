@@ -519,7 +519,7 @@
         "Becoming.OpenComposition.close_contract_viable",
         "Becoming.OpenComposition.closed_margin_certificate"
       ],
-      "sha256": "61fe6601b3c944e7451cf489e8a1c7d1349a278f0c511dfc6dc1ffd0534392cf"
+      "sha256": "567fda0e078d2e973993f7cdb22c118f1151041f0d2336e597ca5b0cf0427132"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/AlignmentSpine.lean",
@@ -544,7 +544,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0"
+      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82"
     }
   ],
   "proof_bindings": [

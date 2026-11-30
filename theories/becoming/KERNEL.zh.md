@@ -8,17 +8,17 @@
 
 把几个过程接起来，或换一个尺度看，哪些性质还能保留？假设一个信号经过两步处理。如果每一步都不会拉大两个可能输入之间的距离，那么把两步接起来，也不会拉大这个距离。这条结构定理只用到了大小关系的传递性。数学核的操作部分进一步证明哪些信道满足这个前提。保正且保持归一化的线性信道不会增大两个态之间的基距离。在有限概率分布上，得到的是总变差距离不增。对有限维量子态，若信道由一组有限的 Kraus 算子给出，则经过信道后迹距离不增。[组合律证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) · [信道定理证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean)
 
-换尺度时也可以问，哪些目标仍然可达？若微观路径都能投影，且每条商空间路径都能从每个代表元提升，则每段历史之后哪些宏观目标仍然可达（AG EF），在两个尺度上完全一致。在四状态模型 W3 中，预算内的观测可精确回答这些查询。五个构造性包在同一条经过核验的周期表行中汇合，另用一对 Bell 态与双通道储备装置（ConePlant）作独立见证。[五个构造性包共用的周期表行](#共用的构造性行)
+换尺度时也可以问，哪些目标仍然可达？若微观路径都能投影，且每条商空间路径都能从每个代表元提升，则每段历史之后哪些宏观目标仍然可达（AG EF），在两个尺度上完全一致。在四状态模型 W3 中，预算内的观测可精确回答这些查询。五个构造性包在同一条经过核验的跨层合取行中汇合，另用一对 Bell 态与双通道储备装置（ConePlant）作独立见证。[五个构造性包共用的跨层合取行](#共用的构造性行)
 
 | 部分或构造 | Lean 包／入口 | 模块数 | 声明 / 定理 | 公理配置 | 数学职能 |
 |---|---|---:|---:|---|---|
 | **结构定理**（Core Kernel I） | [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) | `5` 锚定文件（位于 `16` 模块 `L0-kernel` 层内） | `206` / `140` | **`0` 公理**（仅 `Init`） | 10 原子关系模态、耗散、富化度量、对角化与有限计数内核（`L0`/`L1`） |
-| **操作数学**（Core Kernel II） | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `13` | `450` / `294` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`θ ∈ (0, ∞]` Donsker–Varadhan、Willems 环路网络、`L2`/`L3` 姊妹模型与四象限周期表 |
+| **操作数学**（Core Kernel II） | [`OperationalSpace`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `13` | `450` / `294` | 标准 `3` 公理（`Classical.choice`、`Quot.sound`、`propext`） | 无矩阵基范空间、`θ ∈ (0, ∞]` Donsker–Varadhan、Willems 环路网络、`L2`/`L3` 姊妹模型与四象限合取 |
 | **构造层 #25** | [`ConstructiveSynthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean) | `11`（`7` 支柱、`3` 个连接模块、根模块） | `645` / `435` | 支柱 3：**`0` 公理** `[]`；其余：标准 `3` 公理 | 部分观测综合、APS 重复博弈、反思时钟与 `AG EF`、Ville、指数型越障概率上界、Wald–Chernoff 下界、非平稳 SGD |
 | **构造层 #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `8` | `637` / `329` | L1 手写证明 `[]` | 观测纤维内最坏支出与接口维持成本 |
 | **构造层 #22** | [ScaleIrreducibility](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json) | `6` | `165` / `116` | L1 手写证明 `[]` | 精确摘要与有界误差解码 |
 | **构造层 #23** | [OpenOntology](../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json) | `6` | `339` / `176` | L1 手写证明 `[]` | 有类型的交接、凝聚与轨迹提升 |
-| **构造层 #26** | [ConcernEmergence](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `7` | `389` / `178` | L1 手写证明 `[]` | 保留伤害差异的商与五个构造性包共用的周期表行 |
+| **构造层 #26** | [OpenConcern](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `7` | `389` / `178` | L1 手写证明 `[]` | 保留伤害差异的商与五个构造性包共用的跨层合取行 |
 
 ---
 
@@ -118,7 +118,7 @@
 
 ### 2.2 态、测量与信道的操作数学
 
-`OperationalSpace`（Core Kernel II）为态、测量与信道提供共同的数学描述。它从结构层导入 `Becoming.Frame` 与 `Becoming.Viability`；`WillemsDissipative` 在本项目内只导入这两个模块。`Base` 为陈述防火墙还导入 `Becoming.Significance`，`DonskerVaradhan` 导入 `GenerativeViability.Core`，`ClassicalL2` 导入 `ObservationalFidelity` 与 `Becoming.HandoffOptionEntry`（用于把选择权价值损失与基范数精确接合），`QuantumL3` 导入 `QuantumOperatorLayer`。其他包用到它的 Donsker–Varadhan 模块、Willems 网络、收缩管和周期表行接口；基范几何与四项经典性谓词，目前只在 `OperationalSpace` 和 `UniversalKernel` 内部使用。导入检查保证 `OperationalSpace.Base` 和 `OperationalSpace.Classicality` 独立于 `QuantumOperatorLayer` 与 `UniversalKernel`。
+`OperationalSpace`（Core Kernel II）为态、测量与信道提供共同的数学描述。它从结构层导入 `Becoming.Frame` 与 `Becoming.Viability`；`WillemsDissipative` 在本项目内只导入这两个模块。`Base` 为陈述防火墙还导入 `Becoming.Significance`，`DonskerVaradhan` 导入 `GenerativeViability.Core`，`ClassicalL2` 导入 `ObservationalFidelity` 与 `Becoming.HandoffOptionEntry`（用于把选择权价值损失与基范数精确接合），`QuantumL3` 导入 `QuantumOperatorLayer`。其他包用到它的 Donsker–Varadhan 模块、Willems 网络、收缩管和跨层合取行接口；基范几何与四项经典性谓词，目前只在 `OperationalSpace` 和 `UniversalKernel` 内部使用。导入检查保证 `OperationalSpace.Base` 和 `OperationalSpace.Classicality` 独立于 `QuantumOperatorLayer` 与 `UniversalKernel`。
 
 - **内蕴基范数与五行通用 DPI（`Base.lean`）：** `BaseNormSpace V` 将凸生成正锥 `Pos` 与正锥非负线性单位泛函 `unit : V →ₗ[ℝ] ℝ` 配对，定义
   $$\|x\|_{\mathrm{base}} := \inf\{\,\mathrm{unit}(p) + \mathrm{unit}(q) \mid p, q \in \mathrm{Pos},\; x = p - q\,\}, \qquad d_{\mathrm{base}}(x, y) := \tfrac{1}{2}\|x - y\|_{\mathrm{base}},$$
@@ -132,7 +132,7 @@
 - **Willems 耗散环路网络与紧小增益阈值（`WillemsDissipative.lean`）：** 关系耗散组件 `RelDissipative`（`storage x' - storage x ≤ supplyRate u (out x u)`）可经 `CyclicNetwork.toRelDissipative` 在有限反馈网络上组合。以实数作为内核有序标度（`realScale`），组件即内核组件，网络即内核网络，其中五条定理是对内核定理的调用：三条单组件定理分别调用 `DiscreteDissipative.storage_step_le`、`neutral_pair_invariant` 与 `DiscreteDissipative.storage_trace_le`，网络的加权单步不等式调用 `Network.pooled_le`，网络的单步定理则是单组件定理用于合成后的网络。取非负组件权重。若所有接线允许的状态与输入的加权总供给均 ≤ 0，每个允许步就保持加权储能上界。若初态属于某个子水平集，且该集包含于守卫范围，`sublevel_certifies_kernel` 保证所有有限步可达状态（含初态）满足守卫。给定始于该初态的无穷轨线，`run_stays_viable` 将此结论用于每一时刻。对二组件二次交叉反馈（`0 ≤ γ₁, γ₂`，`supplyRate ≤ γᵢ² u² - y²`），严格正权重 $\lambda_2(\gamma_1, \gamma_2) := (1 + \gamma_1^2)/(1 + \gamma_2^2)$（其分母在 $\gamma_2 = 0$ 处仍严格为正）给出精确代数消去恒等式
   $$(\gamma_1^2 y_2^2 - y_1^2) + \lambda_2(\gamma_1, \gamma_2)(\gamma_2^2 y_1^2 - y_2^2) = -\frac{1 - (\gamma_1\gamma_2)^2}{1 + \gamma_2^2}(y_1^2 + y_2^2),$$
   在 `γ₁ * γ₂ ≤ 1` 时认证永恒 `Viability.Kernel`（`quadratic_small_gain_certifies_kernel`）；并配对具体 `gainComp` 环路在**任意** `γ₁, γ₂ > 0, γ₁ * γ₂ > 1`、非零初态与正储能权重下的参数化逃逸证人（`small_gain_gt_one_escapes_parametric`，具体 `(2, 1)` 证人 `small_gain_gt_one_escapes`）与离散 `Nat` 储备桥（`reserve_headroom_is_willems`，在 `draw ≤ res + renewal` 下 `V(res) = -(res : ℝ)`）。
-- **统一四象限周期表（`PeriodicTable.lean`、`Classicality.lean`、`PureMarginalFactorization.lean`、`Models/{ClassicalL2,QuantumL3}.lean`）：** `four_quadrants_hold` 是四组各自已证命题的合取（`core_kernel_ii_master_synthesis` 另加已登记的周期表行、两个模型的基范数分离性和两个证人）：基底无关定理（**第 I 象限**：基范数 DPI、`ContractiveTube`、Willems 环路网络与小增益、通用 Helstrom 界 `abs_effect_diff_le_baseDist`、通用信息—扰动联系 `incompatible_implies_instrument_disturbs`、第 5 节所述的防火墙 2）、分离**第 II 象限**（`ClassicalL2`）与**第 III 象限**（`QuantumL3`）的四项无矩阵 **Tier +1** 经典性谓词，以及精确向下还原（**第 IV 象限**）：
+- **四象限合取（`FourQuadrants.lean`、`Classicality.lean`、`PureMarginalFactorization.lean`、`Models/{ClassicalL2,QuantumL3}.lean`）：** `four_quadrants_hold` 是四组各自已证命题的合取（`core_kernel_ii_root_conjunction` 另加已登记的跨层合取行、两个模型的基范数分离性和两个证人）：基底无关定理（**第 I 象限**：基范数 DPI、`ContractiveTube`、Willems 环路网络与小增益、通用 Helstrom 界 `abs_effect_diff_le_baseDist`、通用信息—扰动联系 `incompatible_implies_instrument_disturbs`、第 5 节所述的防火墙 2）、分离**第 II 象限**（`ClassicalL2`）与**第 III 象限**（`QuantumL3`）的四项无矩阵 **Tier +1** 经典性谓词，以及精确向下还原（**第 IV 象限**）：
 
 | Tier +1 谓词 | 模型 A：经典 `L2`（`ClassicalL2.lean`） | 模型 B：量子 `L3`（`QuantumL3.lean`） | 精确适用范围与边界说明 |
 |---|---|---|---|
@@ -178,13 +178,13 @@
 | [OperationalSpace/CommutingBroadcast.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean) | `8` / `6` | 标准 `3` | `commuting_density_joint_basis`, `commuting_density_broadcastable` | 对每个共同特征空间取正交基，测量后制备同一基矢的两个副本。 |
 | [`OperationalSpace/Models/ClassicalL2.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean) | `40` / `23` | 标准 `3` | `classical_baseNorm_eq_l1`、`classical_isSeparated`、`l2_kernel_tv_dpi_via_baseNorm` 及全部四项 `l2_*` Tier +1 定理 | `l2_projective_instrument_nondisturbing` 专指经典投影读出 `classicalReadoutInstrument obs` |
 | [`OperationalSpace/Models/QuantumL3.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean) | `62` / `41` | 标准 `3` | `quantum_baseNorm_eq_traceNormSplit`、`quantum_isSeparated`、`l3_kraus_traceDist_dpi_via_baseNorm`、全部四项 `l3_*` Tier +1 破裂、`l3_commutative_recovers_l2` | 初等厄米 Riesz 对偶 `rieszHerm`；`bellPhiPlus` 达到 `2√2`；`diagEmbedChannel` 等距 |
-| [`OperationalSpace/PeriodicTable.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/PeriodicTable.lean) 与 [`OperationalSpace.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `14` / `7` | 标准 `3` | `PeriodicDomainRow`、`four_quadrants_hold`、`coreKernelRow_holds`、`core_kernel_ii_master_synthesis` | 一行由五个命题组成，`Holds` 是它们的合取，所以登记一行，记录的是所选的五个命题均已证明；对 `UniversalKernel` 零向上导入 |
+| [`OperationalSpace/FourQuadrants.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/FourQuadrants.lean) 与 [`OperationalSpace.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `14` / `7` | 标准 `3` | `LayerRow`、`four_quadrants_hold`、`coreKernelRow_holds`、`core_kernel_ii_root_conjunction` | 一行由五个命题组成，`Holds` 是它们的合取，所以登记一行，记录的是所选的五个命题均已证明；对 `UniversalKernel` 零向上导入 |
 
 ---
 
 ## 4. 七支柱建设性与随机综合层（`ConstructiveSynthesis`）
 
-由总定理 [`ConstructiveSynthesis.constructive_synthesis_master_theorem`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean)汇合，七大支柱给出建设性策略综合、博弈均衡提取、反思时序阈值与定量随机保证，每一支柱均配对紧性证人或不可行壁：
+由合取 [`ConstructiveSynthesis.constructive_synthesis_seven_pillars_conjunction`](../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean)汇合，七大支柱给出建设性策略综合、博弈均衡提取、反思时序阈值与定量随机保证，每一支柱均配对紧性证人或不可行壁：
 
 | # | 支柱模块 | 声明 / 定理 | 公理 | 核心建设性定理与精确前提 | 紧阈值／不可行壁与范围注记 |
 |---|---|---:|---:|---|---|
@@ -209,18 +209,18 @@
 
 ### 共用的构造性行
 
-第 26 号包的 `ConcernEmergence.PeriodicTable` 模块为这一行单列了证明，与总定理 `concern_emergence_periodic_table` 并列。`UniversalKernel.Base` 导入 `OperationalSpace.Base`。`OperationalSpace` 的 Donsker–Varadhan 模块使用 `GenerativeViability.Core`，而 #21 的连续桥接模块又使用该 Donsker–Varadhan 模块。在这些模块之上组装周期表行，便能保持导入顺序。
+第 26 号包的 `OpenConcern.CrossLayerCondensation` 模块为这一行单列了证明，与合取 `openConcern_cross_layer_conjunction` 并列。`UniversalKernel.Base` 导入 `OperationalSpace.Base`。`OperationalSpace` 的 Donsker–Varadhan 模块使用 `GenerativeViability.Core`，而 #21 的连续桥接模块又使用该 Donsker–Varadhan 模块。在这些模块之上组装跨层合取行，便能保持导入顺序。
 
-`ConcernEmergence.PeriodicTable.openFuture_condensation_iff` 在 `MicroConstant` 条件下逐动作提升与投影路径。对沿凝聚映射拉回的宏观目标族，第三支柱的 AG EF 在两个方向上都成立。在 W3 中，底线为 1、储备为 5 时，联合支出与接口维持成本迫使每种可负担的观测恰好区分三个伤害块。保留伤害差异的分划达到此预算。储备约束迫使观测区分 FF 与 FT。直接查看这两态构成的闭轨道可见，两者的可达状态相同，故开放未来查询的答案相同。例如，闭环转移保持第一位不变，所以“第一位为真”这一目标恰好从第一位为真的状态始终可达。模态纤维分解与零容差指示函数定理，进而为每个这样的开放未来查询给出精确的实值解码器。
+`OpenConcern.CrossLayerCondensation.openFuture_condensation_iff` 在 `MicroConstant` 条件下逐动作提升与投影路径。对沿凝聚映射拉回的宏观目标族，第三支柱的 AG EF 在两个方向上都成立。在 W3 中，底线为 1、储备为 5 时，联合支出与接口维持成本迫使每种可负担的观测恰好区分三个伤害块。保留伤害差异的分划达到此预算。储备约束迫使观测区分 FF 与 FT。直接查看这两态构成的闭轨道可见，两者的可达状态相同，故开放未来查询的答案相同。例如，闭环转移保持第一位不变，所以“第一位为真”这一目标恰好从第一位为真的状态始终可达。模态纤维分解与零容差指示函数定理，进而为每个这样的开放未来查询给出精确的实值解码器。
 
-`ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds` 验证了`OperationalSpace.PeriodicTable.PeriodicDomainRow` 的五个字段。W3 给出开放未来等价性和预算内的解码器。其转移行经投影和对角嵌入后，迹距离等于宏观全变差距离。评价防火墙以 W3 中一个成立的开放未来为前提。另一对 Bell 态的局部与基底读数相同，仅凭这些读数解码 XX 裕量，误差无法低于 1。给定有限时域，储备装置的两条轨迹在时域内相同，对永恒前提的取值不同。[Lean 证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean)
+`OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds` 验证了`OperationalSpace.FourQuadrants.LayerRow` 的五个字段。W3 给出开放未来等价性和预算内的解码器。其转移行经投影和对角嵌入后，迹距离等于宏观全变差距离。评价防火墙以 W3 中一个成立的开放未来为前提。另一对 Bell 态的局部与基底读数相同，仅凭这些读数解码 XX 裕量，误差无法低于 1。给定有限时域，储备装置的两条轨迹在时域内相同，对永恒前提的取值不同。[Lean 证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean)
 
 ### 协同交接、测量误差与连续流
 
-- 分量交接将状态按坐标回投，并保留每个实体的分量标记。将各分量的拉回组合起来的一个充分条件是，每个局部伤害动作都能延伸为目标接线允许的联合端口取值。每项切换支出计一次。增益从 (1/2, 2) 同步换到 (2, 1/2) 时，两种模式各有自己的不变子水平集。若先改第一项，混合模式 (2, 2) 一步就能使原储能从 1 升至 16。 [CompositionalOpen.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/CompositionalOpen.lean)
-- 各实体的补给份额由外部给定且非负。仪表误差至多为 ε 时，支出 + 读数 ≤ 源储备 + 补给份额 + ε。误差为零，读数才保证等于实际储备。此时补给为零可还原精确拉回，若支出也为零，两种类型等价。每一步的误差只乘以后续各步的放大系数，所得乘积界可取等。读数高出底线至少一个误差界，即可认证真实底线。连续时间中，若各储能导数不超过其供给率，且非负权重下的总供给非正，则加权总储能在该区间不增。仿射比较优势的复制子方程有局部解。若群体比例始于 [0,1]，则在解存在的时间段内始终留在该区间，双稳态阈值两侧分别单调下降和上升。 [ContinuousPhase.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean)
-- 对 W3 的每个微观初态，以 3/4 概率按策略更新、以 1/4 概率停留。三个伤害块的分布等于 Kraus 演化后的测量分布，也等于二阶塔中三个中心投影的迹，第四扇区概率为零。FT 投影的迹给出抵达 FT 态的概率。在那里若选 A 会伤及少数方，实际策略选 C。从 FF 与 FT 出发，该概率分别为 3/4 与 1/4，合并两者便无法精确解码。 [PeriodicTable.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean)
-- 在方法篇 §12 的有限模型中，W3 的闭环路径可返回起点，两个动作的伤害读数唯一确定后继宏观块。全称比较与 Hoare 比较在单一结果上相同，在结果集合 {0,4} 与 {3} 上给出不同判断。 [ScaleConcern.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean) · [L2 阶段定理索引](../../_process/LEAN-ELEGANT-L2-RESULT.md)
+- 分量交接将状态按坐标回投，并保留每个实体的分量标记。将各分量的拉回组合起来的一个充分条件是，每个局部伤害动作都能延伸为目标接线允许的联合端口取值。每项切换支出计一次。增益从 (1/2, 2) 同步换到 (2, 1/2) 时，两种模式各有自己的不变子水平集。若先改第一项，混合模式 (2, 2) 一步就能使原储能从 1 升至 16。 [NetworkHandoffs.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean)
+- 各实体的补给份额由外部给定且非负。仪表误差至多为 ε 时，支出 + 读数 ≤ 源储备 + 补给份额 + ε。误差为零，读数才保证等于实际储备。此时补给为零可还原精确拉回，若支出也为零，两种类型等价。每一步的误差只乘以后续各步的放大系数，所得乘积界可取等。读数高出底线至少一个误差界，即可认证真实底线。连续时间中，若各储能导数不超过其供给率，且非负权重下的总供给非正，则加权总储能在该区间不增。仿射比较优势的复制子方程有局部解。若群体比例始于 [0,1]，则在解存在的时间段内始终留在该区间，双稳态阈值两侧分别单调下降和上升。 [ReplicatorThresholds.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean)
+- 对 W3 的每个微观初态，以 3/4 概率按策略更新、以 1/4 概率停留。三个伤害块的分布等于 Kraus 演化后的测量分布，也等于二阶塔中三个中心投影的迹，第四扇区概率为零。FT 投影的迹给出抵达 FT 态的概率。在那里若选 A 会伤及少数方，实际策略选 C。从 FF 与 FT 出发，该概率分别为 3/4 与 1/4，合并两者便无法精确解码。 [CrossLayerCondensation.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean)
+- 在方法篇 §12 的有限模型中，W3 的闭环路径可返回起点，两个动作的伤害读数唯一确定后继宏观块。全称比较与 Hoare 比较在单一结果上相同，在结果集合 {0,4} 与 {3} 上给出不同判断。 [HarmAwareCondensation.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean) · [L2 阶段定理索引](../../_process/LEAN-ELEGANT-L2-RESULT.md)
 
 ## 5. 两道形式防火墙
 
