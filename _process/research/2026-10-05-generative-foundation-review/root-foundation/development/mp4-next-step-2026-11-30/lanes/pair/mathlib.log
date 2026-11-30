@@ -1,0 +1,4 @@
+'KolmogorovPairing.primrec_word''' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KolmogorovPairing.exists_universal_word''' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KolmogorovPairing.chaitin_K_word''' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KolmogorovPairing.chaitin_K_word''_closed' depends on axioms: [propext, Classical.choice, Quot.sound]

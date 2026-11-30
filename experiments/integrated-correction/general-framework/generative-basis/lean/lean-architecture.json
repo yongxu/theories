@@ -128,12 +128,14 @@
         "Representation",
         "SlowingDown",
         "DualGluing",
-        "KolmogorovCodes"
+        "KolmogorovCodes",
+        "LinearInternalModel",
+        "PlaneFixedPoint"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "additive-bridge",
-      "description": "Applied domain translations (free energy, linear blankets, entropy production, frequency representation, Perron certificates and the gap below the Perron root, slowing down and the fold, gluing by dual witnesses, a universal member among Mathlib's partial recursive codes).",
+      "description": "Applied domain translations (free energy, linear blankets, entropy production, frequency representation, Perron certificates and the gap below the Perron root and the primitive case, slowing down and the fold, gluing by dual witnesses, a universal member among Mathlib's partial recursive codes and its length-first pairing, the linear internal model, a fixed point on the unit square).",
       "modules": [
         "FreeEnergyReals",
         "ExpectedFreeEnergyReals",
@@ -143,10 +145,14 @@
         "Representation",
         "Representation.Perron",
         "Representation.PerronGap",
+        "Representation.PerronPrimitive",
         "SlowingDown",
         "FoldBifurcation",
         "DualGluing",
-        "KolmogorovCodes"
+        "KolmogorovCodes",
+        "KolmogorovPairing",
+        "LinearInternalModel",
+        "PlaneFixedPoint"
       ]
     },
     "bridges-legacy": {

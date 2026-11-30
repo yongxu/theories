@@ -1,0 +1,22 @@
+{
+ "row": "MP4",
+ "lane": "tree2",
+ "made": "30 November 2026",
+ "what": "Narrow one sentence that row MP2's tree record made incomplete and this lane's record answers further: a chance of surviving to each depth is now stated for the binary tree, on both sides of its threshold. The lane's reader noticed it; the row's assembler wrote the edit.",
+ "apply_after": "row MP2's crosswalk edits (on main since train TR-30E) and the installation of this lane's record",
+ "edits": [
+  {
+   "n": 1,
+   "file": "theories/becoming/results/atlas/entries/correspondences.json",
+   "id": "cx-dpc-transcritical",
+   "path": [
+    "source_adds",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law and no chance of extinction is stated; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. That a web's rate is its spectral radius is cited from Gelfand's formula, and shown for nonnegative webs with a positive eigenvector, every positive or primitive one among them.",
+   "new": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law. A chance of surviving is stated for the binary tree whose links are kept independently with natural weights p and q, 0 < p + q, as a share of weighted configurations: the share joined to depth n keeps a positive floor at every depth exactly where kept outweighs dropped (tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped), and where dropped outweighs kept it falls at the mean rate 2p/(p+q) per depth, up to constants (tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants). The limit over depth, the extinction probability itself, is not stated, and no general branching process is; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. That a web's rate is its spectral radius is cited from Gelfand's formula, and shown for nonnegative webs with a positive eigenvector, every positive or primitive one among them.",
+   "why": "Row MP2's record tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped states a positive floor exactly where kept outweighs dropped, and this lane's record gives the rate below the threshold; 'no chance of extinction is stated' is no longer true of the binary tree. What is still not stated is the limit over depth and any general branching process."
+  }
+ ]
+}

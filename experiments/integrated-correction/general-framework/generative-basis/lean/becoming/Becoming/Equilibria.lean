@@ -104,7 +104,10 @@ stock's drawers in turn, a perfect profile exists exactly where every floor is a
 
 Not here: mixed existence beyond two acts each (Nash) and the matrix-game minimax (von Neumann),
 which in the pinned Mathlib would go through `Sion.exists_isSaddlePointOn`; Sperner beyond one
-dimension; and any claim about what actual players do.
+dimension (one case in two dimensions is in `Becoming.GridSperner`: on the standard triangulation
+of the right triangle `x + y ≤ N`, with labels in three values, the three corners labelled
+differently and each side carrying only its two corners' labels, the number of small triangles
+carrying all three labels is odd, `triangle_sperner`); and any claim about what actual players do.
 -/
 
 namespace Becoming.Equilibria

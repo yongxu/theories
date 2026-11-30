@@ -547,6 +547,11 @@ import Becoming.ConleyResolution
 import Becoming.TreeThreshold
 import Becoming.GridFixedPoint
 import Becoming.DescriptionComplexity
+import Becoming.InternalModelSufficiency
+import Becoming.ConleyListed
+import Becoming.TreeSubcritical
+import Becoming.GridSperner
+import Becoming.DescriptionPairing
 
 /-!
 # The Theory of Becoming: the formal core

@@ -3491,6 +3491,71 @@
       "base": "periphery",
       "note": "Representation.PerronGap (Mathlib side): settling, a gap below the root and simplicity for positive matrices; dominance for primitive ones (row MP2 perron, 08 §4)"
     },
+    "a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle": {
+      "region": "knowing",
+      "base": "general",
+      "note": "InternalModelSufficiency: universal decoding for held, detecting regulators implies limited omniscience (row MP4 imp2, 03)"
+    },
+    "a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses": {
+      "region": "knowing",
+      "base": "general",
+      "note": "InternalModelSufficiency: a regulator carrying a model along its own orbit holds what it senses (row MP4 imp2, 03)"
+    },
+    "a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "LinearInternalModel (Mathlib side): finite-dimensional linear signal generators carry excited, observed eigenvalues (row MP4 lin, 03)"
+    },
+    "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step": {
+      "region": "method",
+      "base": "periphery",
+      "note": "PerronPrimitive (Mathlib side): settling at every step through a positive power (row MP4 perron2, 08)"
+    },
+    "tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants": {
+      "region": "collective",
+      "base": "general",
+      "note": "TreeSubcritical: reach to depth n on the binary tree below the threshold: the mean rate, up to constants (row MP4 tree2, 05)"
+    },
+    "separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice": {
+      "region": "map",
+      "base": "frame",
+      "note": "ConleyListed: separating propositionally decided equivalences and two-valued unique choice on listed types (row MP4 conley2, 02)"
+    },
+    "strict-chain-recurrence-is-return-on-listed-configurations": {
+      "region": "map",
+      "base": "frame",
+      "note": "ConleyListed: when strict chain recurrence is law return on a listed space (row MP4 conley2, 02)"
+    },
+    "tricolored-triangles-count-the-boundary-rounds-on-three-places": {
+      "region": "knowing",
+      "base": "general",
+      "note": "GridSperner: Sperner's lemma on the standard triangulation of the right triangle, by the winding of the boundary (row MP4 green, 03)"
+    },
+    "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns": {
+      "region": "collective",
+      "base": "general",
+      "note": "CircleAggregation: Green's identity on the grid, for any edge labels (row MP4 green, 05)"
+    },
+    "a-continuous-map-of-the-square-to-itself-fixes-some-point": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "PlaneFixedPoint (Mathlib side): a continuous map of the square to itself fixes some point (row MP4 brouwer2, 03)"
+    },
+    "prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them": {
+      "region": "knowing",
+      "base": "general",
+      "note": "DescriptionPairing: Kraft's inequality for prefix-free words, and one schedule reading them (row MP4 pair, 03)"
+    },
+    "partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "KolmogorovPairing (Mathlib side): partial recursive codes under the length-first pairing (row MP4 pair, 03)"
+    },
+    "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms": {
+      "region": "knowing",
+      "base": "general",
+      "note": "DescriptionPairing: a length-first pairing, and a sound certifier's bound at its own size plus logarithmic terms (row MP4 pair, 03)"
+    },
     "a-composition-runs-down-or-renews-in-time": {
       "region": "life",
       "base": "old-base",
@@ -6433,6 +6498,51 @@
       "region": "knowing",
       "base": "periphery",
       "note": "Mathlib periphery: partial recursive codes have a universal member under the self-delimiting pairing, overhead linear in the index's bit length; a classical complexity function and its limit (row MP2 complexity, 03)"
+    },
+    "Becoming.InternalModelSufficiency": {
+      "region": "knowing",
+      "base": "general",
+      "note": "From a matching sensor and world, a model that commutes with the world step and keeps the next sensor fixed on the reached frozen orbit gives holding and decodes the world from step zero (row MP4 imp2, 03)"
+    },
+    "Becoming.ConleyListed": {
+      "region": "map",
+      "base": "frame",
+      "note": "For a law on listed points with a decided total scale preorder, a positive value, zero diagonal and d(x,y) ≤ 0 → x = y, strict chain recurrence is law return (row MP4 conley2, 02)"
+    },
+    "Becoming.TreeSubcritical": {
+      "region": "collective",
+      "base": "general",
+      "note": "With natural product weights p < q and c+p=q on the binary tree, the share joined to depth n is between [(2q+p)c/(2q²)]·m^n and m^n for m=2p/(p+q) (row MP4 tree2, 05)"
+    },
+    "Becoming.GridSperner": {
+      "region": "knowing",
+      "base": "general",
+      "note": "On the standard triangulation of x + y ≤ N, labels in {0,1,2}, distinct corner labels and only endpoint labels on each side give an odd number of tricolored triangles (row MP4 green, 03)"
+    },
+    "Becoming.DescriptionPairing": {
+      "region": "knowing",
+      "base": "general",
+      "note": "The length-first pairing adds at most the index length plus logarithmic terms, and no injective pairing on all natural inputs and indices can always add at most the index length plus a fixed constant (row MP4 pair, 03)"
+    },
+    "KolmogorovPairing": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For the length-first pairing a universal code exists, and any code certifying only outputs whose plain complexity under it exceeds the input is silent from its code length plus logarithmic terms (row MP4 pair, 03)"
+    },
+    "LinearInternalModel": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Over a field, matching every output transfers controller-start annihilators to the exosystem start when its excited span is observable, and failure of observability gives a shift witness (row MP4 lin, 03)"
+    },
+    "Representation.PerronPrimitive": {
+      "region": "method",
+      "base": "periphery",
+      "note": "If a nonnegative real matrix on n > 0 kinds has an entrywise positive k-th power at k > 0, its normalized ratios converge to one level and its complex generalized Perron eigenspace is a line (row MP4 perron2, 08)"
+    },
+    "PlaneFixedPoint": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "PlaneFixedPoint gives a fixed point for every continuous self-map of a nonempty closed real rectangle, including segments and singletons, by applying the square common-zero theorem to displacements (row MP4 brouwer2, 03)"
     }
   }
 }

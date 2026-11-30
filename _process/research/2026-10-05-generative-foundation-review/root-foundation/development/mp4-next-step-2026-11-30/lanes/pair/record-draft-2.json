@@ -1,0 +1,189 @@
+{
+  "schema_version": 2,
+  "id": "prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them",
+  "title": {
+    "en": "Kraft's inequality for prefix-free words, and one schedule reading them"
+  },
+  "kind": "theorem",
+  "status": "open",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T10:36:35+00:00",
+  "statement": {
+    "en": "For a list of binary words of lengths at most L, no word a prefix of a word at another position, the weights 2^(L − length) total at most 2^L; so one reading schedule reads each listed word within every window of 2 to its length. The length bound cannot be dropped."
+  },
+  "laws": [
+    {
+      "en": "In a prefix-free list no word at one position is a prefix of the word at another. For any finite list of binary words, extending each p by every suffix of length L − length p gives Σ 2^(L − length p) entries, using natural subtraction. The extensions are distinct if the list is prefix-free. All have length L if every listed word has length at most L.",
+      "declarations": [
+        "Becoming.DescriptionPairing.PrefixFree",
+        "Becoming.DescriptionPairing.completions",
+        "Becoming.DescriptionPairing.completions_length",
+        "Becoming.DescriptionPairing.completion_parts",
+        "Becoming.DescriptionPairing.completions_distinct"
+      ]
+    },
+    {
+      "en": "For a prefix-free list of binary words each of length at most L, Σ 2^(L − length) ≤ 2^L: the extensions, without repetition, are matched to the 2^L words of length L.",
+      "declarations": [
+        "Becoming.DescriptionPairing.kraft_of_prefix_free"
+      ]
+    },
+    {
+      "en": "For a prefix-free list of binary words of length at most L, the single reader built from the items (p, length p) at depth L reads each listed p in every window of 2^(length p) steps.",
+      "declarations": [
+        "Becoming.DescriptionPairing.prefix_free_reads"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Finite lists of words over Bool; prefix-freeness between distinct positions of the list; every listed word of length at most L, with the weight 2^(L − length) taken in natural subtraction."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Prefix-freeness alone does not bound the natural-number weight sum by 2^L: at L = 0 the two one-bit words have weight one each, so their total is two and capacity is one.",
+      "kind": "non-implication",
+      "witness": "Becoming.DescriptionPairing.kraft_depth_needed"
+    },
+    {
+      "en": "Realizing a prescribed list of lengths as a prefix-free list of binary words is a separate converse. The stock constructs a reading schedule for items of depth at most L whose dyadic weights total at most 2^L.",
+      "kind": "converse"
+    },
+    {
+      "en": "Infinite prefix-free sets, codes over larger alphabets and McMillan's inequality for uniquely decodable codes are not stated.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "Pure core, Init-only: the row's joint scratch build (payload-scratch-build.json) built the bytes hashed here over the payload's core: no unclean module, an empty axiom list, DescriptionPairing at 20 theorems and 26 declarations; the lane's build.json had the same over the earlier core. Read against the Lean by an independent AI statement reader, whose findings on these laws (the length wall and the join to the schedule) were taken, and again on the revised bytes; not reviewed by a person. The integrated core receipt binds the source at landing."
+  },
+  "next_delta": {
+    "en": "Prove the converse for words of prescribed lengths at most L whose weights total at most 2^L, then extend the inequality to uniquely decodable binary codes."
+  },
+  "correspondence": {
+    "en": "Kraft's inequality for prefix codes (Kraft 1949, A device for quantizing, grouping, and coding amplitude-modulated pulses, MIT master's thesis; McMillan 1956 for uniquely decodable codes; Cover and Thomas, Elements of Information Theory, chapter 5). All locators unverified. Here it is stated for a finite list of binary words with lengths at most L, in whole numbers, Σ 2^(L − length) ≤ 2^L in place of Σ 2^(−length) ≤ 1, and proved by counting extensions, not by the binary tree or a probability measure."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "one-reader-several-conditions",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "prefix_free_reads calls ReadingSchedule.kraft_reads with the items (p, length p) at depth L, its weight premise supplied by kraft_of_prefix_free through total_map."
+      },
+      "interface": {
+        "output": {
+          "en": "Items of depth at most D whose weights 2^(D − depth) total at most 2^D are each read by one code within every 2^depth steps."
+        },
+        "input": {
+          "en": "The listed words tagged with their lengths, at depth L."
+        },
+        "conditions": {
+          "en": "The list is prefix-free and every listed word has length at most L."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean"
+      }
+    },
+    {
+      "id": "typicality-by-counting",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The words of length L are Typicality.courses L, of length 2^L (courses_length), with membership by length (mem_courses_iff), among that record's references; that they do not repeat is TypicalRuns.distinct_courses, referenced here."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms",
+      "detail": {
+        "en": "For a jointly injective pairing of natural indices and inputs with overhead o, summing 2^(N − o(e)) over distinct listed indices with o(e) ≤ N gives at most 2^N. This rules out a uniform allowance size e + c."
+      }
+    },
+    {
+      "id": "short-descriptions-by-counting",
+      "detail": {
+        "en": "Both counts use length_le_of_matched. The other record counts words shorter than k. Here each listed prefix accounts for its own length-L extensions when all the listed lengths fit at depth L."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+      "role": "proof",
+      "sha256": "e4dc2a03c1eb0630e3c28de5df525bc764260f9ee7360b14c07724170417a4f3",
+      "declarations": [
+        "Becoming.DescriptionPairing.PrefixFree",
+        "Becoming.DescriptionPairing.completions",
+        "Becoming.DescriptionPairing.completions_length",
+        "Becoming.DescriptionPairing.completion_parts",
+        "Becoming.DescriptionPairing.completions_distinct",
+        "Becoming.DescriptionPairing.kraft_of_prefix_free",
+        "Becoming.DescriptionPairing.prefix_free_reads",
+        "Becoming.DescriptionPairing.kraft_depth_needed"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingSchedule.lean",
+      "role": "proof",
+      "sha256": "6e17f500af7d98540fd5a3afb6bd934cebb95e6441c58eab9350b5daf573ca3c",
+      "declarations": [
+        "Becoming.ReadingSchedule.kraft_reads",
+        "Becoming.ReadingSchedule.ofItems",
+        "Becoming.ReadingSchedule.Within"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean",
+      "role": "proof",
+      "sha256": "42305f66dc2b31408accad4055bd0a764f9a221bc3b9574c505e9659c6df399f",
+      "declarations": [
+        "Becoming.Typicality.courses",
+        "Becoming.Typicality.courses_length",
+        "Becoming.Typicality.mem_courses_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TypicalRuns.lean",
+      "role": "proof",
+      "sha256": "6275413d0a64c1c9455ca41bee62a42db5397e1bd7d5dd6987ccfe4ff2ee6905",
+      "declarations": [
+        "Becoming.TypicalRuns.distinct_courses"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "role": "proof",
+      "sha256": "cb2c9c8ba8e16916b41a36e1c392f3cd4840a7436b2817c12796c866908020a7",
+      "declarations": [
+        "Becoming.length_le_of_matched"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
+      "role": "provenance",
+      "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    }
+  ],
+  "proof_bindings": [],
+  "history": [
+    {
+      "en": "30 November 2026, row MP4, lane pair, at Ren's word to go on to what row MP2 left unproved (the provenance source). The frozen target asked for the direction of Kraft's inequality that ReadingSchedule assumes, if the stock lacked it; a sweep found only kraft_reads, which takes the bound as a premise. Written by a GPT Astra implementer by proof term from the stock counting law; read by an independent Opus statement reader, whose findings were taken: the join to kraft_reads and the wall for the length premise were added. A confirm read of the revised bytes found them sound."
+    },
+    {
+      "en": "Independent draft check against the confirmed Lean sources. Separated the unconditional completion count from the depth premise for length L, corrected the witness arithmetic and scoped the schedule and related pairing claims."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    }
+  ],
+  "text_versions": []
+}

@@ -1,0 +1,72 @@
+{
+  "tree": "/Users/ren/theories/tmp/mp-round3-2026-11-30/lanes/green/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-4ba81251f90d0b7b",
+  "modules": 238,
+  "ran": [
+    "Becoming.CircleAggregation",
+    "BecomingCircleAggregationAxiomAudit",
+    "BecomingCircleAggregationSignatures",
+    "Becoming.GridFixedPoint",
+    "BecomingGridFixedPointAxiomAudit",
+    "BecomingGridFixedPointSignatures",
+    "Becoming.Equilibria",
+    "BecomingEquilibriaAxiomAudit",
+    "BecomingEquilibriaSignatures",
+    "Becoming.OpenGamesOneShot",
+    "BecomingOpenGamesOneShotAxiomAudit",
+    "BecomingOpenGamesOneShotSignatures",
+    "Becoming.GridSperner",
+    "BecomingGridSpernerAxiomAudit",
+    "Becoming.GridFixedPoint.PreludeOnly",
+    "Becoming.Equilibria.PreludeOnly",
+    "Becoming.OpenGamesOneShot.PreludeOnly"
+  ],
+  "reused": 467,
+  "unclean": [],
+  "audits": {
+    "Becoming.CircleAggregation": {
+      "theorems": 136,
+      "declarations": 185,
+      "with_axioms": {}
+    },
+    "Becoming.GridFixedPoint": {
+      "theorems": 73,
+      "declarations": 126,
+      "with_axioms": {}
+    },
+    "Becoming.Equilibria": {
+      "theorems": 103,
+      "declarations": 143,
+      "with_axioms": {}
+    },
+    "Becoming.OpenGamesOneShot": {
+      "theorems": 7,
+      "declarations": 7,
+      "with_axioms": {}
+    },
+    "Becoming.GridSperner": {
+      "theorems": 23,
+      "declarations": 38,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.CircleAggregation": 1.911,
+    "BecomingCircleAggregationAxiomAudit": 0.354,
+    "BecomingCircleAggregationSignatures": 0.445,
+    "Becoming.GridFixedPoint": 3.821,
+    "BecomingGridFixedPointAxiomAudit": 0.555,
+    "BecomingGridFixedPointSignatures": 0.65,
+    "Becoming.Equilibria": 1.654,
+    "BecomingEquilibriaAxiomAudit": 0.598,
+    "BecomingEquilibriaSignatures": 0.621,
+    "Becoming.OpenGamesOneShot": 0.633,
+    "BecomingOpenGamesOneShotAxiomAudit": 0.709,
+    "BecomingOpenGamesOneShotSignatures": 0.803,
+    "Becoming.GridSperner": 1.248,
+    "BecomingGridSpernerAxiomAudit": 0.498,
+    "Becoming.GridFixedPoint.PreludeOnly": 2.403,
+    "Becoming.Equilibria.PreludeOnly": 1.435,
+    "Becoming.OpenGamesOneShot.PreludeOnly": 0.659
+  }
+}

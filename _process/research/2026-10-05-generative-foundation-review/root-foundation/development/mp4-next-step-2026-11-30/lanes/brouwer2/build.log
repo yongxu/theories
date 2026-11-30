@@ -1,0 +1,22 @@
+PlaneFixedPoint.Grid.stable_sign
+PlaneFixedPoint.approximate_common_zero
+PlaneFixedPoint.no_fixed_point_of_empty_rectangle
+PlaneFixedPoint.Grid.reading_order
+PlaneFixedPoint.SideSigns.top
+PlaneFixedPoint.SideSigns.right
+PlaneFixedPoint.Grid.coord_zero
+PlaneFixedPoint.SideSigns.bottom
+PlaneFixedPoint.Grid.near_of_shared_sign
+PlaneFixedPoint.brouwer_rectangle
+PlaneFixedPoint.poincare_miranda_square
+PlaneFixedPoint.Grid.realSign.eq_1
+PlaneFixedPoint.left_side_needed
+PlaneFixedPoint.Grid.coord.eq_1
+PlaneFixedPoint.Grid.coord_dist
+PlaneFixedPoint.Grid.all_places_excludes_near
+PlaneFixedPoint.Grid.coord_last
+PlaneFixedPoint.Grid.reading.eq_1
+PlaneFixedPoint.brouwer_square
+PlaneFixedPoint.SideSigns.left
+theorems 20, axioms [Quot.sound, Classical.choice, propext]
+'PlaneFixedPoint.brouwer_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
