@@ -13,11 +13,12 @@ excludes root reach at every step m < n.
 
 This codes the configurations of `TreeThreshold` as courses. Each course of length `len n` occurs once among the depth-n codes. For common natural weights p on kept
 links and q on dropped links, `reached_web` identifies the joined mass with the mass of
-root reach on courses, and `whole_closed` gives total mass `(p + q) ^ len n`. The first-arrival
-event of `WebSubcritical` at the root at distance n is root reach at step n (`exactly_root`), and
-the premises of `WebSubcritical.target_bound` hold on the tree (`treeUps_degree`,
-`treeUps_oneLink`); no theorem here states that instance, and `TreeThreshold`'s own
-first-moment bound is not derived from it here.
+root reach on courses, and `whole_closed` gives total mass `(p + q) ^ len n`. Thus for
+all natural p, q and n, the tree’s first-moment bound is the in-degree-two case of
+`WebSubcritical.target_bound`: its first-arrival event at distance n is root reach at step n
+(`exactly_root`), and `treeUps_degree` and `treeUps_oneLink` give its two premises. The module
+ends by declaring that bound as `Becoming.TreeThreshold.share_le_first_moment`, in that
+namespace, reopened.
 
 At fixed depth, when `p * q' ≤ p' * q`, `reached_share_mono` transfers
 `WebEnsembles.kept_share_mono` to the joined share. Under common natural link weights,
@@ -681,3 +682,18 @@ def codesOnce (n : Nat) : Bool :=
 theorem coding_small : codesOnce 0 = true ∧ codesOnce 1 = true ∧ codesOnce 2 = true := by decide
 
 end Becoming.TreeWeb
+
+namespace Becoming.TreeThreshold
+
+open TreeWeb
+
+/-- For all natural link weights p, q and depths n, the tree's first-moment bound is the
+in-degree-two case of the web bound on the tree's own child-to-parent web. -/
+theorem share_le_first_moment (p q n : Nat) :
+    reached p q n * (p + q) ^ n ≤ (2 * p) ^ n * whole p q n :=
+  by
+    rw [reached_web, whole_closed, ← WebSubcritical.event_mass_congr p q (len n) (exactly_root n)]
+    exact WebSubcritical.target_bound p q (len n) n 2 (root n)
+      (treeUps_degree n) (treeUps_oneLink n) (leaves n)
+
+end Becoming.TreeThreshold
