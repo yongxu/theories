@@ -616,7 +616,7 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
     def test_tamper_11_qol_flip_target_in_real_myopia_not_entails_localized_diagnostic(self) -> None:
         """Negating the myopia `Target` handed to `Independent.cannot_entail` inside
         `real_myopia_not_entails` fails specifically inside the decl. Retargeted on 30 November 2026
-        (row NPF) from the retired `quantum_incompatible_povm_and_evaluative_firewall`, whose qubit
+        (row NPF) from the retired qubit firewall of `EvaluativeFirewallBridge`, whose qubit
         non-entailment was the same core schema instantiated at a qubit law."""
         target = (
             "    (Target := fun w => RealPositiveWeight w →\n"
