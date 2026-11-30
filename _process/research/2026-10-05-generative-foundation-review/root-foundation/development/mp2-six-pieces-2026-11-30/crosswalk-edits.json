@@ -6,14 +6,14 @@
   "theories/becoming/results/atlas/entries/correspondences.json",
   "theories/becoming/results/atlas/entries/correspondence_groups.json"
  ],
- "checked_against": "the branch claude/mp2-six-pieces-20261130 on the TR-30C tip c8009f9985",
+ "checked_against": "train TR-30E's tip de1acece94 (first checked on the branch claude/mp2-six-pieces-20261130 on the TR-30C tip c8009f9985; the groups file had changed elsewhere since, and every old value still matched)",
  "sha256_before": {
   "theories/becoming/results/atlas/entries/correspondences.json": "debe7ec1e58f88c744084e8eab11709e4ecd38a49b93fe1203a1c830b6d21b7e",
-  "theories/becoming/results/atlas/entries/correspondence_groups.json": "bfae773a74bdb3cf441e2004aaad2bc97a84692b8e0b7248e572bde8e00f871e"
+  "theories/becoming/results/atlas/entries/correspondence_groups.json": "0d258f11f493e4d09cbec91eccaef2a98f7522c8ae9e65b6ddbeca06f410a071"
  },
  "sha256_after_all": {
   "theories/becoming/results/atlas/entries/correspondences.json": "3afaf04a65ddec50ad6226a46a73a4e7a229107b89846c444f0120d3024b7b14",
-  "theories/becoming/results/atlas/entries/correspondence_groups.json": "c12876902a7dab7dfd1573e858076d0eb5ac6d34e96d8b6146e01922b3492a0e"
+  "theories/becoming/results/atlas/entries/correspondence_groups.json": "cdb72a47bca577505b3ba2057dadabc4acd91dc38ef14023abf47959f837fd2a"
  },
  "apply_after": "the seven records of row MP2 are installed and its home paragraphs are in (the new values name their records and anchors); edit 3 (perron) goes with line edit B2 of lanes/perron/HOME-draft.txt, both or neither",
  "edits": [
