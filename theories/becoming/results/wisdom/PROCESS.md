@@ -115,6 +115,15 @@ The relation is read off the map. A holds side is a holds placement of extent `e
 - a `region`, with `id`; `where` (en, zh); `proves`, what the laws prove happens there in their own quantifier; `extent` and `basis`; `declarations`; and `witness`. A region is neutral: whether a saying holds there depends on the saying.
 - a `decides` boundary, with `id`, `where`, `form` (`exactly-where`, `necessary` or `sufficient`), `separates` (two regions, by local id or `<record>#<id>`, so a boundary can join two records) and `declarations`.
 
+A map that covers only part of its record says so in `partial` {en, zh}: the law page shows it, and the frontier page lists the maps not yet whole. Conventions settled in the first maps (row WD, 1 December):
+- `extent` counts courses within a region's situations, and `basis` says whether the region is a class or an example. An example that is one determined run has extent `every`, since its claim holds on its only course. `some` is one course among several within a situation.
+- A region whose `proves` bounds a share of the weight is `every` (every situation). A placement is judged against `proves`, not against the label.
+- A region where a saying holds on some runs and not on others (a reversing step that rests or has period two) is placed as `holds` with extent `some`, its clause saying on which runs. `part` is kept for a claim only partly proved.
+- A vacuous region is left unplaced. `outside` is only for a region the saying's own conditions exclude.
+- On a fails placement, `extent` says how widely the saying fails there. In a weighted law, `positive-share` is a positive share of the weight.
+- A boundary with one side outside the saying's conditions may be placed as `decides` in a situational link as well as in a contrary-reading.
+- `credits` for a reported noun phrase that names no cause ("infinite growth on a finite planet") says it credits nothing beyond the thing itself.
+
 A link places its saying on maps: each entry of its `situations` may be `{"at": "<record>#<id>", "holds": "holds" | "fails" | "decides" | "outside", "extent": …, "clause": {en, zh}}`. The clause is what is specific to the saying. The placement's extent may not exceed what the region proves, and `outside` marks a region the saying's own conditions exclude. Entries written inline stay valid. The relation is read off the link's holds and fails, cited or inline.
 
 **What the saying credits.** A saying can fall short in three ways: not real (proved nowhere within what it says), wider than it can do (it holds in some situations and claims all), or a wrong condition (what it says brings its outcome is not what the laws show decides). The third is made visible: a situational or contrary-reading link whose map has a boundary gives `credits` {en, zh}, what the saying itself says brings its outcome, and the page sets it beside what the laws show decides.

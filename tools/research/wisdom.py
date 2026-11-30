@@ -530,6 +530,8 @@ def check_maps(maps, recs, rep, root=None):
             rep.err(path, 'owner names the row that writes this map')
         if not m.get('checked_by'):
             rep.warn(path, 'a map owes its second reader (checked_by)')
+        if m.get('partial') is not None and not _txt(m.get('partial')):
+            rep.err(path, 'partial says what of the record is not yet mapped (en, zh)')
         ents = m.get('entries')
         if not isinstance(ents, list) or not ents or not all(isinstance(e, dict) for e in ents):
             rep.err(path, 'entries is a non-empty list of objects')
@@ -883,6 +885,7 @@ CREATE TABLE wisdom_map_entry (record TEXT NOT NULL, id TEXT NOT NULL, kind TEXT
   proves_en TEXT, proves_zh TEXT, extent TEXT, basis TEXT, form TEXT, separates TEXT, declarations TEXT, witness_kind TEXT,
   witness TEXT, existence TEXT, n INTEGER, PRIMARY KEY (record, id));
 CREATE TABLE wisdom_credit (link_id INTEGER NOT NULL, en TEXT, zh TEXT);
+CREATE TABLE wisdom_map (record TEXT PRIMARY KEY, owner TEXT, partial_en TEXT, partial_zh TEXT);
 CREATE TABLE wisdom_link_case (saying TEXT NOT NULL, wisdom TEXT NOT NULL, pass TEXT NOT NULL, record TEXT NOT NULL, link_id INTEGER NOT NULL);
 CREATE TABLE wisdom_term (id TEXT PRIMARY KEY, pass TEXT, word TEXT NOT NULL, lang TEXT NOT NULL, script TEXT, system TEXT NOT NULL,
   sense_en TEXT, sense_zh TEXT, origin TEXT NOT NULL);
@@ -962,6 +965,8 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None):
     checks = second_reads() if checks is None else checks
     maps = maps or {}
     for rec, (_, m) in maps.items():
+        pt = _en_zh((m or {}).get('partial'))
+        conn.execute('INSERT OR IGNORE INTO wisdom_map VALUES (?,?,?,?)', (rec, (m or {}).get('owner'), pt.get('en'), pt.get('zh')))
         for n, e in enumerate((m or {}).get('entries') or [], 1):
             if not isinstance(e, dict) or e.get('kind') not in MAP_KINDS:
                 continue
@@ -1169,6 +1174,9 @@ def _law_map(conn, law):
         return []
     out = ["## The law's map", '', 'The situations its laws tell apart, written once and read against the Lean; each saying '
            'below is placed on it. Whether a saying holds in a region depends on the saying; what the laws prove there does not.', '']
+    pt = conn.execute('SELECT partial_en, partial_zh FROM wisdom_map WHERE record = ?', (law,)).fetchone()
+    if pt and pt[0]:
+        out += [f'*This map is partial:* {pt[0].strip()}' + (f' ({pt[1].strip()})' if pt[1] else ''), '']
     for i, kind, wen, wzh, pen, extent, basis, form, sep, decls, wk, wit in ents:
         if kind == 'region':
             line = f'- **`{i}`** where {(wen or "").strip().rstrip(".")}' + (f' ({wzh.strip()})' if wzh else '')
@@ -1330,6 +1338,10 @@ def frontier_page(conn):
          'ORDER BY 4 DESC, 1 LIMIT 25')
     for law, links, met, beside, contra in conn.execute(q).fetchall():
         out.append(f'| [{law}](../../records/{law}.md) | {links} | {met} | {beside} | {contra} |')
+    partial = conn.execute('SELECT record, partial_en FROM wisdom_map WHERE partial_en IS NOT NULL ORDER BY record').fetchall()
+    if partial:
+        out += ['', "## The laws' maps not yet whole", '', 'Each of these laws is mapped in part; the rest of its record is not yet mapped.', '']
+        out += [f'- [{r}](../../records/{r}.md): {(t or "").strip()}' for r, t in partial]
     unplaced = conn.execute("SELECT e.record, e.id, e.where_en FROM wisdom_map_entry e WHERE e.kind = 'region' AND NOT EXISTS "
                             "(SELECT 1 FROM wisdom_situation w WHERE w.at = e.record || '#' || e.id) ORDER BY e.record, e.n").fetchall()
     if unplaced:
