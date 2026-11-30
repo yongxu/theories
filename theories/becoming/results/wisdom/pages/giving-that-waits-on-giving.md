@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 1 | 1 | 1 | 0 | 3 | 0 | 0 | 0 of 3 |
+| 4 | 2 | 2 | 2 | 0 | 3 | 1 | 0 | 1 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -32,3 +32,14 @@ An independent line counts sayings that come from one another (translation, comm
   Bhagavad Gītā, 3.14–16, words of 3.14, c. 200 BCE–200 CE; cited; saying `s-indian-gita-wheel`, independent line 556
   - **scope**: Sacrifice, rain and food. — The sequence has specific sacred and material counterparts. Recurrence of withholding requires an additional timing and dependence rule. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Literary Chinese (`lzh`)
+
+#### chinese/poetry/zhou-odes
+
+- <span lang="lzh-Hant">投我以木瓜，報之以瓊琚，匪報也，永以為好也。</span>  
+  詩經, 衛風·木瓜, stanza 1, Zhou period, before the 5th century BCE; stored, verbatim; saying `s-chinese-shijing-mugua-lasting-affection`, independent line 384
+  - **divergence** (read under the wisdom `dt-flourishing-beyond-continuing`, of which this law is a case): Relinked at step 1: the theme's law does not speak to it, as round 2's blind reader found; it did not search. Searched by meaning (reciprocity, giving in return, gift, bond): giving-that-waits-on-giving speaks to its matter, giving answered by giving within a pair. Step 2: the line states none of that law (what one withholding does with memory and without); it asserts that the return is not repayment and a value, to be good forever. Step 3: adds, denies nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
+  - **checked** by a second reader

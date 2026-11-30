@@ -1,0 +1,131 @@
+"""The worktree tool (tools/machine/worktree.py) on a throwaway repository: a new worktree is an ordinary one, clean at
+the commit asked for, whatever the main checkout held uncommitted or untracked; modes and links are kept; a path
+that exists is refused. Where the system clones files the test also sees that they were cloned; elsewhere the
+tool falls back to git and the same things hold."""
+import importlib.util
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+REPOSITORY = Path(__file__).resolve().parents[3]
+TOOL = REPOSITORY / 'tools/machine/worktree.py'
+PEOPLE = {'GIT_AUTHOR_NAME': 'Test', 'GIT_AUTHOR_EMAIL': 'test@example.invalid',
+          'GIT_COMMITTER_NAME': 'Test', 'GIT_COMMITTER_EMAIL': 'test@example.invalid'}
+
+
+class Case(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.tmp = Path(temporary.name).resolve()
+        spec = importlib.util.spec_from_file_location('machine_worktree_under_test', TOOL)
+        self.tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.tool)
+        self.env = {**{k: v for k, v in os.environ.items() if not k.startswith('GIT_')}, **PEOPLE,
+                    'GIT_CONFIG_GLOBAL': str(self.tmp / 'gitconfig'), 'GIT_CONFIG_NOSYSTEM': '1'}
+        (self.tmp / 'gitconfig').write_text('')
+        self.main = self.tmp / 'main'
+        self.main.mkdir()
+        self.git('init', '-q', '-b', 'main')
+        self.write('a.txt', 'a, first\n')
+        self.write('deep/er/b.txt', 'b\n')
+        self.write('run.sh', '#!/bin/sh\n')
+        os.chmod(self.main / 'run.sh', 0o755)
+        os.symlink('a.txt', self.main / 'link')
+        self.write(self.tool.LEAN + '/M.lean', '-- m\n')
+        self.git('add', '-A')
+        self.git('commit', '-q', '-m', 'first')
+        self.first = self.git('rev-parse', 'HEAD').strip()
+        self.write('a.txt', 'a, second\n')
+        self.git('commit', '-q', '-am', 'second')
+        self.second = self.git('rev-parse', 'HEAD').strip()
+
+    def git(self, *args, cwd=None):
+        return subprocess.run(['git', *args], cwd=cwd or self.main, env=self.env, check=True, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True).stdout
+
+    def write(self, name, text):
+        path = self.main / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+    def new(self, name, **kw):
+        kw.setdefault('branch', name)
+        kw.setdefault('start', None)
+        kw.setdefault('lake', False)
+        patched = dict(os.environ)
+        os.environ.update(self.env)
+        try:
+            return self.tool.new(self.tmp / name, here=self.main, **kw), self.tmp / name
+        finally:
+            os.environ.clear()
+            os.environ.update(patched)
+
+    def clean(self, path):
+        return self.git('status', '--porcelain', '--untracked-files=normal', cwd=path).strip() == ''
+
+
+class NewWorktreeTests(Case):
+    def test_it_is_a_clean_worktree_on_its_branch_at_the_main_checkouts_commit(self):
+        out, path = self.new('feature')
+        self.assertTrue(self.clean(path))
+        self.assertEqual(self.git('rev-parse', 'HEAD', cwd=path).strip(), self.second)
+        self.assertEqual(self.git('branch', '--show-current', cwd=path).strip(), 'feature')
+        self.assertEqual((path / 'a.txt').read_text(), 'a, second\n')
+        self.assertEqual((path / 'deep/er/b.txt').read_text(), 'b\n')
+        self.assertTrue(os.access(path / 'run.sh', os.X_OK))
+        self.assertEqual(os.readlink(path / 'link'), 'a.txt')
+        self.assertIn(str(path), self.git('worktree', 'list'))
+        if self.tool.cloner() is not None and out['how'].startswith('cloned'):
+            self.assertEqual((out['cloned'], out['left_to_git']), (5, 0))
+
+    def test_what_the_main_checkout_held_uncommitted_or_untracked_does_not_come_along(self):
+        self.write('a.txt', 'a, edited and not committed\n')
+        self.write('untracked.txt', 'someone else\'s draft\n')
+        (self.main / 'deep/er/b.txt').unlink()
+        out, path = self.new('feature')
+        self.assertTrue(self.clean(path))
+        self.assertEqual((path / 'a.txt').read_text(), 'a, second\n')
+        self.assertEqual((path / 'deep/er/b.txt').read_text(), 'b\n')
+        self.assertFalse((path / 'untracked.txt').exists())
+        self.assertEqual((self.main / 'a.txt').read_text(), 'a, edited and not committed\n', 'the main checkout was changed')
+
+    def test_writing_in_the_new_worktree_leaves_the_main_checkout_as_it_was(self):
+        out, path = self.new('feature')
+        (path / 'a.txt').write_text('a, changed in the worktree\n')
+        self.assertEqual((self.main / 'a.txt').read_text(), 'a, second\n')
+
+    def test_it_starts_at_the_commit_asked_for_and_can_be_detached(self):
+        out, path = self.new('older', branch=None, start=self.first)
+        self.assertTrue(self.clean(path))
+        self.assertEqual(self.git('rev-parse', 'HEAD', cwd=path).strip(), self.first)
+        self.assertEqual(self.git('branch', '--show-current', cwd=path).strip(), '')
+        self.assertEqual((path / 'a.txt').read_text(), 'a, first\n')
+
+    def test_a_path_that_exists_and_a_commit_that_does_not_are_refused(self):
+        (self.tmp / 'taken').mkdir()
+        with self.assertRaises(ValueError):
+            self.new('taken')
+        with self.assertRaises(ValueError):
+            self.new('nowhere', start='no-such-commit')
+        self.assertFalse((self.tmp / 'nowhere').exists())
+
+    def test_lake_links_the_packages_and_clones_the_build_where_the_main_checkout_has_them(self):
+        lake = self.main / self.tool.LEAN / '.lake'
+        (lake / 'packages/mathlib').mkdir(parents=True)
+        (lake / 'build/lib').mkdir(parents=True)
+        (lake / 'build/lib/M.olean').write_bytes(b'olean')
+        (self.main / '.git/info/exclude').write_text('.lake/\n')
+        out, path = self.new('feature', lake=True)
+        mine = path / self.tool.LEAN / '.lake'
+        self.assertTrue((mine / 'packages').is_symlink())
+        self.assertEqual((mine / 'packages').resolve(), (lake / 'packages').resolve())
+        self.assertEqual((mine / 'build/lib/M.olean').read_bytes(), b'olean')
+        self.assertEqual(out['lake'], {'packages': 'linked', 'build': 'cloned'})
+        self.assertTrue(self.clean(path))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -8,7 +8,7 @@
 
 | 步骤 | 耗时 | 你将直接核验的内容 |
 |---|---:|---|
-| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`552` 闭包／`530` 核心／`36,586` 声明／`25,612` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
+| [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`553` 闭包／`531` 核心／`36,675` 声明／`25,669` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
 | [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`35/35`，`0` 过期） |
 | [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）与统一 `tools/daoli.py`、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `83/83` 项单元测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
@@ -41,10 +41,10 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 ```
 
 **确认：**
-- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`receipt_utc= 20261130T092030.410040Z`、`prelude_only= True`。
-- `closure= 552`、`core= 530`、`decls= 36586`、`thms= 25612`，且 `authored_axioms= 0`。
+- `status= passed`、`toolchain= leanprover/lean4:v4.30.0-rc2`、`receipt_utc= 20261130T103157.364240Z`、`prelude_only= True`。
+- `closure= 553`、`core= 531`、`decls= 36675`、`thms= 25669`，且 `authored_axioms= 0`。
 - `generated_axiom_entries= 452`（`['propext']`）：自动生成的 Lean `injEq`／结构辅助声明，与 authored 核心声明分开记录，且未被任何 authored 核心声明引用。
-- *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `552` 个闭包模块（`530` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
+- *（可选，位于 60 分钟窗口之外）*：若要在本地通过 `make lean-check` 或 `BECOMING_FRESH=1` 从头重编全部 `553` 个闭包模块（`531` 个核心），请参阅单一重编参考 [MAP.md#check-the-proofs-yourself](../../MAP.md#check-the-proofs-yourself)。
 
 ---
 

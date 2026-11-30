@@ -267,14 +267,14 @@ theorem PITerm.perfect_exists {X S Y R : Type} (t : PITerm X S Y R) (k : Y → R
 /-! ## A threat at a history never reached -/
 
 /-! **The entry game.** The first moves `false` (stay out) or `true` (enter); the second then moves
-`false` (yield) or `true` (fight), also after "stay out". Payoffs (first, second): stay out and yield
+`false` (yield) or `true` (fight), also after "stay out". Utilities (first, second): stay out and yield
 `(1, 3)`, stay out and fight `(1, 2)`, enter and yield `(2, 1)`, enter and fight `(0, 0)`. Unlike the
 classic game, the second strictly prefers yielding after "stay out", `3` against `2`; that makes the
 perfect profile unique (`perfect_iff`) and the perfect split of `perfect_not_read_off_play` possible. -/
 
 namespace Entry
 
-def pay : Bool → Bool → Nat × Nat
+def utility : Bool → Bool → Nat × Nat
   | false, false => (1, 3)
   | false, true => (1, 2)
   | true, false => (2, 1)
@@ -286,7 +286,7 @@ def first : OpenGame Unit (Nat × Nat) (Unit × Bool) (Nat × Nat) :=
 def second : OpenGame (Unit × Bool) (Nat × Nat) ((Unit × Bool) × Bool) (Nat × Nat) :=
   decision Prod.snd (fun _ => false) (fun _ => [true])
 
-def close (h : (Unit × Bool) × Bool) : Nat × Nat := pay h.1.2 h.2
+def close (h : (Unit × Bool) × Bool) : Nat × Nat := utility h.1.2 h.2
 
 /-- Stay out; fight if entered, yield otherwise. -/
 def threat : (Unit → Bool) × (Unit × Bool → Bool) := (fun _ => false, fun h => h.2)
@@ -308,28 +308,28 @@ theorem threat_not_perfect : ¬ (seqPerfect first second).Equil () close threat 
   fun h => absurd ((h.2 ((), true)).2 false (List.Mem.head _)) (by decide)
 
 theorem yield_after_entry : ∀ y : Bool,
-    (∀ b, b ∈ [false, true] → (pay true b).2 ≤ (pay true y).2) → y = false
+    (∀ b, b ∈ [false, true] → (utility true b).2 ≤ (utility true y).2) → y = false
   | false, _ => rfl
   | true, m => absurd (m false (List.Mem.head _)) (by decide)
 
 theorem yield_after_out : ∀ y : Bool,
-    (∀ b, b ∈ [false, true] → (pay false b).2 ≤ (pay false y).2) → y = false
+    (∀ b, b ∈ [false, true] → (utility false b).2 ≤ (utility false y).2) → y = false
   | false, _ => rfl
   | true, m => absurd (m false (List.Mem.head _)) (by decide)
 
 theorem enter_first (f : Bool → Bool) (ht : f true = false) (hf : f false = false) : ∀ s : Bool,
-    (∀ a, a ∈ [false, true] → (pay a (f a)).1 ≤ (pay s (f s)).1) → s = true
+    (∀ a, a ∈ [false, true] → (utility a (f a)).1 ≤ (utility s (f s)).1) → s = true
   | true, _ => rfl
   | false, m => absurd (m true (List.Mem.tail _ (List.Mem.head _))) (by rw [ht, hf]; decide)
 
 theorem enter_best (f : Bool → Bool) (ht : f true = false) (hf : f false = false) : ∀ s : Bool,
-    s = true → ∀ a, a ∈ [false, true] → (pay a (f a)).1 ≤ (pay s (f s)).1
+    s = true → ∀ a, a ∈ [false, true] → (utility a (f a)).1 ≤ (utility s (f s)).1
   | true, _, false, _ => by rw [ht, hf]; decide
   | true, _, true, _ => Nat.le_refl _
   | false, hs, _, _ => Bool.noConfusion hs
 
 theorem yield_best : ∀ b y : Bool, y = false →
-    ∀ b', b' ∈ [false, true] → (pay b b').2 ≤ (pay b y).2
+    ∀ b', b' ∈ [false, true] → (utility b b').2 ≤ (utility b y).2
   | _, true, hy, _, _ => Bool.noConfusion hy
   | false, false, _, false, _ => Nat.le_refl _
   | false, false, _, true, _ => by decide
@@ -439,7 +439,7 @@ second where they differ. -/
 
 namespace Pennies
 
-def pay : Bool → Bool → Nat × Nat
+def utility : Bool → Bool → Nat × Nat
   | false, false => (1, 0)
   | true, true => (1, 0)
   | false, true => (0, 1)
@@ -455,9 +455,9 @@ def sees : OpenGame (Unit × Bool) (Nat × Nat) ((Unit × Bool) × Bool) (Nat ×
   decision Prod.snd (fun _ => false) (fun _ => [true])
 
 def closePar : (Unit × Bool) × (Unit × Bool) → (Nat × Nat) × (Nat × Nat) :=
-  oneShotClose (fun a b => (pay a b).1) (fun a b => (pay a b).2)
+  oneShotClose (fun a b => (utility a b).1) (fun a b => (utility a b).2)
 
-def closeSeq (h : (Unit × Bool) × Bool) : Nat × Nat := pay h.1.2 h.2
+def closeSeq (h : (Unit × Bool) × Bool) : Nat × Nat := utility h.1.2 h.2
 
 def firstSel : UniformSelection first :=
   decision_uniform (X := Unit) (O := Nat × Nat) Prod.fst (fun _ => false) (fun _ => [true])
@@ -471,8 +471,8 @@ def seesSel : UniformSelection sees :=
 /-- No pair of moves has both at a best response: where they match the second gains by changing,
 where they differ the first does. -/
 theorem no_mutual_best (s t : Bool)
-    (m1 : ∀ a, a ∈ [false, true] → (pay a t).1 ≤ (pay s t).1)
-    (m2 : ∀ b, b ∈ [false, true] → (pay s b).2 ≤ (pay s t).2) : False :=
+    (m1 : ∀ a, a ∈ [false, true] → (utility a t).1 ≤ (utility s t).1)
+    (m2 : ∀ b, b ∈ [false, true] → (utility s b).2 ≤ (utility s t).2) : False :=
   match s, t, m1, m2 with
   | false, false, _, m2 => absurd (m2 true (List.Mem.tail _ (List.Mem.head _))) (by decide)
   | true, true, _, m2 => absurd (m2 false (List.Mem.head _)) (by decide)

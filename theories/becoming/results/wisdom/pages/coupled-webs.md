@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">Developing complexity without making existence increasingly fragile.</span>  
   THEWAY.md, line 138, 27 November 2026; stored, verbatim; saying `s-lineage-theway-complexity-without-fragility`, independent line 23
   - **divergence**: without making existence increasingly fragile. — Step 1: the saying speaks to what makes a web of dependents fragile, the law's matter. Step 2: it states none of it. The law: with positive draws, along every chain of total dependence the end of one condition ends everything downstream (law 4); under mutual support raising any level never ends one that held (law 2). Neither relates more parts or kinds to more fragility. Step 3: adds a value and a direction: divergence. First read as no-counterpart; the first blind reader (Claude Opus, second-read/, version 2) read divergence against this law with low confidence, the second independent reader (Claude Opus, second-read-2/, version 3 with step 1 as amended) divergence against this law and rest-on-coupled-webs together. Taken. (read by Claude (Fable 5.2), 30 Nov 2026; first read under version 2, searched again in the map's own words and re-read under version 3 of row WS's relation definitions (registry.json, e20cf05d58); set as two independent readers read it)
-  - not read by a second reader
+  - **checked** by a second reader

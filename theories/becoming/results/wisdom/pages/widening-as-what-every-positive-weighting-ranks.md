@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 2 | 0 | 2 | 1 | 0 | 0 of 3 |
+| 3 | 3 | 2 | 2 | 0 | 2 | 1 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -38,4 +38,4 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="eng-Latn">Harmony and plurality are not two competing objectives whose relative weights we must calculate.</span>  
   THEWAY.md, line 141, 27 November 2026; stored, verbatim; saying `s-lineage-theway-no-weights`, independent line 24
   - **divergence**: not two competing objectives whose relative weights we must calculate. — Step 1: the saying is about whether a comparison needs weights, the law's matter (over a finite listing one course widens another exactly when every additive weighting counting each listed item above zero ranks it higher; a mixed comparison is decided both ways). Step 2: it states part of it, that there is a comparison no choice of weights enters; what remains is the further claim that harmony and plurality never stand as a mixed pair. The law carries no such claim, and four-cases-of-a-part says a mixed pair is not ordered by inclusion and ordering it needs a measure. Step 3: adds, denies nothing the law states: divergence. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
-  - not read by a second reader
+  - **checked** by a second reader

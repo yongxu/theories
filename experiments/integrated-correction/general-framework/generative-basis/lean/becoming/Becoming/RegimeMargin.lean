@@ -225,7 +225,6 @@ the regime's and not the level's alone.
   `b + (H - Y) n ≤ x` (`regime_not_before`); at `Y = 0` it stays there for every `n` with
   `b + H n ≤ x` (`not_before`, proved as that case). Where giving is at most `Y` at every level and
   `Y ≤ H ≤ b`, the level falls below `b` within any `n` with `x < b + (H - Y) n` (`falls_within`).
-  (`orbit_ge`, that the run with `H n` added back is at least its start, is called by no law here.)
 
 Two statements carry the whole numbers: `rises_superadditive` loses one unit to rounding, and the
 band's ends are whole steps. Harvesting theory states the same structure over the reals
@@ -859,19 +858,6 @@ theorem rises_superadditive {g₁ g₂ g : Nat → Nat} {m H₁ H₂ a b c : Nat
           (Nat.lt_of_le_of_lt (low₁ _) (Nat.lt_of_lt_of_le g1 (Nat.le_add_right H₁ H₂))))
 
 /-! ## The time to break -/
-
-/-- The run falls by at most the draw at each step: after `n` steps, the level with `H n` added
-back is at least where it started. -/
-theorem orbit_ge (g : Nat → Nat) (H x : Nat) : ∀ n, x ≤ (Law.run (step g H) x).state n + H * n
-  | 0 => Nat.le_refl x
-  | n + 1 => by
-    show x ≤ step g H (Law.orbit (step g H) x n) + (H * n + H)
-    have ih := orbit_ge g H x n
-    calc x ≤ Law.orbit (step g H) x n + H * n := ih
-      _ ≤ step g H (Law.orbit (step g H) x n) + H + H * n :=
-          Nat.add_le_add_right (step_ge g H _) _
-      _ = step g H (Law.orbit (step g H) x n) + (H * n + H) := by
-          rw [Nat.add_assoc, Nat.add_comm H (H * n)]
 
 /-- **A speed limit.** Where each step of a determined law `f` lowers a level at or above `b` by at
 most `d`, a start `x` with `b + d n ≤ x` is still at least `b` after `n` steps, and has fallen by at
