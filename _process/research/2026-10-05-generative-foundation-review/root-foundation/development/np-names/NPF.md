@@ -36,8 +36,11 @@ Branch `claude/finish-names-folds-20261130`. A study note, not a live page. AI-w
   `CE05b`, `CE08a`, `CE08b`, `CE09`, `CE10`, `CE14`), each a witness that dropping one safeguard or
   coupling lets the spine fail: witnesses of separate failure modes, not premise-by-premise
   necessity on one fixed implication, and not `CE01`–`CE15`.
-- **Imports.** `OpenConcern.Core` no longer imports `Becoming.EndogenousOrder`,
-  `Becoming.DownstreamConcernAndMediatedReturn` or `Becoming.ScopeDynamics`;
+- **Imports.** `OpenConcern.Core` no longer imports `Becoming.EndogenousOrder` or
+  `Becoming.ScopeDynamics`, both still reached through
+  `Becoming.DownstreamConcernAndMediatedReturn`; that import stays, though `Core` names nothing in
+  it, because `OpenConcern.HarmAwareCondensation` reaches `Becoming.PremiseWitnesses`' `LiftModel`
+  through it (removing it broke that module);
   `QuantumOperatorLayer.EvaluativeFirewallBridge` no longer imports
   `QuantumOperatorLayer.IncompatibleObservables`; `OpenConcern.CrossLayerCondensation` no longer
   imports `UniversalKernel`, `QuantumOperatorLayer.EvaluativeFirewallBridge` or
