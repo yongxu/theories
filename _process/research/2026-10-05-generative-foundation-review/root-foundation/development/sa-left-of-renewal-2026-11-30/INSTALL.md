@@ -8,7 +8,7 @@ Where the next level is what the level's demand leaves of its renewal (`R x - d 
 
 ## On the branch
 
-- **One new core leaf,** `Becoming/LeftOfRenewal.lean` (sha256 `0b46774ada6b95fe00930927711a87ae970ff2b6c8e41b695a4f910761125868`), `Init` only, importing `Becoming.RunTurns` and `Becoming.ReflexivePrediction`; byte for byte the overlay file of round 3. No stock module changed.
+- **One new core leaf,** `Becoming/LeftOfRenewal.lean` (sha256 `896517f94ebb7d2ce2a8192396f1d75429a8bd8fbf1cef198e326196857871dc`), `Init` only, importing `Becoming.RunTurns` and `Becoming.ReflexivePrediction`; byte for byte the overlay file of round 3. No stock module changed.
 - **Registration:** the import and one index bullet after `RunTurns`'s in `Becoming.lean`; the name in `check_becoming.py`'s `CORE` after `Becoming.RunTurns` (no description added); one row in `becoming/README.md` after `RunTurns`'s; one entry in `theories/becoming/results/data/regions.json` after `Becoming.RunTurns`'s (region `map`, base `general`). `README.zh.md` gets no row.
 - **This folder:** this page; `DESIGN.md` (rounds 1 to 3); the `search*.py` whole-number searches, each checking its premises by program; `RECORD-draft.txt`, the new record `what-demand-leaves-of-renewal` with `<INSTALLER>` placeholders, its Chinese one pass and unread by a second reader; `HOME-draft.txt`, one new paragraph after `r-where-a-run-turns` in `02-MAP.md`, with the exact old text; `payload-scratch-build.json`.
 
@@ -16,7 +16,7 @@ Where the next level is what the level's demand leaves of its renewal (`R x - d 
 
 ## Checked
 
-- **Scratch build** of the overlay (`payload-scratch-build.json`), run from the main checkout at `6e832c1405`, not from this worktree: `unclean: []`, 41 theorems, 56 declarations, empty axiom report. No file under `Becoming/` differs between `7b979865b0` and that commit (`git diff --stat`), so the build saw the branch's stock modules; the train's core run is the check of record.
+- **Scratch build** of the overlay (`payload-scratch-build.json`), rerun after the header fix of the last read, from the main checkout at `dc6b1834ba`, not from this worktree: `unclean: []`, 41 theorems, 56 declarations, empty axiom report. No file under `Becoming/` differs between `7b979865b0` and `dc6b1834ba` (`git diff --stat`), so the build saw the branch's stock modules; the train's core run is the check of record.
 - **Import closure** read against `check_becoming.py` on the branch: 83 modules, all in `CORE`, none in `INSTANCES` or `APPLICATIONS`.
 - **Independent reads:** one reader read round 1 cold (the reversal was the step's form restated; the strict law under-stated; one wall mislabelled) and re-read round 2 (met but for a few sentences, corrected in round 3). No one has read round 3's edits, the registration lines or the drafts.
 - No `lake`, no `check_becoming.py`, no tests, no render, no gate.

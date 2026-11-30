@@ -5631,7 +5631,7 @@
     "Becoming.LeftOfRenewal": {
       "region": "map",
       "base": "general",
-      "note": "what demand leaves of renewal: at most one rest, period two; under strictly rising demand collapse or an alternation that never rests; two walls (SA)"
+      "note": "what demand leaves of renewal (demand rising, renewal not): at most one rest, rest or period two; under strictly rising demand collapse or an alternation that never rests; two walls (SA)"
     },
     "Becoming.BandRest": {
       "region": "map",

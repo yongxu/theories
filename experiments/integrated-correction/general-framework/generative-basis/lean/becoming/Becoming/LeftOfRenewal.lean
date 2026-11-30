@@ -31,7 +31,8 @@ renewal does not (`RenewalNotRising`).
   levels from step `R 0 + R 0` on. No premise that a rest exists: renewal one against demand equal to
   the level has none, and swaps nothing and one (`NoRest`). Where demand and renewal are both flat
   between a level and the rest, a run can turn and then rest (`TurnsThenRests`); under a strictly
-  rising demand no run that is not at a rest ever comes to one (`collapses_or_never_settles`).
+  rising demand, unless demand at nothing takes the whole renewal (when every run is at zero from
+  step one), no run that is not at a rest ever comes to one (`collapses_or_never_settles`).
 * **The stock's alternations.** `ReflexivePrediction.Reflecting.reflect` (two less the level) is
   `left` with renewal two and demand the level, a case of the law: its rest is one and every other run
   moves at every step for ever (`reflect_is_left`, `reflect_never_settles`). `RegimeMargin.Alternation`'s
@@ -66,7 +67,8 @@ the level as the take. No join with `Reversal.funded_turn`: this module does not
 rest exists. How the amplitude changes before step `2·R 0` (it can grow: `R = 6 - x`, `d = x`, from
 one: 4, 0, 6, 0, …). Periods beyond the witnesses', and Polybius's six phases; Plato's five ordered
 regimes and Ibn Khaldūn's group feeling as a reserve are outside this model. `ClimbsToExhaustion` stays
-only because renewal at the top is nothing: with positive renewal there an `accrue` run keeps rising.
+only because renewal at the top is nothing: with positive demand and renewal at the top, an
+`accrue` run keeps rising.
 That reaching a positive rest from another level needs demand and renewal both flat between the two
 is proved only in the witness (`TurnsThenRests.flat`) and, by the strict case, in one direction. That
 any formation's level is read by this step: that is a recognition. Any ranking of rest above
