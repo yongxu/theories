@@ -34,9 +34,9 @@
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-11-30",
-   "english": "cae1bde453bb2a05d02b244b452039c821bc32d65b48fc457cfb64de078897f9",
-   "chinese": "2d062d0262cf3931ef325c6363bb40f3bbb28743d34d763baa6c95c54c7d052a",
-   "english_commit": "570fe25f61"
+   "english": "801c11789997c84ad8bd9dc9407ddd24341e9f4bbb55d62d83458efcb734b04e",
+   "chinese": "27449e71c7bebc52f78a9fc9db07ad57a99d45cb5644622bf17742066796e65c",
+   "english_commit": "e7db541072"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-30",
