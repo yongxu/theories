@@ -3600,6 +3600,16 @@
       "region": "method",
       "base": "periphery",
       "note": "PerronIrreducible (Mathlib side): the outer eigenvalues of an irreducible web, and its period (row MP6 perron3, 08)"
+    },
+    "continuations-within-a-symmetry-orbit": {
+      "region": "root",
+      "base": "general",
+      "note": "RelationalIdentity (row IR): continuations within a symmetry orbit; home 01"
+    },
+    "what-demand-leaves-of-renewal": {
+      "region": "map",
+      "base": "general",
+      "note": "LeftOfRenewal (row SA): what demand leaves of renewal; home 02"
     }
   },
   "modules": {
