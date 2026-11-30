@@ -428,8 +428,8 @@
    "title_zh": "在每个窗口，或某成员未受供给，或组合经时间之环更新",
    "status": "recorded-checked",
    "kind": "theorem",
-   "region": "unassigned",
-   "base": "",
+   "region": "life",
+   "base": "old-base",
    "page": "theories/becoming/results/records/a-composition-runs-down-or-renews-in-time.md"
   },
   {
