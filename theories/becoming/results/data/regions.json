@@ -209,7 +209,7 @@
     "amounts-by-unit-matchings": {
       "region": "root",
       "base": "old-base",
-      "note": "UnitMatchings U1b: amounts, the root's second sort, by their interface: balance represented by selected frame matchings, both ways; the crossing laws at a rise; the residual counts and dissipation; not derived, the residual units accounting"
+      "note": "UnitMatchings U1b: amounts, counted in a supplied unit, by their interface: balance represented by selected frame matchings, both ways; the crossing laws at a rise; the residual counts and dissipation; not derived, the residual units accounting"
     },
     "any-number-of-drawers-in-turn": {
       "region": "retire",
