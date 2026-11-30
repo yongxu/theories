@@ -2,7 +2,9 @@
 changed paths reach, and a path outside every area reaches all of them; a rule naming what the tree lacks stops the
 gate. A pass is kept for a clean tree after exit 0, under its check, environment and checker code, and reused on the
 same tree or across an ancestor whose diff reaches nothing the check reads, never across a commit that does not
-descend from it. Heavy runs queue for the machine's slots and a twin is refused. The gate's own checks guard the
+descend from it. Heavy runs queue for the machine's slots and a twin is refused; a heavy check takes a slot of its
+own kind, a run does several checks at once, and one that fails beside others counts only as it does alone. The
+gate's own checks guard the
 board's Queue line and the freezes, and `restated` lists the live lines linking a home section or record the change
 rewrote. A test marked expectedFailure names a place where gate.py breaks that promise; it is left for its owner."""
 import functools
@@ -123,7 +125,8 @@ class GateCase(unittest.TestCase):
         (self.tmp / 'gitconfig').write_text('')
         env = {k: v for k, v in os.environ.items() if not k.startswith(('GIT_', 'GATE_'))}
         env.update(PEOPLE, GIT_CONFIG_GLOBAL=str(self.tmp / 'gitconfig'), GIT_CONFIG_NOSYSTEM='1',
-                   GATE_DIR=str(self.tmp / 'gate'), GATE_SLOTS='2', GATE_IN_SHARED_CHECKOUT='1',
+                   GATE_DIR=str(self.tmp / 'gate'), GATE_SLOTS='2', GATE_CHECK_SLOTS='4', GATE_IN_SHARED_CHECKOUT='1',
+                   GATE_JOBS='1',  # one check at a time, in order, unless a test asks for more
                    PROBE_NOTE=str(self.tmp / 'ran-probe'))
         self.patch(mock.patch.dict(os.environ, env, clear=True))
         clear_caches()
@@ -593,7 +596,7 @@ HOLDER = ('import sys\n'
           'sys.path.insert(0, sys.argv[1])\n'
           'from tools.research import gate\n'
           'gate.ROOT = Path(sys.argv[2])\n'
-          'with gate.slot(sys.argv[3], wait=0.02) as i:\n'
+          'with gate.slot(sys.argv[3], wait=0.02, kind=sys.argv[4]) as i:\n'
           '    print(i, flush=True)\n'
           '    sys.stdin.read()\n')
 
@@ -621,9 +624,9 @@ class SlotTests(GateCase):
         self.said = io.StringIO()
         self.patch(mock.patch.object(sys, 'stderr', self.said))
 
-    def hold(self, label='holder'):
-        """Another process holding a slot through gate.slot, on this repository's tree, until it is killed."""
-        holder = subprocess.Popen([sys.executable, '-B', '-c', HOLDER, str(REPOSITORY), str(self.repo.root), label],
+    def hold(self, label='holder', kind='run'):
+        """Another process holding a slot of a kind through gate.slot, on this repository's tree, until it is killed."""
+        holder = subprocess.Popen([sys.executable, '-B', '-c', HOLDER, str(REPOSITORY), str(self.repo.root), label, kind],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         self.addCleanup(self.end, holder)
         ready, _, _ = select.select([holder.stdout], [], [], 30)
@@ -646,9 +649,9 @@ class SlotTests(GateCase):
         w.start()
         return w
 
-    def lock_probe(self, index=0):
-        """A script that exits 0 only while another holds slot `index`."""
-        lock = self.tmp / 'gate' / 'slots' / f'slot-{index}.lock'
+    def lock_probe(self, index=0, prefix='slot'):
+        """A script that exits 0 only while another holds slot `index` of a kind (`slot`: a run's; `check`: a check's)."""
+        lock = self.tmp / 'gate' / 'slots' / f'{prefix}-{index}.lock'
         lock.parent.mkdir(parents=True, exist_ok=True)
         lock.touch()
         return ('import fcntl, sys\n'
@@ -717,22 +720,24 @@ class SlotTests(GateCase):
         with self.assertRaises(ValueError):
             gate.hold(probe)
 
-    def test_a_heavy_check_runs_holding_a_slot_and_a_light_one_does_not(self):
+    def test_a_heavy_check_runs_holding_a_check_slot_and_a_light_one_does_not(self):
+        os.environ['GATE_CHECK_SLOTS'] = '1'
         os.environ['GATE_SLOTS'] = '1'
-        probe = self.lock_probe()
+        held, run_held = self.lock_probe(prefix='check'), self.lock_probe()
         self.repo.commit({'drafts/a.md': '# A, changed\n'})
-        checks = (gate.Check('heavy', (sys.executable, '-c', probe), ('drafts/**',), heavy=True),
-                  gate.Check('light', (sys.executable, '-c', probe), ('drafts/**',)))
+        checks = (gate.Check('heavy', (sys.executable, '-c', held), ('drafts/**',), heavy=True),
+                  gate.Check('light', (sys.executable, '-c', held), ('drafts/**',)),
+                  gate.Check('no-run-slot', (sys.executable, '-c', run_held), ('drafts/**',), heavy=True))
         code, out = gate.run('main', checks=checks)
-        self.assertEqual(self.status(out), {'heavy': 'passed', 'light': 'failed'})
+        self.assertEqual(self.status(out), {'heavy': 'passed', 'light': 'failed', 'no-run-slot': 'failed'})
         self.assertEqual(gate.status()['held'], [])
 
-    def test_a_heavy_check_waits_for_a_slot_and_a_light_one_does_not(self):
-        os.environ['GATE_SLOTS'] = '1'
+    def test_a_heavy_check_waits_for_a_check_slot_and_a_light_one_does_not(self):
+        os.environ['GATE_CHECK_SLOTS'] = '1'
         self.repo.commit({'drafts/a.md': '# A, changed\n', 'tools/x.py': 'x = 2\n'})
         checks = (gate.Check('tools', self.counting('tools'), ('tools/**',)),
                   gate.Check('drafts', self.counting('drafts'), ('drafts/**',), heavy=True))
-        holder, _ = self.hold()
+        holder, _ = self.hold(kind='check')
         self.patch(mock.patch.object(gate, 'slot', functools.partial(gate.slot, wait=0.02)))
         result = {}
         worker = threading.Thread(target=lambda: result.setdefault('out', gate.run('main', checks=checks)), daemon=True)
@@ -751,6 +756,120 @@ class SlotTests(GateCase):
         code, out = result['out']
         self.assertEqual((code, self.status(out)), (0, {'tools': 'passed', 'drafts': 'passed'}))
         self.assertIn('waiting for a slot for drafts', self.said.getvalue())
+
+    def test_a_heavy_check_does_not_wait_behind_a_held_run(self):
+        os.environ['GATE_SLOTS'] = '1'
+        self.repo.commit({'drafts/a.md': '# A, changed\n'})
+        self.hold()  # a core run or a render, in the only run slot
+        code, out = gate.run('main', checks=(gate.Check('drafts', self.counting('drafts'), ('drafts/**',), heavy=True),))
+        self.assertEqual((code, self.status(out), self.runs('drafts')), (0, {'drafts': 'passed'}, 1))
+        self.assertNotIn('waiting for a slot', self.said.getvalue())
+
+    def test_the_status_names_both_kinds_of_slot_and_the_jobs(self):
+        os.environ.update(GATE_SLOTS='3', GATE_CHECK_SLOTS='5', GATE_JOBS='6')
+        self.hold(kind='check')
+        status = gate.status()
+        self.assertEqual((status['slots'], status['check_slots'], status['jobs']), (3, 5, 6))
+        self.assertEqual([(h['run'], h['kind']) for h in status['held']], [('holder', 'check')])
+
+
+class ConcurrentTests(GateCase):
+    """A run does several checks at once. Each wait here is bounded by the check's own time limit."""
+
+    def meeting(self, name, other, limit=30.0):
+        """A command that passes only if the check `other` starts while it runs."""
+        mine, theirs = self.tmp / f'started-{name}', self.tmp / f'started-{other}'
+        return (sys.executable, '-c',
+                'import sys, time\n'
+                'from pathlib import Path\n'
+                f'Path({str(mine)!r}).touch()\n'
+                f'end = time.monotonic() + {limit}\n'
+                'while time.monotonic() < end:\n'
+                f'    if Path({str(theirs)!r}).exists():\n'
+                '        sys.exit(0)\n'
+                '    time.sleep(0.02)\n'
+                'sys.exit(1)\n')
+
+    def passing_second(self, name):
+        """A command that fails the first time it runs and passes after."""
+        note = self.tmp / f'ran-{name}'
+        return (sys.executable, '-c', 'import sys\n'
+                f'seen = open({str(note)!r}, "a+")\n'
+                'seen.seek(0)\n'
+                'first = not seen.read()\n'
+                'seen.write("x")\n'
+                'print("first" if first else "again")\n'
+                'sys.exit(1 if first else 0)\n')
+
+    def alone(self, name):
+        """A command that fails if another of its kind runs while it does."""
+        mark = self.tmp / 'one-at-a-time'
+        return (sys.executable, '-c', 'import os, sys, time\n'
+                'try:\n'
+                f'    os.mkdir({str(mark)!r})\n'
+                'except FileExistsError:\n'
+                '    sys.exit(1)\n'
+                'time.sleep(0.3)\n'
+                f'os.rmdir({str(mark)!r})\n')
+
+    def test_two_jobs_run_two_checks_at_the_same_time_and_report_them_in_order(self):
+        os.environ['GATE_JOBS'] = '2'
+        self.repo.commit({'drafts/a.md': '# A, changed\n', 'tools/x.py': 'x = 2\n'})
+        checks = (gate.Check('drafts', self.meeting('drafts', 'tools'), ('drafts/**',), heavy=True),
+                  gate.Check('tools', self.meeting('tools', 'drafts'), ('tools/**',), heavy=True))
+        code, out = gate.run('main', checks=checks)
+        self.assertEqual((code, list(out['results']), self.status(out)), (0, ['drafts', 'tools'], {'drafts': 'passed', 'tools': 'passed'}))
+        self.assertEqual((out['jobs'], out['passed_alone_after_a_red_beside_others']), (2, []))
+        self.assertEqual((len(self.kept('drafts')), len(self.kept('tools'))), (1, 1))
+        self.assertEqual(gate.status()['held'], [])
+
+    def test_a_red_beside_others_is_run_again_alone_and_counts_as_it_does_alone(self):
+        os.environ['GATE_JOBS'] = '3'
+        self.repo.commit({'drafts/a.md': '# A, changed\n', 'tools/x.py': 'x = 2\n'})
+        checks = (gate.Check('drafts', self.passing_second('drafts'), ('drafts/**',)),
+                  gate.Check('tools', self.counting('tools', 1), ('tools/**',)),
+                  gate.Check('pages', self.counting('pages'), ('**/*.md',), added=True))
+        code, out = gate.run('main', checks=checks)
+        self.assertEqual((code, out['failed']), (1, ['tools']))
+        self.assertEqual(self.status(out), {'drafts': 'passed', 'tools': 'failed', 'pages': 'passed'})
+        self.assertEqual((self.runs('drafts'), self.runs('tools'), self.runs('pages')), (2, 2, 1))
+        self.assertEqual(out['passed_alone_after_a_red_beside_others'], ['drafts'])
+        first = out['results']['drafts']['beside_others']
+        self.assertEqual((first['exit'], Path(first['log']).read_text().strip()), (1, 'first'))
+        self.assertEqual(Path(out['results']['drafts']['log']).read_text().strip(), 'again')
+        self.assertEqual(out['results']['tools']['beside_others']['exit'], 1)
+        self.assertNotIn('beside_others', out['results']['pages'])
+        self.assertEqual((len(self.kept('drafts')), len(self.kept('tools')), len(self.kept('pages'))), (1, 0, 1))
+
+    def test_one_job_runs_a_red_once(self):
+        self.repo.commit({'drafts/a.md': '# A, changed\n', 'tools/x.py': 'x = 2\n'})
+        code, out = self.gate_run(checks=(gate.Check('drafts', self.counting('drafts', 1), ('drafts/**',)),
+                                         gate.Check('tools', self.counting('tools'), ('tools/**',))))
+        self.assertEqual((code, self.runs('drafts'), out['jobs']), (1, 1, 1))
+        self.assertNotIn('beside_others', out['results']['drafts'])
+
+    def test_a_single_check_to_run_is_run_once_whatever_the_jobs(self):
+        os.environ['GATE_JOBS'] = '4'
+        self.repo.commit({'drafts/a.md': '# A, changed\n'})
+        code, out = self.gate_run(checks=(gate.Check('drafts', self.counting('drafts', 1), ('drafts/**',)),))
+        self.assertEqual((code, self.runs('drafts'), out['jobs']), (1, 1, 1))
+
+    def test_heavy_checks_beyond_the_check_slots_wait_their_turn(self):
+        os.environ.update(GATE_JOBS='3', GATE_CHECK_SLOTS='1')
+        self.patch(mock.patch.object(gate, 'slot', functools.partial(gate.slot, wait=0.02)))
+        self.repo.commit({'drafts/a.md': '# A, changed\n'})
+        checks = tuple(gate.Check(name, self.alone(name), ('drafts/**',), heavy=True) for name in ('one', 'two', 'three'))
+        code, out = gate.run('main', checks=checks)
+        self.assertEqual((code, self.status(out)), (0, {'one': 'passed', 'two': 'passed', 'three': 'passed'}))
+        self.assertEqual(out['passed_alone_after_a_red_beside_others'], [])
+
+    def test_a_reused_pass_is_not_run_beside_the_others(self):
+        os.environ['GATE_JOBS'] = '2'
+        self.repo.commit({'drafts/a.md': '# A, changed\n', 'tools/x.py': 'x = 2\n'})
+        self.assertEqual(self.gate_run()[0], 0)
+        code, out = self.gate_run()
+        self.assertEqual((code, set(self.status(out).values()), out['jobs']), (0, {'reused'}, 0))
+        self.assertEqual((self.runs('drafts'), self.runs('tools'), self.runs('pages')), (1, 1, 1))
 
 
 SECTIONS = ('## Rules', '## Now', '## Open claims', '## Landing queue', '## Decisions pending Ren')
