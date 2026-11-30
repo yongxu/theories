@@ -61,12 +61,16 @@
 - Burnside's theorem: `eq_top_of_no_invariant`, ml/SubalgebraBound.lean:119; a subalgebra of `Module.End ℂ V`, `V` finite-dimensional and nonzero, keeping no subspace but `⊥` and `⊤`, is everything; a proper subalgebra of `Matrix n n ℂ` has dimension at most `N² − N + 1`, `N = card n`: `finrank_le_of_ne_top_matrix`, ml/SubalgebraBound.lean:229, no premise `n` nonempty.
 - The step bound (register C1): `iterZeroGap_stable_from_sq_sub_card_add_one`, ml/SubalgebraBound.lean:269, every channel, the register's end form; sharper, constant from step `N² − N`: `iterZeroGap_stable_from_sq_sub_card`, ml/SubalgebraBound.lean:846, no premise; a proper zero-gap set of dimension `N² − N + 1` keeping a line makes the channel a replacement channel: `replacement_of_line`, ml/SubalgebraBound.lean:598; for `N ≥ 3` no proper zero-gap set contains the stabilizer of a hyperplane: `eq_top_of_hyperplane`, ml/SubalgebraBound.lean:653.
 - At `N = 2` (register C2, its end form refuted): `iterZeroGap_three_eq_two_of_card_two`, ml/SubalgebraBound.lean:935, any Kraus index; `not_iterZeroGap_bound_attained_fin_two`, ml/SubalgebraBound.lean:943; sharp at step 2: `fin_two_step_bound_sharp`, ml/SubalgebraBound.lean:1028.
+- The least uniform bistochastic step is 2N − 2 — `bistochastic_stopping_bound_iff`, ml/LengthFaithful.lean:678; N ≥ 2, coordinates Fin N, finite Kraus index in Type, and Φ(I) = I. All such chains are constant from b iff 2N − 2 ≤ b.
+- A two-Kraus channel attains that step — `exists_bistochastic_exact_step`, ml/LengthFaithful.lean:668; in each N ≥ 2 there is a bistochastic channel with Zₖ₊₁ = Zₖ iff k ≥ 2N − 2, for every k.
+- The two-sided multiplicative domain of the j-fold dual map equals the stable multiplicative domain — `multDomain_stable_from_twice_pred`, ml/LengthFaithful.lean:651; N > 0, faithful dual, j ≥ 2N − 2.
 - Bounds on the least uniform step L(N) — `stabilizationStep_between`, ml/ChainLength.lean:1491; N = m + 2, finite Kraus channels on N coordinates, 2N − 2 ≤ L(N) ≤ N² − N.
+- L(N) ≤ N(N+1)/2 + N − 3 — `stabilizationStep_le_algebra_length_sub_one`, ml/LengthFaithful.lean:1089; N ≥ 2, all finite trace-preserving Kraus channels on Fin N.
 - The zero-gap subspaces of every finite Kraus channel on three coordinates are constant from step four — `fin_three_stable_from_four`, ml/ChainLength.lean:3066; any finite Kraus index and any k ≥ 4.
 - L(3) = 4 — `stabilizationStep_three`, ml/ChainLength.lean:3075; the least uniform step on three coordinates, attained by the staircase.
 - A fifth strict step would require first and second dimensions five and four — `fin_three_of_step_five_needed_profile`, ml/ChainLength.lean:2484; on three coordinates, inequality of steps five and four would force an injective first-step dual and dimensions 5, 4, 3, 2, 1.
 - The second dimension is five or at most three — `fin_three_second_of_injective_five`, ml/ChainLength.lean:3059; on three coordinates the first zero-gap space has dimension five and the kernel of the dual on it is zero (`leftKill Φ = ⊥`).
-- 6 ≤ L(4) ≤ 12 — `stabilizationStep_four_between`, ml/ChainLength.lean:1505; four coordinates, every finite Kraus index.
+- 6 ≤ L(4) ≤ 11 — `stabilizationStep_four_between_six_eleven`, ml/LengthFaithful.lean:1100; four coordinates, the unrestricted finite Kraus class.
 - The staircase drops at every step through 2N − 2 — `stairChannel_strict`, ml/ChainLength.lean:661; the staircase channel on N = m + 2 coordinates.
 - The staircase is constant from step 2N − 2 — `stairChannel_stable_from`, ml/ChainLength.lean:888; the same channel, all later steps.
 - One equal step gives the next, with no faithfulness (register C3): `zeroGap_iterChannel_succ_eq_of_eq`, ml/IterateSteps.lean:275, and for multiplicative domains `multDomain_iterChannel_succ_eq_of_eq`, ml/IterateSteps.lean:295; every channel; constant from any equal step: `zeroGap_iterChannel_eq_of_succ_eq`, ml/IterateSteps.lean:316; one step down at a step `≥ 1` gives the next: `zeroGap_iterChannel_succ_le_of_le`, ml/IterateSteps.lean:201, so antitone from there: `zeroGap_iterChannel_antitone_of_succ_le`, ml/IterateSteps.lean:248; the key lemma `iterate_adjoint_psd_eq_zero_of_zeroGap_le`, ml/IterateSteps.lean:146; step 0 excluded: `shift_step_zero_wall`, ml/IterateSteps.lean:344; without faithfulness the sets need not settle: `lasso_never_settles_wall`, ml/IterateSteps.lean:553.
@@ -122,6 +126,14 @@
 - WEM has no IPC2 derivation from the empty context — `not_derives_wem`, ml/PropModels.lean:441; the three-world fork, whose root fails to force WEM (`fork_root_notMem_wem`, ml/PropModels.lean:445).
 - The double negation of universally quantified WEM has no IPC2 derivation — `not_derives_nn_wem`, ml/PropModels.lean:502; empty context, model given by the opens of ℝ.
 - IPC2 with WEM does not derive EM — `not_derives_em_of_wem`, ml/PropModels.lean:574; WEM as the sole hypothesis, countermodel the three-element chain.
+- Soundness of extensional intuitionistic higher-order deduction — `HOL.soundness`, ml/HigherOrder.lean:574; any preorder and base presheaf validating theory S, derivation from Γ, and world and environment satisfying Γ.
+- ∀Q : Ω, ¬¬(¬Q ∨ ¬¬Q) is derivable — `derives_all_nn_wem_instance`, ml/HigherOrder.lean:233; empty theory and contexts.
+- ¬¬(∀Q : Ω, ¬Q ∨ ¬¬Q) is underivable — `HOL.not_derives_nn_wem`, ml/HigherOrder.lean:708; empty theory and contexts, binary prefix tree.
+- Separation does not derive WEM — `not_derives_wem_of_separation`, ml/HigherOrder.lean:809; all simple-type instances of negative separation by Boolean maps as the theory, empty local context, three-world fork.
+- WEM does not derive decided equality at Ω — `not_derives_decEq_of_wem`, ml/HigherOrder.lean:752; WEM as sole assumption, empty local context, two-world chain.
+- Stability of solvability does not derive SOLV — `not_derives_solv_of_ss`, ml/HigherOrder.lean:992; the stability schema for every simple state/action type pair, empty local context, two-world chain.
+- SOLV does not derive WEM — `not_derives_wem_of_solv`, ml/HigherOrder.lean:1113; SOLV as sole assumption, empty local context, three-world fork.
+- SOLV does not derive double-negation elimination — `not_derives_dne_of_solv`, ml/HigherOrder.lean:1118; SOLV as sole assumption, empty local context, three-world fork.
 
 ## 6. A storage exists exactly where no returning course gains
 

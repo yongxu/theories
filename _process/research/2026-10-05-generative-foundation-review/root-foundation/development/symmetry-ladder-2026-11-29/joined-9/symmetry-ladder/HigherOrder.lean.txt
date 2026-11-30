@@ -1,0 +1,1123 @@
+import PropModels
+
+/-!
+# Extensional intuitionistic higher-order logic in presheaf models
+
+Row OE3, register section C. `Derives S Γ p` is natural deduction over intrinsically
+typed de Bruijn lambda terms. The simple types are Ω, Booleans, one arbitrary base
+sort and arrows. The calculus includes equality and both quantifiers at each type,
+intuitionistic connectives, beta and eta, function and propositional extensionality,
+and Boolean case analysis with both computation rules. The Boolean discrimination
+rule proves true ≠ false. A set `S` of closed assumptions can contain every instance
+of a schema simultaneously.
+
+For P4, `Tm.someTy` adds a disjunction indexed by all simple type expressions. Its
+introduction chooses one type and its elimination has one premise per type.
+This infinitary extension gives SOLV an object-language formula. The P2, P3 and R1
+sequents use the finitary syntax of this signature. Their underivability theorems
+allow a derivation to use all 27 rules, including the two for the extension.
+
+`eval_subst` commutes interpretation with typed parallel substitution.
+`soundness` applies to every preorder of worlds and every presheaf interpreting the
+base sort. Ω consists of persistent propositions on each future cone. An arrow is a
+family of functions on the cone commuting with restriction. In `heyting_soundness`
+the meet of the local hypotheses lies below the conclusion in the complete Heyting
+algebra of upsets of the cone, whenever the model validates `S`.
+
+* **P2.** From the empty theory, `derives_all_nn_wem_instance` derives
+  ∀Q : Ω, ¬¬(¬Q ∨ ¬¬Q). With the quantifier inside the double negation,
+  `not_derives_nn_wem` proves that ¬¬(∀Q : Ω, ¬Q ∨ ¬¬Q) is underivable from
+  the empty theory. Every word in the binary prefix tree has two incompatible
+  extensions, so every world forces ¬WEM.
+* **P3.** `finite_kripke_separated` validates ¬(x = y) → ¬∀e : C → 𝔹, e x = e y
+  in every finite poset model, for every simple type C. A maximal extension admits
+  the Boolean indicator of a point. The three-world fork refutes WEM at its root,
+  hence `not_derives_wem_of_separation` even with the whole separation schema.
+* **R1.** `not_derives_decEq_of_wem` proves that WEM does not derive decided equality at Ω.
+  On the two-world chain WEM holds, and the top-only truth agrees with the
+  everywhere-true proposition exactly at the upper world.
+* **P4.** `SOLV` says every proposition is equivalent to existence of a Boolean
+  parity potential for some state and action types, step relation and weight.
+  `top_valid_ss` validates stability of solvability for every pair of simple types
+  on frames with a greatest world. On the two-world chain even arbitrary state
+  and action presheaves cannot represent the top-only truth
+  (`chain_no_top_only_process`). Hence `not_derives_solv_of_ss`. On the fork, two
+  Boolean-labeled edges between the same two Boolean states realize every local
+  truth (`fork_valid_solv`). SOLV derives neither WEM nor DNE
+  (`not_derives_wem_of_solv`, `not_derives_dne_of_solv`).
+
+These prove the embedded underivability claims for P2, P3, P4 and R1. P2 uses the binary prefix tree here. The register’s proposed interpretation in sheaves on ℝ and its application to the parity hypotheses remain outside this result. The soundness theorem covers the displayed calculus,
+including function and propositional extensionality. The corresponding questions
+for the restricted dependent type theories in register section C remain outside
+its scope. In particular, P2 allows those two extensionality principles, and R1
+asks about an axiom-free Lean term. SOLV ranges over simple type expressions.
+The fork order comes from row OE2's `PropModels`.
+-/
+
+namespace SymmetryLadderLogic.HOL
+
+inductive Ty where
+  | prop | bool | base | arr (dom cod : Ty)
+
+inductive Var : List Ty → Ty → Type where
+  | vz : Var (a :: G) a
+  | vs : Var G a → Var (b :: G) a
+
+inductive Prim : Ty → Type where
+  | bot : Prim .prop
+  | imp : Prim (.arr .prop (.arr .prop .prop))
+  | conj : Prim (.arr .prop (.arr .prop .prop))
+  | disj : Prim (.arr .prop (.arr .prop .prop))
+  | all (a : Ty) : Prim (.arr (.arr a .prop) .prop)
+  | ex (a : Ty) : Prim (.arr (.arr a .prop) .prop)
+  | eq (a : Ty) : Prim (.arr a (.arr a .prop))
+  | bit (b : Bool) : Prim .bool
+  | cond (a : Ty) : Prim (.arr .bool (.arr a (.arr a a)))
+
+inductive Tm : List Ty → Ty → Type where
+  | var : Var G a → Tm G a
+  | prim : Prim a → Tm G a
+  | app : Tm G (.arr a b) → Tm G a → Tm G b
+  | lam : Tm (a :: G) b → Tm G (.arr a b)
+
+  /-- Schematic disjunction over simple type expressions (used for SOLV). -/
+  | someTy : (Ty → Tm G .prop) → Tm G .prop
+
+abbrev Ren (G D : List Ty) := ∀ {a}, Var G a → Var D a
+abbrev Sub (G D : List Ty) := ∀ {a}, Var G a → Tm D a
+
+def liftRen (r : Ren G D) : Ren (a :: G) (a :: D)
+  | _, .vz => .vz
+  | _, .vs i => .vs (r i)
+
+def rename (r : Ren G D) : Tm G a → Tm D a
+  | .var i => .var (r i)
+  | .prim k => .prim k
+  | .app f x => .app (rename r f) (rename r x)
+  | .lam t => .lam (rename (liftRen r) t)
+  | .someTy ps => .someTy (fun a => rename r (ps a))
+
+def wk (t : Tm G a) : Tm (b :: G) a := rename Var.vs t
+
+def liftSub (s : Sub G D) : Sub (a :: G) (a :: D)
+  | _, .vz => .var .vz
+  | _, .vs i => wk (s i)
+
+def subst (s : Sub G D) : Tm G a → Tm D a
+  | .var i => s i
+  | .prim k => .prim k
+  | .app f x => .app (subst s f) (subst s x)
+  | .lam t => .lam (subst (liftSub s) t)
+  | .someTy ps => .someTy (fun a => subst s (ps a))
+
+def single (x : Tm G a) : Sub (a :: G) G
+  | _, .vz => x
+  | _, .vs i => .var i
+
+abbrev inst (t : Tm (a :: G) b) (x : Tm G a) := subst (single x) t
+abbrev Form G := Tm G .prop
+abbrev bot : Form G := .prim .bot
+abbrev imp (p q : Form G) : Form G := .app (.app (.prim .imp) p) q
+abbrev conj (p q : Form G) : Form G := .app (.app (.prim .conj) p) q
+abbrev disj (p q : Form G) : Form G := .app (.app (.prim .disj) p) q
+abbrev neg (p : Form G) := imp p bot
+abbrev all_ (p : Form (a :: G)) : Form G := .app (.prim (.all a)) (.lam p)
+abbrev ex_ (p : Form (a :: G)) : Form G := .app (.prim (.ex a)) (.lam p)
+abbrev equal (x y : Tm G a) : Form G := .app (.app (.prim (.eq a)) x) y
+abbrev bit (b : Bool) : Tm G .bool := .prim (.bit b)
+abbrev branch (c : Tm G .bool) (x y : Tm G a) : Tm G a :=
+  .app (.app (.app (.prim (.cond a)) c) x) y
+abbrev v0 : Tm (a :: G) a := .var .vz
+abbrev v1 : Tm (a :: b :: G) b := .var (.vs .vz)
+abbrev v2 : Tm (a :: b :: c :: G) c := .var (.vs (.vs .vz))
+
+def WEM : Form [] := all_ (disj (neg v0) (neg (neg v0)))
+def EM : Form [] := all_ (disj v0 (neg v0))
+def DNE : Form [] := all_ (imp (neg (neg v0)) v0)
+def DecEqAt (a : Ty) : Form [] :=
+  all_ (a := a) (all_ (a := a) (disj (equal v1 v0) (neg (equal v1 v0))))
+def Separation (a : Ty) : Form [] :=
+  all_ (a := a) (all_ (a := a) (imp (neg (equal v1 v0))
+    (neg (all_ (a := .arr a .bool) (equal (.app v0 v2) (.app v0 v1))))))
+
+def closedRen : Ren [] G := fun i => nomatch i
+
+/-- Closed extra assumptions may be a whole type-indexed schema. Local hypotheses
+and term variables occupy separate contexts. -/
+inductive Derives (S : Set (Form [])) : {G : List Ty} → List (Form G) → Form G → Prop where
+  | hyp : p ∈ Γ → Derives S Γ p
+  | theory {p : Form []} : p ∈ S → Derives S Γ (rename closedRen p)
+  | impI : Derives S (p :: Γ) q → Derives S Γ (imp p q)
+  | impE : Derives S Γ (imp p q) → Derives S Γ p → Derives S Γ q
+  | conjI : Derives S Γ p → Derives S Γ q → Derives S Γ (conj p q)
+  | conjL : Derives S Γ (conj p q) → Derives S Γ p
+  | conjR : Derives S Γ (conj p q) → Derives S Γ q
+  | disjL : Derives S Γ p → Derives S Γ (disj p q)
+  | disjR : Derives S Γ q → Derives S Γ (disj p q)
+  | disjE : Derives S Γ (disj p q) → Derives S (p :: Γ) r → Derives S (q :: Γ) r →
+      Derives S Γ r
+  | botE : Derives S Γ bot → Derives S Γ p
+  | allI : Derives S (Γ.map wk) p → Derives S Γ (all_ p)
+  | allE (x : Tm G a) : Derives S Γ (all_ p) → Derives S Γ (inst p x)
+  | exI (x : Tm G a) : Derives S Γ (inst p x) → Derives S Γ (ex_ p)
+  | exE : Derives S Γ (ex_ p) → Derives S (p :: Γ.map wk) (wk q) → Derives S Γ q
+  | someTyI (ps : Ty → Form G) (a : Ty) : Derives S Γ (ps a) → Derives S Γ (.someTy ps)
+  | someTyE (ps : Ty → Form G) : Derives S Γ (.someTy ps) →
+      (∀ a, Derives S (ps a :: Γ) q) → Derives S Γ q
+  | refl (x : Tm G a) : Derives S Γ (equal x x)
+  | eqE (p : Form (a :: G)) (x y : Tm G a) : Derives S Γ (equal x y) →
+      Derives S Γ (inst p x) → Derives S Γ (inst p y)
+  | beta (t : Tm (a :: G) b) (x : Tm G a) :
+      Derives S Γ (equal (.app (.lam t) x) (inst t x))
+  | eta (f : Tm G (.arr a b)) : Derives S Γ (equal (.lam (.app (wk f) v0)) f)
+  | funext (f g : Tm G (.arr a b)) :
+      Derives S Γ (all_ (equal (.app (wk f) v0) (.app (wk g) v0))) → Derives S Γ (equal f g)
+  | propext : Derives S Γ (imp p q) → Derives S Γ (imp q p) → Derives S Γ (equal p q)
+  | bits : Derives S Γ (neg (equal (bit true) (bit false)))
+  | casesBit (x : Tm G .bool) : Derives S Γ (disj (equal x (bit true)) (equal x (bit false)))
+  | condTrue (x y : Tm G a) : Derives S Γ (equal (branch (bit true) x y) x)
+  | condFalse (x y : Tm G a) : Derives S Γ (equal (branch (bit false) x y) y)
+
+/-- Inclusion of local hypothesis lists preserves derivability. Membership inclusion
+also permits reordering hypotheses and contracting duplicates. -/
+theorem Derives.weaken {S : Set (Form [])} {Γ Δ : List (Form G)} {p : Form G}
+    (d : Derives S Γ p) (h : Γ ⊆ Δ) : Derives S Δ p := by
+  induction d with
+  | hyp hp => exact .hyp (h hp)
+  | theory hp => exact .theory hp
+  | impI _ ih => exact .impI (ih (List.cons_subset_cons _ h))
+  | impE _ _ ih jh => exact .impE (ih h) (jh h)
+  | conjI _ _ ih jh => exact .conjI (ih h) (jh h)
+  | conjL _ ih => exact .conjL (ih h)
+  | conjR _ ih => exact .conjR (ih h)
+  | disjL _ ih => exact .disjL (ih h)
+  | disjR _ ih => exact .disjR (ih h)
+  | disjE _ _ _ ih jh kh =>
+    exact .disjE (ih h) (jh (List.cons_subset_cons _ h)) (kh (List.cons_subset_cons _ h))
+  | botE _ ih => exact .botE (ih h)
+  | allI _ ih => exact .allI (ih (List.map_subset wk h))
+  | allE x _ ih => exact .allE x (ih h)
+  | exI x _ ih => exact .exI x (ih h)
+  | exE _ _ ih jh => exact .exE (ih h) (jh (List.cons_subset_cons _ (List.map_subset wk h)))
+  | someTyI ps a _ ih => exact .someTyI ps a (ih h)
+  | someTyE ps _ _ ih jh => exact .someTyE ps (ih h) (fun a => jh a (List.cons_subset_cons _ h))
+  | refl x => exact .refl x
+  | eqE p x y _ _ ih jh => exact .eqE p x y (ih h) (jh h)
+  | beta t x => exact .beta t x
+  | eta f => exact .eta f
+  | funext f g _ ih => exact .funext f g (ih h)
+  | propext _ _ ih jh => exact .propext (ih h) (jh h)
+  | bits => exact .bits
+  | casesBit x => exact .casesBit x
+  | condTrue x y => exact .condTrue x y
+  | condFalse x y => exact .condFalse x y
+
+/-- From derivations of p under Γ and q under p :: Γ in the same theory S, derive q under Γ. -/
+theorem Derives.cut {S : Set (Form [])} {Γ : List (Form G)} {p q : Form G}
+    (hp : Derives S Γ p) (hq : Derives S (p :: Γ) q) : Derives S Γ q :=
+  .impE (.impI hq) hp
+
+/-- For every formula p, derive ¬¬(p ∨ ¬p). -/
+theorem derives_nn_em_instance (p : Form G) (Γ : List (Form G)) (S : Set (Form [])) :
+    Derives S Γ (neg (neg (disj p (neg p)))) := by
+  apply Derives.impI
+  refine Derives.impE (p := disj p (neg p)) (.hyp (by simp)) (.disjR (.impI ?_))
+  exact Derives.impE (p := disj p (neg p)) (.hyp (by simp)) (.disjL (.hyp (by simp)))
+
+/-- Instantiating double-negated EM at ¬p gives ¬¬(¬p ∨ ¬¬p). -/
+theorem derives_nn_wem_instance (p : Form G) (Γ : List (Form G)) (S : Set (Form [])) :
+    Derives S Γ (neg (neg (disj (neg p) (neg (neg p))))) :=
+  derives_nn_em_instance (neg p) Γ S
+
+/-- Close the pointwise derivation with the universal quantifier outside ¬¬. -/
+theorem derives_all_nn_wem_instance :
+    Derives ∅ (G := []) [] (all_ (neg (neg (disj (neg v0) (neg (neg v0)))))) :=
+  .allI (derives_nn_wem_instance v0 _ _)
+
+/-- With propositional extensionality, deciding equality at Ω suffices for EM.
+Compare an arbitrary proposition with a provable proposition. -/
+theorem derives_em_of_decEq_prop : Derives {DecEqAt .prop} [] EM := by
+  apply Derives.allI
+  let topP : Form [.prop] := imp bot bot
+  have hdec : Derives {DecEqAt .prop} ([] : List (Form [.prop]))
+      (rename closedRen (DecEqAt .prop)) := .theory (by simp)
+  have hd := Derives.allE (v0 : Form [.prop]) hdec
+  have hpair : Derives {DecEqAt .prop} [] (disj (equal v0 topP) (neg (equal v0 topP))) :=
+    Derives.allE topP hd
+  apply Derives.disjE hpair
+  · apply Derives.disjL
+    have hs : Derives {DecEqAt .prop} [equal v0 topP] (equal topP v0) :=
+      Derives.eqE (equal v0 (wk v0)) v0 topP (.hyp (by simp)) (.refl v0)
+    exact Derives.eqE v0 topP v0 hs (.impI (.hyp (by simp)))
+  · apply Derives.disjR
+    apply Derives.impI
+    apply Derives.impE (p := equal v0 topP) (.hyp (by simp))
+    apply Derives.propext
+    · exact .impI (.impI (.hyp (by simp)))
+    · exact .impI (.hyp (by simp))
+
+/-! ## Presheaves, local truth and local functions -/
+
+universe u
+variable {W : Type u} [Preorder W]
+
+structure Obj (W : Type u) [Preorder W] where
+  F : W → Type u
+  res {w v} : w ≤ v → F w → F v
+  id {w} (x : F w) : res (le_refl w) x = x
+  comp {w v z} (h : w ≤ v) (k : v ≤ z) (x : F w) : res k (res h x) = res (h.trans k) x
+
+attribute [simp] Obj.id Obj.comp
+
+structure Mor (X Y : Obj W) where
+  act {w} : X.F w → Y.F w
+  nat {w v} (h : w ≤ v) (x : X.F w) : Y.res h (act x) = act (X.res h x)
+
+structure Local (X Y : Obj W) (w : W) where
+  act {v} : w ≤ v → X.F v → Y.F v
+  nat {v z} (h : w ≤ v) (k : v ≤ z) (x : X.F v) :
+    Y.res k (act h x) = act (h.trans k) (X.res k x)
+
+@[ext] theorem Local.ext {X Y : Obj W} {w} {f g : Local X Y w}
+    (h : ∀ v (i : w ≤ v) x, f.act i x = g.act i x) : f = g := by
+  cases f; cases g; congr; funext v i x; exact h v i x
+
+def arrow (X Y : Obj W) : Obj W where
+  F := Local X Y
+  res h f := ⟨fun k x => f.act (h.trans k) x, fun k j x => f.nat (h.trans k) j x⟩
+  id _ := rfl
+  comp _ _ _ := rfl
+
+def prod (X Y : Obj W) : Obj W where
+  F w := X.F w × Y.F w
+  res h x := (X.res h x.1, Y.res h x.2)
+  id x := by simp
+  comp h k x := by simp
+
+def curry {Z X Y : Obj W} (m : Mor (prod Z X) Y) : Mor Z (arrow X Y) where
+  act t := ⟨fun h x => m.act (Z.res h t, x), by
+    intro v z h k x
+    rw [m.nat]; change m.act (Z.res k (Z.res h t), _) = _; rw [Z.comp]⟩
+  nat h t := by
+    apply Local.ext; intro v k x
+    change m.act (Z.res _ _, x) = m.act (Z.res k (Z.res h t), x)
+    rw [Z.comp]
+
+structure Truth (w : W) where
+  holds {v} : w ≤ v → Prop
+  mono {v z} (h : w ≤ v) (k : v ≤ z) : holds h → holds (h.trans k)
+
+@[ext] theorem Truth.ext {w : W} {p q : Truth w}
+    (h : ∀ v (i : w ≤ v), p.holds i ↔ q.holds i) : p = q := by
+  cases p; cases q; congr; funext v i; exact propext (h v i)
+
+def omega (W : Type u) [Preorder W] : Obj W where
+  F := Truth
+  res h p := ⟨fun k => p.holds (h.trans k), fun k j => p.mono (h.trans k) j⟩
+  id _ := rfl
+  comp _ _ _ := rfl
+
+def discrete (A : Type u) : Obj W where
+  F _ := A
+  res _ x := x
+  id _ := rfl
+  comp _ _ _ := rfl
+
+/-- Use ULift so the model also permits large frames. -/
+def bitsObj (W : Type u) [Preorder W] : Obj W := discrete (ULift.{u} Bool)
+
+def denote (B : Obj W) : Ty → Obj W
+  | .base => B
+  | .prop => omega W
+  | .bool => bitsObj W
+  | .arr a b => arrow (denote B a) (denote B b)
+
+def context (B : Obj W) (G : List Ty) : Obj W where
+  F w := ∀ a, Var G a → (denote B a).F w
+  res h e := fun a i => (denote B a).res h (e a i)
+  id e := by funext a i; exact (denote B a).id _
+  comp h k e := by funext a i; exact (denote B a).comp h k _
+
+variable {B : Obj W}
+abbrev Env (B : Obj W) (G : List Ty) (w : W) := (context B G).F w
+
+def extend (e : Env B G w) (x : (denote B a).F w) : Env B (a :: G) w
+  | _, .vz => x
+  | _, .vs i => e _ i
+
+theorem res_extend (e : Env B G w) (x : (denote B a).F w) (h : w ≤ v) :
+    (context B _).res h (extend e x) = extend ((context B G).res h e) ((denote B a).res h x) := by
+  funext b i; cases i <;> rfl
+
+def close {X Y : Obj W} (m : Mor X Y) (w : W) : Local X Y w :=
+  ⟨fun _ x => m.act x, fun _ k x => m.nat k x⟩
+
+def binary {X Y Z : Obj W} (m : Mor (prod X Y) Z) (w : W) : Local X (arrow Y Z) w :=
+  close (curry m) w
+
+def andM : Mor (prod (omega W) (omega W)) (omega W) where
+  act pq := ⟨fun h => pq.1.holds h ∧ pq.2.holds h, fun h k t =>
+    ⟨pq.1.mono h k t.1, pq.2.mono h k t.2⟩⟩
+  nat _ _ := rfl
+
+def orM : Mor (prod (omega W) (omega W)) (omega W) where
+  act pq := ⟨fun h => pq.1.holds h ∨ pq.2.holds h, fun h k =>
+    Or.imp (pq.1.mono h k) (pq.2.mono h k)⟩
+  nat _ _ := rfl
+
+def impM : Mor (prod (omega W) (omega W)) (omega W) where
+  act pq := ⟨fun {v} h => ∀ z (k : v ≤ z), pq.1.holds (h.trans k) → pq.2.holds (h.trans k),
+    fun _ k t z j => t z (k.trans j)⟩
+  nat _ _ := rfl
+
+def eqM (X : Obj W) : Mor (prod X X) (omega W) where
+  act xy := ⟨fun h => X.res h xy.1 = X.res h xy.2, by
+    intro v z h k e; simpa only [X.comp] using congrArg (X.res k) e⟩
+  nat h xy := by
+    apply Truth.ext; intro v k
+    change (_ = _) ↔ X.res k (X.res h xy.1) = X.res k (X.res h xy.2)
+    simp only [X.comp]
+
+def allM (X : Obj W) : Mor (arrow X (omega W)) (omega W) where
+  act p := ⟨fun {v} h => ∀ z (k : v ≤ z) (x : X.F z), (p.act (h.trans k) x).holds le_rfl,
+    fun _ k t z j => t z (k.trans j)⟩
+  nat _ _ := rfl
+
+def exM (X : Obj W) : Mor (arrow X (omega W)) (omega W) where
+  act p := ⟨fun {v} h => ∃ x : X.F v, (p.act h x).holds le_rfl, by
+    rintro v z h k ⟨x, hx⟩
+    refine ⟨X.res k x, ?_⟩
+    rw [← p.nat h k x]; exact (p.act h x).mono le_rfl k hx⟩
+  nat _ _ := rfl
+
+def condM (X : Obj W) : Mor (prod (prod (bitsObj W) X) X) X where
+  act t := if t.1.1.down then t.1.2 else t.2
+  nat h t := by cases t with | mk p y => rcases p with ⟨⟨b⟩, x⟩; cases b <;> rfl
+
+def primVal (B : Obj W) {w : W} : Prim a → (denote B a).F w
+  | .bot => ⟨fun _ => False, fun _ _ t => t⟩
+  | .conj => binary andM w
+  | .disj => binary orM w
+  | .imp => binary impM w
+  | .eq a => binary (eqM (denote B a)) w
+  | .all a => close (allM (denote B a)) w
+  | .ex a => close (exM (denote B a)) w
+  | .bit b => ⟨b⟩
+  | .cond a => close (curry (curry (condM (denote B a)))) w
+
+theorem res_prim (k : Prim a) (h : w ≤ v) :
+    (denote B a).res h (primVal B k) = primVal B k := by cases k <;> rfl
+
+def eval (B : Obj W) : Tm G a → Mor (context B G) (denote B a)
+  | .var i => ⟨fun e => e _ i, fun _ _ => rfl⟩
+  | .prim k => ⟨fun _ => primVal B k, fun h _ => res_prim k h⟩
+  | .app f x => ⟨fun e => ((eval B f).act e).act le_rfl ((eval B x).act e), by
+      intro w v h e
+      dsimp only
+      rw [Local.nat, ← (eval B f).nat h e, ← (eval B x).nat h e]; rfl⟩
+  | .lam t => ⟨fun e => ⟨fun h x => (eval B t).act (extend ((context B _).res h e) x), by
+      intro v z h k x; rw [(eval B t).nat, res_extend, Obj.comp]⟩, by
+      intro w v h e; apply Local.ext; intro z k x
+      change (eval B t).act (extend _ _) = (eval B t).act (extend _ _)
+      rw [Obj.comp]⟩
+  | .someTy ps => ⟨fun e => ⟨fun h => ∃ a, ((eval B (ps a)).act ((context B _).res h e)).holds le_rfl, by
+      rintro v z h k ⟨a, ha⟩
+      refine ⟨a, ?_⟩
+      have hh := ((eval B (ps a)).act ((context B _).res h e)).mono le_rfl k ha
+      rw [← (context B _).comp h k e, ← (eval B (ps a)).nat k]; exact hh⟩, by
+      intro w v h e; apply Truth.ext; intro z k
+      change (∃ a, ((eval B (ps a)).act ((context B _).res (h.trans k) e)).holds le_rfl) ↔ _
+      change _ ↔ ∃ a, ((eval B (ps a)).act ((context B _).res k ((context B _).res h e))).holds le_rfl
+      rw [Obj.comp]⟩
+
+abbrev val (t : Tm G a) (e : Env B G w) := (eval B t).act e
+
+@[simp] theorem val_var (i : Var G a) (e : Env B G w) : val (.var i) e = e _ i := rfl
+
+@[simp] theorem val_app (f : Tm G (.arr a b)) (x : Tm G a) (e : Env B G w) :
+    val (.app f x) e = (val f e).act le_rfl (val x e) := rfl
+
+@[simp] theorem val_lam (t : Tm (a :: G) b) (e : Env B G w) (h : w ≤ v) (x : (denote B a).F v) :
+    (val (.lam t) e).act h x = val t (extend ((context B G).res h e) x) := rfl
+
+def pull (r : Ren G D) (e : Env B D w) : Env B G w := fun _ i => e _ (r i)
+
+theorem pull_lift (r : Ren G D) (e : Env B D w) (x : (denote B a).F w) :
+    pull (liftRen r) (extend e x) = extend (pull r e) x := by
+  funext b i; cases i <;> rfl
+
+theorem eval_rename (r : Ren G D) (t : Tm G a) (e : Env B D w) :
+    val (rename r t) e = val t (pull r e) := by
+  induction t generalizing D w with
+  | var | prim => rfl
+  | app f x ih jh => simp only [rename, val_app, ih, jh]
+  | lam t ih =>
+    apply Local.ext; intro v h x
+    simp only [rename, val_lam, ih, pull_lift]; rfl
+  | someTy ps ih =>
+    apply Truth.ext; intro v h
+    change (∃ a, (val (rename r (ps a)) _).holds le_rfl) ↔ _
+    simp only [ih]; rfl
+
+theorem eval_wk (t : Tm G b) (e : Env B G w) (x : (denote B a).F w) :
+    val (wk t) (extend e x) = val t e := eval_rename _ _ _
+
+def assign (s : Sub G D) (e : Env B D w) : Env B G w := fun _ i => val (s i) e
+
+theorem assign_lift (s : Sub G D) (e : Env B D w) (x : (denote B a).F w) :
+    assign (liftSub s) (extend e x) = extend (assign s e) x := by
+  funext b i; cases i with
+  | vz => rfl
+  | vs i => exact eval_wk (s i) e x
+
+theorem res_assign (s : Sub G D) (e : Env B D w) (h : w ≤ v) :
+    (context B G).res h (assign s e) = assign s ((context B D).res h e) := by
+  funext a i; exact (eval B (s i)).nat h e
+
+/-- Simultaneous substitution, including substitution below arbitrary typed binders. -/
+theorem eval_subst (s : Sub G D) (t : Tm G a) (e : Env B D w) :
+    val (subst s t) e = val t (assign s e) := by
+  induction t generalizing D w with
+  | var | prim => rfl
+  | app f x ih jh => simp only [subst, val_app, ih, jh]
+  | lam t ih =>
+    apply Local.ext; intro v h x
+    simp only [subst, val_lam, ih, assign_lift, res_assign]
+  | someTy ps ih =>
+    apply Truth.ext; intro v h
+    change (∃ a, (val (subst s (ps a)) _).holds le_rfl) ↔ ∃ a, (val (ps a) _).holds le_rfl
+    simp only [ih, res_assign]
+
+theorem eval_inst (t : Tm (a :: G) b) (x : Tm G a) (e : Env B G w) :
+    val (inst t x) e = val t (extend e (val x e)) := by
+  rw [inst, eval_subst]
+  congr 1; funext b i; cases i <;> rfl
+
+def Forces (e : Env B G w) (p : Form G) := (val p e).holds le_rfl
+
+theorem forces_res (e : Env B G w) (p : Form G) (h : w ≤ v) :
+    Forces ((context B G).res h e) p ↔ (val p e).holds h := by
+  unfold Forces val; rw [← (eval B p).nat]; rfl
+
+theorem persists (e : Env B G w) (p : Form G) (h : w ≤ v) (t : Forces e p) :
+    Forces ((context B G).res h e) p := (forces_res e p h).2 ((val p e).mono le_rfl h t)
+
+@[simp] theorem forces_bot (e : Env B G w) : Forces e bot ↔ False := Iff.rfl
+@[simp] theorem forces_conj (e : Env B G w) (p q : Form G) :
+    Forces e (conj p q) ↔ Forces e p ∧ Forces e q := Iff.rfl
+@[simp] theorem forces_disj (e : Env B G w) (p q : Form G) :
+    Forces e (disj p q) ↔ Forces e p ∨ Forces e q := Iff.rfl
+theorem forces_imp (e : Env B G w) (p q : Form G) :
+    Forces e (imp p q) ↔ ∀ v (h : w ≤ v), Forces ((context B G).res h e) p →
+      Forces ((context B G).res h e) q := by
+  simp only [forces_res]; rfl
+
+theorem forces_neg (e : Env B G w) (p : Form G) :
+    Forces e (neg p) ↔ ∀ v (h : w ≤ v), ¬ Forces ((context B G).res h e) p := forces_imp e p bot
+
+@[simp] theorem forces_eq (e : Env B G w) (x y : Tm G a) :
+    Forces e (equal x y) ↔ val x e = val y e := by
+  change ((denote B a).res le_rfl ((denote B a).res le_rfl (val x e)) =
+    (denote B a).res le_rfl (val y e)) ↔ _
+  simp only [Obj.id]
+
+theorem forces_all (e : Env B G w) (p : Form (a :: G)) :
+    Forces e (all_ p) ↔ ∀ v (h : w ≤ v) (x : (denote B a).F v),
+      Forces (extend ((context B G).res h e) x) p := Iff.rfl
+
+theorem forces_ex (e : Env B G w) (p : Form (a :: G)) :
+    Forces e (ex_ p) ↔ ∃ x : (denote B a).F w, Forces (extend e x) p := by
+  change (∃ _, Forces (extend ((context B G).res le_rfl e) _) p) ↔ _
+  rw [Obj.id]
+
+theorem forces_someTy (e : Env B G w) (ps : Ty → Form G) :
+    Forces e (.someTy ps) ↔ ∃ a, Forces e (ps a) := by
+  change (∃ _, Forces ((context B G).res le_rfl e) _) ↔ _
+  rw [Obj.id]
+
+theorem forces_wk (e : Env B G w) (x : (denote B a).F w) (p : Form G) :
+    Forces (extend e x) (wk p) ↔ Forces e p := by simp only [Forces, eval_wk]
+
+theorem forces_inst (e : Env B G w) (x : Tm G a) (p : Form (a :: G)) :
+    Forces e (inst p x) ↔ Forces (extend e (val x e)) p := by simp only [Forces, eval_inst]
+
+def emptyEnv (B : Obj W) (w : W) : Env B [] w := fun _ i => nomatch i
+
+theorem env_nil (e : Env B [] w) : e = emptyEnv B w := by
+  funext a i; exact nomatch i
+
+def Valid (B : Obj W) (p : Form []) := ∀ w, Forces (emptyEnv B w) p
+
+def Satisfies (e : Env B G w) (Γ : List (Form G)) := ∀ p ∈ Γ, Forces e p
+
+theorem sat_cons (e : Env B G w) (Γ : List (Form G)) (p : Form G) :
+    Satisfies e (p :: Γ) ↔ Forces e p ∧ Satisfies e Γ := by
+  simp [Satisfies]
+
+theorem sat_res {e : Env B G w} {Γ : List (Form G)} (hΓ : Satisfies e Γ) (h : w ≤ v) :
+    Satisfies ((context B G).res h e) Γ := fun p hp => persists e p h (hΓ p hp)
+
+theorem sat_wk {e : Env B G w} {Γ : List (Form G)} (hΓ : Satisfies e Γ)
+    (x : (denote B a).F w) : Satisfies (extend e x) (Γ.map wk) := by
+  intro t ht
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp ht
+  exact (forces_wk e x p).2 (hΓ p hp)
+
+theorem apply_at_extension (f : Tm G (.arr a b)) (e : Env B G w) (h : w ≤ v) (x : (denote B a).F v) :
+    val (.app (wk f) v0) (extend ((context B G).res h e) x) = (val f e).act h x := by
+  rw [val_app, eval_wk]
+  change ((eval B f).act ((context B G).res h e)).act le_rfl x = _
+  rw [← (eval B f).nat]; rfl
+
+/-- Every derivable sequent holds at every world and environment in any presheaf
+model on any preorder validating its closed assumptions. -/
+theorem soundness {S : Set (Form [])} {G : List Ty} {Γ : List (Form G)} {p : Form G}
+    (d : Derives S Γ p) (B : Obj W) (hS : ∀ t ∈ S, Valid B t) :
+    ∀ {w} (e : Env B G w), Satisfies e Γ → Forces e p := by
+  induction d with
+  | hyp h => exact fun e hΓ => hΓ _ h
+  | @theory _ _ t ht =>
+    intro w e _
+    unfold Forces; rw [eval_rename, env_nil (pull closedRen e)]; exact hS t ht w
+  | impI _ ih =>
+    intro w e hΓ
+    apply (forces_imp ..).2; intro v h hp
+    exact ih _ ((sat_cons ..).2 ⟨hp, sat_res hΓ h⟩)
+  | impE _ _ ih jh =>
+    intro w e hΓ
+    have hh := (forces_imp ..).1 (ih e hΓ) w le_rfl
+    rw [Obj.id] at hh; exact hh (jh e hΓ)
+  | conjI _ _ ih jh => exact fun e hΓ => ⟨ih e hΓ, jh e hΓ⟩
+  | conjL _ ih => exact fun e hΓ => ((forces_conj ..).1 (ih e hΓ)).1
+  | conjR _ ih => exact fun e hΓ => ((forces_conj ..).1 (ih e hΓ)).2
+  | disjL _ ih => exact fun e hΓ => Or.inl (ih e hΓ)
+  | disjR _ ih => exact fun e hΓ => Or.inr (ih e hΓ)
+  | disjE _ _ _ ih jh kh =>
+    intro w e hΓ
+    rcases (forces_disj ..).1 (ih e hΓ) with hp | hq
+    · exact jh e ((sat_cons ..).2 ⟨hp, hΓ⟩)
+    · exact kh e ((sat_cons ..).2 ⟨hq, hΓ⟩)
+  | botE _ ih => exact fun e hΓ => False.elim (ih e hΓ)
+  | allI _ ih =>
+    intro w e hΓ
+    apply (forces_all ..).2; intro v h x
+    exact ih _ (sat_wk (sat_res hΓ h) x)
+  | allE x _ ih =>
+    intro w e hΓ
+    apply (forces_inst ..).2
+    simpa only [Obj.id] using (forces_all ..).1 (ih e hΓ) w le_rfl (val x e)
+  | exI x _ ih => exact fun e hΓ => (forces_ex ..).2 ⟨val x e, (forces_inst ..).1 (ih e hΓ)⟩
+  | exE _ _ ih jh =>
+    intro w e hΓ
+    obtain ⟨x, hx⟩ := (forces_ex ..).1 (ih e hΓ)
+    exact (forces_wk ..).1 (jh _ ((sat_cons ..).2 ⟨hx, sat_wk hΓ x⟩))
+  | someTyI ps a _ ih => exact fun e hΓ => (forces_someTy ..).2 ⟨a, ih e hΓ⟩
+  | someTyE ps _ _ ih jh =>
+    intro w e hΓ; obtain ⟨a, ha⟩ := (forces_someTy ..).1 (ih e hΓ)
+    exact jh a e ((sat_cons ..).2 ⟨ha, hΓ⟩)
+  | refl => exact fun _ _ => (forces_eq ..).2 rfl
+  | eqE p x y _ _ ih jh =>
+    intro w e hΓ
+    apply (forces_inst ..).2
+    rw [← (forces_eq ..).1 (ih e hΓ)]
+    exact (forces_inst ..).1 (jh e hΓ)
+  | beta t x =>
+    intro w e _; apply (forces_eq ..).2
+    simp only [val_app, val_lam, Obj.id, eval_inst]
+  | eta f =>
+    intro w e _; apply (forces_eq ..).2; apply Local.ext; intro v h x
+    exact apply_at_extension f e h x
+  | funext f g _ ih =>
+    intro w e hΓ; apply (forces_eq ..).2; apply Local.ext; intro v h x
+    simpa only [forces_eq, apply_at_extension] using (forces_all ..).1 (ih e hΓ) v h x
+  | propext _ _ ih jh =>
+    intro w e hΓ; apply (forces_eq ..).2; apply Truth.ext; intro v h
+    have a := (forces_imp ..).1 (ih e hΓ) v h
+    have b := (forces_imp ..).1 (jh e hΓ) v h
+    simp only [forces_res] at a b; exact ⟨a, b⟩
+  | bits =>
+    intro w e _; apply (forces_neg ..).2; intro v h hf
+    exact Bool.noConfusion (congrArg ULift.down ((forces_eq ..).1 hf))
+  | casesBit x =>
+    intro w e _; rw [forces_disj, forces_eq, forces_eq]
+    change val x e = ULift.up true ∨ val x e = ULift.up false
+    rcases (val x e : ULift Bool) with ⟨b⟩; cases b <;> simp
+  | condTrue x y =>
+    intro w e _; apply (forces_eq ..).2
+    change (denote B _).res le_rfl (val x e) = _; exact Obj.id _ _
+  | condFalse x y => exact fun _ _ => (forces_eq ..).2 rfl
+
+theorem valid_of_derives {S : Set (Form [])} {p : Form []} (d : Derives S [] p)
+    (B : Obj W) (hS : ∀ t ∈ S, Valid B t) : Valid B p :=
+  fun w => soundness d B hS (emptyEnv B w) (by simp [Satisfies])
+
+/-- The local Heyting value is the upset of extensions forcing the formula.
+Order duality puts the ordinary inclusion order on these upsets in Mathlib. -/
+def heytingValue (e : Env B G w) (p : Form G) : LowerSet (OrderDual (Set.Ici w)) :=
+  ⟨{v | (val p e).holds v.2}, fun {v _} k hp => (val p e).mono v.2 k hp⟩
+
+theorem heyting_soundness {S : Set (Form [])} {Γ : List (Form G)} {p : Form G}
+    (d : Derives S Γ p) (B : Obj W) (hS : ∀ t ∈ S, Valid B t) (e : Env B G w) :
+    (⨅ t : {t // t ∈ Γ}, heytingValue e t.1) ≤ heytingValue e p := by
+  intro v hv
+  apply (forces_res e p v.2).1
+  apply soundness d B hS
+  intro t ht
+  apply (forces_res e t v.2).2
+  exact (iInf_le (fun t : {t // t ∈ Γ} => heytingValue e t.1) ⟨t, ht⟩) hv
+
+/-! ## Countermodels -/
+
+def neverAt (p : Truth w) {v : W} (h : w ≤ v) := ∀ z (k : v ≤ z), ¬ p.holds (h.trans k)
+
+theorem forces_wem (B : Obj W) (w : W) : Forces (emptyEnv B w) WEM ↔
+    ∀ v (_ : w ≤ v) (p : Truth v), neverAt p le_rfl ∨ ∀ z (k : v ≤ z), ¬ neverAt p k := Iff.rfl
+
+def principal (w x : W) : Truth w := ⟨fun {v} _ => x ≤ v, fun _ k h => h.trans k⟩
+
+/-- Incompatible futures give a specific local proposition refuting WEM. -/
+theorem fork_refutes_at (B : Obj W) {w l r : W} (hl : w ≤ l) (hr : w ≤ r)
+    (disjoint : ∀ z, l ≤ z → r ≤ z → False) : ¬ Forces (emptyEnv B w) WEM := by
+  intro h
+  rcases (forces_wem B w).1 h w le_rfl (principal w l) with hn | hnn
+  · exact hn l hl le_rfl
+  · exact hnn r hr (fun z k h => disjoint z h k)
+
+/-- P2. Finite binary words ordered by prefix. Every future has two incompatible futures. -/
+structure Node where
+  path : List Bool
+
+instance nodeOrder : Preorder Node where
+  le x y := x.path <+: y.path
+  le_refl _ := List.prefix_rfl
+  le_trans _ _ _ := List.IsPrefix.trans
+
+theorem tree_nowhere_wem (B : Obj Node) (w : Node) : ¬ Forces (emptyEnv B w) WEM := by
+  apply fork_refutes_at B (l := ⟨w.path ++ [false]⟩) (r := ⟨w.path ++ [true]⟩)
+    (List.prefix_append ..) (List.prefix_append ..)
+  rintro z ⟨s, hs⟩ ⟨t, ht⟩
+  have clash : w.path ++ (false :: s) = w.path ++ (true :: t) := by
+    simpa only [List.append_assoc, List.singleton_append] using hs.trans ht.symm
+  simp at clash
+
+theorem tree_forces_neg_wem (B : Obj Node) (w : Node) : Forces (emptyEnv B w) (neg WEM) := by
+  apply (forces_neg ..).2; intro v h
+  rw [env_nil ((context B []).res h (emptyEnv B w))]
+  exact tree_nowhere_wem B v
+
+theorem not_derives_nn_wem : ¬ Derives ∅ [] (neg (neg WEM)) := by
+  intro d
+  let B : Obj Node := discrete Unit
+  have h := valid_of_derives d B (by simp) ⟨[]⟩
+  have h' := (forces_neg ..).1 h _ le_rfl
+  rw [Obj.id] at h'
+  exact h' (tree_forces_neg_wem B _)
+
+/-- R1. A common greatest world validates WEM. -/
+theorem top_valid_wem [OrderTop W] (B : Obj W) : Valid B WEM := by
+  intro w; apply (forces_wem ..).2; intro v _ p
+  by_cases ht : p.holds (le_top : v ≤ ⊤)
+  · exact Or.inr fun _ _ hn => hn ⊤ le_top ht
+  · exact Or.inl fun z k hz => ht (p.mono k le_top hz)
+
+@[simp] theorem get_res (e : Env B G w) (h : w ≤ v) (i : Var G a) :
+    ((context B G).res h e) a i = (denote B a).res h (e a i) := rfl
+@[simp] theorem get_vz (e : Env B G w) (x : (denote B a).F w) :
+    extend e x a .vz = x := rfl
+@[simp] theorem get_vs (e : Env B G w) (x : (denote B b).F w) (i : Var G a) :
+    extend e x a (.vs i) = e a i := rfl
+
+theorem valid_decEqAt_iff (B : Obj W) (a : Ty) : Valid B (DecEqAt a) ↔
+    ∀ w (x y : (denote B a).F w), x = y ∨ ∀ v (h : w ≤ v),
+      (denote B a).res h x ≠ (denote B a).res h y := by
+  simp only [Valid, DecEqAt, forces_all, forces_disj, forces_neg, forces_eq, v0, v1,
+    val_var, get_vz, get_vs, get_res, Obj.comp]
+  constructor
+  · intro h w x y; simpa only [Obj.id] using h w w le_rfl x w le_rfl y
+  · intro h w v hv x z hz y
+    simpa only [Obj.comp] using h z ((denote B a).res hz x) y
+
+theorem chain_invalid_decEq_prop (B : Obj Bool) : ¬ Valid B (DecEqAt .prop) := by
+  intro h
+  let p := principal false true
+  let q := principal false false
+  rcases (valid_decEqAt_iff ..).1 h false p q with eq | ne
+  · have hq : q.holds (le_refl false) := le_rfl
+    rw [← eq] at hq
+    exact (by decide : ¬ true ≤ false) hq
+  · apply ne true (by decide)
+    apply Truth.ext; intro z hz
+    exact ⟨fun _ => Bool.false_le z, fun _ => hz⟩
+
+theorem not_derives_decEq_of_wem : ¬ Derives {WEM} [] (DecEqAt .prop) := by
+  intro d
+  let B : Obj Bool := discrete Unit
+  exact chain_invalid_decEq_prop B (valid_of_derives d B (by
+    rintro _ rfl; exact top_valid_wem B))
+
+/-- If m is its only extension and x ≠ y in X.F m, there exists a local Boolean map at m with different values on x and y. The indicator of x supplies the witness. -/
+theorem maximal_boolean_test {X : Obj W} {m : W} (hm : ∀ z, m ≤ z → z = m)
+    (x y : X.F m) (hne : x ≠ y) :
+    ∃ f : Local X (bitsObj W) m, f.act le_rfl x ≠ f.act le_rfl y := by
+  classical
+  let f : Local X (bitsObj W) m := {
+    act := fun h t => ⟨decide (X.res h x = t)⟩
+    nat := by
+      intro v z h k t
+      obtain rfl := hm v h
+      obtain rfl := hm z k
+      change ULift.up (decide (_ = _)) = ULift.up (decide (_ = X.res _ t))
+      simp only [X.id] }
+  refine ⟨f, fun h => ?_⟩
+  have := congrArg ULift.down h
+  simp [f, hne] at this
+
+/-- If every world has an extension m satisfying ∀ z, m ≤ z → z = m, every base presheaf validates separation at every simple type. Finite posets satisfy this premise. -/
+theorem cofinal_maxima_separation (B : Obj W)
+    (maxima : ∀ w : W, ∃ m, w ≤ m ∧ ∀ z, m ≤ z → z = m) (a : Ty) :
+    Valid B (Separation a) := by
+  simp only [Valid, Separation, forces_all, forces_imp, forces_eq, v0, v1, v2,
+    val_app, val_var, get_vz, get_vs, get_res, Obj.comp]
+  intro w v hv x z hz y t ht hne u hu hinsep
+  obtain ⟨m, hm, hmax⟩ := maxima u
+  obtain ⟨f, hf⟩ := maximal_boolean_test hmax _ _ (hne m (hu.trans hm))
+  exact hf (hinsep m hm f)
+
+theorem finite_kripke_separated {F : Type u} [PartialOrder F] [Finite F] (B : Obj F) (a : Ty) :
+    Valid B (Separation a) := by
+  apply cofinal_maxima_separation B _ a
+  intro w
+  obtain ⟨m, h, hm⟩ := Finite.exists_le_maximal (p := fun _ : F => True) (a := w) trivial
+  exact ⟨m, h, fun z hz => le_antisymm (hm.2 trivial hz) hz⟩
+
+abbrev ForkWorld := OrderDual SymmetryLadderLogic.Fork
+
+instance forkFinite : Finite SymmetryLadderLogic.Fork := by
+  let code : SymmetryLadderLogic.Fork → Fin 3
+    | .root => 0 | .left => 1 | .right => 2
+  exact Finite.of_injective code (by intro x y; cases x <;> cases y <;> decide)
+
+theorem fork_root_not_wem (B : Obj ForkWorld) :
+    ¬ Forces (emptyEnv B (.root : SymmetryLadderLogic.Fork)) WEM := by
+  apply fork_refutes_at B (l := SymmetryLadderLogic.Fork.left) (r := SymmetryLadderLogic.Fork.right)
+    (Or.inr rfl) (Or.inr rfl)
+  intro z; change (z = .left ∨ SymmetryLadderLogic.Fork.left = .root) →
+    (z = .right ∨ SymmetryLadderLogic.Fork.right = .root) → False
+  rintro (rfl | h) (h' | h') <;> contradiction
+
+/-- Even adding separation simultaneously at every simple type does not derive WEM. -/
+theorem not_derives_wem_of_separation : ¬ Derives (Set.range Separation) [] WEM := by
+  intro d
+  let B : Obj ForkWorld := discrete Unit
+  exact fork_root_not_wem B (valid_of_derives d B (by
+    rintro _ ⟨a, rfl⟩; exact finite_kripke_separated B a) _)
+
+/-! ## P4. Boolean potentials of weighted processes
+
+A step has arguments state, action, next state. Its weight depends only on the
+state and action. A potential changes by Boolean exclusive-or along each step.
+The type-indexed disjunction in SOLV lets the two witness types depend on Q.
+-/
+
+abbrev StepTy (c a : Ty) := Ty.arr c (.arr a (.arr c .prop))
+abbrev WeightTy (c a : Ty) := Ty.arr c (.arr a .bool)
+abbrev xorTerm (x y : Tm G .bool) :=
+  branch y (branch x (bit false) (bit true)) x
+
+def Potential (E : Tm G (StepTy c a)) (K : Tm G (WeightTy c a)) (f : Tm G (.arr c .bool)) :
+    Form G :=
+  all_ (a := c) (all_ (a := a) (all_ (a := c)
+    (imp (.app (.app (.app (wk (wk (wk E))) v2) v1) v0)
+      (equal (.app (wk (wk (wk f))) v0)
+        (xorTerm (.app (wk (wk (wk f))) v2) (.app (.app (wk (wk (wk K))) v2) v1))))))
+
+def Soluble (E : Tm G (StepTy c a)) (K : Tm G (WeightTy c a)) : Form G :=
+  ex_ (Potential (wk E) (wk K) v0)
+
+abbrev iffTerm (p q : Form G) := conj (imp p q) (imp q p)
+
+/-- Representation of Q by a process with the given state and action sorts. -/
+def Represents (c a : Ty) (q : Form G) : Form G :=
+  ex_ (a := StepTy c a) (ex_ (a := WeightTy c a)
+    (iffTerm (wk (wk q)) (Soluble v1 v0)))
+
+def SOLV : Form [] := all_ (a := .prop) (.someTy fun c => .someTy fun a => Represents c a v0)
+
+def SS (c a : Ty) : Form [] :=
+  all_ (a := StepTy c a) (all_ (a := WeightTy c a)
+    (imp (neg (neg (Soluble v1 v0))) (Soluble v1 v0)))
+
+/-- The worldwise data of a process, for arbitrary state and action presheaves.
+Both the local step relation and the Boolean weight respect restriction. -/
+structure Sys (C A : Obj W) (w : W) where
+  step {v} : w ≤ v → C.F v → A.F v → C.F v → Prop
+  mono {v z} (h : w ≤ v) (k : v ≤ z) (x i y) :
+    step h x i y → step (h.trans k) (C.res k x) (A.res k i) (C.res k y)
+  wt {v} : w ≤ v → C.F v → A.F v → Bool
+  nat {v z} (h : w ≤ v) (k : v ≤ z) (x i) :
+    wt (h.trans k) (C.res k x) (A.res k i) = wt h x i
+
+def HasPotential {C A : Obj W} {w v} (s : Sys C A w) (h : w ≤ v) :=
+  ∃ f : Local C (bitsObj W) v, ∀ z (k : v ≤ z) x i y, s.step (h.trans k) x i y →
+    (f.act k y).down = ((f.act k x).down ^^ s.wt (h.trans k) x i)
+
+abbrev Edges (C A : Obj W) := arrow C (arrow A (arrow C (omega W)))
+abbrev Costs (C A : Obj W) := arrow C (arrow A (bitsObj W))
+
+def asSys {C A : Obj W} {w} (E : (Edges C A).F w) (K : (Costs C A).F w) : Sys C A w where
+  step h x i y := ((((E.act h x).act le_rfl i).act le_rfl y)).holds le_rfl
+  wt h x i := (((K.act h x).act le_rfl i)).down
+  mono h k x i y hp := by
+    have hh := (((E.act h x).act le_rfl i).act le_rfl y).mono le_rfl k hp
+    rw [← E.nat h k x]
+    change ((((E.act h x).act k (A.res k i)).act le_rfl (C.res k y))).holds le_rfl
+    rw [← (E.act h x).nat le_rfl k i]
+    change ((((E.act h x).act le_rfl i).act k (C.res k y))).holds le_rfl
+    rw [← ((E.act h x).act le_rfl i).nat le_rfl k y]; exact hh
+  nat h k x i := by
+    rw [← K.nat h k x]
+    change ((K.act h x).act k (A.res k i)).down = _
+    rw [← (K.act h x).nat le_rfl k i]; rfl
+
+theorem val_branch (b : Tm G .bool) (x y : Tm G a) (e : Env B G w) :
+    val (branch b x y) e = (if (val b e).down then val x e else val y e) := by
+  change (if (val b e).down then (denote B a).res le_rfl (val x e) else val y e) = _
+  rw [Obj.id]
+
+theorem val_xor (x y : Tm G .bool) (e : Env B G w) :
+    (val (xorTerm x y) e).down = ((val x e).down ^^ (val y e).down) := by
+  simp only [xorTerm, val_branch]
+  cases hx : (val x e).down <;> cases hy : (val y e).down <;> simp [hx] <;> rfl
+
+/-- At every future world v, test all three arguments and the implication together at v. -/
+theorem forces_all3imp (e : Env B G w) (p q : Form (c :: a :: d :: G)) :
+    Forces e (all_ (all_ (all_ (imp p q)))) ↔
+    ∀ v (h : w ≤ v) x i y,
+      let env := extend (extend (extend ((context B G).res h e) x) i) y
+      Forces env p → Forces env q := by
+  simp only [forces_all, forces_imp, res_extend, Obj.comp]
+  constructor
+  · intro hp v h x i y
+    simpa only [Obj.id] using hp v h x v le_rfl i v le_rfl y v le_rfl
+  · intro hp v h x z k i u j y t l
+    exact hp t (((h.trans k).trans j).trans l) _ _ _
+
+theorem forces_bits_eq (e : Env B G w) (x y : Tm G .bool) :
+    Forces e (equal x y) ↔ (val x e).down = (val y e).down := by
+  rw [forces_eq]; exact ⟨congrArg ULift.down, fun h => ULift.ext _ _ h⟩
+
+theorem potential_iff (e : Env B G w) (E : Tm G (StepTy c a)) (K : Tm G (WeightTy c a))
+    (f : Tm G (.arr c .bool)) :
+    Forces e (Potential E K f) ↔ ∀ v (h : w ≤ v) x i y,
+      (asSys (val E e) (val K e)).step h x i y →
+      ((val f e).act h y).down = (((val f e).act h x).down ^^ (asSys (val E e) (val K e)).wt h x i) := by
+  rw [Potential, forces_all3imp]
+  simp only [forces_bits_eq, val_xor]
+  simp only [Forces, val_app, eval_wk, v0, v1, v2,
+    val_var, get_vz, get_vs, val, ← Mor.nat]
+  rfl
+
+theorem soluble_iff (e : Env B G w) (E : Tm G (StepTy c a)) (K : Tm G (WeightTy c a)) :
+    Forces e (Soluble E K) ↔ HasPotential (asSys (val E e) (val K e)) le_rfl := by
+  simp only [Soluble, forces_ex, potential_iff, eval_wk, v0, val_var, get_vz]
+  rfl
+
+/-- At a greatest world, pull a potential back along state restriction. This
+works for arbitrary state and action presheaves, even if restriction merges states. -/
+theorem potential_from_top [OrderTop W] {C A : Obj W} {w v : W} (s : Sys C A w) (h : w ≤ v)
+    (sol : HasPotential s (le_top : w ≤ ⊤)) : HasPotential s h := by
+  obtain ⟨f, hf⟩ := sol
+  let g : Local C (bitsObj W) v := {
+    act := fun {z} _ x => f.act (v := ⊤) le_rfl (C.res (le_top : z ≤ ⊤) x)
+    nat := by
+      intro u z k l x
+      change f.act (v := ⊤) le_rfl (C.res le_top x) = f.act (v := ⊤) le_rfl (C.res le_top (C.res l x))
+      rw [C.comp] }
+  refine ⟨g, fun z k x i y hs => ?_⟩
+  simpa only [g, s.nat (h.trans k) le_top] using
+    hf ⊤ le_rfl _ _ _ (s.mono (h.trans k) le_top x i y hs)
+
+theorem soluble_res_iff (e : Env B G w) (E : Tm G (StepTy c a)) (K : Tm G (WeightTy c a)) (h : w ≤ v) :
+    Forces ((context B G).res h e) (Soluble E K) ↔ HasPotential (asSys (val E e) (val K e)) h := by
+  rw [soluble_iff]
+  unfold val; rw [← Mor.nat, ← Mor.nat]; rfl
+
+theorem top_valid_ss [OrderTop W] (B : Obj W) (c a : Ty) : Valid B (SS c a) := by
+  intro w
+  simp only [SS, forces_all, forces_imp]
+  intro v hv E z hz K u hu hnn
+  apply (soluble_iff ..).2
+  apply potential_from_top
+  by_contra hn
+  apply hnn ⊤ le_top
+  intro t ht hs
+  have htop := persists _ _ (le_top : t ≤ ⊤) hs
+  simp only [Obj.comp] at htop
+  exact hn ((soluble_res_iff ..).1 htop)
+
+theorem forces_iffTerm (e : Env B G w) (p q : Form G) :
+    Forces e (iffTerm p q) ↔ ∀ v (h : w ≤ v),
+      (Forces ((context B G).res h e) p ↔ Forces ((context B G).res h e) q) := by
+  simp only [iffTerm, forces_conj, forces_imp]
+  exact ⟨fun h v k => ⟨h.1 v k, h.2 v k⟩, fun h =>
+    ⟨fun v k => (h v k).1, fun v k => (h v k).2⟩⟩
+
+theorem represents_iff (e : Env B G w) (q : Form G) (c a : Ty) :
+    Forces e (Represents c a q) ↔ ∃ (E : (Edges (denote B c) (denote B a)).F w)
+      (K : (Costs (denote B c) (denote B a)).F w),
+      ∀ v (h : w ≤ v), (val q e).holds h ↔ HasPotential (asSys E K) h := by
+  simp only [Represents, forces_ex, forces_iffTerm, soluble_res_iff]
+  simp only [forces_res, eval_wk,
+    v1, v0, val_var, get_vz, get_vs]
+  rfl
+
+theorem solv_iff (B : Obj W) : Valid B SOLV ↔
+    ∀ w (p : Truth w), ∃ (c a : Ty) (E : (Edges (denote B c) (denote B a)).F w)
+      (K : (Costs (denote B c) (denote B a)).F w),
+      ∀ v (h : w ≤ v), p.holds h ↔ HasPotential (asSys E K) h := by
+  simp only [Valid, SOLV, forces_all, forces_someTy, represents_iff, v0, val_var, get_vz]
+  exact ⟨fun h w => h w w le_rfl, fun h _ v _ => h v⟩
+
+theorem chain_no_top_only_process {C A : Obj Bool} (s : Sys C A false) :
+    ¬ ∀ v (h : false ≤ v), true ≤ v ↔ HasPotential s h := by
+  intro he
+  have ht := (he true (by decide)).1 (le_refl true)
+  exact (by decide : ¬ true ≤ false) ((he false le_rfl).2 (potential_from_top s le_rfl ht))
+
+theorem chain_invalid_solv (B : Obj Bool) : ¬ Valid B SOLV := by
+  intro h
+  obtain ⟨_, _, E, K, he⟩ := (solv_iff B).1 h false (principal false true)
+  exact chain_no_top_only_process (asSys E K) he
+
+theorem not_derives_solv_of_ss : ¬ Derives (Set.range fun ca : Ty × Ty => SS ca.1 ca.2) [] SOLV := by
+  intro d
+  let B : Obj Bool := discrete Unit
+  exact chain_invalid_solv B (valid_of_derives d B (by
+    rintro _ ⟨⟨c, a⟩, rfl⟩; exact top_valid_ss B c a))
+
+/-- A table on the constant Boolean presheaf extends by restricting its two entries. -/
+def tabulate {Y : Obj W} (f : Bool → Y.F w) : Local (bitsObj W) Y w where
+  act h x := Y.res h (f x.down)
+  nat h k x := Y.comp h k (f x.down)
+
+def edgeTruth {w : W} (x i y : Bool) (U V : Truth w) : Truth w where
+  holds h := x = false ∧ y = true ∧ (if i then V else U).holds h
+  mono h k t := ⟨t.1, t.2.1, (if i then V else U).mono h k t.2.2⟩
+
+def gateEdges (U V : Truth w) : (Edges (bitsObj W) (bitsObj W)).F w :=
+  tabulate fun x => tabulate fun i => tabulate fun y => edgeTruth x i y U V
+
+def gateCost (w : W) : (Costs (bitsObj W) (bitsObj W)).F w :=
+  tabulate fun _ => tabulate fun i => ULift.up i
+
+def gated (U V : Truth w) : Sys (bitsObj W) (bitsObj W) w := asSys (gateEdges U V) (gateCost w)
+
+theorem gate_step {w v : W} (U V : Truth w) (h : w ≤ v) (x i y : ULift.{u} Bool) :
+    (gated U V).step h x i y ↔ x.down = false ∧ y.down = true ∧
+      (if i.down then V else U).holds h := Iff.rfl
+
+theorem gate_weight {w v : W} (U V : Truth w) (h : w ≤ v) (x i : ULift.{u} Bool) :
+    (gated U V).wt h x i = i.down := rfl
+
+/-- Two potential constraints on the same pair. A constant parity difference must
+avoid either all weight-false edges or all weight-true edges in the future cone. -/
+theorem gated_soluble_iff {w v : W} (U V : Truth w) (h : w ≤ v) :
+    HasPotential (gated U V) h ↔ neverAt U h ∨ neverAt V h := by
+  constructor
+  · rintro ⟨f, hf⟩
+    have fixed (b : Bool) {z} (k : v ≤ z) :
+        (f.act k (ULift.up b)).down = (f.act le_rfl (ULift.up b)).down :=
+      congrArg ULift.down (f.nat le_rfl k (ULift.up b)).symm
+    by_cases same : (f.act le_rfl (ULift.up true)).down = (f.act le_rfl (ULift.up false)).down
+    · right; intro z k hv
+      have he := hf z k ⟨false⟩ ⟨true⟩ ⟨true⟩ ((gate_step ..).2 ⟨rfl, rfl, hv⟩)
+      simp only [gate_weight, Bool.xor_true, fixed, same, Bool.eq_not_self] at he
+    · left; intro z k hu
+      have he := hf z k ⟨false⟩ ⟨false⟩ ⟨true⟩ ((gate_step ..).2 ⟨rfl, rfl, hu⟩)
+      exact same (by simpa only [gate_weight, Bool.xor_false, fixed] using he)
+  · rintro (hu | hv)
+    · refine ⟨tabulate (Y := bitsObj W) (w := v) ULift.up, ?_⟩
+      rintro z k ⟨x⟩ ⟨i⟩ ⟨y⟩ hs
+      obtain ⟨rfl, rfl, ht⟩ := (gate_step ..).1 hs
+      cases i
+      · exact (hu z k ht).elim
+      · rfl
+    · refine ⟨tabulate (Y := bitsObj W) (w := v) (fun _ => ULift.up false), ?_⟩
+      rintro z k x ⟨i⟩ y hs
+      have ht := ((gate_step ..).1 hs).2.2
+      cases i
+      · rfl
+      · exact (hv z k ht).elim
+
+theorem fork_le_iff (x y : ForkWorld) :
+    x ≤ y ↔ y = x ∨ x = SymmetryLadderLogic.Fork.root := Iff.rfl
+
+def leafGate (w : ForkWorld) (L R : Prop) : Truth w where
+  holds {v} _ := (v = .left ∧ L) ∨ (v = .right ∧ R)
+  mono := by
+    intro v z h k hp
+    rcases hp with ⟨rfl, hl⟩ | ⟨rfl, hr⟩
+    · exact Or.inl ⟨(fork_le_iff ..).1 k |>.resolve_right (by decide), hl⟩
+    · exact Or.inr ⟨(fork_le_iff ..).1 k |>.resolve_right (by decide), hr⟩
+
+theorem never_leafGate (w : ForkWorld) (L R : Prop) {v} (h : w ≤ v) :
+    neverAt (leafGate w L R) h ↔
+    ¬ (v ≤ SymmetryLadderLogic.Fork.left ∧ L) ∧ ¬ (v ≤ SymmetryLadderLogic.Fork.right ∧ R) := by
+  constructor
+  · intro hn
+    exact ⟨fun ⟨k, hl⟩ => hn _ k (Or.inl ⟨rfl, hl⟩), fun ⟨k, hr⟩ => hn _ k (Or.inr ⟨rfl, hr⟩)⟩
+  · rintro ⟨hl, hr⟩ z k (⟨rfl, l⟩ | ⟨rfl, r⟩)
+    · exact hl ⟨k, l⟩
+    · exact hr ⟨k, r⟩
+
+/-- All five upsets at the fork root, and every truth at either leaf, are a
+union of two pseudocomplements. The two gated parity constraints realize it. -/
+theorem fork_two_gates (w : ForkWorld) (p : Truth w) :
+    ∃ U V : Truth w, ∀ z (h : w ≤ z), p.holds h ↔ neverAt U h ∨ neverAt V h := by
+  classical
+  by_cases root : ∃ h : w ≤ SymmetryLadderLogic.Fork.root, p.holds h
+  · obtain ⟨h, hp⟩ := root
+    refine ⟨leafGate w False False, leafGate w False False, fun z k => ?_⟩
+    have all := p.mono h (SymmetryLadderLogic.fork_le_root z) hp
+    simp [all, never_leafGate]
+  · let L := ∃ h : w ≤ SymmetryLadderLogic.Fork.left, p.holds h
+    let R := ∃ h : w ≤ SymmetryLadderLogic.Fork.right, p.holds h
+    refine ⟨leafGate w True (¬R), leafGate w (¬L) True, fun z h => ?_⟩
+    simp only [never_leafGate, fork_le_iff]
+    cases z with
+    | root => simp; exact fun hp => root ⟨h, hp⟩
+    | left =>
+      have he : p.holds h ↔ L := ⟨fun hp => ⟨h, hp⟩, fun ⟨_, hp⟩ => hp⟩
+      simp [he]
+    | right =>
+      have he : p.holds h ↔ R := ⟨fun hp => ⟨h, hp⟩, fun ⟨_, hp⟩ => hp⟩
+      simp [he]
+
+theorem fork_valid_solv (B : Obj ForkWorld) : Valid B SOLV := by
+  apply (solv_iff B).2; intro w p
+  obtain ⟨U, V, hp⟩ := fork_two_gates w p
+  exact ⟨.bool, .bool, gateEdges U V, gateCost w, fun v h => (hp v h).trans (gated_soluble_iff U V h).symm⟩
+
+theorem fork_root_not_dne (B : Obj ForkWorld) :
+    ¬ Forces (emptyEnv B (.root : SymmetryLadderLogic.Fork)) DNE := by
+  let w : ForkWorld := SymmetryLadderLogic.Fork.root
+  let p := leafGate w True True
+  intro hd
+  change ∀ v (_ : w ≤ v) (q : Truth v), ∀ z (k : v ≤ z),
+    (∀ t (j : z ≤ t), ¬ neverAt q (k.trans j)) → q.holds k at hd
+  have hr := hd w le_rfl p w le_rfl (by
+    intro z j; rw [never_leafGate]
+    cases z <;> simp [fork_le_iff])
+  exact (by simp [p, w, leafGate] at hr)
+
+theorem not_derives_wem_of_solv : ¬ Derives {SOLV} [] WEM := by
+  intro d
+  let B : Obj ForkWorld := discrete Unit
+  exact fork_root_not_wem B (valid_of_derives d B (by rintro _ rfl; exact fork_valid_solv B) _)
+
+theorem not_derives_dne_of_solv : ¬ Derives {SOLV} [] DNE := by
+  intro d
+  let B : Obj ForkWorld := discrete Unit
+  exact fork_root_not_dne B (valid_of_derives d B (by rintro _ rfl; exact fork_valid_solv B) _)
+
+end SymmetryLadderLogic.HOL

@@ -1,0 +1,110 @@
+'SymmetryLadderI.LengthFaithful.stepAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.mem_stepAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.stepHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.stepHom_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.iterZeroGap_eq_multDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.starStepHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.starStepHom_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.reverseChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.reverse_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.reverse_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.domain_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.iterate_leftInvOn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.iterate_bijOn_stateDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.iterate_invOn_stateDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.reverse_iterZeroGap_eq_stateDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.finrank_step_eq_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.equal_step_iff_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.ampDamp_power_inverse_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.faithful_first_step_not_star_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.pinchRot_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.stairChannel_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.stairChannel_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.stairChannel_equal_step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.exists_equal_of_changes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.scalarFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.scalarFiber_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.eq_of_product_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.ordinary_projections_insufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_product_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.scalarStarFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.scalarStarFiber_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_forget_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.scalarStarFiber_toSubalgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.fst_map_toSubalgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_star_product_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.restrictHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.keeps_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.restrict_prod_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.comap_subtype_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_comap_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.exists_product_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_starSubalgebra_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_matrix_star_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.exists_equal_star_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.multDomain_stable_from_twice_pred' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.iterZeroGap_stable_from_twice_pred' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.exists_bistochastic_exact_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.bistochastic_stopping_bound_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.faithful_stopping_bound_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.finrank_inf_ker_lt_of_map_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_le_image_add_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_comap_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.exists_algebra_product_chains' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.diagonalActions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.exists_injective_diagonalKernel_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.finrank_ker_diagonalActions_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.ker_diagonalActions_eq_bot_of_isCompl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.twice_changes_subalgebra_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.changes_matrix_subalgebra_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.iterZeroGap_stable_from_algebra_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.stabilizationStep_le_algebra_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.preserving_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.exists_killing_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.stepAlgebra_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.stepAlgebra_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.exists_intermediate_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.bot_lt_step_of_leftKill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.saturated_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.iterZeroGap_stable_from_algebra_length_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.stabilizationStep_le_algebra_length_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.LengthFaithful.stabilizationStep_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.LengthFaithful.stabilizationStep_four_between_six_eleven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
