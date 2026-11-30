@@ -3511,6 +3511,16 @@
       "base": "periphery",
       "note": "LinearInternalModel (Mathlib side): finite-dimensional linear signal generators carry excited, observed eigenvalues (row MP4 lin, 03)"
     },
+    "regulation-under-every-coupling-forces-the-exosystem-into-the-controller": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "RobustInternalModel (Mathlib side): regulation under every coupling of the exosystem forces it into the controller (row MP9, 03)"
+    },
+    "a-nonresonant-loop-regulates-every-coupling-exactly-when-its-controller-carries-the-model": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "RobustInternalModel (Mathlib side): a nonresonant loop regulates every coupling exactly when its controller carries the internal model (row MP9, 03)"
+    },
     "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step": {
       "region": "method",
       "base": "periphery",
@@ -6083,6 +6093,11 @@
       "base": "periphery",
       "note": "The cone over a disc: dual-closed, bounded states, not finitely generated, with an explicit pair of effects that has no joint table."
     },
+    "LayerJoins.QuantumCone": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For a finite index type, a real-linear equivalence carries the quantum positive semidefinite cone and trace unit onto the cone and unit of a finite classical model exactly where the index type has at most one element."
+    },
     "GenerativeViability": {
       "region": "knowing",
       "base": "periphery",
@@ -6557,7 +6572,7 @@
     "Becoming.StrideTube": {
       "region": "map",
       "base": "general",
-      "note": "path closings along the iterates of a held macro step exist exactly when the fine courses stay in a reading tube around the orbit and every state within that radius of the orbit meets the guard; neither condition mentions the stride, so closability in this class is the same at every stride; on SwitchedDrainWitness, for the held fine step swapQ no unit-stride lax simulation closes (LaxSim.UnitCertifiesAt) while stride two certifies (row CL3)"
+      "note": "path closings along the iterates of a held macro step exist exactly when the fine courses stay in a reading tube around the orbit and every state within that radius of the orbit meets the guard; neither condition mentions the stride, so closability in this class is the same at every stride; on SwitchedDrainWitness, for the held fine step swapQ no unit-stride lax simulation closes (LaxSim.UnitCertifiesAt) while stride two certifies (row CL3); when every reached state has a step, a unit lax closing onto a deterministic step exists exactly when a cross-restart bound with a monotone absorbing gain and the orbit margin hold; on PhaseWitness stride two closes onto a held coarse macro, no unit step whose second iterate agrees with it at the start's reading gives a unit lax closing, and the process closes at unit stride onto a floor (row CL4)"
     },
     "Becoming.LaxCoarsening": {
       "region": "map",
@@ -6637,7 +6652,12 @@
     "LinearInternalModel": {
       "region": "knowing",
       "base": "periphery",
-      "note": "Over a field, matching every output transfers controller-start annihilators to the exosystem start when its excited span is observable, and failure of observability gives a shift witness (row MP4 lin, 03)"
+      "note": "Over a field, matching every output transfers controller-start annihilators to the exosystem start when its excited span is observable, and failure of observability gives a finite-dimensional generating controller for which the transfer fails, the shift restricted to the span of the output sequence's shifts (rows MP4 lin and MP8, 03)"
+    },
+    "RobustInternalModel": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Over a field, in discrete time: where plant and exosystem are nonresonant, regulation under every coupling of the exosystem into the error forces the exosystem into the controller; where the loop is nonresonant, regulation under every coupling holds exactly when the controller carries the internal model (row MP9, 03)"
     },
     "Representation.PerronPrimitive": {
       "region": "method",
@@ -6683,6 +6703,16 @@
       "region": "knowing",
       "base": "periphery",
       "note": "KolmogorovHalting shows that definedness of a Mathlib code on its own number is not computable and that a length-first universal code diverges on a named word (row MP6 halt, 03)"
+    },
+    "Becoming.TurnsBothWays": {
+      "region": "map",
+      "base": "general",
+      "note": "strict reversal on a finite band and fall-then-rise turn witnesses (WDL)"
+    },
+    "Becoming.PerfectStopping": {
+      "region": "collective",
+      "base": "general",
+      "note": "a perfect profile for position in the two-drawer, two-step Stopping world (WDL)"
     }
   }
 }

@@ -1,0 +1,9 @@
+{"name": "Becoming.TurnsBothWays.FallThenRise.names_levels", "uses": ["Becoming.RunTurns.turns_where_order_breaks"]}
+{"name": "Becoming.TurnsBothWays.FallThenRise.regime_overcompensates", "uses": ["Becoming.TurnsBothWays.FallThenRise.names_levels"]}
+{"name": "Becoming.TurnsBothWays.StrictReversal.alternates", "uses": ["Becoming.TurnsBothWays.StrictReversal.involution"]}
+{"name": "Becoming.TurnsBothWays.StrictReversal.crosses_fixed", "uses": []}
+{"name": "Becoming.TurnsBothWays.StrictReversal.fixed_unique", "uses": []}
+{"name": "Becoming.TurnsBothWays.StrictReversal.involution", "uses": ["Becoming.TurnsBothWays.StrictReversal.reflection", "Becoming.add_right_cancel"]}
+{"name": "Becoming.TurnsBothWays.StrictReversal.orbit_even_odd", "uses": ["Becoming.Law.orbit_mul", "Becoming.TurnsBothWays.StrictReversal.involution"]}
+{"name": "Becoming.TurnsBothWays.StrictReversal.reflection", "uses": ["Becoming.le_dest"]}
+{"name": "Becoming.TurnsBothWays.StrictReversal.three_levels", "uses": ["Becoming.CoreHelpers.sub_lt_sub_of_lt", "Becoming.TurnsBothWays.StrictReversal.orbit_even_odd"]}

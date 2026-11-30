@@ -11,63 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 6 of 9
 
-<a id="module-49008c540b87"></a>
-
-<details>
-<summary>OplaxHistory.lean — 38 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean`
-
-Imports: `Becoming.Viability`, `Becoming.Laws`, `Becoming.CoreHelpers`, `Becoming.GrammarLaws`, `Becoming.RelSpan`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Becoming.OplaxHistory.flatSpanToTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L87) | 87 |
-| [Becoming.OplaxHistory.traceToFlatSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L100) | 100 |
-| [Becoming.OplaxHistory.trace_equiv_flatChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L117) | 117 |
-| [Becoming.OplaxHistory.ProcessStepWitness.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L132) | 132 |
-| [Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L163) | 163 |
-| [Becoming.OplaxHistory.C2CoupledAlignmentWitness.uInPhase_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L197) | 197 |
-| [Becoming.OplaxHistory.C2CoupledAlignmentWitness.uAntiPhase_not_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L206) | 206 |
-| [Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L214) | 214 |
-| [Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2_coupled_no_macro_soundness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L218) | 218 |
-| [Becoming.OplaxHistory.coprod_strong_vs_time_oplax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L274) | 274 |
-| [Becoming.OplaxHistory.sumPreserving_empty_isEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L365) | 365 |
-| [Becoming.OplaxHistory.prodUnitToF_natural](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L379) | 379 |
-| [Becoming.OplaxHistory.prodUnitToF_isBijective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L480) | 480 |
-| [Becoming.OplaxHistory.sumPreserving_finPres_chi_bijective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L494) | 494 |
-| [Becoming.OplaxHistory.inhabitedOptionFunctor_chi_not_surjective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L577) | 577 |
-| [Becoming.OplaxHistory.guarded_interchange_upgrades_iff_bc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L599) | 599 |
-| [Becoming.OplaxHistory.span_step_grammar_lumping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L613) | 613 |
-
-Definitions and types:
-
-- `structure` [Becoming.OplaxHistory.ProcessStepWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L56) (L56)
-- `def` [Becoming.OplaxHistory.processStepSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L63) (L63)
-- `def` [Becoming.OplaxHistory.constFlatSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L70) (L70)
-- `def` [Becoming.OplaxHistory.chiConstFlat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L75) (L75)
-- `def` [Becoming.OplaxHistory.FiberViabilitySplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L157) (L157)
-- `def` [Becoming.OplaxHistory.C2CoupledAlignmentWitness.CoupledState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L179) (L179)
-- `def` [Becoming.OplaxHistory.C2CoupledAlignmentWitness.stepFn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L181) (L181)
-- `def` [Becoming.OplaxHistory.C2CoupledAlignmentWitness.proc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L184) (L184)
-- `def` [Becoming.OplaxHistory.C2CoupledAlignmentWitness.guardS](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L187) (L187)
-- `def` [Becoming.OplaxHistory.C2CoupledAlignmentWitness.c2ProjMicro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L191) (L191)
-- `def` [Becoming.OplaxHistory.C2CoupledAlignmentWitness.uInPhase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L194) (L194)
-- `def` [Becoming.OplaxHistory.C2CoupledAlignmentWitness.uAntiPhase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L195) (L195)
-- `def` [Becoming.OplaxHistory.coprodSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L228) (L228)
-- `def` [Becoming.OplaxHistory.coprod_pullback_iso](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L236) (L236)
-- `structure` [Becoming.OplaxHistory.SumPreservingFunctor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L263) (L263)
-- `inductive` [Becoming.OplaxHistory.FinPres](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L358) (L358)
-- `def` [Becoming.OplaxHistory.prodUnitToF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L375) (L375)
-- `def` [Becoming.OplaxHistory.prodUnitBijOfFinPres](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L385) (L385)
-- `def` [Becoming.OplaxHistory.inhabitedOptionFunctor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L548) (L548)
-- `def` [Becoming.OplaxHistory.inhabitedOptionLeftSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L565) (L565)
-- `def` [Becoming.OplaxHistory.inhabitedOptionRightSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean#L570) (L570)
-
-</details>
-
 <a id="module-c12f1296448e"></a>
 
 <details>
@@ -1730,7 +1673,7 @@ Definitions and types:
 <a id="module-8ba3a2c8db2a"></a>
 
 <details>
-<summary>PairForgiveness.lean — 44 explicit declarations</summary>
+<summary>PairForgiveness.lean — 46 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/wisdom-domains-2026-11-29/lanes/WD5/RESULT.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -1740,53 +1683,55 @@ Imports: `Becoming.PairSelection`, `Becoming.ConditionalWeights`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.PairForgiveness.dd_return_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L40) | 40 |
-| [Becoming.PairForgiveness.clean_pardons_restore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L43) | 43 |
-| [Becoming.PairForgiveness.answering_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L48) | 48 |
-| [Becoming.PairForgiveness.strict_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L54) | 54 |
-| [Becoming.PairForgiveness.clean_strict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L60) | 60 |
-| [Becoming.PairForgiveness.round_whole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L96) | 96 |
-| [Becoming.PairForgiveness.whole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L103) | 103 |
-| [Becoming.PairForgiveness.round_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L110) | 110 |
-| [Becoming.PairForgiveness.endpoint_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L136) | 136 |
-| [Becoming.PairForgiveness.one_round](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L149) | 149 |
-| [Becoming.PairForgiveness.endpoint_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L158) | 158 |
-| [Becoming.PairForgiveness.miss_return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L180) | 180 |
-| [Becoming.PairForgiveness.strict_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L221) | 221 |
-| [Becoming.PairForgiveness.zero_pardon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L252) | 252 |
-| [Becoming.PairForgiveness.zero_pardon_answering](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L261) | 261 |
-| [Becoming.PairForgiveness.zero_pardon_trap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L267) | 267 |
-| [Becoming.PairForgiveness.zero_clean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L272) | 272 |
-| [Becoming.PairForgiveness.coupled_trap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L282) | 282 |
-| [Becoming.PairForgiveness.coupled_marginals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L289) | 289 |
-| [Becoming.PairForgiveness.all_error_misses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L293) | 293 |
-| [Becoming.PairForgiveness.frozen_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L299) | 299 |
+| [Becoming.PairForgiveness.dd_return_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L41) | 41 |
+| [Becoming.PairForgiveness.clean_pardons_restore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L44) | 44 |
+| [Becoming.PairForgiveness.answering_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L49) | 49 |
+| [Becoming.PairForgiveness.strict_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L55) | 55 |
+| [Becoming.PairForgiveness.clean_strict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L61) | 61 |
+| [Becoming.PairForgiveness.round_whole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L97) | 97 |
+| [Becoming.PairForgiveness.whole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L104) | 104 |
+| [Becoming.PairForgiveness.round_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L111) | 111 |
+| [Becoming.PairForgiveness.endpoint_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L137) | 137 |
+| [Becoming.PairForgiveness.one_round](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L150) | 150 |
+| [Becoming.PairForgiveness.endpoint_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L159) | 159 |
+| [Becoming.PairForgiveness.restoring_weight_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L180) | 180 |
+| [Becoming.PairForgiveness.endpoint_floor_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L191) | 191 |
+| [Becoming.PairForgiveness.miss_return](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L206) | 206 |
+| [Becoming.PairForgiveness.strict_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L247) | 247 |
+| [Becoming.PairForgiveness.zero_pardon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L278) | 278 |
+| [Becoming.PairForgiveness.zero_pardon_answering](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L287) | 287 |
+| [Becoming.PairForgiveness.zero_pardon_trap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L293) | 293 |
+| [Becoming.PairForgiveness.zero_clean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L298) | 298 |
+| [Becoming.PairForgiveness.coupled_trap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L308) | 308 |
+| [Becoming.PairForgiveness.coupled_marginals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L315) | 315 |
+| [Becoming.PairForgiveness.all_error_misses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L319) | 319 |
+| [Becoming.PairForgiveness.frozen_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L325) | 325 |
 
 Definitions and types:
 
-- `abbrev` [Becoming.PairForgiveness.Actions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L32) (L32)
-- `abbrev` [Becoming.PairForgiveness.Round](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L33) (L33)
-- `def` [Becoming.PairForgiveness.CC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L34) (L34)
-- `def` [Becoming.PairForgiveness.DD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L35) (L35)
-- `def` [Becoming.PairForgiveness.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L37) (L37)
-- `def` [Becoming.PairForgiveness.lastActions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L45) (L45)
-- `def` [Becoming.PairForgiveness.tapes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L65) (L65)
-- `def` [Becoming.PairForgiveness.tapeWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L67) (L67)
-- `def` [Becoming.PairForgiveness.roundWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L68) (L68)
-- `abbrev` [Becoming.PairForgiveness.rounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L69) (L69)
-- `abbrev` [Becoming.PairForgiveness.paths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L70) (L70)
-- `def` [Becoming.PairForgiveness.B](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L72) (L72)
-- `def` [Becoming.PairForgiveness.U](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L73) (L73)
-- `def` [Becoming.PairForgiveness.H](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L74) (L74)
-- `def` [Becoming.PairForgiveness.finish](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L77) (L77)
-- `def` [Becoming.PairForgiveness.avoids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L82) (L82)
-- `def` [Becoming.PairForgiveness.count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L88) (L88)
-- `def` [Becoming.PairForgiveness.W](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L91) (L91)
-- `def` [Becoming.PairForgiveness.C](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L92) (L92)
-- `def` [Becoming.PairForgiveness.A](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L94) (L94)
-- `def` [Becoming.PairForgiveness.ready](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L107) (L107)
-- `def` [Becoming.PairForgiveness.clean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L108) (L108)
-- `def` [Becoming.PairForgiveness.missed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L178) (L178)
+- `abbrev` [Becoming.PairForgiveness.Actions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L33) (L33)
+- `abbrev` [Becoming.PairForgiveness.Round](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L34) (L34)
+- `def` [Becoming.PairForgiveness.CC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L35) (L35)
+- `def` [Becoming.PairForgiveness.DD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L36) (L36)
+- `def` [Becoming.PairForgiveness.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L38) (L38)
+- `def` [Becoming.PairForgiveness.lastActions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L46) (L46)
+- `def` [Becoming.PairForgiveness.tapes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L66) (L66)
+- `def` [Becoming.PairForgiveness.tapeWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L68) (L68)
+- `def` [Becoming.PairForgiveness.roundWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L69) (L69)
+- `abbrev` [Becoming.PairForgiveness.rounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L70) (L70)
+- `abbrev` [Becoming.PairForgiveness.paths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L71) (L71)
+- `def` [Becoming.PairForgiveness.B](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L73) (L73)
+- `def` [Becoming.PairForgiveness.U](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L74) (L74)
+- `def` [Becoming.PairForgiveness.H](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L75) (L75)
+- `def` [Becoming.PairForgiveness.finish](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L78) (L78)
+- `def` [Becoming.PairForgiveness.avoids](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L83) (L83)
+- `def` [Becoming.PairForgiveness.count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L89) (L89)
+- `def` [Becoming.PairForgiveness.W](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L92) (L92)
+- `def` [Becoming.PairForgiveness.C](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L93) (L93)
+- `def` [Becoming.PairForgiveness.A](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L95) (L95)
+- `def` [Becoming.PairForgiveness.ready](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L108) (L108)
+- `def` [Becoming.PairForgiveness.clean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L109) (L109)
+- `def` [Becoming.PairForgiveness.missed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PairForgiveness.lean#L204) (L204)
 
 </details>
 
@@ -2377,6 +2322,28 @@ Imports: `Becoming.Optimum`
 Definitions and types:
 
 - `def` [Becoming.Optimum.InTurn.changedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L133) (L133)
+
+</details>
+
+<a id="module-85bbc8b56508"></a>
+
+<details>
+<summary>PerfectStopping.lean — 3 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectStopping.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectStopping.lean`
+
+Imports: `Becoming.Optimum`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.PerfectStopping.keeps_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectStopping.lean#L23) | 23 |
+| [Becoming.PerfectStopping.profile_perfect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectStopping.lean#L29) | 29 |
+
+Definitions and types:
+
+- `def` [Becoming.PerfectStopping.profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectStopping.lean#L18) (L18)
 
 </details>
 

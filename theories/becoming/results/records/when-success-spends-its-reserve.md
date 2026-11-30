@@ -16,7 +16,7 @@
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 3. Both stocks balance on the course with unit refill. Under its release, refill and restart rules, if first depletion is at step n and initial capacity is M, the full starting state returns at every multiple of n + M. (`Becoming.Reversal.course_balances`, `Becoming.Reversal.cycle`)
    - *Shared laws, by Lean dependency:* closure and balance; its declarations reach the grammar.
-4. A monotone step fixing only 0 and H on the band settles by H steps. For the least start θ reaching H, the least downward and upward pushes are H − θ + 1 and θ. The downward push is smaller iff H + 1 < 2θ, the upward iff 2θ ≤ H. For θ > 1 a unit added at θ − 1 reaches the high end, while a unit added at zero returns to zero. (`Becoming.Reversal.two_rest_cost`)
+4. On the band 0 through H with H > 0, suppose the step is monotone and fixes exactly 0 and H. Let θ be the least start in the band that reaches H. From any start x in the band, at every time n ≥ H the state is 0 if x < θ and H otherwise. The least downward and upward pushes are H − θ + 1 and θ. The downward push is smaller iff H + 1 < 2θ, the upward iff 2θ ≤ H. For θ > 1 a unit added at θ − 1 reaches the high end, while a unit added at zero returns to zero. (`Becoming.Reversal.two_rest_cost`, `Becoming.Reversal.two_rest_stays`)
    - *Shared laws, by Lean dependency:* closure and balance; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
@@ -44,7 +44,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-The queued module scratch build checked 28 declarations, including 13 theorems, with an empty axiom report. Independent enumeration agrees on the two example paths, the three push orders and the exact fall condition on 640 constant-supply courses. The combined-tree core receipt `20261129T191502.046872Z` binds each cited module's source hash, with an empty authored axiom report.
+The queued module scratch build checked 28 declarations, including 13 theorems, with an empty axiom report. Independent enumeration agrees on the two example paths, the three push orders and the exact fall condition on 640 constant-supply courses. On the combined tree, core receipt 20261130T204237.477855Z passed on Lean 4.30.0-rc2 and bound the cited core source files with empty authored axiom reports.
 
 Canonical source: [Reversal.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean)
 
@@ -78,7 +78,7 @@ Read 物极必反 (“things at their extreme reverse”) here as a formation’
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [Reversal.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean) | `Becoming.Reversal.funded_turn`, `Becoming.Reversal.course_balances`, `Becoming.Reversal.drawing_accounts`, `Becoming.Reversal.paid_fall_iff`, `Becoming.Reversal.cycle`, `Becoming.Reversal.two_rest_cost`, `Becoming.Reversal.frozen_run`, `Becoming.Reversal.rises_until_empty`, `Becoming.Reversal.matching_inflow`, `Becoming.Reversal.empty_absorbs`, `Becoming.Reversal.refilled_absorbs`, `Becoming.Reversal.uncleared_restart`, `Becoming.Reversal.three_orders` |
+| proof | [Reversal.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean) | `Becoming.Reversal.funded_turn`, `Becoming.Reversal.course_balances`, `Becoming.Reversal.drawing_accounts`, `Becoming.Reversal.paid_fall_iff`, `Becoming.Reversal.cycle`, `Becoming.Reversal.two_rest_cost`, `Becoming.Reversal.frozen_run`, `Becoming.Reversal.rises_until_empty`, `Becoming.Reversal.matching_inflow`, `Becoming.Reversal.empty_absorbs`, `Becoming.Reversal.refilled_absorbs`, `Becoming.Reversal.uncleared_restart`, `Becoming.Reversal.three_orders`, `Becoming.Reversal.two_rest_stays` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `Becoming.Reversal.funded_turn`, `Becoming.Reversal.paid_fall_iff`, `Becoming.Reversal.course_balances`, `Becoming.Reversal.cycle`, `Becoming.Reversal.two_rest_cost`
@@ -88,7 +88,9 @@ Aliases: `Becoming.Reversal.funded_turn`, `Becoming.Reversal.paid_fall_iff`, `Be
 
 - draft; status set to recorded-checked with the core receipt at landing
 - 30 November 2026 (train TR-30N, row WD's install step 2): installed from lanes/WD3/record-draft.json; status recorded-checked; proofs bound to core receipt 20261129T191502.046872Z. AI-written.
+- 1 December 2026, row WDL. The basin conclusion now covers every time from H onward.
+- 1 December 2026, WDL reader revision. Defined the basin threshold before using it to identify the permanent endpoint in both languages.
 
 </details>
 
-Documentary review UTC: `2026-11-29T19:25:39+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T20:46:40+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

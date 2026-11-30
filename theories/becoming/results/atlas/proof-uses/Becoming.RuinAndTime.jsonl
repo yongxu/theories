@@ -1,7 +1,11 @@
+{"name": "Becoming.RuinAndTime.above_holding", "uses": ["Becoming.RuinAndTime.holding_weight", "Becoming.Typicality.weight_pow"]}
 {"name": "Becoming.RuinAndTime.above_start_rises", "uses": []}
 {"name": "Becoming.RuinAndTime.adaptive_total", "uses": ["Becoming.Typicality.courses.eq_2", "Becoming.Typicality.total_extend", "Becoming.add_mul_split", "Becoming.add_sub_of_le", "Becoming.total_congr", "Becoming.total_mul"]}
 {"name": "Becoming.RuinAndTime.allIn", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.RuinAndTime.allIn_indicator", "Becoming.Typicality.total_weight", "Becoming.total_congr"]}
 {"name": "Becoming.RuinAndTime.allIn_indicator", "uses": []}
+{"name": "Becoming.RuinAndTime.all_above_holding_iff", "uses": ["Becoming.RuinAndTime.above_holding", "Becoming.RuinAndTime.all_down_below", "Becoming.Typicality.mem_courses_iff"]}
+{"name": "Becoming.RuinAndTime.all_down_below", "uses": ["Becoming.GrammarLaws.length_replicate", "Becoming.RuinAndTime.all_down_weight", "Becoming.Typicality.mem_courses_iff"]}
+{"name": "Becoming.RuinAndTime.all_down_weight", "uses": []}
 {"name": "Becoming.RuinAndTime.base_pos", "uses": ["Becoming.Propagation.pos_of_mul_pos"]}
 {"name": "Becoming.RuinAndTime.below_every_fraction", "uses": ["Becoming.Naturals.mul_pow_eq", "Becoming.Naturals.pow_add", "Becoming.Naturals.sub_add_cancel", "Becoming.ReadInTime.powers_eq_pow", "Becoming.RuinAndTime.bet_hedging", "Becoming.RuinAndTime.holding_weight", "Becoming.RuinAndTime.scale_block", "Becoming.RuinAndTime.scaled_holding_gap", "Becoming.RuinAndTime.scaled_weight", "Becoming.Typicality.mem_courses_iff", "Becoming.le_dest", "Becoming.mass_mono", "Becoming.mul_assoc_nat", "Becoming.mul_turn", "Becoming.powers_outgrow"]}
 {"name": "Becoming.RuinAndTime.bet_hedging", "uses": ["Becoming.FreeEnergyCounting.pow_succ_lt_pow_succ", "Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.RuinAndTime.mean", "Becoming.RuinAndTime.typical_order", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
@@ -21,7 +25,7 @@
 {"name": "Becoming.RuinAndTime.mean_max", "uses": ["Becoming.SupportGated.sub_pos_of_lt", "Becoming.add_mul_split", "Becoming.add_sub_of_le", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.RuinAndTime.mean_max_n", "uses": ["Becoming.FreeEnergyCounting.pow_succ_lt_pow_succ", "Becoming.RuinAndTime.mean", "Becoming.RuinAndTime.mean_max"]}
 {"name": "Becoming.RuinAndTime.mean_max_tie", "uses": ["Becoming.RuinAndTime.mean"]}
-{"name": "Becoming.RuinAndTime.no_uniform_floor", "uses": ["Becoming.ReadInTime.powers_eq_pow", "Becoming.powers_outgrow"]}
+{"name": "Becoming.RuinAndTime.no_uniform_floor", "uses": ["Becoming.ReadInTime.powers_eq_pow", "Becoming.RuinAndTime.all_down_weight", "Becoming.powers_outgrow"]}
 {"name": "Becoming.RuinAndTime.numeraire_attained", "uses": ["Becoming.RuinAndTime.allIn", "Becoming.RuinAndTime.allIn_indicator", "Becoming.RuinAndTime.kelly_numeraire", "Becoming.RuinAndTime.stakeWealth_const", "Becoming.mass_mono"]}
 {"name": "Becoming.RuinAndTime.numeraire_walls", "uses": []}
 {"name": "Becoming.RuinAndTime.reversed_gap", "uses": ["Becoming.Naturals.mul_pow_eq", "Becoming.Naturals.mul_right_comm", "Becoming.Propagation.pos_of_mul_pos", "Becoming.RuinAndTime.base_pos", "Becoming.RuinAndTime.beyond_gap", "Becoming.RuinAndTime.shifted_product", "Becoming.mul_assoc_nat"]}

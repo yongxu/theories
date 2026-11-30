@@ -1,0 +1,237 @@
+'SymmetryLadderI.ChainLength.one_sub_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.pinchRot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.pinchRot_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.pinchRot_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.pinch_eq_of_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.pinchRot_gap_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.pinchRot_adjoint_of_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.mem_iterZeroGap_pinchRot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.coordProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.coordProj_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.coordProj_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.vecMulVec_comm_coordProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.vecMulVec_not_comm_coordProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.conj_vecMulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.pow_conj_vecMulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.coordPinch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.coordPinch_iterZeroGap_succ_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stair_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.sum_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stair_mulVec_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stair_mulVec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stair_mulVec_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stair_mul_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairOrbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.IsBasisVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.IsStair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.isBasisVec_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.isBasisVec_stairOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.isStair_of_isBasisVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.isStair_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.isStair_stairOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairChannel_iterZeroGap_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairChannel_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stair_pullback_coordProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairChannel_comm_coordProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairChannel_mem_iff_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairChannel_finrank_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairChannel_diagonal_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairChannel_midpoint_iff_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.stairChannel_finrank_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairChannel_finrank_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairChannel_stable_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.exists_step_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.step_bound_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_step_between_four_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.fin_four_step_between_six_twelve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.mem_iterZeroGap_of_adjoint_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.iterZeroGap_succ_ne_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_add_le_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.step_add_finrank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.iterZeroGap_stable_from_finrank_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.leftKill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.mem_leftKill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.mul_mem_leftKill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.mem_leftKill_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.step_add_finrank_leftKill_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.card_le_finrank_leftKill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.step_add_card_lt_of_left_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.iterZeroGap_stable_from_finrank_sub_leftKill' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.step_add_card_lt_of_leftKill_ne_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.iterZeroGap_stable_from_card_of_left_ideal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.iterZeroGap_stable_from_card_of_leftKill_ne_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.leftKill_eq_bot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.leftKill_eq_bot_iff_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_leftKill_lt_of_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.card_lt_finrank_of_leftKill_ne_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.one_lt_finrank_of_leftKill_ne_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.id_three_leftKill_and_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.iterZeroGap_stable_from_pred_sq_of_leftKill_ne_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.iterZeroGap_stable_from_pred_sq_sub_one_of_leftKill_ne_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_stable_from_five_of_left_ideal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.step_add_card_lt_needs_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_stable_from_three_of_leftKill_ne_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_of_step_four_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_of_step_five_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.reindex_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.iterZeroGap_congr_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stableSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stabilizationStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.sq_sub_mem_stableSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stabilizationStep_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stabilizationStep_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.iterZeroGap_stable_from_stabilizationStep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.succ_le_stabilizationStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stabilizationStep_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stabilizationStep_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stabilizationStep_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stabilizationStep_four_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.sup_span_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.exists_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.restrictTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.mem_ker_restrictTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.restrictTo_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_ker_restrictTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.evalAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.exists_end_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.exists_nilpotent_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.restrLin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.restrLin_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.restrHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.restrHom_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.killIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.mem_killIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_killIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.killIn_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_range_restrHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.restrHom_range_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.plane_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.transposeSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.mem_transposeSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.transposeSubEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_transposeSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.dotL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_ker_dotL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.keeps_ker_dotL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_top_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.exists_plane_of_finrank_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.exists_left_ideal_of_finrank_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.mapsQuotientTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_mapsQuotientTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.mapsQuotientTo_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.centralizer_rank_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_scalar_sup_maps_of_ne_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_scalar_sup_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_inf_rank_one_centralizers_cases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_inf_rank_one_centralizers_eq_five_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_inf_rank_one_centralizers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.intertwines_kraus_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.intertwines_kraus_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.adjoint_eq_conj_of_intertwiner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.mem_one_iff_comm_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.mem_two_iff_comm_conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stairChannel_second_needs_intertwiner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.firstStepIntertwiners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.kraus_mem_firstStepIntertwiners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.krausSpan_le_firstStepIntertwiners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.exists_kraus_mulVec_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.exists_kraus_mulVec_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.exists_krausSpan_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_leftKill_ne_bot_of_finrank_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_stable_from_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_stable_from_three_of_finrank_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_of_step_four_needed_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_of_step_five_needed_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_step_five_iff_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stabilizationStep_three_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stabilizationStep_three_eq_four_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.twoRowChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.twoRowChannel_mem_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.twoRowChannel_finrank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.twoRowChannel_krausSpan_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.eq_centralizer_of_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_second_of_rank_one_commutant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.scalar_on_intertwiner_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.finrank_le_four_of_rank_two_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.exists_ne_zero_unit_pencil_of_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.exists_unit_pencil_of_completion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.rank_one_projection_of_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.rank_one_description_of_rank_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.exists_krausSpan_rank_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_first_step_rank_one_description' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_second_of_injective_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderI.ChainLength.fin_three_stable_from_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.ChainLength.stabilizationStep_three' depends on axioms: [propext, Classical.choice, Quot.sound]

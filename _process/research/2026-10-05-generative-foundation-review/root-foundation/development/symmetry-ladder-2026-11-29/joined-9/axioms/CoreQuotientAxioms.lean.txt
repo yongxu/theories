@@ -1,0 +1,10 @@
+/-!
+# Which axioms two core lemmas depend on (evidence for the head of `ParityModel.lean`)
+
+*AI-written, 1 December 2026, by board row OE2.* `ParityModel.lean` says that Lean's own proof
+that different classes of a quotient come from unrelated points, `Quotient.exact`, depends on
+`propext`, and that core's `funext` depends on `Quot.sound` alone. This file prints both. It
+declares nothing.
+-/
+#print axioms Quotient.exact
+#print axioms funext

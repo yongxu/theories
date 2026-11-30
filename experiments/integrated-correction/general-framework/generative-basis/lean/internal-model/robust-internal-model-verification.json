@@ -1,0 +1,646 @@
+{
+  "status": "passed",
+  "utc": "20261130T205155.384316Z",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
+  "architecture_layer": "bridges-domain",
+  "package": "BecomingBridges",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-checks/20261130T205155.384316Z",
+  "bridge_module": "RobustInternalModel",
+  "compile_order": [
+    "LinearInternalModel",
+    "RobustInternalModel"
+  ],
+  "source_paths": {
+    "LinearInternalModel": "internal-model/LinearInternalModel.lean",
+    "RobustInternalModel": "internal-model/RobustInternalModel.lean"
+  },
+  "source_sha256": {
+    "LinearInternalModel": "613860a19fa87ec6544032309be75207f9f33aba8568982bc7bc88d8e3c45d1a",
+    "RobustInternalModel": "7f26a9764e9425f6509bcc205a13f7ee154976969da3a05446cc81de6adbb25d"
+  },
+  "checker_sha256": {
+    "check_robust_internal_model.py": "525685bb0993071765f664d3b118946a1d465035e0ea0390b0462b6116d397ba",
+    "module_checker.py": "85f995cd09e86d40f1c53f81d57b16a996c51bc772e92076bae5f771ae03a9d6",
+    "check_becoming.py": "2bffb0b99ebadd0177b2c633d2c53d0225d6bb32bb1dcba2c46ad1f092a4d4ca",
+    "check.py": "bdff7c92075d1b9598e0801763547bd2a4128c826ede89f8a9653a1c51c782cb"
+  },
+  "runner_sha256": "f9615eb8e60325b65e1f0b387e97a1ac9d91634621c2ffff852bcfca9dd77f54",
+  "source_commit": {
+    "main": "cb59f7685236c74b4880f7c3d940cecdc6c207d2",
+    "copied": [
+      "LinearInternalModel.lean",
+      "RobustInternalModel.lean",
+      "check_becoming.py",
+      "check_robust_internal_model.py"
+    ]
+  },
+  "scope": "Over a field, in discrete time, fix a loop with plant maps A on P, B from U to P and C from P to Y, controller maps F on V, G from Y to V and K from V to U, and an exosystem step S on W entering the plant through a linear coupling E and the error through a linear coupling D. A regulated course for (E, D) is a pair of linear maps pi from W to P and sigma from W to V with pi S = A pi + B K sigma + E, sigma S = F sigma + G (C pi + D) and C pi + D = 0. On it sigma S = F sigma, so the controller generates the signal K sigma from each sigma w, and along the course both loop updates hold with zero error at every natural time. The regulated pairs form a submodule, so regulation on a spanning set is regulation of every pair, and regulation of (E0, D) for every D at one fixed E0 gives regulation of (0, D) for every D. Over the reals with W = Fin n -> R and Y = Fin r -> R, regulation of (E0, M) for every matrix M in a nonempty open set at one fixed E0 gives the same, with no topology required on P, U or V. A step T is nonresonant with S when some polynomial a has a(T) = 0 and some u makes u a evaluated at S the identity; coprime annihilators give it, in finite dimension coprime minimal polynomials, and it makes every linear map carrying S to T on an S-invariant subspace vanish there. With A nonresonant with S, on one regulated course for (0, D) pi and D vanish on every S-invariant subspace of the kernel of sigma, and one linear map H from V to Y has H sigma = D on every regulated course for (0, D) for every D. If moreover every (0, D) is regulated, every D has a sigma with sigma S = F sigma and kernel inside the kernel of D; with Y nontrivial every polynomial killing F kills S, and for finite-dimensional V the minimal polynomial of S divides that of F. For every eigenvector of S at mu, Y embeds injectively in the eigenspace of F at mu, so mu is an eigenvalue of F when Y is nontrivial, and for finite-dimensional V the finrank of Y is at most that of the eigenspace. For r linearly independent vectors of Y and a scalar readout observing the span M of the S^t w, an injective linear map from Fin r -> M to V carries S in each coordinate to F; a finite-dimensional M always has such a readout on W, so the copies follow with no readout supplied. If C is onto, regulation of every (E, D0) for one D0 gives regulation of every pair, with no nonresonance used. Scalar examples over any field show that a plant not nonresonant with S can regulate every (0, D) while a controller annihilator fails on S and the controller lacks the eigenvalue of S, and that without C onto every (E, 0) can be regulated while (0, 1) is not. On P x V the loop is one step (x, c) -> (A x + B K c, F c + G C x) forced by w -> (E w, G D w), and an invariant course of it is exactly a pair meeting the two update equations. For any steps, polynomial q and map Z some X has X S - T X = Z q(S) - q(T) Z, and nonresonance of T with S gives exactly one solution of X S = T X + N for every N. A regulated course read along S^t w is a run with zero error, runs exist from every start and initial state, and a run minus an invariant course is the unforced step to the power t applied to their initial difference. If a kills the loop step and u a evaluated at S is the identity, (E, D) is regulated exactly when this same a at the shift on sequences in Y kills the error of every run from every start. The controller carries the internal model when sigma S = F sigma + G N forces N = 0; if the loop step is nonresonant with S, regulation of every pair holds exactly when the controller carries it, so such a controller regulates every pair with every plant and controller output map whose loop is nonresonant. Carrying the model, with no nonresonance premise, transfers every controller annihilator to S when Y is nontrivial, gives minimal-polynomial divisibility for finite-dimensional V, makes G injective when W is nontrivial, and rules out nonresonance of F with S when W and Y are nontrivial. Iterating the controller equation gives sigma S^n = F^n sigma plus the transported inputs; a monic annihilator b of S of degree d and a readout theta with theta b(F) = 0, zero taps before d - 1 and, if d is positive, identity tap at d - 1 make the controller carry the model. For positive d the companion controller of b on Fin d -> Y with input at the last entry passes this test, and for any basis of Y its step is linearly equivalent to one scalar companion step of b per basis vector. The property pulls back along a map carrying F and G to a controller that has it. Over any field with S = 1, the scalar integrator A = 0, B = C = F = G = 1, K = -1 has its loop step and plant nonresonant with S, carries the model and regulates every pair, while the scalar loop A = F = G = 1, B = C = K = 0 carries the model, regulates (1, D) for no D and has its step not nonresonant with S. With Y nontrivial, A nonresonant with S and a, u witnessing nonresonance of the loop step, killing every run's error for every (0, D) by this a transfers controller annihilators to S. Francis and Wonham's theorem itself, continuous time, stability of the loop and decay of the error and any relation between them and these algebraic statements, any identification of nonresonance with stability or with the absence of a common eigenvalue, perturbation of the plant's own maps in a neighbourhood, a synthesis theorem for a prescribed plant, algebraic multiplicity and invariant factors, and the similarity of a companion with the exosystem on a cyclic span are outside the proof.",
+  "lean_steps": {
+    "cache": "/Users/ren/.cache/becoming-lean",
+    "fresh": false,
+    "ran": [
+      "version.log"
+    ],
+    "reused": {
+      "LinearInternalModel.log": {
+        "utc": "20261130T204402.642100Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/linear-internal-model-checks/20261130T204402.642100Z"
+      },
+      "RobustInternalModel.log": {
+        "utc": "20261130T204502.802487Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-checks/20261130T204502.802487Z"
+      },
+      "RobustInternalModelAxiomAudit.log": {
+        "utc": "20261130T204502.802487Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-checks/20261130T204502.802487Z"
+      },
+      "RobustInternalModelSignatures.log": {
+        "utc": "20261130T204502.802487Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-checks/20261130T204502.802487Z"
+      }
+    },
+    "keys": {
+      "LinearInternalModel.log": "a988fd865728e8d13b6a71f46f9a78cc7014a78d04561050b004d66e70aa87b2",
+      "RobustInternalModel.log": "a8683cc34131e81551cf598616a79da3a1a73159e6da14a43b6eade0662cca4c",
+      "RobustInternalModelAxiomAudit.log": "9a5bed6bb6aa85934d8709979f2c094a3710e6b32d68fb08aaddd889e7def1d2",
+      "RobustInternalModelSignatures.log": "91993d287cf04c2373da7c2940db48c6e5a8f169431b466fd5ded42c5684cc65"
+    },
+    "seconds": {
+      "version.log": 0.088
+    },
+    "wall_seconds": 0.12
+  },
+  "inherited_receipts": {
+    "LinearInternalModel": [
+      "internal-model/linear-internal-model-verification.json"
+    ]
+  },
+  "not_audited_by_name": {
+    "private": [],
+    "unnamed_instance_lines": []
+  },
+  "lean_resolution": "elan which lean",
+  "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
+  "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+  "source_unchanged_during_check": true,
+  "modules": [
+    {
+      "module": "RobustInternalModel",
+      "layer": "bridges-domain",
+      "theorems": 48,
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "Becoming.RobustInternalModel.Loop"
+        },
+        {
+          "kind": "structure",
+          "name": "Becoming.RobustInternalModel.RegulatedCourse"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.RobustInternalModel.Regulates"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.RobustInternalModel.Nonresonant"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.RegulatedCourse.intertwines"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.intertwines_polynomial"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.RegulatedCourse.generates"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.RegulatedCourse.run"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.RobustInternalModel.regulable"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.regulates_of_span_eq_top"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.nonresonant_of_coprime"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.nonresonant_of_coprime_minpoly"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.Nonresonant.vanishes"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.RegulatedCourse.vanishes_on"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.exists_intertwiner_ker_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.annihilator_transfer"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.minpoly_dvd"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.exists_common_readout"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.eigenspace_embedding"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.hasEigenvalue_of_regulates"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.finrank_le_eigenspace"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.cyclic_copies"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.exists_observable_readout"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.finite_cyclic_copies"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.regulates_all_of_plant"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.resonant_plant_wall"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.unreachable_output_wall"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.RobustInternalModel.loopStep"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.RobustInternalModel.loopInput"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.RobustInternalModel.InvariantCourse"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.invariantCourse_iff"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.sylvester_telescopes"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.Nonresonant.existsUnique_sylvester"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.RobustInternalModel.IsRun"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.RobustInternalModel.runError"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.RegulatedCourse.isRun"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.exists_run"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.IsRun.sub_course"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.regulates_iff_run_errors"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.RobustInternalModel.CarriesInternalModel"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.regulates_all_iff_carries"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.CarriesInternalModel.regulates_plant"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.annihilator_of_run_errors"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.CarriesInternalModel.annihilator_transfer"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.CarriesInternalModel.minpoly_dvd"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.CarriesInternalModel.injective"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.CarriesInternalModel.not_nonresonant"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.forced_controller_power"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.monic_aeval_apply"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.carries_of_taps"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.CarriesInternalModel.pullback"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.RobustInternalModel.companionStep"
+        },
+        {
+          "kind": "def",
+          "name": "Becoming.RobustInternalModel.companionInput"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.companion_sample"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.companion_taps"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.companion_carries"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.companion_scalar_copies"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.resonant_loop_wall"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.integrator_loop"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.regulates_zero_of_fixed"
+        },
+        {
+          "kind": "theorem",
+          "name": "Becoming.RobustInternalModel.regulates_of_open_matrices"
+        }
+      ],
+      "axiom_dependencies": {
+        "Becoming.RobustInternalModel.Loop": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.RegulatedCourse": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.Regulates": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.Nonresonant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.RegulatedCourse.intertwines": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.intertwines_polynomial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.RegulatedCourse.generates": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.RegulatedCourse.run": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.regulable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.regulates_of_span_eq_top": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.nonresonant_of_coprime": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.nonresonant_of_coprime_minpoly": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.Nonresonant.vanishes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.RegulatedCourse.vanishes_on": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.exists_intertwiner_ker_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.annihilator_transfer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.minpoly_dvd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.exists_common_readout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.eigenspace_embedding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.hasEigenvalue_of_regulates": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.finrank_le_eigenspace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.cyclic_copies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.exists_observable_readout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.finite_cyclic_copies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.regulates_all_of_plant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.resonant_plant_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.unreachable_output_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.loopStep": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.loopInput": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.InvariantCourse": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.invariantCourse_iff": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.sylvester_telescopes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.Nonresonant.existsUnique_sylvester": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.IsRun": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.runError": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.RegulatedCourse.isRun": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.exists_run": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.IsRun.sub_course": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.regulates_iff_run_errors": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.CarriesInternalModel": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.regulates_all_iff_carries": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.CarriesInternalModel.regulates_plant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.annihilator_of_run_errors": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.CarriesInternalModel.annihilator_transfer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.CarriesInternalModel.minpoly_dvd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.CarriesInternalModel.injective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.CarriesInternalModel.not_nonresonant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.forced_controller_power": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.monic_aeval_apply": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.carries_of_taps": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.CarriesInternalModel.pullback": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.companionStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.companionInput": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.companion_sample": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.companion_taps": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.companion_carries": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.companion_scalar_copies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.resonant_loop_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.integrator_loop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.regulates_zero_of_fixed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Becoming.RobustInternalModel.regulates_of_open_matrices": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kernel_checked": true
+    }
+  ],
+  "artifact_sha256": {
+    "LinearInternalModel.lean": "613860a19fa87ec6544032309be75207f9f33aba8568982bc7bc88d8e3c45d1a",
+    "LinearInternalModel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "RobustInternalModel.lean": "7f26a9764e9425f6509bcc205a13f7ee154976969da3a05446cc81de6adbb25d",
+    "RobustInternalModel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "RobustInternalModelAxiomAudit.lean": "41f37c2ec7a685ed9e0fd44d10147af5131a7c5b5603cd1802d6a365027d794c",
+    "RobustInternalModelAxiomAudit.log": "e4559fbc2b02977be56416a048c2109fabc8727b0e857420b8da389d99441d01",
+    "RobustInternalModelSignatures.lean": "f3c2b28d9a333b565d20751a20ee8ce621e42673cf361f92e29d8e6480b2e5fe",
+    "RobustInternalModelSignatures.log": "0b3768337b46ee8baff3885483446baefacea332a40b477d9c5fae5634a63d01",
+    "check_becoming.py": "2bffb0b99ebadd0177b2c633d2c53d0225d6bb32bb1dcba2c46ad1f092a4d4ca",
+    "check_robust_internal_model.py": "525685bb0993071765f664d3b118946a1d465035e0ea0390b0462b6116d397ba",
+    "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
+  }
+}

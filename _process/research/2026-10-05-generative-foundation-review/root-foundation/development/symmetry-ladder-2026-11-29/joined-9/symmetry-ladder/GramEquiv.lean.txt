@@ -30,8 +30,9 @@ Proved:
    finite-dimensional `V` (the statement of `KrausFreedom`'s
    `exists_linearIsometryEquiv_iff_inner_eq`), derived from 1.
 4. `linearIsometryEquiv_l2_wall`: the premise on the span cannot be dropped. In `ℓ²` the families
-   `e (n + 1)` and `e n` have equal inner products and no linear isometry equivalence carries one
-   to the other (`KrausFreedom`'s `linearIsometry_l2_wall`, since an equivalence is an isometry).
+   `e (n + 1)` and `e n` have equal inner products and no linear isometry equivalence carries
+   each `e (n + 1)` to `e n` (`KrausFreedom`'s `linearIsometry_l2_wall`, since an equivalence
+   is an isometry).
 -/
 
 namespace SymmetryLadderI.OpenEnds
