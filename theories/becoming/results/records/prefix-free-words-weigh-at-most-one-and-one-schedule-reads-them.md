@@ -5,28 +5,28 @@
 
 `prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them` · **recorded-checked** · theorem · F01 · [record](prefix-free-words-weigh-at-most-one-and-one-schedule-reads-them.json) · [register](../../../../RESULTS.md)
 
-> For a list of binary words of lengths at most L, no word a prefix of a word at another position, the weights 2^(L − length) total at most 2^L; so one reading schedule reads each listed word within every window of 2 to its length. The length bound cannot be dropped.
+> Kraft's inequality, finite and in whole numbers: for every natural number L and every finite list of binary words (finite sequences of bits) that is prefix-free and whose words each have length at most L, the weights 2^(L − length) of the listed words total at most 2^L (in rates, Σ 2^(−length) ≤ 1). A list is prefix-free when no word at one position is a prefix of the word at any other position, a word p being a prefix of q when q is p followed by some word; every word is a prefix of itself, so no word repeats in a prefix-free list. The count is made by extensions, for any finite list of binary words and any L: extending each listed word p by every word of length L − length p, the subtraction truncated at zero, gives as many words, counted with repetition, as the weights total; each word so made is a listed word followed by a word of length L less that listed word's length; and when the list is prefix-free none of them appears twice. When, further, every listed word has length at most L, each extension has length L, so the extensions are matched one to one into the 2^L words of length L, which gives the inequality. Under the same two premises, prefix-free and every length at most L, one schedule reads every listed word p within every window of 2^(length p) steps: every run of 2^(length p) consecutive steps, from any starting step, includes a step at which it reads p. The schedule is that of one binary reading tree, built at depth bound L from the listed words, each tagged with its length as its depth, by placing the items from the deepest level up and pairing trees as the two branches of a node; each node gives its two branches alternate steps, each leaf reads its word at every step it is given and an idle branch reads nothing, so at each step the schedule reads one word or nothing. The bound on the lengths is needed: at L = 0 the two one-bit words form a prefix-free list, each word longer than L, whose weights, 2^0 = 1 each under truncated subtraction, total 2, more than 2^0 = 1.
 
 <a id="laws--规律"></a>
 ## Laws
 
-1. In a prefix-free list no word at one position is a prefix of the word at another. For any finite list of binary words, extending each p by every suffix of length L − length p gives Σ 2^(L − length p) entries, using natural subtraction. The extensions are distinct if the list is prefix-free. All have length L if every listed word has length at most L. (`Becoming.DescriptionPairing.PrefixFree`, `Becoming.DescriptionPairing.completions`, `Becoming.DescriptionPairing.completions_length`, `Becoming.DescriptionPairing.completion_parts`, `Becoming.DescriptionPairing.completions_distinct`)
+1. In a prefix-free list no word at one position is a prefix of the word at another. For any finite list of binary words, extending each p by every word of length L − length p, the subtraction truncated at zero, gives Σ 2^(L − length p) extensions, counted with repetition. The extensions are distinct if the list is prefix-free. All have length L if every listed word has length at most L. (`Becoming.DescriptionPairing.PrefixFree`, `Becoming.DescriptionPairing.completions`, `Becoming.DescriptionPairing.completions_length`, `Becoming.DescriptionPairing.completion_parts`, `Becoming.DescriptionPairing.completions_distinct`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 2. For a prefix-free list of binary words each of length at most L, Σ 2^(L − length) ≤ 2^L: the extensions, without repetition, are matched to the 2^L words of length L. (`Becoming.DescriptionPairing.kraft_of_prefix_free`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-3. For a prefix-free list of binary words of length at most L, the single reader built from the items (p, length p) at depth L reads each listed p in every window of 2^(length p) steps. (`Becoming.DescriptionPairing.prefix_free_reads`)
+3. For a prefix-free list of binary words of length at most L, the schedule of the one reading tree built from the items (p, length p) at depth L reads each listed p within every window of 2^(length p) steps. (`Becoming.DescriptionPairing.prefix_free_reads`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Finite lists of words over Bool; prefix-freeness between distinct positions of the list; every listed word of length at most L, with the weight 2^(L − length) taken in natural subtraction.
+- Finite lists of binary words; prefix-freeness between distinct positions of the list; every listed word of length at most L, with the weight 2^(L − length) taken with the subtraction truncated at zero.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- Prefix-freeness alone does not bound the natural-number weight sum by 2^L: at L = 0 the two one-bit words have weight one each, so their total is two and capacity is one. Witness: `Becoming.DescriptionPairing.kraft_depth_needed`.
-- Realizing a prescribed list of lengths as a prefix-free list of binary words is a separate converse. The stock constructs a reading schedule for items of depth at most L whose dyadic weights total at most 2^L.
+- Prefix-freeness alone does not bound the weights' total by 2^L: at L = 0 the two one-bit words weigh 2^0 = 1 each under truncated subtraction, so their total is 2, more than 2^0 = 1. Witness: `Becoming.DescriptionPairing.kraft_depth_needed`.
+- Realizing a prescribed list of lengths as a prefix-free list of binary words is a separate converse. The stock constructs a reading schedule for items of depth at most L whose weights 2^(L − depth) total at most 2^L.
 - Infinite prefix-free sets, codes over larger alphabets and McMillan's inequality for uniquely decodable codes are not stated.
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision.
@@ -34,14 +34,14 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Pure core, Init-only: the row's joint scratch build (payload-scratch-build.json) built the bytes hashed here over the payload's core: no unclean module, an empty axiom list, DescriptionPairing at 20 theorems and 26 declarations; the lane's build.json had the same over the earlier core. Read against the Lean by an independent AI statement reader, whose findings on these laws (the length wall and the join to the schedule) were taken, and again on the revised bytes; not reviewed by a person. The integrated core receipt binds the source at landing.
+Pure core, Init-only: every cited theorem is in its module's passed core receipt (becoming-verification.json), bound by source hash at the current bytes of DescriptionPairing, ReadingSchedule, Typicality, TypicalRuns and Prelude; the receipt holds DescriptionPairing at 20 theorems and 26 declarations and gives every cited declaration, in all five modules, an empty axiom list. Before the core run, the row's joint scratch build (payload-scratch-build.json) reported the same counts for the module, no unclean module and an empty axiom list, and the lane's build.json the same over the earlier core. Read against the Lean in the lane by an independent AI statement reader, whose findings on these laws (the length wall and the join to the schedule) were taken, and again on the revised bytes. In row MP7 the whole statement was read against the Lean of every theorem it states by the AI that wrote it and then by independent AI readers, whose findings were checked against the Lean and answered. No person has reviewed it.
 
 Canonical source: [DescriptionPairing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-Prove the converse for words of prescribed lengths at most L whose weights total at most 2^L, then extend the inequality to uniquely decodable binary codes.
+The converse: for prescribed lengths at most L whose weights 2^(L − length) total at most 2^L, a prefix-free list of binary words with those lengths. One route reads the words off the paths of the reading tree the schedule construction builds, which holds each item at a depth at most its own, extended to the prescribed lengths. Then the inequality for uniquely decodable binary codes (McMillan's inequality).
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -83,7 +83,8 @@ Aliases: —
 - Independent draft check against the confirmed Lean sources. Separated the unconditional completion count from the depth premise for length L, corrected the witness arithmetic and scoped the schedule and related pairing claims.
 - draft; status set to recorded-checked with the core receipt at landing
 - 30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/pair/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written.
+- 30 November 2026 (row MP7, at Ren's word "make claims complete", with the yes of rows MP2 and MP4's owner): the statement now carries the whole claim: every natural number L and every finite list of binary words; what a prefix and a prefix-free list are (between any two positions, so no word repeats); the weights 2^(L − length) summed over the list, with Kraft's form in rates; the count by extensions for any list and any L, with the subtraction truncated at zero, each extension a listed word followed by a word of the remaining length, and none repeated when the list is prefix-free, and under the length bound their matching one to one into the 2^L words of length L, which gives the inequality; the schedule law under both premises, with what reading within every window of 2^(length p) steps means and which reading tree the schedule is that of; and the length wall with its premises (at L = 0, both one-bit words longer than L, prefix-free). The laws, the hypothesis and the three walls were read against the Lean and found true; their wording now uses one word for each notion (binary words, the subtraction truncated at zero, the schedule of the one reading tree, within every window, the weights 2^(L − depth)); every named declaration exists. Scope and next step brought to what is true after the trains: the core receipt binds every cited theorem by source hash (DescriptionPairing at 20 theorems and 26 declarations, an empty axiom list for every cited declaration) in place of the binding at landing, and the reads of row MP7, all by AI, are named; the next step keeps the converse and McMillan's inequality and names one route to the converse through the schedule's reading tree. AI-written.
 
 </details>
 
-Documentary review UTC: `2026-11-30T12:30:01+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T15:50:57+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
