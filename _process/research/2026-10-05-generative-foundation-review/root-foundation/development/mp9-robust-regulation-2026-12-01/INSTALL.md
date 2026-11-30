@@ -16,13 +16,13 @@ Branch `claude/mp9-robust-regulation-20261201`, stacked on row MP8's commit `834
 - `theories/becoming/chapters/03-KNOWING.md`: the two new records' paragraphs, with their readings, after the linear record's reading ([home-paragraphs.md](home-paragraphs.md)), and one sentence in that reading pointing to them (`edits-linear.json`, `home[1]`).
 - `_process/navigation/README-LEAD.md`: the section "Some wisdoms, each with its proof and its limit" ([readme-section.md](readme-section.md)), which Ren asked for ("put them, or others that are important like this, also in a good to read place on readme"). `README.md` is generated from it at the render.
 
-Until the two records are installed, commit I fails the link check on exactly the links into the two new record pages (the chapter paragraphs' `[record]` links) and the readings' links between them; nothing else was found.
+Commit I is on its own branch, `claude/mp9-install-20261201`, cut from this payload's tip. Until the two records are installed it fails the link check on exactly two links, the chapter paragraphs' `[record]` links to the two new record pages; the README section's links and the readings' links between the paragraphs resolve.
 
 ## What this row ran
 
 - Each implementer round rebuilt by this session; the final pair compiled together, the robust module against the final linear module, warnings as errors; the audit found only `propext`, `Classical.choice` and `Quot.sound` (83 constants in `LinearInternalModel`, 120 in `RobustInternalModel`) ([payload-build.log](payload-build.log)).
 - Binding checks by script: the 61 declarations of `RobustInternalModel` are each bound in exactly one law of the two record drafts; the 75 of `LinearInternalModel` each in exactly one law of the linear record after both rows' edits (tried on row MP7's draft of it).
-- On commit P's tree: `test_schema2`, `test_theory_graph`, the link check (see the row's line for the results).
+- On commit P's tree, with main `48ed9fba8b` merged in: `test_schema2` (16 tests, OK), `test_theory_graph` and `test_periphery_driver` (30 tests, OK), the link check on this folder, row MP8's and chapter 03 (469 links, 0 broken).
 - Independent reads: [READ.md](READ.md).
 
 Not run: the periphery checkers, the render, the gate, the full suite.
