@@ -112,19 +112,65 @@ class NewWorktreeTests(Case):
             self.new('nowhere', start='no-such-commit')
         self.assertFalse((self.tmp / 'nowhere').exists())
 
-    def test_lake_links_the_packages_and_clones_the_build_where_the_main_checkout_has_them(self):
+    def lake_in_main(self, built=True):
         lake = self.main / self.tool.LEAN / '.lake'
-        (lake / 'packages/mathlib').mkdir(parents=True)
+        (lake / 'packages/mathlib/.git').mkdir(parents=True)
+        (lake / 'packages/mathlib/Mathlib.lean').write_text('-- source\n')
+        (lake / 'packages/aesop').mkdir()
+        (lake / 'packages/aesop/Aesop.lean').write_text('-- aesop\n')
+        os.symlink('Aesop.lean', lake / 'packages/aesop/alias')
+        if built:
+            (lake / 'packages' / self.tool.MATHLIB_BUILT).parent.mkdir(parents=True)
+            (lake / 'packages' / self.tool.MATHLIB_BUILT).write_bytes(b'olean')
         (lake / 'build/lib').mkdir(parents=True)
         (lake / 'build/lib/M.olean').write_bytes(b'olean')
         (self.main / '.git/info/exclude').write_text('.lake/\n')
+        return lake
+
+    @unittest.skipIf(importlib.util.find_spec('ctypes') is None, 'no ctypes')
+    def test_lake_clones_the_packages_and_the_build_and_never_links_them(self):
+        lake = self.lake_in_main()
         out, path = self.new('feature', lake=True)
         mine = path / self.tool.LEAN / '.lake'
-        self.assertTrue((mine / 'packages').is_symlink())
-        self.assertEqual((mine / 'packages').resolve(), (lake / 'packages').resolve())
-        self.assertEqual((mine / 'build/lib/M.olean').read_bytes(), b'olean')
-        self.assertEqual(out['lake'], {'packages': 'linked', 'build': 'cloned'})
         self.assertTrue(self.clean(path))
+        if self.tool.cloner() is None:
+            self.assertFalse((mine / 'packages').exists())
+            return
+        self.assertFalse((mine / 'packages').is_symlink())
+        self.assertFalse((mine / 'build').is_symlink())
+        self.assertEqual((mine / 'packages' / self.tool.MATHLIB_BUILT).read_bytes(), b'olean')
+        self.assertEqual((mine / 'build/lib/M.olean').read_bytes(), b'olean')
+        self.assertEqual(os.readlink(mine / 'packages/aesop/alias'), 'Aesop.lean')
+        self.assertTrue(out['lake']['packages'].startswith('cloned (') and out['lake']['build'].startswith('cloned ('), out['lake'])
+
+    def test_removing_a_package_in_the_worktree_leaves_the_main_checkouts_whole(self):
+        """30 November 2026: a removal by path inside a worktree whose packages were a link took the shared Mathlib."""
+        lake = self.lake_in_main()
+        out, path = self.new('feature', lake=True)
+        mine = path / self.tool.LEAN / '.lake'
+        if self.tool.cloner() is None:
+            self.skipTest('files cannot be cloned here')
+        import shutil
+        shutil.rmtree(mine / 'packages/mathlib')
+        (mine / 'packages/aesop/Aesop.lean').write_text('-- rebuilt in the worktree\n')
+        self.assertEqual((lake / 'packages' / self.tool.MATHLIB_BUILT).read_bytes(), b'olean')
+        self.assertTrue((lake / 'packages/mathlib/.git').is_dir())
+        self.assertEqual((lake / 'packages/aesop/Aesop.lean').read_text(), '-- aesop\n')
+
+    def test_a_mathlib_that_is_not_built_is_not_cloned_and_what_is_there_is_left(self):
+        if self.tool.cloner() is None:
+            self.skipTest('files cannot be cloned here')
+        self.lake_in_main(built=False)
+        out, path = self.new('feature', lake=True)
+        mine = path / self.tool.LEAN / '.lake'
+        self.assertIn('not cloned', out['lake']['packages'])
+        self.assertFalse((mine / 'packages').exists())
+        self.assertTrue(out['lake']['build'].startswith('cloned ('))
+        (self.main / self.tool.LEAN / '.lake' / 'packages' / self.tool.MATHLIB_BUILT).parent.mkdir(parents=True)
+        (self.main / self.tool.LEAN / '.lake' / 'packages' / self.tool.MATHLIB_BUILT).write_bytes(b'olean')
+        again = self.tool.lake_ready(self.main, path)
+        self.assertTrue(again['packages'].startswith('cloned ('))
+        self.assertEqual(again['build'], 'already there, left as it is')
 
 
 if __name__ == '__main__':
