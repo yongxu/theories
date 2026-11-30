@@ -106,6 +106,20 @@ class Owners(unittest.TestCase):
         code, _ = stores.commit([f'{PASSES}/r-wt-a/sayings.jsonl'], 'Row WT: x', self.root, dry=True)
         self.assertEqual(code, 0)
 
+    def test_commit_takes_a_new_file_and_only_the_paths_named(self):
+        git(self.root, 'config', 'user.name', 't')
+        git(self.root, 'config', 'user.email', 't@t')
+        new = f'{PASSES}/r-wt-a/terms.jsonl'
+        write(self.root, new, '{"id": "t-x-1"}\n')
+        write(self.root, f'{PASSES}/r-wt-a/links.jsonl', '{"saying": "s-other"}\n')   # new, not named: stays out
+        code, lines = stores.commit([new], 'Row WT: x', self.root, dry=True)
+        self.assertEqual((code, lines), (0, [f'would commit: {new} (new: {new})']))
+        code, lines = stores.commit([new], 'Row WT: a new file', self.root)
+        self.assertEqual(code, 0, lines)
+        names = git(self.root, 'show', '--name-only', '--format=', 'HEAD').stdout.decode().split()
+        self.assertEqual(names, [new])
+        self.assertNotIn(f'{PASSES}/r-wt-a/links.jsonl', git(self.root, 'ls-files').stdout.decode())
+
 
 if __name__ == '__main__':
     unittest.main()
