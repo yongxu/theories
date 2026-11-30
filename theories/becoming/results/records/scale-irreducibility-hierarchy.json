@@ -37,8 +37,7 @@
       "declarations": [
         "Becoming.ScaleIrreducibility.crossSupply_withdrawal_kills_both",
         "Becoming.ScaleIrreducibility.crossSupply_withdrawal_witness_inhabited",
-        "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues",
-        "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
+        "Becoming.ScaleIrreducibility.symmetric_harvest_pooling_rescues"
       ]
     },
     {
@@ -112,7 +111,7 @@
     },
     {
       "kind": "non-implication",
-      "en": "ScaleIrreducibility never derives Unrestricted concern or normativity from dynamics (scaleIrreducibility_not_entails); actual-world matching stays fallible under Rule 2."
+      "en": "ScaleIrreducibility never derives Unrestricted concern or normativity from dynamics: AlikeWithinDepthSeparatedAtNext holds at every depth (alikeWithinDepthSeparatedAtNext_holds), and the core schemas Becoming.dynamicsLaw_admits_rival and dynamicsLaw_cannot_entail_unrestricted apply to it; actual-world matching stays fallible under Rule 2."
     }
   ],
   "standard_boundaries": [
@@ -226,7 +225,6 @@
         "Becoming.ScaleIrreducibility.conservative_mfold_clone_impossible",
         "Becoming.ScaleIrreducibility.conservative_mfold_route_inhabited",
         "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds",
-        "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails",
         "Becoming.ScaleIrreducibility.additive_drain_breaches_pos",
         "Becoming.ScaleIrreducibility.additive_drain_breaches_pos_witness"
       ],
@@ -334,6 +332,9 @@
     },
     {
       "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): scaleIrreducibility_four_quadrants_hold, which only gathered the Core, ContinuousMargin, OperatorBoundary and UniversalKernel theorems recorded in the laws above, is retired with its module ScaleIrreducibility.FourQuadrants. Law 5 no longer claims a four-regime union; the theorem is removed from the declarations and aliases, and the module from the references. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): scaleIrreducibility_not_entails, which only applied Becoming.CausalConeDownstream.causal_cone_metaethical_firewall and dynamicsLaw_admits_rival to alikeWithinDepthSeparatedAtNext_holds, is retired; law 3 no longer lists it, and the non-implication names the witness and the core schemas. AI-written."
     }
   ]
 }

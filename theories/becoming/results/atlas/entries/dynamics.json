@@ -42975,7 +42975,7 @@
     },
     "family": "H",
     "mechanism": {
-      "en": "Composes EndogenousTurning, UnifiedDrawdown, and ScopeDynamics over OpenComposition into one 0-axiom spine preserving exposed and hidden viability and modular replacement, with lax kernel transfer for decoupled synchronous products only, paired with ReadsOnlyDynamics non-entailment and eleven sharpness witnesses (CE01-CE10, CE14) plus WaterTank."
+      "en": "Composes EndogenousTurning, UnifiedDrawdown, and ScopeDynamics over OpenComposition into one 0-axiom spine preserving exposed and hidden viability and modular replacement, with lax kernel transfer for decoupled synchronous products only, paired with ReadsOnlyDynamics non-entailment and eleven small constructed systems (CE01a, CE01b, CE02-CE04, CE05b, CE08a, CE08b, CE09, CE10, CE14), each a failure mode of a premise the spine's theorems take (ten with that premise dropped; CE14 with the hiding safeguards met and a threshold crossing still leaked), plus WaterTank."
     },
     "records": [
       "master-alignment-spine-and-sharpness"
@@ -42991,8 +42991,7 @@
       "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim",
       "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted",
       "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
-      "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
-      "Becoming.AlignmentSpine.alignment_spine_end_to_end"
+      "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.witness_viable"
     ],
     "base": "any type",
     "hypotheses": [
@@ -43002,7 +43001,7 @@
       }
     ],
     "forbids": {
-      "en": "Deriving an external 'ought' from any satisfiable spine law (alignmentSpine_cannot_entail_unrestricted). The eleven counter-models (CE01-CE10, CE14) each show one constructed system in which a single safeguard fails and the system collapses or leaks: countdown jump, blind hide, hide side-channel leakage, type mismatch, sum silencing, non-monotone wiring, concurrent reconfiguration, lax overflow, lax non-decoupling, validator capture and victim externalization. The WaterTank pair shows a predictive (4, 6) controller holding the level inside [4, 6] while delayed controllers leave it: delayed (4, 6) reaches 7 and 3, delayed (4, 5) falls to 3 at step 5. Each is a witness of one failure; none shows a premise of the spine theorem to be necessary."
+      "en": "Deriving an external 'ought' from any satisfiable spine law (alignmentSpine_cannot_entail_unrestricted). The eleven small constructed systems (CE01a, CE01b, CE02-CE04, CE05b, CE08a, CE08b, CE09, CE10, CE14) are each a failure mode, in which the system collapses or leaks, of a premise the spine's theorems take (ten with that premise dropped; CE14 with the hiding safeguards met and a threshold crossing still leaked): countdown jump, blind hide, hide side-channel leakage, type mismatch, sum silencing, non-monotone wiring, concurrent reconfiguration, lax overflow, lax non-decoupling, validator capture and victim externalization. The WaterTank pair shows a predictive (4, 6) controller holding the level inside [4, 6] while delayed controllers leave it: delayed (4, 6) reaches 7 and 3, delayed (4, 5) falls to 3 at step 5. Each is a witness of one failure; none shows a premise of the spine theorem to be necessary."
     },
     "exits": [
       {
@@ -43022,9 +43021,9 @@
         "to": {
           "en": "a witness: the constructed MasterSpineWitness system stays in its viability kernel with its port exposed and with it hidden, beside constructed systems that each fail one safeguard"
         },
-        "law": "Becoming.AlignmentSpine.alignment_spine_end_to_end",
+        "law": "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.witness_viable",
         "edge": {
-          "en": "A conjunction over constructed cases: the two MasterSpineWitness kernels, five conjuncts of master_alignment_dichotomy, the collapse or leak of each of the eleven counter-models, the non-transitive slack distance beside an exact equivalence, and the WaterTank pair."
+          "en": "The constructed MasterSpineWitness system stays in its viability kernel with its port exposed and with it hidden (witness_viable); the eleven counter-models beside it are their own witnesses, each a failure mode of one premise."
         },
         "strength": "witness",
         "records": [
@@ -48261,7 +48260,7 @@
     },
     "family": "B",
     "mechanism": {
-      "en": "Subsuming TransferredConcernChain Part 1 under Rule 4 / Board Rule 9: characterizes exact terminal feature acquisition on ChainTemplateSpec and costly sacrifice crossover, proves reversed-efficacy twin harm and tripartite (epistemic + self-concern) non-entailment of Unrestricted, gives minimal conditional normative bridges, and separates L-hop mediated return (K + 1 <= 2h) from true one-way drain indifference."
+      "en": "Subsuming TransferredConcernChain Part 1 under Rule 4 / Board Rule 9: characterizes exact terminal feature acquisition on ChainTemplateSpec and costly sacrifice crossover, proves that no mechanism keeps d in both reversed-efficacy twins (the first act, the same in both, sets d to 0 in one, and d = 0 is absorbing, so one twin has d = 0 at every step after the first) and that every tripartite system whose updater runs over the emergence items, epistemic detection and self-concern with the downstream item uncoupled, leaves cFull and cSafe unranked, gives minimal conditional normative bridges, and separates L-hop mediated return (K + 1 <= 2h) from true one-way drain indifference."
     },
     "records": [
       "downstream-concern-and-mediated-return"
@@ -48273,8 +48272,11 @@
       "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal",
       "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
       "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
-      "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
-      "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+      "Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt_zero_absorbing",
+      "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_one_twin_zero_after_first",
+      "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream",
+      "Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked",
+      "Becoming.DownstreamConcernAndMediatedReturn.tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked",
       "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted",
       "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted",
       "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe",
@@ -48284,12 +48286,12 @@
       "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
     ],
     "forbids": {
-      "en": "Deriving Unrestricted or guaranteed downstream preservation from behavioral regularizer transfer or self-concerned return."
+      "en": "Deriving guaranteed downstream preservation from protective action read off the upstream cone, or a ranking of cFull above cSafe from epistemic detection and self-concerned return while the downstream item is uncoupled."
     },
     "exits": [
       {
         "to": "causal-cone-downstream-impossibility",
-        "law": "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+        "law": "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream",
         "edge": {
           "en": "Identical upstream histories and learned protective actions preserve good downstream twins while collapsing reversed-efficacy twins."
         },
@@ -48316,7 +48318,7 @@
     "tests": [],
     "open": [
       {
-        "en": "Does not derive Unrestricted from dynamics (proven outside Lean by tripartite_epistemic_plus_selfConcern_not_entails_unrestricted).",
+        "en": "Does not derive downstream protection from protective action: no mechanism keeps d in both twins; one has d = 0 at every step after the first (reversed_efficacy_one_twin_zero_after_first).",
         "source": "theories/becoming/results/records/downstream-concern-and-mediated-return.md#does-not-show--未表明"
       }
     ],
@@ -48376,7 +48378,7 @@
       "UniversalKernel.ContractiveTube.certifies_kernel",
       "UniversalKernel.l3_commutant_drain_viability_split",
       "UniversalKernel.l3_commutant_widening_heals",
-      "UniversalKernel.metaethical_firewall_universal",
+      "OperationalSpace.metaethical_firewall_universal",
       "UniversalKernel.l3_pauli_not_joint_povm_compatible",
       "UniversalKernel.l3_pauliZ_not_nondisturbing",
       "UniversalKernel.l3_full_quantum_violates_bell_local",
@@ -48415,7 +48417,7 @@
         "to": "observational-fidelity-and-multi-regime-error",
         "law": "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
         "edge": {
-          "en": "Finite-kernel classical total-variation DPI is derived downward from QuantumOperatorLayer.traceDist_data_processing."
+          "en": "Finite-kernel classical total-variation DPI goes through OperationalSpace's base-norm DPI (l2_kernel_tv_dpi_via_operational_space, which l2_kernel_tv_dpi_from_quantum delegates to)."
         },
         "strength": "exact",
         "records": [
@@ -48494,7 +48496,7 @@
       "GenerativeViability.operational_widening_qubit_witness",
       "GenerativeViability.commutative_subalgebra_reduces_to_partition",
       "GenerativeViability.incompatible_probe_raises_l3_burden",
-      "GenerativeViability.generative_viability_not_entails",
+      "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
       "GenerativeViability.universal_tension_split_opens_correction"
     ],
     "forbids": {
@@ -48562,7 +48564,7 @@
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-      "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
+      "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
     ],
     "forbids": {
       "en": "Claiming rank-preserving reduction at k >= 2, claiming finite (m+1)^k capacity without m-capping, asserting that oOpt = 0 entails eligible headroom oAlt exists dynamically, treating L3 sector-dimension separation as a cross-depth lifting functor, or deriving Unrestricted from dynamics."
@@ -48709,7 +48711,7 @@
       "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
       "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
       "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
-      "GenerativeViability.reserveCoupledReading_evaluative_firewall",
+      "GenerativeViability.holdKeepsFloorSteerFalls_witness",
       "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
       "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
       "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
@@ -48825,8 +48827,7 @@
       "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
       "GenerativeViability.unguarded_field_predator_drain_wall",
       "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-      "GenerativeViability.nonPossessiveSupport_evaluative_firewall",
-      "GenerativeViability.three_class_mean_increment_identity_and_threshold"
+      "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
     ],
     "base": "any type",
     "hypotheses": [
@@ -48853,7 +48854,7 @@
     ],
     "valence": "none asserted",
     "beyond": {
-      "en": "Zero-axiom L1 NonPossessiveSupport + Mathlib L2/L3 NonPossessiveSupportWitnesses inside Tier B #21 GenerativeViability."
+      "en": "Zero-axiom L1 NonPossessiveSupport inside Tier B #21 GenerativeViability."
     },
     "sources": [
       "theories/becoming/chapters/07-SIGNIFICANCE.md#r-non-possessive-support"
@@ -48938,7 +48939,7 @@
       "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
       "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
       "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
-      "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall"
+      "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical"
     ],
     "base": "any type",
     "hypotheses": [
@@ -49021,7 +49022,7 @@
     },
     "family": "B",
     "mechanism": {
-      "en": "Layers unindexed entity carriers, concern circles, per-entity floors/reserves, and harm predicates onto OpenOntology stages via contravariant ConcernPullback (anti-aliasing embed_inj, monotone concern, conservative non-inflation entity_reserve_le, harm_pullback) and OpenConcernChain (paired with the constructive Rule-2 diagonal sensor-grounding boundary), proves universal non-sealing, finite-circle tower escape, infinite diagonal live-context escape, and ScopeLadder escalation (1 -> 2 -> 4 -> 5); derives harm-aware Moore refinement (harmBehavRefineEq) separating 3-block w3HarmEq from 2-block dynamics-only eqLeft with exact minority-erasure wall vs eternal protection and all-15-partition uniqueness on dom4; establishes L2 assortment/bistable/discount phase thresholds and exact 1/8 leakage sharpness for paramLeakyHarmKernel (0 project-L3 imports); proves native L3 QuantumConcernStage commutant-hidden harm healing, non-commuting Z-monitoring harm, and Bell relational irreducibility; and separates the mutually coupled zero-free-side-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers from the companion ConcernPhaseRegimeCells under universal 4-dimension evaluative independence."
+      "en": "Layers unindexed entity carriers, concern circles, per-entity floors/reserves, and harm predicates onto OpenOntology stages via contravariant ConcernPullback (anti-aliasing embed_inj, monotone concern, conservative non-inflation entity_reserve_le, harm_pullback) and OpenConcernChain (paired with the constructive Rule-2 diagonal sensor-grounding boundary), proves universal non-sealing, finite-circle tower escape, infinite diagonal live-context escape, and ScopeLadder escalation (1 -> 2 -> 4 -> 5); derives harm-aware Moore refinement (harmBehavRefineEq) separating 3-block w3HarmEq from 2-block dynamics-only eqLeft with exact minority-erasure wall vs eternal protection and all-15-partition uniqueness on dom4; establishes L2 assortment/bistable/discount phase thresholds and exact 1/8 leakage sharpness for paramLeakyHarmKernel (0 project-L3 imports); proves native L3 QuantumConcernStage commutant-hidden harm healing, non-commuting Z-monitoring harm, and Bell relational irreducibility; and holds the mutually coupled zero-free-side-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers at one witness, which the core not_entails schemas take."
     },
     "records": [
       "open-concern"
@@ -49047,8 +49048,7 @@
       "OpenConcern.OperatorConcern.quantumConcernStage_commutant_blind_then_healed",
       "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
       "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-      "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
-      "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall"
+      "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical"
     ],
     "base": "any type",
     "hypotheses": [

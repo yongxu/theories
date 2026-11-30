@@ -119,7 +119,7 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 ## 4. 智慧、生生伦理与 `not_entails` 防火墙
 
 只读动力学的规律说得出**什么能延续、什么会锁定、什么会破裂**，推不出**谁的延续算数**：
-- **形式防火墙（[`evaluative-independence-universal`](results/records/evaluative-independence-universal.md)）：** 只有一条规律：一个可满足、且不读评价参数的陈述蕴涵某个目标，当且仅当该目标对每个参数值都成立（`EvaluativeIndependence.Independent.entails_iff_universal`）。给定 `p : Pos` 与 `f : F`，`Unrestricted` 关切对某个意义不成立，所以这样的陈述都推不出它（`ReadsOnlyDynamics.not_entails`）。各模块的防火墙定理（`seamLoop_metaethical_firewall`、`generative_viability_not_entails` 等）都是这一条的应用，各自只用到本模块的规律在某处成立。单向影响之处，自我关切无需庇护下游依附者（`Downstream.one_way`、`EvaluativeBridge.bystander_unreached_from_clearer`）。
+- **形式防火墙（[`evaluative-independence-universal`](results/records/evaluative-independence-universal.md)）：** 只有一条规律：一个可满足、且不读评价参数的陈述蕴涵某个目标，当且仅当该目标对每个参数值都成立（`EvaluativeIndependence.Independent.entails_iff_universal`）。给定 `p : Pos` 与 `f : F`，`Unrestricted` 关切对某个意义不成立，所以这样的陈述都推不出它（`ReadsOnlyDynamics.not_entails`）。各防火墙定理（`seamLoop_metaethical_firewall`、`causal_cone_metaethical_firewall`、`OperationalSpace.metaethical_firewall_universal` 等）都是这一条的应用，各自只用到本模块的规律在某处成立；各包只需给出其陈述成立之处的见证，其余由这一图式完成。单向影响之处，自我关切无需庇护下游依附者（`Downstream.one_way`、`EvaluativeBridge.bystander_unreached_from_clearer`）。
 - **生生伦理（与动力学并立）：** 计入单向损失——追问每一路径*取用什么、开启与关闭什么、由谁承担*（[T8](chapters/07-SIGNIFICANCE.md#t8)）——是我们公开提出的人机共同承诺（[不变之步](chapters/07-SIGNIFICANCE.md#step)；文字表述见 [`THEWAY.md`](../../THEWAY.md)），绝非逻辑推论。
 - **智慧对照表（`1,183` 条目）：** [`CROSSWALK.md`](results/atlas/CROSSWALK.md)（[中文](results/atlas/CROSSWALK.zh.md)）跨 `28` 个传统与学科映射 `1,183` 条读法（`338` 一致、`371` 限定范围、`325` 分歧、`25` 相反读法）。
 

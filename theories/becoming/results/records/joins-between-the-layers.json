@@ -23,13 +23,14 @@
       ]
     },
     {
-      "en": "On the finite-dimensional quantum base-norm space, a Hermitian idempotent effect and any effect have a joint table exactly when the matrix of the first commutes with the matrix representing the second. A positive matrix below a Hermitian idempotent is absorbed by it on both sides.",
+      "en": "On the finite-dimensional quantum base-norm space, a Hermitian idempotent effect and any effect have a joint table exactly when the matrix of the first commutes with the matrix representing the second. A positive matrix below a Hermitian idempotent is absorbed by it on both sides. Both directions read a joint table as four positive semidefinite matrices summing to the two Riesz matrices and their complements, the finite-dimensional model's equivalence.",
       "declarations": [
         "LayerJoins.sharp_effect_joint_iff_commute_all",
         "LayerJoins.sharp_effect_joint_iff_commute",
         "LayerJoins.sharp_joint_iff_commute",
         "LayerJoins.below_sharp_absorbed",
-        "LayerJoins.effect_eq_effectOfMatrix"
+        "LayerJoins.effect_eq_effectOfMatrix",
+        "OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table"
       ]
     },
     {
@@ -112,7 +113,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
       "detail": {
-        "en": "The projectors onto the first basis vector and onto the plus vector do not commute, so their effects have no joint table. (LayerJoins.pauli_break_is_case)"
+        "en": "The projectors onto the first basis vector and onto the plus vector do not commute (LayerJoins.projZ0_mul_projXPlus_ne), and their effects have no joint table (OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible)."
       }
     },
     {
@@ -214,7 +215,7 @@
         "LayerJoins.sharp_joint_iff_commute",
         "LayerJoins.effect_eq_effectOfMatrix",
         "LayerJoins.sharp_effect_joint_iff_commute_all",
-        "LayerJoins.pauli_break_is_case"
+        "LayerJoins.projZ0_mul_projXPlus_ne"
       ]
     },
     {
@@ -259,6 +260,15 @@
         "LayerJoins.all_pairs_joint_iff_subsingleton",
         "LayerJoins.unsharp_joint_without_commuting"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "role": "proof",
+      "declarations": [
+        "OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table",
+        "OperationalSpace.Models.QuantumL3.l3_pauli_not_joint_effect_compatible"
+      ],
+      "sha256": "ca112781d9f3c3aa22809e34da8927133ca262f367d9df7ce28590abf0776f4e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/check_sure_safety.py",
@@ -311,6 +321,12 @@
       "sha256": "87adb850d765de9728f9866379ff039ae5c495d633d225f4c4530a7124696572"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "9e45d75f5b49f684783930af37bc4fe5fb21c22927f91e4383f0fe58e77e5329"
+    },
+    {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/layer-joins-2026-11-30/README.md",
       "role": "review",
       "sha256": "6e8bff6be256be2b6c81d9ad24672af6f3a158962b3ee55d88af3bfc05158a92"
@@ -356,6 +372,13 @@
       "sha256_pointer": "/source_sha256/LayerJoins.ClassicalFamilies",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.Models.QuantumL3",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -364,6 +387,9 @@
     },
     {
       "en": "30 November 2026. A sixth law added at Ren's word: the diagonal effects as the effects with a joint table with every basis projector, and pairwise compatibility of the whole model. The matrix-level commutation lemma was placed below the earlier theorem on density states, which became its call."
+    },
+    {
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): traceForm and the equivalence of a joint table with a table of four positive semidefinite matrices (jointEffectCompatible_iff_psd_table) now sit in OperationalSpace.Models.QuantumL3; joint_of_psd_table is its backward half, and both directions of the sharp iff go through it; law 1 says so. pauli_break_is_case, which restated the landed l3_pauli_not_joint_effect_compatible by a second route, is retired; the counterexample cites projZ0_mul_projXPlus_ne and the landed theorem, and QuantumL3.lean is added to the references and proof bindings. AI-written."
     }
   ]
 }

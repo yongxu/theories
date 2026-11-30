@@ -10,15 +10,12 @@ sharp this is `sharp_joint_iff_commute`. Every effect on `quantumBaseNormSpace n
 `effectOfMatrix` of its Riesz matrix (`effect_eq_effectOfMatrix`), so with one sharp the iff
 holds for any effect on the other side (`sharp_effect_joint_iff_commute_all`).
 
-`pauli_break_is_case` has the same statement as the landed theorem
-`l3_pauli_not_joint_effect_compatible`, here obtained as a call of `sharp_joint_iff_commute`. The
-landed theorem is untouched and is still proved through `pauli_xz_no_joint_povm`; making it a call
-of the theorem here is a change to the landed modules and is not done in this file.
-
 The hard direction turns a joint table of positive functionals into positive semidefinite
-matrices by `rieszHerm` (as in `l3_pauli_not_joint_effect_compatible`) and then uses the matrix
-core `below_sharp_absorbed`: `0 ≤ G` and `0 ≤ R - G` with `R` a Hermitian idempotent give
-`G * R = G` and `R * G = G`.
+matrices by `jointEffectCompatible_iff_psd_table` (in `OperationalSpace.Models.QuantumL3`) and then
+uses the matrix core `below_sharp_absorbed`: `0 ≤ G` and `0 ≤ R - G` with `R` a Hermitian
+idempotent give `G * R = G` and `R * G = G`. The easy direction gives the commuting table
+`sharpTable` to the same iff's backward half. `projZ0_mul_projXPlus_ne` is the non-commuting
+Pauli pair; the Pauli statement itself is `l3_pauli_not_joint_effect_compatible` in `QuantumL3`.
 -/
 
 namespace LayerJoins
@@ -185,33 +182,9 @@ theorem sandwich_split {n : Type*} [Fintype n] [DecidableEq n] {R A : Matrix n n
   have hsplit : A + (1 - A) = 1 := by simp
   rw [← add_mul, ← mul_add, hsplit, mul_one, hRR]
 
-/-- The trace functional `X ↦ Re Tr (M * X)` on `HermMat n`. -/
-noncomputable def traceForm {n : Type*} [Fintype n] (M : Matrix n n ℂ) :
-    HermMat n →ₗ[ℝ] ℝ where
-  toFun X := (M * X.1).trace.re
-  map_add' X Y := by
-    change (M * (X.1 + Y.1)).trace.re = (M * X.1).trace.re + (M * Y.1).trace.re
-    rw [Matrix.mul_add, Matrix.trace_add, Complex.add_re]
-  map_smul' r X := by
-    change (M * (r • X).1).trace.re = r * (M * X.1).trace.re
-    rw [herm_smul_val, Matrix.mul_smul, Matrix.trace_smul, smul_eq_mul, Complex.re_ofReal_mul]
-
-/-- Two trace functionals add as their matrices do. -/
-theorem traceForm_add_apply {n : Type*} [Fintype n] (M N : Matrix n n ℂ) (X : HermMat n) :
-    traceForm M X + traceForm N X = traceForm (M + N) X := by
-  change (M * X.1).trace.re + (N * X.1).trace.re = ((M + N) * X.1).trace.re
-  rw [Matrix.add_mul, Matrix.trace_add, Complex.add_re]
-
-/-- `Re Tr ((1 - M) X) = Re Tr X - Re Tr (M X)`. -/
-theorem traceForm_one_sub_apply {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n ℂ)
-    (X : HermMat n) :
-    traceForm (1 - M) X = X.1.trace.re - traceForm M X := by
-  change ((1 - M) * X.1).trace.re = X.1.trace.re - (M * X.1).trace.re
-  rw [Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Complex.sub_re]
-
 /-- **Easy direction.** For an effect matrix `E` (`0 ≤ E`, `0 ≤ 1 - E`) and a Hermitian `Q` with
 `Q * Q = Q` (with any positivity proofs `hQ0`, `hQ1`), `E * Q = Q * E` gives a joint table:
-`sharpTable E Q` read through `traceForm`. -/
+`sharpTable E Q`, by the backward half of `jointEffectCompatible_iff_psd_table`. -/
 theorem joint_of_commute_sharp_right {n : Type*} [Fintype n] [DecidableEq n]
     {E Q : Matrix n n ℂ} (hE : IsPosSemidef E) (h1E : IsPosSemidef (1 - E))
     (hQ0 : IsPosSemidef Q) (hQ1 : IsPosSemidef (1 - Q)) (hQQ : Q * Q = Q)
@@ -220,56 +193,29 @@ theorem joint_of_commute_sharp_right {n : Type*} [Fintype n] [DecidableEq n]
       (effectOfMatrix E hE h1E) (effectOfMatrix Q hQ0 hQ1) := by
   have hc' : (1 - E) * Q = Q * (1 - E) := by
     rw [sub_mul, mul_sub, one_mul, mul_one, hc]
-  refine ⟨fun ab => traceForm (sharpTable E Q ab),
-    fun ab x hx => (sharpTable_isPosSemidef hE h1E hQ0.1 ab).trace_mul_nonneg hx,
-    fun x => ?_, fun x => ?_, fun x => ?_, fun x => ?_⟩
-  · change traceForm (sharpTable E Q (true, true)) x + traceForm (sharpTable E Q (true, false)) x =
-      traceForm E x
-    rw [traceForm_add_apply]
-    change traceForm (Q * E * Q + (1 - Q) * E * (1 - Q)) x = traceForm E x
-    rw [pinch_of_commute hQQ hc]
-  · change traceForm (sharpTable E Q (false, true)) x +
-        traceForm (sharpTable E Q (false, false)) x = x.1.trace.re - traceForm E x
-    rw [traceForm_add_apply]
-    change traceForm (Q * (1 - E) * Q + (1 - Q) * (1 - E) * (1 - Q)) x =
-      x.1.trace.re - traceForm E x
-    rw [pinch_of_commute hQQ hc', traceForm_one_sub_apply]
-  · change traceForm (sharpTable E Q (true, true)) x + traceForm (sharpTable E Q (false, true)) x =
-      traceForm Q x
-    rw [traceForm_add_apply]
-    change traceForm (Q * E * Q + Q * (1 - E) * Q) x = traceForm Q x
-    rw [sandwich_split hQQ]
-  · change traceForm (sharpTable E Q (true, false)) x +
-        traceForm (sharpTable E Q (false, false)) x = x.1.trace.re - traceForm Q x
-    rw [traceForm_add_apply]
-    change traceForm ((1 - Q) * E * (1 - Q) + (1 - Q) * (1 - E) * (1 - Q)) x =
-      x.1.trace.re - traceForm Q x
-    rw [sandwich_split (one_sub_idempotent hQQ), traceForm_one_sub_apply]
+  refine (jointEffectCompatible_iff_psd_table _ _).mpr
+    ⟨sharpTable E Q, sharpTable_isPosSemidef hE h1E hQ0.1, ?_, ?_, ?_, ?_⟩ <;>
+    rw [rieszHerm_effectOfMatrix]
+  · exact pinch_of_commute hQQ hc
+  · exact pinch_of_commute hQQ hc'
+  · exact sandwich_split hQQ
+  · exact sandwich_split (one_sub_idempotent hQQ)
 
 /-! ## Section 4: Hard direction and the iff -/
 
 /-- **Hard direction.** For an effect matrix `E` and a Hermitian `Q` with `Q * Q = Q` (any
 positivity proofs `hQ0`, `hQ1`), a joint table of the two effects on `quantumBaseNormSpace n`
 gives `E * Q = Q * E`. The table's functionals become positive semidefinite matrices by
-`rieszHerm_psd_of_nonneg` and `rieszHerm_eq_of_trace_re`; then `commute_of_table_sharp_right`. -/
+`jointEffectCompatible_iff_psd_table`; then `commute_of_table_sharp_right`. -/
 theorem commute_of_joint_sharp_right {n : Type*} [Fintype n] [DecidableEq n]
     {E Q : Matrix n n ℂ} (hE : IsPosSemidef E) (h1E : IsPosSemidef (1 - E))
     (hQ0 : IsPosSemidef Q) (hQ1 : IsPosSemidef (1 - Q)) (hQQ : Q * Q = Q)
     (h : JointEffectCompatible (quantumBaseNormSpace n)
       (effectOfMatrix E hE h1E) (effectOfMatrix Q hQ0 hQ1)) :
     E * Q = Q * E := by
-  rcases h with ⟨g, hpos, he1, _, hf1, hf0⟩
-  refine commute_of_table_sharp_right hQ0.1 hQQ (fun ab => rieszHerm (g ab))
-    (fun ab => rieszHerm_psd_of_nonneg (hpos ab)) ?_ ?_ ?_
-  · rw [← rieszHerm_add]
-    exact rieszHerm_eq_of_trace_re (g (true, true) + g (true, false)) hE.1 fun X => he1 X
-  · rw [← rieszHerm_add]
-    exact rieszHerm_eq_of_trace_re (g (true, true) + g (false, true)) hQ0.1 fun X => hf1 X
-  · rw [← rieszHerm_add]
-    refine rieszHerm_eq_of_trace_re (g (true, false) + g (false, false))
-      (isHermitian_one.sub hQ0.1) fun X => ?_
-    rw [Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Complex.sub_re]
-    exact hf0 X
+  obtain ⟨G, hG, he1, -, hf1, hf0⟩ := (jointEffectCompatible_iff_psd_table _ _).mp h
+  rw [rieszHerm_effectOfMatrix] at he1 hf1 hf0
+  exact commute_of_table_sharp_right hQ0.1 hQQ G hG he1 hf1 hf0
 
 /-- **One sharp reading (`sharp_effect_joint_iff_commute`).** For `P` Hermitian with `P * P = P`
 and any effect matrix `E` (`0 ≤ E`, `0 ≤ 1 - E`), on `quantumBaseNormSpace n` (finite `n`):
@@ -309,17 +255,10 @@ theorem rieszHerm_effect_isPosSemidef {n : Type*} [Fintype n] [DecidableEq n]
 /-- `1` minus the Riesz matrix of an effect on `quantumBaseNormSpace n` is positive
 semidefinite. -/
 theorem one_sub_rieszHerm_effect_isPosSemidef {n : Type*} [Fintype n] [DecidableEq n]
-    (e : Effect (quantumBaseNormSpace n)) : IsPosSemidef (1 - rieszHerm e.form) := by
-  have hpos : IsPosSemidef (rieszHerm ((quantumBaseNormSpace n).unit - e.form)) :=
-    rieszHerm_psd_of_nonneg fun X hX => by
-      rw [LinearMap.sub_apply]
-      linarith [e.le_unit_on_pos hX]
-  have heq : rieszHerm ((quantumBaseNormSpace n).unit - e.form) = 1 - rieszHerm e.form :=
-    rieszHerm_eq_of_trace_re _ (isHermitian_one.sub (rieszHerm_isHermitian _)) fun X => by
-      rw [Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, Complex.sub_re, ← rieszHerm_eval,
-        LinearMap.sub_apply]
-      rfl
-  rwa [heq] at hpos
+    (e : Effect (quantumBaseNormSpace n)) : IsPosSemidef (1 - rieszHerm e.form) :=
+  rieszHerm_unit_sub e.form ▸ rieszHerm_psd_of_nonneg fun X hX => by
+    rw [LinearMap.sub_apply]
+    linarith [e.le_unit_on_pos hX]
 
 /-- Every effect `e` on `quantumBaseNormSpace n` equals `effectOfMatrix` of its Riesz matrix
 `rieszHerm e.form`. -/
@@ -346,7 +285,7 @@ theorem sharp_effect_joint_iff_commute_all {n : Type*} [Fintype n] [DecidableEq 
   rw [← effect_eq_effectOfMatrix e] at h
   exact h
 
-/-! ## Section 6: The Pauli statement as a case -/
+/-! ## Section 6: The non-commuting Pauli pair -/
 
 /-- `|0⟩⟨0|` and `|+⟩⟨+|` do not commute (their `(0, 1)` entries differ: `1/2` and `0`). -/
 theorem projZ0_mul_projXPlus_ne : projZ0 * projXPlus ≠ projXPlus * projZ0 := by
@@ -354,25 +293,9 @@ theorem projZ0_mul_projXPlus_ne : projZ0 * projXPlus ≠ projXPlus * projZ0 := b
   have h01 := congrFun (congrFun h 0) 1
   norm_num [Matrix.mul_apply, Fin.sum_univ_two, projZ0, projXPlus] at h01
 
-/-- **The Pauli statement as a case (`pauli_break_is_case`).** `¬ JointEffectCompatible` for
-`projZ0Effect` and `projXPlusEffect` on `quantumBaseNormSpace (Fin 2)`: the same statement as the
-landed `l3_pauli_not_joint_effect_compatible`, here obtained as a call of
-`sharp_joint_iff_commute` with `projZ0_mul_projXPlus_ne`. The landed theorem is untouched (still
-proved through `pauli_xz_no_joint_povm`); making it a call of this one is a change to the landed
-modules and is not done in this file. -/
-theorem pauli_break_is_case :
-    ¬ JointEffectCompatible (quantumBaseNormSpace (Fin 2)) projZ0Effect projXPlusEffect := by
-  have hZ : IsStarProjection projZ0 := pauliZProj_isOrthoProjFamily.1 true
-  have hX : IsStarProjection projXPlus := pauliXProj_isOrthoProjFamily.1 true
-  intro h
-  exact projZ0_mul_projXPlus_ne
-    ((sharp_joint_iff_commute (isHermitian_of_starProjection hZ) hZ.isIdempotentElem
-      (isHermitian_of_starProjection hX) hX.isIdempotentElem).mp h)
-
 end LayerJoins
 
 #print axioms LayerJoins.below_sharp_absorbed
 #print axioms LayerJoins.sharp_effect_joint_iff_commute
 #print axioms LayerJoins.sharp_joint_iff_commute
 #print axioms LayerJoins.sharp_effect_joint_iff_commute_all
-#print axioms LayerJoins.pauli_break_is_case

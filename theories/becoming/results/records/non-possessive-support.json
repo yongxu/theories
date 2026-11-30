@@ -49,22 +49,19 @@
       ]
     },
     {
-      "en": "Universal metaethical firewall (L1): inhabiting all structural statements of non-possessive support admits bounded rivals and entails neither Unrestricted concern, nor NonWindowMyopic weights, nor BothSupported preference, nor either stochastic risk attitude (careKeepsFloorsOnlyEnablingSurvivesExit_witness, nonPossessiveSupport_evaluative_firewall).",
+      "en": "Joint witness (L1): the structural statements of non-possessive support hold together at one parameter set (careKeepsFloorsOnlyEnablingSurvivesExit_witness); at that witness the core not_entails schemas (Becoming.dynamicsLaw_admits_rival, Becoming.dynamicsLaw_cannot_entail_unrestricted, EvaluativeIndependence.nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) give that they admit bounded rivals and entail neither Unrestricted concern, nor NonWindowMyopic weights, nor BothSupported preference, nor either stochastic risk attitude.",
       "declarations": [
-        "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness",
-        "GenerativeViability.nonPossessiveSupport_evaluative_firewall"
+        "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
       ]
     },
     {
-      "en": "L2/L3 facts beside the L1 laws: a real-number identity and threshold with no hypothesis and no formal link to careFieldGate, the three-class mean increment >= 0 iff pVuln <= sAct / (sAct + dVuln) at pPred = 0 (three_class_mean_increment_identity_and_threshold); the ContinuousFEPBridge 1/8 coarse-defect wall, free-energy cone and two-world wall (refined_macro_kernel_certifies_viability, variational_burden_freeEnergy_and_cone_iff, two_world_exteroceptive_wall, recorded in generative-viability-core); the Pauli probe burden increase and commuting widening (incompatible_probe_raises_l3_burden, operational_widening_qubit_witness, recorded in generative-viability-core).",
-      "declarations": [
-        "GenerativeViability.three_class_mean_increment_identity_and_threshold"
-      ]
+      "en": "L2/L3 facts beside the L1 laws, recorded in generative-viability-core: the ContinuousFEPBridge 1/8 coarse-defect wall, free-energy cone and two-world wall (refined_macro_kernel_certifies_viability, variational_burden_freeEnergy_and_cone_iff, two_world_exteroceptive_wall); the Pauli probe burden increase and commuting widening (incompatible_probe_raises_l3_burden, operational_widening_qubit_witness).",
+      "declarations": []
     }
   ],
   "hypotheses": [
     {
-      "en": "GenerativeViability.NonPossessiveSupport imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms across all 33 theorems and 66 declarations; GenerativeViability.NonPossessiveSupportWitnesses imports Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "GenerativeViability.NonPossessiveSupport imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms across all 32 theorems and 65 declarations."
     },
     {
       "en": "Discrete steps, natural-number reserves, draws, and periods in L1, real-valued population shares and finite-support distributions in L2, and finite-dimensional Type I matrix subalgebras in L3."
@@ -77,12 +74,12 @@
     },
     {
       "kind": "non-implication",
-      "en": "Inhabiting every structural non-possessive-support statement never entails Unrestricted concern, non-myopic weights, veto-free preference, or any risk attitude.",
-      "witness": "GenerativeViability.nonPossessiveSupport_evaluative_firewall"
+      "en": "Inhabiting every structural non-possessive-support statement never entails Unrestricted concern, non-myopic weights, veto-free preference, or any risk attitude: the core not_entails schemas (Becoming.dynamicsLaw_admits_rival, Becoming.dynamicsLaw_cannot_entail_unrestricted, EvaluativeIndependence.nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) applied to the joint witness.",
+      "witness": "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
     },
     {
       "kind": "scope",
-      "en": "Does not lift an L1 non-possessive-support statement to L2 or L3: the L2 capacity threshold is real arithmetic with no formal link to careFieldGate, and the free-energy and Pauli statements are existing facts restated beside the L1 results (their former names said \"love field\")."
+      "en": "Does not lift an L1 non-possessive-support statement to L2 or L3: the free-energy and Pauli statements are existing facts restated beside the L1 results (their former names said \"love field\")."
     },
     {
       "kind": "correspondence",
@@ -112,7 +109,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in NonPossessiveSupport with 0 axioms, 2 theorems in NonPossessiveSupportWitnesses; the package's 51 tamper and hygiene tests PASS under -B -O, 7 of them on NonPossessiveSupport and its bridges; receipt generative-viability-verification.json 20261129T172017.219689Z) and simulated in experiments/non-possessive-support-lab/ (8/8 unit tests PASS under -B -O across 240 seeds 8001..8240; a seeded simulation of the Lean cases with no freeze file, not a held-out test)."
+    "en": "Verified under Lean v4.30.0-rc2 via check_generative_viability.py --with-tampers (33 theorems / 66 declarations in NonPossessiveSupport with 0 axioms, and 2 theorems in an L2 module since retired; the package's 51 tamper and hygiene tests PASS under -B -O, 7 of them on NonPossessiveSupport and its bridges; receipt generative-viability-verification.json 20261129T172017.219689Z) and simulated in experiments/non-possessive-support-lab/ (8/8 unit tests PASS under -B -O across 240 seeds 8001..8240; a seeded simulation of the Lean cases with no freeze file, not a held-out test)."
   },
   "next_delta": {
     "en": "Human read by Ren; pair careFieldGate with reserve-residual cadence verification to close the stealth vulnerability-spoofing wall, and test adaptive reserve buffering across correlated crisis shocks."
@@ -129,9 +126,7 @@
     "GenerativeViability.openInterface_preserves_internal_autonomy",
     "GenerativeViability.assimilation_collapses_while_plurality_survives",
     "GenerativeViability.indispensability_trap_vs_self_effacing_handoff",
-    "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-    "GenerativeViability.nonPossessiveSupport_evaluative_firewall",
-    "GenerativeViability.three_class_mean_increment_identity_and_threshold"
+    "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"
   ],
   "dependencies": [
     {
@@ -166,7 +161,7 @@
       "id": "evaluative-independence-universal",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Reuses Becoming.EvaluativeIndependence (ScopeContinuationModel, unbacked_support_below_narrow, feedback_support_exceeds_narrow, nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) in symmetric_careFieldGate_admits_vulnerability_and_blocks_predation and nonPossessiveSupport_evaluative_firewall."
+        "en": "Reuses Becoming.EvaluativeIndependence (ScopeContinuationModel, unbacked_support_below_narrow, feedback_support_exceeds_narrow) in unguarded_field_predator_drain_wall, symmetric_careFieldGate_admits_vulnerability_and_blocks_predation and careKeepsFloorsOnlyEnablingSurvivesExit_witness."
       }
     }
   ],
@@ -200,18 +195,9 @@
         "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
         "GenerativeViability.unguarded_field_predator_drain_wall",
         "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-        "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness",
-        "GenerativeViability.nonPossessiveSupport_evaluative_firewall"
+        "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
       ],
       "sha256": "2e10486595a83d85caec787309aebf838b84dfcfd3ab54d411ab9befe10f8494"
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
-      "role": "proof",
-      "declarations": [
-        "GenerativeViability.three_class_mean_increment_identity_and_threshold"
-      ],
-      "sha256": "a9c4294c326a3f1ed8c2e312284a5de5846abdb5188f2058eae897c629412a92"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
@@ -257,13 +243,6 @@
       "sha256_pointer": "/source_sha256/GenerativeViability.NonPossessiveSupport",
       "success_pointer": "/status",
       "success_value": "passed"
-    },
-    {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
-      "sha256_pointer": "/source_sha256/GenerativeViability.NonPossessiveSupportWitnesses",
-      "success_pointer": "/status",
-      "success_value": "passed"
     }
   ],
   "history": [
@@ -287,6 +266,9 @@
     },
     {
       "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): nonPossessiveSupport_cross_layer_witnesses, which only gathered theorems proved and recorded elsewhere (in this record and in generative-viability-core), is retired; law 7 no longer names it, and it is removed from the declarations, aliases and references. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): nonPossessiveSupport_evaluative_firewall, which only applied the core not_entails schemas to careKeepsFloorsOnlyEnablingSurvivesExit_witness, is retired: law 6 now names the witness and the core schemas, and the non-implication cites the witness. The module NonPossessiveSupportWitnesses, whose one theorem three_class_mean_increment_identity_and_threshold was hypothesis-free real arithmetic with no Lean link to careFieldGate and no caller, is retired: law 7 keeps only its pointers to the FEP and Pauli statements recorded in generative-viability-core, and the module leaves the hypotheses, references, proof bindings and aliases. AI-written."
     }
   ],
   "former_ids": [

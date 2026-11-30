@@ -25,7 +25,7 @@
       ]
     },
     {
-      "en": "Tier 0b Universal Laws (UniversalKernel.Base & UniversalKernel.UniversalLaws, downward-inverted onto L0 Becoming.Viability & Becoming.Significance): Typed operational maps AdmissibleMap S T and distinguishability pseudometrics embed via realOrderedScale / Distinguishability.toQuasiDist into 0-axiom L0, deriving identity, compositional, and iterative non-expansive DPI (dpi_id, dpi_comp, dpi_iter) as 1-line corollaries of Becoming.Viability alongside strict alpha-contractive scaling (contractive_iter); ContractiveTube embeds via ContractiveTube.toScaleTube into 0-axiom Becoming.Viability.ScaleTube to constructively build Becoming.Viability.Certificate (detProcess T.step) T.viable T.tubeSet (ContractiveTube.toViabilityInvariant, ContractiveTube.toViabilityCertificate, ContractiveTube.certifies_kernel); standalone MetaethicalFirewallWitness pairs an inhabited descriptive law with an adverse evaluation via Becoming.dynamicsLaw_cannot_entail_unrestricted (metaethical_firewall_universal).",
+      "en": "Tier 0b Universal Laws (UniversalKernel.Base & UniversalKernel.UniversalLaws, downward-inverted onto L0 Becoming.Viability & Becoming.Significance): Typed operational maps AdmissibleMap S T and distinguishability pseudometrics embed via realOrderedScale / Distinguishability.toQuasiDist into 0-axiom L0, deriving identity, compositional, and iterative non-expansive DPI (dpi_id, dpi_comp, dpi_iter) as 1-line corollaries of Becoming.Viability alongside strict alpha-contractive scaling (contractive_iter); ContractiveTube embeds via ContractiveTube.toScaleTube into 0-axiom Becoming.Viability.ScaleTube to constructively build Becoming.Viability.Certificate (detProcess T.step) T.viable T.tubeSet (ContractiveTube.toViabilityInvariant, ContractiveTube.toViabilityCertificate, ContractiveTube.certifies_kernel); standalone MetaethicalFirewallWitness pairs an inhabited descriptive law with an adverse evaluation, and its non-entailment is proved once, below, via Becoming.dynamicsLaw_cannot_entail_unrestricted (OperationalSpace.metaethical_firewall_universal).",
       "declarations": [
         "UniversalKernel.detProcess",
         "UniversalKernel.AdmissibleMap",
@@ -45,11 +45,11 @@
         "UniversalKernel.ContractiveTube.toViabilityInvariant",
         "UniversalKernel.ContractiveTube.toViabilityCertificate",
         "UniversalKernel.ContractiveTube.certifies_kernel",
-        "UniversalKernel.metaethical_firewall_universal"
+        "OperationalSpace.metaethical_firewall_universal"
       ]
     },
     {
-      "en": "Four Tier +1 classicality separations (UniversalKernel.ClassicalitySeparations): Separates four classical/commutative predicates cleanly without conflation via OR: (1) JointPOVMCompatiblePair (commuting observables succeed via l3_commuting_joint_compatible vs. Pauli X/Z failure l3_pauli_not_joint_povm_compatible); (2) ProjectiveNonDisturbing (l3_nondisturb_iff_commutes vs. l3_pauliZ_not_nondisturbing); (3) UniversalBellLocality (l2_lhv_bell_local, l2_diagonal_bell_local, l3_separable_bell_local vs. Bell CHSH 2*sqrt(2) > 2 in l3_full_quantum_violates_bell_local); (4) UniversalBroadcastable (l2_classical_universal_broadcastable via diagonal pushforward vs. rational trace-distance proof l3_no_universal_quantum_cloning showing no qubit CPTP KrausChannel clones |0><0| and |+><+|).",
+      "en": "Four Tier +1 classicality separations (UniversalKernel.ClassicalitySeparations), each joined by proof terms to OperationalSpace's matrix-free predicate of the same kind, separate four classical/commutative predicates without conflation via OR: (1) JointPOVMCompatiblePair (commuting observables succeed via l3_commuting_joint_compatible vs. Pauli X/Z failure l3_pauli_not_joint_povm_compatible) is, for effect matrices, JointEffectCompatible (jointPOVMCompatiblePair_iff_jointEffectCompatible, through QuantumL3.jointEffectCompatible_iff_psd_table); (2) ProjectiveNonDisturbing (l3_nondisturb_iff_commutes) gives InstrumentNonDisturbing of QuantumL3.ludersInstrument (instrumentNonDisturbing_of_projectiveNonDisturbing), so l3_pauliZ_not_nondisturbing is the contrapositive of QuantumL3.l3_pauliZ_instrument_disturbs; (3) UniversalBellLocality (l2_lhv_bell_local, l2_diagonal_bell_local, l3_separable_bell_local vs. Bell CHSH 2*sqrt(2) > 2 in l3_full_quantum_violates_bell_local) follows from CHSHBounded, one way since it fixes one setting (universalBellLocality_of_chshBounded, through QuantumL3.chshBounded_involutions), so l3_separable_bell_local is a call of QuantumL3.l3_chsh_separable_vs_entangled; (4) UniversalBroadcastable is StateBroadcastable on every state (stateBroadcastable_iff_universalBroadcastable); l2_classical_universal_broadcastable broadcasts by diagonal pushforward, while l3_no_universal_quantum_cloning, that no qubit CPTP KrausChannel clones |0><0| and |+><+|, is a call of QuantumL3.l3_no_cloning_zeroQubit_plusState, the case of OperationalSpace.no_cloning_of_product_dist_expansion at that pair.",
       "declarations": [
         "UniversalKernel.JointPOVMCompatiblePair",
         "UniversalKernel.l3_commuting_joint_compatible",
@@ -65,11 +65,21 @@
         "UniversalKernel.UniversalBroadcastable",
         "UniversalKernel.classicalDiagBroadcast",
         "UniversalKernel.l2_classical_universal_broadcastable",
-        "UniversalKernel.l3_no_universal_quantum_cloning"
+        "UniversalKernel.l3_no_universal_quantum_cloning",
+        "UniversalKernel.jointPOVMCompatiblePair_iff_jointEffectCompatible",
+        "UniversalKernel.instrumentNonDisturbing_of_projectiveNonDisturbing",
+        "UniversalKernel.universalBellLocality_of_chshBounded",
+        "UniversalKernel.stateBroadcastable_iff_universalBroadcastable",
+        "OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table",
+        "OperationalSpace.Models.QuantumL3.ludersInstrument",
+        "OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs",
+        "OperationalSpace.Models.QuantumL3.chshBounded_involutions",
+        "OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled",
+        "OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState"
       ]
     },
     {
-      "en": "Cross-Layer Instances, Downward TV-DPI Derivation & L3 Commutant-Drain Split (UniversalKernel.Instances): Embeds L1 via trivial discrete {0,1} metric and SeamLoop downward bridge (discreteDistinguishability, l1_discrete_map_trivial_dpi, l1InvariantTube, l1_seamloop_factorizing_via_frame); proves classical finite-kernel TV data processing downward from QuantumOperatorLayer.traceDist_data_processing via diagState_traceDist_eq_tvDist and kernelToKraus_applyDensity_diag (l2_kernel_tv_dpi_from_quantum); builds generic metric contraction tubes (metricLaxContractiveTube); establishes non-expansive DPI for all CPTP KrausChannels (l3_kraus_obeys_dpi), strict (1 - lam) contractive viability tubes for depolarizing replacer maps mixDensity (l3_mixDensity_contractive, l3MixDensityContractiveTube), and L3 Type I subalgebra commutant-drain splits and widening calling Tier 0a Becoming.Frame (LocalSubalgebraAgree, quantumExpectGuard, WidenedSubalgebraAgree, l3_commutant_drain_viability_split, l3_commutant_widening_heals).",
+      "en": "Cross-Layer Instances, Downward TV-DPI Derivation & L3 Commutant-Drain Split (UniversalKernel.Instances): Embeds L1 via trivial discrete {0,1} metric and SeamLoop downward bridge (discreteDistinguishability, l1_discrete_map_trivial_dpi, l1InvariantTube, l1_seamloop_factorizing_via_frame); proves classical finite-kernel TV data processing through OperationalSpace's base-norm DPI (l2_kernel_tv_dpi_via_operational_space, a call of OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm; l2_kernel_tv_dpi_from_quantum is a compatibility wrapper that delegates to it); builds generic metric contraction tubes (metricLaxContractiveTube); establishes non-expansive DPI for all CPTP KrausChannels (l3_kraus_obeys_dpi), strict (1 - lam) contractive viability tubes for depolarizing replacer maps mixDensity (l3_mixDensity_contractive, a case of OperationalSpace.baseDist_mixState_le through densityToState_mixDensity; l3MixDensityContractiveTube), and L3 Type I subalgebra commutant-drain splits and widening calling Tier 0a Becoming.Frame (LocalSubalgebraAgree, quantumExpectGuard, WidenedSubalgebraAgree, l3_commutant_drain_viability_split, l3_commutant_widening_heals).",
       "declarations": [
         "UniversalKernel.discreteDistinguishability",
         "UniversalKernel.l1_discrete_map_trivial_dpi",
@@ -83,13 +93,15 @@
         "UniversalKernel.l3KrausMap",
         "UniversalKernel.l3_kraus_obeys_dpi",
         "UniversalKernel.mixDensity",
+        "UniversalKernel.densityToState_mixDensity",
         "UniversalKernel.l3_mixDensity_contractive",
         "UniversalKernel.l3MixDensityContractiveTube",
         "UniversalKernel.LocalSubalgebraAgree",
         "UniversalKernel.quantumExpectGuard",
         "UniversalKernel.WidenedSubalgebraAgree",
         "UniversalKernel.l3_commutant_drain_viability_split",
-        "UniversalKernel.l3_commutant_widening_heals"
+        "UniversalKernel.l3_commutant_widening_heals",
+        "OperationalSpace.baseDist_mixState_le"
       ]
     },
     {
@@ -126,6 +138,10 @@
     {
       "kind": "scope",
       "en": "Necessity of commutation for an arbitrary pair of broadcastable mixed states remains open in this library."
+    },
+    {
+      "kind": "scope",
+      "en": "CHSHBounded gives UniversalBellLocality only one way, since UniversalBellLocality fixes one setting of observables. ProjectiveNonDisturbing gives InstrumentNonDisturbing of the Lüders instrument; the converse is not proved here. The Pauli joint-measurement break l3_pauli_not_joint_povm_compatible stays on pauli_xz_no_joint_povm, which the matrix-free Pauli break calls."
     }
   ],
   "counterexamples": [
@@ -144,7 +160,7 @@
     {
       "path": "tools/research/tests/test_universal_kernel_tampers.py",
       "detail": {
-        "en": "Negative Lean tamper suite rejecting alpha = 1 non-contractive ContractiveTube, omitted Respects hypothesis in agree_refutes_factorizing_cert, and invalid rank-deficient PSD cloning witness, plus Expr.getUsedConstantsAsSet kernel verification of Rule 9 downward calls."
+        "en": "Negative Lean tamper suite rejecting alpha = 1 non-contractive ContractiveTube, omitted Respects hypothesis in agree_refutes_factorizing_cert, and the live proof of broadcastSplitP_psd run on a non-PSD copy of the broadcast split witness (with an unperturbed copy as its positive control), plus Expr.getUsedConstantsAsSet kernel verification of Rule 9 downward calls."
       }
     }
   ],
@@ -171,7 +187,7 @@
     "UniversalKernel.ContractiveTube.certifies_kernel",
     "UniversalKernel.l3_commutant_drain_viability_split",
     "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
-    "UniversalKernel.metaethical_firewall_universal",
+    "OperationalSpace.metaethical_firewall_universal",
     "UniversalKernel.l3_no_universal_quantum_cloning"
   ],
   "dependencies": [
@@ -186,7 +202,7 @@
       "id": "quantum-operator-layer-three-layer-architecture",
       "relation": "formal-reuse",
       "detail": {
-        "en": "UniversalKernel derives l2_kernel_tv_dpi_from_quantum downward from QuantumOperatorLayer.traceDist_data_processing, proves l3_commutant_drain_viability_split calling Becoming.Frame, and formalizes the four Tier +1 classicality separations and rational no-cloning theorem."
+        "en": "UniversalKernel proves l3_commutant_drain_viability_split calling Becoming.Frame and formalizes the four Tier +1 classicality separations and the no-cloning theorem; its finite-kernel TV-DPI (l2_kernel_tv_dpi_from_quantum) now goes through OperationalSpace's base-norm DPI rather than QuantumOperatorLayer.traceDist_data_processing."
       }
     },
     {
@@ -233,8 +249,7 @@
         "UniversalKernel.ContractiveTube.tubeSet",
         "UniversalKernel.ContractiveTube.toViabilityInvariant",
         "UniversalKernel.ContractiveTube.toViabilityCertificate",
-        "UniversalKernel.ContractiveTube.certifies_kernel",
-        "UniversalKernel.metaethical_firewall_universal"
+        "UniversalKernel.ContractiveTube.certifies_kernel"
       ],
       "sha256": "81ac2819deee622fd7c2cf4ac4accd6852391e2af8859e5feba70131e709f6d5"
     },
@@ -256,7 +271,11 @@
         "UniversalKernel.UniversalBroadcastable",
         "UniversalKernel.classicalDiagBroadcast",
         "UniversalKernel.l2_classical_universal_broadcastable",
-        "UniversalKernel.l3_no_universal_quantum_cloning"
+        "UniversalKernel.l3_no_universal_quantum_cloning",
+        "UniversalKernel.jointPOVMCompatiblePair_iff_jointEffectCompatible",
+        "UniversalKernel.instrumentNonDisturbing_of_projectiveNonDisturbing",
+        "UniversalKernel.universalBellLocality_of_chshBounded",
+        "UniversalKernel.stateBroadcastable_iff_universalBroadcastable"
       ],
       "sha256": "cd570cbd90decf1ea010960a891da65f65a7918ade628501baf2a7d439666be0"
     },
@@ -276,6 +295,7 @@
         "UniversalKernel.l3KrausMap",
         "UniversalKernel.l3_kraus_obeys_dpi",
         "UniversalKernel.mixDensity",
+        "UniversalKernel.densityToState_mixDensity",
         "UniversalKernel.l3_mixDensity_contractive",
         "UniversalKernel.l3MixDensityContractiveTube",
         "UniversalKernel.LocalSubalgebraAgree",
@@ -324,6 +344,15 @@
       "declarations": []
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
+      "role": "proof",
+      "declarations": [
+        "OperationalSpace.metaethical_firewall_universal",
+        "OperationalSpace.baseDist_mixState_le"
+      ],
+      "sha256": "1896f4ebffe9bcdfd74c8df92c18be5168b4e2693769a7845bed0fa60bf66fa6"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
       "role": "proof",
       "declarations": [
@@ -342,6 +371,19 @@
       "sha256": "41c098507dc5d89795a0024c5f55c1b7552c5c83190629eb472f77730879c985"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "role": "proof",
+      "declarations": [
+        "OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table",
+        "OperationalSpace.Models.QuantumL3.ludersInstrument",
+        "OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs",
+        "OperationalSpace.Models.QuantumL3.chshBounded_involutions",
+        "OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled",
+        "OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState"
+      ],
+      "sha256": "ca112781d9f3c3aa22809e34da8927133ca262f367d9df7ce28590abf0776f4e"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
@@ -353,6 +395,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
       "sha256_pointer": "/source_sha256/UniversalKernel",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.Base",
       "success_pointer": "/status",
       "success_value": "passed"
     },
@@ -369,6 +418,13 @@
       "sha256_pointer": "/source_sha256/OperationalSpace.PureMarginalFactorization",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.Models.QuantumL3",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -383,6 +439,12 @@
     },
     {
       "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): universalKernel_root_conjunction, which only gathered dpi_iter, ContractiveTube.certifies_kernel, l3_commutant_drain_viability_split, metaethical_firewall_universal, l3_pauli_not_joint_povm_compatible, l3_pauliZ_not_nondisturbing, l3_no_universal_quantum_cloning, l2_kernel_tv_dpi_from_quantum and l3_mixDensity_contractive, is retired; UniversalKernel.lean is now an import-only root. Law 4 no longer names it, and it is removed from the declarations, aliases and references. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): UniversalKernel.metaethical_firewall_universal, whose body was the same as OperationalSpace.metaethical_firewall_universal, is retired; law 2 and the aliases name the one copy in OperationalSpace.Base, added to the references and proof bindings. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): law 2 names the four joins to OperationalSpace's matrix-free predicates (jointPOVMCompatiblePair_iff_jointEffectCompatible, instrumentNonDisturbing_of_projectiveNonDisturbing, universalBellLocality_of_chshBounded, stateBroadcastable_iff_universalBroadcastable) and the QuantumL3 theorems they use; l3_no_universal_quantum_cloning, l3_separable_bell_local and l3_pauliZ_not_nondisturbing are now calls of QuantumL3, with names and statements unchanged; law 3 gives l3_mixDensity_contractive as a case of baseDist_mixState_le; the unused rational witnesses and traceNormSplit_real_smul_le are retired; QuantumL3.lean is added to the references and proof bindings; a scope line on what the joins do not show. Later the same day: the finite-kernel TV-DPI is told as going through OperationalSpace's base-norm DPI, which l2_kernel_tv_dpi_from_quantum now delegates to, not QuantumOperatorLayer.traceDist_data_processing; 'rational' is dropped from the no-cloning theorem; and the tamper suite's PSD tamper, which had targeted the retired cloning witness, now runs the live proof of broadcastSplitP_psd on a non-PSD copy. AI-written."
     }
   ],
   "former_ids": [

@@ -12,17 +12,26 @@ already satisfy `CHSH ≤ 2` and single-state marginals admit product couplings)
 
 1. **`JointPOVMCompatiblePair`:** Joint positive operator-valued measurement realizing two
    prescribed projective measurements cleanly (`commuting_observables_joint_dist` holds vs.
-   `pauli_xz_no_joint_povm` fails for `[X, Z] ≠ 0`).
+   `pauli_xz_no_joint_povm` fails for `[X, Z] ≠ 0`). For effect matrices it is the matrix-free
+   `OperationalSpace.JointEffectCompatible` (`jointPOVMCompatiblePair_iff_jointEffectCompatible`).
 2. **`ProjectiveNonDisturbing`:** Lüders projective instrument preserves all Hermitian observable
-   expectations (`luders_nondisturb_iff_commute` characterizes commutation iff non-disturbance,
-   refuted by `pauli_luders_disturbs_x`).
+   expectations (`luders_nondisturb_iff_commute` characterizes commutation iff non-disturbance).
+   It gives the matrix-free `OperationalSpace.InstrumentNonDisturbing` of
+   `ludersInstrument P hP` (`instrumentNonDisturbing_of_projectiveNonDisturbing`), so the Pauli-`Z`
+   break `l3_pauliZ_not_nondisturbing` is the contrapositive of
+   `OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs`.
 3. **`UniversalBellLocality`:** Every bipartite state in a state family obeys `|CHSH| ≤ 2`
    (holds for classical LHV & diagonal/separable states; violated by `bellPhiPlus` at `2√2 > 2`).
+   A family `CHSHBounded` in the operational composite obeys it
+   (`universalBellLocality_of_chshBounded`, one way: it fixes one setting), so the separable case
+   `l3_separable_bell_local` is a call of `l3_chsh_separable_vs_entangled`.
 4. **`UniversalBroadcastable`:** Admissible channel broadcasting every state with exact
    marginals (holds for every classical `FinDist U` via `pushforward (fun x => (x, x))`;
-   refuted for `KrausChannel` cloning of non-orthogonal states `|0⟩⟨0|` and `|+⟩⟨+|` downward
-   from `OperationalSpace.no_broadcasting_of_dist_expansion` via
-   `OperationalSpace.Models.QuantumL3`).
+   refuted for `KrausChannel` cloning of non-orthogonal states `|0⟩⟨0|` and `|+⟩⟨+|` by a call of
+   `OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState`, the case of
+   `OperationalSpace.no_cloning_of_product_dist_expansion` at that pair).
+   `stateBroadcastable_iff_universalBroadcastable`: on an operational channel's marginal maps,
+   `UniversalBroadcastable` is `OperationalSpace.StateBroadcastable` on every state.
 -/
 
 namespace UniversalKernel
@@ -57,6 +66,25 @@ theorem l3_commuting_joint_compatible {n ι κ : Type*} [Fintype n] [DecidableEq
   let h := commuting_observables_joint_dist P hP Q hQ hcomm ρ
   ⟨h.1, h.2.1⟩
 
+/-- **Joint POVM table is joint effect compatibility
+(`jointPOVMCompatiblePair_iff_jointEffectCompatible`):** for effect matrices `E` and `F`,
+`JointPOVMCompatiblePair E (1 - E) F (1 - F)` is `OperationalSpace.JointEffectCompatible` of
+their effects on `quantumBaseNormSpace n`: a case of
+`OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table` through
+`rieszHerm_effectOfMatrix`. -/
+theorem jointPOVMCompatiblePair_iff_jointEffectCompatible {n : Type*} [Fintype n] [DecidableEq n]
+    {E F : Matrix n n ℂ} (hE : IsPosSemidef E) (h1E : IsPosSemidef (1 - E))
+    (hF : IsPosSemidef F) (h1F : IsPosSemidef (1 - F)) :
+    JointPOVMCompatiblePair E (1 - E) F (1 - F) ↔
+      OperationalSpace.JointEffectCompatible
+        (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace n)
+        (OperationalSpace.Models.QuantumL3.effectOfMatrix E hE h1E)
+        (OperationalSpace.Models.QuantumL3.effectOfMatrix F hF h1F) := by
+  rw [OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table,
+    OperationalSpace.Models.QuantumL3.rieszHerm_effectOfMatrix,
+    OperationalSpace.Models.QuantumL3.rieszHerm_effectOfMatrix]
+  rfl
+
 /-- **Tier +1 Separation 1 (`l3_pauli_not_joint_povm_compatible`):**
 Non-commuting Pauli observables `Z` and `X` violate `JointPOVMCompatiblePair`. -/
 theorem l3_pauli_not_joint_povm_compatible :
@@ -79,12 +107,36 @@ theorem l3_nondisturb_iff_commutes {n κ : Type*} [Fintype n] [DecidableEq n] [F
       (∀ k, P k * B = B * P k) :=
   luders_nondisturb_iff_commute P hP B hB
 
+/-- **Projective non-disturbance gives instrument non-disturbance
+(`instrumentNonDisturbing_of_projectiveNonDisturbing`):** if `P`'s Lüders channel leaves every
+Hermitian expectation invariant, its operational instrument
+`OperationalSpace.Models.QuantumL3.ludersInstrument P hP` is
+`OperationalSpace.InstrumentNonDisturbing`: every effect is read through its Riesz matrix
+(`rieszHerm_eval`). The converse is recorded as open in the row NPF study note. -/
+theorem instrumentNonDisturbing_of_projectiveNonDisturbing {n κ : Type*} [Fintype n]
+    [DecidableEq n] [Fintype κ] [DecidableEq κ]
+    (P : κ → Matrix n n ℂ) (hP : IsOrthoProjFamily P) (h : ProjectiveNonDisturbing P hP) :
+    OperationalSpace.InstrumentNonDisturbing
+      (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace n)
+      (OperationalSpace.Models.QuantumL3.ludersInstrument P hP) := by
+  intro e s
+  change e.form ((OperationalSpace.Models.QuantumL3.ludersInstrument P hP).totalChannel.map s.val) =
+    e.form s.val
+  rw [OperationalSpace.Models.QuantumL3.rieszHerm_eval e.form,
+    OperationalSpace.Models.QuantumL3.rieszHerm_eval e.form s.val,
+    OperationalSpace.Models.QuantumL3.ludersInstrument_totalChannel_apply]
+  exact congrArg Complex.re
+    (h _ (OperationalSpace.Models.QuantumL3.rieszHerm_isHermitian e.form)
+      (OperationalSpace.Models.QuantumL3.stateToDensity s))
+
 /-- **Tier +1 Separation 2 (`l3_pauliZ_not_nondisturbing`):**
-Measurement of Pauli `Z` fails `ProjectiveNonDisturbing` on `pauliX`. -/
+Measurement of Pauli `Z` fails `ProjectiveNonDisturbing`: by
+`instrumentNonDisturbing_of_projectiveNonDisturbing`, the matrix-free
+`OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs`. -/
 theorem l3_pauliZ_not_nondisturbing :
-    ¬ ProjectiveNonDisturbing pauliZProj pauliZProj_isOrthoProjFamily := by
-  intro hND
-  exact pauli_luders_disturbs_x.2.2 (hND pauliX pauliX_isHermitian plusState)
+    ¬ ProjectiveNonDisturbing pauliZProj pauliZProj_isOrthoProjFamily := fun h =>
+  OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs
+    (instrumentNonDisturbing_of_projectiveNonDisturbing _ _ h)
 
 /-! ## Tier +1 Predicate 3: Universal Bell-CHSH ≤ 2 Locality -/
 
@@ -107,12 +159,25 @@ theorem l2_diagonal_bell_local :
   rintro _ ⟨p, rfl⟩
   exact (diagonal_state_obeys_chsh_two p bellPhiPlus).2.2.1
 
-/-- Even separable quantum states obey `UniversalBellLocality`. -/
+/-- **`CHSHBounded` gives `UniversalBellLocality` (`universalBellLocality_of_chshBounded`):**
+a state family `CHSHBounded` in `quantumBipartiteComposite (Fin 2) (Fin 2)` obeys
+`UniversalBellLocality` (a case of `OperationalSpace.Models.QuantumL3.chshBounded_involutions` at
+the standard CHSH involutions). One way only: `UniversalBellLocality` fixes one setting. -/
+theorem universalBellLocality_of_chshBounded (S : DensityState (Fin 2 × Fin 2) → Prop)
+    (h : OperationalSpace.CHSHBounded
+      (OperationalSpace.Models.QuantumL3.quantumBipartiteComposite (Fin 2) (Fin 2))
+      (fun s => S (OperationalSpace.Models.QuantumL3.stateToDensity s))) :
+    UniversalBellLocality S := fun _ hρ =>
+  OperationalSpace.Models.QuantumL3.chshBounded_involutions S h
+    chshA₀_involution chshA₁_involution chshB₀_involution chshB₁_involution hρ
+
+/-- Even separable quantum states obey `UniversalBellLocality`: a call of
+`universalBellLocality_of_chshBounded` with the separable half of
+`OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled`. -/
 theorem l3_separable_bell_local :
-    UniversalBellLocality IsSeparable := by
-  intro ρ hSep
-  exact isSeparable_chsh_le_two hSep
-    chshA₀_involution chshA₁_involution chshB₀_involution chshB₁_involution
+    UniversalBellLocality IsSeparable :=
+  universalBellLocality_of_chshBounded IsSeparable
+    OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled.1
 
 /-- **Tier +1 Separation 3 (`l3_full_quantum_violates_bell_local`):**
 Over all bipartite `DensityState (Fin 2 × Fin 2)`, `UniversalBellLocality` fails (`bellPhiPlus`
@@ -196,197 +261,37 @@ theorem l2_classical_universal_broadcastable (U : Type*) [Fintype U] [DecidableE
       · simp [hbu]
     · intro h; exact absurd (Finset.mem_univ u) h
 
-/-- Computational `|0⟩⟨0|` qubit density state. -/
-noncomputable def zeroQubitState : DensityState (Fin 2) :=
-  DensityState.pure (fun i : Fin 2 => if i = 0 then (1 : ℂ) else 0) (by
-    simp)
+/-- `UniversalBroadcastable` of the marginal and broadcast maps of an operational channel is
+`OperationalSpace.StateBroadcastable` on every state: the two predicates are one. -/
+theorem stateBroadcastable_iff_universalBroadcastable {V : Type*} {V₂ : Type*}
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup V₂] [Module ℝ V₂]
+    {B : OperationalSpace.BaseNormSpace V} {B₂ : OperationalSpace.BaseNormSpace V₂}
+    (C : OperationalSpace.BipartiteComposite B B B₂) (Φ : OperationalSpace.OperationalChannel B B₂) :
+    OperationalSpace.StateBroadcastable C (fun _ => True) Φ ↔
+      UniversalBroadcastable C.margLeft.toAdmissibleMap C.margRight.toAdmissibleMap
+        Φ.toAdmissibleMap :=
+  ⟨fun h => ⟨fun s => (h s trivial).1, fun s => (h s trivial).2⟩,
+    fun h s _ => ⟨h.1 s, h.2 s⟩⟩
 
-/-- Rational PSD matrix `P₂ = (1/220) * [144, -60; -60, 25]` for upper-bounding `d(|0⟩⟨0|, |+⟩⟨+|)`. -/
-noncomputable def cloneSplitP : Matrix (Fin 2) (Fin 2) ℂ :=
-  !![(144 / 220 : ℂ), (-60 / 220 : ℂ); (-60 / 220 : ℂ), (25 / 220 : ℂ)]
+/-- Computational `|0⟩⟨0|` qubit density state (`QuantumOperatorLayer.ket0State`). -/
+noncomputable abbrev zeroQubitState : DensityState (Fin 2) :=
+  ket0State
 
-/-- Rational PSD matrix `Q₂ = P₂ - (|0⟩⟨0| - |+⟩⟨+|) = (1/220) * [34, 50; 50, 135]`. -/
-noncomputable def cloneSplitQ : Matrix (Fin 2) (Fin 2) ℂ :=
-  !![(34 / 220 : ℂ), (50 / 220 : ℂ); (50 / 220 : ℂ), (135 / 220 : ℂ)]
-
-theorem cloneSplitP_psd : IsPosSemidef cloneSplitP := by
-  refine ⟨?_, fun v => ?_⟩
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [cloneSplitP, Matrix.conjTranspose_apply]
-  · have h00 : cloneSplitP 0 0 = ((144 / 220 : ℝ) : ℂ) := by norm_num [cloneSplitP]
-    have h01 : cloneSplitP 0 1 = ((-60 / 220 : ℝ) : ℂ) := by norm_num [cloneSplitP]
-    have h10 : cloneSplitP 1 0 = ((-60 / 220 : ℝ) : ℂ) := by norm_num [cloneSplitP]
-    have h11 : cloneSplitP 1 1 = ((25 / 220 : ℝ) : ℂ) := by norm_num [cloneSplitP]
-    simp only [dotProduct, Matrix.mulVec, Fin.sum_univ_two, Fin.isValue, h00, h01, h10, h11,
-      Pi.star_apply, Complex.star_def, Complex.add_re, Complex.mul_re, Complex.add_im,
-      Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im]
-    nlinarith [sq_nonneg (12 * (v 0).re - 5 * (v 1).re),
-      sq_nonneg (12 * (v 0).im - 5 * (v 1).im)]
-
-theorem cloneSplitQ_psd : IsPosSemidef cloneSplitQ := by
-  refine ⟨?_, fun v => ?_⟩
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [cloneSplitQ, Matrix.conjTranspose_apply]
-  · have h00 : cloneSplitQ 0 0 = ((34 / 220 : ℝ) : ℂ) := by norm_num [cloneSplitQ]
-    have h01 : cloneSplitQ 0 1 = ((50 / 220 : ℝ) : ℂ) := by norm_num [cloneSplitQ]
-    have h10 : cloneSplitQ 1 0 = ((50 / 220 : ℝ) : ℂ) := by norm_num [cloneSplitQ]
-    have h11 : cloneSplitQ 1 1 = ((135 / 220 : ℝ) : ℂ) := by norm_num [cloneSplitQ]
-    simp only [dotProduct, Matrix.mulVec, Fin.sum_univ_two, Fin.isValue, h00, h01, h10, h11,
-      Pi.star_apply, Complex.star_def, Complex.add_re, Complex.mul_re, Complex.add_im,
-      Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im]
-    nlinarith [sq_nonneg (34 * (v 0).re + 50 * (v 1).re), sq_nonneg ((v 1).re),
-      sq_nonneg (34 * (v 0).im + 50 * (v 1).im), sq_nonneg ((v 1).im)]
-
-theorem zero_minus_plus_eq_split :
-    zeroQubitState.mat - plusState.mat = cloneSplitP - cloneSplitQ := by
-  ext i j
-  rw [plusState_mat_eq]
-  fin_cases i <;> fin_cases j <;>
-    simp [zeroQubitState, DensityState.pure, Matrix.vecMulVec_apply, projXPlus, cloneSplitP, cloneSplitQ] <;> norm_num
-
-/-- Elementary rational upper bound: `traceDist |0⟩⟨0| |+⟩⟨+| ≤ 169 / 220` (`≈ 0.768 < 6/7`). -/
-theorem traceDist_zero_plus_le :
-    traceDist zeroQubitState plusState ≤ 169 / 220 := by
-  have hle := traceNormSplit_le_of_split cloneSplitP_psd cloneSplitQ_psd zero_minus_plus_eq_split
-  have htr : cloneSplitP.trace.re + cloneSplitQ.trace.re = 338 / 220 := by
-    simp [Matrix.trace, Fin.sum_univ_two, cloneSplitP, cloneSplitQ]
-    norm_num
-  rw [htr] at hle
-  unfold traceDist
-  linarith
-
-/-- Product pure state `ρ ⊗ₖ ρ` on `Fin 2 × Fin 2`. -/
-noncomputable def prodDensity {m n : Type*} [Fintype m] [DecidableEq m]
+/-- Product density state `ρ ⊗ₖ σ` (`QuantumOperatorLayer.DensityState.kronecker`). -/
+noncomputable abbrev prodDensity {m n : Type*} [Fintype m] [DecidableEq m]
     [Fintype n] [DecidableEq n] (ρ : DensityState m) (σ : DensityState n) :
-    DensityState (m × n) where
-  mat := ρ.mat ⊗ₖ σ.mat
-  psd := ρ.psd.kronecker σ.psd
-  trace_one := by
-    rw [Matrix.trace_kronecker, ρ.trace_one, σ.trace_one, mul_one]
-
-/-- Rational witness vector `(5, -1, -1, -1)` witnessing `traceDist (|00⟩⟨00|, |++⟩⟨++|) ≥ 6/7`. -/
-def cloneTestVec : Fin 2 × Fin 2 → ℂ
-  | (0, 0) => 5
-  | _ => -1
-
-/-- Hermitian involution `M = 2 * |w⟩⟨w|/28 - 1` satisfying `M * M = 1`. -/
-noncomputable def cloneSepInvolution : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=
-  Matrix.of (fun a b => (2 / 28 : ℂ) * cloneTestVec a * cloneTestVec b) - 1
-
-theorem cloneSepInvolution_hermitian : IsHermitian cloneSepInvolution := by
-  ext a b
-  rcases a with ⟨a₁, a₂⟩
-  rcases b with ⟨b₁, b₂⟩
-  fin_cases a₁ <;> fin_cases a₂ <;> fin_cases b₁ <;> fin_cases b₂ <;>
-    simp [cloneSepInvolution, cloneTestVec, Matrix.conjTranspose_apply]
-
-theorem cloneSepInvolution_sq : cloneSepInvolution * cloneSepInvolution = 1 := by
-  ext a b
-  rcases a with ⟨a₁, a₂⟩
-  rcases b with ⟨b₁, b₂⟩
-  fin_cases a₁ <;> fin_cases a₂ <;> fin_cases b₁ <;> fin_cases b₂ <;>
-    simp [cloneSepInvolution, cloneTestVec, Matrix.mul_apply, Fintype.sum_prod_type,
-      Fin.sum_univ_two] <;> norm_num
-
-/-- Elementary rational lower bound: `6 / 7 ≤ traceDist (|00⟩⟨00|) (|++⟩⟨++|)`. -/
-theorem traceDist_prod_zero_plus_ge :
-    (6 / 7 : ℝ) ≤ traceDist (prodDensity zeroQubitState zeroQubitState) (prodDensity plusState plusState) := by
-  let X := (prodDensity zeroQubitState zeroQubitState).mat - (prodDensity plusState plusState).mat
-  have hX : IsHermitian X :=
-    (prodDensity zeroQubitState zeroQubitState).psd.1.sub (prodDensity plusState plusState).psd.1
-  have hBound : IsPosSemidef (1 - cloneSepInvolution * cloneSepInvolution) := by
-    rw [cloneSepInvolution_sq, sub_self]
-    exact isPosSemidef_zero
-  have hle := traceNormSplit_le_abs_trace_of_pos_bound cloneSepInvolution_hermitian hBound hX
-  have hval : (cloneSepInvolution * X).trace.re = 12 / 7 := by
-    dsimp only [X, prodDensity]
-    rw [plusState_mat_eq]
-    simp [cloneSepInvolution, cloneTestVec, zeroQubitState, DensityState.pure, Matrix.vecMulVec_apply,
-      projXPlus, Matrix.trace, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two]
-    norm_num
-  rw [hval] at hle
-  unfold traceDist
-  have hpos : (12 / 7 : ℝ) ≤ traceNormSplit X := le_trans (by norm_num) hle
-  linarith
+    DensityState (m × n) :=
+  DensityState.kronecker ρ σ
 
 /-- **Tier +1 Separation 4 (`l3_no_universal_quantum_cloning`):**
 No CPTP `KrausChannel` on qubits can clone even the two pure states `|0⟩⟨0|` and `|+⟩⟨+|`.
-Derived downward from the matrix-free universal obstruction
-`OperationalSpace.no_broadcasting_of_dist_expansion` (backed directly by
-`OperationalChannel.baseDist_dpi`) via `OperationalSpace.Models.QuantumL3`. -/
+A call of `OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState`, the case of
+the matrix-free `OperationalSpace.no_cloning_of_product_dist_expansion` (backed directly by
+`OperationalChannel.baseDist_dpi`) at that pair. -/
 theorem l3_no_universal_quantum_cloning {ι : Type*} [Fintype ι]
     (Φ : KrausChannel ι (Fin 2) (Fin 2 × Fin 2)) :
     ¬ (Φ.applyDensity zeroQubitState = prodDensity zeroQubitState zeroQubitState ∧
-       Φ.applyDensity plusState = prodDensity plusState plusState) := by
-  rintro ⟨h0, h1⟩
-  have hZeroEq : zeroQubitState = OperationalSpace.Quantum.zeroQubit := by
-    apply DensityState.ext
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [zeroQubitState, OperationalSpace.Quantum.zeroQubit, ket0State, ket0,
-        DensityState.pure, Matrix.vecMulVec_apply]
-  have hProdEq : ∀ (ρ σ : DensityState (Fin 2)),
-      prodDensity ρ σ = OperationalSpace.Quantum.prodDensity ρ σ :=
-    fun _ _ => DensityState.ext rfl
-  let C := OperationalSpace.Models.QuantumL3.quantumBipartiteComposite (Fin 2) (Fin 2)
-  let s₀ := OperationalSpace.Models.QuantumL3.densityToState OperationalSpace.Quantum.zeroQubit
-  let s₁ := OperationalSpace.Models.QuantumL3.densityToState plusState
-  have hApply0 : (OperationalSpace.Models.QuantumL3.krausOperationalChannel Φ).applyState s₀ =
-      C.prodState s₀ s₀ := by
-    rw [OperationalSpace.Models.QuantumL3.krausOperationalChannel_applyState, ← hZeroEq, h0,
-      hProdEq, hZeroEq]
-    dsimp only [C, s₀, OperationalSpace.Models.QuantumL3.quantumBipartiteComposite]
-    rw [OperationalSpace.Models.QuantumL3.stateToDensity_densityToState]
-  have hApply1 : (OperationalSpace.Models.QuantumL3.krausOperationalChannel Φ).applyState s₁ =
-      C.prodState s₁ s₁ := by
-    rw [OperationalSpace.Models.QuantumL3.krausOperationalChannel_applyState, h1, hProdEq]
-    dsimp only [C, s₁, OperationalSpace.Models.QuantumL3.quantumBipartiteComposite]
-    rw [OperationalSpace.Models.QuantumL3.stateToDensity_densityToState]
-  have hBroadcast : OperationalSpace.StateBroadcastable C (fun s => s = s₀ ∨ s = s₁)
-      (OperationalSpace.Models.QuantumL3.krausOperationalChannel Φ) := by
-    rintro s (rfl | rfl)
-    · rw [hApply0]
-      exact ⟨C.margLeft_prod s₀ s₀, C.margRight_prod s₀ s₀⟩
-    · rw [hApply1]
-      exact ⟨C.margLeft_prod s₁ s₁, C.margRight_prod s₁ s₁⟩
-  have hexpand :
-      (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace (Fin 2)).baseDist s₀.val s₁.val <
-      (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace (Fin 2 × Fin 2)).baseDist
-        (C.prodState s₀ s₀).val (C.prodState s₁ s₁).val := by
-    have hDist1 :
-        (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace (Fin 2)).baseDist s₀.val s₁.val =
-          traceDist OperationalSpace.Quantum.zeroQubit plusState :=
-      OperationalSpace.Models.QuantumL3.quantum_baseDist_eq_traceDist
-        OperationalSpace.Quantum.zeroQubit plusState
-    have hDist2 :
-        (OperationalSpace.Models.QuantumL3.quantumBaseNormSpace (Fin 2 × Fin 2)).baseDist
-          (C.prodState s₀ s₀).val (C.prodState s₁ s₁).val =
-        traceDist
-          (OperationalSpace.Quantum.prodDensity
-            OperationalSpace.Quantum.zeroQubit OperationalSpace.Quantum.zeroQubit)
-          (OperationalSpace.Quantum.prodDensity plusState plusState) := by
-      have hp0 : C.prodState s₀ s₀ =
-          OperationalSpace.Models.QuantumL3.densityToState
-            (OperationalSpace.Quantum.prodDensity
-              OperationalSpace.Quantum.zeroQubit OperationalSpace.Quantum.zeroQubit) := by
-        dsimp only [C, s₀, OperationalSpace.Models.QuantumL3.quantumBipartiteComposite]
-        rw [OperationalSpace.Models.QuantumL3.stateToDensity_densityToState]
-      have hpp : C.prodState s₁ s₁ =
-          OperationalSpace.Models.QuantumL3.densityToState
-            (OperationalSpace.Quantum.prodDensity plusState plusState) := by
-        dsimp only [C, s₁, OperationalSpace.Models.QuantumL3.quantumBipartiteComposite]
-        rw [OperationalSpace.Models.QuantumL3.stateToDensity_densityToState]
-      rw [hp0, hpp, OperationalSpace.Models.QuantumL3.quantum_baseDist_eq_traceDist]
-    rw [hDist1, hDist2]
-    linarith [OperationalSpace.Quantum.traceDist_zeroQubit_plusState_le,
-      OperationalSpace.Quantum.traceDist_prod_zeroQubit_plusState_ge]
-  exact OperationalSpace.no_broadcasting_of_dist_expansion C (fun s => s = s₀ ∨ s = s₁)
-    (OperationalSpace.Models.QuantumL3.krausOperationalChannel Φ)
-    (Or.inl rfl) (Or.inr rfl)
-    (OperationalSpace.Models.QuantumL3.pure_uniqueProductMarginal ket0 ket0_norm)
-    (OperationalSpace.Models.QuantumL3.pure_uniqueProductMarginal plusVec plusVec_norm)
-    hexpand hBroadcast
+       Φ.applyDensity plusState = prodDensity plusState plusState) :=
+  OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState Φ
 
 end UniversalKernel

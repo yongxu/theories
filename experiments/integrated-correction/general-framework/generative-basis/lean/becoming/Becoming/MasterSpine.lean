@@ -1528,9 +1528,29 @@ read off those theorems with `type_of%` rather than restated here: the panorama 
 results and adds no cross-module inference. The one restated conjunct is the first part of
 `causal_underdetermined_of_untaken`. -/
 
-/-- AlignmentSpine sharpness & structural failure atlas proposition. -/
-def AlignmentPanoramaProp {Pos F : Type} (_p : Pos) (_f : F) : Prop :=
-  type_of% (AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete _p _f) ∧
+/-- AlignmentSpine counter-models & structural failure atlas proposition: the eleven
+`SharpnessSuite` counter-models (`CE01a`, `CE01b`, `CE14`, `CE02`, `CE03`, `CE04`, `CE05b`,
+`CE08a`, `CE08b`, `CE09`, `CE10`), the `文理生生 v0.2` witnesses, three boundary witnesses from
+`UnifiedDrawdown`, `PacedStock` and `MultiScaleViability`, and the spine's firewall. -/
+def AlignmentPanoramaProp : Prop :=
+  (type_of% @AlignmentSpine.SharpnessSuite.ReconfigCountdownJumpFails.witness ∧
+    type_of% @AlignmentSpine.SharpnessSuite.BlindHideCollapse.witness ∧
+    type_of% @AlignmentSpine.SharpnessSuite.hide_side_channel_leakage ∧
+    type_of% @AlignmentSpine.SharpnessSuite.TypeSameSemanticsMismatch.witness ∧
+    type_of% @AlignmentSpine.SharpnessSuite.SilencingSumBreaksComposition.witness ∧
+    type_of% @AlignmentSpine.SharpnessSuite.SameWiringNonMonotoneSubstrate.witness ∧
+    type_of% @AlignmentSpine.SharpnessSuite.ConcurrentReconfigConflict.witness ∧
+    type_of% @AlignmentSpine.SharpnessSuite.LaxTubeOverflowWitness.witness ∧
+    type_of% @AlignmentSpine.SharpnessSuite.CoupledLaxNonDecouplingWitness.witness ∧
+    type_of% @AlignmentSpine.SharpnessSuite.SelfModifyingValidatorCapture.witness ∧
+    type_of% @AlignmentSpine.SharpnessSuite.ViableSelfExternalizesVictim.witness ∧
+    type_of% @AlignmentSpine.SharpnessSuite.slackDist_nat_not_transitive ∧
+    type_of% @AlignmentSpine.SharpnessSuite.exact_equivalence_is_class ∧
+    type_of% @AlignmentSpine.SharpnessSuite.WaterTankCouplingWitness.witness ∧
+    type_of% @UnifiedDrawdown.OverdrawSeparationWitness.witness_bundle ∧
+    type_of% @PacedStock.SlackShortWitness.atFive_not_fine_kernel ∧
+    type_of% @WitnessTwoScale.not_fibreConsistent₁ ∧
+    type_of% @AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted) ∧
   type_of% @AlignmentSpine.AlignmentDichotomy.structural_failure_atlas ∧
   type_of% @AlignmentSpine.AlignmentDichotomy.pre_overdraw_and_aliasing_boundaries
 
@@ -1623,7 +1643,7 @@ def EvolutionaryDrawdownPanoramaProp : Prop :=
 
 /-- Full obstruction & sharpness panorama proposition across all core modules. -/
 def FullObstructionPanoramaProp {Pos F : Type} (p : Pos) (f : F) : Prop :=
-  AlignmentPanoramaProp p f ∧
+  AlignmentPanoramaProp ∧
   PolyPanoramaProp ∧
   CausalPanoramaProp ∧
   GeneralObstructionsProp ∧
@@ -1631,12 +1651,32 @@ def FullObstructionPanoramaProp {Pos F : Type} (p : Pos) (f : F) : Prop :=
   EndogenousOrderPanoramaProp p f ∧
   EvolutionaryDrawdownPanoramaProp
 
-/-- Direct-reference aggregation of the following structural obstructions and sharpness witnesses
-across `AlignmentSpine`, `PolyComposition`, `CausalAbstraction`, `ActiveInquiryLoop`,
-`EndogenousOrder`, and `EvolutionaryDrawdown` (zero duplicated proofs). -/
+/-- Direct-reference aggregation of the structural obstructions and counter-model witnesses that
+`AlignmentPanoramaProp`, `PolyPanoramaProp`, `CausalPanoramaProp`, `GeneralObstructionsProp`,
+`ActiveInquiryPanoramaProp`, `EndogenousOrderPanoramaProp` and `EvolutionaryDrawdownPanoramaProp`
+read off with `type_of%` (save the one restated conjunct noted above), across `AlignmentSpine`,
+`UnifiedDrawdown`, `PacedStock`, `MultiScaleViability`, `PolyComposition`, `CausalAbstraction`,
+`ActiveInquiryLoop`, `EndogenousOrder`, and `EvolutionaryDrawdown` (zero duplicated proofs). -/
 theorem full_obstruction_and_sharpness_panorama {Pos F : Type} (p : Pos) (f : F) :
     FullObstructionPanoramaProp p f :=
-  ⟨⟨AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete p f,
+  ⟨⟨⟨AlignmentSpine.SharpnessSuite.ReconfigCountdownJumpFails.witness,
+     AlignmentSpine.SharpnessSuite.BlindHideCollapse.witness,
+     AlignmentSpine.SharpnessSuite.hide_side_channel_leakage,
+     AlignmentSpine.SharpnessSuite.TypeSameSemanticsMismatch.witness,
+     AlignmentSpine.SharpnessSuite.SilencingSumBreaksComposition.witness,
+     AlignmentSpine.SharpnessSuite.SameWiringNonMonotoneSubstrate.witness,
+     AlignmentSpine.SharpnessSuite.ConcurrentReconfigConflict.witness,
+     AlignmentSpine.SharpnessSuite.LaxTubeOverflowWitness.witness,
+     AlignmentSpine.SharpnessSuite.CoupledLaxNonDecouplingWitness.witness,
+     AlignmentSpine.SharpnessSuite.SelfModifyingValidatorCapture.witness,
+     AlignmentSpine.SharpnessSuite.ViableSelfExternalizesVictim.witness,
+     AlignmentSpine.SharpnessSuite.slackDist_nat_not_transitive,
+     AlignmentSpine.SharpnessSuite.exact_equivalence_is_class,
+     AlignmentSpine.SharpnessSuite.WaterTankCouplingWitness.witness,
+     UnifiedDrawdown.OverdrawSeparationWitness.witness_bundle,
+     PacedStock.SlackShortWitness.atFive_not_fine_kernel,
+     WitnessTwoScale.not_fibreConsistent₁,
+     @AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted⟩,
     AlignmentSpine.AlignmentDichotomy.structural_failure_atlas,
     AlignmentSpine.AlignmentDichotomy.pre_overdraw_and_aliasing_boundaries⟩,
    ⟨⟨PolyComposition.DynamicPortWitness.stayBlind_crashes,

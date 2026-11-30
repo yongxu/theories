@@ -280,11 +280,11 @@ def _iter_lean_json_diags(out: str) -> list[dict]:
 
 
 def _has_localized_qol_type_mismatch(
-    out: str, expected_path: str, start_line: int, end_line: int
+    out: str, expected_path: str, start_line: int, end_line: int, kind: str = "type mismatch"
 ) -> bool:
     """Return True iff `lake env lean --json` output contains an error diagnostic whose exact
     `fileName == expected_path`, `pos.line` falls in `[start_line, end_line]`, `severity == 'error'`,
-    and `data` contains `'type mismatch'`."""
+    and `data` contains `kind` (default `'type mismatch'`)."""
     for diag in _iter_lean_json_diags(out):
         if diag.get("severity") != "error" or diag.get("fileName") != expected_path:
             continue
@@ -292,7 +292,7 @@ def _has_localized_qol_type_mismatch(
         if not isinstance(pos, dict) or "line" not in pos:
             continue
         line_no = int(pos["line"])
-        if start_line <= line_no <= end_line and "type mismatch" in str(diag.get("data", "")).lower():
+        if start_line <= line_no <= end_line and kind in str(diag.get("data", "")).lower():
             return True
     return False
 
@@ -363,6 +363,7 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         mutated: str,
         decl_header: str,
         label: str,
+        kind: str = "type mismatch",
     ) -> None:
         start_line, end_line = _decl_line_span(mutated, decl_header)
         rc, out, exact_path = run_qol_bridge_source_json(mutated)
@@ -376,8 +377,8 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
         ]
         self.assertEqual(unknown_errs, [], f"{label} failed on unknown identifier:\n{out}")
         self.assertTrue(
-            _has_localized_qol_type_mismatch(out, exact_path, start_line, end_line),
-            f"{label} had no exact-path --json error diagnostic within lines {start_line}..{end_line} for {exact_path}:\n{out}",
+            _has_localized_qol_type_mismatch(out, exact_path, start_line, end_line, kind),
+            f"{label} had no exact-path --json {kind!r} error diagnostic within lines {start_line}..{end_line} for {exact_path}:\n{out}",
         )
 
     def test_0_clean_baselines_zero_axioms(self) -> None:
@@ -613,22 +614,28 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             mod_name=MOD_BRIDGE,
         )
 
-    def test_tamper_11_qol_flip_qubit_firewall_localized_diagnostic(self) -> None:
-        """Flipping `¬ ∀ ... law ρ → ∀ c ρ', qsig c ρ'` to positive fails specifically inside the decl."""
+    def test_tamper_11_qol_flip_real_myopia_not_entails_statement_localized_diagnostic(self) -> None:
+        """Flipping the statement of `real_myopia_not_entails` (dropping the leading `¬`, so it
+        claims a dynamics-only law does entail real non-window myopia, which the geometric witness
+        refutes) fails inside the decl: `intro entails` now binds a dynamics `d'`, and the
+        `Independent.cannot_entail` application reports `Function expected` there. Retargeted on
+        30 November 2026 (row NPF) from the retired qubit firewall of `EvaluativeFirewallBridge`,
+        whose qubit non-entailment was the same core schema instantiated at a qubit law."""
         target = (
-            "    (¬ ∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),\n"
-            "        law ρ → ∀ c ρ', qsig c ρ') := by"
+            "    ¬ (∀ d' (w : Nat → ℝ),\n"
+            "        law d' → RealPositiveWeight w → ∃ N : Nat, 1 ≤ N ∧ RealNonWindowMyopic w T N K) := by"
         )
         replacement = (
-            "    (∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),\n"
-            "        law ρ → ∀ c ρ', qsig c ρ') := by"
+            "    (∀ d' (w : Nat → ℝ),\n"
+            "        law d' → RealPositiveWeight w → ∃ N : Nat, 1 ≤ N ∧ RealNonWindowMyopic w T N K) := by"
         )
         self.assertIn(target, self.qol_text)
         mutated = self.qol_text.replace(target, replacement, 1)
         self._assert_qol_localized_type_mismatch(
             mutated,
-            "theorem quantum_incompatible_povm_and_evaluative_firewall",
-            "Flipping qubit firewall in quantum_incompatible_povm_and_evaluative_firewall",
+            "theorem real_myopia_not_entails",
+            "Flipping the statement of real_myopia_not_entails",
+            kind="function expected",
         )
 
     def test_tamper_12_refined_obs_collapse_obs_only_breaks_protector(self) -> None:

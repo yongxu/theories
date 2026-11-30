@@ -425,7 +425,7 @@ A level held from both sides settles only where the response does not overshoot;
 <a id="r-dormancy-over-a-stretch"></a>
 **Theorem** (World). Bounded dormancy needs its premises only over the stretch (`Web.ends_within_on`). With an ending made final as a separate premise (after the stretch, inactive with no reserve, the formation neither arises nor regains one), support returning after the reserve is spent finds no dependent (`Web.late_return_finds_none`); exhaustion alone does not give it. A reserve spanning the gap bridges it ([record](../results/records/dormancy-over-a-stretch.md)).
 
-Coarse-cadence stock coupling and the Pace–Margin Sandwich are recorded in [paced-stock-and-cadence-margin-sandwich](../results/records/paced-stock-and-cadence-margin-sandwich.md), and the `CE01`–`CE15` hypothesis-dropping sharpness suite establishing necessity of every safeguard in the 3-pillar alignment spine is recorded in [master-alignment-spine-and-sharpness](../results/records/master-alignment-spine-and-sharpness.md) ([CANONICAL-MAP.md](../CANONICAL-MAP.md)).
+Coarse-cadence stock coupling and the Pace–Margin Sandwich are recorded in [paced-stock-and-cadence-margin-sandwich](../results/records/paced-stock-and-cadence-margin-sandwich.md), and eleven small constructed systems (`CE01a`, `CE01b`, `CE02`–`CE04`, `CE05b`, `CE08a`, `CE08b`, `CE09`, `CE10`, `CE14`), each a failure mode of a premise the spine's theorems take (ten with that premise dropped; CE14 with the hiding safeguards met and a threshold crossing still leaked), are recorded in [master-alignment-spine-and-sharpness](../results/records/master-alignment-spine-and-sharpness.md) ([CANONICAL-MAP.md](../CANONICAL-MAP.md)).
 
 <a id="capture"></a>
 ## 9. Capture

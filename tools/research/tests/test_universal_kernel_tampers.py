@@ -14,8 +14,19 @@ Verifies:
    - `UniversalKernel.l2_kernel_tv_dpi_via_operational_space` invokes `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm`
    - `UniversalKernel.l2_kernel_tv_dpi_from_quantum` delegates to `UniversalKernel.l2_kernel_tv_dpi_via_operational_space` (no quantum/Cholesky detour)
    - `UniversalKernel.l3_kraus_obeys_dpi` invokes `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm`
-   - `UniversalKernel.l3_no_universal_quantum_cloning` invokes `OperationalSpace.no_broadcasting_of_dist_expansion`
-   - `UniversalKernel.metaethical_firewall_universal` invokes `Becoming.dynamicsLaw_cannot_entail_unrestricted`
+   - `UniversalKernel.l3_no_universal_quantum_cloning` invokes `OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState`,
+     which invokes `OperationalSpace.no_cloning_of_product_dist_expansion` (row NPF, 30 November 2026)
+   - `UniversalKernel.l3_separable_bell_local` invokes `UniversalKernel.universalBellLocality_of_chshBounded` and
+     `OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled`
+   - `UniversalKernel.l3_pauliZ_not_nondisturbing` invokes `UniversalKernel.instrumentNonDisturbing_of_projectiveNonDisturbing`
+     and `OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs`
+   - `UniversalKernel.l3_mixDensity_contractive` invokes `OperationalSpace.baseDist_mixState_le`
+   - `UniversalKernel.jointPOVMCompatiblePair_iff_jointEffectCompatible` invokes
+     `OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table`, and
+     `UniversalKernel.universalBellLocality_of_chshBounded` invokes
+     `OperationalSpace.Models.QuantumL3.chshBounded_involutions` (row NPF, 30 November 2026)
+   - `OperationalSpace.metaethical_firewall_universal` (the one copy; `UniversalKernel`'s same-bodied copy was
+     retired on 30 November 2026, row NPF) invokes `Becoming.dynamicsLaw_cannot_entail_unrestricted`
 2. Structural `L0`, `OperationalSpace`, & `UniversalKernel` downward import isolation:
    - `Becoming.Viability` does not import `Becoming.World` or `Becoming.Witnesses`.
    - `UniversalKernel.Base` and `UniversalKernel.UniversalLaws` do not import `Becoming.MasterSpine`,
@@ -23,7 +34,10 @@ Verifies:
    - `OperationalSpace.Base` and `OperationalSpace.Models.ClassicalL2` do not import
      `QuantumOperatorLayer` or `UniversalKernel`.
 3. Hypothesis-weakening negative tampers fail Lean typechecking (non-contractive `α = 1`, omitted
-   `Respects` hypothesis, false positivity on rank-deficient PSD witness).
+   `Respects` hypothesis, and false positivity: the live proof of `broadcastSplitP_psd` in
+   `OperationalSpace.PureMarginalFactorization`, run on a copy of the split witness `broadcastSplitP`
+   whose off-diagonal is doubled so that it is no longer PSD, is rejected, while the same proof on an
+   unperturbed copy passes).
 """
 from __future__ import annotations
 
@@ -42,6 +56,7 @@ UK_BASE_FILE = LEAN_DIR / "universal-kernel/UniversalKernel/Base.lean"
 UK_LAWS_FILE = LEAN_DIR / "universal-kernel/UniversalKernel/UniversalLaws.lean"
 OS_BASE_FILE = LEAN_DIR / "operational-space/OperationalSpace/Base.lean"
 OS_CLASSICAL_L2_FILE = LEAN_DIR / "operational-space/OperationalSpace/Models/ClassicalL2.lean"
+OS_PURE_MARGINAL_FILE = LEAN_DIR / "operational-space/OperationalSpace/PureMarginalFactorization.lean"
 
 
 def _require(cond: bool, msg: str) -> None:
@@ -83,6 +98,30 @@ def _run_lean_snippet(source: str) -> subprocess.CompletedProcess[str]:
         )
     finally:
         tmp_path.unlink(missing_ok=True)
+
+
+def _broadcast_split_snippets() -> tuple[str, str]:
+    """Copy the live `broadcastSplitP` and the proof of `broadcastSplitP_psd` onto `tamperedSplitP`:
+    one snippet unperturbed, one with the off-diagonal doubled so that the matrix is not PSD."""
+    src = OS_PURE_MARGINAL_FILE.read_text(encoding="utf-8")
+    d0 = src.index("noncomputable def broadcastSplitP :")
+    d1 = src.index("/--", d0)
+    t0 = src.index("theorem broadcastSplitP_psd :")
+    t1 = src.index("theorem broadcastSplitQ_psd :")
+    block = (src[d0:d1].rstrip() + "\n\n" + src[t0:t1].rstrip() + "\n").replace("broadcastSplitP", "tamperedSplitP")
+    def_entry = "(-1 / 4 : ℂ); (-1 / 4 : ℂ)"
+    proof_entry = "((-1 / 4 : ℝ) : ℂ)"
+    _require(block.count(def_entry) == 1, "broadcastSplitP's off-diagonal entries not found")
+    _require(block.count(proof_entry) == 2, "broadcastSplitP_psd's off-diagonal facts not found")
+    broken_block = block.replace(def_entry, "(-1 / 2 : ℂ); (-1 / 2 : ℂ)").replace(
+        proof_entry, "((-1 / 2 : ℝ) : ℂ)")
+    head = (
+        "import OperationalSpace.PureMarginalFactorization\n\n"
+        "open QuantumOperatorLayer\n\n"
+        "namespace OperationalSpace.Quantum\n\n"
+    )
+    tail = "\nend OperationalSpace.Quantum\n"
+    return head + block + tail, head + broken_block + tail
 
 
 class UniversalKernelTamperTests(unittest.TestCase):
@@ -138,10 +177,18 @@ open Lean in
     (`UniversalKernel.l2_kernel_tv_dpi_via_operational_space, `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm),
     (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `UniversalKernel.l2_kernel_tv_dpi_via_operational_space),
     (`UniversalKernel.l3_kraus_obeys_dpi, `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm),
-    (`UniversalKernel.l3_no_universal_quantum_cloning, `OperationalSpace.no_broadcasting_of_dist_expansion),
-    (`UniversalKernel.metaethical_firewall_universal, `Becoming.dynamicsLaw_cannot_entail_unrestricted),
+    (`UniversalKernel.l3_no_universal_quantum_cloning, `OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState),
+    (`OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState, `OperationalSpace.no_cloning_of_product_dist_expansion),
+    (`UniversalKernel.l3_separable_bell_local, `UniversalKernel.universalBellLocality_of_chshBounded),
+    (`UniversalKernel.l3_separable_bell_local, `OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled),
+    (`UniversalKernel.l3_pauliZ_not_nondisturbing, `UniversalKernel.instrumentNonDisturbing_of_projectiveNonDisturbing),
+    (`UniversalKernel.l3_pauliZ_not_nondisturbing, `OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs),
+    (`UniversalKernel.l3_mixDensity_contractive, `OperationalSpace.baseDist_mixState_le),
+    (`OperationalSpace.metaethical_firewall_universal, `Becoming.dynamicsLaw_cannot_entail_unrestricted),
     (`UniversalKernel.l3_pauli_not_joint_povm_compatible, `QuantumOperatorLayer.pauli_xz_no_joint_povm),
-    (`UniversalKernel.l3_full_quantum_violates_bell_local, `QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two)
+    (`UniversalKernel.l3_full_quantum_violates_bell_local, `QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two),
+    (`UniversalKernel.jointPOVMCompatiblePair_iff_jointEffectCompatible, `OperationalSpace.Models.QuantumL3.jointEffectCompatible_iff_psd_table),
+    (`UniversalKernel.universalBellLocality_of_chshBounded, `OperationalSpace.Models.QuantumL3.chshBounded_involutions)
   ]
   for (caller, callee) in checks do
     let some info := env.find? caller
@@ -193,22 +240,19 @@ theorem bad_refute {U : Type} {Agree : U → U → Prop} {PropU : U → Prop}
         res = _run_lean_snippet(tamper)
         self.assertNotEqual(res.returncode, 0, "Expected omitted Respects tamper to fail")
 
-    def test_tamper_negative_clone_split_psd_rejected(self) -> None:
-        tamper = """import QuantumOperatorLayer
-
-open QuantumOperatorLayer
-
-def brokenMatrix : Matrix (Fin 2) (Fin 2) ℂ :=
-  !![(34 / 220 : ℂ), (50 / 220 : ℂ); (50 / 220 : ℂ), (10 / 220 : ℂ)]
-
-theorem broken_psd : IsPosSemidef brokenMatrix := by
-  refine ⟨?_, fun v => ?_⟩
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [brokenMatrix, Matrix.conjTranspose_apply]
-  · simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two, brokenMatrix]
-    nlinarith
-"""
-        res = _run_lean_snippet(tamper)
-        self.assertNotEqual(res.returncode, 0, "Expected non-PSD matrix tamper to fail")
+    def test_tamper_broadcast_split_non_psd_rejected(self) -> None:
+        """The live proof of `broadcastSplitP_psd` (OperationalSpace.PureMarginalFactorization), copied
+        onto `tamperedSplitP`, compiles on an unperturbed copy and is rejected once the off-diagonal is
+        doubled (`-1/4` to `-1/2`: determinant `5/64 - 1/4 < 0`, so not PSD). Retargeted on
+        30 November 2026 (row NPF) from the retired `cloneSplitQ` witness."""
+        snippet, broken = _broadcast_split_snippets()
+        ok = _run_lean_snippet(snippet)
+        self.assertEqual(ok.returncode, 0, f"Unperturbed broadcast split copy failed:\n{ok.stdout}\n{ok.stderr}")
+        res = _run_lean_snippet(broken)
+        self.assertNotEqual(res.returncode, 0, "Expected the non-PSD broadcast split tamper to fail")
+        out = (res.stdout + res.stderr).lower()
+        self.assertNotIn("unknown identifier", out, f"Tamper failed for the wrong reason:\n{res.stdout}")
+        self.assertNotIn("unknown constant", out, f"Tamper failed for the wrong reason:\n{res.stdout}")
 
 
 if __name__ == "__main__":

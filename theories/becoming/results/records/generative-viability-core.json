@@ -13,7 +13,7 @@
   },
   "laws": [
     {
-      "en": "L1 Zero-Axiom Constructive Core (GenerativeViability.Core): partition refinement weakly shrinks fiber headroom (fiberHeadroom_mono_of_refines), pure-noise splitting strictly raises total burden when headroom is finite (noise_split_weakly_worsens_and_strict_of_fin), sweet-spot boundary optimality holds (boundary_sweet_spot_sandwich), greedy 1-bit splitting stalls on XOR while 2-bit joint refinement escapes (xor_greedy_single_probe_stalls), one-step reserve residual triggers split proposals (empirical_residual_triggers_split_proposal, closedLoop_equal_probe_residual_triggers_split), inductive pre-step safety certifies infinite-horizon viability (inductiveRenewSafe_gives_certificate), fiber-consistent sections commute with action selection (fibreConsistent_commutes_and_headroom), complementary witnesses reduce joint fiber draw while redundant ones add overhead (prodOnt_jointFiberGain_nonneg, redundant_witness_worsens_burden, complementary_xor_strict_gain_witness), OpenComponents compose into shared-reserve gates (openComponents_compose_preserves_kernel, openComponents_sharedPool_gate_bridge, postProposalHeadroomGate_preserves_floor, strictNonDrainGate_rejects_net_drain), and metaethical firewall holds (closedLoopKeepsFloorAndSplits_phaseSys, generative_viability_not_entails).",
+      "en": "L1 Zero-Axiom Constructive Core (GenerativeViability.Core): partition refinement weakly shrinks fiber headroom (fiberHeadroom_mono_of_refines), pure-noise splitting strictly raises total burden when headroom is finite (noise_split_weakly_worsens_and_strict_of_fin), sweet-spot boundary optimality holds (boundary_sweet_spot_sandwich), greedy 1-bit splitting stalls on XOR while 2-bit joint refinement escapes (xor_greedy_single_probe_stalls), one-step reserve residual triggers split proposals (empirical_residual_triggers_split_proposal, closedLoop_equal_probe_residual_triggers_split), inductive pre-step safety certifies infinite-horizon viability (inductiveRenewSafe_gives_certificate), fiber-consistent sections commute with action selection (fibreConsistent_commutes_and_headroom), complementary witnesses reduce joint fiber draw while redundant ones add overhead (prodOnt_jointFiberGain_nonneg, redundant_witness_worsens_burden, complementary_xor_strict_gain_witness), OpenComponents compose into shared-reserve gates (openComponents_compose_preserves_kernel, openComponents_sharedPool_gate_bridge, postProposalHeadroomGate_preserves_floor, strictNonDrainGate_rejects_net_drain), and the closed loop keeps its floor and splits at a phase system (closedLoopKeepsFloorAndSplits_phaseSys), the inhabited statement the core schemas Becoming.dynamicsLaw_admits_rival and dynamicsLaw_cannot_entail_unrestricted take.",
       "declarations": [
         "GenerativeViability.fiberHeadroom_mono_of_refines",
         "GenerativeViability.noise_split_weakly_worsens_and_strict_of_fin",
@@ -31,7 +31,6 @@
         "GenerativeViability.postProposalHeadroomGate_preserves_floor",
         "GenerativeViability.strictNonDrainGate_rejects_net_drain",
         "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
-        "GenerativeViability.generative_viability_not_entails",
         "GenerativeViability.universal_tension_split_opens_correction",
         "GenerativeViability.universal_residual_synthesis_opens_correction"
       ]
@@ -62,7 +61,7 @@
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), ReserveCoupledReading (125 thms / 261 decls), and NonPossessiveSupport (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "Lean v4.30.0-rc2 Tier B #21 package (325 theorems / 633 declarations across 10 source submodules + root re-export): Core (82 thms / 177 decls), the five reading modules split from ReserveCoupledReading on 30 November 2026 (ReserveCoupledReading, HoldBeforeSteering, RefinedReadingPartitions, CoRegulationAndNetworks, PlanTransferAndOptions; 124 thms / 260 decls together), and NonPossessiveSupport (32 thms / 65 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
     },
     {
       "en": "Finite state/action/probe lists in L1, discrete finite-support distributions in L2 variational bridges, and finite-dimensional Type I matrix direct-sum subalgebras in L3."
@@ -121,8 +120,7 @@
     "GenerativeViability.boundary_sweet_spot_sandwich",
     "GenerativeViability.refined_macro_kernel_certifies_viability",
     "GenerativeViability.variational_burden_freeEnergy_and_cone_iff",
-    "GenerativeViability.operational_widening_qubit_witness",
-    "GenerativeViability.generative_viability_not_entails"
+    "GenerativeViability.operational_widening_qubit_witness"
   ],
   "dependencies": [
     {
@@ -152,26 +150,25 @@
       "detail": {
         "en": "Reuses QuantumOperatorLayer (QuantumOperatorBase, IncompatibleObservables, SubalgebraBoundary) in DynamicSubalgebraBoundary."
       }
-    },
-    {
-      "id": "what-the-dynamics-leave-open",
-      "relation": "formal-reuse",
-      "detail": {
-        "en": "Instantiates Becoming.dynamicsLaw_cannot_entail_unrestricted in generative_viability_not_entails."
-      }
     }
   ],
   "related": [
     {
       "id": "reserve-coupled-reading",
       "detail": {
-        "en": "Extends GenerativeViability with zero-axiom L1 ReserveCoupledReading and L2/L3 ReserveCoupledReadingBridges for inner thought ecology, autonomous flow steering with inhibitory hold, and cross-layer meta-cognition."
+        "en": "Extends GenerativeViability with five zero-axiom L1 reading modules (ReserveCoupledReading, HoldBeforeSteering, RefinedReadingPartitions, CoRegulationAndNetworks, PlanTransferAndOptions) and L2/L3 ReserveCoupledReadingBridges for inner thought ecology, autonomous flow steering with inhibitory hold, and cross-layer meta-cognition."
       }
     },
     {
       "id": "non-possessive-support",
       "detail": {
-        "en": "Extends GenerativeViability with zero-axiom L1 NonPossessiveSupport and L2/L3 NonPossessiveSupportWitnesses for non-possessive dyadic and collective care dynamics and symmetric careFieldGate."
+        "en": "Extends GenerativeViability with zero-axiom L1 NonPossessiveSupport for non-possessive dyadic and collective care dynamics and symmetric careFieldGate."
+      }
+    },
+    {
+      "id": "what-the-dynamics-leave-open",
+      "detail": {
+        "en": "closedLoopKeepsFloorAndSplits_phaseSys is an inhabited statement of the form Becoming.dynamicsLaw_cannot_entail_unrestricted takes; no theorem of this package applies the schema any more."
       }
     }
   ],
@@ -202,7 +199,6 @@
         "GenerativeViability.postProposalHeadroomGate_preserves_floor",
         "GenerativeViability.strictNonDrainGate_rejects_net_drain",
         "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
-        "GenerativeViability.generative_viability_not_entails",
         "GenerativeViability.universal_tension_split_opens_correction",
         "GenerativeViability.universal_residual_synthesis_opens_correction"
       ],
@@ -280,6 +276,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `genuineGenViabilityLaw_inhabited` → `closedLoopKeepsFloorAndSplits_phaseSys`. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): generative_viability_not_entails, which only applied Becoming.dynamicsLaw_admits_rival and dynamicsLaw_cannot_entail_unrestricted to closedLoopKeepsFloorAndSplits_phaseSys, is retired; law 1 names the witness and the schemas, and the dependency on what-the-dynamics-leave-open, which rested on that theorem alone, becomes a related entry. The module counts follow the retirement of NonPossessiveSupportWitnesses and the split of ReserveCoupledReading into five modules. AI-written."
     }
   ]
 }
