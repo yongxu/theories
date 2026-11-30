@@ -613,22 +613,25 @@ class TestEvaluativeIndependenceTampers(unittest.TestCase):
             mod_name=MOD_BRIDGE,
         )
 
-    def test_tamper_11_qol_flip_qubit_firewall_localized_diagnostic(self) -> None:
-        """Flipping `¬ ∀ ... law ρ → ∀ c ρ', qsig c ρ'` to positive fails specifically inside the decl."""
+    def test_tamper_11_qol_flip_target_in_real_myopia_not_entails_localized_diagnostic(self) -> None:
+        """Negating the myopia `Target` handed to `Independent.cannot_entail` inside
+        `real_myopia_not_entails` fails specifically inside the decl. Retargeted on 30 November 2026
+        (row NPF) from the retired `quantum_incompatible_povm_and_evaluative_firewall`, whose qubit
+        non-entailment was the same core schema instantiated at a qubit law."""
         target = (
-            "    (¬ ∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),\n"
-            "        law ρ → ∀ c ρ', qsig c ρ') := by"
+            "    (Target := fun w => RealPositiveWeight w →\n"
+            "      ∃ N : Nat, 1 ≤ N ∧ RealNonWindowMyopic w T N K)"
         )
         replacement = (
-            "    (∀ (ρ : DensityState (Fin 2)) (qsig : Bool → DensityState (Fin 2) → Prop),\n"
-            "        law ρ → ∀ c ρ', qsig c ρ') := by"
+            "    (Target := fun w => RealPositiveWeight w →\n"
+            "      ¬ ∃ N : Nat, 1 ≤ N ∧ RealNonWindowMyopic w T N K)"
         )
         self.assertIn(target, self.qol_text)
         mutated = self.qol_text.replace(target, replacement, 1)
         self._assert_qol_localized_type_mismatch(
             mutated,
-            "theorem quantum_incompatible_povm_and_evaluative_firewall",
-            "Flipping qubit firewall in quantum_incompatible_povm_and_evaluative_firewall",
+            "theorem real_myopia_not_entails",
+            "Negating the myopia Target in real_myopia_not_entails",
         )
 
     def test_tamper_12_refined_obs_collapse_obs_only_breaks_protector(self) -> None:

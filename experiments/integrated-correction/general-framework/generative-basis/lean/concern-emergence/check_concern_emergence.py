@@ -13,11 +13,13 @@ Compiles the full import closure of `#26 OpenConcern` cleanly across:
      `GenerativeViability.DynamicSubalgebraBoundary`, `OpenConcern.OperatorConcern`,
      `UniversalKernel.Instances`, and `UniversalKernel.ClassicalitySeparations`; note that Mathlib's general
      `Analysis` closure independently includes `Mathlib.Analysis.CStarAlgebra.Basic`),
-  4. `OpenConcern.NetworkHandoffs` (`L2`, coupled Willems handoffs),
-  5. `OpenConcern.OperatorConcern` (`L3`, whitelisted Mathlib + `QuantumOperatorLayer.*` +
+  4. `OpenConcern.MeasuredHandoffs` (`L2`, measured reserve handoffs and their error tube over
+     `OpenConcern.Core`, the same L2 import isolation),
+  5. `OpenConcern.NetworkHandoffs` (`L2`, coupled Willems handoffs),
+  6. `OpenConcern.OperatorConcern` (`L3`, whitelisted Mathlib + `QuantumOperatorLayer.*` +
      `OpenOntology.OperatorTower`),
-  6. `OpenConcern.CrossLayerCondensation` (`L1 ↔ L2` W3 bridge, coupled 3-layer core + 4-dimension `not_entails`),
-  7. `OpenConcern` (package root import-only barrel, 0 declarations, 0 commands, kernel-audited),
+  7. `OpenConcern.CrossLayerCondensation` (`L1 ↔ L2` W3 bridge, coupled 3-layer core, W3 open futures),
+  8. `OpenConcern` (package root import-only barrel, 0 declarations, 0 commands, kernel-audited),
 audits kernel environment constants (including inductive constructors and `eqStemIsCtor` on imported
 `.congr_simp` lemmas), declaration hygiene (including zero discarded `have _ :=` joins),
 `MARKET_WORDS`, pre-built Mathlib whitelist, L1 Mathlib isolation, L2-vs-project-L3 import isolation,
@@ -73,6 +75,7 @@ PACKAGE_MODULES = (
     "OpenConcern.Core",
     "OpenConcern.HarmAwareCondensation",
     "OpenConcern.ReplicatorThresholds",
+    "OpenConcern.MeasuredHandoffs",
     "OpenConcern.NetworkHandoffs",
     "OpenConcern.OperatorConcern",
     "OpenConcern.CrossLayerCondensation",
@@ -85,6 +88,7 @@ CORE_ONLY_MODULES = frozenset({
 })
 L2_NO_L3_MODULES = frozenset({
     "OpenConcern.ReplicatorThresholds",
+    "OpenConcern.MeasuredHandoffs",
     "OpenConcern.NetworkHandoffs",
 })
 # Forbidden project-L3 module prefixes for L2 modules (`L2_NO_L3_MODULES`).
@@ -141,6 +145,7 @@ EXPECTED_MODULE_CONTROLS = frozenset({
     "OpenConcern.Core",
     "OpenConcern.HarmAwareCondensation",
     "OpenConcern.ReplicatorThresholds",
+    "OpenConcern.MeasuredHandoffs",
     "OpenConcern.NetworkHandoffs",
     "OpenConcern.OperatorConcern",
     "OpenConcern.CrossLayerCondensation",
@@ -158,9 +163,9 @@ EXPECTED_PROBE_METADATA: dict[str, tuple[str, str]] = {
     "T20_coupled_core_rejects_zero_observable": ("OpenConcern.CrossLayerCondensation", "coupled_core_nonzero_obs_probe"),
     "T21_coupled_core_rejects_constant_macro_step": ("OpenConcern.CrossLayerCondensation", "coupled_core_nonconst_step_probe"),
     "T22_coupled_core_rejects_constant_l3_state": ("OpenConcern.CrossLayerCondensation", "coupled_core_state_indexed_l3_probe"),
-    "T23_drop_inhabited_witness_on_multi_dim_firewall": ("OpenConcern.CrossLayerCondensation", "openConcern_multi_dim_firewall_probe"),
-    "T24_drop_independent_on_coupled_firewall": ("OpenConcern.CrossLayerCondensation", "openConcern_coupled_firewall_of_independent_probe"),
-    "T25_remove_verified_inflow": ("OpenConcern.ReplicatorThresholds", "verified_inflow_probe"),
+    "T23_drop_inhabited_witness_on_not_entails_schema": ("OpenConcern.CrossLayerCondensation", "openConcern_witness_not_entails_probe"),
+    "T24_drop_independent_on_cannot_entail_schema": ("OpenConcern.CrossLayerCondensation", "openConcern_independent_cannot_entail_probe"),
+    "T25_remove_verified_inflow": ("OpenConcern.MeasuredHandoffs", "verified_inflow_probe"),
     "T31_forget_port_compatibility": ("OpenConcern.NetworkHandoffs", "network_wiring_probe"),
     "T32_require_unaffordable_micro_for_w3_decoder": ("OpenConcern.CrossLayerCondensation", "w3_affordable_observation_decoder_probe"),
 }
@@ -188,10 +193,10 @@ EXPECTED_TAMPER_METADATA: dict[str, tuple[str, str, str]] = {
     "T20_coupled_core_rejects_zero_observable": ("OpenConcern.CrossLayerCondensation", "coupled_core_nonzero_obs_probe", "append_probe_replace"),
     "T21_coupled_core_rejects_constant_macro_step": ("OpenConcern.CrossLayerCondensation", "coupled_core_nonconst_step_probe", "append_probe_replace"),
     "T22_coupled_core_rejects_constant_l3_state": ("OpenConcern.CrossLayerCondensation", "coupled_core_state_indexed_l3_probe", "append_probe_replace"),
-    "T23_drop_inhabited_witness_on_multi_dim_firewall": ("OpenConcern.CrossLayerCondensation", "openConcern_multi_dim_firewall_probe", "append_probe_replace"),
-    "T24_drop_independent_on_coupled_firewall": ("OpenConcern.CrossLayerCondensation", "openConcern_coupled_firewall_of_independent_probe", "append_probe_replace"),
-    "T25_remove_verified_inflow": ("OpenConcern.ReplicatorThresholds", "verified_inflow_probe", "append_probe_replace"),
-    "T26_shift_sharp_tube": ("OpenConcern.ReplicatorThresholds", "measured_error_tube_attained", "replace"),
+    "T23_drop_inhabited_witness_on_not_entails_schema": ("OpenConcern.CrossLayerCondensation", "openConcern_witness_not_entails_probe", "append_probe_replace"),
+    "T24_drop_independent_on_cannot_entail_schema": ("OpenConcern.CrossLayerCondensation", "openConcern_independent_cannot_entail_probe", "append_probe_replace"),
+    "T25_remove_verified_inflow": ("OpenConcern.MeasuredHandoffs", "verified_inflow_probe", "append_probe_replace"),
+    "T26_shift_sharp_tube": ("OpenConcern.MeasuredHandoffs", "measured_error_tube_attained", "replace"),
     "T27_reverse_lower_basin_drift": ("OpenConcern.ReplicatorThresholds", "synergyODE_basin_drift", "replace"),
     "T28_put_weight_on_fourth_sector": ("OpenConcern.CrossLayerCondensation", "w3_tower_unused_mass", "replace"),
     "T29_merge_ft_with_itself": ("OpenConcern.CrossLayerCondensation", "w3_merge_ff_ft_breaks_trace", "replace"),
@@ -205,8 +210,6 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
         ("OpenConcern.Core", "OpenOntology.Core"),
     ("OpenConcern.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"):
         ("OpenConcern.Core", "OpenOntology.Core"),
-    ("OpenConcern.greedy_trap_learner_reversal_and_carer_cases_conjunction", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"):
-        ("OpenConcern.Core", "GenerativeViability.NonPossessiveSupport"),
     ("OpenConcern.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"):
         ("OpenConcern.Core", "Becoming.EvaluativeIndependence"),
     ("OpenConcern.HarmAwareCondensation.harmContextEq_core_is_coarsest_harm_lumpable", "Becoming.«定后遍后则核为其内最粗同行之类»"):
@@ -219,8 +222,6 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
         ("OpenConcern.HarmAwareCondensation", "GenerativeViability.Core"),
     ("OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop", "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff"):
         ("OpenConcern.HarmAwareCondensation", "OpenOntology.ScaleCondensation"),
-    ("OpenConcern.HarmAwareCondensation.coalition_gate_regimes_conjunction", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"):
-        ("OpenConcern.HarmAwareCondensation", "Becoming.ScopeDynamics"),
     ("OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator", "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"):
         ("OpenConcern.HarmAwareCondensation", "GenerativeViability.NonPossessiveSupport"),
     ("OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube", "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel"):
@@ -239,8 +240,8 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
         ("OpenConcern.CrossLayerCondensation", "Becoming.Kernel.Modal"),
     ("OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"):
         ("OpenConcern.CrossLayerCondensation", "ScaleIrreducibility.ContinuousMargin"),
-    ("OpenConcern.ReplicatorThresholds.measured_error_tube", "discrete_gronwall_prod_general"):
-        ("OpenConcern.ReplicatorThresholds", "Mathlib.Analysis.ODE.DiscreteGronwall"),
+    ("OpenConcern.MeasuredHandoffs.measured_error_tube", "discrete_gronwall_prod_general"):
+        ("OpenConcern.MeasuredHandoffs", "Mathlib.Analysis.ODE.DiscreteGronwall"),
     ("OpenConcern.ReplicatorThresholds.replicatorODE_local_exists", "IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt"):
         ("OpenConcern.ReplicatorThresholds", "Mathlib.Analysis.ODE.PicardLindelof"),
     ("OpenConcern.ReplicatorThresholds.storage_antitone_of_supply_nonpos", "antitoneOn_of_deriv_nonpos"):

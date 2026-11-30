@@ -3,9 +3,12 @@
 
 AI-written (Stage 2B, 27 November 2026) on branch `feat/generative-viability-core-20261127`.
 
-Compiles and audits all eight modules of `GenerativeViability`:
+Compiles and audits all eleven modules of `GenerativeViability`:
 - `GenerativeViability.Core` (`L1`: `Init` + frozen `Becoming.*`, zero Mathlib imports, strictly 0 axioms)
-- `GenerativeViability.ReserveCoupledReading` (`L1`: `Init` + `Becoming.*` + `Core`, zero Mathlib imports, strictly 0 axioms)
+- the five reading modules `GenerativeViability.{ReserveCoupledReading, HoldBeforeSteering,
+  RefinedReadingPartitions, CoRegulationAndNetworks, PlanTransferAndOptions}` (`L1`: `Init` + `Becoming.*` +
+  `Core` and earlier reading modules, zero Mathlib imports, strictly 0 axioms; split on 30 November 2026, row NPF)
+- `GenerativeViability.NonPossessiveSupport` (`L1`: `Init` + `Becoming.*` + `Core`, zero Mathlib imports, strictly 0 axioms)
 - `GenerativeViability.ContinuousFEPBridge` (`L2`: Mathlib + `ObservationalFidelity` +
   `FreeEnergyReals` + `ExpectedFreeEnergyReals`, axioms within `{propext, Classical.choice, Quot.sound}`)
 - `GenerativeViability.DynamicSubalgebraBoundary` (`L3`: Mathlib + `QuantumOperatorLayer.*`,
@@ -47,20 +50,34 @@ import check_becoming as core  # noqa: E402
 TARGET = "GenerativeViability"
 CORE_MODULE = "GenerativeViability.Core"
 COGNITIVE_CORE_MODULE = "GenerativeViability.ReserveCoupledReading"
+HOLD_MODULE = "GenerativeViability.HoldBeforeSteering"
+PARTITIONS_MODULE = "GenerativeViability.RefinedReadingPartitions"
+COREGULATION_MODULE = "GenerativeViability.CoRegulationAndNetworks"
+PLAN_TRANSFER_MODULE = "GenerativeViability.PlanTransferAndOptions"
 NON_POSSESSIVE_SUPPORT_MODULE = "GenerativeViability.NonPossessiveSupport"
 L2_MODULE = "GenerativeViability.ContinuousFEPBridge"
 L3_MODULE = "GenerativeViability.DynamicSubalgebraBoundary"
 COGNITIVE_BRIDGE_MODULE = "GenerativeViability.ReserveCoupledReadingBridges"
-NON_POSSESSIVE_SUPPORT_WITNESSES_MODULE = "GenerativeViability.NonPossessiveSupportWitnesses"
-L1_ZERO_AXIOM_MODULES = {CORE_MODULE, COGNITIVE_CORE_MODULE, NON_POSSESSIVE_SUPPORT_MODULE}
+L1_ZERO_AXIOM_MODULES = {
+    CORE_MODULE,
+    COGNITIVE_CORE_MODULE,
+    HOLD_MODULE,
+    PARTITIONS_MODULE,
+    COREGULATION_MODULE,
+    PLAN_TRANSFER_MODULE,
+    NON_POSSESSIVE_SUPPORT_MODULE,
+}
 PACKAGE_MODULES = [
     CORE_MODULE,
     COGNITIVE_CORE_MODULE,
+    HOLD_MODULE,
+    PARTITIONS_MODULE,
+    COREGULATION_MODULE,
+    PLAN_TRANSFER_MODULE,
     NON_POSSESSIVE_SUPPORT_MODULE,
     L2_MODULE,
     L3_MODULE,
     COGNITIVE_BRIDGE_MODULE,
-    NON_POSSESSIVE_SUPPORT_WITNESSES_MODULE,
     TARGET,
 ]
 QUANTUM_MODULES = [
@@ -115,17 +132,19 @@ FORBIDDEN_UNBUILT_MATHLIB = (
 )
 
 SCOPE = (
-    "On GenerativeViability (GenerativeViability.Core, GenerativeViability.ReserveCoupledReading, "
+    "On GenerativeViability (GenerativeViability.Core, the five L1 reading modules GenerativeViability.ReserveCoupledReading, "
+    "HoldBeforeSteering, RefinedReadingPartitions, CoRegulationAndNetworks and PlanTransferAndOptions, "
+    "GenerativeViability.NonPossessiveSupport, "
     "GenerativeViability.ContinuousFEPBridge, GenerativeViability.DynamicSubalgebraBoundary, "
     "GenerativeViability.ReserveCoupledReadingBridges, and root GenerativeViability) under Lean v4.30.0-rc2: "
-    "(1) L1 Core & ReserveCoupledReading (0 axioms, Init + Becoming.* only): closed-loop variational cone "
+    "(1) L1 Core, reading modules & NonPossessiveSupport (0 axioms, Init + Becoming.* only): closed-loop variational cone "
     "floor + V_O(b) + ifaceDraw(O) <= reserve, inductive safety -> Viability.Certificate & Kernel, "
     "universal tension-triggered splitBy concept birth, boundary sweet-spot sandwich & partition optimality, "
     "witness pooling, OpenComponent composition, SharedPoolProcess gates, Rule 9 bridges, "
     "coupled inhibitory hold x HeldForReading + V_O avoidance, bidirectional res <-> s attentional-material "
     "coupling, parametric OrderedEcologySpec/OrderedFlowSpec over OrderedScale, PacedStock/SeamLoop "
     "ThreePhasePlant specialization, Diagonal covering-stock reserve growth, Wave 2-5 cognitive flow & "
-    "skill-compilation/coregulation/imagination/option laws, and non-hollow not_entails firewall; "
+    "skill-compilation/coregulation/imagination/option laws, and inhabited witnesses for the core not_entails schemas; "
     "(2) L2 ContinuousFEPBridge & ReserveCoupledReadingBridges (<= standard axioms): viable_kernel_via_slack_refinement, "
     "Fin 3 macro-refinement kernel contraction, dual-branch l2Burden minimax and FreeEnergyReals KL-evidence "
     "equivalence, ExpectedFreeEnergyReals compatibility, parametric l2EcologySpec/l2FlowSpec over "
@@ -517,7 +536,7 @@ def check_mathlib_whitelist(sources: dict[str, bytes], mpaths: list[Path]) -> di
     for mod in PACKAGE_MODULES:
         m_imports = [imp for imp in imports_of_bytes(sources[mod]) if imp.split(".")[0] in EXTERNAL]
         if mod in L1_ZERO_AXIOM_MODULES:
-            require(not m_imports, (mod, "L1 Core/ReserveCoupledReading must have zero external/Mathlib imports", m_imports))
+            require(not m_imports, (mod, "L1 Core, reading and NonPossessiveSupport modules must have zero external/Mathlib imports", m_imports))
         for imp in m_imports:
             require(
                 not any(imp == bad or imp.startswith(bad) for bad in FORBIDDEN_UNBUILT_MATHLIB),
@@ -780,11 +799,14 @@ def main(argv: list[str] | None = None) -> None:
         layer_map = {
             CORE_MODULE: "layer1-core",
             COGNITIVE_CORE_MODULE: "layer1-cognitive-flow",
+            HOLD_MODULE: "layer1-hold-before-steering",
+            PARTITIONS_MODULE: "layer1-refined-reading-partitions",
+            COREGULATION_MODULE: "layer1-coregulation-and-networks",
+            PLAN_TRANSFER_MODULE: "layer1-plan-transfer-and-options",
             NON_POSSESSIVE_SUPPORT_MODULE: "layer1-non-possessive-support",
             L2_MODULE: "layer2-fep-bridge",
             L3_MODULE: "layer3-subalgebra-boundary",
             COGNITIVE_BRIDGE_MODULE: "layer2-3-cognitive-bridges",
-            NON_POSSESSIVE_SUPPORT_WITNESSES_MODULE: "layer2-non-possessive-support-real-identity",
             TARGET: "root-reexport",
         }
         env_audit_out = outputs["env_audit"]

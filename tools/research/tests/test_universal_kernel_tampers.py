@@ -15,7 +15,8 @@ Verifies:
    - `UniversalKernel.l2_kernel_tv_dpi_from_quantum` delegates to `UniversalKernel.l2_kernel_tv_dpi_via_operational_space` (no quantum/Cholesky detour)
    - `UniversalKernel.l3_kraus_obeys_dpi` invokes `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm`
    - `UniversalKernel.l3_no_universal_quantum_cloning` invokes `OperationalSpace.no_broadcasting_of_dist_expansion`
-   - `UniversalKernel.metaethical_firewall_universal` invokes `Becoming.dynamicsLaw_cannot_entail_unrestricted`
+   - `OperationalSpace.metaethical_firewall_universal` (the one copy; `UniversalKernel`'s same-bodied copy was
+     retired on 30 November 2026, row NPF) invokes `Becoming.dynamicsLaw_cannot_entail_unrestricted`
 2. Structural `L0`, `OperationalSpace`, & `UniversalKernel` downward import isolation:
    - `Becoming.Viability` does not import `Becoming.World` or `Becoming.Witnesses`.
    - `UniversalKernel.Base` and `UniversalKernel.UniversalLaws` do not import `Becoming.MasterSpine`,
@@ -139,7 +140,7 @@ open Lean in
     (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `UniversalKernel.l2_kernel_tv_dpi_via_operational_space),
     (`UniversalKernel.l3_kraus_obeys_dpi, `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm),
     (`UniversalKernel.l3_no_universal_quantum_cloning, `OperationalSpace.no_broadcasting_of_dist_expansion),
-    (`UniversalKernel.metaethical_firewall_universal, `Becoming.dynamicsLaw_cannot_entail_unrestricted),
+    (`OperationalSpace.metaethical_firewall_universal, `Becoming.dynamicsLaw_cannot_entail_unrestricted),
     (`UniversalKernel.l3_pauli_not_joint_povm_compatible, `QuantumOperatorLayer.pauli_xz_no_joint_povm),
     (`UniversalKernel.l3_full_quantum_violates_bell_local, `QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two)
   ]

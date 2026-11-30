@@ -27,6 +27,23 @@ import unittest
 HERE = Path(__file__).resolve().parent
 LEAN_ROOT = HERE.parent
 CORE_PATH = HERE / "GenerativeViability" / "Core.lean"
+# The five L1 reading modules split from ReserveCoupledReading on 30 November 2026 (row NPF),
+# in import order, each with the reading modules it imports.
+COG_MODULES = (
+    ("ReserveCoupledReading", ()),
+    ("HoldBeforeSteering", ("ReserveCoupledReading",)),
+    ("RefinedReadingPartitions", ("ReserveCoupledReading",)),
+    ("CoRegulationAndNetworks", ("ReserveCoupledReading",)),
+    ("PlanTransferAndOptions", ()),
+)
+# Registered structure injEq lemmas per module (7 in all, as before the split).
+COG_EXPECTED_INJ_EQ = {
+    "ReserveCoupledReading": 4,
+    "HoldBeforeSteering": 3,
+    "RefinedReadingPartitions": 0,
+    "CoRegulationAndNetworks": 0,
+    "PlanTransferAndOptions": 0,
+}
 BECOMING_OLEAN_ROOT = LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
 
 FORBIDDEN_CODE_RE = re.compile(
@@ -575,9 +592,9 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.lean_bin = resolve_lean_bin()
-        cls.cog_path = HERE / "GenerativeViability" / "ReserveCoupledReading.lean"
+        cls.cog_paths = {name: HERE / "GenerativeViability" / f"{name}.lean" for name, _ in COG_MODULES}
+        cls.cog_sources = {name: path.read_text(encoding="utf-8") for name, path in cls.cog_paths.items()}
         cls.bridge_path = HERE / "GenerativeViability" / "ReserveCoupledReadingBridges.lean"
-        cls.cog_source = cls.cog_path.read_text(encoding="utf-8")
         cls.bridge_source = cls.bridge_path.read_text(encoding="utf-8")
         cls._tmpdir = tempfile.TemporaryDirectory()
         cls.tmp_path = Path(cls._tmpdir.name)
@@ -627,53 +644,72 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             timeout=240,
         )
 
-    def _ensure_cog_olean(self) -> Path:
-        cog_olean = self.tmp_path / "GenerativeViability" / "ReserveCoupledReading.olean"
+    def _ensure_cog_olean(self, name: str = "ReserveCoupledReading") -> Path:
+        for dep in dict(COG_MODULES)[name]:
+            self._ensure_cog_olean(dep)
+        cog_olean = self.tmp_path / "GenerativeViability" / f"{name}.olean"
         if not cog_olean.exists():
-            comp = self._run_lean(["-o", str(cog_olean), str(self.cog_path)])
+            comp = self._run_lean(["-o", str(cog_olean), str(self.cog_paths[name])])
             self.assertEqual(comp.returncode, 0, comp.stdout + comp.stderr)
         return cog_olean
 
-    def _compile_mutated_cog(self, mutated_src: str) -> subprocess.CompletedProcess:
+    def _cog_count(self, old: str) -> int:
+        """Occurrences of `old` across the five L1 reading modules."""
+        return sum(src.count(old) for src in self.cog_sources.values())
+
+    def _compile_mutated_module(self, name: str, mutated_src: str) -> subprocess.CompletedProcess:
+        for dep in dict(COG_MODULES)[name]:
+            self._ensure_cog_olean(dep)
         with tempfile.TemporaryDirectory() as sub:
-            p = Path(sub) / "ReserveCoupledReading.lean"
+            p = Path(sub) / f"{name}.lean"
             p.write_text(mutated_src, encoding="utf-8")
             return self._run_lean([str(p)])
 
+    def _compile_cog_replacing(self, old: str, new: str) -> subprocess.CompletedProcess:
+        """Replace the first occurrence of `old` in the first reading module holding it, and compile that module."""
+        for name, _ in COG_MODULES:
+            src = self.cog_sources[name]
+            if old in src:
+                return self._compile_mutated_module(name, src.replace(old, new, 1))
+        raise AssertionError(f"tamper target not found in any reading module: {old!r}")
+
     def test_cognitive_flow_hygiene_and_zero_axioms(self) -> None:
         user_prefix = "/" + "Users/"
-        self.assertNotIn(user_prefix, self.cog_source)
+        for name, deps in COG_MODULES:
+            source = self.cog_sources[name]
+            self.assertNotIn(user_prefix, source, name)
 
-        code, named, unnamed = scan_declarations(self.cog_source)
-        self.assertEqual(unnamed, [])
-        self.assertEqual(FORBIDDEN_CODE_RE.findall(code), [])
+            code, named, unnamed = scan_declarations(source)
+            self.assertEqual(unnamed, [], name)
+            self.assertEqual(FORBIDDEN_CODE_RE.findall(code), [], name)
 
-        imports = re.findall(r"^import\s+(.+)$", code, re.M)
-        self.assertGreater(len(imports), 0)
-        for imp in imports:
-            mod = imp.strip()
-            self.assertFalse(mod.startswith("Mathlib"), f"Forbidden Mathlib import in L1 ReserveCoupledReading: {mod}")
-            self.assertTrue(
-                mod.startswith("Becoming.") or mod == "GenerativeViability.Core" or mod == "Init",
-                f"Unexpected import in ReserveCoupledReading: {mod}",
+            imports = re.findall(r"^import\s+(.+)$", code, re.M)
+            self.assertGreater(len(imports), 0, name)
+            allowed_project = {"GenerativeViability.Core", "Init"} | {f"GenerativeViability.{d}" for d in deps}
+            for imp in imports:
+                mod = imp.strip()
+                self.assertFalse(mod.startswith("Mathlib"), f"Forbidden Mathlib import in L1 {name}: {mod}")
+                self.assertTrue(
+                    mod.startswith("Becoming.") or mod in allowed_project,
+                    f"Unexpected import in {name}: {mod}",
+                )
+
+            hits = {
+                full: sorted(set(name_words(full)) & MARKET_WORDS)
+                for _, full in named
+                if set(name_words(full)) & MARKET_WORDS
+            }
+            self.assertEqual(hits, {}, f"{name} MARKET_WORDS: {hits}")
+
+            _assert_l1_env_zero_axioms(
+                self,
+                self._run_lean,
+                f"GenerativeViability.{name}",
+                self.cog_paths[name],
+                source,
+                self.tmp_path,
+                expected_inj_eq=COG_EXPECTED_INJ_EQ[name],
             )
-
-        hits = {
-            full: sorted(set(name_words(full)) & MARKET_WORDS)
-            for _, full in named
-            if set(name_words(full)) & MARKET_WORDS
-        }
-        self.assertEqual(hits, {}, f"ReserveCoupledReading MARKET_WORDS: {hits}")
-
-        _assert_l1_env_zero_axioms(
-            self,
-            self._run_lean,
-            "GenerativeViability.ReserveCoupledReading",
-            self.cog_path,
-            self.cog_source,
-            self.tmp_path,
-            expected_inj_eq=7,
-        )
 
     def test_cognitive_bridges_hygiene_and_standard_axioms(self) -> None:
         cgv = _load_cgv()
@@ -720,6 +756,7 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             for sibling in (
                 "Core.olean",
                 "ReserveCoupledReading.olean",
+                "HoldBeforeSteering.olean",
                 "ContinuousFEPBridge.olean",
                 "DynamicSubalgebraBoundary.olean",
             ):
@@ -818,22 +855,22 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
     def test_tamper_drop_dHold_lt_dFast_fails(self) -> None:
         old = "(hHoldLt : fp.dHold < fp.dFast)"
         new = "(_hHoldLt : True)"
-        self.assertGreaterEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertGreaterEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping dHold < dFast must fail inhibitory-hold widening")
 
     def test_tamper_drop_above_from_sensitized_hijack_fails(self) -> None:
         old = "(above : κo * x.other ≤ κc * x.carrier)"
         new = "(_above : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping sensitization threshold must fail attention hijack")
 
     def test_tamper_drop_hRedundant_from_self_sealing_metacog_fails(self) -> None:
         old = "(hRedundant : Refines xs O_obj O_meta)"
         new = "(_hRedundant : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping Refines must fail self-sealing meta-cognition theorem")
 
     def test_tamper_claim_cognitive_flow_entails_unrestricted_fails(self) -> None:
@@ -844,21 +881,21 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             "      ∀ sig : Unit → Nat → Unit → Prop, Becoming.Unrestricted sig :=\n"
             "  fun _ _ _ _ => trivial\n"
         )
-        res = self._compile_mutated_cog(self.cog_source + bogus)
+        res = self._compile_mutated_module("HoldBeforeSteering", self.cog_sources["HoldBeforeSteering"] + bogus)
         self.assertNotEqual(res.returncode, 0, "Claiming HoldKeepsFloorSteerFalls entails Unrestricted must fail")
 
     def test_tamper_drop_cap_headroom_from_calibrated_hold_fails(self) -> None:
         old = "(hCapHead : fp.floor + (cap * fp.dHold + (fp.dFast + ((fp.lag - 1) * fp.dHold + fp.dGate))) ≤ res₀)"
         new = "(_hCapHead : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping cap headroom must fail calibrated hold rescue")
 
     def test_tamper_drop_urgent_margin_from_interoceptive_salience_fails(self) -> None:
         old = "(hUrgentMargin : floor + (urgentWin + lag) * drift ≤ level₀)"
         new = "(_hUrgentMargin : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping urgent margin must fail interoceptive preemption")
 
     def test_tamper_drop_behav_divergence_from_residual_synthesis_fails(self) -> None:
@@ -867,36 +904,36 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             "      P.stepDraw x₁ a ≠ P.stepDraw x₂ a)"
         )
         new = "(_hBehavDiv : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping behavioral divergence must fail endogenous residual synthesis")
 
     def test_tamper_drop_crossing_from_dyadic_coregulation_fails(self) -> None:
         old = "(hCrossed : κc * x.carrier < κo * (x.other + K))"
         new = "(_hCrossed : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping K-step crossing must fail autonomous post-withdrawal freedom")
 
     def test_tamper_gap1_drop_hWindow_from_hold_buys_reading_fails(self) -> None:
         old = "(hWindow : probes.length ≤ fp.lag - 1)"
         new = "(_hWindow : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping hWindow must fail inhibitory_hold_buys_reading_and_avoids_debit")
 
     def test_tamper_gap1_drop_hHeadroom_from_hold_buys_reading_fails(self) -> None:
         old = "(hHeadroom : fp.floor + (holdPhaseDraw fp + probeChainDraw probes) ≤ res₀)"
         new = "(_hHeadroom : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping hHeadroom must fail inhibitory_hold_buys_reading_and_avoids_debit")
 
     def test_tamper_gap1_drop_hModel_from_hold_buys_reading_fails(self) -> None:
         old = "(hModel : m.listed = xs)"
         new = "(_hModel : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping hModel must fail HeldForReading coupling")
 
     def test_tamper_gap2_drop_drift_drain_from_bidirectional_coupling_fails(self) -> None:
@@ -906,29 +943,29 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             "        ReadingSchedule.Unread s (some c) T ((p.grace c - 1) + m) →"
         )
         new = "True →\n      ∀ (T m : Nat),\n        True →"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping Unread drift hypothesis must fail Direction A2")
 
     def test_tamper_gap2_drop_warn_threshold_from_pool_cap_fails(self) -> None:
         old = "(∀ (res : Nat) (q : X → Nat) (P : Nat),\n      res ≤ p.floor + p.warnMargin →"
         new = "(∀ (res : Nat) (q : X → Nat) (P : Nat),\n      True →"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping res ≤ floor + warnMargin must fail Direction B1")
 
     def test_tamper_gap2_drop_metab_ge_from_b2_crash_fails(self) -> None:
         old = "(p.renewal ≤ totalMetabolicDraw (p.cs.map p.streamOf) →"
         new = "(True →"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping renewal ≤ metabDraw must fail Direction B2")
 
     def test_tamper_gap3_drop_hBreak_from_scale_disturbance_fails(self) -> None:
         old = "(hBreak : ¬ spec.scale.le (spec.scale.add spec.floor (spec.scale.add (scaleHoldTotalDraw spec) excess)) res₀) :"
         new = "(_hBreak : True) :"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping hBreak must fail scale_disturbance_breaks_headroom")
 
     def test_tamper_gap3_drop_hConsumeRev_from_scale_disturbance_fails(self) -> None:
@@ -939,8 +976,8 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             "      spec_alt.scale.le (spec_alt.scale.add b d) r)"
         )
         new = "(_hConsumeRev : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping hConsumeRev must fail scale_disturbance_breaks_headroom")
 
     def test_tamper_gap4b_drop_hCov_from_diagonal_tower_fails(self) -> None:
@@ -949,15 +986,18 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
             "      ∃ idx, idx ∈ rep n ∧ ∀ x, read idx x = Diagonal.gap (fun b => !b) (Diagonal.unfolding k) x)"
         )
         new = "(_hCov : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping covering hypothesis must fail metacognitive_diagonal_tower_breaches_cone")
 
     def test_gap1_2_3_4_l1_metam_coupling_probes(self) -> None:
-        self._ensure_cog_olean()
+        self._ensure_cog_olean("HoldBeforeSteering")
+        self._ensure_cog_olean("RefinedReadingPartitions")
         probe_src = (
             "import Lean\n"
             "import GenerativeViability.ReserveCoupledReading\n"
+            "import GenerativeViability.HoldBeforeSteering\n"
+            "import GenerativeViability.RefinedReadingPartitions\n"
             "open Lean\n"
             "example : GenerativeViability.FlowParams = Becoming.PacedStock.ThreePhaseParams := rfl\n"
             "example : GenerativeViability.FlowState = Becoming.PacedStock.ThreePhaseState := rfl\n"
@@ -1188,54 +1228,52 @@ class TestCognitiveFlowAndBridges(unittest.TestCase):
     def test_tamper_drop_tripwire_balance_from_skill_compilation_fails(self) -> None:
         old = "(hTripwireBal : compiledUpkeep + tripwireUpkeep ≤ renewal)"
         new = "(_hTripwireBal : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping tripwire balance must fail arbitrary-horizon shift survival")
 
     def test_tamper_drop_peer_uncaptured_from_mutual_coregulation_fails(self) -> None:
         old = "(hB1Free : κc * xB1.carrier < κo * xB1.other)"
         new = "(_hB1Free : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping peer uncaptured margin must fail mutual bootstrap unlock")
 
     def test_tamper_drop_traj_divergence_from_multi_step_synthesis_fails(self) -> None:
         old = "(hTrajDiv : trajectorySignature P O₀ word x₁ ≠ trajectorySignature P O₀ word x₂)"
         new = "(_hTrajDiv : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping k-step trajectory divergence must fail multi-step synthesis")
 
     def test_tamper_drop_edge_from_network_wisdom_propagation_fails(self) -> None:
         old = "(hEdge : u ∈ adj v)"
         new = "(_hEdge : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping graph trust edge must fail multi-hop network unlock")
 
     def test_tamper_drop_model_error_from_imagination_transfer_fails(self) -> None:
         old = "(hModelErr : ModelErrorOnPlan P Phat εDraw εRen plan x)"
         new = "(_hModelErr : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping ModelErrorOnPlan must fail offline imagination transfer")
 
     def test_tamper_drop_macro_renewal_from_option_synthesis_fails(self) -> None:
         old = "(hMacroRenew : ∀ r : Nat, r₀ ≤ r → r ≤ planFinalReserve P ω x₀ r)"
         new = "(_hMacroRenew : True)"
-        self.assertEqual(self.cog_source.count(old), 1)
-        res = self._compile_mutated_cog(self.cog_source.replace(old, new, 1))
+        self.assertEqual(self._cog_count(old), 1)
+        res = self._compile_cog_replacing(old, new)
         self.assertNotEqual(res.returncode, 0, "Dropping macro-option renewal must fail option Viability.Kernel")
 
 
-class TestNonPossessiveSupportAndWitnesses(unittest.TestCase):
+class TestNonPossessiveSupport(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.lean_bin = resolve_lean_bin()
         cls.lf_path = HERE / "GenerativeViability" / "NonPossessiveSupport.lean"
-        cls.bridge_path = HERE / "GenerativeViability" / "NonPossessiveSupportWitnesses.lean"
         cls.lf_source = cls.lf_path.read_text(encoding="utf-8")
-        cls.bridge_source = cls.bridge_path.read_text(encoding="utf-8")
         cls._tmpdir = tempfile.TemporaryDirectory()
         cls.tmp_path = Path(cls._tmpdir.name)
         pkg_dir = cls.tmp_path / "GenerativeViability"
@@ -1276,7 +1314,6 @@ class TestNonPossessiveSupportAndWitnesses(unittest.TestCase):
     def test_non_possessive_support_hygiene_and_zero_axioms(self) -> None:
         user_prefix = "/" + "Users/"
         self.assertNotIn(user_prefix, self.lf_source)
-        self.assertNotIn(user_prefix, self.bridge_source)
 
         code, named, unnamed = scan_declarations(self.lf_source)
         self.assertEqual(unnamed, [])
@@ -1292,7 +1329,7 @@ class TestNonPossessiveSupportAndWitnesses(unittest.TestCase):
                 f"Unexpected import in NonPossessiveSupport: {mod}",
             )
 
-        for label, src in [("NonPossessiveSupport", self.lf_source), ("NonPossessiveSupportWitnesses", self.bridge_source)]:
+        for label, src in [("NonPossessiveSupport", self.lf_source)]:
             _, decls, un = scan_declarations(src)
             self.assertEqual(un, [], label)
             hits = {
