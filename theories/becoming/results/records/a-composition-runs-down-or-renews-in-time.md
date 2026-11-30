@@ -20,6 +20,12 @@
    - *Shared laws, by Lean dependency:* closure, balance and finite runs; its declarations reach the grammar.
 5. Where members consume, a condition given nothing while it is taken from is drawn down; so at every window size some member's condition is drawn down across a window, or loops in time close: the weaker form of the unfed dichotomy. A certified drain is drawn down on its gated steps before its deadline. (`Becoming.WhatLasts.drawn_down_or_renewed`, `Becoming.WhatLasts.DrawGate.DrainedBy.drawn_down`)
    - *Shared laws, by Lean dependency:* closure and finite runs; its declarations reach the grammar.
+6. Where every present giver to a condition, at every step, requires it at a need of at least a gate, a window of w steps on whose met steps a kind's draw exceeds all giving by loss > 0, with the starting level below gate + w·loss, is a certified drain by that kind at that loss: the certificate's constructor with the deadline replaced by any such w. At the kind of every formation and loss one the premise is that the window is drawn down, a converse of the drawn-down law; at another kind or loss it is stronger. (`Becoming.WhatLasts.DrawGate.drainedBy_of_drawn_down`, `Becoming.SelectionHorizon.drawDeadline_le_iff`, `Becoming.SelectionHorizon.memberDraw_all`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+7. A giving by a present formation that does not require the condition at a need of at least the gate, at that step, blocks every certificate at that gate, at any start, loss and kind. (`Becoming.WhatLasts.DrawGate.not_drainedBy_of_ungated`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+8. The gating is what makes a drawn-down window a one-way loss: where a renewer that does not require a condition gives to it, on a flow that balances, with only active givers and supported activity, a window meeting every other premise of the certificate is followed by the condition's return to the gate. (`Becoming.WhatLasts.renewed_without_gating`, `Becoming.WhatLasts.Renewer.flow`, `Becoming.WhatLasts.Renewer.web`)
+   - *Shared laws, by Lean dependency:* balance; its declarations do not reach the grammar, which represents balance and cannot state it without amounts.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -29,24 +35,25 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- A certified drain is drawn down on its gated steps before its deadline; where its condition is a member's and such a window lies in the stretch, it witnesses the drawn-down form's first side, not the unfed one. It is not shown certified.
+- A drawn-down window is shown certified where every present giver, at every step, requires the condition at the gate and the window is long enough at its loss; which windows of an actual composition are so gated is a recognition, not a theorem.
 - The two sides are not shown exclusive. At w = 0 the first side holds wherever the list has a member.
 - Which side an actual composition is on at a given window is a recognition from its givings, not a theorem.
 - **Counterexample:** At window size one the steady pair is fed at every step and renews; of two formations exchanging once at step zero from empty conditions, one goes unfed at step one, with no loop in time: neither side implies the other. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
+- **Counterexample:** A renewer that does not require a condition gives one unit at odd steps; a drawer that requires it takes one at even steps; the condition stands at one at even steps. The flow balances, only active formations give, and activity needs support. At gate one, start zero, loss one and the kind of every formation, the first step meets every premise of the certificate but the gating; yet the condition is back at the gate at every even step, and no certificate exists. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 
 **Standard boundaries:** Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation.
 
 <a id="evidence--证据"></a>
 ## Evidence
 
-Scratch builds compiled Becoming.WholeFlows (9 theorems) and Becoming.WhatLasts (79 theorems) with Becoming.Grammar, GrammarTransport, ContinuedClasses and FiniteCycles, all with empty axiom lists; the environment audit of the six modules' generated constants admitted only the earlier structure injEq lemmas on propext. An independent read is folded in. Receipts and source bindings are left to the next train.
+Scratch builds compiled Becoming.WhatLasts (126 theorems) with the modules it imports, all with empty axiom lists and no warnings; the environment audit of its generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads are folded in. Receipts and source bindings are left to the next train.
 
 Canonical source: [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-Whether a drawn-down window is certified by some kind and gate; how often a composition can go unfed within a stretch and still renew.
+How often a composition can go unfed within a stretch and still renew.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -70,8 +77,9 @@ To read the theorem on a living composition a reader must recognise discrete ste
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) | `Becoming.WhatLasts.predecessorsWithin_of_fed`, `Becoming.WhatLasts.unfed_or_renewed`, `Becoming.WhatLasts.unfed_runs_down`, `Becoming.WhatLasts.fed_and_renewing`, `Becoming.WhatLasts.unfed_without_renewing`, `Becoming.WhatLasts.drawn_down_or_renewed`, `Becoming.WhatLasts.DrawGate.DrainedBy.drawn_down` |
+| proof | [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) | `Becoming.WhatLasts.predecessorsWithin_of_fed`, `Becoming.WhatLasts.unfed_or_renewed`, `Becoming.WhatLasts.unfed_runs_down`, `Becoming.WhatLasts.fed_and_renewing`, `Becoming.WhatLasts.unfed_without_renewing`, `Becoming.WhatLasts.drawn_down_or_renewed`, `Becoming.WhatLasts.DrawGate.DrainedBy.drawn_down`, `Becoming.WhatLasts.DrawGate.drainedBy_of_drawn_down`, `Becoming.WhatLasts.DrawGate.not_drainedBy_of_ungated`, `Becoming.WhatLasts.renewed_without_gating`, `Becoming.WhatLasts.Renewer.flow`, `Becoming.WhatLasts.Renewer.web`, `Becoming.WhatLasts.Renewer.odd`, `Becoming.WhatLasts.Renewer.odd_double` |
 | proof | [FiniteCycles.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean) | `Becoming.FiniteCycles.returns_in_time` |
+| proof | [SelectionHorizon.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean) | `Becoming.SelectionHorizon.drawDeadline_le_iff`, `Becoming.SelectionHorizon.memberDraw_all` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `unfed or renewed`, `drain or renew`, `未受供给或更新`, `Becoming.WhatLasts.unfed_or_renewed`, `Becoming.WhatLasts.predecessorsWithin_of_fed`, `drawn down or renewed`
@@ -81,6 +89,7 @@ Aliases: `unfed or renewed`, `drain or renew`, `未受供给或更新`, `Becomin
 
 - 30 November 2026. At Ren's word "finish still open and all named but not built", row EV22 proved that at every window some member goes unfed or every member is reached from loops in time, needing only closure and requiring; with consumption of a balanced condition an unfed member runs it down by at least w; each side holds without the other.
 - 30 November 2026. At Ren's word "Yes, please claim them. Keep pushing frontier.", row EV23 added the drawn-down form, where members consume, and showed a certified drain drawn down on its gated steps.
+- 30 November 2026. At Ren's word "Yeah, let's figure out all that's still open.", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, a giving by one that does not require it blocks every certificate, and without that gating a drawn-down window can be followed by the condition's return; at every number of wholes and every common size, a rotation grouped by place modulo the number of wholes attains the wholes' bound; chains of shared needs join a closed list read either way, and read forward where the linked members all give; the common feeder of a shared need gives to it, and need not be fed back; in a closed list every giver to a required condition is a member.
 
 </details>
 

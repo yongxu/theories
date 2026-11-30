@@ -11,62 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 7 of 9
 
-<a id="module-321a4be2da04"></a>
-
-<details>
-<summary>ProjectedLaws.lean — 37 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING-REFERENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean`
-
-Imports: `Becoming.Readout`, `Becoming.Mechanism`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Becoming.ProjectedLaws.commuting_iff_factors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L57) | 57 |
-| [Becoming.ProjectedLaws.commuting_iff_traces](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L64) | 64 |
-| [Becoming.ProjectedLaws.traces_compose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L73) | 73 |
-| [Becoming.ProjectedLaws.coupled_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L87) | 87 |
-| [Becoming.ProjectedLaws.self_routing_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L106) | 106 |
-| [Becoming.ProjectedLaws.cross_routing_two_steps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L109) | 109 |
-| [Becoming.ProjectedLaws.cross_routing_not_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L112) | 112 |
-| [Becoming.ProjectedLaws.wiring_recurrence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L115) | 115 |
-| [Becoming.ProjectedLaws.crossed_left_not_fibre_consistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L123) | 123 |
-| [Becoming.ProjectedLaws.no_autonomous_left_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L127) | 127 |
-| [Becoming.ProjectedLaws.left_not_goAlike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L134) | 134 |
-| [Becoming.ProjectedLaws.left_carries_no_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L139) | 139 |
-| [Becoming.ProjectedLaws.link_inventory_preserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L177) | 177 |
-| [Becoming.ProjectedLaws.fuel_does_not_increase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L190) | 190 |
-| [Becoming.ProjectedLaws.formation_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L204) | 204 |
-| [Becoming.ProjectedLaws.formation_preserves_cell_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L206) | 206 |
-| [Becoming.ProjectedLaws.formation_consumes_spare_and_fuel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L208) | 208 |
-| [Becoming.ProjectedLaws.assembly_draws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L213) | 213 |
-| [Becoming.ProjectedLaws.exchange_unavailable_before_formation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L218) | 218 |
-| [Becoming.ProjectedLaws.exchange_available_after_formation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L221) | 221 |
-| [Becoming.ProjectedLaws.formation_and_recurrence_same_history](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L224) | 224 |
-| [Becoming.ProjectedLaws.parts_only_cannot_preserve_futures](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L231) | 231 |
-| [Becoming.ProjectedLaws.no_fuel_blocks_formation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L243) | 243 |
-| [Becoming.ProjectedLaws.no_spare_blocks_formation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L247) | 247 |
-
-Definitions and types:
-
-- `def` [Becoming.ProjectedLaws.coupledNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L82) (L82)
-- `def` [Becoming.ProjectedLaws.copyCell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L100) (L100)
-- `def` [Becoming.ProjectedLaws.routed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L103) (L103)
-- `structure` [Becoming.ProjectedLaws.Device](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L146) (L146)
-- `inductive` [Becoming.ProjectedLaws.Event](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L155) (L155)
-- `def` [Becoming.ProjectedLaws.assembled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L160) (L160)
-- `def` [Becoming.ProjectedLaws.exchanged](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L162) (L162)
-- `def` [Becoming.ProjectedLaws.organization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L165) (L165)
-- `def` [Becoming.ProjectedLaws.parts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L171) (L171)
-- `def` [Becoming.ProjectedLaws.linkInventory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L174) (L174)
-- `def` [Becoming.ProjectedLaws.raw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L200) (L200)
-- `def` [Becoming.ProjectedLaws.formed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L201) (L201)
-- `def` [Becoming.ProjectedLaws.exchangedOnce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ProjectedLaws.lean#L202) (L202)
-
-</details>
-
 <a id="module-b54c1e7958f2"></a>
 
 <details>
@@ -5099,6 +5043,39 @@ Imports: `Becoming.PredicateIteration`, `Becoming.Decidedness`
 | [Becoming.Iteration.commutes_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RisingIteration.lean#L40) | 40 |
 | [Becoming.Iteration.rise_not_not](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RisingIteration.lean#L48) | 48 |
 | [Becoming.Iteration.rise_of_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RisingIteration.lean#L57) | 57 |
+
+</details>
+
+<a id="module-bd3c9e9ad270"></a>
+
+<details>
+<summary>RobustReading.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Horizon`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.RobustReading.robustExact_iff_cross_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L85) | 85 |
+| [Becoming.RobustReading.sound_iff_below_fiberBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L99) | 99 |
+| [Becoming.RobustReading.sound_withholds_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L110) | 110 |
+| [Becoming.RobustReading.complete_grants_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L121) | 121 |
+| [Becoming.RobustReading.two_sided_erases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L134) | 134 |
+| [Becoming.RobustReading.each_model_exact_pool_erases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L163) | 163 |
+| [Becoming.RobustReading.robustExact_coded_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L197) | 197 |
+| [Becoming.RobustReading.refutable_coded_iff_markov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L214) | 214 |
+| [Becoming.RobustReading.adheres_not_coded_robust](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L224) | 224 |
+| [Becoming.RobustReading.coded_not_verifiable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L236) | 236 |
+
+Definitions and types:
+
+- `abbrev` [Becoming.RobustReading.RobustExact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L79) (L79)
+- `def` [Becoming.RobustReading.flipObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L148) (L148)
+- `def` [Becoming.RobustReading.IsTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L153) (L153)
+- `def` [Becoming.RobustReading.coded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RobustReading.lean#L189) (L189)
 
 </details>
 

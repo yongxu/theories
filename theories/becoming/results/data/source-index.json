@@ -538,6 +538,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/RetrospectiveBinding.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/ScientificInquiryNecessity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
@@ -4890,6 +4891,15 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/sufficiency/verification.json",
         "theories/becoming/history/INQUIRY-REVISION.md",
         "theories/becoming/history/NONDUAL-METHOD.md"
+      ]
+    },
+    "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/README.md": {
+      "title": "Joins between the layers",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean"
       ]
     },
     "experiments/integrated-correction/general-framework/generative-basis/lean/learning/README.md": {
