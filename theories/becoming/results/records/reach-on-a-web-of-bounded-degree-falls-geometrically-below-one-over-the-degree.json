@@ -5,9 +5,9 @@
     "en": "Reach on a web of bounded degree, below the kept share one over the degree"
   },
   "kind": "theorem",
-  "status": "open",
+  "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T14:51:48+00:00",
+  "reviewed_at_utc": "2026-11-30T19:18:39+00:00",
   "statement": {
     "en": "For threshold-one reach, the mass of first arrival at a fixed formation at distance n has a geometric upper bound under two link premises. Take any type of formations, a Boolean starting configuration, and for each formation a finite list of incoming links, each given by a predecessor and a natural-number position. For natural N, n and Δ, a course is a list of N Boolean steps, with product weight given by natural weights p for true and q for false. A link is kept when its position reads true. Put D = p + q. A formation first arrives at distance 0 when it is a start, and at distance n+1 when it is reached by step n+1 and has not been reached by step n. (1) Suppose any two in-list entries using the same position have the same endpoints up to reversal (OneLink), and every in-list has length at most Δ. For every formation b and distance n, its first-arrival mass multiplied by D^n is at most (Δp)^n·D^N. When Δp < D, the corresponding share is at most (Δp/D)^n. (2) For the source bounds, assume OneLink, out-lists of length at most Δ that list every in-link at its source with the same position, and a list of S entries containing every start. The mass of courses on which some formation first arrives at distance n, multiplied by D^n, is at most S·(Δp)^n·D^N. For any repetition-free list of formations, the sum of their first-arrival masses at n, also multiplied by D^n, is at most S·(Δp)^n·D^N. (3) Under these source premises, for any repetition-free formation list and natural c with c + Δp = D, the sum of reach masses over the list at every time t, multiplied by c, is at most S·D·D^N. The inequality bounds this sum when c > 0, equivalently Δp < D. On any complete formation list, threshold-one reach at the list's length is equivalent, for each course and formation, to connection from a start by a kept chain of some finite length. Thus for a complete repetition-free list under the source premises and the gap equation of (3), the same scaled bound holds for the sum of connection masses. For any course and starting configuration, first arrival at b at distance n gives a kept chain ending at b through n+1 distinct formations. For each k ≤ n the formation k links from the starting end first arrives at k. Under OneLink the n recorded positions are distinct. For any k distinct positions on length-N product-weighted courses, the mass keeping all k multiplied by D^k is at most p^k·D^N, with equality if every position is below N. For any finite outcome and candidate lists, natural outcome weights and a Boolean test of a candidate on an outcome, the weighted count of passing candidate occurrences equals the sum over candidate occurrences of their passing masses. On the length-N courses with product weights p:q, if each candidate lists n distinct positions below N, the weighted count of candidates whose positions are all kept, multiplied by D^n, equals the candidate list's length times p^n·D^N. Each of the two link premises in (1) can fail separately at Δ = 1 and p = q = 1. On the directed path from 0 through 1 to 2 with only 0 starting, both links read position 0 of a one-step course. Every in-list has length at most one, but first arrival at 2 at distance 2 has mass 1 and violates (1) by 4 > 2. With three leaves as starts and three distinct positions on a three-step course for their links into a hub, OneLink holds. First arrival at the hub at distance 1 has mass 7 and violates the degree-one estimate by 14 > 8."
   },
@@ -264,9 +264,23 @@
         "Becoming.WebSubcritical.Walls.shared",
         "Becoming.WebSubcritical.Walls.shared_wall"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "declarations": []
     }
   ],
-  "proof_bindings": [],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WebSubcritical.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.WebSubcritical",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
   "history": [
     {
       "en": "30 November 2026, row MP6, lane web: the finite first-arrival and summed reach bounds, which row MP4 named among what stayed unproved. Written by a GPT Astra implementer against frozen targets set after a read-only scout; read by an independent Opus reader, who found no false statement and ten findings, chiefly a header sentence that dropped the single-link premise; the findings were taken and a second read confirmed them."
@@ -279,6 +293,9 @@
     },
     {
       "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "1 December 2026 (train TR-30L, row MP6's install step 3): status recorded-checked; core proofs bound to core receipt 20261130T185202.384948Z. AI-written."
     }
   ],
   "text_versions": []

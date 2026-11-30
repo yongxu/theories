@@ -5,9 +5,9 @@
     "en": "A family without reflection that carries its own universal member"
   },
   "kind": "theorem",
-  "status": "open",
+  "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T15:10:00+00:00",
+  "reviewed_at_utc": "2026-11-30T19:18:39+00:00",
   "statement": {
     "en": "In the numbered family scheme on the natural numbers, defined by structural recursion on fuel with no premise, a member's number gives a tag in its low four bits and two children decoded by readWord'' from the rest; for a tag t < 16, mk t a b decodes to t, a and b. At fuel f + 1 a member runs its tag's rule with every inner call at fuel f, zero fuel gives nothing, and a value given at a fuel is given at the next. For any two functions of inner calls that agree on every input at the member's two children and at the member itself, one step agrees on every tag and input, a missing answer included. Decoded tags 9 and 15 give no output. On every input w, tags 0 through 4 return 0, w + 1, w, and respectively the first and second components of readWord'' w. Tag 10 returns the truncated predecessor of w. For tag 11, decode w as (p,q) and q as (u,v) with readWord''; the result is u if p = 0 and v otherwise. Tags 12 and 13 return the low four bits of w and the quotient above them, respectively. Tag 14 returns the first decoded component minus the second, truncated at zero. Tags 5 and 6 implement pairing and composition. The member pairIndex a b computes y on w exactly where a computes some u and b some v on w with y = word'' u v, and comp a b computes y on w exactly where b computes some v on w and a computes y on v. On inputs word'' x k, search a (tag 7) computes y exactly when k ≤ y, a computes 0 on word'' x y, and for each i with k ≤ i < y there exists r for which a computes r + 1 on word'' x i. On the same encoded inputs, prec a b (tag 8) computes y exactly when there are values z₀ through zₖ with zₖ = y, a computing z₀ on x, and b computing zᵢ₊₁ on word'' x (word'' i zᵢ) for every i < k. The member gate computes y on x exactly where x = 0 and y = 0, so every member's zero set is a member's halting set; comp d diagWord computes on every x exactly what d computes on word'' x x. Persistence and the zero gate rule out a member deciding diagonal halting. The member universalIndex, built by mk from these indices, computes y on word'' e w exactly where member e computes y on w, for every number e, w and y. The member comp universalIndex diagWord halts on x exactly when x halts on x, and no member has the complement as its halting set. No member decides the halting of universalIndex. Whenever universalIndex computes y on word'' x x, succAfter computes y + 1 on x. The interpreter has no output on word'' succAfter succAfter, admits no total table choosing one of its outputs on every word'' e w, and gives no output on word'' e w for any w if the decoded tag of e is 9 or at least 15. For every member s sound under universalIndex (no value s computes on input n is computed by universalIndex on an input of bit length at most n), s computes nothing on any input n ≥ h + size h + 1, where h = size s + 2·size (size s) + 1."
   },
@@ -452,9 +452,58 @@
       "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
       "role": "provenance",
       "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "declarations": []
     }
   ],
-  "proof_bindings": [],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeFamily.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.SchemeFamily",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SchemeUniversal.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.SchemeUniversal",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HaltingGap.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.HaltingGap",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DescriptionPairing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DescriptionComplexity",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
   "history": [
     {
       "en": "30 November 2026, row MP6, lane halt, at Ren's word to go on to what stays unproved (the provenance source). Written by a GPT Astra implementer against frozen targets set after a read-only scout; in a second stage the scout's primitive universal member was replaced by one built from the family's own indices, and a Mathlib-side stage followed. Read by an independent Opus statement reader in two reads and a confirm read; its findings were taken (the positive half and the joined boundary, tagStep_local as the theorem behind 'no reflection primitive', the per-member gate, the walls' docstrings, the scope of the search and recursion laws). AI-written."
@@ -464,6 +513,9 @@
     },
     {
       "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "1 December 2026 (train TR-30L, row MP6's install step 3): status recorded-checked; core proofs bound to core receipt 20261130T185202.384948Z. AI-written."
     }
   ],
   "text_versions": []

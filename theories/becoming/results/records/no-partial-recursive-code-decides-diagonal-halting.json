@@ -5,9 +5,9 @@
     "en": "Diagonal halting at Mathlib's partial recursive codes"
   },
   "kind": "theorem",
-  "status": "open",
+  "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T15:10:00+00:00",
+  "reviewed_at_utc": "2026-11-30T19:18:39+00:00",
   "statement": {
     "en": "For Mathlib's partial recursive codes, numbered by their Denumerable encoding and run with fuel by evaln (the family codeRun), a code halts on x at some fuel exactly where its evaluation at x is defined. No code d has, at every x, 0 or 1 in d.eval x with 1 in d.eval x exactly where (ofNat Code x).eval x is defined; in the family's terms no code decides diagonal halting. The predicate on codes that c.eval (encode c) is defined is not a ComputablePred. Every code’s zero set is a code’s halting set. Choose one code for x ↦ word'' x x through Code.exists_code. For every code number d and input x, (onDiagonal d).eval x equals (ofNat Code d).eval (word'' x x) as a partial value. For every code number U, succAfter U computes y + 1 on x whenever U computes y on word'' x x. For every code number U universal under word'' (on word'' e w, U computes y exactly where code e computes y on w): the member numbered encode (onDiagonal U) halts on x exactly where code number x halts on x, and no code's halting set is the set where code x does not halt on x; no code decides the halting of U; U computes nothing on word'' (succAfter U) (succAfter U), where succAfter U is the number of Code.comp .succ (onDiagonal U) and the definitions onDiagonal and succAfter use the noncomputable choice of diagonal code; and no function T has U computing T e w on word'' e w for every e and w. Some U is universal under word'', diverges on that named word, has no total output table on paired inputs, and has no code deciding its halting."
   },
@@ -238,9 +238,76 @@
       "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
       "role": "provenance",
       "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-halting-verification.json",
+      "role": "receipt",
+      "sha256": "a8d73a6fb4859f5fce9653d607d36ed05756606e5a38e1d57516a1a3ca442474",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
+      "role": "receipt",
+      "sha256": "e12fe04194eb1993fa5f34818640678a3b8a526deae1e7a96c03dac4d37410a4",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-pairing-verification.json",
+      "role": "receipt",
+      "sha256": "66d0afa259be53ae39de0d7216b16c5ffbb92444a2aa02b79c8db28946182c56",
+      "declarations": []
     }
   ],
-  "proof_bindings": [],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HaltingGap.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.HaltingGap",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DescriptionPairing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DescriptionComplexity",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-halting-verification.json",
+      "sha256_pointer": "/source_sha256/KolmogorovHalting",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
+      "sha256_pointer": "/source_sha256/KolmogorovCodes",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-pairing-verification.json",
+      "sha256_pointer": "/source_sha256/KolmogorovPairing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
   "history": [
     {
       "en": "30 November 2026, row MP6, lane halt, at Ren's word to go on to what stays unproved (the provenance source). Written by a GPT Astra implementer against frozen targets set after a read-only scout; in a second stage the scout's primitive universal member was replaced by one built from the family's own indices, and a Mathlib-side stage followed. Read by an independent Opus statement reader in two reads and a confirm read; its findings were taken (the positive half and the joined boundary, tagStep_local as the theorem behind 'no reflection primitive', the per-member gate, the walls' docstrings, the scope of the search and recursion laws). AI-written."
@@ -250,6 +317,9 @@
     },
     {
       "en": "draft; status set to recorded-checked with the periphery receipt at landing"
+    },
+    {
+      "en": "1 December 2026 (train TR-30L, row MP6's install step 3): status recorded-checked; core proofs bound to core receipt 20261130T185202.384948Z. AI-written."
     }
   ],
   "text_versions": []

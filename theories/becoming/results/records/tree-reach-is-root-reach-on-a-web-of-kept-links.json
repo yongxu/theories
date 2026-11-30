@@ -5,9 +5,9 @@
     "en": "The binary tree as a web of kept links, by a coding that keeps every mass"
   },
   "kind": "theorem",
-  "status": "open",
+  "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T15:00:00+00:00",
+  "reviewed_at_utc": "2026-11-30T19:18:39+00:00",
   "statement": {
     "en": "For every natural depth n and common natural link weights p:q, each Boolean event has the same mass on the prescribed courses as it has on the codes of the full depth-n configurations. Being joined on a full configuration equals reach from the leaves to the root at step n on its code. A leaf codes to the empty course. At a node, read the left link bit, the left subtree’s code, the right link bit and the right subtree’s code, in that order. A full configuration of depth n has a code of len n bits, where len 0 = 0 and len (n+1) = (len n + 1) + (len n + 1). For any configuration t, its code has the same product weight as t. For every natural-valued observation of courses, its total over the courses of len n steps equals its total over the configurations of depth n read on their codes. The codes of the configurations of depth n, in their listed order, have no repetition and have exactly the courses of len n steps as members, so each such course occurs once among them. For all natural weights p and q, none assumed positive, every Boolean event of courses weighs the same on the courses of len n steps, a true step weighing p and a false one q, as the same event read on the codes weighs on the configurations of depth n, a kept link weighing p and a dropped one q.\n\nIn the inward web of depth n, the vertices are the paths of at most n branch choices from the root, each vertex lists its children with the course position of each child's link into it, the start is the leaves (the paths of n choices), and reach is the threshold-one law along kept links. At every depth each vertex has at most two incoming links. Every listed position is below len n and determines the ordered pair (child, parent). For every full configuration t of depth n, t is joined (a line of kept links runs from the root to a leaf) exactly when the root is reached at step n on the course that codes t. On every course, of any length, the root of the depth-n web is not reached at any step m < n, so first arrival at the root at distance n equals its reach at step n.\n\nFor all natural p, q and n, write S n for the joined weight and T n for the whole weight of the depth-n configurations. S n is the mass of root reach at step n on the courses of len n steps, and T n = (p+q)^(len n). The tree’s first-moment inequality S n·(p+q)^n ≤ (2p)^n·T n follows by applying WebSubcritical.target_bound to first arrival at the root, from the leaves, on len n course positions. The general bound requires in-degree at most Δ and at most one link up to reversal per listed position. The tree supplies both premises at Δ = 2. For all natural p, q, p', q' with p·q' ≤ p'·q and every n, S n at p : q times T n at p' : q' is at most S n at p' : q' times T n at p : q.\n\nDirect the same links outward from parent to child on the same positions and start at the root. For every full configuration t of depth n, every vertex u of that tree and every natural step m, u is reached by step m on the course that codes t exactly when the path from the root to u has at most m links and every link on it is kept in t. For all natural p, q and n, any two vertices u and v and any two steps j and k, on the configurations of depth n under the tree's weight, let A and B test outward reach on a configuration’s code, at u by j and at v by k. Then mass A · mass B ≤ mass (A and B) · T n, and mass (not A) · mass (not B) ≤ mass (not A and not B) · T n. The same two inequalities hold, for all natural p, q, n and any two vertices u and v, for the events that every link from the root to u is kept and that every link from the root to v is kept."
   },
@@ -308,15 +308,32 @@
         "Becoming.TreeWeb.forward_reach_correlate",
         "Becoming.TreeWeb.keptPaths_correlate"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "declarations": []
     }
   ],
-  "proof_bindings": [],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.TreeWeb",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
   "history": [
     {
       "en": "30 November 2026, row MP6, lane tree: the coding of the binary tree into courses of a web of kept links, which row MP2 named as the next step of the tree's floor record. Written by a GPT Astra implementer against frozen targets set after a read-only scout; read by an independent Opus reader, who found it ready with six low findings (both halves of the correlation, the outward events in the tree's own terms, each course once at every depth, the header and the docstrings), all taken. A second stage, at the yes of row MP2 as TreeThreshold's owner, proved TreeThreshold.share_le_first_moment here as the web bound at in-degree two, its statement byte for byte, and retired reached_le_moment, lines_pos and entry_le from TreeThreshold; a second read of the fixes and the fold found it ready; its two wording points on TreeThreshold's header were taken, and each course once was also stated as a listing without repetition of exactly the courses. At the owner's ask of 30 November that this row's records carry their whole claims, the reader wrote the statement out with every premise of every theorem it tells, revised laws 2, 3, 5 and 7, added a hypothesis and updated the validation scope. The implementer checked the revision against the placed fold and the scratch receipts and corrected the coding, bound and validation wording."
     },
     {
       "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "1 December 2026 (train TR-30L, row MP6's install step 3): status recorded-checked; core proofs bound to core receipt 20261130T185202.384948Z. AI-written."
     }
   ],
   "text_versions": []

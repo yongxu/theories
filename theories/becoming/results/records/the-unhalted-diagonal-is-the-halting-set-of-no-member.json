@@ -5,9 +5,9 @@
     "en": "Halting as a case of the diagonal gap"
   },
   "kind": "theorem",
-  "status": "open",
+  "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T15:10:00+00:00",
+  "reviewed_at_utc": "2026-11-30T19:18:39+00:00",
   "statement": {
     "en": "In every numbered family of fuelled partial functions (a member computes y on input w where some fuel gives y, and halts on w where it computes some value), no member has the set of all x on which member x fails to halt on x as its halting set. If a member U is universal under a pairing pair (on pair e w, U computes y exactly where member e computes y on w) and a member g computes on every x exactly what U computes on pair x x, then g halts on x exactly where x halts on x; so under that universality and diagonal precomposition (every member d has a member computing on every x exactly what d computes on pair x x), the diagonal halting set is a member's halting set while its complement is the halting set of none. For a member d, if some member's halting set is the set of inputs where d computes 0, that set is not the set of x on which x does not halt on x; if every member has such a gate member, no member's zero set is. If every member has such a gate and every returned value persists on the same input at the next fuel, no member decides diagonal halting, where d decides a predicate when on every input it computes 0 or 1 and computes 1 exactly where the predicate holds; adding universality of U under pair and diagonal precomposition, no member decides the halting of U. If outputs persist, every value member e computes on w is computed by U on pair e w, and a member g computes y + 1 on x whenever U computes y on pair x x, then U computes nothing on pair g g, and no function T of two numbers has U computing T e x on pair e x for every e and x. The family returning each member’s own number shows why the gate is needed for the zero-set and diagonal-decision obstructions. Outputs persist, every diagonal halts, member 1 decides diagonal halting and its empty zero set equals the diagonal complement. The gate fails. The constant-zero family witnesses the need for the successor-after member in the divergence and table obstructions. Outputs persist and, under every pairing, member 0 is universal, halts everywhere and has a total output table, while no successor-after member exists for it."
   },
@@ -218,9 +218,44 @@
       "path": "sources/15-codex-theory-conversations/2026-11-30-go-on-to-what-stays-unproved.md",
       "role": "provenance",
       "sha256": "507ba8a6235d378ee70ee3ef95f7ea6bf4f1372957542c6e541c71affaab9e6d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "declarations": []
     }
   ],
-  "proof_bindings": [],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HaltingGap.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.HaltingGap",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Kernel.Diagonal",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.DescriptionComplexity",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Prelude",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
   "history": [
     {
       "en": "30 November 2026, row MP6, lane halt, at Ren's word to go on to what stays unproved (the provenance source). Written by a GPT Astra implementer against frozen targets set after a read-only scout; in a second stage the scout's primitive universal member was replaced by one built from the family's own indices, and a Mathlib-side stage followed. Read by an independent Opus statement reader in two reads and a confirm read; its findings were taken (the positive half and the joined boundary, tagStep_local as the theorem behind 'no reflection primitive', the per-member gate, the walls' docstrings, the scope of the search and recursion laws). AI-written."
@@ -230,6 +265,9 @@
     },
     {
       "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "1 December 2026 (train TR-30L, row MP6's install step 3): status recorded-checked; core proofs bound to core receipt 20261130T185202.384948Z. AI-written."
     }
   ],
   "text_versions": []

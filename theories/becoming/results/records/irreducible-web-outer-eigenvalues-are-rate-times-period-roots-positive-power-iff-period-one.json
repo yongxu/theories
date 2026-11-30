@@ -5,9 +5,9 @@
     "en": "The outer eigenvalues of an irreducible web, and its period"
   },
   "kind": "theorem",
-  "status": "open",
+  "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T21:30:00+00:00",
+  "reviewed_at_utc": "2026-11-30T19:18:39+00:00",
   "statement": {
     "en": "Let M be a real square matrix on a finite index type with decidable equality. Write A for its complexification and ρ for the rate of its action on real profiles. A complex λ is an eigenvalue if some nonzero complex vector u satisfies Au = λu. At a chosen kind i, let hᵢ be the natural gcd of all natural k with (M^k)ᵢᵢ > 0, including k = 0. For every such M, hᵢ divides each of these k, and a natural d divides hᵢ exactly when d divides every such k. For any complex ω, the equations ω^k = 1 for all these k hold exactly when ω^(hᵢ) = 1. If M is entrywise nonnegative, there is N such that for every k ≥ N, (M^k)ᵢᵢ > 0 exactly when hᵢ divides k.\n\nIf M is irreducible in Mathlib’s sense (entrywise nonnegative, with each ordered pair i,j having (M^k)ᵢⱼ > 0 for some k > 0), its period is positive at each kind and equal at any two kinds. Given a base i₀ with period h, there is a surjective labelling cls of the kinds by residues modulo h. Whenever (M^k)_{i₀ j} > 0, cls(j) is the residue of k, and whenever Mᵢⱼ > 0, cls(j) = cls(i) + 1.\n\nIf M is irreducible on a nonempty index type, ρ > 0 and M has a positive real right eigenvector at ρ. By the stock bound every complex eigenvalue has modulus at most ρ, and this positive eigenpair attains the bound. At any chosen kind of period h, λ is an eigenvalue of modulus ρ exactly when λ = ρω for some complex ω with ω^h = 1. These eigenvalues form a finite set of cardinality h. Some M^k with k > 0 is entrywise positive exactly when every eigenvalue of modulus ρ equals ρ. For any real M on the finite nonempty index type and any chosen kind i, primitivity (entrywise nonnegativity and an entrywise positive power at a positive exponent) is equivalent to irreducibility and hᵢ = 1."
   },
@@ -324,15 +324,71 @@
         "Becoming.Representation.Perron.pow_entry_nonneg",
         "Becoming.Representation.Perron.golden_rate"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-irreducible-verification.json",
+      "role": "receipt",
+      "sha256": "ffad77196a4fe136895b04c186b0aa3319651961530b13b2d8fd5a5468fa038d",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-primitive-verification.json",
+      "role": "receipt",
+      "sha256": "8671c90dff52d76c013e83f4bcb30dc6cfcf59a4382a88afe48d6f83627f9ed0",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
+      "role": "receipt",
+      "sha256": "27d6ae7c4c2b22bedb2ceae70db010619d0eadd80b5aa734c1ec58024b9c513f",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
+      "role": "receipt",
+      "sha256": "990220ca9d36d6995221886e525f31edaaf2bcba1b12a5ff400498502a740828",
+      "declarations": []
     }
   ],
-  "proof_bindings": [],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-irreducible-verification.json",
+      "sha256_pointer": "/source_sha256/Representation.PerronIrreducible",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-primitive-verification.json",
+      "sha256_pointer": "/source_sha256/Representation.PerronPrimitive",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
+      "sha256_pointer": "/source_sha256/Representation.PerronGap",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
+      "sha256_pointer": "/source_sha256/Representation.Perron",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
   "history": [
     {
       "en": "30 November 2026, row MP6 (a second wave of pieces earlier rows left unproved, each in the strongest form in reach), lane perron3: the peripheral eigenvalues and period of a finite nonempty irreducible nonnegative real matrix. Written by a GPT Astra implementer against frozen targets set after a read-only scout, in two stages; read by an independent Opus reader three times (stage 1; stage 2 with the first fixes; the second fixes), whose findings were taken: docstrings giving premises and scope, a droppable premise of the rotated line, a wall's reducibility shown directly, unused imports, finiteness of the outer set stated, an uncalled restatement of Mathlib's two-generator Frobenius bound removed. AI-written. Then brought to its whole claim (every premise of every theorem the statement tells, the validation scope as now true) by the lane’s reader and checked by the implementer against the placed Lean and the study logs."
     },
     {
       "en": "draft; status set to recorded-checked with the periphery receipt at landing"
+    },
+    {
+      "en": "1 December 2026 (train TR-30L, row MP6's install step 3): status recorded-checked; core proofs bound to core receipt 20261130T185202.384948Z. AI-written."
     }
   ],
   "text_versions": []
