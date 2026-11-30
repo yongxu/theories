@@ -73,6 +73,8 @@ The definitions take the blind readers' side on both lines: `divergence` adds wh
 - **version 1** (`2fabada68`) by round 1's reader: a case can carry a law's whole point; a divergence need only speak to the law's matter; a first step is needed;
 - **version 2** by round 2's reader. A law's matter is its statement, not a wisdom's name. A word that only names the case or the bearer (君子, the Great Way) is no remainder, while a value or agent the saying asserts is one. A saying is read in its sentence, and only a gloss that asserts nothing there is a term. A link to the wrong law is re-made to the right one.
 
+**`part` and `note`, by relation.** `part` names the part of the saying the link reads and what in the law it meets, with no label before it. For a `contrary-reading`, that part is the claim the law reads against, together with the premises under which it does, so where the saying fails is said there. Its `note` says where the saying may still hold. For the other relations, `note` says what the source and the account each add. Nothing in a scope or divergence link is worded as a failure, since neither relation says the saying fails.
+
 Every reader and second reader reads the definitions before any link. A new version changes no verdict already given, since each frozen rule names the version it was read under.
 
 Worked cases, each one where the link's writer and the blind reader gave the same relation:
