@@ -5849,6 +5849,11 @@
       "base": "general",
       "note": "k reports exactly where the conflict graph is k-colourable; two fail at a parity contradiction (row WT, 03)"
     },
+    "Becoming.OneEndWhateverOrder": {
+      "region": "root",
+      "base": "general",
+      "note": "one end whatever the order where steps lower a rank and forks rejoin (row WT)"
+    },
     "Becoming.NamesLostInATotal": {
       "region": "collective",
       "base": "general",

@@ -198,11 +198,11 @@ The tools are [`tools/fetch_tier_a.py`](tools/fetch_tier_a.py) and [`tools/verif
 Ren on 30 November: "long horizon, elegant outcome, please, finish". In the reading filed at [`2026-11-30-long-horizon-elegant-outcome-finish.md`](../../../../../../sources/15-codex-theory-conversations/2026-11-30-long-horizon-elegant-outcome-finish.md), finishing row WT means a payload branch for the integrator's next train. The branch is `claude/whole-traditions-20261130`.
 
 **What it carries:**
-- five of the six modules at their package paths. `OneEndWhateverOrder` waits for the next train. Its sink-triangle witness uses `PlaceTransitionNets`, an instance-ring module, and a core module may not import the ring. It will be split: Newman's lemma and the `Triple` case as a core leaf, and the triangle as an instance. Its module and drafts stay in `lean/L3/`;
+- the six modules at their package paths;
 - their registration: the root imports, the package README, the CORE list, the architecture counts and `regions.json`;
 - a record draft and a home-section draft per module, in `lean/<lane>/`. An [independent read](DRAFT-READER.md) signed each, and its fixes are applied.
 
-All six modules and the root compiled clean, with empty axiom reports, in a scratch build from the branch. The core run, the proof-uses step, the records and the home sections are the batch's.
+All six modules and the root compile clean, with empty axiom reports, in a scratch build from the branch. The core run, the proof-uses step, the records and the home sections are the batch's.
 
 **How each lands under board rule 9.** Each lands as a leaf, its reason given on its README row:
 - `StandpointReports` derives the Boolean instance of `Contextual.glues_iff_agree`, but the general gluing law is not its case.
