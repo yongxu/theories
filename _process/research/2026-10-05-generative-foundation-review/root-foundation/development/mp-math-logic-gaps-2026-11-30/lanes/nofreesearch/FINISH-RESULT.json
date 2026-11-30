@@ -1,0 +1,33 @@
+{
+ "lane": "nofreesearch",
+ "handled": [
+  {
+   "finding": "N1: the module docstring's ordered_fresh bullet drops the premise Distinct ks; 'each table counted once' holds only for ks without repetition",
+   "action": "fixed",
+   "note": "The module docstring now says 'for ks without repetition' on the ordered_fresh bullet. It also says 'each table counted once' holds when ks has no repetition, which fresh_distinct forces. The narrowings paragraph has the same fix."
+  },
+  {
+   "finding": "N2: unlisted_wall does not show the policy meets the other half of FreshOnRuns (the constant policy also repeats its key when |ks| >= 2)",
+   "action": "pushed",
+   "note": "unlisted_wall keeps its name but now takes Distinct ks and uses the new policy unlistedFirst ks j: ask j first, then the ordered policy. It proves five things: no key is asked twice at the history of any value sequence shorter than ks; a listed key is asked at every such history except the empty one; the policy is not FreshOnRuns; [true] shows on 0 tables; and 2^(|ks|-1) > 0. The new helper ordered_fresh_at drops Fresh's unused listed-history premise, and ordered_fresh now calls it. The walls section moved after ordered_fresh."
+  },
+  {
+   "finding": "N3: the critic's literal 3-key test E := (h 0 == true) was replaced instead of kept beside the stronger one",
+   "action": "fixed",
+   "note": "half_on_three keeps both instances: the critic's E := (h 0 == true) at k = 1, with computed counts 4 and 2, and E := (h 0 != h 2), also 4 and 2. It also keeps the reading event's counts, 4 and 4."
+  },
+  {
+   "finding": "N4: the LANES setLabel form of blindness is proved only with an extensionality premise (half_given_unread)",
+   "action": "registered",
+   "note": "Part of it is proved. The new theorem half_given_unread_head proves the setLabel form at the first listed key with no extensionality, and half_given_blind's head case now calls it through unread_of_blind, so that case is no longer written twice. The open part, a later key without extensionality, is registered. Showing the narrowing is forced would be an independence result about funext, which cannot be proved in this lane. It is argued, not proved."
+  }
+ ],
+ "build": "Core: one module scratch build (lane run 7, through the queue); clean on first try. Becoming.NoFreeSearch: unclean [], with_axioms {}, 43 theorems, 58 declarations, no warnings. File sha256 c99bcd7f48bdbaae919112ea01e61dbf23c5adbc93a4286641a49421aa5242bc, the same as the scratch copy. The stacked FreeMass, UnseenOnAverage and SurvivingDraws are unchanged and their hashes were re-checked against 20b15e84d. Mathlib: n/a, since the lane has no Mathlib-side file. Full suite and gate deliberately deferred.",
+ "register": "Written at /Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/REGISTER.md.\n\nWhat the lane proves: Becoming.NoFreeSearch is an Init-only leaf with 0 axioms, stacked on row PL's FreeMass. It proves the counting form of Wolpert-Macready (1997) Thm 1 for Boolean values. On the 2^|ks| tables of FreeMass.labelTables ks, a deterministic policy sees each value sequence of length m <= |ks| on exactly 2^(|ks|-m) tables if and only if it is FreshOnRuns (values_uniform_iff). So every score sums the same over the tables for all such policies (performance_eq, same_performance), and also for a policy chosen by an independent coin (mixed_performance). The induction step calls half_given_blind, which proves FreeMass.unread_bit's statement (unread_bit_from_half). Walls show that each premise is needed (revisit_wall, unlisted_wall, unlisted_zero, blind_needed, dependence_wall).\n\nModules: one module, 886 lines, 43 theorems, 58 declarations. Build: unclean [], with_axioms {}.\n\nOwed:\n1. Landing (row MP, via the train integrator, after or with PL's batch TR-30N). Copy the file to L/becoming/Becoming/NoFreeSearch.lean and add `import Becoming.NoFreeSearch` after `import Becoming.FreeMass` in L/becoming/Becoming.lean, through the result workflow.\n2. Fold (MP or PL, after both land). Move unread_of_blind, half_given_unread_head and half_given_blind into FreeMass section Labels, before unread_bit. Replace unread_bit's proof with unread_bit_from_half's. Delete the twin and repoint the docstrings. Then check whether fair_half still has callers.\n3. Kernel-page line for row KP, sent once the fold lands.\n4. The setLabel form at a later key without extensionality. Open, no owner, no stock edit; it is argued to be forced, an independence result about funext.\n5. FreshOnRuns against freshness at reached histories. Open and optional, for MP: restate values_count with freshness at lengths below m only.\n6. Narrowings left: Boolean values only; fair and independent labels; deterministic policies, with a stochastic one as a mixture over an independent coin.",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/overlay/Becoming/NoFreeSearch.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/REGISTER.md",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/build-NoFreeSearch.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/nofreesearch/history/run7.log"
+ ]
+}

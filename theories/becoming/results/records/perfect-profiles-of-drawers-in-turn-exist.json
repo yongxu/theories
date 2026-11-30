@@ -1,0 +1,217 @@
+{
+  "schema_version": 2,
+  "id": "perfect-profiles-of-drawers-in-turn-exist",
+  "title": {
+    "en": "Perfect profiles of drawers in turn exist"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "statement": {
+    "en": "Drawers in turn have a perfect profile exactly where every floor is at most what is given: from round drawers times steps, and at least the first, revision from every start is perfect. A profile is perfect exactly where no drawer gains anywhere by changing its whole rule within its bounds."
+  },
+  "laws": [
+    {
+      "en": "The revision of drawer d < k at a step before the horizon depends only on the rules of the drawers after it at that step and of all k drawers at later steps before the horizon. What drawer d draws over j later steps agrees under every two profiles agreeing there, for every law, horizon and step, exactly where d < k or j = 0.",
+      "declarations": [
+        "Becoming.Optimum.InTurn.bestUpTo_congr",
+        "Becoming.Optimum.InTurn.pass_congr",
+        "Becoming.Optimum.InTurn.drawn_congr",
+        "Becoming.Optimum.InTurn.later_congr",
+        "Becoming.Optimum.InTurn.revise_congr",
+        "Becoming.Optimum.InTurn.later_congr_iff",
+        "Becoming.Optimum.InTurn.later_congr_needs_drawer",
+        "Becoming.Optimum.InTurn.later_changed_differs",
+        "Becoming.Optimum.InTurn.changedAt",
+        "Becoming.Optimum.InTurn.pass_leave_all",
+        "Becoming.Optimum.InTurn.drawn_leave_all"
+      ]
+    },
+    {
+      "en": "Revision from any two starts agrees at drawer d and step t after round (N − 1 − t)·k + (k − 1 − d), one coordinate a round from the last drawer at the last step back; from round N·k on, revision from every start is one profile at the k drawers before the horizon, and successive rounds agree from the same bound.",
+      "declarations": [
+        "Becoming.Optimum.InTurn.forgets_step",
+        "Becoming.Optimum.InTurn.forgets_from_end",
+        "Becoming.Optimum.InTurn.revised_forgets_start",
+        "Becoming.Optimum.InTurn.revised_shift",
+        "Becoming.Optimum.InTurn.revised_settles",
+        "Becoming.Optimum.InTurn.revised_one_profile"
+      ]
+    },
+    {
+      "en": "Where every floor is at most what is given, every round of revision from N·k on is perfect from every start, for every law, number of drawers and horizon, round 0 only where the start keeps its bounds; so a perfect profile exists exactly where every floor is at most what is given.",
+      "declarations": [
+        "Becoming.Optimum.InTurn.revised_within",
+        "Becoming.Optimum.InTurn.revised_perfect",
+        "Becoming.Optimum.InTurn.perfect_exists_iff"
+      ]
+    },
+    {
+      "en": "Where leaving the floor is perfect, revising the floor profile leaves the floor, revision keeping the first greatest amount, and revision from every start comes to the floor from round N·k on, at the k drawers before the horizon.",
+      "declarations": [
+        "Becoming.Optimum.InTurn.bestUpTo_first",
+        "Becoming.Optimum.InTurn.revise_at_perfect_floor",
+        "Becoming.Optimum.InTurn.revised_stays_at_floor",
+        "Becoming.Optimum.InTurn.revised_reaches_perfect_floor"
+      ]
+    },
+    {
+      "en": "A profile is perfect exactly where its rules leave between floor and what is given and no drawer, at any step before the horizon and any amount given there, reached or not, draws more there and over the steps that remain by changing its whole rule to another within its bounds while the others keep theirs.",
+      "declarations": [
+        "Becoming.Optimum.InTurn.pass_add",
+        "Becoming.Optimum.InTurn.pass_split",
+        "Becoming.Optimum.InTurn.perfect_resists_rule_change",
+        "Becoming.Optimum.InTurn.later_resists_rule_change",
+        "Becoming.Optimum.InTurn.perfect_iff_no_rule_change"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Any law G of what stands next; k drawers in turn at each of N steps, drawer d given a at step t leaving at least its floor and at most a; rules read the drawer, the step and the level; each drawer ranks the plain sum of what it draws over the steps that remain; natural-number amounts."
+    },
+    {
+      "en": "For revision, existence and reaching the floor, every floor is at most what is given. Round 0 of revision is the start itself, perfect only where the start keeps its bounds."
+    },
+    {
+      "en": "For reaching the floor, that leaving the floor is perfect is a premise; where two drawers have no floor, the stock's floor theorem supplies it."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Which profiles are perfect beyond the floor profile where it is perfect, and whether the perfect profile is unique.",
+      "kind": "scope"
+    },
+    {
+      "en": "Locality of what a drawer draws later fails for a drawer outside the k drawers once a step remains.",
+      "kind": "non-implication",
+      "witness": "Becoming.Optimum.InTurn.later_congr_needs_drawer"
+    },
+    {
+      "en": "Existence of perfect profiles drawing at once, or for coupled drawers, of which this is the case at coupling zero.",
+      "kind": "scope"
+    },
+    {
+      "en": "Rules that read histories rather than levels: this model is not a case of the chain theorem for open games, the two joined by telling.",
+      "kind": "correspondence"
+    },
+    {
+      "en": "A bridge by proof term to the periphery's discounted one-shot deviation principle on the reals; the two are joined by telling.",
+      "kind": "correspondence"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional"
+  ],
+  "validation_scope": {
+    "en": "The joint scratch build of row MP's overlay compiles PerfectInTurn with no unclean module and empty axiom reports for its 29 declarations; the proof-term lister confirms that revised_perfect calls revise_revises and perfect_exists_iff calls revised_perfect. Two independent reads checked the new proofs by hand, among them the inductions of forgets_step and forgets_from_end and the converse of perfect_iff_no_rule_change, and found no lemma restating a stock one."
+  },
+  "next_delta": {
+    "en": "Bind the integrated core receipt to the checked source. Then existence of perfect profiles for coupled drawers, with this theorem its case at coupling zero, and a periphery bridge from the natural-number one-step equivalence to the discounted one-shot deviation principle."
+  },
+  "correspondence": {
+    "en": "Backward induction in a finite-horizon game of perfect information (Zermelo 1913; Kuhn 1953), on the stock's drawers in turn with rules reading the level; the revision read only from later coordinates is Bellman's principle of optimality (1957) in this model. The equivalence of one-step and whole-rule checks is the finite-horizon one-shot deviation principle (as in Fudenberg and Tirole, Game Theory, 1991), both directions, in natural numbers. Subgame perfection (Selten 1965) is a reading of the perfect profile, every drawer at a best response from every level, reached or not. Readings, not containments; locators unverified, from the AI's knowledge."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean",
+  "aliases": [
+    "perfect profiles of drawers in turn",
+    "backward induction for drawers in turn",
+    "one-shot deviation for drawers in turn",
+    "Becoming.Optimum.InTurn.perfect_exists_iff",
+    "Becoming.Optimum.InTurn.perfect_iff_no_rule_change"
+  ],
+  "dependencies": [
+    {
+      "id": "drawers-in-turn",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The model of Optimum.InTurn (pass, drawn, later, Revises, Perfect) and its revision revise with bestUpTo and bestUpTo_le; revised_within and revised_perfect call revise_revises, a revision existing where every floor is at most what is given. floors_perfect and revised_at_floors are cited, not called."
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "coupled-drawers-keep-a-need-only-where-the-coupling-reaches-it",
+      "detail": {
+        "en": "Optimum.Coupled.perfect_uncoupled reduces coupled perfection to this Perfect at coupling zero; existence for coupled drawers would make perfect_exists_iff its case."
+      }
+    },
+    {
+      "id": "equilibria-of-composed-open-games",
+      "detail": {
+        "en": "Every finite chain of decisions in perfect sequence has a perfect profile, with strategies reading histories; joined to this model by telling, not by proof term."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean",
+      "role": "proof",
+      "sha256": "dfdf01489ca9e6f5caf395978f368d8dba91f64781bbc197721bdffcf8f7e8b0",
+      "declarations": [
+        "Becoming.Optimum.InTurn.bestUpTo_congr",
+        "Becoming.Optimum.InTurn.pass_congr",
+        "Becoming.Optimum.InTurn.drawn_congr",
+        "Becoming.Optimum.InTurn.later_congr",
+        "Becoming.Optimum.InTurn.pass_leave_all",
+        "Becoming.Optimum.InTurn.drawn_leave_all",
+        "Becoming.Optimum.InTurn.changedAt",
+        "Becoming.Optimum.InTurn.later_changed_differs",
+        "Becoming.Optimum.InTurn.later_congr_iff",
+        "Becoming.Optimum.InTurn.later_congr_needs_drawer",
+        "Becoming.Optimum.InTurn.revise_congr",
+        "Becoming.Optimum.InTurn.forgets_step",
+        "Becoming.Optimum.InTurn.forgets_from_end",
+        "Becoming.Optimum.InTurn.revised_forgets_start",
+        "Becoming.Optimum.InTurn.revised_shift",
+        "Becoming.Optimum.InTurn.revised_settles",
+        "Becoming.Optimum.InTurn.revised_one_profile",
+        "Becoming.Optimum.InTurn.revised_within",
+        "Becoming.Optimum.InTurn.revised_perfect",
+        "Becoming.Optimum.InTurn.perfect_exists_iff",
+        "Becoming.Optimum.InTurn.bestUpTo_first",
+        "Becoming.Optimum.InTurn.revise_at_perfect_floor",
+        "Becoming.Optimum.InTurn.revised_stays_at_floor",
+        "Becoming.Optimum.InTurn.revised_reaches_perfect_floor",
+        "Becoming.Optimum.InTurn.pass_add",
+        "Becoming.Optimum.InTurn.pass_split",
+        "Becoming.Optimum.InTurn.perfect_resists_rule_change",
+        "Becoming.Optimum.InTurn.later_resists_rule_change",
+        "Becoming.Optimum.InTurn.perfect_iff_no_rule_change"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.PerfectInTurn",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP, on the gaps a sweep found in topology, logic, other mathematics and the philosophy of science, which Ren asked to add (\"let's add them all\"); lane open-games. A scout swept the stock and proposed statements, a critic amended them, and the lane built OpenGames, its one-shot bridge and PerfectInTurn in the pure core. A first independent read raised ten findings, seven pushed to their end and three resolved; a second read raised five docstring and cross-lane items, which the finishing pass fixed. The full suite, the core run and the gate were deferred to the integrator's batch. The critic's option of existence for coupled drawers was left open. The finishing pass removed floors_from_every_start, which re-derived the first conjunct of the stock's revised_at_floors and was no better, and pointed to the stock there."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/open-games/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}

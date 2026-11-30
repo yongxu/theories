@@ -1,0 +1,156 @@
+{
+ "lane": "bifurcation",
+ "read": "Read in full: BRIEF.md, FREEZE.md, LANES.md (lane line 8), lanes/bifurcation/SCOUT.json, CRITIC.json, overlay/Becoming/Hysteresis.lean (all 963 lines), FoldBifurcation.lean, build-Hysteresis.json, build-FoldBifurcation.txt, run1-run5 outputs, checks.py, and file mtimes against the build outputs (the final core run postdates the last edit, and the scratch .olean is newer). Stock Lean opened: Lasting.lean 390-430 (orbit_mono, below_orbit, stays_below_iff); Viability.lean 55-130 and 155-275 (Kernel, Certificate, Certificate.kernel, kernel_step_iff, disturbed, history, certificate_disturbed_iff, history_reach, history_shift, never_leaves_iff_kernel, certificate_never_leaves); RegimeMargin.lean (step, step_ge, orbit_ge, not_before, falls_or_bound, falls_within, below/below_spec, leading, leading_le/true/false, leading_exact, threshold_regime, Notch.no_threshold); DrawHistory.lean 1-100 and its declaration list; BandRest.lean 30-70; Frame.obs_prefix_lockstep; Change.lean (LPO, clear, Clear.cases/mono/false_before/or_first); HistoryIdeals (least_true_or_below, both cut_decided_iff_lpo); EndogenousTurning.safe_regime_step_viable; OpenComposition 30-60 and 100-130 (indexedStep_mono, indexedStep_antitone_H); warning/SlowingDown.lean (foldStep, foldStep_rest, foldMultiplier, foldStep_hasDerivAt). I grepped stmts.jsonl (22,957 rows) for every statement containing LPO, and by shape for Kernel (disturbed …), the edge law, + d * n, constant-schedule history, history (T + k), orbit bounds and foldStep. I grepped the core for every use of leading_exact, for Nat.mul_le_mul_left, and for history_const, history_add or orbit_within twins. I checked that WD's commit 521e0815b exists and holds Reversal.two_rest_cost. I built and ran no Lean. One inline Python run, which read and wrote nothing, set the walls against the headline band_iff_thresholds.",
+ "findings": [
+  {
+   "id": "F1",
+   "theorem": "Hysteresis.band_iff_thresholds (with Walls.order_needed, Walls.lowering_needed, LoopWall.edge_check_passes_yet_breaks, frozen test (2) negative half)",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "No Lean statement shows that `lowers` (or `mono`) is needed for the headline iff. The walls and the test's negative half are aimed at the one-step edge check, which the critic cut (band_kernel_iff). On those configurations the headline is right, because both sides are false. Walls.lowering_needed: dip on [0,2], b = 2. The kernel fails, and U = 2 < highLostAt dip 2 hi = 1 also fails. LoopWall's four bands (1,8,1,2), (1,8,1,3), (7,8,0,2), (7,8,0,3): highLostAt (regime Loop.giving) 8 8 = 1, so the right side is false, and so is the kernel. Test (2)'s negative half therefore makes no premise of the frozen headline do work. It checks a statement that is not among the theorems. The report's 'Three walls show that order, the fall in the draw, and reflexivity are each needed' holds for kept_below_iff's Nat instance, not for band_iff_thresholds. Real headline walls are one line each. My Python rerun confirms them: dip, a = 0, b = 2, L = U = 2 gives (lhs, rhs) = (true, false). jump, a = 0, b = 2, L = 0, U = 1, hi = 1 gives (false, true). On Loop.giving there are 11 mismatches, for example (1,8,2,3): both kernels hold, since 8 is a rest under draws 2 and 3, yet highLostAt = 1.",
+   "end_form": "Add a headline wall: for regime DrawHistory.Loop.giving at (a,b,L,U,hi) = (1,8,2,3,8), both Kernels hold and ¬ (3 < highLostAt (regime Loop.giving) 8 8). This joins no_draw_threshold's kept set {0,2,3} and shows the threshold form needs `lowers`. Also state dip at L = U = 2, and jump at (0,2,0,1,1) as the `mono` wall, against band_iff_thresholds itself."
+  },
+  {
+   "id": "F2",
+   "theorem": "Hysteresis.kept_below_iff (and the failed-statement end form)",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "The critic's form, without refl, is rightly refuted by Walls.refl_needed. But the implementer's end form adds a global `refl : ∀ a, rel a a`, and that is not the exact condition (FREEZE rule 6). Necessity gets rel a a from Reach.refl and rel (f a e) a from one edge step. Sufficiency needs K a = rel a a and nothing else: below_closed uses only trans, mono and dominated. refl_needed fails exactly at rel true true. Likewise history_below_iff_edge needs only rel v v, through below_orbit; global refl enters only because it calls stays_below_iff.",
+   "end_form": "theorem kept_below_iff (trans) (edge : adm e) (mono) (dominated) : Viability.Kernel (Viability.disturbed f adm) (fun x => rel x a) a ↔ rel a a ∧ rel (f a e) a. It needs no reflexivity premise, and Walls.refl_needed is its witness that the rel a a conjunct cannot be dropped."
+  },
+  {
+   "id": "F3",
+   "theorem": "Hysteresis.regime_order",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says 'the fall in the draw is the scalar case of OpenComposition.indexedStep_antitone_H'. That law assumes rising G (Coupled.Indexed.Rises), which is stronger than regime_order's premise that z + g z is monotone. So regime_order.2 is not a case of it. The inclusion runs the other way: the scalar step under rising giving is a case of regime_order.2. No proof term joins the two.",
+   "end_form": "Say 'the indexed analogue is OpenComposition.indexedStep_antitone_H, under the stronger premise of rising giving'."
+  },
+  {
+   "id": "F4",
+   "theorem": "Hysteresis.Hump.basins",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "'The middle rest separates two basins' is proved only by five single trajectories: 2 and 4 under draw 2, 4 and 6 under draw 3, 6 under draw 4. It does not show that every start below the middle rest goes to 1, or every start above it to 8.",
+   "end_form": "A bounded decided check: for draw H in {2,3,4} with middle rest r_H ∈ {3,5,7}, ∀ x ≤ 8, x < r_H → orbit at H from x is 1 by step 8, and r_H < x → it is 8 by step 8."
+  },
+  {
+   "id": "F5",
+   "theorem": "FoldBifurcation.fold_rests_stability (module docstring 'a stable and an unstable rest')",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The theorem proves multiplier facts only: |1 − 2h√m| < 1 at √m and 1 + 2h√m > 1 at −√m. It proves no attraction or repulsion of nearby orbits, so 'stable' and 'unstable' are readings of the linearization. It also stops short: for h > 0 and m > 0, h√m < 1 is exactly the condition |1 − 2h√m| < 1, but only one direction is stated.",
+   "end_form": "(hh : 0 < h) (hm : 0 < m) : |1 - 2*h*√m| < 1 ↔ h*√m < 1, beside the rests and derivatives. Either call the multipliers 'multiplier below one / above one' in the docstring, or add the local contraction law on a neighbourhood."
+  },
+  {
+   "id": "F6",
+   "theorem": "FoldBifurcation.foldStep_hasDerivAt_at; Hysteresis.falls_at_most; Hysteresis.history_below_iff_edge",
+   "kind": "join-not-by-proof-term",
+   "severity": "low",
+   "detail": "Two 'is its case' claims are readings only. 'SlowingDown.foldStep_hasDerivAt is its case' is one. fold_rests_stability even calls the stock law at √m and uses the new general law only at −√m, so the general law is not what derives the stable branch. 'RegimeMargin.not_before is its case' is the other. The docstring admits the overlay cannot re-derive it. No theorem calls falls_at_most or history_below_iff_edge, so they are islands until a landing moves falls_at_most below RegimeMargin.",
+   "end_form": "Derive both branches in fold_rests_stability from foldStep_hasDerivAt_at, and note SlowingDown's law as its case in the landing note. Record in the landing note that not_before becomes a call of falls_at_most once falls_at_most sits below RegimeMargin."
+  },
+  {
+   "id": "F7",
+   "theorem": "Hysteresis.scale_le; Hysteresis.history_below_iff_edge",
+   "kind": "already-in-stock",
+   "severity": "low",
+   "detail": "scale_le (c * k ≤ c * n from k ≤ n) reproves Init's Nat.mul_le_mul_left, which the 0-axiom core already uses (Prelude.lean:886, 890). history_below_iff_edge is Lasting.stays_below_iff.mpr plus the constant schedule. That is a thin corollary, and nothing uses it.",
+   "end_form": "Use Nat.mul_le_mul_left. Keep history_below_iff_edge only as a helper with that telling, or drop it."
+  },
+  {
+   "id": "F8",
+   "theorem": "Hysteresis.peak_passage",
+   "kind": "name-mismatch",
+   "severity": "low",
+   "detail": "The premise called `peak` says only that giving stands at Y ≤ H on the window [b, x]. Y need not be giving's maximum, and no fold threshold appears in the statement. The theorem is exact descent by H − Y per step on a plateau, which is elementary. The telling 'a whole-number reading of the passage past a fold' needs Y to be the peak and H beyond highLostAt, and neither is stated.",
+   "end_form": "Rename it plateau_passage. Or add premises that Y bounds giving everywhere and that H ≥ highLostAt, and relate H − Y to the distance past the loss threshold, for example on the Hump with Y = 4 and threshold 5."
+  },
+  {
+   "id": "F9",
+   "theorem": "Hysteresis.Walls.order_needed",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The docstring says 'The jump does not fall as the draw rises (it ignores the draw)', yet the theorem's first conjunct asserts `lowers`, which the module calls 'falls as the draw rises'. The wording contradicts the module's own vocabulary.",
+   "end_form": "'The jump ignores the draw, so it falls (weakly) as the draw rises; it does not keep the order.'"
+  },
+  {
+   "id": "F10",
+   "theorem": "Hysteresis.Hump.first_rise",
+   "kind": "test-met-by-construction",
+   "severity": "low",
+   "detail": "The second conjunct calls rise_needs_draw_below on a conclusion that `decide` settles by itself (⟨3, by decide, by decide⟩), so the call cannot fail and tests nothing. What the test carries is the decided run values and the uniqueness of j = 3. These could fail against the definitions and agree with the critic's prediction. The necessity laws are checked only by their proofs.",
+   "end_form": ""
+  },
+  {
+   "id": "F11",
+   "theorem": "Hysteresis.band_loop; Hysteresis.band_iff_thresholds; Hysteresis.inflow_left_upward",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "band_loop takes keeps at every draw and a ≤ b, but its proof uses keeps only at Hc and Hr, and a ≤ b only to get a ≤ hi. band_iff_thresholds and band_loop bundle two independent halves with ∧: the low half does not involve U or b, and the high half does not involve L or a. This is the packing the critic objected to in band_kernel_iff. inflow_left_upward claims to sharpen leaving_needs_a_lower_draw, but no witness has lowKeptFrom (regime g) (g 0) hi < g 0. On the Hump the two are equal, at 1.",
+   "end_form": "Use keeps at Hc and Hr only, and ahi : a ≤ hi. State each half as its own iff. Add a witness of strict sharpening, for example giving with g 0 = 2 and g 1 = 1 (ordered), where draw 1 keeps the inflow, so lowKeptFrom ≤ 1 < 2."
+  },
+  {
+   "id": "F12",
+   "theorem": "(report)",
+   "kind": "other",
+   "severity": "low",
+   "detail": "The report text is about 480 words, over FREEZE rule 7's cap of 400 words plus the theorem list.",
+   "end_form": ""
+  }
+ ],
+ "sound": [
+  "Hysteresis.history_const",
+  "Hysteresis.history_add",
+  "Hysteresis.history_clip",
+  "Hysteresis.history_below_orbit",
+  "Hysteresis.history_below_orbit_upto",
+  "Hysteresis.history_below_iff_edge",
+  "Hysteresis.below_closed",
+  "Hysteresis.kept_below_iff",
+  "Hysteresis.rest_from",
+  "Hysteresis.orbit_le_start",
+  "Hysteresis.start_le_orbit",
+  "Hysteresis.orbit_within",
+  "Hysteresis.history_within",
+  "Hysteresis.highLostAt_exact",
+  "Hysteresis.lowKeptFrom_exact",
+  "Hysteresis.highLostAt_le",
+  "Hysteresis.rise_needs_draw_below",
+  "Hysteresis.fall_needs_draw_at_least",
+  "Hysteresis.band_iff_thresholds",
+  "Hysteresis.settles_low",
+  "Hysteresis.settles_high",
+  "Hysteresis.band_loop",
+  "Hysteresis.regime_order",
+  "Hysteresis.inflow_floor",
+  "Hysteresis.regime_history_floor",
+  "Hysteresis.regime_inflow_kept_iff",
+  "Hysteresis.regime_held_iff",
+  "Hysteresis.regime_lowKeptFrom_iff",
+  "Hysteresis.regime_highLostAt_iff",
+  "Hysteresis.underDraws_eq_history",
+  "Hysteresis.inflow_left_upward",
+  "Hysteresis.lost_draw_decided_iff_lpo",
+  "Hysteresis.falls_at_most",
+  "Hysteresis.scale_le",
+  "Hysteresis.plateau_step",
+  "Hysteresis.plateau_orbit",
+  "Hysteresis.plateau_above",
+  "Hysteresis.peak_passage",
+  "Hysteresis.iff_of_check",
+  "Hysteresis.Hump.{top, phi_tail, ordered, keeps, thresholds, rests, basins, runs, loop, first_rise}",
+  "Hysteresis.LoopWall.no_draw_threshold",
+  "Hysteresis.LoopWall.edge_check_passes_yet_breaks",
+  "Hysteresis.Walls.{order_needed, dip_mono, lowering_needed, refl_needed}",
+  "FoldBifurcation.foldStep_eq",
+  "FoldBifurcation.foldStep_hasDerivAt_at",
+  "FoldBifurcation.foldStep_rest_iff",
+  "FoldBifurcation.fold_no_rest",
+  "FoldBifurcation.fold_two_rests",
+  "FoldBifurcation.fold_rests_stability",
+  "FoldBifurcation.fold_bottleneck",
+  "FoldBifurcation.fold_bottleneck_exits"
+ ],
+ "summary": "No theorem in the lane is false. I read every proof, not only the compile result. Each statement is true as written, and the claimed calls are real: stays_below_iff.mpr, below_orbit, certificate_disturbed_iff with Certificate.kernel, certificate_never_leaves, leading_exact twice on the draw axis, rests_on_band, keeps_one_way, obs_prefix_lockstep, least_true_or_below and Clear.{cases, mono, or_first, false_before}, and SlowingDown.foldStep_rest/foldStep_hasDerivAt. The LPO calibration is correct in both directions. The fold bottleneck bounds are right: per-step fall in [h|m|, 2h|m|] on the window, exit by ⌊2/(h√|m|)⌋ + 1. The necessity laws are the lane's best content, need no rest premise, and are exact.\n\nThe main gap (F1, medium): nothing witnesses that `lowers` or `mono` is needed for the headline band_iff_thresholds. Walls.lowering_needed and the four LoopWall bands, the frozen negative half of test (2), are walls of the cut one-step edge check. On them the headline is correct, with both sides false. A one-line Python rerun finds the real walls: dip at L = U = 2, jump at (0,2,0,1,1), and 11 bands on DrawHistory.Loop.giving, for example (1,8,2,3), where both kernels hold yet highLostAt = 1.\n\nF2 (medium): the failed critic statement was not pushed to its end. kept_below_iff needs no reflexivity premise at all in the form Kernel ↔ rel a a ∧ rel (f a e) a, and refl_needed witnesses exactly that conjunct.\n\nThe rest are low:\n- regime_order's 'scalar case of indexedStep_antitone_H' runs the wrong way;\n- Hump.basins and the fold's 'stable/unstable' say more than the theorems prove;\n- 'is its case' for foldStep_hasDerivAt and not_before is a reading, and falls_at_most and history_below_iff_edge are unused;\n- scale_le reproves Nat.mul_le_mul_left;\n- the premise named `peak` is only a plateau;\n- one wall docstring contradicts its conjunct;\n- first_rise calls the law where `decide` suffices;\n- bundled ∧-halves and over-strong band_loop premises;\n- the report is about 480 words, over the 400 cap.\n\nTests (1), (3) and (4) are real and not met by construction. Test (2)'s ordered half is now a Lean proof with a Python sanity rerun. Its unordered half tests the cut statement, not the frozen headline."
+}

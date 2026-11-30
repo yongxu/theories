@@ -1,0 +1,275 @@
+{
+ "lane": "chichilnisky",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/overlay/Becoming/CircleAggregation.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/build-CircleAggregation.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/r2run1.out",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/r2run3.out",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/lister/ListCircle.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/lister/lister-out.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/recognition_circmean.py",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/recognition_circmean.txt",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/prev-round1/"
+ ],
+ "modules": [
+  "Becoming.CircleAggregation"
+ ],
+ "theorems": [
+  {
+   "name": "turns_track",
+   "module": "Becoming.CircleAggregation",
+   "statement": "lifting lemma: walk with first m steps near → ∀ t ≤ m, ∃ a b, w 0 + forward + n*b = w t + backward + n*a (values unbounded)",
+   "calls": "step_track (same module)"
+  },
+  {
+   "name": "closed_turns_whole",
+   "module": "Becoming.CircleAggregation",
+   "statement": "near walk with w m = w 0 → ∃ a b, Same (turns n w m) (n*a, n*b)",
+   "calls": "turns_track; Becoming.Naturals.add_left_cancel"
+  },
+  {
+   "name": "closed_iff_turns_whole",
+   "module": "Becoming.CircleAggregation",
+   "statement": "(∀ t ≤ m, w t < n) → near walk → (w m = w 0 ↔ ∃ a b, Same (turns n w m) (n*a, n*b))",
+   "calls": "closed_turns_whole, turns_track, eq_of_wrap; Becoming.CoreHelpers.mul_add_nat; Integers.Same.trans/swap"
+  },
+  {
+   "name": "short_closed_turns_zero",
+   "module": "Becoming.CircleAggregation",
+   "statement": "closed near walk of m < n steps has turns alike (0,0)",
+   "calls": "closed_turns_whole; Becoming.add_right_cancel via eq_of_wrap"
+  },
+  {
+   "name": "move_reverse",
+   "module": "Becoming.CircleAggregation",
+   "statement": "3 ≤ n → Near n u v → move n v u = swap (move n u v)",
+   "calls": "Becoming.Integers.swap"
+  },
+  {
+   "name": "move_reverse_fails_two",
+   "module": "Becoming.CircleAggregation",
+   "statement": "Near 2 0 1 ∧ ¬ move 2 1 0 = swap (move 2 0 1)",
+   "calls": ""
+  },
+  {
+   "name": "turns_congr",
+   "module": "Becoming.CircleAggregation",
+   "statement": "(∀ t ≤ m, w t = w' t) → turns n w m = turns n w' m",
+   "calls": ""
+  },
+  {
+   "name": "flat_iff_potential",
+   "module": "Becoming.CircleAggregation",
+   "statement": "for any difference-pair labels h v: Flat N h v ↔ ∃ P whose grid differences are h and v on every edge",
+   "calls": "Becoming.Integers.Same.trans/add/refl/of_eq/symm"
+  },
+  {
+   "name": "stair_same_row_then_column",
+   "module": "Becoming.CircleAggregation",
+   "statement": "Flat N h v → stairSum h v N alike rowSum h 0 N + colSum v N N",
+   "calls": "Integers.Same.*"
+  },
+  {
+   "name": "stair_turns_same_row_add_column_of_flat",
+   "module": "Becoming.CircleAggregation",
+   "statement": "F : NearRule N n, CellsFlat → stairTurns N alike rowTurns + columnTurns (no anonymity, no unanimity)",
+   "calls": "stair_same_row_then_column, turns_congr"
+  },
+  {
+   "name": "cells_flat_of_five",
+   "module": "Becoming.CircleAggregation",
+   "statement": "5 ≤ n → every NearGrid N n has CellsFlat",
+   "calls": "short_closed_turns_zero, move_reverse"
+  },
+  {
+   "name": "cells_flat_of_diagonal",
+   "module": "Becoming.CircleAggregation",
+   "statement": "4 ≤ n, diagonal nearness → CellsFlat",
+   "calls": "triangle_same"
+  },
+  {
+   "name": "anonymous_stair_turns_even_of_flat",
+   "module": "Becoming.CircleAggregation",
+   "statement": "NearRule, CellsFlat, Anonymous → stairTurns N alike (n*(a+a), n*(b+b))",
+   "calls": "stair_turns_same_row_add_column_of_flat, closed_turns_whole; Becoming.CoreHelpers.mul_add_nat"
+  },
+  {
+   "name": "stair_turns_same_diagonal_turns_of_stairFlat",
+   "module": "Becoming.CircleAggregation",
+   "statement": "any NearGrid with StairFlat → stairTurns N alike the diagonal walk's turns (no nearness assumed)",
+   "calls": ""
+  },
+  {
+   "name": "stairFlat_of_four",
+   "module": "Becoming.CircleAggregation",
+   "statement": "4 ≤ n, agreed outcomes a near walk → StairFlat",
+   "calls": "triangle_same"
+  },
+  {
+   "name": "stair_turns_same_diagonal_turns",
+   "module": "Becoming.CircleAggregation",
+   "statement": "4 ≤ n, agreed outcomes a near walk → stairTurns alike diagonal turns (frozen form, now a corollary)",
+   "calls": "stair_turns_same_diagonal_turns_of_stairFlat, stairFlat_of_four"
+  },
+  {
+   "name": "anonymous_diagonal_turns_even_of_flat",
+   "module": "Becoming.CircleAggregation",
+   "statement": "NearRule, CellsFlat, StairFlat, Anonymous → diagonal turns alike (n*(a+a), n*(b+b))",
+   "calls": "anonymous_stair_turns_even_of_flat, stair_turns_same_diagonal_turns_of_stairFlat"
+  },
+  {
+   "name": "anonymous_diagonal_not_odd_of_flat",
+   "module": "Becoming.CircleAggregation",
+   "statement": "NearRule, CellsFlat, StairFlat, Anonymous, j + l = c + c + 1 → diagonal turns not alike (n*j, n*l)",
+   "calls": "Becoming.Kernel.FiniteCounting.two_ne_odd, Becoming.CoreHelpers.mul_add_nat, Init's Nat.eq_of_mul_eq_mul_left"
+  },
+  {
+   "name": "unanimous_diagonal_turns_once",
+   "module": "Becoming.CircleAggregation",
+   "statement": "2 ≤ n, NearRule n n unanimous → diagonal turns alike (n, 0)",
+   "calls": ""
+  },
+  {
+   "name": "no_anonymous_unanimous_of_flat_and_stair",
+   "module": "Becoming.CircleAggregation",
+   "statement": "2 ≤ n, F : NearRule n n, CellsFlat, StairFlat → ¬ (Anonymous ∧ Unanimous)  [the two-condition law]",
+   "calls": "unanimous_diagonal_turns_once, anonymous_diagonal_not_odd_of_flat"
+  },
+  {
+   "name": "no_anonymous_unanimous_of_flat",
+   "module": "Becoming.CircleAggregation",
+   "statement": "4 ≤ n, F : NearRule n n, CellsFlat → ¬ (Anonymous ∧ Unanimous)",
+   "calls": "no_anonymous_unanimous_of_flat_and_stair, stairFlat_of_four, unanimous_diagonal_near"
+  },
+  {
+   "name": "no_anonymous_unanimous_near_rule",
+   "module": "Becoming.CircleAggregation",
+   "statement": "5 ≤ n, F : NearRule n n → ¬ (Anonymous ∧ Unanimous)  [finite two-party analogue of Chichilnisky 1980]",
+   "calls": "no_anonymous_unanimous_of_flat, cells_flat_of_five"
+  },
+  {
+   "name": "no_anonymous_unanimous_near_rule_of_diagonal",
+   "module": "Becoming.CircleAggregation",
+   "statement": "4 ≤ n, diagonal nearness → ¬ (Anonymous ∧ Unanimous)",
+   "calls": "no_anonymous_unanimous_of_flat, cells_flat_of_diagonal"
+  },
+  {
+   "name": "four_places_admit",
+   "module": "Becoming.CircleAggregation",
+   "statement": "∃ F : NearRule 4 4, Anonymous ∧ Unanimous ∧ ¬ CellsFlat (frozen table)",
+   "calls": ""
+  },
+  {
+   "name": "three_places_admit_diagonal",
+   "module": "Becoming.CircleAggregation",
+   "statement": "∃ F : NearRule 3 3, Anonymous ∧ Unanimous ∧ diagonal nearness ∧ ¬ CellsFlat",
+   "calls": "near_three (same module)"
+  },
+  {
+   "name": "three_places_admit_flat",
+   "module": "Becoming.CircleAggregation",
+   "statement": "∃ F : NearRule 3 3, Anonymous ∧ Unanimous ∧ CellsFlat ∧ ¬ StairFlat",
+   "calls": ""
+  },
+  {
+   "name": "flat_and_stair_each_needed",
+   "module": "Becoming.CircleAggregation",
+   "statement": "anonymous unanimous near rules exist with StairFlat ∧ ¬CellsFlat (n=4), CellsFlat ∧ ¬StairFlat (n=3), both (n=1)",
+   "calls": "four_places_admit, stairFlat_of_four, three_places_admit_flat"
+  },
+  {
+   "name": "anonymous_unanimous_near_exists_iff",
+   "module": "Becoming.CircleAggregation",
+   "statement": "(∃ F : NearRule n n, Anonymous ∧ Unanimous) ↔ 1 ≤ n ∧ n ≤ 4",
+   "calls": "no_anonymous_unanimous_near_rule, three_places_admit_diagonal, four_places_admit"
+  },
+  {
+   "name": "anonymous_unanimous_diagonal_near_exists_iff",
+   "module": "Becoming.CircleAggregation",
+   "statement": "(∃ F : NearRule n n, Anonymous ∧ Unanimous ∧ diagonal nearness) ↔ 1 ≤ n ∧ n ≤ 3",
+   "calls": "no_anonymous_unanimous_near_rule_of_diagonal, three_places_admit_diagonal"
+  },
+  {
+   "name": "near_three",
+   "module": "Becoming.CircleAggregation",
+   "statement": "∀ u < 3, ∀ v < 3, Near 3 u v",
+   "calls": ""
+  },
+  {
+   "name": "each_condition_needed",
+   "module": "Becoming.CircleAggregation",
+   "statement": "5 ≤ n → chair, fixed place, cut grid, and a wrapped symmetric unanimous rule that jumps",
+   "calls": "Becoming.exists_add_of_le, Becoming.CoreHelpers.natMin_eq_left/natMin_eq_right/natMin_le_right"
+  }
+ ],
+ "build": {
+  "runs": 3,
+  "unclean": "[]",
+  "with_axioms": "{}",
+  "theorem_count": 108,
+  "mathlib_clean": "not applicable: no Mathlib-side file (CircleChoice cut by the critic)"
+ },
+ "tests": [
+  {
+   "test": "(1a) core build: unclean [] and with_axioms {}",
+   "result": "passed",
+   "why": "Final scratch build (run 3): 108 theorems, 143 declarations, unclean [], with_axioms {}. The olean holds the new names, and its source matches the overlay. NearGrid keeps its 4 frozen fields; NearRule adds the 2 wraps."
+  },
+  {
+   "test": "(1b) headline uses no_anonymous_unanimous_of_flat, unanimous_diagonal_turns_once and two_ne_odd",
+   "result": "passed",
+   "why": "Passes in the transitive reading only, one call deeper than in round 1. Lister: the headline directly uses of_flat and cells_flat_of_five. of_flat uses of_flat_and_stair, which uses unanimous_diagonal_turns_once and not_odd, which uses two_ne_odd. No case analysis bypasses the turns law."
+  },
+  {
+   "test": "(1c) stair_turns_same_row_add_column_of_flat uses stair_same_row_then_column and turns_congr",
+   "result": "passed",
+   "why": "Lister: both are direct uses."
+  },
+  {
+   "test": "(1d) cells_flat_of_five uses short_closed_turns_zero and move_reverse",
+   "result": "passed",
+   "why": "Lister: both are direct uses."
+  },
+  {
+   "test": "(1e) no_anonymous_unanimous_near_rule_of_diagonal uses no_anonymous_unanimous_of_flat",
+   "result": "passed",
+   "why": "Lister: a direct use."
+  },
+  {
+   "test": "(2) four_places_admit with the frozen table plus ¬CellsFlat",
+   "result": "passed",
+   "why": "The table is unchanged and the build is clean. It could fail only through an encoding error."
+  },
+  {
+   "test": "(3) the additivity law holds without anonymity or unanimity",
+   "result": "passed",
+   "why": "Its only premise is CellsFlat; in the label form it is Flat."
+  },
+  {
+   "test": "(4, amended) Rule 2 recognition: two-heading circular mean on all n^2 profiles",
+   "result": "passed",
+   "why": "Rerun with an exact-integer variant and a declared symmetric tie-break, so float noise is removed (F9). At n ≥ 5 every total, symmetric, unanimous variant jumps: exact jumps are 2n (720 at n=360, against 1352 for the float version). Abstaining variants escape by abstaining on the n antipodal profiles at even n. None of the 4 variants met the failure condition. A textbook formula, not a deployed system."
+  },
+  {
+   "test": "new: three_places_admit_flat (F1 witness, checked in Lean)",
+   "result": "passed",
+   "why": "Could have failed if Lean's move disagreed with the in-memory check. It built: cells are flat, and the stair at 1 is unflat ((0,2) against (1,0))."
+  },
+  {
+   "test": "new: existence iffs (1 ≤ n ≤ 4; diagonal 1 ≤ n ≤ 3)",
+   "result": "passed",
+   "why": "Built. The n = 0 case uses NearGrid's within field, the first theorem that does."
+  }
+ ],
+ "failed_statements": [
+  {
+   "original": "Module docstring (round 1): \"no near rule with flat cells is both anonymous and unanimous (no_anonymous_unanimous_of_flat)\", and \"the walk of agreed outcomes goes round an even number of times wherever it is a near walk\". Both lacked 4 ≤ n.",
+   "counterexample": "three_places_admit_flat (checked in Lean). A NearRule 3 3 with x at (x,x) and 0 elsewhere is anonymous, unanimous and CellsFlat. Its stair at 1 is unflat, its staircase turns (2,2), and its diagonal turns (3,0).",
+   "end_form": "no_anonymous_unanimous_of_flat_and_stair: 2 ≤ n, CellsFlat, StairFlat → ¬(Anonymous ∧ Unanimous). flat_and_stair_each_needed shows each premise is needed. stairFlat_of_four supplies StairFlat on 4 or more places. anonymous_unanimous_near_exists_iff: such rules exist exactly when 1 ≤ n ≤ 4."
+  }
+ ],
+ "taken_and_left": "F1 (taken, pushed to the end): added StairFlat; stair_turns_same_diagonal_turns_of_stairFlat; stairFlat_of_four; the two-condition law no_anonymous_unanimous_of_flat_and_stair; three_places_admit_flat (with ¬StairFlat); and flat_and_stair_each_needed (walls at n = 4, 3 and 1). anonymous_diagonal_turns_even_of_flat and _not_odd_of_flat now take StairFlat in place of (four, diag). That strengthens them; their frozen forms are one application of stairFlat_of_four but are not stated separately. The frozen no_anonymous_unanimous_of_flat and stair_turns_same_diagonal_turns are kept, as cases.\nF2 (taken): module docstring rewritten with every premise stated.\nF3 (taken): ¬CellsFlat added to three_places_admit_diagonal; near_three proves that C_3 is complete, and the docstring says so.\nF4 (taken): closed_iff_turns_whole proved; turns_track documented as the lifting lemma.\nF5 (taken): anonymous_unanimous_near_exists_iff (1 ≤ n ≤ 4) and the diagonal iff (1 ≤ n ≤ 3), built on new twoRule and oneRule; the n = 0 case uses `within`.\nF6 (taken, better than citing): mul_cancel_left removed. The proof uses Init's Nat.eq_of_mul_eq_mul_left, which the core already uses with empty audits; the docstring cites Optimum.mul_left_cancel_of_pos as the stock copy.\nF7 (taken): move_reverse_fails_two.\nF8 (no change): the test passes in the transitive reading only; it now runs one call deeper.\nF9 (taken): recognition rerun with exact-integer variants and the float noise named.\nLeft: the literature check (Baigent, Baryshnikov); rotation and reflection cases of the odd law; the Mathlib continuous form (cut).",
+ "stacked_on": "",
+ "doubts": "- StairFlat is my choice of the second condition: the lower triangles along the diagonal. A single condition, \"every triangle of the triangulated torus is flat\", might read better. It is not built.\n- The module now declares a global Decidable instance for Integers.Same; anything that imports the module sees it.\n- The two frozen intermediate signatures changed (strengthened). A reader may want the four/diag forms back as named theorems.\n- The lister lists only Becoming.* uses, so it does not show Init's Nat.eq_of_mul_eq_mul_left; the empty axiom audit covers that lemma.\n- Compile times are under 2 s. The olean was checked to contain the new names.\n- The lane total is 10 Lean runs: 7 in round 1, 3 here. The full suite was deliberately not run.",
+ "report": "I took all nine of the reader's findings. Becoming.CircleAggregation builds clean (unclean [], with_axioms {}, 108 theorems) in 3 Lean runs this round: 2 builds and 1 lister run.\n\n**The main correction (F1, F2).** The reader was right that flat cells are not the whole principle. Under unanimity the diagonal walk turns once (n, 0). The staircase reaches that walk only when each stair is flat against the diagonal step it spans. On a cycle of three places that can fail with every cell flat, because a triangle of three steps winds.\n\n- **Two-condition law (no_anonymous_unanimous_of_flat_and_stair):** on at least 2 places, no near rule on the torus whose cells and stairs are both flat is anonymous and unanimous.\n- **Each premise is needed (flat_and_stair_each_needed):**\n  - 4 places: flat stairs, an unflat cell (the frozen table);\n  - 3 places: flat cells, an unflat stair (three_places_admit_flat);\n  - 1 place: both flat.\n- **Cases:**\n  - stairFlat_of_four gives flat stairs on 4 or more places, so the frozen no_anonymous_unanimous_of_flat becomes a case.\n  - The headline (5 or more places) and the diagonal form follow as before.\n- **Docstring:** the module docstring's false summary sentence is replaced, with every premise stated.\n\n**The threshold is now exact (F5).**\n- anonymous_unanimous_near_exists_iff: such a rule exists exactly when 1 ≤ n ≤ 4.\n- With diagonal nearness, exactly when 1 ≤ n ≤ 3.\n- The n = 0 case is the first theorem to use NearGrid's `within` field.\n\n**Lifting lemma (F4).** closed_iff_turns_whole: for a walk whose places are below n, closed ⇔ whole turns. turns_track is now documented as the lifting lemma.\n\n**Smaller fixes:**\n- **F3:** three_places_admit_diagonal now carries ¬CellsFlat. near_three proves the wall rests on the cycle of three being complete.\n- **F6:** the restated cancellation helper is removed in favour of Init's axiom-free Nat.eq_of_mul_eq_mul_left; the docstring cites the stock copy.\n- **F7:** move_reverse_fails_two proves the two-place failure.\n- **F9:** the recognition run now uses exact integer arithmetic with a declared symmetric tie-break.\n  - Every total, symmetric, unanimous variant jumps at 5 or more places; exact jumps are 2n, so 720 at n = 360. The float count of 1352 was inflated by noise.\n  - Abstaining variants escape on exactly the n antipodal profiles.\n\n**Frozen tests.** (1a) and (1c)–(1e) pass directly. (1b) passes only when read transitively: the headline now reaches two_ne_odd three calls down. (2), (3) and (4) pass.\n\n**Deviation.** The intermediate laws anonymous_diagonal_turns_even_of_flat and _not_odd_of_flat now take StairFlat instead of (four, diag). That strengthens them. Their frozen forms are one application of stairFlat_of_four, and are not kept as separate named theorems.\n\n**Not done.** The literature check, and the rotation and reflection cases of the odd law. The full suite was deliberately not run.\n\n**Files.** Round 1's copies are kept in prev-round1/."
+}

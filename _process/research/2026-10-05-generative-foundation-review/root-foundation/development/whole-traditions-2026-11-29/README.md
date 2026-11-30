@@ -137,7 +137,7 @@ The corrections are in each reading's section G.
 
 - **The texts.** The crosswalk checks a quote verbatim only against a file stored in the repository, and a source not stored may carry no quote (`tools/research/atlas.py`, lines 948–962). So the 119 teachings and the 62 corrections can join the crosswalk as text-checked entries only once their texts are in `sources/` with provenance, as the Chinese texts were on 19 October. That import is a download, and it waits on Ren's word.
 - **The sayings.** The readings are also emitted as one wisdom with many sayings, for row WS:
-  - [`sayings/`](sayings/), [`links/`](links/) and [`terms/`](terms/): 814 sayings, 399 links and 254 terms, in 33 languages and 16 system roots;
+  - the eight reading passes, 814 sayings, 399 links and 254 terms in 33 languages and 16 system roots: moved byte for byte on 30 November into row WS's store, [`theories/becoming/results/wisdom/passes/`](../../../../../../theories/becoming/results/wisdom/passes/), one folder `r-wt-<slug>` per tradition with its `read.json`;
   - 43 sayings stored, 770 cited by edition and URL, 104 withheld for copyright, and 35 teachings kept as gaps with no counterpart;
   - row WS's validator reports no errors.
 

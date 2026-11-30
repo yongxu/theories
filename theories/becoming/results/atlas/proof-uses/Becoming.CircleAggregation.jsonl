@@ -1,0 +1,114 @@
+{"name": "Becoming.CircleAggregation.Near.symm", "uses": []}
+{"name": "Becoming.CircleAggregation.NearGrid.nearFirst", "uses": []}
+{"name": "Becoming.CircleAggregation.NearGrid.nearSecond", "uses": []}
+{"name": "Becoming.CircleAggregation.NearGrid.within", "uses": []}
+{"name": "Becoming.CircleAggregation.NearRule.wrapFirst", "uses": []}
+{"name": "Becoming.CircleAggregation.NearRule.wrapSecond", "uses": []}
+{"name": "Becoming.CircleAggregation.anonymous_diagonal_not_odd_of_flat", "uses": ["Becoming.CircleAggregation.NearGrid.within", "Becoming.CircleAggregation.anonymous_diagonal_turns_even_of_flat", "Becoming.CoreHelpers.mul_add_nat", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans", "Becoming.Kernel.FiniteCounting.two_ne_odd"]}
+{"name": "Becoming.CircleAggregation.anonymous_diagonal_turns_even_of_flat", "uses": ["Becoming.CircleAggregation.anonymous_stair_turns_even_of_flat", "Becoming.CircleAggregation.stair_turns_same_diagonal_turns_of_stairFlat", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.CircleAggregation.anonymous_stair_turns_even", "uses": ["Becoming.CircleAggregation.anonymous_stair_turns_even_of_flat", "Becoming.CircleAggregation.cells_flat_of_five"]}
+{"name": "Becoming.CircleAggregation.anonymous_stair_turns_even_of_flat", "uses": ["Becoming.CircleAggregation.NearGrid.nearFirst", "Becoming.CircleAggregation.NearRule.wrapFirst", "Becoming.CircleAggregation.closed_turns_whole", "Becoming.CircleAggregation.stair_turns_same_row_add_column_of_flat", "Becoming.CircleAggregation.turns_congr", "Becoming.CoreHelpers.mul_add_nat", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.CircleAggregation.anonymous_unanimous_diagonal_near_exists_iff", "uses": ["Becoming.CircleAggregation.NearGrid.within", "Becoming.CircleAggregation.below_two", "Becoming.CircleAggregation.no_anonymous_unanimous_near_rule_of_diagonal", "Becoming.CircleAggregation.one_anon", "Becoming.CircleAggregation.one_unan", "Becoming.CircleAggregation.three_places_admit_diagonal", "Becoming.CircleAggregation.two_anon", "Becoming.CircleAggregation.two_diag"]}
+{"name": "Becoming.CircleAggregation.anonymous_unanimous_near_exists_iff", "uses": ["Becoming.CircleAggregation.NearGrid.within", "Becoming.CircleAggregation.below_two", "Becoming.CircleAggregation.four_places_admit", "Becoming.CircleAggregation.no_anonymous_unanimous_near_rule", "Becoming.CircleAggregation.one_anon", "Becoming.CircleAggregation.one_unan", "Becoming.CircleAggregation.three_places_admit_diagonal", "Becoming.CircleAggregation.two_anon"]}
+{"name": "Becoming.CircleAggregation.below_four", "uses": []}
+{"name": "Becoming.CircleAggregation.below_three", "uses": []}
+{"name": "Becoming.CircleAggregation.below_two", "uses": []}
+{"name": "Becoming.CircleAggregation.cells_flat_of_diagonal", "uses": ["Becoming.CircleAggregation.NearGrid.nearFirst", "Becoming.CircleAggregation.NearGrid.nearSecond", "Becoming.CircleAggregation.triangle_same", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.CircleAggregation.cells_flat_of_five", "uses": ["Becoming.CircleAggregation.Near.symm", "Becoming.CircleAggregation.NearGrid.nearFirst", "Becoming.CircleAggregation.NearGrid.nearSecond", "Becoming.CircleAggregation.loop4_near", "Becoming.CircleAggregation.loop4_turns", "Becoming.CircleAggregation.move_reverse", "Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.plus_comm", "Becoming.CircleAggregation.plus_zero_left", "Becoming.CircleAggregation.same_of_loop", "Becoming.CircleAggregation.short_closed_turns_zero", "Becoming.CircleAggregation.swap_plus", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.CircleAggregation.chair_wall", "uses": []}
+{"name": "Becoming.CircleAggregation.closed_iff_turns_whole", "uses": ["Becoming.CircleAggregation.closed_turns_whole", "Becoming.CircleAggregation.eq_of_wrap", "Becoming.CircleAggregation.turns_track", "Becoming.CoreHelpers.mul_add_nat", "Becoming.Integers.Same.swap", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.CircleAggregation.closed_turns_whole", "uses": ["Becoming.CircleAggregation.turns_track", "Becoming.Naturals.add_left_cancel"]}
+{"name": "Becoming.CircleAggregation.colSum_eq", "uses": []}
+{"name": "Becoming.CircleAggregation.cut_wall", "uses": ["Becoming.CircleAggregation.natMin_comm", "Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right"]}
+{"name": "Becoming.CircleAggregation.each_condition_needed", "uses": ["Becoming.CircleAggregation.chair_wall", "Becoming.CircleAggregation.cut_wall", "Becoming.CircleAggregation.fixed_wall", "Becoming.CircleAggregation.jump_wall", "Becoming.exists_add_of_le"]}
+{"name": "Becoming.CircleAggregation.eq_of_wrap", "uses": ["Becoming.add_right_cancel"]}
+{"name": "Becoming.CircleAggregation.fixed_wall", "uses": []}
+{"name": "Becoming.CircleAggregation.flatThree_anon", "uses": ["Becoming.CircleAggregation.upto_three"]}
+{"name": "Becoming.CircleAggregation.flatThree_cells", "uses": ["Becoming.CircleAggregation.below_three"]}
+{"name": "Becoming.CircleAggregation.flatThree_within", "uses": ["Becoming.CircleAggregation.upto_three"]}
+{"name": "Becoming.CircleAggregation.flat_and_stair_each_needed", "uses": ["Becoming.CircleAggregation.four_places_admit", "Becoming.CircleAggregation.one_anon", "Becoming.CircleAggregation.one_flat", "Becoming.CircleAggregation.one_stair", "Becoming.CircleAggregation.one_unan", "Becoming.CircleAggregation.stairFlat_of_four", "Becoming.CircleAggregation.three_places_admit_flat", "Becoming.CircleAggregation.unanimous_diagonal_near"]}
+{"name": "Becoming.CircleAggregation.flat_iff_potential", "uses": ["Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.potential_first", "Becoming.CircleAggregation.potential_second", "Becoming.CircleAggregation.same_cancel_left", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.CircleAggregation.four_anon", "uses": ["Becoming.CircleAggregation.upto_four"]}
+{"name": "Becoming.CircleAggregation.four_nearFirst", "uses": ["Becoming.CircleAggregation.below_four", "Becoming.CircleAggregation.upto_four"]}
+{"name": "Becoming.CircleAggregation.four_nearSecond", "uses": ["Becoming.CircleAggregation.below_four", "Becoming.CircleAggregation.upto_four"]}
+{"name": "Becoming.CircleAggregation.four_places_admit", "uses": ["Becoming.CircleAggregation.below_four", "Becoming.CircleAggregation.four_anon", "Becoming.CircleAggregation.not_same_of_ne"]}
+{"name": "Becoming.CircleAggregation.four_stair_turns_once", "uses": ["Becoming.CircleAggregation.below_four", "Becoming.CircleAggregation.four_anon", "Becoming.CircleAggregation.stairFlat_of_four", "Becoming.CircleAggregation.stair_turns_same_diagonal_turns_of_stairFlat", "Becoming.CircleAggregation.unanimous_diagonal_near", "Becoming.CircleAggregation.unanimous_diagonal_turns_once", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.CircleAggregation.four_within", "uses": ["Becoming.CircleAggregation.upto_four"]}
+{"name": "Becoming.CircleAggregation.jump_wall", "uses": ["Becoming.CircleAggregation.natMin_comm", "Becoming.CircleAggregation.not_near_two_zero", "Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right", "Becoming.CoreHelpers.natMin_le_right"]}
+{"name": "Becoming.CircleAggregation.loop3_near", "uses": []}
+{"name": "Becoming.CircleAggregation.loop3_turns", "uses": []}
+{"name": "Becoming.CircleAggregation.loop4_near", "uses": []}
+{"name": "Becoming.CircleAggregation.loop4_turns", "uses": []}
+{"name": "Becoming.CircleAggregation.move_backward", "uses": []}
+{"name": "Becoming.CircleAggregation.move_forward", "uses": []}
+{"name": "Becoming.CircleAggregation.move_le", "uses": ["Becoming.CircleAggregation.move_backward", "Becoming.CircleAggregation.move_forward", "Becoming.CircleAggregation.move_self"]}
+{"name": "Becoming.CircleAggregation.move_reverse", "uses": ["Becoming.CircleAggregation.move_backward", "Becoming.CircleAggregation.move_forward", "Becoming.CircleAggregation.move_self", "Becoming.CircleAggregation.not_both_ahead"]}
+{"name": "Becoming.CircleAggregation.move_reverse_fails_two", "uses": []}
+{"name": "Becoming.CircleAggregation.move_self", "uses": []}
+{"name": "Becoming.CircleAggregation.natMin_comm", "uses": ["Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right"]}
+{"name": "Becoming.CircleAggregation.natMin_step", "uses": ["Becoming.CoreHelpers.natMin_eq_left", "Becoming.CoreHelpers.natMin_eq_right"]}
+{"name": "Becoming.CircleAggregation.natMin_step_right", "uses": ["Becoming.CircleAggregation.natMin_comm", "Becoming.CircleAggregation.natMin_step"]}
+{"name": "Becoming.CircleAggregation.ne_add_two", "uses": []}
+{"name": "Becoming.CircleAggregation.near_natMin", "uses": ["Becoming.CircleAggregation.natMin_step", "Becoming.CircleAggregation.next_succ", "Becoming.CoreHelpers.natMin_le_right"]}
+{"name": "Becoming.CircleAggregation.near_three", "uses": ["Becoming.CircleAggregation.below_three"]}
+{"name": "Becoming.CircleAggregation.near_two", "uses": ["Becoming.CircleAggregation.below_two"]}
+{"name": "Becoming.CircleAggregation.next_last", "uses": []}
+{"name": "Becoming.CircleAggregation.next_ne", "uses": ["Becoming.CircleAggregation.next_last", "Becoming.CircleAggregation.next_succ"]}
+{"name": "Becoming.CircleAggregation.next_succ", "uses": []}
+{"name": "Becoming.CircleAggregation.no_anonymous_unanimous_near_rule", "uses": ["Becoming.CircleAggregation.cells_flat_of_five", "Becoming.CircleAggregation.no_anonymous_unanimous_of_flat"]}
+{"name": "Becoming.CircleAggregation.no_anonymous_unanimous_near_rule_of_diagonal", "uses": ["Becoming.CircleAggregation.cells_flat_of_diagonal", "Becoming.CircleAggregation.no_anonymous_unanimous_of_flat"]}
+{"name": "Becoming.CircleAggregation.no_anonymous_unanimous_of_flat", "uses": ["Becoming.CircleAggregation.no_anonymous_unanimous_of_flat_and_stair", "Becoming.CircleAggregation.stairFlat_of_four", "Becoming.CircleAggregation.unanimous_diagonal_near"]}
+{"name": "Becoming.CircleAggregation.no_anonymous_unanimous_of_flat_and_stair", "uses": ["Becoming.CircleAggregation.anonymous_diagonal_not_odd_of_flat", "Becoming.CircleAggregation.unanimous_diagonal_turns_once", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.CircleAggregation.not_both_ahead", "uses": ["Becoming.CircleAggregation.ne_add_two", "Becoming.CircleAggregation.next_last", "Becoming.CircleAggregation.next_succ"]}
+{"name": "Becoming.CircleAggregation.not_near_two_zero", "uses": ["Becoming.CircleAggregation.next_succ"]}
+{"name": "Becoming.CircleAggregation.not_same_of_ne", "uses": []}
+{"name": "Becoming.CircleAggregation.one_anon", "uses": []}
+{"name": "Becoming.CircleAggregation.one_flat", "uses": ["Becoming.Integers.Same.refl"]}
+{"name": "Becoming.CircleAggregation.one_stair", "uses": []}
+{"name": "Becoming.CircleAggregation.one_unan", "uses": []}
+{"name": "Becoming.CircleAggregation.plus_assoc", "uses": []}
+{"name": "Becoming.CircleAggregation.plus_comm", "uses": []}
+{"name": "Becoming.CircleAggregation.plus_zero_left", "uses": []}
+{"name": "Becoming.CircleAggregation.potential_first", "uses": ["Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.strip_same", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.CircleAggregation.potential_second", "uses": ["Becoming.CircleAggregation.plus_assoc"]}
+{"name": "Becoming.CircleAggregation.rowSum_eq", "uses": []}
+{"name": "Becoming.CircleAggregation.same_cancel_left", "uses": ["Becoming.Naturals.add_left_cancel"]}
+{"name": "Becoming.CircleAggregation.same_of_loop", "uses": []}
+{"name": "Becoming.CircleAggregation.short_closed_turns_zero", "uses": ["Becoming.CircleAggregation.closed_turns_whole", "Becoming.CircleAggregation.eq_of_wrap", "Becoming.CircleAggregation.turns_le"]}
+{"name": "Becoming.CircleAggregation.stairFlat_of_four", "uses": ["Becoming.CircleAggregation.NearGrid.nearFirst", "Becoming.CircleAggregation.NearGrid.nearSecond", "Becoming.CircleAggregation.triangle_same"]}
+{"name": "Becoming.CircleAggregation.stairTurns_eq", "uses": []}
+{"name": "Becoming.CircleAggregation.stair_same_diagonal_upto", "uses": ["Becoming.Integers.Same.add", "Becoming.Integers.Same.refl"]}
+{"name": "Becoming.CircleAggregation.stair_same_row_then_column", "uses": ["Becoming.CircleAggregation.stair_same_upto"]}
+{"name": "Becoming.CircleAggregation.stair_same_upto", "uses": ["Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.potential_first", "Becoming.CircleAggregation.potential_second", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.CircleAggregation.stair_turns_same_diagonal_turns", "uses": ["Becoming.CircleAggregation.stairFlat_of_four", "Becoming.CircleAggregation.stair_turns_same_diagonal_turns_of_stairFlat"]}
+{"name": "Becoming.CircleAggregation.stair_turns_same_diagonal_turns_of_stairFlat", "uses": ["Becoming.CircleAggregation.stair_same_diagonal_upto"]}
+{"name": "Becoming.CircleAggregation.stair_turns_same_row_add_column", "uses": ["Becoming.CircleAggregation.cells_flat_of_five", "Becoming.CircleAggregation.stair_turns_same_row_add_column_of_flat"]}
+{"name": "Becoming.CircleAggregation.stair_turns_same_row_add_column_of_flat", "uses": ["Becoming.CircleAggregation.NearRule.wrapFirst", "Becoming.CircleAggregation.colSum_eq", "Becoming.CircleAggregation.rowSum_eq", "Becoming.CircleAggregation.stairTurns_eq", "Becoming.CircleAggregation.stair_same_row_then_column", "Becoming.CircleAggregation.turns_congr"]}
+{"name": "Becoming.CircleAggregation.step_ahead", "uses": []}
+{"name": "Becoming.CircleAggregation.step_behind", "uses": []}
+{"name": "Becoming.CircleAggregation.step_track", "uses": ["Becoming.CircleAggregation.move_backward", "Becoming.CircleAggregation.move_forward", "Becoming.CircleAggregation.move_self", "Becoming.CircleAggregation.next_last", "Becoming.CircleAggregation.next_succ", "Becoming.CircleAggregation.step_ahead", "Becoming.CircleAggregation.step_behind", "Becoming.CircleAggregation.wrap_ahead", "Becoming.CircleAggregation.wrap_behind"]}
+{"name": "Becoming.CircleAggregation.strip_same", "uses": ["Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.plus_comm", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.CircleAggregation.swap_plus", "uses": []}
+{"name": "Becoming.CircleAggregation.three_anon", "uses": ["Becoming.CircleAggregation.upto_three"]}
+{"name": "Becoming.CircleAggregation.three_nearBoth", "uses": ["Becoming.CircleAggregation.near_three", "Becoming.CircleAggregation.three_within"]}
+{"name": "Becoming.CircleAggregation.three_nearFirst", "uses": ["Becoming.CircleAggregation.near_three", "Becoming.CircleAggregation.three_within"]}
+{"name": "Becoming.CircleAggregation.three_nearSecond", "uses": ["Becoming.CircleAggregation.near_three", "Becoming.CircleAggregation.three_within"]}
+{"name": "Becoming.CircleAggregation.three_places_admit_diagonal", "uses": ["Becoming.CircleAggregation.below_three", "Becoming.CircleAggregation.not_same_of_ne", "Becoming.CircleAggregation.three_anon", "Becoming.CircleAggregation.three_nearBoth"]}
+{"name": "Becoming.CircleAggregation.three_places_admit_flat", "uses": ["Becoming.CircleAggregation.below_three", "Becoming.CircleAggregation.flatThree_anon", "Becoming.CircleAggregation.flatThree_cells", "Becoming.CircleAggregation.not_same_of_ne"]}
+{"name": "Becoming.CircleAggregation.three_within", "uses": ["Becoming.CircleAggregation.upto_three"]}
+{"name": "Becoming.CircleAggregation.triangle_same", "uses": ["Becoming.CircleAggregation.Near.symm", "Becoming.CircleAggregation.loop3_near", "Becoming.CircleAggregation.loop3_turns", "Becoming.CircleAggregation.move_reverse", "Becoming.CircleAggregation.plus_zero_left", "Becoming.CircleAggregation.same_of_loop", "Becoming.CircleAggregation.short_closed_turns_zero"]}
+{"name": "Becoming.CircleAggregation.turns_congr", "uses": []}
+{"name": "Becoming.CircleAggregation.turns_le", "uses": ["Becoming.CircleAggregation.move_le"]}
+{"name": "Becoming.CircleAggregation.turns_track", "uses": ["Becoming.CircleAggregation.step_track"]}
+{"name": "Becoming.CircleAggregation.two_anon", "uses": ["Becoming.CircleAggregation.upto_two"]}
+{"name": "Becoming.CircleAggregation.two_diag", "uses": ["Becoming.CircleAggregation.near_two", "Becoming.CircleAggregation.two_within"]}
+{"name": "Becoming.CircleAggregation.two_within", "uses": ["Becoming.CircleAggregation.upto_two"]}
+{"name": "Becoming.CircleAggregation.unanimous_diagonal_near", "uses": ["Becoming.CircleAggregation.unanimous_diagonal_next"]}
+{"name": "Becoming.CircleAggregation.unanimous_diagonal_next", "uses": ["Becoming.CircleAggregation.NearRule.wrapFirst", "Becoming.CircleAggregation.NearRule.wrapSecond", "Becoming.CircleAggregation.next_last", "Becoming.CircleAggregation.next_succ"]}
+{"name": "Becoming.CircleAggregation.unanimous_diagonal_turns_once", "uses": ["Becoming.CircleAggregation.unanimous_diagonal_upto", "Becoming.Integers.Same.of_eq"]}
+{"name": "Becoming.CircleAggregation.unanimous_diagonal_upto", "uses": ["Becoming.CircleAggregation.move_forward", "Becoming.CircleAggregation.next_ne", "Becoming.CircleAggregation.unanimous_diagonal_next"]}
+{"name": "Becoming.CircleAggregation.upto_four", "uses": []}
+{"name": "Becoming.CircleAggregation.upto_three", "uses": []}
+{"name": "Becoming.CircleAggregation.upto_two", "uses": []}
+{"name": "Becoming.CircleAggregation.wrap_ahead", "uses": ["Becoming.CircleAggregation.step_ahead"]}
+{"name": "Becoming.CircleAggregation.wrap_behind", "uses": []}

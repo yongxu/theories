@@ -296,7 +296,7 @@
         "Becoming.RegimeMargin.step",
         "Becoming.RegimeMargin.threshold_regime"
       ],
-      "sha256": "ee6e22a2d782c4f0c94bb5a6064df2d51f8f27be01e007b3a37ef32e6888b754"
+      "sha256": "d3f8b0ebda5495814c1c1ad54f749ccfcee5451f4c4a33015cea4e29fa74f676"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LastChange.lean",
@@ -354,7 +354,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
       "declarations": []
     }
   ],

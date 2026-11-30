@@ -106,7 +106,7 @@ The thread as a whole is my arrangement, not a theorem.
 
 ## Beside the laws: what the traditions said
 
-Each saying is kept with its language and system. Row DT's own sayings are in [sayings.jsonl](sayings.jsonl): eight stored texts quoted verbatim with their hashes, and one cited. Their relations to these laws are in [links.jsonl](links.jsonl). It also links 40 of row WT's sayings by their ids; those are kept in `../whole-traditions-2026-11-29/sayings/`.
+Each saying is kept with its language and system. Row DT's own sayings are in [sayings.jsonl](../../../../../../theories/becoming/results/wisdom/passes/r-dt-deeper-themes/sayings.jsonl), moved byte for byte on 30 November into row WS's wisdom store: eight stored texts quoted verbatim with their hashes, and one cited. Their relations to these laws are in [links.jsonl](../../../../../../theories/becoming/results/wisdom/passes/r-dt-deeper-themes/links.jsonl). It also links 15 of row WT's sayings, each relation read: 5 contraries and 10 judged by row WS's blind second reader; those sayings are kept in row WT's passes, [`passes/r-wt-*`](../../../../../../theories/becoming/results/wisdom/passes/).
 - 《孟子》4A17: 男女授受不亲，礼也。嫂溺援之以手者，权也. 7A26: 执中无权，犹执一也. 《中庸》: 君子而時中. 《老子》48: 为学日益，为道日损. 《系辞上》: 日新之谓盛德，生生之谓易. 《庄子·齐物论》: 方生方死，方死方生. Zhuangzi says this of standpoints, "this" and "that", arising together; reading it of birth and death is a later reading.
 - From row WT:
   - Aristotle, *Nicomachean Ethics* VI.7–8 (knowing what is healthy in general and recognizing it in the case come apart), and I.7;

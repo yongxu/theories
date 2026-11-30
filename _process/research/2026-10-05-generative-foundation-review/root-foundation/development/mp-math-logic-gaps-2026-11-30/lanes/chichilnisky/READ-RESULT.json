@@ -1,0 +1,108 @@
+{
+ "lane": "chichilnisky",
+ "read": "Frozen brief: BRIEF.md (all), FREEZE.md, LANES.md (all lines, including the chichilnisky and equilibria lines), lanes/chichilnisky/SCOUT.json and CRITIC.json.\nImplementer output, all opened:\n- overlay/Becoming/CircleAggregation.lean, all 1082 lines, every theorem and docstring;\n- build-CircleAggregation.json, run1.out/err (the failed first build), and run2/4/5/6.out summaries;\n- lister/ListCircle.lean and lister-out.txt;\n- recognition_circmean.py and .txt.\nStock opened:\n- Integers.lean declaration list: Same, plus, swap, Same.refl/symm/trans/add/swap/of_eq; no pair-level plus_assoc, plus_comm or cancellation.\n- Kernel/FiniteCounting.lean:30-40 (two_ne_odd).\n- Prelude namespaces; add_right_cancel :67, add_left_cancel :159, exists_add_of_le :105, lt_of_mul_lt_mul_left :883, mul_lt_mul_of_pos :889.\n- CoreHelpers.mul_add_nat :465.\n- Optimum.lean:4696, mul_left_cancel_of_pos.\nSearches:\n- stmts.jsonl (22,957 lines) for potential, Same (plus, grid, torus, cocycle/coboundary/holonomy, two_ne_odd, mul_cancel and anonym/unanim. Found no grid potential, circulation or winding law. The only stock match is Optimum.mul_left_cancel_of_pos.\n- Core Lean, for pair-arithmetic helpers.\n- The other row-MP lanes, for duplicate grid or telescope lemmas. Equilibria has parity_telescope, a Bool 1-D Sperner telescope, which is a different law. Sheaf has LinearGluing and FieldElimination, general linear systems with no grid potential.\nIn-memory checks (Python, no files written, no Lean run):\n- Over all symmetric, unanimous maps Z_n×Z_n→C_n, using the module's own next, move and Same. Near rules: n=1: 1, n=2: 2, n=3: 27, n=4: 20, and with diagonal nearness 0 at n=4. Of those, flat-celled: 1, 0, 10 and 0.\n- threeTable's cells (1,2) and (2,1) are not flat.\n- fourTable's cell (1,2) gives (2,0) against (0,2), as claimed.",
+ "findings": [
+  {
+   "id": "F1",
+   "theorem": "no_anonymous_unanimous_of_flat",
+   "kind": "stops-short",
+   "severity": "medium",
+   "detail": "The master law takes two premises: flat cells and 4 ≤ n. The `four` premise enters only through triangle_same in stair_turns_same_diagonal_turns. It is genuinely needed, but nothing in the module witnesses that.\n\nAt n = 3, 10 of the 27 anonymous, unanimous near rules have flat cells (exhaustive in-memory check with the module's own move). The simplest is rule x x = x with 0 elsewhere, and place 3 read as 0. Its staircase turns are (2,2), so 0 net, even. Its agreed-outcome walk turns (3,0), which is odd. The two differ because the 3-step triangles wind on C_3.\n\nSo flatness alone is not the whole principle: a short triangle (3 < n) is a second, independent condition. The module never shows this, and its summary hides it (F2).",
+   "end_form": "theorem three_places_admit_flat : ∃ F : NearRule 3 3, Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid ∧ CellsFlat F.toNearGrid  -- witness: x at (x,x) for x<3, 0 elsewhere, place 3 read as 0. This shows `four` in no_anonymous_unanimous_of_flat, anonymous_diagonal_turns_even_of_flat and stair_turns_same_diagonal_turns cannot be lowered to 3."
+  },
+  {
+   "id": "F2",
+   "theorem": "module docstring (lines 37-45)",
+   "kind": "docstring-overclaims",
+   "severity": "low",
+   "detail": "The module summary drops the 4 ≤ n premise twice.\n- It says the agreed-outcome walk goes round an even number of times \"wherever it is a near walk\".\n- It says: \"Hence no near rule with flat cells is both anonymous and unanimous (no_anonymous_unanimous_of_flat)\".\nBoth are false at n = 3: the flat witness in F1 has diagonal turns (3,0). The theorem docstrings themselves state `four` correctly. The BRIEF asks every docstring to state its premises.",
+   "end_form": "\"... on a cycle of at least four places, no near rule with flat cells is both anonymous and unanimous; at three places flat cells do not suffice (three_places_admit_flat).\""
+  },
+  {
+   "id": "F3",
+   "theorem": "three_places_admit_diagonal",
+   "kind": "test-met-by-construction",
+   "severity": "low",
+   "detail": "On a cycle of three places every two places are near (0-1, 1-2, 2-0), so Near 3 holds for any pair of values below 3. Every symmetric, unanimous table on 3 places is therefore a diagonal-near NearRule; the scout's count of 27 is all of them. The \"sharpness of the diagonal threshold\" holds only because C_3 is a complete graph, and the docstring does not say so.\n\nThe critic asked four_places_admit to carry ¬ CellsFlat so that the wall says which premise fails. The three-place wall omits the matching conjunct, although threeRule's cells (1,2) and (2,1) are not flat (checked). With that conjunct it would also witness that cells_flat_of_diagonal's `four` is needed.",
+   "end_form": "∃ F : NearRule 3 3, Anonymous ∧ Unanimous ∧ (∀ x y, x < 3 → y < 3 → Near 3 (F.rule x y) (F.rule (x+1) (y+1))) ∧ ¬ CellsFlat F.toNearGrid. The docstring should note that on three places every two places are near."
+  },
+  {
+   "id": "F4",
+   "theorem": "closed_turns_whole",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The statement is true and is correctly freed from `within`. Two things stop short.\n- The general discrete lifting law is turns_track, the endpoint balance w 0 + forward + n·b = w t + backward + n·a. It carries no docstring, and closed_turns_whole is only its closed case.\n- The converse is in reach: for a near walk with values below n, whole turns force w m = w 0, by an eq_of_wrap-style step.\nThe converse is also the only place where NearGrid's `within` field would do any work; today no theorem uses it (the implementer's doubt).",
+   "end_form": "theorem closed_iff_turns_whole (within : ∀ t ≤ m, w t < n) (near : ...) : w m = w 0 ↔ ∃ a b, Same (turns n w m) (n * a, n * b), with turns_track given a docstring as the lifting lemma"
+  },
+  {
+   "id": "F5",
+   "theorem": "no_anonymous_unanimous_near_rule",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The threshold is told by one wall at n = 4. Its natural end is an exact characterization of the n for which such a rule exists.\n- At n = 0 no NearRule 0 0 exists at all, since `within` would need rule 0 0 < 0.\n- At n = 1 and 2, witnesses are immediate. At n = 1 the constant rule works. At n = 2 any symmetric, unanimous table works.\n- At n = 3, threeRule. At n = 4, fourRule.\nSimilarly, with diagonal nearness such rules exist exactly when 1 ≤ n ≤ 3.",
+   "end_form": "theorem anonymous_unanimous_near_exists_iff : (∃ F : NearRule n n, Anonymous F.toNearGrid ∧ Unanimous F.toNearGrid) ↔ 1 ≤ n ∧ n ≤ 4"
+  },
+  {
+   "id": "F6",
+   "theorem": "mul_cancel_left",
+   "kind": "already-in-stock",
+   "severity": "low",
+   "detail": "The helper mul_cancel_left (0 < n, n*x = n*y → x = y) restates Becoming.Optimum.mul_left_cancel_of_pos (Optimum.lean:4696, 0 axioms). Optimum is a 4700-line module with heavy imports, so a local copy is defensible here. Its docstring does not point to the stock law, and nothing in core's Prelude or CoreHelpers has it.",
+   "end_form": "Cite Optimum.mul_left_cancel_of_pos in the docstring, and note it as a candidate to move into CoreHelpers when this lands."
+  },
+  {
+   "id": "F7",
+   "theorem": "move_reverse",
+   "kind": "stops-short",
+   "severity": "low",
+   "detail": "The docstring says the law fails at two places (\"each place is the place after the other\"), but this is only told. The witness is a closed computation: move 2 0 1 = (1,0) = move 2 1 0, so the reverse is not the swap. A one-line decide would make the `three` premise's necessity a theorem.",
+   "end_form": "theorem move_reverse_fails_two : ¬ move 2 1 0 = swap (move 2 0 1)"
+  },
+  {
+   "id": "F8",
+   "theorem": "no_anonymous_unanimous_near_rule (frozen test 1b)",
+   "kind": "other",
+   "severity": "low",
+   "detail": "The amended test asks that the headline's uses include unanimous_diagonal_turns_once and two_ne_odd.\n- The lister's direct uses of the headline are only no_anonymous_unanimous_of_flat and cells_flat_of_five.\n- unanimous_diagonal_turns_once is one call down, in of_flat.\n- two_ne_odd is two calls down, in anonymous_diagonal_not_odd_of_flat.\nI checked the chain in the proof text and it is real: no case analysis bypasses the turns law. The critic's own one-line-corollary design makes the direct reading impossible, so 'passed' holds in the transitive reading only. The implementer said so.\nThe two_ne_odd join is thin, a five-line parity atom, also as reported.",
+   "end_form": ""
+  },
+  {
+   "id": "F9",
+   "theorem": "recognition_circmean (frozen test 4, amended)",
+   "kind": "test-met-by-construction",
+   "severity": "low",
+   "detail": "Given the theorem, the run can fail only through an encoding or code error, which the critic accepted. It also tests a textbook Python formula, not a deployed aggregator; the implementer says so.\n- In the raw variant at even n, the outputs at antipodal profiles come from floating-point noise, for example atan2(1.2e-16, 0).\n- The reported jump counts at even n therefore partly reflect that noise.\nThe informative result stands: the abstaining variant escapes by abstaining on exactly the n antipodal profiles, and odd n always jumps.",
+   "end_form": ""
+  }
+ ],
+ "sound": [
+  "closed_turns_whole",
+  "short_closed_turns_zero",
+  "move_reverse",
+  "turns_congr",
+  "flat_iff_potential",
+  "stair_same_row_then_column",
+  "stair_turns_same_row_add_column_of_flat",
+  "stair_turns_same_row_add_column",
+  "cells_flat_of_five",
+  "triangle_same",
+  "cells_flat_of_diagonal",
+  "anonymous_stair_turns_even_of_flat",
+  "anonymous_stair_turns_even",
+  "stair_turns_same_diagonal_turns",
+  "anonymous_diagonal_turns_even_of_flat",
+  "anonymous_diagonal_not_odd_of_flat",
+  "unanimous_diagonal_turns_once",
+  "no_anonymous_unanimous_of_flat",
+  "no_anonymous_unanimous_near_rule",
+  "no_anonymous_unanimous_near_rule_of_diagonal",
+  "four_places_admit",
+  "three_places_admit_diagonal",
+  "cut_wall",
+  "chair_wall",
+  "fixed_wall",
+  "jump_wall",
+  "each_condition_needed"
+ ],
+ "summary": "Every stated theorem in Becoming.CircleAggregation is true as stated. I checked each proof's logic by hand, including the lifting invariant for walk values at or above n, move_reverse without the bounds, and the parity chain ending in two_ne_odd. Every claimed proof-term call is present in the proof text and agrees with the lister. No statement repackages a stock law: the stock, the worktrees and the other row-MP lanes have no grid potential, circulation or winding law. flat_iff_potential is a real iff over arbitrary labels and the right seat for the equilibria joiner. The frozen table and the ¬CellsFlat cell (1,2) check out.\n\nThe main gap (F1, medium): the master law no_anonymous_unanimous_of_flat needs 4 ≤ n besides flat cells, and nothing witnesses that. At n = 3, 10 of the 27 anonymous, unanimous near rules have flat cells; for example, x at agreed pairs and 0 elsewhere, whose staircase turns (2,2) while its diagonal turns (3,0). So flatness is not the single principle. The module docstring's summary drops the premise and is false at n = 3 (F2).\n\nLesser findings:\n- three_places_admit_diagonal holds only because every two places are near on 3 places. It lacks the ¬CellsFlat conjunct its four-place sibling carries (F3).\n- closed_turns_whole could be pushed to an iff that finally uses `within`; turns_track is the undocumented general lifting law (F4).\n- The threshold could be an exact iff, 1 ≤ n ≤ 4 (F5).\n- mul_cancel_left restates Optimum.mul_left_cancel_of_pos without citing it (F6).\n- move_reverse's two-place failure is told, not proved (F7).\n- Test (1b) passes in its transitive reading only (F8).\n- The recognition test checks a textbook formula; its raw antipodal outputs come from floating-point noise (F9).\n\nI did not build or run Lean. The full suite was not run, by design."
+}

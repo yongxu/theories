@@ -1,0 +1,48 @@
+{
+ "lane": "kolmogorov",
+ "handled": [
+  {
+   "finding": "F1-F9 (per_finding: all resolved or pushed-to-end)",
+   "action": "fixed",
+   "note": "Nothing was left unresolved. The second reader confirmed all nine, so this pass did not touch them."
+  },
+  {
+   "finding": "nit: header and section heading 'Prediction is compression' claim an identity",
+   "action": "fixed",
+   "note": "Renamed to 'Prediction gives compression', in the header and the section heading. The header now says the converse (a short code gives a predictor that guesses well) is not stated."
+  },
+  {
+   "finding": "nit: well_predicted_count title omits 'over all records of n bits'",
+   "action": "fixed",
+   "note": "The new title is: 'Over the records of `n` bits, every predictor is right at least `k` times on as many records as have at least `k` ones.' The body was rewrapped."
+  },
+  {
+   "finding": "nit: predicted_codable 'defeats more than n - k times' false under Nat subtraction when k > n",
+   "action": "fixed",
+   "note": "It now reads: '…is guessed right by the predictor fewer than `k` times.'"
+  },
+  {
+   "finding": "nit: header 'a bound some decoder attains' drops k ≤ n",
+   "action": "fixed",
+   "note": "The header and the most_incompressible docstring now say 'for `k ≤ n`'. I wrote and then dropped a draft clause 'for k > n no decoder can', because it fails at n = 0, k = 1."
+  },
+  {
+   "finding": "nit: exists_unmatched docstring states a weaker `once` than its binder",
+   "action": "pushed",
+   "note": "The statement is strengthened to match the docstring: `once` is now `∀ x x' c, x ∈ xs → x' ∈ xs → c ∈ ds → S x c → S x' c → x = x'`. The proof restricts S to `c ∈ ds ∧ S x c` before calling length_le_of_matched. exists_undescribed passes its own `once` through. The rerun lister still shows Decided.exists_not_in, not_not_all and length_le_of_matched."
+  },
+  {
+   "finding": "nit: words_uncodable_iff restates uncodable_iff at X := List Bool",
+   "action": "registered",
+   "note": "Kept, because the frozen T7 requires 'the string-case iff' to call forced_iff_more. REGISTER.md item 1 gives the exact fold: delete it and drop that T7 line, with four_not_codable keeping the call. Item 2 gives the route through a two-type paired."
+  }
+ ],
+ "build": "Becoming.ShortDescriptions (core): one scratch build through the queue at 03:41. Result: unclean [], with_axioms {}, 65 theorems / 79 declarations, no warnings. The scratch copy's sha256 matches the overlay (45f94236…d9a43d, 990 lines). The aaRow lister was rerun once against that build, with no missing rows and an empty stderr. Two Lean runs in all. Mathlib: n/a (no Mathlib-side file). The core run, gate and full suite were deliberately not run.",
+ "register": "# Register: row MP, lane kolmogorov (30 November 2026)\n\n## What the lane proves\n\nWhere no word of bits describes two members of a list without repetition, fewer than `2 ^ k` members have descriptions shorter than `k` bits. A code doing this exists exactly when the list has fewer than `2 ^ k` members: `length_le_of_matched`, and over words `forced_iff_more`, read at the `2 ^ k - 1` words shorter than `k`. Where description is weakly decided, a member with no short description is exhibited with no classical principle. Without that premise, the statement over all types is exactly weak excluded middle. Where descriptions are found by an unbounded deterministic search, pointing at one never-output word at any single positive length is exactly `LLPO` for decided families. Two joins are by proof term. The first `2 ^ k` gaps of a Lawvere unfolding are not all read off words shorter than `k` (`PacedStock.diagonal_covering_stock_le`). For every predictor of the next bit from the earlier bits, the `n`-bit records it guesses right at least `k` times are as many as the words with at least `k` ones, so they have short codes (`Typicality.few_far_ahead`). No universal machine, complexity function, invariance theorem, or Berry or Chaitin limit is stated.\n\n## Modules and count\n\n- `overlay/Becoming/ShortDescriptions.lean`: core, `Init` plus core imports only. 990 lines, sha256 `45f94236…d9a43d`.\n- Scratch build at 03:41: `unclean: []`, `with_axioms: {}`, 65 theorems and 79 declarations, no warnings. The receipt is `build-ShortDescriptions.json`.\n- The call lister was rerun on that build, with no missing rows: `lister-ShortDescriptions.txt`.\n- No Mathlib-side file.\n\n## This pass (the second reader's five nits)\n\n1. The header and the section heading now say \"Prediction gives compression\". They also say the converse (a short code gives a predictor that guesses well) is not stated.\n2. `well_predicted_count` now has the title \"Over the records of `n` bits, every predictor is right at least `k` times on as many records as have at least `k` ones.\"\n3. `predicted_codable` now says \"is guessed right fewer than `k` times\", where it said \"defeats more than `n - k` times\". The header and `most_incompressible` now say the bound is attained \"for `k ≤ n`\".\n4. `exists_unmatched`'s `once` is now restricted to `c ∈ ds`, which is weaker, so the theorem is stronger. The proof restricts `S` to `c ∈ ds ∧ S x c` before calling `length_le_of_matched`, and `exists_undescribed` passes its unrestricted `once` through. The lister confirms that the call still holds.\n5. `words_uncodable_iff` is kept and registered below. The frozen test T7 requires \"the string-case iff\" to call `forced_iff_more`.\n\nNo finding was left unresolved. No statement was found false.\n\n## Owed\n\n1. **Fold `words_uncodable_iff` into `uncodable_iff`.** Owner: row MP's freezer.\n   - When to do it: when T7 is re-frozen.\n   - The edit: delete `words_uncodable_iff`, and drop \"the string-case iff\" from T7's list of calls. `four_not_codable` keeps the call to `forced_iff_more`.\n   - Then remove the header's two mentions of `words_uncodable_iff` (under **Exact** and under **What is not here**).\n2. **A two-type `paired`.** Owner: `Becoming.Identity`.\n   - The edit: generalise `Identity.paired`, `paired_noSplit` and `paired_covers` from `List F → List F → F → F → Prop` to `List G → List F → G → F → Prop`. The current one-type form is the case `G = F`.\n   - Then the forward direction of `uncodable_iff` can call `paired_covers` and `paired_noSplit`, or a two-type `forced_iff_more`, at `G := List Bool` and `F := X`, in place of `codable_of_lt`. `codable_of_lt` stays, because it builds a decoder function and `paired` gives only a relation.\n   - `words_uncodable_iff` then folds into `uncodable_iff` with the `forced_iff_more` join kept (item 1).\n   - Change \"cited, not called\" to \"called\" in the header.\n3. **The Occam corollaries.** Owner: row PL, or this lane after row PL lands.\n   - What is owed: `VotedElimination.realizable_halving` applied to the rules describable below `k` bits, which is expected (not checked) to give fewer than `k` mistakes through `shorter_length`, and `SurvivingDraws.bad_survives_le` applied to the same class.\n   - Both names are on row PL's unlanded branch, so nothing is stated here.\n4. **The landing.** Owner: the integrator, through the queue.\n   - Steps: a core run, then `tools/research/proof_uses.py`, then the render.\n   - Also a result record and the home lines in the chapters and the kernel page. Nothing here was written outside the lane folder.\n",
+ "files": [
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/overlay/Becoming/ShortDescriptions.lean",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/REGISTER.md",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/build-ShortDescriptions.json",
+  "/Users/ren/theories/tmp/math-logic-gaps-2026-11-30/lanes/kolmogorov/lister-ShortDescriptions.txt"
+ ]
+}

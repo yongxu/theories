@@ -1,0 +1,540 @@
+{
+  "schema_version": 2,
+  "id": "where-unilateral-improvement-comes-to-rest",
+  "title": {
+    "en": "Where unilateral improvement comes to rest"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "statement": {
+    "en": "With unilateral moves and each member's own order, a better-response rule rests exactly at equilibria; a quantity at most B rising at each improving step brings a course to one within B minus its first value; on listed, Boolean-decided games a potential exists exactly where no improvement cycle is."
+  },
+  "claim": {
+    "en": "Let members move alone between profiles, each by its own moves and in its own order. A profile is an equilibrium where no member can move alone to a profile better for it; a better-response rule stays or moves to such an improvement and moves wherever one exists. The rule is still exactly at equilibria. Where a natural-number quantity rises at every improving step of the better-response course from p and is at most B along it, the course is at an equilibrium by some step at most B less its value at p and stays there. On a list x :: rest of every profile with no improvement cycle, every such course is at an equilibrium at step rest.length; with no rule, an equilibrium exists where improvement is weakly decided; with improvement decided by a Boolean test, a generalized ordinal potential exists exactly where there is no improvement cycle. Existence for every finite acyclic game is exactly weak excluded middle, and under a bounded potential over Nat-enumerated profiles exactly LPO. Every two-by-two game with natural-number payoffs has a pure Nash equilibrium or a fully mixed one on weights of fixed totals."
+  },
+  "laws": [
+    {
+      "en": "A better-response rule, which at each profile stays or moves to a profile improving on it and moves wherever one exists, is still at a profile exactly where no member can move alone to something better for it; no potential is asked. Where each member can stay, an equilibrium is each member at the frontier of its own alternatives in its own order. Training's local search is such a rule with one member, by unfolding.",
+      "declarations": [
+        "Becoming.Equilibria.Improves",
+        "Becoming.Equilibria.Equilibrium",
+        "Becoming.Equilibria.BetterResponse",
+        "Becoming.Equilibria.rests_iff_equilibrium",
+        "Becoming.Equilibria.localSearch_iff_betterResponse",
+        "Becoming.Equilibria.BetterResponse.localSearch",
+        "Becoming.Equilibria.equilibrium_iff_frontier"
+      ]
+    },
+    {
+      "en": "Where a quantity never falls along a better-response course from p, rises at each step that changes the profile, and is at most B along the course, the course is at an equilibrium at some step k at most B less its value at p, and at the same profile at every later step. The count is the kernel's bounded-rank chain; a generalized ordinal potential gives the quantity, and an exact potential is a generalized ordinal potential of the order read from pay. Under a potential at most B on every profile the course is at an equilibrium at step B + 1 (Training's law), and with decidable equality of profiles the slack bound is the stock law of marked runs.",
+      "declarations": [
+        "Becoming.Equilibria.GenOrdinalPotential",
+        "Becoming.Equilibria.ExactPotential",
+        "Becoming.Equilibria.ExactPotential.genOrdinal",
+        "Becoming.Equilibria.marks_of_rising_steps",
+        "Becoming.Equilibria.potential_marks",
+        "Becoming.Equilibria.comes_to_equilibrium_within_slack",
+        "Becoming.Equilibria.potential_still_within",
+        "Becoming.Equilibria.comes_to_equilibrium"
+      ]
+    },
+    {
+      "en": "Under a generalized ordinal potential at most B on every profile, a path of L improving steps has its start's potential plus L at most B, whatever moves it takes. A profile of greatest potential is an equilibrium, and on profiles a list holds one exists, a frontier point of the potential's order.",
+      "declarations": [
+        "Becoming.Equilibria.improvements_le",
+        "Becoming.Equilibria.equilibrium_of_max",
+        "Becoming.Equilibria.exists_equilibrium_of_listed"
+      ]
+    },
+    {
+      "en": "An irreflexive, transitive order that every improvement climbs excludes an improvement cycle, so a cycle excludes every generalized ordinal potential. Where a better-response course keeps changing among profiles a list holds, no quantity marks it, so no potential exists.",
+      "declarations": [
+        "Becoming.Equilibria.ImprovementCycle",
+        "Becoming.Equilibria.above_start",
+        "Becoming.Equilibria.acyclic_of_order",
+        "Becoming.Equilibria.no_potential_of_cycle",
+        "Becoming.Equilibria.no_potential_of_recurring"
+      ]
+    },
+    {
+      "en": "Where a list x :: rest holds every profile and no improvement cycle exists, every better-response course is at an equilibrium at step rest.length, and no path of as many improving steps as the list is long exists. With no rule given, an equilibrium exists where whether one profile improves on another is weakly decided.",
+      "declarations": [
+        "Becoming.Equilibria.rest_in_loop",
+        "Becoming.Equilibria.acyclic_no_loop",
+        "Becoming.Equilibria.acyclic_comes_to_equilibrium",
+        "Becoming.Equilibria.no_long_path",
+        "Becoming.Equilibria.settle_on_list",
+        "Becoming.Equilibria.prepend",
+        "Becoming.Equilibria.equilibrium_of_no_path",
+        "Becoming.Equilibria.exists_equilibrium_of_acyclic"
+      ]
+    },
+    {
+      "en": "On profiles a list holds, with improvement decided by a Boolean test, a generalized ordinal potential exists exactly where no improvement cycle does. One is the length of the list less the most improving steps a path from the profile can take.",
+      "declarations": [
+        "Becoming.Equilibria.longest",
+        "Becoming.Equilibria.le_longest",
+        "Becoming.Equilibria.path_of_le_longest",
+        "Becoming.Equilibria.longest_lt",
+        "Becoming.Equilibria.potential_of_acyclic",
+        "Becoming.Equilibria.potential_iff_acyclic"
+      ]
+    },
+    {
+      "en": "That every finite game with no improvement cycle has an equilibrium is exactly weak excluded middle. That every game whose profiles Nat enumerates, with a generalized ordinal potential bounded by some B, has one is exactly LPO; so is that every Boolean sequence's one-player game has one, and that each has a better-response rule.",
+      "declarations": [
+        "Becoming.Equilibria.acyclic_existence_iff_weakly",
+        "Becoming.Equilibria.equilibrium_of_lpo",
+        "Becoming.Equilibria.bit_potential",
+        "Becoming.Equilibria.best_choice_iff_lpo",
+        "Becoming.Equilibria.bounded_existence_iff_lpo",
+        "Becoming.Equilibria.jump_step",
+        "Becoming.Equilibria.rule_iff_lpo"
+      ]
+    },
+    {
+      "en": "On two menus, the pair game's equilibria at profiles on the menus are the pure Nash equilibria, and with one menu and one payoff the mutual best responses. Where each improvement from a profile on the menus raises a quantity at most B there, every better-response course from such a profile is at a pure Nash equilibrium within B less the quantity at the start, and stays there.",
+      "declarations": [
+        "Becoming.Equilibria.twoDev",
+        "Becoming.Equilibria.twoPay",
+        "Becoming.Equilibria.two_equilibrium_iff_pureNash",
+        "Becoming.Equilibria.symm_equilibrium_iff_mutualBest",
+        "Becoming.Equilibria.twoDev_menus",
+        "Becoming.Equilibria.twoDev_orbit_on_menu",
+        "Becoming.Equilibria.two_comes_to_pureNash"
+      ]
+    },
+    {
+      "en": "Weights against which each chooser's two acts earn alike are a Nash equilibrium of the mixed earnings among the weights of the same totals. Every two-by-two game with natural-number payoffs has a pure Nash equilibrium, or positive weights for both choosers that are such an equilibrium. Every symmetric two-act game has a pure mutual best response, and a symmetric one, pure or mixed.",
+      "declarations": [
+        "Becoming.Equilibria.mixPays",
+        "Becoming.Equilibria.ofTotal",
+        "Becoming.Equilibria.mixPays_of_indifferent",
+        "Becoming.Equilibria.mixPays_transpose",
+        "Becoming.Equilibria.best_against",
+        "Becoming.Equilibria.mixed_nash_of_indifferent",
+        "Becoming.Equilibria.mutualBest_of_indifferent",
+        "Becoming.Equilibria.pure_nash_of",
+        "Becoming.Equilibria.two_by_two_equilibrium",
+        "Becoming.Equilibria.symmetric_two_act_pure",
+        "Becoming.Equilibria.symmetric_two_act_equilibrium"
+      ]
+    },
+    {
+      "en": "In the restraint dilemma every better-response course, from every start, is at both taking from step two on, and no better-response rule is at both taking one step after both restraining; every improving move adds one taker, and every exact potential is the number taking plus a constant. In the stag hunt every exact potential puts hare-hare strictly on top, one above stag-stag.",
+      "declarations": [
+        "Becoming.Equilibria.Restraint.takers_exact",
+        "Becoming.Equilibria.Restraint.every_exact_is_takers",
+        "Becoming.Equilibria.Restraint.improves_adds_taker",
+        "Becoming.Equilibria.Restraint.course_takes",
+        "Becoming.Equilibria.Restraint.slack_attained",
+        "Becoming.Equilibria.StagHunt.two_equilibria",
+        "Becoming.Equilibria.StagHunt.huntPot_exact",
+        "Becoming.Equilibria.StagHunt.every_exact_is_huntPot",
+        "Becoming.Equilibria.StagHunt.every_exact_tops_hare"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom. Profiles and members of any types; for each member, the profiles it reaches from a profile by changing only its own part, and its own order of profiles, each with respect to that member; nothing ranks profiles from outside."
+    },
+    {
+      "en": "Where a course is asked, a better-response rule: it stays or moves to a profile improving on the present one by one member's move, and moves wherever one exists."
+    },
+    {
+      "en": "For finite improvement, a natural-number quantity rising at each improving step of the course and at most B along it, or a generalized ordinal potential at most B on every profile."
+    },
+    {
+      "en": "For finite games, a list holding every profile; with no rule given, weak decidedness of each improvement; for the constructed potential, improvement decided by a Boolean test."
+    },
+    {
+      "en": "For the calibrations, profiles enumerated by Nat, and the limited principle of omniscience or weak excluded middle as a hypothesis where stated; the core assumes neither."
+    },
+    {
+      "en": "For two choosers, Boolean menus and natural-number payoffs; a mix is a pair or triple of natural weights of one fixed total, and the mixed extension's menu is the weights of that total."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Pure equilibria can fail: in matching pennies no profile is an equilibrium, no generalized ordinal potential exists, and a better-response rule comes back after four steps; positive weights for both are an equilibrium of its mixed earnings.",
+      "kind": "non-implication",
+      "witness": "Becoming.Equilibria.MatchingPennies.no_equilibrium"
+    },
+    {
+      "en": "With three acts a pure mutual best response can fail: rock-paper-scissors has none, and its uniform mix is a mutual best response among the weights of total three.",
+      "kind": "non-implication",
+      "witness": "Becoming.Equilibria.RPS.no_pure"
+    },
+    {
+      "en": "An exact potential does not bring revision by both at once to rest: in pure coordination both moving together from a mismatch alternates between the two mismatches, never at an equilibrium.",
+      "kind": "non-implication",
+      "witness": "Becoming.Equilibria.Coordination.simultaneous_cycles"
+    },
+    {
+      "en": "A potential with no bound need not give an equilibrium: on Nat, every move open and the identity as the potential, there is none.",
+      "kind": "non-implication",
+      "witness": "Becoming.Equilibria.unbounded_no_equilibrium"
+    },
+    {
+      "en": "The payoffs alone do not fix which equilibrium is reached: in the stag hunt two better-response rules reach different equilibria in one step from the same profile.",
+      "kind": "non-implication",
+      "witness": "Becoming.Equilibria.StagHunt.rule_decides"
+    },
+    {
+      "en": "Uniqueness up to a constant holds among exact potentials only: a generalized ordinal potential of the restraint game is not the number taking plus a constant, and one of the stag hunt ranks stag-stag above hare-hare.",
+      "kind": "non-implication",
+      "witness": "Becoming.Equilibria.Restraint.ordinal_not_takers"
+    },
+    {
+      "en": "Mixed existence beyond two-by-two games (Nash), the matrix-game minimax, mixes other than weights of one fixed total, and existence for the one-step mutual best response of several optimizers.",
+      "kind": "scope"
+    },
+    {
+      "en": "A potential under weak decidedness alone, the uniqueness of exact potentials as a general law, and which outcome actual players or learners reach.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "decidability",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The payload's scratch build from the worktree, after the folds (payload-scratch-build.json) audits Becoming.Equilibria at the referenced bytes, 103 theorems and 143 declarations, and Becoming.Unilateral, 1 theorem and 5 declarations, every axiom report empty, no warnings. A lister run on the lane's last bytes before the join, which differ by one helper replaced and two docstrings, lists the stock declarations each proof term calls. Two independent reads, each followed by a fix round; a confirming read found nothing unhandled. The core run and the full suite are the batch's."
+  },
+  "next_delta": {
+    "en": "Mixed existence for two choosers with more than two acts each, on weights of one total; exact potentials as the case of the grid circulation law; a potential under weak decidedness alone; Training's local-search rest proved as the one-member case."
+  },
+  "correspondence": {
+    "en": "Monderer and Shapley, 'Potential games', Games and Economic Behavior 14 (1996): in a finite game every improvement path is finite exactly where a generalized ordinal potential exists (the finite improvement property; lemma number not checked against the text). Here for listed profiles with improvement decided, with the slack bound and the weak excluded middle and LPO calibrations added. Nash (1950, 1951): every finite game has an equilibrium in mixed strategies, through a fixed point (locator unverified); here only two-by-two games, the weights read off the gaps of a cycle of best replies, mixes being natural weights of one total. Log-linear learning (Blume 1993) and stochastic stability (Young 1993) select a potential maximizer: credited by content, not checked; in the stag hunt every exact potential tops hare-hare. Matching pennies, the stag hunt, hawk-dove and rock-paper-scissors are textbook games. Beside 05's several optimizers, whose one-step mutual best response is a premise, this gives no existence for that notion."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean",
+  "aliases": [
+    "finite improvement property",
+    "potential games have pure equilibria",
+    "a potential exactly where there is no improvement cycle"
+  ],
+  "dependencies": [
+    {
+      "id": "rest-by-balance",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "LastChange.still_of_fixed_at keeps a course still from the step its rule is fixed (comes_to_equilibrium_within_slack, rest_in_loop); LastChange.still_within is called at a potential's mark with decidable profiles (potential_still_within)."
+      },
+      "interface": {
+        "output": {
+          "en": "A law's run fixed at a step is still from it; with decidable configurations a mark bounded by B is still within B less its start."
+        },
+        "input": {
+          "en": "A better-response course at a rest stays there; a potential's mark bounds when."
+        },
+        "conditions": {
+          "en": "A better-response rule; decidable equality of profiles for still_within."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean"
+      }
+    },
+    {
+      "id": "recurrence-without-premise",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Becoming.not_marks at a potential's mark (no_potential_of_recurring, and so MatchingPennies.no_potential); the pigeonhole revisits_within finds the cycle in an improving path as long as the list (no_long_path)."
+      },
+      "interface": {
+        "output": {
+          "en": "No quantity marks a sequence whose change recurs among listed configurations; a sequence of more steps than a list holds revisits."
+        },
+        "input": {
+          "en": "A potential marks every better-response course; an improving path that revisits holds an improvement cycle."
+        },
+        "conditions": {
+          "en": "Profiles a list holds."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean"
+      }
+    },
+    {
+      "id": "the-last-change-of-a-run",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "LastChange.changes_lt bounds the changes of a better-response course with no change within a loop by the list (acyclic_comes_to_equilibrium); rule_iff_lpo is told beside LastChange.lpo_iff_settles, not a call of it."
+      },
+      "interface": {
+        "output": {
+          "en": "A run a list holds, with no change within a loop, changes fewer times than the list is long."
+        },
+        "input": {
+          "en": "With no improvement cycle a better-response course changes within no loop (acyclic_no_loop)."
+        },
+        "conditions": {
+          "en": "A list x :: rest of every profile; no improvement cycle."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean"
+      }
+    },
+    {
+      "id": "when-the-runs-of-a-process-settle",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Settling.ChangesInLoop is the loop acyclic_no_loop excludes; Settling.extend clamps an improving path at its length for the kernel's chain (improvements_le)."
+      },
+      "interface": {
+        "output": {
+          "en": "A run changing within a loop; a sequence extended past a step by a constant."
+        },
+        "input": {
+          "en": "A course with no change within a loop; the potential along a path clamped at L."
+        },
+        "conditions": {
+          "en": "None beyond the path's improving steps."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean"
+      }
+    },
+    {
+      "id": "what-training-installs",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Training.comes_to_rest on a better-response rule read as a local search of the improvements (comes_to_equilibrium, BetterResponse.localSearch); localSearch_iff_betterResponse is an unfolding, and LocalSearch.rests_iff as its case is told, not derived."
+      },
+      "interface": {
+        "output": {
+          "en": "An improving search under a reward at most B rests by step B + 1."
+        },
+        "input": {
+          "en": "A better-response rule under a potential at most B is such a search."
+        },
+        "conditions": {
+          "en": "A generalized ordinal potential bounded on every profile."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean"
+      }
+    },
+    {
+      "id": "organizational-formation-from-generative-comparison",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Requirement.frontier_exists gives a frontier point of the listed profiles ordered by the potential, which is an equilibrium (exists_equilibrium_of_listed)."
+      },
+      "interface": {
+        "output": {
+          "en": "A nonempty listed range under an irreflexive, transitive, weakly decided comparison has a frontier point."
+        },
+        "input": {
+          "en": "Profiles a list holds, ordered by a generalized ordinal potential."
+        },
+        "conditions": {
+          "en": "The potential's order on Nat, decided."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean"
+      }
+    },
+    {
+      "id": "endogenous-order-scope-coevolution-and-nash",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "EndogenousOrder.PureNash is the form the pair-game laws conclude in (two_equilibrium_iff_pureNash, two_comes_to_pureNash, two_by_two_equilibrium); EndogenousOrder.sym_pureNash_iff_mutualBest is composed in symm_equilibrium_iff_mutualBest."
+      },
+      "interface": {
+        "output": {
+          "en": "A symmetric pure Nash equilibrium on one menu is a mutual best response."
+        },
+        "input": {
+          "en": "An equilibrium of the pair game on one menu with one payoff."
+        },
+        "conditions": {
+          "en": "Profiles on the menu."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean"
+      }
+    },
+    {
+      "id": "what-would-give-c",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Weighting.Restraint.wide_best_iff names both taking as the only mutual best response of the restraint menu (Restraint.both_take, Restraint.course_takes); Weighting.MutualBest is the form of the symmetric and mixed laws."
+      },
+      "interface": {
+        "output": {
+          "en": "On the wide restraint menu the mutual best responses are exactly both taking."
+        },
+        "input": {
+          "en": "The equilibrium a better-response course of the restraint game reaches."
+        },
+        "conditions": {
+          "en": "The restraint game's payoffs on the wide menu."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "several-optimizers-drain-by-their-joint-capacity",
+      "detail": {
+        "en": "There a one-step mutual best response of optimizers on the World is a premise whose existence is not shown in general; here existence is for unilateral-improvement games, and none is given for that notion."
+      }
+    },
+    {
+      "id": "practical-judgment-under-living-significance",
+      "detail": {
+        "en": "There, that every nonempty listed menu under an irreflexive, transitive relation has an undominated member is exactly weak excluded middle, witnessed by Opposed; here the same witness calibrates existence of an equilibrium in finite games with no improvement cycle."
+      }
+    },
+    {
+      "id": "drawers-in-turn",
+      "detail": {
+        "en": "There, where two drawers in turn have no floor, every sequence of revisions reaches the floor profile; here every better-response course under a bounded potential, or in a finite game with no improvement cycle, reaches an equilibrium."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean",
+      "role": "proof",
+      "sha256": "829c31793f0e350186838541bd0f5a29af32cdddae4cfeb661933ad30ba319ae",
+      "declarations": [
+        "Becoming.Equilibria.localSearch_iff_betterResponse",
+        "Becoming.Equilibria.BetterResponse.localSearch",
+        "Becoming.Equilibria.equilibrium_iff_frontier",
+        "Becoming.Equilibria.GenOrdinalPotential",
+        "Becoming.Equilibria.ExactPotential",
+        "Becoming.Equilibria.ExactPotential.genOrdinal",
+        "Becoming.Equilibria.marks_of_rising_steps",
+        "Becoming.Equilibria.potential_marks",
+        "Becoming.Equilibria.comes_to_equilibrium_within_slack",
+        "Becoming.Equilibria.potential_still_within",
+        "Becoming.Equilibria.comes_to_equilibrium",
+        "Becoming.Equilibria.improvements_le",
+        "Becoming.Equilibria.equilibrium_of_max",
+        "Becoming.Equilibria.exists_equilibrium_of_listed",
+        "Becoming.Equilibria.ImprovementCycle",
+        "Becoming.Equilibria.above_start",
+        "Becoming.Equilibria.acyclic_of_order",
+        "Becoming.Equilibria.no_potential_of_cycle",
+        "Becoming.Equilibria.no_potential_of_recurring",
+        "Becoming.Equilibria.rest_in_loop",
+        "Becoming.Equilibria.acyclic_no_loop",
+        "Becoming.Equilibria.acyclic_comes_to_equilibrium",
+        "Becoming.Equilibria.no_long_path",
+        "Becoming.Equilibria.settle_on_list",
+        "Becoming.Equilibria.prepend",
+        "Becoming.Equilibria.equilibrium_of_no_path",
+        "Becoming.Equilibria.exists_equilibrium_of_acyclic",
+        "Becoming.Equilibria.longest",
+        "Becoming.Equilibria.le_longest",
+        "Becoming.Equilibria.path_of_le_longest",
+        "Becoming.Equilibria.longest_lt",
+        "Becoming.Equilibria.potential_of_acyclic",
+        "Becoming.Equilibria.potential_iff_acyclic",
+        "Becoming.Equilibria.acyclic_existence_iff_weakly",
+        "Becoming.Equilibria.equilibrium_of_lpo",
+        "Becoming.Equilibria.bit_potential",
+        "Becoming.Equilibria.best_choice_iff_lpo",
+        "Becoming.Equilibria.bounded_existence_iff_lpo",
+        "Becoming.Equilibria.jump_step",
+        "Becoming.Equilibria.rule_iff_lpo",
+        "Becoming.Equilibria.twoDev",
+        "Becoming.Equilibria.twoPay",
+        "Becoming.Equilibria.two_equilibrium_iff_pureNash",
+        "Becoming.Equilibria.symm_equilibrium_iff_mutualBest",
+        "Becoming.Equilibria.twoDev_menus",
+        "Becoming.Equilibria.twoDev_orbit_on_menu",
+        "Becoming.Equilibria.two_comes_to_pureNash",
+        "Becoming.Equilibria.mixPays",
+        "Becoming.Equilibria.ofTotal",
+        "Becoming.Equilibria.mixPays_of_indifferent",
+        "Becoming.Equilibria.mixPays_transpose",
+        "Becoming.Equilibria.best_against",
+        "Becoming.Equilibria.mixed_nash_of_indifferent",
+        "Becoming.Equilibria.mutualBest_of_indifferent",
+        "Becoming.Equilibria.pure_nash_of",
+        "Becoming.Equilibria.two_by_two_equilibrium",
+        "Becoming.Equilibria.symmetric_two_act_pure",
+        "Becoming.Equilibria.symmetric_two_act_equilibrium",
+        "Becoming.Equilibria.Restraint.takers_exact",
+        "Becoming.Equilibria.Restraint.every_exact_is_takers",
+        "Becoming.Equilibria.Restraint.improves_adds_taker",
+        "Becoming.Equilibria.Restraint.course_takes",
+        "Becoming.Equilibria.Restraint.slack_attained",
+        "Becoming.Equilibria.StagHunt.two_equilibria",
+        "Becoming.Equilibria.StagHunt.huntPot_exact",
+        "Becoming.Equilibria.StagHunt.every_exact_is_huntPot",
+        "Becoming.Equilibria.StagHunt.every_exact_tops_hare",
+        "Becoming.Equilibria.MatchingPennies.no_equilibrium",
+        "Becoming.Equilibria.MatchingPennies.cycle",
+        "Becoming.Equilibria.MatchingPennies.never_rests",
+        "Becoming.Equilibria.MatchingPennies.no_potential",
+        "Becoming.Equilibria.MatchingPennies.half_mix",
+        "Becoming.Equilibria.MatchingPennies.only_mixed",
+        "Becoming.Equilibria.RPS.no_pure",
+        "Becoming.Equilibria.RPS.uniform_mix",
+        "Becoming.Equilibria.Coordination.simultaneous_cycles",
+        "Becoming.Equilibria.HawkDove.mixed_only",
+        "Becoming.Equilibria.unbounded_no_equilibrium",
+        "Becoming.Equilibria.StagHunt.rule_decides",
+        "Becoming.Equilibria.StagHunt.ordinal_ranks_stag",
+        "Becoming.Equilibria.Restraint.ordinal_not_takers"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Unilateral.lean",
+      "role": "proof",
+      "sha256": "60b61a62679e15710a073c8e2a83880e6f03cbe4cc0bf05b2d96c0ffaad9b9d5",
+      "declarations": [
+        "Becoming.Equilibria.Improves",
+        "Becoming.Equilibria.Equilibrium",
+        "Becoming.Equilibria.BetterResponse",
+        "Becoming.Equilibria.rests_iff_equilibrium"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-pieces-from-logic-topology-mathematics-philosophy.md",
+      "role": "provenance",
+      "sha256": "c652ba6ff224ecbb687e3b6a3ba6db70b43c55b7eadf005061ed2c1540163974"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Equilibria",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Unilateral.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Unilateral",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP, lane equilibria, on Ren's \"let's add them all\" of the same day (the provenance reference): a scout and an independent critic froze the brief; the implementer built Becoming.Equilibria; two independent reads, each followed by a fix round, and a confirming read (verdict ready). At the join, OpenGamesOneShot's pennies_no_pureNash became a case of MatchingPennies.no_equilibrium, its new par_decisions_equil_iff_equilibrium calls two_equilibrium_iff_pureNash, and the module's own Boolean case split gave way to Lean's Bool.eq_false_or_eq_true."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/equilibria/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    }
+  ],
+  "text_versions": []
+}

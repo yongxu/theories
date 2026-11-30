@@ -1,0 +1,7 @@
+{"name": "Becoming.OpenGames.full_menu_lists", "uses": []}
+{"name": "Becoming.OpenGames.par_decisions_equil_iff_equilibrium", "uses": ["Becoming.Equilibria.two_equilibrium_iff_pureNash", "Becoming.OpenGames.par_decisions_equil_iff_pureNash"]}
+{"name": "Becoming.OpenGames.par_decisions_equil_iff_pureNash", "uses": []}
+{"name": "Becoming.OpenGames.par_restraint_iff", "uses": ["Becoming.EndogenousOrder.sym_pureNash_iff_mutualBest", "Becoming.OpenGames.full_menu_lists", "Becoming.OpenGames.par_decisions_equil_iff_pureNash", "Becoming.Weighting.Restraint.wide_best_iff"]}
+{"name": "Becoming.OpenGames.pennies_no_pureNash", "uses": ["Becoming.Equilibria.MatchingPennies.no_equilibrium", "Becoming.OpenGames.pennies_pay_fst", "Becoming.OpenGames.pennies_pay_snd"]}
+{"name": "Becoming.OpenGames.pennies_pay_fst", "uses": []}
+{"name": "Becoming.OpenGames.pennies_pay_snd", "uses": []}

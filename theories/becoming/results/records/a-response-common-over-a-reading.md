@@ -78,7 +78,7 @@ At a process's steps the kernel is what discrete-time viability theory (Aubin 19
 - related, not a proved adapter: [readings-a-response-needs](readings-a-response-needs.md). Its three routes, each pair with a common route and the three with none, are this record's pairs witness at a model.
 - related, not a proved adapter: [generalization-through-lumping](generalization-through-lumping.md). Learning.Lumped of a map and an act map is the condition of the one-act law at an act map, unfolded.
 
-**Used by:** [common-responses-across-question-languages](common-responses-across-question-languages.md) · [control-by-a-policy-that-reads-through-a-relation](control-by-a-policy-that-reads-through-a-relation.md) · [lax-multi-scale-viability](lax-multi-scale-viability.md)
+**Used by:** [common-responses-across-question-languages](common-responses-across-question-languages.md) · [control-by-a-policy-that-reads-through-a-relation](control-by-a-policy-that-reads-through-a-relation.md) · [lax-multi-scale-viability](lax-multi-scale-viability.md) · [lob-axiom-where-every-branch-ends](lob-axiom-where-every-branch-ends.md) · [requisite-variety-and-the-held-regulator](requisite-variety-and-the-held-regulator.md) · [self-trust-only-for-what-is-proved](self-trust-only-for-what-is-proved.md) · [two-thresholds-on-the-draw-axis](two-thresholds-on-the-draw-axis.md)
 
 <a id="sources--来源"></a>
 ### Sources

@@ -1,0 +1,35 @@
+{"name": "Becoming.LobFrame.approx_settles", "uses": ["Becoming.LobFrame.ends_ranked", "Becoming.LobFrame.lob_rule_iff"]}
+{"name": "Becoming.LobFrame.chain_ends_a", "uses": ["Becoming.LobFrame.chain_ends_b"]}
+{"name": "Becoming.LobFrame.chain_ends_b", "uses": ["Becoming.LobFrame.chain_ends_c"]}
+{"name": "Becoming.LobFrame.chain_ends_c", "uses": []}
+{"name": "Becoming.LobFrame.ends_below", "uses": []}
+{"name": "Becoming.LobFrame.ends_box_fixed", "uses": []}
+{"name": "Becoming.LobFrame.ends_no_line", "uses": ["Becoming.yan_of_line", "Becoming.«延尽不并»"]}
+{"name": "Becoming.LobFrame.ends_ranked", "uses": ["Becoming.LobFrame.ends_below", "Becoming.«尽之拉回»"]}
+{"name": "Becoming.LobFrame.ends_reach_iff", "uses": ["Becoming.LobFrame.ends_reach_of_ends", "Becoming.«尽之拉回»"]}
+{"name": "Becoming.LobFrame.ends_reach_of_ends", "uses": []}
+{"name": "Becoming.LobFrame.fan_ends_a", "uses": ["Becoming.LobFrame.fan_ends_b", "Becoming.LobFrame.fan_ends_c", "Becoming.LobFrame.fan_ends_d"]}
+{"name": "Becoming.LobFrame.fan_ends_b", "uses": ["Becoming.LobFrame.fan_ends_c"]}
+{"name": "Becoming.LobFrame.fan_ends_c", "uses": ["Becoming.LobFrame.fan_ends_d"]}
+{"name": "Becoming.LobFrame.fan_ends_d", "uses": []}
+{"name": "Becoming.LobFrame.fixed_unique_iff_ends", "uses": ["Becoming.LobFrame.ends_box_fixed", "Becoming.LobFrame.modalized_fixed_unique"]}
+{"name": "Becoming.LobFrame.four_of_lobAt", "uses": []}
+{"name": "Becoming.LobFrame.lobAt_iff", "uses": ["Becoming.LobFrame.four_of_lobAt", "Becoming.LobFrame.lobAt_of_frame"]}
+{"name": "Becoming.LobFrame.lobAt_irrefl", "uses": ["Becoming.LobFrame.lobAt_no_chain"]}
+{"name": "Becoming.LobFrame.lobAt_no_chain", "uses": ["Becoming.LobFrame.ends_no_line", "Becoming.LobFrame.lobAt_iff"]}
+{"name": "Becoming.LobFrame.lobAt_of_frame", "uses": []}
+{"name": "Becoming.LobFrame.lobAt_reach_iff_ends", "uses": ["Becoming.LobFrame.ends_reach_iff", "Becoming.LobFrame.lobAt_iff", "Becoming.«及之传递»"]}
+{"name": "Becoming.LobFrame.lob_at_without_global_trans", "uses": ["Becoming.LobFrame.fan_ends_a", "Becoming.LobFrame.lobAt_iff"]}
+{"name": "Becoming.LobFrame.lob_excludes_reflexive", "uses": ["Becoming.LobFrame.lobAt_irrefl"]}
+{"name": "Becoming.LobFrame.lob_fails_at_loop", "uses": ["Becoming.LobFrame.lobAt_irrefl"]}
+{"name": "Becoming.LobFrame.lob_fails_nontransitive", "uses": ["Becoming.LobFrame.lobAt_iff"]}
+{"name": "Becoming.LobFrame.lob_iff_frame", "uses": ["Becoming.LobFrame.four_of_lobAt", "Becoming.LobFrame.lobAt_iff", "Becoming.«诸承闭当且仅当传递»"]}
+{"name": "Becoming.LobFrame.lob_or_goes_on_iff_em", "uses": ["Becoming.LobFrame.lobAt_reach_iff_ends", "Becoming.«延尽之定当且仅当排中»"]}
+{"name": "Becoming.LobFrame.lob_rule_iff", "uses": []}
+{"name": "Becoming.LobFrame.lob_rule_without_axiom", "uses": ["Becoming.LobFrame.chain_ends_a", "Becoming.LobFrame.chain_ends_b", "Becoming.LobFrame.chain_ends_c", "Becoming.LobFrame.lob_fails_nontransitive", "Becoming.LobFrame.lob_rule_iff"]}
+{"name": "Becoming.LobFrame.modalized_fixed_exists", "uses": ["Becoming.LobFrame.approx_settles"]}
+{"name": "Becoming.LobFrame.modalized_fixed_iff_approx", "uses": ["Becoming.LobFrame.ends_ranked", "Becoming.LobFrame.modalized_fixed_exists", "Becoming.LobFrame.modalized_fixed_unique"]}
+{"name": "Becoming.LobFrame.modalized_fixed_unique", "uses": []}
+{"name": "Becoming.LobFrame.not_lobAt_of_goes_on", "uses": ["Becoming.LobFrame.lobAt_reach_iff_ends", "Becoming.«延尽不并»"]}
+{"name": "Becoming.LobFrame.xi_iff_lobAt", "uses": ["Becoming.LobFrame.lobAt_reach_iff_ends", "Becoming.«息即尽»"]}
+{"name": "Becoming.LobFrame.xi_no_line", "uses": ["Becoming.yan_of_line", "Becoming.«生生不息»", "Becoming.«生生即延»"]}

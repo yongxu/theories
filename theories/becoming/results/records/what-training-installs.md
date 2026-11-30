@@ -94,6 +94,8 @@ Chapter section 7.7 left open how training installs a law that responds to what 
 - related, not a proved adapter: [generalization-through-lumping](generalization-through-lumping.md). Training.fit_right_iff and Training.unselected_beyond_data hold for data fixed in advance; here the data are the courses the candidate itself generates, and the same boundary falls on them.
 - related, not a proved adapter: [what-a-pools-acts-respond-to](what-a-pools-acts-respond-to.md). Coupling bounds response and does not fix it (ExchangeLaw.response_not_fixed_by_coupling); here what a training through a reward can fix within that bound.
 
+**Used by:** [where-unilateral-improvement-comes-to-rest](where-unilateral-improvement-comes-to-rest.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

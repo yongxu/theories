@@ -3,14 +3,14 @@ import Becoming.EvaluativeIndependence
 import Becoming.EndogenousOrder
 import Becoming.DownstreamConcernAndMediatedReturn
 import Becoming.ScopeDynamics
-import GenerativeViability.LoveField
+import GenerativeViability.NonPossessiveSupport
 
 /-!
 # Open-Ontology Endogenous Concern-Order Emergence (`ConcernEmergence.Core`)
 
 Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026. Pure `0`-authored-axiom `L1`
 core compiled from Lean's prelude and frozen `Becoming.*`, `OpenOntology.Core`, and
-`GenerativeViability.LoveField` (`0` Mathlib, `0` authored axioms across every authored declaration —
+`GenerativeViability.NonPossessiveSupport` (`0` Mathlib, `0` authored axioms across every authored declaration —
 compiler-generated `*.injEq` helpers on `propext` are audited separately and never used inside
 authored proofs — `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`, `0` `sorry`, `0` `admit`,
 `0` `native_decide`, `0` warnings, `0` market-word declaration names).

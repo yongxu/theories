@@ -1,0 +1,140 @@
+{
+  "schema_version": 2,
+  "id": "sperner-on-a-line",
+  "title": {
+    "en": "Sperner's lemma on a line"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "statement": {
+    "en": "Along points 0 to n labelled by two values, the number of edges whose two ends are labelled differently is odd exactly where the first and last points are labelled differently."
+  },
+  "laws": [
+    {
+      "en": "The parity of the edges k to k + 1, for k < n, whose ends are labelled differently is the parity of the labels at 0 and n together. It is a double count: each edge is read over the points, the two counts are exchanged, and each point's count over the edges is the telescope of the gluing law's cycle.",
+      "declarations": [
+        "Becoming.Equilibria.parity_telescope"
+      ]
+    },
+    {
+      "en": "With the label false at 0 and true at n, the number of edges whose ends are labelled differently is odd.",
+      "declarations": [
+        "Becoming.Equilibria.sperner_one"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom. A labelling of the natural numbers by two values, read on the points 0 to n; the count is a parity over the list of the edges between neighbours."
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Sperner's lemma in two or more dimensions, an odd number of fully labelled cells, and Brouwer's fixed point through it.",
+      "kind": "scope"
+    },
+    {
+      "en": "Labels of more than two values, and where on the line the changing edges lie, beyond the hexagram law that one edge rises from false to true.",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The focused scratch build of row MP's joint overlay audits Becoming.Equilibria, which holds both theorems, at the referenced bytes: every axiom report empty, no warnings. A lister run shows parity_telescope calling Gluing.Cycle.telescope, Gluing.Cycle.value_pair and oddOver_swap by proof term. Two independent reads of the module. The core run is the batch's. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+  },
+  "next_delta": {
+    "en": "Sperner on a triangulated triangle by the same double count over its cells, each door counted by the two cells it bounds."
+  },
+  "correspondence": {
+    "en": "Sperner (1928, Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg 6; locator unverified): a triangulated simplex whose vertices are labelled properly has an odd number of fully labelled cells, one combinatorial route to Brouwer's fixed point and through it to Nash's existence theorem. Here only its first dimension, the discrete form of an intermediate value: along a path the label changes have the parity of its ends."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean",
+  "aliases": [
+    "Sperner's lemma in one dimension"
+  ],
+  "dependencies": [
+    {
+      "id": "gluing-under-parity",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Gluing.Cycle.telescope at each point's indicator label, Gluing.Cycle.value_pair to read a label as a parity over the points, and oddOver_swap to exchange the two counts (parity_telescope)."
+      },
+      "interface": {
+        "output": {
+          "en": "Along the relations k to k + 1, every claim is counted as often as 0 and n together."
+        },
+        "input": {
+          "en": "Each point counted at the edges it ends, for any labelling."
+        },
+        "conditions": {
+          "en": "Points 0 to n; Boolean labels."
+        },
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "hexagrams-on-the-spine",
+      "detail": {
+        "en": "Hexagram.rises_between finds one step at which a two-valued course false at one point and true at a later one rises; here the parity of all such changes."
+      }
+    },
+    {
+      "id": "where-unilateral-improvement-comes-to-rest",
+      "detail": {
+        "en": "The same module: existence of equilibria by finite improvement and by a cycle of best replies, with no fixed point, beside the first dimension of Sperner's route to one."
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean",
+      "role": "proof",
+      "sha256": "829c31793f0e350186838541bd0f5a29af32cdddae4cfeb661933ad30ba319ae",
+      "declarations": [
+        "Becoming.Equilibria.parity_telescope",
+        "Becoming.Equilibria.sperner_one"
+      ]
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-11-30-pieces-from-logic-topology-mathematics-philosophy.md",
+      "role": "provenance",
+      "sha256": "c652ba6ff224ecbb687e3b6a3ba6db70b43c55b7eadf005061ed2c1540163974"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Equilibria",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026. Row MP, lane equilibria, on Ren's \"let's add them all\" of the same day (the provenance reference): the one-dimensional case was built in Becoming.Equilibria from Gluing's telescope, read twice with the module."
+    },
+    {
+      "en": "draft; status set to recorded-checked with the core receipt at landing"
+    },
+    {
+      "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/equilibria/record-draft-sperner-on-a-line.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    }
+  ],
+  "text_versions": []
+}
