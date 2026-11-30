@@ -20,11 +20,12 @@ compatibility ideographs distinct (canon). A stored file is read through the dec
 (source.decoder: raw, html, tei, bilara, sefaria, mediawiki, plain-dehyphen; source.match: exact, ws-even, ws-free).
 Standard library only; check and index read files and write nothing in the repository. AI-written, 29-30 November 2026.
 """
-import argparse, collections, functools, hashlib, html as _html, json, os, re, sqlite3, sys, unicodedata
+import argparse, collections, functools, hashlib, html as _html, json, os, re, sqlite3, sys, tempfile, unicodedata
 import xml.etree.ElementTree as _ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STORE = os.path.join(ROOT, 'theories', 'becoming', 'results', 'wisdom')
+PAGES = os.path.join(STORE, 'pages')
 PASSES = os.path.join(STORE, 'passes')
 REGISTRY = os.path.join(STORE, 'registry.json')
 STANDARDS = os.path.join(ROOT, 'sources', 'standards-2026-11-30')
@@ -962,6 +963,15 @@ def write_pages(out_dir, conn, root=ROOT):
     return len(rows)
 
 
+def pages_behind(conn, pages_dir, root=ROOT):
+    """The page files that differ from what write_pages writes now, or are missing, or are left over."""
+    with tempfile.TemporaryDirectory() as tmp:
+        write_pages(tmp, conn, root)
+        want = {f: _bytes(os.path.join(tmp, f)) for f in os.listdir(tmp)}
+    have = {f: _bytes(os.path.join(pages_dir, f)) for f in os.listdir(pages_dir) if f.endswith('.md')}
+    return sorted(f for f in set(want) | set(have) if want.get(f) != have.get(f))
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] not in ('check', 'pages', 'index'):
@@ -998,6 +1008,13 @@ def main(argv=None):
             print(f'{n} pages written to {a.out}')
         else:
             print(f'index written to {a.db}')
+    elif not a.folders and os.path.isdir(os.path.join(root, os.path.relpath(PAGES, ROOT))):
+        conn = sqlite3.connect(':memory:')       # the committed pages must be what the store writes now
+        index_tables(conn, rows_by, reg, record_ids(root) or set())
+        stale = pages_behind(conn, os.path.join(root, os.path.relpath(PAGES, ROOT)), root)
+        if stale:
+            rep.err(os.path.relpath(PAGES, ROOT), f'{len(stale)} pages are behind the store (e.g. {", ".join(stale[:3])}): '
+                    f'run python3 -B tools/research/wisdom.py pages --out {os.path.relpath(PAGES, ROOT)}')
     allrows = {k: [r for rows in rows_by.values() for r in rows[k]] for k in ('sayings', 'links', 'terms')}
     langs = collections.Counter(d.get('lang') for _, d in allrows['sayings'] if isinstance(d, dict))
     systems = collections.Counter(str(d.get('system', '')).split('/')[0] for _, d in allrows['sayings'] if isinstance(d, dict))
