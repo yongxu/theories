@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 13 | 11 | 6 | 11 | 3 | 6 | 4 | 0 | 5 of 13 |
+| 14 | 12 | 6 | 12 | 3 | 6 | 5 | 0 | 5 of 14 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -85,6 +85,13 @@ An independent line counts sayings that come from one another (translation, comm
 ## Where they diverge from it or read it contrary
 
 ### English (`eng`)
+
+#### ai-alignment/meta-attractor
+
+- <span lang="eng-Latn">shared capability → distributed agency → plural observation, criticism, maintenance and repair</span>  
+  theories/meta-attractor/README.md, The exit, and the constraint; claim 229; open question 23 · crosswalk cx-ma-positive-recursion, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-ma-positive-recursion`, independent line 58
+  - **divergence** (read under the wisdom `w-repair`, of which this law is a case): The positive recursion, as material as the negative. — The loop, its material carriers, and the commons-carrier counterexample to itself; concentration is not capture and related distinctions, as claim 262 states them. The start condition for giving, the premise-conditional case for building shared capacity, and its counterexample: overbuilding that depletes the living basis. Re-read under the defined relations (registry at 2fabada680): Distributed agency, plural criticism and repair are proposed as a path from shared capability back to greater cooperation, a mechanism beyond giving when enough others have given. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The passage calls for building shared capacity and specifies distributed agency, plural criticism and repair as the route by which that capacity should reproduce itself; case changed from thresholds-of-waiting to organizational-formation-from-generative-comparison. Round 4's blind reader (r-ws-second-reader-round-4-2026-11-30), taken: divergence → divergence; law ['organizational-formation-from-generative-comparison'] → ['what-pooled-coupling-reaches']. Its reason: The named record is about every undefeated choice under a strict comparison including a relation, which this causal chain does not speak to; plural observation speaks to what a pool reaches, and against that law the saying adds a causal recursion and, in its sentence, a design direction (it must be as material). (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); round-4 blind reader r-ws-second-reader-round-4-2026-11-30)
+  - relation adopted from the second reader by the link's owner (The named record is about every undefeated choice under a strict comparison including a relation, which this causal chain does not speak to; plural observation speaks to what a pool reaches, and against that law the saying adds a causal recursion and, in its sentence, a design direction (it must be as material).)
 
 #### lineage/theway
 

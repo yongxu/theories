@@ -10,13 +10,20 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 3 | 0 | 1 | 2 | 0 | 1 of 3 |
+| 3 | 3 | 1 | 3 | 0 | 2 | 1 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where the sayings meet it
 
 ### English (`eng`)
+
+#### economics/cooperative-infrastructure
+
+- <span lang="eng-Latn">exponential growth describes a possible regime, not an unlimited or measured trajectory</span>  
+  theories/the-fork-and-cooperative-infrastructure/README.md, The theory in one paragraph; Claims 9 and 53; From productive capacity, second paragraph; In Ren's own words, 2026-02-17 · crosswalk cx-fork-productive-recursion, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-economics-fork-productive-recursion`, independent line 115
+  - **scope** (read under the wisdom `w-reversal`, of which this law is a case): Productive recursion: factories, robots, compounding capacity. — The engineering proposition itself: reinvestment, network closure, rate against wear, its direction toward provision, the unaudited energy, material and land needs (open question 11), and the dated evidence notes in worldbuilding/research. That expansion is paid from somewhere, that past the slack a dependence breaks unseen by a selection rewarding the rise, that others drawing first can end what one optimizer would rebuild, and that a one-step count misranks a consuming course. Re-read under the defined relations (registry at 2fabada680): Growth has to be paid for from inputs, but compounding productive capacity through reinvestment faster than wear remains an engineering possibility beyond the stock balance. Round 4's blind reader (r-ws-second-reader-round-4-2026-11-30), taken: divergence → scope. Its reason: Growth compounding only where inputs keep pace and not unlimited is part of a rise being bounded by inflow and what is drawn from beyond; 'not measured' is about the claim's evidence, not the matter. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); round-4 blind reader r-ws-second-reader-round-4-2026-11-30)
+  - relation adopted from the second reader by the link's owner (Growth compounding only where inputs keep pace and not unlimited is part of a rise being bounded by inflow and what is drawn from beyond; 'not measured' is about the claim's evidence, not the matter.)
 
 #### science/ecology/architecture-for-a-living-earth
 
@@ -28,13 +35,6 @@ An independent line counts sayings that come from one another (translation, comm
 ## Where they diverge from it or read it contrary
 
 ### English (`eng`)
-
-#### economics/cooperative-infrastructure
-
-- <span lang="eng-Latn">exponential growth describes a possible regime, not an unlimited or measured trajectory</span>  
-  theories/the-fork-and-cooperative-infrastructure/README.md, The theory in one paragraph; Claims 9 and 53; From productive capacity, second paragraph; In Ren's own words, 2026-02-17 · crosswalk cx-fork-productive-recursion, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-economics-fork-productive-recursion`, independent line 115
-  - **divergence** (read under the wisdom `w-reversal`, of which this law is a case): Productive recursion: factories, robots, compounding capacity. — The engineering proposition itself: reinvestment, network closure, rate against wear, its direction toward provision, the unaudited energy, material and land needs (open question 11), and the dated evidence notes in worldbuilding/research. That expansion is paid from somewhere, that past the slack a dependence breaks unseen by a selection rewarding the rise, that others drawing first can end what one optimizer would rebuild, and that a one-step count misranks a consuming course. Re-read under the defined relations (registry at 2fabada680): Growth has to be paid for from inputs, but compounding productive capacity through reinvestment faster than wear remains an engineering possibility beyond the stock balance. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - second reader reads it as **scope** (disagree): Growth compounding only where inputs keep pace and not unlimited is part of a rise being bounded by inflow and what is drawn from beyond; 'not measured' is about the claim's evidence, not the matter.
 
 #### economics/wamotopia
 

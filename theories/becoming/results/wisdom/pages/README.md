@@ -11,15 +11,15 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Self-concern through dependence](self-concern-through-dependence.md) | 15 | 4 | 11 | 18 |
 | [What the dynamics leave open of the continuation condition, and what closes it](what-the-dynamics-leave-open.md) | 14 | 5 | 13 | 19 |
 | [Continuation relative to a class](continuation-relative-to-a-class.md) | 14 | 4 | 10 | 18 |
-| [Where a run turns](where-a-run-turns.md) | 13 | 4 | 13 | 17 |
+| [Where a run turns](where-a-run-turns.md) | 13 | 4 | 13 | 18 |
+| [What pooled coupling reaches](what-pooled-coupling-reaches.md) | 12 | 6 | 12 | 14 |
 | [Reviewers count by independent causes, not names](reviewers-count-by-independent-causes.md) | 12 | 3 | 9 | 12 |
 | [A need with a cap](a-need-with-a-cap.md) | 11 | 7 | 10 | 14 |
-| [What pooled coupling reaches](what-pooled-coupling-reaches.md) | 11 | 6 | 11 | 13 |
 | [Two-sided regulation, and regulation that reads late](two-sided-regulation-and-late-reading.md) | 11 | 2 | 10 | 15 |
 | [Mutual giving after a breach](mutual-giving-after-a-breach.md) | 10 | 8 | 10 | 10 |
 | [Where a formation's acts return](where-a-formations-acts-return.md) | 10 | 1 | 7 | 16 |
-| [Stopping at a peak of intake](stopping-at-a-peak-of-intake.md) | 9 | 4 | 8 | 9 |
 | [Copied witnesses change nothing](copied-witnesses-change-nothing.md) | 8 | 4 | 7 | 8 |
+| [Stopping at a peak of intake](stopping-at-a-peak-of-intake.md) | 8 | 4 | 7 | 8 |
 | [When to inquire and when to respond](when-to-inquire-and-when-to-respond.md) | 8 | 4 | 5 | 8 |
 | [Basins of a determined law](basins-of-a-determined-law.md) | 8 | 3 | 7 | 9 |
 | [Supported repair and reformation of a sustaining relation](supported-renewal-recovery.md) | 8 | 1 | 4 | 8 |
@@ -47,7 +47,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [The corpus's candidate theorems of the grammar, tested](candidate-theorems-of-the-corpus.md) | 3 | 3 | 3 | 3 |
 | [Life as a condition of life](life-as-condition-of-life.md) | 3 | 3 | 3 | 4 |
 | [Material-cognitive flow, coupled hold-reading, parametric L1-L3 bridges, and co-regulation](material-cognitive-flow-and-metacognition.md) | 3 | 3 | 3 | 5 |
-| [When success empties its reserve](when-success-spends-its-reserve.md) | 3 | 3 | 3 | 3 |
 | [A pair tolerates only within a window](a-pair-tolerates-only-within-a-window.md) | 3 | 2 | 3 | 3 |
 | [A prediction read by what it predicts](a-prediction-read-by-what-it-predicts.md) | 3 | 2 | 3 | 3 |
 | [Arrow’s theorem for weak orders](arrow-aggregation.md) | 3 | 2 | 3 | 3 |
@@ -80,11 +79,11 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Formed correction edits an existing successor](formed-copying-correction.md) | 2 | 2 | 2 | 2 |
 | [Giving that waits on giving](giving-that-waits-on-giving.md) | 2 | 2 | 2 | 4 |
 | [Exact and lax interventional causal abstraction, composition, and Causal Goodhart](interventional-causal-abstraction-and-goodhart.md) | 2 | 2 | 2 | 2 |
-| [Required organization under a strict comparison with improvement witnesses](organizational-formation-from-generative-comparison.md) | 2 | 2 | 2 | 2 |
 | [Outstanding commitments through handoff](outstanding-commitments-through-handoff.md) | 2 | 2 | 2 | 2 |
 | [Two scopes of the self's presupposition](presupposition-scopes.md) | 2 | 2 | 2 | 2 |
 | [Basic-condition priority](protection-priority-excludes-uniform-aggregation.md) | 2 | 2 | 2 | 3 |
 | [A reserve defers the end](reserve-defers-ending.md) | 2 | 2 | 2 | 2 |
+| [When success empties its reserve](when-success-spends-its-reserve.md) | 2 | 2 | 2 | 2 |
 | [A whole of every part, and a graded whole](a-whole-of-every-part.md) | 2 | 1 | 2 | 2 |
 | [Acquired goal revision enters a pending task](acquired-revision-of-pending-task.md) | 2 | 1 | 2 | 2 |
 | [Causal-cone downstream impossibility, latency dichotomy, and return channels](causal-cone-downstream-impossibility.md) | 2 | 1 | 1 | 2 |
@@ -148,6 +147,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Rule revision and actual generation with open forms](open-form-realization-under-revision.md) | 1 | 1 | 1 | 1 |
 | [Every optimum rebuilds a depleted base](optima-rebuild-a-depleted-base.md) | 1 | 1 | 1 | 1 |
 | [The order of exchanges as the invariant](order-of-exchanges-is-the-invariant.md) | 1 | 1 | 1 | 1 |
+| [Required organization under a strict comparison with improvement witnesses](organizational-formation-from-generative-comparison.md) | 1 | 1 | 1 | 1 |
 | [Polynomial dynamic interfaces, serialized reconfiguration, and coupled laxity](polynomial-dynamic-interfaces-and-coupled-laxity.md) | 1 | 1 | 1 | 1 |
 | [Practical judgment under living significance and the practical commitments](practical-judgment-under-living-significance.md) | 1 | 1 | 1 | 1 |
 | [Precedence and its links](precedence-and-its-links.md) | 1 | 1 | 1 | 1 |

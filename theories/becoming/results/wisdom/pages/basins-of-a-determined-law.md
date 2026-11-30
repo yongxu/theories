@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 8 | 3 | 7 | 0 | 4 | 5 | 0 | 2 of 9 |
+| 8 | 8 | 3 | 7 | 0 | 5 | 4 | 0 | 2 of 9 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -35,6 +35,13 @@ An independent line counts sayings that come from one another (translation, comm
   漢書, 卷二十五下 郊祀志贊, Liu Xiang and his son’s account, 1st–early 2nd century CE; stored, verbatim; saying `s-chinese-hanshu-succession-mother-child`, independent line 379
   - **scope** (read under the wisdom `w-reversal`, of which this law is a case): The Liu account orders the powers by generation from parent to child. — It gives Han fire under a different succession rule from conquest. Relation contrary-reading → scope at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: The phases passing mother to child, ending and beginning again, are a determined law on five states entering one cycle, a case of the basin law. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30)
   - relation adopted from the second reader by the link's owner (The phases passing mother to child, ending and beginning again, are a determined law on five states entering one cycle, a case of the basin law.)
+
+#### chinese/historiography/shiji
+
+- <span lang="lzh-Hant">六歲穰，六歲旱，十二歲一大饑。</span>  
+  史記, 卷一二九 貨殖列傳, 計然 in the Fan Li passage, c. 100 BCE; stored, verbatim; saying `s-chinese-shiji-jiran-harvests`, independent line 343
+  - **scope** (read under the wisdom `w-reversal`, of which this law is a case): Jiran gives definite intervals for harvest, drought and famine. — A cycle in a specified dynamics has a period fixed by its transitions. Re-read under the defined relations (registry at 2fabada680): Six years for plenty or drought and twelve for great famine give an agricultural calendar beyond the existence of a cycle in a finite basin. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Recurrence here takes the form of an agricultural cycle, and the saying assigns definite intervals to abundance, drought and famine; case changed from where-a-run-turns, basins-of-a-determined-law to basins-of-a-determined-law. Round 4's blind reader (r-ws-second-reader-round-4-2026-11-30), taken: divergence → scope. Its reason: Six years of plenty, six of drought and a great famine every twelve is a course in one cycle under a determined law of finitely many configurations, carried without basins, meeting or the entry bound. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); round-4 blind reader r-ws-second-reader-round-4-2026-11-30)
+  - relation adopted from the second reader by the link's owner (Six years of plenty, six of drought and a great famine every twelve is a course in one cycle under a determined law of finitely many configurations, carried without basins, meeting or the entry bound.)
 
 ### Ancient Greek (to 1453) (`grc`)
 
@@ -74,12 +81,3 @@ An independent line counts sayings that come from one another (translation, comm
   theories/relational-self-and-datong/README.md, Claim 13 · crosswalk cx-rsd-datong-basin, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-rsd-datong-basin`, independent line 136
   - **divergence** (read under the wisdom `w-reversal`, of which this law is a case): 大同 as a maintained attractor basin. — A named good basin and capacity to return as what 大同 is. Exact laws of return, and that keeping a course open is not more options. Calling any basin better takes an order someone holds, one meeting C or another. Re-read under the defined relations (registry at 2fabada680): Calling a civilization's capacity to return to the Great Way a maintained good adds both the identity and the worth of the destination beyond recurrence within a basin. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
   - **checked** by a second reader
-
-### Literary Chinese (`lzh`)
-
-#### chinese/historiography/shiji
-
-- <span lang="lzh-Hant">六歲穰，六歲旱，十二歲一大饑。</span>  
-  史記, 卷一二九 貨殖列傳, 計然 in the Fan Li passage, c. 100 BCE; stored, verbatim; saying `s-chinese-shiji-jiran-harvests`, independent line 343
-  - **divergence** (read under the wisdom `w-reversal`, of which this law is a case): Jiran gives definite intervals for harvest, drought and famine. — A cycle in a specified dynamics has a period fixed by its transitions. Re-read under the defined relations (registry at 2fabada680): Six years for plenty or drought and twelve for great famine give an agricultural calendar beyond the existence of a cycle in a finite basin. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Recurrence here takes the form of an agricultural cycle, and the saying assigns definite intervals to abundance, drought and famine; case changed from where-a-run-turns, basins-of-a-determined-law to basins-of-a-determined-law. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - second reader reads it as **scope** (disagree): Six years of plenty, six of drought and a great famine every twelve is a course in one cycle under a determined law of finitely many configurations, carried without basins, meeting or the entry bound.

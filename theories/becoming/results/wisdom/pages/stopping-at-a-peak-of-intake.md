@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 9 | 9 | 4 | 8 | 0 | 2 | 7 | 0 | 4 of 9 |
+| 8 | 8 | 4 | 7 | 0 | 2 | 6 | 0 | 4 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -31,14 +31,6 @@ An independent line counts sayings that come from one another (translation, comm
 ## Where they diverge from it or read it contrary
 
 ### Ancient Greek (to 1453) (`grc`)
-
-#### greek/epicurean
-
-- *the original text is owed*  
-  Epicurus, Principal Doctrines, 29, 4th–3rd century BCE; text owed; saying `s-greek-epicurus-desires`, independent line 484
-  - rendering (eng, R. D. Hicks): <span lang="eng">Of our desires some are natural and necessary</span>
-  - **divergence** (read under the wisdom `w-measure`, of which this law is a case): Epicurus includes desires one need not satisfy. An order that prefers another dose even when the smaller dose gives a better condition is a case of wanting a dispensable increase. — A peak alone cannot make this distinction. Re-read under the defined relations (registry at 2fabada680): With the text absent, Principal Doctrines 29 classifies desires by nature and necessity, adding a criterion for choosing what to satisfy beyond a peak in the return on intake. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The distinction between necessary and unnecessary desires speaks to what must be supplied, but Epicurus also classifies desires by naturalness and vanity, which the need and cap do not decide; case changed from stopping-at-a-peak-of-intake to a-need-with-a-cap. Version 3 re-read: step 1, undefined notion, The three classes distinguish desires by naturalness, necessity and empty opinion, while the stock’s need thresholds and its distinction between drawing and depending do not classify desires; law a-need-with-a-cap → [] Amended step 1: Searched for desire, natural, necessary, empty opinion, need, preference, intake and proxy. In stopping-at-a-peak-of-intake the higher intake above a strict peak is both preferred by an increasing proxy and worse for the condition. This supplies a case for the distinction in Principal Doctrine 29. Epicurus also distinguishes natural desires from those produced by illusory opinion, a distinction the intake order leaves open. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v3 re-read r-wd-v3-2026-11-30 (astra); amended step-1 re-read (astra))
-  - second reader reads it as **no-counterpart** (disagree): Principal Doctrine 29 classifies desires as natural and necessary, natural only, or from empty opinion, a notion no law defines and not the intake, benefit, injury and proxy quantities of the named law; searched desire, want, need, enough, seeking, satiation, proxy (seeking-boundary, a-need-with-a-cap, derived-extent-limits read) and found no law stating it.
 
 #### greek/medicine/hippocratic
 

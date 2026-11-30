@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 3 | 3 | 0 | 0 | 0 | 3 | 1 of 3 |
+| 2 | 2 | 2 | 2 | 0 | 0 | 0 | 2 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -29,12 +29,3 @@ An independent line counts sayings that come from one another (translation, comm
   譚嗣同《仁學》, V4SO005.txt:315, discussing two powers harming each other, 1890s; stored, verbatim; saying `s-chinese-extremes`, independent line 73
   - **contrary-reading** (read under the wisdom `w-reversal`, of which this law is a case): Tan invokes reversal while asking whether both countries could suffer. — The formal turn needs a mechanism and a specified observable. Re-read under the defined relations (registry at 2fabada680): The claim that reaching an extreme must bring reversal adds necessity where the laws identify the step or depletion mechanism that accounts for a turn. Version 2 re-read: step 3 — The universal 必 requires a reversal even though a relation-preserving step can keep a run in the relation indefinitely. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
   - relation adopted from the second reader by the link's owner (物極必反 asserts that whatever reaches its extreme must turn back, while the records show within their premises that a step keeping a relation never turns a run that starts in it and that a turn need not come even where giving falls (they locate where a turn comes from, not that one comes), so the universal 'must' is shown not to follow, though success spending its reserve gives one case where a turn does come.)
-
-### Mandarin Chinese (`cmn`)
-
-#### chinese/proverbial/yijing
-
-- <span lang="cmn-Hans">否极泰来</span>  
-  否极泰来, received idiom, Modern citation beside the 否 and 泰 hexagrams, line 3175, undated idiom, modern citation; stored, verbatim; saying `s-chinese-pi-tai`, independent line 82
-  - **contrary-reading** (read under the wisdom `w-reversal`, of which this law is a case): Reaching the worst must bring prosperity. Read as a claim that drawing must resume after depletion, Reversal.empty_absorbs gives a case against it: initial reserve 5, demand success+1, unit supply and identity release leave reserve and take at zero from step 4. Reversal.funded_turn supplies the first depletion under balanced stocks, rising demand and capped inflow. — The idiom fits the course with replenishment and restart. In Reversal.cycle, after depletion at step n, positive capacity M, positive initial demand, strictly rising demand and the specified reset, refill and restart rules return the system to its initial state at multiples of n+M. Version 3 re-read: possibility and universal claims, The absorbing empty reserve is one proved continuation with no recovery, sufficient against the idiom’s unconditional promise of prosperity. (read by astra (row WD); v3 re-read r-wd-v3-2026-11-30 (astra))
-  - relation adopted from the second reader by the link's owner (The named record's reserve, take and supply quantities are not what 否极泰来 speaks of; against where-a-run-turns its plain reading, that adversity at its extreme always turns, is denied by the proved laws that a step keeping a relation never turns a run and a step keeping order brings runs to rest.)

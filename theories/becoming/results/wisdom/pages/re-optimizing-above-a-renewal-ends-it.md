@@ -10,13 +10,20 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 2 | 4 | 0 | 1 | 2 | 1 | 1 of 4 |
+| 4 | 4 | 2 | 4 | 0 | 2 | 2 | 0 | 1 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where the sayings meet it
 
 ### English (`eng`)
+
+#### ai-alignment/selection-on-cognition
+
+- <span lang="eng-Latn">a reform can bring capture down eventually, but only after the substrate has crossed its functional floor</span>  
+  theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claim 192; Genealogy on the review · crosswalk cx-asc-transition-path, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-transition-path`, independent line 49
+  - **scope** (read under the wisdom `w-ruin-and-time`, of which this law is a case): “Only after the substrate has crossed its functional floor” rules out an on-time reform. With renewal r at or above need, draw k > r until T and a need-preserving rule thereafter, starting at least T(k − r) above need keeps the need met through the switch. — Transition paths as the test of a policy; R_cap and h/ρ in this paper's form; reversal time depending on the lever (a review's numerical sketch). How the support needed grows with the horizon, by a stated recursion, and what the instance leaves unmeasured. Re-read under the defined relations (registry at 2fabada680): A reform arriving after the floor is crossed carries the late-switch side of the rereading law, with nothing further in this possibility claim about the exact headroom an on-time switch needs. Round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), taken: scope → divergence. Its reason: The claim that reform lowers capture only after the substrate has crossed its floor speaks to the law's re-reading in time (a level drawn above renewal before T keeps its need after T only with enough start margin, and gated stays below for good), and the sentence adds a duty (policies must be judged by transition paths) the law does not carry. Crossing first remains possible when the initial margin falls short of what the pre-switch draw consumes. Version 3 re-read: possibility and universal claims, Following round 3's reader under version 3, “only after” makes a prior floor crossing necessary, while a switch with sufficient starting margin preserves the floor throughout. Round 4's blind reader (r-ws-second-reader-round-4-2026-11-30), taken: contrary-reading → scope. Its reason: A reform arriving after the level has crossed its need is the re-reading-in-time case (the need is met throughout exactly where it is met at T), carried only for that timing, not the rest of the law. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); round-3 blind reader r-ws-second-reader-round-3-2026-11-30; v3 re-read r-wd-v3-2026-11-30 (astra); round-4 blind reader r-ws-second-reader-round-4-2026-11-30)
+  - relation adopted from the second reader by the link's owner (A reform arriving after the level has crossed its need is the re-reading-in-time case (the need is met throughout exactly where it is met at T), carried only for that timing, not the rest of the law.)
 
 #### philosophy/selfishness-and-value-frames
 
@@ -28,13 +35,6 @@ An independent line counts sayings that come from one another (translation, comm
 ## Where they diverge from it or read it contrary
 
 ### English (`eng`)
-
-#### ai-alignment/selection-on-cognition
-
-- <span lang="eng-Latn">a reform can bring capture down eventually, but only after the substrate has crossed its functional floor</span>  
-  theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claim 192; Genealogy on the review · crosswalk cx-asc-transition-path, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-ai-alignment-asc-transition-path`, independent line 49
-  - **contrary-reading** (read under the wisdom `w-ruin-and-time`, of which this law is a case): “Only after the substrate has crossed its functional floor” rules out an on-time reform. With renewal r at or above need, draw k > r until T and a need-preserving rule thereafter, starting at least T(k − r) above need keeps the need met through the switch. — Transition paths as the test of a policy; R_cap and h/ρ in this paper's form; reversal time depending on the lever (a review's numerical sketch). How the support needed grows with the horizon, by a stated recursion, and what the instance leaves unmeasured. Re-read under the defined relations (registry at 2fabada680): A reform arriving after the floor is crossed carries the late-switch side of the rereading law, with nothing further in this possibility claim about the exact headroom an on-time switch needs. Round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), taken: scope → divergence. Its reason: The claim that reform lowers capture only after the substrate has crossed its floor speaks to the law's re-reading in time (a level drawn above renewal before T keeps its need after T only with enough start margin, and gated stays below for good), and the sentence adds a duty (policies must be judged by transition paths) the law does not carry. Crossing first remains possible when the initial margin falls short of what the pre-switch draw consumes. Version 3 re-read: possibility and universal claims, Following round 3's reader under version 3, “only after” makes a prior floor crossing necessary, while a switch with sufficient starting margin preserves the floor throughout. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); round-3 blind reader r-ws-second-reader-round-3-2026-11-30; v3 re-read r-wd-v3-2026-11-30 (astra))
-  - second reader reads it as **scope** (disagree): A reform arriving after the level has crossed its need is the re-reading-in-time case (the need is met throughout exactly where it is met at T), carried only for that timing, not the rest of the law.
 
 #### indigenous/citizen-potawatomi/kimmerer
 

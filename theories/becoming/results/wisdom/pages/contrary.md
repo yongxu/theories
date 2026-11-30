@@ -317,30 +317,15 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   - **Note:** The passage tests the transition that would establish a continuum. The theorem derives relative continuation given a conditioning edge and likeness. Extending the challenge to all unfolding is the reader’s proposal.
   - not read by a second reader
 
-## When success empties its reserve
+## Where a run turns
 
-[The law and its premises](../../records/when-success-spends-its-reserve.md); 3 sayings.
+[The law and its premises](../../records/where-a-run-turns.md); 4 sayings.
 
 - <span lang="cmn-Hans">否极泰来</span>  
   chinese/proverbial/yijing; 否极泰来, received idiom, Modern citation beside the 否 and 泰 hexagrams, line 3175; saying `s-chinese-pi-tai`, read under wisdom `w-reversal`
   - **The part the law reads against:** Reaching the worst must bring prosperity. Read as a claim that drawing must resume after depletion, Reversal.empty_absorbs gives a case against it: initial reserve 5, demand success+1, unit supply and identity release leave reserve and take at zero from step 4. Reversal.funded_turn supplies the first depletion under balanced stocks, rising demand and capped inflow.
-  - **Note:** The idiom fits the course with replenishment and restart. In Reversal.cycle, after depletion at step n, positive capacity M, positive initial demand, strictly rising demand and the specified reset, refill and restart rules return the system to its initial state at multiples of n+M. Version 3 re-read: possibility and universal claims, The absorbing empty reserve is one proved continuation with no recovery, sufficient against the idiom’s unconditional promise of prosperity.
+  - **Note:** The idiom fits the course with replenishment and restart. In Reversal.cycle, after depletion at step n, positive capacity M, positive initial demand, strictly rising demand and the specified reset, refill and restart rules return the system to its initial state at multiples of n+M. Version 3 re-read: possibility and universal claims, The absorbing empty reserve is one proved continuation with no recovery, sufficient against the idiom’s unconditional promise of prosperity. Round 4's blind reader (r-ws-second-reader-round-4-2026-11-30), taken: contrary-reading → contrary-reading; law ['when-success-spends-its-reserve'] → ['where-a-run-turns']. Its reason: The named record's reserve, take and supply quantities are not what 否极泰来 speaks of; against where-a-run-turns its plain reading, that adversity at its extreme always turns, is denied by the proved laws that a step keeping a relation never turns a run and a step keeping order brings runs to rest.
   - relation adopted from the second reader by the link's owner (reason in the pass)
-- <span lang="eng-Latn">infinite growth on a finite planet</span>  
-  philosophy/ecological-critique-of-growth; Civilization at the Brink of Collapse, Challenging the Myths That Blind Us, paragraph beginning “Finally”, line 29. The author reports and criticizes this assumption.; saying `s-economics-infinite-growth-finite-planet`, read under wisdom `w-reversal`
-  - **The part the law reads against:** The reported claim allows material take to keep increasing indefinitely. In Reversal.funded_turn both stocks balance, demand increases strictly with success, initial demand b and the first two reserves are positive, and inflow through a positive reserve prefix is at most b. Take is the lesser of demand and reserve plus b, adds to success, and stops at empty reserve. Every such course reaches zero take by r(0)+1. In rises_until_empty the takes 1, 2, 4 and 7 precede zero.
-  - **Note:** The critic reports the belief. At a finite reserve, constant demand and matching supply d with 0 < d ≤ b can sustain unbounded cumulative success at constant take. For ever-increasing take, Reversal.matching_inflow shows how each request can be filled when the cap on inflow is lifted. Version 3 re-read: possibility and universal claims, Indefinitely rising take is impossible on every course satisfying funded_turn, which is stronger than a single course that runs dry.
-  - **checked** by a second reader
-- <span lang="lzh-Hant">物極必反</span>  
-  chinese/reformist/tan-sitong; 譚嗣同《仁學》, V4SO005.txt:315, discussing two powers harming each other; saying `s-chinese-extremes`, read under wisdom `w-reversal`
-  - **The part the law reads against:** Tan invokes reversal while asking whether both countries could suffer.
-  - **Note:** The formal turn needs a mechanism and a specified observable. Re-read under the defined relations (registry at 2fabada680): The claim that reaching an extreme must bring reversal adds necessity where the laws identify the step or depletion mechanism that accounts for a turn. Version 2 re-read: step 3 — The universal 必 requires a reversal even though a relation-preserving step can keep a run in the relation indefinitely.
-  - relation adopted from the second reader by the link's owner (reason in the pass)
-
-## Where a run turns
-
-[The law and its premises](../../records/where-a-run-turns.md); 3 sayings.
-
 - <span lang="cmn-Hans">否极泰来</span>  
   chinese/proverbial/yijing; 否极泰来, received idiom, Modern citation beside the 否 and 泰 hexagrams, line 3175; saying `s-chinese-pi-tai`, read under wisdom `w-reversal`
   - **The part the law reads against:** At the extreme of adversity, prosperity must follow. An update that fixes an adverse state preserves the starting relation at every step.
@@ -402,6 +387,21 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   - **Note:** If the bond were a further independent item, the same question of connection would recur.
   - not read by a second reader
 
+## When success empties its reserve
+
+[The law and its premises](../../records/when-success-spends-its-reserve.md); 2 sayings.
+
+- <span lang="eng-Latn">infinite growth on a finite planet</span>  
+  philosophy/ecological-critique-of-growth; Civilization at the Brink of Collapse, Challenging the Myths That Blind Us, paragraph beginning “Finally”, line 29. The author reports and criticizes this assumption.; saying `s-economics-infinite-growth-finite-planet`, read under wisdom `w-reversal`
+  - **The part the law reads against:** The reported claim allows material take to keep increasing indefinitely. In Reversal.funded_turn both stocks balance, demand increases strictly with success, initial demand b and the first two reserves are positive, and inflow through a positive reserve prefix is at most b. Take is the lesser of demand and reserve plus b, adds to success, and stops at empty reserve. Every such course reaches zero take by r(0)+1. In rises_until_empty the takes 1, 2, 4 and 7 precede zero.
+  - **Note:** The critic reports the belief. At a finite reserve, constant demand and matching supply d with 0 < d ≤ b can sustain unbounded cumulative success at constant take. For ever-increasing take, Reversal.matching_inflow shows how each request can be filled when the cap on inflow is lifted. Version 3 re-read: possibility and universal claims, Indefinitely rising take is impossible on every course satisfying funded_turn, which is stronger than a single course that runs dry.
+  - **checked** by a second reader
+- <span lang="lzh-Hant">物極必反</span>  
+  chinese/reformist/tan-sitong; 譚嗣同《仁學》, V4SO005.txt:315, discussing two powers harming each other; saying `s-chinese-extremes`, read under wisdom `w-reversal`
+  - **The part the law reads against:** Tan invokes reversal while asking whether both countries could suffer.
+  - **Note:** The formal turn needs a mechanism and a specified observable. Re-read under the defined relations (registry at 2fabada680): The claim that reaching an extreme must bring reversal adds necessity where the laws identify the step or depletion mechanism that accounts for a turn. Version 2 re-read: step 3 — The universal 必 requires a reversal even though a relation-preserving step can keep a run in the relation indefinitely.
+  - relation adopted from the second reader by the link's owner (reason in the pass)
+
 ## Best skill under independent copying
 
 [The law and its premises](../../records/best-skill-under-independent-copying.md); 1 saying.
@@ -441,13 +441,3 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
   - **The part the law reads against:** Every breach eventually heals. Consider an independent pair starting from mutual withholding, with positive total round weight B. At g=0 (no pardon), PairForgiveness.zero_pardon_trap and strict_joint give zero weight to renewed mutual giving at every horizon. At q=0 (no clean delivery), zero_clean sends every supported round to mutual withholding.
   - **Note:** Pharaoh greets his estranged brother Abi with the proverb. Healing here means reaching mutual giving again. For g>0 and q>0, miss_return bounds the share missing mutual giving throughout n rounds from any start by ((B−U)/B)^n, with U=(qg)². The bound tends to zero, so nearly all courses reach mutual giving as the horizon grows.
   - **checked** by a second reader
-
-## Re-optimizing above a renewal ends it
-
-[The law and its premises](../../records/re-optimizing-above-a-renewal-ends-it.md); 1 saying.
-
-- <span lang="eng-Latn">a reform can bring capture down eventually, but only after the substrate has crossed its functional floor</span>  
-  ai-alignment/selection-on-cognition; theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claim 192; Genealogy on the review · crosswalk cx-asc-transition-path, quote; saying `s-ai-alignment-asc-transition-path`, read under wisdom `w-ruin-and-time`
-  - **The part the law reads against:** “Only after the substrate has crossed its functional floor” rules out an on-time reform. With renewal r at or above need, draw k > r until T and a need-preserving rule thereafter, starting at least T(k − r) above need keeps the need met through the switch.
-  - **Note:** Transition paths as the test of a policy; R_cap and h/ρ in this paper's form; reversal time depending on the lever (a review's numerical sketch). How the support needed grows with the horizon, by a stated recursion, and what the instance leaves unmeasured. Re-read under the defined relations (registry at 2fabada680): A reform arriving after the floor is crossed carries the late-switch side of the rereading law, with nothing further in this possibility claim about the exact headroom an on-time switch needs. Round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), taken: scope → divergence. Its reason: The claim that reform lowers capture only after the substrate has crossed its floor speaks to the law's re-reading in time (a level drawn above renewal before T keeps its need after T only with enough start margin, and gated stays below for good), and the sentence adds a duty (policies must be judged by transition paths) the law does not carry. Crossing first remains possible when the initial margin falls short of what the pre-switch draw consumes. Version 3 re-read: possibility and universal claims, Following round 3's reader under version 3, “only after” makes a prior floor crossing necessary, while a switch with sufficient starting margin preserves the floor throughout.
-  - second reader reads it as **scope** (disagree)
