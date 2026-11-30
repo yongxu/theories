@@ -16,6 +16,7 @@ the core receipt, so it is a function of those, as the other generated pages are
 counted is a key matched, not a correspondence checked. AI-written (9 November 2026)."""
 import argparse
 import json
+import os
 import posixpath
 import re
 import sqlite3
@@ -296,6 +297,10 @@ def build(conn: sqlite3.Connection, src: dict, full: bool = False) -> None:
         fts += [('correspondence', c['id'], 'reading', _en(c.get('reading'))) for c in data.get('correspondences') or []]
         fts += [('test', t.get('id'), 'gloss', t.get('gloss') or '') for t in src['tests']]
         conn.executemany('INSERT INTO text_fts VALUES (?,?,?,?)', fts)
+        # Row WS's wisdom store: its passes, sayings, links and terms as tables of this one index, so that a query can go
+        # from a saying in any language to the record its link names, that record's declarations and its tests.
+        from tools.research import wisdom
+        wisdom.index_store(conn)
     conn.commit()
 
 
