@@ -37,7 +37,7 @@ The modules' own heads are the full statements; the index entries in `Becoming.l
   - `becoming/README.zh.md` gets no rows: that page is not kept in step with the English and has no row for `UnreadUnderExchange` or the row WD leaves either.
 - **This folder:** the briefs, the frontier reads, one subfolder per row (`REPORT.md`, `SECOND-READ.md`, `FIXES.md`; FW6 has no `FIXES.md` in the folder) and this page.
 
-**Not on the branch:** no records or record drafts (there is no `records/` folder here), no count, no receipt, no chapter edit, no render, no board edit.
+**Record drafts are on the branch** in [`records/`](records/README.md): seven schema-2 drafts, status `open`, receipt hash `TO-BIND-AT-THE-TRAIN-AFTER-THE-CORE-RUN`, written from the corrected statements of the second reads and fixes. Their README lists, per record, the landed records its laws make cases of or extend, and the install steps: install each into `theories/becoming/results/records/` after the core run with status `recorded-checked` and the receipt bound; rebind `DrawnBeyond.lean`'s hash in `what-a-rise-draws-from-beyond` and add `Web.MetOn.short_of_falls` to its declarations; narrow `exit-from-a-margin`'s "a balanced walk recurs" line to the unequal-step case (FW6). **Not on the branch:** no count, no receipt, no chapter edit, no render, no board edit.
 
 ## Checked
 
