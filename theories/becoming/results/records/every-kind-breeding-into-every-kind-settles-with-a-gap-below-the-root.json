@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T09:24:14+00:00",
+  "reviewed_at_utc": "2026-11-30T09:56:13+00:00",
   "statement": {
     "en": "Where a real square matrix has a positive eigenvector v at ρ > 0 and its division by v has every entry at least δ, every complex eigenvalue other than ρ has modulus at most (1 − nδ)ρ, and, where δ > 0, the ratios of its powers to ρ^t v settle at the rate (1 − nδ)^t."
   },
@@ -137,7 +137,7 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Compiled by the pinned toolchain's lean (v4.30.0-rc2, LEAN_PATH from lake env) through the lane queue, against a private olean of Representation.Perron, exit 0 with no output, at the lane's bytes: 45 theorems and 3 definitions, no sorry, axiom or private; #print axioms reports Lean's three standard axioms for each. A statement reader who did not write it read the file after each of its revisions; the last read found it ready. The placed file, at the hash bound here, differs from the lane's bytes by the module note's line of lane wording and the blank line before it; it compiled again from the worktree, after Representation.Perron with its docstring pointer, exit 0 with no output (payload-mathlib.txt in the row's study folder); that run's axiom listing reports Lean's three standard axioms and no other for the placed bytes. The counts above are by declaration keyword in the source, which the placement did not change. The package receipt is bound at landing."
+    "en": "Compiled by lean v4.30.0-rc2 from the worktree at the hash bound here, after Representation.Perron with its docstring pointer: exit 0 with no output, and the axiom listing reports Lean's three standard axioms and no other (payload-mathlib.txt in the row's study folder). 45 theorems and 3 definitions by declaration keyword; no sorry, axiom or private. A statement reader who did not write the file read it after each revision and found the last ready. Bound at landing to the package receipt `20261130T093831.004299Z`."
   },
   "next_delta": {
     "en": "Settling and the line of eigenvectors for a primitive matrix through its positive power; the simple root of the characteristic polynomial through Mathlib's charpoly; the primitivity premise as Mathlib's Matrix.IsPrimitive."
@@ -319,6 +319,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/perron/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, at the integrator's ask): the validation scope shortened to the record check's limit by a plain cut; no claim changed. AI-written."
     }
   ],
   "text_versions": []

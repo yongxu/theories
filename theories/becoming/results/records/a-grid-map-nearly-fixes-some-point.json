@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T09:24:14+00:00",
+  "reviewed_at_utc": "2026-11-30T09:56:13+00:00",
   "statement": {
     "en": "A map of the grid square {0, …, N}² to itself in which one step along an axis changes each coordinate of the image by at most one has a point it moves by at most one in each coordinate; for every N ≥ 1 some such map fixes no point."
   },
@@ -263,7 +263,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "The row's joint scratch build over row MP's tree, of these bytes (payload-scratch-build.json in the row's study folder), ends with no unclean module and empty axiom reports for all 126 declarations of GridFixedPoint, 73 of them theorems, and all 163 of CircleAggregation, 121 of them theorems, among them the 17 moved declarations, 12 of them theorems. The three kernel-evaluated checks were recomputed independently by a script (every far pair across a step near; 384 admissible cells, all flat). Two independent statement reads checked the statements by hand, before the fold and the change to the core's rises_between; a script found the 17 moved statements identical in CircleAggregation to their text in GridFixedPoint before the fold, and every statement staying in GridFixedPoint unchanged. The core run is the batch's."
+    "en": "The row's joint scratch build of these bytes (payload-scratch-build.json in the row's study folder) ends with no unclean module and empty axiom reports for GridFixedPoint (126 declarations, 73 theorems) and CircleAggregation (163 declarations, 121 theorems, 17 declarations moved in). The three kernel-evaluated checks were recomputed by a script. Two independent statement reads preceded the fold and the change to the core's rises_between; a script found the moved and the staying statements unchanged. The core run is the batch's."
   },
   "next_delta": {
     "en": "The cube by induction on its faces, and Sperner on a triangulated triangle by the same winding."
@@ -520,6 +520,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/brouwer/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, at the integrator's ask): the validation scope shortened to the record check's limit by a plain cut; no claim changed. AI-written."
     }
   ],
   "text_versions": []

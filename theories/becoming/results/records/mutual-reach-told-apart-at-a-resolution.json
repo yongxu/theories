@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T09:24:14+00:00",
+  "reviewed_at_utc": "2026-11-30T09:56:13+00:00",
   "statement": {
     "en": "On listed configurations with equality and steps decided, a whole-number reading never rises, falls exactly at steps that cannot be undone and is equal exactly where configurations reach each other; with the scale's order decided, it holds for steps to anything within ε of a law's image, at every ε."
   },
@@ -127,7 +127,7 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "A focused zero-axiom scratch build of Becoming.ConleyResolution over Becoming.ConleySplit and Becoming.Kernel.Enriched, machine-local in row MP2's lane folder (last-build.log): 50 theorems and 60 declarations, nothing unclean, every axiom report empty, no warnings; one docstring word changed after it, and the row's joint scratch build of the placed bytes reports the same figures (payload-scratch-build.json in the row's study folder). Decide checks the three-point witnesses, and exact_at_zero applies the exact laws at the line's ε = 0. An independent statement reader read the module twice and found it ready."
+    "en": "A zero-axiom scratch build of Becoming.ConleyResolution over Becoming.ConleySplit and Becoming.Kernel.Enriched: 50 theorems and 60 declarations, nothing unclean, every axiom report empty, no warnings; the row's joint scratch build of the placed bytes reports the same (payload-scratch-build.json in the row's study folder). Decide checks the three-point witnesses, and exact_at_zero applies the exact laws at the line's ε = 0. An independent statement reader read the module twice and found it ready."
   },
   "next_delta": {
     "en": "Bind the integrated core receipt to the checked source. Then the passage ε → 0 on a compact metric space: the configurations returning at every ε > 0, a reading falling strictly off them and separating their classes, compared with < ε chains."
@@ -250,6 +250,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/conley/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, at the integrator's ask): the validation scope shortened to the record check's limit by a plain cut; no claim changed. AI-written."
     }
   ],
   "text_versions": []

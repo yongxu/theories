@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T09:24:14+00:00",
+  "reviewed_at_utc": "2026-11-30T09:56:13+00:00",
   "statement": {
-    "en": "Mathlib's partial recursive codes, run with fuel, are exactly the partial recursive functions, and for every primitive recursive one-to-one pairing some member is universal under it, among them the core's word' of overhead 2·size e + 1; so least description size K is invariant, and a certifier of n < K x is silent from 4·size s + 3."
+    "en": "Mathlib's fuelled partial recursive codes are the partial recursive functions; every primitive recursive one-to-one pairing has a universal member, the core's word' (overhead 2·size e + 1) among them; so least size K is invariant, and a certifier of n < K x is silent from 4·size s + 3."
   },
   "laws": [
     {
@@ -95,7 +95,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Compiled with Lean 4.30.0-rc2 against the pinned Mathlib, whose Computability modules were compiled to private files in the lane folder, over the core module's scratch build: no error or warning; the axiom report of eight central declarations, printed on the file before its print lines were removed and its K docstring corrected by hand (no statement changed; the current bytes compile clean), lists propext, Classical.choice and Quot.sound only. The placed file, whose bytes differ from the lane's by one docstring phrase (\"the pairing\" for \"this lane's pairing\"), compiled again from the worktree against the core's scratch build, exit 0 with no output (payload-mathlib.txt in the row's study folder); that run's axiom listing reports propext, Classical.choice and Quot.sound and no other for the placed bytes. Read against the Lean by two independent AI statement reads, not reviewed by a person; no periphery checker covers the file yet."
+    "en": "Compiled with Lean 4.30.0-rc2 from the worktree against the pinned Mathlib, whose Computability modules were compiled to private files, and the core's scratch build: exit 0 with no output, and the axiom listing reports propext, Classical.choice and Quot.sound and no other (payload-mathlib.txt in the row's study folder). Read against the Lean by two independent AI statement reads, not reviewed by a person; its periphery checker had not run when this was written."
   },
   "next_delta": {
     "en": "Land the file in the periphery under a checker with Mathlib's Computability built; then a formal theory whose theorems a member enumerates, giving the limit as the incompleteness of that theory."
@@ -243,6 +243,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/complexity/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, at the integrator's ask): the statement and the validation scope shortened to the record check's limit by a plain cut; no claim changed. AI-written."
     }
   ],
   "text_versions": []

@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T09:24:14+00:00",
+  "reviewed_at_utc": "2026-11-30T09:56:13+00:00",
   "statement": {
-    "en": "On the binary tree whose links are kept with natural weight p or dropped with weight q, independently, with 0 < p + q, the share of configurations joining the root to depth n by kept links keeps a positive floor at every depth exactly when q < p; at p = q it lies between 3/(n+3) and 4/(n+4) (in counts, 3·T n ≤ (n+3)·S n and (n+4)·S n ≤ 4·T n)."
+    "en": "On the binary tree whose links are kept with natural weight p or dropped with weight q, independently, with 0 < p + q, the share of configurations joining the root to depth n by kept links keeps a positive floor at every depth exactly when q < p; at p = q it lies between 3/(n+3) and 4/(n+4)."
   },
   "laws": [
     {
@@ -286,6 +286,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30E, row MP2's install step 3): installed from lanes/tree/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T092030.410040Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (train TR-30E, at the integrator's ask): the statement (the bounds in counts stay in the laws) shortened to the record check's limit by a plain cut; no claim changed. AI-written."
     }
   ],
   "text_versions": []
