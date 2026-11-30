@@ -1,6 +1,6 @@
 # Row DT: what the train does with this payload
 
-*AI-written, 30 November 2026. The payload branch is `claude/deeper-themes-20261130`, with main `38c407730` merged in.*
+*AI-written, 30 November 2026. The payload branch is `claude/deeper-themes-20261130`, with main merged in after TR-30N (`38c407730`) and after row QL (`ece5d3b10`).*
 
 **On the branch already:**
 - Eleven core modules under `Becoming/`: `OpeningCarrier`, `RenewalOpening`, `FormedKinds`, `RecordExtension`, `WideningOrder`, `ReadingAge`, `FixedShareReading`, `CensusFirewall`, `ReadingNoise`, `ReadingWindow` and `RuleAndWeighing`. [The page](../THE-DEEPER-THREE.md) says what each proves.
@@ -24,5 +24,5 @@
 **Checked:**
 - The drafts were read once by an independent reader ([READ.md](READ.md)), and every finding was applied ([REPORT.md](REPORT.md)).
 - Before the merge, the scoped record check failed only on stale receipt bindings ([scoped check](scratch/scoped-check.json)).
-- After the merge, the named modules and the root were compiled through the shared queue. The receipt is in the branch's message.
+- After both merges, the queued scratch build compiled the 509-module closure. The 21 modules it named, which are the eleven new ones, the nine edited ones and the root, returned `unclean: []` and empty axiom reports. The eleven new modules hold 136 theorems.
 - No core run, gate, render or full suite was run. Those belong to the train.
