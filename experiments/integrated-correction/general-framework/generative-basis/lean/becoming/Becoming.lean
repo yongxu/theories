@@ -296,6 +296,7 @@ import Becoming.ReadingSchedule
 import Becoming.BandRest
 import Becoming.RegimeMargin
 import Becoming.RunTurns
+import Becoming.LeftOfRenewal
 import Becoming.DrawHistory
 import Becoming.RoomNet
 import Becoming.RoomRuns
@@ -4585,6 +4586,7 @@ tagged instance or application.
   `hi + hi` (`reversing_period_two`, through `BandRest.rests_on_band`); a period-three regime whose
   step neither keeps nor reverses the order (`ThreeCycle`). A leaf; the laws on levels are laws of
   scalar steps, ranking no courses; none new as mathematics.
+* `Becoming.LeftOfRenewal` (L1): what demand leaves of renewal: at most one rest, period two, and under strictly rising demand collapse or an alternation that never rests (`collapses_or_never_settles`); two walls (board item SA).
 * `Becoming.BandRest` (L1, through `Becoming.Lasting`, `Becoming.LastChange` and `Becoming.Optimum`):
   rest on a band. A step that keeps a relation never turns a run that starts in it
   (`keeps_one_way`, R1: the closure law on the region where the step stands in the relation, by

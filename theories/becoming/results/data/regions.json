@@ -5628,6 +5628,11 @@
       "base": "general",
       "note": "where a run turns: the step breaks the order there; reversing steps end at rest or period two; a period-three witness (CY)"
     },
+    "Becoming.LeftOfRenewal": {
+      "region": "map",
+      "base": "general",
+      "note": "what demand leaves of renewal: at most one rest, period two; under strictly rising demand collapse or an alternation that never rests; two walls (SA)"
+    },
     "Becoming.BandRest": {
       "region": "map",
       "base": "general",

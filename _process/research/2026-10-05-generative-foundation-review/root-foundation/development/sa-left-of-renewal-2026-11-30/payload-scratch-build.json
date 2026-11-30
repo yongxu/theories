@@ -1,0 +1,17 @@
+{
+  "tree": "/Users/ren/theories/tmp/sa-alternation-2026-11-30/overlay",
+  "build_dir": "/Users/ren/.cache/becoming-lean/scratch/overlay-ce5d3c684a552e55",
+  "modules": 86,
+  "ran": [],
+  "reused": 87,
+  "unclean": [],
+  "audits": {
+    "Becoming.LeftOfRenewal": {
+      "theorems": 41,
+      "declarations": 56,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {},
+  "scratch_folders_removed": 0
+}
