@@ -377,8 +377,11 @@ class Drawing(unittest.TestCase):
         for new in ('The three boxes are what ranking results take as hypotheses',
                     'drawn as hypotheses and not as premises of the ethics',
                     'self-concern, a property of an order over courses; and C (`Comparison`), a requirement on an order.',
-                    'No law in the account evaluates: there is no should beyond becoming and no good and evil set over it; '
-                    'right and wrong form within it, in people and AI, and its ethics emerges from continuation',
+                    'In the account, every evaluation is with respect to something that formed: there is no should beyond becoming and no '
+                    'good and evil set over it; right and wrong form within it, in people and AI; how what an evaluation answers to is '
+                    'built and what relations it opens and closes belong to the map, when it is legitimate for what it is for belongs '
+                    'there too and is open, and the represented dynamics alone fix no significance',
+                    '([07 §1](../chapters/07-SIGNIFICANCE.md#with-respect-to)); and its ethics emerges from continuation',
                     '([07 §4](../chapters/07-SIGNIFICANCE.md#scope-and-order) says how, how far that has been seen, and what is open)',
                     'is counting the losses that never come back to whoever causes them',
                     '([T8](../chapters/07-SIGNIFICANCE.md#t8))'):
@@ -388,7 +391,9 @@ class Drawing(unittest.TestCase):
             self.assertNotIn(chain, how)
         page = spine.zh_page(graph())
         for new in ('画作假设，不画作伦理的前提', '自我关切，随自身延续而递增的次序；C（`Comparison`），对次序的一项要求。',
-                    '本论中没有一条律作评价：生灭变化之外没有应当，也没有凌驾其上的善与恶；是非在其中形成，形成于人与 AI 之中；伦理从延续中生出',
+                    '依本论，每一个评价都相对于某个已形成之物：生灭变化之外没有应当，也没有凌驾其上的善与恶；是非在其中形成，形成于人与 AI 之中；'
+                    '评价所相对之物怎样构成、开启和关闭哪些关系，都在图上；就其所服务的目的而言何时正当，也在图上，尚未解决',
+                    '（[07 §1](../chapters/07-SIGNIFICANCE.md#with-respect-to)）；伦理从延续中生出',
                     '（怎样生出、看到了多远、还有什么未解，见 [07 §4](../chapters/07-SIGNIFICANCE.md#scope-and-order)）',
                     '是把那些永远不会回到造成者身上的损失也算进来', '（[T8](../chapters/07-SIGNIFICANCE.md#t8)）'):
             self.assertIn(new, page)
