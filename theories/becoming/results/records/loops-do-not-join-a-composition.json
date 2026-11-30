@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T17:30:00+00:00",
+  "reviewed_at_utc": "2026-11-30T22:23:37+00:00",
   "statement": {
     "en": "Two pairs meet the capacity premises with disjoint feeding closures. A closed list's members sharing a need have a common feeder; chains of shared needs join them read either way. Read forward, linked members all giving suffices, feeding and fed by another is needed; totals and needs do not decide.",
     "zh": "两对形成可满足容量形式的前提，而供给闭包互不相交。共享需要的闭合列表成员有一个共同供给者；共享需要之链使其在双向读法下相连。顺向读法下，相连成员都给予为充分；每个成员供给并受供给于另一成员为必要；总量与共享需要不能判定。"
@@ -159,8 +159,8 @@
     "zh": "暂存构建已编译 Becoming.GrammarLaws 与 Becoming.WhatLasts（157 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。EV26 与 EV27 工作的独立审读已采纳；EV28 的两次审读已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
-    "en": "Joining read forward in time; how wholes are founded by several parts, and how parts first come to live as one.",
-    "zh": "时间中的顺向相连；整体如何由多个部分建立，部分如何最初共生为一。"
+    "en": "Wanted. Necessary renewer conditions under lasting, sharp late loop windows and eventual reach without a uniform delay bound.",
+    "zh": "待求。持续所需的更新者条件、晚期成环的最紧窗宽，以及没有统一延迟上界时的最终可达性。"
   },
   "correspondence": {
     "en": "To read the theorem on a community or an economy, a reader must recognise closure under feeding, balance, and which members consume which conditions. Then, as a reading, parts that each renew themselves can persist side by side without joining, while parts that draw on one store beyond what it holds are fed by a common source. Parts every two of which share a need may or may not sustain one another all round: which turns on who gives, which their totals and needs do not show. Against the reading: members recognised as sharing a consumed condition beyond its stock with no common giver would show a premise misrecognised.",
@@ -209,6 +209,20 @@
       "detail": {
         "en": "Loops in time, which do not join a composition into one.",
         "zh": "时间之环，它们不使组合合一。"
+      }
+    },
+    {
+      "id": "joining-read-forward-in-time",
+      "detail": {
+        "en": "How long feeding takes to join a finite composition",
+        "zh": "有限组合中的供给要多久才能使全体相连"
+      }
+    },
+    {
+      "id": "separately-renewing-parts-come-to-live-as-one",
+      "detail": {
+        "en": "When separately renewing parts come to live as one",
+        "zh": "原本各自更新的部分何时共同生活"
       }
     }
   ],
@@ -316,6 +330,10 @@
     {
       "en": "30 November 2026. At Ren's word \"please, push to the end, find the full theory\", row EV28 answered EV27's question on joining read forward, near-definitionally: one giver per link suffices, such a link being a feeding, and where members give only to conditions they require such chains are exactly it; shared needs are not necessary, gifts joining without any.",
       "zh": "2026年11月30日，依 Ren \"please, push to the end, find the full theory\" 之言，EV28 近乎依定义地回答了 EV27 关于顺向相连的问题：每个连结有一个给予者即足够，因此类连结即是供给；成员只给予所需条件时此类链恰即相连；共享需要并非必要，馈赠可无需共享需要而相连。"
+    },
+    {
+      "en": "1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.",
+      "zh": "2026年12月1日，EV29 接入后续结果，并更新尚待解决的问题。"
     }
   ]
 }

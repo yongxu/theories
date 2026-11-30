@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T22:23:37+00:00",
   "statement": {
     "en": "Where each unit kept gives b to every other member of the keeper's group and takes c from the keeper, in groups of m members, the whole selects for keeping exactly where b + c times the whole's spread falls short of m b times the spread among groups: Hamilton's rule, with the assortment that share.",
     "zh": "每保留一单位给保留者之组每个其他成员 b、从保留者取走 c 时，在 m 个成员的等大之组中，整体恰在 b + c 乘整体离散小于 m b 乘组间离散时选择保留：即以该份额为同类聚合的 Hamilton 规则。"
@@ -101,8 +101,8 @@
   ],
   "does_not_show": [
     {
-      "en": "Returns with synergy (depending on the product of own and groupmates' amounts) are not stated, nor which sharing actual groups have: a member gaining for every unit its group holds, or a share of what is given divided, is a premise, and other readings of the group are stated only through the general law.",
-      "zh": "有协同的回报（依赖自身与组员之量的乘积）未陈述；实有之组如何共享亦未陈述：成员为其组所持之每单位而得，或所予者之均分，皆为前提，组之其他读数仅经一般之律陈述。",
+      "en": "The additive rule takes the sharing rule as a premise. `GroupReturns.rises_iff_synergy` treats equal sizes, a quadratic shared base and a private rate linear in the whole group's holding, including the keeper.",
+      "zh": "加性判据以分配规则为前提。`GroupReturns.rises_iff_synergy` 处理等大组，公共基础回报是组总量的二次式，个人回报率为其一次式；组总量包括持守者自己。",
       "kind": "scope"
     },
     {
@@ -145,8 +145,8 @@
     "zh": "Lean 4.29.1 合并检查器实查（回执 20261022T122330.896153Z；有所自留之形式与由之导出之所返，回执 20261103T102739.294112Z；各组大小任意者，回执 20261103T203838.375122Z）：Becoming.SelectionLevels 每一声明之公理报告皆空；检查器核验核心之纯。各于一会话中构建与审读，各组大小任意之重述经作者以外之一 AI 读者审读；未经人之独立审查。"
   },
   "next_delta": {
-    "en": "Returns with synergy; how assortment changes over generations; an independent review.",
-    "zh": "有协同的回报；聚合在世代中如何变化；独立审查。"
+    "en": "Wanted. Synergy from other members alone at general amounts, assortment as group sizes diverge, and an independent review.",
+    "zh": "待求。一般读数下仅由其他成员产生的协同，组大小分化时的聚集程度，以及独立审读。"
   },
   "correspondence": {
     "en": "Hamilton (1964) for kin and Hamilton (1975) reading the Price equation's among-group share through relatedness within groups; the equivalence of multilevel and inclusive-fitness accounts for additive returns (Queller 1992; Okasha 2006). Here in counts, nothing subtracted and no regression coefficient formed. Readings: the verdict turns on how the groups whose members give to each other are founded.",
@@ -268,6 +268,13 @@
       "detail": {
         "en": "The form the verdict at unequal sizes does not go through, beside the form it goes through.",
         "zh": "大小不等时判定所不经之形，与其所经之形并列。"
+      }
+    },
+    {
+      "id": "group-selection-under-synergy-mixing-and-inexact-transmission",
+      "detail": {
+        "en": "Group selection under mixing, synergy and inexact transmission",
+        "zh": "混合、协同及传递有偏差时的群组选择"
       }
     }
   ],
@@ -430,7 +437,7 @@
     {
       "path": "theories/becoming/history/THE-THEORY-OF-EVOLUTION.md",
       "role": "statement",
-      "sha256": "952109cef534744b1d75f28e85eb30e5632f3a380ea3b051874aea2767735708"
+      "sha256": "85c34547ff3e822bb1bd7a098e98bd73d42db50b658e8a42439314e7e5c64004"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aj8-selection-one-law/NOTE.md",
@@ -534,6 +541,10 @@
     {
       "en": "9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.",
       "zh": "2026年11月9日，工作板条目 WB：据 Ren 11 月 8–9 日之言重述伦理之框架：两个前提称为排序之果所用之两种读法，排序为排序者所持，不求外来之根据；主张、假设与 Lean 皆不变。"
+    },
+    {
+      "en": "1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.",
+      "zh": "2026年12月1日，EV29 接入后续结果，并更新尚待解决的问题。"
     }
   ]
 }

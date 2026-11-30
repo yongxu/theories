@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T22:23:37+00:00",
   "statement": {
     "en": "Replacing one of M + 1 at a time, up with weight a and down with b, after (M + 1) m steps the fixing share is at most a potential's ratio and at least it less (1 − (a/(a + b))^(M + 1))^m, so for positive a tends to it: the starting share where a = b, above it from every mixed start where b < a.",
     "zh": "M + 1 个成员中一次替换一个、上升权重 a、下降 b 时，(M + 1) m 步后固定份额至多为势之比，至少为它减 (1 − (a/(a + b))^(M + 1))^m，故 a 为正时趋于此比：a = b 时为起始份额，b < a 时自每个混合起点高于它。"
@@ -144,8 +144,8 @@
   ],
   "does_not_show": [
     {
-      "en": "Selection in sampled generations (Wright-Fisher with selection), where the fixation share has no closed count.",
-      "zh": "多代抽样中的选择（有选择的 Wright-Fisher），其固定份额没有封闭的计数。",
+      "en": "Replacement here is one member at a time. The fresh-cohort comparison now has finite bounds and an exact size-two case from a mixed pair.",
+      "zh": "本条每次只更换一个成员。整代重抽的情形已有有限代界限，两类各一个时有精确公式。",
       "kind": "scope"
     },
     {
@@ -181,8 +181,8 @@
     "zh": "Lean 4.29.1 合并检查器实查（回执 20261022T145016.701975Z，及权读自计数与由之导出之常权情形，回执 20261103T102739.294112Z）：Becoming.Drift 每一声明之公理报告皆空；检查器核验核心之纯。各于一会话中构建与审读，无另一审者；未经人之独立审查。"
   },
   "next_delta": {
-    "en": "Selection in sampled generations; mutation with drift; the time to fixation; an independent review.",
-    "zh": "抽样世代中之选择；带漂变之突变；至固定之时；独立审查。"
+    "en": "Wanted. Exact fixation in larger freshly sampled cohorts, the time to fixation and an independent review.",
+    "zh": "待求。较大种群整代重抽时固定份额的精确式，固定时间，以及独立审读。"
   },
   "correspondence": {
     "en": "The Moran process with selection (Moran 1958): fixation probability (1 - (b/a)^i) / (1 - (b/a)^N), here the potential's ratio with denominators cleared, by the harmonic-function argument for birth-death chains. Readings: selection bends the potential the histories keep.",
@@ -241,6 +241,13 @@
       "detail": {
         "en": "A rule read at each count drawn one member at a time: the stag hunt of drawn shaping on this chain.",
         "zh": "于每一计数处读之规则逐一而抽：抽取塑规之猎鹿局于此链上。"
+      }
+    },
+    {
+      "id": "selection-and-mutation-in-sampled-generations",
+      "detail": {
+        "en": "Selection and mutation in sampled generations",
+        "zh": "逐代抽样时的选择与突变"
       }
     }
   ],
@@ -395,7 +402,7 @@
     {
       "path": "theories/becoming/history/THE-THEORY-OF-EVOLUTION.md",
       "role": "statement",
-      "sha256": "952109cef534744b1d75f28e85eb30e5632f3a380ea3b051874aea2767735708"
+      "sha256": "85c34547ff3e822bb1bd7a098e98bd73d42db50b658e8a42439314e7e5c64004"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/aj8-selection-one-law/NOTE.md",
@@ -457,6 +464,10 @@
     {
       "en": "9 November 2026, board item WB: the ethics' framing re-said on Ren's words of 8–9 November 2026 (sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md): the two premises named as the readings the ranking results use, a ranking held by whoever ranks, no warrant from outside sought; no change to the claim, its hypotheses or its Lean.",
       "zh": "2026年11月9日，工作板条目 WB：据 Ren 11 月 8–9 日之言重述伦理之框架：两个前提称为排序之果所用之两种读法，排序为排序者所持，不求外来之根据；主张、假设与 Lean 皆不变。"
+    },
+    {
+      "en": "1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.",
+      "zh": "2026年12月1日，EV29 接入后续结果，并更新尚待解决的问题。"
     }
   ]
 }

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
+  "reviewed_at_utc": "2026-11-30T22:23:37+00:00",
   "statement": {
     "en": "Under balance on the lineages, offspring standing at m or more, parents at most m and exact transmission, a total rises by at most what flows into carrying lineages over m, and a cap on each parent's lineage inflow caps its growth at a power of the cap; a bound by the whole's inflow is false.",
     "zh": "平衡于谱系、后代所立不少于 m、亲代至多 m、传递确切时，一量之总所升不过流入携带者谱系者除以 m；流入每亲谱系者有上限，则其增长不过此上限之幂；以整体之流入为界则不成立。"
@@ -421,8 +421,8 @@
       "kind": "scope"
     },
     {
-      "en": "The carriers' joint law for an amount above one, how long exact transmission of offspring number with growth can last within a bounded inflow, drift and mutation.",
-      "zh": "量大于一时携带者之共同之律、于有界之流入内后代数之确切传递连同增长能持续多久、漂变与突变。",
+      "en": "The layered joint-inflow inequality, carrier caps and sufficient lowering deadline are in the lineage-and-source result. Applying the bounds to stochastic transmission requires additional premises.",
+      "zh": "分层的联合流入界、携带者上限及后代数必有降低的充分期限见世系与来源的结果。若应用于随机传递，还须另加前提。",
       "kind": "scope"
     },
     {
@@ -494,8 +494,8 @@
     "zh": "Lean 4.29.1 合并检查器实查（回执 20261025T174631.939884Z）：Becoming.SelectionPace，224 项声明，公理报告皆空，本记录全引。于一会话中由 AI 代理构建；另一 AI 代理作独立只读审查（1 项错误、3 项过度陈述、9 项不精确、7 项建议）并复查修订（1 项过度陈述、3 项不精确、1 项建议），所见皆采，末一建议列为后续，见研究第 416 节。"
   },
   "next_delta": {
-    "en": "The carriers' joint law for an amount above one, in layers; the cap laws asked of the carriers alone; the least standing tied to need beyond one lemma; how long exact transmission of offspring number with growth can last within a bounded inflow; a balanced-on form of Entropy's stock law; a frozen test of the whole-level form; review by a person.",
-    "zh": "量大于一时携带者之共同之律，分层为之；上限之诸律只问携带者；最少所立与所需之关联，不止一引理；有界流入内后代数之确切传递连同增长能持续多久；Entropy 存量律之平衡于族之形式；整体层面形式之冻结检验；人之审查。"
+    "en": "Wanted. The least lowering deadline, least standing tied to need beyond the existing lemma, a frozen test of the whole-level form, and review by a person.",
+    "zh": "待求。后代数必有降低的最早期限，更一般地将最低水平与需要联系起来，整体层面形式的冻结检验，以及人工审读。"
   },
   "correspondence": {
     "en": "Malthus (1798), the main neighbour: reproduction limited by what sustains it, read on the lineages carrying an amount. Price (1970, Nature 227) and Fisher (1930) state identities that admit every pace; the flow bounds them. number_unfed_uniform is density regulation of heritable variance in fitness in counts, Fisher's deterioration of the environment as Price (1972, Annals of Human Genetics 36) read it. response_sq_within_inflow is the bound of Crow (1958, Human Biology 30) and Arnold and Wade (1984, Evolution 38), the standardized selection differential at most the root of the opportunity for selection, Cauchy-Schwarz in counts, with the opportunity bounded by the next generation's inflow. Haldane (1957, Journal of Genetics 55) counted selective deaths; Nei (1971, Genetics 68) and Felsenstein (1971, American Naturalist 105) restated his limit from a reproductive excess, substitutions at least ln(1/p₀)/ln k generations apart; whole_within_power bounds the steps one substitution takes from p₀ under a cap on each parent, the form behind that limit, in counts, and not the spacing of successive substitutions. Wallace (1975, Evolution 29): Displacement is the setting of soft selection, a reading. Smith and Fretwell (1974, American Naturalist 108): parent_within_inflow is their model's premise. The readings are the AI's (D45), in development/ue5-pace-of-selection/NOTE.md, with the review in REVIEW-UE5.md.",
@@ -572,6 +572,13 @@
       "detail": {
         "en": "Entropy's module, whose stock law born_within_inflow re-derives on a list balanced on.",
         "zh": "Entropy 之模块，born_within_inflow 于所平衡之列上重导其存量律。"
+      }
+    },
+    {
+      "id": "a-lineage-open-to-inflow",
+      "detail": {
+        "en": "What a lasting lineage draws and returns",
+        "zh": "世系延续时从何处取用，又向来源归还多少"
       }
     }
   ],
@@ -892,6 +899,10 @@
     },
     {
       "en": "Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence)."
+    },
+    {
+      "en": "1 December 2026. EV29 links the new results and narrows the next question to the cases listed above.",
+      "zh": "2026年12月1日，EV29 接入后续结果，并更新尚待解决的问题。"
     }
   ]
 }
