@@ -1,0 +1,63 @@
+{"name": "Becoming.KeptAllAlong.append_assoc_bool", "uses": []}
+{"name": "Becoming.KeptAllAlong.block", "uses": ["Becoming.KeptAllAlong.pow_succ_mul", "Becoming.KeptAllAlong.split_le", "Becoming.KeptAllAlong.step_le"]}
+{"name": "Becoming.KeptAllAlong.decide_succ_le", "uses": []}
+{"name": "Becoming.KeptAllAlong.floor_left", "uses": ["Becoming.Naturals.add_congr", "Becoming.Naturals.mul_mul_mul_comm", "Becoming.Naturals.mul_right_comm", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.KeptAllAlong.floor_right", "uses": ["Becoming.Naturals.add_congr", "Becoming.Naturals.mul_mul_mul_comm", "Becoming.Naturals.mul_right_comm", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.KeptAllAlong.keepFrom_floor", "uses": ["Becoming.KeptAllAlong.floor_left", "Becoming.KeptAllAlong.floor_right", "Becoming.KeptAllAlong.keepFrom_step", "Becoming.KeptAllAlong.keepFrom_zero"]}
+{"name": "Becoming.KeptAllAlong.keepFrom_later", "uses": ["Becoming.KeptAllAlong.keepFrom_succ_le", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.KeptAllAlong.keepFrom_le", "uses": ["Becoming.KeptAllAlong.keepFrom_step", "Becoming.KeptAllAlong.keepFrom_zero", "Becoming.KeptAllAlong.split_le"]}
+{"name": "Becoming.KeptAllAlong.keepFrom_step", "uses": []}
+{"name": "Becoming.KeptAllAlong.keepFrom_succ_le", "uses": ["Becoming.KeptAllAlong.keepFrom_le", "Becoming.KeptAllAlong.keepFrom_step", "Becoming.KeptAllAlong.keepFrom_zero", "Becoming.KeptAllAlong.split_le", "Becoming.mul_turn"]}
+{"name": "Becoming.KeptAllAlong.keepFrom_vanishes", "uses": ["Becoming.KeptAllAlong.keepFrom_later", "Becoming.KeptAllAlong.keep_split", "Becoming.KeptAllAlong.reach_bound", "Becoming.KeptAllAlong.stay_decay", "Becoming.Loops.pow_mul_nat", "Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.Naturals.mul_right_comm", "Becoming.Naturals.pow_add", "Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.two_mul", "Becoming.ReadInTime.powers_eq_pow", "Becoming.le_dest", "Becoming.mul_assoc_nat", "Becoming.mul_turn", "Becoming.powers_outgrow"]}
+{"name": "Becoming.KeptAllAlong.keepFrom_zero", "uses": []}
+{"name": "Becoming.KeptAllAlong.keepMass_eq", "uses": ["Becoming.KeptAllAlong.keepFrom_step", "Becoming.KeptAllAlong.keepFrom_zero", "Becoming.KeptAllAlong.keptWeight_snoc_false", "Becoming.KeptAllAlong.keptWeight_snoc_true_succ", "Becoming.KeptAllAlong.keptWeight_snoc_true_zero", "Becoming.KeptAllAlong.total_courses_first", "Becoming.Typicality.total_add", "Becoming.Typicality.total_congr", "Becoming.Typicality.total_mul"]}
+{"name": "Becoming.KeptAllAlong.keep_split", "uses": ["Becoming.KeptAllAlong.keepFrom_le", "Becoming.KeptAllAlong.keepFrom_step", "Becoming.KeptAllAlong.keepFrom_zero"]}
+{"name": "Becoming.KeptAllAlong.keeping_never_certain", "uses": ["Becoming.KeptAllAlong.block", "Becoming.KeptAllAlong.keepFrom_le", "Becoming.KeptAllAlong.keepFrom_step", "Becoming.KeptAllAlong.keepFrom_zero", "Becoming.KeptAllAlong.keepMass_eq", "Becoming.Naturals.pow_add", "Becoming.exists_add_of_le"]}
+{"name": "Becoming.KeptAllAlong.keptWeight_snoc_false", "uses": ["Becoming.KeptAllAlong.kept_snoc_false", "Becoming.KeptAllAlong.weight_snoc_false"]}
+{"name": "Becoming.KeptAllAlong.keptWeight_snoc_true_succ", "uses": ["Becoming.KeptAllAlong.kept_snoc_true_succ", "Becoming.KeptAllAlong.weight_snoc_true"]}
+{"name": "Becoming.KeptAllAlong.keptWeight_snoc_true_zero", "uses": ["Becoming.KeptAllAlong.kept_snoc_true_zero"]}
+{"name": "Becoming.KeptAllAlong.kept_bounded_iff", "uses": ["Becoming.KeptAllAlong.kept_floor_above", "Becoming.KeptAllAlong.lost_at_or_below_cutoff"]}
+{"name": "Becoming.KeptAllAlong.kept_by_cohort_size", "uses": ["Becoming.KeptAllAlong.kept_floor_above", "Becoming.KeptAllAlong.learner_kept_mass", "Becoming.KeptAllAlong.lost_at_or_below_cutoff", "Becoming.PassingOn.first_rising_size", "Becoming.PassingOn.handoff_bias", "Becoming.PassingOn.handoff_total"]}
+{"name": "Becoming.KeptAllAlong.kept_floor", "uses": ["Becoming.KeptAllAlong.keepFrom_floor", "Becoming.KeptAllAlong.keepMass_eq"]}
+{"name": "Becoming.KeptAllAlong.kept_floor_above", "uses": ["Becoming.FreeEnergyCounting.pow_succ_lt_pow_succ", "Becoming.KeptAllAlong.kept_floor", "Becoming.Naturals.le_of_add_le_add_left", "Becoming.add_mul_split"]}
+{"name": "Becoming.KeptAllAlong.kept_head", "uses": ["Becoming.ListTests.and_left"]}
+{"name": "Becoming.KeptAllAlong.kept_iff_not_falls", "uses": ["Becoming.KeptAllAlong.ones_map_not", "Becoming.KeptAllAlong.zeros_map_not"]}
+{"name": "Becoming.KeptAllAlong.kept_le_ended", "uses": ["Becoming.KeptAllAlong.kept_head", "Becoming.Typicality.total_le"]}
+{"name": "Becoming.KeptAllAlong.kept_share_floor", "uses": ["Becoming.KeptAllAlong.kept_floor", "Becoming.Naturals.sub_add_cancel", "Becoming.add_mul_split", "Becoming.le_of_add_le_add_right", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.KeptAllAlong.kept_snoc_false", "uses": ["Becoming.KeptAllAlong.ones_snoc_false", "Becoming.KeptAllAlong.zeros_snoc_false"]}
+{"name": "Becoming.KeptAllAlong.kept_snoc_true_succ", "uses": ["Becoming.KeptAllAlong.decide_succ_le", "Becoming.KeptAllAlong.ones_snoc_true", "Becoming.KeptAllAlong.zeros_snoc_true"]}
+{"name": "Becoming.KeptAllAlong.kept_snoc_true_zero", "uses": []}
+{"name": "Becoming.KeptAllAlong.kept_unit_floor", "uses": ["Becoming.ConditionalWeights.fallsWithin_bound", "Becoming.ConditionalWeights.mass_eq_total", "Becoming.KeptAllAlong.kept_iff_not_falls", "Becoming.KeptAllAlong.total_map_not", "Becoming.KeptAllAlong.weight_unit", "Becoming.Typicality.total_add", "Becoming.Typicality.total_congr", "Becoming.Typicality.total_weight"]}
+{"name": "Becoming.KeptAllAlong.learner_keeping_never_certain", "uses": ["Becoming.KeptAllAlong.keeping_never_certain", "Becoming.KeptAllAlong.learner_kept_mass", "Becoming.PassingOn.handoff_total"]}
+{"name": "Becoming.KeptAllAlong.learner_kept_floor", "uses": ["Becoming.KeptAllAlong.kept_share_floor", "Becoming.KeptAllAlong.learner_kept_mass", "Becoming.PassingOn.handoff_total"]}
+{"name": "Becoming.KeptAllAlong.learner_kept_mass", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.mass_map", "Becoming.ConditionalWeights.whole_courses", "Becoming.ConditionalWeights.whole_typical", "Becoming.KeptAllAlong.total_reverse", "Becoming.ListTests.append_nil", "Becoming.PassingOn.learner_course_total", "Becoming.Typicality.total_congr", "Becoming.total_congr"]}
+{"name": "Becoming.KeptAllAlong.lost_at_or_below_cutoff", "uses": ["Becoming.KeptAllAlong.keepFrom_vanishes", "Becoming.KeptAllAlong.keepMass_eq"]}
+{"name": "Becoming.KeptAllAlong.lost_by_endpoint", "uses": ["Becoming.KeptAllAlong.kept_le_ended", "Becoming.PassingOn.lost_generation_courses"]}
+{"name": "Becoming.KeptAllAlong.no_weight_wall", "uses": []}
+{"name": "Becoming.KeptAllAlong.ones_map_not", "uses": []}
+{"name": "Becoming.KeptAllAlong.ones_snoc_false", "uses": []}
+{"name": "Becoming.KeptAllAlong.ones_snoc_true", "uses": []}
+{"name": "Becoming.KeptAllAlong.pow_succ_mul", "uses": ["Becoming.mul_assoc_nat"]}
+{"name": "Becoming.KeptAllAlong.reach_arith", "uses": ["Becoming.Naturals.add_congr", "Becoming.add_mul_split", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.KeptAllAlong.reach_bound", "uses": ["Becoming.KeptAllAlong.reach_arith", "Becoming.mul_turn"]}
+{"name": "Becoming.KeptAllAlong.reverseAux_append", "uses": ["Becoming.KeptAllAlong.append_assoc_bool"]}
+{"name": "Becoming.KeptAllAlong.reverse_cons_bool", "uses": ["Becoming.KeptAllAlong.reverseAux_append"]}
+{"name": "Becoming.KeptAllAlong.rising_keeps_wall", "uses": ["Becoming.KeptAllAlong.kept_floor", "Becoming.Naturals.two_mul", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.KeptAllAlong.split_le", "uses": ["Becoming.add_mul_split"]}
+{"name": "Becoming.KeptAllAlong.stay_above", "uses": ["Becoming.KeptAllAlong.stay_step", "Becoming.KeptAllAlong.stay_zero"]}
+{"name": "Becoming.KeptAllAlong.stay_decay", "uses": ["Becoming.KeptAllAlong.block", "Becoming.KeptAllAlong.stay_above", "Becoming.KeptAllAlong.stay_start_le", "Becoming.KeptAllAlong.stay_step_le", "Becoming.KeptAllAlong.stay_zero", "Becoming.add_mul_split", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.KeptAllAlong.stay_start_le", "uses": []}
+{"name": "Becoming.KeptAllAlong.stay_step", "uses": []}
+{"name": "Becoming.KeptAllAlong.stay_step_le", "uses": ["Becoming.KeptAllAlong.stay_step"]}
+{"name": "Becoming.KeptAllAlong.stay_zero", "uses": []}
+{"name": "Becoming.KeptAllAlong.step_le", "uses": ["Becoming.KeptAllAlong.split_le"]}
+{"name": "Becoming.KeptAllAlong.tie_contrast", "uses": ["Becoming.KeptAllAlong.lost_at_or_below_cutoff", "Becoming.Naturals.two_mul", "Becoming.PassingOn.tied_across_generations", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.KeptAllAlong.total_courses_first", "uses": ["Becoming.Typicality.total_congr", "Becoming.Typicality.total_extend"]}
+{"name": "Becoming.KeptAllAlong.total_map_not", "uses": ["Becoming.Typicality.total_congr", "Becoming.Typicality.total_extend"]}
+{"name": "Becoming.KeptAllAlong.total_reverse", "uses": ["Becoming.KeptAllAlong.reverse_cons_bool", "Becoming.KeptAllAlong.total_courses_first", "Becoming.KeptAllAlong.weight_snoc_false", "Becoming.KeptAllAlong.weight_snoc_true", "Becoming.Naturals.add_congr", "Becoming.Typicality.total_congr", "Becoming.Typicality.total_extend", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}
+{"name": "Becoming.KeptAllAlong.weight_snoc_false", "uses": ["Becoming.mul_assoc_nat"]}
+{"name": "Becoming.KeptAllAlong.weight_snoc_true", "uses": ["Becoming.mul_assoc_nat"]}
+{"name": "Becoming.KeptAllAlong.weight_unit", "uses": []}
+{"name": "Becoming.KeptAllAlong.zeros_map_not", "uses": []}
+{"name": "Becoming.KeptAllAlong.zeros_snoc_false", "uses": []}
+{"name": "Becoming.KeptAllAlong.zeros_snoc_true", "uses": []}

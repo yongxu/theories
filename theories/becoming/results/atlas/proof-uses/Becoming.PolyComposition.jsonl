@@ -92,7 +92,6 @@
 {"name": "Becoming.PolyComposition.distNat_sub_le", "uses": ["Becoming.distNat_sub_le"]}
 {"name": "Becoming.PolyComposition.div_sub_le_nat", "uses": ["Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.sub_le_of_le_add", "Becoming.PolyComposition.add_div_le_nat"]}
 {"name": "Becoming.PolyComposition.iterMap_le_of_steps_le", "uses": ["Becoming.PolyComposition.le_iterMap_of_le"]}
-{"name": "Becoming.PolyComposition.laxSim_trace_epoch", "uses": ["Becoming.LaxSim.epoch_trace"]}
 {"name": "Becoming.PolyComposition.le_closeOneStepGain", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.PolyComposition.SubstrateLaxSim.β_ge_left"]}
 {"name": "Becoming.PolyComposition.le_closePathStepGain", "uses": ["Becoming.CoreHelpers.le_natMax_left", "Becoming.PolyComposition.SubstratePathSim.β_ge_left"]}
 {"name": "Becoming.PolyComposition.le_iterMap_of_le", "uses": []}
