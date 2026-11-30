@@ -10,20 +10,9 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 1 | 2 | 0 | 0 of 3 |
+| 3 | 3 | 2 | 3 | 0 | 0 | 3 | 0 | 1 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
-
-## Where the sayings meet it
-
-### Sanskrit (`san`)
-
-#### indian/samkhya
-
-- <span lang="san-Latn">yathā sikatābhyastailotpattistasmātsataḥ karaṇādasti</span>  
-  Gauḍapāda, Sāṃkhyakārikābhāṣya, Gauḍapāda’s bhāṣya on 9, oil and sand illustration, first millennium CE, dating disputed; cited; saying `s-indian-sk-oil`, independent line 586
-  - **scope**: In this world there is no making of the non-existent, as there is no production of oil from sand (Gauḍapāda on Sāṃkhyakārikā 9, the sentence holding the packet's words). Restricted to a flow, a rise needs a giver: across a step at which a family's stock rises, some relatum taking part gives it more than it takes (rise_given), so oil does not rise where nothing taking part gives it. — Recognition set aside: sand read as a giver of no oil. The record states more (the rest counted as a giver, gain from beyond, novelty needing gain). The same sentence goes on to conclude that the effect exists before production; that further claim is read in the next link against continuation-relative-to-a-class. (read by UR-L08 (Claude Opus))
-  - not read by a second reader
 
 ## Where they diverge from it or read it contrary
 
@@ -42,3 +31,12 @@ An independent line counts sayings that come from one another (translation, comm
   Ecclesiastes, 1:4–11, c. 4th–3rd century BCE; text owed; saying `s-abrahamic-eccl-recurring`, independent line 195
   - **divergence**: Ecclesiastes 1:9-11: what has been is what will be and what has been done is what will be done; there is nothing new under the sun; of a thing said to be new, it already was in ages before us; there is no remembrance of those before, nor will there be of those to come among those who come after. It meets the record's fourth law, a consequence: for a whole that lists every condition once and that the rest gives nothing net from a step on, the whole stays within its stock, has two equal configurations from every step on, does not carry the count of its endless exchanges, and is not new at every step. — Read as plain general claims, the verses say that everything recurs, that nothing ever is new and that no one earlier is remembered. The account proves weaker forms under its premises: some configuration of such a whole returns from every step on, the whole is not new at every step, and it carries no unbounded record of its past; it leaves open that some configurations are visited for the first time and that some past is still carried, so the stronger claims are neither proved nor denied. The account adds why: novelty without end needs gain from the rest or across a boundary (fifth and sixth laws), so a whole given nothing cannot be new at every step. The verses before (1:4-8: generations going and coming, the sun, the wind and the rivers returning to their place, the sea not full) are other claims of the passage; the record does not read them. (read by UR-L03 (Claude Opus))
   - not read by a second reader
+
+### Sanskrit (`san`)
+
+#### indian/samkhya
+
+- <span lang="san-Latn">yathā sikatābhyastailotpattistasmātsataḥ karaṇādasti</span>  
+  Gauḍapāda, Sāṃkhyakārikābhāṣya, Gauḍapāda’s bhāṣya on 9, oil and sand illustration, first millennium CE, dating disputed; cited; saying `s-indian-sk-oil`, independent line 586
+  - **divergence**: As there is no production of oil from sand, therefore, because what is made is the existent, [the manifest] exists [before production] (Gauḍapāda on Sāṃkhyakārikā 9; the quoted words run from yathā through tasmāt sataḥ karaṇād asti). The grounding side, read with the clause before it (iha loke 'satkaraṇaṃ nāsti, in this world the non-existent is not made), meets rise_given as a case: across a step at which a stock rises, some relatum taking part gives it more than it takes, so oil does not rise where nothing taking part gives it. The grounded side, that the effect exists before its production, is not a claim of this record. — Recognition set aside: sand read as a giver of no oil. The record states more (the rest counted as a giver, gain from beyond, novelty needing gain). The same sentence goes on to conclude that the effect exists before production; that further claim is read in the next link against continuation-relative-to-a-class. Version 6 re-read r-ur2-v6-2026-12-01: point A. The quoted words hold both sides of tasmāt (therefore, a consequence): the simile, elliptical, taking its negation from the clause before (as there is no oil from sand), and the conclusion sataḥ karaṇād asti (the sentence goes on prāg utpatteḥ: [the effect] exists before production, because what is made is the existent). So the saying includes the conclusion and the join. The record proves the grounding side as a case (Flow.rise_given, Flow.rise_netGiver: every rise is given by some relatum taking part, with the rest counted), sand read as a giver of no oil being the commentator's recognition, set aside. It neither proves nor denies that the effect exists in its cause before production (satkārya), nor that this follows from the grounding side, so the link is divergence. The conclusion is read in its own link against continuation-relative-to-a-class. (read by UR-L08 (Claude Opus))
+  - **checked** by a second reader

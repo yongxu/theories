@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 14 | 11 | 6 | 10 | 0 | 8 | 6 | 0 | 3 of 14 |
+| 14 | 11 | 6 | 10 | 0 | 7 | 7 | 0 | 3 of 14 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -48,16 +48,6 @@ An independent line counts sayings that come from one another (translation, comm
   - **scope**: Taking the later rule where equal-strength rules conflict, on the Kāśikā reading. — A maximum exists in a nonempty finite list. The grammar supplies applicability and the tie-breaking policy. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
 
-### Ancient Greek (to 1453) (`grc`)
-
-#### greek/peripatetic
-
-- *the original text is owed*  
-  Aristotle, Metaphysics, XIV.1, 1088a22, 4th century BCE; text owed; saying `s-greek-aristotle-relative`, independent line 471
-  - rendering (eng, W. D. Ross): <span lang="eng">what is relative is least of all things a kind of entity or substance</span>
-  - **scope**: Metaphysics XIV.1, 1088a29-35: a sign that the relative is not a substance is that it has no change of its own: a thing becomes greater or less or equal without changing, when the other changes in quantity. Read with position as a part's amount counted against the family's, it meets the consequence that a part's change of position is the opposite of the change summed over the rest, whatever its own amount does. — The counting law proves the case Aristotle gives, a part's standing changing while its own amount stays, and states more (no change raises every position; a rise needs another's fall; a greatest part exists). Aristotle adds the inference he draws from it, that the relative is therefore not a substance; that inference is the claim read in the first link. (read by UR-L05 (Claude Opus))
-  - not read by a second reader
-
 ### English (`eng`)
 
 #### science/linguistics/sanskrit-grammar
@@ -68,6 +58,24 @@ An independent line counts sayings that come from one another (translation, comm
   - not read by a second reader
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/historiography/thucydidean
+
+- *the original text is owed*  
+  Thucydides, History of the Peloponnesian War, I.23.6, late 5th century BCE; text owed; saying `s-greek-thucydides-spartan-alarm`, independent line 520
+  - rendering (eng, Richard Crawley): <span lang="eng">the alarm which this inspired in Lacedaemon</span>
+  - **divergence**: I.23.6: the truest cause, least spoken of, was that the Athenians, growing great and causing fear in the Lacedaemonians, compelled them to war. It meets the record's consequence that a part's position against the others is zero-sum by counting: its rise is the rest's summed fall, and no change raises every part's position. — The law speaks to the saying's matter, one power's growth set against the others', and proves that Athens's rise in relative position is, by counting, a fall in the others' summed position, whatever the amounts did. Thucydides adds a cause (fear) and a necessity (the growth compelled war) that the counting law does not carry; the record's own end-of-race law concerns ending through dependence on a drawn condition, not war. That Athens and Sparta are parts of one family read by power is a recognition. (read by UR-L05 (Claude Opus))
+  - not read by a second reader
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Metaphysics, XIV.1, 1088a22, 4th century BCE; text owed; saying `s-greek-aristotle-relative`, independent line 471
+  - rendering (eng, W. D. Ross): <span lang="eng">what is relative is least of all things a kind of entity or substance</span>
+  - **divergence**: Metaphysics XIV.1, 1088a22-23, the words the link quotes: the relative is least of all things a nature or substance (τὸ δὲ πρός τι πάντων ἥκιστα φύσις τις ἢ οὐσία), ranked after quality and quantity, with its sign given after it (1088a29-35): the relative alone has no change of its own, since a thing becomes greater, less or equal without changing when the other changes in quantity. Near it the law proves, under no premise, that a part's position, its amount counted against its family's total, changes by the opposite of the change summed over the rest, whatever its own amount does (law 1), so a part whose amount stays the same can change in position, the case the sign gives. The law neither proves nor denies that the relative is least of all a substance, nor that it is so because it has no change of its own: substance and nature are no law's notions, and the law ranks nothing as more or less a being. — The counting law proves the case Aristotle gives, a part's standing changing while its own amount stays, and states more (no change raises every position; a rise needs another's fall; a greatest part exists). Aristotle adds the inference he draws from it, that the relative is therefore not a substance; that inference is the claim read in the first link. Version 6 re-read r-ur2-v6-2026-12-01: three readings, kept together. The first reader gave scope, reading in place of the quoted thesis its sign at 1088a29-35: with position as a part's amount counted against the family's, a part's change of position is the opposite of the change summed over the rest, whatever its own amount does, the case Aristotle gives; the inference that the relative is therefore not a substance it left to another link. A re-reader under version 6 gave divergence and marked itself unsure: the saying is the text the link quotes, the thesis at 1088a22-23, which speaks to law 1's matter, position counted relative to a family, and asserts of the relative that it is least of all a substance, a notion no law defines, so the law proves neither it nor its negation; the sign is another claim, joined as evidence (σημεῖον δ᾽), and law 1 proves its case (Becoming.RelativePosition.change_opposed), with the re-reader's own argued witness: a family of two parts with amounts 1 and 1 becoming 1 and 2, the first part's amount unchanged while its position, its amount counted twice against the family's total, goes from 2 against 2 to 2 against 3. It said that if the sign is to be linked it needs a saying record of its own, which would be scope. A blind checker, shown the saying and the record only, gave no-counterpart, unsure: the thesis says what the relative is, neither using relative position as the record's laws do nor denying how they take it, so by step 1 it speaks to no law's matter; it searched the records for substance, nature, own-being, intrinsic and self-standing being, and found no law that defines them; it read the sign as scope by change_opposed but as evidence for the thesis, not its meaning. Neither later reader kept scope, so the link takes divergence by the row's session's rule for that case, and the checker's finding that no law speaks to what the thesis asserts of substance is kept here: the law speaks to the relative only as counted position, and to the thesis only through its sign. (read by UR-L05 (Claude Opus))
+  - second reader reads it as **no-counterpart** (disagree): The saying is Metaphysics XIV.1 1088a22: τὸ δὲ πρός τι πάντων ἥκιστα φύσις τις ἢ οὐσία (the relative is least of all things a nature or substance). The rest of the sentence ranks it after quality and quantity, and Aristotle gives his evidence after it as a sign (σημεῖον, 1088a29-35): a thing becomes greater or less without changing when another thing changes. The quoted part is the thesis about the being of the relative. The named record proves that relative position is zero-sum by counting, that a part's change of position is the opposite of the rest's summed change (change_opposed), and that a part's position can fall while it draws more (DrawingMore.grow_and_fall). The saying neither uses relative position as these laws do nor denies how they take it. It says what the relative is (least of all a substance). By step 1, a saying about what a notion is, what grounds it or where it lies speaks to no law's matter. I searched for a law that defines substance (οὐσία), nature or self-standing being: a grep of the records for substance, own-being, intrinsic and self-standing, and the titles and statements of records on position, relations and dependence. None defines it. «四相无自立» (no position stands by itself) concerns beginning, abiding and ending relative to a class, not substance. So the relation is no-counterpart under its wisdom node. The sign at 1088a29-35, that relative standing changes while the thing does not, would be scope by change_opposed. But the source gives it as evidence for the thesis, not as its meaning, so it does not open a second reading of the quoted words.
 
 ### Literary Chinese (`lzh`)
 
@@ -84,16 +92,6 @@ An independent line counts sayings that come from one another (translation, comm
   詩經, 大雅·文王, stanza 5, Western Zhou, c. 11th–8th century BCE; stored, verbatim through `mediawiki` at `exact`; saying `s-chinese-shijing-wenwang-changing-mandate`, independent line 353
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The heir learns from a change in who holds the mandate. — Succession carries a responsibility whose continuation is conditional. Re-read under the defined relations (registry at 2fabada680): The shift of allegiance to Zhou is attributed to Heaven's changeable mandate, a ground for succession beyond adoption or handoff under a governance rule. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Shang’s loss of standing as Zhou gains it is attributed to Heaven’s changeable mandate, a ground the law about relative position does not supply; case changed from organizational-rule-inheritance to relative-position-is-zero-sum. Version 4 re-read: step 3, divergence unchanged. Shang's loss of standing and Zhou's rise bear on relative position. The ode attributes the change to Heaven's mandate, which the counting identity leaves open. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30)
   - **checked** by a second reader
-
-### Ancient Greek (to 1453) (`grc`)
-
-#### greek/historiography/thucydidean
-
-- *the original text is owed*  
-  Thucydides, History of the Peloponnesian War, I.23.6, late 5th century BCE; text owed; saying `s-greek-thucydides-spartan-alarm`, independent line 520
-  - rendering (eng, Richard Crawley): <span lang="eng">the alarm which this inspired in Lacedaemon</span>
-  - **divergence**: I.23.6: the truest cause, least spoken of, was that the Athenians, growing great and causing fear in the Lacedaemonians, compelled them to war. It meets the record's consequence that a part's position against the others is zero-sum by counting: its rise is the rest's summed fall, and no change raises every part's position. — The law speaks to the saying's matter, one power's growth set against the others', and proves that Athens's rise in relative position is, by counting, a fall in the others' summed position, whatever the amounts did. Thucydides adds a cause (fear) and a necessity (the growth compelled war) that the counting law does not carry; the record's own end-of-race law concerns ending through dependence on a drawn condition, not war. That Athens and Sparta are parts of one family read by power is a recognition. (read by UR-L05 (Claude Opus))
-  - not read by a second reader
 
 ### English (`eng`)
 
