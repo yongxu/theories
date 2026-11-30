@@ -519,6 +519,21 @@ theorem ends_below (dependent : W.Dependent) {c : C} {m T : Nat}
     ∀ n g, W.requires (T + n) g c → m ≤ W.need (T + n) g c → ¬ W.active (T + n) g :=
   fun n g => ends_below_at (dependent (T + n) g) (below n)
 
+/-- **A deficit at every step of a stretch takes a family's stock below `m`.** With balance on the
+family across `n` steps from `T`, uptake at least replenishment plus `d` at each, and a stock at `T`
+below `n * d + m`, the stock at `T + n` is below `m`. -/
+theorem below_of_deficit_within {F C : Type} {L : Flow F C} {W : Web F C} {ds : List C}
+    {m T n d : Nat}
+    (balances : ∀ k, k < n → L.BalancesOn W ds (T + k))
+    (deficit : ∀ k, k < n → L.replenishment ds (T + k) + d ≤ L.uptake ds (T + k))
+    (start : W.stock ds T < n * d + m) :
+    W.stock ds (T + n) < m :=
+  Naturals.lt_of_add_lt_add_left (k := n * d)
+    (Nat.lt_of_le_of_lt
+      (Nat.le_trans (Nat.le_of_eq (Nat.add_comm (n * d) (W.stock ds (T + n))))
+        (deficit_bounded_prefix n balances deficit))
+      start)
+
 /-- **A family whose stock starts below `n * loss + m` stays below `m` from `T + n` on
 if uptake covers replenishment plus `loss` at each of the first `n` steps from `T` where
 stock meets `m`.** For each later offset `k`, the family balances over the first `n + k`
@@ -544,11 +559,9 @@ theorem family_deficit_while_met_below {ds : List C} {m T n k loss : Nat}
       have met (j : Nat) (lt : j < n) : m ≤ W.stock ds (T + j) := by
         have member : j ∈ steps 0 n := steps_of_within (Nat.zero_le j) (by rw [Nat.zero_add]; exact lt)
         exact Nat.le_of_not_gt (of_decide_eq_false (ListTests.find_none_iff.mp found j member))
-      have spent := deficit_bounded_prefix n
+      exact ⟨n, Nat.le_refl n, below_of_deficit_within
         (fun j lt => balances j (Nat.lt_of_lt_of_le lt (Nat.le_add_right n k)))
-        (fun j lt => deficit j lt (met j lt))
-      rw [Nat.add_comm (W.stock ds (T + n))] at spent
-      exact ⟨n, Nat.le_refl n, Nat.lt_of_add_lt_add_left (Nat.lt_of_le_of_lt spent start)⟩
+        (fun j lt => deficit j lt (met j lt)) start⟩
   obtain ⟨r, finish⟩ := le_dest (Nat.le_trans byDeadline (Nat.le_add_right n k))
   have within {j : Nat} (lt : j < r) : i + j < n + k := finish ▸ Nat.add_lt_add_left lt i
   rw [Nat.add_assoc T n k, finish, ← Nat.add_assoc]

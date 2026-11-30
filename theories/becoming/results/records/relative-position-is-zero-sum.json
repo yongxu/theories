@@ -345,7 +345,7 @@
       "declarations": [
         "Becoming.Flow.joint_excess_ends"
       ],
-      "sha256": "7444e455e897c6dd735693ef3ce1d3b32c407de793d1765e84cb226b57b6fa2a"
+      "sha256": "7346945b5920f72574c1c40beeb31c6c67da699d83b2d609351d98cd3be569c9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean",
