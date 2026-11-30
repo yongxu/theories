@@ -376,7 +376,7 @@ These read no name at two steps. The names' step, and whatever reads one name at
 - a representation through the order of joined exchanges rather than the shared index (processes' is [§8.1](#r-processes-represented-both-ways)'s).
 
 <a id="r-amounts-by-unit-matchings"></a>
-**Theorem** (Flow and Web; the grammar's pairing). *Amounts, the root's second sort: balance represented by selected unit matchings, not derived.*
+**Theorem** (Flow and Web; the grammar's pairing). *Amounts, counted in a supplied unit: balance represented by selected unit matchings, not derived.*
 
 The census form of balance is the grammar's: a flow balances exactly where each step's lists of units pair one to one under the one (`Flow.balances_iff_units`, from `«守数当且仅当可对»`), and over a stretch the pairings at each step give one under the relation's closure (`«对之程»`, `«程守数当且仅当可对»`). What the census does not give is the matching as data, and the theorems at a formation's exchange.
 
@@ -416,6 +416,10 @@ Natural-number amounts; one common factor `k` for every amount of a world at eve
 - relations that read a value or a difference of amounts, such as "standing is `n`", which every re-identification carries and which read the count: a selection adding one does not agree at a finer unit;
 - every relation a World carries, the grammar root itself, another model of the World, or a unit changing from step to step;
 - a root in which unit occurrences and their residence are fixed by relations independent of the counts (on a carrier whose occurrences are the units, counts are lengths of supplied lists, and balance is a bijection of supplied units, [above](#r-amounts-by-unit-matchings)).
+
+**How the grammar's counting and the World's amounts meet.** The grammar counts lists: a pairing under any relation keeps count (`«对之长»`), under the one it is exactly equal count (`«一之对»`), and a region's units are counted by a test (`«计»`). The World model takes its amounts as whole numbers in one unit commensurable across conditions, a modelling commitment ([above](#r-amounts-by-unit-matchings)). The matching that represents its balance is supplied, built from those numbers (`Flow.balances_iff_units`), and its selected relations do not give its standings ([above](#r-standings-not-read-off-the-occurrence-model)). So the grammar counts, and what the World's selected relations do not give is which numbers stand: those are the model's levels. The root itself has one kind of symbol, a relation ([§1](#one-kind-of-symbol)). [08 §7](08-METHOD.md#shared-laws-and-connectivity) puts the same seam as balance being represented both ways and not statable without amounts.
+
+**Reading** [new]. *An amount as a count in a unit.* Read with that commitment, a level of `n` is `n` of something taken as one, and it is the model that takes it so, for every condition, before any theorem here is stated. The World's selected relations say the same at every finer unit, and in still worlds keep no more than the sign and the order of the standings ([above](#r-standings-not-read-off-the-occurrence-model)); a relation that reads a value, such as "standing is `n`", is not among them. So on this reading the unit is the counter's: the selection does not carry it. The reading is of the model's own whole-number levels, takes and gives; a World read in other amounts (`World.InAmounts`) and `Becoming.Amounts`, which need not be whole numbers, are outside it. It changes no theorem. A root in which unit occurrences and their residence are fixed by relations independent of the counts would change it.
 
 <a id="test-systems"></a>
 ### 8.7 Test systems of the source texts
