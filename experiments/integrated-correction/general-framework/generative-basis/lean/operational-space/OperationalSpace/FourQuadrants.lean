@@ -6,16 +6,16 @@ import OperationalSpace.Models.ClassicalL2
 import OperationalSpace.Models.QuantumL3
 
 /-!
-# Core Kernel II — Single Unified Periodic Table (`OperationalSpace.PeriodicTable`)
+# Core Kernel II — Single Unified Periodic Table (`OperationalSpace.FourQuadrants`)
 
 Core Kernel II, 28 November 2026. The single unified Periodic Table of Core Kernel II
 uniting substrate-universal laws (`L0`–`L3`), Model A (Classical `L2` & continuous Donsker–Varadhan),
 Model B (Quantum `L3` non-commutative operator breaks), exact downward recovery, boundary
-counterexamples, and an extensible `PeriodicDomainRow` schema for downstream domain packages
+counterexamples, and an extensible `LayerRow` schema for downstream domain packages
 (`ScaleIrreducibility`, `GenerativeViability`, `OpenOntology`, `ConstructiveSynthesis`) — with
 zero upward imports into `UniversalKernel.*`:
 
-1. **Extensible Domain Row Schema (`PeriodicDomainRow`, `PeriodicDomainRow.Holds`):**
+1. **Extensible Domain Row Schema (`LayerRow`, `LayerRow.Holds`):**
    Records `(universalLaw, classicalShift, quantumBreak, downwardRecovery, firewallHolds : Prop)`
    so domain packages plug concisely into the unified table without duplicating master tables.
 2. **Quadrant I (`QuadrantIUniversal`, `quadrantI_universal`) — Universal across `L0`–`L3`:**
@@ -44,14 +44,14 @@ zero upward imports into `UniversalKernel.*`:
    non-separated cone boundary counterexample (`strict_pos_not_implies_separated`).
 6. **The four quadrants together (`four_quadrants_hold`, `coreKernelRow`, `coreKernelRow_holds`):**
    the conjunction of the four separately proved quadrant theorems, and the canonical
-   `PeriodicDomainRow` for Core Kernel II.
+   `LayerRow` for Core Kernel II.
 
 All declarations are named and non-private, use no `lemma`, `class`, `opaque`, `sorry`, `admit`,
 `axiom`, `unsafe`, `native_decide`, or unnamed `instance`, contain zero disallowed market words,
 and depend only on Lean's three standard axioms via Mathlib.
 -/
 
-namespace OperationalSpace.PeriodicTable
+namespace OperationalSpace.FourQuadrants
 
 open scoped BigOperators
 open OperationalSpace
@@ -64,15 +64,15 @@ open OperationalSpace.Models.QuantumL3
 `GenerativeViability`, `OpenOntology`, `ConstructiveSynthesis`) to register its universal law,
 classical shift, quantum break, exact downward recovery, and metaethical firewall witness without
 creating another monolithic Periodic Table. -/
-structure PeriodicDomainRow where
+structure LayerRow where
   universalLaw : Prop
   classicalShift : Prop
   quantumBreak : Prop
   downwardRecovery : Prop
   firewallHolds : Prop
 
-/-- Conjunction asserting all five components of a `PeriodicDomainRow`. -/
-def PeriodicDomainRow.Holds (row : PeriodicDomainRow) : Prop :=
+/-- Conjunction asserting all five components of a `LayerRow`. -/
+def LayerRow.Holds (row : LayerRow) : Prop :=
   row.universalLaw ∧ row.classicalShift ∧ row.quantumBreak ∧
     row.downwardRecovery ∧ row.firewallHolds
 
@@ -367,8 +367,8 @@ theorem four_quadrants_hold :
     QuadrantIUniversal ∧ QuadrantIIClassical ∧ QuadrantIIIQuantum ∧ QuadrantIVRecovery :=
   ⟨quadrantI_universal, quadrantII_classical, quadrantIII_quantum, quadrantIV_recovery⟩
 
-/-- Canonical Core Kernel II row registered in the extensible `PeriodicDomainRow` schema. -/
-def coreKernelRow : PeriodicDomainRow where
+/-- Canonical Core Kernel II row registered in the extensible `LayerRow` schema. -/
+def coreKernelRow : LayerRow where
   universalLaw := QuadrantIUniversal
   classicalShift := QuadrantIIClassical
   quantumBreak := QuadrantIIIQuantum
@@ -378,9 +378,9 @@ def coreKernelRow : PeriodicDomainRow where
       ¬ (∀ d' (sig : Pos → Nat → F → Prop), w.Law d' → Becoming.Unrestricted sig) ∧
       ¬ Becoming.Unrestricted w.adverseEval
 
-/-- Verification that `coreKernelRow` satisfies `PeriodicDomainRow.Holds`. -/
+/-- Verification that `coreKernelRow` satisfies `LayerRow.Holds`. -/
 theorem coreKernelRow_holds : coreKernelRow.Holds :=
   ⟨quadrantI_universal, quadrantII_classical, quadrantIII_quantum, quadrantIV_recovery,
    fun w => metaethical_firewall_universal w⟩
 
-end OperationalSpace.PeriodicTable
+end OperationalSpace.FourQuadrants

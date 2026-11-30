@@ -2,7 +2,7 @@ import OpenOntology.Core
 import OpenOntology.ScaleCondensation
 import OpenOntology.ContinuousCondensation
 import OpenOntology.OperatorTower
-import OpenOntology.PeriodicTable
+import OpenOntology.CrossLayerCondensation
 
 /-!
 # Open Ontology & Endogenous Scale Condensation (`OpenOntology`, Tier B `#23`)
@@ -13,5 +13,5 @@ Track A `#23 OpenOntology`, 28 November 2026. Pure import-only root barrel
 2. `OpenOntology.ScaleCondensation` (`L1`, `0` Mathlib imports, `0` authored axioms),
 3. `OpenOntology.ContinuousCondensation` (`L2`, Mathlib slow-manifold & headroom condensation),
 4. `OpenOntology.OperatorTower` (`L3`, Mathlib inductive Type I subalgebra tower & disturbance walls),
-5. `OpenOntology.PeriodicTable` (`L0–L3` master synthesis & 4-dimension evaluative firewall).
+5. `OpenOntology.CrossLayerCondensation` (`L0–L3` master synthesis & 4-dimension evaluative firewall).
 -/

@@ -6,7 +6,7 @@ Compiles the full import closure of `ScaleIrreducibility` cleanly across:
   1. `ScaleIrreducibility.Core` (`L1`, `Init` + frozen `Becoming.*`, strictly 0 axioms),
   2. `ScaleIrreducibility.ContinuousMargin` (`L2`, Mathlib + `ObservationalFidelity`),
   3. `ScaleIrreducibility.OperatorBoundary` (`L3`, Mathlib + `QuantumOperatorLayer.*`),
-  4. `ScaleIrreducibility.PeriodicTable` (`L1`-`L3` master table synthesis),
+  4. `ScaleIrreducibility.FourQuadrants` (`L1`-`L3` master table synthesis),
   5. `ScaleIrreducibility` (package root re-export),
 audits kernel environment constants, declaration hygiene, `MARKET_WORDS`, pre-built Mathlib
 whitelist, and axiom footprints, and writes `scale-irreducibility-verification.json` + retained
@@ -59,7 +59,7 @@ PACKAGE_MODULES = (
     "ScaleIrreducibility.Core",
     "ScaleIrreducibility.ContinuousMargin",
     "ScaleIrreducibility.OperatorBoundary",
-    "ScaleIrreducibility.PeriodicTable",
+    "ScaleIrreducibility.FourQuadrants",
     "ScaleIrreducibility.LearnedInterface",
     "ScaleIrreducibility",
 )

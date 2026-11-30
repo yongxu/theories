@@ -356,7 +356,7 @@
       "record": "generative-viability-core"
     },
     {
-      "module": "ConcernEmergence",
+      "module": "OpenConcern",
       "region": "knowing",
       "layer": "L1-L3-constructive",
       "package": "BecomingConstructive",
@@ -364,7 +364,7 @@
       "axiom_policy": "standard-mathlib",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "mathlib": true,
-      "source": "concern-emergence/ConcernEmergence.lean",
+      "source": "concern-emergence/OpenConcern.lean",
       "receipt": "concern-emergence/concern-emergence-verification.json",
       "checker": "concern-emergence/check_concern_emergence.py",
       "record": "concern-emergence-and-open-ontology-phases"

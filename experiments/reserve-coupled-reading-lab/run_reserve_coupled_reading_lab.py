@@ -4,7 +4,7 @@
 AI-written (27–28 November 2026) on branch `feat/cognitive-flow-20261127`.
 Pure Python standard library (`-O`-safe: uses runtime `require(...)`, zero bare `assert`s,
 zero hardcoded user home paths). Runs eleven regimes, landed with the proofs and with no freeze file (`440` seeds) corresponding to
-`GenerativeViability.CognitiveFlow` (`L1`) and `GenerativeViability.CognitiveBridges` (`L2`/`L3`),
+`GenerativeViability.ReserveCoupledReading` (`L1`) and `GenerativeViability.ReserveCoupledReadingBridges` (`L2`/`L3`),
 including real SQLite WAL + Python AST closed-loop controller episodes (`CF10`) and counterfactual
 imagination vs. hallucination & macro-option synthesis (`CF11`), while keeping adverse/refuted regimes
 visible per AGENTS.md Rule 2:

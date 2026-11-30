@@ -1,6 +1,6 @@
 import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.Analysis.ODE.PicardLindelof
-import ConcernEmergence.Core
+import OpenConcern.Core
 import Mathlib.Analysis.ODE.DiscreteGronwall
 import OpenOntology.ContinuousCondensation
 import UniversalKernel.Base
@@ -14,13 +14,13 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic
 
 /-!
-# Replicator selection between two prestated types, discounting and minority-harm tubes (`ConcernEmergence.ContinuousPhase`)
+# Replicator selection between two prestated types, discounting and minority-harm tubes (`OpenConcern.ReplicatorThresholds`)
 
-Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026. Strictly `L2` Mathlib
+Deep-Water Track B `#26 OpenConcern`, 28 November 2026. Strictly `L2` Mathlib
 layer with zero project-`L3` imports (zero direct or transitive imports of `QuantumOperatorLayer`,
 `OpenOntology.OperatorTower`, `ScaleIrreducibility.OperatorBoundary`,
 `GenerativeViability.DynamicSubalgebraBoundary`, `UniversalKernel.Instances`,
-`UniversalKernel.PeriodicTable`, or `ConcernEmergence.QuantumConcern`; note that Mathlib's general
+`UniversalKernel.ClassicalitySeparations`, or `OpenConcern.OperatorConcern`; note that Mathlib's general
 `Analysis` import closure transitively includes `Mathlib.Analysis.CStarAlgebra.Basic`), formalizing
 two-type replicator selection with prestated returns, bistable hysteresis, horizon discounting, and
 approximate-condensation minority-harm tubes:
@@ -88,7 +88,7 @@ Every declaration depends only on Lean's three standard axioms (`propext`, `Clas
 and zero forbidden market words.
 -/
 
-namespace ConcernEmergence.ContinuousPhase
+namespace OpenConcern.ReplicatorThresholds
 
 open scoped BigOperators
 open ObservationalFidelity
@@ -1964,4 +1964,4 @@ theorem synergyODE_basin_drift (S : BistableSynergyParams) {a b : ℝ} {x : ℝ 
       (mul_nonneg (unit (interior_subset ht)).1 (sub_nonneg.mpr (unit (interior_subset ht)).2))
       (mul_nonneg S.hs.le (sub_nonneg.mpr (mem (interior_subset ht)).1))
 
-end ConcernEmergence.ContinuousPhase
+end OpenConcern.ReplicatorThresholds

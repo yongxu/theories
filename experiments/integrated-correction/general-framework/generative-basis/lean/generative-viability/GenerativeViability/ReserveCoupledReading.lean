@@ -8,7 +8,7 @@ import Becoming.Prelude
 import GenerativeViability.Core
 
 /-!
-# Material–Cognitive Flow, Inhibitory Steering & Meta-Cognition (`GenerativeViability.CognitiveFlow`)
+# Material–Cognitive Flow, Inhibitory Steering & Meta-Cognition (`GenerativeViability.ReserveCoupledReading`)
 
 27 November 2026 on branch `feat/cognitive-flow-20261127`.
 Zero Mathlib imports (`Init` + frozen `Becoming.*` + `GenerativeViability.Core` only),
@@ -57,7 +57,7 @@ and cognition about cognition (meta-cognition):
    - `flow_tension_metacog_births_concept_and_opens_correction`: dynamical post-step reserve
      divergence inside one coarse concept triggers `splitBy`, witnesses `OpenedCorrection.OpensAlong`
      directly on `closedLoopProcess`, and certifies `Viability.Kernel`.
-   - `cognitiveFlow_evaluative_firewall`: inhabited `HoldKeepsFloorSteerFalls` (`witnessFlowParams`)
+   - `reserveCoupledReading_evaluative_firewall`: inhabited `HoldKeepsFloorSteerFalls` (`witnessFlowParams`)
      admits bounded rivals and never entails `Unrestricted`, `NonWindowMyopic`, `BothSupported`
      preference, or risk attitude (`Becoming.EvaluativeIndependence`).
 
@@ -2117,7 +2117,7 @@ theorem holdKeepsFloorSteerFalls_witness :
     witnessFlowParams 7 (by decide) (by decide) (by decide) (by decide)
   exact ⟨by decide, by decide, by decide, by decide, hMain.2.2.1, hMain.2.2.2.2.2⟩
 
-theorem cognitiveFlow_evaluative_firewall {F Pos : Type}
+theorem reserveCoupledReading_evaluative_firewall {F Pos : Type}
     (p : Pos) (f : F) (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f')
     (T N K : Nat) :
     (HoldKeepsFloorSteerFalls witnessFlowParams 7 ∧

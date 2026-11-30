@@ -1,4 +1,4 @@
-import ConcernEmergence.ContinuousPhase
+import OpenConcern.ReplicatorThresholds
 import OpenOntology.OperatorTower
 import UniversalKernel
 import QuantumOperatorLayer.SubalgebraBoundary
@@ -15,9 +15,9 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Tactic
 
 /-!
-# Non-Commutative Operator Concern, Disturbance Walls, & Entangled Relational Concern (`ConcernEmergence.QuantumConcern`)
+# Non-Commutative Operator Concern, Disturbance Walls, & Entangled Relational Concern (`OpenConcern.OperatorConcern`)
 
-Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026. Layer 3 (`L3`) Mathlib
+Deep-Water Track B `#26 OpenConcern`, 28 November 2026. Layer 3 (`L3`) Mathlib
 module lifting concern emergence to finite-dimensional non-commutative operator algebras.
 
 ## Structure & Transparent Provenance (New `L3` Concern Model vs. Upstream Cross-Package Joins)
@@ -80,14 +80,14 @@ Every declaration depends only on Lean's three standard axioms (`propext`, `Clas
 and zero forbidden market words.
 -/
 
-namespace ConcernEmergence.QuantumConcern
+namespace OpenConcern.OperatorConcern
 
 open scoped Matrix Kronecker BigOperators
 open ObservationalFidelity
 open QuantumOperatorLayer
 open UniversalKernel
 open OpenOntology.OperatorTower
-open ConcernEmergence.ContinuousPhase
+open OpenConcern.ReplicatorThresholds
 
 /-! ## Section 0: Native `L3` Operator Concern Model (`QuantumConcernStage` & `QuantumConcernPullback`) -/
 
@@ -1095,4 +1095,4 @@ theorem l3_concern_commutative_recovers_classical (k : ℕ)
   have hRec := Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2
   exact ⟨hTow.1, hTow.2.1, hTow.2.2.1, hRec.1, hRec.2.1, hTow.2.2.2.2, hRec.2.2⟩
 
-end ConcernEmergence.QuantumConcern
+end OpenConcern.OperatorConcern

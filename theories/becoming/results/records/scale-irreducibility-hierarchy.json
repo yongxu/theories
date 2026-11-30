@@ -63,7 +63,7 @@
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
         "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutative_recovers_l2",
-        "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+        "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"
       ]
     },
     {
@@ -151,7 +151,7 @@
     "Becoming.ScaleIrreducibility.greedy_scale_k_drain_blocks_lift",
     "Becoming.ScaleIrreducibility.ContinuousMargin.catalytic_hierarchy_approx_card_and_bit_bound",
     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
-    "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+    "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"
   ],
   "dependencies": [
     {
@@ -266,7 +266,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/FourQuadrants.lean",
       "role": "proof",
       "declarations": [
-        "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"
+        "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"
       ],
       "sha256": "ba9cdca4a1a3427be8c139c0229696a2cdd9f57446aae5e1e9a681a4044bf0b5"
     },

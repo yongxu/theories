@@ -1,25 +1,25 @@
 import GenerativeViability.Core
-import GenerativeViability.CognitiveFlow
+import GenerativeViability.ReserveCoupledReading
 import GenerativeViability.ContinuousFEPBridge
 import GenerativeViability.DynamicSubalgebraBoundary
 import UniversalKernel.Base
 
 /-!
-# Continuous FEP, Non-Commutative Introspection & Cross-Layer Periodic Table (`GenerativeViability.CognitiveBridges`)
+# Continuous FEP, Non-Commutative Introspection & Cross-Layer Periodic Table (`GenerativeViability.ReserveCoupledReadingBridges`)
 
 27 November 2026 on branch `feat/cognitive-flow-10-10-20261127`.
-Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.CognitiveFlow` (`L1`),
+Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.ReserveCoupledReading` (`L1`),
 `UniversalKernel.Base` (`realOrderedScale`), `GenerativeViability.ContinuousFEPBridge` (`L2`), and
 `GenerativeViability.DynamicSubalgebraBoundary` (`L3`):
 
 1. **Gap 3-L2 (`l2EcologySpec`, `l2FlowSpec`, `l2_parametric_ecology_and_fep_flow_bridge`,
    `l2_fep_coarse_blindness_vs_refined_flow_viability`):**
-   - Instantiates `CognitiveFlow.OrderedEcologySpec ℝ` and `CognitiveFlow.OrderedFlowSpec ℝ` via
+   - Instantiates `ReserveCoupledReading.OrderedEcologySpec ℝ` and `ReserveCoupledReading.OrderedFlowSpec ℝ` via
      `UniversalKernel.realOrderedScale`, connecting `l2Burden`, `FreeEnergy.divergence`, Dobrushin
      `tvDist`, and `rowDefect` / `O → O'` refinement directly to
-     `CognitiveFlow.scale_ecology_viable_kernel`, `CognitiveFlow.scale_ecology_overload_breaches`,
-     `CognitiveFlow.scale_inhibitory_hold_widens_headroom`, and
-     `CognitiveFlow.scale_disturbance_breaks_headroom`.
+     `ReserveCoupledReading.scale_ecology_viable_kernel`, `ReserveCoupledReading.scale_ecology_overload_breaches`,
+     `ReserveCoupledReading.scale_inhibitory_hold_widens_headroom`, and
+     `ReserveCoupledReading.scale_disturbance_breaks_headroom`.
 
 2. **Gap 3-L3 (`l3FlowSpec`, `l3_parametric_commuting_vs_pauli_wall`,
    `l3_introspection_disturbance_vs_commuting_widening`):**
@@ -27,17 +27,17 @@ Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.Co
      and `maxDisturbDraw`.
    - Under commuting observables (`[P k, M] = 0`), `maxDisturbDraw = 0` via
      `QuantumOperatorLayer.luders_nondisturb_iff_commute`, certifying `Viability.Kernel` and hold
-     widening directly from `CognitiveFlow.scale_inhibitory_hold_widens_headroom`.
+     widening directly from `ReserveCoupledReading.scale_inhibitory_hold_widens_headroom`.
    - Under non-commuting observables (`[pauliZProj, pauliX] ≠ 0`, `pauli_xz_no_joint_povm`),
      `incompatible_probe_raises_l3_burden` adds positive disturbance `excess` that breaks headroom
-     and `Viability.Kernel` via `CognitiveFlow.scale_disturbance_breaks_headroom`.
+     and `Viability.Kernel` via `ReserveCoupledReading.scale_disturbance_breaks_headroom`.
 
 3. **Gap 5 (`bernoulliProb`, `cf2_precision_agility_tradeoff_l2`,
    `l2_stochastic_hold_precision_calibration_iff`):**
    - Genuine finite-horizon Bernoulli trajectory distribution `bernoulliProb` on `Fin T_pre → Bool`
      (`0 ≤ bernoulliProb`, `∑ w, bernoulliProb T_pre p w = 1`, 1-tick & 2-tick marginals),
      comparing 1-tick pre-hazard false-alarm draw, 2-tick confirmation draw (both overlapping and
-     1-tick post-verification reset matching `run_cognitive_flow_lab.py`), the `lag = 2` rapid-burst
+     1-tick post-verification reset matching `run_reserve_coupled_reading_lab.py`), the `lag = 2` rapid-burst
      agility penalty, and exact algebraic alignment with
      `l2_stochastic_hold_precision_calibration_iff`.
 
@@ -47,7 +47,7 @@ Layer 2 (`L2`) and Layer 3 (`L3`) bridge leaf connecting `GenerativeViability.Co
      thrashing), multi-hop network wisdom propagation deadline vs. diameter drain, and offline
      imagination horizon error compounding wall.
 
-5. **`material_cognitive_metacognitive_periodic_table`:**
+5. **`reserveCoupledReading_cross_layer_witnesses`:**
    - Single machine-checked synthesis joining `L1` (inner ecology, flow steering, calibrated hold,
      feature/trajectory/option synthesis, co-regulation, mutual & multi-hop network propagation,
      imagination, and `natOrderedScale` parametric laws), `L2` (`realOrderedScale` + `CF2` +
@@ -1233,7 +1233,7 @@ theorem l2_imagination_horizon_error_compounding_iff
 
 /-! ## 4. Cross-Substrate `L1` / `L2` / `L3` Periodic Table Synthesis -/
 
-theorem material_cognitive_metacognitive_periodic_table
+theorem reserveCoupledReading_cross_layer_witnesses
     (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)) :
     (innerMetabolicOrbit 5 3 (totalMetabolicDraw [⟨2, 1, 4, 2⟩, ⟨2, 1, 4, 2⟩]) 4 < 2 ∧
       (∀ s : Nat → Fin 3, ¬ (ReadingSchedule.Within s f3_0 2 ∧
@@ -1379,7 +1379,7 @@ theorem material_cognitive_metacognitive_periodic_table
       | ⟨u, hu, _⟩ => ⟨u, hu⟩
   have hL3 := l3_introspection_disturbance_vs_commuting_widening
     A_probe (fun b => b) [plusState] (fun _ _ => 0) [plusState] (.head _) 1 (by decide)
-  have hFw := (cognitiveFlow_evaluative_firewall () () (fun _ _ => False)
+  have hFw := (reserveCoupledReading_evaluative_firewall () () (fun _ _ => False)
     ⟨(), (), fun h => h⟩ 0 1 1).2.1
   have hL1Eco := (nat_ecology_via_ordered_spec 1 5 4 3 1 (by decide)).1 (by decide) (by decide)
   have hL1Flow := nat_flow_via_ordered_spec witnessFlowParams 7 0 0 0

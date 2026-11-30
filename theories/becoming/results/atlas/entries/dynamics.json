@@ -48387,7 +48387,7 @@
       "UniversalKernel.l3_no_universal_quantum_cloning",
       "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
       "UniversalKernel.l3_mixDensity_contractive",
-      "UniversalKernel.universal_kernel_periodic_table_synthesis"
+      "UniversalKernel.universalKernel_root_conjunction"
     ],
     "base": "periphery",
     "hypotheses": [
@@ -48472,7 +48472,7 @@
         ]
       },
       {
-        "law": "UniversalKernel.universal_kernel_periodic_table_synthesis",
+        "law": "UniversalKernel.universalKernel_root_conjunction",
         "takes": [
           "uk-tier0b-typed-metric-and-contractive-tube",
           "qol-finite-type1-posdef"
@@ -48574,7 +48574,7 @@
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-      "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
+      "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold",
       "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
     ],
     "forbids": {
@@ -48723,14 +48723,14 @@
       "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
       "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
       "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
-      "GenerativeViability.cognitiveFlow_evaluative_firewall",
+      "GenerativeViability.reserveCoupledReading_evaluative_firewall",
       "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
       "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
       "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
       "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
       "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
       "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
-      "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+      "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
       "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
       "GenerativeViability.bidirectional_material_attentional_coupling",
       "GenerativeViability.scale_inhibitory_hold_widens_headroom",
@@ -48757,13 +48757,13 @@
     "tests": [],
     "open": [
       {
-        "en": "Precision-agility lag tradeoff on ultra-short lag = 2 bursts, high-LR neural representation thrashing (experiments/cognitive-flow-lab/RESULTS.md), biological neurochemistry of subcortical affects, rich perceptual binding, and phenomenal consciousness / subjective qualia remain outside functional proof.",
+        "en": "Precision-agility lag tradeoff on ultra-short lag = 2 bursts, high-LR neural representation thrashing (experiments/reserve-coupled-reading-lab/RESULTS.md), biological neurochemistry of subcortical affects, rich perceptual binding, and phenomenal consciousness / subjective qualia remain outside functional proof.",
         "source": "theories/becoming/chapters/03-KNOWING.md#open"
       }
     ],
     "valence": "none asserted",
     "beyond": {
-      "en": "Zero-axiom L1 CognitiveFlow + Mathlib L2/L3 CognitiveBridges inside Tier B #21 GenerativeViability."
+      "en": "Zero-axiom L1 ReserveCoupledReading + Mathlib L2/L3 ReserveCoupledReadingBridges inside Tier B #21 GenerativeViability."
     },
     "sources": [
       "theories/becoming/chapters/03-KNOWING.md#r-material-cognitive-flow-and-metacognition"
@@ -48808,7 +48808,7 @@
         ]
       },
       {
-        "law": "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+        "law": "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
         "takes": [
           "card-discrete-steps",
           "cf-inhibitory-hold-and-tension-refinement"
@@ -48953,9 +48953,9 @@
       "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
       "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
       "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
-      "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
-      "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
-      "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+      "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
+      "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
+      "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
     ],
     "base": "any type",
     "hypotheses": [
@@ -49023,7 +49023,7 @@
         ]
       },
       {
-        "law": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
+        "law": "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction",
         "takes": [
           "card-discrete-steps",
           "oo-open-morphism-anchor-and-condensation"
@@ -49044,29 +49044,29 @@
       "concern-emergence-and-open-ontology-phases"
     ],
     "declarations": [
-      "ConcernEmergence.concernHandoff_preserves_concern_obligations",
-      "ConcernEmergence.openConcernChain_preserves_concern_and_kernel",
-      "ConcernEmergence.anchored_concernHandoff_rejects_relabel_probeB",
-      "ConcernEmergence.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
-      "ConcernEmergence.anchored_concernHandoff_rejects_entity_aliasing",
-      "ConcernEmergence.open_concern_universal_non_sealing",
-      "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
-      "ConcernEmergence.scope_ladder_concern_escalation",
-      "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
-      "ConcernEmergence.ScaleConcern.w2_endogenous_dynOnly_vs_harmAware",
-      "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
-      "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
-      "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
-      "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
-      "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
-      "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
-      "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
-      "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",
-      "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
-      "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-      "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
-      "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
-      "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
+      "OpenConcern.concernHandoff_preserves_concern_obligations",
+      "OpenConcern.openConcernChain_preserves_concern_and_kernel",
+      "OpenConcern.anchored_concernHandoff_rejects_relabel_probeB",
+      "OpenConcern.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
+      "OpenConcern.anchored_concernHandoff_rejects_entity_aliasing",
+      "OpenConcern.open_concern_universal_non_sealing",
+      "OpenConcern.concern_tower_exceeds_every_fixed_circle",
+      "OpenConcern.scope_ladder_concern_escalation",
+      "OpenConcern.HarmAwareCondensation.harmBehavRefineEq_stabilized_congruent",
+      "OpenConcern.HarmAwareCondensation.w2_endogenous_dynOnly_vs_harmAware",
+      "OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall",
+      "OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4",
+      "OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop",
+      "OpenConcern.ReplicatorThresholds.assort_phase_drift_sign_iff",
+      "OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint",
+      "OpenConcern.ReplicatorThresholds.discount_myopia_phase_threshold_iff",
+      "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
+      "OpenConcern.OperatorConcern.quantumConcernStage_commutant_blind_then_healed",
+      "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+      "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
+      "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
+      "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall",
+      "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction"
     ],
     "base": "any type",
     "hypotheses": [
@@ -49101,40 +49101,40 @@
     "standing_without_record": null,
     "premises": [
       {
-        "law": "ConcernEmergence.concernHandoff_preserves_concern_obligations",
+        "law": "OpenConcern.concernHandoff_preserves_concern_obligations",
         "takes": [
           "card-discrete-steps",
           "ce-open-concern-pullback-and-condensation"
         ]
       },
       {
-        "law": "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
+        "law": "OpenConcern.concern_tower_exceeds_every_fixed_circle",
         "takes": [
           "card-discrete-steps",
           "ce-open-concern-pullback-and-condensation"
         ]
       },
       {
-        "law": "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
+        "law": "OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4",
         "takes": [
           "card-discrete-steps",
           "ce-open-concern-pullback-and-condensation"
         ]
       },
       {
-        "law": "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
+        "law": "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
         "takes": [
           "ce-open-concern-pullback-and-condensation"
         ]
       },
       {
-        "law": "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+        "law": "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
         "takes": [
           "ce-open-concern-pullback-and-condensation"
         ]
       },
       {
-        "law": "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table",
+        "law": "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction",
         "takes": [
           "card-discrete-steps",
           "ce-open-concern-pullback-and-condensation"

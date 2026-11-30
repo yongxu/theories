@@ -3114,7 +3114,7 @@
     "material-cognitive-flow-and-metacognition": {
       "region": "knowing",
       "base": "periphery",
-      "note": "GenerativeViability CognitiveFlow & CognitiveBridges (#21): 0-axiom L1 inner ecology, calibrated inhibitory hold, concept synthesis, co-regulation, and L2/L3 bridges"
+      "note": "GenerativeViability ReserveCoupledReading & ReserveCoupledReadingBridges (#21): 0-axiom L1 inner ecology, calibrated inhibitory hold, concept synthesis, co-regulation, and L2/L3 bridges"
     },
     "scale-irreducibility-hierarchy": {
       "region": "knowing",
@@ -3129,7 +3129,7 @@
     "concern-emergence-and-open-ontology-phases": {
       "region": "knowing",
       "base": "periphery",
-      "note": "ConcernEmergence (#26): 66 L1 0-authored-axiom thms for anti-aliasing/anti-relabel ConcernPullback, harm-aware Moore condensation & dom4 uniqueness, L2 replicator/bistable/discount phase transitions & 1/8 leakage sharpness, native L3 QuantumConcernStage, zero-free-parameter NonConstantCondensesAcrossThreeLayers, and 4-dim firewall"
+      "note": "OpenConcern (#26): 66 L1 0-authored-axiom thms for anti-aliasing/anti-relabel ConcernPullback, harm-aware Moore condensation & dom4 uniqueness, L2 replicator/bistable/discount phase transitions & 1/8 leakage sharpness, native L3 QuantumConcernStage, zero-free-parameter NonConstantCondensesAcrossThreeLayers, and 4-dim firewall"
     },
     "a-selection-read-from-its-share-closed-over-its-reserve": {
       "region": "map",
@@ -5714,7 +5714,7 @@
       "base": "periphery",
       "note": "v4.30.0-rc2 periphery #23 (L1-L3 constructive core): 0-authored-axiom L1 Core & ScaleCondensation, L2 ContinuousCondensation, L3 OperatorTower, and PeriodicTable"
     },
-    "ConcernEmergence": {
+    "OpenConcern": {
       "region": "knowing",
       "base": "periphery",
       "note": "v4.30.0-rc2 periphery #26 (L1-L3 constructive core): 0-authored-axiom L1 Core & ScaleConcern, L2 ContinuousPhase (0 project-L3 imports), native L3 QuantumConcernStage, and PeriodicTable"

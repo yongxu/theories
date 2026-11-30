@@ -34,7 +34,7 @@ MODULES = (
     ("ScaleIrreducibility.Core", PKG_SRC_DIR / "Core.lean"),
     ("ScaleIrreducibility.ContinuousMargin", PKG_SRC_DIR / "ContinuousMargin.lean"),
     ("ScaleIrreducibility.OperatorBoundary", PKG_SRC_DIR / "OperatorBoundary.lean"),
-    ("ScaleIrreducibility.PeriodicTable", PKG_SRC_DIR / "PeriodicTable.lean"),
+    ("ScaleIrreducibility.FourQuadrants", PKG_SRC_DIR / "PeriodicTable.lean"),
     ("ScaleIrreducibility.LearnedInterface", PKG_SRC_DIR / "LearnedInterface.lean"),
     ("ScaleIrreducibility", PACKAGE_DIR / "ScaleIrreducibility.lean"),
 )
@@ -260,12 +260,12 @@ def tamper_specs() -> list[tuple[str, Path, str, str]]:
 
 def run_rule9_periodic_table_join_check(lean_command: list[str], lean_env: dict[str, str]) -> None:
     snippet_src = """import Lean
-import ScaleIrreducibility.PeriodicTable
+import ScaleIrreducibility.FourQuadrants
 
 open Lean in
 #eval show MetaM Unit from do
   let env ← getEnv
-  let pt := `Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table
+  let pt := `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold
   let op := `Becoming.ScaleIrreducibility.OperatorBoundary.l3_simultaneous_readout_break
   let checks : List (Name × Name) := [
     (op, `UniversalKernel.l3_pauli_not_joint_povm_compatible),

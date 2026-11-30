@@ -42,7 +42,7 @@ TARGET = "UniversalKernel"
 UNIVERSAL_MODULES = [
     "UniversalKernel.Base",
     "UniversalKernel.UniversalLaws",
-    "UniversalKernel.PeriodicTable",
+    "UniversalKernel.ClassicalitySeparations",
     "UniversalKernel.Instances",
     "UniversalKernel",
 ]
@@ -67,7 +67,7 @@ OPERATIONAL_SPACE_MODULES = [
     "OperationalSpace.PureMarginalFactorization",
     "OperationalSpace.Models.ClassicalL2",
     "OperationalSpace.Models.QuantumL3",
-    "OperationalSpace.PeriodicTable",
+    "OperationalSpace.FourQuadrants",
     "OperationalSpace",
 ]
 RECEIPT = HERE / "universal-kernel-verification.json"

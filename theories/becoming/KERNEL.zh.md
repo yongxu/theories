@@ -18,7 +18,7 @@
 | **构造层 #21** | [GenerativeViability](../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json) | `8` | `637` / `329` | L1 手写证明 `[]` | 观测纤维内最坏支出与接口维持成本 |
 | **构造层 #22** | [ScaleIrreducibility](../../experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json) | `6` | `165` / `116` | L1 手写证明 `[]` | 精确摘要与有界误差解码 |
 | **构造层 #23** | [OpenOntology](../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json) | `6` | `339` / `176` | L1 手写证明 `[]` | 有类型的交接、凝聚与轨迹提升 |
-| **构造层 #26** | [ConcernEmergence](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `7` | `389` / `178` | L1 手写证明 `[]` | 保留伤害差异的商与五个构造性包共用的周期表行 |
+| **构造层 #26** | [OpenConcern](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json) | `7` | `389` / `178` | L1 手写证明 `[]` | 保留伤害差异的商与五个构造性包共用的周期表行 |
 
 ---
 
@@ -180,7 +180,7 @@
 | [OperationalSpace/CommutingBroadcast.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean) | `8` / `6` | 标准 `3` | `commuting_density_joint_basis`, `commuting_density_broadcastable` | 对每个共同特征空间取正交基，测量后制备同一基矢的两个副本。 |
 | [`OperationalSpace/Models/ClassicalL2.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/ClassicalL2.lean) | `40` / `23` | 标准 `3` | `classical_baseNorm_eq_l1`、`classical_isSeparated`、`l2_kernel_tv_dpi_via_baseNorm` 及全部四项 `l2_*` Tier +1 定理 | `l2_projective_instrument_nondisturbing` 专指经典投影读出 `classicalReadoutInstrument obs` |
 | [`OperationalSpace/Models/QuantumL3.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean) | `62` / `41` | 标准 `3` | `quantum_baseNorm_eq_traceNormSplit`、`quantum_isSeparated`、`l3_kraus_traceDist_dpi_via_baseNorm`、全部四项 `l3_*` Tier +1 破裂、`l3_commutative_recovers_l2` | 初等厄米 Riesz 对偶 `rieszHerm`；`bellPhiPlus` 达到 `2√2`；`diagEmbedChannel` 等距 |
-| [`OperationalSpace/PeriodicTable.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/FourQuadrants.lean) 与 [`OperationalSpace.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `14` / `7` | 标准 `3` | `PeriodicDomainRow`、`four_quadrants_hold`、`coreKernelRow_holds`、`core_kernel_ii_master_synthesis` | 一行由五个命题组成，`Holds` 是它们的合取，所以登记一行，记录的是所选的五个命题均已证明；对 `UniversalKernel` 零向上导入 |
+| [`OperationalSpace/PeriodicTable.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/FourQuadrants.lean) 与 [`OperationalSpace.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean) | `14` / `7` | 标准 `3` | `LayerRow`、`four_quadrants_hold`、`coreKernelRow_holds`、`core_kernel_ii_master_synthesis` | 一行由五个命题组成，`Holds` 是它们的合取，所以登记一行，记录的是所选的五个命题均已证明；对 `UniversalKernel` 零向上导入 |
 
 ---
 
@@ -211,11 +211,11 @@
 
 ### 共用的构造性行
 
-第 26 号包的 `ConcernEmergence.PeriodicTable` 模块为这一行单列了证明，与总定理 `concern_emergence_periodic_table` 并列。`UniversalKernel.Base` 导入 `OperationalSpace.Base`。`OperationalSpace` 的 Donsker–Varadhan 模块使用 `GenerativeViability.Core`，而 #21 的连续桥接模块又使用该 Donsker–Varadhan 模块。在这些模块之上组装周期表行，便能保持导入顺序。
+第 26 号包的 `OpenConcern.CrossLayerCondensation` 模块为这一行单列了证明，与总定理 `openConcern_cross_layer_conjunction` 并列。`UniversalKernel.Base` 导入 `OperationalSpace.Base`。`OperationalSpace` 的 Donsker–Varadhan 模块使用 `GenerativeViability.Core`，而 #21 的连续桥接模块又使用该 Donsker–Varadhan 模块。在这些模块之上组装周期表行，便能保持导入顺序。
 
-`ConcernEmergence.PeriodicTable.openFuture_condensation_iff` 在 `MicroConstant` 条件下逐动作提升与投影路径。对沿凝聚映射拉回的宏观目标族，第三支柱的 AG EF 在两个方向上都成立。在 W3 中，底线为 1、储备为 5 时，联合支出与接口维持成本迫使每种可负担的观测恰好区分三个伤害块。保留伤害差异的分划达到此预算。储备约束迫使观测区分 FF 与 FT。直接查看这两态构成的闭轨道可见，两者的可达状态相同，故开放未来查询的答案相同。例如，闭环转移保持第一位不变，所以“第一位为真”这一目标恰好从第一位为真的状态始终可达。模态纤维分解与零容差指示函数定理，进而为每个这样的开放未来查询给出精确的实值解码器。
+`OpenConcern.CrossLayerCondensation.openFuture_condensation_iff` 在 `MicroConstant` 条件下逐动作提升与投影路径。对沿凝聚映射拉回的宏观目标族，第三支柱的 AG EF 在两个方向上都成立。在 W3 中，底线为 1、储备为 5 时，联合支出与接口维持成本迫使每种可负担的观测恰好区分三个伤害块。保留伤害差异的分划达到此预算。储备约束迫使观测区分 FF 与 FT。直接查看这两态构成的闭轨道可见，两者的可达状态相同，故开放未来查询的答案相同。例如，闭环转移保持第一位不变，所以“第一位为真”这一目标恰好从第一位为真的状态始终可达。模态纤维分解与零容差指示函数定理，进而为每个这样的开放未来查询给出精确的实值解码器。
 
-`ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds` 验证了`OperationalSpace.PeriodicTable.PeriodicDomainRow` 的五个字段。W3 给出开放未来等价性和预算内的解码器。其转移行经投影和对角嵌入后，迹距离等于宏观全变差距离。评价防火墙以 W3 中一个成立的开放未来为前提。另一对 Bell 态的局部与基底读数相同，仅凭这些读数解码 XX 裕量，误差无法低于 1。给定有限时域，储备装置的两条轨迹在时域内相同，对永恒前提的取值不同。[Lean 证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean)
+`OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds` 验证了`OperationalSpace.FourQuadrants.LayerRow` 的五个字段。W3 给出开放未来等价性和预算内的解码器。其转移行经投影和对角嵌入后，迹距离等于宏观全变差距离。评价防火墙以 W3 中一个成立的开放未来为前提。另一对 Bell 态的局部与基底读数相同，仅凭这些读数解码 XX 裕量，误差无法低于 1。给定有限时域，储备装置的两条轨迹在时域内相同，对永恒前提的取值不同。[Lean 证明](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean)
 
 ### 协同交接、测量误差与连续流
 

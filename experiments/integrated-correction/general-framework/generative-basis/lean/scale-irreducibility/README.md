@@ -33,7 +33,7 @@ The sharper unified law holds across all three substrates (stated with exact the
 
 ## Periodic Table of Scale Irreducibility (`PeriodicTable.lean`)
 
-Master synthesis theorem: `Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table`.
+Master synthesis theorem: `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold`.
 
 | Regime | What Holds / Changes | Verified Theorems |
 |---|---|---|

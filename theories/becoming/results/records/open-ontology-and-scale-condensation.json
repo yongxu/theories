@@ -100,15 +100,15 @@
     {
       "en": "PeriodicTable instantiates W1's L1 MacroBlock condensation onto L2 Dirac kernels with metricLaxSim tubes, proves exact L3-to-L2-to-L1 edge-law distribution equality on W1, unites all three substrates inside one cross-layer-coupled inhabited ThreeLayerOpenOntologyWitness with all 4 evaluative firewall dimensions, and synthesizes the cross-layer Periodic Table.",
       "declarations": [
-        "OpenOntology.PeriodicTable.openOntology_l1_to_l2_condensation_bridge",
-        "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
-        "OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation",
-        "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
-        "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical",
-        "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
-        "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
-        "OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent",
-        "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+        "OpenOntology.CrossLayerCondensation.openOntology_l1_to_l2_condensation_bridge",
+        "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
+        "OpenOntology.CrossLayerCondensation.w1_l3_edgeLaw_matches_w1_condensation",
+        "OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube",
+        "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical",
+        "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
+        "OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall",
+        "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent",
+        "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
       ]
     }
   ],
@@ -151,7 +151,7 @@
     {
       "kind": "non-implication",
       "en": "Inhabiting coupled L1-L3 open-ontology dynamics never entails Unrestricted concern, NonWindowMyopic valuation, mixed-course preference, or stochastic risk attitude; actual-system matching stays fallible under Rule 2.",
-      "witness": "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall"
+      "witness": "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall"
     }
   ],
   "standard_boundaries": [
@@ -191,8 +191,8 @@
     "OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop",
     "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
     "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
-    "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
-    "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+    "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
+    "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
   ],
   "dependencies": [
     {
@@ -206,7 +206,7 @@
       "id": "scale-irreducibility-hierarchy",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Joins ScaleIrreducibility.Core (exactSummary_card_lower_bound), OperatorBoundary (l3_subalgebra_center_scale_jump), and PeriodicTable (scale_irreducibility_periodic_table) in tower escape, L3 center growth, and PeriodicTable synthesis."
+        "en": "Joins ScaleIrreducibility.Core (exactSummary_card_lower_bound), OperatorBoundary (l3_subalgebra_center_scale_jump), and PeriodicTable (scaleIrreducibility_four_quadrants_hold) in tower escape, L3 center growth, and PeriodicTable synthesis."
       }
     },
     {
@@ -220,7 +220,7 @@
       "id": "universal-process-kernel-and-periodic-table",
       "relation": "formal-reuse",
       "detail": {
-        "en": "Joins UniversalKernel.ContractiveTube.certifies_kernel and universal_kernel_periodic_table_synthesis in L2 fast-slow contraction certification and master L1–L3 PeriodicTable synthesis."
+        "en": "Joins UniversalKernel.ContractiveTube.certifies_kernel and universalKernel_root_conjunction in L2 fast-slow contraction certification and master L1–L3 PeriodicTable synthesis."
       }
     },
     {
@@ -371,15 +371,15 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean",
       "role": "proof",
       "declarations": [
-        "OpenOntology.PeriodicTable.openOntology_l1_to_l2_condensation_bridge",
-        "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
-        "OpenOntology.PeriodicTable.w1_l3_edgeLaw_matches_w1_condensation",
-        "OpenOntology.PeriodicTable.openOntology_l2_metricLaxSim_tube",
-        "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical",
-        "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
-        "OpenOntology.PeriodicTable.openOntology_multi_dim_firewall",
-        "OpenOntology.PeriodicTable.openOntology_coupled_firewall_of_independent",
-        "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+        "OpenOntology.CrossLayerCondensation.openOntology_l1_to_l2_condensation_bridge",
+        "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
+        "OpenOntology.CrossLayerCondensation.w1_l3_edgeLaw_matches_w1_condensation",
+        "OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube",
+        "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical",
+        "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
+        "OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall",
+        "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent",
+        "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
       ],
       "sha256": "f91599ea8c3ac06fb0027ce4d95aa46a76459e9e8409a7b9299b9d80506f6d3b"
     },
@@ -441,7 +441,7 @@
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
-      "sha256_pointer": "/source_sha256/OpenOntology.PeriodicTable",
+      "sha256_pointer": "/source_sha256/OpenOntology.CrossLayerCondensation",
       "success_pointer": "/status",
       "success_value": "passed"
     }

@@ -11,7 +11,7 @@ Compiles the full import closure of `OpenOntology` cleanly across:
      `UniversalKernel`),
   4. `OpenOntology.OperatorTower` (`L3`, whitelisted Mathlib + `QuantumOperatorLayer.*` +
      `ScaleIrreducibility.OperatorBoundary`),
-  5. `OpenOntology.PeriodicTable` (`L1`–`L3` master table synthesis + 4-dimension `not_entails`),
+  5. `OpenOntology.CrossLayerCondensation` (`L1`–`L3` master table synthesis + 4-dimension `not_entails`),
   6. `OpenOntology` (package root re-export, 0 declarations),
 audits kernel environment constants (including inductive constructors), declaration hygiene,
 `MARKET_WORDS`, pre-built Mathlib whitelist, and axiom footprints, and writes
@@ -66,7 +66,7 @@ PACKAGE_MODULES = (
     "OpenOntology.ScaleCondensation",
     "OpenOntology.ContinuousCondensation",
     "OpenOntology.OperatorTower",
-    "OpenOntology.PeriodicTable",
+    "OpenOntology.CrossLayerCondensation",
     "OpenOntology",
 )
 PACKAGE_MODULE_SET = frozenset(PACKAGE_MODULES)
@@ -710,7 +710,7 @@ def layer_role_of(mod_name: str) -> str:
         return "L2-continuous-condensation"
     if mod_name == "OpenOntology.OperatorTower":
         return "L3-operator-tower"
-    if mod_name == "OpenOntology.PeriodicTable":
+    if mod_name == "OpenOntology.CrossLayerCondensation":
         return "L1-L3-periodic-table"
     return "package-root"
 

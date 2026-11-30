@@ -1,20 +1,20 @@
-import ConcernEmergence.Core
-import ConcernEmergence.ScaleConcern
-import ConcernEmergence.ContinuousPhase
-import ConcernEmergence.CompositionalOpen
-import ConcernEmergence.QuantumConcern
-import ConcernEmergence.PeriodicTable
+import OpenConcern.Core
+import OpenConcern.HarmAwareCondensation
+import OpenConcern.ReplicatorThresholds
+import OpenConcern.NetworkHandoff
+import OpenConcern.OperatorConcern
+import OpenConcern.CrossLayerCondensation
 
 /-!
-# Tier B `#26 ConcernEmergence` — Root Re-Export Barrel
+# Tier B `#26 OpenConcern` — Root Re-Export Barrel
 
-Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026. Pure import-only root
+Deep-Water Track B `#26 OpenConcern`, 28 November 2026. Pure import-only root
 barrel (`0` declarations, `0` commands) re-exporting the six submodules:
-- `ConcernEmergence.Core` (`L1`, `0` authored axioms, `0` Mathlib / `0` project-`L3` imports),
-- `ConcernEmergence.ScaleConcern` (`L1`, `0` authored axioms, `0` Mathlib / `0` project-`L3` imports),
-- `ConcernEmergence.ContinuousPhase` (`L2`, Mathlib, `0` project-`L3` direct/transitive imports),
-- `ConcernEmergence.CompositionalOpen` (`L2`, port-compatible coupled handoffs and small gain),
-- `ConcernEmergence.QuantumConcern` (`L3`, native `QuantumConcernStage` + operator-tower bridges),
-- `ConcernEmergence.PeriodicTable` (`L1–L3` master synthesis, `NonConstantCondensesAcrossThreeLayers`,
+- `OpenConcern.Core` (`L1`, `0` authored axioms, `0` Mathlib / `0` project-`L3` imports),
+- `OpenConcern.HarmAwareCondensation` (`L1`, `0` authored axioms, `0` Mathlib / `0` project-`L3` imports),
+- `OpenConcern.ReplicatorThresholds` (`L2`, Mathlib, `0` project-`L3` direct/transitive imports),
+- `OpenConcern.NetworkHandoff` (`L2`, port-compatible coupled handoffs and small gain),
+- `OpenConcern.OperatorConcern` (`L3`, native `QuantumConcernStage` + operator-tower bridges),
+- `OpenConcern.CrossLayerCondensation` (`L1–L3` master synthesis, `NonConstantCondensesAcrossThreeLayers`,
   `ConcernPhaseRegimeCells`, and multi-dimensional evaluative firewalls).
 -/
