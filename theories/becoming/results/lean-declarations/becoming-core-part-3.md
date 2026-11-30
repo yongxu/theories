@@ -1459,7 +1459,7 @@ Definitions and types:
 <a id="module-a7c52e2cf9ca"></a>
 
 <details>
-<summary>FiniteCycles.lean — 9 explicit declarations</summary>
+<summary>FiniteCycles.lean — 17 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -1469,18 +1469,26 @@ Imports: `Becoming.GrammarLaws`, `Becoming.Frame`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.Flow.search](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L34) | 34 |
-| [Becoming.FiniteCycles.hasPredecessors_iff_reached_from_cycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L73) | 73 |
-| [Becoming.FiniteCycles.exists_cycle_iff_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L102) | 102 |
-| [Becoming.FiniteCycles.cycle_has_distinct_predecessor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L117) | 117 |
-| [Becoming.FiniteCycles.singleton_hasPredecessors_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L126) | 126 |
-| [Becoming.FiniteCycles.exists_returnsAlong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L136) | 136 |
+| [Becoming.Flow.search](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L50) | 50 |
+| [Becoming.FiniteCycles.hasPredecessors_iff_reached_from_cycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L89) | 89 |
+| [Becoming.FiniteCycles.exists_cycle_iff_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L118) | 118 |
+| [Becoming.FiniteCycles.cycle_has_distinct_predecessor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L133) | 133 |
+| [Becoming.FiniteCycles.singleton_hasPredecessors_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L142) | 142 |
+| [Becoming.FiniteCycles.trace_back](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L171) | 171 |
+| [Becoming.FiniteCycles.returns_in_time](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L212) | 212 |
+| [Becoming.FiniteCycles.returns_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L242) | 242 |
+| [Becoming.FiniteCycles.reach_image](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L265) | 265 |
+| [Becoming.FiniteCycles.image_image](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L273) | 273 |
+| [Becoming.FiniteCycles.groups_length_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L280) | 280 |
+| [Becoming.FiniteCycles.PredecessorsWithin.regroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L289) | 289 |
+| [Becoming.FiniteCycles.exists_returnsAlong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L307) | 307 |
 
 Definitions and types:
 
-- `def` [Becoming.FiniteCycles.StepIn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L58) (L58)
-- `def` [Becoming.FiniteCycles.PathIn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L62) (L62)
-- `def` [Becoming.FiniteCycles.HasPredecessors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L66) (L66)
+- `def` [Becoming.FiniteCycles.StepIn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L74) (L74)
+- `def` [Becoming.FiniteCycles.PathIn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L78) (L78)
+- `def` [Becoming.FiniteCycles.HasPredecessors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L82) (L82)
+- `def` [Becoming.FiniteCycles.PredecessorsWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean#L164) (L164)
 
 </details>
 

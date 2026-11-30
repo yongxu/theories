@@ -11,28 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 6 of 9
 
-<a id="module-2f554c129424"></a>
-
-<details>
-<summary>OpeningCarrier.lean — 3 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpeningCarrier.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpeningCarrier.lean`
-
-Imports: `Becoming.Prelude`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Becoming.distinct_carrier_values_of_opening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpeningCarrier.lean#L21) | 21 |
-| [Becoming.UnboundedCarrierValues.of_distinct_steps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpeningCarrier.lean#L44) | 44 |
-
-Definitions and types:
-
-- `def` [Becoming.UnboundedCarrierValues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpeningCarrier.lean#L15) (L15)
-
-</details>
-
 <a id="module-5be60c839fbf"></a>
 
 <details>

@@ -5,7 +5,7 @@
 
 [Home](README.md) · [中文](README.zh.md) · **Read** · [One page](theories/becoming/ONE-PAGE.md) · [The theory](theories/becoming/THE-THEORY-OF-BECOMING.md) · [Chapters](theories/becoming/chapters/README.md) · [Uses](theories/becoming/USES.md) · **Check** · [Tests](TESTS.md) · [Results](RESULTS.md) · [Proofs](MAP.md#check-the-proofs-yourself) · [Open questions](OPEN-QUESTIONS.md) · [Reviewers](theories/becoming/review/README.md) · **See** · [Atlas](theories/becoming/results/atlas/ATLAS.md) · [Graph](theories/becoming/results/THEORY-GRAPH.md) · [Connections](theories/becoming/results/atlas/CROSSWALK.md) · [How it grew](theories/LINEAGE.md) · [Glossary](GLOSSARY.md) · [Where everything is](MAP.md)
 
-687 registered results: 656 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
+689 registered results: 658 with a recorded Lean receipt (`recorded-checked`), 20 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
 
 ## Start here
 
@@ -23,7 +23,7 @@ Every evaluation is with respect to something that formed, and no theorem here p
 <a id="已登记成果--registered-results"></a>
 ## Registered results
 
-By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (91) · [Chapter 2](#chapter-02) (106) · [Chapter 3](#chapter-03) (135) · [Chapter 4](#chapter-04) (54) · [Chapter 5](#chapter-05) (86) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (109) · [Chapter 8](#chapter-08) (22) · [Stated in no chapter](#not-in-a-chapter) (68).
+By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (91) · [Chapter 2](#chapter-02) (106) · [Chapter 3](#chapter-03) (135) · [Chapter 4](#chapter-04) (56) · [Chapter 5](#chapter-05) (86) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (109) · [Chapter 8](#chapter-08) (22) · [Stated in no chapter](#not-in-a-chapter) (68).
 
 <a id="chapter-01"></a>
 ### Chapter 1. The root: continuation relative to a class
@@ -382,6 +382,8 @@ By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-0
 |---|---|---|---|---|
 | `life-as-condition-of-life` | [Life as a condition of life](theories/becoming/results/records/life-as-condition-of-life.md) | theorem | recorded-checked | [Roles.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Roles.lean) |
 | `what-lasts-is-fed-from-within-through-a-loop` | [What lasts is fed from within, through a loop](theories/becoming/results/records/what-lasts-is-fed-from-within-through-a-loop.md) | theorem | recorded-checked | [WhatLasts.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) |
+| `what-lasts-closes-loops-in-time` | [What lasts closes loops of feeding in time](theories/becoming/results/records/what-lasts-closes-loops-in-time.md) | theorem | recorded-checked | [WhatLasts.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) |
+| `wholes-close-loops-in-time-at-their-own-scale` | [Wholes close loops of feeding in time at their own scale](theories/becoming/results/records/wholes-close-loops-in-time-at-their-own-scale.md) | theorem | recorded-checked | [WhatLasts.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) |
 | `generation-is-replenishment` | [Embodied arising replenishes](theories/becoming/results/records/generation-is-replenishment.md) | theorem | recorded-checked | [Roles.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Roles.lean) |
 | `renewal-from-an-opening` | [Renewal from an opening](theories/becoming/results/records/renewal-from-an-opening.md) | theorem | recorded-checked | [RenewalOpening.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalOpening.lean) |
 | `living-on-and-descent` | [Living on and descent](theories/becoming/results/records/living-on-and-descent.md) | theorem | recorded-checked | [Descent.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Descent.lean) |

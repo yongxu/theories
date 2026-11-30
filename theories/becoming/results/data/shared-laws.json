@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261130T073411.538725Z",
- "core_sources_sha256": "ff9e5363fc3e04019ec117d7054fe9824a13bf0241f04cb741c4954571eede0a",
+ "core_receipt": "20261130T085424.594970Z",
+ "core_sources_sha256": "b97a0d98aa84168c277652f529f105a04b11863c2543dbd3e1a2b38b502ad832",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,17 +58,17 @@
   ]
  },
  "counts": {
-  "laws": 5151,
+  "laws": 5157,
   "no_declarations": 9,
   "outside": 535,
-  "grammar": 1304,
+  "grammar": 1310,
   "balance, represented": 666,
   "anchor, not reached": 107,
   "no shared law": 2530,
   "vocabulary_only": 124,
-  "closure": 742,
-  "balance": 972,
-  "return": 298,
+  "closure": 747,
+  "balance": 975,
+  "return": 303,
   "lumping": 103,
   "order": 125
  },
@@ -72851,6 +72851,56 @@
     "dependence": "balance, represented"
    }
   ],
+  "what-lasts-closes-loops-in-time": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.FiniteCycles.PredecessorsWithin",
+     "Becoming.FiniteCycles.trace_back",
+     "Becoming.FiniteCycles.returns_in_time"
+    ],
+    "shared_laws": [
+     "closure",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.WhatLasts.FeedsBefore",
+     "Becoming.WhatLasts.LoopInTime",
+     "Becoming.WhatLasts.feedsBefore_reach",
+     "Becoming.WhatLasts.fed_within_window",
+     "Becoming.WhatLasts.lasting_composition_loops_in_time",
+     "Becoming.WhatLasts.loop_in_time_within",
+     "Becoming.WhatLasts.keeps_of_capped",
+     "Becoming.WhatLasts.loop_in_time_within_capacity"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.WhatLasts.lasting_composition_plural_loops_in_time",
+     "Becoming.WhatLasts.steady_pair_loops_in_time"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   }
+  ],
   "what-lasts-is-fed-from-within-through-a-loop": [
    {
     "law": 1,
@@ -78193,6 +78243,54 @@
     "dependence": "grammar"
    }
   ],
+  "wholes-close-loops-in-time-at-their-own-scale": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.FiniteCycles.PredecessorsWithin.regroup",
+     "Becoming.FiniteCycles.reach_image",
+     "Becoming.FiniteCycles.image_image",
+     "Becoming.FiniteCycles.groups_length_le",
+     "Becoming.FiniteCycles.returns_within"
+    ],
+    "shared_laws": [
+     "closure",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.WhatLasts.WholesFeedBefore",
+     "Becoming.WhatLasts.WholeLoopInTime",
+     "Becoming.WhatLasts.predecessorsWithin_feedsBefore",
+     "Becoming.WhatLasts.wholes_loops_in_time",
+     "Becoming.WhatLasts.whole_loop_in_time_within",
+     "Becoming.WhatLasts.wholes_plural_loops_in_time"
+    ],
+    "shared_laws": [
+     "closure",
+     "balance",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.WhatLasts.LoopInTime.whole",
+     "Becoming.WhatLasts.WholeLoopInTime.up",
+     "Becoming.WhatLasts.WholeLoopInTime.lift",
+     "Becoming.WhatLasts.FeedsBefore.whole_loop"
+    ],
+    "shared_laws": [],
+    "grammar": true,
+    "dependence": "grammar"
+   }
+  ],
   "widening-along-a-reading": [
    {
     "law": 1,
@@ -79475,7 +79573,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "96c1442e5189ce92315cd5488e0479890d44e49c2f73b0d0040e7d736c12f585",
+   "modules_sha256": "850bcfa0dd0d9bf9f319478b84c2b2f3a9646decf2f46696e0452b204c0644d6",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },
