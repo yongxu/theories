@@ -96,10 +96,21 @@ parts arise through does to a whole.
   falls short wherever a listed part is inactive (`Grade.lt_length_of_inactive`), and the whole is
   *diminished*, some parts active and not all (`Web.Diminished`), exactly where the whole of some
   is active and the whole of every one is not (`Grade.diminished_iff`, `diminished_iff`).
+  Requiring more parts never adds activity: a whole of every part of more parts is active only
+  where that of fewer is (`AllWhole.active_of_more_parts`), and a whole of at least `j'` of a list
+  of which `ps` is a sublist, `j' ≤ j`, is active wherever that of at least `j` of `ps` is
+  (`AtLeastWhole.active_of_sublist`, through `counts_le_of_sublist`). A whole of at least `j`
+  listed parts tolerates inactive ones: where `k` are inactive it is active exactly where `j + k`
+  is at most the number listed (`AtLeastWhole.active_iff_inactive`, through `counts_add_not`), so
+  where the parts' activity is decided, the whole of every one (read as the whole of at least as
+  many as are listed, `AllWhole.atLeastWhole`) tolerates none, and the whole of some one (read as
+  the whole of at least one, `Whole.atLeastWhole`) all but one.
   Witnesses: the members of `Generations` make a lineage active at every step, while a whole of
   every member is active at none (`Generations.allWhole_never`); a house of three rafters, the
   first taken after the first step, ceases with it, and from then on two of the three are active,
-  the whole diminished, what is left standing and the house not (`Rafters.taken`).
+  the whole diminished, what is left standing and the house not (`Rafters.taken`): the one taken
+  rafter is within the tolerance of what is left and beyond the house's (`Rafters.tolerance`), and
+  the house, of more parts than one rafter, is active strictly less (`Rafters.more_parts`).
 
 Which formations are parts of which, whether a lineage is read as the whole of its
 members, and which of the wholes a whole is read as, are representational choices. On Ren's delegation of 15 October 2026 生生不息 is read at
@@ -403,6 +414,13 @@ theorem AllWhole.persists_iff (whole : W.AllWhole parts w) {T : Nat} :
   ⟨fun persists p part t later => (whole t).mp (persists t later) p part,
    fun every t later => (whole t).mpr fun p part => every p part t later⟩
 
+/-- **More parts, no more activity.** If every part of `parts` is a part of `parts'`, the whole of
+every part of `parts'` is active only where the whole of every part of `parts` is. -/
+theorem AllWhole.active_of_more_parts {parts' : F → Prop} {w' : F}
+    (more : ∀ p, parts p → parts' p) (whole : W.AllWhole parts w) (whole' : W.AllWhole parts' w')
+    {t : Nat} (active : W.active t w') : W.active t w :=
+  (whole t).mpr fun p part => (whole' t).mp active p (more p part)
+
 /-- A whole of every part, one of which is brief for `d`, is brief for `d`. -/
 theorem AllWhole.brief_of_part (whole : W.AllWhole parts w) {p : F} (part : parts p)
     {d : Nat} (brief : W.Brief d p) : W.Brief d w :=
@@ -467,6 +485,37 @@ theorem _root_.Becoming.Counts.all_of_eq_length {α : Type} {q : α → Prop} {a
   | .inl holds => holds
   | .inr fails =>
     absurd (Counts.lt_length_of_fails fails counts mem) (Nat.not_lt_of_le (Nat.le_of_eq all.symm))
+
+/-- A count over a sublist is at most the count over the list. Each listing is counted, so this is
+for the sublist relation, not for inclusion of members. It belongs in `Becoming.Decidedness` and
+can move down at a train that rebuilds it. -/
+theorem counts_le_of_sublist {α : Type} {q : α → Prop} {as bs : List α}
+    (sub : as.Sublist bs) : ∀ {n m : Nat}, Counts as q n → Counts bs q m → n ≤ m := by
+  induction sub with
+  | slnil => exact fun zero _ => Nat.le_trans (Nat.le_of_eq zero) (Nat.zero_le _)
+  | cons _ _ earlier =>
+    exact fun counts ⟨_, _, _, rest, sum⟩ => Nat.le_trans (earlier counts rest)
+      (Nat.le_trans (Nat.le_add_left _ _) (Nat.le_of_eq sum.symm))
+  | cons_cons _ _ earlier =>
+    exact fun ⟨_, _, indicates, rest, sum⟩ ⟨_, _, indicates', rest', sum'⟩ =>
+      Nat.le_trans (Nat.le_of_eq sum) (Nat.le_trans
+        (Nat.add_le_add (Nat.le_of_eq (indicates.unique indicates')) (earlier rest rest'))
+        (Nat.le_of_eq sum'.symm))
+
+/-- The members of which `q` holds and those of which it fails together number the members. It
+belongs in `Becoming.Decidedness` and can move down at a train that rebuilds it. -/
+theorem counts_add_not {α : Type} {q : α → Prop} :
+    ∀ {as : List α} {n k : Nat}, Counts as q n → Counts as (fun a => ¬ q a) k → n + k = as.length
+  | [], _, _, zero, zero' => (congrArg (· + _) zero).trans ((Nat.zero_add _).trans zero')
+  | _ :: as, _, _, ⟨i, m, indicates, rest, sum⟩, ⟨i', m', indicates', rest', sum'⟩ =>
+    have one : i + i' = 1 := match indicates with
+      | .inl ⟨holds, unit⟩ => (congrArg (· + i') unit).trans
+          ((congrArg (1 + ·) (indicates'.eq_zero fun fails => fails holds)).trans (Nat.add_zero 1))
+      | .inr ⟨fails, zero⟩ => (congrArg (· + i') zero).trans
+          ((Nat.zero_add i').trans (indicates'.eq_one fails))
+    ((congrArg (· + _) sum).trans (congrArg (i + m + ·) sum')).trans
+      ((Nat.add_add_add_comm i m i' m').trans (((congrArg (· + (m + m')) one).trans
+        (congrArg (1 + ·) (counts_add_not rest rest'))).trans (Nat.add_comm 1 as.length)))
 
 variable (W)
 
@@ -623,6 +672,29 @@ theorem diminished_iff {v : F} (whole : W.Whole (· ∈ ps) w) (all : W.AllWhole
   ⟨fun ⟨_, grade, within⟩ => (Grade.diminished_iff whole all grade).mp within,
    fun both => match (counts_iff_decided (q := W.active t)).mpr decided with
     | ⟨n, grade⟩ => ⟨n, grade, (Grade.diminished_iff whole all grade).mpr both⟩⟩
+
+/-- **Fewer required of more listed parts, no less activity.** If `ps` is a sublist of `ps'` and
+`j' ≤ j`, the whole of at least `j'` of `ps'` is active wherever the whole of at least `j` of `ps`
+is. Each listing is counted, so the parts are compared as a sublist. -/
+theorem AtLeastWhole.active_of_sublist {j j' : Nat} {ps' : List F} {w' : F}
+    (sub : ps.Sublist ps') (fewer : j' ≤ j)
+    (whole : W.AtLeastWhole j ps w) (whole' : W.AtLeastWhole j' ps' w') {t : Nat}
+    (active : W.active t w) : W.active t w' :=
+  match whole t, whole' t with
+  | ⟨_, grade, iff⟩, ⟨_, grade', iff'⟩ =>
+    iff'.mpr (Nat.le_trans fewer (Nat.le_trans (iff.mp active) (counts_le_of_sublist sub grade grade')))
+
+/-- **The whole of at least `j` listed parts tolerates as many inactive ones as are listed beyond
+`j`.** Where `k` listed parts are inactive at `t`, it is active there exactly where `j + k` is at
+most the number listed. -/
+theorem AtLeastWhole.active_iff_inactive {j k : Nat} (whole : W.AtLeastWhole j ps w) {t : Nat}
+    (inactive : Counts ps (fun p => ¬ W.active t p) k) :
+    W.active t w ↔ j + k ≤ ps.length :=
+  match whole t with
+  | ⟨_, grade, iff⟩ =>
+    have total := counts_add_not grade inactive
+    iff.trans ⟨fun reached => Nat.le_trans (Nat.add_le_add_right reached k) (Nat.le_of_eq total),
+      fun fits => le_of_add_le_add_right k (Nat.le_trans fits (Nat.le_of_eq total.symm))⟩
 
 end Grade
 
@@ -1346,6 +1418,38 @@ theorem taken :
       fun first => Nat.lt_irrefl 0 (Eq.subst (motive := (0 < ·)) first later)
     ⟨grade_two later, (Web.diminished_iff remains house fun p _ => decided t p).mpr ⟨trivial, notHouse⟩,
      trivial, notHouse⟩⟩
+
+/-- **One rafter taken, read through the tolerance law.** From the second step on exactly one
+listed rafter is inactive. What is left, read as the whole of at least one rafter, is active there
+exactly where `1 + 1` is at most the number listed; the house, read as the whole of at least as
+many rafters as are listed, exactly where that number plus one is. Both readings go through the
+rafters' decided activity (`decided`, with `Whole.atLeastWhole` and `AllWhole.atLeastWhole`) and
+`AtLeastWhole.active_iff_inactive`. -/
+theorem tolerance {t : Nat} (later : 0 < t) :
+    Counts rafters (fun p => ¬ web.active t p) 1 ∧
+      (web.active t .remains ↔ 1 + 1 ≤ rafters.length) ∧
+      (web.active t .house ↔ rafters.length + 1 ≤ rafters.length) :=
+  have taken : ¬ web.active t (.rafter 0) := fun active => match active with
+    | .inl first => Nat.lt_irrefl 0 (Eq.subst (motive := (0 < ·)) first later)
+    | .inr stays => Nat.lt_irrefl 0 stays
+  have inactive : Counts rafters (fun p => ¬ web.active t p) 1 :=
+    ⟨1, 0, .inl ⟨taken, rfl⟩,
+      ⟨0, 0, .inr ⟨fun gone => gone (.inr (Nat.succ_pos 0)), rfl⟩,
+        ⟨0, 0, .inr ⟨fun gone => gone (.inr (Nat.succ_pos 1)), rfl⟩, rfl, rfl⟩, rfl⟩, rfl⟩
+  ⟨inactive,
+   (Web.Whole.atLeastWhole remains fun s p _ => decided s p).active_iff_inactive inactive,
+   (Web.AllWhole.atLeastWhole house fun s p _ => decided s p).active_iff_inactive inactive⟩
+
+/-- **More parts, strictly less activity.** The house, the whole of every rafter, is active only
+where the second rafter, the whole of every part of itself, is (`AllWhole.active_of_more_parts`);
+at step one the rafter is active and the house is not. -/
+theorem more_parts :
+    (∀ t, web.active t .house → web.active t (.rafter 1)) ∧
+      web.active 1 (.rafter 1) ∧ ¬ web.active 1 .house :=
+  ⟨fun _ active => Web.AllWhole.active_of_more_parts
+      (fun _ same => Eq.subst (motive := (· ∈ rafters)) same.symm (.tail _ (.head _)))
+      (web.allWhole_self (.rafter 1)) house active,
+   .inr (Nat.succ_pos 0), fun first => Nat.noConfusion first⟩
 
 end Rafters
 

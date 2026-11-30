@@ -278,7 +278,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976"
+      "sha256": "0811ddec26fe014248fab9ad1c01ecee4aab9c0666e69cfe30c764a8f74f2eba"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean",
@@ -311,7 +311,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "9e45d75f5b49f684783930af37bc4fe5fb21c22927f91e4383f0fe58e77e5329"
+      "sha256": "39971328723d10da495e8ce7a1a397c09af60ab45543f3826ab47edbd41013d6"
     }
   ],
   "proof_bindings": [

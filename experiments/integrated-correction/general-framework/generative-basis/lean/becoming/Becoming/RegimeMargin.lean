@@ -275,13 +275,6 @@ def SubadditiveAbove (g : Nat → Nat) (m : Nat) : Prop :=
 /-- Giving is at most `Y` at every level. -/
 def AtMost (g : Nat → Nat) (Y : Nat) : Prop := ∀ z, g z ≤ Y
 
-/-- The draw added back to the step is at least the level. -/
-theorem step_ge (g : Nat → Nat) (H x : Nat) : x ≤ step g H x + H :=
-  (Nat.lt_or_ge x H).elim
-    (fun lt => Nat.le_trans (Nat.le_of_lt lt) (Nat.le_add_left H _))
-    (fun ge => calc x = x - H + H := (Naturals.sub_add_cancel ge).symm
-      _ ≤ x - H + g (x - H) + H := Nat.add_le_add_right (Nat.le_add_right _ _) H)
-
 /-! ## Giving that adjusts
 
 The step above reads giving off what the draw leaves, alone. A condition can carry what it gave
