@@ -92,8 +92,8 @@
       ]
     },
     {
-      "en": "Parameter-free webDrawnDependence detects lost admission (W.Adds, ¬ W.Retains) while staying below Unrestricted given a non-dependent unreached bystander; in Clearing, withholding preserves .dweller whereas clearerPart depletes .habitat and loses .dweller (with 3-premise Rung 5 non-vacuity), bridging onto matched (T, K >= 1) Nat vs ℝ geometric weights, fairBool, C2FinState, and Pauli/Bell dual walls.",
-      "zh": "无自由参数的 webDrawnDependence 仅凭结构依附与汲取检测容许丧失（W.Adds 与 ¬ W.Retains），并在有非依赖未触及旁观者时严弱于无限制；清林见证中扣留保住林栖者而清林方耗竭栖地使其丧失（附三前提五阶非空见证），并与匹配 (T, K >= 1) 自然数对几何实数权、公平期望、零 TV 与贝尔/Pauli 对偶墙贯通。",
+      "en": "Parameter-free webDrawnDependence detects lost admission (W.Adds, ¬ W.Retains) while staying below Unrestricted given a non-dependent unreached bystander; in Clearing, withholding preserves .dweller whereas clearerPart depletes .habitat and loses .dweller (with 3-premise Rung 5 non-vacuity), bridging onto matched (T, K >= 1) Nat vs ℝ geometric weights, fairBool, C2FinState, and the Bell local-marginal wall.",
+      "zh": "无自由参数的 webDrawnDependence 仅凭结构依附与汲取检测容许丧失（W.Adds 与 ¬ W.Retains），并在有非依赖未触及旁观者时严弱于无限制；清林见证中扣留保住林栖者而清林方耗竭栖地使其丧失（附三前提五阶非空见证），并与匹配 (T, K >= 1) 自然数对几何实数权、公平期望、零 TV 与贝尔局部边缘墙贯通。",
       "declarations": [
         "Becoming.EvaluativeIndependence.scope_ladder_strict_separations",
         "Becoming.EvaluativeIndependence.affected_strictly_weaker_yet_counts_every_dependent",
@@ -108,8 +108,7 @@
         "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
         "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
         "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
-        "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
-        "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall"
+        "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action"
       ]
     }
   ],
@@ -297,8 +296,7 @@
         "QuantumOperatorLayer.real_stochastic_expected_vs_floor_reversal",
         "QuantumOperatorLayer.classical_zero_tv_coupled_value_blind",
         "QuantumOperatorLayer.quantum_local_marginal_coupled_value_blind",
-        "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
-        "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall"
+        "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action"
       ],
       "sha256": "601b38fbb073214a28bc87aafed68f7dd3eebd68987277b5aad181f87c0a6ace"
     },
@@ -351,6 +349,9 @@
     {
       "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): QuantumOperatorLayer.three_layer_evaluative_independence_synthesis, which only gathered the theorems already listed beside it, is retired and removed from the declarations, aliases and references. Nothing else changed. AI-written.",
       "zh": "2026 年 11 月 30 日（NPC 行，依任之言 \"Retire the cross-layer conjunctions too\"；sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md）：QuantumOperatorLayer.three_layer_evaluative_independence_synthesis 只汇集其旁已列之定理，今已退役，自声明、别名与引用中删去。余皆未变。AI 撰写。"
+    },
+    {
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall, which only joined pauli_xz_no_joint_povm, the Lüders disturbance and the classical contrast (proved in IncompatibleObservables) with independent_of_dynamics at a qubit law, is retired; law 4 no longer lists it or its Pauli wall. AI-written."
     }
   ]
 }

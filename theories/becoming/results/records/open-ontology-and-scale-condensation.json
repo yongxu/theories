@@ -27,7 +27,7 @@
       ]
     },
     {
-      "en": "Reserve-coupled tower chains exceed every fixed finite coding capacity and fixed finite Plant observation partition, while diagonal extensions escape every fixed vocabulary and internal probe over arbitrary carriers; one-way adapters recover OpenEndedComposition alongside an L1 evaluative firewall.",
+      "en": "Reserve-coupled tower chains exceed every fixed finite coding capacity and fixed finite Plant observation partition, while diagonal extensions escape every fixed vocabulary and internal probe over arbitrary carriers; one-way adapters recover OpenEndedComposition; observation is kept, non-sealing and growing at the tower step (openKeptNonSealingObsGrow_towerStep), the witness the core not_entails schemas (EvaluativeIndependence.independent_of_dynamics … .cannot_entail, nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) take.",
       "declarations": [
         "OpenOntology.towerStep_mismatch_breaks_anchorGuard",
         "OpenOntology.open_ontology_tower_exceeds_every_fixed_carrier",
@@ -36,9 +36,7 @@
         "OpenOntology.diagonal_guard_relevant_extension",
         "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
         "OpenOntology.unitEpoch_recovers_openChain",
-        "OpenOntology.openKeptNonSealingObsGrow_towerStep",
-        "OpenOntology.openTowerKeptNoSummaryWithinB_holds",
-        "OpenOntology.openOntology_evaluative_firewall"
+        "OpenOntology.openKeptNonSealingObsGrow_towerStep"
       ]
     },
     {
@@ -98,16 +96,13 @@
       ]
     },
     {
-      "en": "CrossLayerCondensation instantiates W1's L1 MacroBlock condensation onto L2 Dirac kernels with metricLaxSim tubes, proves exact L3-to-L2-to-L1 edge-law distribution equality on W1, and unites all three substrates inside one cross-layer-coupled inhabited ThreeLayerOpenOntologyWitness with all 4 evaluative firewall dimensions.",
+      "en": "CrossLayerCondensation instantiates W1's L1 MacroBlock condensation onto L2 Dirac kernels with metricLaxSim tubes, proves exact L3-to-L2-to-L1 edge-law distribution equality on W1, and unites all three substrates inside one cross-layer-coupled inhabited ThreeLayerOpenOntologyWitness, the witness the core not_entails schemas take.",
       "declarations": [
         "OpenOntology.CrossLayerCondensation.openOntology_l1_to_l2_condensation_bridge",
         "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
         "OpenOntology.CrossLayerCondensation.w1_l3_edgeLaw_matches_w1_condensation",
         "OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube",
-        "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical",
-        "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
-        "OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall",
-        "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent"
+        "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical"
       ]
     }
   ],
@@ -149,8 +144,8 @@
     },
     {
       "kind": "non-implication",
-      "en": "Inhabiting coupled L1-L3 open-ontology dynamics never entails Unrestricted concern, NonWindowMyopic valuation, mixed-course preference, or stochastic risk attitude; actual-system matching stays fallible under Rule 2.",
-      "witness": "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall"
+      "en": "Inhabiting coupled L1-L3 open-ontology dynamics never entails Unrestricted concern, NonWindowMyopic valuation, mixed-course preference, or stochastic risk attitude: the core not_entails schemas (EvaluativeIndependence.independent_of_dynamics … .cannot_entail, nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) applied to the coupled witness; actual-system matching stays fallible under Rule 2.",
+      "witness": "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical"
     }
   ],
   "standard_boundaries": [
@@ -190,7 +185,7 @@
     "OpenOntology.ScaleCondensation.w1_macro_kernel_lifts_to_micro_closedLoop",
     "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel",
     "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
-    "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall"
+    "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical"
   ],
   "dependencies": [
     {
@@ -234,21 +229,21 @@
       "detail": {
         "en": "Joins QuantumOperatorLayer.SubalgebraBoundary (widening_subalgebra_heals_blindness) and IncompatibleObservables (luders_nondisturb_iff_commute) in OperatorTower and PeriodicTable."
       }
-    },
+    }
+  ],
+  "related": [
     {
       "id": "evaluative-independence-universal",
-      "relation": "formal-reuse",
       "detail": {
-        "en": "Joins Becoming.EvaluativeIndependence (independent_of_dynamics, nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) in L1 and mutually coupled 3-layer evaluative firewalls."
+        "en": "openKeptNonSealingObsGrow_towerStep and openOntologyCondensesAcrossThreeLayers_canonical are inhabited statements of the form the not_entails schemas of Becoming.EvaluativeIndependence (independent_of_dynamics, nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) take; no OpenOntology theorem applies them since its firewalls were retired."
       }
     }
   ],
-  "related": [],
   "counterexamples": [
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
       "detail": {
-        "en": "20 localized negative semantic tamper witnesses (T1–T20) paired with 5/5 module + 4/4 probe positive controls and 18/18 proof-body Rule 9 checks verifying proj_source, headroom cone, non-sealing, diagonal negation, carrier sharpness, congruence, guard invariance, W1 partition uniqueness ceiling, fast contraction, leakage slack, tower-native Pauli disturbance scale, L3 branching, and firewall hypotheses reject when weakened."
+        "en": "20 localized negative semantic tamper witnesses (T1–T20) paired with 5/5 module + 4/4 probe positive controls and 18/18 proof-body Rule 9 checks verifying proj_source, headroom cone, non-sealing, diagonal negation, carrier sharpness, congruence, guard invariance, W1 partition uniqueness ceiling, fast contraction, leakage slack, tower-native Pauli disturbance scale, L3 branching, and the hypotheses of the core not_entails schemas (inhabitation, Independent) reject when weakened."
       }
     },
     {
@@ -297,9 +292,7 @@
         "OpenOntology.diagonal_guard_relevant_extension",
         "OpenOntology.diagonal_obs_extension_escapes_any_internal_probe",
         "OpenOntology.unitEpoch_recovers_openChain",
-        "OpenOntology.openKeptNonSealingObsGrow_towerStep",
-        "OpenOntology.openTowerKeptNoSummaryWithinB_holds",
-        "OpenOntology.openOntology_evaluative_firewall"
+        "OpenOntology.openKeptNonSealingObsGrow_towerStep"
       ],
       "sha256": "ab2d4aaf2c3772fd684b486f015998455c9e452f7bb7802c57b76b3173da0a6b"
     },
@@ -373,10 +366,7 @@
         "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
         "OpenOntology.CrossLayerCondensation.w1_l3_edgeLaw_matches_w1_condensation",
         "OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube",
-        "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical",
-        "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
-        "OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall",
-        "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent"
+        "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical"
       ],
       "sha256": "879c3ba4afbc844bcfa05aca7e18ccaf41f9441891272688de3654cdbf527741"
     },
@@ -461,6 +451,9 @@
     },
     {
       "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): openOntology_cross_layer_conjunction and openOntology_canonical_three_layer_firewall, which only gathered theorems proved elsewhere, are retired. Law 6 no longer names the conjunction (and names the module CrossLayerCondensation); the conjunction is removed from the declarations, aliases and references; the ScaleIrreducibility and UniversalKernel dependencies no longer cite the retired scaleIrreducibility_four_quadrants_hold and universalKernel_root_conjunction. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): retired, as applications of the core not_entails schemas to witnesses that stay: openOntology_evaluative_firewall (with OpenTowerKeptNoSummaryWithinB and openTowerKeptNoSummaryWithinB_holds, which served only it; the tower bound itself is open_ontology_tower_exceeds_every_fixed_carrier), openOntology_three_layer_combined_firewall, openOntology_multi_dim_firewall and openOntology_coupled_firewall_of_independent. Laws 2 and 6 no longer list them and name the witnesses and the core schemas instead; the non-implication and the alias cite openOntologyCondensesAcrossThreeLayers_canonical; the dependency on evaluative-independence-universal rested on those theorems alone and becomes a related entry; tampers T15 and T16 now probe the core schemas. AI-written."
     }
   ]
 }

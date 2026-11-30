@@ -25,7 +25,7 @@
       ]
     },
     {
-      "en": "Tier 0b Universal Laws (UniversalKernel.Base & UniversalKernel.UniversalLaws, downward-inverted onto L0 Becoming.Viability & Becoming.Significance): Typed operational maps AdmissibleMap S T and distinguishability pseudometrics embed via realOrderedScale / Distinguishability.toQuasiDist into 0-axiom L0, deriving identity, compositional, and iterative non-expansive DPI (dpi_id, dpi_comp, dpi_iter) as 1-line corollaries of Becoming.Viability alongside strict alpha-contractive scaling (contractive_iter); ContractiveTube embeds via ContractiveTube.toScaleTube into 0-axiom Becoming.Viability.ScaleTube to constructively build Becoming.Viability.Certificate (detProcess T.step) T.viable T.tubeSet (ContractiveTube.toViabilityInvariant, ContractiveTube.toViabilityCertificate, ContractiveTube.certifies_kernel); standalone MetaethicalFirewallWitness pairs an inhabited descriptive law with an adverse evaluation via Becoming.dynamicsLaw_cannot_entail_unrestricted (metaethical_firewall_universal).",
+      "en": "Tier 0b Universal Laws (UniversalKernel.Base & UniversalKernel.UniversalLaws, downward-inverted onto L0 Becoming.Viability & Becoming.Significance): Typed operational maps AdmissibleMap S T and distinguishability pseudometrics embed via realOrderedScale / Distinguishability.toQuasiDist into 0-axiom L0, deriving identity, compositional, and iterative non-expansive DPI (dpi_id, dpi_comp, dpi_iter) as 1-line corollaries of Becoming.Viability alongside strict alpha-contractive scaling (contractive_iter); ContractiveTube embeds via ContractiveTube.toScaleTube into 0-axiom Becoming.Viability.ScaleTube to constructively build Becoming.Viability.Certificate (detProcess T.step) T.viable T.tubeSet (ContractiveTube.toViabilityInvariant, ContractiveTube.toViabilityCertificate, ContractiveTube.certifies_kernel); standalone MetaethicalFirewallWitness pairs an inhabited descriptive law with an adverse evaluation, and its non-entailment is proved once, below, via Becoming.dynamicsLaw_cannot_entail_unrestricted (OperationalSpace.metaethical_firewall_universal).",
       "declarations": [
         "UniversalKernel.detProcess",
         "UniversalKernel.AdmissibleMap",
@@ -45,7 +45,7 @@
         "UniversalKernel.ContractiveTube.toViabilityInvariant",
         "UniversalKernel.ContractiveTube.toViabilityCertificate",
         "UniversalKernel.ContractiveTube.certifies_kernel",
-        "UniversalKernel.metaethical_firewall_universal"
+        "OperationalSpace.metaethical_firewall_universal"
       ]
     },
     {
@@ -171,7 +171,7 @@
     "UniversalKernel.ContractiveTube.certifies_kernel",
     "UniversalKernel.l3_commutant_drain_viability_split",
     "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
-    "UniversalKernel.metaethical_firewall_universal",
+    "OperationalSpace.metaethical_firewall_universal",
     "UniversalKernel.l3_no_universal_quantum_cloning"
   ],
   "dependencies": [
@@ -233,8 +233,7 @@
         "UniversalKernel.ContractiveTube.tubeSet",
         "UniversalKernel.ContractiveTube.toViabilityInvariant",
         "UniversalKernel.ContractiveTube.toViabilityCertificate",
-        "UniversalKernel.ContractiveTube.certifies_kernel",
-        "UniversalKernel.metaethical_firewall_universal"
+        "UniversalKernel.ContractiveTube.certifies_kernel"
       ],
       "sha256": "81ac2819deee622fd7c2cf4ac4accd6852391e2af8859e5feba70131e709f6d5"
     },
@@ -324,6 +323,14 @@
       "declarations": []
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
+      "role": "proof",
+      "declarations": [
+        "OperationalSpace.metaethical_firewall_universal"
+      ],
+      "sha256": "1896f4ebffe9bcdfd74c8df92c18be5168b4e2693769a7845bed0fa60bf66fa6"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
       "role": "proof",
       "declarations": [
@@ -357,6 +364,13 @@
       "success_value": "passed"
     },
     {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256_pointer": "/source_sha256/OperationalSpace.Base",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/CommutingBroadcast.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "sha256_pointer": "/source_sha256/OperationalSpace.CommutingBroadcast",
@@ -383,6 +397,9 @@
     },
     {
       "en": "30 November 2026 (row NPC, at Ren's word \"Retire the cross-layer conjunctions too\"; sources/15-codex-theory-conversations/2026-11-30-retire-the-cross-layer-conjunctions.md): universalKernel_root_conjunction, which only gathered dpi_iter, ContractiveTube.certifies_kernel, l3_commutant_drain_viability_split, metaethical_firewall_universal, l3_pauli_not_joint_povm_compatible, l3_pauliZ_not_nondisturbing, l3_no_universal_quantum_cloning, l2_kernel_tv_dpi_from_quantum and l3_mixDensity_contractive, is retired; UniversalKernel.lean is now an import-only root. Law 4 no longer names it, and it is removed from the declarations, aliases and references. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): UniversalKernel.metaethical_firewall_universal, whose body was the same as OperationalSpace.metaethical_firewall_universal, is retired; law 2 and the aliases name the one copy in OperationalSpace.Base, added to the references and proof bindings. AI-written."
     }
   ],
   "former_ids": [

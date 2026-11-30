@@ -58,8 +58,8 @@ authored axioms), `OpenOntology.ContinuousCondensation` (`L2`, Mathlib),
   `ThreeLayerOpenOntologyWitness` / `OpenOntologyCondensesAcrossThreeLayers`, held at
   `canonicalThreeLayerWitness` (`openOntologyCondensesAcrossThreeLayers_canonical`); that witness is
   what the core `not_entails` schemas (`EvaluativeIndependence.independent_of_dynamics`,
-  `nonWindowMyopic_not_entails`, `real_myopia_not_entails`, `bothSupported_preference_not_entails`,
-  `risk_attitude_not_entails_both`) take.
+  `nonWindowMyopic_not_entails`, `bothSupported_preference_not_entails`, `risk_attitude_not_entails_both`)
+  and `QuantumOperatorLayer.real_myopia_not_entails` take.
 
 Every declaration depends only on Lean's three standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`), with zero `sorry`, zero `private`, zero `lemma`/`class`/unnamed `instance`,

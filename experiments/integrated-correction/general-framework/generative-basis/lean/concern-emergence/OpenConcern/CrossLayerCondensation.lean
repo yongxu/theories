@@ -55,8 +55,8 @@ synthesis uniting:
 
 `NonConstantCondensesAcrossThreeLayers` holds at `canonicalCoupledThreeLayerCoreWitness`; that witness
 is what the core `not_entails` schemas (`EvaluativeIndependence.independent_of_dynamics`,
-`nonWindowMyopic_not_entails`, `l2_real_myopia_not_entails`, `bothSupported_preference_not_entails`,
-`risk_attitude_not_entails_both`) take.
+`nonWindowMyopic_not_entails`, `bothSupported_preference_not_entails`, `risk_attitude_not_entails_both`)
+and the `L2` `l2_real_myopia_not_entails` take.
 
 Every declaration depends only on Lean's three standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`), with zero `sorry`, zero `private`, zero `lemma`/`class`/unnamed `instance`,
