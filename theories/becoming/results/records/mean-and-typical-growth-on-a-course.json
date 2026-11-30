@@ -203,7 +203,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuinAndTime.lean",
       "role": "proof",
-      "sha256": "99ad85227733feed5f14384d3c52e82191272b60bc22a553aad18bd5699c4363",
+      "sha256": "fb6cf3643a7350cd8c52552d3c4edda571005071d0e9b213547daffbf24ff0ee",
       "declarations": [
         "Becoming.RuinAndTime.above_start_rises",
         "Becoming.RuinAndTime.adaptive_total",

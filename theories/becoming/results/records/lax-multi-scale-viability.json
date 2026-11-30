@@ -700,7 +700,7 @@
         "Becoming.PhaseWitness.root_iter_never_closes",
         "Becoming.PhaseWitness.stride_needed_for_macro"
       ],
-      "sha256": "9aa1a086833af61b7581c857729766d8ac55ad9d8ad9c639936851af58791da4"
+      "sha256": "0c095fb0f3cf21fb285f6aa9dc294e6dfd4d5a48bdb63d972237593fe457a195"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MultiScaleTowerBridge.lean",
@@ -851,7 +851,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FamilyLaxViability.lean",
       "role": "proof",
-      "sha256": "c79167d768ecf7a1189850b8c0d5e3ec457fe08b3250ea6491cf9015b9d2290d",
+      "sha256": "7b2412001fdb025530ee81c4497f52087af5101cd62a776a4a0fe90c7e8cdba7",
       "declarations": [
         "Becoming.Viability.certificate_pooled_iff",
         "Becoming.JoinClosed.pooled_kernel",
@@ -957,7 +957,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
       "declarations": []
     }
   ],
