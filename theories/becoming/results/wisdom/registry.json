@@ -1054,9 +1054,9 @@
   "no-counterpart"
  ],
  "relation_definitions": {
-  "version": 2,
-  "en": "Version 2, after round 2's fresh reader, who also checked this wording: the law's matter is its statement, read at its own generality, not a wisdom's name; a link to the wrong law is re-made to the right one, and no-counterpart means no law; a saying is read in its sentence, and only a gloss that asserts nothing there is a term; a value the saying asserts, or an agent it asserts acts, is a remainder, a word that only names its case or bearer is not; the law's point is everything its statement asserts. Version 1 is at 2fabada68.",
-  "zh": "第二版，依第二轮新读者的意见，并经其核对措辞：定律所关涉之事是其陈述，按其本身的一般程度来读，不是智慧之名；指错定律的链接改链到对的定律，无对应即无任何定律；说法按其原句来读，只有在原句中也不作主张的释义才是术语；说法所主张的价值、所主张的施动者算剩余，只指明其事其人的词不算；定律的要义是其陈述所主张的全部。第一版见 2fabada68。"
+  "version": 3,
+  "en": "Version 3, after round 3's reader and the reader of row WAY's THEWAY.md pass, its wording checked by round 3's reader: a saying may bear on several laws, each its own link, and a link is re-made only when its law does not speak; a practice described is a case, one demanded or justified is a remainder; a notion no law defines that the saying asserts something of is a remainder, and a saying wholly about such a notion speaks to no law; a saying is about a particular structure when its claims are about the quantities or relations the statement names; a stated purpose is a remainder; a can-claim denies a law only where the law shows it cannot, an always-, never- or must-claim where the law proves a case against it within its premises, not where does_not_show lists one. Version 2 (1bcab0b36), after round 2's reader: the law's matter is its statement at its own generality, not a wisdom's name; a link to the wrong law is re-made; a saying is read in its sentence; an asserted value or agent is a remainder, a naming word is not; the law's point is everything its statement asserts. Version 1 is at 2fabada68.",
+  "zh": "第三版，依第三轮读者及 WAY 行 THEWAY.md 批次读者的意见，并经第三轮读者核对措辞：一条说法可以关涉多条定律，各为一链，只有定律不谈及时才改链；所描述的实践是事例，所要求或以原则辩护的实践算剩余；说法对之有所主张、无定律界定的概念算剩余，全然关于这样概念的说法不谈及任何定律；说法的主张关乎陈述所指的量或关系时，才是关于某一特定结构；所述目的算剩余；说“可以”的说法只有在定律表明其不能时才否定定律，说“总是、从不、必然”的说法在定律于其前提之内证明反例时否定定律，does_not_show 所列者不算。第二版（1bcab0b36），依第二轮读者的意见：定律所关涉之事是其陈述，按其本身的一般程度来读，不是智慧之名；指错定律的链接要改链；说法按其原句来读；所主张的价值或施动者算剩余，指明之词不算；定律的要义是其陈述所主张的全部。第一版见 2fabada68。"
  },
  "relation_meanings": {
   "agreement": {
@@ -1086,8 +1086,8 @@
    "decides": [
     "no-counterpart"
    ],
-   "en": "Does the saying speak to the matter the law is about, whether by stating it, adding to it or denying it? The law's matter is what its statement is about, read at the generality the statement has: a statement about any run, step or formation speaks to a dynasty, a body or a market that is one; a statement about a particular structure (a reserve under capped inflow) speaks only to a saying about that structure. The name of the wisdom, theme or domain the law is grouped under is not its matter. If another law's statement does speak to the saying, the link names the wrong law: it is re-made to that law and decided from step 2 against it (a second reader gives that law as other_law). Only if no law does, when the stock is searched by meaning, is the saying no-counterpart: it names no law, keeps the wisdom node it belongs to, and the pass's absent list says what was searched. A saying is read in the sentence it comes from; only a headword or gloss that asserts nothing even there is a term, kept in terms.jsonl, not a saying to link.",
-   "zh": "说法是否谈及该定律所关涉之事，无论是陈述、添加还是否定？定律所关涉之事，是其陈述所谈的，按陈述本身的一般程度来读：关于任一历程、步骤或形构的陈述，谈及作为其一的朝代、身体或市场；关于某一特定结构（如流入有上限的储备）的陈述，只谈及谈论该结构的说法。定律所归属的智慧、主题或领域之名，不是它所关涉之事。若另一条定律的陈述确实谈及该说法，链接即指错了定律：改链到那条定律，并从第二步起对它判定（第二读者把它记为 other_law）。只有按意义检索后没有任何定律如此，该说法才是无对应：不指向任何定律，保留它所属的智慧节点，本批次的 absent 列表写明检索了什么。说法按其所出的句子来读；只有在原句中也不作任何主张的词头或释义，才是术语，记入 terms.jsonl，不作为说法来链接。"
+   "en": "Does the saying speak to the matter the law is about, whether by stating it, adding to it or denying it? The law's matter is what its statement is about, read at the generality the statement has: a statement about any run, step or formation speaks to a dynasty, a body or a market that is one; a statement about a particular structure speaks only to a saying about that structure, that is, one whose claims are about the same quantities or relations the statement names (a reserve, an inflow, a cap), whatever it calls them. The name of the wisdom, theme or domain the law is grouped under is not its matter, and a saying whose every claim is about a notion no law defines (harmony, plurality, trust) speaks to no law's matter. If the named law does not speak to the saying and another law's statement does, the link names the wrong law: it is re-made to that law and decided from step 2 against it (a second reader gives that law as other_law). If no law does, when the stock is searched by meaning, the saying is no-counterpart: it names no law, keeps the wisdom node it belongs to, and the pass's absent list says what was searched. A saying may bear on several laws, each a link of its own: where the named law speaks to the saying and another law speaks to it more exactly, that law gets a link of its own, and a second reader names it in its reason, not as other_law. A saying is read in the sentence it comes from; only a headword or gloss that asserts nothing even there is a term, kept in terms.jsonl, not a saying to link.",
+   "zh": "说法是否谈及该定律所关涉之事，无论是陈述、添加还是否定？定律所关涉之事，是其陈述所谈的，按陈述本身的一般程度来读：关于任一历程、步骤或形构的陈述，谈及作为其一的朝代、身体或市场；关于某一特定结构的陈述，只谈及谈论该结构的说法，即其主张关乎陈述所指的同一量或关系（储备、流入、上限）的说法，不论它怎样称呼。定律所归属的智慧、主题或领域之名，不是它所关涉之事；若说法的主张全都关于无定律界定的概念（和、多元、信任），它不谈及任何定律所关涉之事。若所指的定律不谈及该说法、而另一条定律的陈述谈及，链接即指错了定律：改链到那条定律，并从第二步起对它判定（第二读者把它记为 other_law）。若按意义检索后没有任何定律如此，该说法即无对应：不指向任何定律，保留它所属的智慧节点，本批次的 absent 列表写明检索了什么。一条说法可以关涉多条定律，各为一链：若所指定律谈及该说法、而另一条谈得更确切，就为后者另立一链，第二读者在理由中指出，而不记为 other_law。说法按其所出的句子来读；只有在原句中也不作任何主张的词头或释义，才是术语，记入 terms.jsonl，不作为说法来链接。"
   },
   {
    "step": 2,
@@ -1095,8 +1095,8 @@
     "scope",
     "divergence"
    ],
-   "en": "Restrict the saying to the situations the law's premises describe. If it states none of what the law states there, or if something remains once what the law states is taken away (a duty, practice, ground, asserted value, agent or further claim), go to step 3. If it states some of it and nothing remains, go to step 4. A word that only names which case, or which bearer, the saying speaks of (just acts, the wise, 君子, the Great Way) is not a remainder. A value the saying asserts (that something is good, owed or to be done, or a name of praise or blame it gives) is, and so is an agent it asserts acts on or grounds the matter (a Lord who dispenses the fruit of acts).",
-   "zh": "把说法限制在定律前提所描述的情形之内。若它在那里一点不陈述定律所陈述的，或去掉定律所陈述的之后仍有剩余（义务、实践、根据、所主张的价值、施动者或进一步的主张），进入第三步。若它陈述了其中一些且一无所剩，进入第四步。只用来指明说法所谈何事、何者的词（义行、智者、君子、大道）不算剩余。说法所主张的价值（某事为善、应得、当为，或它所给的褒贬之名）算剩余；它所主张的、作用于此事或为此事立根据的施动者（如分配业果的主宰）也算。"
+   "en": "Restrict the saying to the situations the law's premises describe. If it states none of what the law states there, or if something remains once what the law states is taken away, go to step 3. If it states some of it and nothing remains, go to step 4. These remain: a duty or command; a practice the saying demands, or justifies by a principle or a stated purpose (\"so that …\"); a ground; a value it asserts (that something is good, owed or to be done, or a name of praise or blame it gives); an agent it asserts acts on or grounds the matter (a Lord who dispenses the fruit of acts); a notion no law defines that it asserts something of; a further claim. These do not: a word that only names which case or which bearer the saying speaks of (just acts, the wise, 君子, the Great Way), and a practice it describes as what is done or what happens.",
+   "zh": "把说法限制在定律前提所描述的情形之内。若它在那里一点不陈述定律所陈述的，或去掉定律所陈述的之后仍有剩余，进入第三步。若它陈述了其中一些且一无所剩，进入第四步。以下算剩余：义务或命令；说法所要求的、或以原则或所述目的（“以便……”）为之辩护的实践；根据；它所主张的价值（某事为善、应得、当为，或它所给的褒贬之名）；它所主张的、作用于此事或为此事立根据的施动者（如分配业果的主宰）；它对之有所主张、而无定律界定的概念；进一步的主张。以下不算：只用来指明说法所谈何事、何者的词（义行、智者、君子、大道），以及它所描述的、作为实际所行或所发生之事的实践。"
   },
   {
    "step": 3,
@@ -1104,8 +1104,8 @@
     "divergence",
     "contrary-reading"
    ],
-   "en": "Does the saying deny what the law states within its premises? If it only adds: divergence. If it asserts what the law shows false or not to follow: contrary-reading.",
-   "zh": "说法是否否定定律在其前提之内所陈述的？若只是添加：分歧。若主张了定律表明为假或不能推出的：相反读法。"
+   "en": "Does the saying deny what the law states within its premises? If it only adds: divergence. If it asserts what the law shows false or not to follow: contrary-reading. A saying that something can happen denies a law only where the law shows it cannot. A saying that something always, never or must happen denies a law where the law proves, within its premises, a case in which it does not. A case listed only under the record's does_not_show is what the law leaves unshown, not such a case.",
+   "zh": "说法是否否定定律在其前提之内所陈述的？若只是添加：分歧。若主张了定律表明为假或不能推出的：相反读法。说某事可以发生的说法，只有在定律表明它不能发生时，才否定该定律。说某事总是、从不或必然发生的说法，在定律于其前提之内证明一个它不如此的情形时，否定该定律。只列于记录 does_not_show 中的情形，是定律未加证明者，不是这样的情形。"
   },
   {
    "step": 4,
