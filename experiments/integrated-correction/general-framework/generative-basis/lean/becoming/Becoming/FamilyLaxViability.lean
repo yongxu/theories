@@ -61,9 +61,16 @@ the member may change at every step.
   is a proper sub-grid of `σ` without a second abstraction (`LaxCausalAbs.comp` reaches `σ₁ ∘ σ₂`
   but needs one), or `π' ≠ π`, or `i₀ ≠ κ (π s₀)`, or the controller carries its own state; on the
   slice `σ' = σ`, `π' = π`, `i₀ = κ (π s₀)`, `sampled_kernel` follows from the older transfer, since
-  a pooled certificate gives `ball_closed` (argued, not stated in Lean). No lax causal abstraction whose macros depend on the
-  intervention and whose pooled macro has a certificate is exhibited here (`lcW`'s macro is the
-  same under every intervention).
+  a pooled certificate gives `ball_closed` (argued, not stated in Lean).
+* **A lax causal abstraction restricted to a menu** (`LaxCausalAbs.restrict`): `lc` and a menu
+  `ν : ι → I` give a lax causal abstraction from the interventions `C₁.proc (ν j)` to the macros
+  `C₂.proc (ω (ν j))`, aligned by `id`, with `lc`'s epochs, bounds and slacks, so every theorem
+  stated for a lax causal abstraction applies on the menu; with the other premises of
+  `sampled_kernel` (radius `α Δ + ε ≤ Δ`, margin, a start in the epoch at `σ 0` whose reading is in
+  the certificate, a schedule `σ'` whose block starts are starts of `σ` with `σ' 0 = σ 0`), a
+  sample-and-hold controller confined to the menu is kept by `sampled_kernel` of the restriction and
+  one certificate of the menu's pooled macro; `scheduled_kernel` applies to the restriction the same
+  way.
 * **At stride two it is needed** (`SwitchedDrainWitness`): two members on a reserve `x` with a
   clock; member `false` goes up at even clocks and down at odd ones, member `true` the reverse.
   One identity macro, the drop metric, `σ k = 2 k`, `K = {40}`, `Δ = 0` certify `39 ≤ x` from
@@ -91,6 +98,18 @@ the member may change at every step.
   blocks are no shorter than `σ₂`'s (`σ₃_long`) but whose starts are off its grid can drain: with
   policy `κ₃` the reserve reaches `38` (`off_grid_leaves`; in the dwell law,
   `dwell_off_grid_leaves`). Not every off-grid schedule is claimed to drain.
+* **Macros that depend on the intervention: a common certificate, and certificates of each**
+  (`ModeMenuWitness`): three modes `drop`, `recover`, `leak` on a reserve with a clock, one lax
+  causal abstraction `lcM` at `σ₂` whose macro maps differ by mode (`α r = 2 r`, `η = 1`). The menu
+  `{drop, recover}` has the common certificate `{39, 40}` (`menu_cert`), and every sample-and-hold
+  controller choosing from it, on a schedule whose block starts are starts of `σ₂` with first sample
+  `0`, with any reading, policy and first choice, keeps `38 ≤ x` from `(40, 0)`
+  (`menu_on_grid_kept`, one call of `sampled_kernel` on `lcM.restrict menu false`). Each mode alone
+  has a macro certificate containing `40` and keeps the guard, yet no certificate inside `39 ≤ q` of the
+  pooled macro of all three contains `40`, and the sample-and-hold controller on the grid `σ₂` with reading `π₀`
+  and policy `κL` leaves the guard (`members_not_menu`): certificates of each intervention here give
+  neither the premise of `aligned_kernel` nor its conclusion. The failure is in the macro closed loop
+  (`40 →drop 39 →leak 38`), not in the stride or the slack (argued).
 * **The stride is needed relative to the epoch domain.** For member `true` alone, with the identity
   macro, reading and drop metric held, a unit-stride lax simulation whose epochs are wide (the fine
   epoch at `0` holds `(1, 0)`, the macro epoch at `0` every value) absorbs no radius
@@ -105,14 +124,17 @@ it (`SwitchedDrainWitness.needed`), and so can switching after a minimum dwell n
 block starts (`SwitchedDrainWitness.aligned_not_duration`). One certificate of the pooled menu
 macro keeps every controller that switches only on a sub-grid of the block starts
 (`LaxCausalAbs.aligned_kernel`), and on this family off-grid sampling can leave the guard
-(`SwitchedDrainWitness.on_grid_not_off_grid`). Not covered: a coupled family at stride
-at least two (no coupled family is exhibited here that meets the common-path premise of
+(`SwitchedDrainWitness.on_grid_not_off_grid`). Where the macros depend on the intervention, a
+certificate common to a menu keeps the sample-and-hold controllers on the grid that are confined to
+it, while certificates of each intervention alone need not keep an on-grid controller over all of
+them (on `ModeMenuWitness`: `menu_on_grid_kept`, `members_not_menu`). Not covered: a coupled
+family at stride at least two (no coupled family is exhibited here that meets the common-path premise of
 `PathLaxSim.dwell_lax_kernel`; that the path dwell law applies to one is a recognition); moving a
 simulation or certificate, rather than a kernel, to a coarser schedule. Applying either law to a
 system is a recognition: that the member is fixed within a block, or that epochs are common, is
 checked of the system, not proved here.
 
-30 November 2026. Every declaration has an empty axiom report.
+1 December 2026. Every declaration has an empty axiom report.
 -/
 
 namespace Becoming
@@ -1175,6 +1197,38 @@ theorem LaxCausalAbs.scheduled_kernel {S : Type u} {A : Type v} {I : Type w}
     (x₀ := (σ' 0, s₀)) (m := sched (coarsenIndex σ' (σ' 0)))
     (congrArg (fun n => (s₀, n, sched (coarsenIndex σ' (σ' 0)))) h0)
 
+/-- **A lax causal abstraction restricted to a menu** (`LaxCausalAbs.restrict`): for a menu
+`ν : ι → I` and an index `o : ι` taken as passive on both sides, `lc` gives a lax causal abstraction
+from the fine system whose intervention `j` runs `C₁.proc (ν j)` to the macro system whose
+intervention `j` runs `C₂.proc (ω (ν j))`, along `π`, the alignment `id`, `σ` and `M`. The epochs,
+bounds and slacks are `lc`'s; the step, block and excursion fields are `lc`'s at `ν j`. Every theorem
+stated for a lax causal abstraction then applies on the menu: the pooled macro of the restriction is
+`pooledLaw (fun j => C₂.proc (ω (ν j)))` up to unfolding, so, under `sampled_kernel`'s other
+premises (radius, margin, start, a schedule whose block starts are starts of `σ` with
+`σ' 0 = σ 0`), `sampled_kernel` of the restriction keeps a sample-and-hold controller that chooses
+only from the menu (`ModeMenuWitness.menu_on_grid_kept`). -/
+def LaxCausalAbs.restrict {S : Type u} {A : Type v} {I : Type w} {Q : Type z} {B : Type x} {J : Type y}
+    {C₁ : CausalSystem S A I} {C₂ : CausalSystem Q B J}
+    {π : S → Q} {ω : I → J} {σ : Nat → Nat} {M : SlackDist Q}
+    (lc : LaxCausalAbs C₁ C₂ π ω σ M) {ι : Type u₁} (ν : ι → I) (o : ι) :
+    LaxCausalAbs (⟨fun j => C₁.proc (ν j), o⟩ : CausalSystem S A ι)
+      (⟨fun j => C₂.proc (ω (ν j)), o⟩ : CausalSystem Q B ι) π id σ M where
+  obs_eq := rfl
+  strict := lc.strict
+  Epoch := lc.Epoch
+  EpochQ := lc.EpochQ
+  epoch_step j := lc.epoch_step (ν j)
+  epoch_proj := lc.epoch_proj
+  α := lc.α
+  β := lc.β
+  α_mono := lc.α_mono
+  β_mono := lc.β_mono
+  β_ge_id := lc.β_ge_id
+  ε := lc.ε
+  η := lc.η
+  sim_block j := lc.sim_block (ν j)
+  excursion j := lc.excursion (ν j)
+
 end Aligned
 
 namespace SwitchedDrainWitness
@@ -1264,5 +1318,283 @@ theorem on_grid_not_off_grid :
    fun kept => off_grid_leaves.2 (kept _ off_grid_leaves.1)⟩
 
 end SwitchedDrainWitness
+
+namespace ModeMenuWitness
+
+/-! ### A menu of interventions whose macros differ
+
+Three interventions on a reserve `x` with a clock `n` (state `(x, n)`). In a block of two steps from
+an even clock each mode moves the reserve by one (down for `drop` and `leak`, up for `recover`),
+returns at the odd clock to a point no lower than the start (the start itself unless `x = 0`) and
+then applies its own macro map `g i` on `Nat`, with a threshold at
+`40`: `drop` takes `40` to `39` and holds `39`; `recover` takes `39` to `40` and holds `40`; `leak`
+holds `40` and takes `39` to `38`. One lax causal abstraction `lcM` at `σ₂ k = 2 k` (reading `x`,
+the drop metric, `α r = 2 r`, `β = id`, `ε = 0`, `η = 1`) carries all three; its macro depends on the
+intervention. The guards are `38 ≤ x` and `39 ≤ q`. -/
+
+open SwitchedDrainWitness (odd next σ₂ M π₀ s₀ step_drop next_even next_odd cond_twice
+  odd_two_mul odd_succ_of_even stride_two)
+
+/-- Three interventions on a reserve. -/
+inductive Mode where
+  | drop | recover | leak
+
+/-- Each mode's macro step on the reserve `q`, with a threshold at `40`. -/
+def g : Mode → Nat → Nat
+  | .drop, q => if q < 40 then q else q - 1
+  | .recover, q => if q < 40 then q + 1 else q
+  | .leak, q => if q < 40 then q - 1 else q
+
+/-- Zig direction inside a block: `true` goes down first. -/
+def dir : Mode → Bool
+  | .drop => true
+  | .recover => false
+  | .leak => true
+
+/-- Mode `i`'s fine step: `SwitchedDrainWitness.next (dir i)`, followed at odd clocks by `g i`. -/
+def nextM (i : Mode) (s : Nat × Nat) (a : Unit) : Nat × Nat :=
+  (cond (odd s.2) (g i (next (dir i) s a).1) (next (dir i) s a).1, s.2 + 1)
+
+/-- The fine system: intervention `i` runs `nextM i`. -/
+def Cfine : CausalSystem (Nat × Nat) Unit Mode :=
+  ⟨fun i => Viability.disturbed (nextM i) (fun _ => True), .recover⟩
+
+/-- The macro system: intervention `i` runs `g i`. -/
+def Cmac : CausalSystem Nat Unit Mode :=
+  ⟨fun i => Viability.disturbed (fun q _ => g i q) (fun _ => True), .recover⟩
+
+/-- The menu `{drop, recover}`. -/
+def menu : Bool → Mode
+  | false => .drop
+  | true => .recover
+
+def guardS (s : Nat × Nat) : Prop := 38 ≤ s.1
+def guardQ (q : Nat) : Prop := 39 ≤ q
+def K (q : Nat) : Prop := q = 39 ∨ q = 40
+
+/-- Each mode's own certificate: `{39, 40}` for `drop`, `{40}` for `recover` and for `leak`. -/
+def memberK : Mode → Nat → Prop
+  | .drop => K
+  | .recover => fun q => q = 40
+  | .leak => fun q => q = 40
+
+/-- A policy on the grid: `drop` on reading `40`, `leak` otherwise. -/
+def κL (q : Nat) : Mode := cond (Nat.beq q 40) .drop .leak
+
+theorem g_lo {y : Nat} (lo : y < 40) : g .drop y = y ∧ g .recover y = y + 1 ∧ g .leak y = y - 1 :=
+  ⟨CoreHelpers.ite_pos' lo, CoreHelpers.ite_pos' lo, CoreHelpers.ite_pos' lo⟩
+
+theorem g_hi {y : Nat} (hi : 40 ≤ y) : g .drop y = y - 1 ∧ g .recover y = y ∧ g .leak y = y :=
+  ⟨CoreHelpers.ite_neg' (Nat.not_lt_of_ge hi), CoreHelpers.ite_neg' (Nat.not_lt_of_ge hi),
+   CoreHelpers.ite_neg' (Nat.not_lt_of_ge hi)⟩
+
+theorem step_of_eq : ∀ {a b a' b' : Nat}, a' = a → b' = b → a ≤ b ∧ b ≤ a + 2 →
+    a' ≤ b' ∧ b' ≤ a' + 2
+  | _, _, _, _, rfl, rfl, h => h
+
+theorem step_id (y : Nat) : y ≤ y + 1 ∧ y + 1 ≤ y + 2 :=
+  ⟨Nat.le_succ y, Nat.le_succ (y + 1)⟩
+
+theorem step_pred (y : Nat) : y - 1 ≤ y + 1 - 1 ∧ y + 1 - 1 ≤ y - 1 + 2 :=
+  ⟨Nat.pred_le y, Nat.le_succ_of_le (CoreHelpers.le_sub_add_nat y 1)⟩
+
+theorem g_step_39 : ∀ i : Mode, g i 39 ≤ g i (39 + 1) ∧ g i (39 + 1) ≤ g i 39 + 2
+  | .drop => by decide
+  | .recover => by decide
+  | .leak => by decide
+
+/-- **Each macro map is monotone and gains at most two per unit.** -/
+theorem g_step (i : Mode) (y : Nat) : g i y ≤ g i (y + 1) ∧ g i (y + 1) ≤ g i y + 2 :=
+  match Nat.lt_or_ge y 39 with
+  | .inl lo =>
+    have lo₀ : y < 40 := Nat.lt_trans lo (Nat.lt_succ_self 39)
+    have lo₁ : y + 1 < 40 := Nat.succ_lt_succ lo
+    match i with
+    | .drop => step_of_eq (g_lo lo₀).1 (g_lo lo₁).1 (step_id y)
+    | .recover => step_of_eq (g_lo lo₀).2.1 (g_lo lo₁).2.1 (step_id (y + 1))
+    | .leak => step_of_eq (g_lo lo₀).2.2 (g_lo lo₁).2.2 (step_pred y)
+  | .inr ge =>
+    match Nat.eq_or_lt_of_le ge with
+    | .inl at39 =>
+      Eq.subst (motive := fun y => g i y ≤ g i (y + 1) ∧ g i (y + 1) ≤ g i y + 2) at39 (g_step_39 i)
+    | .inr above =>
+      have hi : 40 ≤ y := above
+      have hi₁ : 40 ≤ y + 1 := Nat.le_succ_of_le hi
+      match i with
+      | .drop => step_of_eq (g_hi hi).1 (g_hi hi₁).1 (step_pred y)
+      | .recover => step_of_eq (g_hi hi).2.1 (g_hi hi₁).2.1 (step_id y)
+      | .leak => step_of_eq (g_hi hi).2.2 (g_hi hi₁).2.2 (step_id y)
+
+theorem g_shift (i : Mode) (y : Nat) : ∀ d, g i y ≤ g i (y + d) ∧ g i (y + d) ≤ g i y + 2 * d
+  | 0 => ⟨Nat.le_refl _, Nat.le_refl _⟩
+  | d + 1 =>
+    match g_shift i y d, g_step i (y + d) with
+    | ⟨up, gain⟩, ⟨up₁, gain₁⟩ =>
+      ⟨Nat.le_trans up up₁,
+       Nat.le_trans gain₁ (Nat.le_trans (Nat.add_le_add_right gain 2)
+         (Nat.le_of_eq (Nat.add_assoc (g i y) (2 * d) 2)))⟩
+
+theorem g_mono (i : Mode) {a b : Nat} (le : a ≤ b) : g i a ≤ g i b :=
+  match le_dest le with
+  | ⟨m, same⟩ => Eq.subst (motive := fun c => g i a ≤ g i c) same.symm (g_shift i a m).1
+
+/-- **A drop of at most `r` below `q`, read at a point no lower, is at most `2 r` after `g i`.** -/
+theorem g_bound (i : Mode) {q x y r : Nat} (xy : x ≤ y) (d : q - x ≤ r) : g i q - g i y ≤ 2 * r :=
+  Naturals.sub_le_of_le_add
+    (Nat.le_trans (g_mono i (CoreHelpers.le_add_sub_self_nat q x))
+      (Nat.le_trans (g_shift i x (q - x)).2
+        (Nat.add_le_add (g_mono i xy) (Nat.mul_le_mul_left 2 d))))
+
+theorem le_block : ∀ (p : Bool) (x : Nat), x ≤ cond p (x - 1 + 1) (x + 1 - 1)
+  | true, 0 => Nat.zero_le _
+  | true, _ + 1 => Nat.le_refl _
+  | false, _ => Nat.le_refl _
+
+theorem nextM_even (i : Mode) (x : Nat) {n : Nat} (even : odd n = false) :
+    nextM i (x, n) () = (cond (dir i) (x - 1) (x + 1), n + 1) :=
+  (congrArg (fun b => (cond b (g i (next (dir i) (x, n) ()).1) (next (dir i) (x, n) ()).1, n + 1))
+    even).trans (congrArg (fun s : Nat × Nat => (s.1, n + 1)) (next_even (dir i) x even))
+
+/-- A mode's block from an even clock ends at `g i` of `x - 1 + 1` (down first) or `x + 1 - 1`. -/
+theorem nextM_block (i : Mode) (x : Nat) {n : Nat} (even : odd n = false) :
+    nextM i (nextM i (x, n) ()) () = (g i (cond (dir i) (x - 1 + 1) (x + 1 - 1)), n + 1 + 1) :=
+  (congrArg (fun s => nextM i s ()) (nextM_even i x even)).trans
+    ((congrArg (fun b => (cond b (g i (next (dir i) (cond (dir i) (x - 1) (x + 1), n + 1) ()).1)
+        (next (dir i) (cond (dir i) (x - 1) (x + 1), n + 1) ()).1, n + 1 + 1))
+      (odd_succ_of_even even)).trans
+      (congrArg (fun z => (g i z, n + 1 + 1))
+        ((congrArg Prod.fst (next_odd (dir i) (cond (dir i) (x - 1) (x + 1))
+          (odd_succ_of_even even))).trans (cond_twice (dir i) x))))
+
+/-- **The three modes as one lax causal abstraction at stride two**; the macro depends on the mode.
+A block's fine end is `g i` of a point no lower than its start (`nextM_block`, `le_block`), so a drop
+`r` becomes at most `2 r` (`g_bound`); inside a block the dip is at most one (`step_drop`). -/
+def lcM : LaxCausalAbs Cfine Cmac π₀ id σ₂ M where
+  obs_eq := rfl
+  strict := (SwitchedDrainWitness.sim false).strict
+  Epoch t s := s.2 = t
+  EpochQ _ _ := True
+  epoch_step _ _ _ _ _ ep step := (congrArg Prod.snd (And.right step)).trans (congrArg (· + 1) ep)
+  epoch_proj _ _ _ := trivial
+  α r := 2 * r
+  β := id
+  α_mono le := Nat.mul_le_mul_left 2 le
+  β_mono le := le
+  β_ge_id _ := Nat.le_refl _
+  ε := 0
+  η := 1
+  sim_block i k s q _ w _ epS _ d_le w_len tr :=
+    match SwitchedDrainWitness.pair_of_length w (w_len.trans (stride_two k)) with
+    | ⟨_, _, same⟩ =>
+      ⟨(), g i q, ⟨trivial, rfl⟩, trivial,
+        Nat.le_trans
+          (Nat.le_of_eq (congrArg (fun t : Nat × Nat => g i q - t.1)
+            ((SwitchedDrainWitness.trace_end tr same).symm.trans
+              (nextM_block i s.1 ((congrArg odd epS).trans (odd_two_mul k))))))
+          (g_bound i (le_block (dir i) s.1) d_le)⟩
+  excursion i k s q r w₁ _ epS _ d_le w₁_lt tr :=
+    match SwitchedDrainWitness.lt_two w₁ (Nat.lt_of_lt_of_le w₁_lt (Nat.le_of_eq (stride_two k))) with
+    | .inl same =>
+      Nat.le_trans
+        (Nat.le_of_eq (congrArg (fun t : Nat × Nat => q - t.1)
+          (SwitchedDrainWitness.trace_end tr same).symm))
+        (Nat.le_trans d_le (Nat.le_add_right r 1))
+    | .inr ⟨_, same⟩ =>
+      Nat.le_trans
+        (Nat.le_of_eq (congrArg (fun t : Nat × Nat => q - t.1)
+          ((SwitchedDrainWitness.trace_end tr same).symm.trans
+            (nextM_even i s.1 ((congrArg odd epS).trans (odd_two_mul k))))))
+        (Nat.le_trans (step_drop (dir i) q s.1) (Nat.add_le_add_right d_le 1))
+
+theorem K_within (q : Nat) (held : K q) : guardQ q :=
+  Or.elim held (fun e => Nat.le_of_eq e.symm)
+    (fun e => Nat.le_trans (Nat.le_succ 39) (Nat.le_of_eq e.symm))
+
+theorem drop_closed {q t : Nat} (step : t = g .drop q) (held : K q) : t = 39 :=
+  Or.elim held (fun e => step.trans (congrArg (g .drop) e))
+    (fun e => step.trans (congrArg (g .drop) e))
+
+theorem recover_closed {q t : Nat} (step : t = g .recover q) (held : K q) : t = 40 :=
+  Or.elim held (fun e => step.trans (congrArg (g .recover) e))
+    (fun e => step.trans (congrArg (g .recover) e))
+
+/-- **`{39, 40}` certifies the menu's pooled macro**: `drop` takes `39` and `40` to `39`, `recover`
+takes both to `40`. -/
+theorem menu_cert : Viability.Certificate (pooledLaw (fun j => Cmac.proc (menu j))) guardQ K :=
+  Viability.certificate_pooled_iff.mpr ⟨K_within,
+    fun j _ _ _ step held => match j with
+      | false => Or.inl (drop_closed (And.right step) held)
+      | true => Or.inr (recover_closed (And.right step) held)⟩
+
+/-- **Each mode's macro alone has a certificate containing `40`**: `{39, 40}` for `drop`, `{40}` for
+`recover` and for `leak`. -/
+theorem member_cert (i : Mode) :
+    Viability.Certificate (Cmac.proc i) guardQ (memberK i) ∧ memberK i (π₀ s₀) :=
+  match i with
+  | .drop => ⟨⟨K_within, fun _ _ _ step held => Or.inl (drop_closed (And.right step) held)⟩,
+      Or.inr rfl⟩
+  | .recover => ⟨⟨fun q e => K_within q (Or.inr e),
+      fun _ _ _ step held => (And.right step).trans (congrArg (g .recover) held)⟩, rfl⟩
+  | .leak => ⟨⟨fun q e => K_within q (Or.inr e),
+      fun _ _ _ step held => (And.right step).trans (congrArg (g .leak) held)⟩, rfl⟩
+
+/-- The margin: from `39 ≤ q` and a drop of at most one, `38 ≤ x`. -/
+theorem floor (q x : Nat) (gq : guardQ q) (hd : q - x ≤ 1) : 38 ≤ x :=
+  Nat.le_of_succ_le_succ
+    (Nat.le_trans gq (Nat.le_trans (CoreHelpers.le_sub_add_nat q x)
+      (Nat.le_trans (Nat.add_le_add_right hd x) (Nat.le_of_eq (Nat.add_comm 1 x)))))
+
+/-- **On a menu with a common certificate, every on-grid sample-and-hold controller on the menu is
+kept**
+(`menu_on_grid_kept`). The macros of `drop` and `recover` differ, and `{39, 40}` certifies both
+(`menu_cert`: the cycle `40 →drop 39 →recover 40`; not the set `{40}` that `member_cert` uses for
+`recover`). Every sample-and-hold controller choosing from `{drop, recover}`, on a schedule whose
+block starts are starts of `σ₂` with first sample `0`, with any reading, policy and first choice,
+keeps `38 ≤ x` from `(40, 0)`. One call of `LaxCausalAbs.sampled_kernel` on
+`lcM.restrict menu false`: the menu enters through `LaxCausalAbs.restrict`. -/
+theorem menu_on_grid_kept :
+    ∀ (σ' : Nat → Nat), (∀ j, ∃ k, σ' j = σ₂ k) → σ' 0 = 0 →
+      ∀ {Q' : Type} (π' : Nat × Nat → Q') (κ : Q' → Bool) (j₀ : Bool),
+        Viability.Kernel
+          (sampledFeedbackProcess (⟨fun j => Cfine.proc (menu j), false⟩ :
+            CausalSystem (Nat × Nat) Unit Bool) σ' π' κ)
+          (fun st => guardS st.2.2) (σ' 0, j₀, s₀) :=
+  fun _ starts h0 => fun π' κ j₀ =>
+    (lcM.restrict menu false).sampled_kernel menu_cert 0 (Nat.le_refl 0)
+      (fun q u gq hd => floor q u.1 gq hd) (s₀ := s₀) rfl (Or.inr rfl) starts h0 π' κ j₀
+
+/-- **Each intervention alone is certified; the whole set has no pooled certificate, and an on-grid
+controller over it leaves the guard** (`members_not_menu`). Each mode held for ever keeps `38 ≤ x`
+from `(40, 0)` by its own macro certificate (`member_cert`; one call of `lax_kernel_of_certificate`
+each). No certificate inside `39 ≤ q` of the pooled macro of all three modes contains `40`
+(`40 →drop 39 →leak 38`). The sample-and-hold controller on the grid `σ₂` itself, reading `π₀` and
+starting from `κL (π₀ s₀) = drop`, goes `40, 39, 39, 38, 38, 37` over clocks `0` to `5` (it updates
+at clocks `2` and `4`, both times to `leak`) and leaves the guard. So, on this instance,
+certificates of each intervention's macro give neither the premise of `aligned_kernel` nor its conclusion. The failure
+is in the macro closed loop, `40 →drop 39 →leak 38` under `κL`, which the fine loop follows; it does
+not come from the stride or the slack (argued: the macro loop alone leaves `39 ≤ q`), and its near
+relatives are `CrossingContexts.pooled_crosses` and `SwitchedDrainWitness.pooled_leaves`. With a
+macro the same under every intervention (`SwitchedDrainWitness.lcW`), a member's macro certificate
+is a pooled one (argued, not stated in Lean). No converse of `aligned_kernel` is proved here. -/
+theorem members_not_menu :
+    (∀ i, Viability.Kernel (Cfine.proc i) guardS s₀) ∧
+    ¬ (∃ K' : Nat → Prop,
+        Viability.Certificate (pooledLaw (fun i => Cmac.proc (id i))) guardQ K' ∧ K' (π₀ s₀)) ∧
+    ¬ Viability.Kernel (sampledFeedbackProcess Cfine σ₂ π₀ κL) (fun st => guardS st.2.2)
+        (σ₂ 0, κL (π₀ s₀), s₀) :=
+  ⟨fun i => lax_kernel_of_certificate (lcM.toLaxSim i) (member_cert i).1 0 (Nat.le_refl 0)
+      (fun q u gq hd => floor q u.1 gq hd) (s₀ := s₀) rfl (member_cert i).2,
+   fun ⟨_, cert, at40⟩ =>
+     Nat.lt_irrefl 38 (cert.within 38 (cert.closed 39 () 38 ⟨Mode.leak, trivial, rfl⟩
+       (cert.closed 40 () 39 ⟨Mode.drop, trivial, rfl⟩ at40))),
+   fun kept => Nat.lt_irrefl 37 (kept (5, Mode.leak, (37, 5))
+     ⟨[(), (), (), (), ()],
+      .cons (m := (1, Mode.drop, (39, 1))) ⟨⟨trivial, rfl⟩, rfl, rfl⟩
+        (.cons (m := (2, Mode.leak, (39, 2))) ⟨⟨trivial, rfl⟩, rfl, rfl⟩
+          (.cons (m := (3, Mode.leak, (38, 3))) ⟨⟨trivial, rfl⟩, rfl, rfl⟩
+            (.cons (m := (4, Mode.leak, (38, 4))) ⟨⟨trivial, rfl⟩, rfl, rfl⟩
+              (.cons (m := (5, Mode.leak, (37, 5))) ⟨⟨trivial, rfl⟩, rfl, rfl⟩ (.nil _)))))⟩)⟩
+
+end ModeMenuWitness
 
 end Becoming
