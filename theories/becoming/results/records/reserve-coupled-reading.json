@@ -64,14 +64,14 @@
       ]
     },
     {
-      "en": "Cross-layer L2 continuous FEP / hold-calibration / plasticity / network-diameter / imagination-horizon and L3 non-commutative introspection bridges (GenerativeViability.ReserveCoupledReadingBridges, Mathlib): Bayesian free-energy minimization inside a lumped partition hits the universal 1/8 coarse Markov defect wall until partition refinement restores zero defect alongside L1 inhibitory-hold reserve rescue (l2_fep_coarse_blindness_vs_refined_flow_viability); real-valued stochastic hold calibration proves floorR + expectedDraw <= resR iff T_pre * fpr * dHoldR + fnr * (lagR - 1) * (dFastR - dHoldR) <= resR - (floorR + baseHoldDraw) (l2_stochastic_hold_precision_calibration_iff); continuous quadratic-curvature gradient plasticity proves an interior learning-rate viability sandwich separating frozen starvation (eta = 0), calibrated contraction (0 < eta * L < 2), and overshoot thrashing (2 < eta * L) (l2_plasticity_learning_rate_viability_sandwich); multi-hop network propagation proves floorR + propDraw <= resR iff diamR * hopLagR * netDrainR <= resR - (floorR + switchDrawR) (l2_network_propagation_diameter_headroom_iff); offline imagination horizon compounding proves floorR + totalImagBurden <= resR iff H * epsStep <= resR - (floorR + imagDrawR + baseDrawR), separating bounded reality-reanchored horizons (H = 2) from open-loop hallucination walls (H = 6) (l2_imagination_horizon_error_compounding_iff); commuting self-observation incurs zero Luders disturbance whereas non-commuting projective introspection raises burden for 0 < scale while task-commuting subalgebra widening lowers burden cleanly (l3_introspection_disturbance_vs_commuting_widening); and all laws join in reserveCoupledReading_cross_layer_witnesses.",
+      "en": "Cross-layer L2 continuous FEP / hold-calibration / plasticity / network-diameter / imagination-horizon and L3 non-commutative introspection bridges (GenerativeViability.ReserveCoupledReadingBridges, Mathlib): Bayesian free-energy minimization inside a lumped partition hits the universal 1/8 coarse Markov defect wall until partition refinement restores zero defect alongside L1 inhibitory-hold reserve rescue (l2_fep_coarse_blindness_vs_refined_flow_viability); real-valued stochastic hold calibration proves floorR + expectedDraw <= resR iff T_pre * fpr * dHoldR + fnr * (lagR - 1) * (dFastR - dHoldR) <= resR - (floorR + baseHoldDraw) (l2_stochastic_hold_precision_calibration_iff); continuous quadratic-curvature gradient plasticity proves an interior learning-rate viability sandwich separating frozen starvation (eta = 0), calibrated contraction (0 < eta * L < 2), and overshoot thrashing (2 < eta * L) (l2_plasticity_learning_rate_viability_sandwich); multi-hop network propagation proves floorR + propDraw <= resR iff diamR * hopLagR * netDrainR <= resR - (floorR + switchDrawR) (l2_network_propagation_diameter_headroom_iff); offline imagination horizon compounding proves floorR + totalImagBurden <= resR iff H * epsStep <= resR - (floorR + imagDrawR + baseDrawR), separating bounded reality-reanchored horizons (H = 2) from open-loop hallucination walls (H = 6) (l2_imagination_horizon_error_compounding_iff); commuting self-observation incurs zero Luders disturbance whereas non-commuting projective introspection raises burden for 0 < scale while task-commuting subalgebra widening lowers burden cleanly (l3_noncommuting_measurement_disturbs_commuting_widens); and all laws join in reserveCoupledReading_cross_layer_witnesses.",
       "declarations": [
         "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
         "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
         "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
         "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
         "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
-        "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
+        "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
         "GenerativeViability.reserveCoupledReading_cross_layer_witnesses"
       ]
     },
@@ -266,7 +266,7 @@
         "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
         "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
         "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
-        "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
+        "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
         "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
         "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
         "GenerativeViability.l2_macro_refinement_flow_wall",
