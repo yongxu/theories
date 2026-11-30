@@ -300,8 +300,7 @@ Same method as the first round: four Lean lanes went through design, two attacks
 
 ## What remains open
 
-- An instance and a contrast of `Iteration.iter_iff_gfp` in the core (join 2, with row RA).
-- In coupled composition (join 5): a sampling schedule per level, which needs an open-boundary block coarsening that does not exist yet; environment draws on hidden sites; a kept modulus computed by the tree rather than supplied by the instance; a definition of the substrate excursion within a block, which (b) shows any coupled instance at stride 2 or more needs; and "needed" for a family over a parameter.
+- Taken by row CL on 30 November 2026 ([its note](../coupled-opens-2026-11-30/NOTE.md)): the instance and contrast of `Iteration.iter_iff_gfp` (join 2), environment draws on hidden sites, the substrate excursion within a block, and "needed" for a family over a parameter are built there; a sampling schedule per level and a kept modulus computed by the tree await its second design round.
 - The names deferred by the second round's (d), which belong to row NP or a later item: `open_careFieldGate_coalition_phase_transition`, `greedy_multi_entity_concern_barrier`, `hard_one_way_downstream_not_entails_wall`, `assortment_phase_flip_witness`, `bistable_hysteresis_irreversibility`, `CoupledThreeLayerCoreLaw`, `ConcernPhaseRegimeBundleLaw`, `GenuineLoveFieldLaw`, `constructive_synthesis_master_theorem`, `l3_introspection_disturbance_vs_commuting_widening`, `love_field_cross_layer_periodic_table`.
 - Outside the Lean: package receipts on the Mathlib side, the records and atlas entries of joins 1, 2, 3 and 6, the kernel page's sentences on what calls what, and the render.
 
