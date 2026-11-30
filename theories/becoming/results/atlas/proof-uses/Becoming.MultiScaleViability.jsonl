@@ -15,6 +15,12 @@
 {"name": "Becoming.LaxSim.α_mono", "uses": []}
 {"name": "Becoming.LaxSim.β_ge_id", "uses": []}
 {"name": "Becoming.LaxSim.β_mono", "uses": []}
+{"name": "Becoming.PathLaxSim.epoch_step", "uses": []}
+{"name": "Becoming.PathLaxSim.excursion", "uses": []}
+{"name": "Becoming.PathLaxSim.sim_block", "uses": []}
+{"name": "Becoming.PathLaxSim.strict", "uses": []}
+{"name": "Becoming.PathLaxSim.α_mono", "uses": []}
+{"name": "Becoming.PathLaxSim.β_mono", "uses": []}
 {"name": "Becoming.SlackDist.refl", "uses": []}
 {"name": "Becoming.SlackDist.tri", "uses": []}
 {"name": "Becoming.WitnessTwoScale.back₁", "uses": []}
@@ -46,8 +52,9 @@
 {"name": "Becoming.distNat_tri", "uses": ["Becoming.CoreHelpers.sub_le_add_sub_nat", "Becoming.Naturals.add_regroup"]}
 {"name": "Becoming.lax_keptFor_linear", "uses": ["Becoming.CoreHelpers.le_pred_of_succ_le", "Becoming.Invariant.reach", "Becoming.LaxSim.epoch_proj", "Becoming.LaxSim.epoch_step", "Becoming.LaxSim.excursion", "Becoming.LaxSim.sim_block", "Becoming.LaxSim.slack_eq_iterMap", "Becoming.LaxSim.slack_id", "Becoming.LaxSim.strict", "Becoming.LaxSim.β_mono", "Becoming.SlackDist.refl", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.blockTraceBound", "Becoming.add_sub_of_le", "Becoming.block_of_strict", "Becoming.strict_lt_of_lt", "Becoming.strict_mono_le"]}
 {"name": "Becoming.lax_keptFor_linear_of_kernel", "uses": ["Becoming.Viability.kernel_iff_certificate", "Becoming.lax_keptFor_linear"]}
-{"name": "Becoming.lax_kernel_of_certificate", "uses": ["Becoming.Invariant.reach", "Becoming.LaxSim.epoch_proj", "Becoming.LaxSim.epoch_step", "Becoming.LaxSim.excursion", "Becoming.LaxSim.sim_block", "Becoming.LaxSim.strict", "Becoming.LaxSim.α_mono", "Becoming.LaxSim.β_mono", "Becoming.SlackDist.refl", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.OrderedScale.iterMap_le_of_absorb", "Becoming.Viability.blockTraceBound", "Becoming.block_of_strict", "Becoming.strict_mono_le"]}
+{"name": "Becoming.lax_kernel_of_certificate", "uses": ["Becoming.LaxSim.epoch_proj", "Becoming.path_lax_kernel_of_certificate"]}
 {"name": "Becoming.lax_kernel_of_kernel", "uses": ["Becoming.Viability.kernel_iff_certificate", "Becoming.lax_kernel_of_certificate"]}
+{"name": "Becoming.path_lax_kernel_of_certificate", "uses": ["Becoming.Invariant.reach", "Becoming.PathLaxSim.epoch_step", "Becoming.PathLaxSim.excursion", "Becoming.PathLaxSim.sim_block", "Becoming.PathLaxSim.strict", "Becoming.PathLaxSim.α_mono", "Becoming.PathLaxSim.β_mono", "Becoming.SlackDist.refl", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.OrderedScale.iterMap_le_of_absorb", "Becoming.Viability.blockTraceBound", "Becoming.block_of_strict", "Becoming.strict_mono_le"]}
 {"name": "Becoming.strict_lt_of_lt", "uses": ["Becoming.Viability.strict_lt_of_lt"]}
 {"name": "Becoming.strict_mono_le", "uses": ["Becoming.Viability.strict_mono_le"]}
 {"name": "Becoming.strict_unbounded", "uses": ["Becoming.Strict.le_self"]}

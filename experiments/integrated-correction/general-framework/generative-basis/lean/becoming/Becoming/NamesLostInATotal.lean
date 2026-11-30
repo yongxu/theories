@@ -36,15 +36,15 @@ def periodCount (x : α) : List (List α) → Nat
 def names (ps : List (List α)) : List α := ps.flatten.eraseDups
 
 /-- A requested liability increases the standing rate when its receipt is absent. -/
-def newCharge (w : α → Nat) (seen p : List α) (x : α) : Nat :=
+def addedRate (w : α → Nat) (seen p : List α) (x : α) : Nat :=
   if x ∈ p then (if x ∈ seen then 0 else w x) else 0
 
-/-- Sum each period's newly admitted charges. Only the receipt list changes at the
+/-- Sum each period's newly added rates. Only the receipt list changes at the
 boundary. The registry enumerates liabilities and carries no receipt information. -/
 def run (retain : Bool) (registry : List α) (w : α → Nat) (seen : List α) :
     List (List α) → Nat
   | [] => 0
-  | p :: ps => total registry (newCharge w seen p) +
+  | p :: ps => total registry (addedRate w seen p) +
       run retain registry w (if retain then p ++ seen else []) ps
 
 /-- The final standing rate starting from a common base and empty receipts. -/
@@ -52,45 +52,45 @@ def standing (retain : Bool) (base : Nat) (w : α → Nat) (ps : List (List α))
   base + run retain (names ps) w [] ps
 
 /-- With receipts cleared, each registry entry contributes its rate per requesting period. -/
-theorem cleared_charges (registry : List α) (w : α → Nat) (ps : List (List α)) :
+theorem cleared_adds_per_period (registry : List α) (w : α → Nat) (ps : List (List α)) :
     run false registry w [] ps = total registry (fun x => w x * periodCount x ps) := by
   induction ps with
   | nil => exact (total_zero registry).symm
   | cons p ps ih =>
-    change total registry (newCharge w [] p) + run false registry w [] ps = _
+    change total registry (addedRate w [] p) + run false registry w [] ps = _
     rw [ih, ← total_add]
     apply total_congr
     intro x
-    change newCharge w [] p x + w x * periodCount x ps =
+    change addedRate w [] p x + w x * periodCount x ps =
       w x * (if x ∈ p then periodCount x ps + 1 else periodCount x ps)
     by_cases here : x ∈ p
-    · rw [newCharge, if_pos here, if_neg ListTests.not_mem_nil, if_pos here,
+    · rw [addedRate, if_pos here, if_neg ListTests.not_mem_nil, if_pos here,
           Nat.mul_succ, Nat.add_comm]
-    · rw [newCharge, if_neg here, if_neg here, Nat.zero_add]
+    · rw [addedRate, if_neg here, if_neg here, Nat.zero_add]
 
 /-- With receipts retained, each requested registry entry contributes its rate once if unseen. -/
-theorem retained_charges (registry : List α) (w : α → Nat) (seen : List α)
+theorem retained_adds_once (registry : List α) (w : α → Nat) (seen : List α)
     (ps : List (List α)) :
-    run true registry w seen ps = total registry (newCharge w seen ps.flatten) := by
+    run true registry w seen ps = total registry (addedRate w seen ps.flatten) := by
   induction ps generalizing seen with
   | nil =>
     apply Eq.symm
     exact total_eq_zero fun x _ => if_neg (ListTests.not_mem_nil (a := x))
   | cons p ps ih =>
-    change total registry (newCharge w seen p) + run true registry w (p ++ seen) ps =
-      total registry (newCharge w seen (p ++ ps.flatten))
+    change total registry (addedRate w seen p) + run true registry w (p ++ seen) ps =
+      total registry (addedRate w seen (p ++ ps.flatten))
     rw [ih, ← total_add]
     apply total_congr
     intro x
     by_cases here : x ∈ p
     · have received := mem_append_of_left seen here
       have requested := mem_append_of_left ps.flatten here
-      delta newCharge
+      delta addedRate
       rw [if_pos here, if_pos requested]
       by_cases later : x ∈ ps.flatten
       · rw [if_pos later, if_pos received, Nat.add_zero]
       · rw [if_neg later, Nat.add_zero]
-    · delta newCharge
+    · delta addedRate
       rw [if_neg here, Nat.zero_add]
       by_cases later : x ∈ ps.flatten
       · rw [if_pos later, if_pos (mem_append_of_right p later)]
@@ -119,11 +119,11 @@ theorem cleared_eq_retained_add_repeats (base : Nat) (w : α → Nat) (ps : List
     standing false base w ps = standing true base w ps +
       total (names ps) (fun x => w x * (periodCount x ps - 1)) := by
   delta standing
-  rw [cleared_charges, retained_charges, Nat.add_assoc, ← total_add]
+  rw [cleared_adds_per_period, retained_adds_once, Nat.add_assoc, ← total_add]
   apply congrArg (base + ·)
   apply total_congr
   intro x
-  delta newCharge
+  delta addedRate
   cases count : periodCount x ps with
   | zero =>
     have absent : x ∉ ps.flatten := fun h =>
@@ -157,18 +157,18 @@ theorem strict_excess_iff_recurrence (base : Nat) (w : α → Nat) (ps : List (L
 theorem retaining_eq_single_period (base : Nat) (w : α → Nat) (ps : List (List α)) :
     standing true base w ps = standing true base w [ps.flatten] := by
   delta standing names
-  rw [retained_charges, retained_charges]
-  change _ = base + total (ps.flatten ++ []).eraseDups (newCharge w [] (ps.flatten ++ []))
+  rw [retained_adds_once, retained_adds_once]
+  change _ = base + total (ps.flatten ++ []).eraseDups (addedRate w [] (ps.flatten ++ []))
   rw [ListTests.append_nil]
 
 /-- After a first request the retained assessment carries the base plus that name's rate. -/
 theorem retained_single_request (base : Nat) (w : α → Nat) (x : α) :
     standing true base w [[x]] = base + w x := by
   delta standing
-  rw [retained_charges]
-  change base + newCharge w [] [x] x = _
+  rw [retained_adds_once]
+  change base + addedRate w [] [x] x = _
   have present : x ∈ [x] := .head []
-  rw [newCharge, if_pos present, if_neg ListTests.not_mem_nil]
+  rw [addedRate, if_pos present, if_neg ListTests.not_mem_nil]
 
 /-- After two singleton requests a repeated name contributes zero on the second
 request, and a fresh one contributes its rate. -/
@@ -180,19 +180,19 @@ theorem retained_two_requests (base : Nat) (w : α → Nat) (x y : α) :
       | true => [x]
       | false => [x, y]) = _
     cases (y == x) <;> rfl
-  have charge (z : α) (requested : z ∈ [x, y]) : newCharge w [] [x, y] z = w z := by
-    rw [newCharge, if_pos requested, if_neg ListTests.not_mem_nil]
+  have added (z : α) (requested : z ∈ [x, y]) : addedRate w [] [x, y] z = w z := by
+    rw [addedRate, if_pos requested, if_neg ListTests.not_mem_nil]
   delta standing
-  rw [retained_charges, roster]
+  rw [retained_adds_once, roster]
   by_cases same : y = x
   · have eqTest : (y == x) = true := decide_eq_true same
     rw [if_pos same, if_pos eqTest]
-    change base + newCharge w [] [x, y] x = _
-    rw [charge x (.head _)]
+    change base + addedRate w [] [x, y] x = _
+    rw [added x (.head _)]
   · have neqTest : (y == x) ≠ true := fun h => same (of_decide_eq_true h)
     rw [if_neg same, if_neg neqTest]
-    change base + (newCharge w [] [x, y] x + newCharge w [] [x, y] y) = _
-    rw [charge x (.head _), charge y (.tail _ (.head _)), Nat.add_assoc]
+    change base + (addedRate w [] [x, y] x + addedRate w [] [x, y] y) = _
+    rw [added x (.head _), added y (.tail _ (.head _)), Nat.add_assoc]
 
 end Ledgers
 

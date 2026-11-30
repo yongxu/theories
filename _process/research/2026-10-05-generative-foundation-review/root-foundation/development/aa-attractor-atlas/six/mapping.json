@@ -50926,7 +50926,7 @@
       "qol-finite-type1-posdef": "definition"
     }
   },
-  "UniversalKernel.universal_kernel_periodic_table_synthesis": {
+  "UniversalKernel.universalKernel_root_conjunction": {
     "family": "H",
     "source": "source text",
     "binders": [],
@@ -51011,7 +51011,7 @@
       "oo-open-morphism-anchor-and-condensation": "definition"
     }
   },
-  "OpenOntology.PeriodicTable.open_ontology_periodic_table": {
+  "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction": {
     "family": "B",
     "source": "source text",
     "binders": [],
@@ -51020,7 +51020,7 @@
       "oo-open-morphism-anchor-and-condensation": "definition"
     }
   },
-  "ConcernEmergence.concernHandoff_preserves_concern_obligations": {
+  "OpenConcern.concernHandoff_preserves_concern_obligations": {
     "family": "B",
     "source": "source text",
     "binders": [],
@@ -51029,7 +51029,7 @@
       "ce-open-concern-pullback-and-condensation": "definition"
     }
   },
-  "ConcernEmergence.concern_tower_exceeds_every_fixed_circle": {
+  "OpenConcern.concern_tower_exceeds_every_fixed_circle": {
     "family": "B",
     "source": "source text",
     "binders": [],
@@ -51038,7 +51038,7 @@
       "ce-open-concern-pullback-and-condensation": "definition"
     }
   },
-  "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4": {
+  "OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4": {
     "family": "B",
     "source": "source text",
     "binders": [],
@@ -51047,7 +51047,7 @@
       "ce-open-concern-pullback-and-condensation": "definition"
     }
   },
-  "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff": {
+  "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff": {
     "family": "B",
     "source": "source text",
     "binders": [],
@@ -51055,7 +51055,7 @@
       "ce-open-concern-pullback-and-condensation": "definition"
     }
   },
-  "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other": {
+  "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other": {
     "family": "B",
     "source": "source text",
     "binders": [],
@@ -51063,7 +51063,7 @@
       "ce-open-concern-pullback-and-condensation": "definition"
     }
   },
-  "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table": {
+  "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction": {
     "family": "B",
     "source": "source text",
     "binders": [],

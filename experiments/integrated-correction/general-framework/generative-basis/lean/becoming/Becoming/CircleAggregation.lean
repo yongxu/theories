@@ -28,8 +28,11 @@ grid is the discrete torus.
   a step back is the swapped turn (`move_reverse`); at two it is not (`move_reverse_fails_two`).
 * **Flat cells and a potential, for any labels.** For edge labels `h`, `v` on the grid, valued in
   difference pairs, every cell is flat (`Flat`: right-then-up is alike up-then-right) exactly when
-  the labels are the differences of a potential on the grid (`flat_iff_potential`). Then the
-  staircase sum is alike the row sum plus the column sum (`stair_same_row_then_column`). This
+  the labels are the differences of a potential on the grid (`flat_iff_potential`). Then, along
+  any up-and-right lattice path inside the grid, the potential at the start plus the sum along the
+  path is alike the potential at the end (`path_potential`), so two such paths with the same ends
+  have alike sums (`path_independent`). The staircase sum is alike the row sum plus the column sum
+  (`stair_same_row_then_column`), the case of `path_potential` at the staircase path. This
   discrete Stokes step is stated once, over labels, so that other grids (a potential game's
   four-cycle criterion) can be its cases.
 * **Turns add, without anonymity.** For a near rule on the torus whose cells are flat, the
@@ -399,6 +402,9 @@ theorem plus_zero_left (x : Nat × Nat) : plus (0, 0) x = x := by
   show (0 + x.1, 0 + x.2) = (x.1, x.2)
   rw [Nat.zero_add, Nat.zero_add]
 
+theorem plus_zero_right : ∀ x : Nat × Nat, plus x (0, 0) = x
+  | (_, _) => rfl
+
 theorem plus_assoc (x y z : Nat × Nat) : plus (plus x y) z = plus x (plus y z) := by
   show (x.1 + y.1 + z.1, x.2 + y.2 + z.2) = (x.1 + (y.1 + z.1), x.2 + (y.2 + z.2))
   rw [Nat.add_assoc, Nat.add_assoc]
@@ -491,21 +497,148 @@ theorem flat_iff_potential {N : Nat} {h v : Nat → Nat → Nat × Nat} :
                 (hDiff x (y + 1) hx hy)).symm.trans
               (Integers.Same.of_eq (plus_assoc (P x y) (v x y) (h x (y + 1)))))))⟩
 
+/-! ## Lattice paths on flat cells -/
+
+/-- The sum of the labels along an up-and-right lattice path from `(x, y)`: `true` is a step right
+(label `h`), `false` a step up (label `v`). -/
+def pathSum (h v : Nat → Nat → Nat × Nat) : Nat → Nat → List Bool → Nat × Nat
+  | _, _, [] => (0, 0)
+  | x, y, true :: p => plus (h x y) (pathSum h v (x + 1) y p)
+  | x, y, false :: p => plus (v x y) (pathSum h v x (y + 1) p)
+
+/-- Where the lattice path from `(x, y)` ends. -/
+def pathEnd : Nat → Nat → List Bool → Nat × Nat
+  | x, y, [] => (x, y)
+  | x, y, true :: p => pathEnd (x + 1) y p
+  | x, y, false :: p => pathEnd x (y + 1) p
+
+theorem pathEnd_ge : ∀ (p : List Bool) (x y : Nat), x ≤ (pathEnd x y p).1 ∧ y ≤ (pathEnd x y p).2
+  | [], _, _ => ⟨Nat.le_refl _, Nat.le_refl _⟩
+  | true :: p, x, y => match pathEnd_ge p (x + 1) y with
+    | ⟨a, b⟩ => ⟨Nat.le_of_succ_le a, b⟩
+  | false :: p, x, y => match pathEnd_ge p x (y + 1) with
+    | ⟨a, b⟩ => ⟨a, Nat.le_of_succ_le b⟩
+
+/-- **Path independence on flat cells.** If every cell of the grid `0, …, N` is flat for the labels
+`h`, `v`, then for every up-and-right lattice path from `(x, y)` ending at `(x', y')` inside the
+grid, the potential at `(x, y)` plus the sum along the path is alike the potential at `(x', y')`.
+Each step right is `potential_first`, each step up `potential_second`. -/
+theorem path_potential {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v) :
+    ∀ (p : List Bool) (x y x' y' : Nat), pathEnd x y p = (x', y') → x' ≤ N → y' ≤ N →
+      Same (plus (gridPotential h v x y) (pathSum h v x y p)) (gridPotential h v x' y')
+  | [], x, y, x', y', e, _, _ => by
+    have ex : x = x' := congrArg Prod.fst e
+    have ey : y = y' := congrArg Prod.snd e
+    subst ex
+    subst ey
+    exact Integers.Same.of_eq (plus_zero_right _)
+  | true :: p, x, y, x', y', e, hx, hy =>
+    have e' : pathEnd (x + 1) y p = (x', y') := e
+    have lx : x + 1 ≤ x' := by
+      have g := (pathEnd_ge p (x + 1) y).1
+      rw [e'] at g
+      exact g
+    have ly : y ≤ y' := by
+      have g := (pathEnd_ge p (x + 1) y).2
+      rw [e'] at g
+      exact g
+    (Integers.Same.of_eq
+        (plus_assoc (gridPotential h v x y) (h x y) (pathSum h v (x + 1) y p)).symm).trans
+      (((potential_first flat (Nat.le_trans lx hx) (Nat.le_trans ly hy)).add
+          (Integers.Same.refl _)).trans
+        (path_potential flat p (x + 1) y x' y' e' hx hy))
+  | false :: p, x, y, x', y', e, hx, hy =>
+    (Integers.Same.of_eq
+        (plus_assoc (gridPotential h v x y) (v x y) (pathSum h v x (y + 1) p)).symm).trans
+      ((Integers.Same.of_eq (congrArg (fun s => plus s (pathSum h v x (y + 1) p))
+          (potential_second h v x y).symm)).trans
+        (path_potential flat p x (y + 1) x' y' e hx hy))
+
+/-- **Two paths with the same ends have alike sums, on flat cells.** -/
+theorem path_independent {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v)
+    {p q : List Bool} {x y x' y' : Nat} (ep : pathEnd x y p = (x', y'))
+    (eq' : pathEnd x y q = (x', y')) (hx : x' ≤ N) (hy : y' ≤ N) :
+    Same (pathSum h v x y p) (pathSum h v x y q) :=
+  same_cancel_left ((path_potential flat p x y x' y' ep hx hy).trans
+    (path_potential flat q x y x' y' eq' hx hy).symm)
+
+/-- `k` steps right. -/
+def rights (k : Nat) : List Bool := List.replicate k true
+
+/-- `k` steps up. -/
+def ups (k : Nat) : List Bool := List.replicate k false
+
+/-- `k` stairs: right, then up, `k` times. -/
+def stairs : Nat → List Bool
+  | 0 => []
+  | k + 1 => true :: false :: stairs k
+
+theorem pathEnd_append : ∀ (p : List Bool) (x y : Nat) (q : List Bool),
+    pathEnd x y (p ++ q) = pathEnd (pathEnd x y p).1 (pathEnd x y p).2 q
+  | [], _, _, _ => rfl
+  | true :: p, x, y, q => pathEnd_append p (x + 1) y q
+  | false :: p, x, y, q => pathEnd_append p x (y + 1) q
+
+theorem pathSum_append (h v : Nat → Nat → Nat × Nat) : ∀ (p : List Bool) (x y : Nat)
+    (q : List Bool), pathSum h v x y (p ++ q) =
+      plus (pathSum h v x y p) (pathSum h v (pathEnd x y p).1 (pathEnd x y p).2 q)
+  | [], _, _, _ => (plus_zero_left _).symm
+  | true :: p, x, y, q =>
+    (congrArg (plus (h x y)) (pathSum_append h v p (x + 1) y q)).trans (plus_assoc _ _ _).symm
+  | false :: p, x, y, q =>
+    (congrArg (plus (v x y)) (pathSum_append h v p x (y + 1) q)).trans (plus_assoc _ _ _).symm
+
+theorem pathEnd_rights : ∀ (k x y : Nat), pathEnd x y (rights k) = (x + k, y)
+  | 0, _, _ => rfl
+  | k + 1, x, y =>
+    (pathEnd_rights k (x + 1) y).trans (congrArg (fun z => (z, y)) (Nat.add_right_comm x 1 k))
+
+theorem pathEnd_ups : ∀ (k x y : Nat), pathEnd x y (ups k) = (x, y + k)
+  | 0, _, _ => rfl
+  | k + 1, x, y =>
+    (pathEnd_ups k x (y + 1)).trans (congrArg (fun z => (x, z)) (Nat.add_right_comm y 1 k))
+
+theorem pathEnd_stairs : ∀ (k x : Nat), pathEnd x x (stairs k) = (x + k, x + k)
+  | 0, _ => rfl
+  | k + 1, x =>
+    (pathEnd_stairs k (x + 1)).trans (congrArg (fun z => (z, z)) (Nat.add_right_comm x 1 k))
+
+theorem rights_sum (h v : Nat → Nat → Nat × Nat) (y : Nat) :
+    ∀ k x, plus (rowSum h y x) (pathSum h v x y (rights k)) = rowSum h y (x + k)
+  | 0, _ => plus_zero_right _
+  | k + 1, x =>
+    (plus_assoc (rowSum h y x) (h x y) (pathSum h v (x + 1) y (rights k))).symm.trans
+      ((rights_sum h v y k (x + 1)).trans (congrArg (rowSum h y) (Nat.add_right_comm x 1 k)))
+
+theorem ups_sum (h v : Nat → Nat → Nat × Nat) (x : Nat) :
+    ∀ k y, plus (colSum v x y) (pathSum h v x y (ups k)) = colSum v x (y + k)
+  | 0, _ => plus_zero_right _
+  | k + 1, y =>
+    (plus_assoc (colSum v x y) (v x y) (pathSum h v x (y + 1) (ups k))).symm.trans
+      ((ups_sum h v x k (y + 1)).trans (congrArg (colSum v x) (Nat.add_right_comm y 1 k)))
+
+theorem stairs_sum (h v : Nat → Nat → Nat × Nat) :
+    ∀ k x, plus (stairSum h v x) (pathSum h v x x (stairs k)) = stairSum h v (x + k)
+  | 0, _ => plus_zero_right _
+  | k + 1, x =>
+    (congrArg (plus (stairSum h v x))
+        (plus_assoc (h x x) (v (x + 1) x) (pathSum h v (x + 1) (x + 1) (stairs k))).symm).trans
+      ((plus_assoc (stairSum h v x) (plus (h x x) (v (x + 1) x))
+          (pathSum h v (x + 1) (x + 1) (stairs k))).symm.trans
+        ((stairs_sum h v k (x + 1)).trans (congrArg (stairSum h v) (Nat.add_right_comm x 1 k))))
+
 theorem stair_same_upto {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v) :
-    ∀ k, k ≤ N → Same (stairSum h v k) (gridPotential h v k k)
-  | 0, _ => Integers.Same.refl _
-  | k + 1, le =>
-    ((stair_same_upto flat k (Nat.le_of_succ_le le)).add
-        (Integers.Same.refl (plus (h k k) (v (k + 1) k)))).trans
-      ((Integers.Same.of_eq (plus_assoc (gridPotential h v k k) (h k k) (v (k + 1) k)).symm).trans
-        (((potential_first (x := k) (y := k) flat le (Nat.le_of_succ_le le)).add
-            (Integers.Same.refl (v (k + 1) k))).trans
-          (Integers.Same.of_eq (potential_second h v (k + 1) k).symm)))
+    ∀ k, k ≤ N → Same (stairSum h v k) (gridPotential h v k k) :=
+  fun k le =>
+    (Integers.Same.of_eq
+        ((stairs_sum h v k 0).trans (congrArg (stairSum h v) (Nat.zero_add k))).symm).trans
+      (path_potential flat (stairs k) 0 0 k k
+        ((pathEnd_stairs k 0).trans (congrArg (fun z => (z, z)) (Nat.zero_add k))) le le)
 
 /-- **The staircase sum is the row sum plus the column sum, on flat cells.** For any edge labels
 `h`, `v` with every cell of the grid `0, …, N` flat, the sum along the staircase from `(0, 0)` to
-`(N, N)` is alike the sum along row `0` to column `N` plus the sum up column `N`. Calls
-`potential_first`. -/
+`(N, N)` is alike the sum along row `0` to column `N` plus the sum up column `N`. It is the case of
+`path_potential` at the staircase path, through `stair_same_upto`. -/
 theorem stair_same_row_then_column {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v) :
     Same (stairSum h v N) (plus (rowSum h 0 N) (colSum v N N)) :=
   stair_same_upto flat N (Nat.le_refl N)

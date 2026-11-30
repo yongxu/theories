@@ -112,6 +112,8 @@ Ren, 12 October 2026, on law and history as one unfolding read two ways: “yes,
 - related, not a proved adapter: [how-much-difference-arrives](how-much-difference-arrives.md). Answers the measure in its next step for laws of exchange: the coupling strengths measure coupling, and the part's share of a move is at most its strengths times the part's change (ExchangeLaw.exchangeGap_le_shares); the link to this record's runs is not yet stated.
 - related, not a proved adapter: [where-novelty-gain-comes-from](where-novelty-gain-comes-from.md). The stock-level counterpart of the sixth reading (novelty in what is done needs openness or growth): novelty needs gain, which with the rest counted comes from the rest or across the boundary.
 
+**Used by:** [a-held-regulator-runs-by-itself-and-the-world-is-read-off-it](a-held-regulator-runs-by-itself-and-the-world-is-read-off-it.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

@@ -27,6 +27,8 @@ by recursion on the number of steps can be identified with an iterate.
 At the type of predicates, `Iteration.iter` has the equations of `Law.orbit`
 (`Becoming.Recurrence`) and equals it at each step (`Tolerance.iter_eq_orbit`); it is defined here
 so that modules which do not import `Becoming.Recurrence` can use it.
+If the start is decided at each state and the step carries classes decided at each state to such
+classes, every iterate is decided at each state (`Iteration.iterDecidable`).
 
 The two lemmas on lists are `remove_mem` and `gather_listed`. The falling bound has one induction
 on the list of remaining places (`Iteration.extend_at_places`).
@@ -195,6 +197,15 @@ theorem not_iter_of_not_succ {all : List S} (within : ∀ x, V₀ x → x ∈ al
     ¬ iter Φ V₀ (all.length + 1) y → ¬ iter Φ V₀ all.length y :=
   fun fails kept => fails (iter_persists mono start within kept)
 end Falling
+
+/-- If membership of the start is decided at each state and the step takes a class decided at each
+state to one decided at each state, membership of every iterate is decided at each state. By
+recursion on the depth; no monotonicity is assumed. -/
+def iterDecidable {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop} (start : ∀ y, Decidable (V₀ y))
+    (step : ∀ X : S → Prop, (∀ y, Decidable (X y)) → ∀ y, Decidable (Φ X y)) :
+    ∀ n y, Decidable (iter Φ V₀ n y)
+  | 0 => start
+  | n + 1 => step (iter Φ V₀ n) (iterDecidable start step n)
 
 /-! ## Steps on implications to a proposition -/
 

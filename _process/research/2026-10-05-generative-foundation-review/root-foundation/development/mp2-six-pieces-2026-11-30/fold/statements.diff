@@ -1,0 +1,64 @@
+115a116,118
+> ### plus_zero_right
+> theorem plus_zero_right : ∀ x : Nat × Nat, plus x (0, 0) = x
+> 
+164a168,226
+> 
+> ### pathSum
+> def pathSum (h v : Nat → Nat → Nat × Nat) : Nat → Nat → List Bool → Nat × Nat
+> 
+> ### pathEnd
+> def pathEnd : Nat → Nat → List Bool → Nat × Nat
+> 
+> ### pathEnd_ge
+> theorem pathEnd_ge : ∀ (p : List Bool) (x y : Nat), x ≤ (pathEnd x y p).1 ∧ y ≤ (pathEnd x y p).2
+> 
+> ### path_potential
+> theorem path_potential {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v) :
+>     ∀ (p : List Bool) (x y x' y' : Nat), pathEnd x y p = (x', y') → x' ≤ N → y' ≤ N →
+>       Same (plus (gridPotential h v x y) (pathSum h v x y p)) (gridPotential h v x' y')
+> 
+> ### path_independent
+> theorem path_independent {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Flat N h v)
+>     {p q : List Bool} {x y x' y' : Nat} (ep : pathEnd x y p = (x', y'))
+>     (eq' : pathEnd x y q = (x', y')) (hx : x' ≤ N) (hy : y' ≤ N) :
+>     Same (pathSum h v x y p) (pathSum h v x y q)
+> 
+> ### rights
+> def rights (k : Nat) : List Bool
+> 
+> ### ups
+> def ups (k : Nat) : List Bool
+> 
+> ### stairs
+> def stairs : Nat → List Bool
+> 
+> ### pathEnd_append
+> theorem pathEnd_append : ∀ (p : List Bool) (x y : Nat) (q : List Bool),
+>     pathEnd x y (p ++ q) = pathEnd (pathEnd x y p).1 (pathEnd x y p).2 q
+> 
+> ### pathSum_append
+> theorem pathSum_append (h v : Nat → Nat → Nat × Nat) : ∀ (p : List Bool) (x y : Nat)
+>     (q : List Bool), pathSum h v x y (p ++ q) =
+>       plus (pathSum h v x y p) (pathSum h v (pathEnd x y p).1 (pathEnd x y p).2 q)
+> 
+> ### pathEnd_rights
+> theorem pathEnd_rights : ∀ (k x y : Nat), pathEnd x y (rights k) = (x + k, y)
+> 
+> ### pathEnd_ups
+> theorem pathEnd_ups : ∀ (k x y : Nat), pathEnd x y (ups k) = (x, y + k)
+> 
+> ### pathEnd_stairs
+> theorem pathEnd_stairs : ∀ (k x : Nat), pathEnd x x (stairs k) = (x + k, x + k)
+> 
+> ### rights_sum
+> theorem rights_sum (h v : Nat → Nat → Nat × Nat) (y : Nat) :
+>     ∀ k x, plus (rowSum h y x) (pathSum h v x y (rights k)) = rowSum h y (x + k)
+> 
+> ### ups_sum
+> theorem ups_sum (h v : Nat → Nat → Nat × Nat) (x : Nat) :
+>     ∀ k y, plus (colSum v x y) (pathSum h v x y (ups k)) = colSum v x (y + k)
+> 
+> ### stairs_sum
+> theorem stairs_sum (h v : Nat → Nat → Nat × Nat) :
+>     ∀ k x, plus (stairSum h v x) (pathSum h v x x (stairs k)) = stairSum h v (x + k)

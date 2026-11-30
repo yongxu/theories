@@ -1,0 +1,17 @@
+Becoming.GridFixedPoint.plus_zero_right → Becoming.CircleAggregation.plus_zero_right
+Becoming.GridFixedPoint.pathSum → Becoming.CircleAggregation.pathSum
+Becoming.GridFixedPoint.pathEnd → Becoming.CircleAggregation.pathEnd
+Becoming.GridFixedPoint.pathEnd_ge → Becoming.CircleAggregation.pathEnd_ge
+Becoming.GridFixedPoint.path_potential → Becoming.CircleAggregation.path_potential
+Becoming.GridFixedPoint.path_independent → Becoming.CircleAggregation.path_independent
+Becoming.GridFixedPoint.rights → Becoming.CircleAggregation.rights
+Becoming.GridFixedPoint.ups → Becoming.CircleAggregation.ups
+Becoming.GridFixedPoint.stairs → Becoming.CircleAggregation.stairs
+Becoming.GridFixedPoint.pathEnd_append → Becoming.CircleAggregation.pathEnd_append
+Becoming.GridFixedPoint.pathSum_append → Becoming.CircleAggregation.pathSum_append
+Becoming.GridFixedPoint.pathEnd_rights → Becoming.CircleAggregation.pathEnd_rights
+Becoming.GridFixedPoint.pathEnd_ups → Becoming.CircleAggregation.pathEnd_ups
+Becoming.GridFixedPoint.pathEnd_stairs → Becoming.CircleAggregation.pathEnd_stairs
+Becoming.GridFixedPoint.rights_sum → Becoming.CircleAggregation.rights_sum
+Becoming.GridFixedPoint.ups_sum → Becoming.CircleAggregation.ups_sum
+Becoming.GridFixedPoint.stairs_sum → Becoming.CircleAggregation.stairs_sum

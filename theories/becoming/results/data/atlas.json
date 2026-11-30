@@ -29031,6 +29031,7 @@
       "chain": [
        "Becoming.held_iff_iter",
        "Becoming.Iteration.iter_iff_gfp",
+       "Becoming.Iteration.iter_iff_gfp_of_bounded",
        "Becoming.Iteration.iter_largest"
       ]
      }
@@ -54277,6 +54278,7 @@
       "chain": [
        "Becoming.ControlKernel.gfp_iff_iter",
        "Becoming.Iteration.iter_iff_gfp",
+       "Becoming.Iteration.iter_iff_gfp_of_bounded",
        "Becoming.Iteration.iter_largest"
       ]
      }
@@ -64396,17 +64398,6 @@
        "Becoming.Viability.Certificate.kernel",
        "Becoming.Viability.kernel_iff_held"
       ]
-     },
-     {
-      "dynamics": [
-       "lax-multi-scale-viability"
-      ],
-      "chain": [
-       "Becoming.PolyComposition.closed_lax_kernel",
-       "Becoming.PolyComposition.closed_lax_kernel_with",
-       "Becoming.PolyComposition.laxSim_trace_epoch",
-       "Becoming.LaxSim.epoch_trace"
-      ]
      }
     ],
     "used_by": [
@@ -67998,7 +67989,7 @@
       ]
      },
      {
-      "dynamic": "universal-process-kernel-and-periodic-table",
+      "dynamic": "universal-process-kernel-and-classicality-separations",
       "used": "Becoming.agree_refutes_factorizing_cert",
       "in": [
        "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"
@@ -72072,7 +72063,7 @@
      {
       "theorem": "Becoming.SeamLoop.agree_refutes_factorizing_cert",
       "also_under": [
-       "universal-process-kernel-and-periodic-table"
+       "universal-process-kernel-and-classicality-separations"
       ]
      }
     ],
@@ -75118,20 +75109,20 @@
    }
   },
   {
-   "id": "universal-process-kernel-and-periodic-table",
+   "id": "universal-process-kernel-and-classicality-separations",
    "name": {
-    "en": "Two-tier universal process kernel, 4-tier periodic table, and Rule-2-bounded cross-language map"
+    "en": "Two-tier universal process kernel, four classicality separations, and Rule-2-bounded cross-language map"
    },
    "family": "H",
    "mechanism": {
     "en": "AI-written entry from verified record (Tier 0a Becoming.Frame 0-axiom Init-only + Tier 0b Mathlib Tier B #20 UniversalKernel). Proves non-expansive DPI, contractive-tube viability certificates, L3 commutant-drain viability splits calling Becoming.Frame downward, downward L2 TV-DPI from quantum trace-distance DPI, standalone MetaethicalFirewallWitness via MasterSpine, and four separated Tier +1 classicality predicates."
    },
    "records": [
-    "universal-process-kernel-and-periodic-table"
+    "universal-process-kernel-and-classicality-separations"
    ],
    "standing": [
     {
-     "record": "universal-process-kernel-and-periodic-table",
+     "record": "universal-process-kernel-and-classicality-separations",
      "status": "recorded-checked",
      "kind": "theorem"
     }
@@ -75151,19 +75142,19 @@
     "UniversalKernel.l3_no_universal_quantum_cloning",
     "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
     "UniversalKernel.l3_mixDensity_contractive",
-    "UniversalKernel.universal_kernel_periodic_table_synthesis"
+    "UniversalKernel.universalKernel_root_conjunction"
    ],
    "base": "periphery",
    "hypotheses": [
     {
-     "record": "universal-process-kernel-and-periodic-table",
+     "record": "universal-process-kernel-and-classicality-separations",
      "index": 1,
      "text": {
       "en": "Becoming.Frame supplies the Init-only relational laws. UniversalKernel and OperationalSpace use finite-dimensional density states, Kraus channels and the standard Lean axioms for their real and quantum results."
      }
     },
     {
-     "record": "universal-process-kernel-and-periodic-table",
+     "record": "universal-process-kernel-and-classicality-separations",
      "index": 2,
      "text": {
       "en": "ContractiveTube requires bounded one-step contraction relative to reference (0 <= alpha < 1, 0 <= eps, alpha * radius + eps <= radius) and tube soundness into viable; L3 commutant-drain split assumes finite Type I sector multiplicity (j0 != j1)."
@@ -75182,12 +75173,12 @@
      },
      "strength": "exact",
      "records": [
-      "universal-process-kernel-and-periodic-table"
+      "universal-process-kernel-and-classicality-separations"
      ],
-     "source": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#laws--规律",
+     "source": "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#laws--规律",
      "standing": [
       {
-       "record": "universal-process-kernel-and-periodic-table",
+       "record": "universal-process-kernel-and-classicality-separations",
        "status": "recorded-checked",
        "kind": "theorem"
       }
@@ -75201,12 +75192,12 @@
      },
      "strength": "exact",
      "records": [
-      "universal-process-kernel-and-periodic-table"
+      "universal-process-kernel-and-classicality-separations"
      ],
-     "source": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#laws--规律",
+     "source": "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#laws--规律",
      "standing": [
       {
-       "record": "universal-process-kernel-and-periodic-table",
+       "record": "universal-process-kernel-and-classicality-separations",
        "status": "recorded-checked",
        "kind": "theorem"
       }
@@ -75220,12 +75211,12 @@
      },
      "strength": "exact",
      "records": [
-      "universal-process-kernel-and-periodic-table"
+      "universal-process-kernel-and-classicality-separations"
      ],
-     "source": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#laws--规律",
+     "source": "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#laws--规律",
      "standing": [
       {
-       "record": "universal-process-kernel-and-periodic-table",
+       "record": "universal-process-kernel-and-classicality-separations",
        "status": "recorded-checked",
        "kind": "theorem"
       }
@@ -75236,16 +75227,16 @@
    "tests": [],
    "open": [
     {
-     "en": "Independent cold read of CANONICAL-MAP.md, Periodic Table, and 5-domain Rule-2 map; quantitative lifts under any concrete empirical crack remain open.",
-     "source": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#does-not-show--未表明"
+     "en": "Independent cold read of CANONICAL-MAP.md, cross-layer conjunction, and 5-domain Rule-2 map; quantitative lifts under any concrete empirical crack remain open.",
+     "source": "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#does-not-show--未表明"
     }
    ],
    "valence": "none asserted",
    "beyond": {
-    "en": "Two-tier cross-substrate kernel unification across Tier 0a (0-axiom Init-only Becoming.Frame) and Tier 0b (Mathlib UniversalKernel) plus 4-tier Periodic Table."
+    "en": "Two-tier cross-substrate kernel unification across Tier 0a (0-axiom Init-only Becoming.Frame) and Tier 0b (Mathlib UniversalKernel) plus four classicality separations."
    },
    "sources": [
-    "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#laws--规律"
+    "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#laws--规律"
    ],
    "standing_without_record": null,
    "premises": [
@@ -75263,7 +75254,7 @@
      ]
     },
     {
-     "law": "UniversalKernel.universal_kernel_periodic_table_synthesis",
+     "law": "UniversalKernel.universalKernel_root_conjunction",
      "takes": [
       "uk-tier0b-typed-metric-and-contractive-tube",
       "qol-finite-type1-posdef"
@@ -75306,7 +75297,7 @@
       "UniversalKernel.l3_no_universal_quantum_cloning",
       "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
       "UniversalKernel.l3_mixDensity_contractive",
-      "UniversalKernel.universal_kernel_periodic_table_synthesis"
+      "UniversalKernel.universalKernel_root_conjunction"
      ]
     },
     "no_row": {
@@ -75357,7 +75348,7 @@
      "record": "generative-viability-core",
      "index": 1,
      "text": {
-      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), CognitiveFlow (125 thms / 261 decls), and NonPossessiveSupport (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), ReserveCoupledReading (125 thms / 261 decls), and NonPossessiveSupport (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
      }
     },
     {
@@ -75437,7 +75428,7 @@
    },
    "family": "B",
    "mechanism": {
-    "en": "Unifies causal cross-supply catalytic chains with constructive k -> k+1 capability lifts (generated_context_hierarchy_strict), proving total preorder collapse for k >= 2 (catalyticRate_anti_ranking), sharp m-capped (m+1)^k / k*bits(m+1) capacity jumps (including continuous epsilon < 1/2 reconstruction in L2 and Type I sector center dimension jumps in L3), static Optimum.Room scale-0 drain blockage (greedy_scale_k_drain_blocks_lift), bilateral withdrawal cascades, symmetric pooling rescue, and the 4-regime Periodic Table."
+    "en": "Unifies causal cross-supply catalytic chains with constructive k -> k+1 capability lifts (generated_context_hierarchy_strict), proving total preorder collapse for k >= 2 (catalyticRate_anti_ranking), sharp m-capped (m+1)^k / k*bits(m+1) capacity jumps (including continuous epsilon < 1/2 reconstruction in L2 and Type I sector center dimension jumps in L3), static Optimum.Room scale-0 drain blockage (greedy_scale_k_drain_blocks_lift), bilateral withdrawal cascades, symmetric pooling rescue, and the four-quadrant conjunction."
    },
    "records": [
     "scale-irreducibility-hierarchy"
@@ -75461,7 +75452,7 @@
     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-    "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
+    "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold",
     "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
    ],
    "base": "any type",
@@ -75530,7 +75521,7 @@
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-      "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table",
+      "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold",
       "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
      ]
     },
@@ -75649,20 +75640,20 @@
    }
   },
   {
-   "id": "material-cognitive-flow-and-metacognition",
+   "id": "reserve-coupled-reading",
    "name": {
-    "en": "Material-cognitive flow, inhibitory steering, and meta-cognition across L1, L2, and L3"
+    "en": "Reserve-coupled reading, inhibitory steering, and meta-cognition across L1, L2, and L3"
    },
    "family": "D",
    "mechanism": {
     "en": "Closes the full material-cognitive cycle (groove -> calibrated hold -> concept birth -> offline imagination vs. delusion & macro-option synthesis -> tripwire-guarded skill compilation) and 2-peer to N-agent network co-regulation across L1, L2, and L3: separates metabolic exhaustion from attentional pinwheel bottlenecks via graded interoceptive triage; proves aligned peer blind spots and undifferentiated majority count-pooling lock onto habit even when wisdom exists on every domain, whereas domain-scoped multi-hop co-regulation propagates uncaptured sensitivity into autonomous freedom within network diameter-headroom bounds; proves bounded-error offline world-model transfer vs. self-consistent hallucination and macro-option synthesis rescuing perfect-observation primitive deadlocks; amortizes slow deliberation into fast compiled skill while preventing post-shift ossification; and synthesizes 1-step, k-step delayed-trajectory, and XOR concepts inside L2 FEP/plasticity/horizon bounds and L3 Luders introspection."
    },
    "records": [
-    "material-cognitive-flow-and-metacognition"
+    "reserve-coupled-reading"
    ],
    "standing": [
     {
-     "record": "material-cognitive-flow-and-metacognition",
+     "record": "reserve-coupled-reading",
      "status": "recorded-checked",
      "kind": "theorem"
     }
@@ -75694,14 +75685,14 @@
     "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
     "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
     "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
-    "GenerativeViability.cognitiveFlow_evaluative_firewall",
+    "GenerativeViability.reserveCoupledReading_evaluative_firewall",
     "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
     "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
     "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
     "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
     "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
-    "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
-    "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+    "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
+    "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
     "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
     "GenerativeViability.bidirectional_material_attentional_coupling",
     "GenerativeViability.scale_inhibitory_hold_widens_headroom",
@@ -75712,14 +75703,14 @@
    "base": "any type",
    "hypotheses": [
     {
-     "record": "material-cognitive-flow-and-metacognition",
+     "record": "reserve-coupled-reading",
      "index": 1,
      "text": {
-      "en": "GenerativeViability.CognitiveFlow imports Init, Becoming, and Core only (0 axioms); CognitiveBridges imports Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa and UniversalKernel.Base under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "GenerativeViability.ReserveCoupledReading imports Init, Becoming, and Core only (0 axioms); ReserveCoupledReadingBridges imports Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa and UniversalKernel.Base under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
      }
     },
     {
-     "record": "material-cognitive-flow-and-metacognition",
+     "record": "reserve-coupled-reading",
      "index": 2,
      "text": {
       "en": "OrderedScale V parameterizes L1 Nat, L2 R (finite-support distributions, Fin T_pre -> Bool Bernoulli trajectories, quadratic curvature), and L3 finite-dimensional Type I matrix subalgebras."
@@ -75734,16 +75725,16 @@
    "tests": [],
    "open": [
     {
-     "en": "Precision-agility lag tradeoff on ultra-short lag = 2 bursts, high-LR neural representation thrashing (experiments/cognitive-flow-lab/RESULTS.md), biological neurochemistry of subcortical affects, rich perceptual binding, and phenomenal consciousness / subjective qualia remain outside functional proof.",
+     "en": "Precision-agility lag tradeoff on ultra-short lag = 2 bursts, high-LR neural representation thrashing (experiments/reserve-coupled-reading-lab/RESULTS.md), biological neurochemistry of subcortical affects, rich perceptual binding, and phenomenal consciousness / subjective qualia remain outside functional proof.",
      "source": "theories/becoming/chapters/03-KNOWING.md#open"
     }
    ],
    "valence": "none asserted",
    "beyond": {
-    "en": "Zero-axiom L1 CognitiveFlow + Mathlib L2/L3 CognitiveBridges inside Tier B #21 GenerativeViability."
+    "en": "Zero-axiom L1 ReserveCoupledReading + Mathlib L2/L3 ReserveCoupledReadingBridges inside Tier B #21 GenerativeViability."
    },
    "sources": [
-    "theories/becoming/chapters/03-KNOWING.md#r-material-cognitive-flow-and-metacognition"
+    "theories/becoming/chapters/03-KNOWING.md#r-reserve-coupled-reading"
    ],
    "standing_without_record": null,
    "premises": [
@@ -75785,7 +75776,7 @@
      ]
     },
     {
-     "law": "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+     "law": "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
      "takes": [
       "card-discrete-steps",
       "cf-inhibitory-hold-and-tension-refinement"
@@ -75828,14 +75819,14 @@
       "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
       "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
       "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
-      "GenerativeViability.cognitiveFlow_evaluative_firewall",
+      "GenerativeViability.reserveCoupledReading_evaluative_firewall",
       "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
       "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
       "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
       "GenerativeViability.l2_network_propagation_diameter_headroom_iff",
       "GenerativeViability.l2_imagination_horizon_error_compounding_iff",
-      "GenerativeViability.l3_introspection_disturbance_vs_commuting_widening",
-      "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+      "GenerativeViability.l3_noncommuting_measurement_disturbs_commuting_widens",
+      "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
       "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
       "GenerativeViability.bidirectional_material_attentional_coupling",
       "GenerativeViability.scale_inhibitory_hold_widens_headroom",
@@ -76038,9 +76029,9 @@
     "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
     "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
     "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
-    "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
-    "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
-    "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+    "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
+    "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
+    "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
    ],
    "base": "any type",
    "hypotheses": [
@@ -76114,7 +76105,7 @@
      ]
     },
     {
-     "law": "OpenOntology.PeriodicTable.open_ontology_periodic_table",
+     "law": "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction",
      "takes": [
       "card-discrete-steps",
       "oo-open-morphism-anchor-and-condensation"
@@ -76151,9 +76142,9 @@
       "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
       "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
       "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
-      "OpenOntology.PeriodicTable.w1_l1_to_l2_condensation_instantiation",
-      "OpenOntology.PeriodicTable.openOntology_three_layer_combined_firewall",
-      "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+      "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
+      "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall",
+      "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
      ]
     },
     "no_row": {
@@ -76172,51 +76163,51 @@
     "en": "Layers unindexed entity carriers, concern circles, per-entity floors/reserves, and harm predicates onto OpenOntology stages via contravariant ConcernPullback (anti-aliasing embed_inj, monotone concern, conservative non-inflation entity_reserve_le, harm_pullback) and OpenConcernChain (paired with the constructive Rule-2 diagonal sensor-grounding boundary), proves universal non-sealing, finite-circle tower escape, infinite diagonal live-context escape, and ScopeLadder escalation (1 -> 2 -> 4 -> 5); derives harm-aware Moore refinement (harmBehavRefineEq) separating 3-block w3HarmEq from 2-block dynamics-only eqLeft with exact minority-erasure wall vs eternal protection and all-15-partition uniqueness on dom4; establishes L2 assortment/bistable/discount phase thresholds and exact 1/8 leakage sharpness for paramLeakyHarmKernel (0 project-L3 imports); proves native L3 QuantumConcernStage commutant-hidden harm healing, non-commuting Z-monitoring harm, and Bell relational irreducibility; and separates the mutually coupled zero-free-side-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers from the companion ConcernPhaseRegimeCells under universal 4-dimension evaluative independence."
    },
    "records": [
-    "concern-emergence-and-open-ontology-phases"
+    "open-concern"
    ],
    "standing": [
     {
-     "record": "concern-emergence-and-open-ontology-phases",
+     "record": "open-concern",
      "status": "recorded-checked",
      "kind": "theorem"
     }
    ],
    "declarations": [
-    "ConcernEmergence.concernHandoff_preserves_concern_obligations",
-    "ConcernEmergence.openConcernChain_preserves_concern_and_kernel",
-    "ConcernEmergence.anchored_concernHandoff_rejects_relabel_probeB",
-    "ConcernEmergence.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
-    "ConcernEmergence.anchored_concernHandoff_rejects_entity_aliasing",
-    "ConcernEmergence.open_concern_universal_non_sealing",
-    "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
-    "ConcernEmergence.scope_ladder_concern_escalation",
-    "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
-    "ConcernEmergence.ScaleConcern.w2_endogenous_dynOnly_vs_harmAware",
-    "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
-    "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
-    "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
-    "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
-    "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
-    "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
-    "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
-    "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",
-    "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
-    "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-    "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
-    "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
-    "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
+    "OpenConcern.concernHandoff_preserves_concern_obligations",
+    "OpenConcern.openConcernChain_preserves_concern_and_kernel",
+    "OpenConcern.anchored_concernHandoff_rejects_relabel_probeB",
+    "OpenConcern.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
+    "OpenConcern.anchored_concernHandoff_rejects_entity_aliasing",
+    "OpenConcern.open_concern_universal_non_sealing",
+    "OpenConcern.concern_tower_exceeds_every_fixed_circle",
+    "OpenConcern.scope_ladder_concern_escalation",
+    "OpenConcern.HarmAwareCondensation.harmBehavRefineEq_stabilized_congruent",
+    "OpenConcern.HarmAwareCondensation.w2_endogenous_dynOnly_vs_harmAware",
+    "OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall",
+    "OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4",
+    "OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop",
+    "OpenConcern.ReplicatorThresholds.assort_phase_drift_sign_iff",
+    "OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint",
+    "OpenConcern.ReplicatorThresholds.discount_myopia_phase_threshold_iff",
+    "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
+    "OpenConcern.OperatorConcern.quantumConcernStage_commutant_blind_then_healed",
+    "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+    "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
+    "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
+    "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall",
+    "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction"
    ],
    "base": "any type",
    "hypotheses": [
     {
-     "record": "concern-emergence-and-open-ontology-phases",
+     "record": "open-concern",
      "index": 1,
      "text": {
       "en": "The L1 core and scale laws use an isolated Init-only environment. The W3 budget takes the specified floor, reserve and observation upkeep. The continuous bounds assume the derivative inequalities on the stated interval. The quantum readout uses the Kraus realization of the specified three-block kernel."
      }
     },
     {
-     "record": "concern-emergence-and-open-ontology-phases",
+     "record": "open-concern",
      "index": 2,
      "text": {
       "en": "Held-out concern-emergence-lab (v1.1.1, SHA 1e75d0e18, fresh seeds 9201..9240, 1,360 episodes on 240 CRN tapes, 19/19 -O tests, 0 bypasses) supports CE1 (40/40), CE2 (40/40 gate-driven), and CE3 (36/40 vs 0/40) while confirming failure walls CE4-CE6 (40/40 defeat vs 40/40 single-param CFs and causal diagnostics)."
@@ -76245,40 +76236,40 @@
    "standing_without_record": null,
    "premises": [
     {
-     "law": "ConcernEmergence.concernHandoff_preserves_concern_obligations",
+     "law": "OpenConcern.concernHandoff_preserves_concern_obligations",
      "takes": [
       "card-discrete-steps",
       "ce-open-concern-pullback-and-condensation"
      ]
     },
     {
-     "law": "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
+     "law": "OpenConcern.concern_tower_exceeds_every_fixed_circle",
      "takes": [
       "card-discrete-steps",
       "ce-open-concern-pullback-and-condensation"
      ]
     },
     {
-     "law": "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
+     "law": "OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4",
      "takes": [
       "card-discrete-steps",
       "ce-open-concern-pullback-and-condensation"
      ]
     },
     {
-     "law": "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
+     "law": "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
      "takes": [
       "ce-open-concern-pullback-and-condensation"
      ]
     },
     {
-     "law": "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+     "law": "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
      "takes": [
       "ce-open-concern-pullback-and-condensation"
      ]
     },
     {
-     "law": "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table",
+     "law": "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction",
      "takes": [
       "card-discrete-steps",
       "ce-open-concern-pullback-and-condensation"
@@ -76295,29 +76286,29 @@
      "theorems_of_the_receipt_without_row": [],
      "receipt_declarations_not_theorems": [],
      "not_in_the_receipt_as_written": [
-      "ConcernEmergence.concernHandoff_preserves_concern_obligations",
-      "ConcernEmergence.openConcernChain_preserves_concern_and_kernel",
-      "ConcernEmergence.anchored_concernHandoff_rejects_relabel_probeB",
-      "ConcernEmergence.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
-      "ConcernEmergence.anchored_concernHandoff_rejects_entity_aliasing",
-      "ConcernEmergence.open_concern_universal_non_sealing",
-      "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
-      "ConcernEmergence.scope_ladder_concern_escalation",
-      "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
-      "ConcernEmergence.ScaleConcern.w2_endogenous_dynOnly_vs_harmAware",
-      "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
-      "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
-      "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
-      "ConcernEmergence.ContinuousPhase.assort_phase_drift_sign_iff",
-      "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
-      "ConcernEmergence.ContinuousPhase.discount_myopia_phase_threshold_iff",
-      "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
-      "ConcernEmergence.QuantumConcern.quantumConcernStage_commutant_blind_then_healed",
-      "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
-      "ConcernEmergence.QuantumConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-      "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
-      "ConcernEmergence.PeriodicTable.concernEmergence_three_layer_combined_firewall",
-      "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
+      "OpenConcern.concernHandoff_preserves_concern_obligations",
+      "OpenConcern.openConcernChain_preserves_concern_and_kernel",
+      "OpenConcern.anchored_concernHandoff_rejects_relabel_probeB",
+      "OpenConcern.w1RelabelStage_admits_diagonal_proj_without_rule2_grounding",
+      "OpenConcern.anchored_concernHandoff_rejects_entity_aliasing",
+      "OpenConcern.open_concern_universal_non_sealing",
+      "OpenConcern.concern_tower_exceeds_every_fixed_circle",
+      "OpenConcern.scope_ladder_concern_escalation",
+      "OpenConcern.HarmAwareCondensation.harmBehavRefineEq_stabilized_congruent",
+      "OpenConcern.HarmAwareCondensation.w2_endogenous_dynOnly_vs_harmAware",
+      "OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall",
+      "OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4",
+      "OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop",
+      "OpenConcern.ReplicatorThresholds.assort_phase_drift_sign_iff",
+      "OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint",
+      "OpenConcern.ReplicatorThresholds.discount_myopia_phase_threshold_iff",
+      "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
+      "OpenConcern.OperatorConcern.quantumConcernStage_commutant_blind_then_healed",
+      "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+      "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
+      "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
+      "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall",
+      "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction"
      ]
     },
     "no_row": {
@@ -114693,11 +114684,11 @@
    "lean": [
     "UniversalKernel.ContractiveTube.certifies_kernel",
     "UniversalKernel.l3_commutant_drain_viability_split",
-    "UniversalKernel.universal_kernel_periodic_table_synthesis"
+    "UniversalKernel.universalKernel_root_conjunction"
    ],
    "holds_in": [],
    "fails_in": [],
-   "home": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#conditions--条件",
+   "home": "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#conditions--条件",
    "seeded_from": [
     "Lean"
    ],
@@ -114765,7 +114756,7 @@
     "GenerativeViability.guardian_free_mutual_coregulation_echo_vs_bootstrap",
     "GenerativeViability.distributed_wisdom_majority_locks_while_scoped_network_propagates",
     "GenerativeViability.flow_tension_metacog_births_concept_and_opens_correction",
-    "GenerativeViability.material_cognitive_metacognitive_periodic_table",
+    "GenerativeViability.reserveCoupledReading_cross_layer_witnesses",
     "GenerativeViability.inhibitory_hold_buys_reading_and_avoids_debit",
     "GenerativeViability.bidirectional_material_attentional_coupling",
     "GenerativeViability.l2_parametric_ecology_and_fep_flow_bridge",
@@ -114779,7 +114770,7 @@
     "GenerativeViability.epiphenomenal_narrative_trajectory_equivalence_and_crash",
     "GenerativeViability.chronic_false_alarms_exhaust_rescue_headroom"
    ],
-   "home": "theories/becoming/results/records/material-cognitive-flow-and-metacognition.md#conditions--条件",
+   "home": "theories/becoming/results/records/reserve-coupled-reading.md#conditions--条件",
    "seeded_from": [
     "Lean"
    ],
@@ -114836,11 +114827,11 @@
     "OpenOntology.ContinuousCondensation.fastSlow_exact_decay_to_manifold",
     "OpenOntology.OperatorTower.l3_inductive_typeI_center_growth",
     "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
-    "OpenOntology.PeriodicTable.open_ontology_periodic_table"
+    "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"
    ],
    "holds_in": [
     "OpenOntology.openKeptNonSealingObsGrow_towerStep",
-    "OpenOntology.PeriodicTable.openOntologyCondensesAcrossThreeLayers_canonical"
+    "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical"
    ],
    "fails_in": [
     "OpenOntology.unanchored_extension_wireheads_floor",
@@ -114865,30 +114856,30 @@
    },
    "kind": "hypothesis of a law",
    "lean": [
-    "ConcernEmergence.concernHandoff_preserves_concern_obligations",
-    "ConcernEmergence.anchored_concernHandoff_rejects_relabel_probeB",
-    "ConcernEmergence.concern_tower_exceeds_every_fixed_circle",
-    "ConcernEmergence.ScaleConcern.harmBehavRefineEq_stabilized_congruent",
-    "ConcernEmergence.ScaleConcern.concern_unique_viable_partition_of_dom4",
-    "ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop",
-    "ConcernEmergence.ContinuousPhase.synergyOrbit_two_basins_at_tippingPoint",
-    "ConcernEmergence.ContinuousPhase.harm_leakage_threshold_sharp_iff",
-    "ConcernEmergence.QuantumConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
-    "ConcernEmergence.PeriodicTable.concern_emergence_periodic_table"
+    "OpenConcern.concernHandoff_preserves_concern_obligations",
+    "OpenConcern.anchored_concernHandoff_rejects_relabel_probeB",
+    "OpenConcern.concern_tower_exceeds_every_fixed_circle",
+    "OpenConcern.HarmAwareCondensation.harmBehavRefineEq_stabilized_congruent",
+    "OpenConcern.HarmAwareCondensation.concern_unique_viable_partition_of_dom4",
+    "OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop",
+    "OpenConcern.ReplicatorThresholds.synergyOrbit_two_basins_at_tippingPoint",
+    "OpenConcern.ReplicatorThresholds.harm_leakage_threshold_sharp_iff",
+    "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
+    "OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction"
    ],
    "holds_in": [
-    "ConcernEmergence.concernKeptNonSealingEntitiesGrow_towerStep",
-    "ConcernEmergence.PeriodicTable.nonConstantCondensesAcrossThreeLayers_canonical",
-    "ConcernEmergence.PeriodicTable.concernPhaseRegimeCells_canonical"
+    "OpenConcern.concernKeptNonSealingEntitiesGrow_towerStep",
+    "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
+    "OpenConcern.CrossLayerCondensation.concernPhaseRegimeCells_canonical"
    ],
    "fails_in": [
-    "ConcernEmergence.unanchored_amnesia_abandons_dependent",
-    "ConcernEmergence.unanchored_wireheading_lowers_entity_floor",
-    "ConcernEmergence.concern_switchover_overdraft_rejected",
-    "ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall",
-    "ConcernEmergence.ContinuousPhase.excess_harm_leakage_breaks_minority_protection_witness"
+    "OpenConcern.unanchored_amnesia_abandons_dependent",
+    "OpenConcern.unanchored_wireheading_lowers_entity_floor",
+    "OpenConcern.concern_switchover_overdraft_rejected",
+    "OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall",
+    "OpenConcern.ReplicatorThresholds.excess_harm_leakage_breaks_minority_protection_witness"
    ],
-   "home": "theories/becoming/results/records/concern-emergence-and-open-ontology-phases.md#conditions--条件",
+   "home": "theories/becoming/results/records/open-concern.md#conditions--条件",
    "seeded_from": [
     "Lean"
    ],
@@ -125851,7 +125842,7 @@
    },
    "kind": "domain",
    "summary": {
-    "en": "The account restates thresholds, rest, recurrence, merges and openness in discrete steps and whole amounts, by its own verdict restated, level or states less; where it agrees it is mostly with laws its records credit to the field. It states exact thresholds for the fold's form, a periphery fold and transcritical end, the fold's normal form with its two rests and the passage past it, per-graph threshold laws, positive association and kept-share monotonicity of connection events over ensembles of finite webs, a critical-mass band in a constant, a band between two exact thresholds on a draw axis with a path through it on whole-number steps, bounds on carried differences and cycle witnesses. It has no law of Hopf crossing, critical rate of a regime, escape time beyond geometric bounds, an absorbing-state transition, Turing's instability, self-organized criticality, a percolation threshold or dissipative structure; bounded chaos stands only in a history page. The stag-hunt composition for hysteresis and those for rate stay here as proposals, not results. It diverges on the attractor, on a phase transition's word, on direction, and with a cycle under mutual support against Thomas's rule for flows. I looked for contrary reading and found none."
+    "en": "The account restates thresholds, rest, recurrence, merges and openness in discrete steps and whole amounts, by its own verdict restated, level or states less; where it agrees it is mostly with laws its records credit to the field. It states exact thresholds for the fold's form, a periphery fold and transcritical end, the fold's normal form with its two rests and the passage past it, per-graph threshold laws, positive association and kept-share monotonicity of connection events over ensembles of finite webs, the binary tree's threshold of reach at equal kept and dropped weights, a critical-mass band in a constant, a band between two exact thresholds on a draw axis with a path through it on whole-number steps, bounds on carried differences and cycle witnesses. It has no law of Hopf crossing, critical rate of a regime, escape time beyond geometric bounds, an absorbing-state transition, Turing's instability, self-organized criticality, a percolation threshold on a lattice or a whole web, or dissipative structure; bounded chaos stands only in a history page. The stag-hunt composition for hysteresis and those for rate stay here as proposals, not results. It diverges on the attractor, on a phase transition's word, on direction, and with a cycle under mutual support against Thomas's rule for flows. I looked for contrary reading and found none."
    },
    "read": [
     "theories/becoming/review/SCIENCES.md S-04, S-05, S-06, S-12, S-16, S-23 (S-23's meaning and weaknesses)",
@@ -125970,7 +125961,7 @@
       ]
      },
      {
-      "en": "Percolation's sharp threshold: a critical kept share for connection or tolerance over an ensemble of webs, the giant component and size scaling (per-graph threshold laws are present, and over ensembles of finite webs positive association and kept-share monotonicity of connection events, rising-events-hold-together)",
+      "en": "Percolation's sharp threshold: a critical kept share for connection or tolerance over an ensemble of webs, the giant component and size scaling on a lattice or a whole web (per-graph threshold laws are present, over ensembles of finite webs positive association and kept-share monotonicity of connection events, rising-events-hold-together, and on the binary tree the threshold of reaching depth n at equal kept and dropped weights, tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped)",
       "searched": [
        "percolat",
        "giant component",
@@ -125990,7 +125981,7 @@
       ]
      },
      {
-      "en": "Hysteresis over the reals, from two folds' positions, and a draw moving through the band at a rate. A path through a band runs on whole-number steps (two-thresholds-on-the-draw-axis); two-way switching after a temporary parameter change is proved on the periphery (ConcernEmergence's bistable laws), and on a monotone law with two rests the least pushes down and up are exact (when-success-spends-its-reserve)",
+      "en": "Hysteresis over the reals, from two folds' positions, and a draw moving through the band at a rate. A path through a band runs on whole-number steps (two-thresholds-on-the-draw-axis); two-way switching after a temporary parameter change is proved on the periphery (OpenConcern's bistable laws), and on a monotone law with two rests the least pushes down and up are exact (when-success-spends-its-reserve)",
       "searched": [
        "hysteres",
        "critical mass",
@@ -126208,7 +126199,7 @@
     ],
     "absent": [
      {
-      "en": "Alternative stable states with a parameter loop on an ecological case. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of ConcernEmergence on the periphery, the exact pushes between two rests (when-success-spends-its-reserve), and a parameter loop through a band on whole-number steps (two-thresholds-on-the-draw-axis); no ecological case is run",
+      "en": "Alternative stable states with a parameter loop on an ecological case. The forms stand: 'basins' in two records, two rests in the adjusted laws, MutualInhibition, the bistable laws of OpenConcern on the periphery, the exact pushes between two rests (when-success-spends-its-reserve), and a parameter loop through a band on whole-number steps (two-thresholds-on-the-draw-axis); no ecological case is run",
       "searched": [
        "alternative stable",
        "stable state",
@@ -127908,7 +127899,7 @@
     {
      "anchor": "theories/becoming/chapters/08-METHOD.md#known-results",
      "says": {
-      "en": "Row on loops: 'the periphery's rate decides vanishing and runaway', and 'for a nonnegative web with a positive eigenvector, which every positive or primitive web has, it is that eigenvector's eigenvalue and bounds every eigenvalue's modulus'; 'a primitive one's root is simple and strictly dominates its other eigenvalues' is listed as not yet stated."
+      "en": "Row on loops: 'the periphery's rate decides vanishing and runaway', and 'for a nonnegative web with a positive eigenvector, which every positive or primitive web has, it is that eigenvector's eigenvalue and bounds every eigenvalue's modulus' and 'every other eigenvalue of a primitive web is strictly smaller'; 'a primitive one's root is a simple root of its characteristic polynomial' is listed as not yet stated."
      },
      "role": "limit"
     },
@@ -210802,7 +210793,7 @@
     "en": "At rate one the law undecides: the identity is bounded and a shear carries 1 + n, both rate one. Stated in any normed ring. In whole-number factors nothing lies between closing at once and keeping, so decay below one belongs to the periphery's damping."
    },
    "source_adds": {
-    "en": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law and no chance of extinction is stated; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. That a web's rate is its spectral radius is cited from Gelfand's formula, and shown for nonnegative webs with a positive eigenvector, every positive or primitive one among them; the Perron root's dominance is not stated."
+    "en": "Continuous and stochastic theory states the exchange of stability as a general form, the branch where saturation bounds a web's growth, and extinction probabilities either side. Here no saturation joins the web law and no chance of extinction is stated; the account's words 'branching process' mean processes that branch, not this source's. The market record, where a share of none stays none, lists a bifurcation among what it does not show. Real factors below one are a named next step. That a web's rate is its spectral radius is cited from Gelfand's formula, and shown for nonnegative webs with a positive eigenvector, every positive or primitive one among them."
    },
    "absence": null,
    "same_as": null,
@@ -211778,7 +211769,7 @@
    "relation": "agreement",
    "agreement_of": "law",
    "reading": {
-    "en": "What is carried are the finite laws the threshold arguments rest on. On every finite web whose links independent steps keep, each with its own weight, connection to a start is a rising event of the course, so connection events are positively correlated (Harris's inequality), and with one weight each one's share rises with the kept share. One tolerating formation over independent starts has a finite window in its tolerance. No law gives a critical kept share, a cluster's size or a threshold for a whole web; the per-graph neighbours, a kept set and cascades down chains of total dependence, stand beside it."
+    "en": "What is carried are the finite laws the threshold arguments rest on. On every finite web whose links independent steps keep, each with its own weight, connection to a start is a rising event of the course, so connection events are positively correlated (Harris's inequality), and with one weight each one's share rises with the kept share. One tolerating formation over independent starts has a finite window in its tolerance. On the binary tree the share joined to depth n keeps a positive floor at every depth exactly where a link's kept weight exceeds its dropped weight, with bounds of order 1/n at equal weights, the counting form of the tree's critical share one half. No law gives a critical kept share for a lattice or a whole web, or a cluster's size; the per-graph neighbours, a kept set and cascades down chains of total dependence, stand beside it."
    },
    "targets": [
     {
@@ -211790,6 +211781,19 @@
      "role": "carries",
      "standing": {
       "record": "rising-events-hold-together",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
+     "says": {
+      "en": "Theorem (the binary tree of depth n, each link kept with natural weight p or dropped with weight q, product weights; 0 < p + q for the exclusion): the share joined to depth n never rises, keeps a positive floor at every depth exactly when q < p, exceeds that floor by at most (q/p)²·(2q/(p+q))^n, and at p = q lies between 3/(n+3) and 4/(n+4). That reaching depth n is a web's connection event is a recognition."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
       "status": "recorded-checked",
       "kind": "theorem"
      }
@@ -211812,7 +211816,7 @@
     "en": "Each step of the induction is the account's two-point rearrangement, with no weight assumed positive; the share order is exact, every rising event's share rising from one kept share to another exactly where the two are ordered; and under the tolerating law a cascade makes independent starts strictly correlated one step later."
    },
    "source_adds": {
-    "en": "The sharp threshold itself: a critical kept share for a whole web, its dependence on degree distribution, the giant component and size scaling, statements about limits in the web's size. Over ensembles the account states only finite laws: positive association, monotonicity in a kept share of one weight, and one formation's window."
+    "en": "The sharp threshold itself: a critical kept share for a whole web, its dependence on degree distribution, the giant component and size scaling, statements about limits in the web's size. Over ensembles the account states only finite laws: positive association, monotonicity in a kept share of one weight, one formation's window, and on the binary tree the three regimes of reaching depth n, each at every finite depth, with no limit stated."
    },
    "absence": null,
    "same_as": null,
@@ -212219,7 +212223,7 @@
    "relation": "divergence",
    "agreement_of": null,
    "reading": {
-    "en": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly at the steps that cannot be undone, exactly when no returning configuration takes such a step. It is not Conley's theorem: there is no chain recurrence, and the reading does not separate components."
+    "en": "The account uses a different object and says so: absorbing region, drawn into it, with no neighbourhood, measure, or minimality. So the main law is near-definitional, 'drawn exactly where it does not return'; its record is explicit that this is no attractor in the classical sense. It also counts what no attractor gives: counting on draws 0 and merges nothing, so a run escaping to infinity is drawn. A finite form of Conley's split, with no topology, is proved (falling-exactly-off-what-returns): with returning decided, a determined law has a reading into the natural numbers that never rises, is 0 exactly on the returning configurations and falls exactly off them, exactly when every course meets a returning configuration; on listed configurations, with equality and steps decided, a process has one falling exactly at the steps that cannot be undone, exactly when no returning configuration takes such a step. At a resolution ε the separation is proved as well (mutual-reach-told-apart-at-a-resolution): on listed configurations, with equality and steps decided, a reading is equal exactly where configurations reach each other, and, with the scale's order decided, it holds for the process stepping from x to anything within ε of its image, d(T x, y) ≤ ε, at every ε; what returns at a coarse ε need not return at a finer one. It is not Conley's theorem: chains use ≤ ε, not < ε, and there is no compact space and no passage ε → 0."
    },
    "targets": [
     {
@@ -212257,6 +212261,19 @@
      "role": "carries",
      "standing": {
       "record": "falling-exactly-off-what-returns",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "mutual-reach-told-apart-at-a-resolution",
+     "anchor": "theories/becoming/chapters/02-MAP.md#r-mutual-reach-told-apart-at-a-resolution",
+     "says": {
+      "en": "Theorem (a process on listed configurations, equality and steps decided; for chains, a law, a distance and a resolution ε): a reading never rises, falls exactly where a step cannot be undone and is equal exactly where configurations reach each other, at every ε for steps within ε of the law's image, the scale's order decided. 'a finite form, at one resolution, of Conley's chain recurrence and his separation of components, not his theorem'."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "mutual-reach-told-apart-at-a-resolution",
       "status": "recorded-checked",
       "kind": "theorem"
      }
@@ -219740,19 +219757,19 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "492ee49e1ab429d284691037e3d0a9f9310e2fbd",
-   "core_run": "20261130T073411.538725Z"
+   "commit": "b5da0036afacf86d146310d348f6dbe01e7ffe01",
+   "core_run": "20261130T092030.410040Z"
   },
-  "core_sources_sha256": "ff9e5363fc3e04019ec117d7054fe9824a13bf0241f04cb741c4954571eede0a",
+  "core_sources_sha256": "943cc3b56820c4ea81c4314e479252e5466a66f3612fde3c6f9d62b5a6a26d76",
   "counts": {
-   "modules": 545,
-   "theorems": 26217,
-   "uses_without_row": 109
+   "modules": 552,
+   "theorems": 26702,
+   "uses_without_row": 110
   },
   "counted": {
-   "modules": 545,
-   "theorems": 26217,
-   "uses_without_row": 109
+   "modules": 552,
+   "theorems": 26702,
+   "uses_without_row": 110
   },
   "binds_receipt": true,
   "modules_behind": []

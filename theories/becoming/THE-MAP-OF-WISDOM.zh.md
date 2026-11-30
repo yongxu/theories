@@ -134,7 +134,7 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 | **一眼看清形式数学核的不变量与防火墙横跨传统、科学与 AI 的总对照** | [道理罗塞塔](DAOLI-ROSETTA.zh.md)（[English](DAOLI-ROSETTA.md)） |
 | **把真实 AI 管线、公司制度或古文读法放进精确有理数检验器核对** | [`tools/daoli.py`](../../tools/daoli.py) · [守卫对齐运行时](../../experiments/guarded-alignment-runtime/README.md)（`python3 -B -O tools/daoli.py diagnose all --verify-lean`） |
 | **查看零公理闭环协调证明与 1,960 回合本地压测账簿** | [`experiments/shared-grammar-coordination/`](../../experiments/shared-grammar-coordination/README.md) |
-| **深潜完整技术脊柱、跨基底元素周期表与核验总账** | [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
+| **深潜完整技术脊柱与核验总账** | [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) |
 | **在 60 分钟内自己跑一遍证明与失败记录** | [1 小时人工审计指南](HUMAN-AUDIT-GUIDE.zh.md) · [检验总表](../../TESTS.zh.md) |
 | **读作者第一人称的初心与《道》之思** | [开篇：真理存在](OPENING.zh.md) · [THEWAY.md](../../THEWAY.md) |
 
