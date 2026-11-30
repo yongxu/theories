@@ -10,13 +10,20 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 3 | 3 | 0 | 0 | 3 | 0 | 1 of 3 |
+| 4 | 4 | 3 | 4 | 0 | 0 | 4 | 0 | 1 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
 
 ### English (`eng`)
+
+#### african/akan
+
+- *the original is withheld (copyright)*  
+  Paul Banahene Adjei and Isaac Darko, The Wisdom of Ages, “Returning to that which is forgotten,” reading of the bird, the proverb and retrieval of knowledge., early 21st century; withheld (copyright), Association of Commonwealth Universities, The ACU Review; saying `s-african-akan-sankofa-return`, independent line 699
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Adjei and Darko interpret the backward-looking bird and its egg as retrieval for a future still to be made. — The proverb they interpret has its own entry. Re-read under the defined relations (registry at 2fabada680): With the text absent, Adjei and Darko's The Wisdom of Ages, passage on returning to what was forgotten, makes recovering knowledge from the past a task for those building a future. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The cited account treats recovering forgotten knowledge as a responsibility to those who come after, a purpose beyond passing on a practice; case changed from learned-procedure-transmission, formed-copying-correction to learned-procedure-transmission. Round 5's blind reader (r-ws-second-reader-round-5-2026-11-30), taken: law ['learned-procedure-transmission'] → ['a-pattern-lasts-through-passing'], divergence. Its reason: Sankofa's claims are about going back to fetch knowledge that has been forgotten, not about the declared construction's exposure and faithful reconstruction of a network and procedure bit, so the named law does not speak; against the pattern law (a pattern outlasting its carriers lasts only through passing and ends if passing stops) it speaks to the same matter and adds a value and a practice (it is right to go back and fetch what was lost) and the further claim that the forgotten can still be fetched from the past, which that law neither states nor denies (the-updater-line's overwritten recall restored by further revision is a narrower kin). (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); round-5 blind reader r-ws-second-reader-round-5-2026-11-30)
+  - relation adopted from the second reader by the link's owner (Sankofa's claims are about going back to fetch knowledge that has been forgotten, not about the declared construction's exposure and faithful reconstruction of a network and procedure bit, so the named law does not speak; against the pattern law (a pattern outlasting its carriers lasts only through passing and ends if passing stops) it speaks to the same matter and adds a value and a practice (it is right to go back and fetch what was lost) and the further claim that the forgotten can still be fetched from the past, which that law neither states nor denies (the-updater-line's overwritten recall restored by further revision is a narrower kin).)
 
 #### indigenous/australian-western-desert
 

@@ -24,7 +24,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Basins of a determined law](basins-of-a-determined-law.md) | 8 | 3 | 7 | 9 |
 | [Supported repair and reformation of a sustaining relation](supported-renewal-recovery.md) | 8 | 1 | 4 | 8 |
 | [A pool read by its majority](a-pool-read-by-its-majority.md) | 7 | 5 | 7 | 8 |
-| [Learning procedures reconstructed through actual performance](learned-procedure-transmission.md) | 7 | 5 | 6 | 8 |
+| [Learning procedures reconstructed through actual performance](learned-procedure-transmission.md) | 7 | 5 | 6 | 7 |
 | [Mean wealth and growth on a shared course](mean-and-typical-growth-on-a-course.md) | 7 | 3 | 7 | 8 |
 | [Relative position is zero-sum; a race ends those ahead only through their dependence](relative-position-is-zero-sum.md) | 7 | 3 | 6 | 10 |
 | [Selection through the couplings](selection-through-couplings.md) | 5 | 4 | 4 | 5 |
@@ -33,6 +33,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What giving that waits draws on](what-giving-that-waits-draws-on.md) | 5 | 3 | 4 | 5 |
 | [Generalization through a lumping](generalization-through-lumping.md) | 5 | 2 | 4 | 9 |
 | [Generation, keeping and degeneration at two grains](generation-and-degeneration-at-two-grains.md) | 5 | 2 | 4 | 5 |
+| [A pattern outlasting its carriers lasts through passing](a-pattern-lasts-through-passing.md) | 4 | 3 | 4 | 4 |
 | [Best skill under independent copying](best-skill-under-independent-copying.md) | 4 | 3 | 4 | 4 |
 | [Re-optimizing above a renewal ends it](re-optimizing-above-a-renewal-ends-it.md) | 4 | 2 | 4 | 4 |
 | [Revision with an undecided value](revision-with-an-undecided-value.md) | 4 | 2 | 2 | 5 |
@@ -41,7 +42,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [On whom the loss falls](on-whom-the-loss-falls.md) | 4 | 1 | 1 | 4 |
 | [What a total keeps and loses across scales](what-a-total-keeps.md) | 4 | 1 | 3 | 4 |
 | [What would give an order meeting C on a listing](what-would-give-c.md) | 4 | 1 | 2 | 4 |
-| [A pattern outlasting its carriers lasts through passing](a-pattern-lasts-through-passing.md) | 3 | 3 | 3 | 3 |
 | [The corpus's candidate theorems of the grammar, tested](candidate-theorems-of-the-corpus.md) | 3 | 3 | 3 | 3 |
 | [Life as a condition of life](life-as-condition-of-life.md) | 3 | 3 | 3 | 4 |
 | [Material-cognitive flow, coupled hold-reading, parametric L1-L3 bridges, and co-regulation](material-cognitive-flow-and-metacognition.md) | 3 | 3 | 3 | 5 |

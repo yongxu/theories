@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 8 | 7 | 5 | 6 | 0 | 2 | 6 | 0 | 2 of 8 |
+| 7 | 7 | 5 | 6 | 0 | 2 | 5 | 0 | 2 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -57,22 +57,6 @@ An independent line counts sayings that come from one another (translation, comm
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The ode makes King Wen an exemplar for those who follow. — Remembering him is an enacted instruction. Re-read under the defined relations (registry at 2fabada680): The ode makes King Wen a model for later conduct and connects following him with the trust of the states, adding both an exemplar and a consequence to transmission. Version 2 re-read: step 1, rejudged from step 2 at step 3 — Following King Wen makes his conduct a model for later action and is credited with gaining the states’ trust, a consequence beyond transmission; case changed from learned-procedure-transmission, organizational-rule-inheritance to learned-procedure-transmission. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
   - not read by a second reader
 
-### English (`eng`)
-
-#### african/akan
-
-- *the original is withheld (copyright)*  
-  Paul Banahene Adjei and Isaac Darko, The Wisdom of Ages, “Returning to that which is forgotten,” reading of the bird, the proverb and retrieval of knowledge., early 21st century; withheld (copyright), Association of Commonwealth Universities, The ACU Review; saying `s-african-akan-sankofa-return`, independent line 699
-  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Adjei and Darko interpret the backward-looking bird and its egg as retrieval for a future still to be made. — The proverb they interpret has its own entry. Re-read under the defined relations (registry at 2fabada680): With the text absent, Adjei and Darko's The Wisdom of Ages, passage on returning to what was forgotten, makes recovering knowledge from the past a task for those building a future. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The cited account treats recovering forgotten knowledge as a responsibility to those who come after, a purpose beyond passing on a practice; case changed from learned-procedure-transmission, formed-copying-correction to learned-procedure-transmission. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra))
-  - relation adopted from the second reader by the link's owner (Sankofa's claims are about going back to fetch knowledge that has been forgotten, not about the declared construction's exposure and faithful reconstruction of a network and procedure bit, so the named law does not speak; against the pattern law (a pattern outlasting its carriers lasts only through passing and ends if passing stops) it speaks to the same matter and adds a value and a practice (it is right to go back and fetch what was lost) and the further claim that the forgotten can still be fetched from the past, which that law neither states nor denies (the-updater-line's overwritten recall restored by further revision is a narrower kin).)
-
-#### philosophy/narrative-attractors
-
-- <span lang="eng-Latn">We are all beings within our own environment, and that creates our behaviors, our personalities, the way we think and the way we judge.</span>  
-  theories/drives-narrative-attractors-and-mind/README.md, Claims A.1, A.8; M.92 · crosswalk cx-drives-environment-makes-mind, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-drives-environment-makes-mind`, independent line 124
-  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Environment makes mind; teaching passes it on. — The universal scope (everything a mind holds), the construct-to-model chain from neurons to judgment, and the theses on media and teaching as the actual transmission of whole minds. None is stated of minds. That teaching copies at a fixed factor is explicitly not shown (04, copying). That the same mature structure does not identify its formative history; that an evolutionary explanation, evaluation as right or wrong, recognition and preservation are different achievements; and the exact condition on which a taught rule is held in one model. Re-read under the defined relations (registry at 2fabada680): Encounters can shape what one passes on, but attributing personality, judgment and behavior throughout to one's environment adds a general account of mind. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
-  - not read by a second reader
-
 ### Akan (`aka`)
 
 #### african/akan
@@ -81,3 +65,12 @@ An independent line counts sayings that come from one another (translation, comm
   Traditional Akan sankofa proverb as transcribed by Paul Banahene Adjei and Isaac Darko, Traditional proverb within “Returning to that which is forgotten,” printed with the sankofa bird and its egg., traditional proverb; date of composition unknown; cited; saying `s-african-sankofa-proverb`, independent line 699
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): The proverb permits returning for what one forgot. — Recovery requires an accessible source after the first transmission failed. Relation scope → divergence at the blind second read (r-ws-second-reader-2026-11-30), its reason accepted: 'It is not wrong to go back for what you forgot' affirms reclaiming the past; the transmission and correction laws state when reconstruction passes a procedure on or correction from a reference adds no defect, which the proverb does not state. (read by astra (row WD); second reader r-ws-second-reader-2026-11-30)
   - relation adopted from the second reader by the link's owner ('It is not wrong to go back for what you forgot' affirms reclaiming the past; the transmission and correction laws state when reconstruction passes a procedure on or correction from a reference adds no defect, which the proverb does not state.)
+
+### English (`eng`)
+
+#### philosophy/narrative-attractors
+
+- <span lang="eng-Latn">We are all beings within our own environment, and that creates our behaviors, our personalities, the way we think and the way we judge.</span>  
+  theories/drives-narrative-attractors-and-mind/README.md, Claims A.1, A.8; M.92 · crosswalk cx-drives-environment-makes-mind, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-philosophy-drives-environment-makes-mind`, independent line 124
+  - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Environment makes mind; teaching passes it on. — The universal scope (everything a mind holds), the construct-to-model chain from neurons to judgment, and the theses on media and teaching as the actual transmission of whole minds. None is stated of minds. That teaching copies at a fixed factor is explicitly not shown (04, copying). That the same mature structure does not identify its formative history; that an evolutionary explanation, evaluation as right or wrong, recognition and preservation are different achievements; and the exact condition on which a taught rule is held in one model. Re-read under the defined relations (registry at 2fabada680): Encounters can shape what one passes on, but attributing personality, judgment and behavior throughout to one's environment adds a general account of mind. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort))
+  - not read by a second reader
