@@ -176,6 +176,18 @@ class IndexAndPages(unittest.TestCase):
             self.assertIn('not read by a second reader', text)
             self.assertIn('<span lang="lzh-Hant">天命靡常</span>', text)
 
+    def test_contrary_page_lists_every_contrary_reading_by_its_law_with_where_it_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            conn = self.build(d)
+            out = Path(d, 'pages')
+            wisdom.write_pages(str(out), conn, d)
+            text = (out / 'contrary.md').read_text(encoding='utf-8')
+            self.assertIn('## Law X', text)
+            self.assertIn('<span lang="lzh-Hant">同則不繼</span>', text)
+            self.assertIn('**The part the law reads against:** q', text)
+            self.assertNotIn('天命靡常', text)                      # agreement and scope are not listed
+            self.assertIn('(contrary.md)', (out / 'README.md').read_text(encoding='utf-8'))
+
 
 if __name__ == '__main__':
     unittest.main()

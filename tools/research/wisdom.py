@@ -671,6 +671,13 @@ CREATE VIEW wisdom_gaps AS
   UNION ALL SELECT 'withheld-' || withheld, id, lang, system, work FROM wisdom_saying WHERE withheld IS NOT NULL;
 CREATE VIEW wisdom_word_senses AS
   SELECT word, COUNT(*) AS terms, GROUP_CONCAT(lang || ':' || system, ' | ') AS systems FROM wisdom_term GROUP BY word HAVING COUNT(*) > 1;
+CREATE VIEW wisdom_contrary AS
+  SELECT l.wisdom AS law, l.wisdom AS read_as, l.saying, l.pass, l.part, l.note, l.second, l.second_relation FROM wisdom_link l
+   WHERE l.relation = 'contrary-reading' AND l.is_record = 1
+  UNION ALL
+  SELECT c.record, l.wisdom, l.saying, l.pass, l.part, l.note, l.second, l.second_relation FROM wisdom_link l
+   JOIN wisdom_link_case c ON c.saying = l.saying AND c.wisdom = l.wisdom AND c.pass = l.pass
+   WHERE l.relation = 'contrary-reading' AND l.is_record = 0;
 """
 
 
@@ -897,14 +904,52 @@ def page(conn, wisdom, record):
     return '\n'.join(out).rstrip() + '\n'
 
 
+def contrary_page(conn, root=ROOT):
+    """Every contrary-reading in the store, by the law that reads the saying against it: the record Ren asked for of
+    sayings held as wisdom that a law shows to fail, kept with where they fail and where they may still hold."""
+    out = [GENERATED, '', '# Where a law reads a saying against it', '',
+           'Sayings held as wisdom that a law shows false, or shows not to follow, within the law\'s premises: every '
+           '`contrary-reading` link in the store, by law. Each gives the part of the saying the law reads against (where '
+           'it fails, and under which premises), and the reader\'s note, which says where the saying may still hold. A law holds of whatever meets its premises, and whether an actual '
+           'situation meets them is a recognition, so a saying listed here may hold where they do not. Both readings are '
+           'kept. Where a saying asserts only a value, a law does not decide it (Firewall 2), and its link is a divergence, '
+           'not listed here.', '']
+    laws = conn.execute('SELECT law, COUNT(*) FROM wisdom_contrary GROUP BY law ORDER BY COUNT(*) DESC, law').fetchall()
+    if not laws:
+        return '\n'.join(out + ['No contrary reading is in the store yet.']) + '\n'
+    for law, n in laws:
+        p = os.path.join(root, 'theories', 'becoming', 'results', 'records', law + '.json')
+        rec = _json(p) if os.path.isfile(p) else {}
+        title = (rec.get('title') or {}).get('en', law)
+        out += [f'## {title}', '', f"[The law and its premises](../../records/{law}.md); {n} saying{'s' if n > 1 else ''}.", '']
+        q = ('SELECT c.saying, c.read_as, c.part, c.note, c.second, c.second_relation, s.text, s.lang, s.script, s.system, '
+             's.work, s.locator FROM wisdom_contrary c JOIN wisdom_saying s ON s.id = c.saying WHERE c.law = ? '
+             'ORDER BY s.lang, s.system, s.id')
+        for sid, read_as, part, note, sec, sec_rel, text, lang, script, system, work, loc in conn.execute(q, (law,)).fetchall():
+            where = ', '.join(x for x in (work, loc) if x)
+            out.append(f'- {_span(text, lang, script) if text else "*the original is not stored here*"}  ')
+            out.append(f'  {system}; {where}; saying `{sid}`' + (f', read under wisdom `{read_as}`' if read_as != law else ''))
+            if part:
+                out.append(f'  - **The part the law reads against:** {part.strip()}')
+            if note:
+                out.append(f'  - **Note:** {note.strip()}')
+            out.append(f"  - {_second({'second': sec, 'second_relation': sec_rel}, 'contrary-reading')}")
+        out.append('')
+    return '\n'.join(out).rstrip() + '\n'
+
+
 def write_pages(out_dir, conn, root=ROOT):
-    """Write one page per wisdom that is a result record and has at least one link, and a list of them."""
+    """Write one page per wisdom that is a result record and has at least one link, the page of contrary readings,
+    and a list of them."""
     os.makedirs(out_dir, exist_ok=True)
     rows = conn.execute('SELECT r.wisdom, r.lines, r.languages, r.systems, r.links FROM wisdom_reach r WHERE r.wisdom IN '
                         '(SELECT wisdom FROM wisdom_link WHERE is_record = 1) ORDER BY r.lines DESC, r.languages DESC, r.wisdom').fetchall()
     listing = [GENERATED, '', '# Wisdoms with their sayings', '',
-               'One page per law that sayings in some language and system of thought bear on, most independent lines first.', '',
+               'One page per law that sayings in some language and system of thought bear on, most independent lines first. '
+               'Sayings held as wisdom that a law reads against, across all laws, are on [one page](contrary.md).', '',
                '| Wisdom | Independent lines | Languages | Systems | Links |', '|---|---:|---:|---:|---:|']
+    with open(os.path.join(out_dir, 'contrary.md'), 'w', encoding='utf-8') as fh:
+        fh.write(contrary_page(conn, root))
     for wisdom, lines, langs, systems, links in rows:
         rec = _json(os.path.join(root, 'theories', 'becoming', 'results', 'records', wisdom + '.json'))
         with open(os.path.join(out_dir, wisdom + '.md'), 'w', encoding='utf-8') as fh:
