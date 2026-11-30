@@ -49,6 +49,21 @@ def main():
         terms += [dict(d, lane=lane) for d in jsonl(os.path.join(folder, 'terms.jsonl'))]
         texts += [dict(d, lane=lane) for d in jsonl(os.path.join(folder, 'texts-found.jsonl'))]
         absent += jsonl(os.path.join(folder, 'absent.jsonl'))
+    revised = 0
+    for r in jsonl(os.path.join(STUDY, 'revisions.jsonl')):   # the row's decisions after the second read, kept apart from the lanes
+        hit = [d for d in links if d['saying'] == r['saying'] and d.get('wisdom') == r['wisdom'] and d['relation'] == r['from']]
+        if len(hit) != 1:
+            sys.exit(f"revision of {r['saying']} against {r['wisdom']}: {len(hit)} links match, expected 1")
+        d = hit[0]
+        d['revised'] = {'from': {'relation': r['from'], 'wisdom': r['wisdom']}, 'by': "row UR's session, after the second read", 'why': r['why']}
+        d['relation'] = r['to']
+        if r.get('set'):
+            d.update(r['set'])
+            absent = [a for a in absent if a['saying'] != r['saying']]
+        else:
+            d['note'] = r['add'] + ' ' + d['note']
+        revised += 1
+    print('revisions applied:', revised)
     os.makedirs(os.path.join(STUDY, 'pass'), exist_ok=True)
     dump(os.path.join(STUDY, 'pass', 'links.jsonl'), links)
     dump(os.path.join(STUDY, 'unread.jsonl'), unread)
@@ -78,6 +93,12 @@ def main():
         },
         'recheck': [],
     }
+    read['method'] += (" A second read of 43 links, blind and under a rule frozen before any link was written, is in the store's checks "
+                       "(r-ur-second-reader-2026-11-30): of 41 judged, 36 agree or near (87.8%) and 35 agree (85.4%). Scope is the pass's weakest relation: "
+                       "of six scope links read, two were agreed, one was read as scope for the clause the link reads, and three were disputed. After it the "
+                       "row's session revised " + str(revised) + " links (each carries revised, with the relation it had and why) and reviewed every scope link; "
+                       "its decisions on the disputed links it kept are in the row's study (kept.jsonl). Every contrary-reading and every scope link is owed a "
+                       "re-read under version 6 of the definitions.")
     with open(os.path.join(STUDY, 'pass', 'read.json'), 'w', encoding='utf-8') as f:
         json.dump(read, f, ensure_ascii=False, indent=2)
         f.write('\n')
