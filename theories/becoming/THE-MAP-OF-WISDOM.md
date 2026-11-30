@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [中文](THE-MAP-OF-WISDOM.zh.md) · [Formal Kernel](KERNEL.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [One page](ONE-PAGE.md) · [Canonical map](CANONICAL-MAP.md) · [Alignment foundation](ALIGNMENT-FOUNDATION.md) · [Tests](../../TESTS.md)
 
-*28 November 2026. Allow 17–22 minutes.*
+*28 November 2026. Allow 18–24 minutes.*
 
 > **Three questions before any math:**
 > **What keeps this going? Which changes can reach the decision? When can they still change what happens?**
@@ -51,7 +51,7 @@ Seeing a problem takes time. Switching course takes time and draws down reserve.
 
 ---
 
-## 3. The Viability Cone: How Open Systems Endure (*和实生物，同则不继*)
+## 3. The Viability Cone: How Open Systems Endure
 
 If the map stopped at failure modes, it would only catalog despair. The deeper question is **constructive**: *how do living, learning systems actually survive and evolve across scales?*
 
@@ -64,7 +64,7 @@ Viability exists only inside the **viability cone** between both walls:
 
 $$\text{survival floor} + \text{worst-case action draw} + \text{monitoring upkeep} \le \text{current reserve}$$
 
-Ancient Chinese statecraft captured a close structural insight in eight characters ([THEWAY.md](../../THEWAY.md)): **和实生物，同则不继**—*harmony among genuine differences brings life into being; piling sameness onto sameness stalls continuation.*
+Chinese statecraft has an old line that is often set beside this: **和实生物，同则不继**, *harmony among what differs brings things into being; sameness does not continue* (史伯, in the *Guoyu*; [THEWAY.md](../../THEWAY.md) takes it up). Read sentence by sentence against the theorems, the line and the cone are different matters. The cone is one observer's trade between reading too coarsely and reading too finely. What the map holds near the line stands elsewhere, each under its own premises: a pool separates exactly what its members do not all couple alike, so where they all couple two histories alike the pool does not tell them apart ([pooled coupling](results/records/what-pooled-coupling-reaches.md)); a witness that copies one already on the roster, in its reports, its support and its fault sets, changes no certificate ([copied witnesses](results/records/copied-witnesses-change-nothing.md)); takers each within what is given can together exceed it ([joint excess](results/records/own-count-misses-joint-excess.md)); and in a closed list whose members each consume beyond their starting stock, where no member of a kind gives to what a member of that kind consumes, each is fed by a member of another kind ([what lasts](results/records/what-lasts-is-fed-from-within-through-a-loop.md)). No theorem here says what harmony is, or that it brings new things into being.
 
 Inside this cone, our formal models support six constructive design principles for AI alignment, organizations, and shared life:
 
