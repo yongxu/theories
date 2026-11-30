@@ -4,13 +4,13 @@
  "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
  "toolchain": "leanprover/lean4:v4.30.0-rc2",
  "printed_from": {
-  "commit": "cdd14ebb634eee67a487e28a8ee4cc8418ba4f0e",
-  "core_run": "20261130T214724.501900Z"
+  "commit": "4723749f362b3a0c50f5c42e0454c974ae2bd02c",
+  "core_run": "20261130T224500.420491Z"
  },
- "core_sources_sha256": "69fce85184f4b25ea2a03aa0923e1d5c2ff484d961eb887afdbaa04130ddf165",
+ "core_sources_sha256": "85478f6fcdee850613fd01dc58cb465cb873a3d96f350488284b1a6b8991238b",
  "modules": {
   "Becoming": {
-   "source_sha256": "f754867a4efc602bbc8f81fde7c1321b0ff075fe61dd42271a0bf60318e900ee",
+   "source_sha256": "d4016752d997b3202d14b48928a3b0d900da78ec182a285255d4a56421074a1c",
    "theorems": 0
   },
   "Becoming.Acceptance": {
@@ -1116,6 +1116,10 @@
   "Becoming.ListFootprints": {
    "source_sha256": "8fc3ef8e8304ed3760d2215df6a5b8d128cdd3d211a54b54f1ce765aeebb1b2e",
    "theorems": 9
+  },
+  "Becoming.ListedReadings": {
+   "source_sha256": "490cbe831a4a8f83fdeedef5a8b41e79571690a54ae3c125b748a771b0d024f9",
+   "theorems": 3
   },
   "Becoming.ListedWebs": {
    "source_sha256": "9359031990b4b128fefa1e9044af60dd0dff8929a08a4d808523740ca8b17d21",
@@ -2319,8 +2323,8 @@
   }
  },
  "counts": {
-  "modules": 577,
-  "theorems": 27952,
+  "modules": 578,
+  "theorems": 27955,
   "uses_without_row": 122
  }
 }

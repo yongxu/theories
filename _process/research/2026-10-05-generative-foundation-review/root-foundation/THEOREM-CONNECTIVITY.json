@@ -1,11 +1,11 @@
 {
- "commit": "cdd14ebb634eee67a487e28a8ee4cc8418ba4f0e",
+ "commit": "4723749f362b3a0c50f5c42e0454c974ae2bd02c",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261130T214724.501900Z",
+ "core_receipt_at_commit": "20261130T224500.420491Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
- "tracked_modules": 577,
- "constants": 87140,
- "spine_theorems": 26756,
+ "tracked_modules": 578,
+ "constants": 87144,
+ "spine_theorems": 26759,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -30,8 +30,8 @@
   "statement on Process/Frame/Run/Trace": 4967,
   "statement on World/Flow/Web": 5354,
   "statement on the base only through a law of its own module": 348,
-  "proof through a base family": 412,
-  "used by a theorem on the base": 7811,
+  "proof through a base family": 414,
+  "used by a theorem on the base": 7812,
   "instance on the base recorded": 162,
   "apart: own vocabulary": 5977,
   "apart: prelude-only statement": 447
@@ -2308,16 +2308,16 @@
  },
  "rings": {
   "core": {
-   "modules": 555,
-   "theorems": 25668,
+   "modules": 556,
+   "theorems": 25671,
    "apart": 6066,
    "classes": {
     "statement on both families": 1264,
     "statement on Process/Frame/Run/Trace": 4698,
     "statement on World/Flow/Web": 5329,
     "statement on the base only through a law of its own module": 302,
-    "proof through a base family": 401,
-    "used by a theorem on the base": 7446,
+    "proof through a base family": 403,
+    "used by a theorem on the base": 7447,
     "instance on the base recorded": 162,
     "apart: own vocabulary": 5637,
     "apart: prelude-only statement": 429
@@ -2496,15 +2496,21 @@
  },
  "records_by_best_alias_class": {
   "statement on both families": 111,
-  "statement on Process/Frame/Run/Trace": 212,
-  "statement on World/Flow/Web": 175,
+  "statement on Process/Frame/Run/Trace": 213,
+  "statement on World/Flow/Web": 176,
   "statement on the base only through a law of its own module": 7,
-  "proof through a base family": 12,
+  "proof through a base family": 14,
   "used by a theorem on the base": 37,
   "instance on the base recorded": 1,
-  "apart: own vocabulary": 85
+  "apart: own vocabulary": 89
  },
  "records_resting_only_on_apart_theorems": [
+  {
+   "id": "a-balanced-margin-runs-out-in-time",
+   "modules": [
+    "Becoming.BalancedRuin"
+   ]
+  },
   {
    "id": "a-cascade-at-the-histories-reached",
    "modules": [
@@ -2529,6 +2535,12 @@
    "id": "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns",
    "modules": [
     "Becoming.CircleAggregation"
+   ]
+  },
+  {
+   "id": "a-holding-kept-all-along-a-line",
+   "modules": [
+    "Becoming.KeptAllAlong"
    ]
   },
   {
@@ -2726,6 +2738,12 @@
    "id": "perfect-profiles-of-drawers-in-turn-exist",
    "modules": [
     "Becoming.PerfectInTurn"
+   ]
+  },
+  {
+   "id": "pooling-across-independent-draws",
+   "modules": [
+    "Becoming.PooledDraws"
    ]
   },
   {
@@ -2936,6 +2954,12 @@
    "id": "unequal-groups-not-decided-by-the-spread-among-groups",
    "modules": [
     "Becoming.SelectionLevels"
+   ]
+  },
+  {
+   "id": "verdicts-heard-in-turn-leave-a-floor-of-error",
+   "modules": [
+    "Becoming.CascadeError"
    ]
   },
   {
@@ -29509,6 +29533,9 @@
   "Becoming.KeptAllAlong.kept_unit_floor": "apart: own vocabulary",
   "Becoming.KeptAllAlong.rising_keeps_wall": "apart: own vocabulary",
   "Becoming.KeptAllAlong.no_weight_wall": "apart: own vocabulary",
+  "Becoming.ListedReadings.agree_of_listed": "proof through a base family",
+  "Becoming.ListedReadings.frozen_orbit_listed": "used by a theorem on the base",
+  "Becoming.ListedReadings.held_readings_agree": "proof through a base family",
   "Becoming.Hexagram.same_eq": "used by a theorem on the base",
   "Becoming.Hexagram.same_self": "used by a theorem on the base",
   "Becoming.Hexagram.eq_of_eqb": "used by a theorem on the base",
