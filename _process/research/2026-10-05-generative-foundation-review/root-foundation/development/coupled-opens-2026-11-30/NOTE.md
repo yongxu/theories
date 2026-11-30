@@ -96,7 +96,7 @@ The second design round started on the built (b) and (d). It stopped before any 
   - the nested instance at its new least radius, with exact numbers. An attacker's hand check claims Δ = ρ = 20 and floor 181; this is unverified.
   - a forced contrast;
   - the pair-distance lemma.
-- **(a) A schedule per level: REVISE.** `closed_lax_kernel_held` is withdrawn. `closed_lax_kernel_with` is already generic in the macro and the simulation, so a per-level closing is a call of it, not its generalisation. The next round must deliver the six points of [VERDICT-1 §(a)](VERDICT-1.md#a-a-sampling-schedule-per-level--revise-closed_lax_kernel_held-withdrawn), on top of the built path simulations:
+- **(a) A schedule per level: REVISE.** `closed_lax_kernel_held` is withdrawn. `closed_lax_kernel_with` is already generic in the macro and the simulation, so a per-level closing is a call of it, not its generalisation. The next round must deliver the six points of section (a) of [VERDICT-1](VERDICT-1.md), on top of the built path simulations:
   - coarsenings that produce path simulations;
   - (d)'s hand-built stride-2 simulations as their case;
   - the boundary decision: a time-exact letter hypothesis, or `PhaseFree`;
