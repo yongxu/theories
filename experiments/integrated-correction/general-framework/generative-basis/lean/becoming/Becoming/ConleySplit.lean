@@ -15,11 +15,12 @@ every course off the chain-recurrent set, is constant on each chain component an
 values on distinct components. This module proves a finite form of the split, with no topology,
 and joins it to the landed laws of return and reaching. It does not prove Conley's theorem: there
 is no topology and no chain recurrence, and no reading here separates components from one
-another. `Becoming.ConleyResolution`, which imports this module, adds both in a finite form: on
-listed configurations with decided equality and decided steps, a reading that takes equal values
-exactly at configurations that reach each other (`reach_separate`), and the same split along
-chains whose steps land within a fixed resolution `ε` of the law's step (`chain_separate`). It has
-no topology either, and the passage `ε → 0` is not taken there.
+another. `Becoming.ConleyResolution`, which imports this module, adds two things in a finite
+form, on listed configurations with decided equality and decided steps: a reading that takes
+equal values exactly at configurations that reach each other, so that it separates them
+(`reach_separate`), and the same split along chains whose steps land within a fixed resolution
+`ε` of the law's step (`chain_separate`). It has no topology either, and the passage `ε → 0` that
+chain recurrence needs is not taken there.
 
 * **Level where a course can be undone.** For any process, a reading into `Nat` that never rises
   along a step has the same value at configurations that reach each other
