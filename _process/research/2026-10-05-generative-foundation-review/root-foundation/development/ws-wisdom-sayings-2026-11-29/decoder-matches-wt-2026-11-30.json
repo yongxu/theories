@@ -1,0 +1,162 @@
+{
+ "s-buddhist-eightfold-middle-path": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json"
+ },
+ "s-buddhist-three-cravings": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json"
+ },
+ "s-buddhist-relinquishing-craving": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn56.11_root-pli-ms.json"
+ },
+ "s-greek-epictetus-control": {
+  "decoder": "html",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/beta.perseus.tufts.edu/urn_cts_greekLit_tlg0557.tlg002.perseus-grc2_1"
+ },
+ "s-science-hunt-induced-stress-response": {
+  "decoder": "raw",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/journals.plos.org/article__id_10.1371_journal.pone.0021922"
+ },
+ "s-abrahamic-aquinas-mixed": {
+  "decoder": "raw",
+  "match": "ws-even",
+  "file": "sources/world-traditions-texts/thelatinlibrary.com/aquinas__q1.13.shtml"
+ },
+ "s-abrahamic-khomiakov-whole": {
+  "decoder": "mediawiki",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/ru.wikisource.org/Церковь_одна_(Хомяков).json"
+ },
+ "s-buddhist-twelve-links-arising": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.1_root-pli-ms.json"
+ },
+ "s-buddhist-twelve-links-cessation": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.1_root-pli-ms.json"
+ },
+ "s-buddhist-two-bundles-of-reeds": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.67_root-pli-ms.json"
+ },
+ "s-buddhist-remove-either-bundle": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.67_root-pli-ms.json"
+ },
+ "s-buddhist-unfed-fire": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.52_root-pli-ms.json"
+ },
+ "s-buddhist-form-resists-command": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn22.59_root-pli-ms.json"
+ },
+ "s-buddhist-disenchantment-and-release": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn22.59_root-pli-ms.json"
+ },
+ "s-buddhist-two-extremes-of-existence": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.15_root-pli-ms.json"
+ },
+ "s-buddhist-no-discernible-first-point": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn15.1_root-pli-ms.json"
+ },
+ "s-buddhist-specific-conditionality-stands": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.20_root-pli-ms.json"
+ },
+ "s-buddhist-gladness-to-concentration": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/sn12.23_root-pli-ms.json"
+ },
+ "s-buddhist-lute-and-effort": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/an6.55_root-pli-ms.json"
+ },
+ "s-buddhist-acknowledging-a-wrong": {
+  "decoder": "bilara",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/suttacentral__bilara-data/dn2_root-pli-ms.json"
+ },
+ "s-chinese-shijing-wenwang-changing-mandate": {
+  "decoder": "mediawiki",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/zh.wikisource.org/詩經__文王.json"
+ },
+ "s-chinese-lushi-zihuazi-ranks": {
+  "decoder": "mediawiki",
+  "match": "exact",
+  "file": "sources/world-traditions-texts/zh.wikisource.org/呂氏春秋__卷二.json"
+ },
+ "s-greek-plato-stable-forms": {
+  "decoder": "raw",
+  "match": "ws-even",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/PerseusDL__canonical-greekLit/tlg0059.tlg004.perseus-grc2.xml"
+ },
+ "s-greek-aristotle-soul": {
+  "decoder": "raw",
+  "match": "ws-even",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0086.tlg002.1st1K-grc2.xml"
+ },
+ "s-greek-sextus-reciprocity": {
+  "decoder": "raw",
+  "match": "ws-even",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml"
+ },
+ "s-greek-sextus-criterion": {
+  "decoder": "raw",
+  "match": "ws-even",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml"
+ },
+ "s-greek-sextus-induction": {
+  "decoder": "raw",
+  "match": "ws-even",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0544.tlg001.1st1K-grc1.xml"
+ },
+ "s-roman-juvenal-guards-question": {
+  "decoder": "html",
+  "match": "ws-even",
+  "file": "sources/world-traditions-texts/thelatinlibrary.com/juvenal__6.shtml"
+ },
+ "s-indigenous-parker-clan-removal": {
+  "decoder": "raw",
+  "match": "ws-even",
+  "file": "sources/world-traditions-texts/archive.org/constitutionoffi00parkuoft_djvu.txt"
+ },
+ "s-indigenous-parker-unborn": {
+  "decoder": "raw",
+  "match": "ws-even",
+  "file": "sources/world-traditions-texts/archive.org/constitutionoffi00parkuoft_djvu.txt"
+ },
+ "s-greek-galen-anatomy-as-hymn": {
+  "decoder": "html",
+  "match": "ws-even",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0057.tlg017.1st1K-grc1.xml"
+ },
+ "s-greek-galen-breadth-of-health": {
+  "decoder": "html",
+  "match": "ws-even",
+  "file": "sources/world-traditions-texts/raw.githubusercontent.com/OpenGreekAndLatin__First1KGreek/tlg0057.tlg009.1st1K-grc2.xml"
+ }
+}

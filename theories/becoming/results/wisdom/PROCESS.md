@@ -1,0 +1,121 @@
+# Mapping a paradigm onto the map: the process
+
+Ren, 30 November 2026, 03:09 WIB ([his words](../../../../sources/15-codex-theory-conversations/2026-11-30-a-process-to-map-any-paradigm.md)): "to map them all out is a big task that i am not planning to focus on, i may pick a few paradigms, but even not mapping all, we should still have the infrastructure, the work for us to map any paradigms, it is a process we need to develop".
+
+So this page is the process, not the map. A paradigm here is any system of thought: a tradition, a school, a science or a framing, as `chinese/daoist/zhuangzi`, `greek/stoic`, `science/ecology/resilience` or `economics/institutional`. One run turns one paradigm into one or more reading passes in this store. It should reach the bar of the first passes (rows WT and DT, 29–30 November) without re-inventing their method or repeating their mistakes. Any session or agent lane can run it. Ren's part is his decisions, and his reading.
+
+**The first run: the pre-Qin writings.** Ren chose them at 03:14 WIB ([his words](../../../../sources/15-codex-theory-conversations/2026-11-30-the-pre-qin-writings-first.md): "我大概会选择先秦的文，嗯，但是其他的选择也可以"). It is one pass per school, since 先秦 holds many systems in one language. It begins with 墨子 (`chinese/mohist`), the major school least present on the map: one crosswalk entry, four mentions in the chapters, and no stored text yet. Its run tests every step, including the download of a public-domain text (step 3) and a system of argument and naming in the Canon (墨經). After it, in the order his two messages of 03:14 and 03:15 WIB give:
+- Mahayana Buddhism, across Sanskrit, Chinese and Tibetan, which tests translation lineages as independent lines, and is the account's strongest contrary reading (相续不可得);
+- cybernetics and systems thinking (Wiener, Ashby, Beer, von Foerster, Meadows, Holling), which tests the withheld path, most of its texts being in copyright;
+- later, philosophy of science, then Stoicism.
+
+A run is done by a session fresh to this night, after the tools are built, since that is the acceptance test.
+
+## The steps
+
+| # | Step | What it produces | Tool | Gate |
+|---|---|---|---|---|
+| 1 | **Choose and claim** | a row on the board; a pass id `r-<row>-<slug>`; a draft folder with a `read.json` skeleton dated from the clock | `wisdom.py new <system> --row <ID>` *(to build)* | rule 6: claimed before reading |
+| 2 | **Survey the sources** | `sources.jsonl`: each core text's edition, URL, size from its headers, and licence tier: A (public domain or open), B (non-commercial), C (in copyright, unclear, or access refused) | `wisdom.py sources survey <draft>` *(to build, from row WT's `map_b1.py` and `build_manifest.py`)* | nothing is downloaded yet |
+| 3 | **Store what may be stored** | the tier-A texts under `sources/<collection>/` with `PROVENANCE.json` (SHA-256, URL, time); tier C kept as sayings with `withheld: "copyright"`, edition and locator | `wisdom.py sources fetch <draft> --tier A` *(to build, from `fetch_tier_a.py`)* | **Ren's word** before each download batch, giving files, sources and sizes; copyright is skipped for now (his word of 01:08 WIB) |
+| 4 | **Read by meaning, recognition first** | for each core teaching: the saying verbatim, from the stored edition where there is one, with its language, script and system; the law it bears on, found in the stock by meaning before anything is called absent; the relation, part and note; terms by headword; the `absent` list | `wisdom.py find "<the teaching in plain words>"` over the records' statements and laws in the map's index *(to build)*; the reading brief | no placeholder stands as a reading (row DT's lesson); "no counterpart" only after the search |
+| 5 | **Check** | a clean draft | `wisdom.py check <draft>` *(built)* | ids unique across the store; links resolve; stored text verbatim by its named decoder; languages and scripts in ISO 639-3 and ISO 15924; stored sources tracked in git |
+| 6 | **Second reader** | verdicts in `checks/`, under a rule frozen with its hash before reading: sample size, seed, thresholds; the reader blind to the links' relations | `wisdom.py second-read sample \| blind \| verdicts <pass>` *(to build, from `second_reader_sample.py`)*; the second reader's brief | the pass's sample passes, or its owner revises |
+| 7 | **Revise** | each disputed link kept, changed or argued, with its reason, in the owner's own commit | `stores.py commit` *(built)* | nothing is deleted; both readings stay visible |
+| 8 | **Land** | the folder moved whole into `passes/<read-id>/`, on a payload branch for the integrator's train | `wisdom.py land <draft> <read-id>` *(to build)* | the light `wisdom` gate check; pages and indexes written by the train |
+| 9 | **Read one page** | Ren, or a reader he names, reads one wisdom's page from the new pass | `wisdom.py pages` *(built)* | he can see how the languages and systems map onto it |
+
+What a run feeds, beyond its pages: the index lists teachings with no counterpart, and wisdoms that have sayings but no law. Those lists are the queue for new Lean. Each is claimed on its own (rules 1 and 2). Recognising a law in a passage is a reading; proving a new one is a different piece of work.
+
+## The standard: when a pass qualifies (合格)
+
+A pass qualifies as a textual mapping of 道理 when each of these holds. They follow the authority order of the orthogonal plane (AGENTS.md):
+- **Tier 1:** a law is a result record and its checked Lean declarations, never restated here;
+- **Tier 2:** a link, and a wisdom's name and statement, are controlled readings in English and Chinese, labelled as readings;
+- **Tier 3:** a crest is coined, and never a saying.
+
+The sayings themselves are the sources, quoted as written. Honesty is the floor and not the aim: a page leads with the law and the sayings, with the readings and their checks beside them.
+
+| # | The pass qualifies when | Checked by | Now |
+|---|---|---|---|
+| 1 | every saying's text is as its edition has it (canonical equivalents alike, compatibility ideographs kept), found in its stored file by a named decoder, or else cited with edition and locator, or withheld with the reason | `wisdom.py check` | enforced |
+| 2 | every language and script is a standard code (ISO 639-3, ISO 15924), and every saying names its system of thought apart from its language | `wisdom.py check` | enforced |
+| 3 | a saying held elsewhere is cited, not copied; a term is keyed by its headword, with surface forms kept | `wisdom.py check` | enforced |
+| 4 | a stored source is tracked in git, and nothing restricted by copyright or by its community is published | `wisdom.py check` | enforced |
+| 5 | every link is a reading: it names its reader, its relation from the closed list, the part of the saying and what in the law it meets; no placeholder stands as a relation | `wisdom.py check` for the fields; the second reader for the reading | relation enforced and [defined](#the-relations); reader, part and note **next round** (row DT's placeholders passed the check and were caught only by the second reader) |
+| 6 | "no counterpart" is said only after the stock was searched by meaning, in the map's own words as well as the saying's, and the `absent` list says what was searched, in which words | the second reader; `wisdom.py find` | reader-checked; `find` **next round** |
+| 7 | a link says how a saying bears on a law, and never that the law decides the saying's value claim, or the reverse (Firewall 2) | the second reader | reader-checked |
+| 8 | where one saying comes from another, `derives_from` says so, so that independent lines are counted honestly | `wisdom.py check` for the kinds; the second reader for what is missing | partly enforced |
+| 9 | a second reader who wrote none of the links samples the pass under a rule frozen before reading, blind to its relations, and the sample passes (agree or near at least 85% of judged, agree at least 60%, cannot judge at most 20%) | the frozen rule; `wisdom.py second-read` | procedure; command and landing gate **next round** |
+| 10 | Ren, or a reader he names, reads one wisdom's page from the pass and can see how the languages and systems map onto it | Ren | per run |
+
+Where the first passes stand:
+- **Row WT** qualifies on 1–4 and 9 (88.6%, an upper bound, since its relations were visible to the reader), and on 10 through the page Ren read.
+- **Row DT's pass as drawn** did not qualify on 9.
+- **Row WD's pass** qualifies on 1–4, and not on 9: agree or near 42.3% of judged, agree 30.8%, cannot judge 3.7% (27 links, read blind).
+- **Rows DT and WD re-read their passes under the definitions below**, and readers new to each round read them blind, each round under a rule frozen before reading (row WS's PLAN.md):
+  - round 2, under version 1 of the definitions: row DT agree or near 54.5% of judged, agree 50.0%; row WD 53.6%, 46.4%;
+  - round 3, under version 2, only links no reader had judged against their present law: **row DT qualifies on 9**, with all 5 of its unread links agreed (the whole unread population, fewer than 25). Every other link carries a second reader's relation but one: Mencius 4A17, kept as divergence against round 2's scope. When round 2's reader checked version 2, it read that link as divergence too, though that check is not a recorded verdict; row WD does not yet, at agree or near 75.9% of judged, agree 69.0% (29 links), with 3 of its 7 disagreements naming the wrong law.
+
+Round 2 moved the failure. 15 of its 23 disagreements fall at the first step: the link names a law whose statement does not speak to the saying, mostly where a saying was linked by a theme's or wisdom's name to that theme's law. For several, the reader names the law that does speak to the saying. 恕, for example, goes to `what-the-step-across-standpoints-reaches`. Where it found none, as for just weight (Qur'an 55:9), renunciation, and reverence as the beginning of knowledge, the saying may be a wisdom the laws do not yet reach. But the search used the saying's words. Searching in the map's own words, row DT found a law for three of its four, and row WD for ten of its fourteen. The reader of row WAY's pass found laws near harmony and plurality, gathered twelve under one node, and withdrew it: an independent check, clause by clause against the records, found every clause dropped a premise of its law. Two of THEWAY.md's lines stay without a counterpart. So a find of no law enters the queue for new Lean only after a sweep in the map's own words. A law found by that sweep counts only under its own premises, as step 1 now asks. Version 2 of the definitions answers the five places where round 2's reader was unsure. No pass has yet been read under version 2.
+
+The two blind reads failed on one line. Of the links their writers marked `scope`, the second reader read 10 of row DT's 19 and 13 of row WD's 19 as `divergence`: a saying that meets part of the law and asks for more (a duty, a practice, a ground) than the law carries. A second line split as often without failing anyone, since the rule counts it as near. Of the links their writers marked `contrary-reading`, the reader read 31 as `divergence`: 27 of row WT's (22 of them on the page Ren read), 3 of row DT's and 1 of row WD's. Each is a saying that adds a command or a god to the matter without denying the law. The registry named the relations and defined none, so each reader drew both lines for itself.
+
+## The relations
+
+Each relation is defined once, in English and Chinese, in [`registry.json`](registry.json) (`relation_meanings`; `relation_definitions` gives the version). Four numbered steps decide between them (`relation_tests`):
+1. does the saying speak to what the law's statement is about, read at the statement's own generality? If not, find the law whose statement does; only if none does is it no-counterpart;
+2. restricted to the law's premises, does it state some of the law and add nothing: no duty, practice, ground, asserted value, asserted agent or further claim?
+3. does what it adds only add, or deny?
+4. does it carry everything the law's statement asserts, or only some of it?
+
+The definitions take the blind readers' side on both lines: `divergence` adds what the law does not carry, and `contrary-reading` denies what it states. Each version was checked, before anyone read under it, by the reader whose verdicts it answers:
+- **version 1** (`2fabada68`) by round 1's reader: a case can carry a law's whole point; a divergence need only speak to the law's matter; a first step is needed;
+- **version 2** by round 2's reader. A law's matter is its statement, not a wisdom's name. A word that only names the case or the bearer (君子, the Great Way) is no remainder, while a value or agent the saying asserts is one. A saying is read in its sentence, and only a gloss that asserts nothing there is a term. A link to the wrong law is re-made to the right one.
+- **version 3** by round 3's reader, from its points and those of the reader of row WAY's THEWAY.md pass:
+  - a saying may bear on several laws, each its own link, and a link is re-made only when its law does not speak to it;
+  - a practice the saying describes is a case, while one it demands, or justifies by a principle or a purpose, is a remainder;
+  - a notion no law defines (harmony, trust) is a remainder, and a saying wholly about one speaks to no law;
+  - a can-claim denies a law only where the law shows it cannot, and an always-, never- or must-claim only where the law proves a case against it within its premises.
+
+**`part` and `note`, by relation.** `part` names the part of the saying the link reads and what in the law it meets, with no label before it. For a `contrary-reading`, that part is the claim the law reads against, together with the premises under which it does, so where the saying fails is said there. Its `note` says where the saying may still hold. For the other relations, `note` says what the source and the account each add. Nothing in a scope or divergence link is worded as a failure, since neither relation says the saying fails.
+
+Every reader and second reader reads the definitions before any link. A new version changes no verdict already given, since each frozen rule names the version it was read under.
+
+Worked cases, each one where the link's writer and the blind reader gave the same relation:
+- **agreement:** Plato's honours for whoever best predicts the shadows, against `selection-through-couplings`, a case that carries the law's whole point;
+- **scope:** Epictetus on what is up to us, against `one-move-covering`, in the narrower range of one agent's choices;
+- **divergence:** Luke's neighbour, "go and do likewise", against `evaluative-independence-universal`, which adds a command and does not deny the law;
+- **contrary-reading:** the *Lüshi chunqiu*'s omens, which read a course of rule off natural signs, against the same law;
+- **no-counterpart:** Qur'an 112, after a search that finds no law about a unique, unbegotten God.
+
+A page will show each pass's standing against this table, rather than one "checked" for all (**next round**).
+
+## Who does what
+
+- **Ren:** picks the paradigms, approves each download batch, decides on copyright and community-restricted material, and reads one page per run.
+- **The reader** (a session or an agent lane, one per pass of about a tradition's size): steps 1–5 and 7, under the reading brief.
+- **The second reader** (an agent that wrote none of the links): step 6, under its brief and the frozen rule.
+- **The integrator:** step 8's train.
+
+## The night's lessons, where each run meets them
+
+- Text as the source has it (`canon`; compatibility ideographs kept): step 5.
+- Cite, don't copy; one id in two passes is an error: step 5.
+- A stored file read through a named decoder: steps 3 and 5.
+- A private, git-ignored file is never a stored source: step 5.
+- Recognition by meaning before calling anything absent: step 4.
+- No placeholder relation: steps 4 and 6.
+- The reader blind, the rule frozen first: step 6.
+- One-command pathspec commits, and owners named in subjects: steps 7 and 8.
+- Times from the clock and the transcript, never typed: steps 1 and 6.
+
+The full table is in row WS's [PLAN.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ws-wisdom-sayings-2026-11-29/PLAN.md).
+
+## What would count against the process
+
+**The acceptance test.** A fresh session, given only this page, the two briefs and the tools, maps one paradigm Ren picks, end to end. That means sources surveyed, sayings verbatim, recognition first, the second reader passed, the pass landed, and one page read by Ren. It must ask him nothing but his decisions: which paradigm, which downloads, what to do about copyright.
+
+The process fails at the step where that session needs this night's context, or repeats one of the night's mistakes, and is fixed there.
+
+*AI-written, 30 November 2026, row WS. Steps marked "to build" wait for row WS's next round, after its payload lands.*
