@@ -14,8 +14,9 @@ excludes root reach at every step m < n.
 This codes the configurations of `TreeThreshold` as courses. Each course of length `len n` occurs once among the depth-n codes. For common natural weights p on kept
 links and q on dropped links, `reached_web` identifies the joined mass with the mass of
 root reach on courses, and `whole_closed` gives total mass `(p + q) ^ len n`. The first-arrival
-event of `WebSubcritical` at the root at distance n is root reach at step n (`exactly_root`), so
-`WebSubcritical.target_bound` applies to the root with in-degree two; `TreeThreshold`'s own
+event of `WebSubcritical` at the root at distance n is root reach at step n (`exactly_root`), and
+the premises of `WebSubcritical.target_bound` hold on the tree (`treeUps_degree`,
+`treeUps_oneLink`); no theorem here states that instance, and `TreeThreshold`'s own
 first-moment bound is not derived from it here.
 
 At fixed depth, when `p * q' ≤ p' * q`, `reached_share_mono` transfers

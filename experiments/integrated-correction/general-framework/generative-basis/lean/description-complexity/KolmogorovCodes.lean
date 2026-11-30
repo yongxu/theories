@@ -14,7 +14,7 @@ family is Mathlib's: member `e` is the partial recursive code numbered `e`
 * **The family is the partial recursive functions**: every member computes a partial recursive
   function (`index_partrec`), and every partial recursive function is computed by some member
   (`every_partrec_has_index`, through `Code.exists_code`).
-* **Universal members for the two pairings of this module** (`exists_universal_of`): for any pairing
+* **Universal members for two of the core's pairings, `word` and `word'`** (`exists_universal_of`): for any pairing
   that is primitive recursive and one to one, some code decodes a word by unbounded search and
   runs the code it names (`Code.eval_part`, `Partrec.rfind`, `Code.exists_code`). Instances:
   `exists_universal_word` (`word`, `word_inj`) and `exists_universal_word'` (the self-delimiting

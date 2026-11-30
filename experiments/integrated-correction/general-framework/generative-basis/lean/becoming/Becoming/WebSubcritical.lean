@@ -9,7 +9,7 @@ import Becoming.ConditionalWeights
 On the length-`N` courses with natural kept and dropped weights `p, q`, write `D = p+q`
 and `r = Δ*p`. The orbit starts at `s₀` and uses threshold one throughout.
 
-* If `OneLink ups` holds (each position names one link up to reversal) and every in-list
+* If `OneLink ups` holds (each position names at most one link up to reversal) and every in-list
   has length at most `Δ`, the mass of first arrival at any fixed formation at distance `n`,
   multiplied by `D^n`, is at most `r^n * D^N`.
 * If `OneLink ups` holds, the out-lists cover every in-link and have length at most `Δ`,

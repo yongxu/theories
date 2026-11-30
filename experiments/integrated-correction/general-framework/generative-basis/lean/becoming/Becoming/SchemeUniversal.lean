@@ -14,8 +14,8 @@ the input halts on itself. No member realizes the complement as a halting set.
 No member decides the interpreter's halting, and the interpreter diverges at
 the word pairing its successor-after member with itself. No total table
 selects outputs for all paired inputs (`scheme_universal_no_total_table`).
-For a certifier s sound under `universalIndex`, `scheme_chaitin_limit` gives
-silence at every threshold at least h + size h + 1, where h is the index
+For a certifier s sound under `universalIndex`, `scheme_chaitin_limit` shows
+that s gives no output on any input n ≥ h + size h + 1, where h is the index
 overhead size s + 2 * size (size s) + 1.
 
 Equivalence with Mathlib's partial recursive functions in either direction,
