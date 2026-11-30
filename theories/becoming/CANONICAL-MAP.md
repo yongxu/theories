@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [中文](CANONICAL-MAP.zh.md) · [Formal Kernel](KERNEL.md) · [Wisdom Kernel](WISDOM-KERNEL.md) · [One page](ONE-PAGE.md) · [Map of Wisdom](THE-MAP-OF-WISDOM.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [Breakage Atlas](BREAKAGE-ATLAS.md) · [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Human Audit Guide](HUMAN-AUDIT-GUIDE.md) · [Atlas](results/atlas/ATLAS.md) · [Results](../../RESULTS.md)
 
-*Verification ledger synced to core receipt `20261130T214724.501900Z`; the map begins at [§1](#quick-tour) and the ledger is [§6](#live-repository-ledger). Twenty-seven to thirty-five minutes to read.*
+*Verification ledger synced to core receipt `20261130T214724.501900Z`; the map begins at [§1](#quick-tour) and the ledger is [§6](#live-repository-ledger). Twenty-eight to thirty-six minutes to read.*
 
 ---
 

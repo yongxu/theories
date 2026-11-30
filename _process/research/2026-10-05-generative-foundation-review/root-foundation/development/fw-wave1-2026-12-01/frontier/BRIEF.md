@@ -4,7 +4,7 @@
 
 The project maps 道理 / wisdom formally. Its invariants are proved in Lean 4 as laws (result records under `theories/becoming/results/records/`). The wisdom store (`theories/becoming/results/wisdom/`) keeps sayings from every tradition beside the laws they bear on, each link with a relation: agreement, scope, divergence, contrary-reading or no-counterpart (defined in `theories/becoming/results/wisdom/registry.json`, `relation_meanings` and `relation_tests`, version 6).
 
-On 1 December Ren wrote: "Keep pushing the frontier of wisdom. I think right now we can't see the direction, we can't see the wisdom, so follow that." ([filed](../../sources/15-codex-theory-conversations/2026-12-01-follow-where-we-cannot-see-the-wisdom.md))
+On 1 December Ren wrote: "Keep pushing the frontier of wisdom. I think right now we can't see the direction, we can't see the wisdom, so follow that." ([filed](../../../../../../../sources/15-codex-theory-conversations/2026-12-01-follow-where-we-cannot-see-the-wisdom.md))
 
 The six wisdoms held most widely in the store are each held by 25 to 43 independent lines across 7 to 10 languages. Across them there are no agreement links, about 13% scope and about 80% divergence. The laws touch what the traditions say, but do not say it. Divergence mixes two different things:
 - a value, duty or demand, which no law ever entails (Firewall 2) and which is not a frontier for Lean;
