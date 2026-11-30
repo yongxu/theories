@@ -5827,7 +5827,7 @@
     "Becoming.StridedLaxComposition": {
       "region": "map",
       "base": "general",
-      "note": "obstruction at stride bound 2 or more: every closing's margin contains one drawn substrate step under any draw, so the three-part composite certifies no floor above 120; no coupled instance at stride 2 or more"
+      "note": "obstruction at stride bound 2 or more under the block-start excursion: every closing's margin contains one drawn substrate step, so the three-part composite certifies no floor above 120; measured along a path within the block the same system closes at stride 2 with floor 190"
     },
     "Becoming.LockedReserve": {
       "region": "map",
@@ -6018,6 +6018,11 @@
       "region": "map",
       "base": "general",
       "note": "promised withdrawals through a branching canal exactly where each channel carries what lies below (row WT, 02)"
+    },
+    "Becoming.FamilyLaxViability": {
+      "region": "map",
+      "base": "general",
+      "note": "a lax certificate for a family over a parameter: needed as a proposition that can fail; never needed at unit stride with common epochs; needed at stride two (switched drain)"
     }
   }
 }
