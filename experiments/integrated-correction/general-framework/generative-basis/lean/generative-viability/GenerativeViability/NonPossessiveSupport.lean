@@ -5,17 +5,21 @@ import Becoming.EvaluativeIndependence
 import GenerativeViability.Core
 
 /-!
-# Non-Possessive Generative Coupling & The Love Field (`GenerativeViability.LoveField`)
+# Non-Possessive Support (`GenerativeViability.NonPossessiveSupport`)
 
 28 November 2026 on branch `feat/love-field-frontier-20261128`.
 Zero Mathlib imports (`Init` + frozen `Becoming.*` + `GenerativeViability.Core` only),
 strictly zero axioms (`#print axioms` empty on every declaration), zero `sorry`/`admit`,
 and zero `MARKET_WORDS` in declaration names.
 
-Proves six groups of L1 theorems on non-possessive generative coupling (the love-field module, 爱场),
+Proves six groups of L1 theorems on support between floored reserves (opened from the text
+《我想象中的爱场》 that Ren shared on 28 November 2026, and read with Laozi 51),
 bridging `Becoming.Frame`, `Becoming.Viability`, `Becoming.OpenComposition`,
 `Becoming.HandoffOptionEntry`, `Becoming.SharedCodes`, `Becoming.FrontierWorlds`,
-`Becoming.RevisionRoutes`, `Becoming.EvaluativeIndependence`, and `GenerativeViability.Core`:
+`Becoming.RevisionRoutes`, `Becoming.EvaluativeIndependence`, and `GenerativeViability.Core`.
+`NonPossessive` is defined in group 2; groups 1, 3, 4 and 5 are its companions (not martyring
+oneself, not defining the other, not being indispensable, and the shared gate), and group 6 is
+the evaluative firewall:
 
 1. **Two-Sided Care Cone, Anti-Martyrdom Wall & Coalition Load-Sharing:**
    - `martyrdom_overgiving_crashes_giver_and_dependent`: giving above own net renewal surplus
@@ -28,13 +32,15 @@ bridging `Becoming.Frame`, `Becoming.Viability`, `Becoming.OpenComposition`,
      exceeds solo giver surplus (`sA < dB`), no duty-cycle period `P ≥ 1` and gift `give` can
      sustain both solo, whereas an `m`-carer coalition (`dB ≤ m * sA`) certifies joint viability.
 
-2. **Possessive Capture vs. Non-Possessive Enabling (Exit-Viability Fiber Split):**
-   - `possessive_vs_enabling_coupled_reserve_fiber_split`: possessive coupling (manufactured
-     dependence, `soloRenewPoss < drawB`) and enabling coupling (building `drawB ≤ soloRenewEnab`
-     within `K` steps) produce *identical* coupled reserve trajectories at every step while staying
-     above `floorB`, yet yield opposite fates upon unilateral exit (`Viability.Kernel` forever vs.
-     finite-time collapse)—instantiating Tier 0a `Becoming.agree_refutes_factorizing_cert` to prove
-     no coupled-reserve-only monitor can soundly and completely certify autonomy.
+2. **Possession Is Unseen While Coupled (Exit-Viability Fibre Split):**
+   - `possessive_vs_enabling_coupled_reserve_fiber_split`: possessive coupling (dependence,
+     `soloRenewPoss < drawB`) and enabling coupling (building `drawB ≤ soloRenewEnab` within `K`
+     steps) share, by construction, one coupled reserve orbit, at or above `floorB` at every
+     step, yet yield opposite fates upon unilateral exit (`Viability.Kernel` forever vs.
+     finite-time collapse). With `Possessive` (kept at the floor at every tick while coupled, below
+     it after some exit) and `NonPossessive` (kept while coupled and after every exit), the first
+     mode is possessive, the second non-possessive, and no certificate that respects coupled-reserve
+     agreement is sound and complete for `Possessive` (`Becoming.agree_refutes_factorizing_cert`).
    - `openInterface_preserves_internal_autonomy`: joins `OpenComposition.OpenComponent.hide` so
      partners compose through voluntary boundary ports without direct write-access to interiors.
 
@@ -67,9 +73,9 @@ bridging `Becoming.Frame`, `Becoming.Viability`, `Becoming.OpenComposition`,
      rejecting over-allowance draws, and stabilizing wide non-possessive carers under mediated
      complementarity return (`EvaluativeIndependence.feedback_support_exceeds_narrow`).
 
-6. **Universal Metaethical Firewall (`loveField_evaluative_firewall`):**
-   - `careKeepsFloorsOnlyEnablingSurvivesExit_witness` & `loveField_evaluative_firewall`: the
-     conjunction `CareKeepsFloorsOnlyEnablingSurvivesExit` holds at `witnessLoveFieldParams` and
+6. **Universal Metaethical Firewall (`nonPossessiveSupport_evaluative_firewall`):**
+   - `careKeepsFloorsOnlyEnablingSurvivesExit_witness` & `nonPossessiveSupport_evaluative_firewall`: the
+     conjunction `CareKeepsFloorsOnlyEnablingSurvivesExit` holds at `witnessNonPossessiveSupportParams` and
      entails neither `Unrestricted` concern, `NonWindowMyopic` weights, `BothSupported`
      preference, nor stochastic risk attitude (`not_entails`); the ethics stays an open offer,
      not a theorem.
@@ -601,13 +607,27 @@ def CoupledReserveAgree (cp : DyadicCouplingParams) (m₁ m₂ : CouplingMode) :
 def PostExitAutonomous (cp : DyadicCouplingParams) (m : CouplingMode) : Prop :=
   ∀ tExit : Nat, cp.scaffoldSteps ≤ tExit → ∀ u : Nat, cp.floorB ≤ postExitSoloOrbit cp m tExit u
 
-/-- **Possessive Capture vs. Non-Possessive Enabling Fiber Split (`Becoming.Frame` Join):**
-While coupled, possessive capture (`soloRenewPoss < drawB`) and enabling care (`drawB ≤ soloRenewEnab`
-after `scaffoldSteps`) produce the exact same reserve orbit at every tick while staying `≥ floorB`;
-yet after unilateral exit at any `tExit ≥ scaffoldSteps`, enabling care leaves the partner in solo
-`Viability.Kernel` forever whereas possessive capture crashes below `floorB` in finite time—so by
-Tier 0a `Becoming.agree_refutes_factorizing_cert`, no coupled-reserve-only monitor can soundly and
-completely certify autonomy. -/
+/-- Support under mode `m` is *possessive* when the partner is kept at its floor at every tick
+while coupled, yet after some exit at or after `scaffoldSteps` it falls below its floor: its
+keeping holds only through the coupling. -/
+def Possessive (cp : DyadicCouplingParams) (m : CouplingMode) : Prop :=
+  (∀ t : Nat, cp.floorB ≤ coupledReserveOrbit cp m t) ∧
+  ∃ tExit : Nat, cp.scaffoldSteps ≤ tExit ∧ ∃ u : Nat, postExitSoloOrbit cp m tExit u < cp.floorB
+
+/-- Support under mode `m` is *non-possessive* when the partner is kept at its floor at every
+tick while coupled and, after every exit at or after `scaffoldSteps`, at every tick after it. -/
+def NonPossessive (cp : DyadicCouplingParams) (m : CouplingMode) : Prop :=
+  (∀ t : Nat, cp.floorB ≤ coupledReserveOrbit cp m t) ∧ PostExitAutonomous cp m
+
+/-- **Possession is unseen while coupled (fibre split).**
+While coupled, the two modes (`soloRenewPoss < drawB`; `drawB ≤ soloRenewEnab` after
+`scaffoldSteps`) give the same reserve orbit at every tick, at or above `floorB`. After an exit at
+any `tExit ≥ scaffoldSteps`, the enabling mode keeps the partner in its solo `Viability.Kernel`
+forever, and the other mode falls below `floorB` within the stated number of ticks. So the first
+mode is `Possessive` and the enabling mode `NonPossessive`, and no certificate that respects
+coupled-reserve agreement is both sound and complete for `Possessive`: a sound one misses the
+possessive mode, a complete one also flags the enabling mode
+(`Becoming.agree_refutes_factorizing_cert`, a call of `Kernel.Modal.agree_refutes_closed_cert`). -/
 theorem possessive_vs_enabling_coupled_reserve_fiber_split (cp : DyadicCouplingParams)
     (hFloor : 0 < cp.floorB) (hInit : cp.floorB ≤ cp.resB0)
     (hCoupled : cp.drawB ≤ cp.coupledRenew)
@@ -625,11 +645,12 @@ theorem possessive_vs_enabling_coupled_reserve_fiber_split (cp : DyadicCouplingP
       ∃ u : Nat,
         u ≤ (coupledReserveOrbit cp couplingPossessive tExit - cp.floorB) / (cp.drawB - cp.soloRenewPoss) + 1 ∧
         postExitSoloOrbit cp couplingPossessive tExit u < cp.floorB) ∧
+    (Possessive cp couplingPossessive ∧ NonPossessive cp couplingEnabling) ∧
     (∀ cert : CouplingMode → Prop,
       (∀ x y, CoupledReserveAgree cp x y → cert x → cert y) →
-      ((∀ m, cert m → PostExitAutonomous cp m) → ¬ cert couplingEnabling) ∧
-      ((∀ m, PostExitAutonomous cp m → cert m) → cert couplingPossessive) ∧
-      ¬ ((∀ m, PostExitAutonomous cp m → cert m) ∧ (∀ m, cert m → PostExitAutonomous cp m))) := by
+      ((∀ m, cert m → Possessive cp m) → ¬ cert couplingPossessive) ∧
+      ((∀ m, Possessive cp m → cert m) → cert couplingEnabling) ∧
+      ¬ ((∀ m, Possessive cp m → cert m) ∧ (∀ m, cert m → Possessive cp m))) := by
   have hCoupledFloor : ∀ t : Nat, cp.floorB ≤ coupledReserveOrbit cp couplingPossessive t := by
     intro t
     induction t with
@@ -686,13 +707,17 @@ theorem possessive_vs_enabling_coupled_reserve_fiber_split (cp : DyadicCouplingP
     rw [Nat.add_zero, Nat.add_zero] at huLe
     exact ⟨u, huLe, huLt⟩
   have hYes : PostExitAutonomous cp couplingEnabling := fun tExit hGe u => (hEnabViable tExit hGe).2 u
-  have hNo : ¬ PostExitAutonomous cp couplingPossessive := by
-    intro hAuto
+  have hPoss : Possessive cp couplingPossessive := by
     obtain ⟨u, _, huLt⟩ := hPossCrash cp.scaffoldSteps
-    exact Nat.not_lt_of_le (hAuto cp.scaffoldSteps (Nat.le_refl _) u) huLt
-  refine ⟨fun t => ⟨rfl, hCoupledFloor t⟩, hEnabViable, hPossCrash, fun cert hResp =>
-    Becoming.agree_refutes_factorizing_cert (u₁ := couplingEnabling) (u₂ := couplingPossessive)
-      (fun _ => rfl) hYes hNo cert hResp⟩
+    exact ⟨hCoupledFloor, cp.scaffoldSteps, Nat.le_refl _, u, huLt⟩
+  have hNonPoss : NonPossessive cp couplingEnabling := ⟨hCoupledFloor, hYes⟩
+  have hNotPossEnab : ¬ Possessive cp couplingEnabling := by
+    rintro ⟨_, tExit, hGe, u, huLt⟩
+    exact Nat.not_lt_of_le (hYes tExit hGe u) huLt
+  refine ⟨fun t => ⟨rfl, hCoupledFloor t⟩, hEnabViable, hPossCrash, ⟨hPoss, hNonPoss⟩,
+    fun cert hResp =>
+      Becoming.agree_refutes_factorizing_cert (u₁ := couplingPossessive) (u₂ := couplingEnabling)
+        (fun _ => rfl) hPoss hNotPossEnab cert hResp⟩
 
 /-- **Open-Interface Non-Intrusion (`OpenComposition.hideContract` Join):**
 Hiding an internal boundary slice `ExtHide` inside `OpenComposition.OpenComponent.hide` yields an
@@ -1065,7 +1090,7 @@ theorem symmetric_careFieldGate_admits_vulnerability_and_blocks_predation
 
 /-! ## 6. Universal Metaethical Firewall (`not_entails`) -/
 
-structure LoveFieldWitnessParams where
+structure NonPossessiveSupportWitnessParams where
   care : CarePairParams
   period : Nat
   coupling : DyadicCouplingParams
@@ -1077,7 +1102,7 @@ structure LoveFieldWitnessParams where
   vulnDraw : Nat
   vulnContrib : Nat
 
-def witnessLoveFieldParams : LoveFieldWitnessParams where
+def witnessNonPossessiveSupportParams : NonPossessiveSupportWitnessParams where
   care := ⟨1, 3, 2, 1, 1, 2, 1, 2, 2⟩
   period := 2
   coupling := ⟨1, 4, 2, 2, 1, 2, 2⟩
@@ -1089,7 +1114,7 @@ def witnessLoveFieldParams : LoveFieldWitnessParams where
   vulnDraw := 2
   vulnContrib := 0
 
-def CareKeepsFloorsOnlyEnablingSurvivesExit (p : LoveFieldWitnessParams) : Prop :=
+def CareKeepsFloorsOnlyEnablingSurvivesExit (p : NonPossessiveSupportWitnessParams) : Prop :=
   Viability.Kernel (dutyCycleProcess p.care p.period)
     (fun st => p.care.floorA ≤ st.rA ∧ p.care.floorB ≤ st.rB) ⟨p.care.resA0, p.care.resB0, 0⟩ ∧
   PostExitAutonomous p.coupling couplingEnabling ∧
@@ -1101,60 +1126,60 @@ def CareKeepsFloorsOnlyEnablingSurvivesExit (p : LoveFieldWitnessParams) : Prop 
       p.vulnDraw p.vulnContrib true))
     (fun R => p.fieldR0 ≤ R ∧ p.fieldFloor ≤ R) p.fieldR0
 
-theorem careKeepsFloorsOnlyEnablingSurvivesExit_witness : CareKeepsFloorsOnlyEnablingSurvivesExit witnessLoveFieldParams := by
-  have hDuty := duty_cycle_care_cone_viable_and_rescues witnessLoveFieldParams.care 2
+theorem careKeepsFloorsOnlyEnablingSurvivesExit_witness : CareKeepsFloorsOnlyEnablingSurvivesExit witnessNonPossessiveSupportParams := by
+  have hDuty := duty_cycle_care_cone_viable_and_rescues witnessNonPossessiveSupportParams.care 2
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
-  have hCoup := possessive_vs_enabling_coupled_reserve_fiber_split witnessLoveFieldParams.coupling
+  have hCoup := possessive_vs_enabling_coupled_reserve_fiber_split witnessNonPossessiveSupportParams.coupling
     (by decide) (by decide) (by decide) (by decide) (by decide)
-  have hAutoEnab : PostExitAutonomous witnessLoveFieldParams.coupling couplingEnabling :=
+  have hAutoEnab : PostExitAutonomous witnessNonPossessiveSupportParams.coupling couplingEnabling :=
     fun tExit hGe u => (hCoup.2.1 tExit hGe).2 u
-  have hNotPoss : ¬ PostExitAutonomous witnessLoveFieldParams.coupling couplingPossessive := by
+  have hNotPoss : ¬ PostExitAutonomous witnessNonPossessiveSupportParams.coupling couplingPossessive := by
     intro hAuto
-    obtain ⟨u, _, huLt⟩ := hCoup.2.2.1 witnessLoveFieldParams.coupling.scaffoldSteps
-    exact Nat.not_lt_of_le (hAuto witnessLoveFieldParams.coupling.scaffoldSteps (Nat.le_refl _) u) huLt
+    obtain ⟨u, _, huLt⟩ := hCoup.2.2.1 witnessNonPossessiveSupportParams.coupling.scaffoldSteps
+    exact Nat.not_lt_of_le (hAuto witnessNonPossessiveSupportParams.coupling.scaffoldSteps (Nat.le_refl _) u) huLt
   let mW : EvaluativeIndependence.ScopeContinuationModel := ⟨5, 1, 2, by decide⟩
   have hField := symmetric_careFieldGate_admits_vulnerability_and_blocks_predation
-    witnessLoveFieldParams.fieldFloor witnessLoveFieldParams.fieldR0 witnessLoveFieldParams.fieldY
-    witnessLoveFieldParams.fieldDBase witnessLoveFieldParams.fieldVulnCap
-    witnessLoveFieldParams.vulnDraw witnessLoveFieldParams.vulnContrib true
+    witnessNonPossessiveSupportParams.fieldFloor witnessNonPossessiveSupportParams.fieldR0 witnessNonPossessiveSupportParams.fieldY
+    witnessNonPossessiveSupportParams.fieldDBase witnessNonPossessiveSupportParams.fieldVulnCap
+    witnessNonPossessiveSupportParams.vulnDraw witnessNonPossessiveSupportParams.vulnContrib true
     (by decide) (by decide) mW (by decide)
   exact ⟨hDuty.1, hAutoEnab, hNotPoss,
-    hField.2.1 rfl (by decide) witnessLoveFieldParams.fieldR0 (Nat.le_refl _),
+    hField.2.1 rfl (by decide) witnessNonPossessiveSupportParams.fieldR0 (Nat.le_refl _),
     hField.2.2.2.2.1⟩
 
 /-- **Evaluative firewall for `CareKeepsFloorsOnlyEnablingSurvivesExit` (`0` axioms):**
-the statement holds at `witnessLoveFieldParams` (duty-cycle care keeps both floors; only the
+the statement holds at `witnessNonPossessiveSupportParams` (duty-cycle care keeps both floors; only the
 enabling coupling keeps partner B at its floor after exit; the care-field gate admits a
 vulnerable member's draw; the shared pool keeps its start level and floor), and it entails
 neither `Unrestricted` concern, nor `NonWindowMyopic` weights, nor `BothSupported` preference,
 nor either stochastic risk attitude (`not_entails`). -/
 
-theorem loveField_evaluative_firewall {F Pos : Type}
+theorem nonPossessiveSupport_evaluative_firewall {F Pos : Type}
     (p : Pos) (f : F) (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f')
     (T N K : Nat) :
-    (CareKeepsFloorsOnlyEnablingSurvivesExit witnessLoveFieldParams ∧
+    (CareKeepsFloorsOnlyEnablingSurvivesExit witnessNonPossessiveSupportParams ∧
       Rival (Pos := Pos) (F := F) (bounded region) ∧
       ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
-    ¬ (∀ lp : LoveFieldWitnessParams,
+    ¬ (∀ lp : NonPossessiveSupportWitnessParams,
         CareKeepsFloorsOnlyEnablingSurvivesExit lp → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
-    ¬ (∀ (lp : LoveFieldWitnessParams) (w : Pos → Nat → F → Nat),
+    ¬ (∀ (lp : NonPossessiveSupportWitnessParams) (w : Pos → Nat → F → Nat),
         CareKeepsFloorsOnlyEnablingSurvivesExit lp →
         EvaluativeIndependence.PositiveWeight w →
         EvaluativeIndependence.NonWindowMyopic w T N K) ∧
-    ¬ (∀ (lp : LoveFieldWitnessParams)
+    ¬ (∀ (lp : NonPossessiveSupportWitnessParams)
          (ord : EvaluativeIndependence.TwoPartyProfile → EvaluativeIndependence.TwoPartyProfile → Prop),
         CareKeepsFloorsOnlyEnablingSurvivesExit lp →
         EvaluativeIndependence.StrictOrder ord →
         EvaluativeIndependence.StrictParetoMonotone ord →
         ∀ a b, EvaluativeIndependence.BothSupported b → ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
-    (¬ (∀ (lp : LoveFieldWitnessParams)
+    (¬ (∀ (lp : NonPossessiveSupportWitnessParams)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
         CareKeepsFloorsOnlyEnablingSurvivesExit lp →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
-     ¬ (∀ (lp : LoveFieldWitnessParams)
+     ¬ (∀ (lp : NonPossessiveSupportWitnessParams)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
         CareKeepsFloorsOnlyEnablingSurvivesExit lp →
         EvaluativeIndependence.StrictOrder pref →

@@ -1,13 +1,13 @@
 import GenerativeViability.Core
-import GenerativeViability.LoveField
+import GenerativeViability.NonPossessiveSupport
 import GenerativeViability.ContinuousFEPBridge
 import GenerativeViability.DynamicSubalgebraBoundary
 
 /-!
-# Continuous Care-Capacity & Love-Field Periodic Table (`GenerativeViability.LoveFieldBridges`)
+# Non-Possessive Support: a Real Identity and Cross-Layer Witnesses (`GenerativeViability.NonPossessiveSupportWitnesses`)
 
 28 November 2026 on branch `feat/love-field-frontier-20261128`.
-Layer 2 (`L2`) and Layer 3 (`L3`) Mathlib bridge leaf beside `GenerativeViability.LoveField` (`L1`,
+Layer 2 (`L2`) and Layer 3 (`L3`) Mathlib bridge leaf beside `GenerativeViability.NonPossessiveSupport` (`L1`,
 zero axioms), with two theorems:
 
 1. **`three_class_mean_increment_identity_and_threshold`:** a real-number identity and threshold,
@@ -21,8 +21,8 @@ zero axioms), with two theorems:
    - at three numerals (`sAct = 1, dVuln = 2, dPred = 3`) is positive at `pVuln = 1/4, pPred = 0`,
      negative at `pVuln = 1/4, pPred = 1/10`, and negative at `pVuln = 2/5, pPred = 0`.
 
-2. **`love_field_cross_layer_periodic_table`:** one statement gathering `CareKeepsFloorsOnlyEnablingSurvivesExit` at
-   `witnessLoveFieldParams`, the solo-carer wall, the gate values at fixed numerals, the
+2. **`nonPossessiveSupport_cross_layer_witnesses`:** one statement gathering `CareKeepsFloorsOnlyEnablingSurvivesExit` at
+   `witnessNonPossessiveSupportParams`, the solo-carer wall, the gate values at fixed numerals, the
    assimilation fibre headrooms with `HandoffOptionEntry.safeTriplesCube 30 = 5456`, the three
    numerals above, the `1/8` coarse Markov defect wall
    (`refined_macro_kernel_certifies_viability`), the strict burden increase of the incompatible
@@ -72,9 +72,9 @@ theorem three_class_mean_increment_identity_and_threshold
     linarith [hId]
   · refine ⟨by norm_num, by norm_num, by norm_num⟩
 
-theorem love_field_cross_layer_periodic_table
+theorem nonPossessiveSupport_cross_layer_witnesses
     (A_probe : StarSubalgebra ℂ (Matrix (Fin 2) (Fin 2) ℂ)) :
-    (CareKeepsFloorsOnlyEnablingSurvivesExit witnessLoveFieldParams ∧
+    (CareKeepsFloorsOnlyEnablingSurvivesExit witnessNonPossessiveSupportParams ∧
       (∀ period give : Nat, 0 < period → ¬ (period * 2 ≤ give ∧ give ≤ period * 1)) ∧
       (strictNonDrainGate 4 2 5 2 2 0 = false ∧
        careFieldGate 4 2 5 2 2 2 0 true = true ∧
@@ -94,7 +94,7 @@ theorem love_field_cross_layer_periodic_table
          [plusState] (fun _ _ => 0) pauliZ [plusState] 1)
        (projMeasTotalBurden A_probe pauliZProj pauliZProj_isOrthoProjFamily (fun b => b)
          [plusState] (fun _ _ => 0) pauliX [plusState] 1)) ∧
-    ¬ (∀ lp : LoveFieldWitnessParams,
+    ¬ (∀ lp : NonPossessiveSupportWitnessParams,
         CareKeepsFloorsOnlyEnablingSurvivesExit lp → ∀ sig : Unit → Nat → Unit → Prop, Unrestricted sig) := by
   have hInh := careKeepsFloorsOnlyEnablingSurvivesExit_witness
   have hSoloWall := (solo_carer_deficit_impossibility_and_coalition_rescue
@@ -113,7 +113,7 @@ theorem love_field_cross_layer_periodic_table
       match refined_macro_kernel_certifies_viability.2.2.1 M α hα with
       | ⟨u, hu, _⟩ => ⟨u, hu⟩
   have hL3 := (incompatible_probe_raises_l3_burden A_probe (fun b => b) [plusState] (fun _ _ => 0) [plusState] (.head _) 1).2.2.2.2.2 (by decide)
-  have hFw := (loveField_evaluative_firewall () () (fun _ _ => False)
+  have hFw := (nonPossessiveSupport_evaluative_firewall () () (fun _ _ => False)
     ⟨(), (), fun h => h⟩ 0 1 1).2.1
   exact ⟨⟨hInh, hSoloWall, hStrictExcl, hGateVuln, hGatePred⟩,
     ⟨hAssim.2.1.1, hAssim.2.2.1.1, hAssim.2.2.2.2.1⟩,

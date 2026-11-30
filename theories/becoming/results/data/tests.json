@@ -1147,13 +1147,13 @@
       "id": "LFL",
       "name": "Love-field coupling regimes replayed from their Lean witnesses",
       "thesis": "",
-      "folder": "experiments/love-field-lab/RESULTS.md",
+      "folder": "experiments/non-possessive-support-lab/RESULTS.md",
       "frozen": "",
       "run": "2026-11-28",
       "outcome": "no-prediction",
       "quote": "so it is not a pre-registered or held-out test and no outcome below is a prediction that could have failed.",
-      "quote_path": "experiments/love-field-lab/RESULTS.md",
-      "gloss": "A seeded, reproducible Python simulation over 240 seeds (40 per regime) of the LoveField and LoveFieldBridges cases. It landed in the same commit as the proofs, with no freeze file. The verdict column of RESULTS.md is fixed text in the renderer, and the verdicts in latest_summary.json are computed against thresholds that landed with the results. The constructive arms scored 1.000 in LF1 to LF5 (with vulnerable admission of 0.816 in LF5) and 0.825 in LF6. The wall arms scored 0.000, except 0.150 for unreturned outlay in LF6 and a capped admission of 0.449 in LF5's correlated crisis. Every regime draws seeded random events (LF6 is a Moran birth-death process), so these rates are as run and are not stated by the Lean cases. The folder's 'replay of the Lean witnesses', written into it on 29 November with this row, overstates that. A DEFEATED_*_WALL label marks a stated boundary that the run met."
+      "quote_path": "experiments/non-possessive-support-lab/RESULTS.md",
+      "gloss": "A seeded, reproducible Python simulation over 240 seeds (40 per regime) of the NonPossessiveSupport and NonPossessiveSupportWitnesses cases. It landed in the same commit as the proofs, with no freeze file. The verdict column of RESULTS.md is fixed text in the renderer, and the verdicts in latest_summary.json are computed against thresholds that landed with the results. The constructive arms scored 1.000 in LF1 to LF5 (with vulnerable admission of 0.816 in LF5) and 0.825 in LF6. The wall arms scored 0.000, except 0.150 for unreturned outlay in LF6 and a capped admission of 0.449 in LF5's correlated crisis. Every regime draws seeded random events (LF6 is a Moran birth-death process), so these rates are as run and are not stated by the Lean cases. The folder's 'replay of the Lean witnesses', written into it on 29 November with this row, overstates that. A DEFEATED_*_WALL label marks a stated boundary that the run met."
     },
     {
       "id": "CFL",

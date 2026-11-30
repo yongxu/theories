@@ -47,20 +47,20 @@ import check_becoming as core  # noqa: E402
 TARGET = "GenerativeViability"
 CORE_MODULE = "GenerativeViability.Core"
 COGNITIVE_CORE_MODULE = "GenerativeViability.CognitiveFlow"
-LOVE_FIELD_CORE_MODULE = "GenerativeViability.LoveField"
+NON_POSSESSIVE_SUPPORT_MODULE = "GenerativeViability.NonPossessiveSupport"
 L2_MODULE = "GenerativeViability.ContinuousFEPBridge"
 L3_MODULE = "GenerativeViability.DynamicSubalgebraBoundary"
 COGNITIVE_BRIDGE_MODULE = "GenerativeViability.CognitiveBridges"
-LOVE_FIELD_BRIDGE_MODULE = "GenerativeViability.LoveFieldBridges"
-L1_ZERO_AXIOM_MODULES = {CORE_MODULE, COGNITIVE_CORE_MODULE, LOVE_FIELD_CORE_MODULE}
+NON_POSSESSIVE_SUPPORT_WITNESSES_MODULE = "GenerativeViability.NonPossessiveSupportWitnesses"
+L1_ZERO_AXIOM_MODULES = {CORE_MODULE, COGNITIVE_CORE_MODULE, NON_POSSESSIVE_SUPPORT_MODULE}
 PACKAGE_MODULES = [
     CORE_MODULE,
     COGNITIVE_CORE_MODULE,
-    LOVE_FIELD_CORE_MODULE,
+    NON_POSSESSIVE_SUPPORT_MODULE,
     L2_MODULE,
     L3_MODULE,
     COGNITIVE_BRIDGE_MODULE,
-    LOVE_FIELD_BRIDGE_MODULE,
+    NON_POSSESSIVE_SUPPORT_WITNESSES_MODULE,
     TARGET,
 ]
 QUANTUM_MODULES = [
@@ -781,11 +781,11 @@ def main(argv: list[str] | None = None) -> None:
         layer_map = {
             CORE_MODULE: "layer1-core",
             COGNITIVE_CORE_MODULE: "layer1-cognitive-flow",
-            LOVE_FIELD_CORE_MODULE: "layer1-love-field",
+            NON_POSSESSIVE_SUPPORT_MODULE: "layer1-non-possessive-support",
             L2_MODULE: "layer2-fep-bridge",
             L3_MODULE: "layer3-subalgebra-boundary",
             COGNITIVE_BRIDGE_MODULE: "layer2-3-cognitive-bridges",
-            LOVE_FIELD_BRIDGE_MODULE: "layer2-3-love-field-bridges",
+            NON_POSSESSIVE_SUPPORT_WITNESSES_MODULE: "layer2-3-non-possessive-support-witnesses",
             TARGET: "root-reexport",
         }
         env_audit_out = outputs["env_audit"]

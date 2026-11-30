@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Seeded, reproducible simulation of the Love Field cases (`LF1-LF6`).
+"""Seeded, reproducible simulation of the non-possessive support cases (`LF1-LF6`).
 
 AI-written (28 November 2026) on branch `feat/love-field-frontier-20261128`.
 Pure Python stdlib, strictly `-O`-safe (zero bare `assert`s), 240 seeds
 (`8001..8240`, 40 seeds per regime), landed with the proofs, with no freeze file.
-Simulates constructive viability regimes and the boundary regimes of `GenerativeViability.LoveField`
-(`L1`) and `GenerativeViability.LoveFieldBridges` (`L2`/`L3`).
+Simulates constructive viability regimes and the boundary regimes of `GenerativeViability.NonPossessiveSupport`
+(`L1`) and `GenerativeViability.NonPossessiveSupportWitnesses` (`L2`/`L3`).
 """
 from __future__ import annotations
 
@@ -485,7 +485,7 @@ def run_lf5_vulnerability_tolerant_field_gate(seeds: list[int]) -> dict:
 
 
 def run_lf6_selection_pressure_and_stealth_wall(seeds: list[int]) -> dict:
-    """LF6: Unmediated selection vs. gated complementary love field vs. stealth camouflage predator wall."""
+    """LF6: Unmediated selection vs. gated complementary pool vs. stealth camouflage predator wall."""
     T_moran = 200
     T_stealth = 80
     N = 20
@@ -512,7 +512,7 @@ def run_lf6_selection_pressure_and_stealth_wall(seeds: list[int]) -> dict:
         if n_wide >= 10:
             unmed_wide_persist += 1
 
-        # 2. Gated voluntary complementary love field (mediated complementarity return=3 > outlay=1 => wide yield=7 > narrow=5)
+        # 2. Gated voluntary complementary pool (mediated complementarity return=3 > outlay=1 => wide yield=7 > narrow=5)
         n_wide = 10
         for _ in range(T_moran):
             if 0 < n_wide < N:
@@ -566,7 +566,7 @@ def run_lf6_selection_pressure_and_stealth_wall(seeds: list[int]) -> dict:
 
 def run_all() -> dict:
     results = {
-        "suite": "love-field-lab",
+        "suite": "non-possessive-support-lab",
         "version": "1.0.0",
         "total_seeds": 240,
         "seed_range": [8001, 8240],
@@ -585,9 +585,9 @@ def run_all() -> dict:
 def render_results_md(summary: dict) -> str:
     r1, r2, r3, r4, r5, r6 = summary["regimes"]
     lines = [
-        "# Love Field Lab: Seeded Simulations of the Lean Cases (`love-field-lab` v1.0.0)",
+        "# Non-Possessive Support Lab: Seeded Simulations of the Lean Cases (`non-possessive-support-lab` v1.0.0)",
         "",
-        "*A seeded, reproducible simulation of the cases of `GenerativeViability.LoveField` (`L1`, `0` axioms) and `GenerativeViability.LoveFieldBridges` (`L2`/`L3`) over `240` seeds `8001..8240` (`40` per regime, pure Python stdlib, `-O`-safe). It landed in the same commit as those proofs, with no freeze file; the verdict column below is fixed text in the runner and the thresholds in `latest_summary.json` landed with the results, so it is not a pre-registered or held-out test and no outcome below is a prediction that could have failed. Its rates are sampled frequencies of seeded random events (`LF6` is a Moran birth–death process), which the Lean files do not state. A `DEFEATED_*_WALL` label marks the regime built for a boundary of a Lean case.*",
+        "*A seeded, reproducible simulation of the cases of `GenerativeViability.NonPossessiveSupport` (`L1`, `0` axioms) and `GenerativeViability.NonPossessiveSupportWitnesses` (`L2`/`L3`) over `240` seeds `8001..8240` (`40` per regime, pure Python stdlib, `-O`-safe). It landed in the same commit as those proofs, with no freeze file; the verdict column below is fixed text in the runner and the thresholds in `latest_summary.json` landed with the results, so it is not a pre-registered or held-out test and no outcome below is a prediction that could have failed. Its rates are sampled frequencies of seeded random events (`LF6` is a Moran birth–death process), which the Lean files do not state. A `DEFEATED_*_WALL` label marks the regime built for a boundary of a Lean case.*",
         "",
         "## Summary Table (Constructive Regimes & Kept Failure Walls)",
         "",
@@ -608,7 +608,7 @@ def render_results_md(summary: dict) -> str:
         "4. **Coordination overhead wall (`LF3`):** Plural diversity only beats assimilation inside the viability cone where coordination overhead stays below joint complementarity gain.",
         "5. **Scope limit (`not_entails`):** These simulations test dynamical viability of non-possessive coupling architectures; they do not model subjective affection, moral motivation, or derive any ethical obligation.",
         "",
-        "Reproduce: `python3 -B -O experiments/love-field-lab/run_love_field_lab.py && python3 -B -O -m unittest experiments/love-field-lab/test_love_field_lab.py`.",
+        "Reproduce: `python3 -B -O experiments/non-possessive-support-lab/run_non_possessive_support_lab.py && python3 -B -O -m unittest experiments/non-possessive-support-lab/test_non_possessive_support_lab.py`.",
         "",
     ]
     return "\n".join(lines)
