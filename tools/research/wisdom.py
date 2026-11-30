@@ -646,9 +646,9 @@ CREATE TABLE wisdom_rendering (saying TEXT NOT NULL, lang TEXT, text TEXT, trans
 CREATE TABLE wisdom_derivation (saying TEXT NOT NULL, from_saying TEXT, from_work TEXT, kind TEXT NOT NULL CHECK (kind IN ({kinds})));
 CREATE TABLE wisdom_link (saying TEXT NOT NULL, wisdom TEXT, pass TEXT NOT NULL, is_record INTEGER NOT NULL,
   relation TEXT NOT NULL CHECK (relation IN ({relations})), part TEXT, note TEXT, read_by TEXT, checked INTEGER,
-  second TEXT, second_relation TEXT, second_reason TEXT, origin TEXT NOT NULL,
+  second TEXT, second_relation TEXT, second_reason TEXT, origin TEXT NOT NULL, link_id INTEGER NOT NULL,
   CHECK (wisdom IS NOT NULL OR relation = 'no-counterpart'));
-CREATE TABLE wisdom_link_case (saying TEXT NOT NULL, wisdom TEXT NOT NULL, pass TEXT NOT NULL, record TEXT NOT NULL);
+CREATE TABLE wisdom_link_case (saying TEXT NOT NULL, wisdom TEXT NOT NULL, pass TEXT NOT NULL, record TEXT NOT NULL, link_id INTEGER NOT NULL);
 CREATE TABLE wisdom_term (id TEXT PRIMARY KEY, pass TEXT, word TEXT NOT NULL, lang TEXT NOT NULL, script TEXT, system TEXT NOT NULL,
   sense_en TEXT, sense_zh TEXT, origin TEXT NOT NULL);
 CREATE TABLE wisdom_term_notion (term TEXT NOT NULL, notion TEXT NOT NULL, relation TEXT NOT NULL CHECK (relation IN ({nrel})));
@@ -672,13 +672,20 @@ CREATE VIEW wisdom_gaps AS
   UNION ALL SELECT 'withheld-' || withheld, id, lang, system, work FROM wisdom_saying WHERE withheld IS NOT NULL;
 CREATE VIEW wisdom_word_senses AS
   SELECT word, COUNT(*) AS terms, GROUP_CONCAT(lang || ':' || system, ' | ') AS systems FROM wisdom_term GROUP BY word HAVING COUNT(*) > 1;
-CREATE VIEW wisdom_contrary AS
-  SELECT l.wisdom AS law, l.wisdom AS read_as, l.saying, l.pass, l.part, l.note, l.second, l.second_relation FROM wisdom_link l
-   WHERE l.relation = 'contrary-reading' AND l.is_record = 1
+CREATE VIEW wisdom_law_link AS
+  SELECT l.wisdom AS law, NULL AS via, l.link_id, l.saying, l.pass, l.relation, l.part, l.note, l.read_by, l.second,
+         l.second_relation, l.second_reason FROM wisdom_link l WHERE l.is_record = 1
   UNION ALL
-  SELECT c.record, l.wisdom, l.saying, l.pass, l.part, l.note, l.second, l.second_relation FROM wisdom_link l
-   JOIN wisdom_link_case c ON c.saying = l.saying AND c.wisdom = l.wisdom AND c.pass = l.pass
-   WHERE l.relation = 'contrary-reading' AND l.is_record = 0;
+  SELECT c.record, l.wisdom, l.link_id, l.saying, l.pass, l.relation, l.part, l.note, l.read_by, l.second,
+         l.second_relation, l.second_reason FROM wisdom_link l JOIN wisdom_link_case c ON c.link_id = l.link_id
+   WHERE l.is_record = 0;
+CREATE VIEW wisdom_law_reach AS
+  SELECT ll.law, COUNT(DISTINCT s.lang) AS languages, COUNT(DISTINCT s.system) AS systems,
+         COUNT(DISTINCT s.line_id) AS lines, COUNT(DISTINCT s.id) AS sayings, COUNT(*) AS links
+  FROM wisdom_law_link ll JOIN wisdom_saying s ON s.id = ll.saying GROUP BY ll.law;
+CREATE VIEW wisdom_contrary AS
+  SELECT law, COALESCE(via, law) AS read_as, saying, pass, part, note, second, second_relation FROM wisdom_law_link
+   WHERE relation = 'contrary-reading';
 """
 
 
@@ -718,6 +725,7 @@ def index_tables(conn, rows_by, reg, recs, checks=None):
                                      nrel=_q(reg['notion_relations'])))
     checks = second_reads() if checks is None else checks
     langs = set()
+    link_id = 0
     said, derivs = [], []
     for folder, rows in rows_by.items():
         pid = pass_id(folder)
@@ -761,14 +769,15 @@ def index_tables(conn, rows_by, reg, recs, checks=None):
             w = d.get('wisdom')
             for x in ([w] if isinstance(w, str) or w is None else w):
                 v = checks.get((d.get('saying'), x)) or {}
-                conn.execute('INSERT INTO wisdom_link VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                link_id += 1
+                conn.execute('INSERT INTO wisdom_link VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                              (d.get('saying'), x, pid, int(x in recs) if x else 0, d.get('relation'), d.get('part'), d.get('note'),
                               d.get('read_by'), int(bool(d.get('checked'))), v.get('verdict'), v.get('relation'), v.get('reason'),
-                              os.path.relpath(where, ROOT)))
-            if isinstance(w, str) and isinstance(d.get('cases'), list):
-                for c in d['cases']:
-                    if isinstance(c, str):
-                        conn.execute('INSERT INTO wisdom_link_case VALUES (?,?,?,?)', (d.get('saying'), w, pid, c))
+                              os.path.relpath(where, ROOT), link_id))
+                if isinstance(x, str) and isinstance(d.get('cases'), list):
+                    for c in d['cases']:
+                        if isinstance(c, str):
+                            conn.execute('INSERT INTO wisdom_link_case VALUES (?,?,?,?,?)', (d.get('saying'), x, pid, c, link_id))
         for where, d in rows['terms']:
             if not isinstance(d, dict) or not isinstance(d.get('id'), str):
                 continue
@@ -845,9 +854,9 @@ def page(conn, wisdom, record):
     """One wisdom's page: the law first, then its sayings by language and, within a language, by system."""
     t = record.get('title') or {}
     st = record.get('statement') or {}
-    reach = conn.execute('SELECT languages, systems, lines, sayings, links FROM wisdom_reach WHERE wisdom = ?', (wisdom,)).fetchone()
-    rel = dict(conn.execute('SELECT relation, COUNT(*) FROM wisdom_link WHERE wisdom = ? GROUP BY relation', (wisdom,)).fetchall())
-    second = dict(conn.execute("SELECT COALESCE(second, 'unread'), COUNT(*) FROM wisdom_link WHERE wisdom = ? GROUP BY 1", (wisdom,)).fetchall())
+    reach = conn.execute('SELECT languages, systems, lines, sayings, links FROM wisdom_law_reach WHERE law = ?', (wisdom,)).fetchone()
+    rel = dict(conn.execute('SELECT relation, COUNT(*) FROM wisdom_law_link WHERE law = ? GROUP BY relation', (wisdom,)).fetchall())
+    second = dict(conn.execute("SELECT COALESCE(second, 'unread'), COUNT(*) FROM wisdom_law_link WHERE law = ? GROUP BY 1", (wisdom,)).fetchall())
     out = [GENERATED, '', f"# {t.get('en', wisdom)}", '']
     if t.get('zh'):
         out += [t['zh'], '']
@@ -865,8 +874,8 @@ def page(conn, wisdom, record):
     names = dict(conn.execute('SELECT code, name FROM wisdom_lang').fetchall())
     for title, group in (('Where the sayings meet it', MEET), ('Where they diverge from it or read it contrary', PART)):
         q = ('SELECT s.id, s.text, s.lang, s.script, s.system, s.work, s.locator, s.period, s.basis, s.withheld, s.edition, s.decoder, '
-             's.match, l.relation, l.part, l.note, l.read_by, l.second, l.second_relation, l.second_reason, s.line_id '
-             f'FROM wisdom_link l JOIN wisdom_saying s ON s.id = l.saying WHERE l.wisdom = ? AND l.relation IN ({_q(group)}) '
+             's.match, l.relation, l.part, l.note, l.read_by, l.second, l.second_relation, l.second_reason, s.line_id, l.via '
+             f'FROM wisdom_law_link l JOIN wisdom_saying s ON s.id = l.saying WHERE l.law = ? AND l.relation IN ({_q(group)}) '
              'ORDER BY s.lang, s.system, s.work, s.id')
         rows = conn.execute(q, (wisdom,)).fetchall()
         if not rows:
@@ -883,7 +892,7 @@ def page(conn, wisdom, record):
             for sysp in sorted(by_sys):
                 out += [f'#### {sysp}', '']
                 for (sid, text, lg, script, _, work, loc, period, basis, withheld, edition, dec, match, relation, part, note,
-                     read_by, sec, sec_rel, sec_reason, line) in by_sys[sysp]:
+                     read_by, sec, sec_rel, sec_reason, line, via) in by_sys[sysp]:
                     where = ', '.join(x for x in (work, loc, period) if x)
                     if text:
                         held = 'stored, verbatim' + (f' through `{dec}` at `{match or "exact"}`' if dec else '') if basis == 'stored' else basis
@@ -899,7 +908,8 @@ def page(conn, wisdom, record):
                         if rt:
                             out.append(f'  - rendering ({rl}{", " + tr if tr else ""}): {_span(rt, rl or "und", None)}')
                     said_of = ' — '.join(x.strip().rstrip('.') + '.' for x in (part, note) if x and x.strip())
-                    out.append(f"  - **{relation}**" + (f': {said_of}' if said_of else '') + (f' (read by {read_by})' if read_by else ''))
+                    out.append(f"  - **{relation}**" + (f' (read under the wisdom `{via}`, of which this law is a case)' if via else '')
+                               + (f': {said_of}' if said_of else '') + (f' (read by {read_by})' if read_by else ''))
                     out.append(f"  - {_second({'second': sec, 'second_relation': sec_rel, 'second_reason': sec_reason}, relation)}")
                 out.append('')
     return '\n'.join(out).rstrip() + '\n'
@@ -945,8 +955,8 @@ def write_pages(out_dir, conn, root=ROOT):
     """Write one page per wisdom that is a result record and has at least one link, the page of contrary readings,
     and a list of them."""
     os.makedirs(out_dir, exist_ok=True)
-    rows = conn.execute('SELECT r.wisdom, r.lines, r.languages, r.systems, r.links FROM wisdom_reach r WHERE r.wisdom IN '
-                        '(SELECT wisdom FROM wisdom_link WHERE is_record = 1) ORDER BY r.lines DESC, r.languages DESC, r.wisdom').fetchall()
+    rows = conn.execute('SELECT r.law, r.lines, r.languages, r.systems, r.links FROM wisdom_law_reach r '
+                        'ORDER BY r.lines DESC, r.languages DESC, r.law').fetchall()
     listing = [GENERATED, '', '# Wisdoms with their sayings', '',
                'One page per law that sayings in some language and system of thought bear on, most independent lines first. '
                'Sayings held as wisdom that a law reads against, across all laws, are on [one page](contrary.md).', '',
@@ -960,6 +970,10 @@ def write_pages(out_dir, conn, root=ROOT):
         listing.append(f"| [{(rec.get('title') or {}).get('en', wisdom)}]({wisdom}.md) | {lines} | {langs} | {systems} | {links} |")
     with open(os.path.join(out_dir, 'README.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(listing) + '\n')
+    written = {w + '.md' for w, *_ in rows} | {'README.md', 'contrary.md'}
+    for f in os.listdir(out_dir):                     # the folder is the writer's: a page no law reaches now goes
+        if f.endswith('.md') and f not in written:
+            os.remove(os.path.join(out_dir, f))
     return len(rows)
 
 

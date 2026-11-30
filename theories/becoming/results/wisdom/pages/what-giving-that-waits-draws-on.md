@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 2 | 3 | 0 | 4 | 0 | 0 | 0 of 4 |
+| 5 | 5 | 3 | 4 | 0 | 4 | 1 | 0 | 0 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -46,3 +46,14 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, G. U. Pope (1886)): <span lang="eng">They nothing ask from others, but to askers give,</span>
   - **scope**: Cultivators provide for those who ask. — The text identifies who gives. The map illustrates a gift that supports the recipient while sustaining the giver. (read by WT-indian (Codex astra ultra))
   - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### English (`eng`)
+
+#### african/ju-hoansi
+
+- *the original is withheld (copyright)*  
+  Polly Wiessner, Connecting the Connected, Opening discussion, pp. 1–2, Ju/’hoansi gift partnerships and access to places to stay under local shortages., late 20th–early 21st century; manuscript undated; withheld (copyright), SFI-hosted English manuscript, fieldwork discussed in opening pages; saying `s-african-wiessner-hxaro`, independent line 698
+  - **divergence** (read under the wisdom `w-ruin-and-time`, of which this law is a case): Wiessner describes regional access through delayed gifts and visits. — A distant partner can buffer local losses only when help remains available. Re-read under the defined relations (registry at 2fabada680): With the text absent, Wiessner's Connecting the Connected, pp. 1–2, describes gift partnerships that give access to other places during shortages, an arrangement that supplies fresh help beyond spending a reserve or varying a stake. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The cited gift partnerships provide access to support elsewhere during local shortages and add visits and continuing social ties as the means of gaining it; case changed from mean-and-typical-growth-on-a-course, reserve-defers-ending to what-giving-that-waits-draws-on. Round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), taken: divergence → scope. Its reason: Read from the locator's summary and the known account (the text is withheld), hxaro partnerships give access to partners' places under local shortage, a case of a gift bringing support beyond its cost through need asymmetry across places or renewal from outside, without the law's bounds on the slack and inflow. Version 4 re-read: step 3, scope → divergence. Balanced gifts can support a receiver from the giver's slack or an outside inflow. In Wiessner's account delayed gifts signal a living partnership, and that commitment gives visitors access to another place in a shortage. The material balance does not establish that social mechanism. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); round-3 blind reader r-ws-second-reader-round-3-2026-11-30; v4 re-read r-wd-v4-2026-11-30)
+  - second reader reads it as **scope** (disagree): Read from the locator's summary and the known account (the text is withheld), hxaro partnerships give access to partners' places under local shortage, a case of a gift bringing support beyond its cost through need asymmetry across places or renewal from outside, without the law's bounds on the slack and inflow.

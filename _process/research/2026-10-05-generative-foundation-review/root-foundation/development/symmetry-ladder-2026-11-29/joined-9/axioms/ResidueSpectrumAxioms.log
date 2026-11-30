@@ -1,0 +1,44 @@
+'SymmetryLadderResidueSpectrum.CompEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.OntoCycles' does not depend on any axioms
+'SymmetryLadderResidueSpectrum.returns_iff_mem_periodicPts' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderResidueSpectrum.ontoCycles_of_scale' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderResidueSpectrum.exists_ontoCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.eigen_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.exists_cycle_of_compEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.cycleReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.cycleReading_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.cycleReading_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.cycleReading_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.compEigen_of_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.compEigen_iff_of_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.compEigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.period_iff_spectral_exponent_of_onto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderResidueSpectrum.period_iff_spectral_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.periodOf_core_iff_returns' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderResidueSpectrum.residue_order_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.comp_eigen_pow_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.residue_order_least_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.finite_residue_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.mem_spectrum_adjointLin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.classicalChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_iterate_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_eigenvector_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_eigen_peripheral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_spectrum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.residue_order_peripheral_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderResidueSpectrum.residue_order_least_peripheral_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_peripheral_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_peripheral_least_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SymmetryLadderResidueSpectrum.classical_decaying_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

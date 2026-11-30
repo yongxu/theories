@@ -245,6 +245,20 @@ What the reads changed. The first found the main claim established and the head'
 
 Not shown: what conservation's equation does fix in worlds with exchange; a class on which a reading up to a unit exists; that a comparison of two takes, added to the selection, would give one. The payload is the branch `claude/ux-unread-under-exchange-20261130` at `b3be6d00a9`; its registration and the home's sentences are owed and listed there, and nothing of it is on main but the row.
 
+## "Yes, register it"
+
+To the fork's question "Should I do the registration and home edits on the branch now?" Ren answered:
+
+> Yes, register it
+
+and, when the fork reported the branch committed and two steps on main waiting on another row's landing:
+
+> continue, and finish elegantly
+
+What the fork did (AI-written; in a worktree on the payload branch, nothing on main but the row and this filing). It folded the proof into the existing module, as rule 4 asks: `Becoming.UnreadStandings` gains one pair law, `World.not_read_up_to_unit_of_pair`, and both `World.standing_not_read_up_to_unit`, its statement unchanged, and the new leaf's main theorem are calls of it. It registered the leaf in the package's lists, corrected the existing module's sentences that said a reading on worlds with exchange was not ruled out, and wrote drafts of the record amendment and of the sentences for chapters 01 and 08, since a record is bound only after the batch's core run. A third independent reader (Opus, read-only) read the fold, the registration and the drafts; its findings were taken, among them one the first two readers had missed: dissipation, like three other premises, holds in these two worlds only because nothing is given. The first session, whose row AM added the neighbouring paragraphs of 01 §8.6, took the reader's words for its sentence pointing to the scale-type theorem and left that edit to this row's batch.
+
+Checked: the three touched modules built from the worktree with no axioms; four focused tests, each alone, 50 tests in all. No gate, full suite or render was run. A whole-package check ran once by mistake (the checker takes no `--help`), passed, and its receipt was discarded. The payload is `claude/ux-unread-under-exchange-20261130` at `d66319fdd1`, handed to the integrator for the next train.
+
 ## Where the checks are
 
 The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11), `Counted.lean` (16) and `RootJoins.lean` (5), each with its own build log, and the count in `edge-count/`, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. `UnitsCensus.lean` (9), with its build log, is there too and has no owner. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
