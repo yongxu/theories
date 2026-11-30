@@ -156,6 +156,6 @@ the train: receipt, hashes, the full declaration list in references, proof_bindi
  ],
  "proof_bindings": "<INSTALLER: in the shape of where-a-run-turns.json, source LeftOfRenewal.lean, sha256_pointer /source_sha256/Becoming.LeftOfRenewal>",
  "history": [
-  {"en": "30 November 2026: added (board item SA, claimed at Ren's word; row WD, owner of Reversal and RunTurns, agreed and asked for the climbing wall). Round 1 told the order reversal as derived; an independent reader found it the step's form restated, and round 2 pushed the strict law to its end, stated the order-reversing facts for any step, and built the conserving wall; round 3 retired the carried-memory wall and corrected the telling.", "zh": "2026年11月30日：新增（看板条目 SA，依 Ren 之言认领；Reversal 与 RunTurns 之主 WD 行同意，并请求攀升之壁）。第一轮把反序说成推出；一位独立读者认为那只是步之形式的重述，第二轮把严格之律推到底、对任何步陈述反序之事实，并建守恒之壁；第三轮退去携带记忆之壁并改正叙述。"}
+  {"en": "30 November 2026: added (board item SA, claimed at Ren's word; row WD, owner of Reversal and a user of RunTurns (closed row CY's module), agreed and asked for the climbing wall). Round 1 told the order reversal as derived; an independent reader found it the step's form restated, and round 2 pushed the strict law to its end, stated the order-reversing facts for any step, and built the conserving wall; round 3 retired the carried-memory wall and corrected the telling.", "zh": "2026年11月30日：新增（看板条目 SA，依 Ren 之言认领；Reversal 之主、RunTurns（已结 CY 行的模块）的使用者 WD 行同意，并请求攀升之壁）。第一轮把反序说成推出；一位独立读者认为那只是步之形式的重述，第二轮把严格之律推到底、对任何步陈述反序之事实，并建守恒之壁；第三轮退去携带记忆之壁并改正叙述。"}
  ]
 }

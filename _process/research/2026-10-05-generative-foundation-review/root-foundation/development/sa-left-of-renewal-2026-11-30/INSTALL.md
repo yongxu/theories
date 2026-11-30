@@ -1,6 +1,6 @@
 # Row SA: what the train does with this payload
 
-*AI-written, 30 November 2026. Payload branch `claude/sa-left-of-renewal-20261130`, cut from main at `7b979865b0`. Row SA claimed on main at Ren's word; row WD, owner of `Reversal` and `RunTurns`, agreed and asked for the climbing wall.*
+*AI-written, 30 November 2026. Payload branch `claude/sa-left-of-renewal-20261130`, cut from main at `7b979865b0`. Row SA claimed on main at Ren's word; row WD, owner of `Reversal` and a user of `RunTurns` (closed row CY's module), agreed and asked for the climbing wall.*
 
 ## What the row proves
 
@@ -29,4 +29,4 @@ Where the next level is what the level's demand leaves of its renewal (`R x - d 
 4. **The record:** write `theories/becoming/results/records/what-demand-leaves-of-renewal.json` from `RECORD-draft.txt`, filling `<INSTALLER>` (receipt, sha256s, the full declaration list of the leaf, proof binding in the shape of `where-a-run-turns.json`, `reviewed_at_utc`), after a second reader has read the Chinese fields.
 5. **The home:** apply `HOME-draft.txt` to `theories/becoming/chapters/02-MAP.md` (the old text occurs once).
 6. **Render, then the gate.** Someone other than this row's author reads the gate's `restated` list.
-7. **After landing:** the declaration names go to row WD for its store links (the climbing wall for the contrary readings of 物極必反 and 否极泰来, with the citation limits in the record's correspondence); the coordinator's proposal to move `fixed_unique_of_reverses`, `straddles_of_reverses`, `swaps` and `rests_or_alternates_of_reverses` into `RunTurns` goes to its owner.
+7. **After landing:** the declaration names go to row WD for its store links (the climbing wall for the contrary readings of 物極必反 and 否极泰来, with the citation limits in the record's correspondence); the coordinator's proposal to move `fixed_unique_of_reverses`, `straddles_of_reverses`, `swaps` and `rests_or_alternates_of_reverses` into `RunTurns`, a closed row's module (row CY's), is to be claimed on the board as a payload of its own; row WD, which uses it, has no objection.
