@@ -169,7 +169,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Pure core, Init-only: the joint scratch build of row MP's modules over the core reports no unclean module and an empty axiom list for ShortDescriptions (64 theorems, 78 declarations). A call lister run on the lane's bytes before the join shows the stock laws each proof calls; the join removed one restating theorem and changed no remaining proof. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the source at landing. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "Pure core, Init-only: the joint scratch build of row MP's modules over the core reports no unclean module and an empty axiom list for ShortDescriptions (64 theorems, 78 declarations). A call lister run on the lane's bytes before the join shows the stock laws each proof calls; the join removed one restating theorem and changed no remaining proof. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the source at landing."
   },
   "next_delta": {
     "en": "State Identity's pairing and forcing laws for two types, so that the exact law for things of any type calls them; then the Occam bounds for the rules describable below k bits, by halving and by surviving draws, once those laws are in the core."

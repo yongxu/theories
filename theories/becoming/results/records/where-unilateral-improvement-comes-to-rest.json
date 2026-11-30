@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
   "statement": {
-    "en": "In a game given by each member's own moves and its own order, a better-response rule rests exactly at equilibria; a quantity at most B rising at each improving step brings a course to one within B less its first value; on listed profiles with improvement decided by a Boolean test, a potential exists exactly where no improvement cycle does."
+    "en": "With unilateral moves and each member's own order, a better-response rule rests exactly at equilibria; a quantity at most B rising at each improving step brings a course to one within B minus its first value; on listed, Boolean-decided games a potential exists exactly where no improvement cycle is."
   },
   "claim": {
     "en": "Let members move alone between profiles, each by its own moves and in its own order. A profile is an equilibrium where no member can move alone to a profile better for it; a better-response rule stays or moves to such an improvement and moves wherever one exists. The rule is still exactly at equilibria. Where a natural-number quantity rises at every improving step of the better-response course from p and is at most B along it, the course is at an equilibrium by some step at most B less its value at p and stays there. On a list x :: rest of every profile with no improvement cycle, every such course is at an equilibrium at step rest.length; with no rule, an equilibrium exists where improvement is weakly decided; with improvement decided by a Boolean test, a generalized ordinal potential exists exactly where there is no improvement cycle. Existence for every finite acyclic game is exactly weak excluded middle, and under a bounded potential over Nat-enumerated profiles exactly LPO. Every two-by-two game with natural-number payoffs has a pure Nash equilibrium or a fully mixed one on weights of fixed totals."
@@ -206,7 +206,7 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "The payload's scratch build from the worktree, after the folds (payload-scratch-build.json) audits Becoming.Equilibria at the referenced bytes, 103 theorems and 143 declarations, and Becoming.Unilateral, 1 theorem and 5 declarations, every axiom report empty, no warnings. A lister run on the lane's last bytes before the join, which differ by one helper replaced and two docstrings, lists the stock declarations each proof term calls. Two independent reads, each followed by a fix round; a confirming read found nothing unhandled. The core run and the full suite are the batch's. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "The payload's scratch build from the worktree, after the folds (payload-scratch-build.json) audits Becoming.Equilibria at the referenced bytes, 103 theorems and 143 declarations, and Becoming.Unilateral, 1 theorem and 5 declarations, every axiom report empty, no warnings. A lister run on the lane's last bytes before the join, which differ by one helper replaced and two docstrings, lists the stock declarations each proof term calls. Two independent reads, each followed by a fix round; a confirming read found nothing unhandled. The core run and the full suite are the batch's."
   },
   "next_delta": {
     "en": "Mixed existence for two choosers with more than two acts each, on weights of one total; exact potentials as the case of the grid circulation law; a potential under weak decidedness alone; Training's local-search rest proved as the one-member case."
@@ -531,6 +531,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/equilibria/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
     }
   ],
   "text_versions": []

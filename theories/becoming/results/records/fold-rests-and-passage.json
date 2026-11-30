@@ -105,7 +105,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "A single-file compile under Lean 4.30.0-rc2 with the pinned Mathlib, through the queue, exits 0 with no messages, and axiom prints on a scratch copy show only propext, Classical.choice and Quot.sound for each of the 15 theorems. Two reads by models that did not write it read the file in full; the convergence laws were added after the second, and a confirming read found nothing unhandled. The warning package's build and receipt are bound at landing. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "A single-file compile under Lean 4.30.0-rc2 with the pinned Mathlib, through the queue, exits 0 with no messages, and axiom prints on a scratch copy show only propext, Classical.choice and Quot.sound for each of the 15 theorems. Two reads by models that did not write it read the file in full; the convergence laws were added after the second, and a confirming read found nothing unhandled. The warning package's build and receipt are bound at landing. Bound at landing to the package receipt `20261130T074538.974100Z`."
   },
   "next_delta": {
     "en": "A basin of √m beyond the explicit radius, a bound on the linearization's error near the fold that carries the stationary statistics to the nonlinear runs, and the passage under a margin that moves."
@@ -167,13 +167,21 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/fold-bifurcation-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "abdc84ab82bb36bbe99a69be8890c0604905118474bca0d203b9e792ade0ebd4",
       "declarations": []
     }
   ],
-  "proof_bindings": [],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/fold-bifurcation-verification.json",
+      "sha256_pointer": "/source_sha256/FoldBifurcation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
   "history": [
     {
       "en": "30 November 2026. Row MP's bifurcation lane, among the gaps Ren asked to add (“let's add them all”), built this Mathlib-side module beside the core Hysteresis module, importing the landed SlowingDown. Two reads by models that did not write it read it in full; the second read's finding that convergence stopped short at one-step facts was pushed to its end (fold_node_step_bound, fold_node_attracts), and a confirming read found nothing unhandled in it."

@@ -668,7 +668,7 @@
         "Becoming.OpenComposition.hide_silent_warn_forces_zero",
         "Becoming.OpenComposition.InterfaceContract.hide"
       ],
-      "sha256": "97c9a567b2db8092a13513cc42604a9755cfc4680e3fd16dba9036baa5399a71"
+      "sha256": "61fe6601b3c944e7451cf489e8a1c7d1349a278f0c511dfc6dc1ffd0534392cf"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/kj-six-joins-2026-11-29/NOTE.md",
@@ -678,7 +678,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "bf1ceeb12930469d532067856f5a56f47659c5e1af5789397e9c754152b39430",
+      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
       "declarations": []
     },
     {

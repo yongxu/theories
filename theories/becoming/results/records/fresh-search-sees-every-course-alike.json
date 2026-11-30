@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
   "statement": {
-    "en": "Over the 2ⁿ fair independent Boolean tables on n listed keys, a deterministic search sees each course of m ≤ n values on exactly 2ⁿ⁻ᵐ tables exactly where it asks an unasked listed key at the history of every course shorter than n; every natural-number score of its first m values then sums alike for all such searches."
+    "en": "Over the 2ⁿ fair Boolean tables on n listed keys, a deterministic search sees each course of m ≤ n values on exactly 2ⁿ⁻ᵐ tables exactly where it asks an unasked listed key at every course's history shorter than n; every natural-number score of its first m values sums alike for all such searches."
   },
   "laws": [
     {
@@ -279,6 +279,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/nofreesearch/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
     }
   ],
   "text_versions": []

@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
   "statement": {
-    "en": "Where finitely many contexts each require a sum of additive contributions, a context-free reading exists exactly where no readings of the contexts annihilate every claim's contributions but not the required totals: functionals over a field, the contributions linear maps of vector spaces over it; maps into the integers mod p for groups of prime exponent p."
+    "en": "Where finitely many contexts each require a sum of additive contributions, a context-free reading exists exactly where no readings of the contexts annihilate every claim's contributions but not the totals: functionals over a field, contributions linear; maps into ℤ/p for groups of prime exponent p."
   },
   "laws": [
     {
@@ -76,7 +76,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "A single-file compile under Lean 4.30.0-rc2 with the pinned Mathlib, through the queue, exits 0 with no messages; axiom prints show only propext, Classical.choice and Quot.sound for six of its eight theorems, the two definitional evaluations not printed. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the package's build and receipt are bound at landing. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "A single-file compile under Lean 4.30.0-rc2 with the pinned Mathlib, through the queue, exits 0 with no messages; axiom prints show only propext, Classical.choice and Quot.sound for six of its eight theorems, the two definitional evaluations not printed. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the package's build and receipt are bound at landing. Bound at landing to the package receipt `20261130T074553.027203Z`."
   },
   "next_delta": {
     "en": "State completeness with characters into ℚ/ℤ once CharacterModule builds at the pin, and bridge the core's listed linear systems to these finite sums."
@@ -131,13 +131,21 @@
       "sha256": "c652ba6ff224ecbb687e3b6a3ba6db70b43c55b7eadf005061ed2c1540163974"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/dual-gluing-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "80ef3a190a7e7703bba45883c1a6db65e6339e6ef61d2f433c563e8d010272cc",
       "declarations": []
     }
   ],
-  "proof_bindings": [],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/DualGluing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/consequence-duality/dual-gluing-verification.json",
+      "sha256_pointer": "/source_sha256/DualGluing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
   "history": [
     {
       "en": "30 November 2026, row MP, lane sheaf: added beside the core modules of gluing-over-any-amounts. The frozen target, completeness through characters into ℚ/ℤ, could not be built at the pin, whose CharacterModule oleans are absent; the field form was built in its place, then the groups of prime exponent with one fixed witness group. A second reader found the every-abelian-group form to be the cokernel's universal property, and it is told as that restatement."
@@ -147,6 +155,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/sheaf/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
     }
   ],
   "text_versions": []

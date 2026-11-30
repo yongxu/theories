@@ -394,7 +394,7 @@
         "ConcernEmergence.concernKeptNonSealingEntitiesGrow_towerStep",
         "ConcernEmergence.concernEmergence_evaluative_firewall"
       ],
-      "sha256": "0fb213c1577efe1fedbb3a272ae915e1a1121522e3d6b56cd74c477795970838"
+      "sha256": "a689c0e065626b1d3bd826bd53fae05231af1ba93b0a6700b0b1f883eb015d3c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean",
@@ -421,7 +421,7 @@
         "ConcernEmergence.ScaleConcern.outcome_lifts_agree_on_singletons",
         "ConcernEmergence.ScaleConcern.mixed_high_separates_outcome_lifts"
       ],
-      "sha256": "e60e290ba59cf38aa9e52e5a34cc9faa482bc53d84a15e8b1397ad9be24b611a"
+      "sha256": "66c37faf92f8505c33e827724d7d42b23d2652ab70bb329deda8712d47a421df"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean",
@@ -472,7 +472,7 @@
         "ConcernEmergence.QuantumConcern.l3_entangled_relational_concern_wall",
         "ConcernEmergence.QuantumConcern.l3_concern_commutative_recovers_classical"
       ],
-      "sha256": "857e2ffc56d0d3c15b494bdd72f43fff9cb32e2b2c5a60dfd4873e97b4f46e81"
+      "sha256": "3f8b61afa9986abb1535e7d77e24e1e1745597da2fe8cd776334775066a17b9c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean",
@@ -495,13 +495,13 @@
         "ConcernEmergence.PeriodicTable.w3_merge_ff_ft_breaks_trace",
         "ConcernEmergence.PeriodicTable.w3_tower_unused_mass"
       ],
-      "sha256": "835ebffbc88fdd4ace3f98d5f3bcc10914da3479fa17cd77c4bf2720f80dd27f"
+      "sha256": "44b8fe640714c71534ad438223aaf54111d9abc7538650fb4461a3be7df0d752"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "2f6246c940ed7b9c117576e7285c776890ad507f482f3ad5524a7cfca828dd1d"
+      "sha256": "ddf5ace23a11f5bb6a25d00dfe60526036f0d4d95f0580a1d1df21be417c964d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",

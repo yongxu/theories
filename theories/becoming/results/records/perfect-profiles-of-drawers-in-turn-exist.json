@@ -110,7 +110,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "The joint scratch build of row MP's overlay compiles PerfectInTurn with no unclean module and empty axiom reports for its 29 declarations; the proof-term lister confirms that revised_perfect calls revise_revises and perfect_exists_iff calls revised_perfect. Two independent reads checked the new proofs by hand, among them the inductions of forgets_step and forgets_from_end and the converse of perfect_iff_no_rule_change, and found no lemma restating a stock one. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "The joint scratch build of row MP's overlay compiles PerfectInTurn with no unclean module and empty axiom reports for its 29 declarations; the proof-term lister confirms that revised_perfect calls revise_revises and perfect_exists_iff calls revised_perfect. Two independent reads checked the new proofs by hand, among them the inductions of forgets_step and forgets_from_end and the converse of perfect_iff_no_rule_change, and found no lemma restating a stock one."
   },
   "next_delta": {
     "en": "Bind the integrated core receipt to the checked source. Then existence of perfect profiles for coupled drawers, with this theorem its case at coupling zero, and a periphery bridge from the natural-number one-step equivalence to the discounted one-shot deviation principle."

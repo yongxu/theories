@@ -137,7 +137,7 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Compiled with lake env lean at the pinned toolchain through the lane queue, exit 0 with no output, at the hash bound here: 55 theorems, no sorry, axiom or private, Lean's three standard axioms allowed. Two readers who did not write it read the file before the finishing pass, which added the absolute row-sum norm law and the complex eigenvalue bound with its corollary and lemmas; those six statements await an independent read. The package receipt is bound at landing. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "Compiled with lake env lean at the pinned toolchain through the lane queue, exit 0 with no output, at the hash bound here: 55 theorems, no sorry, axiom or private, Lean's three standard axioms allowed. Two readers who did not write it read the file before the finishing pass, which added the absolute row-sum norm law and the complex eigenvalue bound with its corollary and lemmas; those six statements await an independent read. The package receipt is bound at landing. Bound at landing to the package receipts `20261130T080451.892313Z`, `20261130T074516.722253Z`."
   },
   "next_delta": {
     "en": "Identify this rate with the rate of the matrix in Mathlib's Matrix.linftyOpNormedRing and the primitivity premise with Matrix.IsPrimitive, once those modules are compiled at the pin; then the Perron root's strict dominance over the other eigenvalues of a primitive web."
@@ -258,13 +258,34 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
       "role": "receipt",
-      "sha256": "c1627c0fd53a06677f23c23623d1c39a72c5b4b05e2e5c2001bd3d30d91df4b0",
+      "sha256": "f65ead5e40a9c41fd24097359bd7aa4c6ffaf1daae8335b9ce1017782ffb3f23",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
+      "role": "receipt",
+      "sha256": "7fd2044e0a5b9f55509a0d6fe8aab0977b8636976287aabdaa39bf83794ea693",
       "declarations": []
     }
   ],
-  "proof_bindings": [],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
+      "sha256_pointer": "/source_sha256/Representation.Perron",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
+      "sha256_pointer": "/source_sha256/Representation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
   "history": [
     {
       "en": "30 November 2026, row MP, lane perron, among the gaps of topology, logic, mathematics and philosophy of science Ren asked to add. A scout proposed the statements and froze its tests before any build; a critic amended them; the lane built the Mathlib-side file PerronCertificate.lean, to land in the representation package as Representation.Perron. A first reader's findings were resolved (the lower Collatz-Wielandt bound for any lo and any nonnegative nonzero profile, primitive uniqueness without 0 < k, the witness for nonnegativity), and the bridges to Mathlib's matrix norm and Matrix.IsPrimitive were pushed to landing, their modules not being compiled at the pin. A second reader's new findings were closed by a finishing pass, which proved the complex eigenvalue bound for every real square matrix; a confirming read found nothing unhandled."

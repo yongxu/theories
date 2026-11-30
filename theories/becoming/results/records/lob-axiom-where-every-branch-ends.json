@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
   "statement": {
-    "en": "The box over a relation obeys Löb’s axiom at a point, for every predicate, exactly where the relation is transitive on the triangles from that point and the point ends on every branch; every self-reading looking only at successors has at most one fixed-point value at the point exactly where the point ends on every branch."
+    "en": "The box over a relation obeys Löb’s axiom at a point, for every predicate, exactly where the relation is transitive on the triangles from the point and the point ends on every branch; every self-reading reading only successors has at most one fixed-point value there exactly where the point so ends."
   },
   "laws": [
     {
@@ -156,7 +156,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Pure core, Init-only: the payload’s scratch build from the worktree, after the folds (payload-scratch-build.json), reports no unclean module and empty axiom lists for LobFrame (35 theorems, 44 declarations), ModalAgents (12 theorems, 16 declarations) and GrammarMap, which now holds yan_of_line, and a lister run on the final bytes shows the stock laws each proof calls. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the sources at landing. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "Pure core, Init-only: the payload’s scratch build from the worktree, after the folds (payload-scratch-build.json), reports no unclean module and empty axiom lists for LobFrame (35 theorems, 44 declarations), ModalAgents (12 theorems, 16 declarations) and GrammarMap, which now holds yan_of_line, and a lister run on the final bytes shows the stock laws each proof calls. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the sources at landing."
   },
   "next_delta": {
     "en": "State the converse of ending, from no infinite chain, under its exact premises (finite branching with decided continuation, or bar induction), and give the PrudentBot values as cases of the ranked fixed-point law, toward deciding modalized agents’ values on finite frames."
@@ -349,6 +349,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/lob/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
     }
   ],
   "text_versions": []

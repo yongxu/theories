@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
   "statement": {
-    "en": "Where each context requires a sum of per-claim contributions in commutative amounts, additive readings of contexts totalling each claim's contributions to nothing and the required totals to something else exclude every context-free reading; over a decided field, with each contribution a coefficient times the value, the claims listed once and the contexts listed, these are the only obstruction."
+    "en": "Where contexts require sums of per-claim contributions in commutative amounts, additive readings annihilating every claim's contributions but not the totals exclude every context-free reading; over a decided field, contributions a coefficient times the value, they are the only obstruction."
   },
   "claim": {
     "en": "Let the claims be listed and each context require that the contributions of the claims it counts, one per listed claim at its value and nothing for a claim it does not count, total a required amount in a commutative monoid. A witness is a list of contexts, repetition allowed, each read through an additive map into a commutative monoid, whose readings of every listed claim's contributions total nothing at every value; it contradicts where its readings of the required totals do not total nothing. No reading meets every context of a contradiction, so none lies within every context's possibilities and no world showing what each context counts and respecting them glues; with equality of totals decided, a context-free reading meets at most m − 1 of the m contexts, and every mixture does on average. Over a field with equality of weights and of claims decided, the claims listed without repetition and each contribution a coefficient times the value, for every list of contexts a context-free reading meets each or a weighted selection of them, read through scalings, contradicts; with the contexts listed, no context-free reading exists exactly where such a selection contradicts. Over any commutative amounts, a reading that every context of a witness allows, or reaches from three readings it allows by one exchange, defeats the witness."
@@ -351,7 +351,7 @@
     "decidability"
   ],
   "validation_scope": {
-    "en": "Pure core, Init-only: the payload's scratch build from the worktree, after the folds (payload-scratch-build.json) reports no unclean module and empty axiom lists for LinearGluing (29 theorems), FieldElimination (15) and LinearGluingCases (45), and for Gluing and WorldRepresentation, whose parity and conservation laws keep their statements and are proved as calls of the general law. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the sources at landing. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "Pure core, Init-only: the payload's scratch build from the worktree, after the folds (payload-scratch-build.json) reports no unclean module and empty axiom lists for LinearGluing (29 theorems), FieldElimination (15) and LinearGluingCases (45), and for Gluing and WorldRepresentation, whose parity and conservation laws keep their statements and are proved as calls of the general law. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the sources at landing."
   },
   "next_delta": {
     "en": "Make Gluing's parity laws and the World's conservation these proofs; give completeness in the core for contributions that are linear maps, vector-valued rows; and bridge the core's listed systems to the dual witnesses, making the Klein system an instance of the two-valued completeness."
@@ -704,6 +704,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/sheaf/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
     }
   ],
   "text_versions": []

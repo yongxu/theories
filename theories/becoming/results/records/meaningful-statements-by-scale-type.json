@@ -172,7 +172,7 @@
     "decidability"
   ],
   "validation_scope": {
-    "en": "A focused scratch build of the joint overlay (273 modules) audits this module, 63 theorems in 89 declarations, with an empty axiom report; Init and core modules only. The lister's proof heads show the calls named in the dependencies, among them the kernel's Closed.cannot_entail, ParamIndep.cannot_entail_dep, total_safe_iff_nested and BoundedRankChain.strict_ascent_length_le. An independent AI checker read the file in full and checked the proofs by hand; a confirming pass found nothing unhandled. The core run, the full suite and a person's review are not yet done. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "A focused scratch build of the joint overlay (273 modules) audits this module, 63 theorems in 89 declarations, with an empty axiom report; Init and core modules only. The lister's proof heads show the calls named in the dependencies, among them the kernel's Closed.cannot_entail, ParamIndep.cannot_entail_dep, total_safe_iff_nested and BoundedRankChain.strict_ascent_length_le. An independent AI checker read the file in full and checked the proofs by hand; a confirming pass found nothing unhandled. The core run, the full suite and a person's review are not yet done."
   },
   "next_delta": {
     "en": "Characterize which finite difference data fix an interval scale, and state additive and difference representations under cancellation conditions on the Mathlib side, through a theorem of the alternative."

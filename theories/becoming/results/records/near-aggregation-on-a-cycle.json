@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
   "statement": {
-    "en": "A rule giving a place of a cycle of n places to each pair of its places, symmetric, giving each agreed place itself and near (pairs one step apart in one coordinate, the step from n − 1 to 0 included, have outcomes at most one step apart), exists exactly where 1 ≤ n ≤ 4; near also across both coordinates, exactly where 1 ≤ n ≤ 3."
+    "en": "A symmetric rule giving each pair of places on a cycle of n places a place, giving each agreed place itself and near (a step in one coordinate, n − 1 to 0 included, moves the outcome at most one step), exists exactly where 1 ≤ n ≤ 4; near also across both coordinates, exactly where 1 ≤ n ≤ 3."
   },
   "laws": [
     {
@@ -201,7 +201,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "The joint scratch build of row MP's 30 core modules on main's tree, of these bytes, ends with no unclean module and empty axiom reports for all 146 declarations of the module, 109 of them theorems. The proof-term lister shows the calls the laws name, down to Kernel.FiniteCounting.two_ne_odd. Two independent reads and a confirm checked the statements by hand; an exhaustive enumeration at two to four places found no symmetric, unanimous near rule with both flat conditions. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "The joint scratch build of row MP's 30 core modules on main's tree, of these bytes, ends with no unclean module and empty axiom reports for all 146 declarations of the module, 109 of them theorems. The proof-term lister shows the calls the laws name, down to Kernel.FiniteCounting.two_ne_odd. Two independent reads and a confirm checked the statements by hand; an exhaustive enumeration at two to four places found no symmetric, unanimous near rule with both flat conditions."
   },
   "next_delta": {
     "en": "Bind the integrated core receipt to the checked source. Then the two-player exact-potential criterion as a case of the grid potential law, the rotation and reflection cases of the odd law, and a form for more than two parties."
@@ -360,6 +360,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/chichilnisky/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
     }
   ],
   "text_versions": []

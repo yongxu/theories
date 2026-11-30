@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
   "statement": {
-    "en": "Every finite chain of decisions on finite nonempty menus, wired in perfect sequence, has against each continuation a profile at equilibrium at every history; given a selection of the earlier part, a perfect composite has an equilibrium exactly where the later part has one strategy at equilibrium at every history."
+    "en": "A finite chain of decisions on finite nonempty menus in perfect sequence has against each continuation a profile at equilibrium at every history; with a selection of the earlier part, a perfect composite has an equilibrium exactly where the later part has one strategy at equilibrium at each history."
   },
   "laws": [
     {
@@ -177,7 +177,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "The joint scratch build of row MP's overlay compiles OpenGames and OpenGamesOneShot with no unclean module and empty axiom reports for all 71 declarations. The proof-term lister confirms the calls named on bestOf_best, agree_refutes_closed_cert, exactSummary_iff_fibers and wide_best_iff; two independent reads checked every new proof by hand, and the joined form of pennies_no_pureNash, through lane equilibria's MatchingPennies.no_equilibrium, was read in the joint overlay. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "The joint scratch build of row MP's overlay compiles OpenGames and OpenGamesOneShot with no unclean module and empty axiom reports for all 71 declarations. The proof-term lister confirms the calls named on bestOf_best, agree_refutes_closed_cert, exactSummary_iff_fibers and wide_best_iff; two independent reads checked every new proof by hand, and the joined form of pennies_no_pureNash, through lane equilibria's MatchingPennies.no_equilibrium, was read in the joint overlay."
   },
   "next_delta": {
     "en": "Bind the integrated core receipt to the checked source. Then an imperfect-information decision whose equilibrium is stated through a reading's model, so that the blind later mover stands beside the worth of a reading; and mixed equilibria of open games in the periphery."
@@ -355,6 +355,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/open-games/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
     }
   ],
   "text_versions": []

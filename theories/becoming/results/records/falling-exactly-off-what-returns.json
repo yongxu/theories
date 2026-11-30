@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
   "statement": {
-    "en": "With return decided, a determined law has a whole-number reading never rising, zero exactly on what returns and falling exactly off it, exactly where every course meets what returns; a process over listed configurations with equality and steps decided has one falling exactly at steps that cannot be undone, exactly where none starts from what returns."
+    "en": "With return decided, a determined law has a whole-number reading never rising, zero exactly on what returns and falling exactly off it, exactly where every course meets it; a listed, decided process has one falling exactly at steps that cannot be undone, exactly where none starts from what returns."
   },
   "laws": [
     {
@@ -151,7 +151,7 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "Focused zero-axiom scratch builds audit Becoming.ConleySplit, alone and joined with row MP's other modules, and the payload's scratch build from the worktree, after the folds (payload-scratch-build.json) at 71 theorems and 95 declarations, every axiom report empty, nothing unclean, no warnings. Decide checks the concrete laws Merge3, Cycle3, Chain4, Fork3 and Join3, and a call lister matched each call a docstring names. Two independent reads and a confirming read checked the statements against their premises. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "Focused zero-axiom scratch builds audit Becoming.ConleySplit, alone and joined with row MP's other modules, and the payload's scratch build from the worktree, after the folds (payload-scratch-build.json) at 71 theorems and 95 declarations, every axiom report empty, nothing unclean, no warnings. Decide checks the concrete laws Merge3, Cycle3, Chain4, Fork3 and Join3, and a call lister matched each call a docstring names. Two independent reads and a confirming read checked the statements against their premises."
   },
   "next_delta": {
     "en": "Bind the integrated core receipt to the checked source. Then a reading constant on each class of configurations that reach each other and distinct across classes, falling along every step that cannot be undone, for listed processes with steps decided: the separation of components that Conley's function adds."
@@ -345,6 +345,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/conley/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
     }
   ],
   "text_versions": []

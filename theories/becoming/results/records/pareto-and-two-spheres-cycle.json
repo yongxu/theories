@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
   "statement": {
     "en": "Weak Pareto with two distinct voters each decisive over a pair of distinct alternatives gives a social cycle at some profile wherever ballots hold the chains of two to four alternatives; a listed menu with weakly decided comparisons chooses on every nonempty part exactly where it has no cycle."
   },
@@ -125,7 +125,7 @@
     "decidability"
   ],
   "validation_scope": {
-    "en": "The payload's scratch build from the worktree, after the folds (payload-scratch-build.json) audits RightsAndUnanimity, which imports only Grammar and Decidedness, and Decidedness, which now holds the acyclic-choice law: unclean empty, every axiom report empty, RightsAndUnanimity at 29 theorems and 35 declarations. The lister, on the lane's earlier build, shows pareto_and_two_spheres_no_choice calling the cycle theorem and cycle_menu, and acyclic_iff_choosable both halves. A Python enumeration checks the choice law on every relation over three and four alternatives, and Sen's premises and walls on score ballots. The premises' joint consistency is met by construction. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "The payload's scratch build after the folds (payload-scratch-build.json) audits RightsAndUnanimity and Decidedness, which holds the acyclic-choice law: unclean and every axiom report empty. On an earlier build the lister shows pareto_and_two_spheres_no_choice calling the cycle theorem and cycle_menu, and acyclic_iff_choosable both halves. Python enumeration checks the choice law on every relation on three and four alternatives, and Sen's premises and walls on score ballots. A constructed rule meets the premises. Core receipt `20261130T073411.538725Z` binds each cited module's source hash."
   },
   "next_delta": {
     "en": "Bind the integrated core receipt to the checked source, and give the stock exists_undominated the proof that calls exists_undominated_of_acyclic, with the search moved into Decidedness. Then rights a voter may waive, on the same social relation."
@@ -296,6 +296,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/social-choice/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (UTC). Validation scope shortened to the 600-character limit; the lister evidence is said to be from the lane's earlier build."
     }
   ],
   "text_versions": []
