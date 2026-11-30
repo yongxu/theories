@@ -86,21 +86,6 @@ noncomputable def effectDiag {n : Type*} [Fintype n] [DecidableEq n]
     (e : Effect (quantumBaseNormSpace n)) (i : n) : ℝ :=
   (rieszHerm e.form i i).re
 
-/-- `0 ≤ effectDiag e i`: a diagonal entry of the positive semidefinite `rieszHerm e.form`
-(`rieszHerm_effect_isPosSemidef`, `IsPosSemidef.diag_nonneg`). -/
-theorem effectDiag_nonneg {n : Type*} [Fintype n] [DecidableEq n]
-    (e : Effect (quantumBaseNormSpace n)) (i : n) : 0 ≤ effectDiag e i :=
-  (rieszHerm_effect_isPosSemidef e).diag_nonneg i
-
-/-- `effectDiag e i ≤ 1`: `1 - effectDiag e i` is a diagonal entry of the positive semidefinite
-`1 - rieszHerm e.form` (`one_sub_rieszHerm_effect_isPosSemidef`, `IsPosSemidef.diag_nonneg`). -/
-theorem effectDiag_le_one {n : Type*} [Fintype n] [DecidableEq n]
-    (e : Effect (quantumBaseNormSpace n)) (i : n) : effectDiag e i ≤ 1 := by
-  have h := (one_sub_rieszHerm_effect_isPosSemidef e).diag_nonneg i
-  rw [Matrix.sub_apply, Matrix.one_apply_eq, Complex.sub_re, Complex.one_re] at h
-  unfold effectDiag
-  linarith
-
 /-- A diagonal effect's Riesz matrix is the diagonal matrix of its real diagonal entries. -/
 theorem rieszHerm_eq_diagonal_of_isDiagonal {n : Type*} [Fintype n] [DecidableEq n]
     {e : Effect (quantumBaseNormSpace n)} (he : IsDiagonalEffect e) :
@@ -113,48 +98,6 @@ theorem rieszHerm_eq_diagonal_of_isDiagonal {n : Type*} [Fintype n] [DecidableEq
       (by simp [(rieszHerm_isHermitian e.form).diag_im_zero i])
   · rw [Matrix.diagonal_apply_ne _ hij]
     exact he i j hij
-
-/-- `1 - diagonal a = diagonal (1 - a)` for a real `a`. -/
-theorem one_sub_diagonal_real {n : Type*} [DecidableEq n] (a : n → ℝ) :
-    (1 : Matrix n n ℂ) - Matrix.diagonal (fun i => (a i : ℂ)) =
-      Matrix.diagonal fun i => ((1 - a i : ℝ) : ℂ) := by
-  rw [← Matrix.diagonal_one, Matrix.diagonal_sub]
-  congr 1
-  funext i
-  push_cast
-  rfl
-
-/-- `cond c x (1 - x)` lies in `[0, 1]` when `x` does; only nonnegativity is returned. -/
-theorem cond_one_sub_nonneg (c : Bool) {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) :
-    0 ≤ cond c x (1 - x) := by
-  cases c
-  · exact sub_nonneg.mpr h1
-  · exact h0
-
-/-- The diagonal table of two real diagonals `a`, `b`: entry `ab` is the diagonal matrix with
-entries `a_i b_i`, `a_i (1 - b_i)`, `(1 - a_i) b_i`, `(1 - a_i)(1 - b_i)` for
-`ab = (true, true), (true, false), (false, true), (false, false)`. -/
-noncomputable def diagTable {n : Type*} [DecidableEq n] (a b : n → ℝ) (ab : Bool × Bool) :
-    Matrix n n ℂ :=
-  Matrix.diagonal fun i => ((cond ab.1 (a i) (1 - a i) * cond ab.2 (b i) (1 - b i) : ℝ) : ℂ)
-
-/-- With `a`, `b` valued in `[0, 1]`, every entry of `diagTable a b` is positive semidefinite
-(`IsPosSemidef.diagonal`). -/
-theorem diagTable_isPosSemidef {n : Type*} [Fintype n] [DecidableEq n] {a b : n → ℝ}
-    (ha0 : ∀ i, 0 ≤ a i) (ha1 : ∀ i, a i ≤ 1) (hb0 : ∀ i, 0 ≤ b i) (hb1 : ∀ i, b i ≤ 1)
-    (ab : Bool × Bool) : IsPosSemidef (diagTable a b ab) :=
-  IsPosSemidef.diagonal fun i =>
-    mul_nonneg (cond_one_sub_nonneg ab.1 (ha0 i) (ha1 i)) (cond_one_sub_nonneg ab.2 (hb0 i) (hb1 i))
-
-/-- Two real diagonal matrices add as their entries do. -/
-theorem diagonal_real_add {n : Type*} [DecidableEq n] (x y : n → ℝ) :
-    Matrix.diagonal (fun i => (x i : ℂ)) + Matrix.diagonal (fun i => (y i : ℂ)) =
-      Matrix.diagonal fun i => ((x i + y i : ℝ) : ℂ) := by
-  rw [Matrix.diagonal_add]
-  congr 1
-  funext i
-  push_cast
-  rfl
 
 /-- Two effects with diagonal Riesz matrices admit a joint table because the matrices commute. -/
 theorem diagonal_effects_joint {n : Type*} [Fintype n] [DecidableEq n]

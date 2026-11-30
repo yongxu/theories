@@ -1,7 +1,17 @@
 import Becoming.Dephasing
 import LayerJoins.ClassicalFamilies
 
-/-! # Basis dephasing on finite complex matrices -/
+/-!
+# Basis dephasing on finite complex matrices
+
+The image of the basis Lüders channel on density states equals the image of `diagState`.
+Every two effects pulled back through it admit a joint table. The output trace distance
+equals the total variation distance of the input basis distributions. Mixing the identity
+with basis dephasing at weight t ∈ [0,1] retains (1 − t) of the trace distance of two
+states with equal diagonals. The sharp qubit Z and X pullbacks admit a joint table exactly
+at t = 1. Casting the two-branch integer control matrix after recording and reduction
+gives basis dephasing of the cast initial control matrix.
+-/
 
 namespace LayerJoins
 open QuantumOperatorLayer OperationalSpace OperationalSpace.Models.QuantumL3

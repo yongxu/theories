@@ -139,50 +139,6 @@ theorem commute_of_table_sharp_right {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ## Section 3: The commuting table -/
 
-/-- The four matrices `Q E Q`, `(1 - Q) E (1 - Q)`, `Q (1 - E) Q`, `(1 - Q) (1 - E) (1 - Q)`,
-indexed by (`E`-outcome, `Q`-outcome). -/
-noncomputable def sharpTable {n : Type*} [Fintype n] [DecidableEq n] (E Q : Matrix n n ℂ) :
-    Bool × Bool → Matrix n n ℂ
-  | (true, true) => Q * E * Q
-  | (true, false) => (1 - Q) * E * (1 - Q)
-  | (false, true) => Q * (1 - E) * Q
-  | (false, false) => (1 - Q) * (1 - E) * (1 - Q)
-
-/-- `R * A * R` is positive semidefinite for `R` Hermitian and `A` positive semidefinite. -/
-theorem conj_hermitian_isPosSemidef {n : Type*} [Fintype n] {R A : Matrix n n ℂ}
-    (hR : IsHermitian R) (hA : IsPosSemidef A) : IsPosSemidef (R * A * R) := by
-  have h := hA.conj R
-  rwa [hR.eq] at h
-
-/-- Every entry of `sharpTable E Q` is positive semidefinite when `E`, `1 - E` are positive
-semidefinite and `Q` is Hermitian. -/
-theorem sharpTable_isPosSemidef {n : Type*} [Fintype n] [DecidableEq n] {E Q : Matrix n n ℂ}
-    (hE : IsPosSemidef E) (h1E : IsPosSemidef (1 - E)) (hQ : IsHermitian Q) (ab : Bool × Bool) :
-    IsPosSemidef (sharpTable E Q ab) := by
-  rcases ab with ⟨a, b⟩
-  cases a <;> cases b
-  · exact conj_hermitian_isPosSemidef (isHermitian_one.sub hQ) h1E
-  · exact conj_hermitian_isPosSemidef hQ h1E
-  · exact conj_hermitian_isPosSemidef (isHermitian_one.sub hQ) hE
-  · exact conj_hermitian_isPosSemidef hQ hE
-
-/-- For `R * R = R` and `A * R = R * A`: `R * A * R + (1 - R) * A * (1 - R) = A`. -/
-theorem pinch_of_commute {n : Type*} [Fintype n] [DecidableEq n] {R A : Matrix n n ℂ}
-    (hRR : R * R = R) (hc : A * R = R * A) :
-    R * A * R + (1 - R) * A * (1 - R) = A := by
-  have h1 : R * A * R = A * R := by rw [← hc, Matrix.mul_assoc, hRR]
-  have h2 : (1 - R) * A * (1 - R) = A - A * R := by
-    simp only [sub_mul, mul_sub, one_mul, mul_one, h1]
-    rw [← hc, sub_self, sub_zero]
-  rw [h1, h2]
-  simp
-
-/-- For `R * R = R`: `R * A * R + R * (1 - A) * R = R`. -/
-theorem sandwich_split {n : Type*} [Fintype n] [DecidableEq n] {R A : Matrix n n ℂ}
-    (hRR : R * R = R) : R * A * R + R * (1 - A) * R = R := by
-  have hsplit : A + (1 - A) = 1 := by simp
-  rw [← add_mul, ← mul_add, hsplit, mul_one, hRR]
-
 /-- The Riesz matrix of an effect on `quantumBaseNormSpace n` is positive semidefinite. -/
 theorem rieszHerm_effect_isPosSemidef {n : Type*} [Fintype n] [DecidableEq n]
     (e : Effect (quantumBaseNormSpace n)) : IsPosSemidef (rieszHerm e.form) :=
@@ -210,7 +166,8 @@ theorem joint_of_psd_table {n : Type*} [Fintype n] [DecidableEq n]
   (jointEffectCompatible_iff_psd_table e f).mpr ⟨G, hG, he1, he0, hf1, hf0⟩
 
 open scoped MatrixOrder ComplexOrder in
-private theorem psd_mul_of_commute {n : Type*} [Fintype n] [DecidableEq n]
+/-- The product of two commuting positive semidefinite complex matrices is positive semidefinite. -/
+theorem psd_mul_of_commute {n : Type*} [Fintype n] [DecidableEq n]
     {A B : Matrix n n ℂ} (hA : IsPosSemidef A) (hB : IsPosSemidef B) (hc : Commute A B) :
     IsPosSemidef (A * B) := by
   have nonneg {M : Matrix n n ℂ} (h : IsPosSemidef M) : 0 ≤ M := by

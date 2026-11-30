@@ -2,6 +2,8 @@ import LayerJoins.SureSafety
 import LayerJoins.SharpCompatibility
 import LayerJoins.ContextJoin
 import LayerJoins.DiagonalImage
+import LayerJoins.PauliCompatibility
+import LayerJoins.ClassicalFamilies
 import LayerJoins.Dephasing
 import LayerJoins.PairwiseTables
 import LayerJoins.GeneratedCones

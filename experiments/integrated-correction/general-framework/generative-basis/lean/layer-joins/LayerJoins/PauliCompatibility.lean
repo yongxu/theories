@@ -1,6 +1,13 @@
 import LayerJoins.SharpCompatibility
 
-/-! # Joint measurability of qubit X and Z at equal visibility -/
+/-!
+# Joint measurability of qubit X and Z at equal visibility
+
+For 0 ≤ η ≤ 1 the effects (I + ηX)/2 and (I + ηZ)/2 admit a joint table exactly when
+2η² ≤ 1. The four signed X/Z cells give a table throughout this interval. Pairing each
+cell of any joint table with a positive matrix gives the converse. The visibility-½
+witness in `LayerJoins.unsharp_joint_without_commuting` specializes this threshold.
+-/
 
 namespace LayerJoins
 
@@ -55,7 +62,8 @@ noncomputable def unsharpEffect {n : Type*} [Fintype n] [DecidableEq n]
 noncomputable def unsharpTableAt (η : ℝ) (ab : Bool × Bool) : Matrix (Fin 2) (Fin 2) ℂ :=
   (1 / 4 : ℂ) • (1 + (boolSign ab.1 * η) • pauliX + (boolSign ab.2 * η) • pauliZ)
 
-private theorem pauliPlane_psd {c x z : ℝ} (hp : 0 < c + z) (h : x ^ 2 + z ^ 2 ≤ c ^ 2) :
+/-- The matrix cI + xX + zZ is positive semidefinite if c + z > 0 and x² + z² ≤ c². -/
+theorem pauliPlane_psd {c x z : ℝ} (hp : 0 < c + z) (h : x ^ 2 + z ^ 2 ≤ c ^ 2) :
     IsPosSemidef ((c : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) +
       (x : ℂ) • pauliX + (z : ℂ) • pauliZ) := by
   apply fin2_real_isPosSemidef (p := c + z) (q := x) (r := c - z)
@@ -85,7 +93,7 @@ theorem unsharpTableAt_col (η : ℝ) (b : Bool) :
   cases b <;> simp [unsharpTableAt, unsharpMatrix, boolSign] <;> module
 
 /-- For every positive table cell G, its signed X and Z readings sum to at most √2 Tr G. -/
-private theorem cell_trace_bound (G : Matrix (Fin 2) (Fin 2) ℂ) (hG : IsPosSemidef G)
+theorem cell_trace_bound (G : Matrix (Fin 2) (Fin 2) ℂ) (hG : IsPosSemidef G)
     (a b : Bool) :
     0 ≤ (((Real.sqrt 2 : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) -
       boolSign a • pauliX - boolSign b • pauliZ) * G).trace.re := by

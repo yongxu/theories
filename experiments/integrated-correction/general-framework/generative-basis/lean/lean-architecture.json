@@ -78,7 +78,9 @@
         "LayerJoins.DualClosed",
         "LayerJoins.ClosedCones",
         "LayerJoins.DiscCone",
-        "LayerJoins.QuantumCone"
+        "LayerJoins.QuantumCone",
+        "LayerJoins.PauliCompatibility",
+        "LayerJoins.Dephasing"
       ]
     },
     "L2-continuous": {
