@@ -17,7 +17,7 @@ Ren asked on 29 November how the repository deals with its more than 20,000 theo
 | `carrier-fit/` | Row CF: does a law on a process reach the web? Two scratch Lean files built against main, empty axiom reports; three laws cross by recognition, one by proof (`RESULT.md`); not landed |
 | `survey/KERNEL-AS-FOUND.md` | The proposal of 29 Nov: the test, the language, eleven laws with their cases; checked by an independent reader |
 | `inputs/`, `ASK.txt`, `INPUTS-TABLE.md` | Row KP (30 Nov): each row of 29–30 Nov answered, in its own words, where its results sit on the list; sorted in `INPUTS-TABLE.md` |
-| `kernel_table.py`, `TABLE-AT-MAIN.md` | The law table, generated from the proof-use print on main after train TR-30N (`8f8486989`): for each law the theorems reaching it, their modules, regions and carrier side. Rerun on any main: `python3 -B <this folder>/kernel_table.py` from the repository root |
+| `kernel_table.py`, `TABLE-AT-MAIN.md` | The law table, generated from the proof-use print on main after rows EV20–EV24 (`b797e85f10`, row KP3; first generated after train TR-30N, `8f8486989`): for each law the theorems reaching it, their modules, regions and carrier side. Rerun on any main: `python3 -B <this folder>/kernel_table.py` from the repository root |
 | `scripts/` | The survey's and the map's scripts. Some read intermediate files the readers wrote under a session's scratch folder; `build_law_table.py` regenerates the law table, the statement table and the reader packets from the records and the sources |
 
 ## How far it has been seen
