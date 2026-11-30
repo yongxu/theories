@@ -19,7 +19,9 @@ least `k` with `w < 2 ^ k`, `size_le_iff`).
   (`size_word`), so overhead `e + 1`, linear in the index. The self-delimiting
   `word' e w = (w * 2 ^ size e + e) * 2 ^ (size e + 1) + (2 ^ size e - 1)` (written without
   subtraction through `ones`) is `word (size e) (w * 2 ^ size e + e)` less one (`word'_succ`), and
-  has overhead `2 * size e + 1` (`word'_overhead`), linear in the bit length of the index.
+  has overhead `2 * size e + 1` (`word'_overhead`), linear in the bit length of the index. Both
+  it and `DescriptionPairing.word''_overhead` call one lemma for the index packed under the input
+  (`size_pack_le`).
 * **Few short descriptions** (`few_described`, `not_all_described`): under any member whose
   answers more fuel never changes, at most `2 ^ k` distinct values are described within `k`
   bits; so of the values below `2 ^ k + 1`, not all are. The proof is `length_le_of_matched`
@@ -53,10 +55,13 @@ because its content lies in a universality premise with logarithmic overhead. He
 (the module `KolmogorovCodes`, outside the core) discharges it for Mathlib's partial recursive codes,
 the overhead counted in the bit length of a code's `Denumerable` number.
 
-**What is not here.** The function "least description length" is not computable and is not
-defined here: the core states the relation `Described`. That the family runs every computable
-function is not claimed in the core: the toy family is small, and the instance by Mathlib's codes
-is the Mathlib side's. A fuelled decoder for `word'` is not built in this module;
+**Scope.** This module uses the relation `Described` and leaves least description length
+undefined. Its toy family has member 0 universal under `word`. In
+`Becoming.SchemeUniversal`, a member built from the indices of `SchemeFamily.scheme`
+is universal under `word''` (`scheme_universal`), so for a certifier sound under that
+member the length-first silence bound applies. Neither direction of equality between
+the functions of that core family and Mathlib's partial recursive functions is proved.
+The instance for the partial recursive functions themselves is on the Mathlib side. A fuelled decoder for `word'` is not built in this module;
 `Becoming.DescriptionPairing` has total decoders for `word'` and for its own pairing
 (`readWord'_word'`, `readWord''_word''`), brings the overhead to `size e + 2 * size (size e) + 1`
 (`word''_overhead`), and shows that no pairing that is one to one on pairs (equal words only

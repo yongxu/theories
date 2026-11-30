@@ -8,6 +8,11 @@ The size charged for a code is the bit length of its number in Mathlib's
 enumeration. If a code certifies only outputs of complexity above its input under
 a universal member for this pairing, it is silent from H + size H + 1 onward,
 where H is its code length plus twice the bit length of that length plus one.
+This module also supplies the universal code used by
+`KolmogorovHalting.exists_universal_halting_gap`. Some code is universal under
+`word''`, diverges on the word formed by pairing its chosen successor-after code
+number with itself, admits no total output table on paired words, and has no
+code deciding its halting.
 -/
 
 open Becoming.DescriptionComplexity Becoming.DescriptionPairing KolmogorovCodes

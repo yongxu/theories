@@ -553,6 +553,11 @@ import Becoming.ConleyListed
 import Becoming.TreeSubcritical
 import Becoming.GridSperner
 import Becoming.DescriptionPairing
+import Becoming.HaltingGap
+import Becoming.SchemeFamily
+import Becoming.SchemeUniversal
+import Becoming.WebSubcritical
+import Becoming.TreeWeb
 
 /-!
 # The Theory of Becoming: the formal core

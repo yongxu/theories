@@ -14,11 +14,13 @@ family is Mathlib's: member `e` is the partial recursive code numbered `e`
 * **The family is the partial recursive functions**: every member computes a partial recursive
   function (`index_partrec`), and every partial recursive function is computed by some member
   (`every_partrec_has_index`, through `Code.exists_code`).
-* **Universal members for both of the core's pairings** (`exists_universal_of`): for any pairing
+* **Universal members for the two pairings of this module** (`exists_universal_of`): for any pairing
   that is primitive recursive and one to one, some code decodes a word by unbounded search and
   runs the code it names (`Code.eval_part`, `Partrec.rfind`, `Code.exists_code`). Instances:
   `exists_universal_word` (`word`, `word_inj`) and `exists_universal_word'` (the self-delimiting
-  `word'`, through `primrec_size` for the core's `size` and `word'_inj`).
+  `word'`, through `primrec_size` for the core's `size` and `word'_inj`). The length-first instance is in
+  `KolmogorovPairing`. For this same numbered family, `KolmogorovHalting` proves
+  that no total binary-valued code decides whether the input code halts on itself.
 * `K` (classical, by `Nat.find`): the least size of a description under a universal member;
   `K_spec`, `K_min`, `K_invariance` (by the core's `invariance`), `K_invariant`.
 * `chaitin_K`, `chaitin_K_word`, `chaitin_K_word'`: the core's `chaitin_limit`, read here: a member

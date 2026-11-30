@@ -11,7 +11,10 @@ decoders recover both arguments of every encoding under `word'` and `word''`.
 If a family has a universal member for `word''` and a certifier is sound for that
 member, the certifier outputs nothing when `size n + H(s) ≤ n`. This holds from
 `H(s) + size (H(s)) + 1` onward, charging the index length once plus logarithmic
-terms. The coarser threshold `2 * H(s) + 1` charges the index length twice.
+terms. The coarser threshold `2 * H(s) + 1` charges the index length twice. In `Becoming.SchemeUniversal` the family
+`scheme` has such a universal member built from its own indices. There
+`scheme_chaitin_limit` gives silence on every n ≥ H(s) + size(H(s)) + 1 for a
+certifier s sound under `universalIndex`.
 
 For an injective pairing with overhead `o`, the sum of `2 ^ (N - o e)` over any
 list of distinct indices whose overheads fit in `N` is at most `2 ^ N`.

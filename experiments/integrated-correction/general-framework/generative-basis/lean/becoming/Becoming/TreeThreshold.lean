@@ -66,10 +66,15 @@ case of `Correlation.harris` is a recognition at a remove: that law is for risin
 `Typicality.courses`, these two are falling events on disjoint coordinates of a listing of trees,
 and it is not called. Target 2 is a first-moment count by proof term through
 `ConditionalWeights.mass_le_of_entries` and `mass_product`; `Flow.count_le` and
-`VotedElimination.survivors_first_moment` are its stock neighbours, not called. The tree as a kept-links web of
-`WebEnsembles` (`keptThreshold`, `kept_connected`) is a recognition, not a proof: it would need the
-configurations coded as courses of `2^(n+1) − 2` steps, with the coding shown to list
-`Typicality.courses` once each, before the masses could be compared.
+`VotedElimination.survivors_first_moment` are its stock neighbours, not called. The coding into the kept-links web of `WebEnsembles` is proved in
+`Becoming.TreeWeb`. Each course of the prescribed length occurs once (`code_count_once`).
+On a full depth-`n` configuration the joined test equals root reach from the leaves at step
+`n` (`joined_root`). With common natural weights on kept and dropped links, coding preserves
+every course event's mass (`code_mass`). The joined share is nondecreasing at fixed depth
+when `p * q' ≤ p' * q` (`reached_share_mono`, through `WebEnsembles.kept_share_mono`).
+Under common natural link weights the all-kept path events from the root to any two vertices
+are positively correlated, as are their complements (`keptPaths_correlate`, through
+`WebEnsembles.ensemble_correlate`).
 
 Tests: `whole`, `reached`, `cut` and the first moment at depths 0 to 2 for `(p, q)` equal to
 `(1, 1)`, `(2, 1)` and `(1, 2)` by `decide` on the ensemble, and at depth 3 through the recursion

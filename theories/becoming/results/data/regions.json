@@ -3565,6 +3565,36 @@
       "region": "life",
       "base": "old-base",
       "note": "WholeFlows (row EV22): wholes summed into a flow of their own; home 04 §1"
+    },
+    "a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing": {
+      "region": "knowing",
+      "base": "general",
+      "note": "SchemeUniversal: a family without reflection that carries its own universal member (row MP6 halt, 03)"
+    },
+    "no-partial-recursive-code-decides-diagonal-halting": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "KolmogorovHalting (Mathlib side): diagonal halting at Mathlib's partial recursive codes (row MP6 halt, 03)"
+    },
+    "the-unhalted-diagonal-is-the-halting-set-of-no-member": {
+      "region": "knowing",
+      "base": "general",
+      "note": "HaltingGap: halting as a case of the diagonal gap (row MP6 halt, 03)"
+    },
+    "reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree": {
+      "region": "collective",
+      "base": "general",
+      "note": "WebSubcritical: reach on a web of bounded degree, below the kept share one over the degree (row MP6 web, 05)"
+    },
+    "tree-reach-is-root-reach-on-a-web-of-kept-links": {
+      "region": "collective",
+      "base": "general",
+      "note": "TreeWeb: the binary tree as a web of kept links, by a coding that keeps every mass (row MP6 tree, 05)"
+    },
+    "irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one": {
+      "region": "method",
+      "base": "periphery",
+      "note": "PerronIrreducible (Mathlib side): the outer eigenvalues of an irreducible web, and its period (row MP6 perron3, 08)"
     }
   },
   "modules": {
@@ -6548,6 +6578,41 @@
       "region": "knowing",
       "base": "periphery",
       "note": "PlaneFixedPoint gives a fixed point for every continuous self-map of a nonempty closed real rectangle, including segments and singletons, by applying the square common-zero theorem to displacements (row MP4 brouwer2, 03)"
+    },
+    "Becoming.HaltingGap": {
+      "region": "knowing",
+      "base": "general",
+      "note": "HaltingGap rules out a member halting exactly on the unhalted diagonal in any numbered family, while universality and diagonal precomposition realize diagonal halting (row MP6 halt, 03)"
+    },
+    "Becoming.SchemeFamily": {
+      "region": "knowing",
+      "base": "general",
+      "note": "SchemeFamily has persistent outputs, local steps, a zero gate and diagonal precomposition, and no member decides whether the input halts on itself (row MP6 halt, 03)"
+    },
+    "Becoming.SchemeUniversal": {
+      "region": "knowing",
+      "base": "general",
+      "note": "SchemeUniversal builds an interpreter from its family’s own indices under the length-first pairing and exhibits a paired word on which it has no output (row MP6 halt, 03)"
+    },
+    "Becoming.WebSubcritical": {
+      "region": "collective",
+      "base": "general",
+      "note": "For threshold-one reach on N product steps p:q with one link up to reversal per position and in-degree ≤ Δ, first-arrival mass at a fixed vertex at n times (p+q)^n is at most (Δp)^n(p+q)^N (row MP6 web, 05)"
+    },
+    "Becoming.TreeWeb": {
+      "region": "collective",
+      "base": "general",
+      "note": "At depth n the full binary-tree codes list every prescribed course once, preserve event mass for common natural link weights, and identify the joined event with root reach from the leaves at step n (row MP6 tree, 05)"
+    },
+    "Representation.PerronIrreducible": {
+      "region": "method",
+      "base": "periphery",
+      "note": "For a finite nonempty irreducible nonnegative real matrix of period h and rate ρ, the outer eigenvalues are the h values ρω with ω^h = 1, and some M^k with k > 0 is entrywise positive iff h = 1 (row MP6 perron3, 08)"
+    },
+    "KolmogorovHalting": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "KolmogorovHalting shows that definedness of a Mathlib code on its own number is not computable and that a length-first universal code diverges on a named word (row MP6 halt, 03)"
     }
   }
 }
