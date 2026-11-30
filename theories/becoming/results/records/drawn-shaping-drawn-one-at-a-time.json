@@ -277,7 +277,7 @@
     {
       "path": "theories/becoming/chapters/04-LIFE.md",
       "role": "statement",
-      "sha256": "7f4a612535daf695e9e889a129280eb47a0583702d0472930d01e7c2e7e9fabd"
+      "sha256": "fb4a1c5bdd50801961967614e870f2b4fa980cff401fe1bbb285f30db056bda9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

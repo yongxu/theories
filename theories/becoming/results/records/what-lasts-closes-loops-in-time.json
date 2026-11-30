@@ -115,6 +115,11 @@
       "en": "Reading a loop in time as how parts first come to live as one is a reading on the map, not a theorem.",
       "zh": "把时间中的环读作部分如何最初结合为一，是地图上的一种解读，而非定理。",
       "kind": "non-implication"
+    },
+    {
+      "en": "A capacity the members' own giving builds, rising across the stretch, enters only as the largest level reached on it, which gives the bound (argued, through keeps_of_capped); a bound window by window for a rising capacity is not shown.",
+      "zh": "由成员自身的给予所建立、在区间中上升的容量，只以区间上达到的最高水平进入，由此给出界（经 keeps_of_capped 论证）；对上升的容量逐窗口给出的界未证明。",
+      "kind": "scope"
     }
   ],
   "counterexamples": [
@@ -149,7 +154,10 @@
       },
       "declarations": [
         "Becoming.WhatLasts.rotation_without_loop_in_time",
+        "Becoming.WhatLasts.Rotation.premises",
+        "Becoming.WhatLasts.Rotation.link",
         "Becoming.WhatLasts.Rotation.chain",
+        "Becoming.WhatLasts.Rotation.no_return",
         "Becoming.WhatLasts.Rotation.clock"
       ]
     },
@@ -171,12 +179,12 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds compiled Becoming.FiniteCycles and Becoming.WhatLasts, the latter extended since by rows EV21, EV22 and EV23 (104 theorems), all with empty axiom lists; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads of each row are folded in. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.FiniteCycles 与 Becoming.WhatLasts（后者此后经 EV21、EV22、EV23 扩展，104 项定理），公理列表均为空；生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。各行的独立审读均已采纳。回执与源码绑定留待下一班列车。"
+    "en": "Scratch builds compiled Becoming.FiniteCycles and Becoming.WhatLasts, the latter extended since by rows EV21 to EV24 (122 theorems), all with empty axiom lists; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads of each row are folded in. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.FiniteCycles 与 Becoming.WhatLasts（后者此后经 EV21 至 EV24 扩展，122 项定理），公理列表均为空；生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。各行的独立审读均已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
-    "en": "Whether a composition's own giving builds a capacity (one that rises, not one assumed or kept by no net gain); whether a stretch longer than the bound has its loops sooner. Draining or renewing is in a-composition-runs-down-or-renews-in-time.",
-    "zh": "组合自身的给予是否建立容量（会上升的，而非假定或因无净增而保持的）；长于此界的区间是否更早有环。耗尽或更新见 a-composition-runs-down-or-renews-in-time。"
+    "en": "Whether a stretch longer than the bound has its loops sooner; a bound window by window for a capacity that rises. Draining or renewing is in a-composition-runs-down-or-renews-in-time.",
+    "zh": "长于此界的区间是否更早有环；对上升的容量逐窗口给出的界。耗尽或更新见 a-composition-runs-down-or-renews-in-time。"
   },
   "correspondence": {
     "en": "To read the theorem on a living composition (the members of a metabolic network, the species of an ecosystem, the parties to an exchange) a reader must recognise discrete steps, closure under feeding, balance, each member consuming a required condition at every step, and a bounded store on each consumed condition, or more weakly that none falls by w across w steps. Then meeting these for length·w steps or longer requires a loop in time: some member's giving is followed, through later givings, by a giving to a condition that member requires, and every member is reached from such a loop; where none gives to the condition it consumes, each link runs between distinct members. Which units pass is not traced. As a reading, not a derivation, this stands beside the cycling of matter in ecosystems and hypercycles (Eigen and Schuster); the theorem has no catalysis or fitness relation. Against the reading: a composition recognised as meeting the premises through length·w steps with no such returning chain of givings would show a premise misrecognised (an outside feeder, an unbalanced flow, an unbounded store).",
@@ -257,7 +265,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "26105950b383270a74ca9634b8a32d6ad6f1714fdcb5dd588556ad090ca4c9af",
+      "sha256": "cae17f5292ca4a1d43bbf442acff896d2ca6136c4e70177510d6eee1db5fb133",
       "declarations": [
         "Becoming.WhatLasts.FeedsBefore",
         "Becoming.WhatLasts.LoopInTime",
@@ -287,7 +295,10 @@
         "Becoming.WhatLasts.levels_kept_of_no_gain",
         "Becoming.WhatLasts.loop_in_time_within_of_no_gain",
         "Becoming.WhatLasts.Growing.flow",
-        "Becoming.WhatLasts.Growing.web"
+        "Becoming.WhatLasts.Growing.web",
+        "Becoming.WhatLasts.Rotation.premises",
+        "Becoming.WhatLasts.Rotation.link",
+        "Becoming.WhatLasts.Rotation.no_return"
       ]
     },
     {
@@ -333,6 +344,10 @@
     {
       "en": "30 November 2026. At Ren's word \"Yes, please claim them. Keep pushing frontier.\", row EV23 showed the bound exact at every positive number of members by a rotation round a circle, that a loop need keep no capacity, and that no net gain keeps the starting stock as one.",
       "zh": "2026年11月30日，依 Ren \"Yes, please claim them. Keep pushing frontier.\" 之言，EV23 以绕圈轮转之例表明此界在任何正的成员数下都恰好，表明环未必保持容量，且无净增则保持起始存量为容量。"
+    },
+    {
+      "en": "30 November 2026. At Ren's word \"Yeah, let's figure out all that's still open.\", row EV24 settled what EV23 left open: a drawn-down window is a certified drain where its givers are gated, and not otherwise; the wholes' bound is attained above the members' scale; chains of shared conditions join a group read either way, and a common feeder need not be fed back.",
+      "zh": "2026年11月30日，依 Ren \"Yeah, let's figure out all that's still open.\" 之言，EV24 解决了 EV23 留下的未定之处：给予者受门所限时，被耗下的窗口即已证实的耗尽，否则不然；整体之界在成员以上的尺度被取到；共享条件之链使群体在双向读法下相连，而共同的供给者未必得到回馈。"
     }
   ]
 }
