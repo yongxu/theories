@@ -50,6 +50,14 @@
 - Unitary freedom: `kraus_unitary_freedom`, ml/KrausFreedom.lean:665; finite families on one index type, rectangular matrices, no trace preservation; `uᴴ * u = 1`.
 - Covariance as mixing: `covariant_iff_mixing`, ml/KrausFreedom.lean:789; any matrix `A`; the converse half is the earlier `covariant_of_mixing`.
 - Zero gap everywhere exactly at a unitary conjugation: `zeroGap_eq_top_iff_conj`, ml/KrausFreedom.lean:1583; no premise.
+- Every matrix peripheral exactly at a unitary conjugation: `peripheral_eq_top_iff_conj`, ml/ChannelJoins.lean:297; no premise; nothing decays exactly there: `decaying_eq_bot_iff_conj`, ml/ChannelJoins.lean:319; every eigenvalue of the dual map of modulus one exactly there: `spectrum_norm_eq_one_iff_conj`, ml/ChannelJoins.lean:333; every matrix stable exactly where every matrix has zero gap: `stableZeroGap_eq_top_iff`, ml/ChannelJoins.lean:225.
+- A positive power keeps the two parts: `peripheral_decaying_iterChannel_succ`, ml/ChannelJoins.lean:175; every channel, every `k`, the `(k + 1)`-fold channel; at the 0-fold power exactly at a unitary conjugation: `peripheral_decaying_iterChannel_zero_iff_conj`, ml/ChannelJoins.lean:397.
+- The spectrum of a positive power is the powers of the spectrum: `spectrum_adjointLin_iterChannel_succ`, ml/ChannelJoins.lean:194; its part of modulus one likewise: `peripheral_spectrum_iterChannel_succ`, ml/ChannelJoins.lean:203.
+- A positive power is a unitary conjugation exactly where the channel is: `conj_iff_iterChannel_succ`, ml/ChannelJoins.lean:369; as zero gap everywhere: `zeroGap_iterChannel_succ_eq_top_iff`, ml/ChannelJoins.lean:378.
+- One map, one pair of parts: `peripheral_decaying_eq_of_apply_eq`, ml/ChannelJoins.lean:89; two Kraus families on any finite index types with the same map.
+- The symmetry group: `symmetryGroup`, ml/ChannelJoins.lean:616; the unitaries under which the channel is covariant, a subgroup of Mathlib's `unitary (Matrix n n ℂ)`; products by `covariant_mul`, ml/ChannelJoins.lean:452, no premise; inverses by `covariant_conjTranspose_self`, ml/ChannelJoins.lean:443.
+- Its representation by conjugation: `conjRep`, ml/ChannelJoins.lean:640; the dual map intertwines it: `adjointLin_comp_conjRep`, ml/ChannelJoins.lean:657; for one covariant unitary: `adjoint_conj_of_covariant`, ml/ChannelJoins.lean:468, `Uᴴ * U = 1`.
+- Every symmetry keeps each eigenspace of the dual map: `conjRep_mem_eigenspace_iff`, ml/ChannelJoins.lean:668; and each of the zero-gap set, the stable set, the multiplicative domain, the peripheral part and the decaying part: `symmetryGroup_keeps_sets`, ml/ChannelJoins.lean:680; for one covariant unitary `U` with `Uᴴ * U = 1`: `covariant_keeps_sets`, ml/ChannelJoins.lean:588.
 
 ## 4. The square gap measures how openness is spent
 

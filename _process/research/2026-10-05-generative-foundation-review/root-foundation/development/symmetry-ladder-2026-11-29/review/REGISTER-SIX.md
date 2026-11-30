@@ -6,9 +6,11 @@
 
 *Updated again after an independent reader read the last pass (30 November 2026, AI-written): its seven findings, all right, are section F, with what the fix round did; J1, O7, O10 and O14b are amended where those findings touch them. No reader has read the fix round.*
 
+*Updated by rows RS, RS2 and CJ (30 November 2026, AI-written): J6 is built (`ResidueSpectrum`), and J2, J3, J5 and K1 are built (`ChannelJoins`), each with a "Built" paragraph under its entry. Section B has no entry left unbuilt.*
+
 This register holds what the close of the sixth part left unbuilt: the CHI–RAH join of the brief's aim 3, the critic's cross-item joins 2, 3, 5 and 6, every register entry of the close reports, and every finding the close reports left open. There is one entry for each, and duplicates are merged: KRA's two entries for join 3 are parts of J3, KRA's entry for join 5 is J5, RES's entry for join 6 is J6, and CHI's reader note on its step bound is in C1.
 
-Each entry gives the theorem, what it states, its end form in one Lean line where there is one, and why it was not built. **Except J1, which is built, no end form below has been compiled**, and the names in them are proposals. Where an end form uses a semantics this tree does not have (`SheafForcing`, `KripkeForcing`), it is a schematic.
+Each entry gives the theorem, what it states, its end form in one Lean line where there is one, and why it was not built. **Except J1, J2, J3, J5, J6 and K1, which are built, no end form below has been compiled**, and the names in them are proposals. Where an end form uses a semantics this tree does not have (`SheafForcing`, `KripkeForcing`), it is a schematic.
 
 ## A. The join of aim 3 (the critic's join 1)
 
@@ -31,6 +33,7 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
   - (b) `theorem mem_decaying_iff_iterChannel (Φ : KrausChannel ι n n) (A : Matrix n n ℂ) : A ∈ decaying Φ ↔ Tendsto (fun k : ℕ => (iterChannel Φ k).adjoint A) atTop (𝓝 0)`
   - (c) `theorem spectrum_adjointLin_iterChannel_succ (Φ : KrausChannel ι n n) (k : ℕ) : spectrum ℂ (adjointLin (iterChannel Φ (k + 1))) = (fun μ => μ ^ (k + 1)) '' spectrum ℂ (adjointLin Φ)`
 - **Why not built.** The brief makes joins 2, 3, 5 and 6 register entries, not builds. When the close ended no file imported both `IteratedChannel` and `PeripheralSpectrum`; `StableJoin` (J1) now does, so J2 can be built there, but the last pass, whose remit was J1 and the findings, did not build it.
+- **Built** at Ren's word of 30 November 2026 ("push the frontier further"), by board row CJ, as `joined-9/symmetry-ladder/ChannelJoins.lean` (imports `StableJoin` and `KrausFreedom`; namespace `SymmetryLadderI.ChannelJoins`; `joined-9/RESULT.md`, section "Row CJ"). The three end forms are theorems with exactly these statements: `peripheral_decaying_iterChannel_succ`, `mem_decaying_iff_iterChannel` and `spectrum_adjointLin_iterChannel_succ`. (a) took another route than the critic's: no generalized eigenspace is opened. The channel's peripheral part lies in every power's (`peripheral_le_iterChannel`) and its decaying part in every positive power's (`decaying_le_iterChannel`, a subsequence), and two splittings ordered part by part are equal (`eq_of_le_of_isCompl`). (c) is Mathlib's `spectrum.map_pow_of_pos`, and its part of modulus one follows (`peripheral_spectrum_iterChannel_succ`). At the 0-fold power, (a) holds exactly where the channel is a unitary conjugation (`peripheral_decaying_iterChannel_zero_iff_conj`). Read by an independent reader and its fixes rechecked twice by a second (`review/READ-CJ-1.md`, `review/READ-CJ-2.md`).
 
 ### J3. The zero-gap-everywhere case across KRA, CHI and RAH
 
@@ -41,12 +44,14 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
   - (c) `theorem zeroGap_iterChannel_succ_eq_top_iff (Φ : KrausChannel ι n n) (k : ℕ) : SymmetryLadderI.zeroGap (iterChannel Φ (k + 1)) = ⊤ ↔ SymmetryLadderI.zeroGap Φ = ⊤`
   - (d) `theorem decaying_eq_bot_iff_conj (Φ : KrausChannel ι n n) : SymmetryLadderI.Peripheral.decaying Φ = ⊥ ↔ ∃ U : Matrix n n ℂ, Uᴴ * U = 1 ∧ ∀ X, Φ.apply X = U * X * Uᴴ`
 - **Why not built.** The brief makes join 3 a register entry. (a) stated for the iterated channels needs CHI's `IteratedChannel`. (b) and (d) need `PeripheralSpectrum`, which `KrausFreedom` does not import. The critic argued (c), but neither the critic nor this joiner checked it.
+- **Built** by row CJ in `ChannelJoins`, the four end forms with exactly these statements: `stableZeroGap_eq_top_iff`, `peripheral_eq_top_iff_conj`, `zeroGap_iterChannel_succ_eq_top_iff` and `decaying_eq_bot_iff_conj`. (b) took a shorter route than the critic's subsequence argument. One way, if every matrix is peripheral, the peripheral part is closed under products, so it lies in the stable set (RAH's `peripheral_le_stable_iff_mul`), and KRA's `zeroGap_eq_top_iff_conj` closes it through (a). The other way, a unitary conjugation keeps the energy (`energy_conj`), so nothing nonzero decays (`decaying_eq_bot_of_conj`). (c) goes through `conj_iff_iterChannel_succ`: a positive power is a unitary conjugation exactly where the channel is one, by (b) and J2 (a). Also built is the spectral form, every eigenvalue of the dual map of modulus one exactly at a unitary conjugation (`spectrum_norm_eq_one_iff_conj`).
 
 ### J5. A unitary symmetry of a channel keeps its sets
 
 - **States.** Let `U` be unitary and the channel covariant under `U`. Then `A ↦ U * A * Uᴴ` carries the zero-gap set into itself, and the same holds for `stableZeroGap`, `peripheral` and `decaying`. KRA's route: `covariant_conjTranspose_iff` and trace duality give `Φ.adjoint (U * Y * Uᴴ) = U * Φ.adjoint Y * Uᴴ`, so `gap Φ (U * A * Uᴴ) = U * gap Φ A * Uᴴ`.
 - **End form.** `theorem conj_mem_zeroGap_of_covariant (Φ : KrausChannel ι n n) {U : Matrix n n ℂ} (hU : Uᴴ * U = 1) (hcov : ∀ X, Φ.apply (U * X * Uᴴ) = U * Φ.apply X * Uᴴ) {A : Matrix n n ℂ} (hA : A ∈ SymmetryLadderI.zeroGap Φ) : U * A * Uᴴ ∈ SymmetryLadderI.zeroGap Φ`. The other three are the same line with the set changed.
 - **Why not built.** The brief makes join 5 a register entry. The peripheral and decaying forms need `PeripheralSpectrum`.
+- **Built** by row CJ in `ChannelJoins`, as `conj_mem_zeroGap_of_covariant` with exactly the end form's statement and its three siblings (`conj_mem_stable_of_covariant`, `conj_mem_peripheral_of_covariant`, `conj_mem_decaying_of_covariant`), with `conj_mem_multDomain_of_covariant` added. KRA's route holds: the dual map commutes with the conjugation (`adjoint_conj_of_covariant`, through `covariant_conjTranspose_iff` and trace duality) and the gap is carried along (`gap_conj_of_covariant`). It is pushed past "into". Each of the five sets is carried onto itself, `U * A * Uᴴ` being in it exactly where `A` is (`covariant_keeps_sets`), since the inverse `Uᴴ` is a symmetry. The unitaries under which the channel is covariant form a subgroup of Mathlib's unitary group (`symmetryGroup`). Conjugation is a Mathlib `Representation` of it (`conjRep`), and the dual map intertwines it (`adjointLin_comp_conjRep`). So every symmetry carries each eigenspace of the dual map onto itself (`conjRep_mem_eigenspace_iff`), and each of the five sets onto itself (`symmetryGroup_keeps_sets`).
 
 ### J6. RES against RAH: the residue group's order in the peripheral spectrum of a classical channel (**built**, row RS)
 
@@ -93,6 +98,7 @@ Each entry gives the theorem, what it states, its end form in one Lean line wher
 - **States.** Two Kraus channels with the same map, on any index types, have the same peripheral part and the same decaying part. With `exists_krausChannel_of_apply_eq`, this also covers a bare family with that map. It completes join 4, whose dual-map, gap and set parts are built (`adjoint_eq_of_apply_eq`, `gap_sets_eq_of_apply_eq`, `exists_krausChannel_gap_sets_eq`).
 - **End form.** `theorem peripheral_decaying_eq_of_apply_eq {Φ : KrausChannel ι n n} {Ψ : KrausChannel κ n n} (h : ∀ X, Φ.apply X = Ψ.apply X) : SymmetryLadderI.Peripheral.peripheral Φ = SymmetryLadderI.Peripheral.peripheral Ψ ∧ SymmetryLadderI.Peripheral.decaying Φ = SymmetryLadderI.Peripheral.decaying Ψ`
 - **Why not built.** `KrausFreedom` does not import `PeripheralSpectrum`. Both parts are defined from `Φ.adjoint`, so in a file importing both the proof is expected, not checked, to be a rewrite by `adjoint_eq_of_apply_eq`.
+- **Built** by row CJ in `ChannelJoins`, with exactly the end form's statement, as the rewrite expected (through `adjointLin_eq_of_apply_eq`).
 
 ### K2. `exists_linearIsometryEquiv_iff_inner_eq_of_span` (KRA)
 
