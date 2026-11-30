@@ -1,0 +1,46 @@
+{"name": "Becoming.DoubleOne.addParity_four", "uses": []}
+{"name": "Becoming.DoubleOne.addParity_shift", "uses": []}
+{"name": "Becoming.DoubleOne.int_noGlobal", "uses": ["Becoming.DoubleOne.int_parity_contradicts", "Becoming.LinearSystem.contradicts_noGlobal"]}
+{"name": "Becoming.DoubleOne.int_no_selection_witness", "uses": ["Becoming.DoubleOne.int_rest", "Becoming.DoubleOne.left_zero"]}
+{"name": "Becoming.DoubleOne.int_parity_contradicts", "uses": ["Becoming.DoubleOne.iparity_add", "Becoming.addParity_self"]}
+{"name": "Becoming.DoubleOne.int_rest", "uses": []}
+{"name": "Becoming.DoubleOne.iparity_add", "uses": ["Becoming.DoubleOne.addParity_four", "Becoming.DoubleOne.parity_add", "Becoming.DoubleOne.parity_same", "Becoming.Integers.pair_add"]}
+{"name": "Becoming.DoubleOne.left_zero", "uses": []}
+{"name": "Becoming.DoubleOne.noGlobal", "uses": ["Becoming.DoubleOne.parity_contradicts", "Becoming.LinearSystem.contradicts_noGlobal"]}
+{"name": "Becoming.DoubleOne.no_selection_witness", "uses": ["Becoming.DoubleOne.left_zero"]}
+{"name": "Becoming.DoubleOne.not_addParity", "uses": []}
+{"name": "Becoming.DoubleOne.parity_add", "uses": ["Becoming.DoubleOne.not_addParity", "Becoming.addParity_false"]}
+{"name": "Becoming.DoubleOne.parity_contradicts", "uses": ["Becoming.DoubleOne.parity_double"]}
+{"name": "Becoming.DoubleOne.parity_double", "uses": ["Becoming.DoubleOne.parity_add", "Becoming.addParity_self"]}
+{"name": "Becoming.DoubleOne.parity_same", "uses": ["Becoming.DoubleOne.addParity_shift", "Becoming.DoubleOne.parity_add"]}
+{"name": "Becoming.FourCycle.bool_no", "uses": []}
+{"name": "Becoming.FourCycle.crossed", "uses": []}
+{"name": "Becoming.FourCycle.da_not_separable", "uses": ["Becoming.FourCycle.crossed", "Becoming.LinearSystem.support_exchange"]}
+{"name": "Becoming.FourCycle.local_", "uses": []}
+{"name": "Becoming.FourCycle.noGlobal", "uses": ["Becoming.FourCycle.bool_no"]}
+{"name": "Becoming.FourCycle.no_parity_witness", "uses": ["Becoming.DiscreteField.cancellative", "Becoming.FourCycle.relaxation_met", "Becoming.ParitySystem.contradicts_noGlobal", "Becoming.ParitySystem.toLinear_support"]}
+{"name": "Becoming.FourCycle.no_witness", "uses": ["Becoming.FourCycle.crossed", "Becoming.LinearSystem.not_contradicts_of_exchange"]}
+{"name": "Becoming.FourCycle.orDa_support", "uses": ["Becoming.FourCycle.or_or_false"]}
+{"name": "Becoming.FourCycle.orDa_unmet", "uses": []}
+{"name": "Becoming.FourCycle.or_not_cancel", "uses": []}
+{"name": "Becoming.FourCycle.or_or_false", "uses": []}
+{"name": "Becoming.FourCycle.relaxation_met", "uses": ["Becoming.FourCycle.crossed", "Becoming.LinearSystem.support_exchange"]}
+{"name": "Becoming.FourCycle.unforced", "uses": []}
+{"name": "Becoming.Klein.character_contradicts", "uses": ["Becoming.Klein.twice"]}
+{"name": "Becoming.Klein.each_met", "uses": []}
+{"name": "Becoming.Klein.fst_targets", "uses": []}
+{"name": "Becoming.Klein.noGlobal", "uses": ["Becoming.Klein.character_contradicts", "Becoming.LinearSystem.contradicts_noGlobal"]}
+{"name": "Becoming.Klein.no_selection_witness", "uses": ["Becoming.Amounts.totalOf_map", "Becoming.Klein.fst_targets", "Becoming.Klein.snd_parts"]}
+{"name": "Becoming.Klein.pair_congr", "uses": []}
+{"name": "Becoming.Klein.snd_parts", "uses": []}
+{"name": "Becoming.Klein.twice", "uses": []}
+{"name": "Becoming.Offset.noGlobal", "uses": []}
+{"name": "Becoming.Offset.no_witness", "uses": ["Becoming.Amounts.Additive.map_add", "Becoming.Amounts.totalOf_add", "Becoming.Amounts.totalOf_congr", "Becoming.Amounts.zero_add"]}
+{"name": "Becoming.Square3.cells_distinct", "uses": []}
+{"name": "Becoming.Square3.each_met", "uses": []}
+{"name": "Becoming.Square3.every", "uses": []}
+{"name": "Becoming.Square3.noGlobal", "uses": ["Becoming.LinearSystem.contradicts_noGlobal", "Becoming.Square3.selection_contradicts"]}
+{"name": "Becoming.Square3.noGlobal_iff", "uses": ["Becoming.DiscreteField.noGlobal_iff", "Becoming.Square3.cells_distinct", "Becoming.Square3.every"]}
+{"name": "Becoming.Square3.selection_contradicts", "uses": []}
+{"name": "Becoming.Square3.weighted_contradicts", "uses": []}
+{"name": "Becoming.Z3.ofNat_ctorIdx", "uses": []}

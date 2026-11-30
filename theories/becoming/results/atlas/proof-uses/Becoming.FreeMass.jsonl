@@ -9,6 +9,8 @@
 {"name": "Becoming.FreeMass.good_turing", "uses": ["Becoming.FreeMass.marked_draws", "Becoming.SurvivingDraws.sum_congr", "Becoming.SurvivingDraws.sum_indicator", "Becoming.SurvivingDraws.sum_swap"]}
 {"name": "Becoming.FreeMass.good_turing_closed", "uses": ["Becoming.FreeMass.expected_free_mass", "Becoming.FreeMass.good_turing"]}
 {"name": "Becoming.FreeMass.grouped_example", "uses": []}
+{"name": "Becoming.FreeMass.half_given_blind", "uses": ["Becoming.FreeMass.half_given_unread_head", "Becoming.FreeMass.tables_cons", "Becoming.FreeMass.unread_of_blind", "Becoming.mem_cons_cases", "Becoming.total_add", "Becoming.total_congr"]}
+{"name": "Becoming.FreeMass.half_given_unread_head", "uses": ["Becoming.FreeMass.tables_cons", "Becoming.total_congr", "Becoming.total_mul"]}
 {"name": "Becoming.FreeMass.hard_table", "uses": ["Becoming.FreeMass.free_plus_length", "Becoming.FreeMass.record_half", "Becoming.FreeMass.tables_length", "Becoming.ListTests.and_true_iff", "Becoming.Loops.total_mul_const", "Becoming.Naturals.two_pow_pos", "Becoming.SurvivingDraws.some_entry_ge", "Becoming.SurvivingDraws.sum_scale", "Becoming.le_of_add_le_add_right", "Becoming.mass_mono", "Becoming.mul_assoc_nat", "Becoming.mul_turn", "Becoming.total_congr", "Becoming.total_const", "Becoming.total_le", "Becoming.total_mul", "Becoming.total_swap"]}
 {"name": "Becoming.FreeMass.marked_draws", "uses": ["Becoming.SurvivingDraws.draw_sum_succ", "Becoming.SurvivingDraws.sum_add", "Becoming.SurvivingDraws.sum_congr", "Becoming.SurvivingDraws.sum_scale", "Becoming.SurvivingDraws.sum_swap"]}
 {"name": "Becoming.FreeMass.record_half", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.FreeMass.unread_bit", "Becoming.ListTests.all_sound", "Becoming.Loops.mul_swap", "Becoming.SurvivingDraws.record_agrees", "Becoming.mul_assoc_nat", "Becoming.not_decide_iff", "Becoming.total_congr", "Becoming.total_congr_on", "Becoming.total_mul", "Becoming.total_swap"]}
@@ -19,5 +21,6 @@
 {"name": "Becoming.FreeMass.tables_cons", "uses": ["Becoming.Routes.total_joinMap", "Becoming.total_map"]}
 {"name": "Becoming.FreeMass.tables_length", "uses": ["Becoming.FreeMass.tables_cons", "Becoming.total_const", "Becoming.total_ones"]}
 {"name": "Becoming.FreeMass.trials_weight", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.Routes.total_joinMap", "Becoming.SurvivingDraws.draw_unit", "Becoming.SurvivingDraws.whole_draws", "Becoming.total_congr", "Becoming.total_const", "Becoming.total_map", "Becoming.total_ones"]}
-{"name": "Becoming.FreeMass.unread_bit", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.FreeMass.tables_cons", "Becoming.FreeMass.tables_length", "Becoming.UnseenOnAverage.fair_half", "Becoming.UnseenOnAverage.whole_completions", "Becoming.mem_cons_cases", "Becoming.total_add", "Becoming.total_congr", "Becoming.total_map", "Becoming.total_ones"]}
+{"name": "Becoming.FreeMass.unread_bit", "uses": ["Becoming.FreeMass.half_given_blind", "Becoming.FreeMass.tables_length", "Becoming.total_add", "Becoming.total_congr", "Becoming.total_ones"]}
+{"name": "Becoming.FreeMass.unread_of_blind", "uses": []}
 {"name": "Becoming.FreeMass.worst_fit_expected", "uses": ["Becoming.FreeMass.expected_free_mass", "Becoming.FreeMass.fit_error_le_free", "Becoming.FreeMass.free_twin_error_eq", "Becoming.SurvivingDraws.sum_congr", "Becoming.total_le"]}
