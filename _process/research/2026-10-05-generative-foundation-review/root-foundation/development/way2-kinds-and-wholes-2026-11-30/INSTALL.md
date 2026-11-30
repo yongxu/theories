@@ -14,7 +14,7 @@ AI-written, 30 November 2026. Second form of the payload: the `Becoming.WhatLast
 **Owed by the train**
 1. Core run for `Becoming.Wholes` and what imports it; then `proof_uses.py`.
 2. Record `a-whole-of-every-part`, from `drafts/a-whole-of-every-part.additions.json`: append `append_laws` to `laws` (to 10) and `append_does_not_show` to `does_not_show` (to 4), append `history`, leave `statement` as it is (at its cap); re-point the binding.
-3. Home, from `drafts/HOME-02-MAP-draft.md`: one paragraph in `chapters/02-MAP.md` after the paragraph the draft names.
+3. Home, from `drafts/HOME-02-MAP-draft.txt`: one paragraph in `chapters/02-MAP.md` after the paragraph the draft names.
 4. The counted figures on the fronts and one render.
 
 **After it lands** (row WAY2's own): re-read line 138 of pass `r-way-theway` against the record; lines 23, 25 and 33 wait on what row EV does with the offered part.

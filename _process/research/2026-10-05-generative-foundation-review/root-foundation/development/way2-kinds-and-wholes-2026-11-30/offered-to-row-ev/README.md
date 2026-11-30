@@ -7,7 +7,7 @@ Row WAY2 built, in `Becoming.WhatLasts`, a list form of the stock bound and kind
 **What is here**
 - `WhatLasts.diff`: the edit against main `f19d88f2b4` (before EV21). It applies to that file; after TR-30D it needs placing by hand. The compiled file is kept, git-ignored, at `tmp/way-kinds-2026-11-30/Becoming/WhatLasts.lean`.
 - `what-lasts-is-fed-from-within-through-a-loop.additions.json`: record sentences for these laws, already corrected after an independent read.
-- `HOME-04-LIFE-draft.md`: a home paragraph.
+- `HOME-04-LIFE-draft.txt`: a home paragraph.
 - `../NOTE.md` and `../READ.md` cover this part too (seven Lean runs, scratch build clean, axiom reports empty; the independent read and what it changed).
 
 **What the diff holds**
