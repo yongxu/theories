@@ -44,7 +44,9 @@ under which readings of a whole's need, and which do not.
   fails wherever the joint need exceeds every active requirer's, as for two members each needing one
   unit of a condition standing at one (`support_does_not_pass`). So every theorem of the core whose
   premises are balance, only active formations giving and taking, and activity needing support holds
-  of the wholes' own flow, applied to it, under a reading bounded by an active requirer.
+  of the wholes' own flow, applied to it, under a reading bounded by an active requirer. A certified
+  drain passes too, by a kind made of whole wholes, under a reading covering its givers
+  (`WhatLasts.DrawGate.DrainedBy.wholes`).
 * **What passes under no reading.** A whole can feed itself where no member does: two formations
   each giving to the other's condition and neither to its own make one whole that gives to a
   condition it requires (`exchange_feeds_whole_itself`). So a premise that no member gives to its own

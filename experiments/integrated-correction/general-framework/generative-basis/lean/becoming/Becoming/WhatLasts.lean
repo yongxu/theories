@@ -233,7 +233,11 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   certificate (`DrawGate.not_drainedBy_of_ungated`). The gating is what makes a drawn-down window a
   one-way loss: where a renewer that does not require a condition gives to it, on a flow that
   balances with only active givers and supported activity, a window meeting every other premise of the
-  certificate is followed by the condition's return to the gate (`renewed_without_gating`).
+  certificate is followed by the condition's return to the gate (`renewed_without_gating`). A certified
+  drain passes to wholes: certified among the members by a kind made of whole wholes, it is certified
+  among the wholes' own flow by that kind of wholes, at the same gate, start and loss, under a reading of
+  a whole's need covering each present giver's (`DrawGate.DrainedBy.wholes`, through
+  `memberDraw_wholes`).
 * **Where a drain is certified, nothing outlasts the stock.** A drain on a condition (`DrawGate`,
   `DrawGate.DrainedBy`): on the steps from its start to its deadline at which the condition meets its
   gate, the draw of a kind's members alone exceeds all giving, the consumers' own included, by at
@@ -2790,6 +2794,59 @@ theorem DrawGate.not_drainedBy_of_ungated {q : DrawGate C} {kind : F → Bool} {
     (present : f ∈ L.present s) (gives : 0 < L.give s f q.condition)
     (unrequired : ¬ q.RequiredAt W s f) : ¬ q.DrainedBy L W kind :=
   fun drain => unrequired (drain.gated s f present gives)
+
+/-- **A kind's draw among the wholes is its draw among their members.** Over wholes listed without
+repeats holding every formation taking part, the draw of a kind of wholes in the wholes' own flow is
+the draw of the members whose wholes are of that kind (`total_regroup`). -/
+theorem memberDraw_wholes {D : Type} [DecidableEq D] {q : F → D} {ws : List D}
+    (distinct : Distinct ws) {t : Nat} (into : ∀ f, f ∈ L.present t → q f ∈ ws) (kind : D → Bool)
+    (c : C) : memberDraw (L.wholes q ws) kind t c = memberDraw L (fun f => kind (q f)) t c := by
+  have piece : ∀ d, (bif kind d then total (L.present t)
+      (fun f => if q f = d then L.take t f c else 0) else 0) =
+      total (L.present t) (fun f => if q f = d then (bif kind (q f) then L.take t f c else 0) else 0) := by
+    intro d
+    cases named : kind d with
+    | true =>
+      exact total_congr (fun f => match decEq (q f) d with
+        | isTrue same => by rw [if_pos same, if_pos same, same, named]; try rfl
+        | isFalse other => by rw [if_neg other, if_neg other]) _
+    | false =>
+      exact (total_eq_zero fun f _ => match decEq (q f) d with
+        | isTrue same => by rw [if_pos same, same, named]; try rfl
+        | isFalse other => by rw [if_neg other]).symm
+  show total ws (fun d => bif kind d then total (L.present t)
+      (fun f => if q f = d then L.take t f c else 0) else 0) =
+    total (L.present t) (fun f => bif kind (q f) then L.take t f c else 0)
+  rw [total_congr piece]
+  exact total_regroup distinct (fun f => bif kind (q f) then L.take t f c else 0) into
+
+/-- **A certified drain passes to the wholes.** A drain certified among the members by a kind made of
+whole wholes (each member read by its whole's kind) is certified among the wholes' own flow, by that
+kind of wholes, at the same gate, start and loss, under a reading of a whole's need covering what
+each present giver to the condition needs of it. Over wholes listed without repeats holding every
+formation taking part, what is given and the kind's draw are the members' (`Flow.wholes_given`,
+`memberDraw_wholes`); a whole gives only through a member that gives (`grouped_pos`), which requires
+the condition at the gate, and so does its whole under such a reading. The summed reading covers
+every listed member (`Web.wholes_covers`). -/
+theorem DrawGate.DrainedBy.wholes {D : Type} [DecidableEq D] {gate : DrawGate C} {q : F → D}
+    {ws : List D} {nd : Nat → D → C → Nat} {kind : D → Bool}
+    (drain : gate.DrainedBy L W (fun f => kind (q f))) (distinct : Distinct ws)
+    (into : ∀ t f, f ∈ L.present t → q f ∈ ws)
+    (covers : ∀ t f, f ∈ L.present t → 0 < L.give t f gate.condition →
+      W.need t f gate.condition ≤ nd t (q f) gate.condition) :
+    gate.DrainedBy (L.wholes q ws) (W.wholesWith q nd) kind :=
+  ⟨drain.strict,
+    fun t d _ gives =>
+      match grouped_pos (g := fun f => L.give t f gate.condition) gives with
+      | ⟨f, present, named, positive⟩ =>
+        match drain.gated t f present positive with
+        | ⟨required, atGate⟩ => ⟨⟨f, named, required⟩, by
+            show gate.gate ≤ nd t d gate.condition
+            rw [← named]
+            exact Nat.le_trans atGate (covers t f present positive)⟩,
+    fun j before met => by
+      rw [Flow.wholes_given distinct (into _), memberDraw_wholes distinct (into _)]
+      exact drain.deficit j before met⟩
 
 namespace Renewer
 
