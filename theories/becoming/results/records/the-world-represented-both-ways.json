@@ -609,7 +609,7 @@
     {
       "path": "theories/becoming/chapters/01-ROOT.md",
       "role": "statement",
-      "sha256": "c25153c568b2ec997746ad86ed17deddf302371bb915677460043deb4188b90b"
+      "sha256": "3fc32f21b08f0230c0af8258ed1019776cba343498d8fd330dab61e6d728a697"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",

@@ -150,8 +150,8 @@
       "kind": "non-implication"
     },
     {
-      "en": "The new laws compare two wholes at one step in one web by the parts they require. Nothing is said of a whole growing over time, fragility is not defined, and the needs that added parts bring are not counted.",
-      "zh": "新增诸律在同一网的同一步上，按所要求的部分比较两个整体。未涉及整体随时间增长，未定义脆弱，也未计入新增部分所带来的需要。",
+      "en": "The laws that compare wholes do so at each step of one web, by the parts the wholes require, and they point both ways: listing more parts while requiring no more of them loses no activity, and requiring more parts can only lose it. Whether a growth in complexity is the first or the second is a reading. Nothing is said of a whole growing over time, fragility is not defined, and the needs that added parts bring are not counted.",
+      "zh": "比较整体的诸律，是在同一网的每一步上按整体所要求的部分来比较，且指向两边：所列部分增多而所要求者不增，活跃无所失；所要求的部分增多，则只会有所失。复杂性的增长属于前者还是后者，是一种读法。未涉及整体随时间增长，未定义脆弱，也未计入新增部分所带来的需要。",
       "kind": "scope"
     }
   ],
@@ -341,6 +341,10 @@
     {
       "en": "30 November 2026, row WAY2. At Ren's word \"please address them elegantly\", three laws comparing wholes by the parts they require were added in Becoming.Wholes, with two counting lemmas beside their use and two witnesses in Rafters.",
       "zh": "2026年11月30日，WAY2 行。依 Ren 之言 \"please address them elegantly\"，在 Becoming.Wholes 中加入三条按所要求之部分比较整体的律，并在其用处旁加入两条计数引理，在椽之例中加入两个见证。"
+    },
+    {
+      "en": "30 November 2026, row WAY2. The limit on the laws comparing wholes says that they point both ways and hold at each step, as the blind second reader of the THEWAY.md pass's line 138 asked.",
+      "zh": "2026年11月30日，WAY2 行。关于比较整体诸律的限度一条，依 THEWAY.md 阅读批次第138行之盲读第二读者所请，写明它们指向两边、且于每一步成立。"
     }
   ]
 }
