@@ -1,4 +1,4 @@
-# Row NPF: what payloads 1 and 2 did, and what stays open
+# Row NPF: what payloads 1 to 3 did, and what stays open
 
 30 November 2026, at Ren's word "continue and finish elegantly"
 ([his words](../../../../../../sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md)).
@@ -85,6 +85,57 @@ Branch `claude/finish-names-folds-20261130`. A study note, not a live page. AI-w
   `witness_holds_master_theorem`, and the `master_*` spine theorems) is the same pattern in the
   core. `becoming-spec-check/Solution.lean` uses `whole_becoming_master_theorem`, so retiring the
   family needs its own survey and a decision about the spec-check pair; not done in NPF.
-- **The fold of `UniversalKernel.ClassicalitySeparations` with `OperationalSpace.Classicality`**,
-  named on the row, is not in payloads 1 and 2.
+- **The fold of `UniversalKernel.ClassicalitySeparations` with `OperationalSpace.Classicality`**
+  is payload 3 (below); what it leaves open is listed there.
 - **The receipts, generated pages and proof-uses files** follow at the landing run, not here.
+
+## Payload 3: the four classicality predicates joined
+
+`UniversalKernel.ClassicalitySeparations` keeps its four matrix-level predicates and the names and
+statements of its theorems; each predicate is now joined by a proof term to `OperationalSpace`'s
+matrix-free predicate of the same kind, and the separations that were proved twice are calls.
+
+- **Joint measurement, an equivalence.** `QuantumL3.jointEffectCompatible_iff_psd_table`: two
+  effects on `quantumBaseNormSpace n` have a joint table iff four positive semidefinite matrices sum
+  to their Riesz matrices and complements (`rieszHerm_unit_sub`; `traceForm` moved down from
+  `LayerJoins.SharpCompatibility`; `effectOfMatrix`'s form is `traceForm`). The Pauli effect break,
+  LayerJoins' `joint_of_psd_table` and both directions of its sharp iff go through it;
+  `LayerJoins.pauli_break_is_case`, a second route to the landed Pauli statement, is retired. In
+  `UniversalKernel`, `jointPOVMCompatiblePair_iff_jointEffectCompatible`. The matrix Pauli break
+  `l3_pauli_not_joint_povm_compatible` stays on `pauli_xz_no_joint_povm`: proving it through
+  `OperationalSpace` would be circular, since the matrix-free break calls it.
+- **Non-disturbance, one way.** `QuantumL3.ludersInstrument P hP` for any orthogonal projection
+  family (`pauliZLudersInstrument` is its Pauli-`Z` case); `UniversalKernel`'s
+  `instrumentNonDisturbing_of_projectiveNonDisturbing`; `l3_pauliZ_not_nondisturbing` is the
+  contrapositive of `l3_pauliZ_instrument_disturbs`.
+- **Bell, one way.** `QuantumL3.chshValue_involutionEffect` and `chshBounded_involutions`;
+  `universalBellLocality_of_chshBounded`; `l3_separable_bell_local` is a call of
+  `l3_chsh_separable_vs_entangled`. Not an iff: `UniversalBellLocality` fixes one setting.
+- **Broadcasting, an equivalence, and cloning.** `stateBroadcastable_iff_universalBroadcastable`;
+  `QuantumL3.l3_no_cloning_zeroQubit_plusState` from `no_cloning_of_product_dist_expansion` with the
+  factored distance expansion `quantum_baseDist_zeroQubit_plusState_expands`;
+  `l3_no_universal_quantum_cloning` is its call. UK's unused rational witnesses (`cloneSplitP/Q`,
+  `cloneSepInvolution`, the two trace-distance bounds) are retired; `zeroQubitState` and
+  `prodDensity` are abbreviations of `ket0State` and `DensityState.kronecker`, as in
+  `OperationalSpace.Quantum`.
+- **Mixing.** `l3_mixDensity_contractive` is a case of `OperationalSpace.baseDist_mixState_le`
+  (`densityToState_mixDensity`); `traceNormSplit_real_smul_le` is retired.
+
+### Open after payload 3
+
+- **The converse of the non-disturbance join**, and folding `ProjectiveNonDisturbing` into
+  `InstrumentNonDisturbing ∘ ludersInstrument`. True by a rank-one argument (an effect read on
+  rank-one states recovers every Hermitian expectation; about 50 lines), but no current theorem
+  needs it, and the fold would reword statements the atlas cites.
+- **`QuantumOperatorLayer.separable_chsh_le_two` against
+  `OperationalSpace.chsh_le_two_of_convex_product`.** The same bound twice; the fold needs an
+  import inversion (`QuantumOperatorLayer` sits below `OperationalSpace.Models.QuantumL3`).
+- **`PureMarginalFactorization.l3_no_universal_quantum_broadcasting` against QuantumL3's
+  `l3_no_universal_broadcasting_via_operational_dpi`.** Two routes to one pure-pair
+  no-broadcasting (the first by `traceDist_data_processing`, the second by the base-norm DPI); the
+  first sits in a module QuantumL3 imports, and the tamper suite cites both.
+- **Moving `JointPOVMCompatiblePair` down to `QuantumOperatorLayer.IncompatibleObservables`**,
+  beside `pauli_xz_no_joint_povm`, whose statement is its unfolding; this moves a cited
+  predicate's home and its records.
+- **`l2_classical_universal_broadcastable`'s 45-line sum** could shrink with a
+  pushforward-composition lemma (`pushforward_comp`); its statement stays.

@@ -14,7 +14,13 @@ Verifies:
    - `UniversalKernel.l2_kernel_tv_dpi_via_operational_space` invokes `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm`
    - `UniversalKernel.l2_kernel_tv_dpi_from_quantum` delegates to `UniversalKernel.l2_kernel_tv_dpi_via_operational_space` (no quantum/Cholesky detour)
    - `UniversalKernel.l3_kraus_obeys_dpi` invokes `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm`
-   - `UniversalKernel.l3_no_universal_quantum_cloning` invokes `OperationalSpace.no_broadcasting_of_dist_expansion`
+   - `UniversalKernel.l3_no_universal_quantum_cloning` invokes `OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState`,
+     which invokes `OperationalSpace.no_cloning_of_product_dist_expansion` (row NPF, 30 November 2026)
+   - `UniversalKernel.l3_separable_bell_local` invokes `UniversalKernel.universalBellLocality_of_chshBounded` and
+     `OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled`
+   - `UniversalKernel.l3_pauliZ_not_nondisturbing` invokes `UniversalKernel.instrumentNonDisturbing_of_projectiveNonDisturbing`
+     and `OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs`
+   - `UniversalKernel.l3_mixDensity_contractive` invokes `OperationalSpace.baseDist_mixState_le`
    - `OperationalSpace.metaethical_firewall_universal` (the one copy; `UniversalKernel`'s same-bodied copy was
      retired on 30 November 2026, row NPF) invokes `Becoming.dynamicsLaw_cannot_entail_unrestricted`
 2. Structural `L0`, `OperationalSpace`, & `UniversalKernel` downward import isolation:
@@ -139,7 +145,13 @@ open Lean in
     (`UniversalKernel.l2_kernel_tv_dpi_via_operational_space, `OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm),
     (`UniversalKernel.l2_kernel_tv_dpi_from_quantum, `UniversalKernel.l2_kernel_tv_dpi_via_operational_space),
     (`UniversalKernel.l3_kraus_obeys_dpi, `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm),
-    (`UniversalKernel.l3_no_universal_quantum_cloning, `OperationalSpace.no_broadcasting_of_dist_expansion),
+    (`UniversalKernel.l3_no_universal_quantum_cloning, `OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState),
+    (`OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState, `OperationalSpace.no_cloning_of_product_dist_expansion),
+    (`UniversalKernel.l3_separable_bell_local, `UniversalKernel.universalBellLocality_of_chshBounded),
+    (`UniversalKernel.l3_separable_bell_local, `OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled),
+    (`UniversalKernel.l3_pauliZ_not_nondisturbing, `UniversalKernel.instrumentNonDisturbing_of_projectiveNonDisturbing),
+    (`UniversalKernel.l3_pauliZ_not_nondisturbing, `OperationalSpace.Models.QuantumL3.l3_pauliZ_instrument_disturbs),
+    (`UniversalKernel.l3_mixDensity_contractive, `OperationalSpace.baseDist_mixState_le),
     (`OperationalSpace.metaethical_firewall_universal, `Becoming.dynamicsLaw_cannot_entail_unrestricted),
     (`UniversalKernel.l3_pauli_not_joint_povm_compatible, `QuantumOperatorLayer.pauli_xz_no_joint_povm),
     (`UniversalKernel.l3_full_quantum_violates_bell_local, `QuantumOperatorLayer.bell_chsh_eq_two_sqrt_two)
