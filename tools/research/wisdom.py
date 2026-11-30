@@ -1360,13 +1360,13 @@ def frontier_page(conn):
         out += ['', "## Regions of the laws' maps no saying is placed on", '',
                 'What the laws prove here, no saying in the store yet speaks to: a place to look in the traditions.', '']
         out += [f'- [{r}](../../records/{r}.md) `{i}`: {(w or "").strip()}' for r, i, w in unplaced]
-    credited = conn.execute('SELECT l.saying, l.wisdom, c.en FROM wisdom_credit c JOIN wisdom_link l ON l.link_id = c.link_id '
+    credited = conn.execute('SELECT l.saying, l.wisdom, c.en, l.is_record FROM wisdom_credit c JOIN wisdom_link l ON l.link_id = c.link_id '
                             'ORDER BY l.wisdom, l.saying').fetchall()
     if credited:
         out += ['', '## What sayings credit, beside what the laws show decides', '',
                 'Credited, not yet judged: what each saying says brings its outcome. Where its link maps what decides, the '
                 'laws are the judge; a credited condition may be a law to prove, a value, a recognition, or simply wrong.', '']
-        out += [f'- `{sid}` ([{w}]({w}.md)): {(en or "").strip()}' for sid, w, en in credited]
+        out += [f'- `{sid}` (' + (f'[{w}]({w}.md)' if rec else f'`{w}`') + f'): {(en or "").strip()}' for sid, w, en, rec in credited]
     out += ['', '## Sayings no law speaks to, by system', '',
             'Each was searched for by meaning, in the map\'s words and the saying\'s; the pass\'s `absent` list says what was searched. '
             'Some are about what no dynamics law should speak to (a god, a sacrament); others are the queue for new Lean.', '']

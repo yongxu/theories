@@ -123,19 +123,19 @@ What the laws prove here, no saying in the store yet speaks to: a place to look 
 
 Credited, not yet judged: what each saying says brings its outcome. Where its link maps what decides, the laws are the judge; a credited condition may be a law to prove, a value, a recognition, or simply wrong.
 
-- `s-european-ibsen-billing-majority-truth` ([w-judging-together](w-judging-together.md)): The majority: that a view is held by the most is what gives it truth.
-- `s-european-ibsen-majority-never` ([w-judging-together](w-judging-together.md)): The majority: being the many is what keeps it from being right. His speech grounds this in what the many are made of ('the stupid are the overwhelming majority').
-- `s-european-time-heals-quarrel` ([w-repair](w-repair.md)): Time: the passing of time is what the proverb says heals every wound.
-- `s-chinese-extremes` ([w-reversal](w-reversal.md)): The extreme itself: a thing's having developed to its utmost (極) is what brings the turn to the opposite.
-- `s-chinese-pi-image` ([w-reversal](w-reversal.md)): Obstruction's coming to its end (否終): its having run to its extreme is what topples it; the question 何可長也 adds that its length cannot last.
-- `s-chinese-pi-tai` ([w-reversal](w-reversal.md)): Obstruction's reaching its extreme (否极): the extreme itself is what brings flow (泰).
-- `s-chinese-pi-tai` ([w-reversal](w-reversal.md)): Obstruction's reaching its extreme (否极): the extreme itself is what brings flow (泰).
-- `s-economics-infinite-growth-finite-planet` ([w-reversal](w-reversal.md)): Nothing beyond growth itself. The noun phrase names no condition that would carry growth on without end. In the reporter's paragraph the holders take 'more' as 'always better' and treat Earth's resources as boundless, which denies the saying's own condition, a finite planet.
-- `s-greek-empedocles-love-and-strife` ([w-reversal](w-reversal.md)): Love, as the power by which all things unite in one (and, in the sentence's other item, Strife as the power that bears them apart): an agent the saying adds.
-- `s-greek-polybius-cycle` ([w-reversal](w-reversal.md)): Nature's arrangement (φύσεως οἰκονομία): the constitutions' own course of change, in VI.4–9 each form degenerating into the next.
-- `s-ai-alignment-asc-horizon-and-slack` ([w-ruin-and-time](w-ruin-and-time.md)): Winning itself: having won is what puts the winner under the obligation. The paragraph gives the mechanism as rivalry: winnings are inputs to the next round, and a winner who does not redeploy them is overtaken.
-- `s-economics-stocks-always-rise` ([w-ruin-and-time](w-ruin-and-time.md)): The long run: holding long enough is what the maxim gives as bringing the rise.
-- `s-economics-wamo-rational-ruin` ([w-ruin-and-time](w-ruin-and-time.md)): Rivalry: that a competitor stands after me and will take what I leave is what makes my restraint useless. In the full line, the competitor's price advantage is another clause.
+- `s-european-ibsen-billing-majority-truth` (`w-judging-together`): The majority: that a view is held by the most is what gives it truth.
+- `s-european-ibsen-majority-never` (`w-judging-together`): The majority: being the many is what keeps it from being right. His speech grounds this in what the many are made of ('the stupid are the overwhelming majority').
+- `s-european-time-heals-quarrel` (`w-repair`): Time: the passing of time is what the proverb says heals every wound.
+- `s-chinese-extremes` (`w-reversal`): The extreme itself: a thing's having developed to its utmost (極) is what brings the turn to the opposite.
+- `s-chinese-pi-image` (`w-reversal`): Obstruction's coming to its end (否終): its having run to its extreme is what topples it; the question 何可長也 adds that its length cannot last.
+- `s-chinese-pi-tai` (`w-reversal`): Obstruction's reaching its extreme (否极): the extreme itself is what brings flow (泰).
+- `s-chinese-pi-tai` (`w-reversal`): Obstruction's reaching its extreme (否极): the extreme itself is what brings flow (泰).
+- `s-economics-infinite-growth-finite-planet` (`w-reversal`): Nothing beyond growth itself. The noun phrase names no condition that would carry growth on without end. In the reporter's paragraph the holders take 'more' as 'always better' and treat Earth's resources as boundless, which denies the saying's own condition, a finite planet.
+- `s-greek-empedocles-love-and-strife` (`w-reversal`): Love, as the power by which all things unite in one (and, in the sentence's other item, Strife as the power that bears them apart): an agent the saying adds.
+- `s-greek-polybius-cycle` (`w-reversal`): Nature's arrangement (φύσεως οἰκονομία): the constitutions' own course of change, in VI.4–9 each form degenerating into the next.
+- `s-ai-alignment-asc-horizon-and-slack` (`w-ruin-and-time`): Winning itself: having won is what puts the winner under the obligation. The paragraph gives the mechanism as rivalry: winnings are inputs to the next round, and a winner who does not redeploy them is overtaken.
+- `s-economics-stocks-always-rise` (`w-ruin-and-time`): The long run: holding long enough is what the maxim gives as bringing the rise.
+- `s-economics-wamo-rational-ruin` (`w-ruin-and-time`): Rivalry: that a competitor stands after me and will take what I leave is what makes my restraint useless. In the full line, the competitor's price advantage is another clause.
 
 ## Sayings no law speaks to, by system
 
