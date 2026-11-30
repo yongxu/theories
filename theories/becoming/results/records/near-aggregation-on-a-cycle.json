@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:57:31+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "A symmetric rule giving each pair of places on a cycle of n places a place, giving each agreed place itself and near (a step in one coordinate, n − 1 to 0 included, moves the outcome at most one step), exists exactly where 1 ≤ n ≤ 4; near also across both coordinates, exactly where 1 ≤ n ≤ 3."
+    "en": "A symmetric, unanimous near rule on the torus of a cycle of n places exists if and only if 1 ≤ n ≤ 4, and one that is also near across both coordinates exists if and only if 1 ≤ n ≤ 3. The places are 0, …, n − 1, with 0 after n − 1, and two places are near when they are equal or one is the place after the other. A rule on the grid 0, …, N into the cycle gives each pair (x, y) with x, y ≤ N a place below n; it is near when moving either party one place, from x to x + 1 for x < N with the other party at any place up to N, moves the outcome to a near place, and on the torus when it also gives place N, in either argument, the outcome of place 0, the other party again at any place up to N. It is symmetric when the outcomes at (x, y) and (y, x) are equal for all x, y ≤ N, and near across both coordinates when the outcomes at (x, y) and (x + 1, y + 1) are near for all x, y below N. The torus of the cycle is the case N = n, where a rule is unanimous when the outcome at (x, x) is x for every x below n; with n = 0 there is no place to give, so no rule exists. The upper bounds of both thresholds are cases of one law; the rules below them are explicit tables. A step from a place u to a place v has a turn, (0, 0) when v is u, (1, 0) when v is the place after u and (0, 1) otherwise; the turns of a walk add those of its steps, and turns are compared as difference pairs, (a, b) alike (c, d) when a + d = c + b. A cell at (x, y) is flat when the outcome's turns moving the first party and then the second, from (x, y) to (x + 1, y + 1), are alike its turns moving the second and then the first; a stair at k is flat when the turns from (k, k) to (k + 1, k) and on to (k + 1, k + 1) are alike the turn of the one step from (k, k) to (k + 1, k + 1); on the grid 0, …, N the cells are those with x, y < N, the stairs those with k < N, and the staircase from (0, 0) to (N, N) takes the stairs at 0, …, N − 1 in turn. On at least two places, no near rule on the torus of the cycle whose every cell and every stair is flat is both symmetric and unanimous. It is the unanimous case of the odd law, which joins two steps. For a symmetric near rule on the torus of any grid 0, …, N whose every cell is flat, the staircase's turns are alike (n·(a + a), n·(b + b)) for some a and b: it goes round an even number of times. For any near rule on the grid 0, …, N whose every stair is flat, the turns of the agreed outcomes at (0, 0), …, (N, N) are alike the staircase's. So for a symmetric near rule on the torus of any grid 0, …, N whose every cell and stair is flat, the turns of the agreed outcomes are alike no (n·j, n·l) with j + l odd; on the torus of the cycle of at least two places unanimity makes them (n, 0), once round. For any near rule on the grid 0, …, N, read as a torus or not, every cell is flat on at least five places, and on at least four when the rule is near across both coordinates; on at least four places every stair is flat wherever the outcomes at (k, k) and (k + 1, k + 1) are near for every k < N, as unanimity makes them on the torus of the cycle. So on at least four places flat cells alone exclude a symmetric, unanimous near rule on the torus of the cycle. Two general laws carry the proof. The first is the lifting law on walks: along a walk, any sequence of naturals, whose first m steps are near, at each step t ≤ m the start plus the forward turns so far plus n·b equals the place reached plus the backward turns so far plus n·a, for some a and b, with no bound on its places. So a walk back at its first place after m near steps has forward and backward turn counts differing by a multiple of n, and equal counts when m is below n; and a walk whose first m steps are near and whose first and last places are below n is back at its first place if and only if its counts differ by a multiple of n. On at least three places a near step reversed, from v to u, has the turn of the step from u to v with its two counts swapped. A cell walked round is a closed walk of four near steps, two of them reversed, and a triangle of near steps (a stair with its diagonal step, or either half of a cell cut along its diagonal) one of three, one of them reversed: that is where five and four places enter. The second is on any edge labels h, v valued in difference pairs on the grid 0, …, N: every cell is flat (the labels right then up alike up then right) if and only if some potential has h and v as its differences along every edge of the grid, and then the sum along the staircase from (0, 0) to (N, N) is alike the sum along row 0 to column N plus the sum up column N. The proof uses this staircase half, read for a near rule on the torus with flat cells as the outcome's staircase turns alike its turns along row 0 plus those up column 0, with no symmetry or unanimity assumed."
   },
   "laws": [
     {
-      "en": "On a cycle of n places, 0 after n − 1, two places are near where they are equal or one is the place after the other. A step's turn is (0, 0), (1, 0) forward or (0, 1) back, and a walk's turns add those of its steps. On at least three places a near step taken back has the swapped turn; at two places some near step does not.",
+      "en": "On a cycle of n places, 0 after n − 1, two places are near where they are equal or one is the place after the other. A step's turn is (0, 0), (1, 0) forward or (0, 1) back, and a walk's turns add those of its steps. On at least three places a near step reversed has the swapped turn; at two places some near step does not.",
       "declarations": [
         "Becoming.CircleAggregation.next",
         "Becoming.CircleAggregation.Near",
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "en": "Along a walk whose first m steps are near, at each step t ≤ m the start plus the forward turns plus n·b equals the place reached plus the backward turns plus n·a, for some a and b, with no bound on the walk's values. So a closed near walk has turns alike (n·a, n·b), alike (0, 0) with fewer than n steps, and a walk with first and last places below n is closed exactly when its turns are so alike.",
+      "en": "Along a walk whose first m steps are near, at each step t ≤ m the start plus the forward turns plus n·b equals the place reached plus the backward turns plus n·a, for some a and b, with no bound on the walk's values. So a closed near walk has turns alike (n·a, n·b), alike (0, 0) with fewer than n steps, and a walk whose first m steps are near and whose first and last places are below n is closed exactly when its turns are so alike.",
       "declarations": [
         "Becoming.CircleAggregation.turns_track",
         "Becoming.CircleAggregation.closed_turns_whole",
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "en": "For a near rule on the torus whose cells are flat for the outcome's turns, the staircase's turns are alike the turns along row 0 plus those up column 0, with no symmetry or agreement assumed. Every cell of a near grid is flat on at least five places, and on at least four where outcomes at pairs one step apart in both coordinates are near, a triangle of near steps there having no net turn.",
+      "en": "For a near rule on the torus whose cells are flat for the outcome's turns, the staircase's turns are alike the turns along row 0 plus those up column 0, with no symmetry or unanimity assumed. Every cell of a near rule on the grid is flat on at least five places, and on at least four where the rule is near across both coordinates, a triangle of near steps there having no net turn.",
       "declarations": [
         "Becoming.CircleAggregation.NearGrid",
         "Becoming.CircleAggregation.NearRule",
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "en": "On at least two places, no near rule on the torus with flat cells and stairs flat against the diagonal steps they span is both symmetric and unanimous. With flat cells symmetry makes the staircase turn alike (n·(a + a), n·(b + b)) for some a, b; with flat stairs the agreed outcomes turn alike it, so alike no (n·j, n·l) with j + l odd, by the kernel's parity atom; unanimity gives (n, 0).",
+      "en": "On at least two places, no near rule on the torus with flat cells and stairs flat against the diagonal steps they span is both symmetric and unanimous. With flat cells symmetry makes the staircase's turns alike (n·(a + a), n·(b + b)) for some a, b; with flat stairs the agreed outcomes turn alike it, so alike no (n·j, n·l) with j + l odd, by the kernel's parity atom; unanimity gives (n, 0).",
       "declarations": [
         "Becoming.CircleAggregation.StairFlat",
         "Becoming.CircleAggregation.Anonymous",
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "en": "Stairs are flat on at least four places wherever the agreed outcomes form a near walk, which unanimity gives, and on at least five a symmetric near rule's staircase turns alike (n·(a + a), n·(b + b)) for some a, b. So on at least four places no symmetric, unanimous near rule on the torus has flat cells; on at least five none exists; and on at least four none is near across steps in both coordinates.",
+      "en": "On at least four places the stairs of a near rule on the grid are flat, so its staircase turns alike its agreed outcomes, wherever the agreed outcomes form a near walk, which unanimity gives on the torus of the cycle; on at least five a symmetric near rule on the torus has staircase turns alike (n·(a + a), n·(b + b)) for some a, b. So on at least four places no symmetric, unanimous near rule on the torus of the cycle has flat cells; on at least five none exists; and on at least four none is near across both coordinates.",
       "declarations": [
         "Becoming.CircleAggregation.stairFlat_of_four",
         "Becoming.CircleAggregation.stair_turns_same_diagonal_turns",
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "en": "Symmetric, unanimous near rules on the torus exist with flat stairs and a cell not flat at four places, with flat cells and a stair not flat at three, and with both flat at one place. At three places every two places are near, and one such rule, near across steps in both coordinates, has a cell not flat. The four-place rule's staircase turns alike (4, 0).",
+      "en": "Symmetric, unanimous near rules on the torus exist with flat stairs and a cell not flat at four places, with flat cells and a stair not flat at three, and with both flat at one place. At three places every two places are near, and one such rule, near across both coordinates, has a cell not flat. The four-place rule's staircase turns alike (4, 0).",
       "declarations": [
         "Becoming.CircleAggregation.fourTable",
         "Becoming.CircleAggregation.fourRule",
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "en": "On at least five places: the first party's place, with n read as 0, is a unanimous near rule on the torus that is not symmetric; a fixed place is a symmetric near rule on the torus that is not unanimous; the lower place, clipped at n − 1, is a symmetric, unanimous near rule on the grid not reading place n as 0; the lower place with n read as 0 is symmetric, unanimous and wrapped, and not near.",
+      "en": "On at least five places: the first party's place, with n read as 0, is a unanimous near rule on the torus that is not symmetric; a fixed place is a symmetric near rule on the torus that is not unanimous; the lower place, clipped at n − 1, is a symmetric, unanimous near rule on the grid that does not give place n the outcome of place 0; the lower place, each place n read as 0, is symmetric, unanimous and below n and gives place n the outcome of place 0 in either argument, but is not near.",
       "declarations": [
         "Becoming.CircleAggregation.chairRule",
         "Becoming.CircleAggregation.chair_wall",
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "en": "A symmetric, unanimous near rule on the torus of n places exists exactly where 1 ≤ n ≤ 4, and one also near across steps in both coordinates exactly where 1 ≤ n ≤ 3; at n = 0 no rule has a value below n.",
+      "en": "A symmetric, unanimous near rule on the torus of n places exists exactly where 1 ≤ n ≤ 4, and one also near across both coordinates exactly where 1 ≤ n ≤ 3; at n = 0 no rule has a value below n.",
       "declarations": [
         "Becoming.CircleAggregation.twoTable",
         "Becoming.CircleAggregation.twoRule",
@@ -145,10 +145,10 @@
       "en": "Places are the naturals below n on a cycle, 0 after n − 1; two places are near where they are equal or one is the place after the other. Turns are pairs (forward, backward) of naturals, compared as the core's difference pairs: (a, b) is alike (c, d) where a + d = c + b."
     },
     {
-      "en": "A near grid on 0, …, N has values below n at every pair and near outcomes at every two pairs one step apart in one coordinate; a near rule on the torus also gives place N the outcome of place 0 in either argument. The main theorems take N = n."
+      "en": "A near rule on the grid 0, …, N has values below n at every pair and near outcomes at every two pairs one step apart in one coordinate; a near rule on the torus also gives place N the outcome of place 0 in either argument, the other at any place up to N. The main theorems take N = n."
     },
     {
-      "en": "Symmetric: the outcome at (x, y) is that at (y, x) for x, y ≤ N. Unanimous: the outcome at (x, x) is x for every x below n. Nearness across both coordinates, where assumed: outcomes at (x, y) and (x + 1, y + 1) are near for x, y below n."
+      "en": "Symmetric: the outcome at (x, y) is that at (y, x) for x, y ≤ N. Unanimous: the outcome at (x, x) is x for every x below n. Nearness across both coordinates, where assumed: outcomes at (x, y) and (x + 1, y + 1) are near for x, y below N."
     },
     {
       "en": "Flat cells and flat stairs, stated of the outcome's turns, are the premises of the two-condition law, on at least two places; its cases take at least four or five places."
@@ -166,17 +166,17 @@
       "witness": "Becoming.CircleAggregation.flat_and_stair_each_needed"
     },
     {
-      "en": "With nearness across both coordinates, four places cannot be lowered: at three places a symmetric, unanimous rule near in all three directions exists, with a cell that is not flat.",
+      "en": "With nearness across both coordinates, four places cannot be lowered: at three places a symmetric, unanimous near rule on the torus that is also near across both coordinates exists, with a cell that is not flat.",
       "kind": "non-implication",
       "witness": "Becoming.CircleAggregation.three_places_admit_diagonal"
     },
     {
-      "en": "On at least five places each of symmetry, unanimity, the wrap and nearness is needed: a chair, a fixed place, the cycle cut open at one seam and a wrapped lower place each meet the other three.",
+      "en": "On at least five places each of symmetry, unanimity, the torus (place n given the outcome of place 0) and nearness is needed: a chair, a fixed place, the cycle cut open at one seam and the lower place with each place n read as 0 each meet the other three.",
       "kind": "non-implication",
       "witness": "Becoming.CircleAggregation.each_condition_needed"
     },
     {
-      "en": "At two places a step back is not the swapped turn, so the reversal law's premise of three places cannot be lowered to two.",
+      "en": "At two places a near step reversed need not have the swapped turn, so the reversal law's premise of three places cannot be lowered to two.",
       "kind": "non-implication",
       "witness": "Becoming.CircleAggregation.move_reverse_fails_two"
     },
@@ -201,10 +201,10 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "The joint scratch build of row MP's 30 core modules on main's tree, of these bytes, ends with no unclean module and empty axiom reports for all 146 declarations of the module, 109 of them theorems. The proof-term lister shows the calls the laws name, down to Kernel.FiniteCounting.two_ne_odd. Two independent reads and a confirm checked the statements by hand; an exhaustive enumeration at two to four places found no symmetric, unanimous near rule with both flat conditions."
+    "en": "Every cited theorem is in its module's passed core receipt, bound by source hash; the receipt lists the module's 177 declarations, 130 of them theorems, each with an empty axiom report; Lean's generated injectivity lemmas of NearGrid and NearRule use propext, and no cited theorem calls them. The proof-use print of the same run shows the calls the laws name, down to the kernel's parity atom Kernel.FiniteCounting.two_ne_odd, with the grid potential law reaching the grid rectangle identity through strip_same. Beyond this module, Equilibria.exact_of_flat, the flat-to-potential half of the two-chooser exact-potential criterion Equilibria.exact_potential_iff_flat, is a call of flat_iff_potential in the same print; no record states that criterion yet, and where-unilateral-improvement-comes-to-rest names its telling as its next step. Every statement the laws name is unchanged since row MP installed the module (compared by script); later rows added the path law (row MP2; told in a-grid-map-nearly-fixes-some-point) and the grid rectangle identity (row MP4; a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns) beneath the grid potential law, and row MP5 retired MP2's uncalled path helpers. An independent AI read of the module's first round, a second independent AI read of its second round and an AI light confirm of the finished module checked the statements by hand. The existence iffs, the two-condition law and the odd law in its flat-stairs form were added at the first read's findings, and the second read and the confirm read them. closed_iff_turns_whole in its two-end form and four_stair_turns_once came in the finishing pass, and only the confirm read them. An in-memory exhaustive enumeration by the second reader found no symmetric, unanimous near rule with both flat conditions at two to four places, cases the two-condition law proves for every n ≥ 2. A recognition script ran the textbook circular mean in four variants (float and exact, total and abstaining) at 4, 5, 6, 7, 8, 12, 24 and 360 places (script and per-count output, recognition_circmean.py and .txt, in the main checkout's tmp/math-logic-gaps-2026-11-30/lanes/chichilnisky/, not landed; summarized in the lane folder's BUILD-RESULT.json and PUSH-RESULT.json): both total variants jump at every count tried, four included, and the abstaining ones avoid jumps only at even counts, by abstaining at the n antipodal profiles. In row MP7 this record's text, rewritten to carry the whole claim, was read against the Lean by independent AI readers, whose findings were checked against the Lean and answered. No person has reviewed it."
   },
   "next_delta": {
-    "en": "Bind the integrated core receipt to the checked source. Then the two-player exact-potential criterion as a case of the grid potential law, the rotation and reflection cases of the odd law, and a form for more than two parties."
+    "en": "The rotation and reflection cases of the odd law, for rules that keep agreement up to a rotation or a reflection of the cycle (their agreed outcomes go once round forward or once round back, each needing a turns lemma like unanimity's); the negation that the four-place rule's staircase turns, (4, 0), are alike no (4·(a + a), 4·(b + b)), so that a theorem, not a hand argument, shows that the staircase's going round an even number of times needs the flat-cells premise; and a form for more than two parties."
   },
   "correspondence": {
     "en": "Topological social choice. Chichilnisky ('Social choice and the topology of spaces of preferences', Advances in Mathematics 37, 1980) proved that no continuous rule from pairs of points of the circle to the circle is anonymous and unanimous; the older form for means on the circle is G. Aumann's (1943) and Eckmann's (1954), as the AI recalls. Here continuity is read as one-step nearness on the discrete torus, and the proof is the degree argument made finite: discrete path lifting on the cycle, a discrete Stokes step on the grid, symmetry making the diagonal's degree twice the row's, unanimity making it one. The fair rule on the cycle cut open reads beside Chichilnisky and Heal (1983) on contractible spaces, which is not stated here. Baigent (1987, Quarterly Journal of Economics 102, 161–169; see Huang 2004, Social Choice and Welfare 23, 315–332, on a gap in its odd case) is an earlier discrete analogue: anonymity, unanimity and preservation of proximity under a metric are inconsistent on finitely many alternatives; Baryshnikov (1993) gives the simplicial account. The thresholds here are those of discrete homotopy theory: with nearness one step in one coordinate (the box product), the cycle of n places has fundamental group Z exactly for n at least 5 in A-homotopy theory (Barcelo, Kramer, Laubenbacher and Weaver 2001, Advances in Applied Mathematics 26; Babson, Barcelo, de Longueville and Laubenbacher 2006, Journal of Algebraic Combinatorics 24), and the discrete path lifting is that theory's covering argument; with nearness in both coordinates at once (the strong product), the four-place threshold matches the reflexive cycles of length at least 4, which are not contractible and admit no near-unanimity polymorphism (Larose and Tardif 2004, Advances in Mathematics 189). No paper stating this cycle form was found, and no novelty is claimed for the combinatorics. Readings, not containments; all locators unverified, from the AI's knowledge."
@@ -372,6 +372,9 @@
     },
     {
       "en": "30 November 2026 (row MP4, at row MP's owner's yes): Green's identity for a grid rectangle went into CircleAggregation as 22 declarations before strip_same, which is now a call of its flat case on a strip one column wide; every earlier statement of the module is unchanged. This record gains the identity's record as related. Nothing else in the record changed. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement now carries the whole claim with its premises, its terms defined once on the grid 0, …, N: a place below n at every pair up to N, nearness for each party's step from x to x + 1 with x < N, place N read as place 0 in either argument on the torus, the other party at any place up to N, symmetry on every pair up to N, nearness across both coordinates for x, y below N, unanimity below n on the torus of the cycle (N = n), and why n = 0 fails. Beside the two existence thresholds it now states the two-condition law (on at least two places, flat cells and flat stairs exclude a symmetric, unanimous near rule on the torus), of which the thresholds' upper bounds are cases while the rules below them are explicit tables, and the odd law it is the unanimous case of, with the two steps it joins (with flat cells a symmetric near rule on the torus of any grid 0, …, N has staircase turns alike (n·(a + a), n·(b + b)); with flat stairs the agreed outcomes turn alike the staircase; so with both they turn alike no (n·j, n·l) with j + l odd); with the glosses of turns, flat cells, flat stairs and the staircase (cells x, y < N, stairs k < N); its cases at five places, at four with nearness across both coordinates and at four with flat cells; and the two general laws the proof rests on: the lifting law in its balance form, with its closed case, the short closed walk through which five and four places enter and its converse for a walk whose ends are below n, beside the reversal of a near step on at least three places; and the grid potential law, with the staircase half the proof uses read on the torus as staircase turns alike row turns plus column turns. The second law's closing clause now says the walk's steps are near, and the third hypothesis's nearness across both coordinates runs below N, as cells_flat_of_diagonal takes it. The laws, the second hypothesis and the limits now say 'near across both coordinates', 'near rule on the grid', 'unanimity', 'reversed' and 'the torus' in place of 'near across steps in both coordinates', 'near grid', 'agreement', 'taken back' and 'the wrap'; the sixth law adds that the staircase turns alike the agreed outcomes and that its even law is of a near rule on the torus. The scope cites the passed core receipt by source hash (177 declarations, 130 theorems, empty axiom reports; the generated injectivity lemmas of NearGrid and NearRule use propext, and no cited theorem calls them) and the proof-use print in place of the joint scratch build's 146 and 109, notes that every statement the laws name is unchanged since row MP installed the module, and names rows MP2, MP4 and MP5's changes beneath the grid potential law, with the records that tell the first two; it says which round of the module each AI read and the confirm read, records the recognition run of the circular mean (four variants at 4 to 360 places, the total ones jumping at every count tried) with where its script and output stand, notes that Equilibria.exact_of_flat, the flat-to-potential half of the two-chooser exact-potential criterion Equilibria.exact_potential_iff_flat, is a call of flat_iff_potential and that no record states the criterion yet, and says that independent AI readers read this pass's text and no person has reviewed it. The next step drops the receipt binding and the two-chooser exact-potential criterion, which that theorem now proves; it glosses the rotation and reflection cases and adds the negation that would make the four-place staircase's (4, 0) a proved wall for the staircase's going round an even number of times. Scope and next step are as they stand after trains TR-30C to TR-30J. AI-written."
     }
   ],
   "text_versions": []

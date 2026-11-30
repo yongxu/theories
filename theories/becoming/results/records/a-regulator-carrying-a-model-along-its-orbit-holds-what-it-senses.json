@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "From a matching sensor and world, a model that commutes with the world step and keeps the sensor fixed on the frozen orbit decodes the world from step zero and holds the sensor. With detection, decidable regulator equality and window listing, such a match and model at step one characterize holding."
+    "en": "On every blanketed law, a start whose sensed value is o and whose world part is m of its regulator parts, for a model m carried along the frozen orbit from those parts, begins a course that holds o: at every step k from step 0 its sensed value is o and its world part is m of the k-th frozen iterate. Here a blanketed law steps four parts at once, internal, sensory, active and external, each of an arbitrary type (in the lowest universe), the next internal and active parts depending only on the internal, sensory and active parts and the next sensory and external parts only on the sensory, active and external parts; a course is the sequence of configurations the step generates from a start, and it holds o when its sensed value is o at every step after the start; a configuration's regulator parts are its internal and active parts together; the frozen map at o moves regulator parts by the law's internal and active steps with the sensed value fixed at o; a model is any map from regulator parts to world parts; and m is carried along the frozen orbit from given regulator parts when, at every iterate of the frozen map from them, the world's step from the sensed value o, the iterate's active part and m of the iterate gives m of the next iterate, and the sensory step from those same three inputs gives o. In particular m is carried along every frozen orbit when both equations hold at every regulator state: on a flipping world beside a flipping active part and one internal state, whose next sensed value is the exclusive or of the active part and the world, the map reading off the active part is such a model at the value false, and from the all-false start the course holds false with its world true at step three and false at step four. From step one: on every blanketed law, if a course's sensed value at step one is o, m of its regulator parts there is its world part there, and m is carried along the frozen orbit from those parts, then the course holds o and, for every k, m of the k-th frozen iterate from there is its world part at step 1 + k. Where the law detects the world (any two starts whose courses agree on the sensory part and on the active part at every step have equal world parts), equality of internal parts and of active parts is decidable, and lists is and as contain the course's internal and active parts at every step 1 + n with n at most the length of is times the length of as, the course holds o if and only if its sensed value at step one is o and some model matches its world part at step one and is carried along the frozen orbit from its regulator parts at step one. The backward direction is the result from step one; in the forward direction the model is the search decoder, which at regulator parts r returns the world part at step 1 + j for the last step j up to that product at which the frozen orbit from step one is at r, and the world part at step one where there is none; the world's step may read the sensed and active parts. Two blanketed laws with the same internal, sensory and active types, world types that may differ, and equal internal and active step functions have equal frozen maps at every sensed value, and starts with equal regulator parts and equal sensed values reach equal regulator parts at step one. If both laws also detect their worlds and both courses from such starts hold the same o, then whenever the common frozen orbit from their regulator parts at step one returns from its i-th iterate after k steps (its (i + k)-th iterate is its i-th), each world's part at step 1 + (i + n + k) equals its part at step 1 + (i + n), for every n; the same holds with equal regulator parts at step one in place of the common start. Each of the four premises of the first result is needed, for the value false: with a regulator of one state and a sensor that copies a Boolean world, a constant model on an unchanging world meeting every premise but the sensor equation gives a course whose sensed value is not false at step one, and one on a flipping world meeting every premise but the world equation gives a course false at step one but not at step two, so neither holds false; on a latch, whose sensed value turns true once it or the unchanging world is true, the constant false model meets both equations at every regulator state, yet a start mismatched only in its sensed value, or only in its world part, has its sensed value true at step one."
   },
   "laws": [
     {
-      "en": "On a blanketed law, let m send the regulator's internal and active parts to a world part. Where a start senses o, its world part is m of its parts, and along the frozen orbit from its parts the world's step from o at m is m of the next iterate and the sensory step from o at m is o, the course senses o at every step from step 0 and its world part at step k is m of the k-th iterate; the all-states form is its case.",
+      "en": "On a blanketed law, let m send the regulator's internal and active parts to a world part. Where a start senses o, its world part is m of its parts, and at every iterate of the frozen orbit from its parts the world's step from o, the iterate's active part and m of the iterate is m of the next iterate and the sensory step from those inputs is o, the course senses o at every step from step 0 and its world part at step k is m of the k-th iterate; the all-states form is its case. On a flipping world beside a flipping active part and one internal state, whose next sensed value is the exclusive or of the active part and the world, the map reading off the active part meets both equations at every regulator state for the value false, and from the all-false start the course holds false with its world true at step 3 and false at step 4.",
       "declarations": [
         "Becoming.InternalModelSufficiency.ModelAlong",
         "Becoming.InternalModelSufficiency.holds_of_model_along",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "en": "Where the blanket's course fixes the world's start, equality on internal and active parts is decided and lists is and as hold them at steps 1 + n for n ≤ is.length * as.length, a course holds o exactly when it senses o at step 1 and some m gives its world part at step 1 and meets both equations along the frozen orbit from there. Forward, m is the listed search decoder; the world may read the sensed and active parts.",
+      "en": "Where the blanket's course fixes the world's start, equality on the internal and active parts is decidable and lists is and as hold them at steps 1 + n for n ≤ is.length * as.length, a course holds o exactly when it senses o at step 1 and some m gives its world part at step 1 and meets both equations along the frozen orbit from there. Forward, m is the listed search decoder; the world may read the sensed and active parts.",
       "declarations": [
         "Becoming.InternalModelSufficiency.held_iff_model_from_one",
         "Becoming.InternalModel.listedModel",
@@ -71,7 +71,7 @@
       "en": "For sufficiency: a start that senses the value and whose world part is the model of its parts (at step 0, or at step 1 in the form from one), and the two step equations along the frozen orbit from there."
     },
     {
-      "en": "For the model constructed from holding, equal blanket histories must imply equal initial world parts, and the lists must cover both regulator parts through the stated window. For the shared return, both blankets must detect, both courses must hold the same value, the regulator step functions must agree, and the regulator parts and sensor must agree initially."
+      "en": "For the model constructed from holding, equal blanket histories must imply equal initial world parts, and the lists must cover both regulator parts through the stated window. For the shared return, both blankets must detect, both courses must hold the same value, the regulator step functions must agree, the regulator parts and sensor must agree initially (or, in the form that takes it directly, the regulator parts at step one), and the frozen orbit from step one must return."
     }
   ],
   "does_not_show": [
@@ -112,7 +112,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "The final guarded scratch build of the Init-only module reported 27 theorems, 41 audited declarations, no warnings and empty axiom reports. The independent AI reader gave a statement review and a confirmation review, then checked the final Nat-world revision while drafting the records. The receipt is for the module build. It does not certify a full core run, gate or human review."
+    "en": "Core module, Init-only. Every cited theorem is in its module's passed core receipt, bound by source hash: InternalModelSufficiency and the modules it rests on here (InternalModel, RequisiteVariety, Blanket, BlanketCouplings, Recurrence) are each in the receipt at their current bytes, and the receipt's axiom report is empty for each of InternalModelSufficiency's 41 declarations (27 theorems). Before landing, the lane's guarded scratch build of the module reported the same counts, no warnings and empty axiom reports. An independent AI reader gave a statement review and a confirmation review, all of whose findings were addressed, then checked the final Nat-world revision while drafting the records, not as a separate confirming read. Two AI assembly reads of row MP4's batch checked the module header and the README's claims against the Lean, and the record draft's references, declarations and counts. Independent AI readers read this record's row MP7 wording against the Lean before landing, and their findings were addressed. No person has reviewed it."
   },
   "next_delta": {
     "en": "Join this form to the linear internal model on the Mathlib side, and prove a robust form: a model that keeps the sensed value under every law in a neighbourhood of the world's law."
@@ -137,13 +137,13 @@
       },
       "interface": {
         "output": {
-          "en": "Under holding and detection, with the parts listed on the window and equality decided, the listed search decoder gives the world's part at step 1 + k from the k-th frozen iterate."
+          "en": "Under holding and detection, with the parts listed on the window and decidable equality on the internal and active parts, the listed search decoder gives the world's part at step 1 + k from the k-th frozen iterate."
         },
         "input": {
           "en": "The course and its lists; the decoder taken as the model m."
         },
         "conditions": {
-          "en": "Holding, detection, the lists on the window and decided equality on the internal and active parts."
+          "en": "Holding, detection, the lists on the window and decidable equality on the internal and active parts."
         },
         "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/InternalModelSufficiency.lean"
       }
@@ -326,6 +326,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/imp2/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\", with the yes of rows MP2 and MP4's owner): the statement brought to the record's whole claim: the terms it rests on (a blanketed law and its two read sets, a course, holding from the step after the start, the regulator's parts, the frozen map, a model carried along the frozen orbit and its two equations); sufficiency from step zero with its all-states case and the Follower example at the value false; the form from step one, for every blanketed law; the equivalence with its premises in full (detection, decidable equality of the internal and active parts, lists covering steps 1 + n for n up to the product of their lengths), the search decoder as the forward model and the backward direction needing none of them; the two worlds' return with equal regulator step functions over two world types, from a common start or from equal regulator parts at step one, with its return premise; and the four witness cases, from three wall theorems, that each premise of sufficiency is needed, each equation's wall on its own world. The first law's equations now name the active part they read, and the first law gains the Follower example; the fourth law and the first dependency's interface now say decidable equality, as the statement does; the fourth hypothesis gains the return premise and the form from step one. Scope brought to the core receipt bound by source hash (train TR-30J), with the lane's build and reads kept, the two AI assembly reads of row MP4's batch and this pass's AI reads added, ending in the sentence that no person has reviewed it; the next step is still open as written. AI-written."
     }
   ],
   "text_versions": []

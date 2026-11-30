@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F11",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "Where provability meets six derivability conditions and some sentence is provably equivalent to its own provability implying P, that P’s provability implies P is proved exactly where P is: self-trust holds only for what is already proved."
+    "en": "Take any sentences with an implication ⇒, a provability operator box and a set of proved sentences meeting six derivability conditions: modus ponens (where a ⇒ b and a are proved, b is proved); weakening, as a rule (where b is proved, a ⇒ b is proved); distribution of a premise, as a rule (where a ⇒ (b ⇒ c) and a ⇒ b are proved, a ⇒ c is proved); necessitation (where a is proved, box a is proved); distribution of the box, box (a ⇒ b) ⇒ (box a ⇒ box b) proved for all a and b; and the 4-condition, box a ⇒ box box a proved for every a. If a sentence ψ is provably equivalent to box ψ ⇒ P (both ψ ⇒ (box ψ ⇒ P) and (box ψ ⇒ P) ⇒ ψ are proved: a Löb sentence for P, taken as a premise) and box P ⇒ P is proved, then P is proved. So, where P has a Löb sentence, box P ⇒ P is proved exactly where P is (the converse is weakening alone): self-trust holds only for what is already proved. Under the six conditions, where box P ⇒ P is proved and P is not, no sentence ψ is provably equivalent to box ψ ⇒ P; hence, for any index type A and any substitution family assigning a sentence sub a x to each pair of members of A, no member a has sub a x provably equivalent to box (sub x x) ⇒ P at every x in A: the Löb formula is a case of the kernel’s diagonal gap. Propositions, with implication, the identity as box and a proposition counted as proved where it holds, meet the six conditions, and Curry’s paradox in theorem form, that for any propositions C and Q, C ↔ (C → Q) implies Q, is the case with C as the Löb sentence for Q. On any type of states with a relation R, the kernel box (box a holds at x where a holds at every y with R x y), with pointwise implication and holding at every state counted as proved, meets the six conditions if and only if R is transitive."
   },
   "laws": [
     {
@@ -21,13 +21,13 @@
       ]
     },
     {
-      "en": "Where P has such a sentence, box P ⇒ P is proved exactly where P is.",
+      "en": "Under the six conditions, where P has a Löb sentence, box P ⇒ P is proved exactly where P is: the forward direction is the first law, the backward one weakening.",
       "declarations": [
         "Becoming.LobDerivability.trust_iff_proved"
       ]
     },
     {
-      "en": "A theory proving box P ⇒ P without proving P has no fixed point of s ↦ box s ⇒ P up to provable equivalence, so no substitution family says its diagonal formula x ↦ box (sub x x) ⇒ P: the Löb formula is a case of the kernel’s diagonal gap.",
+      "en": "Under the six conditions, a theory proving box P ⇒ P without proving P has no fixed point of s ↦ box s ⇒ P up to provable equivalence, so no substitution family sub, over any index type, says its diagonal formula x ↦ box (sub x x) ⇒ P (no member a has sub a x provably equivalent to box (sub x x) ⇒ P at every x): the Löb formula is a case of the kernel’s diagonal gap.",
       "declarations": [
         "Becoming.LobDerivability.ProvEq",
         "Becoming.LobDerivability.lob_moves",
@@ -35,14 +35,14 @@
       ]
     },
     {
-      "en": "Propositions, with implication, the identity box and truth as provability, meet the conditions, and Curry’s (C ↔ (C → Q)) → Q is the instance with C as the Löb sentence.",
+      "en": "Propositions, with implication, the identity box and holding as provability, meet the six conditions, and Curry’s (C ↔ (C → Q)) → Q is the instance with C as the Löb sentence.",
       "declarations": [
         "Becoming.LobDerivability.prop_derivability",
         "Becoming.LobDerivability.curry_of_lob"
       ]
     },
     {
-      "en": "The kernel box over a relation, with pointwise implication and holding at every point as provability, meets the six conditions exactly where the relation is transitive.",
+      "en": "The kernel box over a relation, with pointwise implication and holding at every state as provability, meets the six conditions exactly where the relation is transitive.",
       "declarations": [
         "Becoming.LobDerivability.frame_derivability_iff"
       ]
@@ -50,7 +50,7 @@
   ],
   "hypotheses": [
     {
-      "en": "Sentences, implication, the box and the set of proved sentences are supplied, and the six conditions are premises, distribution of a premise taken as a rule."
+      "en": "Sentences (of any type), implication, the box and the set of proved sentences are supplied, and the six conditions are premises: modus ponens, weakening, distribution of a premise and necessitation as rules, distribution of the box and the 4-condition as proved sentences."
     },
     {
       "en": "The Löb sentence for P, provably equivalent to its own box implying P, is supplied as a hypothesis; no arithmetic, coding or diagonal lemma is stated."
@@ -61,12 +61,12 @@
   ],
   "does_not_show": [
     {
-      "en": "That the obstruction holds without the 4-condition: on the successor frame of the naturals every other condition holds and falsity has a Löb sentence, its box implying falsity is valid, and falsity is not.",
+      "en": "That the obstruction holds without the 4-condition: on the successor frame of the naturals, with holding at every number counted as proved, every other condition holds, falsity has a Löb sentence, box falsity ⇒ falsity is proved, and falsity is not.",
       "kind": "non-implication",
       "witness": "Becoming.LobDerivability.lob_needs_four"
     },
     {
-      "en": "That it holds without necessitation: with the box constantly false, every other condition holds, every proposition has a Löb sentence and is trusted, and falsity is not proved.",
+      "en": "That it holds without necessitation: on propositions, with a proposition counted as proved where it holds and the box constantly false, every other condition holds, every proposition P has a Löb sentence and box P ⇒ P is proved, and falsity is not.",
       "kind": "non-implication",
       "witness": "Becoming.LobDerivability.trust_without_necessitation"
     },
@@ -87,7 +87,7 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Pure core, Init-only: the joint scratch build of row MP’s modules over the core reports no unclean module and an empty axiom list for LobDerivability (12 theorems, 16 declarations), and a lister run on the final bytes shows the stock laws each proof calls. Read against the Lean by two AI readers and a confirmer, not independently reviewed; the integrated core receipt binds the source at landing. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report."
+    "en": "Pure core, Init-only. Every cited theorem is in its module’s passed core receipt, bound by source hash, and the receipt’s axiom report is empty for each of LobDerivability’s 16 declarations. Before landing, the joint scratch build of row MP’s modules over the core reported no unclean module and an empty axiom list for LobDerivability (12 theorems, 16 declarations), and a lister run on the final bytes shows the stock laws each proof calls. Read against the Lean by two AI readers and a confirmer, and the row MP7 wording by a further independent AI reader. No person has reviewed it."
   },
   "next_delta": {
     "en": "Construct the Löb sentence from a substitution family meeting a representability premise, so that the diagonal lemma’s part becomes a theorem beside the kernel’s diagonal gap and the supplied fixed point a built one."
@@ -179,6 +179,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/lob/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement brought to the record's whole claim: the six derivability conditions named one by one with which are rules and which proved sentences, the Löb sentence's two proved implications, Löb's theorem itself and then the iff, its converse named as weakening, and the diagonal gap, the propositional instance with Curry's paradox and the frame iff with transitivity, each with its premises; laws 2 and 3 gained the premise that the six conditions hold; law 2 says its forward direction is the first law and its backward one weakening; law 3 names the family sub over any index type and glosses what saying the diagonal formula means; laws 4 and 5 say 'holding' and 'state' where they said 'truth' and 'point', as the statement does, and law 4 'the six conditions' where it said 'the conditions'; the first non-implication says what is counted as proved on the successor frame and 'proved' where it said 'valid', and the second its model (propositions, a proposition counted as proved where it holds) and 'box P ⇒ P is proved' where it said 'is trusted'; hypothesis 1 says the sentences may be of any type, and names modus ponens, weakening, distribution of a premise and necessitation as rules and distribution of the box and the 4-condition as proved sentences; in place of one receipt's time and 'the integrated core receipt binds the source at landing', the scope says every cited theorem is in its module's passed core receipt, bound by source hash (the module's source hash is the same in train TR-30C's receipt, to which the record was bound at install, and in TR-30J's), dates the joint scratch build to before landing, adds that the receipt's axiom report is empty for each of the module's 16 declarations and that the row MP7 wording was read by a further independent AI reader, and ends 'No person has reviewed it.' where it said 'not independently reviewed'. AI-written."
     }
   ],
   "text_versions": []

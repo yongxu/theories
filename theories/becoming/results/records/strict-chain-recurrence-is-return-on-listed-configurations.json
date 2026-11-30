@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "For a law on listed points, assume a decided total scale preorder with a positive value, d(x,x) = 0 and d(x,y) ≤ 0 → x = y. Strict chain recurrence equals law return. One code falls along the law exactly off this set and is equal exactly for mutual strict reach at every positive resolution."
+    "en": "When a list contains every configuration and a distance between configurations takes values in a totally preordered scale whose comparison is decided as data and which has a positive value, with the distance zero from each configuration to itself and at most zero only between equal configurations, then for any law on the configurations strict chain recurrence is return under the law, and one whole-number code never rises along the law, falls along it exactly at the configurations that are not strictly chain-recurrent, and is equal at two configurations exactly when each reaches the other by strict steps at every positive resolution. Precisely, take a law T on configurations S and a distance d from pairs of configurations into an ordered additive scale: values with a zero, a reflexive and transitive comparison ≤, and an addition with zero as unit, monotone in both arguments (the addition is not used). The distance obeys only what each result below names, and a < b means a ≤ b and not b ≤ a. A strict step at resolution ε goes from x to any y with d(T x, y) < ε, and to reach is to go by zero or more steps. A closed step at ε goes from x to any y with d(T x, y) ≤ ε: every strict step at ε is a closed step at ε, every closed step at ε is a strict step at every δ with ε < δ, and for distances in the whole numbers with their usual order a strict step at ε + 1 is exactly a closed step at ε. A configuration x is strictly chain-recurrent when, at every ε with 0 < ε, a strict step at ε goes from x to a configuration that reaches x by strict steps at ε; x returns under the law when T x reaches x by steps of T, that is, when x lies on a cycle of T. A resolution ε isolates the configurations when 0 < ε and d(x, y) < ε holds only for x = y. With d(x, x) = 0 for every x, every step of T is a strict step at every positive resolution. If moreover some ε isolates the configurations, then x reaches y by strict steps at ε exactly when x reaches y by steps of T, and exactly when x reaches y by strict steps at every positive resolution; and x is strictly chain-recurrent exactly when it returns under the law. With a total comparison (a ≤ b or b ≤ a for all a and b), every nonempty list of items valued in the scale has an item whose value is at most that of every item on it. Suppose a list contains every configuration, the comparison is total and decided as data, and d(x, y) ≤ 0 holds only for x = y. Then some resolution isolates the configurations exactly when the scale has a value e with 0 < e. Given such a value, an isolating ε can be chosen that is at most every positive distance and either equals d(x, y) for some configurations x and y, not necessarily distinct (d(x, x) = 0 is not assumed here), and so is a least positive distance, or comes with every distance at most 0; if ≤ is also antisymmetric and every distance is at least 0, that second case makes every distance 0. With equality of configurations and the comparison each decided as data, code each configuration x at ε on a list containing every configuration as the sum of 2^i over the places i of the list, counted from 0 at its head, whose configuration x reaches by strict steps at ε. If also d(x, x) = 0 for every x, then at every isolating ε this code equals, at every configuration, the law's code: the same sum with reach by steps of T. So the code is the same at every isolating resolution. Under the premises of the listed case above together with d(x, x) = 0 and a value e with 0 < e, which are the premises of the first sentence, there is an isolating ε, so the results above hold at it; and at it, with equality of configurations decided by testing whether d(x, y) < ε rather than assumed, the code has the three properties the first sentence states."
   },
   "laws": [
     {
-      "en": "A strict step at ε goes from x to any y with d(T x, y) < ε, the strict part of the scale's preorder. It is a ≤ step at ε, and a ≤ step at ε is a strict step at every δ with ε < δ, by transitivity alone; for a natural-number distance, strict at ε + 1 is ≤ at ε.",
+      "en": "A strict step at ε goes from x to any y with d(T x, y) < ε, the strict part of the scale's preorder. It is a closed step at ε (d(T x, y) ≤ ε), and a closed step at ε is a strict step at every δ with ε < δ, by transitivity alone; for a whole-number distance, a strict step at ε + 1 is exactly a closed step at ε.",
       "declarations": [
         "Becoming.ConleyListed.strictProcess",
         "Becoming.ConleyListed.strict_step_closed",
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "en": "On a covering list with a decided total scale preorder and d(x,y) ≤ 0 → x = y, a positive isolating ε exists iff the scale has a positive value. Here d(x,y) < ε forces x = y. Given a positive value, ε can be chosen as a least positive pair distance if one occurs. Otherwise all distances are at most zero, and equal zero if they are nonnegative and the order is antisymmetric.",
+      "en": "On a list containing every configuration, with a total scale preorder whose comparison is decided as data and d(x, y) ≤ 0 only for x = y, an isolating ε (0 < ε, and d(x, y) < ε only for x = y) exists exactly when the scale has a positive value. Given a positive value, ε can be chosen at most every positive distance and either equal to d(x, y) for some configurations x and y, not necessarily distinct, and so a least positive distance, or with every distance at most zero; that second case makes every distance zero when every distance is at least zero and the preorder is antisymmetric.",
       "declarations": [
         "Becoming.ConleyListed.least_weight",
         "Becoming.ConleyListed.Isolates",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "en": "With d(x,x) = 0 every law step is strict at every positive resolution. If a positive ε also isolates the points, strict reach at ε is law reach and is equivalent to strict reach at every positive resolution. Nonempty strict return at every positive resolution is then equivalent to law return.",
+      "en": "With d(x, x) = 0 every step of the law is a strict step at every positive resolution. If some ε also isolates the configurations, strict reach at ε is reach by the law and is equivalent to strict reach at every positive resolution, and strict chain recurrence (at every positive resolution, a strict step and then strict steps back) is equivalent to return under the law.",
       "declarations": [
         "Becoming.ConleyListed.law_step_strict",
         "Becoming.ConleyListed.strict_reach_iff_law",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "en": "For a law on a covering list with a decided total scale preorder, a positive scale value, d(x,x) = 0 and d(x,y) ≤ 0 → x = y, some positive ε isolates the points. Its strict code equals the law’s code pointwise on that list, never rises along T, falls exactly off the chain-recurrent set, and is equal at two points exactly when they reach one another by strict chains at every positive resolution.",
+      "en": "For a law on a list containing every configuration, with a total scale preorder whose comparison is decided as data, a positive scale value, d(x, x) = 0 and d(x, y) ≤ 0 only for x = y, some ε isolates the configurations. At it, with equality of configurations decided by testing whether d(x, y) < ε, the strict code equals the law’s code at every configuration, never rises along T, falls along T exactly at the configurations that are not strictly chain-recurrent, and is equal at two configurations exactly when each reaches the other by strict steps at every positive resolution.",
       "declarations": [
         "Becoming.ConleyListed.strictEdge",
         "Becoming.ConleyListed.strictEdge_decides",
@@ -55,10 +55,10 @@
   ],
   "hypotheses": [
     {
-      "en": "A law T : S → S, a distance d : S → S → V into an ordered scale M, and a list holding every configuration. Given decided scale comparison, zero diagonal and a positive isolating ε, distanceEq supplies decidable configuration equality."
+      "en": "A law T : S → S, a distance d : S → S → V into an ordered scale M, and a list containing every configuration. Given the scale comparison decided as data, d(x, x) = 0 and an isolating ε, distanceEq decides equality of configurations as data, by testing whether d(x, y) < ε."
     },
     {
-      "en": "The scale preorder is total and its comparisons are decided as data. A positive scale value is supplied to construct the cutoff. The stronger conclusion that all distances equal zero in the absence of a positive pair distance uses nonnegativity and antisymmetry."
+      "en": "The scale preorder is total and its comparison is decided as data. A positive scale value is supplied to construct the isolating resolution. The stronger conclusion that every distance is zero in the absence of a positive distance uses that every distance is at least zero and that the preorder is antisymmetric."
     },
     {
       "en": "The closed cutoff at zero is d(x,y) ≤ 0 → x = y. For the dynamics d(x,x) = 0. The strict comparison is StrictTransport.Strict M.le, so a < b means a ≤ b and ¬ b ≤ a. No triangle law is assumed."
@@ -66,7 +66,7 @@
   ],
   "does_not_show": [
     {
-      "en": "With ≤ ε chains the passage fails: on a three-point line meeting every premise, the first point returns by ≤ chains at every positive resolution, yet is not strictly chain-recurrent and does not return under the law.",
+      "en": "With closed steps in place of strict ones the passage fails: on a three-point line meeting every premise, the first point returns by closed steps at every positive resolution, yet is not strictly chain-recurrent and does not return under the law.",
       "kind": "non-implication",
       "witness": "Becoming.ConleyListed.closed_line_wall"
     },
@@ -82,13 +82,13 @@
     "discrete-steps"
   ],
   "validation_scope": {
-    "en": "The guarded lane build of Becoming.ConleyListed reported 18 theorems, 27 declarations, no warnings and empty axiom reports (build.json). The reader checked the frozen targets and confirmed the revised proofs, including the three verdicts at the first point of the line. The header and calibration docstring were edited after confirmation; this draft review compared the current source with the claims. The row's joint scratch build (payload-scratch-build.json) built the bytes hashed here: the same counts, no unclean module, empty axiom reports."
+    "en": "Every declaration this record cites from Becoming.ConleyListed is in that module's passed core receipt, bound by source hash; the module's entry there counts 18 theorems and 27 declarations, each kernel-checked with an empty axiom report (the receipt lists the generated injectivity lemma of the structure TotalOrder as depending on propext; no declaration of the module depends on it). Before that, the lane's guarded build of an earlier version of the module, whose docstrings were edited afterwards, reported the same counts, no warnings and empty axiom reports (build.json), and the row's joint scratch build of the current bytes reported the same counts, no unclean module and empty axiom reports (payload-scratch-build.json). An AI reader who did not write the module checked the frozen targets and then confirmed the revised proofs, including the three verdicts at the first point of the line; the row's AI assembly read of the study folder (reader B) found the record's earlier, shorter wording matched the Lean, keeping the positive value; in row MP7 this record's text, rewritten to carry the whole claim, was read against the Lean by an independent AI reader and then by a final AI reader, whose findings were checked against the Lean. No person has reviewed it."
   },
   "next_delta": {
-    "en": "Bind the integrated core receipt to the checked source. Then Conley's theorem on a compact metric space: chain recurrence at every ε > 0 with < ε chains, and a continuous reading falling strictly off it and separating its chain components."
+    "en": "Conley's theorem on a compact metric space: chain recurrence at every ε > 0 with < ε chains, and a continuous reading that never rises along the map, falls strictly off the chain-recurrent set and separates its chain components; then attractor–repeller pairs and the Morse decomposition there."
   },
   "correspondence": {
-    "en": "A listed-space counterpart to Conley’s complete Lyapunov function (C. Conley, Isolated Invariant Sets and the Morse Index, 1978, locator unverified). With a covering list, a decided total scale preorder having a positive value, zero diagonal and d(x,y) ≤ 0 → x = y, the closed cutoff at zero already gives the law’s separating code. The positive strict cutoff identifies that code pointwise on the same list and characterizes mutual strict reach at every positive resolution. Its codomain is Nat. Continuity on a compact metric space is outside the statement."
+    "en": "A listed-space counterpart to Conley’s complete Lyapunov function (C. Conley, Isolated Invariant Sets and the Morse Index, 1978, locator unverified). With a list containing every configuration, a total scale preorder whose comparison is decided as data, a positive value, d(x, x) = 0 and d(x, y) ≤ 0 only for x = y, the closed cutoff at zero already gives the law’s separating code. The strict code at an isolating resolution equals that code at every configuration and characterizes mutual strict reach at every positive resolution. Its values are whole numbers. Continuity on a compact metric space is outside the statement."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConleyListed.lean",
   "aliases": [
@@ -200,6 +200,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/conley2/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\", with the yes of rows MP2 and MP4's owner): the statement now leads with the main result and its premises (a list containing every configuration; a totally preordered scale, its comparison decided as data, with a positive value; d(x, x) = 0; d(x, y) ≤ 0 only for x = y) and then states the record's results with every premise the Lean carries: the ordered additive scale and the strict comparison (a ≤ b and not b ≤ a); the definitions of a strict step, of strict chain recurrence (at every positive resolution, a strict step and then strict steps back), of return under the law and of an isolating resolution; how strict steps meet closed (≤) steps (a strict step is closed at the same resolution, a closed step is strict at every larger one, and for whole-number distances strict at ε + 1 is closed at ε); the passage in its general form, which needs only d(x, x) = 0 and an isolating resolution (strict reach there is reach by the law and reach at every positive resolution; strict chain recurrence is return under the law); under a total comparison, an item of least value on every nonempty list; on a list containing every configuration, with a total comparison decided as data and d(x, y) ≤ 0 only for x = y, an isolating resolution exactly when the scale has a positive value, chosen as a least positive distance where one occurs (a least one, not the least, the order being only a preorder, and attained at some configurations x and y, not necessarily distinct, d(x, x) = 0 not being assumed there), with every distance zero in the other case under antisymmetry and distances at least zero; the code as a sum of powers of two over the list's places, defined from decided equality and comparison alone and equal to the law's code at every isolating resolution once d(x, x) = 0; and the main theorem at an isolating resolution, with configuration equality decided by the resolution rather than assumed, its clauses pointing back to the results already stated and to the first sentence's three properties of the code, so that each is said once. Laws, hypotheses, the not-shown wall and the correspondence checked against the Lean, their mathematics unchanged; they now use the statement's words for its notions (configurations, not points, the three-point line keeping its name; closed steps, not ≤ steps or ≤ chains; reach by strict steps, not by strict chains; a list containing every configuration, not a covering list; comparison and equality decided as data; d(x, x) = 0, not a zero diagonal; an isolating resolution, not a positive strict cutoff; return under the law, not law return; whole numbers, not Nat), and law 2 now gives the choice of ε as the Lean's two cases and law 4 says how equality of configurations is decided. Scope: the timeless binding to the module's passed core receipt (its entry there: 18 theorems, 27 declarations, axiom reports empty) leads; the lane build is kept as of an earlier version of the module; the readers are named as AI readers, the assembly read as reader B's read of the study folder, which read the earlier, shorter wording, and this pass's two reads are added; it ends that no person has reviewed it. Next step: the receipt binding, now done, dropped; the compact metric space theorem kept, its continuous reading now also never rising along the map, with attractor–repeller pairs and the Morse decomposition added. AI-written."
     }
   ],
   "text_versions": []
