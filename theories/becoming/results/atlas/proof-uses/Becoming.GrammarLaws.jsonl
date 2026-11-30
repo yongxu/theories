@@ -64,6 +64,7 @@
 {"name": "Becoming.«二所闭在借步之所闭»", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之单调»"]}
 {"name": "Becoming.«亡者不在长迭»", "uses": ["Becoming.GrammarLaws.reorder", "Becoming.le_dest", "Becoming.«分处定后则迭之定于»", "Becoming.«所闭之传递»", "Becoming.«所闭当且仅当有迭»", "Becoming.«迭之分»"]}
 {"name": "Becoming.«保之像»", "uses": []}
+{"name": "Becoming.«保之所闭»", "uses": []}
 {"name": "Becoming.«借步之所闭在二所闭»", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.«像之同行»", "uses": ["Becoming.«同行之逐点»"]}
 {"name": "Becoming.«像定后当且仅当同行»", "uses": ["Becoming.«同行之逐点»"]}
@@ -150,7 +151,7 @@
 {"name": "Becoming.«所覆后亡屡则生未否»", "uses": ["Becoming.GrammarLaws.found_unrefuted", "Becoming.«间无生则间亡不过所覆»"]}
 {"name": "Becoming.«所闭不出»", "uses": ["Becoming.«所闭之界»"]}
 {"name": "Becoming.«所闭之传递»", "uses": []}
-{"name": "Becoming.«所闭之单调»", "uses": []}
+{"name": "Becoming.«所闭之单调»", "uses": ["Becoming.«保之所闭»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.«所闭之对称»", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.«所闭之界»", "uses": ["Becoming.«所闭之传递»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.«所闭之自反»", "uses": []}

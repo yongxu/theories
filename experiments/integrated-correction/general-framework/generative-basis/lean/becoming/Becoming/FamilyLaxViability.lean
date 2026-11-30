@@ -27,13 +27,21 @@ the member may change at every step.
   stepping member for `closed`), and with a member it contains the start
   (`LaxSim.unit_stride_pooled_kernel`).
 * **Switching only at block starts keeps what one certificate with common bounds keeps**
-  (`LaxSim.dwell_lax_kernel`): the dwell law `dwellLaw P σ` carries a clock and the active member,
-  which may change only on arriving at a block start `σ k`. A dwell trace with no block start
-  strictly inside is one member's trace (`dwell_held_trace`; `no_start_inside` under `Strict σ`),
-  so the members' lax simulations with common epochs and common bounds give one of the dwell law
-  (`LaxSim.dwellSim`), and one macro certificate keeps the guard under every choice of members at
-  the block starts. A step of the dwell law is always the current member's; with a coarser `σ` the
-  member is held through each block.
+  (`PathLaxSim.dwell_lax_kernel`, `LaxSim.dwell_lax_kernel`): the dwell law `dwellLaw P σ` carries a
+  clock and the active member, which may change only on arriving at a block start `σ k`. A dwell
+  trace with no block start strictly inside is one member's trace (`dwell_held_trace`;
+  `no_start_inside` under `Strict σ`), so the members' path simulations with common epochs, common
+  bounds and one common macro path `mid` give one of the dwell law (`PathLaxSim.dwellSim`), and one
+  macro certificate keeps the guard under every choice of members at the block starts. The lax
+  version is its case at constant paths: the step, block and excursion fields of `LaxSim.dwellSim`
+  are those of `PathLaxSim.dwellSim` at `LaxSim.toPath`. A step of the dwell law is always the
+  current member's; with a coarser `σ` the member is held through each block.
+* **Each member is a case** (`dwell_of_member_trace`, `kernel_of_dwell`): a member's course is a
+  dwell course with that member held, so a dwell kernel at `(s, n, m)` is a kernel of `P m` at `s`.
+* **A coarser prescribed schedule** (`dwell_kernel_of_starts`): if every block start of `σ'` is one
+  of `σ`, every step of `dwellLaw P σ'` is one of `dwellLaw P σ` (`dwellLaw_step_of_starts`), so a
+  kernel for `σ` at a state is one for `σ'` at the same state, by the pullback of a kernel along a
+  step map (`Viability.kernel_of_stepMap`). The kernel moves; no simulation or certificate is moved.
 * **At stride two it is needed** (`SwitchedDrainWitness`): two members on a reserve `x` with a
   clock; member `false` goes up at even clocks and down at odd ones, member `true` the reverse.
   One identity macro, the drop metric, `σ k = 2 k`, `K = {40}`, `Δ = 0` certify `39 ≤ x` from
@@ -45,20 +53,31 @@ the member may change at every step.
   epochs satisfies `Certifies` (`stride_needed`).
 * **Contrasts.** Under the dwell law at `σ k = 2 k`, where the member is chosen at even clocks
   and held through the odd one, the same macro data keep `39 ≤ x` (`dwell_kernel`, one call of
-  `LaxSim.dwell_lax_kernel`), while pooled the reserve can drain. The law with the member
-  held for ever is `retainedLaw P` (`ContextArrivalTraces`); this module names it and does not use
-  it. At unit stride with epochs specific to each member, the weaker predicate
+  `LaxSim.dwell_lax_kernel`), while pooled the reserve can drain. **Alignment, not duration**: a
+  minimum dwell `τ` whose switches are not tied to the block starts
+  (`minDwellLaw P τ`) does not keep the guard from first member `true`, for every `τ` (`min_dwell_leaves`, `aligned_not_duration`; shown on this family, not
+  in general), and the dwell law at unit stride does not either (`dwell_unit_leaves`). The law with
+  the member held for ever is `retainedLaw P` (`ContextArrivalTraces`); this module names it and
+  does not use it. At unit stride with epochs specific to each member, the weaker predicate
   `Certifies` holds together with `FamilyNeeded` (`orbit_weak_needed`), and those epochs are not
   common (`orbit_not_common`): this is why `CommonEpochs` is in `UniformlyCertifies`.
+* **The stride is needed relative to the epoch domain.** For member `true` alone, with the identity
+  macro, reading and drop metric held, a unit-stride lax simulation whose epochs are wide (the fine
+  epoch at `0` holds `(1, 0)`, the macro epoch at `0` every value) absorbs no radius
+  (`unit_wide_epochs_never_absorb`, from `unit_absorb_forced`), while epochs narrowed to its orbit
+  certify the same guard at `Δ = 1` (`narrowSim`, `narrow_unit_certifies`), while at stride two the
+  same wide epochs certify (`sim`, `uniform`).
 
 Read together: one certificate with common absorbing bounds and a common margin is kept by
 switching at block starts (`dwell_lax_kernel`); at unit stride, uniform certification with common
 epochs is kept by the pooled law too (`unit_stride_not_needed`); switching inside a block can lose
-it (`SwitchedDrainWitness.needed`). Not covered: a coupled family at stride at least two; a minimum
-time between switches that is not aligned with a schedule of block starts (a prescribed coarser
-schedule is again a `dwellLaw`, but no theorem here moves a simulation or certificate to it).
-Applying either law to a system is a recognition: that the member is fixed within a block, or that
-epochs are common, is checked of the system, not proved here.
+it (`SwitchedDrainWitness.needed`), and so can switching after a minimum dwell not aligned with the
+block starts (`SwitchedDrainWitness.aligned_not_duration`). Not covered: a coupled family at stride
+at least two (no coupled family is exhibited here that meets the common-path premise of
+`PathLaxSim.dwell_lax_kernel`; that the path dwell law applies to one is a recognition); moving a
+simulation or certificate, rather than a kernel, to a coarser schedule. Applying either law to a
+system is a recognition: that the member is fixed within a block, or that epochs are common, is
+checked of the system, not proved here.
 
 30 November 2026. Every declaration has an empty axiom report.
 -/
@@ -67,7 +86,7 @@ namespace Becoming
 
 open Generative
 
-universe u v w z x
+universe u v w z x y
 
 /-! ## Certificates of the pooled law -/
 
@@ -79,6 +98,17 @@ theorem certificate_pooled_iff {ι : Type x} {S : Type u} {A : Type v} {P : ι �
     Certificate (pooledLaw P) guard C ↔ (∀ s, C s → guard s) ∧ ∀ p, Invariant (P p) C :=
   ⟨fun cert => ⟨cert.within, fun p s a t step held => cert.closed s a t ⟨p, step⟩ held⟩,
    fun ⟨within, closed⟩ => ⟨within, fun s a t ⟨p, step⟩ held => closed p s a t step held⟩⟩
+
+/-- **A kernel pulls back along a step map** (`kernel_of_stepMap`): if every step of `L` maps by
+`f` to a step of `P` with the same action, a kernel of `guard` for `P` at `f x` is a kernel of
+`guard ∘ f` for `L` at `x`. Each course of `L` maps to a course of `P` (`Generative.trace_map`; on
+reachability in one universe this is `Reach.map`, `Frame.lean`); here `T` and `S` may lie in
+different universes. -/
+theorem kernel_of_stepMap {T : Type y} {S : Type u} {A : Type v} {L : Process T A}
+    {P : Process S A} (f : T → S) (map : ∀ x a x', L.step x a x' → P.step (f x) a (f x'))
+    {guard : S → Prop} {x : T}
+    (kept : Viability.Kernel P guard (f x)) : Viability.Kernel L (fun y => guard (f y)) x :=
+  fun t ⟨w, tr⟩ => kept (f t) ⟨w, trace_map map tr⟩
 
 end Viability
 
@@ -264,32 +294,40 @@ theorem no_start_inside (strict : Strict σ) (k j n : Nat) (hn : n ≤ σ (k + 1
         (Nat.le_of_eq (Naturals.add_sub_of_le (Nat.le_of_lt (strict k)))))
   Nat.lt_irrefl k (Nat.lt_of_lt_of_le hk (Nat.le_of_lt_succ (strict_lt_of_lt strict h3)))
 
-/-- **The members' lax simulations give one of the dwell law** (`LaxSim.dwellSim`): with common
-epochs, common bounds `α`, `β`, `ε`, `η` on the members' moduli and a member `m₀` to read the macro
-epoch from, the dwell law, read through the fine state, simulates `R` at `σ`: a block of the dwell
-law is a block of the member active at its start (`dwell_held_trace`, `no_start_inside`), so the
-block and excursion bounds are that member's, within the common bounds; the clock, the common
-bounds and the representative macro epoch of `m₀` are supplied by the construction. -/
-def LaxSim.dwellSim (sim : ∀ p, LaxSim (P p) R π σ M) (common : LaxSim.CommonEpochs sim) (m₀ : ι)
+/-- The members' fine epochs agree, and so do their macro epochs (for path simulations). -/
+def PathLaxSim.CommonEpochs (sim : ∀ p, PathLaxSim (P p) R π σ M) : Prop :=
+  (∀ p p' t s, (sim p).Epoch t s → (sim p').Epoch t s) ∧
+    (∀ p p' k q, (sim p).EpochQ k q → (sim p').EpochQ k q)
+
+/-- **The members' path simulations give one of the dwell law** (`PathLaxSim.dwellSim`): with
+common epochs, common bounds `α`, `β`, `ε`, `η` on the members' moduli, one macro path `mid` that
+every member's path equals (`hmid`), and a member `m₀` to read the macro epoch from, the dwell law,
+read through the fine state, path-simulates `R` at `σ`. A block of the dwell law is a block of the
+member active at its start (`dwell_held_trace`, `no_start_inside`), so the block and excursion
+bounds are that member's, within the common bounds; the excursion is measured against `mid`
+(transported along `hmid`). The clock, the common bounds and the representative macro epoch of
+`m₀` are supplied by the construction. -/
+def PathLaxSim.dwellSim (sim : ∀ p, PathLaxSim (P p) R π σ M)
+    (common : PathLaxSim.CommonEpochs sim) (m₀ : ι)
     (α β : Nat → Nat) (α_mono : ∀ {r₁ r₂}, r₁ ≤ r₂ → α r₁ ≤ α r₂)
-    (β_mono : ∀ {r₁ r₂}, r₁ ≤ r₂ → β r₁ ≤ β r₂) (β_ge_id : ∀ r, r ≤ β r) (ε η : Nat)
+    (β_mono : ∀ {r₁ r₂}, r₁ ≤ r₂ → β r₁ ≤ β r₂) (ε η : Nat)
     (hα : ∀ p r, (sim p).α r ≤ α r) (hβ : ∀ p r, (sim p).β r ≤ β r)
-    (hε : ∀ p, (sim p).ε ≤ ε) (hη : ∀ p, (sim p).η ≤ η) :
-    LaxSim (dwellLaw P σ) R (fun x => π x.1) σ M where
+    (hε : ∀ p, (sim p).ε ≤ ε) (hη : ∀ p, (sim p).η ≤ η)
+    (mid : Q → Nat → Q) (hmid : ∀ p q i, (sim p).mid q i = mid q i) :
+    PathLaxSim (dwellLaw P σ) R (fun x => π x.1) σ M where
   strict := (sim m₀).strict
   Epoch t x := x.2.1 = t ∧ (sim x.2.2).Epoch t x.1
   EpochQ k q := (sim m₀).EpochQ k q
   epoch_step t x a x' ep st :=
     ⟨st.1.trans (congrArg (· + 1) ep.1),
      common.1 x.2.2 x'.2.2 (t + 1) x'.1 ((sim x.2.2).epoch_step t x.1 a x'.1 ep.2 st.2.1)⟩
-  epoch_proj k x ep := common.2 x.2.2 m₀ k _ ((sim x.2.2).epoch_proj k x.1 ep.2)
   α := α
   β := β
   α_mono := α_mono
   β_mono := β_mono
-  β_ge_id := β_ge_id
   ε := ε
   η := η
+  mid := mid
   sim_block k x q r w x' ep epQ d hlen tr :=
     have held := dwell_held_trace P σ tr (fun j h1 h2 =>
       no_start_inside (sim m₀).strict k j w.length (Nat.le_of_eq hlen) (ep.1 ▸ h1) (ep.1 ▸ h2))
@@ -300,9 +338,40 @@ def LaxSim.dwellSim (sim : ∀ p, LaxSim (P p) R π σ M) (common : LaxSim.Commo
   excursion k x q r w₁ u ep epQ d hlt tr :=
     have held := dwell_held_trace P σ tr (fun j h1 h2 =>
       no_start_inside (sim m₀).strict k j w₁.length (Nat.le_of_lt hlt) (ep.1 ▸ h1) (ep.1 ▸ h2))
-    Nat.le_trans
-      ((sim x.2.2).excursion k x.1 q r w₁ u.1 ep.2 (common.2 m₀ x.2.2 k q epQ) d hlt held)
-      (Nat.add_le_add (hβ x.2.2 r) (hη x.2.2))
+    Eq.subst (motive := fun c => M.d (π u.1) c ≤ β r + η) (hmid x.2.2 q w₁.length)
+      (Nat.le_trans
+        ((sim x.2.2).excursion k x.1 q r w₁ u.1 ep.2 (common.2 m₀ x.2.2 k q epQ) d hlt held)
+        (Nat.add_le_add (hβ x.2.2 r) (hη x.2.2)))
+
+/-- **The members' lax simulations give one of the dwell law** (`LaxSim.dwellSim`): with common
+epochs, common bounds `α`, `β`, `ε`, `η` on the members' moduli and a member `m₀` to read the macro
+epoch from, the dwell law, read through the fine state, simulates `R` at `σ`. Its step, block and
+excursion fields are those of `PathLaxSim.dwellSim` at the members' constant paths
+(`LaxSim.toPath`, `mid q _ := q`); the fields a `PathLaxSim` does not carry, `epoch_proj` (from the
+active member's, moved to `m₀` by the common macro epochs) and `β_ge_id`, are supplied here. -/
+def LaxSim.dwellSim (sim : ∀ p, LaxSim (P p) R π σ M) (common : LaxSim.CommonEpochs sim) (m₀ : ι)
+    (α β : Nat → Nat) (α_mono : ∀ {r₁ r₂}, r₁ ≤ r₂ → α r₁ ≤ α r₂)
+    (β_mono : ∀ {r₁ r₂}, r₁ ≤ r₂ → β r₁ ≤ β r₂) (β_ge_id : ∀ r, r ≤ β r) (ε η : Nat)
+    (hα : ∀ p r, (sim p).α r ≤ α r) (hβ : ∀ p r, (sim p).β r ≤ β r)
+    (hε : ∀ p, (sim p).ε ≤ ε) (hη : ∀ p, (sim p).η ≤ η) :
+    LaxSim (dwellLaw P σ) R (fun x => π x.1) σ M where
+  strict := (sim m₀).strict
+  Epoch t x := x.2.1 = t ∧ (sim x.2.2).Epoch t x.1
+  EpochQ k q := (sim m₀).EpochQ k q
+  epoch_step := (PathLaxSim.dwellSim (fun p => (sim p).toPath) common m₀ α β α_mono β_mono ε η
+    hα hβ hε hη (fun q _ => q) (fun _ _ _ => rfl)).epoch_step
+  epoch_proj k x ep := common.2 x.2.2 m₀ k _ ((sim x.2.2).epoch_proj k x.1 ep.2)
+  α := α
+  β := β
+  α_mono := α_mono
+  β_mono := β_mono
+  β_ge_id := β_ge_id
+  ε := ε
+  η := η
+  sim_block := (PathLaxSim.dwellSim (fun p => (sim p).toPath) common m₀ α β α_mono β_mono ε η
+    hα hβ hε hη (fun q _ => q) (fun _ _ _ => rfl)).sim_block
+  excursion := (PathLaxSim.dwellSim (fun p => (sim p).toPath) common m₀ α β α_mono β_mono ε η
+    hα hβ hε hη (fun q _ => q) (fun _ _ _ => rfl)).excursion
 
 /-- **Switching only at block starts keeps what one certificate with common bounds keeps**
 (`LaxSim.dwell_lax_kernel`): for a family whose members' lax simulations share their epochs and
@@ -325,6 +394,88 @@ theorem LaxSim.dwell_lax_kernel (sim : ∀ p, LaxSim (P p) R π σ M)
   lax_kernel_of_certificate
     (LaxSim.dwellSim sim common m₀ α β α_mono β_mono β_ge_id ε η hα hβ hε hη)
     cert Δ absorb (fun q u hq hd => margin q u.1 hq hd) ⟨rfl, epoch₀⟩ init
+
+/-- **The dwell law for path simulations** (`PathLaxSim.dwell_lax_kernel`): for a family whose
+members' path simulations share their epochs, are bounded by common `α`, `β`, `ε`, `η` and share one
+macro path `mid`, one macro certificate `K` inside `guardQ`, one radius `Δ` with `α Δ + ε ≤ Δ`, the
+margin into `guardS` around `mid q i` at the offsets `i` inside a block, and the start in member
+`m`'s fine epoch at `σ 0` and macro epoch at `0` give a kernel of the dwell law from
+`(s₀, σ 0, m)`, whatever members are chosen at the block starts. One call of
+`path_lax_kernel_of_certificate` with `PathLaxSim.dwellSim`. Every family of lax simulations meets
+`hmid` at constant paths (`LaxSim.toPath`, as in `LaxSim.dwellSim`); no family with non-constant
+paths that meets it, coupled or not, is exhibited here. -/
+theorem PathLaxSim.dwell_lax_kernel (sim : ∀ p, PathLaxSim (P p) R π σ M)
+    (common : PathLaxSim.CommonEpochs sim) (m₀ : ι)
+    (α β : Nat → Nat) (α_mono : ∀ {r₁ r₂}, r₁ ≤ r₂ → α r₁ ≤ α r₂)
+    (β_mono : ∀ {r₁ r₂}, r₁ ≤ r₂ → β r₁ ≤ β r₂) (ε η : Nat)
+    (hα : ∀ p r, (sim p).α r ≤ α r) (hβ : ∀ p r, (sim p).β r ≤ β r)
+    (hε : ∀ p, (sim p).ε ≤ ε) (hη : ∀ p, (sim p).η ≤ η)
+    (mid : Q → Nat → Q) (hmid : ∀ p q i, (sim p).mid q i = mid q i)
+    {guardQ K : Q → Prop} {guardS : S → Prop} (cert : Viability.Certificate R guardQ K)
+    (Δ : Nat) (absorb : α Δ + ε ≤ Δ)
+    (margin : ∀ q i u, guardQ q → (∃ k, i < σ (k + 1) - σ k) →
+      M.d (π u) (mid q i) ≤ β Δ + η → guardS u)
+    {s₀ : S} (m : ι) (epoch₀ : (sim m).Epoch (σ 0) s₀) (epochQ₀ : (sim m).EpochQ 0 (π s₀))
+    (init : K (π s₀)) :
+    Viability.Kernel (dwellLaw P σ) (fun x => guardS x.1) (s₀, σ 0, m) :=
+  path_lax_kernel_of_certificate
+    (PathLaxSim.dwellSim sim common m₀ α β α_mono β_mono ε η hα hβ hε hη mid hmid)
+    cert Δ absorb (fun q i u hq hi hd => margin q i u.1 hq hi hd) ⟨rfl, epoch₀⟩
+    (common.2 m m₀ 0 (π s₀) epochQ₀) init
+
+/-! ### A member held in the dwell law -/
+
+/-- **A member's course is a dwell course with that member held**: a trace of `P m` from `s` is a
+trace of `dwellLaw P σ` from `(s, n, m)`, the clock advancing by the trace's length. -/
+theorem dwell_of_member_trace (P : ι → Process S A) (σ : Nat → Nat) (m : ι) :
+    ∀ {s t : S} {w : List A} (n : Nat),
+      Trace (P m) s w t → Trace (dwellLaw P σ) (s, n, m) w (t, n + w.length, m) := by
+  intro s t w n tr
+  induction tr generalizing n with
+  | nil _ => exact .nil _
+  | @cons s₁ s₂ t₁ a rest step _ ih =>
+    have shift : n + 1 + rest.length = n + (rest.length + 1) :=
+      (Nat.add_assoc n 1 rest.length).trans (congrArg (n + ·) (Nat.add_comm 1 rest.length))
+    exact .cons (m := (s₂, n + 1, m)) ⟨rfl, step, .inl rfl⟩
+      (Eq.subst (motive := fun c => Trace (dwellLaw P σ) (s₂, n + 1, m) rest (t₁, c, m)) shift
+        (ih (n + 1)))
+
+/-- **A dwell kernel keeps the held member's kernel**: a kernel of `g` (read on the fine state)
+for the dwell law at `(s, n, m)` is a kernel of `g` for `P m` at `s`, by
+`dwell_of_member_trace`. So each member's kernel is a case of the dwell law's. -/
+theorem kernel_of_dwell (P : ι → Process S A) (σ : Nat → Nat) {g : S → Prop} {s : S} {n : Nat}
+    {m : ι} (kept : Viability.Kernel (dwellLaw P σ) (fun x => g x.1) (s, n, m)) :
+    Viability.Kernel (P m) g s :=
+  fun t ⟨w, tr⟩ => kept (t, n + w.length, m) ⟨w, dwell_of_member_trace P σ m n tr⟩
+
+/-! ### A coarser prescribed schedule -/
+
+/-- **Fewer block starts, fewer switches**: if every block start of `σ'` is one of `σ`, every step
+of `dwellLaw P σ'` is a step of `dwellLaw P σ`. -/
+theorem dwellLaw_step_of_starts {σ σ' : Nat → Nat} (starts : ∀ j, ∃ k, σ' j = σ k) :
+    ∀ x a x', (dwellLaw P σ').step x a x' → (dwellLaw P σ).step x a x' :=
+  fun _ _ _ ⟨clk, st, sw⟩ =>
+    ⟨clk, st, sw.imp (fun same => same) (fun ⟨j, hj⟩ => match starts j with
+      | ⟨k, hk⟩ => ⟨k, hk.symm.trans hj⟩)⟩
+
+/-- **A kernel under a schedule is a kernel under a coarser one**: if every block start of `σ'` is
+one of `σ`, a kernel of `guard` for `dwellLaw P σ` at `x` is one for `dwellLaw P σ'` at the same
+state `x`. A call of `Viability.kernel_of_stepMap` at the identity. What moves is the kernel at a
+given state; no simulation or certificate is moved to `σ'` here. -/
+theorem dwell_kernel_of_starts {σ σ' : Nat → Nat} (starts : ∀ j, ∃ k, σ' j = σ k)
+    {guard : S × Nat × ι → Prop} {x : S × Nat × ι}
+    (kept : Viability.Kernel (dwellLaw P σ) guard x) : Viability.Kernel (dwellLaw P σ') guard x :=
+  Viability.kernel_of_stepMap (guard := guard) id (dwellLaw_step_of_starts starts) kept
+
+/-! ### A minimum dwell without alignment -/
+
+/-- **The law with a minimum dwell `τ` not aligned with a schedule** (`minDwellLaw P τ`): a state is
+a fine state, a count of steps since the last switch and the active member; a step is a step of
+the active member, and either the count advances with the member held, or, once the count after
+the step reaches `τ`, the count is reset to `0` and the next state may carry a new member. -/
+def minDwellLaw (P : ι → Process S A) (τ : Nat) : Process (S × Nat × ι) A :=
+  ⟨fun x a x' => (P x.2.2).step x.1 a x'.1 ∧
+    ((x'.2.1 = x.2.1 + 1 ∧ x'.2.2 = x.2.2) ∨ (τ ≤ x.2.1 + 1 ∧ x'.2.1 = 0))⟩
 
 end Dwell
 
@@ -541,8 +692,12 @@ theorem lax_needed : LaxSim.LaxNeededForFamily sim guardS s₀ (fun _ => True) :
 theorem not_joinClosed : ¬ JoinClosed P :=
   fun joins => LaxSim.familyNeeded_iff.mp needed (joins.pooled_kernel true member_kernel)
 
-/-- **The stride is needed**: no family of unit-stride lax simulations of these members with
-common epochs satisfies `Certifies`, whatever its macro process, reading and metric. -/
+/-- **The stride is needed, relative to the epoch domain**: no family of unit-stride lax
+simulations of these members with common epochs satisfies `Certifies`, whatever its macro process,
+reading and metric. What it excludes is unit-stride certification with epochs common to both
+members. For member `true` alone, with the identity macro, `π₀` and the drop metric held,
+unit-stride epochs narrowed to its orbit certify the guard (`narrow_unit_certifies`), while epochs
+holding `(1, 0)` and every macro value at `0` absorb no radius (`unit_wide_epochs_never_absorb`). -/
 theorem stride_needed {Q' : Type w} {B' : Type z} {R' : Process Q' B'} {π' : Nat × Nat → Q'}
     {σ' : Nat → Nat} {M' : SlackDist Q'}
     (sim' : ∀ p, LaxSim (P p) R' π' σ' M') (unit : ∀ k, σ' (k + 1) = σ' k + 1)
@@ -563,6 +718,61 @@ theorem dwell_kernel (m : Bool) :
   LaxSim.dwell_lax_kernel sim common true id id (fun le => le) (fun le => le) (fun _ => Nat.le_refl _)
     0 1 (fun _ _ => Nat.le_refl _) (fun _ _ => Nat.le_refl _) (fun _ => Nat.le_refl _)
     (fun _ => Nat.le_refl _) kcert 0 (Nat.le_refl 0) (fun q u gq hd => floor q u.1 gq hd) m rfl rfl
+
+/-! ### Contrast: a minimum dwell not aligned with block starts -/
+
+/-- Member `true` held from `(40, 0)` for `2 j` steps under a minimum dwell `τ`: the reserve is back
+at `40` at clock `2 j`, with count `2 j`. -/
+theorem hold_true (τ : Nat) :
+    ∀ j, Reach (minDwellLaw P τ) (s₀, 0, true) ((40, 2 * j), 2 * j, true)
+  | 0 => Reach.refl _ _
+  | j + 1 => (hold_true τ j).trans
+      ((Reach.of_step (P := minDwellLaw P τ) (a := ()) (s := ((40, 2 * j), 2 * j, true))
+          (t := ((39, 2 * j + 1), 2 * j + 1, true))
+        ⟨⟨trivial, (next_even true 40 (odd_two_mul j)).symm⟩, .inl ⟨rfl, rfl⟩⟩).trans
+       (Reach.of_step (P := minDwellLaw P τ) (a := ()) (s := ((39, 2 * j + 1), 2 * j + 1, true))
+          (t := ((40, 2 * (j + 1)), 2 * (j + 1), true))
+        ⟨⟨trivial, (next_odd true 39 (odd_succ_of_even (odd_two_mul j))).symm⟩, .inl ⟨rfl, rfl⟩⟩))
+
+theorem le_two_mul : ∀ τ : Nat, τ ≤ 2 * τ
+  | 0 => Nat.le_refl 0
+  | τ + 1 => Nat.succ_le_succ (Nat.le_succ_of_le (le_two_mul τ))
+
+/-- **A minimum dwell `τ` does not keep the guard, for every `τ`**: member `true` held for `2 τ`
+steps (`hold_true`), then its step down to `39` from count `2 τ`, admitted as a switch since
+`τ ≤ 2 τ + 1`, carrying member `false` with count `0`; member `false` goes down at the odd clock
+`2 τ + 1`: the reserve reaches `38`. -/
+theorem min_dwell_leaves (τ : Nat) :
+    Reach (minDwellLaw P τ) (s₀, 0, true) ((38, 2 * τ + 1 + 1), 1, false) ∧
+      ¬ guardS (38, 2 * τ + 1 + 1) :=
+  ⟨(hold_true τ τ).trans
+     ((Reach.of_step (P := minDwellLaw P τ) (a := ()) (s := ((40, 2 * τ), 2 * τ, true))
+          (t := ((39, 2 * τ + 1), 0, false))
+        ⟨⟨trivial, (next_even true 40 (odd_two_mul τ)).symm⟩,
+         .inr ⟨Nat.le_succ_of_le (le_two_mul τ), rfl⟩⟩).trans
+      (Reach.of_step (P := minDwellLaw P τ) (a := ()) (s := ((39, 2 * τ + 1), 0, false))
+          (t := ((38, 2 * τ + 1 + 1), 1, false))
+        ⟨⟨trivial, (next_odd false 39 (odd_succ_of_even (odd_two_mul τ))).symm⟩, .inl ⟨rfl, rfl⟩⟩)),
+   Nat.lt_irrefl 38⟩
+
+/-- **Alignment, not duration** (on this family): switching only at the block starts `σ₂ k = 2 k`
+keeps `39 ≤ x` from `(40, 0)` whatever the first member (`dwell_kernel`), while under a minimum
+dwell `τ` whose switches are not tied to those starts (`minDwellLaw P τ`) the guard is not kept
+from `(40, 0)` with first member `true` and count `0`, for every `τ` (`min_dwell_leaves`). Shown for this
+family and every `τ`, not in general. -/
+theorem aligned_not_duration :
+    (∀ m, Viability.Kernel (dwellLaw P σ₂) (fun x => guardS x.1) (s₀, σ₂ 0, m)) ∧
+      ∀ τ, ¬ Viability.Kernel (minDwellLaw P τ) (fun x => guardS x.1) (s₀, 0, true) :=
+  ⟨dwell_kernel, fun τ kept => (min_dwell_leaves τ).2 (kept _ (min_dwell_leaves τ).1)⟩
+
+/-- At unit stride every clock is a block start, so the dwell law may change the member after every
+step: member `true` from `(40, 0)`, then member `false` at clock `1`, which goes down at the odd
+clock: the reserve reaches `38`. -/
+theorem dwell_unit_leaves :
+    Reach (dwellLaw P id) (s₀, 0, true) ((38, 2), 2, false) ∧ ¬ guardS (38, 2) :=
+  ⟨⟨[(), ()], .cons (m := ((39, 1), 1, false)) ⟨rfl, ⟨trivial, rfl⟩, .inr ⟨1, rfl⟩⟩
+     (.cons (m := ((38, 2), 2, false)) ⟨rfl, ⟨trivial, rfl⟩, .inl rfl⟩ (.nil _))⟩,
+   Nat.lt_irrefl 38⟩
 
 /-! ### Contrast: epochs specific to each member, at unit stride -/
 
@@ -674,6 +884,84 @@ member `true`'s does not. -/
 theorem orbit_not_common : ¬ LaxSim.CommonEpochs orbitSim :=
   fun ⟨epochs, _⟩ =>
     absurd (congrArg Prod.fst (epochs false true 1 (41, 1) rfl) : (41 : Nat) = 39) (by decide)
+
+/-! ### One member at unit stride: neededness is relative to the epoch domain -/
+
+/-- **At unit stride a block from a drop of `r` forces `r + 1 ≤ α r + ε`**: for any unit-stride lax
+simulation of member `true` with the identity macro, reading `π₀` and the drop metric, if
+`(x + 1, k)` at an even clock `k` is in the fine epoch at `k` and `x + 1 + r` in the macro epoch,
+then member `true`'s step down to `(x, k + 1)` is a block, the macro stays at `x + 1 + r`, and the
+drop `r + 1` must be within `α r + ε`. -/
+theorem unit_absorb_forced (sim' : LaxSim (P true) R π₀ id M) {k x r : Nat} (even : odd k = false)
+    (ep : sim'.Epoch k (x + 1, k)) (epQ : sim'.EpochQ k (x + 1 + r)) :
+    r + 1 ≤ sim'.α r + sim'.ε :=
+  match sim'.sim_block k (x + 1, k) (x + 1 + r) r [()] (x, k + 1) ep epQ
+      (Nat.le_of_eq (Naturals.add_sub_cancel_left (x + 1) r)) (succ_sub_self k).symm
+      (.cons ⟨trivial, (next_even true (x + 1) even).symm⟩ (.nil _)) with
+  | ⟨_, _, st, _, d'⟩ =>
+    have drop : x + 1 + r - x = r + 1 :=
+      (congrArg (· - x) (Nat.add_assoc x 1 r)).trans
+        ((Naturals.add_sub_cancel_left x (1 + r)).trans (Nat.add_comm 1 r))
+    Nat.le_trans (Nat.le_of_eq (drop.symm.trans (congrArg (· - x) st.2.symm))) d'
+
+/-- **Wide epochs never absorb at unit stride**: a unit-stride lax simulation of member `true`
+(identity macro, `π₀`, drop metric) whose fine epoch at `0` holds `(1, 0)` and whose macro epoch
+at `0` holds every value has `α Δ + ε > Δ` for every `Δ` (`unit_absorb_forced` at `k = 0`,
+`x = 0`, `r = Δ`). -/
+theorem unit_wide_epochs_never_absorb (sim₁ : LaxSim (P true) R π₀ id M)
+    (epoch : sim₁.Epoch 0 (1, 0)) (epochQ : ∀ q, sim₁.EpochQ 0 q) (Δ : Nat) :
+    ¬ sim₁.α Δ + sim₁.ε ≤ Δ :=
+  fun absorb => Nat.lt_irrefl Δ
+    (Nat.le_trans (unit_absorb_forced sim₁ (k := 0) (x := 0) (r := Δ) rfl epoch (epochQ _)) absorb)
+
+theorem narrow_bounds : ∀ e : Bool,
+    39 ≤ cond e (cond true 39 41) 40 ∧ cond e (cond true 39 41) 40 ≤ 40
+  | true => ⟨Nat.le_refl 39, Nat.le_succ 39⟩
+  | false => ⟨Nat.le_succ 39, Nat.le_refl 40⟩
+
+theorem drop_le_one {q o : Nat} (hq : q ≤ 40) (ho : 39 ≤ o) : q - o ≤ 1 :=
+  Naturals.sub_le_of_le_add (Nat.le_trans hq (Nat.succ_le_succ ho))
+
+/-- Member `true`'s unit-stride lax simulation of the identity macro with epochs narrowed to its
+orbit (`Epoch t s := s = (orbit true t, t)`) and macro epoch `39 ≤ q ≤ 40`; `α _ := 1`, `β := id`,
+`ε = η = 0`. -/
+def narrowSim : LaxSim (P true) R π₀ id M where
+  strict k := Nat.lt_succ_self k
+  Epoch t s := s = (orbit true t, t)
+  EpochQ _ q := 39 ≤ q ∧ q ≤ 40
+  epoch_step t _ _ _ ep step :=
+    (And.right step).trans ((congrArg (fun v => next true v ()) ep).trans (orbit_next true t))
+  epoch_proj k _ ep :=
+    Eq.subst (motive := fun v : Nat × Nat => 39 ≤ π₀ v ∧ π₀ v ≤ 40) (Eq.symm ep)
+      (narrow_bounds (odd k))
+  α _ := 1
+  β := id
+  α_mono _ := Nat.le_refl 1
+  β_mono le := le
+  β_ge_id _ := Nat.le_refl _
+  ε := 0
+  η := 0
+  sim_block k _ q _ w _ epS epQ _ w_len tr :=
+    match single_of_length w (w_len.trans (succ_sub_self k)) with
+    | ⟨_, same⟩ =>
+      ⟨(), q, ⟨trivial, rfl⟩, epQ,
+        Eq.subst (motive := fun v : Nat × Nat => q - v.1 ≤ 1)
+          ((trace_end tr same).symm.trans
+            ((congrArg (fun v => next true v ()) epS).trans (orbit_next true k))).symm
+          (drop_le_one epQ.2 (narrow_bounds (odd (k + 1))).1)⟩
+  excursion k _ q _ w₁ _ _ _ d_le w₁_lt tr :=
+    Nat.le_trans
+      (Nat.le_of_eq (congrArg (fun t : Nat × Nat => q - t.1)
+        (trace_end tr (nil_of_lt_one w₁
+          (Nat.lt_of_lt_of_le w₁_lt (Nat.le_of_eq (succ_sub_self k))))).symm))
+      d_le
+
+/-- **Narrowed epochs certify at unit stride**: with `narrowSim`, the macro data `K = {40}` inside
+`40 ≤ c`, `Δ = 1` and the margin `floor` certify `39 ≤ x` from `(40, 0)` for member `true` alone.
+Against `unit_wide_epochs_never_absorb`: for one process with the identity macro, reading and drop
+metric held, whether unit stride absorbs depends on the epoch domain. -/
+theorem narrow_unit_certifies : LaxSim.Certifies (fun _ : Unit => narrowSim) guardS s₀ :=
+  ⟨guardQ, K, 1, kcert, rfl, fun _ => ⟨Nat.le_refl 1, fun q u gq hd => floor q u.1 gq hd, rfl⟩⟩
 
 end SwitchedDrainWitness
 

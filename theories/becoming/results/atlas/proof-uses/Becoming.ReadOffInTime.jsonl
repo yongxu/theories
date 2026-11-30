@@ -1,7 +1,7 @@
 {"name": "Becoming.Flow.AffectsBeforeEither.coupledFrom", "uses": []}
 {"name": "Becoming.Flow.AffectsBeforeEither.touches", "uses": []}
 {"name": "Becoming.Flow.ReachedInTime.withinCoupling", "uses": ["Becoming.Flow.AffectsBeforeEither.coupledFrom", "Becoming.Flow.WithinTimeEither.coupled", "Becoming.WithinClosure.of_rel", "Becoming.WithinClosure.trans"]}
-{"name": "Becoming.Flow.WithinTimeEither.coupled", "uses": ["Becoming.Flow.AffectsBeforeEither.coupledFrom", "Becoming.WithinClosure.of_rel", "Becoming.WithinClosure.refl", "Becoming.WithinClosure.trans"]}
+{"name": "Becoming.Flow.WithinTimeEither.coupled", "uses": ["Becoming.Flow.AffectsBeforeEither.coupledFrom", "Becoming.«保之所闭»", "Becoming.«所闭之自反»", "Becoming.«所闭之逆»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.Flow.WithinTimeEither.later", "uses": ["Becoming.Flow.withinTimeEither_onward", "Becoming.WithinClosure.trans"]}
 {"name": "Becoming.Flow.affectsBeforeBy_thresholdOnly", "uses": []}
 {"name": "Becoming.Flow.affectsBeforeEither_of_touches", "uses": []}
