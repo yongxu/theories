@@ -1,0 +1,42 @@
+import GeneratorExchange
+import Becoming.SymmetryLadder
+
+/-!
+# A generator pairing whose exchange is a theorem: reflections (row SY, stage 3)
+
+AI-written draft, 29 November 2026. Not landed; nothing here is counted on any front.
+
+`Becoming.SymmetryLadder.GeneratorPairing` asks, as a field, that keeping be mutual. Here that
+field is supplied by a proof. The moves and the readings are both the self-adjoint unitary complex
+matrices on a finite type (`Reflection n`: `A * A = 1` and `Aᴴ = A`), each reading generates
+itself as a move (`gen` is the identity), and `A` keeps `B` where conjugation by `A` leaves `B`
+unchanged (`A * B * A = B`). The exchange is lane D's `SymmetryLadderD.reflections_keep_mutually`
+(`GeneratorExchange.lean`, imported), which uses only `A * A = 1` and `B * B = 1`.
+-/
+
+namespace SymmetryLadderReflection
+
+open Matrix
+open scoped Matrix
+
+variable (n : Type*) [Fintype n] [DecidableEq n]
+
+/-- Self-adjoint unitary complex matrices: `A * A = 1` and `Aᴴ = A`. -/
+abbrev Reflection : Type _ := {A : Matrix n n ℂ // A * A = 1 ∧ Aᴴ = A}
+
+/-- **The reflection pairing.** Each reflection generates itself; `A` keeps `B` where
+`A * B * A = B`; the exchange is `SymmetryLadderD.reflections_keep_mutually`, a theorem, not a
+premise. -/
+def reflectionPairing :
+    Becoming.SymmetryLadder.GeneratorPairing (Reflection n) (Reflection n) where
+  gen := fun A => A
+  keeps := fun A B => A.1 * B.1 * A.1 = B.1
+  exchange := fun A B h => (SymmetryLadderD.reflections_keep_mutually A.2.1 B.2.1).mp h
+
+/-- `GeneratorPairing.noether` at the reflection pairing: conjugation by `A` fixes `B` exactly
+where conjugation by `B` fixes `A`. -/
+theorem reflections_keep_each_other (A B : Reflection n) :
+    A.1 * B.1 * A.1 = B.1 ↔ B.1 * A.1 * B.1 = A.1 :=
+  (reflectionPairing n).noether A B
+
+end SymmetryLadderReflection
