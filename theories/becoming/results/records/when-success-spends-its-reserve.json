@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T19:25:39+00:00",
+  "reviewed_at_utc": "2026-11-30T20:46:40+00:00",
   "statement": {
     "en": "With capped inflow, take rises initially and reserve empties by step r(0) + 1, where taking stops by rule. With exactly b supplied per drawing step, take falls between drawing steps exactly when twice the earlier take exceeds the earlier reserve plus twice b."
   },
@@ -33,10 +33,12 @@
       ]
     },
     {
-      "en": "A monotone step fixing only 0 and H on the band settles by H steps. For the least start θ reaching H, the least downward and upward pushes are H − θ + 1 and θ. The downward push is smaller iff H + 1 < 2θ, the upward iff 2θ ≤ H. For θ > 1 a unit added at θ − 1 reaches the high end, while a unit added at zero returns to zero.",
+      "en": "On the band 0 through H with H > 0, suppose the step is monotone and fixes exactly 0 and H. Let θ be the least start in the band that reaches H. From any start x in the band, at every time n ≥ H the state is 0 if x < θ and H otherwise. The least downward and upward pushes are H − θ + 1 and θ. The downward push is smaller iff H + 1 < 2θ, the upward iff 2θ ≤ H. For θ > 1 a unit added at θ − 1 reaches the high end, while a unit added at zero returns to zero.",
       "declarations": [
-        "Becoming.Reversal.two_rest_cost"
-      ]
+        "Becoming.Reversal.two_rest_cost",
+        "Becoming.Reversal.two_rest_stays"
+      ],
+      "zh": "在 0 至 H 的带上，设 H > 0，步单调，恰以 0 与 H 为不动点。设 θ 为带内到达 H 的最小起点。对带内任一起点 x 及任意 n ≥ H，若 x < θ 则状态为 0，否则为 H。向下和向上切换的最小推量分别为 H−θ+1 和 θ。向下推量较小当且仅当 H+1 < 2θ，向上推量较小当且仅当 2θ ≤ H。若 θ > 1，从 θ−1 增一到达高端，从零增一则回到零。"
     }
   ],
   "hypotheses": [
@@ -99,7 +101,7 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "The queued module scratch build checked 28 declarations, including 13 theorems, with an empty axiom report. Independent enumeration agrees on the two example paths, the three push orders and the exact fall condition on 640 constant-supply courses. The combined-tree core receipt `20261129T191502.046872Z` binds each cited module's source hash, with an empty authored axiom report."
+    "en": "The queued module scratch build checked 28 declarations, including 13 theorems, with an empty axiom report. Independent enumeration agrees on the two example paths, the three push orders and the exact fall condition on 640 constant-supply courses. On the combined tree, core receipt 20261130T204237.477855Z passed on Lean 4.30.0-rc2 and bound the cited core source files with empty authored axiom reports."
   },
   "next_delta": {
     "en": "Test a course where the amount taken, the increase in success and the inflow to both stocks can each be measured."
@@ -196,14 +198,15 @@
         "Becoming.Reversal.empty_absorbs",
         "Becoming.Reversal.refilled_absorbs",
         "Becoming.Reversal.uncleared_restart",
-        "Becoming.Reversal.three_orders"
+        "Becoming.Reversal.three_orders",
+        "Becoming.Reversal.two_rest_stays"
       ],
-      "sha256": "43eb96ffcea516ba460813c8a9435b69ec93a8f3d3c12908641cd6284126e916"
+      "sha256": "154b1bbb465b364ec500a949553117cf237f716021c6bc16ee1275c2ef9324c6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
       "declarations": []
     }
   ],
@@ -222,6 +225,12 @@
     },
     {
       "en": "30 November 2026 (train TR-30N, row WD's install step 2): installed from lanes/WD3/record-draft.json; status recorded-checked; proofs bound to core receipt 20261129T191502.046872Z. AI-written."
+    },
+    {
+      "en": "1 December 2026, row WDL. The basin conclusion now covers every time from H onward."
+    },
+    {
+      "en": "1 December 2026, WDL reader revision. Defined the basin threshold before using it to identify the permanent endpoint in both languages."
     }
   ]
 }

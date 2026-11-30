@@ -45,6 +45,7 @@
         "theories/becoming/USES-EXAMPLES.md",
         "theories/becoming/USES.md",
         "theories/becoming/WISDOM-KERNEL.md",
+        "theories/becoming/chapters/03-KNOWING.md",
         "theories/becoming/chapters/07-SIGNIFICANCE.md",
         "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/chapters/README.md",
@@ -553,6 +554,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/ScientificInquiryNecessity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean",
@@ -2582,6 +2584,13 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean"
       ]
     },
+    "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/README.md": {
+      "title": "Row SX: pairwise joint tables and linearly independent generating points (study folder)",
+      "local_links": [
+        "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/pairwise-tables-2026-11-30/BRIEF5.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean"
+      ]
+    },
     "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-PLAN.md": {
       "title": "Review of the RF plan (GPT astra, high effort, read-only, 29 October 2026)",
       "local_links": [
@@ -4265,6 +4274,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PassingOn.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PatternPassing.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectStopping.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Persistence.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PersistingChoices.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PlaceTransitionNets.lean",
@@ -4442,6 +4452,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeThreshold.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeWeb.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurningInTime.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TurnsBothWays.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TwoCycles.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TypicalRuns.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Typicality.lean",
@@ -5127,6 +5138,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/FinitelyGeneratedCones.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/QuantumCone.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean"
       ]

@@ -23,6 +23,10 @@ total); Breiman's almost-sure optimality is a separate claim. The benchmark is t
 proportional (Kelly) allocation p/S, q/S at every p, q; for q <= p it is the up stake (p-q)/S.
 A geometric block below holding takes wealth below every fixed positive fraction of
 its start on a share tending to one, even when the arithmetic mean grows.
+If both factors reach the holding factor, every course keeps up (`above_holding`).
+Repeated down moves have product dⁿ (`all_down_weight`), giving a supported loss at
+every positive horizon when d < c and q > 0 (`all_down_below`). For ordered factors
+and positive down weight this decides the every-course bound (`all_above_holding_iff`).
 
 The mean calls the product and total laws of Typicality. The course comparison calls its
 frequency bound and the outgrowth of powers. Kelly calls the two-part allocation bound.
@@ -115,6 +119,44 @@ theorem kelly_wealth (p q : Nat) (edge : q ≤ p) (w : List Bool) :
 
 theorem holding_weight (c : Nat) (w : List Bool) : weight c c w = c^w.length := by
   rw [weight_pow, ← Naturals.pow_add, ones_add_zeros]
+
+/-- Each factor can be compared directly with the factor for holding still. -/
+theorem above_holding {c u d : Nat} (up : c ≤ u) (down : c ≤ d) (w : List Bool) :
+    c ^ w.length ≤ weight u d w := by
+  rw [← holding_weight, weight_pow, weight_pow]
+  exact Nat.mul_le_mul (Nat.pow_le_pow_left up _) (Nat.pow_le_pow_left down _)
+
+theorem all_down_weight (u d : Nat) : ∀ n, weight u d (List.replicate n false) = d ^ n
+  | 0 => rfl
+  | n+1 => (congrArg (d * ·) (all_down_weight u d n)).trans (Nat.mul_comm _ _)
+
+/-- The all-down course witnesses a loss at every positive horizon. -/
+theorem all_down_below (p q u d c n : Nat) (loss : d < c) (down : 0 < q) (time : 0 < n) :
+    let w := List.replicate n false
+    w ∈ Typicality.courses n ∧ weight p q w = q ^ n ∧ 0 < q ^ n ∧
+      weight u d w = d ^ n ∧ d ^ n < c ^ n := by
+  refine ⟨mem_courses_iff.mpr (GrammarLaws.length_replicate false n),
+    all_down_weight p q n, Nat.pow_pos down, all_down_weight u d n, ?_⟩
+  cases n with
+  | zero => exact False.elim (Nat.lt_irrefl 0 time)
+  | succ n =>
+    exact Nat.lt_of_le_of_lt (Nat.mul_le_mul_right d (Nat.pow_le_pow_left (Nat.le_of_lt loss) n))
+      (Nat.mul_lt_mul_of_pos_left loss (Nat.pow_pos (Nat.lt_of_le_of_lt (Nat.zero_le d) loss)))
+
+/-- With an ordered pair of factors and positive down weight, the down factor alone
+decides whether every supported course keeps up with holding at this horizon. -/
+theorem all_above_holding_iff (p q u d c n : Nat) (ordered : d ≤ u) (down : 0 < q)
+    (time : 0 < n) :
+    (∀ w ∈ Typicality.courses n, 0 < weight p q w → c ^ n ≤ weight u d w) ↔ c ≤ d := by
+  constructor
+  · intro every
+    apply Nat.ge_of_not_lt
+    intro loss
+    obtain ⟨inside, pw, pos, wealth, less⟩ := all_down_below p q u d c n loss down time
+    exact Nat.not_le_of_gt less (wealth ▸ every _ inside (pw ▸ pos))
+  · intro holds w inside _
+    rw [← mem_courses_iff.mp inside]
+    exact above_holding (Nat.le_trans holds ordered) holds w
 
 theorem scaled_weight (s u d : Nat) (w : List Bool) :
     weight (s*u) (s*d) w = s^w.length * weight u d w := by
@@ -604,12 +646,8 @@ theorem boundaries :
 /-- Repeated losses at stake 1/3 take wealth below 1/r for any positive r. -/
 theorem no_uniform_floor (r : Nat) : ∃ n, r * weight 4 2 (List.replicate n false) < 3^n := by
   obtain ⟨n, low⟩ := powers_outgrow 2 r
-  have losses : ∀ j, weight 4 2 (List.replicate j false) = powers 2 j := by
-    intro j
-    induction j with
-    | zero => rfl
-    | succ j ih => exact congrArg (2 * ·) ih
-  exact ⟨n, by rw [losses, ← ReadInTime.powers_eq_pow]; exact low⟩
+  rw [ReadInTime.powers_eq_pow, ReadInTime.powers_eq_pow] at low
+  exact ⟨n, by rw [all_down_weight]; exact low⟩
 
 /-- Fair all-in betting reaches the threshold on a share exactly 1/2^n. -/
 theorem numeraire_attained (n : Nat) :

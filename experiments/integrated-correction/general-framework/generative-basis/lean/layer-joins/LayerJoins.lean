@@ -10,6 +10,7 @@ import LayerJoins.FinitelyGeneratedCones
 import LayerJoins.DualClosed
 import LayerJoins.ClosedCones
 import LayerJoins.DiscCone
+import LayerJoins.QuantumCone
 
 /-!
 # Joins between the layers
@@ -22,5 +23,6 @@ with every basis projector; pairwise joint tables on a finitely generated cone e
 exposed generating points are linearly independent; the Farkas alternative for finitely many
 points, and with it the same statement for every finitely generated cone with a strict unit; and
 for every dual-closed cone with bounded states in finite dimension, with the cone over a disc as
-a case that is not finitely generated.
+a case that is not finitely generated. The quantum cone satisfies both premises, so it is carried
+onto a finite classical model exactly where its finite index type has at most one element.
 -/

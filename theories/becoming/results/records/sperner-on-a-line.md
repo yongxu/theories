@@ -5,7 +5,7 @@
 
 `sperner-on-a-line` · **recorded-checked** · theorem · F01 · [record](sperner-on-a-line.json) · [register](../../../../RESULTS.md)
 
-> Along points 0 to n labelled by two values, the number of edges whose two ends are labelled differently is odd exactly where the first and last points are labelled differently.
+> For every natural number n and every labelling of the natural numbers by the two values false and true, read on the points 0 to n, the number of edges from k to k + 1 with k < n whose two ends carry different labels is odd when the points 0 and n carry different labels, and even when they carry the same label. In particular, with the label false at 0 and true at n, that number is odd.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -23,7 +23,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- Sperner's lemma in two or more dimensions, and Brouwer's fixed point through it. In part: with three labels, distinct corners and endpoint-only sides on the standard grid right triangle the count of fully labelled triangles is odd (tricolored-triangles-count-the-boundary-rounds-on-three-places). General triangulations, higher dimensions and Brouwer via Sperner remain open here.
+- Sperner's lemma beyond one dimension. One case in two dimensions is proved: on the standard triangulation of the right triangle x + y ≤ N, with labels in three values, the three corners carrying three different labels and each side carrying only its two corners' labels, the number of fully labelled small triangles is odd (tricolored-triangles-count-the-boundary-rounds-on-three-places). General triangulations of a triangle, dimensions above two, and Brouwer's fixed point through Sperner are not shown here; Brouwer on the square is proved classically by another route (a-continuous-map-of-the-square-to-itself-fixes-some-point).
 - Labels of more than two values, and where on the line the changing edges lie, beyond the hexagram law that one edge rises from false to true.
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · A law of the formal model; its correspondence to actual systems is a separate obligation.
@@ -31,14 +31,14 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-The focused scratch build of row MP's joint overlay audits Becoming.Equilibria, which holds both theorems, at the referenced bytes: every axiom report empty, no warnings. A lister run shows parity_telescope calling Gluing.Cycle.telescope, Gluing.Cycle.value_pair and oddOver_swap by proof term. Two independent reads of the module. The core run is the batch's. The combined-tree core receipt `20261130T073411.538725Z` binds each cited core module's source hash, with an empty authored axiom report.
+Both theorems are in Becoming.Equilibria's passed core receipt, bound by source hash, each with an empty axiom report. Before that, the focused scratch build of row MP's joint overlay audited the module with both theorems: every axiom report empty, no warnings; the module's later edits (the payload's folds, row MP3's renaming, row MP4's header pointer) fall outside the section that holds them, whose text is unchanged since. A lister run shows parity_telescope calling Gluing.Cycle.telescope, Gluing.Cycle.value_pair, oddOver_swap and oddOver_and by proof term; sperner_one is parity_telescope read at the two end labels. The module was read twice by AI readers who did not write it (the lane's read and its check), and this record's text, as rewritten in row MP7, by further AI readers who did not write it, whose corrections were applied. No person has reviewed it.
 
 Canonical source: [Equilibria.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-Sperner on a triangulated triangle by the same double count over its cells, each door counted by the two cells it bounds.
+The two-dimensional case in the first not-shown item goes by the winding of the boundary walk and calls neither theorem here. Open: Sperner on an arbitrary triangulation of a triangle by the same double count over its cells, a door (an edge whose two ends carry a given pair of labels) counted by the two cells it bounds inside the triangle and by its one cell on the boundary; dimensions above two; and a join in which the two-dimensional count reads each side carrying only its two corners' labels by this line's parity.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -76,7 +76,8 @@ Aliases: `Sperner's lemma in one dimension`
 - 30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/equilibria/record-draft-sperner-on-a-line.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written.
 - 30 November 2026 (row MP2, at row MP's owner's yes): the not-shown item on two dimensions and Brouwer's fixed point now says that row MP2's GridFixedPoint answers it in part (record a-grid-map-nearly-fixes-some-point). Nothing else in the record changed. AI-written.
 - 30 November 2026 (row MP4, at row MP's owner's yes): the not-shown item on two or more dimensions now says that Sperner's parity is proved in part, on the standard triangulation of a right triangle with three labels (record tricolored-triangles-count-the-boundary-rounds-on-three-places, GridSperner). The earlier pointer to the grid's nearly fixed point leaves this item; that record and the square's fixed point over the reals are joined to it by their own records. Nothing else in the record changed. AI-written.
+- 30 November 2026 (row MP7, at Ren's word "make claims complete"): the statement now states both theorems with their premises: for every n and every two-valued labelling of the natural numbers, the parity law in both directions (odd where the labels at 0 and n differ, even where they agree), and its case with the label false at 0 and true at n, whose orientation the old one-sentence statement had not named. Laws and hypotheses checked against the Lean and unchanged. The first not-shown item now reads Sperner beyond one dimension: its two-dimensional case is given with its premises spelled out (the right triangle x + y ≤ N, labels in three values, the corners carrying three different labels, each side carrying only its two corners' labels); Brouwer through Sperner is named once, among what is not shown, and the item points to the square's fixed point, proved classically by another route (a-continuous-map-of-the-square-to-itself-fixes-some-point). Scope: the stale "the core run is the batch's" and the receipt's date replaced by the timeless binding (both theorems in the module's passed core receipt, bound by source hash, axiom reports empty); the scratch build is no longer said to be at the referenced bytes, since the module changed after it outside the Sperner section; oddOver_and is added to the lister's calls; the scope says that sperner_one is parity_telescope read at the two end labels, names the module's two reads (the lane's read and its check, by AI readers who did not write it) and this pass's reads of the record, and ends by saying that no person has reviewed it. Next step: the two-dimensional case is said to go by the winding of the boundary walk without calling either theorem here, its premises left to the first not-shown item; the open item on a triangulated triangle now says an arbitrary triangulation, with a door counted by the two cells it bounds inside the triangle and by its one cell on the boundary; and two open items were added: dimensions above two, and a join that reads each side of the triangle count carrying only its two corners' labels by this line's parity. AI-written.
 
 </details>
 
-Documentary review UTC: `2026-11-30T07:43:17+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T15:50:57+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

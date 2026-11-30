@@ -1,0 +1,58 @@
+'SymmetryLadderLogic.PForm' does not depend on any axioms
+'SymmetryLadderLogic.PForm.neg' does not depend on any axioms
+'SymmetryLadderLogic.PForm.lift' does not depend on any axioms
+'SymmetryLadderLogic.PForm.rename' does not depend on any axioms
+'SymmetryLadderLogic.PForm.up' does not depend on any axioms
+'SymmetryLadderLogic.PForm.subst' does not depend on any axioms
+'SymmetryLadderLogic.PForm.inst' does not depend on any axioms
+'SymmetryLadderLogic.Derives' does not depend on any axioms
+'SymmetryLadderLogic.WEM' does not depend on any axioms
+'SymmetryLadderLogic.EM' does not depend on any axioms
+'SymmetryLadderLogic.DNE' does not depend on any axioms
+'SymmetryLadderLogic.derives_nn_em' depends on axioms: [propext]
+'SymmetryLadderLogic.derives_glivenko_wem_instance' depends on axioms: [propext]
+'SymmetryLadderLogic.derives_allE_instance' depends on axioms: [propext]
+'SymmetryLadderLogic.derives_wem_of_em' depends on axioms: [propext]
+'SymmetryLadderLogic.derives_dne_of_em' depends on axioms: [propext]
+'SymmetryLadderLogic.cons' does not depend on any axioms
+'SymmetryLadderLogic.eval' does not depend on any axioms
+'SymmetryLadderLogic.ctxVal' does not depend on any axioms
+'SymmetryLadderLogic.eval_rename' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.eval_subst' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.ctxVal_le_of_mem' depends on axioms: [propext]
+'SymmetryLadderLogic.ctxVal_map_rename' depends on axioms: [propext, Quot.sound]
+'SymmetryLadderLogic.soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.eval_eq_top_of_derives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.eval_le_of_derives_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.eval_WEM' does not depend on any axioms
+'SymmetryLadderLogic.eval_EM' does not depend on any axioms
+'SymmetryLadderLogic.eval_DNE' does not depend on any axioms
+'SymmetryLadderLogic.wem_instance_ne_top' depends on axioms: [propext]
+'SymmetryLadderLogic.Fork' does not depend on any axioms
+'SymmetryLadderLogic.fork_le_root' depends on axioms: [propext]
+'SymmetryLadderLogic.forkL' depends on axioms: [propext]
+'SymmetryLadderLogic.forkR' depends on axioms: [propext]
+'SymmetryLadderLogic.fork_top_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.fork_wem_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.not_derives_wem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.not_derives_em' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.opens_real_wem_instance_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.opens_real_eval_wem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.opens_real_eval_nn_wem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.not_derives_nn_wem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.linear_neg_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.linear_wem_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.linear_eval_wem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.not_derives_em_of_wem_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.not_derives_dne_of_wem_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.fin3_one_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.fin3_one_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.not_derives_em_of_wem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.not_derives_dne_of_wem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.ipc2_strict_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.instPartialOrderFork' depends on axioms: [propext]
+'SymmetryLadderLogic.derives_em_of_dne' depends on axioms: [propext]
+'SymmetryLadderLogic.fork_root_notMem_wem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.linear_eval_em_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.linear_eval_dne_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderLogic.ipc2_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]

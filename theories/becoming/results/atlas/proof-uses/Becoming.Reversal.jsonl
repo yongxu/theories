@@ -15,4 +15,5 @@
 {"name": "Becoming.Reversal.rises_until_empty", "uses": []}
 {"name": "Becoming.Reversal.three_orders", "uses": []}
 {"name": "Becoming.Reversal.two_rest_cost", "uses": ["Becoming.BandRest.rests_on_band", "Becoming.CoreHelpers.sub_lt_sub_of_lt", "Becoming.Lasting.orbit_mono", "Becoming.Law.orbit_mul", "Becoming.Naturals.add_lt_add_left_iff", "Becoming.Naturals.add_sub_cancel_left", "Becoming.Naturals.add_sub_of_le", "Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.sub_antitone", "Becoming.Naturals.two_mul", "Becoming.RegimeMargin.leading_exact", "Becoming.le_dest", "Becoming.le_of_add_le_add_right"]}
+{"name": "Becoming.Reversal.two_rest_stays", "uses": ["Becoming.Reversal.TwoRests.high", "Becoming.Reversal.TwoRests.low", "Becoming.Reversal.two_rest_cost"]}
 {"name": "Becoming.Reversal.uncleared_restart", "uses": []}

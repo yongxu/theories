@@ -25,8 +25,10 @@ Proved:
 5. `lazy_stable_scalar_wall` (H2's end form, unchanged): the stable set is closed under the
    conjugate transpose; the spectrum on `stableStar` equals the spectrum on the unit circle; yet
    the peripheral part is not closed under products (`lazy_peripheral_not_mul_closed`).
-6. `spectrum_stableStar_eq_not_mul_closed`: the converse, stated over all channels on `Fin 3`
-   with index type `Fin 3 × Fin 3` and the premise `DualFaithful`, is false.
+6. `spectrum_stableStar_eq_not_mul_closed` refutes the converse for channels on `Fin 3` with
+   index type `Fin 3 × Fin 3`. Even with `DualFaithful` and equality of the spectrum on
+   `stableStar` with the spectrum on the unit circle, the peripheral part can fail to be
+   closed under products.
 -/
 
 namespace SymmetryLadderI.OpenEnds
@@ -150,7 +152,7 @@ theorem lazy_stableZeroGap_eq_bot : stableZeroGap lazyChannel = ⊥ := by
 `A`'s are `0`. The dual map keeps the corner entries (`lazy_adjoint_corner`:
 `(Φ.adjoint A) 0 0 = A 0 0` and `(Φ.adjoint A) 2 2 = A 2 2`), so `μ * A 0 0 = A 0 0` and
 `μ * A 2 2 = A 2 2`, and with `μ ≠ 1` both corners are `0`. Then `μ * A 1 1 = (1/2) * A 1 1`, and
-`μ ≠ 1/2` gives `A 1 1 = 0`. So `A = 0`, against `A ≠ 0`. -/
+`μ ≠ 1/2` (as `‖μ‖ = 1`) gives `A 1 1 = 0`. So `A = 0`, against `A ≠ 0`. -/
 theorem lazy_eq_one_of_eigen {A : Matrix (Fin 3) (Fin 3) ℂ} (hA : A ≠ 0) {μ : ℂ}
     (hμ : ‖μ‖ = 1) (h : lazyChannel.adjoint A = μ • A) : μ = 1 := by
   by_contra hne

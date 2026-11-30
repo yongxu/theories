@@ -5,7 +5,7 @@
 
 `a-race-for-position-draws-everything` · **recorded-checked** · theorem · F01 · [record](a-race-for-position-draws-everything.json) · [register](../../../../RESULTS.md)
 
-> Drawers in turn, each ranking its position against what all draw, draw everything at every step wherever what stands from nothing is least and there are at least two; where something left would stop what stands next, a drawer keeps it to stop it.
+> With at least two drawers acting in turn, if what stands from nothing is least, every profile perfect for position draws everything before the horizon. In the two-drawer, two-step Stopping example, every perfect profile has the second drawer keep the unit when first offered one. There is a perfect profile in which the second drawer keeps one from every positive first offer.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -19,6 +19,8 @@
 4. Where what stands from nothing is at most what stands from anything left and there are at least two drawers, every profile perfect for position draws everything at every step before the horizon, the base stands at what stands from nothing, a dependence above it met at the start breaking at the first step, and drawing everything is perfect. (`Becoming.Optimum.InTurn.position_perfect_ends`, `Becoming.Optimum.InTurn.position_perfect_draws`, `Becoming.Optimum.InTurn.position_levels`, `Becoming.Optimum.InTurn.zero_position_perfect`, `Becoming.Web.position_broken`, `Becoming.Web.drain_position_broken`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 5. Each premise binds: with one drawer every profile is perfect; in Stopping, where anything left stops what stands next, drawing everything is not perfect and every perfect profile has the second drawer keep the unit it is given at the first step. (`Becoming.Optimum.InTurn.position_one`, `Becoming.Optimum.InTurn.stopping`, `Becoming.Optimum.InTurn.Stopping.not_least`, `Becoming.Optimum.InTurn.Stopping.zero_not_perfect`, `Becoming.Optimum.InTurn.Stopping.perfect_keeps`)
+   - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
+6. In Stopping with two drawers and two steps, the first drawer takes everything at both steps. The second takes everything at the last step and leaves min(1,a) from any amount a offered at the first. This profile is perfect for position. By its rule the second drawer keeps one even when a ≥ 2. (`Becoming.PerfectStopping.profile`, `Becoming.PerfectStopping.profile_perfect`, `Becoming.PerfectStopping.keeps_one`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 
 <a id="conditions--条件"></a>
@@ -40,7 +42,7 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261022T130149.371173Z): the declarations named here in Becoming.Optimum's InTurn have empty axiom reports; the checker verifies core purity. Author review in study section 355; not independently reviewed.
+Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261022T130149.371173Z): the declarations named here in Becoming.Optimum's InTurn have empty axiom reports; the checker verifies core purity. Author review in study section 355; not independently reviewed. On the combined tree, core receipt 20261130T204237.477855Z passed on Lean 4.30.0-rc2 and bound the cited core source files with empty authored axiom reports.
 
 Canonical source: [Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean)
 
@@ -72,6 +74,7 @@ The ranking is the count of RelativePosition read on the draws: a game zero-sum 
 | Role | Source | Declarations |
 |---|---|---|
 | proof | [Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean) | `Becoming.Optimum.InTurn.PerfectPosition`, `Becoming.Optimum.InTurn.RevisesPosition`, `Becoming.Optimum.InTurn.Stopping.not_least`, `Becoming.Optimum.InTurn.Stopping.perfect_keeps`, `Becoming.Optimum.InTurn.Stopping.zero_not_perfect`, `Becoming.Optimum.InTurn.drawnAll`, `Becoming.Optimum.InTurn.drawnAll_grows`, `Becoming.Optimum.InTurn.drawnAll_none`, `Becoming.Optimum.InTurn.drawn_first_none`, `Becoming.Optimum.InTurn.drawn_other_none`, `Becoming.Optimum.InTurn.later_same`, `Becoming.Optimum.InTurn.pass_le`, `Becoming.Optimum.InTurn.position_keeps_nothing`, `Becoming.Optimum.InTurn.position_last`, `Becoming.Optimum.InTurn.position_levels`, `Becoming.Optimum.InTurn.position_nothing_best`, `Becoming.Optimum.InTurn.position_one`, `Becoming.Optimum.InTurn.position_perfect_draws`, `Becoming.Optimum.InTurn.position_perfect_ends`, `Becoming.Optimum.InTurn.position_step`, `Becoming.Optimum.InTurn.stopping`, `Becoming.Optimum.InTurn.whole`, `Becoming.Optimum.InTurn.zero_position_perfect`, `Becoming.Web.drain_position_broken`, `Becoming.Web.position_broken` |
+| proof | [PerfectStopping.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectStopping.lean) | `Becoming.PerfectStopping.profile`, `Becoming.PerfectStopping.profile_perfect`, `Becoming.PerfectStopping.keeps_one` |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names section [355](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/355.md) | — |
 | statement | [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md) | — |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
@@ -83,7 +86,9 @@ Aliases: `a race for position draws everything`, `争位次的轮流抽取者全
 
 - 22 October 2026: added (RP1): drawers in turn ranking position, the race of RelativePosition read on the draws; study section 355.
 - 22 October 2026, PL1 landing (with CK1, CR1, EM1): THE-THEORY-OF-BECOMING.md re-pointed. Since this record's reviewed hash, the cited text changed only by additions in sections 5, 7.4, 7.5, 7.7, 8.1 item 3 and 8.7 (pools along a run, what a center can know by a step, the deployed pipelines, learners that generalize). Read before re-pointing. The claim is unchanged.
+- 1 December 2026, row WDL. Constructed a perfect profile for the particular Stopping world. The summary now gives that scope.
+- 1 December 2026, WDL reader revision. Restored the universal one-unit result beside the constructed profile and moved its proof reference to PerfectStopping.
 
 </details>
 
-Documentary review UTC: `2026-11-28T23:26:33+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-11-30T20:46:40+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

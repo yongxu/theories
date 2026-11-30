@@ -187,7 +187,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
       "role": "proof",
-      "sha256": "d6faf3b2725450b40bb84c71a38c5489ed06bde25ec5047f46bd1b904c449923"
+      "sha256": "49367aa7afb98bc4f695dfc0da423df724498a1ff613fbfa8ebb40a68b2803b9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean",

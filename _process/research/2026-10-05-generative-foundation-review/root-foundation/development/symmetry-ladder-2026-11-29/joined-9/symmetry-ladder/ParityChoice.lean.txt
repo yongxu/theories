@@ -9,20 +9,19 @@ principle below is a premise.*
 
 Row SY's register entry P1 (`review/REGISTER-SIX.md`) asks whether the two-claim parity form for
 claims listed without repetition, asked for every type, is exactly the separation principle
-(distinct points are told apart by some map to `Bool`). PAR proved one half
+`¬ x = y → ¬ ∀ e : C → Bool, e x = e y` for every type `C` and all `x y : C`. PAR proved one half
 (`distinct_form_of_separated`) and, for the other, that two different inseparable points would
 give weak excluded middle (`distinct_form_gives_wem`, with function extensionality on empty
-domains, `fe`). The register records that weak excluded middle gives no `Bool`-valued separating
-map in Lean's logic, since a `Prop` disjunction does not eliminate into `Bool` and there is no
-unique choice.
+domains, `fe`). The register records the missing step in the choice-free fragment. The disjunction
+given by weak excluded middle is in `Prop`, so one cannot define a map into `Bool` by cases on it.
 
 This file supplies exactly that step as a premise and closes P1 under it:
 
 - `UniqueChoiceBool`: a relation from a type to `Bool` that holds of exactly one value at each
   point is the graph of a function. It is a premise here, not an axiom; classically it holds.
-- `separating_of_wem_of_uniqueChoice`: under it, weak excluded middle at the propositions
-  `z = x` alone tells two different points apart by a map to `Bool` (the characteristic map of
-  `¬ ¬ z = x`).
+- `exists_separating_of_wem_of_uniqueChoice`: under unique choice into `Bool`, weak excluded
+  middle at the propositions `z = x` gives a map sending `x` to `true` and `y` to `false`
+  whenever `x ≠ y`. This witness proves `separating_of_wem_of_uniqueChoice`.
 - `distinct_form_gives_separated_of_uniqueChoice`: so the two-claim form gives the separation
   principle, given `fe` and unique choice into `Bool`.
 - `distinct_form_iff_separated_of_uniqueChoice`: with PAR's `distinct_form_of_separated`, the
@@ -34,10 +33,12 @@ axiom-free core: whether the form gives the separation principle there with no u
 With `Classical.choice`, unique choice into `Bool`, weak excluded middle and the separation
 principle are all theorems, so P1 is closed trivially in the repository's classical files; the
 question has content only without choice. Showing that the form does not give the principle
-there would need a model of the choice-free fragment in which the form holds and some two
-different points are inseparable, such as one where weak excluded middle holds and unique choice
-into `Bool` fails. Such a model is not stated in Lean here (register P2 to P4 and R1 record the
-same kind of gap).
+there with `fe` would need a model satisfying `fe` in which the form holds and some distinct
+points `x` and `y` agree under every map to `Bool`. In any such model, `distinct_form_gives_wem`
+gives weak excluded middle for every proposition, including each `z = x`. Unique choice into
+`Bool` must fail, since `exists_separating_of_wem_of_uniqueChoice` would give a map separating
+`x` and `y`. Such a model is not stated in Lean here (register P2 to P4 and R1 record the same
+kind of gap).
 
 The premise `fe` is provable from function extensionality (`funext fun a => (na a).elim`), at the
 cost of the axiom `Quot.sound` through `funext`. It is kept as a premise, as in PAR's file, so
@@ -52,15 +53,12 @@ def UniqueChoiceBool : Prop :=
   ∀ (C : Type) (R : C → Bool → Prop), (∀ z, ∃ b, R z b ∧ ∀ b', R z b' → b' = b) →
     ∃ e : C → Bool, ∀ z, R z (e z)
 
-/-- **Under unique choice into `Bool`, weak excluded middle at `z = x` tells two different points
-apart.** If `¬ x = y`, every `z` has `¬ z = x ∨ ¬ ¬ z = x` (weak excluded middle at the
-propositions `z = x`, a premise weaker than weak excluded middle), and unique choice into `Bool`
-holds, then no map `e : C → Bool` takes one value at `x` and `y` is false, i.e. some map tells them
-apart: the relation "`b = true` and `¬ ¬ z = x`, or `b = false` and `¬ z = x`" holds of exactly
-one value at each `z`, and its function sends `x` to `true` and `y` to `false`. No axiom. -/
-theorem separating_of_wem_of_uniqueChoice (uc : UniqueChoiceBool) {C : Type} {x : C}
+/-- Given unique choice into `Bool` and weak excluded middle at each `z = x`, if `x ≠ y` then
+some map sends `x` to `true` and `y` to `false`. At each `z` the relation assigns exactly one
+Boolean value, `true` when `¬ ¬ z = x` and `false` when `¬ z = x`. -/
+theorem exists_separating_of_wem_of_uniqueChoice (uc : UniqueChoiceBool) {C : Type} {x : C}
     (wem : ∀ z : C, ¬ z = x ∨ ¬ ¬ z = x) {y : C} (ne : ¬ x = y) :
-    ¬ ∀ e : C → Bool, e x = e y := fun all =>
+    ∃ e : C → Bool, e x = true ∧ e y = false :=
   match uc C (fun z b => (b = true ∧ ¬ ¬ z = x) ∨ (b = false ∧ ¬ z = x)) (fun z =>
       match wem z with
       | .inl n => ⟨false, .inr ⟨rfl, n⟩, fun _ r => match r with
@@ -76,7 +74,16 @@ theorem separating_of_wem_of_uniqueChoice (uc : UniqueChoiceBool) {C : Type} {x 
     have ey : e y = false := match he y with
       | .inl ⟨_, nn⟩ => (nn fun h => ne h.symm).elim
       | .inr ⟨h, _⟩ => h
-    Bool.noConfusion (show true = false from ex.symm.trans ((all e).trans ey))
+    ⟨e, ex, ey⟩
+
+/-- Given unique choice into `Bool` and weak excluded middle at each `z = x`, if `x ≠ y` then
+it is not the case that every map `e : C → Bool` takes the same value at `x` and at `y`.
+The map from `exists_separating_of_wem_of_uniqueChoice` takes opposite values there. -/
+theorem separating_of_wem_of_uniqueChoice (uc : UniqueChoiceBool) {C : Type} {x : C}
+    (wem : ∀ z : C, ¬ z = x ∨ ¬ ¬ z = x) {y : C} (ne : ¬ x = y) :
+    ¬ ∀ e : C → Bool, e x = e y := fun all =>
+  match exists_separating_of_wem_of_uniqueChoice uc wem ne with
+  | ⟨e, ex, ey⟩ => Bool.noConfusion (show true = false from ex.symm.trans ((all e).trans ey))
 
 /-- **The two-claim form for claims listed without repetition gives the separation principle,
 under unique choice into `Bool`**, with function extensionality on empty domains as a premise:
