@@ -1171,7 +1171,8 @@
   "norse",
   "caribbean",
   "central-asian",
-  "himalayan"
+  "himalayan",
+  "lineage"
  ],
  "formal_systems": [
   "formal/lean4",
