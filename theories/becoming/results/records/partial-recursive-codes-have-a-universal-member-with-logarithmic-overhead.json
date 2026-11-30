@@ -207,6 +207,12 @@
       "role": "receipt",
       "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
+      "role": "receipt",
+      "sha256": "43328df37050f684e908490213a810d766e7ce4dbeabc5f3caccd7e12220f5aa",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -214,6 +220,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.DescriptionComplexity",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
+      "sha256_pointer": "/source_sha256/KolmogorovCodes",
       "success_pointer": "/status",
       "success_value": "passed"
     }

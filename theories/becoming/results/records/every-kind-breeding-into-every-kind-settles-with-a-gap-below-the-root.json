@@ -292,13 +292,21 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
       "role": "receipt",
-      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
+      "sha256": "a0739c3d028442b0f3566e466f97ca3f26e9a1409289111fb6cc18892c6b4e1f",
       "declarations": []
     }
   ],
-  "proof_bindings": [],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
+      "sha256_pointer": "/source_sha256/Representation.PerronGap",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
   "history": [
     {
       "en": "30 November 2026, row MP2, lane perron, at Ren's word to prove the pieces row MP left unproved in the form in reach: here the Perron root's dominance, its simplicity and the settling of n kinds, which the rate record lists as not stated. The lane built the Mathlib-side PerronGap.lean on Representation.Perron. An independent statement reader's seven findings (the primitive gap's δ not exposed, the complex chain and generalized eigenspace not stated, the overlap identity behind Doeblin's bound, the walls' kept premises, the gap as the positive case, droppable premises, a stale report line) were all handled; the every-index form of the generalized eigenspace was proved; the reader's third read found it ready."
