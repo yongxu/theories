@@ -5,7 +5,7 @@
 
 `loops-do-not-join-a-composition` · **recorded-checked** · theorem · F01 · [record](loops-do-not-join-a-composition.json) · [register](../../../../RESULTS.md)
 
-> Two pairs can meet the capacity premises with disjoint feeding closures. A closed list's members sharing a need have a common feeder, and chains of shared needs join them read either way. Read forward, linked members all giving suffices; each feeding and fed by another is necessary, not sufficient.
+> Two pairs meet the capacity premises with disjoint feeding closures. A closed list's members sharing a need have a common feeder; chains of shared needs join them read either way. Read forward, linked members all giving suffices, feeding and fed by another is needed; totals and needs do not decide.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -20,6 +20,8 @@
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 5. Where equality of formations is decidable, in a list closed under feeding, a formation within a member's feeding closure, other than that member, feeds a member other than itself (the last link of the chain that reaches it), and that member is fed by a member other than itself (the first link). So in a closed list with two distinct members, where every member lies within every other member's feeding closure, every member feeds another member and is fed by another. (`Becoming.WhatLasts.last_from_other`, `Becoming.WhatLasts.first_to_other`, `Becoming.WhatLasts.reached_feeds_another`, `Becoming.WhatLasts.reaching_fed_by_another`, `Becoming.WhatLasts.one_forward_feeds_and_fed`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
+6. Shared needs are read off the web and the totals taken and given. On one web, a flow where one member renews a shared condition for all and one where all four renew it, a unit each, have the same formations taking part, takes and totals, so the same shared needs, every two members sharing one; all four lie within each other's feeding closures in the second only. No condition on totals and shared needs, read up to equal values and equivalent links, decides. (`Becoming.WhatLasts.SharesNeed.of_totals`, `Becoming.WhatLasts.same_needs_apart_forward`, `Becoming.WhatLasts.no_shared_need_condition_decides_forward`, `Becoming.WhatLasts.PairsSharing.everyone`, `Becoming.WhatLasts.PairsSharing.same_totals`)
+   - *Shared laws, by Lean dependency:* closure and balance; its declarations reach the grammar.
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -30,7 +32,7 @@
 ## Does not show
 
 - A common feeder is not mutual feeding: givers to the shared condition feed one another, but a member that does not give need not feed back; where all take part, require and give to the shared condition at one step, Flow.feeding_whole_of_common makes the closure whole.
-- Read forward, joining is bracketed: sufficient where linked members all give (sharers_giving_join_forward) or all formations give at one step (Flow.feeding_whole_of_common); necessary, in a closed list with two distinct members where equality is decidable, that every member feeds another and is fed by another (one_forward_feeds_and_fed), which is not sufficient. Between them lies reachability along feeding itself; no condition on the links alone is shown to decide it.
+- Read forward, joining is bracketed: sufficient where linked members all give (sharers_giving_join_forward) or all formations give at one step (Flow.feeding_whole_of_common); necessary, in a closed list with two distinct members where equality is decidable, that every member feeds another and is fed by another (one_forward_feeds_and_fed), which is not sufficient. Between them lies reachability along feeding itself, which reads who gives; no condition on the totals and the shared needs decides it on every web, as one web shows (no_shared_need_condition_decides_forward).
 - Reading a common feeder as 异非相离, different and not apart, is a reading on the map, not a theorem.
 - **Counterexample:** Two pairs, each member taking one unit of its own condition and giving one to its partner's at every step, meet the capacity form's premises at capacity one on every stretch of eight steps or more, yet no member of one pair lies in the feeding closure of a member of the other, and no formation feeds a member of each. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 - **Counterexample:** Two pairs, a with b and c with d, each renewing its own condition; all four require and take from a shared condition s that a renews for all. The list is closed under feeding and balances; every member requires s at every step with positive uptake and its level at four, so the premises of shared_need_common_feeder hold, a feeds every member, and all four are joined read either way. Every member feeds another and is fed by another. Yet a's feeding closure holds only a and b: the common feeder is not fed back by c, even at a remove, and the four are not mutually fed. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
@@ -40,21 +42,21 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-Scratch builds compiled Becoming.WhatLasts (138 theorems) with the modules it imports, all with empty axiom lists and no warnings; the environment audit of its generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads are folded in. Receipts and source bindings are left to the next train.
+Scratch builds compiled Becoming.WhatLasts (145 theorems) with the modules it imports, all with empty axiom lists and no warnings; the environment audit of its generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads, two of row EV26's work among them, are folded in. Receipts and source bindings are left to the next train.
 
 Canonical source: [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-A condition on the links of shared needs alone that decides whether a closed list is one read forward, if any; whether kinds, not only members, are joined along shared needs.
+Whether kinds, not only members, are joined along shared needs.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-To read the theorem on a community or an economy, a reader must recognise closure under feeding, balance, and which members consume which conditions. Then, as a reading, parts that each renew themselves can persist side by side without joining, while parts that draw on one store beyond what it holds are fed by a common source. Against the reading: members recognised as sharing a consumed condition beyond its stock with no common giver would show a premise misrecognised.
+To read the theorem on a community or an economy, a reader must recognise closure under feeding, balance, and which members consume which conditions. Then, as a reading, parts that each renew themselves can persist side by side without joining, while parts that draw on one store beyond what it holds are fed by a common source. Parts every two of which share a need may or may not sustain one another all round: which turns on who gives, which their totals and needs do not show. Against the reading: members recognised as sharing a consumed condition beyond its stock with no common giver would show a premise misrecognised.
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -70,10 +72,10 @@ To read the theorem on a community or an economy, a reader must recognise closur
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) | `Becoming.WhatLasts.GivenFromWithin.common_feeder`, `Becoming.WhatLasts.GivenFromWithin.fedFrom`, `Becoming.WhatLasts.shared_need_common_feeder`, `Becoming.WhatLasts.two_pairs_last_apart`, `Becoming.WhatLasts.TwoPairs.pair_closed`, `Becoming.WhatLasts.TwoPairs.flow`, `Becoming.WhatLasts.TwoPairs.web`, `Becoming.WhatLasts.TwoPairs.amounts`, `Becoming.WhatLasts.feeds_of_gives`, `Becoming.WhatLasts.Joined`, `Becoming.WhatLasts.SharesGiven`, `Becoming.WhatLasts.shared_given_join`, `Becoming.WhatLasts.shared_needs_join`, `Becoming.WhatLasts.givers_feed_each_other`, `Becoming.WhatLasts.SharesNeed`, `Becoming.WhatLasts.SharesNeed.given`, `Becoming.WhatLasts.SharesGiven.common_feeder`, `Becoming.WhatLasts.SharesGiving`, `Becoming.WhatLasts.sharers_giving_join_forward`, `Becoming.WhatLasts.last_from_other`, `Becoming.WhatLasts.reached_feeds_another`, `Becoming.WhatLasts.first_to_other`, `Becoming.WhatLasts.reaching_fed_by_another`, `Becoming.WhatLasts.one_need_not_one_forward`, `Becoming.WhatLasts.PairsSharing.flow`, `Becoming.WhatLasts.PairsSharing.web`, `Becoming.WhatLasts.PairsSharing.feeders_stay`, `Becoming.WhatLasts.PairsSharing.balances`, `Becoming.WhatLasts.one_forward_feeds_and_fed` |
+| proof | [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) | `Becoming.WhatLasts.GivenFromWithin.common_feeder`, `Becoming.WhatLasts.GivenFromWithin.fedFrom`, `Becoming.WhatLasts.shared_need_common_feeder`, `Becoming.WhatLasts.two_pairs_last_apart`, `Becoming.WhatLasts.TwoPairs.pair_closed`, `Becoming.WhatLasts.TwoPairs.flow`, `Becoming.WhatLasts.TwoPairs.web`, `Becoming.WhatLasts.TwoPairs.amounts`, `Becoming.WhatLasts.feeds_of_gives`, `Becoming.WhatLasts.Joined`, `Becoming.WhatLasts.SharesGiven`, `Becoming.WhatLasts.shared_given_join`, `Becoming.WhatLasts.shared_needs_join`, `Becoming.WhatLasts.givers_feed_each_other`, `Becoming.WhatLasts.SharesNeed`, `Becoming.WhatLasts.SharesNeed.given`, `Becoming.WhatLasts.SharesGiven.common_feeder`, `Becoming.WhatLasts.SharesGiving`, `Becoming.WhatLasts.sharers_giving_join_forward`, `Becoming.WhatLasts.last_from_other`, `Becoming.WhatLasts.reached_feeds_another`, `Becoming.WhatLasts.first_to_other`, `Becoming.WhatLasts.reaching_fed_by_another`, `Becoming.WhatLasts.one_need_not_one_forward`, `Becoming.WhatLasts.PairsSharing.flow`, `Becoming.WhatLasts.PairsSharing.web`, `Becoming.WhatLasts.PairsSharing.feeders_stay`, `Becoming.WhatLasts.PairsSharing.balances`, `Becoming.WhatLasts.one_forward_feeds_and_fed`, `Becoming.WhatLasts.SharesNeed.of_totals`, `Becoming.WhatLasts.same_needs_apart_forward`, `Becoming.WhatLasts.no_shared_need_condition_decides_forward`, `Becoming.WhatLasts.PairsSharing.everyone`, `Becoming.WhatLasts.PairsSharing.same_totals` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
-Aliases: `loops do not join`, `a shared need gives a common feeder`, `异非相离`, `Becoming.WhatLasts.shared_need_common_feeder`, `Becoming.WhatLasts.two_pairs_last_apart`, `Becoming.WhatLasts.GivenFromWithin.common_feeder`, `loops-do-not-join-a-composition-a-shared-need-does`
+Aliases: `loops do not join`, `a shared need gives a common feeder`, `异非相离`, `Becoming.WhatLasts.shared_need_common_feeder`, `Becoming.WhatLasts.two_pairs_last_apart`, `Becoming.WhatLasts.GivenFromWithin.common_feeder`, `loops-do-not-join-a-composition-a-shared-need-does`, `who renews a shared need`, `谁更新共享需要`
 
 <a id="history--沿革"></a>
 ### History
@@ -81,6 +83,7 @@ Aliases: `loops do not join`, `a shared need gives a common feeder`, `异非相�
 - 30 November 2026. At Ren's word "Yes, please claim them. Keep pushing frontier.", row EV23 answered the question row WAY2 raised: being reached from loops does not join a composition, two pairs lasting apart; a shared required condition gives a common feeder; an independent read strengthened the witness to disjoint closures and no common feeder.
 - 30 November 2026. At Ren's word "Yeah, let's figure out all that's still open.", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, a giving by one that does not require it blocks every certificate, and without that gating a drawn-down window can be followed by the condition's return; at every number of wholes and every common size, a rotation grouped by place modulo the number of wholes attains the wholes' bound; chains of shared needs join a closed list read either way, and read forward where the linked members all give; the common feeder of a shared need gives to it, and need not be fed back; in a closed list every giver to a required condition is a member.
 - 30 November 2026. At Ren's word "Yes, take them up and finish elegantly.", row EV25 took up the four items EV24 left. Lasting does not bound the levels; it is renewal or the running down of a store: for any level M, at each late step a loop in time begun within the length·(M+1) steps before closes, or some consumed condition is given nothing across M+1 consecutive steps of them and falls by at least M+1, a starting stock counting. Under a non-decreasing capacity the window at each step is set by the capacity there. For every grouping onto nonempty wholes the wholes' stretch cannot be one step shorter, no loop closes before the bound however many refills are made, and with as many refills as wholes the first loop closes exactly at it; the members' theorems are the case of one member per whole. Joining read forward is bracketed by a sufficient condition (linked members both give) and a necessary one (in a closed list with two distinct members, every member feeds another and is fed by another), which two pairs sharing one need show is not sufficient.
+- 30 November 2026. At Ren's word "Yes, take them up and finish elegantly.", row EV26 showed that no condition on the totals and the shared needs decides joining read forward: shared needs are read off the web and the totals, and on one web the same formations, takes, totals and shared needs come with all four members within each other's feeding closures where all renew the shared condition, and not where one renews it for all.
 
 </details>
 
