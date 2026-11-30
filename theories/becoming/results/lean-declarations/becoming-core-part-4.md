@@ -11,143 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 4 of 9
 
-<a id="module-8004abb8cade"></a>
-
-<details>
-<summary>HeldPossible.lean — 118 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rf-formations-that-read/evidence/REVIEW-PLAN.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean`
-
-Imports: `Becoming.ReachableRanges`, `Becoming.Mechanism`, `Becoming.Gated`, `Becoming.Junctures`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Becoming.Reaching.not_reach_of_grows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L144) | 144 |
-| [Becoming.Reaching.not_step_of_grows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L150) | 150 |
-| [Becoming.Run.possible_of_stretch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L165) | 165 |
-| [Becoming.Run.departs_of_keepsWidening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L176) | 176 |
-| [Becoming.Run.not_keepsWidening_of_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L184) | 184 |
-| [Becoming.Run.not_keepsWidening_of_returns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L193) | 193 |
-| [Becoming.Reach.of_heldMoves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L224) | 224 |
-| [Becoming.Reach.heldMoves_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L230) | 230 |
-| [Becoming.Reaching.PossibleHeld.possible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L237) | 237 |
-| [Becoming.Onward.within_eq_heldMoves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L243) | 243 |
-| [Becoming.Branching.keeping_eq_heldMoves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L247) | 247 |
-| [Becoming.Reaching.steps_heldMoves_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L254) | 254 |
-| [Becoming.Reaching.reach_heldMoves_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L260) | 260 |
-| [Becoming.Reaching.possibleHeld_iff_line](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L270) | 270 |
-| [Becoming.Reach.same_of_heldMoves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L282) | 282 |
-| [Becoming.Trace.heldMoves_sameAsStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L290) | 290 |
-| [Becoming.Trace.sameAsStart_heldMoves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L300) | 300 |
-| [Becoming.Reach.heldMoves_iff_sameAsStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L312) | 312 |
-| [Becoming.Run.changes_of_heldGrows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L322) | 322 |
-| [Becoming.Run.possibleHeld_of_stays](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L332) | 332 |
-| [Becoming.Run.changes_of_heldKeepsWidening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L341) | 341 |
-| [Becoming.Run.not_heldKeepsWidening_of_stays](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L349) | 349 |
-| [Becoming.Run.held_change_located](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L358) | 358 |
-| [Becoming.Run.held_change_recurs_of_keepsWidening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L371) | 371 |
-| [Becoming.Run.not_unending_of_heldKeepsWidening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L382) | 382 |
-| [Becoming.Run.begins_of_heldKeepsWidening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L391) | 391 |
-| [Becoming.Steps.generation_iff_begins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L403) | 403 |
-| [Becoming.Run.generation_of_heldKeepsWidening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L420) | 420 |
-| [Becoming.Run.generation_of_held_changes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L428) | 428 |
-| [Becoming.Run.not_heldKeepsWidening_of_listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L436) | 436 |
-| [Becoming.adaptive_keeps_rule_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L454) | 454 |
-| [Becoming.Run.adaptive_rule_changes_of_keepsWidening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L462) | 462 |
-| [Becoming.Run.adaptive_rule_change_recurs_of_keepsWidening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L475) | 475 |
-| [Becoming.«及在渐粗列之相续»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L495) | 495 |
-| [Becoming.Reaching.reach_held_of_sequence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L510) | 510 |
-| [Becoming.Reaching.possible_iff_held_of_sequence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L522) | 522 |
-| [Becoming.RuleTower.SameFrom.mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L560) | 560 |
-| [Becoming.RuleTower.sameFrom_class](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L565) | 565 |
-| [Becoming.RuleTower.step_sameFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L573) | 573 |
-| [Becoming.RuleTower.possible_iff_held](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L581) | 581 |
-| [Becoming.RuleTower.reflected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L589) | 589 |
-| [Becoming.RuleTower.held_origin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L601) | 601 |
-| [Becoming.Run.ruleTower_move_above_recurs_of_keepsWidening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L622) | 622 |
-| [Becoming.RaisedRule.rule_changes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L660) | 660 |
-| [Becoming.RaisedRule.held_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L665) | 665 |
-| [Becoming.RaisedRule.held_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L677) | 677 |
-| [Becoming.RaisedRule.held_keeps_widening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L686) | 686 |
-| [Becoming.RaisedRule.reach_raise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L694) | 694 |
-| [Becoming.RaisedRule.whole_every](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L700) | 700 |
-| [Becoming.RaisedRule.not_renews](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L706) | 706 |
-| [Becoming.RaisedRule.ceases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L712) | 712 |
-| [Becoming.RaisedRule.generation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L718) | 718 |
-| [Becoming.RaisedEveryOther.step_cases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L742) | 742 |
-| [Becoming.RaisedEveryOther.rule_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L758) | 758 |
-| [Becoming.RaisedEveryOther.held_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L766) | 766 |
-| [Becoming.RaisedEveryOther.held_keeps_widening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L772) | 772 |
-| [Becoming.RaisedEveryOther.whole_every](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L779) | 779 |
-| [Becoming.RaisedEveryOther.renews_without_end](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L785) | 785 |
-| [Becoming.RaisedEveryOther.begins_after_even](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L799) | 799 |
-| [Becoming.RaisedEveryOther.generation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L806) | 806 |
-| [Becoming.RaisedEveryOther.both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L817) | 817 |
-| [Becoming.Oscillating.cond_not_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L853) | 853 |
-| [Becoming.Oscillating.rule_changes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L858) | 858 |
-| [Becoming.Oscillating.every](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L862) | 862 |
-| [Becoming.Oscillating.held_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L868) | 868 |
-| [Becoming.Oscillating.converse_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L880) | 880 |
-| [Becoming.Oscillating.returns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L896) | 896 |
-| [Becoming.Oscillating.generation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L901) | 901 |
-| [Becoming.Oscillating.generation_without_widening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L908) | 908 |
-| [Becoming.Oscillating.comes_back](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L915) | 915 |
-| [Becoming.Oscillating.exceeds_now](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L922) | 922 |
-| [Becoming.Oscillating.held_widens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L928) | 928 |
-| [Becoming.Oscillating.returning_has_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L942) | 942 |
-| [Becoming.Synchronous.possible_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L970) | 970 |
-| [Becoming.Synchronous.not_held](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L975) | 975 |
-| [Becoming.Synchronous.tower_law_fails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L984) | 984 |
-| [Becoming.CopyDown.rule_below](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1008) | 1008 |
-| [Becoming.CopyDown.rule_above](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1011) | 1011 |
-| [Becoming.CopyDown.changes_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1027) | 1027 |
-| [Becoming.CopyDown.rule_next](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1037) | 1037 |
-| [Becoming.CopyDown.held_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1050) | 1050 |
-| [Becoming.CopyDown.held_keeps_widening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1076) | 1076 |
-| [Becoming.CopyDown.whole_every](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1093) | 1093 |
-| [Becoming.CopyDown.not_renews](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1098) | 1098 |
-| [Becoming.CopyDown.ceases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1111) | 1111 |
-| [Becoming.AdjacentHeld.differs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1129) | 1129 |
-| [Becoming.OrderHeld.not_five_le_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1143) | 1143 |
-| [Becoming.OrderHeld.held_ends](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1148) | 1148 |
-| [Becoming.OrderHeld.differs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1160) | 1160 |
-
-Definitions and types:
-
-- `def` [Becoming.Reaching.heldMoves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L212) (L212)
-- `def` [Becoming.Reaching.PossibleHeld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L217) (L217)
-- `def` [Becoming.RuleTower.process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L543) (L543)
-- `def` [Becoming.RuleTower.synchronous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L552) (L552)
-- `def` [Becoming.RuleTower.SameFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L557) (L557)
-- `def` [Becoming.RaisedRule.process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L647) (L647)
-- `def` [Becoming.RaisedRule.adm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L651) (L651)
-- `def` [Becoming.RaisedRule.Same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L654) (L654)
-- `def` [Becoming.RaisedRule.course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L657) (L657)
-- `def` [Becoming.RaisedEveryOther.odd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L731) (L731)
-- `def` [Becoming.RaisedEveryOther.rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L736) (L736)
-- `def` [Becoming.RaisedEveryOther.course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L752) (L752)
-- `def` [Becoming.Oscillating.process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L832) (L832)
-- `def` [Becoming.Oscillating.adm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L836) (L836)
-- `def` [Becoming.Oscillating.Same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L839) (L839)
-- `def` [Becoming.Oscillating.flip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L842) (L842)
-- `def` [Becoming.Oscillating.rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L847) (L847)
-- `def` [Becoming.Oscillating.course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L850) (L850)
-- `def` [Becoming.Synchronous.process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L960) (L960)
-- `def` [Becoming.Synchronous.adm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L964) (L964)
-- `def` [Becoming.Synchronous.start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L967) (L967)
-- `def` [Becoming.CopyDown.process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L997) (L997)
-- `def` [Becoming.CopyDown.adm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1002) (L1002)
-- `def` [Becoming.CopyDown.rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1005) (L1005)
-- `def` [Becoming.CopyDown.course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1014) (L1014)
-- `def` [Becoming.CopyDown.copied](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1045) (L1045)
-- `def` [Becoming.AdjacentHeld.process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1122) (L1122)
-- `def` [Becoming.AdjacentHeld.Same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1125) (L1125)
-- `def` [Becoming.OrderHeld.process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HeldPossible.lean#L1140) (L1140)
-
-</details>
-
 <a id="module-41f2b00bb90e"></a>
 
 <details>
@@ -4272,7 +4135,7 @@ Definitions and types:
 <a id="module-14119acffa6d"></a>
 
 <details>
-<summary>LaxCoarsening.lean — 23 explicit declarations</summary>
+<summary>LaxCoarsening.lean — 38 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -4282,32 +4145,47 @@ Imports: `Becoming.MultiScaleViability`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.iterMap_absorb_slack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L57) | 57 |
-| [Becoming.iterMap_absorb_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L75) | 75 |
-| [Becoming.iterMap_absorb_slack_of_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L85) | 85 |
-| [Becoming.dropStep_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L99) | 99 |
-| [Becoming.slack_two_contrast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L112) | 112 |
-| [Becoming.le_peakIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L123) | 123 |
-| [Becoming.peakIter_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L128) | 128 |
-| [Becoming.iterMap_le_peakIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L136) | 136 |
-| [Becoming.peakIter_le_of_absorb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L146) | 146 |
-| [Becoming.LaxSim.UnitCertifiesAt.kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L195) | 195 |
-| [Becoming.LaxSim.unitCertifiesAt_of_closing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L204) | 204 |
-| [Becoming.PathLaxSim.CertifiesAt.kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L225) | 225 |
-| [Becoming.LaxSim.unit_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L239) | 239 |
-| [Becoming.coarsen_block_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L261) | 261 |
-| [Becoming.LaxSim.coarsen_certifiesAt_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L311) | 311 |
-| [Becoming.LaxSim.coarsen_closes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L351) | 351 |
-| [Becoming.LaxSim.coarsen_certifiesAt_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L384) | 384 |
+| [Becoming.iterMap_absorb_slack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L62) | 62 |
+| [Becoming.iterMap_absorb_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L80) | 80 |
+| [Becoming.iterMap_absorb_slack_of_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L90) | 90 |
+| [Becoming.dropStep_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L104) | 104 |
+| [Becoming.slack_two_contrast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L117) | 117 |
+| [Becoming.le_peakIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L128) | 128 |
+| [Becoming.peakIter_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L133) | 133 |
+| [Becoming.iterMap_le_peakIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L141) | 141 |
+| [Becoming.peakIter_le_of_absorb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L151) | 151 |
+| [Becoming.iterMap_eq_peakIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L163) | 163 |
+| [Becoming.LaxSim.UnitCertifiesAt.kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L228) | 228 |
+| [Becoming.LaxSim.unitCertifiesAt_of_closing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L237) | 237 |
+| [Becoming.PathLaxSim.CertifiesAt.kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L258) | 258 |
+| [Becoming.LaxSim.unit_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L272) | 272 |
+| [Becoming.coarsen_block_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L294) | 294 |
+| [Becoming.LaxSim.coarsen_certifiesAt_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L344) | 344 |
+| [Becoming.LaxSim.coarsen_closes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L384) | 384 |
+| [Becoming.LaxSim.coarsen_certifiesAt_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L417) | 417 |
+| [Becoming.PathTowerWitness.lower_excursion_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L448) | 448 |
+| [Becoming.PathTowerWitness.half_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L532) | 532 |
+| [Becoming.PathTowerWitness.double_offset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L544) | 544 |
+| [Becoming.PathTowerWitness.place](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L551) | 551 |
+| [Becoming.PathTowerWitness.le_iterMap_add_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L571) | 571 |
+| [Becoming.PathTowerWitness.tower_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L583) | 583 |
 
 Definitions and types:
 
-- `def` [Becoming.dropStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L96) (L96)
-- `def` [Becoming.peakIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L118) (L118)
-- `def` [Becoming.LaxSim.unitTight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L162) (L162)
-- `def` [Becoming.LaxSim.UnitCertifiesAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L189) (L189)
-- `def` [Becoming.PathLaxSim.CertifiesAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L216) (L216)
-- `def` [Becoming.LaxSim.coarsen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L272) (L272)
+- `def` [Becoming.dropStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L101) (L101)
+- `def` [Becoming.peakIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L123) (L123)
+- `def` [Becoming.LaxSim.unitTight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L195) (L195)
+- `def` [Becoming.LaxSim.UnitCertifiesAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L222) (L222)
+- `def` [Becoming.PathLaxSim.CertifiesAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L249) (L249)
+- `def` [Becoming.LaxSim.coarsen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L305) (L305)
+- `def` [Becoming.PathTowerWitness.P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L439) (L439)
+- `def` [Becoming.PathTowerWitness.R₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L442) (L442)
+- `def` [Becoming.PathTowerWitness.G](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L445) (L445)
+- `def` [Becoming.PathTowerWitness.lower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L458) (L458)
+- `def` [Becoming.PathTowerWitness.unitUpper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L489) (L489)
+- `def` [Becoming.PathTowerWitness.upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L523) (L523)
+- `def` [Becoming.PathTowerWitness.half](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L526) (L526)
+- `def` [Becoming.PathTowerWitness.tower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean#L565) (L565)
 
 </details>
 
@@ -4756,6 +4634,81 @@ Definitions and types:
 - `def` [Becoming.Layered.stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeastLoss.lean#L381) (L381)
 - `def` [Becoming.Layered.least](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeastLoss.lean#L384) (L384)
 - `def` [Becoming.Reset.next](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeastLoss.lean#L657) (L657)
+
+</details>
+
+<a id="module-cd79fc097b88"></a>
+
+<details>
+<summary>LeftOfRenewal.lean — 56 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean`
+
+Imports: `Becoming.RunTurns`, `Becoming.ReflexivePrediction`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.LeftOfRenewal.fixed_unique_of_reverses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L93) | 93 |
+| [Becoming.LeftOfRenewal.straddles_of_reverses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L104) | 104 |
+| [Becoming.LeftOfRenewal.swaps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L118) | 118 |
+| [Becoming.LeftOfRenewal.rests_or_alternates_of_reverses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L134) | 134 |
+| [Becoming.LeftOfRenewal.DemandRisesStrictly.rises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L173) | 173 |
+| [Becoming.LeftOfRenewal.reverses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L180) | 180 |
+| [Becoming.LeftOfRenewal.within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L186) | 186 |
+| [Becoming.LeftOfRenewal.reverses_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L190) | 190 |
+| [Becoming.LeftOfRenewal.period_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L195) | 195 |
+| [Becoming.LeftOfRenewal.period_two_any](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L201) | 201 |
+| [Becoming.LeftOfRenewal.rest_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L212) | 212 |
+| [Becoming.LeftOfRenewal.rest_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L226) | 226 |
+| [Becoming.LeftOfRenewal.rest_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L230) | 230 |
+| [Becoming.LeftOfRenewal.straddles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L237) | 237 |
+| [Becoming.LeftOfRenewal.rests_or_alternates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L246) | 246 |
+| [Becoming.LeftOfRenewal.left_drops](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L258) | 258 |
+| [Becoming.LeftOfRenewal.left_injective_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L267) | 267 |
+| [Becoming.LeftOfRenewal.reached_only_from](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L278) | 278 |
+| [Becoming.LeftOfRenewal.collapse_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L291) | 291 |
+| [Becoming.LeftOfRenewal.collapses_or_never_settles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L301) | 301 |
+| [Becoming.LeftOfRenewal.NoRest.premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L330) | 330 |
+| [Becoming.LeftOfRenewal.NoRest.no_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L334) | 334 |
+| [Becoming.LeftOfRenewal.NoRest.swaps_zero_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L342) | 342 |
+| [Becoming.LeftOfRenewal.reflect_is_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L350) | 350 |
+| [Becoming.LeftOfRenewal.reflect_never_settles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L355) | 355 |
+| [Becoming.LeftOfRenewal.alternation_on_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L368) | 368 |
+| [Becoming.LeftOfRenewal.TurnsThenRests.premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L388) | 388 |
+| [Becoming.LeftOfRenewal.TurnsThenRests.rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L393) | 393 |
+| [Becoming.LeftOfRenewal.TurnsThenRests.flat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L397) | 397 |
+| [Becoming.LeftOfRenewal.TurnsThenRests.turns_then_rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L401) | 401 |
+| [Becoming.LeftOfRenewal.accrue_never_lowers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L419) | 419 |
+| [Becoming.LeftOfRenewal.ClimbsToExhaustion.premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L431) | 431 |
+| [Becoming.LeftOfRenewal.ClimbsToExhaustion.climbs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L439) | 439 |
+| [Becoming.LeftOfRenewal.ClimbsToExhaustion.never_falls](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L447) | 447 |
+| [Becoming.LeftOfRenewal.ClimbsToExhaustion.not_reversing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L452) | 452 |
+| [Becoming.LeftOfRenewal.ClimbsToExhaustion.no_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L456) | 456 |
+| [Becoming.LeftOfRenewal.ClimbsToExhaustion.alternates_under_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L465) | 465 |
+| [Becoming.LeftOfRenewal.conserve_balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L482) | 482 |
+| [Becoming.LeftOfRenewal.ConservedPeriodThree.premises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L498) | 498 |
+| [Becoming.LeftOfRenewal.ConservedPeriodThree.cycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L505) | 505 |
+| [Becoming.LeftOfRenewal.ConservedPeriodThree.returns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L511) | 511 |
+
+Definitions and types:
+
+- `def` [Becoming.LeftOfRenewal.Reverses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L85) (L85)
+- `def` [Becoming.LeftOfRenewal.DemandRises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L155) (L155)
+- `def` [Becoming.LeftOfRenewal.DemandRisesStrictly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L158) (L158)
+- `def` [Becoming.LeftOfRenewal.RenewalNotRising](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L161) (L161)
+- `def` [Becoming.LeftOfRenewal.left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L165) (L165)
+- `def` [Becoming.LeftOfRenewal.Rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L168) (L168)
+- `def` [Becoming.LeftOfRenewal.TurnsThenRests.renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L383) (L383)
+- `def` [Becoming.LeftOfRenewal.TurnsThenRests.demand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L386) (L386)
+- `def` [Becoming.LeftOfRenewal.accrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L416) (L416)
+- `def` [Becoming.LeftOfRenewal.ClimbsToExhaustion.renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L428) (L428)
+- `def` [Becoming.LeftOfRenewal.ClimbsToExhaustion.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L435) (L435)
+- `def` [Becoming.LeftOfRenewal.conserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L478) (L478)
+- `def` [Becoming.LeftOfRenewal.ConservedPeriodThree.demand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L492) (L492)
+- `def` [Becoming.LeftOfRenewal.ConservedPeriodThree.renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L495) (L495)
+- `def` [Becoming.LeftOfRenewal.ConservedPeriodThree.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean#L502) (L502)
 
 </details>
 
@@ -5228,6 +5181,260 @@ Definitions and types:
 - `def` [Becoming.LiftModel.options](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lifting.lean#L92) (L92)
 - `def` [Becoming.LiftModel.frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lifting.lean#L98) (L98)
 - `def` [Becoming.LiftModel.larger](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Lifting.lean#L100) (L100)
+
+</details>
+
+<a id="module-b00054b2fe2f"></a>
+
+<details>
+<summary>Likeness.lean — 235 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean) · [Theory](../../chapters/08-METHOD.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean`
+
+Imports: `Becoming.Branching`, `Becoming.Histories`, `Becoming.Decidedness`, `Becoming.Refinement`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.factors_imageUnder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L185) | 185 |
+| [Becoming.imageUnder_bisimulation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L190) | 190 |
+| [Becoming.imageUnder_determinedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L202) | 202 |
+| [Becoming.alike_equivalence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L217) | 217 |
+| [Becoming.alike_respectsClaims](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L221) | 221 |
+| [Becoming.carries_law_alike_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L229) | 229 |
+| [Becoming.eq_equivalence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L243) | 243 |
+| [Becoming.carries_law_named_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L250) | 250 |
+| [Becoming.image_determinedAt_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L272) | 272 |
+| [Becoming.Likeness.Parting.going_not_stopped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L315) | 315 |
+| [Becoming.Likeness.Parting.image_not_determinedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L326) | 326 |
+| [Becoming.Likeness.Parting.carries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L334) | 334 |
+| [Becoming.Run.not_fixesAlike_other_of_new](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L352) | 352 |
+| [Becoming.Run.new_of_newAlike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L363) | 363 |
+| [Becoming.Run.not_fixesThroughAlike_of_untaken](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L380) | 380 |
+| [Becoming.Run.not_fixesThroughAlike_of_goAlikeUnder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L401) | 401 |
+| [Becoming.Decided.exists_of_listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L419) | 419 |
+| [Becoming.Decided.forall_of_listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L427) | 427 |
+| [Becoming.Decided.exists_not_of_listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L435) | 435 |
+| [Becoming.Decided.imp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L442) | 442 |
+| [Becoming.Decided.iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L450) | 450 |
+| [Becoming.mem_pairedWith_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L467) | 467 |
+| [Becoming.mem_pairedWith_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L472) | 472 |
+| [Becoming.mem_pairsOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L477) | 477 |
+| [Becoming.length_pairedWith](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L483) | 483 |
+| [Becoming.length_pairsOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L489) | 489 |
+| [Becoming.holds_below](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L495) | 495 |
+| [Becoming.drops_somewhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L504) | 504 |
+| [Becoming.skip_side](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L513) | 513 |
+| [Becoming.skip_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L521) | 521 |
+| [Becoming.stops_decreasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L534) | 534 |
+| [Becoming.MatchesParts.transport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L619) | 619 |
+| [Becoming.MatchesParts.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L628) | 628 |
+| [Becoming.BisimulationWith.eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L645) | 645 |
+| [Becoming.BisimulationWith.converse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L654) | 654 |
+| [Becoming.BisimulationWith.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L660) | 660 |
+| [Becoming.AlikeWith.refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L678) | 678 |
+| [Becoming.AlikeWith.symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L683) | 683 |
+| [Becoming.AlikeWith.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L688) | 688 |
+| [Becoming.AlikeWith.alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L696) | 696 |
+| [Becoming.alikeWith_empty_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L701) | 701 |
+| [Becoming.AlikeWith.realized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L706) | 706 |
+| [Becoming.AlikeWith.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L713) | 713 |
+| [Becoming.AlikeWith.parts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L722) | 722 |
+| [Becoming.AlikeWith.matchesParts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L731) | 731 |
+| [Becoming.AlikeWith.functional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L737) | 737 |
+| [Becoming.SameTestsWith.refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L768) | 768 |
+| [Becoming.SameTestsWith.symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L773) | 773 |
+| [Becoming.SameTestsWith.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L779) | 779 |
+| [Becoming.SameTestsWith.functional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L787) | 787 |
+| [Becoming.AlikeWith.holds_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L793) | 793 |
+| [Becoming.AlikeWith.sameTestsWith](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L823) | 823 |
+| [Becoming.BranchingTest.holds_toWith](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L838) | 838 |
+| [Becoming.SameTestsWith.sameBranchingTests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L853) | 853 |
+| [Becoming.Alike.holds_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L863) | 863 |
+| [Becoming.Alike.sameBranchingTests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L872) | 872 |
+| [Becoming.Alike.functional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L878) | 878 |
+| [Becoming.SameBranchingTests.functional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L885) | 885 |
+| [Becoming.AlikeTo.realized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L899) | 899 |
+| [Becoming.sameClaims_decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L915) | 915 |
+| [Becoming.forth_decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L924) | 924 |
+| [Becoming.unmatched_of_not_forth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L935) | 935 |
+| [Becoming.AlikeTo.decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L954) | 954 |
+| [Becoming.BranchingTest.apart_from_listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L966) | 966 |
+| [Becoming.apart_of_claims](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L987) | 987 |
+| [Becoming.apart_of_not_alikeTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1005) | 1005 |
+| [Becoming.SameBranchingTests.alikeTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1045) | 1045 |
+| [Becoming.alike_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1064) | 1064 |
+| [Becoming.iter_iff_alikeTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1072) | 1072 |
+| [Becoming.AlikeTo.of_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1078) | 1078 |
+| [Becoming.AlikeTo.down_to](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1084) | 1084 |
+| [Becoming.Alike.alikeTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1090) | 1090 |
+| [Becoming.alike_at_cover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1100) | 1100 |
+| [Becoming.alike_at_pairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1110) | 1110 |
+| [Becoming.AlikeTo.steady_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1119) | 1119 |
+| [Becoming.AlikeTo.steady](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1126) | 1126 |
+| [Becoming.AlikeTo.bisimulation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1135) | 1135 |
+| [Becoming.alike_iff_sameBranchingTests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1143) | 1143 |
+| [Becoming.Alike.decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1154) | 1154 |
+| [Becoming.alike_iff_alikeTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1164) | 1164 |
+| [Becoming.alike_iff_at_cover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1178) | 1178 |
+| [Becoming.alike_iff_alikeTo_pairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1187) | 1187 |
+| [Becoming.AlikeTo.self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1202) | 1202 |
+| [Becoming.AlikeTo.symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1206) | 1206 |
+| [Becoming.AlikeTo.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1217) | 1217 |
+| [Becoming.AlikeTo.refining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1232) | 1232 |
+| [Becoming.AlikeAcross.refining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1245) | 1245 |
+| [Becoming.length_rightsOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1279) | 1279 |
+| [Becoming.length_bothOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1284) | 1284 |
+| [Becoming.mem_rightsOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1289) | 1289 |
+| [Becoming.mem_bothOf_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1297) | 1297 |
+| [Becoming.mem_bothOf_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1302) | 1302 |
+| [Becoming.AlikeAcross.decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1313) | 1313 |
+| [Becoming.AlikeTo.steady_within_classes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1326) | 1326 |
+| [Becoming.alike_iff_alikeTo_classes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1336) | 1336 |
+| [Becoming.AlikeTo.steady_within_across](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1348) | 1348 |
+| [Becoming.alike_iff_alikeTo_across](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1366) | 1366 |
+| [Becoming.alikeTo_frameBy_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1378) | 1378 |
+| [Becoming.length_finBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1420) | 1420 |
+| [Becoming.mem_finBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1424) | 1424 |
+| [Becoming.room_after](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1433) | 1433 |
+| [Becoming.EndOfPath.finite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1444) | 1444 |
+| [Becoming.EndOfPath.alikeTo_room](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1452) | 1452 |
+| [Becoming.EndOfPath.not_alikeTo_past](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1469) | 1469 |
+| [Becoming.EndOfPath.classes_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1494) | 1494 |
+| [Becoming.OneLoop.alike_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1518) | 1518 |
+| [Becoming.alike_decided_iff_em](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1531) | 1531 |
+| [Becoming.EitherThroughout.of_em](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1555) | 1555 |
+| [Becoming.eitherThroughout_iff_eitherNever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1580) | 1580 |
+| [Becoming.EitherNever.of_nowhereDecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1608) | 1608 |
+| [Becoming.NowhereDecided.of_em](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1614) | 1614 |
+| [Becoming.EitherThroughout.of_nowhereDecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1618) | 1618 |
+| [Becoming.LLPO.succ_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1644) | 1644 |
+| [Becoming.LLPO.two_mul_ne_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1648) | 1648 |
+| [Becoming.LLPO.two_mul_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1654) | 1654 |
+| [Becoming.LLPO.decided_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1662) | 1662 |
+| [Becoming.LLPO.eq_false_of_not](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1668) | 1668 |
+| [Becoming.LLPO.of_lpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1674) | 1674 |
+| [Becoming.LLPO.of_forDecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1681) | 1681 |
+| [Becoming.LLPO.decidable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1688) | 1688 |
+| [Becoming.LLPO.FirstAt.decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1702) | 1702 |
+| [Becoming.LLPO.FirstAt.unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1707) | 1707 |
+| [Becoming.LLPO.FirstAt.of_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1716) | 1716 |
+| [Becoming.LLPO.Interleave.even](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1729) | 1729 |
+| [Becoming.LLPO.Interleave.odd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1735) | 1735 |
+| [Becoming.LLPO.Interleave.decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1742) | 1742 |
+| [Becoming.eitherNever_iff_llpoForDecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1761) | 1761 |
+| [Becoming.eitherThroughout_iff_llpoForDecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1786) | 1786 |
+| [Becoming.LLPO.of_eitherThroughout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1790) | 1790 |
+| [Becoming.Decided.forall_in](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1798) | 1798 |
+| [Becoming.EitherThroughout.list](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1807) | 1807 |
+| [Becoming.OutcomesListed.sameClaims_decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1833) | 1833 |
+| [Becoming.OutcomesListed.matched_decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1842) | 1842 |
+| [Becoming.OutcomesListed.forth_decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1853) | 1853 |
+| [Becoming.OutcomesListed.unmatched](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1866) | 1866 |
+| [Becoming.OutcomesListed.alikeTo_decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1887) | 1887 |
+| [Becoming.BranchingTest.apart_from_list](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1900) | 1900 |
+| [Becoming.OutcomesListed.apart_of_claims](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1917) | 1917 |
+| [Becoming.OutcomesListed.apart_of_not_alikeTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1933) | 1933 |
+| [Becoming.OutcomesListed.alikeTo_of_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1973) | 1973 |
+| [Becoming.OutcomesListed.alikeTo_bisimulation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1983) | 1983 |
+| [Becoming.OutcomesListed.alike_iff_sameBranchingTests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2010) | 2010 |
+| [Becoming.apart_of_not_sameBranchingTests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2022) | 2022 |
+| [Becoming.alike_of_sameBranchingTests_of_em](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2038) | 2038 |
+| [Becoming.alike_iff_sameBranchingTests_of_em](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2065) | 2065 |
+| [Becoming.EitherStep.listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2102) | 2102 |
+| [Becoming.EitherStep.settled_decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2113) | 2113 |
+| [Becoming.EitherStep.either_holds_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2133) | 2133 |
+| [Becoming.EitherStep.either_holds_of_not](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2149) | 2149 |
+| [Becoming.EitherStep.either_settles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2165) | 2165 |
+| [Becoming.EitherStep.sameBranchingTests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2177) | 2177 |
+| [Becoming.EitherStep.decided_of_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2198) | 2198 |
+| [Becoming.EitherClaim.listed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2241) | 2241 |
+| [Becoming.EitherClaim.step_decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2249) | 2249 |
+| [Becoming.EitherClaim.settled_decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2267) | 2267 |
+| [Becoming.EitherClaim.either_holds_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2279) | 2279 |
+| [Becoming.EitherClaim.either_holds_of_not](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2292) | 2292 |
+| [Becoming.EitherClaim.either_settles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2305) | 2305 |
+| [Becoming.EitherClaim.sameBranchingTests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2317) | 2317 |
+| [Becoming.EitherClaim.decided_of_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2338) | 2338 |
+| [Becoming.alike_of_sameBranchingTests_iff_em](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2350) | 2350 |
+| [Becoming.alike_of_sameBranchingTests_decided_steps_iff_em](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2362) | 2362 |
+| [Becoming.Chains.outcomes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2413) | 2413 |
+| [Becoming.Chains.outcomesListed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2458) | 2458 |
+| [Becoming.Chains.on_holds_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2464) | 2464 |
+| [Becoming.Chains.sameBranchingTests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2499) | 2499 |
+| [Becoming.Chains.endless_alike_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2523) | 2523 |
+| [Becoming.Chains.side_throughout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2531) | 2531 |
+| [Becoming.Chains.throughout_of_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2538) | 2538 |
+| [Becoming.Unbounded.rest_holds_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2571) | 2571 |
+| [Becoming.Unbounded.sameBranchingTests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2595) | 2595 |
+| [Becoming.Unbounded.endless_not_alike_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2612) | 2612 |
+| [Becoming.Unbounded.not_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2622) | 2622 |
+| [Becoming.alike_of_sameBranchingTests_outcomes_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2633) | 2633 |
+| [Becoming.Choosing.branching_apart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2654) | 2654 |
+| [Becoming.Dependence.dichotomy_of_same_level](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2673) | 2673 |
+| [Becoming.Dependence.dichotomy_of_determinedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2689) | 2689 |
+| [Becoming.Dependence.level_registers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2702) | 2702 |
+| [Becoming.ListedOutcomeFrames.sameBranchingTests_fix_iff_llpoForDecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2747) | 2747 |
+| [Becoming.ListedOutcomeFrames.llpo_of_sameBranchingTests_fix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2754) | 2754 |
+| [Becoming.ListedOutcomeFrames.alike_iff_sameBranchingTests_of_nowhereDecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2768) | 2768 |
+
+Definitions and types:
+
+- `def` [Becoming.RespectsClaims](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L175) (L175)
+- `def` [Becoming.imageUnder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L181) (L181)
+- `inductive` [Becoming.Likeness.Parting.Pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L295) (L295)
+- `inductive` [Becoming.Likeness.Parting.Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L302) (L302)
+- `def` [Becoming.Likeness.Parting.process](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L308) (L308)
+- `def` [Becoming.Likeness.Parting.claims](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L311) (L311)
+- `def` [Becoming.Run.TakesThroughAlike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L371) (L371)
+- `def` [Becoming.pairedWith](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L458) (L458)
+- `def` [Becoming.pairsOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L463) (L463)
+- `inductive` [Becoming.BranchingTest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L578) (L578)
+- `def` [Becoming.BranchingTest.Holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L586) (L586)
+- `def` [Becoming.SameBranchingTests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L594) (L594)
+- `def` [Becoming.MatchesParts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L615) (L615)
+- `def` [Becoming.BisimulationWith](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L640) (L640)
+- `def` [Becoming.AlikeWith](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L673) (L673)
+- `inductive` [Becoming.TestWith](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L745) (L745)
+- `def` [Becoming.TestWith.Holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L754) (L754)
+- `def` [Becoming.SameTestsWith](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L763) (L763)
+- `def` [Becoming.BranchingTest.toWith](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L829) (L829)
+- `def` [Becoming.AlikeTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L892) (L892)
+- `structure` [Becoming.FiniteDecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L906) (L906)
+- `def` [Becoming.alikeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1058) (L1058)
+- `def` [Becoming.AlikeAcross](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1237) (L1237)
+- `def` [Becoming.rightsOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1270) (L1270)
+- `def` [Becoming.bothOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1275) (L1275)
+- `def` [Becoming.finBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1416) (L1416)
+- `def` [Becoming.EndOfPath.frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1440) (L1440)
+- `def` [Becoming.EndOfPath.first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1486) (L1486)
+- `def` [Becoming.EndOfPath.second](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1489) (L1489)
+- `def` [Becoming.OneLoop.frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1513) (L1513)
+- `def` [Becoming.EitherThroughout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1547) (L1547)
+- `def` [Becoming.EitherNever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1566) (L1566)
+- `def` [Becoming.NowhereDecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1572) (L1572)
+- `def` [Becoming.LLPO](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1631) (L1631)
+- `def` [Becoming.LLPOForDecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1637) (L1637)
+- `def` [Becoming.LLPO.FirstAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1699) (L1699)
+- `def` [Becoming.LLPO.Interleave](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1726) (L1726)
+- `structure` [Becoming.OutcomesListed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L1825) (L1825)
+- `inductive` [Becoming.EitherStep.Pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2079) (L2079)
+- `inductive` [Becoming.EitherStep.Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2088) (L2088)
+- `def` [Becoming.EitherStep.frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2098) (L2098)
+- `inductive` [Becoming.EitherClaim.Pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2213) (L2213)
+- `inductive` [Becoming.EitherClaim.Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2221) (L2221)
+- `def` [Becoming.EitherClaim.Marked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2229) (L2229)
+- `def` [Becoming.EitherClaim.frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2237) (L2237)
+- `inductive` [Becoming.Chains.Pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2378) (L2378)
+- `def` [Becoming.Chains.Side](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2385) (L2385)
+- `inductive` [Becoming.Chains.Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2391) (L2391)
+- `def` [Becoming.Chains.frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2399) (L2399)
+- `def` [Becoming.Chains.depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2403) (L2403)
+- `inductive` [Becoming.Unbounded.Pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2550) (L2550)
+- `inductive` [Becoming.Unbounded.Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2557) (L2557)
+- `def` [Becoming.Unbounded.frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2566) (L2566)
+- `def` [Becoming.Choosing.bothOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Likeness.lean#L2649) (L2649)
 
 </details>
 

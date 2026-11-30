@@ -5,12 +5,16 @@
 
 `tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants` · **recorded-checked** · theorem · F01 · [record](tree-reach-below-the-threshold-falls-at-the-mean-rate-up-to-constants.json) · [register](../../../../RESULTS.md)
 
-> On the binary tree with natural product weights p for kept links and q for dropped links, suppose p < q and c + p = q. With m = 2p/(p+q), the share joined to depth n is at least [(2q+p)c/(2q²)]·m^n and at most m^n at every depth.
+> The share joined to depth n lies between (K/(2q²))·m^n and m^n at every natural depth n when the full binary tree has common natural kept and dropped link weights p and q, p < q, and c is natural with c+p=q. Here D=p+q, m=2p/D and K=(2q+p)c. Each configuration weighs the product over its links. Tₙ is the whole mass and Sₙ is the mass of configurations with a kept path from root to leaf. Both K and 2q² are positive in this case.
+
+For all natural p,q,n, the upper inequality is SₙD^n ≤ (2p)^n Tₙ. Under c+p=q alone, (2p)^n(KTₙ+pD Sₙ) ≤ 2q²D^n Sₙ, hence K(2p)^n Tₙ ≤ 2q² SₙD^n. At n=0 the stronger inequality is an equality because T₀=S₀=1 and K+pD=2q².
+
+For arbitrary natural t, r, e, d, W, Y and f with 2r+e=t, f+rY=2tW and dW ≤ f, the one-step inequality gives 2·(d·e·(tW)² + r·t·f·(rY)) ≤ (d·e·W + r·t·Y)·(tf). On the configuration lists at each of n=0,1,2, weights (1,2) give 5·2^n Tₙ ≤ 8·Sₙ·3^n and Sₙ·3^n ≤ 2^n Tₙ. Weights (1,3) give 14·2^n Tₙ ≤ 18·Sₙ·4^n and Sₙ·4^n ≤ 2^n Tₙ.
 
 <a id="laws--规律"></a>
 ## Laws
 
-1. Where c + p = q, write t = p+q, T n for the whole weight and S n for the weight joined to depth n. At every n, (2p)^n·((2q+p)c·T n + pt·S n) ≤ 2q²·t^n·S n. Equality holds at depth zero since T 0 = S 0 = 1 and (2q+p)c + pt = 2q². The induction uses the factor f of p·S n in S (n+1), with 2p+c=t, f+p·S n=2t·T n and (2q+p)·T n≤f. (`Becoming.TreeSubcritical.coefficients_add`, `Becoming.TreeSubcritical.weighted_step`, `Becoming.TreeSubcritical.lower_with_remainder`)
+1. For natural p,q,c with c+p=q, put D=p+q and K=(2q+p)c. Write Tₙ for the whole mass and Sₙ for the joined mass on the full depth-n tree with common product weights p:q. At every natural n, (2p)^n(KTₙ+pD Sₙ) ≤ 2q²D^n Sₙ. Equality holds at n=0 since T₀=S₀=1 and K+pD=2q². For arbitrary natural t,p,c,d,W,S,f with 2p+c=t, f+pS=2tW and dW ≤ f, the step inequality is 2·(d·c·(tW)² + p·t·f·(pS)) ≤ (d·c·W + p·t·S)·(tf). The induction uses t=D, d=2q+p, W=Tₙ, S=Sₙ and f=DTₙ+pUₙ+qTₙ, where Uₙ is the unjoined mass. (`Becoming.TreeSubcritical.coefficients_add`, `Becoming.TreeSubcritical.weighted_step`, `Becoming.TreeSubcritical.lower_with_remainder`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 2. Where c + p = q, (2q+p)c·(2p)^n·T n ≤ 2q²·S n·(p+q)^n at every depth. Where c + p = q and p < q, the numerator (2q+p)c and denominator 2q² are positive, and the lower bound holds together with S n·(p+q)^n ≤ (2p)^n·T n. (`Becoming.TreeSubcritical.first_moment_lower`, `Becoming.TreeSubcritical.subcritical_rate`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
@@ -21,7 +25,7 @@
 ## Conditions
 
 - The tree, its listing of configurations, the product weights and the event of a line of kept links from the root to depth n are those of the record on the tree's floor; weights are natural numbers, none assumed positive.
-- The cross-multiplied lower bound takes c + p = q alone, including p = 0. Under that equation, p < q is equivalent to 0 < c and makes both parts of the lower prefactor positive. The stock first-moment upper inequality holds for all natural p and q.
+- For any natural c with c+p=q, the coefficient identity and both cross-multiplied lower estimates hold, including when p=0 or c=0. Adding p < q makes the numerator (2q+p)c and denominator 2q² positive in subcritical_rate. The first-moment upper inequality holds for all natural p,q,n. The standalone one-step inequality only requires natural t,p,c,d,W,S,f with 2p+c=t, f+pS=2tW and dW ≤ f.
 
 <a id="does-not-show--未表明"></a>
 ## Does not show
@@ -37,14 +41,14 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-The row's joint scratch build (payload-scratch-build.json) built the bytes hashed here: Becoming.TreeSubcritical (7 theorems, 7 declarations), importing only Becoming.TreeThreshold, with no unclean module and an empty axiom list; the lane's own build (build.json) came before one docstring sentence changed. The depth 0 to 2 cases are checked by decide on the listing, not through the theorems. A reader who did not write the Lean checked the algebra by hand and by exact arithmetic; the core receipt is bound at landing.
+Row MP4’s independent reader checked the algebra by hand and exact arithmetic. The two pairs of weights at depths 0 through 2 were checked by decide on the listing. TR-30H bound the landed TreeSubcritical proof to core receipt 20261130T122854.873128Z. In MP6, TreeSubcritical has 7 theorems and 7 declarations at both stages. The only source change is its import, from TreeThreshold to TreeWeb at the fold. The statement diff is empty. The tree reader reviewed the fold and assembly reader A checked it as placed. In the MP6 study folder, payload-scratch-build.json and fold-scratch-build.json cover nine core modules at each stage. Both unclean lists and all nine declaration axiom reports in each are empty. The separate fold environment audit (env-audit.log) found propext only in six generated constructor injEq constants, five in SchemeUniversal and one in TreeThreshold. The train that lands MP6 runs the core verification and binds the installed proofs to its receipt.
 
 Canonical source: [TreeSubcritical.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeSubcritical.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-For 0 < p < q, prove that the normalized share S n·(p+q)^n / ((2p)^n·T n) is nonincreasing, identify its limit as the best uniform lower prefactor and seek sharper bounds on it.
+For 0 < p < q, prove that the joined share divided by (2p/(p+q))^n is nonincreasing with depth. Its consecutive-depth comparison in counts is (p+q)·S(n+1)·T(n) ≤ 2p·S(n)·T(n+1). Identify the limit of the normalized share as the best lower prefactor uniform in n and seek sharper bounds on it.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -56,7 +60,7 @@ Reading the tree as a Galton–Watson process from one ancestor gives binomial(2
 <a id="dependencies--依赖"></a>
 ### Dependencies
 
-- **formal-reuse**: [tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped](tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.md). Under c + p = q, lower_with_remainder calls TreeThreshold.whole_zero, reached_zero, whole_succ, reached_succ_eq and branch_split. Under c + p = q and p < q, subcritical_rate calls TreeThreshold.share_le_first_moment for its upper bound.
+- **formal-reuse**: [tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped](tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped.md). Under c + p = q, lower_with_remainder calls TreeThreshold.whole_zero, reached_zero, whole_succ, reached_succ_eq and branch_split. Under c + p = q and p < q, subcritical_rate calls TreeThreshold.share_le_first_moment for its upper bound; that theorem now stands in Becoming.TreeWeb, as the bound on webs of bounded degree at in-degree two on the tree's web of kept links (tree-reach-is-root-reach-on-a-web-of-kept-links).
 - related, not a proved adapter: [mean-and-typical-growth-on-a-course](mean-and-typical-growth-on-a-course.md). Reading independent steps as a single possible continuer per member, for p < q the all-kept share is (p/(p+q))^n. With two independently kept continuers per member and c + p = q, the binary-tree bounds for p < q instead use (2p/(p+q))^n.
 
 <a id="sources--来源"></a>
@@ -75,6 +79,7 @@ Aliases: `subcritical binary branching survival in counting form`, `Becoming.Tre
 - 30 November 2026, row MP4, lane tree2: the rate below the tree's threshold that row MP2 left unproved. Written by a GPT Astra implementer against frozen targets (the lower bound with constant (2q+p)(q−p)/(2q²), both sides in one theorem, tests at depths 0 to 2 written before the build); read by an independent Opus reader, who found it ready and flagged one docstring sentence that said more than its theorem; the sentence was reworded.
 - draft; status set to recorded-checked with the core receipt at landing
 - 30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/tree2/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written.
+- 30 November 2026, row MP6, lane tree, at row MP2's yes as TreeThreshold's owner: TreeSubcritical's import became Becoming.TreeWeb, where share_le_first_moment, called by subcritical_rate for its upper bound, now stands as the bound on webs of bounded degree at in-degree two; the Lean statements are unchanged. Completed the English statement and the induction law with their natural-number hypotheses, separating the gap-only lower estimate from the positive-prefactor bounds. Updated the validation scope and the open question on the normalized share. AI-written.
 
 </details>
 

@@ -71,7 +71,7 @@ Compensatory renewal settles and overcompensating renewal cycles (Beverton and H
 - related, not a proved adapter: [margin-of-a-regime](margin-of-a-regime.md). The regime's step: with giving rising with what is left, every run within a band comes to rest within hi steps.
 - related, not a proved adapter: [rest-by-balance](rest-by-balance.md). LastChange.still_within is a case of rest by balance.
 
-**Used by:** [coupled-regimes](coupled-regimes.md) · [regime-in-any-amounts](regime-in-any-amounts.md) · [threshold-in-the-state-plane](threshold-in-the-state-plane.md) · [where-a-run-turns](where-a-run-turns.md)
+**Used by:** [coupled-regimes](coupled-regimes.md) · [regime-in-any-amounts](regime-in-any-amounts.md) · [threshold-in-the-state-plane](threshold-in-the-state-plane.md) · [what-demand-leaves-of-renewal](what-demand-leaves-of-renewal.md) · [where-a-run-turns](where-a-run-turns.md)
 
 <a id="sources--来源"></a>
 ### Sources

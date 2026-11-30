@@ -69,6 +69,8 @@ Self-fulfilling and self-defeating prophecy (Merton 1948): a public prediction i
 - related, not a proved adapter: [readings-within-what-they-read](readings-within-what-they-read.md). The self-reading gap, of which a formation negating its self-prediction is the one-step form.
 - related, not a proved adapter: [learning-by-refutation](learning-by-refutation.md). The diagonal course, on which every value an extrapolation proposes misses: the course form of a prediction negated by what it predicts.
 
+**Used by:** [what-demand-leaves-of-renewal](what-demand-leaves-of-renewal.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

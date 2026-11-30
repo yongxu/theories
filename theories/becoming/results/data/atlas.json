@@ -62928,9 +62928,9 @@
     "used_by": [
      {
       "used": "Becoming.UnifiedDrawdown.OverdrawSeparationWitness.witness_bundle",
-      "dynamic": "master-alignment-spine-and-sharpness",
+      "dynamic": "whole-becoming-master-spine",
       "in": [
-       "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete"
+       "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama"
       ]
      }
     ],
@@ -63171,14 +63171,6 @@
       ]
      },
      {
-      "used": "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted",
-      "dynamic": "downstream-concern-and-mediated-return",
-      "in": [
-       "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
-       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted"
-      ]
-     },
-     {
       "used": "Becoming.ScopeDynamics.uncoordinated_myopic_invasion",
       "dynamic": "causal-cone-downstream-impossibility",
       "in": [
@@ -63353,7 +63345,7 @@
    },
    "family": "H",
    "mechanism": {
-    "en": "Composes EndogenousTurning, UnifiedDrawdown, and ScopeDynamics over OpenComposition into one 0-axiom spine preserving exposed and hidden viability and modular replacement, with lax kernel transfer for decoupled synchronous products only, paired with ReadsOnlyDynamics non-entailment and eleven sharpness witnesses (CE01-CE10, CE14) plus WaterTank."
+    "en": "Composes EndogenousTurning, UnifiedDrawdown, and ScopeDynamics over OpenComposition into one 0-axiom spine preserving exposed and hidden viability and modular replacement, with lax kernel transfer for decoupled synchronous products only, paired with ReadsOnlyDynamics non-entailment and eleven small constructed systems (CE01a, CE01b, CE02-CE04, CE05b, CE08a, CE08b, CE09, CE10, CE14), each a failure mode of a premise the spine's theorems take (ten with that premise dropped; CE14 with the hiding safeguards met and a threshold crossing still leaked), plus WaterTank."
    },
    "records": [
     "master-alignment-spine-and-sharpness"
@@ -63376,8 +63368,7 @@
     "Becoming.AlignmentSpine.ComposedSpine.prodProcess_kernel_reserveSafe_transformsViably_of_laxSim",
     "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted",
     "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
-    "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
-    "Becoming.AlignmentSpine.alignment_spine_end_to_end"
+    "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.witness_viable"
    ],
    "base": "any type",
    "hypotheses": [
@@ -63390,7 +63381,7 @@
     }
    ],
    "forbids": {
-    "en": "Deriving an external 'ought' from any satisfiable spine law (alignmentSpine_cannot_entail_unrestricted). The eleven counter-models (CE01-CE10, CE14) each show one constructed system in which a single safeguard fails and the system collapses or leaks: countdown jump, blind hide, hide side-channel leakage, type mismatch, sum silencing, non-monotone wiring, concurrent reconfiguration, lax overflow, lax non-decoupling, validator capture and victim externalization. The WaterTank pair shows a predictive (4, 6) controller holding the level inside [4, 6] while delayed controllers leave it: delayed (4, 6) reaches 7 and 3, delayed (4, 5) falls to 3 at step 5. Each is a witness of one failure; none shows a premise of the spine theorem to be necessary."
+    "en": "Deriving an external 'ought' from any satisfiable spine law (alignmentSpine_cannot_entail_unrestricted). The eleven small constructed systems (CE01a, CE01b, CE02-CE04, CE05b, CE08a, CE08b, CE09, CE10, CE14) are each a failure mode, in which the system collapses or leaks, of a premise the spine's theorems take (ten with that premise dropped; CE14 with the hiding safeguards met and a threshold crossing still leaked): countdown jump, blind hide, hide side-channel leakage, type mismatch, sum silencing, non-monotone wiring, concurrent reconfiguration, lax overflow, lax non-decoupling, validator capture and victim externalization. The WaterTank pair shows a predictive (4, 6) controller holding the level inside [4, 6] while delayed controllers leave it: delayed (4, 6) reaches 7 and 3, delayed (4, 5) falls to 3 at step 5. Each is a witness of one failure; none shows a premise of the spine theorem to be necessary."
    },
    "exits": [
     {
@@ -63417,9 +63408,9 @@
      "to": {
       "en": "a witness: the constructed MasterSpineWitness system stays in its viability kernel with its port exposed and with it hidden, beside constructed systems that each fail one safeguard"
      },
-     "law": "Becoming.AlignmentSpine.alignment_spine_end_to_end",
+     "law": "Becoming.AlignmentSpine.ComposedSpine.MasterSpineWitness.witness_viable",
      "edge": {
-      "en": "A conjunction over constructed cases: the two MasterSpineWitness kernels, five conjuncts of master_alignment_dichotomy, the collapse or leak of each of the eleven counter-models, the non-transitive slack distance beside an exact equivalence, and the WaterTank pair."
+      "en": "The constructed MasterSpineWitness system stays in its viability kernel with its port exposed and with it hidden (witness_viable); the eleven counter-models beside it are their own witnesses, each a failure mode of one premise."
      },
      "strength": "witness",
      "records": [
@@ -63476,7 +63467,7 @@
    "standing_without_record": null,
    "premises": [],
    "uses_between_proofs": {
-    "read": 11,
+    "read": 10,
     "uses": [
      {
       "dynamic": "lax-multi-scale-viability",
@@ -63505,13 +63496,6 @@
       "used": "Becoming.OpenComposition.rewrite_step_viable",
       "in": [
        "Becoming.AlignmentSpine.ComposedSpine.master_spine_live_reconfig_viable"
-      ]
-     },
-     {
-      "dynamic": "unified-drawdown-overdraw-and-aliasing",
-      "used": "Becoming.UnifiedDrawdown.OverdrawSeparationWitness.witness_bundle",
-      "in": [
-       "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete"
       ]
      }
     ],
@@ -63626,17 +63610,6 @@
        "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
        "Becoming.AlignmentSpine.AlignmentDichotomy.structural_failure_atlas",
        "Becoming.OpenComposition.HiddenCouplingFailure.witness",
-       "Becoming.Viability.Certificate.kernel",
-       "Becoming.Viability.kernel_iff_held"
-      ]
-     },
-     {
-      "dynamics": [
-       "a-reading-kept-by-its-update"
-      ],
-      "chain": [
-       "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
-       "Becoming.AlignmentSpine.SharpnessSuite.LaxTubeOverflowWitness.witness",
        "Becoming.Viability.Certificate.kernel",
        "Becoming.Viability.kernel_iff_held"
       ]
@@ -63773,16 +63746,6 @@
        "Becoming.AlignmentSpine.AlignmentDichotomy.pre_overdraw_and_aliasing_boundaries",
        "Becoming.EndogenousTurning.clamped_balances_trap",
        "Becoming.StockFlowBridge.unitBalancesOn_of_le"
-      ]
-     },
-     {
-      "dynamics": [
-       "open-interface-composition-and-replacement"
-      ],
-      "chain": [
-       "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
-       "Becoming.AlignmentSpine.SharpnessSuite.ConcurrentReconfigConflict.witness",
-       "Becoming.OpenComposition.compose_close_interchange"
       ]
      },
      {
@@ -63983,6 +63946,16 @@
       "chain": [
        "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
        "Becoming.AlignmentSpine.AlignmentDichotomy.pre_overdraw_and_aliasing_boundaries",
+       "Becoming.UnifiedDrawdown.OverdrawSeparationWitness.witness_bundle"
+      ]
+     },
+     {
+      "dynamics": [
+       "unified-drawdown-overdraw-and-aliasing"
+      ],
+      "chain": [
+       "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
+       "Becoming.AlignmentSpine.AlignmentDichotomy.pre_overdraw_and_aliasing_boundaries",
        "Becoming.UnifiedDrawdown.CadenceErasureWitness.witness_bundle"
       ]
      },
@@ -64076,6 +64049,7 @@
       "used": "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted",
       "dynamic": "whole-becoming-master-spine",
       "in": [
+       "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama",
        "Becoming.MasterSpine.k6_ethics_chain_and_firewall"
       ]
      },
@@ -64084,13 +64058,6 @@
       "dynamic": "whole-becoming-master-spine",
       "in": [
        "Becoming.MasterSpine.whole_becoming_master_theorem"
-      ]
-     },
-     {
-      "used": "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
-      "dynamic": "whole-becoming-master-spine",
-      "in": [
-       "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama"
       ]
      }
     ],
@@ -65970,7 +65937,7 @@
       "used": "Becoming.EndogenousOrder.uncoupled_blindness_firewall",
       "dynamic": "downstream-concern-and-mediated-return",
       "in": [
-       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked",
        "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
       ]
      },
@@ -66587,6 +66554,13 @@
       ]
      },
      {
+      "dynamic": "unified-drawdown-overdraw-and-aliasing",
+      "used": "Becoming.UnifiedDrawdown.OverdrawSeparationWitness.witness_bundle",
+      "in": [
+       "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama"
+      ]
+     },
+     {
       "dynamic": "dynamical-scope-and-reciprocal-stability",
       "used": "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted",
       "in": [
@@ -66598,6 +66572,7 @@
       "dynamic": "master-alignment-spine-and-sharpness",
       "used": "Becoming.AlignmentSpine.AlignmentDichotomy.alignmentSpine_cannot_entail_unrestricted",
       "in": [
+       "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama",
        "Becoming.MasterSpine.k6_ethics_chain_and_firewall"
       ]
      },
@@ -66606,13 +66581,6 @@
       "used": "Becoming.AlignmentSpine.AlignmentDichotomy.master_alignment_dichotomy",
       "in": [
        "Becoming.MasterSpine.whole_becoming_master_theorem"
-      ]
-     },
-     {
-      "dynamic": "master-alignment-spine-and-sharpness",
-      "used": "Becoming.AlignmentSpine.SharpnessSuite.master_sharpness_suite_complete",
-      "in": [
-       "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama"
       ]
      },
      {
@@ -67248,6 +67216,16 @@
       ],
       "chain": [
        "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama",
+       "Becoming.AlignmentSpine.SharpnessSuite.CoupledLaxNonDecouplingWitness.witness",
+       "Becoming.lax_kernel_of_certificate"
+      ]
+     },
+     {
+      "dynamics": [
+       "lax-multi-scale-viability"
+      ],
+      "chain": [
+       "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama",
        "Becoming.AlignmentSpine.AlignmentDichotomy.structural_failure_atlas",
        "Becoming.WitnessTwoScale.no_reduced_law₁"
       ]
@@ -67310,8 +67288,28 @@
       ],
       "chain": [
        "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama",
-       "Becoming.EvolutionaryDrawdown.MultiSiteBridgeWitness.safe_kernel",
+       "Becoming.AlignmentSpine.SharpnessSuite.BlindHideCollapse.witness",
        "Becoming.OpenComposition.close_contract_kernel"
+      ]
+     },
+     {
+      "dynamics": [
+       "open-interface-composition-and-replacement"
+      ],
+      "chain": [
+       "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama",
+       "Becoming.AlignmentSpine.SharpnessSuite.ConcurrentReconfigConflict.witness",
+       "Becoming.OpenComposition.compose_close_interchange"
+      ]
+     },
+     {
+      "dynamics": [
+       "open-interface-composition-and-replacement"
+      ],
+      "chain": [
+       "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama",
+       "Becoming.AlignmentSpine.SharpnessSuite.ReconfigCountdownJumpFails.witness",
+       "Becoming.OpenComposition.rewrite_step_viable"
       ]
      },
      {
@@ -67356,16 +67354,6 @@
        "Becoming.AlignmentSpine.AlignmentDichotomy.structural_failure_atlas",
        "Becoming.EndogenousTurning.TurningWitness.cascade_collapses",
        "Becoming.EndogenousTurning.epistemic_silence_cascade"
-      ]
-     },
-     {
-      "dynamics": [
-       "unified-drawdown-overdraw-and-aliasing"
-      ],
-      "chain": [
-       "Becoming.MasterSpine.full_obstruction_and_sharpness_panorama",
-       "Becoming.AlignmentSpine.AlignmentDichotomy.pre_overdraw_and_aliasing_boundaries",
-       "Becoming.UnifiedDrawdown.OverdrawSeparationWitness.witness_bundle"
       ]
      },
      {
@@ -70940,7 +70928,7 @@
       "used": "Becoming.CausalConeDownstream.universal_causal_cone_invariance",
       "dynamic": "downstream-concern-and-mediated-return",
       "in": [
-       "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+       "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream",
        "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
       ]
      }
@@ -74941,7 +74929,7 @@
    },
    "family": "B",
    "mechanism": {
-    "en": "Subsuming TransferredConcernChain Part 1 under Rule 4 / Board Rule 9: characterizes exact terminal feature acquisition on ChainTemplateSpec and costly sacrifice crossover, proves reversed-efficacy twin harm and tripartite (epistemic + self-concern) non-entailment of Unrestricted, gives minimal conditional normative bridges, and separates L-hop mediated return (K + 1 <= 2h) from true one-way drain indifference."
+    "en": "Subsuming TransferredConcernChain Part 1 under Rule 4 / Board Rule 9: characterizes exact terminal feature acquisition on ChainTemplateSpec and costly sacrifice crossover, proves that no mechanism keeps d in both reversed-efficacy twins (the first act, the same in both, sets d to 0 in one, and d = 0 is absorbing, so one twin has d = 0 at every step after the first) and that every tripartite system whose updater runs over the emergence items, epistemic detection and self-concern with the downstream item uncoupled, leaves cFull and cSafe unranked, gives minimal conditional normative bridges, and separates L-hop mediated return (K + 1 <= 2h) from true one-way drain indifference."
    },
    "records": [
     "downstream-concern-and-mediated-return"
@@ -74960,8 +74948,11 @@
     "Becoming.DownstreamConcernAndMediatedReturn.weak_link_truncates_before_terminal",
     "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness",
     "Becoming.DownstreamConcernAndMediatedReturn.actionCrossover_iff",
-    "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
-    "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+    "Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt_zero_absorbing",
+    "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_one_twin_zero_after_first",
+    "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream",
+    "Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked",
+    "Becoming.DownstreamConcernAndMediatedReturn.tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked",
     "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted",
     "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted",
     "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_unrestricted_lifts_cFull_above_cSafe",
@@ -74988,12 +74979,12 @@
     }
    ],
    "forbids": {
-    "en": "Deriving Unrestricted or guaranteed downstream preservation from behavioral regularizer transfer or self-concerned return."
+    "en": "Deriving guaranteed downstream preservation from protective action read off the upstream cone, or a ranking of cFull above cSafe from epistemic detection and self-concerned return while the downstream item is uncoupled."
    },
    "exits": [
     {
      "to": "causal-cone-downstream-impossibility",
-     "law": "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+     "law": "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream",
      "edge": {
       "en": "Identical upstream histories and learned protective actions preserve good downstream twins while collapsing reversed-efficacy twins."
      },
@@ -75034,7 +75025,7 @@
    "tests": [],
    "open": [
     {
-     "en": "Does not derive Unrestricted from dynamics (proven outside Lean by tripartite_epistemic_plus_selfConcern_not_entails_unrestricted).",
+     "en": "Does not derive downstream protection from protective action: no mechanism keeps d in both twins; one has d = 0 at every step after the first (reversed_efficacy_one_twin_zero_after_first).",
      "source": "theories/becoming/results/records/downstream-concern-and-mediated-return.md#does-not-show--未表明"
     }
    ],
@@ -75063,7 +75054,7 @@
     }
    ],
    "uses_between_proofs": {
-    "read": 15,
+    "read": 18,
     "uses": [
      {
       "dynamic": "a-narrowing-above-its-widening",
@@ -75073,18 +75064,10 @@
       ]
      },
      {
-      "dynamic": "dynamical-scope-and-reciprocal-stability",
-      "used": "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted",
-      "in": [
-       "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
-       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted"
-      ]
-     },
-     {
       "dynamic": "endogenous-order-scope-coevolution-and-nash",
       "used": "Becoming.EndogenousOrder.uncoupled_blindness_firewall",
       "in": [
-       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted",
+       "Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked",
        "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
       ]
      },
@@ -75106,7 +75089,7 @@
       "dynamic": "causal-cone-downstream-impossibility",
       "used": "Becoming.CausalConeDownstream.universal_causal_cone_invariance",
       "in": [
-       "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails",
+       "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream",
        "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference"
       ]
      }
@@ -75152,7 +75135,7 @@
     "UniversalKernel.ContractiveTube.certifies_kernel",
     "UniversalKernel.l3_commutant_drain_viability_split",
     "UniversalKernel.l3_commutant_widening_heals",
-    "UniversalKernel.metaethical_firewall_universal",
+    "OperationalSpace.metaethical_firewall_universal",
     "UniversalKernel.l3_pauli_not_joint_povm_compatible",
     "UniversalKernel.l3_pauliZ_not_nondisturbing",
     "UniversalKernel.l3_full_quantum_violates_bell_local",
@@ -75204,7 +75187,7 @@
      "to": "observational-fidelity-and-multi-regime-error",
      "law": "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
      "edge": {
-      "en": "Finite-kernel classical total-variation DPI is derived downward from QuantumOperatorLayer.traceDist_data_processing."
+      "en": "Finite-kernel classical total-variation DPI goes through OperationalSpace's base-norm DPI (l2_kernel_tv_dpi_via_operational_space, which l2_kernel_tv_dpi_from_quantum delegates to)."
      },
      "strength": "exact",
      "records": [
@@ -75299,7 +75282,7 @@
       "UniversalKernel.ContractiveTube.certifies_kernel",
       "UniversalKernel.l3_commutant_drain_viability_split",
       "UniversalKernel.l3_commutant_widening_heals",
-      "UniversalKernel.metaethical_firewall_universal",
+      "OperationalSpace.metaethical_firewall_universal",
       "UniversalKernel.l3_pauli_not_joint_povm_compatible",
       "UniversalKernel.l3_pauliZ_not_nondisturbing",
       "UniversalKernel.l3_full_quantum_violates_bell_local",
@@ -75347,7 +75330,7 @@
     "GenerativeViability.operational_widening_qubit_witness",
     "GenerativeViability.commutative_subalgebra_reduces_to_partition",
     "GenerativeViability.incompatible_probe_raises_l3_burden",
-    "GenerativeViability.generative_viability_not_entails",
+    "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
     "GenerativeViability.universal_tension_split_opens_correction"
    ],
    "base": "any type",
@@ -75356,7 +75339,7 @@
      "record": "generative-viability-core",
      "index": 1,
      "text": {
-      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), ReserveCoupledReading (125 thms / 261 decls), and NonPossessiveSupport (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "Lean v4.30.0-rc2 Tier B #21 package (325 theorems / 633 declarations across 10 source submodules + root re-export): Core (82 thms / 177 decls), the five reading modules split from ReserveCoupledReading on 30 November 2026 (ReserveCoupledReading, HoldBeforeSteering, RefinedReadingPartitions, CoRegulationAndNetworks, PlanTransferAndOptions; 124 thms / 260 decls together), and NonPossessiveSupport (32 thms / 65 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
      }
     },
     {
@@ -75419,7 +75402,7 @@
       "GenerativeViability.operational_widening_qubit_witness",
       "GenerativeViability.commutative_subalgebra_reduces_to_partition",
       "GenerativeViability.incompatible_probe_raises_l3_burden",
-      "GenerativeViability.generative_viability_not_entails",
+      "GenerativeViability.closedLoopKeepsFloorAndSplits_phaseSys",
       "GenerativeViability.universal_tension_split_opens_correction"
      ]
     },
@@ -75460,7 +75443,7 @@
     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
     "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-    "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
+    "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
    ],
    "base": "any type",
    "hypotheses": [
@@ -75528,7 +75511,7 @@
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_entangled_scale_lift_strict_separation",
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_subalgebra_center_scale_jump",
       "Becoming.ScaleIrreducibility.OperatorBoundary.l3_commutant_blindness_and_widening",
-      "Becoming.ScaleIrreducibility.scaleIrreducibility_not_entails"
+      "Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds"
      ]
     },
     "no_row": {
@@ -75688,7 +75671,7 @@
     "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
     "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
     "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
-    "GenerativeViability.reserveCoupledReading_evaluative_firewall",
+    "GenerativeViability.holdKeepsFloorSteerFalls_witness",
     "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
     "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
     "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
@@ -75708,7 +75691,7 @@
      "record": "reserve-coupled-reading",
      "index": 1,
      "text": {
-      "en": "GenerativeViability.ReserveCoupledReading imports Init, Becoming, and Core only (0 axioms); ReserveCoupledReadingBridges imports Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa and UniversalKernel.Base under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "The five L1 reading modules (GenerativeViability.ReserveCoupledReading, HoldBeforeSteering, RefinedReadingPartitions, CoRegulationAndNetworks, PlanTransferAndOptions) import Init, Becoming, Core and earlier reading modules only (0 axioms); ReserveCoupledReadingBridges imports Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa and UniversalKernel.Base under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
      }
     },
     {
@@ -75821,7 +75804,7 @@
       "GenerativeViability.imagination_transfer_creative_leap_and_delusion_wall",
       "GenerativeViability.option_synthesis_certifies_macro_viability_kernel",
       "GenerativeViability.macro_option_synthesis_rescues_perfect_observation_deadlock",
-      "GenerativeViability.reserveCoupledReading_evaluative_firewall",
+      "GenerativeViability.holdKeepsFloorSteerFalls_witness",
       "GenerativeViability.l2_fep_coarse_blindness_vs_refined_flow_viability",
       "GenerativeViability.l2_stochastic_hold_precision_calibration_iff",
       "GenerativeViability.l2_plasticity_learning_rate_viability_sandwich",
@@ -75873,8 +75856,7 @@
     "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
     "GenerativeViability.unguarded_field_predator_drain_wall",
     "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-    "GenerativeViability.nonPossessiveSupport_evaluative_firewall",
-    "GenerativeViability.three_class_mean_increment_identity_and_threshold"
+    "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
    ],
    "base": "any type",
    "hypotheses": [
@@ -75882,7 +75864,7 @@
      "record": "non-possessive-support",
      "index": 1,
      "text": {
-      "en": "GenerativeViability.NonPossessiveSupport imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms across all 33 theorems and 66 declarations; GenerativeViability.NonPossessiveSupportWitnesses imports Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa under Lean v4.30.0-rc2 with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "GenerativeViability.NonPossessiveSupport imports Init, Becoming, and GenerativeViability.Core only, with strictly zero axioms across all 32 theorems and 65 declarations."
      }
     },
     {
@@ -75907,7 +75889,7 @@
    ],
    "valence": "none asserted",
    "beyond": {
-    "en": "Zero-axiom L1 NonPossessiveSupport + Mathlib L2/L3 NonPossessiveSupportWitnesses inside Tier B #21 GenerativeViability."
+    "en": "Zero-axiom L1 NonPossessiveSupport inside Tier B #21 GenerativeViability."
    },
    "sources": [
     "theories/becoming/chapters/07-SIGNIFICANCE.md#r-non-possessive-support"
@@ -75978,8 +75960,7 @@
       "GenerativeViability.strictNonDrainGate_excludes_vulnerable_member",
       "GenerativeViability.unguarded_field_predator_drain_wall",
       "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation",
-      "GenerativeViability.nonPossessiveSupport_evaluative_firewall",
-      "GenerativeViability.three_class_mean_increment_identity_and_threshold"
+      "GenerativeViability.careKeepsFloorsOnlyEnablingSurvivesExit_witness"
      ]
     },
     "no_row": {
@@ -76029,7 +76010,7 @@
     "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
     "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
     "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
-    "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall"
+    "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical"
    ],
    "base": "any type",
    "hypotheses": [
@@ -76141,7 +76122,7 @@
       "OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening",
       "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall",
       "OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation",
-      "OpenOntology.CrossLayerCondensation.openOntology_three_layer_combined_firewall"
+      "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical"
      ]
     },
     "no_row": {
@@ -76157,7 +76138,7 @@
    },
    "family": "B",
    "mechanism": {
-    "en": "Layers unindexed entity carriers, concern circles, per-entity floors/reserves, and harm predicates onto OpenOntology stages via contravariant ConcernPullback (anti-aliasing embed_inj, monotone concern, conservative non-inflation entity_reserve_le, harm_pullback) and OpenConcernChain (paired with the constructive Rule-2 diagonal sensor-grounding boundary), proves universal non-sealing, finite-circle tower escape, infinite diagonal live-context escape, and ScopeLadder escalation (1 -> 2 -> 4 -> 5); derives harm-aware Moore refinement (harmBehavRefineEq) separating 3-block w3HarmEq from 2-block dynamics-only eqLeft with exact minority-erasure wall vs eternal protection and all-15-partition uniqueness on dom4; establishes L2 assortment/bistable/discount phase thresholds and exact 1/8 leakage sharpness for paramLeakyHarmKernel (0 project-L3 imports); proves native L3 QuantumConcernStage commutant-hidden harm healing, non-commuting Z-monitoring harm, and Bell relational irreducibility; and separates the mutually coupled zero-free-side-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers from the companion ConcernPhaseRegimeCells under universal 4-dimension evaluative independence."
+    "en": "Layers unindexed entity carriers, concern circles, per-entity floors/reserves, and harm predicates onto OpenOntology stages via contravariant ConcernPullback (anti-aliasing embed_inj, monotone concern, conservative non-inflation entity_reserve_le, harm_pullback) and OpenConcernChain (paired with the constructive Rule-2 diagonal sensor-grounding boundary), proves universal non-sealing, finite-circle tower escape, infinite diagonal live-context escape, and ScopeLadder escalation (1 -> 2 -> 4 -> 5); derives harm-aware Moore refinement (harmBehavRefineEq) separating 3-block w3HarmEq from 2-block dynamics-only eqLeft with exact minority-erasure wall vs eternal protection and all-15-partition uniqueness on dom4; establishes L2 assortment/bistable/discount phase thresholds and exact 1/8 leakage sharpness for paramLeakyHarmKernel (0 project-L3 imports); proves native L3 QuantumConcernStage commutant-hidden harm healing, non-commuting Z-monitoring harm, and Bell relational irreducibility; and holds the mutually coupled zero-free-side-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers at one witness, which the core not_entails schemas take."
    },
    "records": [
     "open-concern"
@@ -76190,8 +76171,7 @@
     "OpenConcern.OperatorConcern.quantumConcernStage_commutant_blind_then_healed",
     "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
     "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-    "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
-    "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall"
+    "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical"
    ],
    "base": "any type",
    "hypotheses": [
@@ -76302,8 +76282,7 @@
       "OpenConcern.OperatorConcern.quantumConcernStage_commutant_blind_then_healed",
       "OpenConcern.OperatorConcern.quantumConcernStage_noncommuting_monitoring_harms_other",
       "OpenConcern.OperatorConcern.quantumConcernStage_bell_entangled_entity_irreducible",
-      "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
-      "OpenConcern.CrossLayerCondensation.openConcern_three_layer_combined_firewall"
+      "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical"
      ]
     },
     "no_row": {
@@ -114862,7 +114841,9 @@
    "holds_in": [
     "OpenConcern.concernKeptNonSealingEntitiesGrow_towerStep",
     "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
-    "OpenConcern.CrossLayerCondensation.concernPhaseRegimeCells_canonical"
+    "OpenConcern.ReplicatorThresholds.assortment_threshold_crossing_witness",
+    "OpenConcern.ReplicatorThresholds.bistable_rational_witness",
+    "OpenConcern.ReplicatorThresholds.harm_leakage_safe_of_le_one_eighth"
    ],
    "fails_in": [
     "OpenConcern.unanchored_amnesia_abandons_dependent",
@@ -125902,7 +125883,7 @@
      {
       "what": "Thresholds on a given graph of waits",
       "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-thresholds-of-waiting",
-      "extent": "one record group with a triad witness and a web reading; tolerance-monotone beside it; ensembles of webs with kept links and of starts beside them (rising-events-hold-together), with no threshold for a whole web"
+      "extent": "one record group with a triad witness and a web reading; tolerance-monotone beside it; ensembles of webs with kept links and of starts beside them (rising-events-hold-together), with no threshold for a whole web. Alongside these results, for threshold-one reach on common product weights p:q, at most Δ in-links per formation and one link up to reversal per position give a geometrically decaying upper bound on first arrival at a fixed formation when Δp<p+q (reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree)."
      },
      {
       "what": "Critical slowing down and T6",
@@ -125953,7 +125934,7 @@
       ]
      },
      {
-      "en": "Percolation's sharp threshold: a critical kept share for connection or tolerance over an ensemble of webs, the giant component and size scaling on a lattice or a whole web (per-graph threshold laws are present, over ensembles of finite webs positive association and kept-share monotonicity of connection events, rising-events-hold-together, and on the binary tree the threshold of reaching depth n at equal kept and dropped weights, tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped)",
+      "en": "A general critical kept share for connection or tolerance on a lattice or web, a giant component and infinite-size scaling remain open. Neighbouring records treat per-graph thresholds, finite connection events (rising-events-hold-together) and the finite-depth regimes of the full binary tree (tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped). In the bounded-degree record, for threshold-one reach on common product weights p:q, at most Δ in-links per formation and one link up to reversal per position give a geometrically decaying upper bound on first arrival at a fixed formation when Δp<p+q (reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree).",
       "searched": [
        "percolat",
        "giant component",
@@ -127826,7 +127807,7 @@
    "relation": "agreement",
    "agreement_of": "reading",
    "reading": {
-    "en": "Proposed here, form only: no live text reads capture channels so. It rests on differences carried between courses, not capture shares. A web coupled at every step vanishes below rate one and runs away above it; the record reads that rate as the spectral radius by Gelfand's formula, cited. For a nonnegative web the rate is the eigenvalue of every positive eigenvector, at least every complex eigenvalue's modulus, and below one exactly where some positive profile strictly falls, so where D⁻¹B is nonnegative with a positive eigenvector, as a primitive one has, ρ(D⁻¹B) is the rate that law reads. A loop closes a difference only through a link giving back less. Capture passing between domains is listed Open."
+    "en": "Proposed here, form only: no live text reads capture channels so. It rests on differences carried between courses, not capture shares. A web coupled at every step vanishes below rate one and runs away above it; the record reads that rate as the spectral radius by Gelfand's formula, cited. For a finite nonempty nonnegative real matrix the rate bounds every complex eigenvalue’s modulus, equals the eigenvalue of every positive eigenvector, and is below one exactly when some positive profile strictly falls. When D⁻¹B is such a matrix with a positive eigenvector, ρ(D⁻¹B) is the rate this reading uses. Irreducibility guarantees such a vector, including in the primitive case. A loop closes a difference only through a link giving back less. Capture passing between domains is listed Open."
    },
    "targets": [
     {
@@ -211090,7 +211071,7 @@
    "relation": "agreement",
    "agreement_of": "reading",
    "reading": {
-    "en": "Proposed here: the account has this question's logical form. Within a list a run makes fewer than N changes, yet whether it changes again is decided only as a premise, and every run settling is exactly LPO, which computable models refute by the halting problem. Within a bound the question is a finite check. But LPO measures constructive strength, not computability, and no law embeds a universal machine, so no undecidable dynamics is stated. The link is mine; no record draws it."
+    "en": "Proposed here: the account has this question's logical form. Within a list a run makes fewer than N changes, yet whether it changes again is decided only as a premise, and every run settling is exactly LPO, which computable models refute by the halting problem. Within a bound the question is a finite check. But LPO measures constructive strength, not computability. A numbered family of the core has a member universal under word'' whose halting no member decides (a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing), but no law embeds such a family in a dynamic of the account, so no undecidable dynamics is stated. The link is mine; no record draws it."
    },
    "targets": [
     {
@@ -211761,7 +211742,7 @@
    "relation": "agreement",
    "agreement_of": "law",
    "reading": {
-    "en": "What is carried are the finite laws the threshold arguments rest on. On every finite web whose links independent steps keep, each with its own weight, connection to a start is a rising event of the course, so connection events are positively correlated (Harris's inequality), and with one weight each one's share rises with the kept share. One tolerating formation over independent starts has a finite window in its tolerance. On the binary tree the share joined to depth n keeps a positive floor at every depth exactly where a link's kept weight exceeds its dropped weight, with bounds of order 1/n at equal weights, the counting form of the tree's critical share one half. No law gives a critical kept share for a lattice or a whole web, or a cluster's size; the per-graph neighbours, a kept set and cascades down chains of total dependence, stand beside it."
+    "en": "Reading the finite results as bond percolation, a complete list identifies threshold-one reach at its length with connection to a start. Under product weights on the positions, two such connection events satisfy the Harris mass inequality. With common weights p:q the cross-multiplied share increases weakly when p·q′ ≤ p′·q. Independent starts also give finite counting bounds for one formation’s tolerance window. On the full binary tree with p+q>0 the joined share has a positive floor at every depth exactly when p>q, and at equal positive weights it has bounds of order 1/n. For threshold-one reach with common product weights p:q, D=p+q>0, one link up to reversal per position and in-degree at most Δ, the chance of first arrival at a fixed formation at n is at most (Δp/D)^n. With threshold one, the same weights and single-link premise, covering out-lists of length at most Δ, a list of S entries containing every start, and Δp<D, the expected number reached at any time in any repetition-free formation list is at most S D/(D−Δp). A general critical kept share, giant component, realized cluster-size distribution and infinite-size scaling remain open. The per-graph results on a kept set and on cascades along chains of total dependence remain neighbouring comparisons."
    },
    "targets": [
     {
@@ -211781,7 +211762,7 @@
      "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
      "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
      "says": {
-      "en": "Theorem (the binary tree of depth n, each link kept with natural weight p or dropped with weight q, product weights; 0 < p + q for the exclusion): the share joined to depth n never rises, keeps a positive floor at every depth exactly when q < p, exceeds that floor by at most (q/p)²·(2q/(p+q))^n, and at p = q lies between 3/(n+3) and 4/(n+4). That reaching depth n is a web's connection event is a recognition."
+      "en": "Theorem (full binary tree, common natural product weights p:q). The joined share is nonincreasing with depth by cross-multiplication. For p+q>0 it has a positive floor at every depth exactly when q<p. For q<p, writing c+q=p, it lies between c(p+q)/p² and that floor plus (q/p)²·(2q/(p+q))^n. At p=q>0 it lies between 3/(n+3) and 4/(n+4). On each full depth-n configuration, joined equals the root’s reach from the leaves at step n on its code (tree-reach-is-root-reach-on-a-web-of-kept-links)."
      },
      "role": "carries",
      "standing": {
@@ -211802,13 +211783,39 @@
       "status": "recorded-checked",
       "kind": "theorem"
      }
+    },
+    {
+     "record": "reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree",
+     "says": {
+      "en": "Use threshold-one reach on N product-weighted positions p:q, D=p+q, with one link up to reversal per position. For in-degree at most Δ, the mass of first arrival at a fixed formation at n, times D^n, is at most (Δp)^n D^N. For out-lists of length at most Δ covering every in-link with its position, a list of S entries containing every start and c+Δp=D, c times reach mass summed over any repetition-free formation list at any time is at most S D^(N+1). At p=q=1 the fixed-target estimate for Δ=1 fails on a two-link path sharing one position from one end to the other, and at a hub receiving three links on distinct positions from three starting leaves."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
+    },
+    {
+     "record": "tree-reach-is-root-reach-on-a-web-of-kept-links",
+     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-tree-reach-is-root-reach-on-a-web-of-kept-links",
+     "says": {
+      "en": "Theorem (full binary tree of depth n, one pair of natural link weights p:q, threshold one). The configuration codes list exactly the courses of len n steps without repetition (TreeWeb.code_listing) and preserve every course event’s mass. On each configuration, joined equals inward root reach at step n. On every course the root is unreached before n. At fixed depth the joined share is nondecreasing when p·q′ ≤ p′·q. Outward all-kept paths to any two vertices satisfy the positive-association mass inequality, as do their complements. For all p, q, n, joined mass times (p+q)^n is at most (2p)^n times whole mass, by the degree-two web bound."
+     },
+     "role": "carries",
+     "standing": {
+      "record": "tree-reach-is-root-reach-on-a-web-of-kept-links",
+      "status": "recorded-checked",
+      "kind": "theorem"
+     }
     }
    ],
    "account_adds": {
     "en": "Each step of the induction is the account's two-point rearrangement, with no weight assumed positive; the share order is exact, every rising event's share rising from one kept share to another exactly where the two are ordered; and under the tolerating law a cascade makes independent starts strictly correlated one step later."
    },
    "source_adds": {
-    "en": "The sharp threshold itself: a critical kept share for a whole web, its dependence on degree distribution, the giant component and size scaling, statements about limits in the web's size. Over ensembles the account states only finite laws: positive association, monotonicity in a kept share of one weight, one formation's window, and on the binary tree the three regimes of reaching depth n, each at every finite depth, with no limit stated."
+    "en": "The source adds a critical kept share for a whole web, its dependence on degree distribution, a giant component and size scaling in the limit. The finite comparisons include positive association, kept-share monotonicity, one formation’s window and the full binary tree’s three regimes. For threshold-one reach on independent positions with common weights p:q, one link up to reversal per position and in-degree at most Δ, the new fixed-target first-arrival upper bound decays geometrically with distance when Δp<p+q."
    },
    "absence": null,
    "same_as": null,
@@ -219762,19 +219769,19 @@
   "printer_sha256": "0fc888421a6cee8283a8e74f7622eeb0e9fb96a77bbeaee4cfb2cb9d5b4d48a6",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "printed_from": {
-   "commit": "69bba15bea173810efff90876dfd361d3c6fa80a",
-   "core_run": "20261130T154309.281776Z"
+   "commit": "2460c9a11a0f1b939f9f25a0551ca4f0e0555dbf",
+   "core_run": "20261130T185202.384948Z"
   },
-  "core_sources_sha256": "f82e864ffa79ad9ad83a64070212b20ea6619e6b4276248df14451233b21077f",
+  "core_sources_sha256": "9ff53111964bd9df8e69a542aea6ecbb5ba3195e709057b52e2c21c5a648df1e",
   "counts": {
-   "modules": 560,
-   "theorems": 27055,
-   "uses_without_row": 113
+   "modules": 568,
+   "theorems": 27372,
+   "uses_without_row": 119
   },
   "counted": {
-   "modules": 560,
-   "theorems": 27055,
-   "uses_without_row": 113
+   "modules": 568,
+   "theorems": 27372,
+   "uses_without_row": 119
   },
   "binds_receipt": true,
   "modules_behind": []

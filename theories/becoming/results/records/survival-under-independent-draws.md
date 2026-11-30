@@ -58,7 +58,7 @@ The consistent-learner bound follows Valiant (1984) and Blumer, Ehrenfeucht, Hau
 - **formal-reuse**: [learning-a-rule-by-narrowing](learning-a-rule-by-narrowing.md). Candidate membership after narrowing supplies the fitting condition used to bound the first returned rule.
 - related, not a proved adapter: [support-and-posterior-concentration](support-and-posterior-concentration.md). Positive posterior weight on a bad noiseless rule implies survival of a bad candidate.
 
-**Used by:** [support-and-posterior-concentration](support-and-posterior-concentration.md)
+**Used by:** [support-and-posterior-concentration](support-and-posterior-concentration.md) · [tree-reach-is-root-reach-on-a-web-of-kept-links](tree-reach-is-root-reach-on-a-web-of-kept-links.md)
 
 <a id="sources--来源"></a>
 ### Sources

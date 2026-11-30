@@ -58,6 +58,8 @@ Reading: this is the computable-certifier form of an information-theoretic limit
   - Preserved conditions: The existence proof needs primitive recursiveness and joint injectivity. The silence proofs take any universal U for this pairing and a certifier whose every output on t has complexity under U greater than t. [KolmogorovPairing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean)
 - **formal-reuse**: [sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms](sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms.md). The proofs use DescriptionPairing.word''_inj for universality, and specialize silent_where_room_word'' and chaitin_limit_word'' using KolmogorovCodes.sound_of_K.
 
+**Used by:** [no-partial-recursive-code-decides-diagonal-halting](no-partial-recursive-code-decides-diagonal-halting.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

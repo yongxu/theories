@@ -113,7 +113,7 @@
     ```lean
     theorem probe_resolution_reserve_iff (floor probeDraw res : Nat) : probeInitBelief res ∈ WinningBelief (probeGame floor probeDraw) ↔ floor + probeDraw ≤ res
     ```
-  - `GenerativeViability.boundary_sweet_spot_sandwich` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean` L1386-L1398)
+  - `GenerativeViability.boundary_sweet_spot_sandwich` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/Core.lean` L1387-L1399)
     ```lean
     theorem boundary_sweet_spot_sandwich {X Act : Type} (xs : List X) (hNe : xs ≠ []) (acts : List Act) (stepDebit : X → Act → ExtNat) (ifaceDraw : Partition X → Nat) (hIfaceMono : ∀ O₁ O₂, classCount xs O₁ ≤ classCount xs O₂ → ifaceDraw O₁ ≤ ifaceDraw O₂) (O_coarse O_star O_fine : Partition X) (floor R_max : Nat) (hCoarseFail : ∃ x, x ∈ xs ∧ ExtLt (.fin R_max) (extAdd (.fin floor) (fiberHeadroom xs acts stepDebit O_coarse (O_coarse.obs x)))) (hFineFail : R_max < floor + ifaceDraw O_fine) (hViable : ExtLe (extAdd (.fin floor) (worstTotalBurden xs acts stepDebit ifaceDraw O_star)) (.fin R_max)) (hRefCoarse : Refines xs O_star O_coarse) : (∃ x, x ∈ xs ∧ ExtLt (.fin R_max) (extAdd (.fin floor) (totalBurden xs acts stepDebit ifaceDraw O_coarse (O_coarse.obs x)))) ∧ (∀ x, x ∈ xs → ExtLt (.fin R_max) (extAdd (.fin floor) (totalBurden xs acts stepDebit ifaceDraw O_fine (O_fine.obs x)))) ∧ classCount xs O_coarse < classCount xs O_star ∧ classCount xs O_star < classCount xs O_fine
     ```
@@ -144,7 +144,7 @@
     ```lean
     theorem catalytic_hierarchy_approx_card_and_bit_bound (k m : Nat) {ε : ℝ} (hεHalf : ε < 1 / 2) {Q : Type} [DecidableEq Q] (q : List Nat → Q) (codes : Finset Q) (hCover : ∀ w, w ∈ allWords k m → q w ∈ codes) (hApprox : ApproxSummary (catalyticRateMargin k m) q ε) : (m + 1) ^ k ≤ codes.card ∧ (k : ℝ) * bits (m + 1 : ℝ) ≤ bits (codes.card : ℝ)
     ```
-  - `Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean` L1495-L1495)
+  - `Becoming.ScaleIrreducibility.alikeWithinDepthSeparatedAtNext_holds` (`0 axioms (Init)` · `experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/Core.lean` L1496-L1496)
     ```lean
     theorem alikeWithinDepthSeparatedAtNext_holds (k : Nat) : AlikeWithinDepthSeparatedAtNext k
     ```
@@ -194,7 +194,7 @@
     ```lean
     theorem l2_kernel_tv_dpi_via_baseNorm {U V : Type*} [Fintype U] [Fintype V] (K : ObservationalFidelity.FinKernel U V) (p q : ObservationalFidelity.FinDist U) : ObservationalFidelity.tvDist (ObservationalFidelity.pushKernel K p) (ObservationalFidelity.pushKernel K q) ≤ ObservationalFidelity.tvDist p q
     ```
-  - `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean` L180-L183)
+  - `OperationalSpace.Models.QuantumL3.l3_kraus_traceDist_dpi_via_baseNorm` (`Mathlib [Classical.choice, Quot.sound, propext]` · `experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Models/QuantumL3.lean` L193-L196)
     ```lean
     theorem l3_kraus_traceDist_dpi_via_baseNorm {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] (Φ : KrausChannel ι m n) (ρ σ : DensityState m) : traceDist (Φ.applyDensity ρ) (Φ.applyDensity σ) ≤ traceDist ρ σ
     ```
