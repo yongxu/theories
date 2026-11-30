@@ -1,0 +1,169 @@
+{
+  "schema_version": 2,
+  "id": "when-a-follower-outgrows-a-competitor",
+  "title": {
+    "en": "When a follower of enforced verdicts outgrows a competitor",
+    "zh": "遵从既定判定者何时在繁殖上持续超过对手"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F07",
+  "reviewed_at_utc": "2026-11-30T22:17:50+00:00",
+  "statement": {
+    "en": "From positive counts multiplying exactly, a follower of enforced verdicts outgrows a competitor by every factor iff the competitor departs arbitrarily late, given shared injective enactment, positive competitor offspring per parent throughout and a bound on them at departures.",
+    "zh": "若两类起初均在，数量每步精确乘以其行动对应的单亲后代数，两者以同一单射把判定化为行动，对手的单亲后代数始终为正且在偏离时有界，则遵从者超过对手任意倍，恰在对手任意晚仍会偏离既定判定时。"
+  },
+  "laws": [
+    {
+      "en": "Start two positive counts and multiply exactly by u(t),v(t) with 0<v≤u throughout. If v is bounded where v<u, the first outgrows the second by every factor iff strict steps occur arbitrarily late. If u is bounded there and the marks are exactly the strict steps, the second keeps a share iff the number of marks in all prefixes is bounded.",
+      "zh": "两类初始数均为正，每步分别精确乘以 u、v，且始终 0<v≤u。若严格不等处 v 有界，则前者超过后者任意倍恰在任意晚仍有严格优势时。若严格处 u 有界，并恰好标出这些步，则后者能保持份额恰在所有前缀的标记数有界时。",
+      "declarations": [
+        "Becoming.StepsAhead.outgrows_iff_ahead_without_end",
+        "Becoming.StepsAhead.keepsShare_iff_ahead_bounded"
+      ]
+    },
+    {
+      "en": "Under the encounter, enforcement and count premises below, bound the competitor's offspring per parent at its departures. The follower outgrows it by every factor iff departures occur arbitrarily late. With a bound instead on the follower at departures and a schedule marking exactly those departures, the competitor keeps a share iff the mark count on prefixes is bounded.",
+      "zh": "在下述遭遇、判定生效和数量前提下，若对手偏离时其单亲后代数有上界，则遵从者超过它任意倍，恰在对手任意晚仍会偏离时。若改为界定偏离时遵从者的单亲后代数，并恰好标出所有偏离，则对手保持份额恰在前缀标记数有界时。",
+      "declarations": [
+        "Becoming.ReadingsSelected.follower_outgrows_iff_departures_recur",
+        "Becoming.ReadingsSelected.departing_keepsShare_iff_departures_bounded"
+      ]
+    },
+    {
+      "en": "With three verdicts the middle kind outgrows the last while always missing the enforced verdict. With decidable act equality, agreement of counts for all offspring functions, courses, common starts and times holds iff acts agree everywhere. For Boolean verdicts and acts, inhabited situations and varying enactments, no certificate closed under that agreement is sound and complete for tracking a fixed reference.",
+      "zh": "三种判定的例子中，中间一类始终偏离生效的判定，却能超过末类任意倍。若行动相等可判定，则对全部后代函数、历程、共同初始数及步数所得计数相同，恰等于处处行动相同。判定与行动均为布尔值、情境非空且允许执行方式不同，则对这些计数等价保持不变的判据，不能对是否追踪给定参照既可靠又完备。",
+      "declarations": [
+        "Becoming.ReadingsSelected.ThreeVerdicts.middle_outgrows_last",
+        "Becoming.ReadingsSelected.counted_alike_iff",
+        "Becoming.ReadingsSelected.no_count_certificate_of_tracking"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Both fixed inherited readings visit the same situation at each step. Their positive initial counts multiply by their acts' offspring numbers. The follower gives the reference verdict on the course. Both enact the same verdict identically through a common injective map. At every visited situation the reference act leaves strictly more offspring than any other act, and the competitor's multiplier is positive.",
+      "zh": "两种遗传读法固定，每步面对同一情境。初始数均为正，此后按行动对应的后代数相乘。遵从者在所遇情境中给出参照判定。两者通过同一个单射把判定落实为行动；所遇每个情境中，参照行动的后代数严格高于其他行动，对手的乘数始终为正。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Reading. Encounter, enforcement and enactment give separate empirical questions. The model supplies the reference. An ethical reason to follow it is a separate commitment.",
+      "zh": "解读。是否遭遇、哪种判定实际占优、判定怎样转成行动，需要分别观察。参照由模型给定；在伦理上是否应遵从它，还需另陈理由。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The integrated focused build and named-declaration audit passed with no warnings or axioms. The separate environment audit found propext in the generated Carried.mk.injEq. The package receipt is renewed on the train.",
+    "zh": "整合后的定向构建无警告，具名声明的公理列表均为空。环境审计另在自动生成的 Carried.mk.injEq 中查到 propext。全包回执由合入队列更新。"
+  },
+  "next_delta": {
+    "en": "Wanted. Derive enforcement and offspring counts from a specified flow. Follow revision at descent and compare fixed multiplication with sampled counts.",
+    "zh": "待求。从具体流的历程导出判定如何生效及其后代数，追踪代际修订，并比较按单亲后代数逐步相乘与逐代抽样。"
+  },
+  "correspondence": {
+    "en": "Wanted. Measure encountered situations, reference verdicts, actual acts, offspring and inheritance separately. A rival act matching the reference act's offspring at a visited situation violates strict enforcement.",
+    "zh": "待核实。分别记录实际遇到的情境、参照判定、行动、后代及遗传。若在某一所遇情境中另一行动与参照行动的后代数相等，严格优势的前提即不成立。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsSelected.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "how-often-couplings-act",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Count marked departures on each finite prefix.",
+        "zh": "逐段前缀计算标出的偏离次数。"
+      }
+    },
+    {
+      "id": "capture-through-the-rule",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The paced specialization uses the fast population update at a rule step.",
+        "zh": "分节奏的特例沿用规则步上的种群快速更新。"
+      }
+    },
+    {
+      "id": "readings-revised-at-descent",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the family formed by carriers when converting an inherited kind into counts.",
+        "zh": "将遗传类别化为数量时，使用携带者构成的成员表。"
+      }
+    },
+    {
+      "id": "a-rule-read-with-or-against-its-share",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The paced comparison specializes the strict-favour steps of the share rule.",
+        "zh": "分节奏的比较以份额规则中具有严格优势的步骤为特例。"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "selection-term-over-generations",
+      "detail": {
+        "en": "Compare the selection term from concordance and discordance with the follower criterion from offspring multipliers and marked departures.",
+        "zh": "可对照由一致项与不一致项得到的选择项，以及由后代乘数和偏离标记得到的遵从者判据。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StepsAhead.lean",
+      "role": "proof",
+      "sha256": "542b0988b29c6185bbc2f54815a89b5c1be16d80cfb414331c319521a9ee7983",
+      "declarations": [
+        "Becoming.StepsAhead.outgrows_iff_ahead_without_end",
+        "Becoming.StepsAhead.keepsShare_iff_ahead_bounded"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsSelected.lean",
+      "role": "proof",
+      "sha256": "f2b6719d17936d5c3f67bf4be900a2797feec5388f94c367bebb9e42dee367b0",
+      "declarations": [
+        "Becoming.ReadingsSelected.follower_outgrows_iff_departures_recur",
+        "Becoming.ReadingsSelected.departing_keepsShare_iff_departures_bounded",
+        "Becoming.ReadingsSelected.ThreeVerdicts.middle_outgrows_last",
+        "Becoming.ReadingsSelected.counted_alike_iff",
+        "Becoming.ReadingsSelected.no_count_certificate_of_tracking"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StepsAhead.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.StepsAhead",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsSelected.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.ReadingsSelected",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "1 December 2026. Row EV29 took up the questions left by EV17–EV28. The lane underwent two independent reads and two folds before integration.",
+      "zh": "2026年12月1日，EV29 接续 EV17 至 EV28 留下的问题。本通道经两次独立审读和两轮修订后整合。"
+    }
+  ]
+}

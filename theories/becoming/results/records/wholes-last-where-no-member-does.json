@@ -1,0 +1,181 @@
+{
+  "schema_version": 2,
+  "id": "wholes-last-where-no-member-does",
+  "title": {
+    "en": "Feeding loops of wholes through complete member turnover",
+    "zh": "成员全部更替，整体的供给仍成环"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T22:17:50+00:00",
+  "statement": {
+    "en": "Two wholes can exchange at every step through members that each participate once. Under any need reading, from four steps into a stretch each whole is reached from a loop between distinct wholes begun in the last four steps. No member list has a loop in time.",
+    "zh": "两个整体可借各自只参与一次的成员逐步交换。在任一需量读法下，自区间第四步起，每个整体都可由此前四步内开始的跨整体供给环到达。任一成员列表都没有时间中的供给环。"
+  },
+  "laws": [
+    {
+      "en": "EachOnce has two unit stocks and one new member in each whole at each step. Each takes one from its own condition and gives one to the other's. Every member participates once. For every need reading and T+4 ≤ t ≤ T+N, a distinct-whole loop begun within the past four steps reaches each whole. No list of members has a timed loop.",
+      "zh": "两项存量各为一。每步每个整体换一个成员，各自从本方条件取一、给对方条件一。每个成员只参与一次。对任意整体需量读法及 T+4 ≤ t ≤ T+N，每个整体都由此前四步内开始的跨整体环达及。成员层面任一列表都没有时间环。",
+      "declarations": [
+        "Becoming.WholesLasting.wholes_last_while_members_turn_over"
+      ]
+    },
+    {
+      "en": "For fixed grouping with decidable labels and any need reading, a listed whole requires and positively takes a condition if one member requires it and a present member takes it. The two hypotheses can be discharged separately at each step. A region is feeding-closed in the whole flow exactly when a feeder's listed whole lies in the region whenever it feeds a member whose whole is in it.",
+      "zh": "分组固定、标签相等可判定时，对任一需量读法，只要某成员需要一项条件、同组某在场成员从中取正量，在列整体就需要且汲取该条件；每一步可分别验证这两个前提。整体区域对供给闭合，恰在区内成员的供给者凡所属整体在列也必在区内。",
+      "declarations": [
+        "Becoming.WholesLasting.wholes_consuming_premises",
+        "Becoming.Flow.wholesAlong_fedClosed_iff"
+      ]
+    },
+    {
+      "en": "Fix a balanced flow with dependent members, grouping, need reading and all web fields except levels, with decidable condition equality. Every balanced re-levelling preserving member dependence preserves whole dependence iff each active whole's required need fits after every uniform lowering of that condition that its stock and all active requirers can spare at every date.",
+      "zh": "固定平衡流、分组、需量读法及除水平外的网数据。设成员活动都受支持，条件相等可判定。所有保持平衡和成员依赖的水平变动都保持整体依赖，当且仅当逐项条件作任一统一降幅后，活跃整体的需求仍满足；该降幅须在所有日期都为存量及全部活跃需求者所容许。",
+      "declarations": [
+        "Becoming.Flow.Balances.wholes_dependent_iff_no_slack"
+      ]
+    },
+    {
+      "en": "With the fixed-list premises below, from T let the whole be listed and take positively from c whenever active. If active at every T+k for k<n, and no participant gives to c on its active steps from T, the level of c at T is at least n. With those initial active steps the bound also holds if the whole requires c when active and every feeder of that whole from T is unsupported.",
+      "zh": "在下述固定名单前提下，设自 T 起该整体活跃时均在列，且从 c 取正量。若每个 k<n 时它在 T+k 步都活跃，且自 T 起它活跃时无人给 c，则 c 在 T 的水平至少为 n。若起初这 n 步均活跃，且该整体活跃时需要 c、自 T 起给它供给的每一方都缺乏支持，也有同一界。",
+      "declarations": [
+        "Becoming.Flow.Balances.consumption_ends_with_feeders",
+        "Becoming.Flow.Balances.unfed_consumption_ends",
+        "Becoming.WholesLastingChecks.unfed_iff"
+      ]
+    },
+    {
+      "en": "Two balanced cross-feeding consumers take only while active, each from its own required condition and within stock, and neither gives to its own condition. Both members are supported. Their active whole fails dependence under summed need.",
+      "zh": "在交叉供给的平衡例中，两个成员都受到支持，均在活跃时从自己所需条件取用，所取不超过存量，且均不给自己的条件。需求相加后，活跃整体却得不到所需的支持。",
+      "declarations": [
+        "Becoming.WholesLasting.dependence_fails_on_a_lasting_pair"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "For the ending applications, whole labels have decidable equality. A distinct fixed list covers all participants' wholes at every step. The member flow balances, only active members give, and activity requires support. For every active whole and required condition its need is zero or bounded by some active requirer's need.",
+      "zh": "终止定理的应用要求整体标签相等可判定，固定列表不重复且逐步覆盖在场者所属整体。成员流平衡，只有活跃成员给予，活动需要支持。对每个活跃整体及其所需条件，其需量为零或不超过某个活跃需求者的需量。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Reading. Complete turnover here is turnover in participation and feeding. Interpreting the successive members as generations needs independent evidence of descent.",
+      "zh": "解读。这里的完全更替指参与者和供给者的更替。若将前后成员读作世代，还须另行辨认亲子关系。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The integrated focused build covered 21 modules. The named declarations had empty axiom lists and the build produced no warnings. The environment audit also inspected generated constants. The package receipt is renewed on the train.",
+    "zh": "整合后的定向构建覆盖 21 个模块，无警告，具名声明的公理列表均为空。环境审计另查了自动生成的常量。全包回执由合入队列更新。"
+  },
+  "next_delta": {
+    "en": "Wanted. Track lasting and drain certificates when membership changes its grouping across the stretch. The arbitrary frozen-web construction for plural consumers was withdrawn.",
+    "zh": "待求。分组在区间内改变时，怎样追踪持续及耗尽的凭证。对任意冻结的网构造多个消耗者的设想已撤回。"
+  },
+  "correspondence": {
+    "en": "Wanted. Observe each member’s participation, its required condition and the stock path. A coarse loop can occur even when no member list has a loop in time (WholesLasting.wholes_last_while_members_turn_over).",
+    "zh": "待核实。记录成员的参与时间、所需条件及存量变化。即使任一成员表都没有时间环，整体仍可成环（WholesLasting.wholes_last_while_members_turn_over）。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholesLasting.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "what-lasts-closes-loops-in-time",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use dated feeding predecessors and the return through a finite list.",
+        "zh": "沿有日期的供给前驱回溯，在有限列表中得到回返。"
+      }
+    },
+    {
+      "id": "wholes-close-loops-in-time-at-their-own-scale",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The fixed-group return bound supplies the comparison at whole scale.",
+        "zh": "以固定分组的回返界为整体尺度上的比较。"
+      }
+    },
+    {
+      "id": "wholes-summed-into-a-flow-of-their-own",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the summed flow, its per-step totals and its member witnesses for feeding.",
+        "zh": "使用汇总流、逐步总量及成员间供给的见证。"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholesLasting.lean",
+      "role": "proof",
+      "sha256": "c1a156b095a50c2b6d4f66a5e122b803ed079aff4948e0395ff61f27d6224a5e",
+      "declarations": [
+        "Becoming.WholesLasting.wholes_last_while_members_turn_over",
+        "Becoming.WholesLasting.wholes_consuming_premises",
+        "Becoming.Flow.wholesAlong_fedClosed_iff",
+        "Becoming.Flow.Balances.wholes_dependent_iff_no_slack",
+        "Becoming.WholesLasting.dependence_fails_on_a_lasting_pair"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Interdependence.lean",
+      "role": "proof",
+      "sha256": "4a3b4f3602a26bb51461ca8b677d090ca2f4ba10b1035bbcc7e08d08e36da3cd",
+      "declarations": [
+        "Becoming.Flow.Balances.consumption_ends_with_feeders",
+        "Becoming.Flow.Balances.unfed_consumption_ends"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholesLastingChecks.lean",
+      "role": "proof",
+      "sha256": "85e504ba0c32e5879257d0aa9fd46f1b5477bede0a9e206605d10c800dea66ab",
+      "declarations": [
+        "Becoming.WholesLastingChecks.unfed_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholesLasting.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.WholesLasting",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Interdependence.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Interdependence",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholesLastingChecks.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.WholesLastingChecks",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "1 December 2026. Row EV29 took up the questions left by EV17–EV28. The lane underwent two independent reads and two folds before integration.",
+      "zh": "2026年12月1日，EV29 接续 EV17 至 EV28 留下的问题。本通道经两次独立审读和两轮修订后整合。"
+    }
+  ]
+}

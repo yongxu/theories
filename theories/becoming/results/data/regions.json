@@ -6713,6 +6713,111 @@
       "region": "collective",
       "base": "general",
       "note": "a perfect profile for position in the two-drawer, two-step Stopping world (WDL)"
+    },
+    "Becoming.MovingWholes": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: a covering label list bounds return under windowed predecessors, and a fixed classification whose classes stay together preserves a member path"
+    },
+    "Becoming.JoinedInTime": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: on a finite list the existence of a uniform window for block reach is equivalent to the existence of one for ordered reach"
+    },
+    "Becoming.WholesLasting": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: fixed wholes can sustain loops through complete turnover, and on a fixed balanced flow with dependent members and decidable condition equality the available uniform stock reductions characterize preservation of dependence under admissible re-levelling"
+    },
+    "Becoming.WholesLastingChecks": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: passed balance and consumption apply the lasting laws to a summed flow, and support of positive givers identifies the unfed premise on the designated condition"
+    },
+    "Becoming.FoundedWholes": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: resident deficit under the use, balance and stock bounds forces net import over the window, and crossings into every inhabited proper side characterize joining on the closed roster"
+    },
+    "Becoming.FoundedWholesEnding": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: deficit under balance and backward persistence bounds activity by stock, with successive deadlines along a chain under donor confinement"
+    },
+    "Becoming.NeededParts": {
+      "region": "significance",
+      "base": "old-base",
+      "note": "row EV29: under the listing, balance, activity, whitelist, stock and cap hypotheses, an indispensable giver class is characterized by a step with insufficient capacity after masking it"
+    },
+    "Becoming.FoundedWholesCases": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: a four-part ring feeds into every inhabited proper side, while a single coarse flow can conceal distinct founding histories"
+    },
+    "Becoming.FoundedWholesLimits": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: a founded pair can lose stock throughout its later window, and renewed activity can defeat a stock deadline"
+    },
+    "Becoming.UnitsOfSelection": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: unique parental labels characterize composed descent on a distinct covering founder list. At a composed step with equal parent sizes, a common positive brood ratio, balanced member transmission and net within-parent selection balance, the verdict counts listed offspring-whole occurrences"
+    },
+    "Becoming.GroupMixing": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV29: affine mixing, exact inheritance and a reproductive floor bound the change of spread among groups relative to whole spread"
+    },
+    "Becoming.GroupReturns": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV29: at equal group sizes, a quadratic shared base and a linear private rate in group holding give two synergy terms, and pooling by parent group yields an inexact transmission balance under a common size scale"
+    },
+    "Becoming.NormalEquations": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV29: finite lists of members and natural predictors with natural weights admit a positive-denominator spanned solution of all normal equations. Such solutions agree in relative positions on the listed members after cross-scaling"
+    },
+    "Becoming.CovariationUnits": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV29: affine recounting on carried numerators scales covariation and spread and preserves the mean comparisons across a step at a common positive unit"
+    },
+    "Becoming.SampledGenerations": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: under fixed-size sampling with a positive common whole, a binary reading with absorbing zero and a uniform positive chance of going from reading one to zero has geometrically decaying surviving share. Positive floors on both draw shares give a mixed-share floor for size at least two"
+    },
+    "Becoming.SampledFixation": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: positive fitnesses and a positive common whole give finite-horizon fixation bounds and an exact size-two identity"
+    },
+    "Becoming.LineageInflow": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: from a strict first increase the offspring-number reading forces lowering by an explicit horizon under balance, bounded inflow and the final census and standing bounds"
+    },
+    "Becoming.LineageInflowCases": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: a unit-margin pool attains the stock bound, and varying its source reserve changes the last balanced transfer at fixed pool stock and selection"
+    },
+    "Becoming.SelectionPaceCarriers": {
+      "region": "life",
+      "base": "old-base",
+      "note": "row EV29: under exact transmission the resource bounds can be restricted to carriers, and bounded amounts admit a layer-by-layer inflow bound"
+    },
+    "Becoming.StepsAhead": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV29: for positive exact counts under weak advantage, the appropriate one-sided bounds at strict steps characterize outgrowth and retention of a share"
+    },
+    "Becoming.ReadingsSelected": {
+      "region": "life",
+      "base": "general",
+      "note": "row EV29: given positive starts, exact multiplication, positive competitor offspring and shared injective enactment, if the follower agrees with the enforced verdict on the course, a bound on the competitor’s multiplier at departures makes follower outgrowth equivalent to arbitrarily late competitor departures"
     }
   }
 }

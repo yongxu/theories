@@ -1,0 +1,193 @@
+{
+  "schema_version": 2,
+  "id": "wholes-whose-members-move",
+  "title": {
+    "en": "Wholes whose members move",
+    "zh": "成员迁移时，整体如何延续"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T22:17:50+00:00",
+  "statement": {
+    "en": "If each listed member has a feeding predecessor within w steps from T+w through the end, and n entries cover the labels throughout, each listed member's label from T+n·w through the end is reached from a label loop begun within the preceding n·w steps.",
+    "zh": "若从 T+w 到区间末步，每个在列成员都有此前 w 步内的在列供给前驱，且 n 项覆盖全程出现的标签，则自 T+n·w 起，每个在列成员的标签都可由此前 n·w 步内起始的标签环到达。"
+  },
+  "laws": [
+    {
+      "en": "With decidable label equality, list each participant's current whole. Whole feeding at that step is exactly the image of member feeding. With no repeated labels, total take and give are preserved and balance on any condition list passes both ways.",
+      "zh": "若标签相等可判定，每步列全在场成员所属的整体，则整体之间有供给，当且仅当相应成员之间有供给。若标签也不重复，总汲取与总给予保持不变，任一条件表上的平衡可双向传递。",
+      "declarations": [
+        "Becoming.Flow.movingWholes_taken",
+        "Becoming.Flow.movingWholes_given",
+        "Becoming.Flow.movingWholes_balancesOn_iff",
+        "Becoming.Flow.movingWholes_fedBy_iff"
+      ]
+    },
+    {
+      "en": "Under the distinct covering lists above, suppose the count of participants taking from the given conditions eventually stays above each prescribed bound. If every listed whole has at most m such takers at every step, the number of taking wholes eventually stays above each prescribed bound.",
+      "zh": "若各步的整体列表无重复且覆盖在场者，汲取指定条件的成员数对每个给定界最终都持续高于它，而每个在列整体内这样的成员始终至多 m 个，则参与汲取的整体数也对每个给定界最终都持续高于它。",
+      "declarations": [
+        "Becoming.Flow.More.movingWholes_more"
+      ]
+    },
+    {
+      "en": "Under the predecessor and time bounds in the statement, a feeding chain returns to a covered label and reaches the target label. If n entries instead cover fixed member classes and listed classmates stay together throughout, a member path returns to its starting class and its onward closure reaches the target member.",
+      "zh": "在上述前驱与时限条件下，供给链重访某个标签并达及目标标签。若 n 项覆盖固定的成员类别，且同类的在列成员全程同属一个整体，则成员路径回到起点所属的类，并从那里经供给闭包到达目标成员。",
+      "declarations": [
+        "Becoming.MovingWholes.label_loops_in_time",
+        "Becoming.MovingWholes.member_line_in_time"
+      ]
+    },
+    {
+      "en": "Let a member active on both sides of a step carry its whole across. Chains of these carries coincide with lineages. Without splits, a label carried into itself across every intervening step has that unique destination at the final date. Without merges, two chains from the same date to one endpoint have the same origin.",
+      "zh": "让跨步前后都活跃的同一成员承接整体。这样的承接链恰为谱系。若没有分裂，且某标签逐步承接回自身，它在指定末步的去向唯一。若没有合并，从同一步出发并抵达同一终点的两条链必有同一起点。",
+      "declarations": [
+        "Becoming.MovingWholes.linked_iff_lineage",
+        "Becoming.MovingWholes.label_names_one_whole_of_noSplit",
+        "Becoming.MovingWholes.linked_origin_of_noMerge"
+      ]
+    },
+    {
+      "en": "At s cover every participant’s whole and include every present or requiring formation in the member list. Let listed whole-mates stay together until the target. A label link means exactly that a whole feeds a recipient whole at s and listed-member carries connect it to the target at t>s. Each step may use a different listed carrier. Even with listing and coverage, a split can separate the recipient from the carrier.",
+      "zh": "在给予步 s，名单覆盖每位在场者的整体，成员表列全在场者及有所需者。若在列同组成员直到目标步都不分开，则标签联系恰指某整体在较早步 s 供给接收整体，再经在列成员逐步承接至 t>s 的目标。各步可由不同在列成员承接。即使列全，分裂仍可使接收者与承接者分开。",
+      "declarations": [
+        "Becoming.MovingWholes.labelsFeedBefore_iff_through",
+        "Becoming.MovingWholes.split_breaks_converse_bridge"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The predecessor is strictly earlier, on the same member list, at most w steps back. The label cover holds on [T,T+N]. For member return, the fixed classification need only stay together on that stretch.",
+      "zh": "前驱在同一成员表内，严格早于目标且相距不超过 w 步。标签表覆盖整个闭区间 [T,T+N]。成员路径所用的固定分类只须在这段时间内保持同组。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Reading. A repeated name and a member carrying a whole are different observations. A feeding edge may reach one branch while a carrier continues along the other.",
+      "zh": "解读。标签重现与成员实际承接是两种观测；供给可到达一个分支，而承接者走向另一个分支。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The integrated focused build covered 21 modules. The named declarations had empty axiom lists and the build produced no warnings. The environment audit also inspected generated constants. The package receipt is renewed on the train.",
+    "zh": "整合后的定向构建覆盖 21 个模块，无警告，具名声明的公理列表均为空。环境审计另查了自动生成的常量。全包回执由合入队列更新。"
+  },
+  "next_delta": {
+    "en": "Wanted. General collapsed closure for an identified continuing whole, passage of continuation classes, and transport of multi-step drains and kind laws.",
+    "zh": "待求。确定一个延续中的整体后刻画其忽略时间的闭包，说明延续类怎样传递，以及跨步的耗尽定理和类别定理如何随分组迁移。"
+  },
+  "correspondence": {
+    "en": "Wanted. Identify members on both sides of each transition. Record splits, merges and the actual giver before interpreting a repeated label as one continuing whole.",
+    "zh": "待核实。逐步辨认过渡两端的成员，记录分裂、合并及实际给予者，才能判断重复的标签是否代表同一整体。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MovingWholes.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "wholes-summed-into-a-flow-of-their-own",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the summed flow, its per-step totals and its member witnesses for feeding.",
+        "zh": "使用汇总流、逐步总量及成员间供给的见证。"
+      }
+    },
+    {
+      "id": "what-lasts-closes-loops-in-time",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use dated feeding predecessors and the return through a finite list.",
+        "zh": "沿有日期的供给前驱回溯，在有限列表中得到回返。"
+      }
+    },
+    {
+      "id": "wholes-close-loops-in-time-at-their-own-scale",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The fixed-group return bound supplies the comparison at whole scale.",
+        "zh": "以固定分组的回返界为整体尺度上的比较。"
+      }
+    },
+    {
+      "id": "classes-along-a-continuation",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use linked chains at specified starting and ending dates.",
+        "zh": "使用指定起止步之间的承接链。"
+      }
+    },
+    {
+      "id": "identity-across-steps",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use active continuation to identify the links of a lineage.",
+        "zh": "以跨步活动的延续辨认谱系各段。"
+      }
+    },
+    {
+      "id": "census-balance-under-continuation",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use lineage uniqueness under no split and uniqueness of origin under no merge.",
+        "zh": "分别用不分裂时去向唯一、不合并时来处唯一的谱系定理。"
+      }
+    },
+    {
+      "id": "loops-do-not-join-a-composition",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the two disjoint feeding pairs and the collapsed feeding relation.",
+        "zh": "使用两对彼此分离的供给者及忽略时间的供给关系。"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MovingWholes.lean",
+      "role": "proof",
+      "sha256": "6d88e594fb2dca98f1b5838b2ae18e406f010b5e6b9bcbfbc59d7a3f15f94cfe",
+      "declarations": [
+        "Becoming.Flow.movingWholes_taken",
+        "Becoming.Flow.movingWholes_given",
+        "Becoming.Flow.movingWholes_balancesOn_iff",
+        "Becoming.Flow.movingWholes_fedBy_iff",
+        "Becoming.Flow.More.movingWholes_more",
+        "Becoming.MovingWholes.label_loops_in_time",
+        "Becoming.MovingWholes.member_line_in_time",
+        "Becoming.MovingWholes.linked_iff_lineage",
+        "Becoming.MovingWholes.label_names_one_whole_of_noSplit",
+        "Becoming.MovingWholes.linked_origin_of_noMerge",
+        "Becoming.MovingWholes.labelsFeedBefore_iff_through",
+        "Becoming.MovingWholes.split_breaks_converse_bridge"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MovingWholes.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.MovingWholes",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "1 December 2026. Row EV29 took up the questions left by EV17–EV28. The lane underwent two independent reads and two folds before integration.",
+      "zh": "2026年12月1日，EV29 接续 EV17 至 EV28 留下的问题。本通道经两次独立审读和两轮修订后整合。"
+    }
+  ]
+}

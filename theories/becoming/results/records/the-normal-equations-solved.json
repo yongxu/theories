@@ -1,0 +1,169 @@
+{
+  "schema_version": 2,
+  "id": "the-normal-equations-solved",
+  "title": {
+    "en": "The normal equations have a solution on the listed members",
+    "zh": "正规方程在所列成员上有解"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T22:17:50+00:00",
+  "statement": {
+    "en": "For any finite member list, finite list of natural-valued predictors and natural weights, a two-sided combination with natural coefficients solves all normal equations on the members at a positive denominator. A covering list gives the everywhere form.",
+    "zh": "对任一有限成员表、有限个取自然数值的预测量及自然数权重，都存在正分母及两侧自然数系数的组合，在所列成员上满足全部正规方程。若成员表覆盖整个类型，组合便处处成立。"
+  },
+  "laws": [
+    {
+      "en": "On finite member and predictor lists with natural values and weights, some positive denominator admits a two-sided natural-coefficient fit on the members, even for dependent predictors. A list covering every element gives an everywhere combination. An infinite-type example separates the demands.",
+      "zh": "成员表与预测量列表均有限、读数和权重取自然数时，即使预测量相互依赖，也存在正分母和两侧自然数系数的组合，在成员上拟合全部方程。列全所有元素时组合处处成立。无限类型中有例子区分这两种要求。",
+      "declarations": [
+        "Becoming.NormalEquations.solvable_on",
+        "Becoming.NormalEquations.solvable_listed",
+        "Becoming.NormalEquations.Unbounded.no_everywhere_combination"
+      ]
+    },
+    {
+      "en": "Two spanned solutions of all the normal equations at their respective denominators have the same differences between listed members after cross-scaling. At a denominator admitting a spanned solution, among spanned candidates with residuals computed at that denominator, solving all normal equations is equivalent to attaining minimum residual spread.",
+      "zh": "同一组正规方程的两个张成解，按对方分母缩放后，在列成员两两间的差相同。在已有张成解的分母下，比较同分母下的各张成候选及其残差，满足全部方程恰等于使残差离散最小。",
+      "declarations": [
+        "Becoming.NormalEquations.unique",
+        "Becoming.NormalEquations.least_squares",
+        "Becoming.NormalEquations.normal_iff_least"
+      ]
+    },
+    {
+      "en": "A spanned solution has spread equal to its denominator times its counted covariance with the weight. If the weight is offspring number and this generation carries that solution with exact transmission, the cross-multiplied mean rises iff the solution has positive spread. For one predictor the directional squared-covariance bound is attained iff every listed pair satisfies the counted regression-line equation.",
+      "zh": "张成解的离散等于其分母乘它与权重的计数协方差。若权重为后代数、本代携带该解且精确传递，则交叉相乘的均值严格上升恰在该解离散为正时。对单个预测量，沿协方差方向的平方界取等，当且仅当所有在列成员对均满足计数回归直线方程。",
+      "declarations": [
+        "Becoming.NormalEquations.balance",
+        "Becoming.NormalEquations.response_rises_spanned",
+        "Becoming.NormalEquations.covariance_sq_eq_iff"
+      ]
+    },
+    {
+      "en": "On the members, let each new predictor be affine in an original and each original occur with positive slope. Solutions in their respective spans agree up to a constant after cross-scaling. For a spanned solution g of all normal equations at d, k·g+c obeys Fisher's identity at k·d for k>0. Applying one positive scale and one origin to carried numerators across a birth preserves balance, rise and exact transmission.",
+      "zh": "在成员表上，若每个换算后的预测量都是某原量的仿射变换，且每个原量都有正斜率的代表，则两套方程的张成解交叉缩放后只差常数。若 g 在分母 d 下是全部正规方程的张成解，k>0，则 k·g+c 在分母 k·d 下满足费舍尔恒等式。两代使用同一正比例和原点时，持平、上升与精确传递的判据均保持。",
+      "declarations": [
+        "Becoming.CovariationUnits.recounted",
+        "Becoming.CovariationUnits.balance_recounted",
+        "Becoming.CovariationUnits.recount_agree"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "The fit uses natural coefficients on both sides and a constant. Relative positions and residual spreads are tested only on the listed members. Recountings act on carried numerators. Changes of unit in a weight slot have their own denominator rule.",
+      "zh": "组合的两侧均用自然数系数，并容许常数项。相对位置及残差离散只在成员表上检验。单位换算针对所携带的分子；权重项换单位另有相应的分母规则。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Reading. A least residual is a statement about the specified finite list. A fit at the recorded predictors does not supply an ecological or genetic mechanism of transmission.",
+      "zh": "解读。最小残差是就指定的有限列表而言。对所录预测量的拟合并不说明它们在生态或遗传上如何传递。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The integrated focused build covered 21 modules. The named declarations had empty axiom lists and the build produced no warnings. The environment audit also inspected generated constants. The package receipt is renewed on the train.",
+    "zh": "整合后的定向构建覆盖 21 个模块，无警告，具名声明的公理列表均为空。环境审计另查了自动生成的常量。全包回执由合入队列更新。"
+  },
+  "next_delta": {
+    "en": "Wanted. Least denominator, uniqueness of coefficients under independence, the sum-form equality case, changing denominators between generations, ratio-valued offspring counts and inexact Fisher response.",
+    "zh": "待求。最小分母、独立条件下系数的唯一性、和式界何时取等、逐代变化的分母、比值形式的后代数，以及非精确传递时的费舍尔响应。"
+  },
+  "correspondence": {
+    "en": "Wanted. Identify predictors on the measured members, the actual offspring counts and transmission. Exact transmission at a step is refuted by a parent–child discrepancy there.",
+    "zh": "待核实。在实测成员上辨认预测量、实际后代数及其传递。亲子在该步的读数有出入，即可否定精确传递。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NormalEquations.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "the-breeding-value",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the counted normal equations and the two-sided combination. Retain the everywhere predicate for the covering-list case.",
+        "zh": "沿用计数正规方程及两侧组合；成员表覆盖整个类型时仍用处处成立的谓词。"
+      }
+    },
+    {
+      "id": "additive-part-of-offspring-variance",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Characterize equality in the directional squared-covariance bound on member pairs.",
+        "zh": "在成员对上刻画沿协方差方向的平方界何时取等。"
+      }
+    },
+    {
+      "id": "meaningful-statements-by-scale-type",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use changes of unit and origin to test which predicates of a fitted amount survive recounting.",
+        "zh": "改变单位和原点，检验拟合量的哪些性质在换算后保持。"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NormalEquations.lean",
+      "role": "proof",
+      "sha256": "b4fb4bc074f7ec7a9b3b8e2b89c3ace121626adae43a13167fb6074e639fe4b8",
+      "declarations": [
+        "Becoming.NormalEquations.solvable_on",
+        "Becoming.NormalEquations.solvable_listed",
+        "Becoming.NormalEquations.Unbounded.no_everywhere_combination",
+        "Becoming.NormalEquations.unique",
+        "Becoming.NormalEquations.least_squares",
+        "Becoming.NormalEquations.normal_iff_least",
+        "Becoming.NormalEquations.balance",
+        "Becoming.NormalEquations.response_rises_spanned",
+        "Becoming.NormalEquations.covariance_sq_eq_iff"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CovariationUnits.lean",
+      "role": "proof",
+      "sha256": "58806325ca07de68872cdadde46044a28492f4b50da39dfe2c307ec27eab40de",
+      "declarations": [
+        "Becoming.CovariationUnits.recounted",
+        "Becoming.CovariationUnits.balance_recounted",
+        "Becoming.CovariationUnits.recount_agree"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NormalEquations.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.NormalEquations",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CovariationUnits.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.CovariationUnits",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "1 December 2026. Row EV29 took up the questions left by EV17–EV28. The lane underwent two independent reads and two folds before integration.",
+      "zh": "2026年12月1日，EV29 接续 EV17 至 EV28 留下的问题。本通道经两次独立审读和两轮修订后整合。"
+    }
+  ]
+}

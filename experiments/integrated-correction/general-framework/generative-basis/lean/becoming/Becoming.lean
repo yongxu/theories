@@ -454,6 +454,27 @@ import Becoming.UnifiedDrawdown
 import Becoming.SelectionHorizon
 import Becoming.WholeFlows
 import Becoming.WhatLasts
+import Becoming.MovingWholes
+import Becoming.JoinedInTime
+import Becoming.WholesLasting
+import Becoming.WholesLastingChecks
+import Becoming.FoundedWholes
+import Becoming.FoundedWholesEnding
+import Becoming.NeededParts
+import Becoming.FoundedWholesCases
+import Becoming.FoundedWholesLimits
+import Becoming.UnitsOfSelection
+import Becoming.GroupMixing
+import Becoming.GroupReturns
+import Becoming.NormalEquations
+import Becoming.CovariationUnits
+import Becoming.SampledGenerations
+import Becoming.SampledFixation
+import Becoming.LineageInflow
+import Becoming.LineageInflowCases
+import Becoming.SelectionPaceCarriers
+import Becoming.StepsAhead
+import Becoming.ReadingsSelected
 import Becoming.EvolutionaryDrawdown
 import Becoming.ScopeDynamics
 import Becoming.EndogenousOrder
@@ -1097,6 +1118,7 @@ tagged instance or application.
   the assortment the share of the spread among groups). Witnesses: two groups of two with one
   member holding back, the whole going either way; the same returns either way by how the groups
   are founded; assortment below one losing where assortment one would win.
+* `Becoming.GroupMixing` (L1): with exact inheritance, family relistings, at least `r` children per parent and each successor holding `d` times its source plus a common addition, among-group spread scales by `d²` while whole spread grows by at least `r²` (`among_mixed`, `spread_ge`), and a table with row and column sums `r` has an exact within-row deficit (`spread_drawn_balance`).
 * `Becoming.SelectionShift` (L2, through `Becoming.PositionTerms`): what the selection term proper does and does not decide, the
   counting layer of EL1 (no ethical predicate). A common shift of offspring numbers leaves
   concordance and discordance unchanged and enlarges the next generation by the shift for each
@@ -1114,6 +1136,9 @@ tagged instance or application.
   and one that ends (`SelectionShift.Horizon.eventually_zero_two_fates`); a term can be positive at
   every step but the last while the family ends
   (`SelectionShift.Shrinking.positive_then_empty`). A leaf.
+* `Becoming.GroupReturns` (L2): under equal sizes, a quadratic base and a linear rate in the group holding add two distinct terms to the selection test (`rises_iff_synergy`), while a common positive size scale gives a balance for inexact transmission with offspring pooled by parent group (`groups_step_sized`).
+* `Becoming.NormalEquations` (L2): for natural readings on finite member and predictor lists the normal equations have a spanned solution at a positive denominator (`solvable`), and two spanned solutions of all the equations agree in relative positions on the listed members after cross-scaling (`unique`), including for dependent predictors.
+* `Becoming.CovariationUnits` (L2): a common affine recounting of carried numerators multiplies paired covariation by the unit and own spread by its square (`covPair_moved`, `UnitsOfSelection.covPair_affine` on both slots), and using the same positive unit and origin throughout preserves exact transmission and mean comparisons (`recount_agree`, `recount_means`).
 * `Becoming.LineageRegions` (L2, through `Becoming.KeepingWidening`): generations of descent read
   on the map's regions, EL1's join (no ethical predicate). Descent within a kind is a lineage
   continuation (`LineageRegions.continuation`), the carrier the fine class and a kind the coarse
@@ -1180,9 +1205,21 @@ tagged instance or application.
   wherever a lineage founded higher leaves offspring beside a lower one with members. Witnesses:
   selection within the keeping group outweighed, and outweighing; mixed groups regrouped by
   descent falling back, and lineages keeping what ending selected.
+* `Becoming.UnitsOfSelection` (L1): with decidable label equality and distinct founding labels covering the first members, derived whole descent composes exactly when each child label has a unique parental label (`composes_iff_respects`), and equal parent sizes, a common positive brood ratio, net-balanced member transmission and within-parent selection balance give the verdict counting one per listed offspring-whole occurrence (`Composes.verdict_of_ratio`).
 * `Becoming.SelectionHorizon` (L2, through `Becoming.SelectionShift` and `Becoming.UnifiedDrawdown`): what a selection favours depends on the horizon and the system one is in: read with the share a strict lock leaves the others below every bound, read against it both kinds keep a share exactly when the reading gaps are bounded (`band_iff_bounded_gaps`); on the World the drawers' selected rise ends their condition by a computed bound, the whole then selecting against drawing where the holders' condition is their own and ending every group where it is shared (`selected_draw_ends`, `own_condition_at_horizon`, `shared_condition_at_horizon`).
+* `Becoming.LineageInflow` (L2): exact transmission of offspring number sums founder powers into the final size (`size_eq_founder_powers`), and a strict initial increase forces lowering before the stated deadline under balance, capped inflow and distinct final members at a positive standing floor (`growth_forces_lowering_within`).
+* `Becoming.LineageInflowCases` (L2): the unit-margin pool attains its stock deadline (`Pool.attains`), and changing the source reserve keeps pool stock, inflow and positive selection fixed while the joint balance fails at the next transfer after exhaustion (`Pool.selection_on_draining_source`).
+* `Becoming.ReadingsSelected` (L2): under exact multiplication, positive starts, positive competitor offspring and common injective enactment, if one reading follows the enforced verdict on the course, bounded competitor multipliers at departures make follower outgrowth equivalent to arbitrarily late competitor departures (`follower_outgrows_iff_departures_recur`).
 * `Becoming.WholeFlows` (L1, through `Becoming.Interdependence`): a flow summed along a grouping of formations into wholes, not netted (`Flow.wholes`, `Web.wholes`): over wholes listed without repeats holding the whole of every formation taking part, it balances exactly where the members' flow does (`Flow.wholes_balancesOn_iff`, from `total_regroup`), and a whole is fed by another exactly where some member of the first is fed by some member of the second (`Flow.wholes_fedBy_iff`); a whole can feed itself where no member does (`exchange_feeds_whole_itself`), and support does not pass (`support_does_not_pass`).
 * `Becoming.WhatLasts` (L2, through `Becoming.SelectionHorizon`): in a finite list closed under feeding whose members each take from a required, balanced condition for more steps than its starting stock, every member is fed from an internal loop (`lasting_composition_fed_from_a_loop`); where no member gives back to its consumed condition during its stretch, each is reached from a loop of at least two distinct members (`lasting_composition_plural_loop`, `distinct_feeding_loop_has_two_members`); where instead its members each consume a required, balanced condition at every step of one common stretch and no consumed condition falls by `w` across any `w` steps of it (as under a capacity `cap`, with `w = cap + 1`), and the list has a member, every window of `length · w` steps of the stretch holds a loop of feeding in time, feeding links at strictly increasing steps returning to a member (`lasting_composition_loops_in_time`, `loop_in_time_within`, `loop_in_time_within_capacity`); at two members the stretch cannot be one step shorter (`exchange_once_without_loop_in_time`); grouped into wholes listed so that each member's whole is listed and each listed whole holds a member, from the members' premises alone, every window of `wholes.length · w` steps of the stretch holds a loop of wholes in time (`wholes_loops_in_time`), loops of members are loops of their wholes and go up any tower of groupings (`LoopInTime.whole`, `WholeLoopInTime.up`), and a loop of wholes is one of members where no two share a whole (`WholeLoopInTime.lift`) but need not be where they do (`exchange_once_whole_loop`); where each member requires a condition throughout and something gives to it within every `w` steps, a closed list has feeders within every `w` steps with no balance, uptake or capacity entering (`predecessorsWithin_of_fed`), so at every window size some member goes unfed or every member is reached from loops in time (`unfed_or_renewed`), an unfed member that consumes a balanced condition running it down by at least `w` (`unfed_runs_down`); where members consume, some member's condition is drawn down across a window, or loops in time close (`drawn_down_or_renewed`, the weaker form of `unfed_or_renewed`), a certified drain being drawn down on its gated steps before its deadline (`DrawGate.DrainedBy.drawn_down`); the capacity bound is exact at every positive number of members (`rotation_without_loop_in_time`); a loop need keep no capacity (`loop_without_capacity`), while no net gain keeps the starting stock as one (`levels_kept_of_no_gain`, `loop_in_time_within_of_no_gain`); members of a nonempty list closed under feeding, all requiring one condition through a balanced stretch of positive uptake across which it falls by less than the stretch's length have a common feeder (`shared_need_common_feeder`), while two pairs meeting the capacity form's premises at capacity one have disjoint feeding closures and no common feeder (`two_pairs_last_apart`); over wholes listed without repeats holding every formation taking part, the summed flow of the wholes meets the members' premises where a member of each whole does, and closes loops in time, between distinct wholes where no formation of a whole gives to its representative's condition (`wholes_flow_loops_in_time`, `wholes_flow_plural_loops_in_time`), each loop of wholes being one of that flow (`WholeLoopInTime.flow`); a loop between two distinct wholes can be no loop of members (`two_wholes_loop_without_member_loop`); a closed list giving nothing to a condition loses a unit a step of it (`list_stock_bound`), and a member is fed across kinds where none of its kind gives to its condition (`members_fed_by_other_kinds`, `lasting_composition_kinds_loop`); on a balanced flow where only active formations give and activity needs support, from the start of a certified drain the ending stock plus the number of consecutive steps of positive uptake is at most the stock at the start of that stretch (`DrawGate.DrainedBy.stock_bound`).
+* `Becoming.MovingWholes` (L2): under windowed predecessors and a covering list of labels, every sufficiently late listed member is reached after a path repeats a label within the preceding list length times the window (`returns_to_label`), and a fixed classification whose classes stay together retains a member path (`member_line_in_time`).
+* `Becoming.JoinedInTime` (L2): on a list of at most `n + 1` entries, reach in every block of width `r` gives ordered reach within `n * r` (`ReachesWithin.inTime`), and ordered reach returns block reach at the same width (`ReachesInTime.within`), with both bounds attained.
+* `Becoming.WholesLasting` (L2): two consuming wholes sustain distinct-whole loops through complete turnover (`wholes_last_while_members_turn_over`), and for a fixed balanced flow with dependent members and decidable condition equality, `Flow.Balances.wholes_dependent_iff_no_slack` characterizes whole dependence under every admissible re-levelling.
+* `Becoming.WholesLastingChecks` (L2): for distinct wholes covering the participants, `premises` transfers member balance and consumption to the summed flow over a stretch, and `unfed_iff` identifies the zero-gift premise when positive givers on the condition are supported.
+* `Becoming.FoundedWholes` (L2): on a used, balanced family with resident deficit at every step and stock falling by less than the window length, total outside gifts exceed total outside withdrawals (`Flow.DependsAcross.net_import`), and on an inhabited closed roster of such parts feeding into every inhabited proper side characterizes living as one (`liveAsOne_iff_crossings`).
+* `Becoming.FoundedWholesEnding` (L2): with family balance, deficit whenever active and backward persistence of activity, stock bounds the ending time (`Flow.ends_after_stock`), and once the first label stays inactive, active giving and donor confinement to each successor and its predecessor give successive deadlines under the stated balance, deficit and persistence assumptions (`ends_along_chain`).
+* `Becoming.FoundedWholesCases` (L2): four separately renewing parts join by a ring of gifts crossing every inhabited proper side (`Founded.four_founders`), while identical singleton-whole flow fields can accompany different founding histories (`Founded.unseen`).
+* `Becoming.FoundedWholesLimits` (L2): one-way giving can receive zero back (`OneWay.unreturned`), a founding pair can lose stock throughout its later window (`Shrinking.founded_while_losing_stock`), and revival can invalidate the stock deadline (`Paused.quiet_needed`).
 * `Becoming.RootForms` (L1): rows stated on the grammar under named hypotheses. A root form's
   statement names only grammar terms and its own hypotheses, each a definition naming no model and
   no amount, and each shown needed by a countermodel over one point with its fit; a recovery at the
@@ -1227,6 +1264,8 @@ tagged instance or application.
   over its value at the top, the starting share where a = b and above it where b < a; the
   favoured kind is lost with weight at least b^i. Witnesses: one draw falling back with weight two
   of five; two members over one generation; two members fixing the favoured kind two of three.
+* `Becoming.SampledGenerations` (L1): in independent count-dependent draws of fixed size with a positive common whole, for a binary reading with absorbing zero, a uniform positive chance of moving from reading one to zero gives geometric decay of the surviving share (`vanishes_of_escape`), while positive floors on both draw shares give a mixed-share floor at each positive horizon for size at least two (`varied_stays`).
+* `Becoming.SampledFixation` (L1): with positive whole and fitnesses, ordinary and powered Moran ratios bound finite-horizon fixation with a correction on the lower side (`fixation`, `fixation_le`, `fixation_power_le`, `fixation_power_ge`), and the two-member fixing weight from one of each is explicit (`two_member_fixation_exact`).
 * `Becoming.Space` (L1): the whole and its parts, one structure for Ren's proposal (an AI
   reading). The space is every world, a world being relata read with one kind, their flow
   and their web. The laws stated with no premise hold of every world; in a finite world
@@ -1498,6 +1537,7 @@ tagged instance or application.
   natural statement, a pace bounded by what flows into the whole, fails
   (`Displacement.natural_fails`). A leaf: it joins `Becoming.Reproduction` and `Becoming.Entropy`,
   neither of which imports the other, and nothing below needs it (board item UE5).
+* `Becoming.SelectionPaceCarriers` (L1): under exact transmission and the stated balance and standing bounds the factor and power caps on a carried amount require the resource premises only for positive carriers (`total_within_factor_of_carriers`, `total_within_power_of_carriers`), and a bounded amount, carrier-lineage balance and standing bounds give a resource cap summed over its positive layers (`total_within_layers`).
 * `Becoming.Units` (L1): the laws of one step at a finer unit, the test of the commitment
   to whole units. Arising needing an active giver holds at every resolution with no condition
   on the split; the law of one exchange holds with change read in the unit (read in raw counts
@@ -2999,6 +3039,7 @@ tagged instance or application.
   `g.other * c * x.other` on keeps the lock (`deadline`, by `bernoulli_powers`). A leaf: the join of
   `ClosedCapture`'s timing with `DrawnShaping`'s critical mass, which nothing below needs (board item
   MA4b).
+* `Becoming.StepsAhead` (L1): for two positive counts multiplying exactly with `0 < v ≤ u`, bounded `v` at strict steps makes outgrowth equivalent to arbitrarily late strict steps (`outgrows_iff_ahead_without_end`), while bounded `u` there and exact marking characterize a kept share by a bounded mark count (`keepsShare_iff_ahead_bounded`).
 * `Becoming.PoolFromCourse` (L1, through `Becoming.ClosedCapture` and `Becoming.RuleShaping`): the
   pool from the course (route (b)'s piece K2, a loop of the meta-attractor's shape as a dynamic). The rule is read through
   a pool whose readers of what lies beyond the share stand only where the course leaves them
@@ -3393,6 +3434,7 @@ tagged instance or application.
   only what gives by then (`Flow.gives_of_withinFeedingUpTo`), while the closure read across every step
   can run past the end of what it carries (`Overlapping.closure_overreaches`). The readings are the AI's
   (D59, D60, D64).
+* `Becoming.NeededParts` (L2): for distinct condition and feeder lists, a named family condition, decided identities and activity, an outside consumer active throughout, a window longer than opening stock and caps on eligible gifts, a class is necessary exactly when masking it leaves capacity below demand at some step (`needs_part_iff_capacity_short`).
 * `Becoming.Relevance` (L2): the uses of living significance under the continuation condition. Read from significance,
   positive relevance is realized living content whose continuation has significance;
   under the continuation condition living significance holds on every frame for every reading of `living`, this relevance

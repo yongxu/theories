@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "id": "wholes-as-units-of-selection",
+  "title": {
+    "en": "When an offspring-whole list determines the change in member mean",
+    "zh": "何时可由子代整体名单判定成员均值的变化"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T22:17:50+00:00",
+  "statement": {
+    "en": "At a composed step with equal parent sizes, a common positive brood ratio, balanced member transmission and net within-parent selection balance, count offspring-whole list entries. The member mean rises iff their concordance with parent totals exceeds discordance, and balances iff the terms agree.",
+    "zh": "对相容世系的一步，若亲代等大，各窝成员数与子代整体名单项数满足同一正比例，成员传递平衡且亲代内选择合计平衡，则按名单逐项计数，与亲代总量的一致项超过不一致项时且仅在此时成员均值上升，两项相等恰对应均值持平。"
+  },
+  "laws": [
+    {
+      "en": "List each distinct child label once per parental whole. With decidable label equality and a distinct founding list covering all first members' labels, the resulting whole generations compose member descent iff at each birth children sharing a label have parents sharing a label. A merged child label can violate the criterion.",
+      "zh": "每个亲代整体把后代中每种标签只列一次。若标签相等可判定，初始名单不重复且覆盖首代所有成员标签，则逐代所得整体世系与成员世系相容，恰在每代同标签子代的亲代也同标签时。合并后的子代标签可以违反此条件。",
+      "declarations": [
+        "Becoming.UnitsOfSelection.composes_iff_respects",
+        "Becoming.UnitsOfSelection.Merging.not_composed",
+        "Becoming.UnitsOfSelection.wholesIn_distinct"
+      ]
+    },
+    {
+      "en": "At a composed step take equal parent sizes and a common positive ratio of member offspring to entries in each brood’s offspring-whole list. Count one per listed occurrence. If member transmission gains equal losses and summed within-parent concordance equals discordance, concordance of those counts with parent totals exceeds discordance iff the member mean rises. Equality holds iff it balances.",
+      "zh": "在相容世系的一步中，亲代等大，各窝子代成员数与子代整体名单项数满足同一正比例。名单中每一项计一次。若成员传递增减相等，且亲代内的一致项与不一致项加总后相等，则该计数与亲代总量的一致项大于不一致项恰对应成员均值上升，两项相等恰对应均值持平。",
+      "declarations": [
+        "Becoming.UnitsOfSelection.Composes.verdict_of_ratio"
+      ]
+    },
+    {
+      "en": "When each brood relists all offspring of its parent’s members, pooled transmission includes member transmission and within-parent selection at arbitrary parent sizes. Two listings of the same six offspring reverse the whole term. The member mean rises on both. The second has brood means four and one, ruling out a common integer brood size.",
+      "zh": "每窝把该亲代整体成员的后代重新列全时，不论亲代大小，汇总后的传递平衡式都含成员传递与亲代内选择。对同一批六个子代，两种整体名单的整体选择项方向相反，成员均值在两种名单下都上升。第二种名单的两窝平均大小为四和一，不存在共同的整数窝均值。",
+      "declarations": [
+        "Becoming.UnitsOfSelection.whole_transmission",
+        "Becoming.UnitsOfSelection.TwoListings.either",
+        "Becoming.UnitsOfSelection.TwoListings.no_size"
+      ]
+    },
+    {
+      "en": "If the founding groups concatenate to the first member cohort, retaining only nonempty lineage successors gives a composition. A lineage's offspring-whole count is then one exactly when it leaves members, and otherwise zero. In a different composition allowing an empty successor, a zero brood ratio admits balanced members with a positive whole term.",
+      "zh": "若各创始组拼接后恰为首代成员表，只保留非空的后继世系即可得到组合世系。世系留下成员时其子代整体数为一，否则为零。若另准许空的后继整体，窝比例为零时可以出现成员均值持平而整体选择为正。",
+      "declarations": [
+        "Becoming.UnitsOfSelection.livingLineages_composes",
+        "Becoming.UnitsOfSelection.livingLineages_weight",
+        "Becoming.UnitsOfSelection.EmptySuccessor.zero_size",
+        "Becoming.UnitsOfSelection.EmptySuccessor.composes"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "For every parental brood, d times the sum of member counts over its offspring-whole list equals n times the number of entries, with the same d,n>0 for every parent. Parent amounts are member totals. Rise and balance compare totals and sizes by cross-products.",
+      "zh": "每窝按子代整体名单逐项加总成员数，再乘 d，等于名单项数乘 n；全体亲代用同一对 d,n>0。亲代整体的读数为成员总量，均值上升与持平以总量和规模的交叉乘积比较。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Reading. Common transport can motivate a listing in an example. Inferring an inherited unit requires a succession rule and evidence of what the organization passes on.",
+      "zh": "解读。一次共同运输可以提示怎样分组。要认定遗传单位，还须说明后继如何形成，以及组织实际传下了什么。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The integrated focused build covered 21 modules. The named declarations had empty axiom lists and the build produced no warnings. The environment audit also inspected generated constants. The package receipt is renewed on the train.",
+    "zh": "整合后的定向构建覆盖 21 个模块，无警告，具名声明的公理列表均为空。环境审计另查了自动生成的常量。全包回执由合入队列更新。"
+  },
+  "next_delta": {
+    "en": "Wanted. Unequal parent sizes for the once-counted verdict, multiparent mergers, whole generations spanning member generations, and a descended course linking founding to inherited organization.",
+    "zh": "待求。亲代整体大小不等时的逐整体计数判据，多亲合并、跨越多个成员世代的整体世代，以及把整体形成与组织遗传连在一起的世系。"
+  },
+  "correspondence": {
+    "en": "Wanted. Identify distinct offspring wholes and their parentage independently of their members' amounts. A child label shared by offspring from different parental labels refutes this derived composition.",
+    "zh": "待核实。独立于成员读数辨认各个子代整体及其亲代。若来自不同亲代标签的子代共用一个标签，即推翻这一组合世系的认定。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnitsOfSelection.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "selection-within-and-among-groups",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the division of the counted selection term within and among the listed groups.",
+        "zh": "沿用在列各组的组内与组间选择项分解。"
+      }
+    },
+    {
+      "id": "groups-formed-by-descent",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the member descendants of each founding group to form its lineage.",
+        "zh": "用各创始组成员的后代构成相应世系。"
+      }
+    },
+    {
+      "id": "selection-among-groups-by-ending",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use ending of the lower-amount groups to eliminate discordant pairs.",
+        "zh": "利用低读数组的终止消去不一致的成员对。"
+      }
+    },
+    {
+      "id": "confined-rise-within-a-whole",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Apply the confined-lineage ending hypotheses to childlessness of the derived whole.",
+        "zh": "用受限世系的终止前提说明所得整体何时不留后代。"
+      }
+    },
+    {
+      "id": "wholes-summed-into-a-flow-of-their-own",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "UnitsOfSelection.wholesAlong_members identifies a listed whole’s take and gift as the sums over its present members.",
+        "zh": "UnitsOfSelection.wholesAlong_members 将在列整体的汲取与给予分别写成其在场成员的对应总和。"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnitsOfSelection.lean",
+      "role": "proof",
+      "sha256": "3f4747711d07516013392e48330a6939b9cdfbdd6e486d5eefd6f47ffb7ba6d0",
+      "declarations": [
+        "Becoming.UnitsOfSelection.composes_iff_respects",
+        "Becoming.UnitsOfSelection.Merging.not_composed",
+        "Becoming.UnitsOfSelection.Composes.verdict_of_ratio",
+        "Becoming.UnitsOfSelection.whole_transmission",
+        "Becoming.UnitsOfSelection.TwoListings.either",
+        "Becoming.UnitsOfSelection.livingLineages_composes",
+        "Becoming.UnitsOfSelection.livingLineages_weight",
+        "Becoming.UnitsOfSelection.EmptySuccessor.zero_size",
+        "Becoming.UnitsOfSelection.wholesIn_distinct",
+        "Becoming.UnitsOfSelection.TwoListings.no_size",
+        "Becoming.UnitsOfSelection.EmptySuccessor.composes",
+        "Becoming.UnitsOfSelection.wholesAlong_members"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnitsOfSelection.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.UnitsOfSelection",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "1 December 2026. Row EV29 took up the questions left by EV17–EV28. The lane underwent two independent reads and two folds before integration.",
+      "zh": "2026年12月1日，EV29 接续 EV17 至 EV28 留下的问题。本通道经两次独立审读和两轮修订后整合。"
+    }
+  ]
+}

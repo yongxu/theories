@@ -1,0 +1,177 @@
+{
+  "schema_version": 2,
+  "id": "group-selection-under-synergy-mixing-and-inexact-transmission",
+  "title": {
+    "en": "Group selection under mixing, synergy and inexact transmission",
+    "zh": "混合、协同及传递有偏差时的群组选择"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T22:17:50+00:00",
+  "statement": {
+    "en": "When destination holdings are drawn through a count table with equal row and column sums r, their spread plus the number of destinations times the summed within-row spread equals r² times the source spread.",
+    "zh": "若各目的组的持有总量按计数表从原组抽取，表中每行、每列之和均为 r，则目的组总量的离散加上目的组数乘各行内部离散之和，恰等于原组总量离散的 r² 倍。"
+  },
+  "laws": [
+    {
+      "en": "For a count table whose row and column sums all equal r, take each destination's holding to be the row-weighted source holdings. The deficit from r² times source spread is exactly the number of destinations times their summed within-row spread. It is positive iff some row draws unequal holdings.",
+      "zh": "行和与列和均为 r，各目的组的持有量取该行对来源持有量的加权和，则与来源离散的 r² 倍之差，恰是目的组数乘各行内部离散之和。差为正，恰在某行抽到了不同持有量时。",
+      "declarations": [
+        "Becoming.GroupMixing.spread_drawn_balance",
+        "Becoming.GroupMixing.spread_drawn_lt_iff"
+      ]
+    },
+    {
+      "en": "Parent and successor group lists cover both cohorts up to permutation, one successor per source occurrence. Inherit amounts exactly, give every parent at least r offspring, and let each successor hold d times its source total plus a common addition. Among-total spread scales by d² and whole spread grows by at least r². With the stretch and endpoint hypotheses below, the endpoint mean cannot rise at its next birth.",
+      "zh": "两代分组各自列全成员，允许重排，每个原组位置对应一个后继组。若精确传递，每个亲代至少有 r 个后代，后继组总量等于原组总量的 d 倍加同一常数，则组间总量的离散乘 d²，全体离散至少乘 r²。若整段如此且满足下述末代条件，末代到下一代的均值不能上升。",
+      "declarations": [
+        "Becoming.GroupMixing.Mixing.not_raises",
+        "Becoming.GroupMixing.among_mixed",
+        "Becoming.GroupMixing.spread_ge",
+        "Becoming.GroupMixing.Mixing.share"
+      ]
+    },
+    {
+      "en": "With equal group sizes, a shared base quadratic in group holding and a private rate linear in it, the additive selection inequality gains terms for holding-weighted within-group spread and concordance of squared holdings with holdings. Either can reverse selection at the same whole and among-group spreads.",
+      "zh": "各组等大，公共基础回报是组总量的二次式，个人回报率为其一次式时，选择判据在加性项之外还含两项：以组总量加权的组内离散，以及总量平方与总量的一致项。即使全体及组间离散相同，两项中任一项都可使选择方向翻转。",
+      "declarations": [
+        "Becoming.GroupReturns.rises_iff_synergy",
+        "Becoming.GroupReturns.Threshold.either_verdict",
+        "Becoming.GroupReturns.ThirdMoment.either_verdict"
+      ]
+    },
+    {
+      "en": "Pool the offspring of each parent group and choose c(g) with size(g)·c(g)=n. The pooled balance includes scaled group means, once per parent member, and both transmission excesses under arbitrary offspring amounts. For a listing concatenating to the parents and n>0 it gives the strict mean test. In two pairs positive among-group selection accompanies a fall in mean from 1/2 to 1/3.",
+      "zh": "按亲代组汇集后代，取 size(g)·c(g)=n。即使子代读数任意，平衡式也把每位成员各计一次的缩放组均值与传递的增减两项联系起来。若各组拼接为亲代表且 n>0，可据此判定均值是否严格上升。在两对成员的实例中，组间选择为正，均值仍由 1/2 降至 1/3。",
+      "declarations": [
+        "Becoming.GroupReturns.groups_step_sized",
+        "Becoming.GroupReturns.raises_iff_groups_sized",
+        "Becoming.GroupReturns.Leaky.leaky"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "For the late obstruction use the prescribed affine mixing on the whole stretch, equal initial group sizes, d<r, T>0 and d²Q≤T. At T the groups have common size m, with m·q≤Q. Actual offspring counts w satisfy w+K·a=B+s·a+q·(group holding), s<K, and transmission to T+1 is exact.",
+      "zh": "晚期不能上升的结论要求全程按上述仿射规则混合，起初各组等大，d<r，T>0 且 d²Q≤T。末代各组同为 m 人且 m·q≤Q；实际后代数 w 满足 w+K·a=B+s·a+q·组总量，s<K，且到下一代精确传递。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "Reading. The ratio of group-total spread to whole spread is an assortment share for equal-sized groups and positive whole spread. The mixed successor listing and the offspring pooled by parent group are different observations.",
+      "zh": "解读。组大小相同且全体离散为正时，组总量的离散与全体离散之比可读作同类聚集的份额。混合后的分组与按亲代组汇集的后代是两种观测。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [],
+  "standard_boundaries": [
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "The integrated focused build covered 21 modules. The named declarations had empty axiom lists and the build produced no warnings. The environment audit also inspected generated constants. The package receipt is renewed on the train.",
+    "zh": "整合后的定向构建覆盖 21 个模块，无警告，具名声明的公理列表均为空。环境审计另查了自动生成的常量。全包回执由合入队列更新。"
+  },
+  "next_delta": {
+    "en": "Wanted. Size-weighted assortment when group sizes diverge, partial listings and synergy from other members alone at general amounts.",
+    "zh": "待求。组大小逐代分化时按大小加权的聚集程度，只观察部分成员的情形，以及在一般读数下仅由其他成员产生的协同。"
+  },
+  "correspondence": {
+    "en": "Wanted. Observe which groups contain each parent and child, their contributions and their actual offspring counts. Missing members or a failure of the fitted returns defeats that application.",
+    "zh": "待核实。记录亲子各自所属的组、贡献及实际后代数。遗漏成员或实际回报偏离指定式子，都足以使该应用失效。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GroupMixing.lean",
+  "aliases": [],
+  "dependencies": [
+    {
+      "id": "selection-with-returns-to-groupmates",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "The equal-size additive rule is the zero-synergy case.",
+        "zh": "令协同系数为零，即得等大组的加性判据。"
+      }
+    },
+    {
+      "id": "selection-within-and-among-groups",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the division of the counted selection term within and among the listed groups.",
+        "zh": "沿用在列各组的组内与组间选择项分解。"
+      }
+    },
+    {
+      "id": "selection-within-and-among-groups-of-any-sizes",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Scale group means by a common multiple of sizes in the pooled transmission law.",
+        "zh": "在汇总传递的平衡式中，以组大小的公倍数统一换算组均值。"
+      }
+    },
+    {
+      "id": "groups-formed-by-descent",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Use the member descendants of each founding group to form its lineage.",
+        "zh": "用各创始组成员的后代构成相应世系。"
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GroupMixing.lean",
+      "role": "proof",
+      "sha256": "bb3a6f7ce850c0fc1d448bebd14188c39429e7dbf8f6a5596f5f8ba8bd38a98d",
+      "declarations": [
+        "Becoming.GroupMixing.spread_drawn_balance",
+        "Becoming.GroupMixing.spread_drawn_lt_iff",
+        "Becoming.GroupMixing.Mixing.not_raises",
+        "Becoming.GroupMixing.among_mixed",
+        "Becoming.GroupMixing.spread_ge",
+        "Becoming.GroupMixing.Mixing.share"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GroupReturns.lean",
+      "role": "proof",
+      "sha256": "acb425d5c610eb8ed146838259ed0d71ba07aefafe4563c051d7a80c919d161f",
+      "declarations": [
+        "Becoming.GroupReturns.rises_iff_synergy",
+        "Becoming.GroupReturns.Threshold.either_verdict",
+        "Becoming.GroupReturns.ThirdMoment.either_verdict",
+        "Becoming.GroupReturns.groups_step_sized",
+        "Becoming.GroupReturns.raises_iff_groups_sized",
+        "Becoming.GroupReturns.Leaky.leaky"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GroupMixing.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GroupMixing",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GroupReturns.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GroupReturns",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "1 December 2026. Row EV29 took up the questions left by EV17–EV28. The lane underwent two independent reads and two folds before integration.",
+      "zh": "2026年12月1日，EV29 接续 EV17 至 EV28 留下的问题。本通道经两次独立审读和两轮修订后整合。"
+    }
+  ]
+}
