@@ -68,6 +68,6 @@ The integrated OpenConcern proof has 36 checked dependency pairs with module own
 
 Claude Opus independently read the mathematical changes. It found no blocking error in the Lean statements and identified a missing initial condition in the method chapter. The corrected passage now requires an initial population share in [0,1] for the assortment-drift claim. The kernel edition identifies the W3 counterfactual harm mark, the measured reserve bound and the independent Bell and plant witnesses. [Method](../theories/becoming/chapters/08-METHOD.md) · [Kernel](../theories/becoming/KERNEL.md)
 
-The closing read-only Opus review at `6917fd217` reported zero P0 and P1 findings. Its inflow wording correction is reflected in the [result record](../theories/becoming/results/records/concern-emergence-and-open-ontology-phases.json).
+The closing read-only Opus review at `6917fd217` reported zero P0 and P1 findings. Its inflow wording correction is reflected in the [result record](../theories/becoming/results/records/open-concern.json).
 
 All 26 periphery packages passed on current sources. All 14 promoted suites passed under optimized Python. ConeHandoff initially expected a literal placeholder to reach the kernel after source scanning. Its corrected fixture checks the scanner rejection and the kernel axiom report separately. K1–K7 recorded zero findings, with 59 of 59 extension declarations covered. [Promoted suite list](FOUNDATION-FREEZE-v1.json) · [Completion](../theories/becoming/results/completion/COMPLETION.md)

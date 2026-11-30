@@ -48361,7 +48361,7 @@
     ]
   },
   {
-    "id": "universal-process-kernel-and-periodic-table",
+    "id": "universal-process-kernel-and-classicality-separations",
     "name": {
       "en": "Two-tier universal process kernel, 4-tier periodic table, and Rule-2-bounded cross-language map"
     },
@@ -48370,7 +48370,7 @@
       "en": "AI-written entry from verified record (Tier 0a Becoming.Frame 0-axiom Init-only + Tier 0b Mathlib Tier B #20 UniversalKernel). Proves non-expansive DPI, contractive-tube viability certificates, L3 commutant-drain viability splits calling Becoming.Frame downward, downward L2 TV-DPI from quantum trace-distance DPI, standalone MetaethicalFirewallWitness via MasterSpine, and four separated Tier +1 classicality predicates."
     },
     "records": [
-      "universal-process-kernel-and-periodic-table"
+      "universal-process-kernel-and-classicality-separations"
     ],
     "declarations": [
       "Becoming.agree_refutes_factorizing_cert",
@@ -48392,11 +48392,11 @@
     "base": "periphery",
     "hypotheses": [
       {
-        "record": "universal-process-kernel-and-periodic-table",
+        "record": "universal-process-kernel-and-classicality-separations",
         "index": 1
       },
       {
-        "record": "universal-process-kernel-and-periodic-table",
+        "record": "universal-process-kernel-and-classicality-separations",
         "index": 2
       }
     ],
@@ -48412,9 +48412,9 @@
         },
         "strength": "exact",
         "records": [
-          "universal-process-kernel-and-periodic-table"
+          "universal-process-kernel-and-classicality-separations"
         ],
-        "source": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#laws--规律"
+        "source": "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#laws--规律"
       },
       {
         "to": "observational-fidelity-and-multi-regime-error",
@@ -48424,9 +48424,9 @@
         },
         "strength": "exact",
         "records": [
-          "universal-process-kernel-and-periodic-table"
+          "universal-process-kernel-and-classicality-separations"
         ],
-        "source": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#laws--规律"
+        "source": "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#laws--规律"
       },
       {
         "to": "six-seam-alignment-loop",
@@ -48436,9 +48436,9 @@
         },
         "strength": "exact",
         "records": [
-          "universal-process-kernel-and-periodic-table"
+          "universal-process-kernel-and-classicality-separations"
         ],
-        "source": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#laws--规律"
+        "source": "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#laws--规律"
       }
     ],
     "transitions": [],
@@ -48446,7 +48446,7 @@
     "open": [
       {
         "en": "Independent cold read of CANONICAL-MAP.md, Periodic Table, and 5-domain Rule-2 map; quantitative lifts under any concrete empirical crack remain open.",
-        "source": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#does-not-show--未表明"
+        "source": "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#does-not-show--未表明"
       }
     ],
     "valence": "none asserted",
@@ -48454,7 +48454,7 @@
       "en": "Two-tier cross-substrate kernel unification across Tier 0a (0-axiom Init-only Becoming.Frame) and Tier 0b (Mathlib UniversalKernel) plus 4-tier Periodic Table."
     },
     "sources": [
-      "theories/becoming/results/records/universal-process-kernel-and-periodic-table.md#laws--规律"
+      "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md#laws--规律"
     ],
     "standing_without_record": null,
     "premises": [
@@ -48685,7 +48685,7 @@
     ]
   },
   {
-    "id": "material-cognitive-flow-and-metacognition",
+    "id": "reserve-coupled-reading",
     "name": {
       "en": "Material-cognitive flow, inhibitory steering, and meta-cognition across L1, L2, and L3"
     },
@@ -48694,7 +48694,7 @@
       "en": "Closes the full material-cognitive cycle (groove -> calibrated hold -> concept birth -> offline imagination vs. delusion & macro-option synthesis -> tripwire-guarded skill compilation) and 2-peer to N-agent network co-regulation across L1, L2, and L3: separates metabolic exhaustion from attentional pinwheel bottlenecks via graded interoceptive triage; proves aligned peer blind spots and undifferentiated majority count-pooling lock onto habit even when wisdom exists on every domain, whereas domain-scoped multi-hop co-regulation propagates uncaptured sensitivity into autonomous freedom within network diameter-headroom bounds; proves bounded-error offline world-model transfer vs. self-consistent hallucination and macro-option synthesis rescuing perfect-observation primitive deadlocks; amortizes slow deliberation into fast compiled skill while preventing post-shift ossification; and synthesizes 1-step, k-step delayed-trajectory, and XOR concepts inside L2 FEP/plasticity/horizon bounds and L3 Luders introspection."
     },
     "records": [
-      "material-cognitive-flow-and-metacognition"
+      "reserve-coupled-reading"
     ],
     "declarations": [
       "GenerativeViability.concurrent_thoughts_metabolic_overload_breaches",
@@ -48741,11 +48741,11 @@
     "base": "any type",
     "hypotheses": [
       {
-        "record": "material-cognitive-flow-and-metacognition",
+        "record": "reserve-coupled-reading",
         "index": 1
       },
       {
-        "record": "material-cognitive-flow-and-metacognition",
+        "record": "reserve-coupled-reading",
         "index": 2
       }
     ],
@@ -48766,7 +48766,7 @@
       "en": "Zero-axiom L1 ReserveCoupledReading + Mathlib L2/L3 ReserveCoupledReadingBridges inside Tier B #21 GenerativeViability."
     },
     "sources": [
-      "theories/becoming/chapters/03-KNOWING.md#r-material-cognitive-flow-and-metacognition"
+      "theories/becoming/chapters/03-KNOWING.md#r-reserve-coupled-reading"
     ],
     "standing_without_record": null,
     "premises": [
@@ -49041,7 +49041,7 @@
       "en": "Layers unindexed entity carriers, concern circles, per-entity floors/reserves, and harm predicates onto OpenOntology stages via contravariant ConcernPullback (anti-aliasing embed_inj, monotone concern, conservative non-inflation entity_reserve_le, harm_pullback) and OpenConcernChain (paired with the constructive Rule-2 diagonal sensor-grounding boundary), proves universal non-sealing, finite-circle tower escape, infinite diagonal live-context escape, and ScopeLadder escalation (1 -> 2 -> 4 -> 5); derives harm-aware Moore refinement (harmBehavRefineEq) separating 3-block w3HarmEq from 2-block dynamics-only eqLeft with exact minority-erasure wall vs eternal protection and all-15-partition uniqueness on dom4; establishes L2 assortment/bistable/discount phase thresholds and exact 1/8 leakage sharpness for paramLeakyHarmKernel (0 project-L3 imports); proves native L3 QuantumConcernStage commutant-hidden harm healing, non-commuting Z-monitoring harm, and Bell relational irreducibility; and separates the mutually coupled zero-free-side-parameter L1 <-> L2 <-> L3 NonConstantCondensesAcrossThreeLayers from the companion ConcernPhaseRegimeCells under universal 4-dimension evaluative independence."
     },
     "records": [
-      "concern-emergence-and-open-ontology-phases"
+      "open-concern"
     ],
     "declarations": [
       "OpenConcern.concernHandoff_preserves_concern_obligations",
@@ -49071,11 +49071,11 @@
     "base": "any type",
     "hypotheses": [
       {
-        "record": "concern-emergence-and-open-ontology-phases",
+        "record": "open-concern",
         "index": 1
       },
       {
-        "record": "concern-emergence-and-open-ontology-phases",
+        "record": "open-concern",
         "index": 2
       }
     ],

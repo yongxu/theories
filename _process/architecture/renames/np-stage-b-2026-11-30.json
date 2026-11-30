@@ -1,0 +1,139 @@
+{
+ "batch": "np-stage-b-2026-11-30",
+ "date": "2026-11-30",
+ "renames": [
+  {
+   "old": "concern-emergence-and-open-ontology-phases",
+   "new": "open-concern",
+   "reason": "Ren 30 Nov: names at the best for the whole (row NP stage B)"
+  },
+  {
+   "old": "material-cognitive-flow-and-metacognition",
+   "new": "reserve-coupled-reading",
+   "reason": "Ren 30 Nov: names at the best for the whole (row NP stage B)"
+  },
+  {
+   "old": "universal-process-kernel-and-periodic-table",
+   "new": "universal-process-kernel-and-classicality-separations",
+   "reason": "Ren 30 Nov: names at the best for the whole (row NP stage B)"
+  }
+ ],
+ "files": [
+  {
+   "path": "_process/BECOMING-WORKBOARD.md",
+   "sha256_before": "42c645ce2e2f603318256d969c646d8642f5d6144cb7ec8108c24e80839d9b7b",
+   "sha256_after": "dfb99dc5a68e62a6d3c7d05690e31ece24d82cee7e4632eb643826d994068a38"
+  },
+  {
+   "path": "_process/FRONTIER-PLAN.md",
+   "sha256_before": "9cdfbe9ecb234de93b1d6dbcca7b1873cb90c5f0fb75f6ec7dc90bf584f7421b",
+   "sha256_after": "b035504cbfaf467b2e389f7ce67b885e6be567d240323f474491a40e1c3498cc"
+  },
+  {
+   "path": "_process/LEAN-ELEGANT-L2-RESULT.md",
+   "sha256_before": "45254b9b4ea5bc9b64eb95b9bd133d70909b44291ea31848d9c7829a273cca14",
+   "sha256_after": "448744fe11a3c96702c58e8b65d6bc1fd12da16a168a3bdb8b24bf5e681d7d11"
+  },
+  {
+   "path": "_process/reviews/2026-11-29/full-review/FINDINGS-BY-LANE.md",
+   "sha256_before": "b224146fa71def4cc14de888c6c6da9ddb03f75eee32dc40379d86f94d94763e",
+   "sha256_after": "3563d281b503788640f25ac5b9e25198c9d799726490c6c085e2b2ec0766ee32"
+  },
+  {
+   "path": "theories/becoming/ALIGNMENT-FOUNDATION.md",
+   "sha256_before": "8bd6eac7b800170814f116b48e810b8bb1dec209848466b1d7d30a990a69e28e",
+   "sha256_after": "6400f05d32accbd85f281f91f69d310ecc8b5feb400d885f32d2e2ab22b29e7c"
+  },
+  {
+   "path": "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+   "sha256_before": "bc54dc655141da7e343836d9420e16b7ec1e9db302de754ed595ae04146e94dd",
+   "sha256_after": "50e9759369199a01fdc35c521ea65ae39efb131701ca1f4f88710997d179491e"
+  },
+  {
+   "path": "theories/becoming/CANONICAL-MAP.md",
+   "sha256_before": "a326eb85ea6acc26df3b3b455f701dd454f41a1e516f5b086f9134293a4339fa",
+   "sha256_after": "90509b676bcec57f1c9e9468226d3221eb2fdb739989b0072a4feb617d22ebf2"
+  },
+  {
+   "path": "theories/becoming/CANONICAL-MAP.zh.md",
+   "sha256_before": "a43f9084a86bfdadc959614d037117bd6bf9c4f6cfe1725b8ede2a273df8354a",
+   "sha256_after": "e8b2879a8c00d96c1a78d4d8ac342e3137db294f8906aa1ce853671eaaaee524"
+  },
+  {
+   "path": "theories/becoming/ONE-PAGE.md",
+   "sha256_before": "b4b376f6c464628f40a2402531f0035e9bccebf186b47dca89a6bd79fb69e168",
+   "sha256_after": "a0d01e1f67c7aa699e8fc817a9bf040917fb7b272f8a2abe0066560e0d31f65e"
+  },
+  {
+   "path": "theories/becoming/ONE-PAGE.zh.md",
+   "sha256_before": "70e0fd3745e0479014bd324d7866a931cf736c042b51ccd62f7ae0973df4f9d8",
+   "sha256_after": "e22dfd153b51f3cadb99fe9e3fad9a7775029e1ac4d02d11a79344a447748d18"
+  },
+  {
+   "path": "theories/becoming/chapters/03-KNOWING.md",
+   "sha256_before": "c2f28180cfcdc447b9cf8f020eb079df5108c85ccc11678f8ea9c3d835c229ed",
+   "sha256_after": "f90cb0fa3fc35a0397d62c77d83e0074770be7abe2a1530724678a744b6c77d5"
+  },
+  {
+   "path": "theories/becoming/chapters/06-CLASSICAL-TEXTS.md",
+   "sha256_before": "a8812fd3709f5edff16eaffdb281d1371ba39b7daea094aaddd83a56964853f7",
+   "sha256_after": "e47086ec45790fc6c36860c947e9c8a10f220d08b1c27db2263ad6ca0a5f1926"
+  },
+  {
+   "path": "theories/becoming/results/atlas/entries/dynamics.json",
+   "sha256_before": "68648f405b52a48351b02acc34e37f7e44d1471fdabac9ec7b9cc57563330e95",
+   "sha256_after": "4239ad1bacc520b364b2a32a3b63b0020fbf0cdf5033b4cd8c409f2b5ab77e7a"
+  },
+  {
+   "path": "theories/becoming/results/atlas/entries/premises.json",
+   "sha256_before": "7c2a2cd0789164193c7bde9d47ff9edf1257c2c15083427768888d8db6a1d91e",
+   "sha256_after": "89a2b551aeded6355548ca2e6b021e4a26c1d25a1f1378691f2046a54c15e92f"
+  },
+  {
+   "path": "theories/becoming/results/data/daoli-rosetta.json",
+   "sha256_before": "d1f340db1675ac5421eb2c6a5ab015465ab350efe348526c1b99addd307aaef6",
+   "sha256_after": "537c0c7376db0da1851b3d062da103eeb5a656e3214b56111d74f8b3189eaa04"
+  },
+  {
+   "path": "theories/becoming/results/data/regions.json",
+   "sha256_before": "72df23aa4ba2d84b77dc4f5877519321ba84753d23d30cc64d7e5730942131a5",
+   "sha256_after": "32c54cfb98e370b5b8542acbf914ce6b6e7b3875d9dfec31d8628a6ae073cbe0"
+  },
+  {
+   "path": "theories/becoming/results/data/shared-laws.json",
+   "sha256_before": "4a957a48651a38d5ef8acfaaf51ff8b449b4fcf55541acbe69ebf2ae1caa1c83",
+   "sha256_after": "73128e844c7728e180bfe0af4b50f073aff9bd053c1fc3df6284b66a1b40f51d"
+  },
+  {
+   "path": "theories/becoming/results/records/generative-viability-core.json",
+   "sha256_before": "23117a19790abb20386c2e11662aad2b88995b2dacb6aa1f4ca105e6db309707",
+   "sha256_after": "f672837a023aa044b06ef6e59047390eb617004de624e7ab3bde6d5c6b232875"
+  },
+  {
+   "path": "theories/becoming/results/records/open-ontology-and-scale-condensation.json",
+   "sha256_before": "1008a6af04ecc15397d1846c69242b37482b2e646d8d46d99299f5e5b417d405",
+   "sha256_after": "aa668d2495ca80e8d94d8357e22deb04282d6e900c4b805e89eea40157c21088"
+  },
+  {
+   "path": "theories/becoming/results/records/scale-irreducibility-hierarchy.json",
+   "sha256_before": "998db59f6241a886d023cd285d6b63e946e38d5f2d10d2f250f32b28252fcada",
+   "sha256_after": "24311ced7f87407426505e9b4714f79dea876aaccc8ecbc693fb997a4d024106"
+  },
+  {
+   "path": "theories/becoming/results/records/open-concern.json",
+   "former_path": "theories/becoming/results/records/concern-emergence-and-open-ontology-phases.json",
+   "sha256_after": "2cc451d3d88733ae1c792d3d0f4f8c7904f5b62168cee9f109dff07588860df1"
+  },
+  {
+   "path": "theories/becoming/results/records/reserve-coupled-reading.json",
+   "former_path": "theories/becoming/results/records/material-cognitive-flow-and-metacognition.json",
+   "sha256_after": "528813d08eb6132e8c32d3681b626f1d39f2c987468c13853f45249298ec5db2"
+  },
+  {
+   "path": "theories/becoming/results/records/universal-process-kernel-and-classicality-separations.json",
+   "former_path": "theories/becoming/results/records/universal-process-kernel-and-periodic-table.json",
+   "sha256_after": "82499146ba3af2f662a15f988f6a67a698f49e445ab18d9809ea7a8a706f2d0f"
+  }
+ ],
+ "scope": "Record ids renamed with former_ids kept; live references rewritten; history, evidence and sources keep the old ids, and records/OLD.md is a generated redirect page."
+}

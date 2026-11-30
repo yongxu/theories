@@ -217,7 +217,7 @@
       }
     },
     {
-      "id": "universal-process-kernel-and-periodic-table",
+      "id": "universal-process-kernel-and-classicality-separations",
       "relation": "formal-reuse",
       "detail": {
         "en": "Joins UniversalKernel.ContractiveTube.certifies_kernel and universalKernel_root_conjunction in L2 fast-slow contraction certification and master L1–L3 PeriodicTable synthesis."

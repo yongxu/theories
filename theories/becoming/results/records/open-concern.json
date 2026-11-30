@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "id": "concern-emergence-and-open-ontology-phases",
+  "id": "open-concern",
   "title": {
     "en": "Concern-preserving handoffs and persistence of a prestated wide-concern type (L1–L3)"
   },
@@ -309,7 +309,7 @@
       }
     },
     {
-      "id": "universal-process-kernel-and-periodic-table",
+      "id": "universal-process-kernel-and-classicality-separations",
       "relation": "formal-reuse",
       "detail": {
         "en": "Joins UniversalKernel (universalKernel_root_conjunction) in PeriodicTable cross-layer synthesis."
@@ -606,5 +606,8 @@
     {
       "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `ConcernPhaseRegimeBundleLaw` → `ConcernPhaseRegimeCells`, `CoupledThreeLayerCoreLaw` → `NonConstantCondensesAcrossThreeLayers`, `concernPhaseRegimeBundleLaw_inhabited` → `concernPhaseRegimeCells_canonical`, `coupledThreeLayerCoreLaw_inhabited` → `nonConstantCondensesAcrossThreeLayers_canonical`. AI-written."
     }
+  ],
+  "former_ids": [
+    "concern-emergence-and-open-ontology-phases"
   ]
 }

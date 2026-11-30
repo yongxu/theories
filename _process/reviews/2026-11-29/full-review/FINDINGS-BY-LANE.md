@@ -246,7 +246,7 @@ The newest Lean in this lane is sound at the statement level: no sorry, axiom or
   - Suggested: Head the subsection 'Form of the criterion (Skolemization under named choice)' and state that the Lean has no object for G_M's parts yet.
 
 - **Record law 8 says an asynchronous switch escapes; the Lean proves escape for a fixed (2,2) process sustained for 2k steps** — minor; second reader: confirmed.
-  - Where: `theories/becoming/results/records/concern-emergence-and-open-ontology-phases.md:27`
+  - Where: `theories/becoming/results/records/open-concern.md:27`
   - As verified: The Lean proves escape only when the half-switched mode (2,2) is sustained, for a number of steps depending on R. It models no switching dynamics. One mixed step raises the original storage from 1 to 16 (asynchronous_boundary_step). The record's law sentence leaves out the persistence premise that the L2 index and recon state.
   - Already stated in the repo: _process/LEAN-ELEGANT-L2-RESULT.md:15 ('Sustaining the intermediate mode (2,2)'); _process/LEAN-ELEGANT-L2-RECON.md:9 ('If that mode persists')
   - Suggested: Edit the JSON record's law to: 'if the half-switched mode (2,2) is sustained, every nonzero start leaves every finite positive-weight quadratic sublevel; one mixed step already raises the original storage from 1 to 16'.

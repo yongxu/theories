@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "id": "material-cognitive-flow-and-metacognition",
+  "id": "reserve-coupled-reading",
   "title": {
     "en": "Material-cognitive flow, coupled hold-reading, parametric L1-L3 bridges, and co-regulation"
   },
@@ -348,5 +348,8 @@
     {
       "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `GenuineCognitiveFlowLaw` → `HoldKeepsFloorSteerFalls`, `genuineCognitiveFlowLaw_inhabited` → `holdKeepsFloorSteerFalls_witness`. AI-written."
     }
+  ],
+  "former_ids": [
+    "material-cognitive-flow-and-metacognition"
   ]
 }

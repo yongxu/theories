@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "id": "universal-process-kernel-and-periodic-table",
+  "id": "universal-process-kernel-and-classicality-separations",
   "title": {
     "en": "Two-tier universal process kernel, 4-tier periodic table, and Rule-2-bounded cross-language map"
   },
@@ -382,5 +382,8 @@
     {
       "en": "29 November 2026 (AI-written). Added a finite commuting-pair broadcaster and a full-rank noncommuting qubit obstruction to the broadcasting row. The OperationalSpace and UniversalKernel results each use their own promoted receipt."
     }
+  ],
+  "former_ids": [
+    "universal-process-kernel-and-periodic-table"
   ]
 }
