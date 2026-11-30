@@ -1,0 +1,345 @@
+{
+  "schema_version": 2,
+  "id": "what-demand-leaves-of-renewal",
+  "title": {
+    "en": "What demand leaves of renewal: collapse, or an alternation that never rests",
+    "zh": "需求在更新中所剩：崩落，或永不静止的交替"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-11-30T19:06:09+00:00",
+  "statement": {
+    "en": "Where the next level is what the level's demand leaves of the renewal at that level, demand rising strictly and renewal not rising, either demand at level zero takes the whole renewal and every run is at zero after one step, or every start that is not a rest moves at every step for ever and, from a start up to R(0), is between the same two levels from step 2·R(0) on. Where the level instead adds what it takes, a run can climb to where renewal is nothing and stay there; in one conserving two-stock model whose level is the take, one run has period three.",
+    "zh": "下一水平为本水平的需求在本水平的更新中所剩；需求严格上升而更新不升时，二者恰有其一：或者水平为零时的需求取尽更新，每个运行一步后即为零；或者每个非静止的起点每一步都动，永远如此，且起点至多 R(0) 者自第 2·R(0) 步起在同样两个水平之间。若水平改为加上其所取，有运行可升至更新为零之处并停在那里；在一个以所取为水平的守恒二存量模型中，有一个运行周期为三。"
+  },
+  "laws": [
+    {
+      "en": "With demand rising strictly and renewal not rising, two levels carried to the same positive level are one, so a run that is ever at a positive rest started there. Exactly one of two holds: R(0) ≤ d(0) and every run is at zero from step one; or d(0) < R(0) and every start that is not a rest moves at every step for ever, and a start up to R(0) is had again two steps later from step 2·R(0) on. No rest need exist.",
+      "zh": "需求严格上升而更新不升时，被带到同一正水平的两个水平即为一，故凡曾在某正静止处的运行皆自彼处出发。二者恰有其一：R(0) ≤ d(0)，每个运行自第一步起为零；或 d(0) < R(0)，每个非静止的起点每一步都动，永远如此，起点至多 R(0) 者自第 2·R(0) 步起每两步复得。静止不必存在。",
+      "declarations": [
+        "Becoming.LeftOfRenewal.collapses_or_never_settles",
+        "Becoming.LeftOfRenewal.reached_only_from",
+        "Becoming.LeftOfRenewal.left_injective_pos",
+        "Becoming.LeftOfRenewal.left_drops",
+        "Becoming.LeftOfRenewal.collapse_left"
+      ]
+    },
+    {
+      "en": "Wall: where the level adds what it takes, the lesser of demand and renewal, with demand x + 1 and renewal 3 − x, both premises hold; from level zero the run is one and then three, where renewal is nothing, and stays; it never falls, and its step does not reverse the order of the band up to three. Under the left-over reading the same demand and renewal have no rest and every run moves at every step.",
+      "zh": "壁：若水平加上其所取（需求与更新之较小者），需求为 x + 1、更新为 3 − x，两前提皆成立；自水平零出发，运行为一、再为三（更新于此为零），并停在那里；它永不下降，其步于至三之带上不反序。按所剩之读法，同样的需求与更新没有静止，每个运行每一步都动。",
+      "declarations": [
+        "Becoming.LeftOfRenewal.accrue",
+        "Becoming.LeftOfRenewal.accrue_never_lowers",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.premises",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.climbs",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.never_falls",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.not_reversing",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.no_rest",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.alternates_under_left"
+      ]
+    },
+    {
+      "en": "Wall: in a two-stock model, conserving, with the level the take (the take the lesser of the level's demand and the reserve with its renewal, the next reserve what is left, the next level the take), the next reserve and the take make up the reserve and the renewal; with demand 2x and renewal 4 − x, both premises hold and the run from level one with reserve zero returns every third step and at no earlier one.",
+      "zh": "壁：在以所取为水平的守恒二存量模型中（所取为水平之需求与储备加更新之较小者，下一储备为所剩，下一水平为所取），下一储备与所取合为储备与更新；需求为 2x、更新为 4 − x 时，两前提皆成立，自水平一、储备为零出发的那一个运行每三步复归，且不更早。",
+      "declarations": [
+        "Becoming.LeftOfRenewal.conserve",
+        "Becoming.LeftOfRenewal.conserve_balances",
+        "Becoming.LeftOfRenewal.ConservedPeriodThree.premises",
+        "Becoming.LeftOfRenewal.ConservedPeriodThree.cycle",
+        "Becoming.LeftOfRenewal.ConservedPeriodThree.returns"
+      ]
+    },
+    {
+      "en": "With demand rising (weakly) and renewal not rising, the step R x − d x reverses the order and sends every level to one within R(0), so RunTurns' reversal law applies: from a start up to R(0), from step 2·R(0) on the run is had again two steps later, and from any start from step 2·R(0) + 1 on. A rest is a level that with its own demand makes up its renewal, or zero where demand takes the whole renewal; there is at most one, and two different levels carried each to the other lie one below and one above it.",
+      "zh": "需求（弱）上升而更新不升时，步 R x − d x 反序，且把每个水平送到不超过 R(0) 的水平，故 RunTurns 之反序律适用：起点至多 R(0) 者，自第 2·R(0) 步起每两步复得；任何起点，自第 2·R(0) + 1 步起亦然。静止为与自身需求合成其更新的水平，或需求取尽更新时的零；静止至多一个，互相带到对方的两个不同水平一在其下、一在其上。",
+      "declarations": [
+        "Becoming.LeftOfRenewal.left",
+        "Becoming.LeftOfRenewal.reverses",
+        "Becoming.LeftOfRenewal.within",
+        "Becoming.LeftOfRenewal.reverses_band",
+        "Becoming.LeftOfRenewal.period_two",
+        "Becoming.LeftOfRenewal.period_two_any",
+        "Becoming.LeftOfRenewal.rest_iff",
+        "Becoming.LeftOfRenewal.rest_unique",
+        "Becoming.LeftOfRenewal.straddles",
+        "Becoming.LeftOfRenewal.rests_or_alternates"
+      ]
+    },
+    {
+      "en": "For any step reversing the order on a band up to hi: at most one fixed level within the band; two different levels within the band carried each to the other straddle every fixed level within it; where the step also keeps the band, from a start within the band, from step 2·hi either the run stands at a fixed level for ever or it moves at every step between the same two levels for ever.",
+      "zh": "对任何在至 hi 之带上反序之步：带内至多一个不动水平；带内互相带到对方的两个不同水平夹住带内每个不动水平；若此步亦保带，则起点在带内者，自第 2·hi 步起，运行或永停于一不动水平，或每一步都在同样两个水平之间移动，永远如此。",
+      "declarations": [
+        "Becoming.LeftOfRenewal.fixed_unique_of_reverses",
+        "Becoming.LeftOfRenewal.straddles_of_reverses",
+        "Becoming.LeftOfRenewal.swaps",
+        "Becoming.LeftOfRenewal.rests_or_alternates_of_reverses"
+      ]
+    },
+    {
+      "en": "Joins with the stock: ReflexivePrediction.Reflecting.reflect is the left-over step with renewal two and demand the level, and every run of it not from one moves at every step for ever; RegimeMargin.Alternation's step under a draw of one agrees with the left-over step for renewal two and demand x − 1 on its band up to two, which both keep.",
+      "zh": "与已有之律的联结：ReflexivePrediction.Reflecting.reflect 即更新为二、需求为水平本身的所剩之步，其不自一出发的每个运行每一步都动，永远如此；RegimeMargin.Alternation 在汲取为一时之步，与更新为二、需求为 x − 1 的所剩之步，在二者皆保的至二之带上一致。",
+      "declarations": [
+        "Becoming.LeftOfRenewal.reflect_is_left",
+        "Becoming.LeftOfRenewal.reflect_never_settles",
+        "Becoming.LeftOfRenewal.alternation_on_band"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "No axiom. Whole-number levels. The left-over step: the next level is R x − d x in natural subtraction, and nothing else is carried; there is no reserve. Demand non-decreasing (strictly increasing for the first law); renewal non-increasing. For period two, a start up to R(0) (any start, one step later).",
+      "zh": "不加公理。自然数水平。所剩之步：下一水平为自然数减法之 R x − d x，此外不携带任何东西；模型中没有储备。需求不降（首律要求严格上升）；更新不升。二周期要求起点至多 R(0)（任何起点，晚一步）。"
+    },
+    {
+      "en": "For the walls: the accruing step x + min(d x, R x); the conserving two-stock step on (level, reserve) with the level the take.",
+      "zh": "两壁所用：累加之步 x + min(d x, R x)；以所取为水平、于（水平，储备）上的守恒二存量之步。"
+    }
+  ],
+  "does_not_show": [
+    {
+      "en": "The accumulating two-stock law the row hoped for: the conserving model's level is the take, not Reversal's accumulated success, and the accumulating two-stock model is not tested.",
+      "zh": "本行所期的累积二存量之律：守恒模型之水平为所取，非 Reversal 之累积成功；累积二存量模型未被检验。",
+      "kind": "scope"
+    },
+    {
+      "en": "Any law of the conserving model beyond its balance and the period-three witness; the witness does not separate the reserve from reading the level as the take, so its period three is not attributed to the reserve (min(d x, R x) with d = succ and R = 4, 2, 0 has period three with no reserve; searched, not built).",
+      "zh": "守恒模型除其平衡与三周期见证之外的任何律；见证未把储备与以所取为水平之读法分开，故其周期三不归于储备（d = succ、R 在零、一、二处为 4、2、0 时，不带储备的 min(d x, R x) 周期为三；已搜得，未建）。",
+      "kind": "scope"
+    },
+    {
+      "en": "A join with Reversal.funded_turn: the module does not use Reversal.",
+      "zh": "与 Reversal.funded_turn 之联结：本模块不用 Reversal。",
+      "kind": "scope"
+    },
+    {
+      "en": "That a rest exists: renewal one against demand equal to the level has none.",
+      "zh": "静止存在：更新为一、需求等于水平时没有静止。",
+      "kind": "non-implication",
+      "witness": "Becoming.LeftOfRenewal.NoRest.no_rest"
+    },
+    {
+      "en": "How the amplitude changes before step 2·R(0): it can grow (R = 6 − x, d = x, from one: 4, 0, 6, 0, …; computed, not built).",
+      "zh": "第 2·R(0) 步之前振幅如何变化：可以增大（R = 6 − x，d = x，自一出发：4, 0, 6, 0, …；已算得，未建）。",
+      "kind": "scope"
+    },
+    {
+      "en": "Periods beyond the witnesses', and Polybius's six phases; Plato's five ordered regimes and Ibn Khaldūn's group feeling as a reserve are outside this model. A one-step memory of what is left, added to the next step's renewal, also gives period three (searched, not built).",
+      "zh": "见证之外的周期，及波利比乌斯的六阶段；柏拉图的五种有序政体、伊本·赫勒敦作为储备的群体凝聚力，在此模型之外。把所剩记住一步、加入下一步的更新，亦给出周期三（已搜得，未建）。",
+      "kind": "scope"
+    },
+    {
+      "en": "That a climbing run stays at its top in general: ClimbsToExhaustion stays only because renewal at the top is nothing; at a positive level where demand and renewal are both positive the accruing step rises, so a run does not stay there (not stated as a theorem).",
+      "zh": "攀升之运行一般地停于其顶：ClimbsToExhaustion 停住只因顶处更新为零；在需求与更新皆为正的正水平上，累加之步上升，运行不停在那里（未陈为定理）。",
+      "kind": "scope"
+    },
+    {
+      "en": "That reaching a positive rest from another level needs demand and renewal both flat between the two: not proved. TurnsThenRests shows one run that reaches its rest from another level with both flat between them, and under strictly rising demand a positive rest is reached only from itself.",
+      "zh": "自另一水平到达正静止，须需求与更新在二者之间皆平：未证。TurnsThenRests 示一个运行在二者之间皆平时自另一水平到达其静止；需求严格上升时，正静止只能自其本身到达。",
+      "kind": "scope"
+    },
+    {
+      "en": "That any formation's level is read by this step: that is a recognition. Any ranking of rest above alternation.",
+      "zh": "任何形成之水平按此步读取：那是认定。静止高于交替的任何排序。",
+      "kind": "scope"
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean",
+      "detail": {
+        "en": "NoRest: renewal one and demand the level meet both premises of the strict law, have no rest, and swap zero and one.",
+        "zh": "NoRest：更新为一、需求为水平，满足严格之律的两个前提，没有静止，零与一互换。"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean",
+      "detail": {
+        "en": "TurnsThenRests: renewal three at level zero and two at every positive level, demand x − 2; both premises hold with demand rising weakly; the run from zero is 3, 1, 2, 2, …: it turns and then rests, one and two leaving the same (demand and renewal flat between them); demand does not rise strictly.",
+        "zh": "TurnsThenRests：更新在水平为零时为三、在每个正水平为二，需求 x − 2；两前提在需求弱上升下成立；自零出发运行为 3, 1, 2, 2, …：先转后静，一与二所剩相同（需求与更新在其间皆平）；需求并非严格上升。"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean",
+      "detail": {
+        "en": "ClimbsToExhaustion: with both premises, under the accruing reading the run from zero moves, reaches the level where renewal is nothing, and stays there without turning.",
+        "zh": "ClimbsToExhaustion：两前提皆成立，按累加之读法，自零出发的运行移动、到达更新为零的水平，并停在那里而不转向。"
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean",
+      "detail": {
+        "en": "ConservedPeriodThree: with both premises, in one conserving two-stock model with the level the take (demand 2x, renewal 4 − x), the run from level one with reserve zero has period three: the rest-or-period-two law does not carry over to that model.",
+        "zh": "ConservedPeriodThree：两前提皆成立，在一个以所取为水平的守恒二存量模型中（需求 2x，更新 4 − x），自水平一、储备为零出发的运行周期为三：静止或二周期之律不延及此模型。"
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical"
+  ],
+  "validation_scope": {
+    "en": "Machine-checked by the consolidated checker in train TR-30L (receipt 20261130T185202.384948Z), every axiom report empty. Scratch build of 30 November 2026 (round 3): 41 theorems, 56 declarations, empty axiom report, unclean empty. Whole-number searches under the study folder check every premise by program (the left-over step with demand rising and renewal not rising: 68 796 regime-start pairs on levels to four, all, for starts up to R(0), of period at most two from step 2·R(0)). An independent reader read round 1 cold, then round 2 and the payload; its findings were taken.",
+    "zh": "列车 TR-30L 中由合并检查器实查（回执 20261130T185202.384948Z），每个公理报告为空。2026年11月30日草稿构建（第三轮）：41 条定理、56 个声明，公理报告为空，不洁项为空。研究目录下的自然数搜索以程序核对每个前提（需求上升、更新不升的所剩之步：至四之水平上 68 796 组体制与起点，起点至多 R(0) 者自第 2·R(0) 步起周期皆至多为二）。一位独立读者冷读了第一轮，继而读了第二轮与载荷；其所见已采纳。"
+  },
+  "next_delta": {
+    "en": "The accumulating two-stock model (the level adding what it takes from a conserved reserve, Reversal's reading); a law of the conserving model beyond its balance; moving the general facts about order-reversing steps into RunTurns.",
+    "zh": "累积二存量模型（水平加上其自守恒储备所取，即 Reversal 之读法）；守恒模型平衡之外的律；把反序之步的一般事实移入 RunTurns。"
+  },
+  "correspondence": {
+    "en": "Three traditions say that success uses up what sustains it, so a course turns: in Mencius by alternation, in Polybius by a cycle of phases, in Ibn Khaldūn by a cycle of dynasties; reading any of them here is a recognition, and in the strict law what a high level uses up is the step's renewal, not a reserve. Mencius 3B9, 天下之生久矣，一治一乱, has the form of the strict law: under strictly rising demand against a renewal that does not rise, either every course collapses to zero, or a course that does not start at a rest never comes to rest and, from a start within R(0), alternates between the same two levels from step 2·R(0) on. Polybius VI's several phases lie beyond the left-over step, whose runs from within R(0) end at rest or period two; only period three of one run in one conserving model is shown, not his six. Plato's ordered descent (Republic VIII) and Ibn Khaldūn's group feeling as a reserve (Muqaddimah III.12) are not reached. Row WD asked for the climbing wall as the case witness behind its contrary readings of 物极必反 and 否极泰来: ClimbsToExhaustion may be cited for one run that, under strictly rising demand and non-rising renewal, with the level read as what it gains (the level adds what it takes), moves, reaches the level where renewal gives nothing and rests there without turning, so reaching an extreme does not by itself bring a turn, and whether a run turns depends on how the level is read; it may not be cited for climbing runs in general (it stays only because demand and renewal at the top leave nothing to add), for the left-over reading (under which the same demand and renewal alternate), for things at an extreme never turning in general, or for any formation's reading its level as what it gains.",
+    "zh": "三个传统皆言成功耗尽所以维持之者，故进程转向：孟子以治乱交替，波利比乌斯以诸阶段之循环，伊本·赫勒敦以王朝之循环；于此读其任一皆为认定，且在严格之律中，高水平所耗尽者为此步之更新，而非储备。孟子 3B9「天下之生久矣，一治一乱」具严格之律之形：需求严格上升、更新不升时，或者每个进程崩落为零；或者不从静止出发的进程永不静止，且起点不超过 R(0) 者自第 2·R(0) 步起在同样两个水平之间交替。波利比乌斯第六卷之数阶段在所剩之步之外，所剩之步自 R(0) 之内出发的运行终于静止或二周期；此处仅示一个守恒模型中一个运行之周期三，非其六阶段。柏拉图之有序下降（《理想国》第八卷）与伊本·赫勒敦作为储备之群体凝聚力（《历史绪论》III.12）未及。WD 行请求以攀升之壁为其「物极必反」「否极泰来」反面读法之案例见证：ClimbsToExhaustion 可引为：需求严格上升、更新不升之下，以水平为其所得（水平加上其所取）时，有一个运行移动、到达更新为零的水平并停于彼而不转向，故到达极处本身不带来转向，运行是否转向取决于水平如何读取；不可引为攀升之运行的一般情形（它停住只因顶处的需求与更新已无可加），不可引为所剩之读法（其下同样的需求与更新交替），不可引为处于极处者一般地永不转向，亦不可引为任何形成以其所得读取其水平。"
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean",
+  "aliases": [
+    "what demand leaves of renewal",
+    "collapse, or an alternation that never rests",
+    "需求在更新中所剩",
+    "Becoming.LeftOfRenewal.collapses_or_never_settles",
+    "Becoming.LeftOfRenewal.ClimbsToExhaustion.climbs",
+    "Becoming.LeftOfRenewal.ConservedPeriodThree.returns"
+  ],
+  "dependencies": [
+    {
+      "id": "where-a-run-turns",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "period_two and rests_or_alternates_of_reverses call RunTurns.reversing_period_two, which applies RunTurns.orbit_twice.",
+        "zh": "period_two 与 rests_or_alternates_of_reverses 调用 RunTurns.reversing_period_two，后者应用 RunTurns.orbit_twice。"
+      }
+    },
+    {
+      "id": "a-prediction-read-by-what-it-predicts",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Reflecting.reflect is the left-over step with renewal two and demand the level (reflect_is_left), and its middle_right is the rest used by reflect_never_settles.",
+        "zh": "Reflecting.reflect 即更新为二、需求为水平的所剩之步（reflect_is_left），其 middle_right 为 reflect_never_settles 所用之静止。"
+      }
+    },
+    {
+      "id": "where-a-run-of-a-regime-comes-to-rest",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "RegimeMargin.Alternation's step agrees with the left-over step on its band up to two (alternation_on_band).",
+        "zh": "RegimeMargin.Alternation 之步在至二之带上与所剩之步一致（alternation_on_band）。"
+      }
+    },
+    {
+      "id": "margin-of-a-regime",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Peaked.min_le_right' gives conserve_balances.",
+        "zh": "Peaked.min_le_right' 给出 conserve_balances。"
+      }
+    }
+  ],
+  "related": [
+    {
+      "id": "when-success-spends-its-reserve",
+      "detail": {
+        "en": "Its level is accumulated success drawing a reserve, with release, refill and restart as premises; this module's conserving wall reads the level as the take instead, and no join is proved.",
+        "zh": "其水平为汲取储备之累积成功，释放、补充、重启为前提；本模块之守恒之壁以所取为水平，未证二者之联结。"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.alternates_under_left",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.climbs",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.never_falls",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.no_rest",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.not_reversing",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.premises",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.renewal",
+        "Becoming.LeftOfRenewal.ClimbsToExhaustion.step",
+        "Becoming.LeftOfRenewal.ConservedPeriodThree.cycle",
+        "Becoming.LeftOfRenewal.ConservedPeriodThree.demand",
+        "Becoming.LeftOfRenewal.ConservedPeriodThree.premises",
+        "Becoming.LeftOfRenewal.ConservedPeriodThree.renewal",
+        "Becoming.LeftOfRenewal.ConservedPeriodThree.returns",
+        "Becoming.LeftOfRenewal.ConservedPeriodThree.step",
+        "Becoming.LeftOfRenewal.DemandRises",
+        "Becoming.LeftOfRenewal.DemandRisesStrictly",
+        "Becoming.LeftOfRenewal.DemandRisesStrictly.rises",
+        "Becoming.LeftOfRenewal.NoRest.no_rest",
+        "Becoming.LeftOfRenewal.NoRest.premises",
+        "Becoming.LeftOfRenewal.NoRest.swaps_zero_one",
+        "Becoming.LeftOfRenewal.RenewalNotRising",
+        "Becoming.LeftOfRenewal.Rest",
+        "Becoming.LeftOfRenewal.Reverses",
+        "Becoming.LeftOfRenewal.TurnsThenRests.demand",
+        "Becoming.LeftOfRenewal.TurnsThenRests.flat",
+        "Becoming.LeftOfRenewal.TurnsThenRests.premises",
+        "Becoming.LeftOfRenewal.TurnsThenRests.renewal",
+        "Becoming.LeftOfRenewal.TurnsThenRests.rest",
+        "Becoming.LeftOfRenewal.TurnsThenRests.turns_then_rests",
+        "Becoming.LeftOfRenewal.accrue",
+        "Becoming.LeftOfRenewal.accrue_never_lowers",
+        "Becoming.LeftOfRenewal.alternation_on_band",
+        "Becoming.LeftOfRenewal.collapse_left",
+        "Becoming.LeftOfRenewal.collapses_or_never_settles",
+        "Becoming.LeftOfRenewal.conserve",
+        "Becoming.LeftOfRenewal.conserve_balances",
+        "Becoming.LeftOfRenewal.fixed_unique_of_reverses",
+        "Becoming.LeftOfRenewal.left",
+        "Becoming.LeftOfRenewal.left_drops",
+        "Becoming.LeftOfRenewal.left_injective_pos",
+        "Becoming.LeftOfRenewal.period_two",
+        "Becoming.LeftOfRenewal.period_two_any",
+        "Becoming.LeftOfRenewal.reached_only_from",
+        "Becoming.LeftOfRenewal.reflect_is_left",
+        "Becoming.LeftOfRenewal.reflect_never_settles",
+        "Becoming.LeftOfRenewal.rest_iff",
+        "Becoming.LeftOfRenewal.rest_unique",
+        "Becoming.LeftOfRenewal.rest_within",
+        "Becoming.LeftOfRenewal.rests_or_alternates",
+        "Becoming.LeftOfRenewal.rests_or_alternates_of_reverses",
+        "Becoming.LeftOfRenewal.reverses",
+        "Becoming.LeftOfRenewal.reverses_band",
+        "Becoming.LeftOfRenewal.straddles",
+        "Becoming.LeftOfRenewal.straddles_of_reverses",
+        "Becoming.LeftOfRenewal.swaps",
+        "Becoming.LeftOfRenewal.within"
+      ],
+      "sha256": "896517f94ebb7d2ce2a8192396f1d75429a8bd8fbf1cef198e326196857871dc"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/sa-left-of-renewal-2026-11-30/INSTALL.md",
+      "role": "review",
+      "sha256": "45bae120b7503576da15a2cb0e31d6cc17ebf046814a5768b672d6ed00cff623",
+      "declarations": []
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/sa-left-of-renewal-2026-11-30/DESIGN.md",
+      "role": "integration",
+      "sha256": "5e62dca7e86c6ca598e180fa5cf4910bd71863b756aa4637c7c1867ed44c5bcf",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "role": "receipt",
+      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "declarations": []
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeftOfRenewal.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.LeftOfRenewal",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "30 November 2026: added (board item SA, claimed at Ren's word; row WD, owner of Reversal and a user of RunTurns (closed row CY's module), agreed and asked for the climbing wall). Round 1 told the order reversal as derived; an independent reader found it the step's form restated, and round 2 pushed the strict law to its end, stated the order-reversing facts for any step, and built the conserving wall; round 3 retired the carried-memory wall and corrected the telling.",
+      "zh": "2026年11月30日：新增（看板条目 SA，依 Ren 之言认领；Reversal 之主、RunTurns（已结 CY 行的模块）的使用者 WD 行同意，并请求攀升之壁）。第一轮把反序说成推出；一位独立读者认为那只是步之形式的重述，第二轮把严格之律推到底、对任何步陈述反序之事实，并建守恒之壁；第三轮退去携带记忆之壁并改正叙述。"
+    }
+  ]
+}
