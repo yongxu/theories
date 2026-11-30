@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T09:56:13+00:00",
+  "reviewed_at_utc": "2026-11-30T13:34:06+00:00",
   "statement": {
     "en": "A map of the grid square {0, …, N}² to itself in which one step along an axis changes each coordinate of the image by at most one has a point it moves by at most one in each coordinate; for every N ≥ 1 some such map fixes no point."
   },
@@ -23,16 +23,8 @@
         "Becoming.CircleAggregation.pathEnd_ge",
         "Becoming.CircleAggregation.path_potential",
         "Becoming.CircleAggregation.path_independent",
-        "Becoming.CircleAggregation.rights",
-        "Becoming.CircleAggregation.ups",
         "Becoming.CircleAggregation.stairs",
-        "Becoming.CircleAggregation.pathEnd_append",
-        "Becoming.CircleAggregation.pathSum_append",
-        "Becoming.CircleAggregation.pathEnd_rights",
-        "Becoming.CircleAggregation.pathEnd_ups",
         "Becoming.CircleAggregation.pathEnd_stairs",
-        "Becoming.CircleAggregation.rights_sum",
-        "Becoming.CircleAggregation.ups_sum",
         "Becoming.CircleAggregation.stairs_sum",
         "Becoming.GridFixedPoint.boundary_same_of_flat",
         "Becoming.CircleAggregation.plus_zero_right"
@@ -335,7 +327,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean",
       "role": "proof",
-      "sha256": "67013606c7cd5a90f32b2c70070b95a0d3bde8b51f7c6d9fd76d2b249fdbcf08",
+      "sha256": "25c5420738973cc1bc9549f739fc1bb3fa935400287ebcfb8dd395d739401f1b",
       "declarations": [
         "Becoming.GridFixedPoint.boundary_same_of_flat",
         "Becoming.GridFixedPoint.turns_cons",
@@ -468,23 +460,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CircleAggregation.lean",
       "role": "proof",
-      "sha256": "81d2b3864e8ae9f5542d1ead8c65d695def4a79000210f36db5de5b7e744a8d5",
+      "sha256": "f9f465a2f93f2963707f8490146c2145f467530df184d594018b2e72ce720c3e",
       "declarations": [
         "Becoming.CircleAggregation.pathSum",
         "Becoming.CircleAggregation.pathEnd",
         "Becoming.CircleAggregation.pathEnd_ge",
         "Becoming.CircleAggregation.path_potential",
         "Becoming.CircleAggregation.path_independent",
-        "Becoming.CircleAggregation.rights",
-        "Becoming.CircleAggregation.ups",
         "Becoming.CircleAggregation.stairs",
-        "Becoming.CircleAggregation.pathEnd_append",
-        "Becoming.CircleAggregation.pathSum_append",
-        "Becoming.CircleAggregation.pathEnd_rights",
-        "Becoming.CircleAggregation.pathEnd_ups",
         "Becoming.CircleAggregation.pathEnd_stairs",
-        "Becoming.CircleAggregation.rights_sum",
-        "Becoming.CircleAggregation.ups_sum",
         "Becoming.CircleAggregation.stairs_sum",
         "Becoming.CircleAggregation.plus_zero_right"
       ]
@@ -497,7 +481,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "sha256": "b567297066585cecc650102011a8c3737269e9bbc1e4c19018111171a402c14e",
       "declarations": []
     }
   ],
@@ -535,6 +519,9 @@
     },
     {
       "en": "30 November 2026, row MP4. Green's identity for a grid rectangle went into CircleAggregation under the strip lemma of the path law (a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns). At row MP's owner's word that one proof is right, boundary_same_of_flat, its statement unchanged, became a call of that identity's flat case on the square (flat_square_sides), and boundary_turns_zero_of_flat, its statement unchanged, the flat case of the new boundary_cell_sum: for a near grid on at least three places, flat or not, the walk round the boundary is alike the sum of the cell turns. The path law is still stated here and still under the staircase law and the circle obstruction; the nearly fixed point no longer calls it, and both now rest on CircleAggregation.flat_rectangle_sides. loop_shift, and in CircleAggregation the helpers ups, rights, pathEnd_append, pathSum_append, pathEnd_ups, pathEnd_rights, ups_sum and rights_sum, are called by no proof outside their own group. The triangle step of next_delta is done in tricolored-triangles-count-the-boundary-rounds-on-three-places, and the square's fixed point over the reals in a-continuous-map-of-the-square-to-itself-fixes-some-point. An independent reader checked the move."
+    },
+    {
+      "en": "30 November 2026, row MP5 item (3), as row MP4's install notes hand on (study folder mp4-next-step-2026-11-30, INSTALL.md, 'Later pieces': row MP5 retires the eight helpers and takes loop_shift in the same pass at row MP4's yes as its owner): the nine declarations that row MP4's one proof of the grid laws left called by nothing are retired from the Lean, in CircleAggregation the path helpers ups, rights, pathEnd_append, pathSum_append, pathEnd_ups, pathEnd_rights, ups_sum and rights_sum, and GridFixedPoint.loop_shift. The eight helpers leave the path law's list and the CircleAggregation reference's list; loop_shift was in no list. No statement changed: every kept declaration of both modules is byte-identical. The file pins are left to the landing's re-pin. AI-written."
     }
   ],
   "text_versions": []

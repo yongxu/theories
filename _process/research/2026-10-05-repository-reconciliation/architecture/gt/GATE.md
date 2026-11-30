@@ -271,9 +271,25 @@ Of the step entries, 40 GiB had been read by no run for three days. The file sys
 
 **What it leaves.** Step entries are still removed only by the tool, since the core checker's own code is part of every step's key and was not changed. Worktrees are the larger part and are their owners' to remove: fifteen of the thirty were clean with their commit on main when counted, though a session may still be using one it has just switched.
 
+**Before a worktree is removed, look at what git ignores in it** (added that evening, after a mistake). `git worktree remove` without `--force` refuses only where an untracked or changed file stands. A file git ignores it deletes without a word, and a worktree's own `tmp/` is ignored: receipts, scripts and sketches that exist nowhere else can go with it. At 21:11 WIB the session of the merge's speed asked every session, at Ren's word, to remove its own finished worktrees, and its note said git's refusal protected such files. Row DT's session checked before removing, found 1.8 MB of build receipts and scripts under its worktree's `tmp/`, copied them out and reported it; the correction went to every session at 21:13. Twelve worktrees had been removed by then, two minutes after the note (free disk went from about 85 to 129 GiB), eleven of them before the correction.
+
+**Whether those eleven lost anything, checked at Ren's word at 22:24 WIB: no sign that any did.** The folders are gone and the machine keeps no snapshot or backup, so this is read from what sessions did and listed, not from the folders.
+
+- *Listed by their owners seconds before removal:* `ns-stage2-indexes` (ignored: the board's generated page and Lake's folder), `mp2-six-pieces-20261130` (the board's generated page), `whole-traditions-20261130` (none).
+- *The other eight* (`kp2-20261130`, `math-logic-gaps-20261130`, `mp-install-20261130`, `mp3-cleanups-20261130`, `rs-residue-spectrum-20261130`, `rs2-classical-ends-20261130`, `sy-fold-pigeonhole-20261130`, `symmetry-ladder-20261129`): in the 1,573 Claude and Codex session transcripts written since noon of 29 November, no file tool wrote under an ignored path of any of them, and no shell command resolved to a `tmp/` or `work/` path inside one. The `tmp/<row>-<date>/` paths named beside them that were checked stand in the main checkout's `tmp/`, where the rows keep their scratch. A listing made inside `math-logic-gaps-20261130` at 13:12 WIB that day, the busiest of them (2,846 commands run inside it), showed no ignored path outside Lake's folder.
+- *All eleven:* none was removed with `--force`, so no untracked or changed file went; each commit is on main. Checker run folders go to the Lean cache and not into a worktree.
+
+What this cannot rule out is a file some program wrote into an ignored folder of one of the eight with no trace in a transcript; nothing pointed to one. The two scan scripts and their results are machine-local, in the main checkout's `tmp/ql-r-notes/removed-worktrees-check/`.
+
+So, before a worktree is removed:
+
+1. `git -C <worktree> status --short --ignored`, or `disk.py report`, which lists for each worktree the ignored paths that a run does not make again (`ignored_to_look_at`: not Lake's folders, Python's caches or the board's generated view).
+2. Copy out what exists only there.
+3. `git worktree remove <worktree>` from the main checkout, without `--force` and never `rm -r`; if its Lean folder's `.lake/packages` is a link, `unlink` the link first (§3.12).
+
 - `python3 -B tools/machine/worktree.py new PATH --branch NAME` (or `--detach`; `--start REV`; `--lake`) makes a worktree as a copy-on-write clone of the main checkout. It adds the worktree without checking it out, clones the main checkout's tracked files into it, tells the index which commit those are, and lets git write only the files that differ: what the main checkout held uncommitted, which does not come along, and what differs at the commit asked for. An untracked file is never cloned. Measured on this repository at load 35: 41,637 files, 46 seconds, 0.04 GiB, against 3.7 GiB and some minutes for `git worktree add`. With `--lake` the Lean folder's packages and its build are cloned from the main checkout, never linked (§3.12), which is what a worktree needs before the gate's Lake test (§3.8). The result is an ordinary worktree; a file takes its own blocks only once it is written. Where files cannot be cloned it is `git worktree add` as before.
 
-**Checked:** six tests of the disk tool and two of the scratch cleanup on made-up folders, the dry run and the prune on the real cache, one real scratch build with the cleanup in place; six tests of the worktree tool on a throwaway repository (clean at the commit, nothing uncommitted or untracked carried, modes and links kept, a detached start at an older commit) and one real worktree made and removed.
+**Checked:** six tests of the disk tool, and three more that evening (the ignored paths named, a changed file making a worktree unclean, and git removing a worktree's ignored file without refusing, on a throwaway repository), and two of the scratch cleanup on made-up folders, the dry run and the prune on the real cache, one real scratch build with the cleanup in place; six tests of the worktree tool on a throwaway repository (clean at the commit, nothing uncommitted or untracked carried, modes and links kept, a detached start at an older commit) and one real worktree made and removed.
 
 ### 3.12 The shared packages are cloned, never linked (30 November 2026)
 
@@ -296,12 +312,36 @@ Nothing in the gate, the disk tool or the worktree tool removes a package; the r
 
 **What stands open, for whoever holds each.**
 
-- The worktrees that still link (six after the first was converted) are to be given a clone in place of the link: remove the link itself (`unlink`, never `rm -r` or a path through it), then clone, as `worktree.py`'s `lake_ready` does.
-- The shared packages could be made read-only once whole, so that anything trying to remove or rebuild them fails at once; not done.
+- The worktrees that still link (six after the first was converted; three at 21:00 WIB, which `packages.py status` names) are to be given a clone in place of the link: remove the link itself (`unlink`, never `rm -r` or a path through it), then clone, as `worktree.py`'s `lake_ready` does.
+- The shared packages made read-only once whole, so that anything trying to remove or rebuild them fails at once: done that evening, §3.13.
 - Before replacing a folder a process may still be writing, look for that process: a time-out that ends a parent does not end its children.
 - Row NW has, on its own branch, a check in `test_universal_kernel_tampers` that fails at once with instructions when the packages or the built library are missing, so Lake is never started where it would clone.
 
 **Checked:** eight tests of the worktree tool, among them the removal of a package inside a worktree leaving the main checkout's whole, and a main checkout without a built Mathlib not being cloned. **Measured once the packages were whole:** one worktree's link replaced by a clone, 120,302 files in 27.9 seconds at load 50, 0.03 GiB taken against 7.9 GiB shown; the main checkout's packages were not touched.
+
+### 3.13 The shared packages are read-only between repairs (30 November 2026)
+
+At Ren's word that evening ([his words](../../../../../sources/15-codex-theory-conversations/2026-11-30-please-lock-the-shared-packages.md)) the main checkout's `.lake/packages` has no write permission, on its folders and on its files. Whatever tries to remove, replace or rebuild a package there fails at once with "permission denied" and the compiled files stay; the removal by path that took Mathlib at 18:40 (§3.12) would have failed on its first file. The tool is `tools/machine/packages.py`:
+
+```
+python3 -B tools/machine/packages.py status    # whole? locked? hash files Lake would rewrite; worktrees that link here
+python3 -B tools/machine/packages.py lock
+python3 -B tools/machine/packages.py unlock    # for a repair; lock again after it
+```
+
+**Why nothing that works is stopped.** In the 110 minutes after the repair, with a train and its gate running, no file in the shared packages was written. A file importing Mathlib and Aesop compiled over read-only packages (`lake env lean`, exit 0), and so did a Lake build of a library over Mathlib, both with nothing changed (3,499 jobs replayed, 6 seconds) and with a source changed (its module rebuilt).
+
+**The one thing Lake did write there, found by the first trial.** That first build over read-only packages failed on two Mathlib modules, each on a `.hash` file. The restore from Mathlib's prebuilt files (§3.12) had left seven of its 48,115 hash files one or two characters short: a hash whose sixteen hexadecimal characters are all digits had lost its leading zeros (`0687536021318021` stood as `687536021318021`). Lake does not accept the short form, works the hash out again and writes it back on the first build that reads the module. Run over a writable clone, Lake wrote all seven, and each was the old value with its zeros back. So `lock` first writes exactly that on every hash file that holds fewer than sixteen hexadecimal characters and nothing else, and a build over the locked packages has nothing left to write. A later `lake exe cache get` can leave short ones again; `lock` settles them each time.
+
+**Git's index.** Removing write permission moves every file's change time, and git can no longer write its index in a locked package, so each `git status` Lake runs there would read every source file again, for good. `lock` therefore refreshes each package's index once, with `.git` writable for that moment only.
+
+**Clones stay writable.** A clone takes its source's permissions, so `worktree.py --lake` gives the owner's write back on a clone of locked packages: a worktree's own packages are its to rebuild, and nothing done to them reaches the main checkout's. A hand copy needs the same (`cp -c -R` then `chmod -R u+w`).
+
+**A repair** is `unlock`, the repair (`lake +leanprover/lean4:v4.30.0-rc2 exe cache get` in the package, §3.12), `lock`. `lock` refuses a Mathlib with no compiled `Mathlib/Init.olean`, a link, and a folder that is not there.
+
+**What it does not do.** The permission is the owner's to give back, so it stops an accident, not an intent: a process that first changes the permission can still write. A worktree that still links its packages to the main checkout's now gets "permission denied" where it would have written through the link, which is the wanted outcome; the three that stood at 21:00 are named by `packages.py status`. Lake started with another toolchain than the pinned one would try to rebuild the packages and now fails at once instead of removing their compiled files.
+
+**Checked:** six tests of the tool on made-up packages (the zeros put back and no other file changed; nothing written, removed or replaced after a lock, by `rm -rf` or a recursive removal; unlock and a second lock; git reading a locked package as clean; a link, a missing folder and a Mathlib that is not whole refused) and one more of the worktree tool (a clone of read-only packages is writable and the main checkout's stay read-only). **Tried on a worktree's own clone before the shared folder:** the lock in 10 seconds, the two builds above, and `rm -rf` of a compiled file refused.
 
 ## 4. Part 3: trains
 

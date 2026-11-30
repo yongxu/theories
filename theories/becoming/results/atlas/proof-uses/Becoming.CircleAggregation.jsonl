@@ -77,12 +77,8 @@
 {"name": "Becoming.CircleAggregation.one_unan", "uses": []}
 {"name": "Becoming.CircleAggregation.pairSum_succ", "uses": ["Becoming.CircleAggregation.sumBelow_succ"]}
 {"name": "Becoming.CircleAggregation.pairSum_zero", "uses": ["Becoming.CircleAggregation.pairSum_succ", "Becoming.Integers.Same.add"]}
-{"name": "Becoming.CircleAggregation.pathEnd_append", "uses": []}
 {"name": "Becoming.CircleAggregation.pathEnd_ge", "uses": []}
-{"name": "Becoming.CircleAggregation.pathEnd_rights", "uses": []}
 {"name": "Becoming.CircleAggregation.pathEnd_stairs", "uses": []}
-{"name": "Becoming.CircleAggregation.pathEnd_ups", "uses": []}
-{"name": "Becoming.CircleAggregation.pathSum_append", "uses": ["Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.plus_zero_left"]}
 {"name": "Becoming.CircleAggregation.path_independent", "uses": ["Becoming.CircleAggregation.path_potential", "Becoming.CircleAggregation.same_cancel_left", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
 {"name": "Becoming.CircleAggregation.path_potential", "uses": ["Becoming.CircleAggregation.pathEnd_ge", "Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.plus_zero_right", "Becoming.CircleAggregation.potential_first", "Becoming.CircleAggregation.potential_second", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.trans"]}
 {"name": "Becoming.CircleAggregation.plus_assoc", "uses": []}
@@ -93,7 +89,6 @@
 {"name": "Becoming.CircleAggregation.potential_first", "uses": ["Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.strip_same", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.trans"]}
 {"name": "Becoming.CircleAggregation.potential_second", "uses": ["Becoming.CircleAggregation.plus_assoc"]}
 {"name": "Becoming.CircleAggregation.rectangle_turns", "uses": ["Becoming.CircleAggregation.glue_vertical", "Becoming.CircleAggregation.pairSum_succ", "Becoming.CircleAggregation.strip_turns", "Becoming.Integers.Same.add", "Becoming.Integers.Same.trans"]}
-{"name": "Becoming.CircleAggregation.rights_sum", "uses": ["Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.plus_zero_right"]}
 {"name": "Becoming.CircleAggregation.rowSum_eq", "uses": []}
 {"name": "Becoming.CircleAggregation.same_cancel_left", "uses": ["Becoming.Naturals.add_left_cancel"]}
 {"name": "Becoming.CircleAggregation.same_of_loop", "uses": []}
@@ -133,7 +128,6 @@
 {"name": "Becoming.CircleAggregation.unanimous_diagonal_next", "uses": ["Becoming.CircleAggregation.NearRule.wrapFirst", "Becoming.CircleAggregation.NearRule.wrapSecond", "Becoming.CircleAggregation.next_last", "Becoming.CircleAggregation.next_succ"]}
 {"name": "Becoming.CircleAggregation.unanimous_diagonal_turns_once", "uses": ["Becoming.CircleAggregation.unanimous_diagonal_upto", "Becoming.Integers.Same.of_eq"]}
 {"name": "Becoming.CircleAggregation.unanimous_diagonal_upto", "uses": ["Becoming.CircleAggregation.move_forward", "Becoming.CircleAggregation.next_ne", "Becoming.CircleAggregation.unanimous_diagonal_next"]}
-{"name": "Becoming.CircleAggregation.ups_sum", "uses": ["Becoming.CircleAggregation.plus_assoc", "Becoming.CircleAggregation.plus_zero_right"]}
 {"name": "Becoming.CircleAggregation.upto_four", "uses": []}
 {"name": "Becoming.CircleAggregation.upto_three", "uses": []}
 {"name": "Becoming.CircleAggregation.upto_two", "uses": []}

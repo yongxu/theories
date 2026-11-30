@@ -1269,7 +1269,7 @@
       "declarations": [
         "Becoming.Web.active_back"
       ],
-      "sha256": "f02bb25d687755fd7fb88f7a405c3725eadc38fea58f06b38241d3493d183d07"
+      "sha256": "1b51f022aa47316aa471760dd29d49190a55fa2d473cebb224d0ba235edd5c3b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Exclusion.lean",
@@ -1375,7 +1375,7 @@
     {
       "path": "theories/becoming/chapters/01-ROOT.md",
       "role": "statement",
-      "sha256": "c25153c568b2ec997746ad86ed17deddf302371bb915677460043deb4188b90b"
+      "sha256": "3fc32f21b08f0230c0af8258ed1019776cba343498d8fd330dab61e6d728a697"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3c-anchors-on-the-grammar/AUDIT.md",
@@ -1528,7 +1528,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "sha256": "b567297066585cecc650102011a8c3737269e9bbc1e4c19018111171a402c14e",
       "declarations": []
     }
   ],

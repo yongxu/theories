@@ -208,13 +208,13 @@
     {
       "path": "theories/becoming/chapters/01-ROOT.md",
       "role": "statement",
-      "sha256": "c25153c568b2ec997746ad86ed17deddf302371bb915677460043deb4188b90b",
+      "sha256": "3fc32f21b08f0230c0af8258ed1019776cba343498d8fd330dab61e6d728a697",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "sha256": "b567297066585cecc650102011a8c3737269e9bbc1e4c19018111171a402c14e",
       "declarations": []
     }
   ],

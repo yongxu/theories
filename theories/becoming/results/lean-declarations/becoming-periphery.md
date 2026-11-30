@@ -11,12 +11,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 98 modules are listed on 2 parts of about equal size, the largest 536,348 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 100 modules are listed on 2 parts of about equal size, the largest 541,753 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
 | [Part 1 of 2](../lean-declarations/becoming-periphery-part-1.md) | 41, from AlignmentReals.lean to LinearInternalModel.lean | 1,461 |
-| [Part 2 of 2](../lean-declarations/becoming-periphery-part-2.md) | 57, from ClassicalFamilies.lean to SlowingDown.lean | 1,633 |
+| [Part 2 of 2](../lean-declarations/becoming-periphery-part-2.md) | 59, from ClassicalFamilies.lean to SlowingDown.lean | 1,669 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -64,6 +64,8 @@ This group's 98 modules are listed on 2 parts of about equal size, the largest 5
 | <a id="module-79e9d8071811"></a>[ClassicalFamilies.lean](../lean-declarations/becoming-periphery-part-2.md#module-79e9d8071811) | part 2 | 34 |
 | <a id="module-bf924997fdb5"></a>[ContextJoin.lean](../lean-declarations/becoming-periphery-part-2.md#module-bf924997fdb5) | part 2 | 62 |
 | <a id="module-962527c0a7bc"></a>[DiagonalImage.lean](../lean-declarations/becoming-periphery-part-2.md#module-962527c0a7bc) | part 2 | 4 |
+| <a id="module-e0493e5516c5"></a>[GeneratedCones.lean](../lean-declarations/becoming-periphery-part-2.md#module-e0493e5516c5) | part 2 | 25 |
+| <a id="module-698ec068aa5e"></a>[PairwiseTables.lean](../lean-declarations/becoming-periphery-part-2.md#module-698ec068aa5e) | part 2 | 11 |
 | <a id="module-99775b1539c6"></a>[SharpCompatibility.lean](../lean-declarations/becoming-periphery-part-2.md#module-99775b1539c6) | part 2 | 24 |
 | <a id="module-8e7ee957d453"></a>[SureSafety.lean](../lean-declarations/becoming-periphery-part-2.md#module-8e7ee957d453) | part 2 | 11 |
 | <a id="module-f2e1e24a1b6a"></a>[MovingFeatureCone.lean](../lean-declarations/becoming-periphery-part-2.md#module-f2e1e24a1b6a) | part 2 | 16 |

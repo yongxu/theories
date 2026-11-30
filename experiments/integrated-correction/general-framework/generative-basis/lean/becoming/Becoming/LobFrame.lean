@@ -2,6 +2,7 @@ import Becoming.Kernel.Modal
 import Becoming.GrammarMap
 import Becoming.GrammarTransport
 import Becoming.CommonResponse
+import Becoming.Amounts
 
 /-!
 # Where the kernel box obeys Löb's axiom, and where a self-reading looking one step ahead is settled (`Becoming.LobFrame`)
@@ -70,9 +71,10 @@ only on `K` at the `R`-successors of `x`. `modalized_fixed_unique`: two fixed po
 `F` agree wherever the frame ends. `fixed_unique_iff_ends`: at `x`, every modalized `F` has at most
 one fixed-point value exactly where `x` ends on every branch; where it does not, the box itself has
 two fixed points that differ there (everything, and the part that ends, `ends_box_fixed`). On a
-ranked frame (`Ranked rank x y := rank y < rank x`, which ends everywhere by `«尽之拉回»` from the
-frame of finite depths `Below`), a modalized `F` has a fixed point, unique up to pointwise `↔`,
-given by the finite iterate: `approx`, `approx_settles`, `modalized_fixed_exists`, and
+ranked frame (`Ranked rank x y := rank y < rank x`, which ends everywhere by the amounts' falls law
+`Becoming.Amounts.falls_end` pulled back along the rank (`ends_ranked`; `Below` is its case
+`rank := id`)), a modalized `F` has a fixed point, unique up to pointwise `↔`, given by the finite
+iterate: `approx`, `approx_settles`, `modalized_fixed_exists`, and
 `modalized_fixed_iff_approx` (a predicate is a fixed point exactly where it agrees with the iterate
 at every point). `approx` is a `Prop`-valued unfolding; no decision procedure is stated. This is
 the semantic (frame) form of the uniqueness half of the de Jongh–Sambin fixed-point theorem, with existence on
@@ -373,25 +375,22 @@ theorem fixed_unique_iff_ends {R : S → S → Prop} {x : S} :
 /-- The frame of finite depths: from depth `n` one sees every smaller depth. -/
 def Below (n m : Nat) : Prop := m < n
 
-/-- Every depth ends on every branch of `Below`. -/
-theorem ends_below (n : Nat) : «尽» Below «一» n :=
-  have aux : ∀ n m, m < n → «尽» Below «一» m := by
-    intro n
-    induction n with
-    | zero => exact fun m h => absurd h (Nat.not_lt_zero m)
-    | succ n ih =>
-      exact fun m h => .mk fun k c => ih k (Nat.lt_of_lt_of_le c.1 (Nat.le_of_lt_succ h))
-  .mk fun m c => aux n m c.1
-
 /-- A frame ranked by `rank`: from `x` one sees every point of smaller rank. `Below` is the case
 `rank := id` on the depths. -/
 def Ranked (rank : S → Nat) (x y : S) : Prop := rank y < rank x
 
-/-- Every point of a ranked frame ends on every branch, pulled back from the depths along the rank
-by `«尽之拉回»`. -/
+/-- Every point of a ranked frame ends on every branch: a step is a fall of a whole amount by at
+least one, and such falls end (`Becoming.Amounts.falls_end` at `Amounts.whole`), pulled back along
+the rank by `«尽之拉回»`. -/
 theorem ends_ranked (rank : S → Nat) (x : S) : «尽» (Ranked rank) «一» x :=
-  «尽之拉回» (R' := Below) (L' := «一») rank (fun _ => True) (fun _ _ _ _ => trivial)
-    (fun _ _ _ c => c) x trivial (ends_below (rank x))
+  «尽之拉回» (L' := «一») rank (fun _ => True) (fun _ _ _ _ => trivial)
+    (fun a _ _ c => ⟨⟨rank a, fun _ _ held => held, c.1⟩, trivial⟩) x trivial
+    (Amounts.falls_end (M := Amounts.whole) (ε := 1) (rank x + 1) (rank x)
+      (Amounts.whole_within (rank x)))
+
+/-- Every depth ends on every branch of `Below`: the ranked frame at `rank := id`. -/
+theorem ends_below (n : Nat) : «尽» Below «一» n :=
+  ends_ranked id n
 
 /-- Finite iteration of a self-reading from `True`. -/
 def approx (F : (S → Prop) → S → Prop) : Nat → S → Prop

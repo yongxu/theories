@@ -174,7 +174,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean",
       "role": "proof",
-      "sha256": "67013606c7cd5a90f32b2c70070b95a0d3bde8b51f7c6d9fd76d2b249fdbcf08",
+      "sha256": "25c5420738973cc1bc9549f739fc1bb3fa935400287ebcfb8dd395d739401f1b",
       "declarations": [
         "Becoming.GridFixedPoint.zero_or_sign_change_cell",
         "Becoming.GridFixedPoint.quadrant",
@@ -193,13 +193,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
+      "sha256": "b567297066585cecc650102011a8c3737269e9bbc1e4c19018111171a402c14e",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/fixed-point/plane-fixed-point-verification.json",
       "role": "receipt",
-      "sha256": "d857b95da10962fb393350ca42c7eb721e94e5271a10b8a328b6388edc84925e",
+      "sha256": "9662bf7e68624aa2584bd8f29f909663b4ca0ff0bd42e91dfb3d88b17419126c",
       "declarations": []
     }
   ],

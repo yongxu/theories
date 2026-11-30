@@ -15,28 +15,27 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-11-30",
-   "english": "9d9a8a8243d67e1c7c6b4bd203817533ded86d41962940a5da8c255d29db19f2",
-   "chinese": "62972343ef36e2cb19138085b752a7490e36b17fb9454dec64e92dcfb5508b15",
-   "english_commit": "105dd8729d",
-   "unchanged": "the English now names GenerativeViability.CoRegulationAndNetworks, the module the co-regulation theorem moved to on 30 November 2026; the Chinese names no module there"
+   "english": "0438fb7995823cd22f2ad4fd0c73f36d38dfadcb3b30c09eca0f4346ea633e70",
+   "chinese": "ca7bc7f70975e822921a94db2ce81647da10854b5aa4653c7356597ccba0a76c",
+   "english_commit": "33c887be54"
   },
   "theories/becoming/CANONICAL-MAP.zh.md": {
    "revised": "2026-11-30",
-   "english": "a3f92ac14989654664987d1a24c17e7faff32d3d90f437e4f96050483b4e4a35",
-   "chinese": "d219e6a20f659ebf78fdbf4718f1754b75000b170afce971b1671a7d6d7bb9d9",
-   "english_commit": "55b0caeb2d"
+   "english": "c1217123e575c178606b1a36074e92e049a58d4ae24d791e4db61d4e8560d1c7",
+   "chinese": "2a3ea53cae2a3544bcdc184356b4304f57c011ea98077f7127a367668cb2362b",
+   "english_commit": "33c887be54"
   },
   "theories/becoming/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-11-30",
-   "english": "2ececa0c78ea327460f89e6d06c1b70a2f43af03738029d9c845c87978d98930",
-   "chinese": "1767be0772e104aa84b1731b1059bbef89c19cf2b303bea4b24032fc0adcd981",
-   "english_commit": "2861b2a704"
+   "english": "2bd23bd2533ee5dc1ac2a771c718f490218f3d12c5c2be66c5f9f105728357f5",
+   "chinese": "b0622f5864aec2a8f5e87386513a11487bf87bd34eb01497e03abc66810b1841",
+   "english_commit": "33c887be54"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-11-30",
-   "english": "00949e9e6d6cfc008a6ad1aed974afe89a075a7743a5bba782390e55288125e6",
-   "chinese": "14b9d00d1d6d2851224b5ff61a7830ca6c169cc6b325f1bb770c011439f1338e",
-   "english_commit": "9e273adfa4"
+   "english": "8c9809d6e1332f1075b7da127414a3bba69ba16cbb28f942e28fd48409c51e3c",
+   "chinese": "f19c57c39a63f28fbffbafcd9e4b6449f7fa7a7cff1a8fa0685575c1aa94d3c3",
+   "english_commit": "d466d47f28"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
    "revised": "2026-11-30",
@@ -52,9 +51,9 @@
   },
   "theories/becoming/THE-MAP-OF-WISDOM.zh.md": {
    "revised": "2026-11-30",
-   "english": "fcbee5e97d19499e9d79ce2a7de95be3f0581e7cbc71f47c9062410d66b84cd3",
-   "chinese": "a27c601be9a7dee6642485105f32d34de7f8d6d8744d5ea6eb8e92a4fd0a013b",
-   "english_commit": "df01acb428"
+   "english": "ea2d5741dba66805acbddb6273862bf2576328262225225358484d8f4cdf16e3",
+   "chinese": "e1ada2967f0a09bfbbfb3dbbd4b8bd0d29ffc52419d541f6a173172c59344f72",
+   "english_commit": "37a4265bdd"
   },
   "theories/becoming/THE-THEORY-OF-BECOMING.zh.md": {
    "revised": "2026-11-29",

@@ -254,7 +254,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "17d5859bc43ba45aa67f88cd3cfc8805e7264e22ebed67a0853baa7563a20c79",
+      "sha256": "fbcb8b6cd124aabec286a92a40da3c01573f6054617d146ff4f7ab6d01b8edec",
       "declarations": []
     }
   ],

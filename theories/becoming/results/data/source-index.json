@@ -547,6 +547,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/InterfaceBits.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LinearInternalModel.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/ObservationalFidelity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
@@ -4328,6 +4329,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Units.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Unread.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnreadStandings.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnreadUnderExchange.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Unrolling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnseenOnAverage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ValuationFrames.lean",
@@ -4990,6 +4992,8 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ClassicalFamilies.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/ContextJoin.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/DiagonalImage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/GeneratedCones.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/PairwiseTables.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SharpCompatibility.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins/SureSafety.lean"
       ]
@@ -7369,6 +7373,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarCases.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScaleTypes.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnreadStandings.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/UnreadUnderExchange.lean",
         "sources/15-codex-theory-conversations/2026-10-23-continuity-as-root/minimum-grammar-of-becoming.md",
         "theories/LINEAGE.md",
         "theories/becoming/CANONICAL-MAP.md",
