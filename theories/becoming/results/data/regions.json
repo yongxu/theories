@@ -6117,7 +6117,7 @@
     "Becoming.StridedLaxComposition": {
       "region": "map",
       "base": "general",
-      "note": "obstruction at stride bound 2 or more under the block-start excursion: every closing's margin contains one drawn substrate step, so the three-part composite certifies no floor above 120; measured along a path within the block the same system closes at stride 2 with floor 190"
+      "note": "obstruction at stride bound 2 or more under the block-start excursion: every closing's margin contains one drawn substrate step, so the three-part composite certifies no floor above 120; measured along a path within the block the same system closes at stride 2 with floor 191"
     },
     "Becoming.LockedReserve": {
       "region": "map",
@@ -6463,6 +6463,11 @@
       "region": "knowing",
       "base": "periphery",
       "note": "Mathlib periphery: dual (character) witnesses for gluing over fields and groups of prime exponent (row MP sheaf, 03)"
+    },
+    "Becoming.StrideTube": {
+      "region": "map",
+      "base": "general",
+      "note": "path closings along the iterates of a held macro step exist exactly when the fine courses stay in a reading tube around the orbit and every state within that radius of the orbit meets the guard; neither condition mentions the stride, so closability in this class is the same at every stride; on SwitchedDrainWitness, for the held fine step swapQ no unit-stride lax simulation closes (LaxSim.UnitCertifiesAt) while stride two certifies (row CL3)"
     },
     "Becoming.LaxCoarsening": {
       "region": "map",
