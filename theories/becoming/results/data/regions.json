@@ -6567,7 +6567,7 @@
     "LinearInternalModel": {
       "region": "knowing",
       "base": "periphery",
-      "note": "Over a field, matching every output transfers controller-start annihilators to the exosystem start when its excited span is observable, and failure of observability gives a shift witness (row MP4 lin, 03)"
+      "note": "Over a field, matching every output transfers controller-start annihilators to the exosystem start when its excited span is observable, and failure of observability gives a finite-dimensional generating controller for which the transfer fails, the shift restricted to the span of the output sequence's shifts (rows MP4 lin and MP8, 03)"
     },
     "Representation.PerronPrimitive": {
       "region": "method",

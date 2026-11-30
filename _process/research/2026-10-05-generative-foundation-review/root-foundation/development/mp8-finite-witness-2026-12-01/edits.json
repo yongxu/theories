@@ -1,0 +1,139 @@
+{
+ "home": [
+  {
+   "file": "theories/becoming/chapters/03-KNOWING.md",
+   "old": "For transfer from every generating controller, this premise is exact. The shift on output sequences, started at the exosystem's own sequence and read at index `0`, generates the signal whatever `S`, `Γ` and `w` are, and observability on the span fails exactly when some `p` kills that start while `p(S) w ≠ 0` (`LinearInternalModel.signalShift_generates_at`, `LinearInternalModel.not_observable_iff_shift_witness`). The witness uses the whole space of output sequences, with no finite-dimensional guarantee.",
+   "new": "For the transfer of annihilators (`p(F) z = 0` giving `p(S) w = 0`), observability on the span is the exact premise, among all generating controllers and among the finite-dimensional ones. The span is observable exactly when the transfer holds for every generating controller, exactly when it holds for every finite-dimensional generating controller, and exactly when the minimal polynomial of every finite-dimensional generating controller kills `w` under `S`; in these three the controller's space ranges over the universe of the output space (`LinearInternalModel.observable_iff_annihilators_transfer`, `LinearInternalModel.observable_iff_finite_annihilators_transfer`, `LinearInternalModel.observable_iff_finite_minpoly_annihilates`). The two finite forms also hold with the controller on coordinates `Fin n → 𝕜`, for every `n`, and there no universe clause is needed (`LinearInternalModel.observable_iff_coordinate_annihilators_transfer`, `LinearInternalModel.observable_iff_coordinate_minpoly_annihilates`); a linear equivalence `e` of controller spaces carries `(F, K, z)` to `(e F e⁻¹, K e⁻¹, e z)`, which generates exactly when `(F, K, z)` does, and `p(e F e⁻¹)(e z) = e(p(F) z)` (`LinearInternalModel.generates_conj_iff`, `LinearInternalModel.aeval_conj_apply`). The witness is the shift on output sequences. Started at the exosystem's own sequence and read at index `0`, it generates the signal whatever `S`, `Γ` and `w` are, and observability on the span fails exactly when some `p` kills that start while `p(S) w ≠ 0` (`LinearInternalModel.signalShift_generates_at`, `LinearInternalModel.not_observable_iff_shift_witness`). Where observability fails, the shifts of that sequence span a finite-dimensional space, with no premise on the dimension of the exosystem or of the output space; the shift restricted to that span generates the signal, the same `p` kills its start, the degree of any such `p` bounds the span's dimension, and the restricted shift's minimal polynomial does not kill `w` under `S` (`LinearInternalModel.signalSpan_finiteDimensional_of_not_observable`, `LinearInternalModel.signalController_generates`, `LinearInternalModel.signalController_aeval_start`, `LinearInternalModel.not_observable_iff_signalController_witness`, `LinearInternalModel.signalSpan_finrank_le_natDegree`, `LinearInternalModel.signalController_minpoly_not_annihilates`). Behind the finite dimension: for any linear step and start, the span of the iterates is finite-dimensional exactly when a nonzero polynomial in the step kills the start, and then its dimension is at most that polynomial's degree; the minimal polynomial of the step restricted to that span is zero exactly when the span is not finite-dimensional, and otherwise its degree is the span's dimension (`LinearInternalModel.cyclicSpan_finiteDimensional_iff`, `LinearInternalModel.cyclicSpan_finrank_le_natDegree`, `LinearInternalModel.cyclic_minpoly_eq_zero_iff`, `LinearInternalModel.cyclicSpan_finrank_eq_minpoly_natDegree`)."
+  },
+  {
+   "file": "theories/becoming/chapters/03-KNOWING.md",
+   "old": "The shift witness uses ℕ → U, infinite-dimensional for a nonzero output space U.",
+   "new": "The unrestricted shift acts on ℕ → U, which is not finite-dimensional for a nonzero output space U (`LinearInternalModel.not_finiteDimensional_signalSpace`); cut down to the span of the output sequence's shifts, its space is finite-dimensional whenever observability fails, which is why the premise is exact among finite-dimensional controllers too."
+  }
+ ],
+ "regions": {
+  "file": "theories/becoming/results/data/regions.json",
+  "old": "Over a field, matching every output transfers controller-start annihilators to the exosystem start when its excited span is observable, and failure of observability gives a shift witness (row MP4 lin, 03)",
+  "new": "Over a field, matching every output transfers controller-start annihilators to the exosystem start when its excited span is observable, and failure of observability gives a finite-dimensional generating controller for which the transfer fails, the shift restricted to the span of the output sequence's shifts (rows MP4 lin and MP8, 03)"
+ },
+ "record": {
+  "id": "a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes",
+  "base": "row MP7's frozen text of the record (its uncommitted draft of 1 December was read for the old values; re-check them at MP7's frozen tip)",
+  "statement_replacements": [
+   {
+    "old": "With the transfer under observability above, this makes M observable exactly when every polynomial killing the start of a generating controller under its step, on any vector space over 𝕜, kills w under S (a two-line consequence of the two results, not stated as one theorem).",
+    "new": "For any linear step T on a vector space over 𝕜 and any start v, the span of the iterates T^t v is finite-dimensional exactly when some nonzero polynomial p has p(T) v = 0, and any such p bounds the dimension of that span by its degree; the minimal polynomial of T restricted to that span is zero exactly when the span is not finite-dimensional, and where the span is finite-dimensional the degree of that minimal polynomial is the span's dimension. Whatever S, Γ and w are, the shift restricted to the span of the shifts of the output sequence t ↦ Γ(S^t w), read at entry 0 and started at the output sequence, generates the signal, and for every polynomial p, p of the restricted shift applied to that start is the sequence t ↦ Γ(S^t p(S) w). M fails to be observable exactly when some p kills that start under the restricted shift while p(S) w ≠ 0. Where M is not observable, the span of the shifts is finite-dimensional, with no premise on the dimension of W or of U, and the minimal polynomial of the restricted shift does not kill w under S; and any p that kills that start while p(S) w ≠ 0 bounds the dimension of the span of the shifts by its degree. A linear equivalence e between two vector spaces over 𝕜 carries a controller (F, K, z) on the first to the controller (e F e⁻¹, K e⁻¹, e z) on the second, which generates the signal exactly when (F, K, z) does, and p(e F e⁻¹)(e z) = e(p(F) z) for every polynomial p. So M is observable exactly when every polynomial killing the start of a generating controller under its step kills w under S, the controller ranging over the vector spaces over 𝕜 in the universe of U; exactly when the same holds with the controller ranging over the finite-dimensional ones only; exactly when it holds for every generating controller on a coordinate space Fin n → 𝕜, for every n, with no universe clause; and exactly when the minimal polynomial of every finite-dimensional generating controller kills w under S, the controller ranging over the finite-dimensional spaces in the universe of U or, equally, over the coordinate spaces Fin n → 𝕜. Where U is nontrivial, the space of all sequences ℕ → U is not finite-dimensional."
+   },
+   {
+    "old": "All the rest is proved in Lean with Mathlib, classically, on Lean's three standard axioms (propositional extensionality, choice and the soundness of quotients).",
+    "new": "All of it is proved in Lean with Mathlib, classically, on Lean's three standard axioms (propositional extensionality, choice and the soundness of quotients)."
+   }
+  ],
+  "laws_append": [
+   {
+    "en": "For any linear step T and start v over a field: a polynomial in a step restricted to an invariant subspace acts as that polynomial in the step, and it kills the step restricted to the span of the T^t v exactly when it kills v. A nonzero p with p(T)v = 0 gives a linear surjection from the coordinate space of dimension deg p onto that span, so the span is finite-dimensional, of dimension at most deg p. The span is finite-dimensional exactly when such a p exists. The minimal polynomial of the restricted step is zero exactly when the span is not finite-dimensional, and where the span is finite-dimensional its degree is the span's dimension.",
+    "declarations": [
+     "Becoming.LinearInternalModel.coe_aeval_restrict_apply",
+     "Becoming.LinearInternalModel.aeval_cyclic_restrict_eq_zero_iff",
+     "Becoming.LinearInternalModel.exists_surjective_cyclicSpan_of_annihilated",
+     "Becoming.LinearInternalModel.cyclicSpan_finiteDimensional_of_annihilated",
+     "Becoming.LinearInternalModel.cyclicSpan_finrank_le_natDegree",
+     "Becoming.LinearInternalModel.cyclicSpan_finrank_eq_minpoly_natDegree",
+     "Becoming.LinearInternalModel.cyclicSpan_finiteDimensional_iff",
+     "Becoming.LinearInternalModel.cyclic_minpoly_eq_zero_iff"
+    ]
+   },
+   {
+    "en": "For any S, Γ and w, the shift restricted to the span of the shifts of the output sequence t ↦ Γ(S^t w), read at zero and started at that sequence, generates the signal, and for every p, p of the restricted shift applied to its start is t ↦ Γ(S^t p(S)w). M is not observable exactly when some p kills the restricted shift's start while p(S)w ≠ 0. If M is not observable, that span is finite-dimensional and the restricted shift's minimal polynomial does not kill w under S. Any p that kills the restricted shift's start while p(S)w ≠ 0 bounds the span's dimension by deg p. If U is nontrivial, ℕ → U is not finite-dimensional.",
+    "declarations": [
+     "Becoming.LinearInternalModel.signalSpan",
+     "Becoming.LinearInternalModel.signalController",
+     "Becoming.LinearInternalModel.signalReadout",
+     "Becoming.LinearInternalModel.signalStart",
+     "Becoming.LinearInternalModel.signalController_generates",
+     "Becoming.LinearInternalModel.signalController_aeval_start",
+     "Becoming.LinearInternalModel.signalSpan_finiteDimensional_of_not_observable",
+     "Becoming.LinearInternalModel.signalSpan_finrank_le_natDegree",
+     "Becoming.LinearInternalModel.not_observable_iff_signalController_witness",
+     "Becoming.LinearInternalModel.signalController_minpoly_not_annihilates",
+     "Becoming.LinearInternalModel.not_finiteDimensional_signalSpace"
+    ]
+   },
+   {
+    "en": "A linear equivalence e of controller spaces carries a controller (F, K, z) to (e F e⁻¹, K e⁻¹, e z), which generates the signal exactly when (F, K, z) does, with p(e F e⁻¹)(e z) = e(p(F)z) for every p. M is observable exactly when p(F)z = 0 implies p(S)w = 0 for every generating controller on a space in the universe of U; exactly when that holds for every finite-dimensional such controller; exactly when it holds for every generating controller on Fin n → 𝕜, for every n; and exactly when the minimal polynomial of every finite-dimensional generating controller kills w under S, for controllers on finite-dimensional spaces in the universe of U, and likewise for controllers on the spaces Fin n → 𝕜.",
+    "declarations": [
+     "Becoming.LinearInternalModel.aeval_conj_apply",
+     "Becoming.LinearInternalModel.generates_conj_iff",
+     "Becoming.LinearInternalModel.observable_iff_annihilators_transfer",
+     "Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer",
+     "Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates",
+     "Becoming.LinearInternalModel.observable_iff_coordinate_annihilators_transfer",
+     "Becoming.LinearInternalModel.observable_iff_coordinate_minpoly_annihilates"
+    ]
+   }
+  ],
+  "hypotheses_append": [
+   {
+    "en": "In the three equivalences stated over general spaces, the controller's vector space ranges over the universe of the output space U, where the witness lives; the two coordinate forms range over controllers on Fin n → 𝕜 and carry no universe clause. Under observability the transfer itself holds for a controller on a space in any universe."
+   }
+  ],
+  "does_not_show_remove": [
+   "That every exosystem whose excited span is unobservable admits a finite-dimensional generating controller with a start annihilator p for which p(S)w ≠ 0.",
+   "That the restricted minimal polynomial is zero for an infinite-dimensional excited span: argued in a docstring, not stated in Lean."
+  ],
+  "next_delta": {
+   "old": "For an exosystem whose excited span is finite-dimensional and unobservable, construct a finite-dimensional witness: the quotient of that span by its states whose future output vanishes identically, with the induced step and readout, started at the class of w. State as one theorem the equivalence the statement draws in two lines from the transfer and the shift witness: the excited span is observable exactly when, for every controller on a vector space over the field that generates the signal, each polynomial killing the controller start kills w under S. Prove in Lean what is now only argued in docstrings: that the restricted minimal polynomial is zero when the excited span is infinite-dimensional, and that the space of output sequences ℕ → U is infinite-dimensional when U is nonzero. Separately, Francis and Wonham's setting: regulation that survives perturbations of the plant in a stable closed loop as the premise, and as the conclusion a copy of the exosystem's modes in the controller for each output channel; and conditions under which a tracking map solving the regulator equation exists and the loop reaches its course, rather than assuming both.",
+   "new": "Francis and Wonham's setting: regulation that survives perturbations of the plant in a stable closed loop as the premise, and as the conclusion a copy of the exosystem's modes in the controller for each output channel; and conditions under which a tracking map solving the regulator equation exists and the loop reaches its course, rather than assuming both."
+  },
+  "validation_scope": {
+   "old": "Every cited declaration of LinearInternalModel is in its periphery receipt, bound by source hash to these bytes: its status is passed, and its run, under Lean 4.30.0-rc2 with the pinned Mathlib, kernel-checked the module and audited each of its 34 declarations, 27 of them theorems, as using no axiom beyond propext, Classical.choice and Quot.sound. Before that run, the lane's guarded compile with warnings as errors and its reimport audit exited 0 on an earlier draft, and the row's payload compile of these bytes (payload-mathlib.txt in row MP4's study folder) exited 0, warnings as errors, with the same three axioms. An independent AI statement reader read the Lean file at its first bytes against its frozen targets, and its revision against the findings of that read; at assembly another AI reader checked the reworded header and docstrings against the theorems they name and found the statements unchanged.",
+   "new": "Every cited declaration of LinearInternalModel is in its periphery receipt, bound by source hash to these bytes: its status is passed, and its run, under Lean 4.30.0-rc2 with the pinned Mathlib, kernel-checked the module and audited each of its 60 declarations, 49 of them theorems, as using no axiom beyond propext, Classical.choice and Quot.sound. Before that run, row MP8's compile of these bytes with warnings as errors exited 0, its audit found only those three axioms across the module's constants, and a statement lister showed the 34 earlier declarations' statements unchanged byte for byte. The 34 earlier declarations were read at row MP4: an independent AI statement reader read the Lean file at its first bytes against its frozen targets, and its revision against the findings of that read, and at assembly another AI reader checked the reworded header and docstrings against the theorems they name. At row MP8 an independent AI reader read the first 18 added declarations against their frozen targets, with the reworded header and docstrings and this record's edit against the theorems they name, and found nothing false; it then read the 8 declarations a second round added at its own findings (the dimension bounds, the coordinate forms and their transport) with the fixes, and confirmed the corrections that read asked for.",
+   "note": "true only once the train has made the new periphery receipt; check 60 and 49 against it. The last sentence is as the confirm read left it."
+  },
+  "references_declarations_append": [
+   "Becoming.LinearInternalModel.coe_aeval_restrict_apply",
+   "Becoming.LinearInternalModel.aeval_cyclic_restrict_eq_zero_iff",
+   "Becoming.LinearInternalModel.exists_surjective_cyclicSpan_of_annihilated",
+   "Becoming.LinearInternalModel.cyclicSpan_finiteDimensional_of_annihilated",
+   "Becoming.LinearInternalModel.cyclicSpan_finrank_le_natDegree",
+   "Becoming.LinearInternalModel.cyclicSpan_finrank_eq_minpoly_natDegree",
+   "Becoming.LinearInternalModel.cyclicSpan_finiteDimensional_iff",
+   "Becoming.LinearInternalModel.cyclic_minpoly_eq_zero_iff",
+   "Becoming.LinearInternalModel.signalSpan",
+   "Becoming.LinearInternalModel.signalController",
+   "Becoming.LinearInternalModel.signalReadout",
+   "Becoming.LinearInternalModel.signalStart",
+   "Becoming.LinearInternalModel.signalController_generates",
+   "Becoming.LinearInternalModel.signalController_aeval_start",
+   "Becoming.LinearInternalModel.signalSpan_finiteDimensional_of_not_observable",
+   "Becoming.LinearInternalModel.signalSpan_finrank_le_natDegree",
+   "Becoming.LinearInternalModel.not_observable_iff_signalController_witness",
+   "Becoming.LinearInternalModel.signalController_minpoly_not_annihilates",
+   "Becoming.LinearInternalModel.not_finiteDimensional_signalSpace",
+   "Becoming.LinearInternalModel.aeval_conj_apply",
+   "Becoming.LinearInternalModel.generates_conj_iff",
+   "Becoming.LinearInternalModel.observable_iff_annihilators_transfer",
+   "Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer",
+   "Becoming.LinearInternalModel.observable_iff_finite_minpoly_annihilates",
+   "Becoming.LinearInternalModel.observable_iff_coordinate_annihilators_transfer",
+   "Becoming.LinearInternalModel.observable_iff_coordinate_minpoly_annihilates"
+  ],
+  "aliases_append": [
+   "Becoming.LinearInternalModel.observable_iff_finite_annihilators_transfer",
+   "Becoming.LinearInternalModel.observable_iff_coordinate_annihilators_transfer"
+  ],
+  "history_append": {
+   "en": "1 December 2026 (row MP8, at Ren's words \"make claims complete\" and \"what stays unproved\", after row MP7's full writing of this record found that the Lean said less than the cut statement suggested): LinearInternalModel gained 26 declarations, every earlier statement byte for byte. They prove that a nonzero polynomial killing a start makes the span of its iterates finite-dimensional, of dimension at most its degree, with the converse, that the restricted minimal polynomial is zero exactly in infinite dimension, and that otherwise its degree is the dimension; that the shift restricted to the span of the output sequence's shifts is a generating controller, finite-dimensional wherever observability fails, with the failing polynomial, the bound of its dimension by that polynomial's degree and the minimal-polynomial form; that a linear equivalence of controller spaces preserves generation and carries annihilators; the equivalences of observability with transfer (every generating controller and the finite-dimensional ones in the universe of U, the controllers on Fin n → 𝕜, and the two minimal-polynomial forms); and that ℕ → U is not finite-dimensional for nontrivial U. In this record the statement's sentence marked as a two-line consequence is replaced by these theorems; three laws bind them; a hypothesis names the universe the controller ranges over and a not-shown item says what is argued about other universes; two not-shown items are withdrawn as now shown (the finite-dimensional witness; the zero restricted minimal polynomial); and the next step keeps only Francis and Wonham's setting: the quotient construction it named is superseded, the restricted shift giving a finite-dimensional witness with no premise on the dimension of the excited span. A GPT Astra implementer wrote the Lean against targets frozen on Fable, in two rounds; an independent Opus reader read the first round with this edit and found nothing false, asked for the dimension bound and the universe point, read the second round and the fixes (one overstated sentence on the row's page and the wording of the universe item, both corrected), and confirmed the corrections. AI-written."
+  },
+  "does_not_show_append": [
+   {
+    "en": "The equivalences over general spaces with the controller's space in an arbitrary universe. Argued, not proved in Lean, to fail in general. For a nonzero vector z, a ↦ a • z embeds the field in the space. So over a field too large for a universe, every vector space over that field in that universe is zero: no controller there generates a nonzero signal, and the transfer holds vacuously. Yet observability fails for the signal of observation_wall, which is stated over every field. A form for every universe at least the field's (through ULift of coordinates) is not stated; the coordinate forms make it unnecessary.",
+    "kind": "scope"
+   }
+  ],
+  "correspondence_replacement": {
+   "old": "Over a field, exact generation and observability on the excited span make the restricted exosystem minimal polynomial divide each controller-start annihilator.",
+   "new": "Over a field, exact generation and observability on the excited span make the restricted exosystem minimal polynomial divide each controller-start annihilator. Observability on the excited span is exactly the premise of the annihilator transfer, among finite-dimensional controllers too."
+  }
+ }
+}

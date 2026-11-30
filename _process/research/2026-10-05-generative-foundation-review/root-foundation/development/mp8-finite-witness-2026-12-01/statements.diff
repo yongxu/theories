@@ -1,0 +1,124 @@
+39a40,48
+> ### coe_aeval_restrict_apply
+> theorem coe_aeval_restrict_apply {M : Submodule 𝕜 W} (hM : ∀ x ∈ M, S x ∈ M)
+>     (p : 𝕜[X]) (x : M) :
+>     (aeval (S.restrict hM) p x : W) = aeval S p (x : W)
+> 
+> ### aeval_cyclic_restrict_eq_zero_iff
+> theorem aeval_cyclic_restrict_eq_zero_iff :
+>     aeval (S.restrict (cyclicSpan_invariant S w)) p = 0 ↔ aeval S p w = 0
+> 
+53a63,88
+> ### exists_surjective_cyclicSpan_of_annihilated
+> theorem exists_surjective_cyclicSpan_of_annihilated (hp : p ≠ 0) (hw : aeval S p w = 0) :
+>     ∃ f : (Fin p.natDegree → 𝕜) →ₗ[𝕜] cyclicSpan S w, Function.Surjective f
+> 
+> ### cyclicSpan_finiteDimensional_of_annihilated
+> theorem cyclicSpan_finiteDimensional_of_annihilated (hp : p ≠ 0) (hw : aeval S p w = 0) :
+>     FiniteDimensional 𝕜 (cyclicSpan S w)
+> 
+> ### cyclicSpan_finrank_le_natDegree
+> theorem cyclicSpan_finrank_le_natDegree (hp : p ≠ 0) (hw : aeval S p w = 0) :
+>     Module.finrank 𝕜 (cyclicSpan S w) ≤ p.natDegree
+> 
+> ### cyclicSpan_finrank_eq_minpoly_natDegree
+> theorem cyclicSpan_finrank_eq_minpoly_natDegree [FiniteDimensional 𝕜 (cyclicSpan S w)] :
+>     Module.finrank 𝕜 (cyclicSpan S w) =
+>       (minpoly 𝕜 (S.restrict (cyclicSpan_invariant S w))).natDegree
+> 
+> ### cyclicSpan_finiteDimensional_iff
+> theorem cyclicSpan_finiteDimensional_iff :
+>     FiniteDimensional 𝕜 (cyclicSpan S w) ↔ ∃ p : 𝕜[X], p ≠ 0 ∧ aeval S p w = 0
+> 
+> ### cyclic_minpoly_eq_zero_iff
+> theorem cyclic_minpoly_eq_zero_iff :
+>     minpoly 𝕜 (S.restrict (cyclicSpan_invariant S w)) = 0 ↔
+>       ¬ FiniteDimensional 𝕜 (cyclicSpan S w)
+> 
+72a108,193
+> ### signalSpan
+> abbrev signalSpan (S : Module.End 𝕜 W) (Γ : W →ₗ[𝕜] U) (w : W) : Submodule 𝕜 (ℕ → U)
+> 
+> ### signalController
+> def signalController (S : Module.End 𝕜 W) (Γ : W →ₗ[𝕜] U) (w : W) :
+>     Module.End 𝕜 (signalSpan S Γ w)
+> 
+> ### signalReadout
+> def signalReadout (S : Module.End 𝕜 W) (Γ : W →ₗ[𝕜] U) (w : W) :
+>     signalSpan S Γ w →ₗ[𝕜] U
+> 
+> ### signalStart
+> def signalStart (S : Module.End 𝕜 W) (Γ : W →ₗ[𝕜] U) (w : W) : signalSpan S Γ w
+> 
+> ### signalController_generates
+> theorem signalController_generates :
+>     Generates (signalController S Γ w) (signalReadout S Γ w) (signalStart S Γ w) S Γ w
+> 
+> ### signalController_aeval_start
+> theorem signalController_aeval_start (p : 𝕜[X]) :
+>     (aeval (signalController S Γ w) p (signalStart S Γ w) : ℕ → U) =
+>       fun t => Γ ((S ^ t) (aeval S p w))
+> 
+> ### signalSpan_finiteDimensional_of_not_observable
+> theorem signalSpan_finiteDimensional_of_not_observable (h : ¬ ObservableOnOrbit S Γ w) :
+>     FiniteDimensional 𝕜 (signalSpan S Γ w)
+> 
+> ### signalSpan_finrank_le_natDegree
+> theorem signalSpan_finrank_le_natDegree
+>     (hp : aeval (signalController S Γ w) p (signalStart S Γ w) = 0) (hs : aeval S p w ≠ 0) :
+>     Module.finrank 𝕜 (signalSpan S Γ w) ≤ p.natDegree
+> 
+> ### not_observable_iff_signalController_witness
+> theorem not_observable_iff_signalController_witness :
+>     ¬ ObservableOnOrbit S Γ w ↔ ∃ p : 𝕜[X],
+>       aeval (signalController S Γ w) p (signalStart S Γ w) = 0 ∧ aeval S p w ≠ 0
+> 
+> ### signalController_minpoly_not_annihilates
+> theorem signalController_minpoly_not_annihilates (h : ¬ ObservableOnOrbit S Γ w) :
+>     aeval S (minpoly 𝕜 (signalController S Γ w)) w ≠ 0
+> 
+> ### aeval_conj_apply
+> theorem aeval_conj_apply (e : V ≃ₗ[𝕜] V') (F : Module.End 𝕜 V) (p : 𝕜[X]) (z : V) :
+>     aeval (e.conj F) p (e z) = e (aeval F p z)
+> 
+> ### generates_conj_iff
+> theorem generates_conj_iff (e : V ≃ₗ[𝕜] V') :
+>     Generates (e.conj F) (K.comp e.symm.toLinearMap) (e z) S Γ w ↔ Generates F K z S Γ w
+> 
+> ### observable_iff_annihilators_transfer
+> theorem observable_iff_annihilators_transfer :
+>     ObservableOnOrbit S Γ w ↔
+>       ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] (F : Module.End 𝕜 V)
+>         (K : V →ₗ[𝕜] U) (z : V) (p : 𝕜[X]),
+>         Generates F K z S Γ w → aeval F p z = 0 → aeval S p w = 0
+> 
+> ### observable_iff_finite_annihilators_transfer
+> theorem observable_iff_finite_annihilators_transfer :
+>     ObservableOnOrbit S Γ w ↔
+>       ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] [FiniteDimensional 𝕜 V]
+>         (F : Module.End 𝕜 V) (K : V →ₗ[𝕜] U) (z : V) (p : 𝕜[X]),
+>         Generates F K z S Γ w → aeval F p z = 0 → aeval S p w = 0
+> 
+> ### observable_iff_finite_minpoly_annihilates
+> theorem observable_iff_finite_minpoly_annihilates :
+>     ObservableOnOrbit S Γ w ↔
+>       ∀ (V : Type u) [AddCommGroup V] [Module 𝕜 V] [FiniteDimensional 𝕜 V]
+>         (F : Module.End 𝕜 V) (K : V →ₗ[𝕜] U) (z : V),
+>         Generates F K z S Γ w → aeval S (minpoly 𝕜 F) w = 0
+> 
+> ### observable_iff_coordinate_annihilators_transfer
+> theorem observable_iff_coordinate_annihilators_transfer :
+>     ObservableOnOrbit S Γ w ↔
+>       ∀ (n : ℕ) (F : Module.End 𝕜 (Fin n → 𝕜)) (K : (Fin n → 𝕜) →ₗ[𝕜] U)
+>         (z : Fin n → 𝕜) (p : 𝕜[X]),
+>         Generates F K z S Γ w → aeval F p z = 0 → aeval S p w = 0
+> 
+> ### observable_iff_coordinate_minpoly_annihilates
+> theorem observable_iff_coordinate_minpoly_annihilates :
+>     ObservableOnOrbit S Γ w ↔
+>       ∀ (n : ℕ) (F : Module.End 𝕜 (Fin n → 𝕜)) (K : (Fin n → 𝕜) →ₗ[𝕜] U)
+>         (z : Fin n → 𝕜), Generates F K z S Γ w → aeval S (minpoly 𝕜 F) w = 0
+> 
+> ### not_finiteDimensional_signalSpace
+> theorem not_finiteDimensional_signalSpace [Nontrivial U] : ¬ FiniteDimensional 𝕜 (ℕ → U)
+> 
