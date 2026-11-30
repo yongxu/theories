@@ -1,11 +1,11 @@
 {
- "commit": "492ee49e1ab429d284691037e3d0a9f9310e2fbd",
+ "commit": "06671d3565c2ad8f557aafd4fca27f6253942907",
  "sources_match_commit": true,
- "core_receipt_at_commit": "20261130T073411.538725Z",
+ "core_receipt_at_commit": "20261130T085424.594970Z",
  "lean": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
  "tracked_modules": 545,
- "constants": 82501,
- "spine_theorems": 25088,
+ "constants": 82564,
+ "spine_theorems": 25119,
  "base": {
   "Process family": [
    "Generative.Process",
@@ -28,17 +28,17 @@
  "classes": {
   "statement on both families": 1249,
   "statement on Process/Frame/Run/Trace": 4664,
-  "statement on World/Flow/Web": 5164,
+  "statement on World/Flow/Web": 5184,
   "statement on the base only through a law of its own module": 348,
   "proof through a base family": 389,
-  "used by a theorem on the base": 7556,
+  "used by a theorem on the base": 7566,
   "instance on the base recorded": 162,
-  "apart: own vocabulary": 5183,
+  "apart: own vocabulary": 5184,
   "apart: prelude-only statement": 373
  },
- "apart": 5556,
+ "apart": 5557,
  "apart_general_structure_by_design": 1528,
- "apart_otherwise": 4028,
+ "apart_otherwise": 4029,
  "pure_forwarders": {
   "spine theorems that are pure forwarders": 315,
   "of them on the base": 117,
@@ -82,8 +82,8 @@
   "Becoming.WeightedCommuting": 1,
   "Becoming.AdaptiveLoops": 1
  },
- "apart_used_by_nothing": 2476,
- "apart_roots": 2484,
+ "apart_used_by_nothing": 2477,
+ "apart_roots": 2485,
  "apart_roots_by_category": {
   "model-witness": 943,
   "general-structure": 814,
@@ -181,6 +181,7 @@
   "Becoming.Equilibria.unbounded_no_equilibrium",
   "Becoming.FadingReading.escaping_with_recurring_half_share",
   "Becoming.FadingReading.lag_escapes_of_fading_new_share",
+  "Becoming.FiniteCycles.groups_length_le",
   "Becoming.FiniteCycles.singleton_hasPredecessors_iff",
   "Becoming.FixedShareReading.after_within_margin",
   "Becoming.FixedShareReading.fixed_share_ramp_attains",
@@ -1831,6 +1832,10 @@
    2,
    15
   ],
+  "Becoming.FiniteCycles": [
+   2,
+   13
+  ],
   "Becoming.EventualWideningInstances": [
    2,
    81
@@ -1963,10 +1968,6 @@
    1,
    36
   ],
-  "Becoming.FiniteCycles": [
-   1,
-   6
-  ],
   "Becoming.RoomRuns": [
    1,
    24
@@ -1987,17 +1988,17 @@
  "rings": {
   "core": {
    "modules": 523,
-   "theorems": 23990,
-   "apart": 5185,
+   "theorems": 24021,
+   "apart": 5186,
    "classes": {
     "statement on both families": 1235,
     "statement on Process/Frame/Run/Trace": 4398,
-    "statement on World/Flow/Web": 5139,
+    "statement on World/Flow/Web": 5159,
     "statement on the base only through a law of its own module": 302,
     "proof through a base family": 378,
-    "used by a theorem on the base": 7191,
+    "used by a theorem on the base": 7201,
     "instance on the base recorded": 162,
-    "apart: own vocabulary": 4830,
+    "apart: own vocabulary": 4831,
     "apart: prelude-only statement": 355
    }
   },
@@ -2173,7 +2174,7 @@
  "records_by_best_alias_class": {
   "statement on both families": 110,
   "statement on Process/Frame/Run/Trace": 209,
-  "statement on World/Flow/Web": 170,
+  "statement on World/Flow/Web": 172,
   "statement on the base only through a law of its own module": 7,
   "proof through a base family": 11,
   "used by a theorem on the base": 34,
@@ -25673,6 +25674,13 @@
   "Becoming.FiniteCycles.exists_cycle_iff_nonempty": "instance on the base recorded",
   "Becoming.FiniteCycles.cycle_has_distinct_predecessor": "used by a theorem on the base",
   "Becoming.FiniteCycles.singleton_hasPredecessors_iff": "apart: own vocabulary",
+  "Becoming.FiniteCycles.trace_back": "used by a theorem on the base",
+  "Becoming.FiniteCycles.returns_in_time": "used by a theorem on the base",
+  "Becoming.FiniteCycles.returns_within": "used by a theorem on the base",
+  "Becoming.FiniteCycles.reach_image": "used by a theorem on the base",
+  "Becoming.FiniteCycles.image_image": "used by a theorem on the base",
+  "Becoming.FiniteCycles.groups_length_le": "apart: own vocabulary",
+  "Becoming.FiniteCycles.PredecessorsWithin.regroup": "used by a theorem on the base",
   "Becoming.FiniteCycles.exists_returnsAlong": "used by a theorem on the base",
   "Becoming.WhatLasts.withinJoint_of_stock_lt": "statement on World/Flow/Web",
   "Becoming.WhatLasts.givenFromWithin_of_stock_lt": "statement on World/Flow/Web",
@@ -25696,6 +25704,30 @@
   "Becoming.WhatLasts.lasting_composition_fed_from_a_loop": "statement on World/Flow/Web",
   "Becoming.WhatLasts.lasting_composition_plural_loop": "statement on World/Flow/Web",
   "Becoming.WhatLasts.steady_pair_two_member_loop": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.feedsBefore_reach": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.LoopInTime.whole": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.FeedsBefore.whole_loop": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.WholeLoopInTime.up": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.WholeLoopInTime.lift": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.fed_within_window": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.predecessorsWithin_feedsBefore": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.lasting_composition_loops_in_time": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.loop_in_time_within": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.lasting_composition_plural_loops_in_time": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.wholes_loops_in_time": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.whole_loop_in_time_within": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.wholes_plural_loops_in_time": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.keeps_of_capped": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.loop_in_time_within_capacity": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.steady_pair_loops_in_time": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.ExchangeOnce.sub_succ_add_one": "used by a theorem on the base",
+  "Becoming.WhatLasts.ExchangeOnce.level_step": "used by a theorem on the base",
+  "Becoming.WhatLasts.ExchangeOnce.level_le": "used by a theorem on the base",
+  "Becoming.WhatLasts.ExchangeOnce.pulse_at": "used by a theorem on the base",
+  "Becoming.WhatLasts.ExchangeOnce.balances": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.ExchangeOnce.feedsBefore_at": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.exchange_once_without_loop_in_time": "statement on World/Flow/Web",
+  "Becoming.WhatLasts.exchange_once_whole_loop": "statement on World/Flow/Web",
   "Becoming.WhatLasts.drainedBy_of_drawingCourse": "statement on World/Flow/Web",
   "Becoming.WhatLasts.DrawGate.DrainedBy.below": "statement on World/Flow/Web",
   "Becoming.WhatLasts.DrawGate.DrainedBy.stock_bound": "statement on World/Flow/Web",
