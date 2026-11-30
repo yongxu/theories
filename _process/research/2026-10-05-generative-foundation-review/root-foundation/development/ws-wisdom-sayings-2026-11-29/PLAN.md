@@ -264,6 +264,21 @@ After round 5, version 4 of the relation definitions was written (row WD's entai
 
 *The rule above, from its heading to here, has sha256 `60fa81f984eb3b4d5ebff9dee7a5dcc309e05cfc20bce14bd7da58a67fbcdcf9`. It is not edited after the reader starts; a change is a new rule with a new hash, said before reading.*
 
+## The second reader, round 7 (frozen 30 November 2026, before any link of round 7 is read)
+
+After round 6, version 5 of the relation definitions was written from row WD's four points and three checks by readers who wrote none of it (`registry.json` at `55565f1e6`). Row WD re-read its passes under it (`5402e5353`, merged at `b7ef18322`).
+
+- **Who reads:** a seventh reader, new to the links, to rounds 1 to 6, to the owners' revisions and to the wording checks. It is a fresh agent session that row WD's session starts, given only this rule, version 5 of the definitions and the packets. The packets, the keys and the verdicts are row WS's.
+- **Population, at `f8cb1b0c4c`:**
+  - row WD's main pass and its pass of contrary sayings, every link, since no reader has read either under version 5;
+  - from row DT's pass, the one link whose last reading was not blind, named here only by its saying and law: `s-indian-madhava-enjoyment` against `evaluative-independence-universal`.
+- **Sample, per pass:** as in round 4's rule, with the seed taken from `r-ws-round-7|` followed by the pass id. `second_reader_round7.py` computes the population and the draw.
+- **Packet, answer, verdict and pass:** as in rounds 3 and 4, under version 5. Each verdict line carries the link's `cases`.
+- **What this rule's text says of the links:** no relation of any link. A rule names its population by pass, saying and law only.
+- **Where the verdicts go:** `theories/becoming/results/wisdom/checks/r-ws-second-reader-round-7-2026-11-30.jsonl`, each line with `"round": 7`, and a `read.json` beside it.
+
+*The rule above, from its heading to here, has sha256 `611c34adff323e8d186756f9e1a3b710377ae7963175c35af5a388a5dc40c5d8`. It is not edited after the reader starts; a change is a new rule with a new hash, said before reading.*
+
 ## The night's lessons, kept as checks
 
 Ren, 30 November, 01:04 WIB: "Oh, let's just pick the long horizon. Best choices for the whole wisdom to have is best representation, right? So, and we improve as we learn, and then we make less or not make the same mistakes." A lesson kept only in prose is met by the next session too late. So each lesson of 29–30 November has a check or a tool that enforces it:

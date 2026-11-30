@@ -12,8 +12,8 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What the dynamics leave open of the continuation condition, and what closes it](what-the-dynamics-leave-open.md) | 14 | 5 | 13 | 19 |
 | [Continuation relative to a class](continuation-relative-to-a-class.md) | 14 | 4 | 10 | 18 |
 | [Where a run turns](where-a-run-turns.md) | 14 | 4 | 14 | 19 |
-| [What pooled coupling reaches](what-pooled-coupling-reaches.md) | 12 | 6 | 12 | 14 |
 | [A need with a cap](a-need-with-a-cap.md) | 11 | 7 | 10 | 14 |
+| [What pooled coupling reaches](what-pooled-coupling-reaches.md) | 11 | 6 | 11 | 13 |
 | [Reviewers count by independent causes, not names](reviewers-count-by-independent-causes.md) | 11 | 3 | 8 | 11 |
 | [Two-sided regulation, and regulation that reads late](two-sided-regulation-and-late-reading.md) | 11 | 2 | 10 | 15 |
 | [Mutual giving after a breach](mutual-giving-after-a-breach.md) | 10 | 8 | 10 | 10 |
@@ -102,7 +102,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What an optimum does beyond what couples in](what-an-optimum-does-beyond-what-couples-in.md) | 2 | 1 | 1 | 2 |
 | [What self-concern alone ranks](what-self-concern-alone-ranks.md) | 2 | 1 | 1 | 2 |
 | [Where the possible grows](where-the-possible-grows.md) | 2 | 1 | 1 | 2 |
-| [Whether a loop closes, keeps or widens a difference](whether-a-loop-closes-a-difference.md) | 2 | 1 | 2 | 2 |
 | [A projection carrying a law](projection-carrying-a-law.md) | 1 | 2 | 2 | 3 |
 | [A cascade at the histories reached](a-cascade-at-the-histories-reached.md) | 1 | 1 | 1 | 1 |
 | [A certified drain lets nothing outlast its stock](a-certified-drain-lets-nothing-outlast-its-stock.md) | 1 | 1 | 1 | 1 |
@@ -173,4 +172,5 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What taking all that is given excludes](what-taking-all-excludes.md) | 1 | 1 | 1 | 1 |
 | [What the step across standpoints reaches](what-the-step-across-standpoints-reaches.md) | 1 | 1 | 1 | 1 |
 | [When an older reading helps](when-an-older-reading-helps.md) | 1 | 1 | 1 | 1 |
+| [Whether a loop closes, keeps or widens a difference](whether-a-loop-closes-a-difference.md) | 1 | 1 | 1 | 1 |
 | [The root of wisdom in the theory without the condition](wisdom-root-without-axiom.md) | 1 | 1 | 1 | 1 |

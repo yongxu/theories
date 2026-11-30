@@ -27,6 +27,10 @@ import sys
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from tools.research import svg_fit  # noqa: E402
+from tools.research.svg_fit import Elem  # noqa: E402
 OUT_PATHS = {
     'en': ROOT / 'theories' / 'becoming' / 'results' / 'four-intuitions.svg',
     'zh': ROOT / 'theories' / 'becoming' / 'results' / 'four-intuitions.zh.svg',
@@ -74,7 +78,7 @@ def conservative_text_width(body: str, size: float, bold: bool = False) -> float
     return w * size * (1.08 if bold else 1.0)
 
 
-@dataclass(frozen=True)
+@dataclass
 class Box:
     x: float
     y: float
@@ -91,7 +95,7 @@ class SvgBuilder:
         self.title = title
         self.desc = desc
         self.id_prefix = id_prefix
-        self.elements: list[str] = []
+        self.elements: list[Elem] = []
         self.text_checks: list[tuple[str, float, float, str, float, bool, Box | None, float, str | None]] = []
         self.peer_groups: dict[str, list[tuple[str, Box]]] = {}
         self.parent_checks: list[tuple[str, Box, Box]] = []
@@ -116,11 +120,10 @@ class SvgBuilder:
         dash_attr = f' stroke-dasharray="{dash}"' if dash else ''
         op_attr = f' fill-opacity="{fnum(opacity)}"' if opacity is not None else ''
         stroke_attr = f' stroke="{stroke}" stroke-width="{fnum(stroke_width)}"' if stroke != 'none' else ' stroke="none"'
-        self.elements.append(
-            f'<rect x="{fnum(x)}" y="{fnum(y)}" width="{fnum(w)}" height="{fnum(h)}" '
-            f'rx="{fnum(rx)}" fill="{fill}"{op_attr}{stroke_attr}{dash_attr}/>'
-        )
         b = Box(x, y, w, h)
+        self.elements.append(Elem('rect', b, lambda b: (
+            f'<rect x="{fnum(b.x)}" y="{fnum(b.y)}" width="{fnum(b.w)}" height="{fnum(b.h)}" '
+            f'rx="{fnum(rx)}" fill="{fill}"{op_attr}{stroke_attr}{dash_attr}/>')))
         if peer_group is not None:
             self.peer_groups.setdefault(peer_group, []).append((box_name or f'box_{len(self.elements)}', b))
         if parent is not None:
@@ -141,10 +144,9 @@ class SvgBuilder:
     ) -> None:
         dash_attr = f' stroke-dasharray="{dash}"' if dash else ''
         end_attr = f' marker-end="url(#{marker_end})"' if marker_end else ''
-        self.elements.append(
-            f'<line x1="{fnum(x1)}" y1="{fnum(y1)}" x2="{fnum(x2)}" y2="{fnum(y2)}" '
-            f'stroke="{stroke}" stroke-width="{fnum(stroke_width)}"{dash_attr}{end_attr}/>'
-        )
+        self.elements.append(Elem('line', {'x1': x1, 'y1': y1, 'x2': x2, 'y2': y2}, lambda g: (
+            f'<line x1="{fnum(g["x1"])}" y1="{fnum(g["y1"])}" x2="{fnum(g["x2"])}" y2="{fnum(g["y2"])}" '
+            f'stroke="{stroke}" stroke-width="{fnum(stroke_width)}"{dash_attr}{end_attr}/>')))
 
     def polyline(
         self,
@@ -158,14 +160,12 @@ class SvgBuilder:
         linejoin: str = 'round',
         linecap: str = 'round',
     ) -> None:
-        pts = ' '.join(f'{fnum(px)},{fnum(py)}' for px, py in points)
         dash_attr = f' stroke-dasharray="{dash}"' if dash else ''
         end_attr = f' marker-end="url(#{marker_end})"' if marker_end else ''
-        self.elements.append(
-            f'<polyline points="{pts}" fill="{fill}" stroke="{stroke}" '
+        self.elements.append(Elem('polyline', {'points': list(points)}, lambda g: (
+            f'<polyline points="{" ".join(f"{fnum(px)},{fnum(py)}" for px, py in g["points"])}" fill="{fill}" stroke="{stroke}" '
             f'stroke-width="{fnum(stroke_width)}" stroke-linejoin="{linejoin}" '
-            f'stroke-linecap="{linecap}"{dash_attr}{end_attr}/>'
-        )
+            f'stroke-linecap="{linecap}"{dash_attr}{end_attr}/>')))
 
     def path(
         self,
@@ -181,9 +181,8 @@ class SvgBuilder:
         dash_attr = f' stroke-dasharray="{dash}"' if dash else ''
         end_attr = f' marker-end="url(#{marker_end})"' if marker_end else ''
         stroke_attr = f' stroke="{stroke}" stroke-width="{fnum(stroke_width)}"' if stroke != 'none' else ' stroke="none"'
-        self.elements.append(
-            f'<path d="{d}" fill="{fill}"{stroke_attr} stroke-linecap="{linecap}"{dash_attr}{end_attr}/>'
-        )
+        self.elements.append(Elem('path', {'d': d}, lambda g: (
+            f'<path d="{g["d"]}" fill="{fill}"{stroke_attr} stroke-linecap="{linecap}"{dash_attr}{end_attr}/>')))
 
     def circle(
         self,
@@ -196,9 +195,8 @@ class SvgBuilder:
         stroke_width: float = 1.6,
     ) -> None:
         stroke_attr = f' stroke="{stroke}" stroke-width="{fnum(stroke_width)}"' if stroke != 'none' else ' stroke="none"'
-        self.elements.append(
-            f'<circle cx="{fnum(cx)}" cy="{fnum(cy)}" r="{fnum(r)}" fill="{fill}"{stroke_attr}/>'
-        )
+        self.elements.append(Elem('circle', {'cx': cx, 'cy': cy, 'r': r}, lambda g: (
+            f'<circle cx="{fnum(g["cx"])}" cy="{fnum(g["cy"])}" r="{fnum(g["r"])}" fill="{fill}"{stroke_attr}/>')))
 
     def text(
         self,
@@ -215,11 +213,13 @@ class SvgBuilder:
         text_group: str | None = None,
     ) -> None:
         weight_attr = ' font-weight="bold"' if bold else ''
-        self.elements.append(
-            f'<text x="{fnum(x)}" y="{fnum(y)}" font-size="{fnum(size)}"{weight_attr} '
-            f'text-anchor="{anchor}" fill="{fill}">{escape(body)}</text>'
-        )
-        self.text_checks.append((body, x, y, anchor, size, bold, box, pad_x, text_group))
+        # a check list, [body, x, y, anchor, size, bold, box, pad_x, text_group], is also the text's geometry: svg_fit
+        # wraps a text wider than its room and moves what lies below
+        check = [body, x, y, anchor, size, bold, box, pad_x, text_group]
+        self.elements.append(Elem('text', check, lambda c: (
+            f'<text x="{fnum(c[1])}" y="{fnum(c[2])}" font-size="{fnum(size)}"{weight_attr} '
+            f'text-anchor="{anchor}" fill="{fill}">{escape(c[0])}</text>')))
+        self.text_checks.append(check)
 
     def validate(self, total_height: int) -> list[str]:
         errors: list[str] = []
@@ -292,6 +292,9 @@ class SvgBuilder:
         return errors
 
     def render(self, total_height: int) -> str:
+        # Text wider than its room is wrapped and given room (svg_fit), so no length stops the render; the checks
+        # below stay as assertions on the hand-laid geometry.
+        total_height = svg_fit.fit(self, total_height, conservative_text_width)
         errors = self.validate(total_height)
         if errors:
             raise ValueError('\n'.join(errors))
@@ -315,7 +318,7 @@ class SvgBuilder:
             '</defs>',
             f'<rect x="0.5" y="0.5" width="{self.width - 1}" height="{total_height - 1}" rx="10" fill="{PAPER}" stroke="{BORDER}"/>',
         ]
-        return '\n'.join(header + self.elements + ['</svg>']) + '\n'
+        return '\n'.join(header + [e.render() for e in self.elements] + ['</svg>']) + '\n'
 
 
 SPEC = {

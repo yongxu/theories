@@ -6,11 +6,11 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
-## Where they diverge from it or read it contrary
+## Where the sayings meet it
 
 ### English (`eng`)
 
@@ -18,5 +18,5 @@ An independent line counts sayings that come from one another (translation, comm
 
 - <span lang="eng-Latn">We can recognize when a process is consuming the conditions of its own continuation. We can recognize when a relationship is becoming so rigid that it can no longer accommodate change. We can recognize when a form of growth is impoverishing the larger world from which it emerges.</span>  
   THEWAY.md, line 117, 27 November 2026; stored, verbatim; saying `s-lineage-theway-recognizing-tendencies`, independent line 22
-  - **divergence**: We can recognize when a process is consuming the conditions of its own continuation. — Step 1: the saying is about what can be recognized of an actual course, the law's matter (premises sorted as architectural, online-refutable and cone-unrefutable; finite passing runs stay undecided). Step 2: it states none of the sorting; it asserts a capacity the law does not carry, that these tendencies can be recognized, and (line 121) that this may be sufficient for finding a way. Step 3: it adds; the law does not show it false, since it shows refutation possible for one class and not for another: divergence. Beside it: runaway-distance-uncoupled (for a stock coupled by threshold only, how far off the break is does not couple in before the break), which bounds the recognizing for whoever reads only through those couplings. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
-  - second reader reads it as **scope** (disagree): Recognizing from finite observation when a process consumes its own conditions is part of what the law states (sound finite monitors can refute violations though never certify a premise), and the can-claim is not denied.
+  - **scope**: We can recognize when a process is consuming the conditions of its own continuation. — Step 1: the saying is about what can be recognized of an actual course from what is observed, the law's matter (premises sorted as architectural, online-refutable and cone-unrefutable; finite passing runs stay undecided). Step 2: its three sentences are can-claims marked as tendencies (line 115: 'certain tendencies'), and 'we' is whoever observes, a naming word. Step 3: the law's statement entails it one way: for the online-refutable class a sound finite monitor refutes a violated premise, so that some such course can be recognized follows; the law says more, that for the cone-unrefutable class no finite monitor can, and that passing certifies nothing. Step 4: one-way: scope. First read as divergence (a capacity the law does not carry), with which the first blind reader agreed; round 4's blind reader (r-ws-second-reader-round-4-2026-11-30, version 3 of the definitions) read scope: recognizing from finite observation is part of what the law states, and the can-claim is not denied. Taken under version 4's entailment test. Line 121's 'sufficient knowledge for finding a way' is not in this saying. (read by Claude (Fable 5.2), 30 Nov 2026; re-read that evening under version 4 of row WS's relation definitions (the entailment test) after round 4's blind read, and after rows EV21 and EV22 landed the laws of kinds and of loops in time)
+  - relation adopted from the second reader by the link's owner (Recognizing from finite observation when a process consumes its own conditions is part of what the law states (sound finite monitors can refute violations though never certify a premise), and the can-claim is not denied.)
