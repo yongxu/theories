@@ -228,5 +228,35 @@ class IndexAndPages(unittest.TestCase):
             self.assertIn('(contrary.md)', (out / 'README.md').read_text(encoding='utf-8'))
 
 
+class PacketRecord(unittest.TestCase):
+    def test_a_packet_carries_the_record_whole_and_leaves_out_its_readings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'L').mkdir()
+            (root / 'L' / 'A.lean').write_text(
+                'namespace A\ndef giving (n : Nat) : Nat := n\n@[simp] theorem keeps : True := trivial\n'
+                'theorem twice : True := trivial\nlemma twice : True := trivial\nend A\n', encoding='utf-8')
+            rec = {'id': 'r1', 'title': {'en': 'T'}, 'statement': {'en': 'S'}, 'hypotheses': [{'en': 'H'}],
+                   'laws': [{'en': 'L1', 'declarations': ['A.giving', 'A.keeps', 'A.twice', 'A.absent']}],
+                   'does_not_show': [{'en': 'D', 'kind': 'converse'}],
+                   'counterexamples': [{'path': 'L/A.lean', 'detail': {'en': 'C'}}],
+                   'correspondence': {'en': 'a reading'}, 'history': ['h'], 'references': ['ref'],
+                   'proof_bindings': [{'source': 'L/A.lean', 'receipt': 'r.json'}]}
+            d = root / 'theories' / 'becoming' / 'results' / 'records'
+            d.mkdir(parents=True)
+            (d / 'r1.json').write_text(json.dumps(rec), encoding='utf-8')
+            got = wisdom.packet_record('r1', str(root))
+            self.assertEqual(set(got), {'id', 'title', 'statement', 'hypotheses', 'laws', 'does_not_show', 'counterexamples'})
+            self.assertEqual(got['hypotheses'], ['H'])
+            self.assertEqual(got['does_not_show'], [{'claim': 'D', 'kind': 'converse'}])
+            self.assertEqual(got['counterexamples'], [{'detail': 'C', 'file': 'L/A.lean'}])
+            decls = got['laws'][0]['declarations']
+            self.assertEqual(decls[0], {'name': 'A.giving', 'kind': 'def', 'file': 'L/A.lean'})
+            self.assertEqual(decls[1], {'name': 'A.keeps', 'kind': 'theorem', 'file': 'L/A.lean'})
+            self.assertEqual(decls[2], {'name': 'A.twice'}, 'two heads: the builder cannot tell, so it gives the name only')
+            self.assertEqual(decls[3], {'name': 'A.absent'})
+            self.assertIsNone(wisdom.packet_record('nothing', str(root)))
+
+
 if __name__ == '__main__':
     unittest.main()
