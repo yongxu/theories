@@ -2,7 +2,7 @@
  "record": "mean-and-typical-growth-on-a-course",
  "owner": "WD",
  "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md); updated by Codex for row WD after train TR-30M",
- "checked_by": "",
+ "checked_by": "Opus sessions for row WD, 1 December 2026, entry by entry against the Lean (tmp/wisdom-domains-2026-11-29/maps/SECOND-READ-1.md, SECOND-READ-2.md; for row WDL's laws, tmp/wisdom-domains-2026-11-29/wdl/SECOND-READ-MAPS.md); their fixes applied by row WD's session",
  "entries": [
   {
    "id": "larger-block-leads-most-courses",
@@ -129,7 +129,7 @@
     "en": "At each such horizon the all-down course is present with draw weight qⁿ > 0. Its wealth numerator is dⁿ < cⁿ, so a positive share finishes below holding.",
     "zh": "在每一这样的时限，全跌进程都在，抽取权重为 qⁿ > 0。其财富分子为 dⁿ < cⁿ，故有正份额终于静持之下。"
    },
-   "extent": "positive-share",
+   "extent": "every",
    "basis": "class",
    "declarations": [
     "Becoming.RuinAndTime.all_down_weight",
@@ -137,9 +137,8 @@
     "Becoming.RuinAndTime.holding_weight"
    ],
    "witness": {
-    "kind": "lean",
-    "name": "Becoming.RuinAndTime.all_down_below",
-    "existence": "Take p = q = 1, u = 4, d = 2, c = 3, n = 1. The theorem gives the all-down course with weight 1 and wealth numerator 2 < 3."
+    "kind": "argued",
+    "detail": "p = q = 1, u = 4, d = 2, c = 3, n = 1: d = 2 < 3 = c, q = 1 > 0, n = 1 ≥ 1. The all-down course [false] has draw weight q¹ = 1 and wealth numerator d¹ = 2 < 3 = c¹ (all_down_below). Argued, not stated in Lean."
    }
   },
   {

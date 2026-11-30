@@ -2,14 +2,14 @@
  "record": "odd-jury-error",
  "owner": "WD",
  "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md); updated by Codex for row WD after train TR-30M",
- "checked_by": "",
+ "checked_by": "Opus sessions for row WD, 1 December 2026, entry by entry against the Lean (tmp/wisdom-domains-2026-11-29/maps/SECOND-READ-1.md, SECOND-READ-2.md; for row WDL's laws, tmp/wisdom-domains-2026-11-29/wdl/SECOND-READ-MAPS.md); their fixes applied by row WD's session",
  "entries": [
   {
    "id": "no-error-weight",
    "kind": "region",
    "where": {
-    "en": "An odd jury of n = 2k+1 decides one binary question. Each correct vote has natural weight p and each error weight q. Every course is present with product weight. The majority errs on at least k+1 errors. Here q = 0 and p > 0.",
-    "zh": "奇数评审团以 n = 2k+1 票判断一个二元问题。每张正确票的自然数权重为 p，错票为 q，各进程皆在，权重为各票权重之积。至少 k+1 票出错时多数出错。此处 q = 0 且 p > 0。"
+    "en": "An odd jury of n = 2k+1 decides one binary question. Each correct vote has natural weight p and each error weight q. Every course is present with product weight. The majority errs on at least k+1 errors. Here q = 0; the declarations need nothing of p, which is taken positive only so that some course carries weight.",
+    "zh": "奇数评审团以 n = 2k+1 票判断一个二元问题。每张正确票的自然数权重为 p，错票为 q，各进程皆在，权重为各票权重之积。至少 k+1 票出错时多数出错。此处 q = 0；所引声明对 p 无所要求，取 p > 0 仅为使某一进程带有权重。"
    },
    "proves": {
     "en": "At every odd size the error mass is zero, so the majority is right on the whole weight. The all-correct course has weight pⁿ and the all-wrong course is present with weight zero.",
@@ -23,9 +23,8 @@
     "Becoming.JudgingTogether.unanimous_course"
    ],
    "witness": {
-    "kind": "lean",
-    "name": "Becoming.JudgingTogether.unanimous_course",
-    "existence": "At p = 1, q = 0 and k = 1 the all-correct course has weight 1 and the all-wrong course has weight 0."
+    "kind": "argued",
+    "detail": "p = 1, q = 0, k = 1 (three judges): q = 0 meets the premise and p = 1 > 0. Since 0 < q fails, jury_error_pos_iff gives errorMass 1 0 1 = 0, and by jury_share the whole is (1+0)^3 = 1. By unanimous_course the all-correct course weighs 1^3 = 1 with a correct majority, and the all-wrong course is present with weight 0^3 = 0. Argued, not stated in Lean."
    }
   },
   {
@@ -65,7 +64,7 @@
     "en": "The all-wrong course carries weight qⁿ > 0 and has an incorrect majority. The error mass at this size is at least qⁿ.",
     "zh": "全错进程带有权重 qⁿ > 0，多数判错。此规模的出错质量至少为 qⁿ。"
    },
-   "extent": "positive-share",
+   "extent": "every",
    "basis": "class",
    "declarations": [
     "Becoming.JudgingTogether.unanimous_course",
@@ -89,7 +88,7 @@
     "en": "The all-correct course carries weight pⁿ > 0 and has a correct majority. The correct mass at this size is at least pⁿ, including when p < q.",
     "zh": "全对进程带有权重 pⁿ > 0，多数判对。此规模的正确质量至少为 pⁿ，p < q 时亦然。"
    },
-   "extent": "positive-share",
+   "extent": "every",
    "basis": "class",
    "declarations": [
     "Becoming.JudgingTogether.unanimous_course",
@@ -206,8 +205,8 @@
     "zh": "同一陪审团模型，正确权重为正且小于出错权重：0 < p < q。"
    },
    "proves": {
-    "en": "At every odd size adding two judges strictly raises the error share, (p+q)²E(k) < E(k+1) on the enlarged whole. With p = 1 and q = 2 it rises from 2/3 for one judge to 20/27 for three.",
-    "zh": "在每个奇数规模，增添两名评审严格提高出错份额，按扩大后的总权重比较有 (p+q)²E(k) < E(k+1)。p = 1、q = 2 时，从一名评审的 2/3 升至三名评审的 20/27。"
+    "en": "At every odd size adding two judges strictly raises the error share, (p+q)²E(k) < E(k+1) on the enlarged whole. With p = 1 and q = 2 three judges err on 20 of 27 (stated), above one judge's 2 of 3 (by the definition of the error mass).",
+    "zh": "在每个奇数规模，增添两名评审严格提高出错份额，按扩大后的总权重比较有 (p+q)²E(k) < E(k+1)。p = 1、q = 2 时，三名评审在 27 中错 20（已陈述），高于按错误质量之定义单名评审的 3 中错 2。"
    },
    "extent": "every",
    "basis": "class",
@@ -260,6 +259,7 @@
    "basis": "class",
    "declarations": [
     "Becoming.JudgingTogether.jury_correct_pos_iff",
+    "Becoming.JudgingTogether.jury_complement",
     "Becoming.JudgingTogether.unanimous_course",
     "Becoming.JudgingTogether.jury_share"
    ],

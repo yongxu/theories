@@ -2,7 +2,7 @@
  "record": "when-success-spends-its-reserve",
  "owner": "WD",
  "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md); updated by Codex for row WD after train TR-30M",
- "checked_by": "",
+ "checked_by": "Opus sessions for row WD, 1 December 2026, entry by entry against the Lean (tmp/wisdom-domains-2026-11-29/maps/SECOND-READ-1.md, SECOND-READ-2.md; for row WDL's laws, tmp/wisdom-domains-2026-11-29/wdl/SECOND-READ-MAPS.md); their fixes applied by row WD's session",
  "entries": [
   {
    "id": "capped-inflow-empties",

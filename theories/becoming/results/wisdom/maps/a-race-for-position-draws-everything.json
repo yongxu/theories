@@ -2,7 +2,7 @@
  "record": "a-race-for-position-draws-everything",
  "owner": "WD",
  "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md); updated by Codex for row WD after train TR-30M",
- "checked_by": "",
+ "checked_by": "Opus sessions for row WD, 1 December 2026, entry by entry against the Lean (tmp/wisdom-domains-2026-11-29/maps/SECOND-READ-1.md, SECOND-READ-2.md; for row WDL's laws, tmp/wisdom-domains-2026-11-29/wdl/SECOND-READ-MAPS.md); their fixes applied by row WD's session",
  "entries": [
   {
    "id": "keeps-for-nothing",
@@ -192,12 +192,12 @@
    "id": "perfect-stopping-profile",
    "kind": "region",
    "where": {
-    "en": "In Stopping with two drawers and two steps, leaving nothing brings two units next and leaving a positive amount brings none. Consider this profile at every offer, including offers away from its prescribed play.",
-    "zh": "在两位抽取者、两步的 Stopping 中，什么也不留则下步有两单位，留下正量则下步为零。考察此组合面对的每种给定量，包括依其规则运行时不会出现的给定量。"
+    "en": "In Stopping with two drawers and two steps: two stand next where the drawers pass on nothing, none where they pass on anything. The profile PerfectStopping.profile: the first drawer leaves nothing at both steps; the second leaves nothing at the last step and min(1, a) of an amount a it is given at the first. Every amount each drawer may be given is considered, including amounts its own play never reaches.",
+    "zh": "在两位抽取者、两步的 Stopping 中：诸抽取者所传为零则下步立二，所传为正则下步不立。组合 PerfectStopping.profile：第一位在两步都一无所留；第二位在末步一无所留，在首步得到 a 时留下 min(1,a)。考察每位抽取者可能得到的每种数量，包括依其规则运行时不会出现的数量。"
    },
    "proves": {
-    "en": "The profile is perfect for position. The first drawer takes everything at both steps. The second takes everything at the last step and leaves min(1,a) from an offer a at the first, keeping exactly one from every positive offer.",
-    "zh": "此组合对位次完美。第一位在两步都取尽，第二位在末步取尽，首步面对给定量 a 则留下 min(1,a)，凡给定正量都恰留一单位。"
+    "en": "This profile is perfect for position: at each step, for each drawer and each amount it is given, leaving any other amount within it places the drawer no higher (profile_perfect). Its second drawer leaves exactly one from every positive first offer (keeps_one), so it keeps one even when offered two or more.",
+    "zh": "此组合对位次完美：在每一步、对每位抽取者及其所得的每种数量，留下所得之内的其他数量都不使其位次更高（profile_perfect）。第二位凡首步得到正量都恰留一单位（keeps_one），故得到二或更多时也只留一。"
    },
    "extent": "every",
    "basis": "example",

@@ -2,7 +2,7 @@
  "record": "mutual-giving-after-a-breach",
  "owner": "WD",
  "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md); updated by Codex for row WD after train TR-30M",
- "checked_by": "",
+ "checked_by": "Opus sessions for row WD, 1 December 2026, entry by entry against the Lean (tmp/wisdom-domains-2026-11-29/maps/SECOND-READ-1.md, SECOND-READ-2.md; for row WDL's laws, tmp/wisdom-domains-2026-11-29/wdl/SECOND-READ-MAPS.md); their fixes applied by row WD's session",
  "entries": [
   {
    "id": "restoring-round",
@@ -257,8 +257,8 @@
     "zh": "在独立抽取下，出错、无误交付、宽恕、拒绝宽恕的权重分别为 p、q、g、h。无误交付权重 q 和宽恕权重 g 均为正。起点任意，n ≥ 0，每轮权重为 B = ((p+q)(g+h))²。"
    },
    "proves": {
-    "en": "For every start the weight ending at mutual giving after round n+1 is at least U·Bⁿ > 0, with U = (qg)² > 0. The whole weighs B^(n+1), giving the positive endpoint share floor U/B.",
-    "zh": "从每一起点出发，第 n+1 轮后终于相互给予的权重至少为 U·Bⁿ > 0，其中 U = (qg)² > 0。总权重为 B^(n+1)，故终点份额的下界 U/B 为正。"
+    "en": "For every start the weight ending at mutual giving after round n+1 is at least U·Bⁿ > 0, with U = (qg)² > 0. The whole weighs B^(n+1), so the endpoint share has the positive floor U/B (argued by dividing).",
+    "zh": "从每一起点出发，第 n+1 轮后终于相互给予的权重至少为 U·Bⁿ > 0，其中 U = (qg)² > 0。总权重为 B^(n+1)，故终点份额有正的下界 U/B（以除法论证）。"
    },
    "extent": "every",
    "basis": "class",
@@ -283,8 +283,8 @@
     "zh": "在同样的独立抽取下，无误交付或宽恕的权重为零（q = 0 或 g = 0）；其余权重和起点任意。"
    },
    "proves": {
-    "en": "The restoring weight U and the endpoint mass floor U·Bⁿ are zero for every n ≥ 0. When B > 0 the share floor U/B is zero as well.",
-    "zh": "恢复权重 U 为零，对每个 n ≥ 0，终点质量下界 U·Bⁿ 也为零。B > 0 时，份额下界 U/B 亦为零。"
+    "en": "The restoring weight U and the lower bound U·Bⁿ of endpoint_floor are zero for every n ≥ 0, and where B > 0 so is the share bound U/B (argued by dividing). This bound then says nothing about whether mutual giving returns: what the laws prove where q = 0 is on no-clean, and where g = 0 on no-pardon-from-breach, no-pardon-kept-clean and no-pardon-kept-erodes.",
+    "zh": "恢复权重 U 与 endpoint_floor 的下界 U·Bⁿ 对每个 n ≥ 0 皆为零；B > 0 时份额下界 U/B 亦为零（以除法论证）。此下界于是不说明相互给予是否回归：q = 0 时诸律所证见 no-clean，g = 0 时见 no-pardon-from-breach、no-pardon-kept-clean 与 no-pardon-kept-erodes。"
    },
    "extent": "every",
    "basis": "class",
@@ -297,9 +297,8 @@
     "Becoming.PairForgiveness.whole"
    ],
    "witness": {
-    "kind": "lean",
-    "name": "Becoming.PairForgiveness.endpoint_floor_pos",
-    "existence": "Take p = q = h = 1 and g = 0. At these weights B = 4 and the equivalence gives a zero floor at every n."
+    "kind": "argued",
+    "detail": "p = q = h = 1, g = 0: g = 0 meets the premise. U = (1·0)² = 0 and B = ((1+1)(0+1))² = 4 > 0, so U·Bⁿ = 0 for every n and U/B = 0 (restoring_weight_pos, endpoint_floor_pos). Argued, not stated in Lean."
    }
   },
   {
@@ -335,8 +334,8 @@
     "zh": "配对之一步，每轮四个独立抽取（出错:无误交付权重 p:q，宽恕:拒绝权重 g:h，两位相同，在参与者、抽取种类与轮之间相乘），其中无误交付与宽恕有权重（q > 0，g > 0），且出错或拒绝也有权重（p > 0 或 h > 0）；起点任意。"
    },
    "proves": {
-    "en": "From every start the endpoint mass after round n+1 is at least U·Bⁿ > 0 out of B^(n+1), with U = (qg)². The share floor U/B is positive. At most (B−U)ⁿ of Bⁿ misses mutual giving at every round through n. Dividing this last bound gives a share of at least 1 − (1 − U/B)ⁿ reaching mutual giving by n, which tends to one (the limiting share is argued from the bound).",
-    "zh": "从每一起点出发，第 n+1 轮后终于相互给予的质量在总权重 B^(n+1) 中至少为 U·Bⁿ > 0，其中 U = (qg)²。份额下界 U/B 为正。在总权重 Bⁿ 中，前 n 轮每轮均未达相互给予者至多占 (B−U)ⁿ。将此界除以总权重，第 n 轮或此前曾达相互给予的份额至少为 1 − (1 − U/B)ⁿ，趋于一（此极限由界推得）。"
+    "en": "From every start the endpoint mass after round n+1 is at least U·Bⁿ > 0 out of B^(n+1), with U = (qg)², so the endpoint share has the positive floor U/B (argued by dividing). At most (B−U)ⁿ of Bⁿ misses mutual giving at every round through n. Dividing this last bound gives a share of at least 1 − (1 − U/B)ⁿ reaching mutual giving by n, which tends to one (the limiting share is argued from the bound). The laws state a floor for the endpoint share, not its value or its limit, and no time by which a given course returns.",
+    "zh": "从每一起点出发，第 n+1 轮后终于相互给予的质量在总权重 B^(n+1) 中至少为 U·Bⁿ > 0，其中 U = (qg)²，故终点份额有正的下界 U/B（以除法论证）。在总权重 Bⁿ 中，前 n 轮每轮均未达相互给予者至多占 (B−U)ⁿ。将此界除以总权重，第 n 轮或此前曾达相互给予的份额至少为 1 − (1 − U/B)ⁿ，趋于一（此极限由界推得）。诸定律给出终点份额的下界，不给出其值或其极限，也不给出某一进程回归的时限。"
    },
    "extent": "share-to-one",
    "basis": "class",
