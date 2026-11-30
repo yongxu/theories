@@ -9,11 +9,11 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
   "statement": {
-    "en": "The length-first pairing adds at most H(e) = size e + 2·size(size e) + 1 bits. Under a universal member for this pairing, a sound certifier s is silent from H(s) + size(H(s)) + 1 onward. No injective pairing on all natural indices and inputs can always add at most size e + c bits for fixed c."
+    "en": "The length-first pairing adds at most H(e) = size e + 2·size(size e) + 1 bits to an input’s bit length. For all natural e,w it is word''(e,w) = word'(size e, w·2^(size e) + e), where size is bit length. At any natural width b, if e < 2^b then readBlock b (w·2^b + e) recovers (e,w). The total decoders recover (e,w) on every word'(e,w) and word''(e,w) respectively. Equal word'' encodings therefore have equal indices and equal inputs. In any numbered family of fuelled partial functions on naturals, suppose U computes y on word''(e,w) exactly when e computes y on w, for all e,w,y, where computing means returning y at some fuel. Suppose also that whenever member s outputs x on n, no input of size at most n yields x under U. Then s gives no output on any n with size n + H(s) ≤ n, in particular on every n ≥ H(s) + size(H(s)) + 1 and on every n ≥ 2·H(s) + 1. For natural m,n,d, m + size m + 1 < 2^(size m + 1), size(n + d) ≤ size n + d, and m + size m + 1 ≤ n implies size n + m ≤ n. For any pairing of natural indices and inputs whose equal encodings force equality of both arguments, assume size(pair(e,w)) ≤ size w + o(e) for every e,w. For every natural N and every finite list E of distinct indices satisfying o(e) ≤ N for each listed e, the sum over E of 2^(N − o(e)) is at most 2^N. For natural D,k with k ≤ D + 1, the sum of 2^(D + 1 − size e) over all e < 2^k equals 2^(D + 1) + k·2^D. For every jointly injective pairing on all natural indices and inputs and every natural constant c, the bound with o(e) = size e + c fails."
   },
   "laws": [
     {
-      "en": "word'' e w is word' (size e) (w·2^(size e) + e): the bit length of e written self-delimited, then the size e bits of e, then w. Its encoded length is at most size w + size e + 2·size(size e) + 1. Total decoders, by division by a power of two and fuel taken from the word itself, give back (e, w) from word' e w and from word'' e w, so word'' is one to one in both arguments jointly.",
+      "en": "For all natural e,w, word''(e,w) = word'(size e, w·2^(size e) + e) and its bit length is at most size w + size e + 2·size(size e) + 1. For any width b and low field e < 2^b, readBlock b (w·2^b + e) returns (e,w). The two total word decoders recover (e,w) from every word'(e,w) and word''(e,w) respectively. If word''(e,w) = word''(e′,w′), then e = e′ and w = w′.",
       "declarations": [
         "Becoming.DescriptionPairing.word''",
         "Becoming.DescriptionPairing.word''_overhead",
@@ -56,10 +56,10 @@
       "en": "Indices, inputs and values are natural numbers; a number's size is its bit length, as defined in DescriptionComplexity."
     },
     {
-      "en": "The bound takes as premises a member U universal under word'' in a numbered family of fuelled partial functions and a member s sound under U: whatever s outputs on n has no description within n bits under U."
+      "en": "In a numbered family giving an optional natural output for each index, input and fuel, computation means returning a value at some fuel. The silence results require that for every e,w,y, U computes y on word''(e,w) exactly when e computes y on w. Whenever s computes x on n, no input of size at most n may compute x under U. Each sufficient bound applies to the inputs n satisfying its own inequality."
     },
     {
-      "en": "The obstruction takes a pairing one to one in both arguments jointly, with an overhead bound holding for every natural index and input."
+      "en": "The fixed-width recovery law assumes that the low field is below 2^width. For the finite-sum obstruction, equal encoded words must force equality of both arguments, the length bound must hold for every index and input, the finite index list must have no repetition, and each listed overhead must fit the common budget N. The explicit index-weight identity assumes k ≤ D + 1. The constant-allowance obstruction assumes only joint injectivity on all natural pairs and takes any fixed natural c."
     }
   ],
   "does_not_show": [
@@ -80,7 +80,7 @@
       "kind": "correspondence"
     },
     {
-      "en": "In the core, universality under word'' is a premise; the periphery record shows Mathlib's partial recursive codes meet it. The certifier is a member taking n as input, not a formal theory.",
+      "en": "Universality under word'' is a premise of the bound. In the core a family without a reflection primitive meets it with a member built from its own indices (a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing), and the periphery record shows Mathlib's partial recursive codes meet it. The certifier is a member taking n as input, not a formal theory.",
       "kind": "scope"
     }
   ],
@@ -92,10 +92,10 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Pure core, Init-only: the row's joint scratch build (payload-scratch-build.json) built the bytes hashed here over the payload's core: no unclean module, an empty axiom list, DescriptionPairing at 20 theorems and 26 declarations; the lane's build.json had the same over the earlier core. Read against the Lean by an independent AI statement reader, and again on the revised bytes; the optional shared-lemma extraction was deferred; not reviewed by a person. The integrated core receipt binds the source at landing."
+    "en": "Init-only core. MP4’s lane and joint scratch builds reported 20 theorems over 26 declarations in DescriptionPairing with no axioms. An independent AI reader checked the Lean and the revised bounds, followed by a separate draft check. Train TR-30H bound the landed proofs to the passed core receipt 20261130T122854.873128Z. In MP6 the proof of word''_overhead uses the shared size_pack_le from DescriptionComplexity. The overhead lane’s independent reader checked both callers. The theorem statements and the 20/26 counts in DescriptionPairing are unchanged. In the MP6 study folder, payload-scratch-build.json and fold-scratch-build.json cover nine core modules each, with unclean empty and every declaration axiom report empty. env-audit.log also checks generated constants at the fold. It reports no axiom dependency in DescriptionComplexity or DescriptionPairing. payload-mathlib.txt records warnings-as-errors compiles of the Mathlib-side files and their stock dependencies. Its audits of the two new periphery modules report only propext, Classical.choice and Quot.sound. The train landing MP6 runs the integrated core check and binds the revised sources to its receipt."
   },
   "next_delta": {
-    "en": "The least threshold of silence under word'', and the slowest growth of a one-to-one pairing's overhead above size e, through the counting law of the obstruction."
+    "en": "Determine the least sufficient silence threshold under word'' for a certifier sound under a member universal for that pairing, and how slowly the overhead of a jointly injective pairing on all natural pairs can grow above the index bit length. The sufficient thresholds, the finite index-weight bound and the obstruction to every fixed extra constant leave these questions open."
   },
   "correspondence": {
     "en": "Reading: the silence bound is a computable-certifier analogue of Chaitin's information-theoretic limits (Chaitin 1974; Li and Vitányi, An Introduction to Kolmogorov Complexity and Its Applications). The length header resembles Elias delta coding (Elias 1975). Locators unverified. Here universality is a premise on a numbered family and the certifier receives the threshold as input. The constant-overhead obstruction concerns joint encodings of natural numbers."
@@ -107,7 +107,7 @@
       "id": "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead",
       "relation": "formal-reuse",
       "detail": {
-        "en": "word'' is built on word'; word''_overhead calls word'_overhead; readWord'_word' calls word'_succ, split_word and lt_word; silent_where_room_word'' and chaitin_limit_word'' call silent_where_room; chaitin_limit_word''_double calls chaitin_limit; size_add_le calls size_succ_of_lt and size_succ_of_ge."
+        "en": "word'' is built on word'; word''_overhead calls word'_overhead and size_pack_le; readWord'_word' calls word'_succ, split_word and lt_word; silent_where_room_word'' and chaitin_limit_word'' call silent_where_room; chaitin_limit_word''_double calls chaitin_limit; size_add_le calls size_succ_of_lt and size_succ_of_ge."
       },
       "interface": {
         "output": {
@@ -140,6 +140,12 @@
       "id": "short-descriptions-by-counting",
       "detail": {
         "en": "The counting law of the obstruction, length_le_of_matched, is the one that record reads at words shorter than k."
+      }
+    },
+    {
+      "id": "a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing",
+      "detail": {
+        "en": "A core member universal under word'', built from its family's own indices; there scheme_chaitin_limit is chaitin_limit_word'' at it, with soundness the only premise left."
       }
     }
   ],
@@ -182,6 +188,7 @@
         "Becoming.DescriptionComplexity.Overhead",
         "Becoming.DescriptionComplexity.word'",
         "Becoming.DescriptionComplexity.word'_succ",
+        "Becoming.DescriptionComplexity.size_pack_le",
         "Becoming.DescriptionComplexity.word'_overhead",
         "Becoming.DescriptionComplexity.lt_word",
         "Becoming.DescriptionComplexity.split_word",
@@ -246,6 +253,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/pair/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    },
+    {
+      "en": "30 November 2026, row MP6. The scope item and related record identify the core interpreter meeting the word'' universality premise. The reuse line and proof list name the shared size_pack_le. With the length cap lifted, the English statement, decoding law and hypotheses give the width, room, injectivity and finite-sum conditions with their conclusions. The validation scope records the MP4 binding and MP6 checks, and the next step retains the open sharp-threshold and overhead questions. AI-written."
     }
   ],
   "text_versions": []

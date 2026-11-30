@@ -869,7 +869,7 @@
   "relation": "agreement",
   "agreement_of": "reading",
   "reading": {
-   "en": "Proposed here, form only: no live text reads capture channels so. It rests on differences carried between courses, not capture shares. A web coupled at every step vanishes below rate one and runs away above it; the record reads that rate as the spectral radius by Gelfand's formula, cited. For a nonnegative web the rate is the eigenvalue of every positive eigenvector, at least every complex eigenvalue's modulus, and below one exactly where some positive profile strictly falls, so where D⁻¹B is nonnegative with a positive eigenvector, as a primitive one has, ρ(D⁻¹B) is the rate that law reads. A loop closes a difference only through a link giving back less. Capture passing between domains is listed Open."
+   "en": "Proposed here, form only: no live text reads capture channels so. It rests on differences carried between courses, not capture shares. A web coupled at every step vanishes below rate one and runs away above it; the record reads that rate as the spectral radius by Gelfand's formula, cited. For a finite nonempty nonnegative real matrix the rate bounds every complex eigenvalue’s modulus, equals the eigenvalue of every positive eigenvector, and is below one exactly when some positive profile strictly falls. When D⁻¹B is such a matrix with a positive eigenvector, ρ(D⁻¹B) is the rate this reading uses. Irreducibility guarantees such a vector, including in the primitive case. A loop closes a difference only through a link giving back less. Capture passing between domains is listed Open."
   },
   "targets": [
    {
@@ -74898,7 +74898,7 @@
   "relation": "agreement",
   "agreement_of": "reading",
   "reading": {
-   "en": "Proposed here: the account has this question's logical form. Within a list a run makes fewer than N changes, yet whether it changes again is decided only as a premise, and every run settling is exactly LPO, which computable models refute by the halting problem. Within a bound the question is a finite check. But LPO measures constructive strength, not computability, and no law embeds a universal machine, so no undecidable dynamics is stated. The link is mine; no record draws it."
+   "en": "Proposed here: the account has this question's logical form. Within a list a run makes fewer than N changes, yet whether it changes again is decided only as a premise, and every run settling is exactly LPO, which computable models refute by the halting problem. Within a bound the question is a finite check. But LPO measures constructive strength, not computability. A numbered family of the core has a member universal under word'' whose halting no member decides (a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing), but no law embeds such a family in a dynamic of the account, so no undecidable dynamics is stated. The link is mine; no record draws it."
   },
   "targets": [
    {
@@ -75484,7 +75484,7 @@
   "relation": "agreement",
   "agreement_of": "law",
   "reading": {
-   "en": "What is carried are the finite laws the threshold arguments rest on. On every finite web whose links independent steps keep, each with its own weight, connection to a start is a rising event of the course, so connection events are positively correlated (Harris's inequality), and with one weight each one's share rises with the kept share. One tolerating formation over independent starts has a finite window in its tolerance. On the binary tree the share joined to depth n keeps a positive floor at every depth exactly where a link's kept weight exceeds its dropped weight, with bounds of order 1/n at equal weights, the counting form of the tree's critical share one half. No law gives a critical kept share for a lattice or a whole web, or a cluster's size; the per-graph neighbours, a kept set and cascades down chains of total dependence, stand beside it."
+   "en": "Reading the finite results as bond percolation, a complete list identifies threshold-one reach at its length with connection to a start. Under product weights on the positions, two such connection events satisfy the Harris mass inequality. With common weights p:q the cross-multiplied share increases weakly when p·q′ ≤ p′·q. Independent starts also give finite counting bounds for one formation’s tolerance window. On the full binary tree with p+q>0 the joined share has a positive floor at every depth exactly when p>q, and at equal positive weights it has bounds of order 1/n. For threshold-one reach with common product weights p:q, D=p+q>0, one link up to reversal per position and in-degree at most Δ, the chance of first arrival at a fixed formation at n is at most (Δp/D)^n. With threshold one, the same weights and single-link premise, covering out-lists of length at most Δ, a list of S entries containing every start, and Δp<D, the expected number reached at any time in any repetition-free formation list is at most S D/(D−Δp). A general critical kept share, giant component, realized cluster-size distribution and infinite-size scaling remain open. The per-graph results on a kept set and on cascades along chains of total dependence remain neighbouring comparisons."
   },
   "targets": [
    {
@@ -75499,7 +75499,7 @@
     "record": "tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
     "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped",
     "says": {
-     "en": "Theorem (the binary tree of depth n, each link kept with natural weight p or dropped with weight q, product weights; 0 < p + q for the exclusion): the share joined to depth n never rises, keeps a positive floor at every depth exactly when q < p, exceeds that floor by at most (q/p)²·(2q/(p+q))^n, and at p = q lies between 3/(n+3) and 4/(n+4). That reaching depth n is a web's connection event is a recognition."
+     "en": "Theorem (full binary tree, common natural product weights p:q). The joined share is nonincreasing with depth by cross-multiplication. For p+q>0 it has a positive floor at every depth exactly when q<p. For q<p, writing c+q=p, it lies between c(p+q)/p² and that floor plus (q/p)²·(2q/(p+q))^n. At p=q>0 it lies between 3/(n+3) and 4/(n+4). On each full depth-n configuration, joined equals the root’s reach from the leaves at step n on its code (tree-reach-is-root-reach-on-a-web-of-kept-links)."
     },
     "role": "carries"
    },
@@ -75510,13 +75510,29 @@
      "en": "Theorem (any type; the web reading on the World): under the tolerating law a formation gives where all but its tolerance of what it waits on gave. A set giving at the start, each member waiting on at most its tolerance outside it, keeps giving whatever the rest does, and a thin withholding passes out in one step. In a triad one withholding spreads to all with tolerance zero and passes out with tolerance one, while total withholding is kept."
     },
     "role": "neighbour"
+   },
+   {
+    "record": "reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree",
+    "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree",
+    "says": {
+     "en": "Use threshold-one reach on N product-weighted positions p:q, D=p+q, with one link up to reversal per position. For in-degree at most Δ, the mass of first arrival at a fixed formation at n, times D^n, is at most (Δp)^n D^N. For out-lists of length at most Δ covering every in-link with its position, a list of S entries containing every start and c+Δp=D, c times reach mass summed over any repetition-free formation list at any time is at most S D^(N+1). At p=q=1 the fixed-target estimate for Δ=1 fails on a two-link path sharing one position from one end to the other, and at a hub receiving three links on distinct positions from three starting leaves."
+    },
+    "role": "carries"
+   },
+   {
+    "record": "tree-reach-is-root-reach-on-a-web-of-kept-links",
+    "anchor": "theories/becoming/chapters/05-COLLECTIVES.md#r-tree-reach-is-root-reach-on-a-web-of-kept-links",
+    "says": {
+     "en": "Theorem (full binary tree of depth n, one pair of natural link weights p:q, threshold one). The configuration codes list exactly the courses of len n steps without repetition (TreeWeb.code_listing) and preserve every course event’s mass. On each configuration, joined equals inward root reach at step n. On every course the root is unreached before n. At fixed depth the joined share is nondecreasing when p·q′ ≤ p′·q. Outward all-kept paths to any two vertices satisfy the positive-association mass inequality, as do their complements. For all p, q, n, joined mass times (p+q)^n is at most (2p)^n times whole mass, by the degree-two web bound."
+    },
+    "role": "carries"
    }
   ],
   "account_adds": {
    "en": "Each step of the induction is the account's two-point rearrangement, with no weight assumed positive; the share order is exact, every rising event's share rising from one kept share to another exactly where the two are ordered; and under the tolerating law a cascade makes independent starts strictly correlated one step later."
   },
   "source_adds": {
-   "en": "The sharp threshold itself: a critical kept share for a whole web, its dependence on degree distribution, the giant component and size scaling, statements about limits in the web's size. Over ensembles the account states only finite laws: positive association, monotonicity in a kept share of one weight, one formation's window, and on the binary tree the three regimes of reaching depth n, each at every finite depth, with no limit stated."
+   "en": "The source adds a critical kept share for a whole web, its dependence on degree distribution, a giant component and size scaling in the limit. The finite comparisons include positive association, kept-share monotonicity, one formation’s window and the full binary tree’s three regimes. For threshold-one reach on independent positions with common weights p:q, one link up to reversal per position and in-degree at most Δ, the new fixed-target first-arrival upper bound decays geometrically with distance when Δp<p+q."
   },
   "absence": null,
   "same_as": null,

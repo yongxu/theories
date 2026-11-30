@@ -9,11 +9,11 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-30T09:56:13+00:00",
   "statement": {
-    "en": "In a numbered family of fuelled partial functions with a member U universal under a pairing of overhead o, what member e describes within k bits U describes within k + o e, and a member s outputting on n only values U does not describe within n bits is silent from 2·o s + 1."
+    "en": "A universal member preserves every member’s descriptions up to the overhead of the pairing. In any numbered family with natural indices, inputs, fuel and outputs, e describes x within k bits when some input w of bit length size w ≤ k yields x at some fuel. If U computes x on pair(e,w) exactly when e computes x on w for all e,w,x, and size(pair(e,w)) ≤ size w + o(e) for all e,w, then every x described by e within k bits is described by U within k + o(e) bits. For any member, a description within k bits also counts within k′ whenever k ≤ k′. If every returned answer in the family persists at the next fuel, two outputs on the same member and input are equal. For each fixed e and k, any finite list of distinct values all described by e within k bits then has length at most 2^k, so e cannot describe every x < 2^k + 1 within k bits. Under the universality and overhead premises, suppose every value s computes on any n lacks a U-description within n bits. Then s gives no output whenever size n + o(s) ≤ n, in particular for every n ≥ 2·o(s) + 1. Indeed, 2m + 1 ≤ n implies size n + m ≤ n for all natural m,n. Every output of s is therefore on an input below 2·o(s) + 1, so it is impossible that for every bound c some n ≥ c and x satisfy that s computes x on n. For all natural w,k, size w ≤ k exactly when w < 2^k, and w < 2^(size w) ≤ 2w + 1. If v ≤ w then size v ≤ size w. The encoding word(e,w) = (2w + 1)·2^e has length size w + 1 + e and overhead e + 1. Put p = w·2^(size e) + e. Its length is at most size w + size e. The delimiter of L one-bits satisfies ones(L) + 1 = 2^L for every L, and word'(e,w) + 1 = word(size e,p), giving word' overhead 2·size e + 1. For a sound s under U universal for the respective pairing, silence follows for n ≥ 2s + 3 under word and n ≥ 4·size s + 3 under word'. On word(e,w) the splitter recovers (e,w) with any fuel f > e. The fuel-monotone toy family has member 0 universal under word, member 1 the identity, and member e + 2 returning e. Member 1 describes 5 within 3 bits and member 0 describes 5 within 5 bits."
   },
   "laws": [
     {
-      "en": "The size of a number is its bit length: size w ≤ k exactly when w < 2ᵏ. A pairing has overhead o when size (pair e w) ≤ size w + o e. The word (2w + 1)·2ᵉ has size exactly size w + 1 + e, so overhead e + 1. The self-delimiting word' e w, from the low end size e ones, a zero, the bits of e, then w, is one less than word (size e) (w·2^(size e) + e), with overhead 2·size e + 1.",
+      "en": "For natural w,k, size w ≤ k exactly when w < 2^k, and w < 2^(size w) ≤ 2w + 1. If v ≤ w then size v ≤ size w. An overhead o bounds size(pair(e,w)) by size w + o(e) for every e,w. The word (2w + 1)·2^e has size exactly size w + 1 + e and overhead e + 1. Packing e in the low bits gives p = w·2^(size e) + e with size p ≤ size w + size e. The delimiter satisfies ones(L) + 1 = 2^L for every natural L. The self-delimiting word' satisfies word'(e,w) + 1 = word(size e,p) and has overhead 2·size e + 1.",
       "declarations": [
         "Becoming.DescriptionComplexity.size",
         "Becoming.DescriptionComplexity.size_le_iff",
@@ -27,11 +27,12 @@
         "Becoming.DescriptionComplexity.ones_succ",
         "Becoming.DescriptionComplexity.word'",
         "Becoming.DescriptionComplexity.word'_succ",
+        "Becoming.DescriptionComplexity.size_pack_le",
         "Becoming.DescriptionComplexity.word'_overhead"
       ]
     },
     {
-      "en": "A member computes x on w where some fuel gives x, and describes x within k bits where it computes x on some w of size at most k. A member U is universal under a pairing where on pair e w it computes exactly what e computes on w. Under a pairing with overhead o, what e describes within k bits U describes within k + o e. Where more fuel never changes an answer, a member computes at most one value on each input.",
+      "en": "A member e computes x on w when some fuel returns x. It describes x within k bits when it computes x on an input of size at most k. If k ≤ k′, every such description also qualifies within k′ bits. Suppose U computes x on pair(e,w) exactly when e computes x on w for every e,w,x, and pair has overhead o. If e describes x within k bits, U describes x within k + o(e) bits. In a family where every returned value persists at the next fuel, any two values computed by the same member on the same input are equal.",
       "declarations": [
         "Becoming.DescriptionComplexity.Family",
         "Becoming.DescriptionComplexity.FuelMonotone",
@@ -44,14 +45,14 @@
       ]
     },
     {
-      "en": "Under any member whose answers more fuel never changes, a list without repetition of values each described within k bits has at most 2ᵏ members, so not every value below 2ᵏ + 1 is described within k bits; which one is not is not exhibited.",
+      "en": "Suppose every returned value in the family persists at the next fuel. For every e and k, a finite list without repetition whose entries are all described by e within k bits has length at most 2^k. It follows that e cannot describe every x < 2^k + 1 within k bits.",
       "declarations": [
         "Becoming.DescriptionComplexity.few_described",
         "Becoming.DescriptionComplexity.not_all_described"
       ]
     },
     {
-      "en": "A member s is sound under U where whatever it computes on n has no description within n bits under U. Where U is universal under a pairing with overhead o, a sound s computes nothing on any n with size n + o s ≤ n, so on no n from 2·o s + 1 on, and it does not output on inputs beyond every bound; the start is 2s + 3 under word and 4·size s + 3 under word'.",
+      "en": "Suppose U is universal under a pairing with overhead o and s is sound under U, meaning that whenever s computes x on n, U has no description of x within n bits. Then s computes no value on any n with size n + o(s) ≤ n. For any natural m,n, 2m + 1 ≤ n implies size n + m ≤ n. Thus s is silent for every n ≥ 2·o(s) + 1. If s computes any x on n, then n < 2·o(s) + 1, so it cannot be the case that for every bound c there are n ≥ c and x computed by s on n. With U universal under word or word' respectively and s sound under that U, the thresholds are 2s + 3 and 4·size s + 3.",
       "declarations": [
         "Becoming.DescriptionComplexity.Sound",
         "Becoming.DescriptionComplexity.silent_where_room",
@@ -64,7 +65,7 @@
       ]
     },
     {
-      "en": "Not vacuous: a family defined by fuel, member 0 decoding a word and running the member it names, 1 the identity and e + 2 giving e, is monotone in fuel with member 0 universal under word; the identity describes 5 within 3 bits, and through invariance the universal member within 5.",
+      "en": "For all e,w,f with e < f, split f (word e w) recovers (e,w). In the fuelled toy family, member 0 decodes the input and runs the member it names, member 1 is the identity, and member e + 2 returns e. Outputs persist and member 0 is universal under word. Member 1 describes 5 within 3 bits and member 0 describes 5 within 5 bits.",
       "declarations": [
         "Becoming.DescriptionComplexity.split_word",
         "Becoming.DescriptionComplexity.toy",
@@ -79,7 +80,7 @@
       "en": "Descriptions and values are natural numbers; a description's size is its bit length, defined in the module by recursion."
     },
     {
-      "en": "A family is any function giving, for an index, an input and a fuel, perhaps a value. Invariance and the limit take as premises a member universal under a pairing and an overhead bound on that pairing; the count takes that more fuel never changes an answer."
+      "en": "A family takes a natural member number, input and fuel to an optional natural output. For invariance, U must reproduce every member’s full computation relation on paired inputs, and the overhead must bound every encoded input length. For silence, s must also be sound under that U and the input n must meet the stated room or threshold inequality. For uniqueness and counting, every answer in the family must persist from f to f + 1. The list bound fixes one member and one bit budget for all entries of a finite list without repetition. The toy-family conclusions need no family premise."
     }
   ],
   "does_not_show": [
@@ -98,7 +99,7 @@
       "kind": "scope"
     },
     {
-      "en": "In the core no family is shown to run every computable function (the periphery record shows it for Mathlib's partial recursive codes), and no family with a member universal under word' is built; the least description length is not defined, only the relation of being described within k bits.",
+      "en": "In the core no family is shown to run every computable function (the periphery record shows it for Mathlib's partial recursive codes), and no family with a member universal under word' is built; under word'' a family without a reflection primitive has a member built from its own indices universal under it (a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing). The least description length is not defined, only the relation of being described within k bits.",
       "kind": "scope"
     },
     {
@@ -114,10 +115,10 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "Pure core, Init-only: the lane's scratch build over the core reports no unclean module and an empty axiom list for DescriptionComplexity (46 theorems, 69 declarations); the row's joint scratch build of the placed bytes, one header phrase changed, reports the same (payload-scratch-build.json in the row's study folder). Read against the Lean by two independent AI statement reads, with every finding taken, not reviewed by a person; the instance for Mathlib's partial recursive codes is a separate periphery record. The integrated core receipt binds the source at landing."
+    "en": "Init-only core. MP2’s lane and joint scratch builds reported 46 theorems over 69 declarations in DescriptionComplexity with no axioms. Two independent AI statement reads informed the corrections. Train TR-30E bound the landed proofs to the passed core receipt 20261130T092030.410040Z. MP6 extracted size_pack_le for both pairing proofs. DescriptionComplexity now has 47 theorems over 70 declarations. The overhead lane’s independent reader checked the extraction and its callers. The Mathlib code instance has its own periphery record. In the MP6 study folder, payload-scratch-build.json and fold-scratch-build.json cover nine core modules each, with unclean empty and every declaration axiom report empty. env-audit.log also checks generated constants at the fold. It reports no axiom dependency in DescriptionComplexity or DescriptionPairing. payload-mathlib.txt records warnings-as-errors compiles of the Mathlib-side files and their stock dependencies. Its audits of the two new periphery modules report only propext, Classical.choice and Quot.sound. The train landing MP6 runs the integrated core check and binds the revised sources to its receipt."
   },
   "next_delta": {
-    "en": "Prefix-free descriptions; and a formal theory's theorems enumerated by a member, giving the incompleteness form."
+    "en": "Develop a description-length and certifier bound for a prefix-free description system, beyond the finite word-list weight and reading results. Formalize an enumerated theory whose theorems assert lower bounds on description length, with the hypotheses needed to transfer the member’s silence bound to that theory."
   },
   "correspondence": {
     "en": "The invariance theorem of description complexity (Solomonoff 1964; Kolmogorov 1965, Three approaches to the quantitative definition of information; Chaitin 1969) and Chaitin's information-theoretic limit, by Berry's paradox (Chaitin 1974, Information-theoretic limitations of formal systems; Berry's paradox as published by Russell 1908; Li and Vitányi, An Introduction to Kolmogorov Complexity and Its Applications; all locators unverified). Here the universal machine is a premise on any numbered family of fuelled partial functions, with descriptions as numbers and plain, not prefix-free, sizes; the certifier is a member that outputs, on input n, a value with no description within n bits, not a formal theory proving that a value's complexity exceeds n; and the bound, 4·size s + 3 under word', is linear in the certifier's size with factor four, where the classical bound is its size plus a constant."
@@ -163,6 +164,12 @@
       "detail": {
         "en": "The same limit under the length-first pairing word'', which writes the index's length self-delimited: the certifier's own size plus logarithmic terms in place of four times its size plus three. Its proof is a call of this record's silent_where_room at the new pairing's overhead."
       }
+    },
+    {
+      "id": "a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing",
+      "detail": {
+        "en": "A core family with a member built from its own indices universal under word''; this record's Family, Computes, Universal and computes_unique carry its laws."
+      }
     }
   ],
   "references": [
@@ -186,6 +193,7 @@
         "Becoming.DescriptionComplexity.ones_succ",
         "Becoming.DescriptionComplexity.word'",
         "Becoming.DescriptionComplexity.word'_succ",
+        "Becoming.DescriptionComplexity.size_pack_le",
         "Becoming.DescriptionComplexity.word'_overhead",
         "Becoming.DescriptionComplexity.Family",
         "Becoming.DescriptionComplexity.FuelMonotone",
@@ -272,6 +280,9 @@
     },
     {
       "en": "30 November 2026 (row MP4): the first step of the next step, a self-delimiting code of the index, is done in DescriptionPairing with overhead size e + 2·size(size e) + 1, and the not-shown item on the bound's shape now says so (record sound-certifiers-fall-silent-at-their-size-plus-logarithmic-terms, added as related). The constant form of the classical shape is shown there to be out of reach of any pairing one to one on pairs. Nothing else in the record changed. AI-written."
+    },
+    {
+      "en": "30 November 2026, row MP6. The scope item and related record identify the core member universal under word''. The proof lists include size_pack_le, now shared by the two overhead proofs. With the length cap lifted, the English statement, laws and hypotheses give the pairing, counting, soundness and fuel premises and their separate conclusions. The validation scope distinguishes the MP2 receipt from the MP6 checks, and the next step specifies the open prefix-free and formal-theory results. AI-written."
     }
   ],
   "text_versions": []
