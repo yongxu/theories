@@ -6,7 +6,8 @@
 
 The draw is row WS's (`second_reader_sample.draw`: the larger of 25 and a tenth, every relation twice where it has two),
 then every lane brought to at least three links by the same generator. A packet shows the saying and the law's record
-in full (title, statement, every law, hypotheses, what it does not show), never the link's relation, part, note or
+whole, as the store's `packet_record` gives it (statement, hypotheses, every law with its declarations, what it does
+not show, counterexamples), never the link's relation, part, note or
 reader. AI-written, 30 November 2026, row UR.
 """
 import argparse
@@ -22,6 +23,7 @@ sys.path.insert(0, os.path.join(ROOT, '_process/research/2026-10-05-generative-f
 import second_reader_sample as srs  # noqa: E402
 
 PASS_ID = 'r-ur-unlinked-sayings-2026-11-30'
+_PR = None
 NEAR = ({'agreement', 'scope'}, {'divergence', 'contrary-reading'})
 SAY = ('id', 'text', 'lang', 'script', 'scheme', 'system', 'work', 'locator', 'period', 'basis', 'withheld', 'renderings',
        'note', 'path', 'url', 'edition')
@@ -40,18 +42,36 @@ def lane_of(d):
     return (d.get('read_by') or '').split(' ')[0]
 
 
+WS_REF = 'fea50512cf'   # row WS's version-6 branch, where packet_record first stands; on main after its landing
+
+
+def _packet_record():
+    """The store's own packet record (tools/research/wisdom.py, packet_record): the record whole. Taken from this
+    checkout where it has it, else from row WS's commit, read with git show and never checked out."""
+    sys.path.insert(0, os.path.join(ROOT, 'tools/research'))
+    import wisdom
+    if hasattr(wisdom, 'packet_record'):
+        return wisdom.packet_record
+    import importlib.util
+    import subprocess
+    import tempfile
+    src = subprocess.run(['git', '-C', ROOT, 'show', f'{WS_REF}:tools/research/wisdom.py'], capture_output=True, text=True, check=True).stdout
+    d = tempfile.mkdtemp()
+    with open(os.path.join(d, 'wisdom_ws.py'), 'w', encoding='utf-8') as f:
+        f.write(src)
+    spec = importlib.util.spec_from_file_location('wisdom_ws', os.path.join(d, 'wisdom_ws.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.packet_record
+
+
 def record(rid):
-    p = os.path.join(ROOT, 'theories/becoming/results/records', (rid or '') + '.json')
-    if not rid or not os.path.isfile(p):
-        return None
-    r = json.load(open(p, encoding='utf-8'))
-    en = lambda v: v.get('en') if isinstance(v, dict) else v
-    return {'id': rid, 'title': en(r.get('title')), 'statement': en(r.get('statement')),
-            'laws': [en(x) for x in r.get('laws') or []], 'hypotheses': [en(x) for x in r.get('hypotheses') or []],
-            'does_not_show': [en(x) for x in r.get('does_not_show') or []]}
+    return _PR(rid, ROOT)
 
 
 def draw(folder, out):
+    global _PR
+    _PR = _packet_record()
     links = jsonl(os.path.join(folder, 'links.jsonl'))
     rng = random.Random(seed())
     pop = [(PASS_ID, d) for d in links]
@@ -121,7 +141,8 @@ def score(folder, out):
             by_lane[lane_of(k)][v] += 1
             f.write(json.dumps({'saying': k['saying'], 'wisdom': k.get('wisdom'), 'pass': PASS_ID, 'cases': k.get('cases') or [],
                                 'link_relation': k['relation'], 'verdict': v, 'relation': a.get('relation'),
-                                'step': a.get('step'), 'other_law': a.get('other_law'), 'reason': a.get('reason'),
+                                'step': a.get('step'), 'other_law': a.get('other_law'), 'decided_by': a.get('decided_by'),
+                                'reason': a.get('reason'),
                                 'second_reader': a['reader']}, ensure_ascii=False) + '\n')
     n = len(keys)
     judged = n - counts.get('cannot-judge', 0)
