@@ -15,9 +15,11 @@
 {"name": "Becoming.GridFixedPoint.band_succ_le", "uses": []}
 {"name": "Becoming.GridFixedPoint.band_up2_of", "uses": ["Becoming.GridFixedPoint.band_le_add_of", "Becoming.GridFixedPoint.band_le_of"]}
 {"name": "Becoming.GridFixedPoint.bottom_avoids", "uses": ["Becoming.CircleAggregation.below_three"]}
+{"name": "Becoming.GridFixedPoint.boundary_cell_sum", "uses": ["Becoming.CircleAggregation.colSum_eq", "Becoming.CircleAggregation.rectangle_turns", "Becoming.GridFixedPoint.boundary_rim", "Becoming.GridFixedPoint.rowSum_eq_at", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
 {"name": "Becoming.GridFixedPoint.boundary_needs_three_places", "uses": []}
-{"name": "Becoming.GridFixedPoint.boundary_same_of_flat", "uses": ["Becoming.CircleAggregation.pathEnd_append", "Becoming.CircleAggregation.pathEnd_rights", "Becoming.CircleAggregation.pathEnd_ups", "Becoming.CircleAggregation.pathSum_append", "Becoming.CircleAggregation.path_potential", "Becoming.CircleAggregation.plus_zero_left", "Becoming.CircleAggregation.rights_sum", "Becoming.CircleAggregation.ups_sum", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans"]}
-{"name": "Becoming.GridFixedPoint.boundary_turns_zero_of_flat", "uses": ["Becoming.CircleAggregation.NearGrid.nearFirst", "Becoming.CircleAggregation.NearGrid.nearSecond", "Becoming.CircleAggregation.plus_comm", "Becoming.CircleAggregation.plus_zero_right", "Becoming.GridFixedPoint.loop_shift", "Becoming.GridFixedPoint.sides_same_of_flat", "Becoming.GridFixedPoint.turns_reverse", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.GridFixedPoint.boundary_rim", "uses": ["Becoming.CircleAggregation.NearGrid.nearFirst", "Becoming.CircleAggregation.NearGrid.nearSecond", "Becoming.CircleAggregation.plus_comm", "Becoming.GridFixedPoint.turns_reverse", "Becoming.Integers.Same.add", "Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.trans"]}
+{"name": "Becoming.GridFixedPoint.boundary_same_of_flat", "uses": ["Becoming.CircleAggregation.flat_square_sides"]}
+{"name": "Becoming.GridFixedPoint.boundary_turns_zero_of_flat", "uses": ["Becoming.CircleAggregation.flat_iff_zero", "Becoming.CircleAggregation.pairSum_zero", "Becoming.GridFixedPoint.boundary_cell_sum", "Becoming.Integers.Same.trans"]}
 {"name": "Becoming.GridFixedPoint.cellFlat_of_bands", "uses": ["Becoming.GridFixedPoint.checkCell_ok", "Becoming.GridFixedPoint.forBelow_sound", "Becoming.GridFixedPoint.orNot_sound"]}
 {"name": "Becoming.GridFixedPoint.checkCell_ok", "uses": []}
 {"name": "Becoming.GridFixedPoint.checkNearX_ok", "uses": []}

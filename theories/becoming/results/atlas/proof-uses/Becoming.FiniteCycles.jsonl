@@ -9,4 +9,5 @@
 {"name": "Becoming.FiniteCycles.returns_within", "uses": ["Becoming.FiniteCycles.returns_in_time", "Becoming.Naturals.le_of_add_le_add_left"]}
 {"name": "Becoming.FiniteCycles.singleton_hasPredecessors_iff", "uses": ["Becoming.ListTests.mem_singleton_iff"]}
 {"name": "Becoming.FiniteCycles.trace_back", "uses": ["Becoming.Naturals.le_of_add_le_add_left"]}
+{"name": "Becoming.FiniteCycles.within_end", "uses": ["Becoming.«及».brecOn"]}
 {"name": "Becoming.Flow.search", "uses": []}
