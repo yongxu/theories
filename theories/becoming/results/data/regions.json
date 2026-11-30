@@ -2909,7 +2909,7 @@
     "lax-multi-scale-viability": {
       "region": "map",
       "base": "general",
-      "note": "MultiScaleViability P1C: lax (π, σ) viability simulation, kernel transfer, vertical tower composition with epoch_compat + Lipschitz modulus, and non-lumping 2-scale witness"
+      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical path composition from lower restart at upper block starts, epoch compatibility, a monotone projection modulus, lower absorption and directed path transport, and non-lumping 2-scale witness; at unit stride a macro certificate, boundary absorption and the excursion guard margin make the certified set a fine certificate. At unit stride a relational macro closes at Δ iff its reach margin holds at Δ and some monotone γ with γ Δ ≤ Δ places every reached pair of fine trace length and final reading in the restart greatest fixed point for gains (γ, id) and zero slacks."
     },
     "open-interface-composition-and-replacement": {
       "region": "map",
@@ -2919,7 +2919,7 @@
     "polynomial-dynamic-interfaces-and-coupled-laxity": {
       "region": "map",
       "base": "general",
-      "note": "PolyComposition L1 (Wave U3): mode-dependent polynomial interfaces embedding OpenComposition, PoolFromCourse anchored self-modification vs. self-blinding, epoch- and reserve-serialized concurrent reconfig, and coupled-substrate LaxSim small-gain"
+      "note": "PolyComposition L1 (Wave U3): mode-dependent polynomial interfaces embedding OpenComposition, PoolFromCourse anchored self-modification vs. self-blinding, epoch- and reserve-serialized concurrent reconfig, and coupled-substrate LaxSim small-gain. Held-step witnesses supply path coarsening of a unit substrate or open part, with time-independent outer fine and macro epochs for the open part."
     },
     "interventional-causal-abstraction-and-goodhart": {
       "region": "knowing",
@@ -5776,7 +5776,7 @@
     "Becoming.MultiScaleViability": {
       "region": "map",
       "base": "general",
-      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical tower composition, and non-lumping 2-scale witness; at unit stride the certified set is a fine certificate"
+      "note": "P1C lax (π, σ) viability simulation, kernel transfer, vertical path composition from lower restart at upper block starts, epoch compatibility, a monotone projection modulus, lower absorption and directed path transport, and non-lumping 2-scale witness; at unit stride a macro certificate, boundary absorption and the excursion guard margin make the certified set a fine certificate"
     },
     "Becoming.OpenComposition": {
       "region": "map",
@@ -5816,7 +5816,7 @@
     "Becoming.PolyComposition": {
       "region": "map",
       "base": "general",
-      "note": "L1 (Wave U3): mode-dependent polynomial interfaces embedding OpenComposition, PoolFromCourse anchored self-modification, serialized concurrent reconfiguration, and coupled-substrate LaxSim small-gain"
+      "note": "L1 (Wave U3): mode-dependent polynomial interfaces embedding OpenComposition, PoolFromCourse anchored self-modification, serialized concurrent reconfiguration, and coupled-substrate LaxSim small-gain. Fine epochs propagate along traces from the initial epoch by LaxSim.epoch_trace."
     },
     "Becoming.CausalAbstraction": {
       "region": "knowing",
@@ -6202,7 +6202,7 @@
     "Becoming.LaxChain": {
       "region": "map",
       "base": "general",
-      "note": "N-level chain of lax simulations along a refinement family: accumulated slack in per-link data for every depth and kernel transfer through the chain; sufficient, not attained; contractive links only"
+      "note": "N-level chain of lax simulations along a refinement family: accumulated slack in per-link data for every depth and kernel transfer through the chain; sufficient, with attainment of the margin unproved and an absorbing radius required for each finer link"
     },
     "Becoming.LaxChainWitness": {
       "region": "map",
@@ -6222,7 +6222,7 @@
     "Becoming.StridedLaxComposition": {
       "region": "map",
       "base": "general",
-      "note": "obstruction at stride bound 2 or more under the block-start excursion: every closing's margin contains one drawn substrate step, so the three-part composite certifies no floor above 120; measured along a path within the block the same system closes at stride 2 with floor 191"
+      "note": "The block-start excursion bounds the three-part floor by 120 at stride bound ≥ 2. Its stride-two path closing certifies 191. For a nonempty list of contracted parts on the common block schedule of length n + 1, at stride bound n + 1 and every drift δ, parts-first absorption at Δ is equivalent to the unit bound at coupling radius Δ + δ under both member comparisons and slack gaps ≤ 1 for the substrate and each member. The substrate and open coarsenPath constructors use held-step witnesses at unit stride for each positive block length. The open path also takes time-independent outer fine and macro epochs and satisfies both coarsening comparisons. At every block length the sealed pair absorbs at 11 through drift 8 and fails there at 9."
     },
     "Becoming.LockedReserve": {
       "region": "map",
@@ -6572,7 +6572,7 @@
     "Becoming.StrideTube": {
       "region": "map",
       "base": "general",
-      "note": "path closings along the iterates of a held macro step exist exactly when the fine courses stay in a reading tube around the orbit and every state within that radius of the orbit meets the guard; neither condition mentions the stride, so closability in this class is the same at every stride; on SwitchedDrainWitness, for the held fine step swapQ no unit-stride lax simulation closes (LaxSim.UnitCertifiesAt) while stride two certifies (row CL3); when every reached state has a step, a unit lax closing onto a deterministic step exists exactly when a cross-restart bound with a monotone absorbing gain and the orbit margin hold; on PhaseWitness stride two closes onto a held coarse macro, no unit step whose second iterate agrees with it at the start's reading gives a unit lax closing, and the process closes at unit stride onto a floor (row CL4)"
+      "note": "At every strict schedule, monotone gains with β ≥ id and α Δ + ε ≤ Δ, a restart-closed family and a reach margin at β Δ + η characterize lax closings. At unit stride, a relational macro closes at prescribed Δ iff its reach margin holds and some monotone γ absorbing Δ puts every reached time and reading in the unit restart greatest fixed point. A branching example closes at zero while the all-traces bounds, absorption and reach margin cannot hold together at any radius. For a total deterministic step the criterion uses full-block and excursion bounds along restarted orbits and an orbit margin. Unit stride needs only a monotone absorbing gain, the one-step cross-restart bound and the orbit margin at Δ. The phase witness rebuilds a stride-two closing at boundary radius 0 and margin 1."
     },
     "Becoming.LaxCoarsening": {
       "region": "map",
