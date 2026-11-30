@@ -57,7 +57,7 @@ Reading: establishes how costly concern for one-way dependents can emerge dynami
 - **formal-reuse**: [causal-cone-downstream-impossibility](causal-cone-downstream-impossibility.md). Reuses universal_causal_cone_invariance and delayed_latency_viable/impossible bounds.
 - **formal-reuse**: [endogenous-order-scope-coevolution-and-nash](endogenous-order-scope-coevolution-and-nash.md). Reuses OrderUpdater and uncoupled_blindness_firewall.
 
-**Used by:** [concern-emergence-and-open-ontology-phases](concern-emergence-and-open-ontology-phases.md)
+**Used by:** [open-concern](open-concern.md)
 
 <a id="sources--来源"></a>
 ### Sources
