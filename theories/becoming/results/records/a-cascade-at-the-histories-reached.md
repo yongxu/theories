@@ -65,6 +65,8 @@ The deterministic form of an information cascade (Bikhchandani, Hirshleifer and 
   - Preserved conditions: None beyond the premise. [ReachedCascade.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachedCascade.lean)
 - **formal-reuse**: [generalization-through-lumping](generalization-through-lumping.md). Training.Through, the selection through a relation of being alike.
 
+**Used by:** [verdicts-heard-in-turn-leave-a-floor-of-error](verdicts-heard-in-turn-leave-a-floor-of-error.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

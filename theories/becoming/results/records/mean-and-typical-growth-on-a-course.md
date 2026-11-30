@@ -77,6 +77,8 @@ Read as offspring counts on shared environments, the two endpoint products give 
 - **formal-reuse**: [fulfillment-chance-floor](fulfillment-chance-floor.md). Mass follows inclusion: the fraction event lies inside the course-order event at rescaled factors, and the all-win event inside the attained threshold event.
 - related, not a proved adapter: [reserve-defers-ending](reserve-defers-ending.md). A reserve keeps multiplicative wealth positive on every finite course. Under an unsupported additive burden a finite reserve is eventually consumed.
 
+**Used by:** [pooling-across-independent-draws](pooling-across-independent-draws.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

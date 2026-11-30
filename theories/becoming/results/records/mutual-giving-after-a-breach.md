@@ -71,6 +71,8 @@ Read as 宽恕 (forgiving a breach), the unconditional pardon allows giving to r
 - related, not a proved adapter: [errors-by-chance-in-a-pair-keeping-mutual-withholding](errors-by-chance-in-a-pair-keeping-mutual-withholding.md). PairChance.burst_absorbs and PairChance.absorbed_share describe trapping under laws that keep mutual withholding. The comparison with the zero-pardon trap is a reading across models.
 - related, not a proved adapter: [a-pair-tolerates-only-within-a-window](a-pair-tolerates-only-within-a-window.md). The deterministic window absorbs a single error from giving history. Pardons allow return even after both withhold.
 
+**Used by:** [an-answered-breach-does-not-end](an-answered-breach-does-not-end.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

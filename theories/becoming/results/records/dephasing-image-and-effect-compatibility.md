@@ -11,10 +11,15 @@
 ## Laws
 
 1. The basis Lüders channel retains the diagonal of every square matrix. It sends a density state to the embedded distribution of its basis outcomes, fixes every embedded distribution, and has exactly their image. Pulling an effect back applies the channel adjoint to its Riesz matrix. For this channel the result is diagonal, and every two pulled-back effects have a joint table. (`LayerJoins.pinch_apply`, `LayerJoins.pinch_state`, `LayerJoins.pinch_range`, `LayerJoins.riesz_pullback`, `LayerJoins.pinch_pullback_matrix`, `LayerJoins.pinched_effects_joint`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 2. After complete basis dephasing, the trace distance of any two states equals the total variation distance of their basis distributions. For two states with the same diagonal, mixing the identity channel with dephasing at weight t in [0,1] leaves exactly 1 − t times their original trace distance. (`LayerJoins.pinch_traceDist`, `LayerJoins.partial_same_diag_distance`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 3. For 0 ≤ η ≤ 1 the qubit effects (I + ηX)/2 and (I + ηZ)/2 have a joint measurement exactly when 2η² ≤ 1. At η = ½ they are compatible and do not commute. Under partial basis dephasing Z stays sharp. The pulled-back sharp Z and X effects are compatible exactly at dephasing weight t = 1. (`LayerJoins.unsharp_xz_joint_iff`, `LayerJoins.unsharp_joint_without_commuting`, `LayerJoins.partialPinch_pullback_matrix`, `LayerJoins.partialPinch_zx_joint_iff`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 4. Two effects whose Riesz matrices commute admit a joint measurement in every finite dimension. The four joint outcome matrices are the products of the two outcome matrices or their complements, one factor for each reading. Diagonal effects in a common basis are a case. (`LayerJoins.commuting_effects_joint`, `LayerJoins.diagonal_effects_joint`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 5. For the two-branch integer control prepared with a blank register, cast the four entries of the reduced control matrix to complex numbers. Recording the branch and reducing gives the same numerator matrix as basis dephasing of the initial reduced control. (`LayerJoins.recording_reduces_to_pinch`)
+   - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 
 <a id="conditions--条件"></a>
 ## Conditions

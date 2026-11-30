@@ -5744,7 +5744,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/LayerJoins.lean`
 
-Imports: `LayerJoins.SureSafety`, `LayerJoins.SharpCompatibility`, `LayerJoins.ContextJoin`, `LayerJoins.DiagonalImage`, `LayerJoins.ClassicalFamilies`, `LayerJoins.PairwiseTables`, `LayerJoins.GeneratedCones`, `LayerJoins.FiniteSeparation`, `LayerJoins.FinitelyGeneratedCones`, `LayerJoins.DualClosed`, `LayerJoins.ClosedCones`, `LayerJoins.DiscCone`, `LayerJoins.QuantumCone`
+Imports: `LayerJoins.SureSafety`, `LayerJoins.SharpCompatibility`, `LayerJoins.ContextJoin`, `LayerJoins.DiagonalImage`, `LayerJoins.PauliCompatibility`, `LayerJoins.ClassicalFamilies`, `LayerJoins.Dephasing`, `LayerJoins.PairwiseTables`, `LayerJoins.GeneratedCones`, `LayerJoins.FiniteSeparation`, `LayerJoins.FinitelyGeneratedCones`, `LayerJoins.DualClosed`, `LayerJoins.ClosedCones`, `LayerJoins.DiscCone`, `LayerJoins.QuantumCone`, `LayerJoins.GlobalTables`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
