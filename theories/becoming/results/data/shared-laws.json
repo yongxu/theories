@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261130T214724.501900Z",
- "core_sources_sha256": "69fce85184f4b25ea2a03aa0923e1d5c2ff484d961eb887afdbaa04130ddf165",
+ "core_receipt": "20261130T224500.420491Z",
+ "core_sources_sha256": "85478f6fcdee850613fd01dc58cb465cb873a3d96f350488284b1a6b8991238b",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -58,17 +58,17 @@
   ]
  },
  "counts": {
-  "laws": 5465,
+  "laws": 5468,
   "no_declarations": 10,
   "outside": 641,
-  "grammar": 1356,
+  "grammar": 1358,
   "balance, represented": 675,
-  "anchor, not reached": 113,
+  "anchor, not reached": 114,
   "no shared law": 2670,
   "vocabulary_only": 129,
-  "closure": 788,
+  "closure": 790,
   "balance": 1011,
-  "return": 321,
+  "return": 324,
   "lumping": 102,
   "order": 124
  },
@@ -1534,6 +1534,43 @@
     "shared_laws": [],
     "grammar": false,
     "dependence": "no shared law"
+   }
+  ],
+  "a-finite-record-fixes-the-readings-of-a-held-regulator-with-listed-parts": [
+   {
+    "law": 1,
+    "declarations": [
+     "Becoming.ListedReadings.agree_of_listed"
+    ],
+    "shared_laws": [
+     "closure",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "Becoming.ListedReadings.frozen_orbit_listed"
+    ],
+    "shared_laws": [
+     "return"
+    ],
+    "grammar": false,
+    "dependence": "anchor, not reached"
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "Becoming.ListedReadings.held_readings_agree"
+    ],
+    "shared_laws": [
+     "closure",
+     "return"
+    ],
+    "grammar": true,
+    "dependence": "grammar"
    }
   ],
   "a-formations-couplings-as-its-blanket": [
@@ -84434,7 +84471,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "891866b3cfd62dd371f34e7f1f125ce4b7f04833d389bc0f30e73e93e6775a9e",
+   "modules_sha256": "228600e4c5bd56026cc0364a7dbe413240561eb7e2219a719962cf19b304270e",
    "check_sha256": "2774f8e65f4bc3a34f6816fb469eff2975e1ef96f19edd6ad58717e7c4c9472f",
    "ran": true
   },
