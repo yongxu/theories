@@ -131,8 +131,8 @@
    "id": "clean-weight-zero",
    "kind": "decides",
    "where": {
-    "en": "For positive whole round weight, every supported round sends every start to mutual withholding exactly when q = 0. The converse is argued by trichotomy at zero: for q > 0, starting from mutual giving yields positive one-round mutual-giving weight q²(g+h)². For the narrower question of returning from a breach, q = 0 remains only sufficient to prevent return, since g = 0 also prevents it.",
-    "zh": "每轮总权重为正时，每个有权重的轮次从任一起点都导致相互扣留，当且仅当 q = 0。逆向由 q 与零的三分比较推得：q > 0 时，从相互给予出发，一轮后仍相互给予的权重为 q²(g+h)² > 0。若只问决裂后是否返回，q = 0 仍只是阻止返回的充分条件，因为 g = 0 也阻止返回。"
+    "en": "For positive whole round weight, every supported round sends every start to mutual withholding exactly when q = 0. The converse is argued by cases at zero (q = 0 or q > 0): for q > 0, starting from mutual giving yields positive one-round mutual-giving weight q²(g+h)². For the narrower question of returning from a breach, q = 0 remains only sufficient to prevent return, since g = 0 also prevents it.",
+    "zh": "每轮总权重为正时，每个有权重的轮次从任一起点都导致相互扣留，当且仅当 q = 0。逆向由 q = 0 或 q > 0 两种情形推得：q > 0 时，从相互给予出发，一轮后仍相互给予的权重为 q²(g+h)² > 0。若只问决裂后是否返回，q = 0 仍只是阻止返回的充分条件，因为 g = 0 也阻止返回。"
    },
    "form": "exactly-where",
    "separates": [

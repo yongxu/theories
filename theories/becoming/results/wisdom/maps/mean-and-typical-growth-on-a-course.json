@@ -493,8 +493,8 @@
    "id": "both-factors-suffice",
    "kind": "decides",
    "where": {
-    "en": "Every course, including courses of zero draw weight, reaches the holding numerator at every horizon exactly when c ≤ u and c ≤ d. The converse is argued by trichotomy against c for each factor: the one-step up and down courses have wealth numerators u and d, so either shortfall already fails at one step. If d < c and q > 0, the all-down loss carries positive weight at every positive horizon.",
-    "zh": "在每个时限，每条进程（包括抽取权重为零的进程）的财富分子都至少达到静持分子，当且仅当 c ≤ u 且 c ≤ d。逆向由两个因子各自与 c 的三分比较推得：一步上涨、一步下跌的财富分子分别为 u、d，任一因子低于 c，一步即达不到静持。若 d < c 且 q > 0，每一正时限的全跌亏损进程都带有正权重。"
+    "en": "Every course, including courses of zero draw weight, reaches the holding numerator at every horizon exactly when c ≤ u and c ≤ d. The converse is argued by trichotomy against c for each factor: the one-step up and down courses have wealth numerators u and d (weight_pow; all_down_weight), so either shortfall already fails at one step. If d < c and q > 0, the all-down loss carries positive weight at every positive horizon.",
+    "zh": "在每个时限，每条进程（包括抽取权重为零的进程）的财富分子都至少达到静持分子，当且仅当 c ≤ u 且 c ≤ d。逆向由两个因子各自与 c 的三分比较推得：一步上涨、一步下跌的财富分子分别为 u、d（weight_pow、all_down_weight），任一因子低于 c，一步即达不到静持。若 d < c 且 q > 0，每一正时限的全跌亏损进程都带有正权重。"
    },
    "form": "exactly-where",
    "separates": [
@@ -505,7 +505,8 @@
     "Becoming.RuinAndTime.above_holding",
     "Becoming.RuinAndTime.all_down_below",
     "Becoming.RuinAndTime.all_down_weight",
-    "Becoming.RuinAndTime.holding_weight"
+    "Becoming.RuinAndTime.holding_weight",
+    "Becoming.Typicality.weight_pow"
    ]
   },
   {

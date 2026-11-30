@@ -427,7 +427,8 @@
     "Becoming.JudgingTogether.jury_worsens",
     "Becoming.JudgingTogether.jury_error_pos_iff",
     "Becoming.JudgingTogether.jury_correct_pos_iff",
-    "Becoming.JudgingTogether.jury_share"
+    "Becoming.JudgingTogether.jury_share",
+    "Becoming.JudgingTogether.jury_complement"
    ]
   },
   {

@@ -12,9 +12,9 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 |---|---:|---:|
 | agreement | 46 | 5% |
 | scope | 207 | 20% |
-| situational | 17 | 2% |
+| situational | 16 | 2% |
 | divergence | 525 | 52% |
-| contrary-reading | 94 | 9% |
+| contrary-reading | 95 | 9% |
 | no-counterpart | 122 | 12% |
 
 ## Each wisdom node: how much of it the laws prove
@@ -25,7 +25,7 @@ A wisdom node gathers sayings of many traditions on one matter, read against the
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `w-passing-on` | 43 | 10 | 49 | 6 | 43 | 0 | 0 |
 | `w-judging-together` | 39 | 9 | 42 | 6 | 34 | 2 | 0 |
-| `w-ruin-and-time` | 35 | 8 | 36 | 7 | 26 | 0 | 0 |
+| `w-ruin-and-time` | 35 | 8 | 36 | 7 | 26 | 1 | 0 |
 | `w-reversal` | 33 | 7 | 43 | 4 | 30 | 2 | 0 |
 | `w-measure` | 26 | 8 | 26 | 2 | 21 | 0 | 3 |
 | `w-repair` | 25 | 9 | 28 | 2 | 22 | 1 | 2 |
@@ -88,6 +88,7 @@ What the laws prove here, no saying in the store yet speaks to: a place to look 
 - [coupled-regimes](../../records/coupled-regimes.md) `fixed-state-stays`: Whole numbers, any givings and draws. A state the coupled step leaves as it is.
 - [coupled-regimes](../../records/coupled-regimes.md) `roles-exchanged`: Two conditions in any amounts with a draw, each draw taken first, as much as there is, each giving a law of what the draws leave of both; any start.
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `identical-factors-tie`: A type whose up and down factors are both the holding factor c, at any weights p, q and any horizon n.
+- [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `both-factors-reach-holding`: The up and down wealth factors u and d and the holding factor c are natural numbers, with c ≤ u and c ≤ d. Draw weights and horizon are arbitrary.
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `all-in-lives-only-on-all-wins`: An even-money stake of everything (factor 2 on a win, 0 on a loss), at any weights p (win) and q (loss) and any horizon n, every course present with product weights.
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `edge-all-in-max-mean`: An even-money fixed stake a out of c with a ≤ c (factors c+a and c−a), and the win weight strictly above the loss weight: q < p.
 - [mean-and-typical-growth-on-a-course](../../records/mean-and-typical-growth-on-a-course.md) `fair-weights-mean-tie`: One stated case: equal weights p = q = 1; staking nothing (factors 1 and 1) against staking everything (factors 2 and 0).
@@ -103,6 +104,7 @@ What the laws prove here, no saying in the store yet speaks to: a place to look 
 - [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `other-round-from-withholding`: One round of the pair's step from mutual withholding, in which at least one player errs or at least one player refuses to pardon.
 - [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `no-weight`: The pair's step with four independent draws a round (two error bits of error weight p and clean weight q, two pardon bits of pardon weight g and refusal weight h, the same weights for both players, natural numbers multiplied across players, draw types and rounds), where p and q are both zero or g and h are both zero.
 - [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `no-pardon-kept-clean`: The pair's step with four independent draws a round (error:clean weights p:q, pardon:refusal weights g:h, the same for both players, multiplied across players, draw types and rounds), where pardon and error have no weight (g = 0, p = 0) and clean delivery and refusal do (q > 0, h > 0); the start is mutual giving.
+- [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `zero-endpoint-floor`: Under the same independent draws, clean delivery or pardon has zero weight (q = 0 or g = 0). The other weights and the start are arbitrary.
 - [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `unit-weights-two-rounds`: All four weights one (p = q = g = h = 1), from mutual withholding, over two rounds.
 - [odd-jury-error](../../records/odd-jury-error.md) `even-jury-ties`: One stated case outside the odd-size premise: two judges, correct weight 2, error weight 1, a tie counted as an error (at least one error).
 - [odd-jury-error](../../records/odd-jury-error.md) `majority-cycle`: One stated profile: three voters with the strict rankings A>B>C, B>C>A and C>A>B over three alternatives.
@@ -137,7 +139,7 @@ Credited, not yet judged: what each saying says brings its outcome. Where its li
 - `s-european-time-heals-quarrel` (`w-repair`): Time: the passing of time is what the proverb says heals every wound.
 - `s-philosophy-sspiral-belief-makes-trap` (`w-repair`): The ranking and expectation that abstention loses are said to make the race self-fulfilling.
 - `s-chinese-extremes` (`w-reversal`): The extreme itself: a thing's having developed to its utmost (極) is what brings the turn to the opposite.
-- `s-chinese-mencius-order-disorder` (`w-reversal`): Mencius describes order and disorder taking turns over the world’s long history; he gives no update rule or fixed interval in this sentence.
+- `s-chinese-mencius-order-disorder` (`w-reversal`): Nothing in this sentence beyond the world's long existence (天下之生久矣): it names no cause of the turns. In the passage it opens (《滕文公下》), Mencius gives each order as brought by a sage's work (禹, 周公, 孔子) and each disorder as following the decline of the sages' way; that agent is the passage's further claim, not this saying's, and no law here proves or denies it.
 - `s-chinese-mencius-order-disorder` (`w-reversal`): The sentence sets the world’s long past beside the succession of order and disorder. It names no cause of the succession.
 - `s-chinese-mengzi-cites-wenwang` (`w-reversal`): The quoted ode invokes the High God’s command and the changing mandate to account for service to Zhou.
 - `s-chinese-pi-image` (`w-reversal`): Obstruction's coming to its end (否終): its having run to its extreme is what topples it; the question 何可長也 adds that its length cannot last.
