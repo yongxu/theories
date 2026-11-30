@@ -8,9 +8,9 @@
 
 其余遵从一个读已立者的交换律时，一个动作的反事实就是该律生成的进程：由动作固定，恰在可行处平衡，在回应所及之内比较，不另给第二个流与回应。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 1 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

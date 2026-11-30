@@ -8,9 +8,9 @@
 
 互模拟所联系的配置相同，相同的配置通过同样的检验；有意义的描述恰把相同者等同，框架相同之下确定时它承载规律；作为相等的确定性依赖于命名。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 2 | 3 | 0 | 0 | 4 | 0 | 0 of 4 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 4 | 2 | 3 | 0 | 0 | 0 | 4 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

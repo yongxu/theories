@@ -8,9 +8,9 @@
 
 形成与条件是一个关系项的两种角色；体现的关系项作为条件，并经由另一个活跃者的给予而生起。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | 5 | 4 | 5 | 2 | 1 | 3 | 0 | 0 of 6 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 5 | 4 | 5 | 2 | 1 | 0 | 3 | 0 | 0 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/control-by-a-policy-that-reads-through-a-relation.md), recorded-checked). A policy whose offers are the same at states a reading holds alike keeps a guard on less than a policy that sees the state: strictly less where a step leads unseen to either of two states that need different acts. On the whole carrier such a policy is a response common over the reading.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 of 1 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 of 1 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

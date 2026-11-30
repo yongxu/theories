@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/mean-and-typical-growth-on-a-course.md), recorded-checked). On shared independent draws the larger geometric block wins on a share tending to one, whatever the means; a block below holding ends below each fixed fraction of its start on a share tending to one. At a fixed horizon a capped stake reaches r times Kelly wealth on at most 1/r of the weight.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | 6 | 3 | 6 | 0 | 2 | 4 | 1 | 5 of 7 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 6 | 3 | 6 | 0 | 2 | 0 | 4 | 1 | 5 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

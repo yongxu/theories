@@ -8,9 +8,9 @@
 
 经一次运行之条件，每个活的形成都参与之条件使整体连通；有一活的事件时，生生之意义恰为种子加两种中立；在关系中立下，珍视消耗者之事件，及于其使之失去支持之某一形成的每个活的事件。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 0 | 3 | 0 | 0 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 2 | 3 | 0 | 0 | 0 | 3 | 0 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

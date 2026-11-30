@@ -8,9 +8,9 @@
 
 有限之中，所计的规定可判定时，开始成立与不再成立同步；这不需要关于展开的前提。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 3 | 0 | 1 | 1 | 1 | 0 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 1 | 3 | 0 | 1 | 0 | 1 | 1 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

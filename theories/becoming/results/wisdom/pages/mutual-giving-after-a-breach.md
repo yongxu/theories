@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/mutual-giving-after-a-breach.md), recorded-checked). Two pardons and two clean deliveries restore mutual giving from every start. Under independent draws of positive total weight, their share is a floor at every positive time, exact in one round from mutual withholding and positive exactly when clean delivery and pardon both have positive weight.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 10 | 8 | 10 | 0 | 1 | 8 | 1 | 8 of 10 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 10 | 8 | 10 | 0 | 1 | 0 | 8 | 1 | 8 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

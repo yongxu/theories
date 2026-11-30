@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/when-success-spends-its-reserve.md), recorded-checked). With capped inflow, take rises initially and reserve empties by step r(0) + 1, where taking stops by rule. With exactly b supplied per drawing step, take falls between drawing steps exactly when twice the earlier take exceeds the earlier reserve plus twice b.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 2 | 2 | 0 | 0 | 0 | 2 | 1 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

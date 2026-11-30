@@ -8,9 +8,9 @@
 
 轮流的抽取者各按其相对全体所抽的位次排序，凡无中所立者最少且至少有两个抽取者处，每一步都全部抽取；所留会止住下一步所立时，抽取者留下它以止住它。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 1 | 4 | 0 | 1 | 1 | 2 | 0 of 4 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 4 | 1 | 4 | 0 | 1 | 0 | 1 | 2 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

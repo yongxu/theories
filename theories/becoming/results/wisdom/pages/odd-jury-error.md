@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/odd-jury-error.md), recorded-checked). With independent votes of equal competence on a binary question, an odd majority’s error share tends to zero when each judge is more often right than wrong. If every later vote copies the first, any nonempty majority has the first judge’s error share.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | 5 | 2 | 4 | 0 | 0 | 4 | 2 | 3 of 6 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 6 | 5 | 2 | 4 | 0 | 0 | 0 | 4 | 2 | 3 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

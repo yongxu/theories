@@ -8,9 +8,9 @@
 
 保持一个关系的步，使从此关系出发的运行每一步皆处于此关系；运行转向之处，运行上两个有序之态显出步破坏此关系，在体制上即所剩愈多而所给愈少。在其所保之带上反序之步，使带内出发的每个运行终于静止或二周期。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 18 | 14 | 4 | 14 | 0 | 0 | 13 | 6 | 7 of 19 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 18 | 14 | 4 | 14 | 0 | 0 | 0 | 13 | 6 | 7 of 19 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

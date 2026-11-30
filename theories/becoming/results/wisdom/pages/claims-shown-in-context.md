@@ -8,9 +8,9 @@
 
 每个主张都在某个语境之内时，诸语境所显示者恰在它们相交处一致时粘合，不依语境的主张的框架恰在处处粘合时合；Specker 的盒子与两量子比特的 Mermin–Peres 方阵在任何配置都不粘合。部分失去整体有两种方式：不给回整体，或没有整体。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 10 | 4 | 2 | 4 | 0 | 6 | 4 | 0 | 2 of 10 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 4 | 2 | 4 | 0 | 6 | 0 | 4 | 0 | 2 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

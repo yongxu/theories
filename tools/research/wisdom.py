@@ -476,28 +476,57 @@ def _record_sources(rid, root):
     return [b.get('source') for b in _json(p).get('proof_bindings') or [] if isinstance(b, dict) and b.get('source')]
 
 
+EXTENTS = ('every', 'positive-weight', 'share-to-one', 'some')
+ENTRY_BASES = ('class', 'example')
+
+
+def map_relation(kinds):
+    """The relation a map gives (version 7, S8): holds and fails, situational; holds only, scope or agreement; fails
+    only, contrary-reading; neither, divergence (or no-counterpart)."""
+    h, f = 'holds' in kinds, 'fails' in kinds
+    return 'situational' if h and f else ('scope or agreement' if h else ('contrary-reading' if f else 'divergence'))
+
+
 def check_situations(where, d, recs, rep, root=None):
     """A link's map of where its saying holds and where it fails (Ren, 1 December 2026: "could be true in some situations,
-    but the situationality need to be mapped"). Each entry: holds, fails or decides; where (en, zh); the law (a live
-    record) and its declarations that prove it there; for holds and fails a witness, Lean (named) or argued (detailed)."""
+    but the situationality need to be mapped"), from which version 7 reads the relation. Each entry: holds, fails or
+    decides; where (en, zh); the law (a live record) and the Lean declarations that prove it there. A holds or fails
+    entry gives its extent (every, positive-weight, share-to-one, some), its basis (a class of situations meeting the
+    law's premises, or an example the record states) and a witness, Lean (named) or argued (detailed), with an optional
+    existence. A decides entry names the entries it separates, and may be marked outside the saying's conditions."""
+    rel = d.get('relation')
     sits = d.get('situations')
     if sits is None:
-        if d.get('relation') == 'contrary-reading':
+        if rel in ('contrary-reading', 'situational'):
             rep.warn(where, 'situations owed: where the saying holds and where it fails, each with its law and witness')
         return
     if not isinstance(sits, list) or not sits or not all(isinstance(x, dict) for x in sits):
         rep.err(where, 'situations is a non-empty list of objects')
         return
-    kinds = []
+    kinds = [x.get('holds') for x in sits]
     for i, x in enumerate(sits, 1):
         at = f'situation {i}'
         k = x.get('holds')
-        kinds.append(k)
         if k not in SITUATION_KINDS:
             rep.err(where, f'{at}: holds is one of {SITUATION_KINDS}')
         w = x.get('where')
         if not ((isinstance(w, str) and w.strip()) or (isinstance(w, dict) and str(w.get('en') or '').strip())):
             rep.err(where, f'{at}: where says the situation (a string, or en and zh)')
+        if k in ('holds', 'fails'):
+            if x.get('extent') not in EXTENTS:
+                rep.err(where, f'{at}: extent is one of {EXTENTS}')
+            if x.get('basis') not in ENTRY_BASES:
+                rep.err(where, f'{at}: basis is class (every situation meeting the law\'s premises) or example (one the record states)')
+            if x.get('outside'):
+                rep.err(where, f'{at}: only a decides entry is marked outside the saying\'s conditions')
+        if k == 'decides':
+            sep = x.get('separates')
+            if sep is not None:
+                if (not isinstance(sep, list) or len(sep) != 2 or not all(isinstance(j, int) and 1 <= j <= len(sits) for j in sep)
+                        or sorted(kinds[j - 1] for j in sep) != ['fails', 'holds']):
+                    rep.err(where, f'{at}: separates names one holds entry and one fails entry, by number')
+            elif rel == 'situational' and not x.get('outside'):
+                rep.err(where, f'{at}: in a situational map, a decides entry names the holds and fails entries it separates')
         law = x.get('law')
         if not isinstance(law, str) or (recs is not None and law not in recs):
             rep.err(where, f'{at}: law {law!r} is not a live result record')
@@ -520,11 +549,17 @@ def check_situations(where, d, recs, rep, root=None):
             for n in names:
                 if not _decl_hits(n, sources, root):
                     rep.warn(where, 'a situation names a declaration not found in its law\'s Lean files')
-    rel = d.get('relation')
-    if rel == 'contrary-reading' and 'fails' not in kinds:
-        rep.err(where, 'a contrary-reading\'s situations include where it fails')
-    if rel in ('agreement', 'scope') and 'holds' not in kinds:
-        rep.err(where, f'a {rel} link\'s situations include where it holds')
+    given = map_relation(kinds)
+    if rel in ('agreement', 'scope'):
+        ok = given == 'scope or agreement'
+    elif rel in ('divergence', 'no-counterpart'):
+        ok = given == 'divergence'
+    else:
+        ok = given == rel
+    if not ok:
+        rep.err(where, f'the relation is read off the map (version 7): its entries give {given}, the link says {rel}')
+    if rel == 'situational' and not any(x.get('holds') == 'holds' and x.get('extent') == 'every' for x in sits):
+        rep.err(where, 'a situational link holds somewhere on every course (extent every); a weaker holding goes under decides')
 
 
 def check_links(rows, reg, said, recs, rep, elsewhere=None, root=None):
@@ -712,7 +747,7 @@ CREATE TABLE wisdom_link (saying TEXT NOT NULL, wisdom TEXT, pass TEXT NOT NULL,
   CHECK (wisdom IS NOT NULL OR relation = 'no-counterpart'));
 CREATE TABLE wisdom_situation (link_id INTEGER NOT NULL, n INTEGER NOT NULL,
   holds TEXT NOT NULL CHECK (holds IN ('holds', 'fails', 'decides')), where_en TEXT, where_zh TEXT, law TEXT,
-  declarations TEXT, witness_kind TEXT, witness TEXT);
+  declarations TEXT, witness_kind TEXT, witness TEXT, extent TEXT, basis TEXT, outside INTEGER, existence TEXT);
 CREATE TABLE wisdom_link_case (saying TEXT NOT NULL, wisdom TEXT NOT NULL, pass TEXT NOT NULL, record TEXT NOT NULL, link_id INTEGER NOT NULL);
 CREATE TABLE wisdom_term (id TEXT PRIMARY KEY, pass TEXT, word TEXT NOT NULL, lang TEXT NOT NULL, script TEXT, system TEXT NOT NULL,
   sense_en TEXT, sense_zh TEXT, origin TEXT NOT NULL);
@@ -724,7 +759,8 @@ CREATE VIRTUAL TABLE wisdom_text USING fts5(id UNINDEXED, text, renderings, fold
 CREATE VIEW wisdom_matrix AS
   SELECT l.wisdom, s.lang, s.system, COUNT(DISTINCT s.id) AS sayings, COUNT(DISTINCT s.line_id) AS lines,
          SUM(l.relation = 'agreement') AS agreement, SUM(l.relation = 'scope') AS scope,
-         SUM(l.relation = 'divergence') AS divergence, SUM(l.relation = 'contrary-reading') AS contrary
+         SUM(l.relation = 'divergence') AS divergence, SUM(l.relation = 'contrary-reading') AS contrary,
+         SUM(l.relation = 'situational') AS situational
   FROM wisdom_link l JOIN wisdom_saying s ON s.id = l.saying WHERE l.wisdom IS NOT NULL GROUP BY l.wisdom, s.lang, s.system;
 CREATE VIEW wisdom_reach AS
   SELECT l.wisdom, COUNT(DISTINCT s.lang) AS languages, COUNT(DISTINCT s.system) AS systems,
@@ -843,10 +879,11 @@ def index_tables(conn, rows_by, reg, recs, checks=None):
                     if isinstance(st, dict) and st.get('holds') in SITUATION_KINDS:
                         wh = st.get('where') if isinstance(st.get('where'), dict) else {'en': st.get('where')}
                         wit = st.get('witness') if isinstance(st.get('witness'), dict) else {}
-                        conn.execute('INSERT INTO wisdom_situation VALUES (?,?,?,?,?,?,?,?,?)',
+                        conn.execute('INSERT INTO wisdom_situation VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
                                      (link_id, n, st['holds'], wh.get('en'), wh.get('zh'), st.get('law'),
                                       ', '.join(x for x in st.get('declarations') or [] if isinstance(x, str)),
-                                      wit.get('kind'), wit.get('name') or wit.get('detail')))
+                                      wit.get('kind'), wit.get('name') or wit.get('detail'), st.get('extent'), st.get('basis'),
+                                      int(bool(st.get('outside'))), wit.get('existence')))
                 if isinstance(x, str) and isinstance(d.get('cases'), list):
                     for c in d['cases']:
                         if isinstance(c, str):
@@ -900,6 +937,7 @@ def search(conn, query, limit=50):
 
 RTL = {'heb', 'hbo', 'arb', 'ara', 'fas', 'urd', 'syc', 'arc', 'jrb', 'tmr', 'pal', 'ota'}
 MEET = ('agreement', 'scope')
+SITU = ('situational',)
 PART = ('divergence', 'contrary-reading')
 GENERATED = ('<!-- Generated by tools/research/wisdom.py from the wisdom store and the result records; '
              'edit the passes or the records, not this page. -->')
@@ -924,22 +962,31 @@ def _second(v, relation=None):
 
 
 SITUATION_HEADS = {'holds': 'Holds', 'fails': 'Fails', 'decides': 'What decides'}
+EXTENT_WORDS = {'every': 'on every course', 'positive-weight': 'on courses of positive weight',
+                'share-to-one': 'on a share tending to one', 'some': 'on some course'}
 
 
 def _situations(conn, link_id, indent='  '):
     """A link's map of where its saying holds and fails, as the page shows it first."""
     out = []
-    for holds, wen, wzh, law, decls, wk, wit in conn.execute(
-            'SELECT holds, where_en, where_zh, law, declarations, witness_kind, witness FROM wisdom_situation '
+    for holds, wen, wzh, law, decls, wk, wit, extent, basis, outside, existence in conn.execute(
+            'SELECT holds, where_en, where_zh, law, declarations, witness_kind, witness, extent, basis, outside, existence FROM wisdom_situation '
             'WHERE link_id = ? ORDER BY CASE holds WHEN \'holds\' THEN 0 WHEN \'fails\' THEN 1 ELSE 2 END, n', (link_id,)).fetchall():
-        line = f'{indent}- **{SITUATION_HEADS[holds]}** where {(wen or "").strip().rstrip(".")}'
+        line = f'{indent}- **{SITUATION_HEADS[holds]}**' + (f' ({EXTENT_WORDS.get(extent, extent)})' if extent else '')
+        line += f' where {(wen or "").strip().rstrip(".")}'
         if wzh:
             line += f' ({wzh.strip()})'
+        if outside:
+            line += ', outside the saying\'s own conditions'
         line += f'. By [{law}](../../records/{law}.md)' + (f' (`{decls}`)' if decls else '')
         if wk == 'lean':
             line += f'; witness `{wit}` in Lean'
         elif wk == 'argued':
             line += f'; witness argued, not in Lean: {wit.strip()}'
+        if basis == 'example':
+            line += ' (an example the record states)'
+        if existence:
+            line += f'; that such a case exists: {existence.strip()}'
         out.append(line + '.')
     return out
 
@@ -958,15 +1005,16 @@ def page(conn, wisdom, record):
     if st.get('zh'):
         out += [st['zh'], '']
     langs, systems, lines, sayings, links = reach or (0, 0, 0, 0, 0)
-    out += ['| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |',
-            '|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
-            f"| {sayings} | {lines} | {langs} | {systems} | {rel.get('agreement', 0)} | {rel.get('scope', 0)} | {rel.get('divergence', 0)} | "
-            f"{rel.get('contrary-reading', 0)} | {second.get('agree', 0)} of {links} |", '',
+    out += ['| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |',
+            '|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
+            f"| {sayings} | {lines} | {langs} | {systems} | {rel.get('agreement', 0)} | {rel.get('scope', 0)} | {rel.get('situational', 0)} | "
+            f"{rel.get('divergence', 0)} | {rel.get('contrary-reading', 0)} | {second.get('agree', 0)} of {links} |", '',
             'An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, '
             'variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes '
             'after, so that disagreement is as visible as agreement.', '']
     names = dict(conn.execute('SELECT code, name FROM wisdom_lang').fetchall())
-    for title, group in (('Where the sayings meet it', MEET), ('Where they diverge from it or read it contrary', PART)):
+    for title, group in (('Where the sayings meet it', MEET), ('Where they hold in some situations and fail in others', SITU),
+                         ('Where they diverge from it or read it contrary', PART)):
         q = ('SELECT s.id, s.text, s.lang, s.script, s.system, s.work, s.locator, s.period, s.basis, s.withheld, s.edition, s.decoder, '
              's.match, l.relation, l.part, l.note, l.read_by, l.second, l.second_relation, l.second_reason, s.line_id, l.via, l.link_id '
              f'FROM wisdom_law_link l JOIN wisdom_saying s ON s.id = l.saying WHERE l.law = ? AND l.relation IN ({_q(group)}) '

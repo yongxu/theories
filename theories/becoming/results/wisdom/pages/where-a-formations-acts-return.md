@@ -8,9 +8,9 @@
 
 两形成能互相影响则同在一环。一形成之行动回返，其所作用者皆在其能表示者之内，恰当其环于影响下封闭；诸环随链接闭合而成，有限多形成时每一所及中皆有之。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 18 | 12 | 3 | 9 | 0 | 0 | 18 | 0 | 3 of 18 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 18 | 12 | 3 | 9 | 0 | 0 | 0 | 18 | 0 | 3 of 18 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

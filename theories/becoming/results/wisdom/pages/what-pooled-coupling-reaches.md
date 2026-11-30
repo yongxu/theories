@@ -8,9 +8,9 @@
 
 一组的选择在其成员耦合闭包之并以外不见，恰分开并非每个成员都耦合得无别者。差别留在此闭包之外的动作（这组自身的动作在内）在闭包内被选得相同；接纳被此动作改变的形成分开它。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 15 | 13 | 7 | 13 | 3 | 4 | 8 | 0 | 6 of 15 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 15 | 13 | 7 | 13 | 3 | 4 | 0 | 8 | 0 | 6 of 15 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

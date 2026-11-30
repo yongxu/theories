@@ -4,9 +4,9 @@
 
 **The law** ([record](../../records/scale-irreducibility-hierarchy.md), recorded-checked). Exact interfaces distinguish every required drain profile. Above depth one, crossed contexts defeat a universal ranking. A reserve surplus and controlled loss under coarse observation can lift a viable interface to the next scale.
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 1 | 1 | 2 | 0 | 0 | 0 of 3 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 3 | 1 | 1 | 1 | 2 | 0 | 0 | 0 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

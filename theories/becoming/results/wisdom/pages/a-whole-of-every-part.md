@@ -8,9 +8,9 @@
 
 每个部分都活跃时才活跃的整体，一个部分终结即终结；它与某部分之整体之间，所列部分之等级增其生起者、减其止息者，故至少 j 个之整体只经由其一生起与止息，某些活跃而非全部时整体减损。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 5 | 3 | 5 | 0 | 1 | 4 | 0 | 2 of 5 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 5 | 3 | 5 | 0 | 1 | 0 | 4 | 0 | 2 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 

@@ -229,13 +229,17 @@ class IndexAndPages(unittest.TestCase):
 
 
 class Situations(unittest.TestCase):
-    """Ren, 1 December 2026: where a saying holds and where it fails is mapped, each with its law and witness."""
+    """Ren, 1 December 2026: where a saying holds and where it fails is mapped, each with its law and witness; version 7
+    reads the relation off the map (holds and fails: situational; holds only: scope or agreement; fails only:
+    contrary-reading)."""
     HOLDS = {'holds': 'holds', 'where': {'en': 'the next level is what demand leaves', 'zh': '下一水平为需求所余'},
-             'law': 'law-x', 'declarations': ['A.turns'], 'witness': {'kind': 'lean', 'name': 'A.turns'}}
+             'law': 'law-x', 'declarations': ['A.turns'], 'extent': 'every', 'basis': 'class',
+             'witness': {'kind': 'lean', 'name': 'A.turns', 'existence': 'A.turns_exists'}}
     FAILS = {'holds': 'fails', 'where': 'the step keeps order', 'law': 'law-x', 'declarations': ['A.rests'],
+             'extent': 'every', 'basis': 'class',
              'witness': {'kind': 'argued', 'detail': 'x ↦ min(x+1, 2) from 0; each premise met because …'}}
     DECIDES = {'holds': 'decides', 'where': 'a run turns only where the step breaks order', 'law': 'law-x',
-               'declarations': ['A.absent']}
+               'declarations': ['A.absent'], 'separates': [1, 2]}
 
     def root(self, d):
         Path(d, 'L').mkdir()
@@ -255,48 +259,71 @@ class Situations(unittest.TestCase):
         rows_by = wisdom.check_folders([str(a)], [], REG, d, rep)
         return rep, rows_by
 
-    def test_a_contrary_reading_owes_its_map_and_must_say_where_it_fails(self):
-        with tempfile.TemporaryDirectory() as d:
-            self.root(d)
-            rep, _ = self.check(d, {'relation': 'contrary-reading'})
-            self.assertIn('situations owed: where the saying holds and where it fails, each with its law and witness', rep.warnings)
-            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [self.HOLDS]})
-            self.assertTrue(any('include where it fails' in e for e in rep.errors))
-            rep, _ = self.check(d, {'relation': 'scope', 'situations': [self.FAILS]})
-            self.assertTrue(any('include where it holds' in e for e in rep.errors))
+    def test_situational_is_a_relation_decided_by_a_step(self):
+        self.assertIn('situational', REG['relations'])
+        self.assertIn('situational', REG['relation_meanings'])
+        self.assertTrue(any('situational' in t['decides'] for t in REG['relation_tests']))
 
-    def test_each_situation_has_a_live_law_declarations_and_a_witness(self):
+    def test_the_relation_is_read_off_the_map(self):
         with tempfile.TemporaryDirectory() as d:
             self.root(d)
-            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [self.HOLDS, self.FAILS, self.DECIDES]})
+            for rel in ('contrary-reading', 'situational'):
+                rep, _ = self.check(d, {'relation': rel})
+                self.assertIn('situations owed: where the saying holds and where it fails, each with its law and witness', rep.warnings)
+            for rel, sits, ok in (('situational', [self.HOLDS, self.FAILS, self.DECIDES], True),
+                                  ('contrary-reading', [self.HOLDS, self.FAILS], False),     # a proved side: situational
+                                  ('contrary-reading', [self.FAILS], True),
+                                  ('scope', [self.HOLDS], True), ('scope', [self.HOLDS, self.FAILS], False),
+                                  ('situational', [self.FAILS], False), ('divergence', [self.FAILS], False)):
+                rep, _ = self.check(d, {'relation': rel, 'situations': sits})
+                self.assertEqual(not any('read off the map' in e for e in rep.errors), ok, (rel, [x['holds'] for x in sits]))
+
+    def test_a_situational_link_holds_on_every_course_and_its_decides_separates(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': [{**self.HOLDS, 'extent': 'share-to-one'}, self.FAILS, self.DECIDES]})
+            self.assertTrue(any('extent every' in e for e in rep.errors))
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': [self.HOLDS, self.FAILS, {**self.DECIDES, 'separates': [1, 1]}]})
+            self.assertTrue(any('separates names one holds entry and one fails entry' in e for e in rep.errors))
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': [self.HOLDS, self.FAILS, {k: v for k, v in self.DECIDES.items() if k != 'separates'}]})
+            self.assertTrue(any('names the holds and fails entries it separates' in e for e in rep.errors))
+            outside = {'holds': 'decides', 'where': 'an inflow matching every request', 'law': 'law-x', 'declarations': ['A.turns'], 'outside': True}
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [self.FAILS, outside]})
+            self.assertEqual(rep.errors, [])
+
+    def test_each_situation_has_a_live_law_declarations_extent_basis_and_a_witness(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': [self.HOLDS, self.FAILS, self.DECIDES]})
             self.assertEqual(rep.errors, [])
             self.assertIn("a situation names a declaration not found in its law's Lean files", rep.warnings)   # A.absent
             bad = [{**self.FAILS, 'witness': {'kind': 'argued'}}, {**self.HOLDS, 'law': 'law-gone'},
-                   {**self.HOLDS, 'holds': 'sometimes'}, {**self.FAILS, 'declarations': []}]
-            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': bad})
-            for why in ('argued witness says', "'law-gone' is not a live", 'holds is one of', 'declarations names'):
+                   {**self.HOLDS, 'holds': 'sometimes'}, {**self.FAILS, 'declarations': []},
+                   {**self.HOLDS, 'extent': 'mostly'}, {**self.FAILS, 'basis': 'hope'}, {**self.HOLDS, 'outside': True}]
+            rep, _ = self.check(d, {'relation': 'situational', 'situations': bad})
+            for why in ('argued witness says', "'law-gone' is not a live", 'holds is one of', 'declarations names',
+                        'extent is one of', 'basis is class', 'only a decides entry is marked outside'):
                 self.assertTrue(any(why in e for e in rep.errors), why)
 
     def test_the_pages_show_the_map_first(self):
         with tempfile.TemporaryDirectory() as d:
             self.root(d)
-            _, rows_by = self.check(d, {'relation': 'contrary-reading', 'part': 'q', 'note': 'm',
+            _, rows_by = self.check(d, {'relation': 'situational', 'part': 'q', 'note': 'm',
                                         'situations': [self.DECIDES, self.FAILS, self.HOLDS]})
             conn = sqlite3.connect(':memory:')
             wisdom.index_tables(conn, rows_by, REG, {'law-x'})
             out = Path(d, 'pages')
             wisdom.write_pages(str(out), conn, d)
-            for name in ('law-x.md', 'contrary.md'):
-                text = (out / name).read_text(encoding='utf-8')
-                h, f, w = (text.index('**Holds** where the next level is what demand leaves (下一水平为需求所余)'),
-                           text.index('**Fails** where the step keeps order'),
-                           text.index('**What decides** where a run turns only where the step breaks order'))
-                self.assertLess(h, f)
-                self.assertLess(f, w)
-                self.assertIn('witness `A.turns` in Lean', text)
-                self.assertIn('witness argued, not in Lean: x ↦ min(x+1, 2)', text)
-                after = '**contrary-reading**' if name == 'law-x.md' else '**The part the law reads against:**'
-                self.assertLess(w, text.index(after))           # the map comes before the relation and the part
+            text = (out / 'law-x.md').read_text(encoding='utf-8')
+            self.assertIn('## Where they hold in some situations and fail in others', text)
+            h = text.index('**Holds** (on every course) where the next level is what demand leaves (下一水平为需求所余)')
+            f = text.index('**Fails** (on every course) where the step keeps order')
+            w = text.index('**What decides** where a run turns only where the step breaks order')
+            self.assertLess(h, f)
+            self.assertLess(f, w)
+            self.assertLess(w, text.index('**situational**'))             # the map comes before the relation
+            self.assertIn('witness `A.turns` in Lean; that such a case exists: A.turns_exists', text)
+            self.assertIn('witness argued, not in Lean: x ↦ min(x+1, 2)', text)
 
 
 class PacketRecord(unittest.TestCase):

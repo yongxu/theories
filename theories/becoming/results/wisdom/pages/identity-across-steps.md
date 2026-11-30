@@ -8,9 +8,9 @@
 
 标签不承载任何东西：每一步与每个条件只由关系确定，追随形成依赖谁延续谁。单向的连续留下接续，双向的连续仍留下跨过休眠的接续；在普查之下，任何没有分裂的延续都不使一步之后的每个形成都得到延续，恰当普查跨此步增长。
 
-| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 1 | 1 | 1 | 0 | 0 | 2 | 0 | 0 of 2 |
+| Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 1 | 1 | 1 | 0 | 0 | 0 | 2 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
