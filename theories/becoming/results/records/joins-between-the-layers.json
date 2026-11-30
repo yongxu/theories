@@ -288,27 +288,27 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sure-safety-verification.json",
       "role": "receipt",
-      "sha256": "9d18629e71c1f2f279ccfee9afe79e149187024aceb86a477d820a58f4e68e79"
+      "sha256": "342da3bf02233b9d3b7354bebc87ccb4858512fb69860305d03d6387ba19901d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/sharp-compatibility-verification.json",
       "role": "receipt",
-      "sha256": "1a47bb654bd80544481397401d0abbea9880bfbc7e31f2d9d51a3e58269fc707"
+      "sha256": "9440ee3af9752e630e67dc7d226f22f355922cbc1d464848b3511e93bcf4c79c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/context-join-verification.json",
       "role": "receipt",
-      "sha256": "0c56e4b69c601de60195914689a94723100f04b9322e530b6f11ba7163b355dd"
+      "sha256": "c949a0f3faf16fec11f100576a4669f3116eca4945f62e57b8982462b9124adc"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/diagonal-image-verification.json",
       "role": "receipt",
-      "sha256": "3b588f2da271e8ed83630020103e8a06e3f01cd0f3225fb1fcdb42732c704ff5"
+      "sha256": "42aec10065ad0cc14a4fc40f543021700b127b5a8a5ad42b5ec7b91319805fa1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/layer-joins/classical-families-verification.json",
       "role": "receipt",
-      "sha256": "a866ee1decfd33da7f7637959e311d11582a57a0e39ed00956411f7119e70a45"
+      "sha256": "326545483669adc86b280dc82a29dceb14dc1bd362f80e31ae66a1a3d68726d3"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/layer-joins-2026-11-30/README.md",

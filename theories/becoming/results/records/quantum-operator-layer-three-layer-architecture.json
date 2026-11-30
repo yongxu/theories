@@ -276,7 +276,7 @@
         "QuantumOperatorLayer.bell_not_separable",
         "QuantumOperatorLayer.bellPhiMinus_not_separable"
       ],
-      "sha256": "cf567366ecec6a843755ee14f3aacc104f71afd8af3e5d815f0d2d260baca1c0"
+      "sha256": "cfebecf027c0f1749af159e29c9980a377a5ea21413f4ba485578e45b6fea097"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/PetzRecovery.lean",
@@ -299,7 +299,7 @@
         "QuantumOperatorLayer.kl_zero_exact_reversibility",
         "QuantumOperatorLayer.kl_loss_margin_transfer"
       ],
-      "sha256": "68fda497da697475aa37deebad9f68521b59c3f7f2be4418466430ca0efc3cf3"
+      "sha256": "df4e7cfbb8e42fd70a0ca64a09b816cd16a6437eaa9f404f304192fc5b2f08ed"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumCommutativeBridge.lean",
@@ -315,12 +315,12 @@
         "QuantumOperatorLayer.diagonal_state_obeys_chsh_two",
         "QuantumOperatorLayer.commutative_subalgebra_induced_openComponent"
       ],
-      "sha256": "ef14a8417dbb8e1d0ddcf131a80beeb30fea0ed1c39c9c394b4a2d8202d877ce"
+      "sha256": "596e902d6f43b0afe5177176140487940f9f5d600149d113df4457054b04ccc2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/check_quantum_operator_layer.py",
       "role": "integration",
-      "sha256": "c49d2bfd85bcda832d19ff7ba31a13fecbc93fa9f171ac4409303c7a75684eb3"
+      "sha256": "7d46f5f90553c7420104d5ad257cf4229254c081bac0839f2d66fd59414df605"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/verify_countermodels.py",
@@ -335,12 +335,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/PAPER-ATTACK.md",
       "role": "review",
-      "sha256": "726b75ca171183b68aa5d785717d9691053f871d878cd518766a993efac44259"
+      "sha256": "f7685509411ac71608b2b7be6a7e8a56bd78ce3a8cea418bb27ead8fe33b884d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
-      "sha256": "16396f914dc021d33f779ce7da1c432ff13f97709071b34310ad3c53f2d83cf2",
+      "sha256": "822173f485cb74fa6621d9e234bdd6a26593cd286ec3e279920024fd093c2263",
       "declarations": []
     }
   ],

@@ -176,7 +176,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ConleyResolution.lean",
       "role": "proof",
-      "sha256": "b307c8091229a6410d2da094db4cf3442455c5b869c53fac16664bc9be96df65",
+      "sha256": "aaba41e133d3295a8eff2e1d1e8de7489bbb31529a8491108d09b3f64c17ec05",
       "declarations": [
         "Becoming.ConleyResolution.reachCode",
         "Becoming.ConleyResolution.bits_agree",
@@ -228,7 +228,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
       "declarations": []
     }
   ],

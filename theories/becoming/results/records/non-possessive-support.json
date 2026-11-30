@@ -211,17 +211,17 @@
       "declarations": [
         "GenerativeViability.three_class_mean_increment_identity_and_threshold"
       ],
-      "sha256": "18255ed0f78529e07ae3b69ebe4486e38c6a45ac109dd79b04077dfce36c40f6"
+      "sha256": "a9c4294c326a3f1ed8c2e312284a5de5846abdb5188f2058eae897c629412a92"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "d29c8879bdcc5c7fe298dbd86627c93d3e59367ae3d24f3b6b4c80ee83b62d39"
+      "sha256": "3a91690a6c4820f0445ddea9e2914682c9319113d1f6220aa79e3b7af1df5d06"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "df47a74668c6a067de4141e9da02f96bc75190fd91f45c6aa33088a2c146effc"
+      "sha256": "ac880f2c7d718cfda29a0cef333134aa0582dfb58284a4d25621cbecaba03113"
     },
     {
       "path": "experiments/non-possessive-support-lab/run_non_possessive_support_lab.py",
@@ -246,7 +246,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "eed252eff8c098b6a1359ab084e1e0d835a147caa2aaa1bb73cbe0481b0066d6",
+      "sha256": "17d5859bc43ba45aa67f88cd3cfc8805e7264e22ebed67a0853baa7563a20c79",
       "declarations": []
     }
   ],

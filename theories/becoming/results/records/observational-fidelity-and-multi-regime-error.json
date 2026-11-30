@@ -225,12 +225,12 @@
         "ObservationalFidelity.signed_cancellation_beats_occupation_witness",
         "ObservationalFidelity.cemetery_direction_tube_attained"
       ],
-      "sha256": "794ccbb9f96c4bf11878ec8d9a8943d0433dde9da1c3c071d55d3b3534e79cef"
+      "sha256": "42fd70d26977c45ef5164cc68f10c6c0c6f65c9c06f5fa399748caab7f0000ea"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/check_observational_fidelity.py",
       "role": "integration",
-      "sha256": "fa92ec3659d139409ae44279b232f2b6516168626005444d45c0cd57aef8822f"
+      "sha256": "c5f8b58524ab836e9d3c4637ddfe1cf15ba1762c59f267d6b4359b2f01cbae9b"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u6-2026-11-24/NOTE.md",
@@ -245,7 +245,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
       "role": "receipt",
-      "sha256": "2e1982670a7bd6dc91a324ada6012fd3db67ac31f138087e8f67b2b1a6edccbd",
+      "sha256": "a8cc14b4c922cee6a3fcd6a3e69773494cf297264cfdb3e1fdea92c394f48b79",
       "declarations": []
     }
   ],

@@ -98,7 +98,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Equilibria.lean",
       "role": "proof",
-      "sha256": "712b2cc4f4fa18098f50b03170249634d9706b701e3a47c55604bb068de1f3cb",
+      "sha256": "dd71784b16d40810df6a055aa7edbf1288d4f8ed25a2cfb909790b29976a655a",
       "declarations": [
         "Becoming.Equilibria.parity_telescope",
         "Becoming.Equilibria.sperner_one"
@@ -112,7 +112,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
       "declarations": []
     }
   ],

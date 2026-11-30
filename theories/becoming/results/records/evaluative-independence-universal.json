@@ -300,7 +300,7 @@
         "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action",
         "QuantumOperatorLayer.quantum_incompatible_povm_and_evaluative_firewall"
       ],
-      "sha256": "7616a118accb5428df7859d9bd6ebdedaece41c8233f1772722b9a08fd8c4af6"
+      "sha256": "601b38fbb073214a28bc87aafed68f7dd3eebd68987277b5aad181f87c0a6ace"
     },
     {
       "path": "experiments/hard-unknowns/test_evaluative_independence_tampers.py",
@@ -310,13 +310,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
+      "sha256": "11aa9bc07acf4794b55e276a2e7c0893b29c613b8f8cf209f6f5dd1a51a6a976",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
-      "sha256": "16396f914dc021d33f779ce7da1c432ff13f97709071b34310ad3c53f2d83cf2",
+      "sha256": "822173f485cb74fa6621d9e234bdd6a26593cd286ec3e279920024fd093c2263",
       "declarations": []
     }
   ],

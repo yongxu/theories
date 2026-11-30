@@ -269,13 +269,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "79afbf300ab8390b15623f2fe2579eacb08565734905193744cee3f242b4d20b"
+      "sha256": "e6ab6682aca24d6e12172ee1c34b9b9c19cd40333d9ea473f391f3e61399a202"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "4932bfc36e558d217040ba54dd87f326511b044cf77d18939be26c3a3ba57f1f"
+      "sha256": "693f2365df1188f865183932e476f7079885fcd307ea92b82558ba3b6706e257"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean",
@@ -378,19 +378,19 @@
         "OpenOntology.CrossLayerCondensation.openOntology_multi_dim_firewall",
         "OpenOntology.CrossLayerCondensation.openOntology_coupled_firewall_of_independent"
       ],
-      "sha256": "df2fcd5d8d29c167bd2317ce6091f7626608b31c2f310b863234b2cf4bf2948c"
+      "sha256": "879c3ba4afbc844bcfa05aca7e18ccaf41f9441891272688de3654cdbf527741"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "ae07c36c036ff1a47b3a270b060832a4fd144ebdcfee79bcce2928ffd1295fae"
+      "sha256": "dbe940d52ba9cc0c2413a136adf79761da019e2ddad1c762557f826dcdc9bf93"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "4c9e88659047afffd228ca132101a677a4adca75023390922152620645781eca"
+      "sha256": "95bc3d2a2832ddc10848ff0e29b6708acca7bcc84ebd1a9762036cc68a55d67f"
     },
     {
       "path": "experiments/open-ontology-lab/RESULTS.md",

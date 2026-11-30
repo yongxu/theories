@@ -360,13 +360,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "9dcca9b1caa28753ee43e9d4354ff990f76b2d51f55dacfa3711b29d5bf23de9"
+      "sha256": "3b657dc8783eb1ac9c411d86fd1d7a7a13cfdd15320da26e9b1274144730d09c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "9b6a84bdee6c9dcd177f33ec5363ab098b736f4b94d6b65d2d81a798696c553d"
+      "sha256": "3848e4a0351f12ce9fe8938c91a2d969253b2c0c95e8985bbdb4232149fb599d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
@@ -490,19 +490,19 @@
         "OpenConcern.CrossLayerCondensation.w3_merge_ff_ft_breaks_trace",
         "OpenConcern.CrossLayerCondensation.w3_tower_unused_mass"
       ],
-      "sha256": "783e8192cde2024d7461ad314e082a1e21398ded26c33e76d012b5c615f495a0"
+      "sha256": "05c2bf55b1d7c32253a92e7ae701e1a07a9ab2c6bc331625dc48956305684ec3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "b59aaa0dd361c9da03c289d7362eb9b0e2f20843bb52a2374de968264a7dc61a"
+      "sha256": "c23fe86f17e15dac64e76f224bb3d677920fec31af4eed151238f8a4c9cc0464"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "2e2d93f9cc6340c59c06efa3f9779b5e38ad95a3a4e220854e4bc8d705162f97"
+      "sha256": "7b54987c08a7ea436bc7b68d4abebf0e2c470a5be096b280366b4df8256e675e"
     },
     {
       "path": "experiments/concern-emergence-lab/RESULTS.md",
