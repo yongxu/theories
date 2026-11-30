@@ -91,7 +91,8 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   every step `t` from `wholes.length · w` steps into the stretch through its end is the end of, or is
   reached from the end of, a loop of wholes in time starting at most `wholes.length · w` steps before
   `t` and ending by `t` (`wholes_loops_in_time`, the case of `FiniteCycles.returns_in_time` through
-  `FiniteCycles.PredecessorsWithin.regroup`), the first within the first `wholes.length · w` steps
+  `FiniteCycles.PredecessorsWithin.regroup`); where a whole is listed and the stretch has at least
+  that many steps, a loop of wholes closes within the first `wholes.length · w` steps
   (`whole_loop_in_time_within`); listed without repeats, the wholes are no more than the members, so
   the bound is at most the members' (`FiniteCycles.groups_length_le`). Where no member gives, on the
   stretch, to the consumed condition of a member of its own whole, every link of these loops joins
@@ -99,8 +100,8 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   wholes (`LoopInTime.whole`), and loops of wholes go up any tower of groupings
   (`WholeLoopInTime.up`). Where no two members share a whole, a loop of wholes is a loop of members
   (`WholeLoopInTime.lift`); where members are merged it need not be: read as one whole, the
-  exchange-once pair closes a loop of one link at step `stock` while no loop in time of members
-  exists (`FeedsBefore.whole_loop`, `exchange_once_whole_loop`).
+  exchange-once pair with a positive gift closes a loop of one link at step `stock` while no loop in
+  time of members exists (`FeedsBefore.whole_loop`, `exchange_once_whole_loop`).
 * **Where a drain is certified, nothing outlasts the stock.** A drain on a condition (`DrawGate`,
   `DrawGate.DrainedBy`): on the steps from its start to its deadline at which the condition meets its
   gate, the draw of a kind's members alone exceeds all giving, the consumers' own included, by at
@@ -486,8 +487,9 @@ def LoopInTime (f : F) (s s' : Nat) : Prop :=
 /-- **Wholes feed one another before a step**: feeding before read through a grouping `q` of
 formations into wholes, by the grammar's image (`«像»`). Whole `a.1` feeds whole `b.1` before step
 `b.2` where some member grouped into `a.1` feeds, from step `a.2`, some member grouped into `b.1`
-before step `b.2`. A link may join two members of one whole. The image keeps feeding within a whole;
-a flow summing each whole's gives and takes would also keep it, one netting them would not. -/
+before step `b.2`. A link may join two members of one whole. The image keeps feeding within a whole.
+A flow summing each whole's gives and takes would also keep it and one netting them would not
+(argued, not compiled; no such flow is built here). -/
 def WholesFeedBefore {D : Type} (q : F → D) : D × Nat → D × Nat → Prop :=
   «像» (fun a : F × Nat => (q a.1, a.2)) (FeedsBefore L W members)
 
@@ -532,8 +534,9 @@ theorem WholeLoopInTime.up {D E : Type} (q : F → D) (p : D → E) {d : D} {s s
 
 /-- **Where the grouping keeps members apart, a loop of wholes is a loop of members.** If no two
 distinct members share a whole, every loop in time of the whole of a member `f` is a loop in time of
-`f`. So a loop of a whole that is no member's needs members merged into one whole: a link into the
-whole ends at one member and the next leaves from another. -/
+`f`. So where members are kept apart no whole has a loop that is not its member's; such a loop
+needs members merged: some link ends at one member of a whole and the next link, or the loop's own
+start, is at another (`exchange_once_whole_loop`). -/
 theorem WholeLoopInTime.lift {D : Type} (q : F → D)
     (apart : ∀ f g, f ∈ members → g ∈ members → q f = q g → f = g) {f : F} (member : f ∈ members)
     {s s' : Nat} (loop : WholeLoopInTime L W members q (q f) s s') : LoopInTime L W members f s s' := by
@@ -702,8 +705,8 @@ theorem whole_loop_in_time_within {D : Type} (q : F → D) {wholes : List D}
 
 /-- **Where no member gives, on the stretch, to the consumed condition `need f` of a member `f` of
 its own whole (itself included), loops of wholes run between distinct wholes.** Every listed whole at
-every step `t` from `T + wholes.length · w` through `T + N` is, or is reached from the end of, a loop
-of wholes in time each of whose links joins two distinct wholes, starting at most
+every step `t` from `T + wholes.length · w` through `T + N` is the end of, or is reached from the end
+of, a loop of wholes in time each of whose links joins two distinct wholes, starting at most
 `wholes.length · w` steps before `t` and ending by `t`. -/
 theorem wholes_plural_loops_in_time {D : Type} (q : F → D) {wholes : List D}
     (into : ∀ f, f ∈ members → q f ∈ wholes) (onto : ∀ d, d ∈ wholes → ∃ f, f ∈ members ∧ q f = d)

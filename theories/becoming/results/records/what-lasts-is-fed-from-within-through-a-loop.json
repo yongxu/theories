@@ -183,7 +183,7 @@
   ],
   "validation_scope": {
     "en": "The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report. That receipt binds the EV18 sources. Rows EV20 and EV21 have since extended Becoming.WhatLasts (59 theorems, 74 declarations) and Becoming.FiniteCycles; they were compiled by EV21's scratch build, and the receipt for the present source hashes is left to the next train.",
-    "zh": "暂存构建已编译 Becoming.WhatLasts：40 项定理、50 项声明，公理列表均为空（tmp/ev18-1130/join/BUILD.json）。合并树核心回执 `20261130T063548.155827Z` 绑定所引每个核心模块的源码哈希，自撰公理报告为空。该回执绑定的是 EV18 的源码。此后 EV20 与 EV21 扩展了 Becoming.WhatLasts（59 项定理、74 项声明）与 Becoming.FiniteCycles，由 EV21 暂存构建编译；当前源码回执留待下一班列车。"
+    "zh": "暂存构建已编译 Becoming.WhatLasts：40 项定理、50 项声明，公理列表均为空（tmp/ev18-1130/join/BUILD.json）。合并树核心回执 `20261130T063548.155827Z` 绑定所引各核心模块的源码哈希，自撰公理为空。该回执绑定的是 EV18 的源码。此后 EV20 与 EV21 扩展了 Becoming.WhatLasts（59 项定理、74 项声明）与 Becoming.FiniteCycles，由 EV21 暂存构建编译；当前源码哈希的回执留待下一班列车。"
   },
   "next_delta": {
     "en": "Whether draining and renewing exhaust the courses at a horizon; loops of compositions, where a whole fed through a loop is itself a member of a larger one. Loops in time are in what-lasts-closes-loops-in-time.",
@@ -323,7 +323,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "59e34586c3a3615ba39ffdef007e340e9ab5c772e560141daa9b251031c2a84f",
+      "sha256": "62dcdfabd8f2c53f636353ae6f8da153442c74382ef08475cfbfbac0f1b885ad",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin",
         "Becoming.WhatLasts.Feeds",

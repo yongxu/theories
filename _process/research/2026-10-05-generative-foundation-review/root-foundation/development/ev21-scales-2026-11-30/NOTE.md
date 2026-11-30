@@ -28,6 +28,8 @@ A Fable read of the first version found the Lean sound and the wholes' notion fa
 
 All three are built, and the docstrings it flagged are fixed.
 
+A second Fable read, on the telling, found the Lean sound and ten sentences wider than their theorems; all are folded in. The main ones: the one-whole loop needs a positive gift; the window claims need a listed whole and a stretch of at least `wholes · w` steps; and the correspondence field no longer says loops close "sooner" with fewer wholes (only the bound is no larger), and now names what would count against the reading.
+
 Named, not built:
 - A four-formation witness, in which two wholes loop between each other with no member loop because the handoff inside a whole is missing.
 - A fold of `reach_image` into the grammar. `ContinuedClasses.line_image` and the forward half of «及之对应» use the same induction; folding it would rebuild the whole core for a few lines.
