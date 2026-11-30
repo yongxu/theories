@@ -2965,7 +2965,7 @@
     {
      "what": "Thresholds on a given graph of waits",
      "where": "theories/becoming/chapters/05-COLLECTIVES.md#r-thresholds-of-waiting",
-     "extent": "one record group with a triad witness and a web reading; tolerance-monotone beside it; ensembles of webs with kept links and of starts beside them (rising-events-hold-together), with no threshold for a whole web"
+     "extent": "one record group with a triad witness and a web reading; tolerance-monotone beside it; ensembles of webs with kept links and of starts beside them (rising-events-hold-together), with no threshold for a whole web. Alongside these results, for threshold-one reach on common product weights p:q, at most Δ in-links per formation and one link up to reversal per position give a geometrically decaying upper bound on first arrival at a fixed formation when Δp<p+q (reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree)."
     },
     {
      "what": "Critical slowing down and T6",
@@ -3016,7 +3016,7 @@
      ]
     },
     {
-     "en": "Percolation's sharp threshold: a critical kept share for connection or tolerance over an ensemble of webs, the giant component and size scaling on a lattice or a whole web (per-graph threshold laws are present, over ensembles of finite webs positive association and kept-share monotonicity of connection events, rising-events-hold-together, and on the binary tree the threshold of reaching depth n at equal kept and dropped weights, tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped)",
+     "en": "A general critical kept share for connection or tolerance on a lattice or web, a giant component and infinite-size scaling remain open. Neighbouring records treat per-graph thresholds, finite connection events (rising-events-hold-together) and the finite-depth regimes of the full binary tree (tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped). In the bounded-degree record, for threshold-one reach on common product weights p:q, at most Δ in-links per formation and one link up to reversal per position give a geometrically decaying upper bound on first arrival at a fixed formation when Δp<p+q (reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree).",
      "searched": [
       "percolat",
       "giant component",

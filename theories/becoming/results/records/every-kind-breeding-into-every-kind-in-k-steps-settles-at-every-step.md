@@ -5,24 +5,28 @@
 
 `every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step` · **recorded-checked** · theorem · F01 · [record](every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step.json) · [register](../../../../RESULTS.md)
 
-> For real M ≥ 0 on n > 0 kinds, entrywise M^k > 0 for k > 0 gives positive right and left eigenvectors v,w at ρ > 0. Each (M^t x)_i/(ρ^t v_i) tends to (w·x)/(w·v) within (1−nδ)^⌊t/k⌋ times the spread of x/v, δ the least divided entry of M^k. Every complex generalized eigenvector at ρ lies on ℂv.
+> The normalized coordinates of every bounded ratio profile converge along the full sequence for a nonnegative real square matrix M on a finite nonempty type of n kinds with decidable equality, provided Mᵏ is entrywise positive for a natural k > 0. There exist ρ > 0 and positive real vectors v,w with Mv = ρv and Mᵀw = ρw. For any given positive right eigenvector v at real ρ, there is a positive left eigenvector at that same ρ. For any positive v,w satisfying both equations, the entries (Mᵏ)ᵢⱼvⱼ/(ρᵏvᵢ) attain a minimum δ > 0. For every real profile x and real lo,hi with lo ≤ xᵢ/vᵢ ≤ hi for all i, put L = (w·x)/(w·v). For every natural t and every i, |(Mᵗx)ᵢ/(ρᵗvᵢ)−L| ≤ (1−nδ)^⌊t/k⌋(hi−lo), and each coordinate ratio converges to L as t tends to infinity.
+
+On the same finite nonempty type with decidable equality, let M be any real square matrix with Mᵏ entrywise positive for some natural k, and let v > 0 satisfy Mv = ρv for real ρ. Writing A for the complexification, every complex vector u with (A−ρI)ᵐu = 0 at any natural m is a complex multiple of v.
+
+On any finite index type, if P is a nonnegative real square matrix with row sums one and lo ≤ fᵢ ≤ hi throughout for a real profile f, then lo ≤ (Pf)ᵢ ≤ hi for each i and (Pf)ᵢ−(Pf)ⱼ ≤ hi−lo for every i,j.
 
 <a id="laws--规律"></a>
 ## Laws
 
 1. If P is a finite nonnegative real square matrix with row sums one and lo ≤ f ≤ hi coordinatewise, then lo ≤ (Pf)_i ≤ hi for every i and (Pf)_i − (Pf)_j ≤ hi − lo for all i,j. (`Becoming.Representation.PerronPrimitive.range_preserved`, `Becoming.Representation.PerronPrimitive.spread_nonincreasing`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
-2. On a finite nonempty set, where M is nonnegative, M^k has positive entries for some k > 0, v is positive and Mv = ρv: some positive w has Mᵀw = ρw. (`Becoming.Representation.PerronPrimitive.primitive_left_eigen`)
+2. On a finite nonempty type with decidable equality, let M be a nonnegative real square matrix and Mᵏ entrywise positive for a natural k > 0. Given any positive real v and real ρ with Mv = ρv, some positive real w satisfies Mᵀw = ρw. (`Becoming.Representation.PerronPrimitive.primitive_left_eigen`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
-3. On n > 0 kinds, let M ≥ 0 and M^k be entrywise positive for k > 0. Positive right and left eigenvectors v,w exist at some ρ > 0. For any positive v,w at the same ρ, the divided power has an attained minimum δ > 0. For lo ≤ x/v ≤ hi, every (M^t x)_i/(ρ^t v_i) converges to (w·x)/(w·v) and differs from it by at most (1−nδ)^⌊t/k⌋(hi−lo) at each t. (`Becoming.Representation.PerronPrimitive.primitive_settles`, `Becoming.Representation.PerronPrimitive.exists_primitive_settling`)
+3. On a finite nonempty type of n kinds with decidable equality, suppose real M ≥ 0 and Mᵏ is entrywise positive for a natural k > 0. There exist ρ > 0 and positive real v,w with Mv = ρv and Mᵀw = ρw. For any positive v,w satisfying those equations at the same real ρ, there is an attained minimum δ > 0 of (Mᵏ)ᵢⱼvⱼ/(ρᵏvᵢ). For every real x,lo,hi with lo ≤ xⱼ/vⱼ ≤ hi for all j, each ratio (Mᵗx)ᵢ/(ρᵗvᵢ) converges to L = (w·x)/(w·v), and its absolute error at each natural t and each i is at most (1−nδ)^⌊t/k⌋(hi−lo). (`Becoming.Representation.PerronPrimitive.primitive_settles`, `Becoming.Representation.PerronPrimitive.exists_primitive_settling`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
-4. On a finite nonempty index set, let M be a real square matrix with M^k entrywise positive for some natural k. If v > 0 and Mv = ρv, every complex u killed by (M − ρI)^m for some natural m is a complex multiple of v. (`Becoming.Representation.PerronPrimitive.primitive_generalized`)
+4. On a finite nonempty type with decidable equality take any real square matrix M, any natural k for which Mᵏ is entrywise positive, and real v > 0 and ρ with Mv = ρv. For each natural m and complex vector u, if (A−ρI)ᵐu = 0 for A the complexification of M, then u = cv for some complex c. (`Becoming.Representation.PerronPrimitive.primitive_generalized`)
    - *Shared laws, by Lean dependency:* not measured: none of its declarations is in the spine run the measure reads.
 
 <a id="conditions--条件"></a>
 ## Conditions
 
-- The index type has n members. The matrix-power results use decidable equality and a nonempty index type. The matrices and ratio profiles are real, and M acts by complexification on generalized eigenvectors. The quotient ⌊t/k⌋ is natural-number division.
+- The one-step range and difference bounds use a finite index type. The power laws use a finite nonempty type with decidable equality. Right and left eigenvectors and ratio profiles are real. Mᵀ denotes the transpose, t,k,m are natural numbers, and ⌊t/k⌋ is natural-number division. For the generalized line, M acts by its complexification.
 - The divided power has entries (M^k)_ij v_j/(ρ^k v_i). For nonnegative M on a finite nonempty set, with M^k entrywise positive at k > 0 and Mv = ρv for v > 0, the proof identifies ρ with the positive rate.
 - Mathlib with Lean's three standard axioms; the common value of the settling comes from the stock settling law, which takes it as a supremum of bounded monotone values, a classical step.
 
@@ -34,7 +38,7 @@
 - A nonnegative matrix with a positive eigenvector need not have a positive left one at the same eigenvalue: the rows (2, 0) and (1, 1) double the ones, every power has a zero entry, and every left eigenvector at 2 has second coordinate 0. Witness: `Becoming.Representation.PerronPrimitive.triangular_left_eigen_wall`.
 - The block estimate gives an upper bound on the ratio error for a primitive matrix. Its optimal decay rate and the exact second-largest eigenvalue modulus remain outside the statement. Witness: `Becoming.Representation.PerronPrimitive.primitive_settles`.
 - For M on a finite nonempty index set with M^k entrywise positive and Mv = ρv for v > 0, the theorem puts every complex generalized eigenvector at ρ on ℂv. It leaves the multiplicity of ρ in the characteristic polynomial open. Witness: `Becoming.Representation.PerronPrimitive.primitive_generalized`.
-- The two-kind swap exhibits cycling. The general cyclic behavior of irreducible matrices with no entrywise positive power remains outside the result.
+- The two-kind swap exhibits cycling. The general cyclic behavior of irreducible matrices with no entrywise positive power remains outside the result. The peripheral eigenvalues and cyclic labels are described in the record irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one. For a finite nonempty irreducible nonnegative real matrix of period h, its rate ρ is positive with a positive eigenvector, the eigenvalues of modulus ρ are exactly the values ρω with ω^h = 1, and some M^k with k > 0 is entrywise positive iff h = 1. Every positive entry advances an onto labelling of the vertices modulo h by one.
 - That an actual population or coupled web acts by one fixed matrix at every step is a correspondence the theorems do not show.
 
 **Standard boundaries:** A law of the formal model; its correspondence to actual systems is a separate obligation.
@@ -42,14 +46,14 @@
 <a id="evidence--证据"></a>
 ## Evidence
 
-The guarded Lean v4.30.0-rc2 build used lane-local oleans of the worktree’s Representation.Perron and Representation.PerronGap. It exited 0 with warnings as errors. The axiom audit lists only propext, Classical.choice and Quot.sound for each of the nine theorems. The independent confirmation read requested two wording or layout fixes. The lane build predates a header edit. The row's payload compile of the bytes hashed here (payload-mathlib.txt) exited 0, warnings as errors, with the same three axioms. The package receipt is pending at landing.
+MP4’s guarded Lean 4.30.0-rc2 compile of Representation.PerronPrimitive against the stock Perron modules exited 0 with warnings as errors. Its axiom audit of nine theorems found only propext, Classical.choice and Quot.sound. An independent reader checked the revisions and confirmed readiness. MP4 also compiled the placed source after the header edit. TR-30H installed the record with core receipt 20261130T122854.873128Z. Its proof bindings name the passed perron-primitive-verification.json, perron-gap-verification.json and perron-verification.json package receipts. MP6 changed only one header paragraph of PerronPrimitive.lean to point to Representation.PerronIrreducible. No theorem statement or proof changed. Its dependency PerronGap.lean likewise gained only a header pointer. Perron.lean is unchanged. The MP6 study log payload-mathlib.txt records exit 0 with warnings as errors for the placed PerronPrimitive.lean and both dependencies. The MP6 landing train repins those references and binds them to the refreshed perron-primitive-verification.json and perron-gap-verification.json periphery receipts, respectively.
 
 Canonical source: [PerronPrimitive.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-The simple root of the characteristic polynomial through Mathlib's charpoly; the primitivity premise as Mathlib's Matrix.IsPrimitive; the cycle of an irreducible web no power of which is positive.
+Prove characteristic-polynomial simplicity of the positive Perron root for a finite nonempty nonnegative real matrix with an entrywise positive power at k > 0. For normalized ratios the optimal decay rate, and the exact second-largest eigenvalue modulus when present, also remain open.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -69,6 +73,8 @@ Classical correspondence: the primitive case of Perron–Frobenius (Perron 1907,
   - Output: A nonnegative matrix with a positive k-th power, k > 0, has a positive eigenvector at its positive rate; the rate is the eigenvalue of every positive eigenvector, and the transpose's rate is the same.
   - Input: M and its transpose, with their positive powers.
   - Preserved conditions: A finite nonempty index set, a nonnegative real square matrix, and an entrywise positive k-th power at k > 0. [Perron.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean)
+
+**Used by:** [irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one](irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one.md)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -91,6 +97,7 @@ Aliases: `Perron–Frobenius settling for a primitive matrix`, `Becoming.Represe
 - Independent draft check against the nine declarations clarified the common limit, the initial-spread factor, the hypotheses of the reused laws and the scope of the three walls.
 - draft; status set to recorded-checked with the periphery receipt at landing
 - 30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/perron2/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written.
+- Row MP6, lane perron3, 30 November 2026. Restored the full statement from PerronPrimitive’s declarations, including the bounded initial ratios, both eigenvector equations, the attained positive minimum and the weaker hypotheses for the generalized line. Recorded the completed MP4 proof bindings and MP6 scratch-build evidence. The scope item points to the periodic labelling under irreducibility in Representation.PerronIrreducible, which also identifies Mathlib primitivity with the nonnegative positive-power premise. Characteristic-polynomial simplicity, the optimal decay rate and the exact subdominant modulus remain open. AI-written.
 
 </details>
 

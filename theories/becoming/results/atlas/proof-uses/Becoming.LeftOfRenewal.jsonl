@@ -1,0 +1,43 @@
+{"name": "Becoming.LeftOfRenewal.ClimbsToExhaustion.alternates_under_left", "uses": ["Becoming.Law.orbit_mul", "Becoming.LeftOfRenewal.ClimbsToExhaustion.no_rest", "Becoming.LeftOfRenewal.ClimbsToExhaustion.premises", "Becoming.LeftOfRenewal.collapses_or_never_settles"]}
+{"name": "Becoming.LeftOfRenewal.ClimbsToExhaustion.climbs", "uses": []}
+{"name": "Becoming.LeftOfRenewal.ClimbsToExhaustion.climbs.top", "uses": []}
+{"name": "Becoming.LeftOfRenewal.ClimbsToExhaustion.never_falls", "uses": ["Becoming.LeftOfRenewal.accrue_never_lowers"]}
+{"name": "Becoming.LeftOfRenewal.ClimbsToExhaustion.no_rest", "uses": ["Becoming.Naturals.succ_sub_succ", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.LeftOfRenewal.ClimbsToExhaustion.not_reversing", "uses": []}
+{"name": "Becoming.LeftOfRenewal.ClimbsToExhaustion.premises", "uses": ["Becoming.Naturals.sub_antitone"]}
+{"name": "Becoming.LeftOfRenewal.ConservedPeriodThree.cycle", "uses": []}
+{"name": "Becoming.LeftOfRenewal.ConservedPeriodThree.premises", "uses": ["Becoming.Naturals.sub_antitone"]}
+{"name": "Becoming.LeftOfRenewal.ConservedPeriodThree.returns", "uses": ["Becoming.Law.orbit_mul", "Becoming.LeftOfRenewal.ConservedPeriodThree.cycle"]}
+{"name": "Becoming.LeftOfRenewal.DemandRisesStrictly.rises", "uses": []}
+{"name": "Becoming.LeftOfRenewal.NoRest.no_rest", "uses": ["Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.LeftOfRenewal.NoRest.premises", "uses": []}
+{"name": "Becoming.LeftOfRenewal.NoRest.swaps_zero_one", "uses": ["Becoming.Law.orbit_mul"]}
+{"name": "Becoming.LeftOfRenewal.TurnsThenRests.flat", "uses": []}
+{"name": "Becoming.LeftOfRenewal.TurnsThenRests.premises", "uses": ["Becoming.Naturals.sub_antitone"]}
+{"name": "Becoming.LeftOfRenewal.TurnsThenRests.rest", "uses": []}
+{"name": "Becoming.LeftOfRenewal.TurnsThenRests.turns_then_rests", "uses": ["Becoming.LeftOfRenewal.TurnsThenRests.rest"]}
+{"name": "Becoming.LeftOfRenewal.TurnsThenRests.turns_then_rests.stays", "uses": ["Becoming.LeftOfRenewal.TurnsThenRests.rest"]}
+{"name": "Becoming.LeftOfRenewal.accrue_never_lowers", "uses": []}
+{"name": "Becoming.LeftOfRenewal.alternation_on_band", "uses": []}
+{"name": "Becoming.LeftOfRenewal.collapse_left", "uses": ["Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.LeftOfRenewal.collapses_or_never_settles", "uses": ["Becoming.LeftOfRenewal.DemandRisesStrictly.rises", "Becoming.LeftOfRenewal.collapse_left", "Becoming.LeftOfRenewal.period_two", "Becoming.LeftOfRenewal.reached_only_from", "Becoming.LeftOfRenewal.rest_iff"]}
+{"name": "Becoming.LeftOfRenewal.conserve_balances", "uses": ["Becoming.Naturals.sub_add_cancel", "Becoming.RegimeMargin.Peaked.min_le_right'"]}
+{"name": "Becoming.LeftOfRenewal.fixed_unique_of_reverses", "uses": []}
+{"name": "Becoming.LeftOfRenewal.left_drops", "uses": ["Becoming.CoreHelpers.sub_lt_sub_of_lt", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.LeftOfRenewal.left_injective_pos", "uses": ["Becoming.LeftOfRenewal.left_drops"]}
+{"name": "Becoming.LeftOfRenewal.period_two", "uses": ["Becoming.LeftOfRenewal.reverses_band", "Becoming.LeftOfRenewal.within", "Becoming.RunTurns.reversing_period_two"]}
+{"name": "Becoming.LeftOfRenewal.period_two_any", "uses": ["Becoming.Law.orbit_shift", "Becoming.LeftOfRenewal.period_two", "Becoming.LeftOfRenewal.within"]}
+{"name": "Becoming.LeftOfRenewal.reached_only_from", "uses": ["Becoming.LeftOfRenewal.left_injective_pos"]}
+{"name": "Becoming.LeftOfRenewal.reflect_is_left", "uses": []}
+{"name": "Becoming.LeftOfRenewal.reflect_never_settles", "uses": ["Becoming.LeftOfRenewal.collapses_or_never_settles", "Becoming.LeftOfRenewal.rest_unique", "Becoming.ReflexivePrediction.Reflecting.middle_right"]}
+{"name": "Becoming.LeftOfRenewal.rest_iff", "uses": ["Becoming.Naturals.add_sub_cancel_left", "Becoming.Naturals.sub_add_cancel", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.LeftOfRenewal.rest_unique", "uses": ["Becoming.LeftOfRenewal.fixed_unique_of_reverses", "Becoming.LeftOfRenewal.rest_within", "Becoming.LeftOfRenewal.reverses_band"]}
+{"name": "Becoming.LeftOfRenewal.rest_within", "uses": ["Becoming.LeftOfRenewal.within"]}
+{"name": "Becoming.LeftOfRenewal.rests_or_alternates", "uses": ["Becoming.LeftOfRenewal.rests_or_alternates_of_reverses", "Becoming.LeftOfRenewal.reverses_band", "Becoming.LeftOfRenewal.within"]}
+{"name": "Becoming.LeftOfRenewal.rests_or_alternates_of_reverses", "uses": ["Becoming.LeftOfRenewal.swaps", "Becoming.RunTurns.reversing_period_two"]}
+{"name": "Becoming.LeftOfRenewal.reverses", "uses": ["Becoming.Naturals.sub_antitone"]}
+{"name": "Becoming.LeftOfRenewal.reverses_band", "uses": ["Becoming.LeftOfRenewal.reverses"]}
+{"name": "Becoming.LeftOfRenewal.straddles", "uses": ["Becoming.LeftOfRenewal.rest_within", "Becoming.LeftOfRenewal.reverses_band", "Becoming.LeftOfRenewal.straddles_of_reverses", "Becoming.LeftOfRenewal.within"]}
+{"name": "Becoming.LeftOfRenewal.straddles_of_reverses", "uses": []}
+{"name": "Becoming.LeftOfRenewal.swaps", "uses": []}
+{"name": "Becoming.LeftOfRenewal.within", "uses": []}

@@ -212,34 +212,25 @@ noncomputable def mixDensity {n : Type*} [Fintype n] [DecidableEq n]
       ρ.trace_one, σ₀.trace_one, mul_one, mul_one, ← Complex.ofReal_add]
     simp
 
-theorem traceNormSplit_real_smul_le {n : Type*} [Fintype n] [DecidableEq n]
-    {c : ℝ} (hc : 0 ≤ c) {X : Matrix n n ℂ} (hX : IsHermitian X) :
-    traceNormSplit ((c : ℂ) • X) ≤ c * traceNormSplit X := by
-  by_cases hc0 : c = 0
-  · subst hc0; simp [traceNormSplit_zero]
-  · have hc_pos : 0 < c := lt_of_le_of_ne hc (Ne.symm hc0)
-    have hBound : ∀ r ∈ { r : ℝ | ∃ P Q : Matrix n n ℂ,
-        IsPosSemidef P ∧ IsPosSemidef Q ∧ X = P - Q ∧ r = P.trace.re + Q.trace.re },
-        traceNormSplit ((c : ℂ) • X) / c ≤ r := by
-      rintro r ⟨P, Q, hP, hQ, hEq, rfl⟩
-      have hP' : IsPosSemidef ((c : ℂ) • P) := by
-        refine ⟨hP.1.smul_real c, fun v => ?_⟩
-        simp only [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, Complex.re_ofReal_mul]
-        exact mul_nonneg hc (hP.2 v)
-      have hQ' : IsPosSemidef ((c : ℂ) • Q) := by
-        refine ⟨hQ.1.smul_real c, fun v => ?_⟩
-        simp only [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, Complex.re_ofReal_mul]
-        exact mul_nonneg hc (hQ.2 v)
-      have hSub : (c : ℂ) • X = (c : ℂ) • P - (c : ℂ) • Q := by
-        rw [hEq, smul_sub]
-      have hSplit := traceNormSplit_le_of_split hP' hQ' hSub
-      simp only [Matrix.trace_smul, smul_eq_mul, Complex.re_ofReal_mul] at hSplit
-      rw [div_le_iff₀ hc_pos]
-      linarith
-    have hInf := (div_le_iff₀ hc_pos).mp (le_csInf (traceNormSplit_nonempty hX) hBound)
-    rwa [mul_comm] at hInf
+/-- On the quantum base-norm space, `mixDensity` is the operational `mixState` of the lifted
+states. -/
+theorem densityToState_mixDensity {n : Type*} [Fintype n] [DecidableEq n]
+    (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam ≤ 1) (ρ σ₀ : DensityState n) :
+    OperationalSpace.Models.QuantumL3.densityToState (mixDensity lam h0 h1 ρ σ₀) =
+      OperationalSpace.mixState lam h0 h1 (OperationalSpace.Models.QuantumL3.densityToState ρ)
+        (OperationalSpace.Models.QuantumL3.densityToState σ₀) := by
+  apply OperationalSpace.State.ext
+  apply Subtype.ext
+  change ((1 - lam : ℝ) : ℂ) • ρ.mat + (lam : ℂ) • σ₀.mat =
+    ((1 - lam) • (OperationalSpace.Models.QuantumL3.densityToState ρ).val).1 +
+      (lam • (OperationalSpace.Models.QuantumL3.densityToState σ₀).val).1
+  rw [OperationalSpace.Models.QuantumL3.herm_smul_val,
+    OperationalSpace.Models.QuantumL3.herm_smul_val]
+  rfl
 
-/-- Strictly contractive quantum replacer/depolarizing step shrinks `traceDist` at factor `(1 - lam)`. -/
+/-- Strictly contractive quantum replacer/depolarizing step shrinks `traceDist` at factor
+`(1 - lam)`: a case of `OperationalSpace.baseDist_mixState_le` through
+`densityToState_mixDensity` and `quantum_baseDist_eq_traceDist`. -/
 theorem l3_mixDensity_contractive {n : Type*} [Fintype n] [DecidableEq n]
     (lam : ℝ) (h0 : 0 ≤ lam) (h1 : lam ≤ 1) (σ₀ : DensityState n) :
     IsContractiveMap (l3DensityMetric n) (l3DensityMetric n) (1 - lam)
@@ -247,16 +238,10 @@ theorem l3_mixDensity_contractive {n : Type*} [Fintype n] [DecidableEq n]
   intro ρ σ
   change traceDist (mixDensity lam h0 h1 ρ σ₀) (mixDensity lam h0 h1 σ σ₀) ≤
     (1 - lam) * traceDist ρ σ
-  unfold traceDist
-  have hDiff :
-      (mixDensity lam h0 h1 ρ σ₀).mat - (mixDensity lam h0 h1 σ σ₀).mat =
-        ((1 - lam : ℝ) : ℂ) • (ρ.mat - σ.mat) := by
-    simp only [mixDensity]
-    rw [add_sub_add_right_eq_sub, smul_sub]
-  rw [hDiff]
-  have hHerm : IsHermitian (ρ.mat - σ.mat) := ρ.psd.1.sub σ.psd.1
-  have hLe := traceNormSplit_real_smul_le (sub_nonneg.mpr h1) hHerm
-  linarith
+  rw [← OperationalSpace.Models.QuantumL3.quantum_baseDist_eq_traceDist,
+    ← OperationalSpace.Models.QuantumL3.quantum_baseDist_eq_traceDist,
+    densityToState_mixDensity, densityToState_mixDensity]
+  exact OperationalSpace.baseDist_mixState_le lam h0 h1 _ _ _
 
 /-- Concrete `L3` `ContractiveTube` around target state `σ₀` driven by strictly contractive
 channel `mixDensity lam · σ₀` (`0 < lam ≤ 1`), certifying `Becoming.Viability.Kernel` for

@@ -36759,7 +36759,9 @@
     "holds_in": [
       "OpenConcern.concernKeptNonSealingEntitiesGrow_towerStep",
       "OpenConcern.CrossLayerCondensation.nonConstantCondensesAcrossThreeLayers_canonical",
-      "OpenConcern.CrossLayerCondensation.concernPhaseRegimeCells_canonical"
+      "OpenConcern.ReplicatorThresholds.assortment_threshold_crossing_witness",
+      "OpenConcern.ReplicatorThresholds.bistable_rational_witness",
+      "OpenConcern.ReplicatorThresholds.harm_leakage_safe_of_le_one_eighth"
     ],
     "fails_in": [
       "OpenConcern.unanchored_amnesia_abandons_dependent",

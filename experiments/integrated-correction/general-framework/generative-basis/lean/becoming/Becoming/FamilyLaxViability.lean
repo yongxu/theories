@@ -1,5 +1,6 @@
 import Becoming.MultiScaleViability
 import Becoming.ContextArrivalTraces
+import Becoming.CausalAbstraction
 
 /-!
 # A lax certificate needed for a family of members
@@ -42,6 +43,27 @@ the member may change at every step.
   of `σ`, every step of `dwellLaw P σ'` is one of `dwellLaw P σ` (`dwellLaw_step_of_starts`), so a
   kernel for `σ` at a state is one for `σ'` at the same state, by the pullback of a kernel along a
   step map (`Viability.kernel_of_stepMap`). The kernel moves; no simulation or certificate is moved.
+* **Block-aligned controllers are sub-laws of the dwell law** (`LaxCausalAbs.aligned_kernel`): for
+  a lax causal abstraction `lc` at `σ` and a menu `ν` of interventions, one certificate of the
+  pooled menu macro `pooledLaw (fun j => C₂.proc (ω (ν j)))`, with a radius `lc.α Δ + lc.ε ≤ Δ`
+  and the margin, the start `s₀` in `lc`'s fine epoch at `σ 0` with `K (π s₀)`, keeps `guardS` for every controller whose steps map to steps of the menu's dwell
+  law at a schedule `σ'` whose block starts are all starts of `σ`, from a state mapped to
+  `(s₀, σ 0, m)`. One call each of `LaxSim.dwell_lax_kernel` (the members `lc.toLaxSim (ν j)`
+  widened into the pooled macro, `LaxSim.widen`), `dwell_kernel_of_starts` and
+  `Viability.kernel_of_stepMap`. The sample-and-hold controller (any reading `π'`, policy `κ'` and
+  first intervention `i₀`) and the open-loop schedule under `Strict σ'` map so (`sampledFeedbackProcess_dwell_step`;
+  `scheduledProcess_dwell_step`, via `coarsenIndex_succ`), giving `LaxCausalAbs.sampled_kernel` and
+  `LaxCausalAbs.scheduled_kernel`. The certificate tolerates every intervention in the menu;
+  feedback that relies on the policy stays with `laxCausal_sampledFeedback_kernel_transfer` and its
+  `ball_closed` premise, and `laxCausal_openLoop_kernel_transfer` stays separate too: both have
+  weaker premises specific to the policy (`ball_closed`) or to the schedule (a kernel of the
+  scheduled macro) and are not cases of these. What is new is the reach where `σ'`
+  is a proper sub-grid of `σ` without a second abstraction (`LaxCausalAbs.comp` reaches `σ₁ ∘ σ₂`
+  but needs one), or `π' ≠ π`, or `i₀ ≠ κ (π s₀)`, or the controller carries its own state; on the
+  slice `σ' = σ`, `π' = π`, `i₀ = κ (π s₀)`, `sampled_kernel` follows from the older transfer, since
+  a pooled certificate gives `ball_closed` (argued, not stated in Lean). No lax causal abstraction whose macros depend on the
+  intervention and whose pooled macro has a certificate is exhibited here (`lcW`'s macro is the
+  same under every intervention).
 * **At stride two it is needed** (`SwitchedDrainWitness`): two members on a reserve `x` with a
   clock; member `false` goes up at even clocks and down at odd ones, member `true` the reverse.
   One identity macro, the drop metric, `σ k = 2 k`, `K = {40}`, `Δ = 0` certify `39 ≤ x` from
@@ -61,6 +83,14 @@ the member may change at every step.
   does not use it. At unit stride with epochs specific to each member, the weaker predicate
   `Certifies` holds together with `FamilyNeeded` (`orbit_weak_needed`), and those epochs are not
   common (`orbit_not_common`): this is why `CommonEpochs` is in `UniformlyCertifies`.
+* **On the grid kept, off it the guard can be left (on this family)** (`SwitchedDrainWitness.on_grid_not_off_grid`):
+  with the members as one interventional system (`Csys`, `Cmacro`, `lcW`) and `K = {40}` certifying
+  the pooled macro (`pooled_kcert`), every sample-and-hold controller whose block starts are starts
+  of `σ₂` with first sample `0`, whatever its reading, policy and first member, keeps `39 ≤ x` from
+  `(40, 0)` (a call of `LaxCausalAbs.sampled_kernel`); a schedule `σ₃` (`0, 3, 5, 7, …`) whose
+  blocks are no shorter than `σ₂`'s (`σ₃_long`) but whose starts are off its grid can drain: with
+  policy `κ₃` the reserve reaches `38` (`off_grid_leaves`; in the dwell law,
+  `dwell_off_grid_leaves`). Not every off-grid schedule is claimed to drain.
 * **The stride is needed relative to the epoch domain.** For member `true` alone, with the identity
   macro, reading and drop metric held, a unit-stride lax simulation whose epochs are wide (the fine
   epoch at `0` holds `(1, 0)`, the macro epoch at `0` every value) absorbs no radius
@@ -72,7 +102,10 @@ Read together: one certificate with common absorbing bounds and a common margin 
 switching at block starts (`dwell_lax_kernel`); at unit stride, uniform certification with common
 epochs is kept by the pooled law too (`unit_stride_not_needed`); switching inside a block can lose
 it (`SwitchedDrainWitness.needed`), and so can switching after a minimum dwell not aligned with the
-block starts (`SwitchedDrainWitness.aligned_not_duration`). Not covered: a coupled family at stride
+block starts (`SwitchedDrainWitness.aligned_not_duration`). One certificate of the pooled menu
+macro keeps every controller that switches only on a sub-grid of the block starts
+(`LaxCausalAbs.aligned_kernel`), and on this family off-grid sampling can leave the guard
+(`SwitchedDrainWitness.on_grid_not_off_grid`). Not covered: a coupled family at stride
 at least two (no coupled family is exhibited here that meets the common-path premise of
 `PathLaxSim.dwell_lax_kernel`; that the path dwell law applies to one is a recognition); moving a
 simulation or certificate, rather than a kernel, to a coarser schedule. Applying either law to a
@@ -962,6 +995,273 @@ Against `unit_wide_epochs_never_absorb`: for one process with the identity macro
 metric held, whether unit stride absorbs depends on the epoch domain. -/
 theorem narrow_unit_certifies : LaxSim.Certifies (fun _ : Unit => narrowSim) guardS s₀ :=
   ⟨guardQ, K, 1, kcert, rfl, fun _ => ⟨Nat.le_refl 1, fun q u gq hd => floor q u.1 gq hd, rfl⟩⟩
+
+end SwitchedDrainWitness
+
+/-! ## Block-aligned controllers as sub-laws of the dwell law -/
+
+section Aligned
+
+universe u₁ v₁
+
+/-- Below the first sample every lookup is `0`. -/
+private theorem coarsenAux_below {σ : Nat → Nat} (strict : Strict σ) {t : Nat} (lt : t < σ 0) :
+    ∀ n, coarsenAux σ t n = 0
+  | 0 => rfl
+  | n + 1 =>
+    show (if σ (n + 1) ≤ t then n + 1 else coarsenAux σ t n) = 0 from
+      (CoreHelpers.ite_neg' (Nat.not_le_of_gt
+        (Nat.lt_of_lt_of_le lt (strict_mono_le strict (Nat.zero_le (n + 1)))))).trans
+        (coarsenAux_below strict lt n)
+
+/-- **From one clock to the next the block index changes only on arriving at a block start**
+(`coarsenIndex_succ`): under `Strict σ`, `coarsenIndex σ (t + 1)` is `coarsenIndex σ t` unless
+`t + 1` is some `σ k`. It belongs beside `coarsenIndex_eq` in `MultiScaleViability`; it is proved
+here, where it is used. -/
+theorem coarsenIndex_succ {σ : Nat → Nat} (strict : Strict σ) (t : Nat) :
+    coarsenIndex σ (t + 1) = coarsenIndex σ t ∨ ∃ k, σ k = t + 1 :=
+  match Nat.lt_or_ge (t + 1) (σ 0) with
+  | .inl below =>
+    .inl ((coarsenAux_below strict below (t + 1)).trans
+      (coarsenAux_below strict (Nat.lt_trans (Nat.lt_succ_self t) below) t).symm)
+  | .inr above =>
+    match block_of_strict strict above with
+    | ⟨k, hle, hlt⟩ =>
+      match Nat.eq_or_lt_of_le hle with
+      | .inl at_start => .inr ⟨k, at_start⟩
+      | .inr inside =>
+        .inl ((coarsenIndex_eq strict hle hlt).trans
+          (coarsenIndex_eq strict (Nat.le_of_lt_succ inside)
+            (Nat.lt_trans (Nat.lt_succ_self t) hlt)).symm)
+
+/-- **An open-loop schedule is a dwell course** (`scheduledProcess_dwell_step`): under `Strict σ`,
+a step of `C.scheduledProcess σ sched` from `(t, s)` is a step of `dwellLaw C.proc σ` from
+`(s, t, sched (coarsenIndex σ t))`; the intervention changes only where the block index does,
+which is only on arriving at a block start (`coarsenIndex_succ`). -/
+theorem scheduledProcess_dwell_step {S : Type u} {A : Type v} {I : Type w}
+    {C : CausalSystem S A I} {σ : Nat → Nat} (strict : Strict σ) (sched : Nat → I) :
+    ∀ ts a ts', (C.scheduledProcess σ sched).step ts a ts' →
+      (dwellLaw C.proc σ).step (ts.2, ts.1, sched (coarsenIndex σ ts.1)) a
+        (ts'.2, ts'.1, sched (coarsenIndex σ ts'.1)) :=
+  fun ts _ _ ⟨clk, st⟩ =>
+    ⟨clk, st, (coarsenIndex_succ strict ts.1).imp
+      (fun same => Eq.subst
+        (motive := fun n => sched (coarsenIndex σ n) = sched (coarsenIndex σ ts.1))
+        clk.symm (congrArg sched same))
+      id⟩
+
+/-- **A sample-and-hold controller is a dwell course** (`sampledFeedbackProcess_dwell_step`): a step
+of `sampledFeedbackProcess C σ π κ` from `(t, i, s)` is a step of `dwellLaw C.proc σ` from
+`(s, t, i)`, whatever the reading `π` and the policy `κ`: the held intervention is updated only
+where `Nat.beq (t + 1) (σ (coarsenIndex σ (t + 1)))` holds, that is, on arriving at a block start.
+No `Strict σ` is needed. -/
+theorem sampledFeedbackProcess_dwell_step {S : Type u} {A : Type v} {I : Type w} {Q : Type z}
+    (C : CausalSystem S A I) (σ : Nat → Nat) (π : S → Q) (κ : Q → I) :
+    ∀ st a st', (sampledFeedbackProcess C σ π κ).step st a st' →
+      (dwellLaw C.proc σ).step (st.2.2, st.1, st.2.1) a (st'.2.2, st'.1, st'.2.1) :=
+  fun st _ _ ⟨st_step, clk, upd⟩ =>
+    ⟨clk, st_step,
+      match hb : Nat.beq (st.1 + 1) (σ (coarsenIndex σ (st.1 + 1))) with
+      | true => .inr ⟨coarsenIndex σ (st.1 + 1), (Nat.eq_of_beq_eq_true hb).symm⟩
+      | false => .inl (upd.trans (if_neg (fun h => Bool.noConfusion (hb.symm.trans h))))⟩
+
+/-- **A lax simulation into a law is one into any law with more steps** (`LaxSim.widen`): every
+field is `sim`'s; a block's macro step is mapped through `incl`. -/
+def LaxSim.widen {S : Type u} {A : Type v} {Q : Type w} {B : Type z}
+    {P : Process S A} {R R' : Process Q B} {π : S → Q} {σ : Nat → Nat} {M : SlackDist Q}
+    (sim : LaxSim P R π σ M) (incl : ∀ q b q', R.step q b q' → R'.step q b q') :
+    LaxSim P R' π σ M where
+  strict := sim.strict
+  Epoch := sim.Epoch
+  EpochQ := sim.EpochQ
+  epoch_step := sim.epoch_step
+  epoch_proj := sim.epoch_proj
+  α := sim.α
+  β := sim.β
+  α_mono := sim.α_mono
+  β_mono := sim.β_mono
+  β_ge_id := sim.β_ge_id
+  ε := sim.ε
+  η := sim.η
+  sim_block k s q r w s' ep epQ d hlen tr :=
+    match sim.sim_block k s q r w s' ep epQ d hlen tr with
+    | ⟨b, q', st, epQ', d'⟩ => ⟨b, q', incl q b q' st, epQ', d'⟩
+  excursion := sim.excursion
+
+/-- **One certificate of the pooled menu macro keeps every controller that switches only on a
+sub-grid** (`LaxCausalAbs.aligned_kernel`). Premises: a lax causal abstraction `lc` from `C₁` to `C₂`
+at `σ`; a menu `ν : ι → I` of interventions; a certificate `K` inside `guardQ` of the pooled menu
+macro `pooledLaw (fun j => C₂.proc (ω (ν j)))`; a radius `Δ` with `lc.α Δ + lc.ε ≤ Δ`; the margin
+into `guardS`; the start `s₀` in `lc`'s fine epoch at `σ 0` with `K (π s₀)`; a schedule `σ'` whose
+every block start is one of `σ`; and a controller `L` with a map `f` sending each of its steps to a
+step, with the same action, of the menu's dwell law at `σ'`, and its start `x₀` to
+`(s₀, σ 0, m)`. Then every state `L` reaches from `x₀` keeps `guardS` read through `f`. The
+certificate tolerates every intervention in the menu, so the controller's policy is not used. One
+call each of `LaxSim.dwell_lax_kernel` (members `(lc.toLaxSim (ν j)).widen` into the pooled macro,
+common epochs and bounds `lc`'s), `dwell_kernel_of_starts` and `Viability.kernel_of_stepMap`. -/
+theorem LaxCausalAbs.aligned_kernel {S : Type u} {A : Type v} {I : Type w}
+    {Q : Type z} {B : Type x} {J : Type y}
+    {C₁ : CausalSystem S A I} {C₂ : CausalSystem Q B J}
+    {π : S → Q} {ω : I → J} {σ : Nat → Nat} {M : SlackDist Q}
+    (lc : LaxCausalAbs C₁ C₂ π ω σ M) {ι : Type u₁} (ν : ι → I)
+    {guardQ K : Q → Prop} {guardS : S → Prop}
+    (cert : Viability.Certificate (pooledLaw (fun j => C₂.proc (ω (ν j)))) guardQ K)
+    (Δ : Nat) (absorb : lc.α Δ + lc.ε ≤ Δ)
+    (margin : ∀ q u, guardQ q → M.d (π u) q ≤ lc.β Δ + lc.η → guardS u)
+    {s₀ : S} (epoch₀ : lc.Epoch (σ 0) s₀) (init : K (π s₀))
+    {σ' : Nat → Nat} (starts : ∀ j, ∃ k, σ' j = σ k)
+    {T : Type v₁} {L : Process T A} (f : T → S × Nat × ι)
+    (map : ∀ x a x', L.step x a x' → (dwellLaw (fun j => C₁.proc (ν j)) σ').step (f x) a (f x'))
+    {x₀ : T} {m : ι} (start : f x₀ = (s₀, σ 0, m)) :
+    Viability.Kernel L (fun y => guardS (f y).1) x₀ :=
+  Viability.kernel_of_stepMap (guard := fun x => guardS x.1) f map
+    (Eq.subst (motive := fun x => Viability.Kernel (dwellLaw (fun j => C₁.proc (ν j)) σ')
+        (fun x => guardS x.1) x) start.symm
+      (dwell_kernel_of_starts starts
+        (LaxSim.dwell_lax_kernel
+          (fun j => (lc.toLaxSim (ν j)).widen (R' := pooledLaw (fun j => C₂.proc (ω (ν j))))
+            (fun _ _ _ st => ⟨j, st⟩))
+          ⟨fun _ _ _ _ h => h, fun _ _ _ _ h => h⟩ m lc.α lc.β lc.α_mono lc.β_mono lc.β_ge_id
+          lc.ε lc.η (fun _ _ => Nat.le_refl _) (fun _ _ => Nat.le_refl _) (fun _ => Nat.le_refl _)
+          (fun _ => Nat.le_refl _) cert Δ absorb margin m epoch₀ init)))
+
+/-- **A sample-and-hold controller on a sub-grid is kept by one pooled certificate**
+(`LaxCausalAbs.sampled_kernel`): with the premises of `aligned_kernel` at the whole menu
+(`ν := id`), a schedule `σ'` whose every block start is one of `σ` with `σ' 0 = σ 0`, and any
+reading `π'`, policy `κ'` and first intervention `i₀`, the sample-and-hold controller
+`sampledFeedbackProcess C₁ σ' π' κ'` keeps `guardS` from `(σ' 0, i₀, s₀)`. A call of
+`aligned_kernel` through `sampledFeedbackProcess_dwell_step`. It does not make
+`laxCausal_sampledFeedback_kernel_transfer` a case: that transfer stays separate, with a premise
+(`ball_closed`) that may rely on the policy. On the slice `σ' = σ`, `π' = π`, `i₀ = κ (π s₀)` this
+theorem follows from that transfer, since a pooled certificate gives `ball_closed` (an argument;
+that derivation is not stated in Lean here). -/
+theorem LaxCausalAbs.sampled_kernel {S : Type u} {A : Type v} {I : Type w}
+    {Q : Type z} {B : Type x} {J : Type y}
+    {C₁ : CausalSystem S A I} {C₂ : CausalSystem Q B J}
+    {π : S → Q} {ω : I → J} {σ : Nat → Nat} {M : SlackDist Q}
+    (lc : LaxCausalAbs C₁ C₂ π ω σ M) {guardQ K : Q → Prop} {guardS : S → Prop}
+    (cert : Viability.Certificate (pooledLaw (fun i => C₂.proc (ω i))) guardQ K)
+    (Δ : Nat) (absorb : lc.α Δ + lc.ε ≤ Δ)
+    (margin : ∀ q u, guardQ q → M.d (π u) q ≤ lc.β Δ + lc.η → guardS u)
+    {s₀ : S} (epoch₀ : lc.Epoch (σ 0) s₀) (init : K (π s₀))
+    {σ' : Nat → Nat} (starts : ∀ j, ∃ k, σ' j = σ k) (h0 : σ' 0 = σ 0)
+    {Q' : Type v₁} (π' : S → Q') (κ' : Q' → I) (i₀ : I) :
+    Viability.Kernel (sampledFeedbackProcess C₁ σ' π' κ') (fun st => guardS st.2.2)
+      (σ' 0, i₀, s₀) :=
+  lc.aligned_kernel id cert Δ absorb margin epoch₀ init starts
+    (fun st => (st.2.2, st.1, st.2.1)) (sampledFeedbackProcess_dwell_step C₁ σ' π' κ')
+    (x₀ := (σ' 0, i₀, s₀)) (m := i₀) (congrArg (fun n => (s₀, n, i₀)) h0)
+
+/-- **An open-loop schedule on a sub-grid is kept by one pooled certificate**
+(`LaxCausalAbs.scheduled_kernel`): with the premises of `aligned_kernel` at the whole menu
+(`ν := id`), a strict schedule `σ'` whose every block start is one of `σ` with `σ' 0 = σ 0`, and
+any block schedule `sched`, `C₁.scheduledProcess σ' sched` keeps `guardS` from `(σ' 0, s₀)`. A call
+of `aligned_kernel` through `scheduledProcess_dwell_step`. `laxCausal_openLoop_kernel_transfer`
+stays separate: it asks a kernel of the scheduled macro, a premise specific to `sched`. -/
+theorem LaxCausalAbs.scheduled_kernel {S : Type u} {A : Type v} {I : Type w}
+    {Q : Type z} {B : Type x} {J : Type y}
+    {C₁ : CausalSystem S A I} {C₂ : CausalSystem Q B J}
+    {π : S → Q} {ω : I → J} {σ : Nat → Nat} {M : SlackDist Q}
+    (lc : LaxCausalAbs C₁ C₂ π ω σ M) {guardQ K : Q → Prop} {guardS : S → Prop}
+    (cert : Viability.Certificate (pooledLaw (fun i => C₂.proc (ω i))) guardQ K)
+    (Δ : Nat) (absorb : lc.α Δ + lc.ε ≤ Δ)
+    (margin : ∀ q u, guardQ q → M.d (π u) q ≤ lc.β Δ + lc.η → guardS u)
+    {s₀ : S} (epoch₀ : lc.Epoch (σ 0) s₀) (init : K (π s₀))
+    {σ' : Nat → Nat} (strict' : Strict σ') (starts : ∀ j, ∃ k, σ' j = σ k) (h0 : σ' 0 = σ 0)
+    (sched : Nat → I) :
+    Viability.Kernel (C₁.scheduledProcess σ' sched) (fun ts => guardS ts.2) (σ' 0, s₀) :=
+  lc.aligned_kernel id cert Δ absorb margin epoch₀ init starts
+    (fun ts => (ts.2, ts.1, sched (coarsenIndex σ' ts.1))) (scheduledProcess_dwell_step strict' sched)
+    (x₀ := (σ' 0, s₀)) (m := sched (coarsenIndex σ' (σ' 0)))
+    (congrArg (fun n => (s₀, n, sched (coarsenIndex σ' (σ' 0)))) h0)
+
+end Aligned
+
+namespace SwitchedDrainWitness
+
+/-! ### Block-aligned controllers: on the grid kept, off it the guard can be left (on this family) -/
+
+/-- The two members as one interventional system: intervention `p` runs member `p`. -/
+def Csys : CausalSystem (Nat × Nat) Unit Bool := ⟨P, false⟩
+
+/-- The identity macro under every intervention. -/
+def Cmacro : CausalSystem Nat Unit Bool := ⟨fun _ => R, false⟩
+
+/-- The family as one lax causal abstraction; every field from `sim`. -/
+def lcW : LaxCausalAbs Csys Cmacro π₀ id σ₂ M where
+  obs_eq := rfl
+  strict := (sim false).strict
+  Epoch := (sim false).Epoch
+  EpochQ := (sim false).EpochQ
+  epoch_step i := (sim i).epoch_step
+  epoch_proj := (sim false).epoch_proj
+  α := id
+  β := id
+  α_mono le := le
+  β_mono le := le
+  β_ge_id _ := Nat.le_refl _
+  ε := 0
+  η := 1
+  sim_block i := (sim i).sim_block
+  excursion i := (sim i).excursion
+
+/-- `K = {40}` certifies the pooled macro of the whole menu (`certificate_pooled_iff`, `kcert`). -/
+theorem pooled_kcert :
+    Viability.Certificate (pooledLaw (fun i : Bool => Cmacro.proc (id i))) guardQ K :=
+  Viability.certificate_pooled_iff.mpr ⟨kcert.within, fun _ => kcert.closed⟩
+
+/-- A schedule off the grid of `σ₂`: `0, 3, 5, 7, …`. -/
+def σ₃ : Nat → Nat
+  | 0 => 0
+  | k + 1 => 2 * k + 3
+
+/-- A policy: switch to member `false` on reading `39`, else member `true`. -/
+def κ₃ (x : Nat) : Bool := !(Nat.beq x 39)
+
+/-- The blocks of `σ₃` are no shorter than those of `σ₂`. -/
+theorem σ₃_long : ∀ k, σ₃ k + 2 ≤ σ₃ (k + 1)
+  | 0 => Nat.le_succ 2
+  | _ + 1 => Nat.le_refl _
+
+/-- **Off the grid the reserve leaves the guard**: the sample-and-hold controller at `σ₃` with
+policy `κ₃` goes from `(0, true, (40, 0))` through `(1, true, (39, 1))`, `(2, true, (40, 2))` and
+the switch at the block start `3` to `(3, false, (39, 3))`, then to `(4, false, (38, 4))`. -/
+theorem off_grid_leaves :
+    Reach (sampledFeedbackProcess Csys σ₃ π₀ κ₃) (σ₃ 0, κ₃ (π₀ s₀), s₀) (4, false, (38, 4)) ∧
+      ¬ guardS (38, 4) :=
+  ⟨⟨[(), (), (), ()],
+    .cons (m := (1, true, (39, 1))) ⟨⟨trivial, rfl⟩, rfl, rfl⟩
+      (.cons (m := (2, true, (40, 2))) ⟨⟨trivial, rfl⟩, rfl, rfl⟩
+        (.cons (m := (3, false, (39, 3))) ⟨⟨trivial, rfl⟩, rfl, rfl⟩
+          (.cons (m := (4, false, (38, 4))) ⟨⟨trivial, rfl⟩, rfl, rfl⟩ (.nil _))))⟩,
+   Nat.lt_irrefl 38⟩
+
+/-- **The dwell law at `σ₃` does not keep the guard**: `off_grid_leaves`' course mapped through
+`sampledFeedbackProcess_dwell_step`. -/
+theorem dwell_off_grid_leaves :
+    ¬ Viability.Kernel (dwellLaw P σ₃) (fun x => guardS x.1) (s₀, 0, true) :=
+  fun kept => match off_grid_leaves with
+    | ⟨⟨w, tr⟩, out⟩ =>
+      out (kept ((38, 4), 4, false) ⟨w, trace_map (sampledFeedbackProcess_dwell_step Csys σ₃ π₀ κ₃) tr⟩)
+
+/-- **Sample on the grid; holding long enough is not enough (on this family)**: every
+sample-and-hold controller whose block starts are starts of `σ₂` with first sample `0`, with any
+reading, policy and first member, keeps `39 ≤ x` from `(40, 0)` (`LaxCausalAbs.sampled_kernel` with
+`lcW` and `pooled_kcert`); while a schedule `σ₃` whose blocks are no shorter than `σ₂`'s but whose
+starts are off its grid can drain: with policy `κ₃` it does not keep the guard (`off_grid_leaves`).
+Shown for this family; not every off-grid schedule is claimed to drain. -/
+theorem on_grid_not_off_grid :
+    (∀ (σ' : Nat → Nat), (∀ j, ∃ k, σ' j = σ₂ k) → σ' 0 = 0 →
+      ∀ {Q' : Type} (π' : Nat × Nat → Q') (κ : Q' → Bool) (i₀ : Bool),
+        Viability.Kernel (sampledFeedbackProcess Csys σ' π' κ) (fun st => guardS st.2.2) (σ' 0, i₀, s₀)) ∧
+    (∀ k, σ₃ k + 2 ≤ σ₃ (k + 1)) ∧
+    ¬ Viability.Kernel (sampledFeedbackProcess Csys σ₃ π₀ κ₃) (fun st => guardS st.2.2)
+        (σ₃ 0, κ₃ (π₀ s₀), s₀) :=
+  ⟨fun _ starts h0 => fun π' κ i₀ =>
+     LaxCausalAbs.sampled_kernel lcW pooled_kcert 0 (Nat.le_refl 0)
+       (fun q u gq hd => floor q u.1 gq hd) (s₀ := s₀) rfl rfl starts h0 π' κ i₀,
+   σ₃_long,
+   fun kept => off_grid_leaves.2 (kept _ off_grid_leaves.1)⟩
 
 end SwitchedDrainWitness
 

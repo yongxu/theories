@@ -15,7 +15,7 @@ The network state is a dependent product. Its entities form a tagged sum. A targ
 
 ## Measured handoffs and continuous time
 
-The reserve model uses a separate reading and true reserve. The flow theorems quantify over intervals on which solutions satisfy the indicated ODE. [ContinuousPhase.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean)
+The reserve model uses a separate reading and true reserve; its theorems (the first three rows) sit in [MeasuredHandoffs.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean), moved there from ReplicatorThresholds on 30 November 2026. The flow theorems quantify over intervals on which solutions satisfy the indicated ODE. [ReplicatorThresholds.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean)
 
 | Theorems or constructions | Guarantee and boundary |
 |---|---|
