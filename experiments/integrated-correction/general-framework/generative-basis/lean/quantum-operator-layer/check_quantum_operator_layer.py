@@ -94,8 +94,8 @@ SCOPE = (
     "and n_alpha=1 commutative specialization; "
     "(4) BellBlindness (Cap 3 / R3.3): Bell states Phi+/Phi- with identical I_2/2 local marginals, "
     "identical Z x Z joint law diagLift fairBool, global orthogonality & traceDist = 1, "
-    "lhv_chsh_le_two & separable_chsh_le_two <= 2 vs Tsirelson 2*sqrt(2) > 2, non-separability "
-    "bell_not_separable, and three_layer_blindness_separation; "
+    "lhv_chsh_le_two & separable_chsh_le_two <= 2 vs Tsirelson 2*sqrt(2) > 2, and non-separability "
+    "bell_not_separable; "
     "(5) PetzRecovery (Cap 4 / R3.4): Kraus Petz transpose channel petzChannel, petz_is_cptp, "
     "petz_fixes_reference, unitary & sector-local conditional-expectation exact recovery, "
     "amplitude-damping non-recovery witness, Barnum-Knill bound barnum_knill_petz_bound & strict "
@@ -104,7 +104,7 @@ SCOPE = (
     "kl_zero_exact_reversibility, kl_loss_margin_transfer, and oplax_paced_petz_summary; "
     "(6) QuantumCommutativeBridge (R4): diagState_traceDist_eq_tvDist, diagState_chi2_eq_pearson, "
     "kernelToKraus_apply_diag, petz_specializes_to_bayes, diagonal_state_obeys_chsh_two, "
-    "commutative_subalgebra_induced_openComponent, and three_layer_operator_synthesis."
+    "and commutative_subalgebra_induced_openComponent."
 )
 
 
