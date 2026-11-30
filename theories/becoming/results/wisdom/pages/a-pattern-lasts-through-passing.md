@@ -10,9 +10,29 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 3 | 4 | 0 | 0 | 4 | 0 | 1 of 4 |
+| 8 | 7 | 5 | 7 | 0 | 2 | 6 | 0 | 2 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
+
+## Where the sayings meet it
+
+### Latin (`lat`)
+
+#### abrahamic/christian/thomist
+
+- *the original text is owed*  
+  Thomas Aquinas, Summa theologiae, I.47.2, c. 1265–1268 CE; text owed; saying `s-abrahamic-aquinas-inequality`, independent line 269
+  - **scope**: Summa I.47.2, the sentence in the same response: among things that come to be and pass away there are many individuals of one species, for the conservation of the species, while among incorruptible things one individual suffices. Restricted to a pattern present from some step on whose carriers are brief, it is a case of law 1 (a consequence): no d consecutive steps pass without a carrier beginning, so a lasting pattern with brief carriers has many carriers in turn. — The law proves also that one empty step ends a pattern under the passing premise and that, passing stopped, it ends within d steps; Aquinas gives the many individuals a purpose, the species' conservation, and places it in the order of a universe God makes, which the law does not include. His incorruptible case, one carrier that is not brief, lies outside the law's premise. (read by UR-L01 (Claude Opus))
+  - not read by a second reader
+
+### Sanskrit (`san`)
+
+#### buddhist/yogacara
+
+- <span lang="san-Latn">vartate srotasaughavat</span>  
+  Vasubandhu, Triṃśikā, 4d, c. 4th–5th century CE; cited; saying `s-buddhist-store-flows`, independent line 309
+  - **scope**: Triṃśikā 4cd, quoted 4d (packet text): and it goes on like a torrent of a stream. Restricted to the law's premises, the store goes on as a stream goes on, present throughout while what bears it at each moment is brief, so new bearers keep beginning. That is a case of law 1's consequence. — The source's recognition, set aside: that the store consciousness is a pattern borne by momentary instances. The simile claims continuity through constant renewal; the law proves that a lasting pattern with brief carriers has a carrier beginning within every d steps, and under the passing premise that it is passed on (law 2); the saying states only this mode of going on, not the bound d or what passing stops (law 3). (read by UR-L09 (Claude Opus))
+  - not read by a second reader
 
 ## Where they diverge from it or read it contrary
 
@@ -30,6 +50,22 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   National Museum of Australia and Western Desert custodians, Songlines: Tracking the Seven Sisters, Exhibition overview, custodians’ purpose of passing on the connection between stories and Country., early 21st century; withheld (copyright), National Museum of Australia, exhibition’s public English overview; saying `s-indigenous-western-desert-seven-sisters`, independent line 700
   - **divergence** (read under the wisdom `w-passing-on`, of which this law is a case): Elders chose what to bring to later generations through the public exhibition. — The people, artworks and Country matter to that act of transmission. Re-read under the defined relations (registry at 2fabada680): With the text absent, the Seven Sisters exhibition overview locates transmission in custodians' decision to share connections between story and Country, a purpose beyond passing on a procedure or material support. Version 2 re-read: step 1, rejudged from step 2 at step 3 — The exhibition’s stated purpose gives custodians a role in passing connections between story and Country to new carriers and identifies what they wish to preserve; case changed from learned-procedure-transmission, support-passed-on to a-pattern-lasts-through-passing. Version 4 re-read: step 3, divergence unchanged. Continued passing can keep a pattern through successive custodians. Preserving the connection between stories and Country for later generations is the custodians' purpose in exhibiting them. Version 6 re-read r-wd-v6-2026-11-30: C. The saying is a purpose reported of others. The exhibition overview, by the National Museum of Australia with the Western Desert custodians, says that Elders chose to share the Seven Sisters songlines so that the connection between story and Country passes to later generations. The holders are the custodians, whose decision and purpose it is. The reporter is the overview, which endorses the purpose as the exhibition's own. As far as the locator shows, the purpose is the overview's rendering rather than the custodians' quoted words. The text is withheld for copyright and was read from its locator only. A practice the sentence gives as done for a purpose is a justified practice and is never entailed. The pattern-passing law proves only that, under its passing premise, a pattern outlasting brief carriers is passed across one of every d steps. Divergence stands. (read by astra (row WD); re-read r-wd-reread-2026-11-30 (astra, high effort); v2 re-read r-wd-v2-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30; v6 re-read r-wd-v6-2026-11-30 (Opus, six lanes; second reader on changes and witnesses))
+  - **checked** by a second reader
+
+### Sanskrit (`san`)
+
+#### buddhist/yogacara
+
+- <span lang="san-Latn">tasya vyāvṛtirarhatve</span>  
+  Vasubandhu, Triṃśikā, 5a, c. 4th–5th century CE; cited; saying `s-buddhist-store-at-arhatship`, independent line 309
+  - **divergence**: Triṃśikā 5a (packet text): its turning back (ceasing) is at arhatship. It meets law 3, which speaks to the end of a pattern borne by passing carriers. — The source places the end of the store consciousness at a named attainment. The account proves that a pattern borne by brief carriers ends within d steps once passing stops; it does not define arhatship or say when passing stops, so the claim is neither proved nor denied. That the store's ending is its passing stopping is a reading. (read by UR-L09 (Claude Opus))
+  - not read by a second reader
+
+#### indian/brahmanical/bhagavad-gita
+
+- <span lang="san-Latn">dharme naṣṭe kulaṃ kṛtsnam adharmobhibhavaty uta</span>  
+  Bhagavad Gītā, 1.28–46, words of 1.40, c. 200 BCE–200 CE; cited; saying `s-indian-gita-family`, independent line 564
+  - **divergence**: When dharma is destroyed, adharma overcomes the whole family (Gītā 1.40, second half; the first half says that when the family is destroyed its eternal family laws perish). A pattern carried by a family ending, and something else taking its place. — The first half of the verse, another claim, meets the record's consequence that under the passing premise a step with no carrier is followed by none and the pattern ends. The packet's half adds that what follows is adharma overpowering the family, a value word and a dynamics the record does not give: it does not say what replaces an ended pattern, and which patterns are worth passing it leaves open. Arjuna then goes on (1.41) to a further chain about women and mixing of varṇa. (read by UR-L08 (Claude Opus))
   - **checked** by a second reader
 
 ### Literary Chinese (`lzh`)

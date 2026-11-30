@@ -10,11 +10,21 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 0 of 1 |
+| 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- *the original text is owed*  
+  Aristotle, Metaphysics, IX.3, 1046b29–1047a10, 4th century BCE; text owed; saying `s-greek-aristotle-builder`, independent line 469
+  - rendering (eng, W. D. Ross): <span lang="eng">a man will not be a builder unless he is building</span>
+  - **divergence**: Metaphysics IX.3, 1046b29-1047a10: against the Megarians, who say a thing can act only when it acts, Aristotle argues that then one would not be a builder unless building, would lose the art on stopping and not regain it, and that such views do away with movement and becoming; being able and acting differ. It meets the record's reading of what can be had from a configuration as what it reaches under the law, and the consequence that what can be had from one configuration is kept at another exactly where the other leads back to it. — The law speaks to the saying's matter, a capacity held while not exercised, and in its definitions keeps what can be reached apart from the step taken, so the Megarian identification is not the map's; that distinction is a premise of the reading, and what the saying asserts of it the law assumes. The law proves only that the idle configuration keeps the capacity exactly where it leads back to the building one; that the resting builder can so return is Aristotle's recognition, and his claim that the contrary view abolishes becoming is his argument, not the law's. (read by UR-L05 (Claude Opus))
+  - not read by a second reader
 
 ### Mandarin Chinese (`cmn`)
 

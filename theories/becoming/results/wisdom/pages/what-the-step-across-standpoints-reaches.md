@@ -10,11 +10,21 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
+| 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
+
+### Latin (`lat`)
+
+#### roman/epicurean
+
+- *the original text is owed*  
+  Lucretius, De rerum natura, III.830–831, 1st century BCE; text owed; saying `s-roman-lucretius-death`, independent line 481
+  - rendering (eng, William Ellery Leonard): <span lang="eng">nor concerns us in the least</span>
+  - **divergence**: Lucretius III.830-831 (Leonard's English, MIT Classics): therefore death is nothing to us and concerns us not at all, since the nature of the mind is mortal. Met: the record's premise that each standpoint presupposes significance for its own center's continuation, from which, with invariance across standpoints, the centers' continuation is forced to have significance. — The saying denies that one's own ending concerns oneself, grounded in the mind's mortality. In the record a standpoint's presupposition about its own continuation is a hypothesis; denying it is denying a premise, which is divergence. The record adds what follows where it is held: exactly the centers' continuation has significance from every standpoint. Lucretius' ground, that nothing remains to feel after death, is about experience, which no law defines. (read by UR-L07 (Claude Opus))
+  - not read by a second reader
 
 ### Literary Chinese (`lzh`)
 

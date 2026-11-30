@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 1 | 1 | 0 | 4 | 0 | 0 | 0 of 4 |
+| 6 | 6 | 1 | 2 | 0 | 4 | 1 | 1 | 0 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -36,3 +36,20 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, W. R. Paton): <span lang="eng">interposes</span>
   - **scope**: One tribune can interrupt senate business. — The general equilibrium result assumes an effective cutoff and compares payoffs. Polybius identifies who could bring business to a standstill. (read by WT-greek-roman (Codex astra ultra))
   - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/historiography/thucydidean
+
+- *the original text is owed*  
+  Thucydides, History of the Peloponnesian War, V.89, Athenian envoys, late 5th century BCE; text owed; saying `s-greek-thucydides-melos-envoys`, independent line 523
+  - rendering (eng, Richard Crawley): <span lang="eng">between equals in power</span>
+  - **divergence**: V.89, the Athenian envoys: in human reckoning what is just is decided where necessity is equal on both sides, while the stronger do what they can and the weaker give way. Read on the record's two-party courses, it meets the consequences that mutual restraint is the unique pure Nash equilibrium where each party can close the other's port after a cutoff (each can impose loss on the other), and that on the widened menu without that reciprocal gate mutual taking is. — The law speaks to the saying's matter, when restraint between two parties holds, and proves restraint stable where the check is reciprocal and taking stable where it is not, under its yield premises. Thucydides's envoys name the restraint justice (a name of praise), assert that it is in question only between equals, a claim the law proves only as a sufficient condition and one witness against, and add that the weaker give way. The law proves neither the only nor its negation. (read by UR-L05 (Claude Opus))
+  - not read by a second reader
+- *the original text is owed*  
+  Thucydides, History of the Peloponnesian War, V.105, Athenian envoys, late 5th century BCE; text owed; saying `s-greek-thucydides-melos-power`, independent line 527
+  - rendering (eng, Richard Crawley): <span lang="eng">rule wherever they can</span>
+  - **contrary-reading**: V.105, the Athenian envoys: of the gods we believe and of men we know that, by a necessity of nature, they rule wherever they can. Read as a must-claim about what parties able to take do, within the record's two-party courses: under a reciprocal gate that closes an overdrawing partner's port after a cutoff, with what deviation yields before the cutoff below restraint's yield over the horizon, mutual restraint is the unique pure Nash equilibrium on a menu that still holds deviation, so each party, able to take, does not. — The same record proves the Athenian claim's case beside it: on the widened menu without the gate, mutual taking is the unique pure Nash equilibrium (course_menu_widening_nash_obstruction), and drawers-in-turn-draw-everything gives another such case, where two drawers ranking their own draws take everything at every perfect profile. So the saying may still hold where no reciprocal check reaches the stronger party, which is the Athenians' situation as they describe it to Melos; whether being stopped later by the gate counts as not being able is a question of reading can. The gods are a bearer named, and the claim of a law of nature is the envoys' ground; both readings are kept. (read by UR-L05 (Claude Opus))
+  - second reader could not judge (The stored edition (archive.org OCR of Thucydides, V.105) holds the start of the sentence, 'we believe of the divine by opinion, and of the human clearly, always, by a necessity of nature', and, after it, 'neither having made this law nor first using it when made, but having found it existing and leaving it to exist for ever, we use it'; the clause that says what the necessity is (in the translation, to rule wherever they can) falls on an OCR line that is garbled beyond reading. I cannot read the saying's own claim in the stored edition with confidence, so, as asked, I give cannot-judge rather than an answer from memory. My earlier answer, read from the Crawley translation's phrase in the packet and my own knowledge, was divergence against the named record (with drawers-in-turn-within-capacities named in the reason as more exact).)

@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 2 | 2 | 0 | 2 | 0 | 0 | 0 of 2 |
+| 3 | 3 | 3 | 3 | 0 | 2 | 1 | 0 | 0 of 3 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -32,4 +32,15 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。</span>  
   管子, 國蓄 73, V3M04:23, late Warring States to Han, c. 3rd–1st century BCE; stored, verbatim; saying `s-chinese-guanzi-held-grain`, independent line 334
   - **scope**: Reachable stocks and the difference between a path and delivery by a deadline. — The record allows pairing within a closure and gives a case where closure counts do not supply direct matches. The passage brings the unmet meal into view. (read by WT-chinese-beyond (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/presocratic/heraclitean
+
+- <span lang="grc-Grek">τροπαὶ</span>  
+  Heraclitus, Fragments, DK 22 B31 (transformations of fire), c. 500 BCE; cited; saying `s-greek-heraclitus-b31`, independent line 398
+  - **divergence**: Heraclitus DK 22 B31: turnings of fire, first sea, and of sea half earth, half burning wind; sea is dispersed and measured into the same proportion as it was before it became earth. Met: the record's tie between conservation of a total on every family a relation closes and transfers along the relation that balance each step. — The saying asserts that through each turning the measure is kept (measured to the same amount as before). In the record conservation on closed families is the condition of an iff: it holds exactly where balancing transfers along the relation exist. Asserted alone, conservation is what the record takes on one side of its equivalence, not a consequence. The record adds that conservation of the whole total does not give balance along a relation that does not join where the amount moves; the saying adds an order of transformations (fire, sea, earth) the record does not state. (read by UR-L07 (Claude Opus))
   - not read by a second reader

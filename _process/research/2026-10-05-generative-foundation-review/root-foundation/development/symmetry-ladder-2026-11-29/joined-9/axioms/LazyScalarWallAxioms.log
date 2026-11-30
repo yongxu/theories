@@ -1,0 +1,16 @@
+'SymmetryLadderI.OpenEnds.entry_of_mul_single_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.lazy_kraus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.lazy_sqrt_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.lazy_gap_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.lazy_mem_stable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.mem_bot_iff_smul_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.lazy_zeroGap_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.lazy_stableZeroGap_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.lazy_eq_one_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.lazy_peripheral_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.lazy_one_mem_stableStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.lazy_spectrum_stableStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.lazy_stable_scalar_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetryLadderI.OpenEnds.spectrum_stableStar_eq_not_mul_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

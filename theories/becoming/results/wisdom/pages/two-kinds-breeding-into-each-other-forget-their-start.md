@@ -6,11 +6,21 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 0 | 1 | 0 | 1 of 1 |
+| 2 | 2 | 2 | 2 | 0 | 0 | 2 | 0 | 1 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
 ## Where they diverge from it or read it contrary
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/platonic
+
+- *the original text is owed*  
+  Plato, Republic, III 415a–c, 4th century BCE; text owed; saying `s-greek-plato-metals`, independent line 420
+  - rendering (eng, Benjamin Jowett): <span lang="eng">a golden parent will sometimes have a silver son</span>
+  - **divergence**: Republic III 415a-b, within the myth Socrates proposes to tell: being all akin, you would for the most part beget offspring like yourselves, but sometimes a silver offspring would be born from gold and a golden from silver, and so all the others from one another. Met: the record's premise that each kind leaves fixed numbers of both kinds (a rule u, v under which each kind can leave the other). — Read on Plato's Greek (stored Perseus text); the English rendering cited in the store is Jowett's. The clause asserts the structure the record takes as its premise, that each kind leaves offspring of the other kind as well as its own; restricted to that premise it is not a consequence, so not entailed. The record adds what the saying does not state: where the others leave carriers, every pair of courses forgets its start, and where carriers leave others while others leave none, the courses keep their gap. The sentence before it adds a god who mixes the metals at birth (an agent the saying asserts), and the sentence after demands that rulers place each child by its metal; both are other claims. The whole is told as a myth Socrates himself calls a falsehood (414b-c). (read by UR-L07 (Claude Opus))
+  - not read by a second reader
 
 ### Literary Chinese (`lzh`)
 

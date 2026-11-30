@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 2 | 0 | 2 | 1 | 0 | 1 of 3 |
+| 7 | 5 | 3 | 4 | 0 | 2 | 5 | 0 | 1 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -31,6 +31,23 @@ An independent line counts sayings that come from one another (translation, comm
 
 ## Where they diverge from it or read it contrary
 
+### Latin (`lat`)
+
+#### abrahamic/christian/thomist
+
+- *the original text is owed*  
+  Thomas Aquinas, Summa theologiae, I.47.2, c. 1265–1268 CE; text owed; saying `s-abrahamic-aquinas-inequality`, independent line 269
+  - **divergence**: Summa I.47.2: formal distinction always requires inequality, since forms are like numbers that differ by adding or removing a unit, so species are ordered by grade. Restricted to courses compared by positive weightings, the law proves cases against the always-claim: where each of two courses admits an item the other does not, positive weightings rank them either way (law 2), and under one equal weight for every item two distinct courses admitting the same number of items weigh the same (law 7). — Aquinas's inequality is a grade of perfection among forms, set by divine wisdom for the perfection of the whole: a ground and a value the law does not carry. The law's cases of courses that tie, or rank either way, under positive weightings do not deny a ranking of forms by perfection, so the law neither proves nor denies the saying. The saying still holds where the forms nest, as in Aquinas's own analogy of numbers: where one admits all the other does and more, every positive weighting ranks it strictly higher (law 1). Aquinas also gives God's wisdom as the cause of inequality, for the perfection of the universe, which the law neither proves nor denies. (read by UR-L01 (Claude Opus))
+  - relation adopted from the second reader by the link's owner (Read at the cited New Advent text of ST I.47.2: Aquinas holds that the distinction and inequality of things are caused by divine wisdom for the perfection of the universe; forms differ by grades like numbers, and a universe in which only one grade of goodness were found would not be perfect. Step 1: the claim that a whole holding many grades ranks above one holding a single grade speaks to the law's matter, the ranking of a course that admits more over one that admits less. Step 2: the agent (divine wisdom) and the ground of the ranking (perfection, a value) are asserted, not words that only name the case; that a standpoint's order is a positive weighting is a premise the record says is supplied, not derived. Step 3: the law proves that every positive weighting ranks a widening higher, and says outright that it does not show widening is better; it proves nothing of a divine cause or of perfection as the ground, nor their negation. Divergence.)
+- *the original text is owed*  
+  Thomas Aquinas, Summa theologiae, I.47.1, c. 1265–1268 CE; text owed; saying `s-abrahamic-aquinas-kinds`, independent line 269
+  - **divergence**: Summa I.47.1: because one creature cannot represent the divine goodness sufficiently, God produced many and diverse creatures, so that what one lacks is supplied by another; the whole universe shares in and represents that goodness more perfectly than any one creature. It meets law 1: inclusion never lowers a weighted count, and a course admitting more is ranked strictly higher by every positive weighting. — The law proves that the whole, admitting what each part admits, is ranked at least as high as any part by every positive weighting and strictly higher where it admits more. Aquinas adds the agent and ground, God's intention to communicate and represent his goodness, and measures by that goodness, not by any weighting the law ranges over. (read by UR-L01 (Claude Opus))
+  - not read by a second reader
+- *the original text is owed*  
+  Thomas Aquinas, Summa theologiae, I.25.6 ad 3, c. 1265–1268 CE; text owed; saying `s-abrahamic-aquinas-other-universe`, independent line 269
+  - **divergence**: Summa I.25.6 ad 3: God could make other things, or add others to those made, and that universe would be better. It meets law 1: a course admitting every item another admits and more is ranked strictly higher by every weighting positive on every item; and law 6: a weighting that gives an added item no weight ranks the two alike. — Aquinas says the enlarged universe would be better, measured by God's goodness and the order it holds; the law proves only that every positive weighting ranks an enlargement higher, and that a weighting leaving the added item out does not. Which measure is the good the law does not say. The first clause, that given these things the universe cannot be better because improving one part would break the proportion of the order, as an overtightened string spoils the melody, speaks of no ranking by admission and is not read by this law. (read by UR-L01 (Claude Opus))
+  - not read by a second reader
+
 ### English (`eng`)
 
 #### lineage/theway
@@ -39,3 +56,12 @@ An independent line counts sayings that come from one another (translation, comm
   THEWAY.md, line 141, 27 November 2026; stored, verbatim; saying `s-lineage-theway-no-weights`, independent line 24
   - **divergence**: not two competing objectives whose relative weights we must calculate. — Step 1: the saying is about whether a comparison needs weights, the law's matter (over a finite listing one course widens another exactly when every additive weighting counting each listed item above zero ranks it higher; a mixed comparison is decided both ways). Step 2: it states part of it, that there is a comparison no choice of weights enters; what remains is the further claim that harmony and plurality never stand as a mixed pair. The law carries no such claim, and four-cases-of-a-part says a mixed pair is not ordered by inclusion and ordering it needs a measure. Step 3: adds, denies nothing the law states: divergence. (read by Claude (Fable 5.2), 30 Nov 2026, under version 2 of row WS's relation definitions (registry.json, 1bcab0b36), by its four steps; laws read in their records' statements, laws and limits)
   - **checked** by a second reader
+
+### Literary Chinese (`lzh`)
+
+#### chinese/nurturing-life/zihuazi
+
+- <span lang="lzh-Hant">全生為上，虧生次之，死次之，迫生為下。</span>  
+  呂氏春秋, 仲春紀 貴生, four ranks attributed to 子華子, received base text, c. 239 BCE; stored, verbatim through `mediawiki` at `exact`; saying `s-chinese-lushi-zihuazi-ranks`, independent line 381
+  - **divergence**: Whole life is highest, diminished life next, death next, forced life lowest. Read as an order of courses by what each keeps, the first two ranks meet the record's laws, consequences: a course keeping everything another admits and more is ranked higher by every positive weighting. Placing forced life below death is where the saying leaves the law's premises. — Under the record's premises (two-valued admissions on a finite listing, natural weights positive on every item), a course admitting anything widens one admitting nothing, so every positive weighting ranks forced life above death. The ranking is Zihuazi's valuation; the chapter's explanation counts the indignity of forced life (what is most detested) as worse than nothing, a weighting with a negative item that the law's premises do not include. A saying that weighs outside the premises denies a premise, so the relation is divergence. The ranks are values; no statement of the dynamics gives them. (read by UR-L11 (Claude Opus))
+  - not read by a second reader

@@ -10,9 +10,21 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2 | 2 | 1 | 2 | 0 | 0 | 2 | 0 | 2 of 2 |
+| 5 | 5 | 3 | 5 | 0 | 1 | 4 | 0 | 2 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
+
+## Where the sayings meet it
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### abrahamic/christian/pauline
+
+- *the original text is owed*  
+  1 Corinthians, 12:22–25, c. 53–55 CE; text owed; saying `s-abrahamic-paul-weak`, independent line 258
+  - rendering (eng, King James Version translators): <span lang="eng">those members of the body, which seem to be more feeble, are necessary</span>
+  - **scope**: 1 Corinthians 12:22: the members of the body that seem weaker are necessary. Restricted to a whole active exactly while every part is, it is a case of law 1 (a consequence): such a whole is inactive wherever one part is and ends as soon as one part ends, so every part, however it seems, is needed for it. — The law proves this of every part of such a whole and adds that a whole of every part is brief wherever a part is; it also shows (law 6) that a lineage active at every step is a whole of no member, so not every whole needs each part. That the body is a whole of every member is Paul's recognition. Paul adds that God composed the body giving more honour to the part that lacked, so that there be no division (12:23–25), a ground and an agent the law does not include. (read by UR-L01 (Claude Opus))
+  - not read by a second reader
 
 ## Where they diverge from it or read it contrary
 
@@ -31,3 +43,19 @@ An independent line counts sayings that come from one another (translation, comm
   theories/architecture-for-a-living-earth/chiang-mai-2025/CITY-DESIGN.md, Underground movement without an underground citywide slab; chiang-mai-2025/README.md, Afternoon rain · crosswalk cx-archearth-part-failure-kept-local, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-science-archearth-part-failure-kept-local`, independent line 148
   - **divergence** (read under the wisdom `w-judging-together`, of which this law is a case): A whole active exactly while every listed part is ends as soon as one part ends. A whole active exactly where at least j of its listed parts are, j below their number, stays active when one part ceases while the rest are active, and is then diminished, some parts active and not all. — Version 3 re-read: several laws, The outage objective also turns on which parts must be active for the city’s services to continue, a dependence the whole-of-every-part law makes explicit. Version 4 re-read: step 3, divergence unchanged. A service requiring every part ends when a part is lost. Keeping life dependable through an outage is a design objective and requires some provision for continuing without that part. Points re-read r-wd-points-2026-11-30: part restated to the saying's own text; the earlier part's second sentence read the source's preceding sentence (independently usable alternatives in the below-ground networks), not this saying. (read by v3 re-read r-wd-v3-2026-11-30 (astra); v4 re-read r-wd-v4-2026-11-30; points re-read r-wd-points-2026-11-30 (Opus))
   - **checked** by a second reader
+
+### Sanskrit (`san`)
+
+#### buddhist/madhyamaka
+
+- *the original text is owed*  
+  Candrakīrti, Madhyamakāvatāra, VI.151–159, c. 7th century CE; text owed; saying `s-buddhist-chariot-dependent-designation`, independent line 315
+  - **divergence**: Madhyamakāvatāra VI.151–159, Jinpa's translation (read from the edition): a chariot is not other than its parts, not identical with them, does not possess them, is not in them nor they in it, is not their mere collection and not their shape; the mere collection would leave a chariot in unassembled parts, and the shape cannot be it either; found in none of the seven ways, it is designated in dependence on its parts by worldly convention alone, and that convention is not to be undermined. It meets the record's law 1, which defines a whole by the activity of its parts. — The source analyses the whole-part relation and concludes that the whole is a dependent designation, adding a demand not to undermine worldly convention. The account defines wholes of every part, of some part and graded wholes by when they are active, and says that which whole a formation is, and whether any whole is constitution rather than coincidence of activity, are readings. It neither proves nor denies that a chariot is found in none of the seven ways. Its whole of every part is close to the mere collection Candrakīrti rejects, since it is active wherever the parts are, assembled or not; the account states it as a definition, not as what a chariot is. (read by UR-L09 (Claude Opus))
+  - not read by a second reader
+
+#### indian/artha/statecraft
+
+- <span lang="san-Latn">svāmy.amātya.jana.pada.durga.kośa.daṇḍa.mitrāṇi prakṛtayaḥ</span>  
+  Kauṭilya, Arthaśāstra, 6.1.1, late first millennium BCE–early first millennium CE, composite; cited; saying `s-indian-kautilya-constituents`, independent line 621
+  - **divergence**: The king, the minister, the countryside, the fort, the treasury, the army and the ally are the constituents (Arthaśāstra 6.1.1, opening the book on the constituents). It says which parts the state has. — The source asserts which seven parts make up a realm; the record leaves which formations are a whole's parts to a reading (its does_not_show), and proves only how a whole read off its parts' activity arises, ceases and is diminished. Kauṭilya's next sūtras describe the excellence of each constituent, a further standard. Could be read as a term (a list defining prakṛti); kept as a saying because the sentence asserts the composition of the state. (read by UR-L08 (Claude Opus))
+  - not read by a second reader

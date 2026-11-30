@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 1 | 2 | 2 | 0 | 3 | 0 | 0 | 0 of 3 |
+| 4 | 1 | 2 | 2 | 0 | 3 | 1 | 0 | 0 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -36,4 +36,15 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">然種自類因果不俱，種、現相生決定俱有</span>  
   成唯識論 (Cheng weishi lun), compiled and translated by Xuanzang, T1585, juan 4, T31.19c4–9, 659 CE; stored, verbatim; saying `s-buddhist-seeds-and-manifestation`, independent line 309
   - **scope**: A seed as a disposition that may be absent from the description of manifest activity. — The commentary says how seeds and manifestations condition one another. Projection onto the manifest state works only when the omitted difference leaves the next manifestation unchanged. (read by WT-buddhist (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Sanskrit (`san`)
+
+#### buddhist/yogacara
+
+- <span lang="san-Latn">tatrālayākhyaṃ vijñānaṃ vipākaḥ sarvabījakam</span>  
+  Vasubandhu, Triṃśikā, 2cd, c. 4th–5th century CE; cited; saying `s-buddhist-store-consciousness`, independent line 309
+  - **divergence**: Triṃśikā 2cd (packet text): there, the consciousness called ālaya, which is ripening and bears all seeds. In its sentence it names the first transformation of consciousness. It meets law 7, which speaks to a present state whose next step depends on a carried part that the state's own projection does not show. — The source posits a bearer, the store consciousness, which carries all seeds and is itself the ripening of past acts. The account proves exactly when a projection of the state carries a law and when a hidden part such as the rule decides the next step; it supplies no bearer of that part, so the store consciousness is an agent the saying adds, neither proved nor denied. (read by UR-L09 (Claude Opus))
   - not read by a second reader

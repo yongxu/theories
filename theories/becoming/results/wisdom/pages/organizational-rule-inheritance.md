@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 19 | 19 | 3 | 9 | 1 | 4 | 15 | 0 | 5 of 20 |
+| 21 | 21 | 3 | 10 | 1 | 4 | 17 | 0 | 5 of 22 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -53,6 +53,17 @@ An independent line counts sayings that come from one another (translation, comm
 ## Where they diverge from it or read it contrary
 
 ### English (`eng`)
+
+#### african/ubuntu
+
+- *the original is withheld (copyright)*  
+  Mogobe B. Ramose, An African Perspective on Justice and Race, §26, on restoring territorial title and sovereignty after conquest., 2001; withheld (copyright), polylog, English article; saying `s-african-ramose-restoration-sovereignty`, independent line 693
+  - **divergence**: Read at the essay's §26 (polylog English text). The part read: restoring territorial title, and sovereignty to the extent held at conquest, with restitution and reparation, is the basic demand of justice, because conquest without law or morality cannot found the conqueror's title and long possession (extinctive prescription) does not extinguish the conquered peoples' claim. It meets the law's matter: whether a quantity (here title) can change along a course none of whose moves passes the gate (here a lawful transfer), and the consequence that a course which changes it contains a gated move. — Ramose demands an outcome (restoration) and grounds it in justice and in the legal philosophy of the conquered peoples; a demand and its ground are not entailed by a statement of the dynamics. The law adds an exact form of his argument against prescription: if every move other than a lawful transfer keeps title (a premise, here supplied by the conquered peoples' law), then title is kept along every such course of any length, so years of possession never move it, and any change of title is located at a gated step (Gated.kept_along_iff, change_located). Which moves keep title, and whether conquest is gated, is the recognition the law leaves to the reader; Ramose supplies it, and the law does not decide it. (read by UR-L10 (Claude Opus))
+  - not read by a second reader
+- *the original is withheld (copyright)*  
+  Publisher’s description of Mogobe B. Ramose, African Philosophy through Ubuntu, Publisher’s description of the 1999 book on the return of territory and reparations; a book description, not a located authorial passage on reconciliation., 1999 book; withheld (copyright), Mond Books, Google Books description of the volume; only the description was checked for this claim; saying `s-african-ramose-territory-book-description`, independent line 692
+  - **divergence**: Read at the publisher's description (Google Books), a description of the 1999 book and not an authorial passage. The part read: justice arising from conquest, by unjust war and enslavement, requires that land be returned to its original indigenous owners and that they be compensated. It meets the law's matter as the §26 essay does: whether title can change without a gated move. — The description demands an outcome (return and compensation) grounded in justice: divergence. Another sentence of it says that decolonisation has not changed the European outlook or the practices that follow from it, which still shape relations with former colonies; read against the same record, that is a recognition that formal decolonisation was a handoff with no adoption of a new rule, after which the rule protocol proves the rule is inherited (every history without adoption inherits the rule). That sentence is a separate claim, not this link's, and its recognition is the description's, not the law's. (read by UR-L10 (Claude Opus))
+  - not read by a second reader
 
 #### ai-alignment/context-runtimes
 

@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 0 of 1 |
+| 2 | 2 | 2 | 2 | 0 | 1 | 1 | 0 | 0 of 2 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -23,4 +23,15 @@ An independent line counts sayings that come from one another (translation, comm
 - *the original is withheld (copyright)*  
   Peter Sterling, Allostasis: A model of predictive regulation, Abstract and §1, pp. 5–6, 2012 CE; withheld (copyright), Physiology & Behavior 106 (2012), pp. 5–15; saying `s-science-sterling-predictive-regulation`, independent line 738
   - **scope**: A forecast can change whether an organism prepares before a demand occurs. — Sterling asks how a forecast recruits organs and behavior. For two actions and supplied case weights, the theorem compares the best cue-dependent action, after cost, with both fixed choices. (read by WT-medicine (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Pali (`pli`)
+
+#### buddhist/pali/majjhima
+
+- <span lang="pli-Latn">Evameva kho, rāhula, paccavekkhitvā paccavekkhitvā kāyena kammaṁ kattabbaṁ, paccavekkhitvā paccavekkhitvā vācāya kammaṁ kattabbaṁ, paccavekkhitvā paccavekkhitvā manasā kammaṁ kattabbaṁ.</span>  
+  Majjhima Nikāya · Ambalaṭṭhikarāhulovādasutta, MN 61 §8.4, Early Buddhist oral tradition, c. 5th–1st centuries BCE; stored, verbatim; saying `s-buddhist-examining-action`, independent line 298
+  - **divergence**: MN 61 §8.4 (stored mn61_root-pli-ms.json): just so, Rāhula, an act is to be done by body, by speech and by mind only after reflecting again and again, as one looks in a mirror. It meets law 3, which speaks to acting after a reading against committing to an act beforehand. — The source commands a practice, reflecting before, during and after an act on whether it harms oneself, others or both (§§9–11). The account proves that, where the reading tells the candidate and the valuation is shared, choosing after it never stands below committing beforehand, and stands above it exactly where no act is best everywhere; it proves no duty to reflect and supplies none of the source's measure of harm, so the command is neither proved nor denied. (read by UR-L09 (Claude Opus))
   - not read by a second reader

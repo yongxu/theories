@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 1 | 1 | 3 | 0 | 0 | 0 | 0 of 3 |
+| 5 | 5 | 1 | 1 | 3 | 0 | 2 | 0 | 1 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -31,4 +31,19 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="san-Latn">na pradeśaviśeṣe kvacid ghaṭaḥ, upalabdhikṣaṇaprāptasyānupalabdheriti</span>  
   Dharmakīrti, Nyāyabindu, II.12, c. 7th century CE; cited; saying `s-buddhist-unseen-pot`, independent line 321
   - **agreement**: The absence of a pot where it would have been seen. — Dharmakīrti supplies a test of detectability. In the theorem the claim of presence is excluded exactly when it fails in every observationally compatible history. (read by WT-buddhist (Codex astra ultra))
+  - not read by a second reader
+
+## Where they diverge from it or read it contrary
+
+### Sanskrit (`san`)
+
+#### buddhist/epistemology/pramana
+
+- <span lang="san-Latn">tasya viṣayaḥ svalakṣaṇam</span>  
+  Dharmakīrti, Nyāyabindu, I.12–17, quoted I.12, c. 7th century CE; cited; saying `s-buddhist-perceptual-particular`, independent line 319
+  - **divergence**: Nyāyabindu I.12: its object, that of perception, is the particular (svalakṣaṇa). It meets law 6, which speaks to what a reading through what couples in can reach: the class of histories alike with the actual one through those couplings. — The source defines the object of perception, as the epistemology's own term: the momentary particular that acts on the senses. The account proves that what a formation reads through its couplings is fixed only up to the class alike through them; it does not define a perceptual object, and neither proves nor denies that perception's object is the particular, since its particular and the account's class are read in different terms. A reader may ask whether Dharmakīrti's particular is what couples in or the history itself. (read by UR-L09 (Claude Opus))
+  - **checked** by a second reader
+- <span lang="san-Latn">tatra pratyakṣaṃ kalpanāpoḍhamabhrāntam</span>  
+  Dharmakīrti, Nyāyabindu, I.2–6, quoted I.4, c. 7th century CE; cited; saying `s-buddhist-unerring-perception`, independent line 318
+  - **divergence**: Nyāyabindu I.4: there, perception is free of conceptual construction and not erroneous. It meets laws 3 and 5, which speak to when a reading excludes what holds: an exclusion made through what couples in alone never excludes what holds, while one made relative to a supplied model can, where the model is wrong. — The source defines perception by two marks, freedom from conceptual construction and freedom from error, and Dharmakīrti keeps them as two because a cognition free of construction can still err through a defect of the sense. The account proves the two laws above, which read as a relation between the marks: error enters an exclusion only with a model. It states no definition of perception and does not prove that the two marks go together, so the definition is neither proved nor denied. (read by UR-L09 (Claude Opus))
   - not read by a second reader

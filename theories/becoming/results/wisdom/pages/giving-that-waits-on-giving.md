@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 2 | 2 | 2 | 0 | 3 | 1 | 0 | 1 of 4 |
+| 10 | 8 | 7 | 8 | 0 | 3 | 7 | 0 | 1 of 10 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -35,6 +35,51 @@ An independent line counts sayings that come from one another (translation, comm
 
 ## Where they diverge from it or read it contrary
 
+### Ancient Greek (to 1453) (`grc`)
+
+#### abrahamic/christian/gospels
+
+- *the original text is owed*  
+  Matthew, 5:38–48, late 1st century CE; text owed; saying `s-abrahamic-matt-talion`, independent line 159
+  - rendering (eng, King James Version translators): <span lang="eng">An eye for an eye, and a tooth for a tooth</span>
+  - **divergence**: Matthew 5:44–47: love your enemies; if you love those who love you, what reward have you, since tax collectors do the same. It meets the law on giving that waits on giving: with memory, one withholding ends all giving in a family it reaches, and restoring needs a law under which a formation gives whatever it waits on. — Jesus commands love of enemies and grounds it in the Father who makes the sun rise on the evil and the good (5:45); the law proves that giving which waits on giving cannot restore itself once withholding enters, and that a formation giving first can restore it (record restoring-giving-from-the-worst-start). It does not say that anyone should give first. (read by UR-L01 (Claude Opus))
+  - not read by a second reader
+
+#### greek/historiography/thucydidean
+
+- *the original text is owed*  
+  Thucydides, History of the Peloponnesian War, V.90, Melian reply, late 5th century BCE; text owed; saying `s-greek-thucydides-melos-protection`, independent line 524
+  - rendering (eng, Richard Crawley): <span lang="eng">what is our common protection</span>
+  - **divergence**: V.90, the Melians: since you speak of interest rather than justice, it is useful that you not destroy the common good, that one always in danger may have what is fair and right, and you are as concerned as any, since your fall would bring the heaviest vengeance and be an example to others. Read of a practice in which each grants fairness where it has been granted, it meets the consequence that, with memory, one withholding ends all giving in a family it reaches, from then on. — The law speaks to the Melians' matter, a practice each keeps while the others keep it, and proves under its premises (giving that waits on giving, with memory, every formation within d waits of the withholder) that one withholding ends the giving for all it reaches, so the withholder too would meet none. The Melians demand that Athens not destroy the practice (a command) and predict vengeance on its fall, a further claim; the law proves neither the demand nor that Athens lies within the family the withholding reaches, which is a recognition. (read by UR-L05 (Claude Opus))
+  - not read by a second reader
+
+### Ancient Hebrew (`hbo`)
+
+#### abrahamic/hebrew-bible/torah
+
+- *the original text is owed*  
+  Exodus, 19:4–6, first millennium BCE (composition and transmission); text owed; saying `s-abrahamic-ex-deliverance`, independent line 169
+  - **divergence**: "You have seen what I did to the Egyptians, and how I bore you on eagles' wings and brought you to myself. Now therefore, if you will obey my voice and keep my covenant, you shall be my treasured possession among all peoples ... a kingdom of priests and a holy nation" (19:4-6): a giving that comes first, followed by a relation whose continuation waits on the other's keeping. It meets the law's matter, giving that waits on giving, and its law that one formation giving first restores giving around a ring. — Exodus adds the giver (the LORD who delivered), a conditional status given in names of honour (treasured possession, kingdom of priests, holy nation), and the ground "for all the earth is mine". The law proves what giving does in a family whose giving waits on giving: with memory one withholding ends all giving it reaches; under a law in which one formation gives first, giving is restored. It neither proves nor denies the covenant's terms. Deliverance precedes stipulation here, as the first reader found. (read by UR-L02 (Claude Opus))
+  - not read by a second reader
+
+### English (`eng`)
+
+#### indigenous/citizen-potawatomi/kimmerer
+
+- *the original is withheld (copyright)*  
+  Robin Wall Kimmerer, Braiding Sweetgrass, “The Gift of Strawberries,” pp. 25–27, the grandmother’s knitted socks and the continuing relationship created by a gift., 2013; withheld (copyright), Milkweed Editions, 2013; saying `s-indigenous-kimmerer-gift-strawberries`, independent line 677
+  - **divergence**: Read at the excerpt of Braiding Sweetgrass, pp. 25–27 (the cited PDF holds this chapter only). The part read: a gift, unlike a purchase, creates an ongoing relationship, an obligation of sorts to give, to receive and to reciprocate; a store purchase ends its reciprocity once an equal exchange has been made. It meets the law's matter: giving that waits on giving, where the relation of waiting is given. — The record says that how the relation of waiting forms is not shown; Kimmerer's claim is exactly about how it forms (a gift opens it, a settled purchase closes it), a further claim about the matter that the law takes as given and neither proves nor denies. She also names the obligation and adds that the strawberry plants, having given, opened a relationship with the children. The law adds what such a relation does once formed: with memory one withholding ends all giving in the family it reaches, and without memory withholding passes out or returns around every loop. (read by UR-L10 (Claude Opus))
+  - not read by a second reader
+
+### French (`fra`)
+
+#### science/anthropology/gift
+
+- <span lang="fra-Latn">en théorie volontaires, en réalité obligatoirement faits et rendus</span>  
+  Marcel Mauss, Essai sur le don, Introduction, voluntary giving and obligatory making and return of gifts., 1925; cited; saying `s-science-mauss-gift-obligations`, independent line 679
+  - **divergence**: Read at Mauss, Introduction, programme (Les Classiques des sciences sociales edition). The part read, in its sentence: in Scandinavian civilisation and many others, exchanges and contracts take the form of gifts, in theory voluntary, in reality obligatorily made and returned. It meets the law's matter: giving that waits on giving, the relation of waiting given. — Mauss's claim is that actual exchanges have the form of obligatory giving and return, which restricted to the law's premises says only that the exchanges meet the law's premise (giving waits on giving): a recognition, which the law assumes and does not prove. His contrast of the theory (voluntary) with the reality (obligatory) is a further claim about how the practice is described by those in it. The law adds what such a relation does once it holds: a withholding spreads along chains of waits and, without memory, returns around loops. (read by UR-L10 (Claude Opus))
+  - not read by a second reader
+
 ### Literary Chinese (`lzh`)
 
 #### chinese/poetry/zhou-odes
@@ -43,3 +88,12 @@ An independent line counts sayings that come from one another (translation, comm
   詩經, 衛風·木瓜, stanza 1, Zhou period, before the 5th century BCE; stored, verbatim; saying `s-chinese-shijing-mugua-lasting-affection`, independent line 384
   - **divergence** (read under the wisdom `dt-flourishing-beyond-continuing`, of which this law is a case): Relinked at step 1: the theme's law does not speak to it, as round 2's blind reader found; it did not search. Searched by meaning (reciprocity, giving in return, gift, bond): giving-that-waits-on-giving speaks to its matter, giving answered by giving within a pair. Step 2: the line states none of that law (what one withholding does with memory and without); it asserts that the return is not repayment and a value, to be good forever. Step 3: adds, denies nothing: divergence. Agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30), at step 3. (read by Claude (row DT), 30 Nov 2026, re-read under version 2 of row WS's relation definitions (registry.json, 1bcab0b36) after round 2's blind read (r-ws-second-reader-round-2-2026-11-30); agreed by round 3's blind reader (r-ws-second-reader-round-3-2026-11-30))
   - **checked** by a second reader
+
+### Maori (`mri`)
+
+#### indigenous/maori
+
+- *the original text is owed*  
+  Tāmati Ranapiri’s account of hau, reported by Elsdon Best, Three-party exchange recounted in Mauss, ch. I §II, and discussed by Sahlins, ch. 4, pp. 159–161., recorded in the early 20th century; text owed; saying `s-indigenous-ranapiri-hau`, independent line 678
+  - **divergence**: Read at Mauss, ch. I §II, in Best's account as Mauss gives it, checked against Best's English and Biggs's interlinear version printed in Sahlins, ch. 4, pp. 151–152. The part read: if you give me a valuable without agreed price, I give it to a third person, and he after a time makes me a return, that return is the hau of what you gave me and I must hand it on to you; it would not be right to keep it, and if I kept it serious harm, even death, would befall me. It meets the law's matter: giving that waits on giving along a chain of givers, the return passing back around a loop of three. — The account lays a duty (I must hand it on), a value (keeping it is not right, tika) and an agent or sanction the law does not include (the hau, through which harm comes to the one who keeps). The law proves what withholding does in such a chain: with memory one withholding ends all giving in the family it reaches, from then on, and without memory it returns around every loop at every multiple of the loop's length. Whether giving in Ranapiri's exchange waits on giving is a recognition the reader makes. (read by UR-L10 (Claude Opus))
+  - not read by a second reader
