@@ -1,6 +1,7 @@
 {"name": "Becoming.LaxSim.advance_blocks", "uses": ["Becoming.LaxSim.epoch_step", "Becoming.LaxSim.sim_block", "Becoming.LaxSim.slack_eq_iterMap", "Becoming.LaxSim.strict", "Becoming.Viability.blockAdvance", "Becoming.strict_mono_le"]}
-{"name": "Becoming.LaxSim.certifiedSet_invariant", "uses": ["Becoming.LaxSim.epoch_step", "Becoming.LaxSim.sim_block", "Becoming.succ_sub_self"]}
-{"name": "Becoming.LaxSim.certifiedSet_start", "uses": ["Becoming.LaxSim.epoch_proj", "Becoming.SlackDist.refl"]}
+{"name": "Becoming.LaxSim.certifiedSet_invariant", "uses": ["Becoming.PathLaxSim.certifiedSet_invariant"]}
+{"name": "Becoming.LaxSim.certifiedSet_start", "uses": ["Becoming.LaxSim.epoch_proj", "Becoming.PathLaxSim.certifiedSet_start"]}
+{"name": "Becoming.LaxSim.certifiedSet_toPath", "uses": []}
 {"name": "Becoming.LaxSim.epoch_proj", "uses": []}
 {"name": "Becoming.LaxSim.epoch_step", "uses": []}
 {"name": "Becoming.LaxSim.epoch_trace", "uses": ["Becoming.LaxSim.epoch_step", "Becoming.Viability.epochTrace"]}
@@ -11,14 +12,23 @@
 {"name": "Becoming.LaxSim.slack_id", "uses": []}
 {"name": "Becoming.LaxSim.slack_le_of_absorb", "uses": ["Becoming.LaxSim.slack_eq_iterMap", "Becoming.Viability.OrderedScale.iterMap_le_of_absorb"]}
 {"name": "Becoming.LaxSim.strict", "uses": []}
-{"name": "Becoming.LaxSim.unit_stride_certificate", "uses": ["Becoming.LaxSim.certifiedSet_invariant", "Becoming.LaxSim.β_ge_id", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
+{"name": "Becoming.LaxSim.unit_stride_certificate", "uses": ["Becoming.PathLaxSim.unit_stride_certificate"]}
 {"name": "Becoming.LaxSim.α_mono", "uses": []}
 {"name": "Becoming.LaxSim.β_ge_id", "uses": []}
 {"name": "Becoming.LaxSim.β_mono", "uses": []}
+{"name": "Becoming.PathLaxSim.blockSet_certificate", "uses": ["Becoming.PathLaxSim.blockSet_invariant", "Becoming.PathLaxSim.excursion", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
+{"name": "Becoming.PathLaxSim.blockSet_invariant", "uses": ["Becoming.ListTests.length_append", "Becoming.Naturals.le_sub_of_add_le", "Becoming.PathLaxSim.epoch_step", "Becoming.PathLaxSim.sim_block", "Becoming.PathLaxSim.strict", "Becoming.Viability.epochTrace", "Becoming.add_sub_of_le", "Generative.trace_append_iff", "_private.Becoming.MultiScaleViability.0.Becoming.PathLaxSim.lt_or_eq_of_le_nat"]}
+{"name": "Becoming.PathLaxSim.blockSet_least", "uses": ["Becoming.Invariant.trace"]}
+{"name": "Becoming.PathLaxSim.blockSet_unit", "uses": ["Becoming.succ_sub_self", "_private.Becoming.MultiScaleViability.0.Becoming.PathLaxSim.eq_of_trace_lt_one"]}
+{"name": "Becoming.PathLaxSim.certifiedSet_invariant", "uses": ["Becoming.PathLaxSim.blockSet_invariant", "Becoming.PathLaxSim.blockSet_unit", "Becoming.PathLaxSim.certifiedSet_sub_blockSet"]}
+{"name": "Becoming.PathLaxSim.certifiedSet_start", "uses": ["Becoming.SlackDist.refl"]}
+{"name": "Becoming.PathLaxSim.certifiedSet_sub_blockSet", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.PathLaxSim.strict"]}
+{"name": "Becoming.PathLaxSim.certifiedSet_within", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.PathLaxSim.excursion", "Becoming.PathLaxSim.strict"]}
 {"name": "Becoming.PathLaxSim.epoch_step", "uses": []}
 {"name": "Becoming.PathLaxSim.excursion", "uses": []}
 {"name": "Becoming.PathLaxSim.sim_block", "uses": []}
 {"name": "Becoming.PathLaxSim.strict", "uses": []}
+{"name": "Becoming.PathLaxSim.unit_stride_certificate", "uses": ["Becoming.PathLaxSim.certifiedSet_invariant", "Becoming.PathLaxSim.certifiedSet_within", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
 {"name": "Becoming.PathLaxSim.α_mono", "uses": []}
 {"name": "Becoming.PathLaxSim.β_mono", "uses": []}
 {"name": "Becoming.SlackDist.refl", "uses": []}
@@ -54,13 +64,15 @@
 {"name": "Becoming.lax_keptFor_linear_of_kernel", "uses": ["Becoming.Viability.kernel_iff_certificate", "Becoming.lax_keptFor_linear"]}
 {"name": "Becoming.lax_kernel_of_certificate", "uses": ["Becoming.LaxSim.epoch_proj", "Becoming.path_lax_kernel_of_certificate"]}
 {"name": "Becoming.lax_kernel_of_kernel", "uses": ["Becoming.Viability.kernel_iff_certificate", "Becoming.lax_kernel_of_certificate"]}
-{"name": "Becoming.path_lax_kernel_of_certificate", "uses": ["Becoming.Invariant.reach", "Becoming.PathLaxSim.epoch_step", "Becoming.PathLaxSim.excursion", "Becoming.PathLaxSim.sim_block", "Becoming.PathLaxSim.strict", "Becoming.PathLaxSim.α_mono", "Becoming.PathLaxSim.β_mono", "Becoming.SlackDist.refl", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within", "Becoming.Viability.OrderedScale.iterMap_le_of_absorb", "Becoming.Viability.blockTraceBound", "Becoming.block_of_strict", "Becoming.strict_mono_le"]}
+{"name": "Becoming.path_lax_kernel_of_certificate", "uses": ["Becoming.PathLaxSim.blockSet_certificate", "Becoming.PathLaxSim.certifiedSet_start", "Becoming.PathLaxSim.certifiedSet_sub_blockSet", "Becoming.Viability.Certificate.kernel"]}
 {"name": "Becoming.strict_lt_of_lt", "uses": ["Becoming.Viability.strict_lt_of_lt"]}
 {"name": "Becoming.strict_mono_le", "uses": ["Becoming.Viability.strict_mono_le"]}
 {"name": "Becoming.strict_unbounded", "uses": ["Becoming.Strict.le_self"]}
 {"name": "Becoming.trace_split", "uses": ["Becoming.ListTests.length_append", "Becoming.Viability.trace_split"]}
 {"name": "_private.Becoming.MultiScaleViability.0.Becoming.LaxSim.macro_excursion_split", "uses": ["Becoming.LaxSim.advance_blocks", "Becoming.LaxSim.epoch_proj", "Becoming.LaxSim.strict", "Becoming.Naturals.lt_of_add_lt_add_left", "Becoming.Naturals.sub_le_of_le_add", "Becoming.SlackDist.refl", "Becoming.add_sub_of_le", "Becoming.block_of_strict", "Becoming.le_dest", "Becoming.strict_lt_of_lt", "Becoming.strict_mono_le"]}
 {"name": "_private.Becoming.MultiScaleViability.0.Becoming.LaxSim.run_window_length", "uses": []}
+{"name": "_private.Becoming.MultiScaleViability.0.Becoming.PathLaxSim.eq_of_trace_lt_one", "uses": []}
+{"name": "_private.Becoming.MultiScaleViability.0.Becoming.PathLaxSim.lt_or_eq_of_le_nat", "uses": []}
 {"name": "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.add_div2_le", "uses": ["_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_mono", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_of_two_mul_add", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_rem"]}
 {"name": "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.damp40_add1_dist", "uses": ["Becoming.WitnessTwoScale.damp_lip", "Becoming.distNat_add_one", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_add2", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_le_self", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_mono"]}
 {"name": "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.damp40_half_dist", "uses": ["Becoming.ListTests.all_mem", "Becoming.Naturals.add_sub_cancel_left", "Becoming.distNat_self", "Becoming.le_dest", "Becoming.mem_downFrom", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.damp_ge_of_ge", "_private.Becoming.MultiScaleViability.0.Becoming.WitnessTwoScale.div2_of_four_mul_add"]}

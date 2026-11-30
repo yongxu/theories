@@ -4,7 +4,9 @@
 
 Ren, 30 November 2026: "for the wisdoms that are not real wisdoms, maybe we should also keep a record of them" ([his words](../../../../../sources/15-codex-theory-conversations/2026-11-30-a-record-of-wisdoms-that-are-not-real.md)).
 
-Sayings held as wisdom that a law shows false, or shows not to follow, within the law's premises: every `contrary-reading` link in the store, by law. Each gives the part of the saying the law reads against (where it fails, and under which premises), and the reader's note, which says where the saying may still hold. A law holds of whatever meets its premises, and whether an actual situation meets them is a recognition, so a saying listed here may hold where they do not. Both readings are kept. Where a saying asserts only a value, a law does not decide it (Firewall 2), and its link is a divergence, not listed here.
+Ren, 1 December 2026: "could be true in some situations, but the situationality need to be mapped - not a thing that applies to all" ([his words](../../../../../sources/15-codex-theory-conversations/2026-12-01-map-where-a-saying-holds.md)). A contrary reading says only that a saying does not hold in every situation its law covers; where a link maps where the saying holds and where it fails, that map comes first.
+
+Sayings held as wisdom that a law shows not to hold, or not to follow, everywhere within the law's premises: every `contrary-reading` link in the store, by law. Each gives the part of the saying the law reads against (where it fails, and under which premises), and the reader's note, which says where the saying may still hold. A law holds of whatever meets its premises, and whether an actual situation meets them is a recognition, so a saying listed here may hold where they do not. Both readings are kept. Where a saying asserts only a value, a law does not decide it (Firewall 2), and its link is a divergence, not listed here.
 
 ## Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder
 

@@ -38,6 +38,7 @@
 {"name": "Becoming.Flow.balances_iff_on", "uses": ["Becoming.Flow.Balances.on"]}
 {"name": "Becoming.Flow.balances_iff_units", "uses": ["Becoming.«守数当且仅当可对»"]}
 {"name": "Becoming.Flow.balances_of_matched", "uses": ["Becoming.«对则守数»"]}
+{"name": "Becoming.Flow.not_more_of_bounded", "uses": []}
 {"name": "Becoming.Flow.over_iff_units", "uses": ["Becoming.GrammarLaws.length_replicate", "Becoming.ListTests.length_append", "Becoming.Naturals.add_congr", "Becoming.total_congr", "Becoming.«一之对»", "Becoming.«对之长»", "Becoming.«聚之长»"]}
 {"name": "Becoming.Flow.renewers_over_on", "uses": ["Becoming.Flow.replenished_over_on", "Becoming.Flow.replenishment_le", "Becoming.total_le", "Becoming.total_mul"]}
 {"name": "Becoming.Flow.renewing_recurs", "uses": ["Becoming.Flow.Balances.on", "Becoming.Flow.renewing_recurs_from"]}
@@ -80,6 +81,7 @@
 {"name": "Becoming.Web.ComesToStand.rises", "uses": ["Becoming.eq_zero_of_not_pos"]}
 {"name": "Becoming.Web.rising_of_coming", "uses": ["Becoming.Web.ComesToStand.rises"]}
 {"name": "Becoming.count_le", "uses": ["Becoming.sign_le", "Becoming.total_le"]}
+{"name": "Becoming.count_le_length", "uses": ["Becoming.sign_le_one"]}
 {"name": "Becoming.eq_zero_of_not_pos", "uses": []}
 {"name": "Becoming.le_mul_sign", "uses": []}
 {"name": "Becoming.le_total_of_mem", "uses": []}

@@ -80,6 +80,7 @@
 {"name": "Becoming.WhatLasts.inactive_of_listed_drain", "uses": ["Becoming.CoreHelpers.le_foldNatMax_of_mem", "Becoming.Flow.ends_below_at", "Becoming.WhatLasts.DrawGate.DrainedBy.below"]}
 {"name": "Becoming.WhatLasts.keeps_of_capped", "uses": []}
 {"name": "Becoming.WhatLasts.kinds_feeding_loop_has_two_kinds", "uses": ["Becoming.FiniteCycles.cycle_has_distinct_predecessor"]}
+{"name": "Becoming.WhatLasts.kinds_joined_not_forward", "uses": ["Becoming.Flow.wholes_fedBy_members", "Becoming.WhatLasts.PairsSharing.balances", "Becoming.WhatLasts.PairsSharing.feeders_stay", "Becoming.WhatLasts.PairsSharing.listed", "Becoming.WhatLasts.wholes_shared_needs_join", "Becoming.mem_cons_cases", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.WhatLasts.last_from_other", "uses": ["Becoming.«及».brecOn", "Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.WhatLasts.lasting_composition_fed_from_a_loop", "uses": ["Becoming.WhatLasts.fed_from_internal_loop", "Becoming.WhatLasts.members_given_from_within"]}
 {"name": "Becoming.WhatLasts.lasting_composition_kinds_loop", "uses": ["Becoming.FiniteCycles.hasPredecessors_iff_reached_from_cycle", "Becoming.WhatLasts.members_fed_by_other_kinds"]}
@@ -120,7 +121,7 @@
 {"name": "Becoming.WhatLasts.same_needs_apart_forward", "uses": ["Becoming.Flow.feeding_whole_of_common", "Becoming.WhatLasts.PairsSharing.listed", "Becoming.WhatLasts.PairsSharing.same_totals", "Becoming.WhatLasts.SharesNeed.of_totals", "Becoming.WhatLasts.one_need_not_one_forward"]}
 {"name": "Becoming.WhatLasts.shared_crossing_ends_generations", "uses": ["Becoming.SelectionHorizon.DrawingCourse.descended", "Becoming.SelectionHorizon.DrawingCourse.first_crossing", "Becoming.WhatLasts.shared_low_ends_generations"]}
 {"name": "Becoming.WhatLasts.shared_drain_ends_groups", "uses": ["Becoming.Flow.ends_below_at", "Becoming.GroupEnding.Flow.group_childless", "Becoming.SelectionTerm.concord_uniform", "Becoming.SelectionTerm.discord_uniform", "Becoming.WhatLasts.shared_low_ends_generations"]}
-{"name": "Becoming.WhatLasts.shared_given_join", "uses": ["Becoming.WhatLasts.SharesGiven.common_feeder", "Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
+{"name": "Becoming.WhatLasts.shared_given_join", "uses": ["Becoming.WhatLasts.SharesGiven.common_feeder", "Becoming.«保之所闭»", "Becoming.«所闭之传递»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.WhatLasts.shared_low_ends_generations", "uses": ["Becoming.Flow.ends_below_at", "Becoming.GroupEnding.Flow.all_end", "Becoming.Reproduction.Generations.empty_from"]}
 {"name": "Becoming.WhatLasts.shared_need_common_feeder", "uses": ["Becoming.WhatLasts.feeds_of_gives", "Becoming.WhatLasts.givenFromWithin_of_stock_lt", "Becoming.WithinClosure.of_rel"]}
 {"name": "Becoming.WhatLasts.shared_needs_join", "uses": ["Becoming.WhatLasts.SharesNeed.given", "Becoming.WhatLasts.shared_given_join", "Becoming.«所闭之单调»"]}
@@ -137,11 +138,16 @@
 {"name": "Becoming.WhatLasts.whole_loop_at_the_bound", "uses": ["Becoming.PacedStock.upto_lt", "Becoming.Undecided.mem_upto", "Becoming.Undecided.upto_length", "Becoming.WhatLasts.Rotation.premises", "Becoming.WhatLasts.keeps_of_capped", "Becoming.WhatLasts.whole_loop_in_time_within", "Becoming.WhatLasts.whole_loops_not_sooner"]}
 {"name": "Becoming.WhatLasts.whole_loop_in_time_within", "uses": ["Becoming.FiniteCycles.PredecessorsWithin.regroup", "Becoming.FiniteCycles.returns_within", "Becoming.WhatLasts.predecessorsWithin_feedsBefore"]}
 {"name": "Becoming.WhatLasts.whole_loops_not_sooner", "uses": ["Becoming.FiniteCycles.within_end", "Becoming.WhatLasts.Rotation.no_return", "Becoming.WhatLasts.Rotation.refills_bound", "Becoming.WhatLasts.Rotation.whole_link", "Becoming.«及之单调»"]}
+{"name": "Becoming.WhatLasts.wholes_at_member", "uses": ["Becoming.Flow.wholes_balancesOn_iff", "Becoming.grouped_pos_of_mem"]}
+{"name": "Becoming.WhatLasts.wholes_fed_by_other_kinds", "uses": ["Becoming.Flow.wholes_fedClosed", "Becoming.Flow.wholes_give_eq_zero_iff", "Becoming.WhatLasts.members_fed_by_other_kinds", "Becoming.WhatLasts.wholes_lasting_premises"]}
 {"name": "Becoming.WhatLasts.wholes_flow_loops_in_time", "uses": ["Becoming.Flow.wholes_fedClosed", "Becoming.WhatLasts.lasting_composition_loops_in_time", "Becoming.WhatLasts.wholes_flow_premises"]}
-{"name": "Becoming.WhatLasts.wholes_flow_plural_loops_in_time", "uses": ["Becoming.Flow.wholes_fedClosed", "Becoming.WhatLasts.lasting_composition_plural_loops_in_time", "Becoming.WhatLasts.wholes_flow_premises", "Becoming.total_eq_zero"]}
-{"name": "Becoming.WhatLasts.wholes_flow_premises", "uses": ["Becoming.Flow.wholes_balancesOn_iff", "Becoming.total_pos_of_mem"]}
+{"name": "Becoming.WhatLasts.wholes_flow_plural_loops_in_time", "uses": ["Becoming.Flow.wholes_fedClosed", "Becoming.Flow.wholes_give_eq_zero_iff", "Becoming.WhatLasts.lasting_composition_plural_loops_in_time", "Becoming.WhatLasts.wholes_flow_premises"]}
+{"name": "Becoming.WhatLasts.wholes_flow_premises", "uses": ["Becoming.WhatLasts.wholes_at_member"]}
+{"name": "Becoming.WhatLasts.wholes_kinds_loop", "uses": ["Becoming.FiniteCycles.hasPredecessors_iff_reached_from_cycle", "Becoming.WhatLasts.wholes_fed_by_other_kinds"]}
+{"name": "Becoming.WhatLasts.wholes_lasting_premises", "uses": ["Becoming.WhatLasts.wholes_at_member"]}
 {"name": "Becoming.WhatLasts.wholes_loops_in_time", "uses": ["Becoming.FiniteCycles.PredecessorsWithin.regroup", "Becoming.FiniteCycles.returns_in_time", "Becoming.WhatLasts.predecessorsWithin_feedsBefore"]}
 {"name": "Becoming.WhatLasts.wholes_plural_loops_in_time", "uses": ["Becoming.FiniteCycles.returns_in_time", "Becoming.WhatLasts.fed_within_window"]}
+{"name": "Becoming.WhatLasts.wholes_shared_needs_join", "uses": ["Becoming.Flow.wholes_fedClosed", "Becoming.WhatLasts.SharesNeed.wholes", "Becoming.WhatLasts.shared_needs_join", "Becoming.«保之所闭»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.WhatLasts.wide_pool_within_joint", "uses": ["Becoming.Flow.joint_keeps_at", "Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_add_cancel", "Becoming.StockFlowBridge.unitBalancesOn_of_le"]}
 {"name": "Becoming.WhatLasts.withinFeeding_of_path", "uses": ["Becoming.Flow.WithinFeeding.refl", "Becoming.Flow.fedClosed_within", "Becoming.WithinClosure.converse", "Becoming.«及之所闭»"]}
 {"name": "Becoming.WhatLasts.withinJoint_of_stock_lt", "uses": ["Becoming.Decided.exists_below", "Becoming.Flow.excess_bounded_at"]}

@@ -228,6 +228,77 @@ class IndexAndPages(unittest.TestCase):
             self.assertIn('(contrary.md)', (out / 'README.md').read_text(encoding='utf-8'))
 
 
+class Situations(unittest.TestCase):
+    """Ren, 1 December 2026: where a saying holds and where it fails is mapped, each with its law and witness."""
+    HOLDS = {'holds': 'holds', 'where': {'en': 'the next level is what demand leaves', 'zh': '下一水平为需求所余'},
+             'law': 'law-x', 'declarations': ['A.turns'], 'witness': {'kind': 'lean', 'name': 'A.turns'}}
+    FAILS = {'holds': 'fails', 'where': 'the step keeps order', 'law': 'law-x', 'declarations': ['A.rests'],
+             'witness': {'kind': 'argued', 'detail': 'x ↦ min(x+1, 2) from 0; each premise met because …'}}
+    DECIDES = {'holds': 'decides', 'where': 'a run turns only where the step breaks order', 'law': 'law-x',
+               'declarations': ['A.absent']}
+
+    def root(self, d):
+        Path(d, 'L').mkdir()
+        Path(d, 'L', 'A.lean').write_text('namespace A\ntheorem turns : True := trivial\ntheorem rests : True := trivial\nend A\n',
+                                          encoding='utf-8')
+        rec = Path(d, 'theories', 'becoming', 'results', 'records')
+        rec.mkdir(parents=True)
+        (rec / 'law-x.json').write_text(json.dumps({'id': 'law-x', 'title': {'en': 'Law X'}, 'statement': {'en': 'X holds.'},
+                                                    'status': 'recorded-checked', 'proof_bindings': [{'source': 'L/A.lean'}]}),
+                                        encoding='utf-8')
+
+    def check(self, d, link):
+        a = Path(d, 'r-a')
+        jsonl(a / 'sayings.jsonl', [saying('s-chinese-a', '否極泰來')])
+        jsonl(a / 'links.jsonl', [{'saying': 's-chinese-a', 'wisdom': 'law-x', 'read_by': 'r', 'checked': False, **link}])
+        rep = wisdom.Report()
+        rows_by = wisdom.check_folders([str(a)], [], REG, d, rep)
+        return rep, rows_by
+
+    def test_a_contrary_reading_owes_its_map_and_must_say_where_it_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            rep, _ = self.check(d, {'relation': 'contrary-reading'})
+            self.assertIn('situations owed: where the saying holds and where it fails, each with its law and witness', rep.warnings)
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [self.HOLDS]})
+            self.assertTrue(any('include where it fails' in e for e in rep.errors))
+            rep, _ = self.check(d, {'relation': 'scope', 'situations': [self.FAILS]})
+            self.assertTrue(any('include where it holds' in e for e in rep.errors))
+
+    def test_each_situation_has_a_live_law_declarations_and_a_witness(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [self.HOLDS, self.FAILS, self.DECIDES]})
+            self.assertEqual(rep.errors, [])
+            self.assertIn("a situation names a declaration not found in its law's Lean files", rep.warnings)   # A.absent
+            bad = [{**self.FAILS, 'witness': {'kind': 'argued'}}, {**self.HOLDS, 'law': 'law-gone'},
+                   {**self.HOLDS, 'holds': 'sometimes'}, {**self.FAILS, 'declarations': []}]
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': bad})
+            for why in ('argued witness says', "'law-gone' is not a live", 'holds is one of', 'declarations names'):
+                self.assertTrue(any(why in e for e in rep.errors), why)
+
+    def test_the_pages_show_the_map_first(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d)
+            _, rows_by = self.check(d, {'relation': 'contrary-reading', 'part': 'q', 'note': 'm',
+                                        'situations': [self.DECIDES, self.FAILS, self.HOLDS]})
+            conn = sqlite3.connect(':memory:')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'})
+            out = Path(d, 'pages')
+            wisdom.write_pages(str(out), conn, d)
+            for name in ('law-x.md', 'contrary.md'):
+                text = (out / name).read_text(encoding='utf-8')
+                h, f, w = (text.index('**Holds** where the next level is what demand leaves (下一水平为需求所余)'),
+                           text.index('**Fails** where the step keeps order'),
+                           text.index('**What decides** where a run turns only where the step breaks order'))
+                self.assertLess(h, f)
+                self.assertLess(f, w)
+                self.assertIn('witness `A.turns` in Lean', text)
+                self.assertIn('witness argued, not in Lean: x ↦ min(x+1, 2)', text)
+                after = '**contrary-reading**' if name == 'law-x.md' else '**The part the law reads against:**'
+                self.assertLess(w, text.index(after))           # the map comes before the relation and the part
+
+
 class PacketRecord(unittest.TestCase):
     def test_a_packet_carries_the_record_whole_and_leaves_out_its_readings(self):
         with tempfile.TemporaryDirectory() as tmp:

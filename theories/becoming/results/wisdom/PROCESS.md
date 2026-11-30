@@ -97,6 +97,14 @@ The definitions take the blind readers' side on both lines: `divergence` adds wh
 
 **`part` and `note`, by relation.** `part` names the part of the saying the link reads and what in the law it meets, with no label before it. For a `contrary-reading`, that part is the claim the law reads against, together with the premises under which it does, so where the saying fails is said there. Its `note` says where the saying may still hold. For the other relations, `note` says what the source and the account each add. Nothing in a scope or divergence link is worded as a failure, since neither relation says the saying fails.
 
+**`situations`: where a saying holds and where it fails.** Ren, 1 December 2026, on 否极泰来 ([his words](../../../../sources/15-codex-theory-conversations/2026-12-01-map-where-a-saying-holds.md)): "could be true in some situations, but the situationality need to be mapped - not a thing that applies to all". A contrary reading says only that a saying does not hold in every situation its laws cover. So a link whose saying the laws show to hold in some situations and fail in others carries the map, and the pages show it before the relation. Its `situations` is a list, each entry:
+- `holds`: `holds`, `fails` or `decides`, where `decides` is what tells the two apart, where a law states it (a necessary condition, or an exactly-where);
+- `where`: the situation, in English and Chinese (`{"en": …, "zh": …}`);
+- `law`: the result record whose law proves it there, and `declarations`: the Lean declarations that do;
+- `witness`, for `holds` and `fails`: `{"kind": "lean", "name": …}`, or `{"kind": "argued", "detail": …}` giving the situation and why each premise is met, which a second reader checks (step 3).
+
+The relation stays as the four steps decide it. The `wisdom` check requires a `contrary-reading`'s map to include where it fails, and an agreement's or scope's to include where it holds. It errs on a law that is not a live record, and warns on a declaration not found in that law's Lean files. A `contrary-reading` without a map is listed as owed: the queue Ren's word opens.
+
 Every reader and second reader reads the definitions before any link. A new version changes no verdict already given, since each frozen rule names the version it was read under.
 
 Worked cases, each one where the link's writer and the blind reader gave the same relation:
