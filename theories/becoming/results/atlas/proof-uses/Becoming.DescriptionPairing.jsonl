@@ -17,4 +17,4 @@
 {"name": "Becoming.DescriptionPairing.size_add_le", "uses": ["Becoming.DescriptionComplexity.size_succ_of_ge", "Becoming.DescriptionComplexity.size_succ_of_lt"]}
 {"name": "Becoming.DescriptionPairing.threshold_lt_pow", "uses": ["Becoming.DescriptionComplexity.pow_two_succ", "Becoming.DescriptionComplexity.size_bounds", "Becoming.Naturals.lt_two_pow"]}
 {"name": "Becoming.DescriptionPairing.word''_inj", "uses": ["Becoming.DescriptionPairing.readWord''_word''"]}
-{"name": "Becoming.DescriptionPairing.word''_overhead", "uses": ["Becoming.DescriptionComplexity.size_bounds", "Becoming.DescriptionComplexity.size_le_iff", "Becoming.DescriptionComplexity.word'_overhead", "Becoming.Naturals.pow_add"]}
+{"name": "Becoming.DescriptionPairing.word''_overhead", "uses": ["Becoming.DescriptionComplexity.size_pack_le", "Becoming.DescriptionComplexity.word'_overhead"]}

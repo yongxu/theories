@@ -1,7 +1,3 @@
-{"name": "Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredSystem.coUsageThreshold", "uses": []}
-{"name": "Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredSystem.evidenceThreshold", "uses": []}
-{"name": "Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredSystem.outlayLtGain", "uses": []}
-{"name": "Becoming.DownstreamConcernAndMediatedReturn.ChainAcquiredSystem.outlayPos", "uses": []}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec.edges_pos", "uses": []}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.ChainTemplateSpec.upkeep_pos", "uses": []}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem.downstreamUnowned", "uses": []}
@@ -15,6 +11,7 @@
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.activeCount_prefix_eq", "uses": ["Becoming.DownstreamConcernAndMediatedReturn.activeCountUpTo_prefix_eq"]}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_le_of_lt", "uses": []}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_lt_of_le", "uses": []}
+{"name": "Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt_zero_absorbing", "uses": []}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_boundaryInvariant_gives_unrestricted", "uses": ["Becoming.unrestricted_of_presupposed"]}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe", "uses": ["Becoming.EndogenousEmergence.cFull_widensBy_cSafe", "Becoming.EndogenousOrder.OrderUpdater.posAt_eq_init_add_mul", "Becoming.EndogenousOrder.one_le_hitCount_of_lt", "Becoming.Weighting.ranksNet_widensBy"]}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.conditional_bridge_standpointInvariant_gives_unrestricted", "uses": ["Becoming.unrestricted_of_standpointInvariant"]}
@@ -41,10 +38,12 @@
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_false_iff", "uses": ["Becoming.CoreHelpers.natBlt_false_iff"]}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_le_b_of_lead", "uses": ["Becoming.DownstreamConcernAndMediatedReturn.leadLen_true_before", "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_true_iff"]}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.prefixMask_true_iff", "uses": ["Becoming.CoreHelpers.natBlt_true_iff"]}
-{"name": "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_twin_not_entails", "uses": ["Becoming.CausalConeDownstream.universal_causal_cone_invariance", "Becoming.Clearing.center_not_derived", "Becoming.ScopeDynamics.scopeLaw_admits_rival", "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted"]}
+{"name": "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_one_twin_zero_after_first", "uses": ["Becoming.DownstreamConcernAndMediatedReturn.chainDownstreamExt_zero_absorbing"]}
+{"name": "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream", "uses": ["Becoming.CausalConeDownstream.universal_causal_cone_invariance", "Becoming.DownstreamConcernAndMediatedReturn.reversed_efficacy_one_twin_zero_after_first"]}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.single_site_greedy_trap_witness", "uses": []}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.tie_at_threshold_prefers_shorter", "uses": ["Becoming.DownstreamConcernAndMediatedReturn.activeCount_prefix_eq", "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_full", "Becoming.DownstreamConcernAndMediatedReturn.energy_prefix_zero"]}
-{"name": "Becoming.DownstreamConcernAndMediatedReturn.tripartite_epistemic_plus_selfConcern_not_entails_unrestricted", "uses": ["Becoming.DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem.downstreamUnowned", "Becoming.DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem.selfConcerned", "Becoming.EndogenousEmergence.cFull_widensBy_cSafe", "Becoming.EndogenousOrder.uncoupled_blindness_firewall", "Becoming.ScopeDynamics.scopeLaw_admits_rival", "Becoming.ScopeDynamics.scopeLaw_cannot_entail_unrestricted"]}
+{"name": "Becoming.DownstreamConcernAndMediatedReturn.tripartite_detection_and_self_concern_leave_cFull_cSafe_unranked", "uses": ["Becoming.Clearing.center_not_derived", "Becoming.DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem.selfConcerned", "Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked", "Becoming.ScopeDynamics.scopeLaw_admits_rival"]}
+{"name": "Becoming.DownstreamConcernAndMediatedReturn.tripartite_leaves_cFull_cSafe_unranked", "uses": ["Becoming.DownstreamConcernAndMediatedReturn.DownstreamTripartiteSystem.downstreamUnowned", "Becoming.EndogenousEmergence.cFull_widensBy_cSafe", "Becoming.EndogenousOrder.uncoupled_blindness_firewall"]}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.true_one_way_drain_indifference", "uses": ["Becoming.CausalConeDownstream.universal_causal_cone_invariance", "Becoming.DownstreamConcernAndMediatedReturn.fullChainCourse_widensBy_safeChainCourse", "Becoming.EndogenousOrder.uncoupled_blindness_firewall", "Becoming.ScopeDynamics.scopeLaw_admits_rival"]}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_le_of_impl", "uses": []}
 {"name": "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_lt_of_impl_and_witness", "uses": ["Becoming.DownstreamConcernAndMediatedReturn.add_lt_add_of_le_of_lt", "Becoming.DownstreamConcernAndMediatedReturn.upkeepSum_le_of_impl"]}

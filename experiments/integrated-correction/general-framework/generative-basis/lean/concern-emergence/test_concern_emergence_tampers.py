@@ -39,6 +39,7 @@ MODULES = (
     ("OpenConcern.OperatorConcern", PKG_SRC_DIR / "OperatorConcern.lean"),
     ("OpenConcern.CrossLayerCondensation", PKG_SRC_DIR / "CrossLayerCondensation.lean"),
     ("OpenConcern.NetworkHandoffs", PKG_SRC_DIR / "NetworkHandoffs.lean"),
+    ("OpenConcern.MeasuredHandoffs", PKG_SRC_DIR / "MeasuredHandoffs.lean"),
     ("OpenConcern", PACKAGE_DIR / "OpenConcern.lean"),
 )
 NON_ROOT_MODULES = MODULES[:-1]
@@ -515,6 +516,7 @@ def tamper_specs() -> list[dict]:
     path_quant = MODULES[3][1]
     path_pt = MODULES[4][1]
     path_open = MODULES[5][1]
+    path_mh = MODULES[6][1]
     return [
         # T1-T5: OpenConcern/Core.lean
         {
@@ -910,54 +912,57 @@ theorem coupled_core_state_indexed_l3_probe :
             "replacement": "let stateOf : MacroBlock dom4 eqLeft → DensityState (StageIdx 2) := fun _ => towerPlusState 2",
         },
         {
-            "name": "T23_drop_inhabited_witness_on_multi_dim_firewall",
+            "name": "T23_drop_inhabited_witness_on_not_entails_schema",
             "module": "OpenConcern.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "append_probe_replace",
             "end_marker": "end OpenConcern.CrossLayerCondensation",
-            "target_decl": "openConcern_multi_dim_firewall_probe",
-            "mutation_summary": "Drop (hInhab : ∃ w, law w) inside positive-controlled openConcern_multi_dim_firewall_probe (0 downstream spill)",
+            "target_decl": "openConcern_witness_not_entails_probe",
+            "mutation_summary": "Drop (hInhab : ∃ w, law w) inside positive-controlled openConcern_witness_not_entails_probe, which applies the core schema EvaluativeIndependence.independent_of_dynamics … .cannot_entail to an inhabited predicate on open-concern witnesses (0 downstream spill)",
             "positive_snippet": """
-theorem openConcern_multi_dim_firewall_probe
+theorem openConcern_witness_not_entails_probe
     {Pos F : Type} (p : Pos) (f : F)
     (law : OpenConcernWitness → Prop)
-    (towerLaw : Nat → Prop)
-    (hInhab : ∃ w, law w)
-    (hTowerInhab : ∃ B, towerLaw B)
-    (T N K : Nat) (Kr : ℝ) (hKr : 0 < Kr) (P : DiscountParams) :
+    (hInhab : ∃ w, law w) :
     ¬ (∀ (w : OpenConcernWitness) (sig : Pos → Nat → F → Prop),
-        law w → Unrestricted sig) :=
-  (openConcern_multi_dim_firewall p f law towerLaw hInhab hTowerInhab T N K Kr hKr P).1.1
+        law w → Unrestricted sig) := by
+  rcases hInhab with ⟨w₀, hw₀⟩
+  exact (EvaluativeIndependence.independent_of_dynamics
+      (D := OpenConcernWitness) (V := Pos → Nat → F → Prop) law).cannot_entail
+      (Target := Unrestricted) (v := fun _ _ _ => True) hw₀
+      (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f))
 """,
             "target": "(hInhab : ∃ w, law w)",
             "replacement": "(hInhab : True)",
         },
         {
-            "name": "T24_drop_independent_on_coupled_firewall",
+            "name": "T24_drop_independent_on_cannot_entail_schema",
             "module": "OpenConcern.CrossLayerCondensation",
             "src_path": path_pt,
             "mode": "append_probe_replace",
             "end_marker": "end OpenConcern.CrossLayerCondensation",
-            "target_decl": "openConcern_coupled_firewall_of_independent_probe",
-            "mutation_summary": "Drop (hInd : EvaluativeIndependence.Independent law) inside positive-controlled openConcern_coupled_firewall_of_independent_probe (0 downstream spill)",
+            "target_decl": "openConcern_independent_cannot_entail_probe",
+            "mutation_summary": "Drop (hInd : EvaluativeIndependence.Independent law) inside positive-controlled openConcern_independent_cannot_entail_probe, which applies the core schema EvaluativeIndependence.Independent.cannot_entail (0 downstream spill)",
             "positive_snippet": """
-theorem openConcern_coupled_firewall_of_independent_probe
+theorem openConcern_independent_cannot_entail_probe
     {Pos F : Type} (p : Pos) (f : F)
     (law : OpenConcernWitness → (Pos → Nat → F → Prop) → Prop)
     (hInd : EvaluativeIndependence.Independent law)
     (hInhab : ∃ w sig, law w sig) :
     ¬ (∀ w sig, law w sig → Unrestricted sig) :=
-  (openConcern_coupled_firewall_of_independent p f law hInd hInhab).2.1
+  match hInhab with
+  | ⟨_, _, hHold⟩ => hInd.cannot_entail (Target := Unrestricted) hHold
+      (v₀ := fun _ _ _ => False) (fun hU => hU (p, 0, f))
 """,
             "target": "(hInd : EvaluativeIndependence.Independent law)",
             "replacement": "(hInd : True)",
         },
         {
             "name": "T25_remove_verified_inflow",
-            "module": "OpenConcern.ReplicatorThresholds",
-            "src_path": path_cont,
+            "module": "OpenConcern.MeasuredHandoffs",
+            "src_path": path_mh,
             "mode": "append_probe_replace",
-            "end_marker": "end OpenConcern.ReplicatorThresholds",
+            "end_marker": "end OpenConcern.MeasuredHandoffs",
             "target_decl": "verified_inflow_probe",
             "positive_snippet": """
 theorem verified_inflow_probe (r : ℝ) :
@@ -970,8 +975,8 @@ theorem verified_inflow_probe (r : ℝ) :
         },
         {
             "name": "T26_shift_sharp_tube",
-            "module": "OpenConcern.ReplicatorThresholds",
-            "src_path": path_cont,
+            "module": "OpenConcern.MeasuredHandoffs",
+            "src_path": path_mh,
             "mode": "replace",
             "target_decl": "measured_error_tube_attained",
             "mutation_summary": "Raise every attained product bound by one, including at the measured initial time.",
@@ -1071,14 +1076,12 @@ def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[st
     joins: list[tuple[str, str]] = [
         ("OpenConcern.concernHandoff_preserves_concern_obligations", "OpenOntology.admissibleHandoff_preserves_source_obligation"),
         ("OpenConcern.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"),
-        ("OpenConcern.greedy_trap_learner_reversal_and_carer_cases_conjunction", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"),
         ("OpenConcern.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"),
         ("OpenConcern.HarmAwareCondensation.harmContextEq_core_is_coarsest_harm_lumpable", "Becoming.«定后遍后则核为其内最粗同行之类»"),
         ("OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall", "Becoming.unresolved_fiber_forces_joint_action"),
         ("OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall", "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"),
         ("OpenConcern.HarmAwareCondensation.concern_scale_cone_necessity", "GenerativeViability.boundary_sweet_spot_sandwich"),
         ("OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop", "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff"),
-        ("OpenConcern.HarmAwareCondensation.coalition_gate_regimes_conjunction", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"),
         ("OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator", "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"),
         ("OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube", "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel"),
         ("OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube", "ObservationalFidelity.viability_risk_transfer_bound"),
@@ -1088,7 +1091,7 @@ def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[st
         ("OpenConcern.CrossLayerCondensation.openFuture_condensation_iff", "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff"),
         ("OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures", "Becoming.Kernel.Modal.exactSummary_iff_fibers"),
         ("OpenConcern.CrossLayerCondensation.w3_affordable_observation_decodes_open_futures", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"),
-        ("OpenConcern.ReplicatorThresholds.measured_error_tube", "discrete_gronwall_prod_general"),
+        ("OpenConcern.MeasuredHandoffs.measured_error_tube", "discrete_gronwall_prod_general"),
         ("OpenConcern.ReplicatorThresholds.replicatorODE_local_exists", "IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt"),
         ("OpenConcern.ReplicatorThresholds.storage_antitone_of_supply_nonpos", "antitoneOn_of_deriv_nonpos"),
         ("OpenConcern.ReplicatorThresholds.storage_le_gronwallBound", "le_gronwallBound_of_liminf_deriv_right_le"),

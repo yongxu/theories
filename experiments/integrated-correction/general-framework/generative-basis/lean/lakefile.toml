@@ -201,7 +201,7 @@ roots = ["EntropyProduction"]
 [[lean_lib]]
 name = "Representation"
 srcDir = "representation"
-roots = ["Representation", "Representation.Perron", "Representation.PerronGap", "Representation.PerronPrimitive"]
+roots = ["Representation", "Representation.Perron", "Representation.PerronGap", "Representation.PerronPrimitive", "Representation.PerronIrreducible"]
 
 [[lean_lib]]
 name = "SlowingDown"
@@ -216,12 +216,12 @@ roots = ["DualGluing"]
 [[lean_lib]]
 name = "KolmogorovCodes"
 srcDir = "description-complexity"
-roots = ["KolmogorovCodes", "KolmogorovPairing"]
+roots = ["KolmogorovCodes", "KolmogorovPairing", "KolmogorovHalting"]
 
 [[lean_lib]]
 name = "LinearInternalModel"
 srcDir = "internal-model"
-roots = ["LinearInternalModel", "RobustInternalModel"]
+roots = ["LinearInternalModel", "RobustInternalModel", "LearnedInternalModel"]
 
 [[lean_lib]]
 name = "PlaneFixedPoint"

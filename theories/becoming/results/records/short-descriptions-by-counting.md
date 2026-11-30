@@ -96,6 +96,8 @@ The counting argument for incompressibility (Solomonoff 1964; Kolmogorov 1965, T
 - related, not a proved adapter: [finite-aggregation-within-restorable-basic-losses](finite-aggregation-within-restorable-basic-losses.md). incompressible_exists calls Frame.exists_fresh (LossMatching), the counting step by which strict loss matching finds a loss that is no image; that record's laws are not called.
 - related, not a proved adapter: [counts-exist-where-decided](counts-exist-where-decided.md). The count needs no decision; the witness asks a weak one, and decides whether a member is related to some word of the shorter list by Decided.exists_mem, and in UndescribedBySearchAt.of_llpo whether a search has output a word by a step by Decided.exists_below, among that record's references.
 
+**Used by:** [tree-reach-is-root-reach-on-a-web-of-kept-links](tree-reach-is-root-reach-on-a-web-of-kept-links.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
