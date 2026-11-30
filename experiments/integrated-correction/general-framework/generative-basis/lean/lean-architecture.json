@@ -79,6 +79,8 @@
         "LayerJoins.ClosedCones",
         "LayerJoins.DiscCone",
         "LayerJoins.QuantumCone",
+        "LayerJoins.PauliCompatibility",
+        "LayerJoins.Dephasing",
         "LayerJoins.GlobalTables"
       ]
     },

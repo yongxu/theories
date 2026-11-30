@@ -664,6 +664,34 @@
       "record": "pairwise-tables-and-independent-generating-points"
     },
     {
+      "module": "LayerJoins.PauliCompatibility",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/PauliCompatibility.lean",
+      "receipt": "layer-joins/pauli-compatibility-verification.json",
+      "checker": "layer-joins/check_pauli_compatibility.py",
+      "record": "dephasing-image-and-effect-compatibility"
+    },
+    {
+      "module": "LayerJoins.Dephasing",
+      "region": "knowing",
+      "layer": "L0-universal",
+      "package": "BecomingUniversal",
+      "role": "cross-layer-join",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "layer-joins/LayerJoins/Dephasing.lean",
+      "receipt": "layer-joins/dephasing-verification.json",
+      "checker": "layer-joins/check_dephasing.py",
+      "record": "dephasing-image-and-effect-compatibility"
+    },
+    {
       "module": "LayerJoins.GlobalTables",
       "region": "knowing",
       "layer": "L0-universal",

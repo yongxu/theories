@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "utc": "20261130T192112.395101Z",
+  "utc": "20261130T212936.011022Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "L0-universal",
   "package": "BecomingUniversal",
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/sharp-compatibility-checks/20261130T192112.395101Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/sharp-compatibility-checks/20261130T212936.011022Z",
   "bridge_module": "LayerJoins.SharpCompatibility",
   "compile_order": [
     "Becoming.Prelude",
@@ -584,7 +584,7 @@
     "Becoming.HandoffOptionEntry": "935a9d00eed277f7c1e6ab9034a74e9f62fe6d714665dbdc86ea25298f622cfd",
     "OperationalSpace.Models.ClassicalL2": "c2e534adebfdfbf9f1afc0e48295c78e55a25e1f674390e3ee1793a020368ca4",
     "OperationalSpace.Models.QuantumL3": "0b7a2d95460ace1ca50063ff903a28a00bae1902398187ff1d8c6d16e5ab6a81",
-    "LayerJoins.SharpCompatibility": "247b77d800a65713864d70e59fc54d4381a309bfa13739db51a8e3e30434e88c"
+    "LayerJoins.SharpCompatibility": "db1a4785d77b948f2e27389333a76b39f9cd19036a6f49c002bda1d96c354897"
   },
   "checker_sha256": {
     "check_sharp_compatibility.py": "423a9335e792bbd63af5302379ca4d66e7b42aecc0ac0df404591a2019837af3",
@@ -594,13 +594,9 @@
   },
   "runner_sha256": "ec6f900eed8639ca8d9588d2f1b5681167b25398fe83b46c0c02a6cc86349474",
   "source_commit": {
-    "main": "824b70c99cca1dba7f5c106f8304d8f4387feae6",
+    "main": "6fe6c0b3514ef80987c9cbb49e94bb37bd1ac90e",
     "copied": [
-      "Becoming.MultiScaleViability.lean",
-      "LayerJoins.SharpCompatibility.lean",
-      "OperationalSpace.Models.QuantumL3.lean",
-      "QuantumOperatorLayer.EvaluativeFirewallBridge.lean",
-      "check_becoming.py"
+      "LayerJoins.SharpCompatibility.lean"
     ]
   },
   "scope": "On the finite-dimensional quantum base-norm space, a Hermitian idempotent effect and any effect have a joint table exactly where their matrices commute.",
@@ -609,201 +605,742 @@
     "fresh": false,
     "ran": [
       "version.log",
-      "Becoming.Prelude.log",
       "Becoming.Grammar.log",
       "Becoming.GrammarMap.log",
-      "Becoming.GrammarLaws.log",
       "GenerativeCore.log",
-      "Becoming.Kernel.Modal.log",
-      "Becoming.Frame.log",
-      "Becoming.PredicateIteration.log",
-      "Becoming.CommonResponse.log",
-      "Becoming.CoreHelpers.log",
-      "Becoming.Kernel.DissipativeOpen.log",
-      "Becoming.Kernel.Enriched.log",
-      "Becoming.Viability.log",
       "RelationalRenewal.log",
-      "Becoming.Amounts.log",
-      "Becoming.Renewal.log",
-      "Becoming.World.log",
-      "Becoming.Witnesses.log",
-      "Becoming.Dependence.log",
-      "Becoming.Restoration.log",
-      "Becoming.Arising.log",
-      "Becoming.Flow.log",
-      "Becoming.Change.log",
-      "Becoming.Evolution.log",
-      "Becoming.Population.log",
-      "Becoming.Dissipation.log",
-      "Becoming.Locality.log",
-      "Becoming.Roles.log",
-      "Becoming.Reserve.log",
-      "Becoming.InAmounts.log",
-      "Becoming.Space.log",
-      "Becoming.Admission.log",
-      "Becoming.Regions.log",
-      "Becoming.Retaining.log",
-      "Becoming.Continuation.log",
-      "Becoming.Clearing.log",
-      "Becoming.Metaethics.log",
-      "Becoming.EvaluativeIndependence.log",
-      "Becoming.Significance.log",
-      "OperationalSpace.RealScale.log",
-      "OperationalSpace.Base.log",
-      "OperationalSpace.Classicality.log",
       "QuantumOperatorLayer.QuantumOperatorBase.log",
       "FiniteProbKrylov.log",
-      "Becoming.Recurrence.log",
-      "Becoming.Labelled.log",
-      "Becoming.Laws.log",
-      "Becoming.Joint.log",
-      "Becoming.Experiment.log",
-      "Becoming.Mechanism.log",
-      "Becoming.Unfolding.log",
-      "Becoming.Attraction.log",
-      "Becoming.Capture.log",
-      "Becoming.Branching.log",
-      "Becoming.Kernel.Diagonal.log",
-      "Becoming.Kernel.FiniteCounting.log",
-      "Becoming.Diagonal.log",
-      "Becoming.Context.log",
-      "Becoming.LevelsRelated.log",
-      "Becoming.Interdependence.log",
-      "Becoming.Feedback.log",
-      "Becoming.Testing.log",
-      "Becoming.Selection.log",
-      "Becoming.Learning.log",
-      "Becoming.Description.log",
-      "Becoming.Decidedness.log",
-      "Becoming.Refinement.log",
-      "Becoming.Identification.log",
-      "Becoming.PaceCore.log",
-      "Becoming.Pace.log",
-      "Becoming.Premises.log",
-      "Becoming.Sampling.log",
-      "Becoming.Histories.log",
-      "Becoming.Likeness.log",
-      "Becoming.Joining.log",
       "Becoming.Segmentation.log",
-      "Becoming.Granularity.log",
       "InquirySufficiency.log",
-      "Becoming.Keeping.log",
-      "Becoming.JointKeeping.log",
-      "Becoming.Lasting.log",
-      "Becoming.Seeking.log",
-      "Becoming.SeekingRuns.log",
-      "Becoming.Enough.log",
-      "Becoming.Settling.log",
-      "Becoming.LastChange.log",
-      "Becoming.BandRest.log",
-      "Becoming.RegimeMargin.log",
-      "Becoming.WayStepCore.log",
-      "Becoming.MultiScaleViability.log",
-      "Becoming.PacedStock.log",
-      "Becoming.Weighted.log",
-      "Becoming.Typicality.log",
-      "Becoming.ConditionalWeights.log",
-      "Becoming.Blanket.log",
-      "Becoming.Inquiry.log",
-      "Becoming.Narrowing.log",
       "Becoming.ShownOrder.log",
-      "Becoming.ReadingLoop.log",
       "Becoming.Ideals.log",
-      "Becoming.RuleCapture.log",
-      "Becoming.LumpingCore.log",
-      "Becoming.ClosedCapture.log",
-      "Becoming.SelectionTerm.log",
-      "Becoming.Integers.log",
-      "Becoming.Reproduction.log",
-      "Becoming.SelectionLevels.log",
-      "Becoming.RuleShaping.log",
-      "Becoming.PoolFromCourse.log",
-      "Becoming.Response.log",
-      "Becoming.Counterfactual.log",
-      "Becoming.SelectionGap.log",
-      "Becoming.SelectionPoolCore.log",
-      "Becoming.SelectionPool.log",
-      "Becoming.Openness.log",
-      "Becoming.Resolution.log",
-      "Becoming.Entropy.log",
-      "Becoming.SelectionReach.log",
-      "Becoming.DrawnBeyond.log",
-      "Becoming.Lexical.log",
-      "Becoming.Frontier.log",
-      "Becoming.Optimum.log",
-      "Becoming.CoupledDrawers.log",
-      "Becoming.Horizon.log",
-      "Becoming.Distinguishing.log",
-      "Becoming.Parting.log",
-      "Becoming.Onward.log",
-      "Becoming.LawAlongRun.log",
-      "Becoming.Extension.log",
-      "Becoming.Bundles.log",
-      "Becoming.Identity.log",
-      "Becoming.Persistence.log",
-      "Becoming.ContinuedClasses.log",
-      "Becoming.EventualWidening.log",
-      "Becoming.ReachableRanges.log",
-      "Becoming.TimedResponse.log",
-      "Becoming.Undecided.log",
-      "Becoming.Junctures.log",
-      "Becoming.Learnable.log",
-      "Becoming.HistoryLanguages.log",
-      "Becoming.HistoryIdeals.log",
-      "Becoming.Verification.log",
-      "Becoming.LimitVerification.log",
-      "Becoming.LearnableRuns.log",
-      "Becoming.LearningRuns.log",
-      "Becoming.Commuting.log",
-      "Becoming.JointPlans.log",
-      "Becoming.Exclusion.log",
-      "Becoming.Propagation.log",
-      "Becoming.Regulation.log",
-      "Becoming.SetPointOptimum.log",
-      "Becoming.FreeEnergyGuarantees.log",
-      "Becoming.Composition.log",
-      "Becoming.OpenComposition.log",
-      "Becoming.AdaptiveLoops.log",
-      "AlignmentReals.log",
-      "Becoming.RelSpan.log",
-      "Becoming.OplaxHistory.log",
-      "Becoming.Readout.log",
-      "Becoming.ProjectedLaws.log",
-      "Becoming.CausalAbstraction.log",
-      "Becoming.PolyCompositionCore.log",
-      "Becoming.ContingentPlans.log",
-      "Becoming.Actuation.log",
-      "Becoming.TreeSearch.log",
-      "Becoming.FaultEnvelopes.log",
-      "Becoming.Transactions.log",
-      "Becoming.Reconfiguration.log",
-      "Becoming.PolyComposition.log",
-      "Becoming.OplaxHistoryBridges.log",
-      "ObservationalFidelity.log",
-      "QuantumOperatorLayer.IncompatibleObservables.log",
-      "QuantumOperatorLayer.SubalgebraBoundary.log",
-      "QuantumOperatorLayer.BellBlindness.log",
-      "QuantumOperatorLayer.PetzRecovery.log",
-      "QuantumOperatorLayer.QuantumCommutativeBridge.log",
-      "QuantumOperatorLayer.EvaluativeFirewallBridge.log",
-      "QuantumOperatorLayer.log",
-      "OperationalSpace.PureMarginalFactorization.log",
-      "Becoming.RevisionRoutes.log",
-      "Becoming.RevisionPlans.log",
-      "Becoming.HeldForReading.log",
-      "Becoming.ValuationFrames.log",
-      "Becoming.Correspondence.log",
-      "Becoming.Descent.log",
-      "Becoming.Standpoints.log",
-      "Becoming.PremiseRecognition.log",
-      "Becoming.HandoffOptionEntry.log",
-      "OperationalSpace.Models.ClassicalL2.log",
-      "OperationalSpace.Models.QuantumL3.log",
       "LayerJoins.SharpCompatibility.log",
       "LayerJoins.SharpCompatibilityAxiomAudit.log",
       "LayerJoins.SharpCompatibilitySignatures.log"
     ],
-    "reused": {},
+    "reused": {
+      "Becoming.Prelude.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.GrammarLaws.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Kernel.Modal.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Frame.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.PredicateIteration.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.CommonResponse.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.CoreHelpers.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Kernel.DissipativeOpen.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Kernel.Enriched.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Viability.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Amounts.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Renewal.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.World.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Witnesses.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Dependence.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Restoration.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Arising.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Flow.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Change.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Evolution.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Population.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Dissipation.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Locality.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Roles.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Reserve.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.InAmounts.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Space.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Admission.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Regions.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Retaining.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Continuation.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Clearing.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Metaethics.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.EvaluativeIndependence.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Significance.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "OperationalSpace.RealScale.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "OperationalSpace.Base.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "OperationalSpace.Classicality.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Recurrence.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Labelled.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Laws.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Joint.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Experiment.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Mechanism.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Unfolding.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Attraction.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Capture.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Branching.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Kernel.Diagonal.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Kernel.FiniteCounting.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Diagonal.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Context.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.LevelsRelated.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Interdependence.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Feedback.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Testing.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Selection.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Learning.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Description.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Decidedness.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Refinement.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Identification.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.PaceCore.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Pace.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Premises.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Sampling.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Histories.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Likeness.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Joining.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Granularity.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Keeping.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.JointKeeping.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Lasting.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Seeking.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.SeekingRuns.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Enough.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Settling.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.LastChange.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.BandRest.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.RegimeMargin.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.WayStepCore.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.MultiScaleViability.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.PacedStock.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Weighted.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Typicality.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.ConditionalWeights.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Blanket.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Inquiry.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Narrowing.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.ReadingLoop.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.RuleCapture.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.LumpingCore.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.ClosedCapture.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.SelectionTerm.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Integers.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Reproduction.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.SelectionLevels.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.RuleShaping.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.PoolFromCourse.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Response.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Counterfactual.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.SelectionGap.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.SelectionPoolCore.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.SelectionPool.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Openness.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Resolution.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Entropy.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.SelectionReach.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.DrawnBeyond.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Lexical.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Frontier.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Optimum.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.CoupledDrawers.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Horizon.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Distinguishing.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Parting.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Onward.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.LawAlongRun.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Extension.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Bundles.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Identity.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Persistence.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.ContinuedClasses.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.EventualWidening.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.ReachableRanges.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.TimedResponse.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Undecided.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Junctures.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Learnable.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.HistoryLanguages.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.HistoryIdeals.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Verification.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.LimitVerification.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.LearnableRuns.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.LearningRuns.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Commuting.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.JointPlans.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Exclusion.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Propagation.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Regulation.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.SetPointOptimum.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.FreeEnergyGuarantees.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Composition.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.OpenComposition.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.AdaptiveLoops.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "AlignmentReals.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.RelSpan.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.OplaxHistory.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Readout.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.ProjectedLaws.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.CausalAbstraction.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.PolyCompositionCore.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.ContingentPlans.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Actuation.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.TreeSearch.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.FaultEnvelopes.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Transactions.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Reconfiguration.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.PolyComposition.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.OplaxHistoryBridges.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "ObservationalFidelity.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "QuantumOperatorLayer.IncompatibleObservables.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "QuantumOperatorLayer.SubalgebraBoundary.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "QuantumOperatorLayer.BellBlindness.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "QuantumOperatorLayer.PetzRecovery.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "QuantumOperatorLayer.QuantumCommutativeBridge.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "QuantumOperatorLayer.EvaluativeFirewallBridge.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "QuantumOperatorLayer.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "OperationalSpace.PureMarginalFactorization.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.RevisionRoutes.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.RevisionPlans.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.HeldForReading.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.ValuationFrames.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Correspondence.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Descent.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.Standpoints.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.PremiseRecognition.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "Becoming.HandoffOptionEntry.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "OperationalSpace.Models.ClassicalL2.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      },
+      "OperationalSpace.Models.QuantumL3.log": {
+        "utc": "20261130T204606.275190Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/quantum-cone-checks/20261130T204606.275190Z"
+      }
+    },
     "keys": {
       "Becoming.Prelude.log": "57f8630bf08e19898614aad79e481dcea66592ea266d913ef0d14e4d2499c9cb",
       "Becoming.Grammar.log": "0718cfdcd9fa2befda7795e1c5368b56cb7b40077555f0e73b396d311e25f0e0",
@@ -995,207 +1532,27 @@
       "Becoming.HandoffOptionEntry.log": "7487816289fce36804f6f1de4edfa09498d8006fadb3c7bda9f3cc882efe140d",
       "OperationalSpace.Models.ClassicalL2.log": "f7dd17b1da4a9cb8c50e04dbbe303adec6826941e69ded0febc5b60ac772eaec",
       "OperationalSpace.Models.QuantumL3.log": "b5bb6d4993dc778a8367c3bf3bab655044a352ed357ea3a1f73f8535a0f054b1",
-      "LayerJoins.SharpCompatibility.log": "0a8cdf542c8e5df445b5a16cc19cd61db1884c726c453dd3f592dd8ac9334eac",
-      "LayerJoins.SharpCompatibilityAxiomAudit.log": "5c9905b08d81e04752f719080b9d2db6d6382b44ca3a4c526f9998bde575429d",
-      "LayerJoins.SharpCompatibilitySignatures.log": "85a6d59155876506c1423e4f92b2d451f74ec7beaaf78b569b95d70c9fc42c73"
+      "LayerJoins.SharpCompatibility.log": "002ba52c6a70518c7792e2d019f969556c95b96973b3551b6487a9afe9f23720",
+      "LayerJoins.SharpCompatibilityAxiomAudit.log": "05a32b39e53e7d3fc1a1a129d74806414dc33da7b506368bb41cb8679594f539",
+      "LayerJoins.SharpCompatibilitySignatures.log": "7ff9e8ebb5e6dfb8c7eeaa8acb37da35a13a870589c656b19402a579fef8db04"
     },
     "seconds": {
-      "version.log": 0.057,
-      "Becoming.Prelude.log": 2.808,
-      "Becoming.Grammar.log": 1.813,
-      "Becoming.GrammarMap.log": 1.401,
-      "Becoming.GrammarLaws.log": 3.08,
-      "GenerativeCore.log": 1.9,
-      "Becoming.Kernel.Modal.log": 1.156,
-      "Becoming.Frame.log": 1.334,
-      "Becoming.PredicateIteration.log": 0.78,
-      "Becoming.CommonResponse.log": 1.419,
-      "Becoming.CoreHelpers.log": 1.126,
-      "Becoming.Kernel.DissipativeOpen.log": 1.851,
-      "Becoming.Kernel.Enriched.log": 1.24,
-      "Becoming.Viability.log": 2.515,
-      "RelationalRenewal.log": 1.235,
-      "Becoming.Amounts.log": 0.887,
-      "Becoming.Renewal.log": 0.883,
-      "Becoming.World.log": 1.333,
-      "Becoming.Witnesses.log": 0.757,
-      "Becoming.Dependence.log": 1.802,
-      "Becoming.Restoration.log": 2.206,
-      "Becoming.Arising.log": 1.642,
-      "Becoming.Flow.log": 1.895,
-      "Becoming.Change.log": 4.733,
-      "Becoming.Evolution.log": 3.506,
-      "Becoming.Population.log": 7.194,
-      "Becoming.Dissipation.log": 3.294,
-      "Becoming.Locality.log": 1.419,
-      "Becoming.Roles.log": 3.133,
-      "Becoming.Reserve.log": 2.762,
-      "Becoming.InAmounts.log": 2.75,
-      "Becoming.Space.log": 1.318,
-      "Becoming.Admission.log": 1.492,
-      "Becoming.Regions.log": 1.512,
-      "Becoming.Retaining.log": 2.039,
-      "Becoming.Continuation.log": 2.69,
-      "Becoming.Clearing.log": 1.775,
-      "Becoming.Metaethics.log": 1.515,
-      "Becoming.EvaluativeIndependence.log": 1.973,
-      "Becoming.Significance.log": 1.44,
-      "OperationalSpace.RealScale.log": 5.442,
-      "OperationalSpace.Base.log": 30.374,
-      "OperationalSpace.Classicality.log": 6.519,
-      "QuantumOperatorLayer.QuantumOperatorBase.log": 28.898,
-      "FiniteProbKrylov.log": 31.511,
-      "Becoming.Recurrence.log": 1.619,
-      "Becoming.Labelled.log": 2.149,
-      "Becoming.Laws.log": 1.126,
-      "Becoming.Joint.log": 7.505,
-      "Becoming.Experiment.log": 2.194,
-      "Becoming.Mechanism.log": 1.969,
-      "Becoming.Unfolding.log": 1.049,
-      "Becoming.Attraction.log": 0.985,
-      "Becoming.Capture.log": 1.109,
-      "Becoming.Branching.log": 1.968,
-      "Becoming.Kernel.Diagonal.log": 0.977,
-      "Becoming.Kernel.FiniteCounting.log": 0.88,
-      "Becoming.Diagonal.log": 1.629,
-      "Becoming.Context.log": 1.339,
-      "Becoming.LevelsRelated.log": 2.944,
-      "Becoming.Interdependence.log": 1.75,
-      "Becoming.Feedback.log": 2.521,
-      "Becoming.Testing.log": 1.944,
-      "Becoming.Selection.log": 1.708,
-      "Becoming.Learning.log": 2.444,
-      "Becoming.Description.log": 1.256,
-      "Becoming.Decidedness.log": 1.575,
-      "Becoming.Refinement.log": 1.187,
-      "Becoming.Identification.log": 24.046,
-      "Becoming.PaceCore.log": 2.145,
-      "Becoming.Pace.log": 1.54,
-      "Becoming.Premises.log": 2.061,
-      "Becoming.Sampling.log": 1.836,
-      "Becoming.Histories.log": 2.311,
-      "Becoming.Likeness.log": 5.435,
-      "Becoming.Joining.log": 2.39,
-      "Becoming.Segmentation.log": 1.242,
-      "Becoming.Granularity.log": 2.743,
-      "InquirySufficiency.log": 1.589,
-      "Becoming.Keeping.log": 1.806,
-      "Becoming.JointKeeping.log": 5.263,
-      "Becoming.Lasting.log": 2.522,
-      "Becoming.Seeking.log": 1.061,
-      "Becoming.SeekingRuns.log": 1.378,
-      "Becoming.Enough.log": 1.776,
-      "Becoming.Settling.log": 1.744,
-      "Becoming.LastChange.log": 1.624,
-      "Becoming.BandRest.log": 0.947,
-      "Becoming.RegimeMargin.log": 4.642,
-      "Becoming.WayStepCore.log": 1.553,
-      "Becoming.MultiScaleViability.log": 4.4,
-      "Becoming.PacedStock.log": 5.057,
-      "Becoming.Weighted.log": 2.383,
-      "Becoming.Typicality.log": 2.095,
-      "Becoming.ConditionalWeights.log": 1.627,
-      "Becoming.Blanket.log": 1.822,
-      "Becoming.Inquiry.log": 1.751,
-      "Becoming.Narrowing.log": 1.384,
-      "Becoming.ShownOrder.log": 1.055,
-      "Becoming.ReadingLoop.log": 2.057,
-      "Becoming.Ideals.log": 2.268,
-      "Becoming.RuleCapture.log": 2.42,
-      "Becoming.LumpingCore.log": 1.237,
-      "Becoming.ClosedCapture.log": 2.635,
-      "Becoming.SelectionTerm.log": 2.706,
-      "Becoming.Integers.log": 0.826,
-      "Becoming.Reproduction.log": 2.16,
-      "Becoming.SelectionLevels.log": 4.325,
-      "Becoming.RuleShaping.log": 1.24,
-      "Becoming.PoolFromCourse.log": 2.44,
-      "Becoming.Response.log": 1.641,
-      "Becoming.Counterfactual.log": 1.499,
-      "Becoming.SelectionGap.log": 1.057,
-      "Becoming.SelectionPoolCore.log": 1.073,
-      "Becoming.SelectionPool.log": 1.428,
-      "Becoming.Openness.log": 2.423,
-      "Becoming.Resolution.log": 4.153,
-      "Becoming.Entropy.log": 3.406,
-      "Becoming.SelectionReach.log": 1.273,
-      "Becoming.DrawnBeyond.log": 1.345,
-      "Becoming.Lexical.log": 1.62,
-      "Becoming.Frontier.log": 1.521,
-      "Becoming.Optimum.log": 12.389,
-      "Becoming.CoupledDrawers.log": 3.625,
-      "Becoming.Horizon.log": 6.333,
-      "Becoming.Distinguishing.log": 1.554,
-      "Becoming.Parting.log": 2.239,
-      "Becoming.Onward.log": 1.899,
-      "Becoming.LawAlongRun.log": 1.608,
-      "Becoming.Extension.log": 1.321,
-      "Becoming.Bundles.log": 1.876,
-      "Becoming.Identity.log": 4.639,
-      "Becoming.Persistence.log": 2.526,
-      "Becoming.ContinuedClasses.log": 2.425,
-      "Becoming.EventualWidening.log": 1.366,
-      "Becoming.ReachableRanges.log": 3.373,
-      "Becoming.TimedResponse.log": 1.299,
-      "Becoming.Undecided.log": 1.638,
-      "Becoming.Junctures.log": 1.501,
-      "Becoming.Learnable.log": 1.445,
-      "Becoming.HistoryLanguages.log": 1.402,
-      "Becoming.HistoryIdeals.log": 2.395,
-      "Becoming.Verification.log": 1.507,
-      "Becoming.LimitVerification.log": 1.812,
-      "Becoming.LearnableRuns.log": 1.667,
-      "Becoming.LearningRuns.log": 1.473,
-      "Becoming.Commuting.log": 0.726,
-      "Becoming.JointPlans.log": 0.89,
-      "Becoming.Exclusion.log": 1.384,
-      "Becoming.Propagation.log": 1.896,
-      "Becoming.Regulation.log": 3.193,
-      "Becoming.SetPointOptimum.log": 4.094,
-      "Becoming.FreeEnergyGuarantees.log": 1.564,
-      "Becoming.Composition.log": 1.618,
-      "Becoming.OpenComposition.log": 6.151,
-      "Becoming.AdaptiveLoops.log": 2.605,
-      "AlignmentReals.log": 12.455,
-      "Becoming.RelSpan.log": 3.088,
-      "Becoming.OplaxHistory.log": 5.229,
-      "Becoming.Readout.log": 1.163,
-      "Becoming.ProjectedLaws.log": 1.234,
-      "Becoming.CausalAbstraction.log": 5.557,
-      "Becoming.PolyCompositionCore.log": 2.555,
-      "Becoming.ContingentPlans.log": 0.856,
-      "Becoming.Actuation.log": 4.077,
-      "Becoming.TreeSearch.log": 1.52,
-      "Becoming.FaultEnvelopes.log": 0.904,
-      "Becoming.Transactions.log": 2.207,
-      "Becoming.Reconfiguration.log": 3.082,
-      "Becoming.PolyComposition.log": 7.262,
-      "Becoming.OplaxHistoryBridges.log": 0.801,
-      "ObservationalFidelity.log": 9.189,
-      "QuantumOperatorLayer.IncompatibleObservables.log": 12.735,
-      "QuantumOperatorLayer.SubalgebraBoundary.log": 27.503,
-      "QuantumOperatorLayer.BellBlindness.log": 16.432,
-      "QuantumOperatorLayer.PetzRecovery.log": 26.65,
-      "QuantumOperatorLayer.QuantumCommutativeBridge.log": 5.17,
-      "QuantumOperatorLayer.EvaluativeFirewallBridge.log": 7.958,
-      "QuantumOperatorLayer.log": 4.308,
-      "OperationalSpace.PureMarginalFactorization.log": 11.288,
-      "Becoming.RevisionRoutes.log": 0.736,
-      "Becoming.RevisionPlans.log": 1.269,
-      "Becoming.HeldForReading.log": 2.881,
-      "Becoming.ValuationFrames.log": 1.177,
-      "Becoming.Correspondence.log": 1.986,
-      "Becoming.Descent.log": 1.735,
-      "Becoming.Standpoints.log": 2.581,
-      "Becoming.PremiseRecognition.log": 2.731,
-      "Becoming.HandoffOptionEntry.log": 2.416,
-      "OperationalSpace.Models.ClassicalL2.log": 11.323,
-      "OperationalSpace.Models.QuantumL3.log": 7.813,
-      "LayerJoins.SharpCompatibility.log": 4.584,
-      "LayerJoins.SharpCompatibilityAxiomAudit.log": 4.048,
-      "LayerJoins.SharpCompatibilitySignatures.log": 4.05
+      "version.log": 0.076,
+      "Becoming.Grammar.log": 0.623,
+      "Becoming.GrammarMap.log": 0.478,
+      "GenerativeCore.log": 0.533,
+      "RelationalRenewal.log": 0.42,
+      "QuantumOperatorLayer.QuantumOperatorBase.log": 6.355,
+      "FiniteProbKrylov.log": 13.961,
+      "Becoming.Segmentation.log": 0.382,
+      "InquirySufficiency.log": 0.532,
+      "Becoming.ShownOrder.log": 0.347,
+      "Becoming.Ideals.log": 0.653,
+      "LayerJoins.SharpCompatibility.log": 4.731,
+      "LayerJoins.SharpCompatibilityAxiomAudit.log": 3.163,
+      "LayerJoins.SharpCompatibilitySignatures.log": 3.0
     },
-    "wall_seconds": 186.993
+    "wall_seconds": 35.862
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -1274,6 +1631,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -1323,6 +1681,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -1544,6 +1903,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "learning/construction/prediction/acquired-record-verification.json",
       "learning/construction/prediction/receipt-identification-verification.json",
@@ -1663,6 +2023,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -1712,6 +2073,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -1758,6 +2120,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -1800,6 +2163,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -1843,6 +2207,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -1885,6 +2250,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -1927,6 +2293,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -1969,6 +2336,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2053,6 +2421,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2112,6 +2481,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2164,6 +2534,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2216,6 +2587,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2264,6 +2636,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2316,6 +2689,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2368,6 +2742,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2420,6 +2795,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2518,6 +2894,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2572,6 +2949,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2628,6 +3006,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2678,6 +3057,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2728,6 +3108,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2778,6 +3159,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2828,6 +3210,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2874,6 +3257,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2924,6 +3308,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -2978,6 +3363,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3028,6 +3414,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3070,6 +3457,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3112,6 +3500,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3158,6 +3547,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3194,6 +3584,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -3213,6 +3604,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -3233,6 +3625,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -3251,6 +3644,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "representation/perron-gap-verification.json",
@@ -3271,6 +3665,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -3286,6 +3681,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -3297,6 +3693,7 @@
       "layer-joins/classical-families-verification.json",
       "layer-joins/context-join-verification.json",
       "layer-joins/diagonal-image-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
@@ -3316,6 +3713,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -3355,6 +3753,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3404,6 +3803,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3445,6 +3845,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3491,6 +3892,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3540,6 +3942,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3585,6 +3988,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3632,6 +4036,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3674,6 +4079,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3723,6 +4129,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3775,6 +4182,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3817,6 +4225,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3855,6 +4264,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3896,6 +4306,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3941,6 +4352,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -3981,6 +4393,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4027,6 +4440,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4069,6 +4483,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4111,6 +4526,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4160,6 +4576,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4203,6 +4620,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4242,6 +4660,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4279,6 +4698,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4319,6 +4739,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4363,6 +4784,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4398,6 +4820,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4435,6 +4858,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4477,6 +4901,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4518,6 +4943,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4563,6 +4989,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4604,6 +5031,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4645,6 +5073,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4692,6 +5121,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4728,6 +5158,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4831,6 +5262,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4872,6 +5304,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4911,6 +5344,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4952,6 +5386,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -4996,6 +5431,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5035,6 +5471,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5079,6 +5516,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5123,6 +5561,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5165,6 +5604,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5202,6 +5642,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5239,6 +5680,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5276,6 +5718,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5297,10 +5740,15 @@
       "becoming-reals/becoming-reals-verification.json",
       "becoming/becoming-verification.json",
       "concern-emergence/concern-emergence-verification.json",
+      "constructive-synthesis/constructive-synthesis-verification.json",
       "description-complexity/kolmogorov-codes-verification.json",
       "description-complexity/kolmogorov-halting-verification.json",
       "description-complexity/kolmogorov-pairing-verification.json",
+      "generative-viability/generative-viability-verification.json",
+      "layer-joins/classical-families-verification.json",
       "layer-joins/closed-cones-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
       "layer-joins/disc-cone-verification.json",
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
@@ -5310,6 +5758,7 @@
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
+      "probabilistic-learning/hedge-verification.json",
       "probabilistic-learning/posterior-concentration-verification.json",
       "probabilistic-learning/updates-keep-free-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
@@ -5338,6 +5787,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5379,6 +5829,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5420,6 +5871,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5454,6 +5906,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5490,6 +5943,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5556,6 +6010,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5596,6 +6051,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5632,6 +6088,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5664,6 +6121,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5704,6 +6162,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5736,6 +6195,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5768,6 +6228,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5799,6 +6260,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5835,6 +6297,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5871,6 +6334,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5906,6 +6370,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5937,6 +6402,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -5972,6 +6438,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6007,6 +6474,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6047,6 +6515,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6089,6 +6558,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6133,6 +6603,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6165,6 +6636,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6196,6 +6668,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6233,6 +6706,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6271,6 +6745,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6308,6 +6783,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6347,6 +6823,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6384,6 +6861,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6423,6 +6901,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6462,6 +6941,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6495,6 +6975,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6530,6 +7011,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6564,6 +7046,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6607,6 +7090,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6645,6 +7129,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6679,6 +7164,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6712,6 +7198,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6752,6 +7239,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6789,6 +7277,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6829,6 +7318,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6866,6 +7356,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6899,6 +7390,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6936,6 +7428,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -6973,6 +7466,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7009,6 +7503,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7044,6 +7539,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7081,6 +7577,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7113,6 +7610,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7151,6 +7649,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7184,6 +7683,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7216,6 +7716,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7252,6 +7753,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7290,6 +7792,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7323,6 +7826,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7361,6 +7865,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7400,6 +7905,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7438,6 +7944,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7477,6 +7984,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7517,6 +8025,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7555,6 +8064,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7593,6 +8103,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7629,6 +8140,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7660,6 +8172,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7691,6 +8204,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7721,6 +8235,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
@@ -7751,6 +8266,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -7780,6 +8296,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -7809,6 +8326,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -7837,6 +8355,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -7865,6 +8384,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -7893,6 +8413,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -7927,6 +8448,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -7962,6 +8484,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -7997,6 +8520,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -8032,6 +8556,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -8068,6 +8593,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -8097,6 +8623,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -8125,6 +8652,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -8153,6 +8681,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -8180,6 +8709,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "layer-joins/sure-safety-verification.json",
       "observational-fidelity/observational-fidelity-verification.json",
       "open-ontology/open-ontology-verification.json",
@@ -8201,6 +8731,7 @@
       "layer-joins/classical-families-verification.json",
       "layer-joins/context-join-verification.json",
       "layer-joins/diagonal-image-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
@@ -8213,6 +8744,7 @@
       "layer-joins/classical-families-verification.json",
       "layer-joins/context-join-verification.json",
       "layer-joins/diagonal-image-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
@@ -8224,6 +8756,7 @@
       "layer-joins/classical-families-verification.json",
       "layer-joins/context-join-verification.json",
       "layer-joins/diagonal-image-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
@@ -8235,6 +8768,7 @@
       "layer-joins/classical-families-verification.json",
       "layer-joins/context-join-verification.json",
       "layer-joins/diagonal-image-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
@@ -8246,6 +8780,7 @@
       "layer-joins/classical-families-verification.json",
       "layer-joins/context-join-verification.json",
       "layer-joins/diagonal-image-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
@@ -8254,6 +8789,9 @@
     ],
     "QuantumOperatorLayer.EvaluativeFirewallBridge": [
       "concern-emergence/concern-emergence-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
@@ -8265,6 +8803,7 @@
       "layer-joins/classical-families-verification.json",
       "layer-joins/context-join-verification.json",
       "layer-joins/diagonal-image-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "quantum-operator-layer/quantum-operator-layer-verification.json",
@@ -8276,6 +8815,7 @@
       "layer-joins/classical-families-verification.json",
       "layer-joins/context-join-verification.json",
       "layer-joins/diagonal-image-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -8298,6 +8838,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -8321,6 +8862,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -8340,6 +8882,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -8363,6 +8906,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -8388,6 +8932,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -8412,6 +8957,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -8435,6 +8981,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -8454,6 +9001,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -8473,6 +9021,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "probabilistic-learning/hedge-verification.json",
@@ -8489,6 +9038,7 @@
       "layer-joins/dual-closed-verification.json",
       "layer-joins/finitely-generated-cones-verification.json",
       "layer-joins/generated-cones-verification.json",
+      "layer-joins/quantum-cone-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -8496,6 +9046,9 @@
     ],
     "OperationalSpace.Models.QuantumL3": [
       "concern-emergence/concern-emergence-verification.json",
+      "layer-joins/classical-families-verification.json",
+      "layer-joins/context-join-verification.json",
+      "layer-joins/diagonal-image-verification.json",
       "open-ontology/open-ontology-verification.json",
       "operational-space/operational-space-verification.json",
       "scale-irreducibility/scale-irreducibility-verification.json",
@@ -8514,7 +9067,7 @@
     {
       "module": "LayerJoins.SharpCompatibility",
       "layer": "L0-universal",
-      "theorems": 21,
+      "theorems": 20,
       "declarations": [
         {
           "kind": "theorem",
@@ -8549,24 +9102,24 @@
           "name": "LayerJoins.commute_of_table_sharp_right"
         },
         {
-          "kind": "def",
-          "name": "LayerJoins.sharpTable"
+          "kind": "theorem",
+          "name": "LayerJoins.rieszHerm_effect_isPosSemidef"
         },
         {
           "kind": "theorem",
-          "name": "LayerJoins.conj_hermitian_isPosSemidef"
+          "name": "LayerJoins.one_sub_rieszHerm_effect_isPosSemidef"
         },
         {
           "kind": "theorem",
-          "name": "LayerJoins.sharpTable_isPosSemidef"
+          "name": "LayerJoins.joint_of_psd_table"
         },
         {
           "kind": "theorem",
-          "name": "LayerJoins.pinch_of_commute"
+          "name": "LayerJoins.psd_mul_of_commute"
         },
         {
           "kind": "theorem",
-          "name": "LayerJoins.sandwich_split"
+          "name": "LayerJoins.commuting_effects_joint"
         },
         {
           "kind": "theorem",
@@ -8583,14 +9136,6 @@
         {
           "kind": "theorem",
           "name": "LayerJoins.sharp_joint_iff_commute"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.rieszHerm_effect_isPosSemidef"
-        },
-        {
-          "kind": "theorem",
-          "name": "LayerJoins.one_sub_rieszHerm_effect_isPosSemidef"
         },
         {
           "kind": "theorem",
@@ -8646,27 +9191,27 @@
           "Quot.sound",
           "propext"
         ],
-        "LayerJoins.sharpTable": [
+        "LayerJoins.rieszHerm_effect_isPosSemidef": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "LayerJoins.conj_hermitian_isPosSemidef": [
+        "LayerJoins.one_sub_rieszHerm_effect_isPosSemidef": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "LayerJoins.sharpTable_isPosSemidef": [
+        "LayerJoins.joint_of_psd_table": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "LayerJoins.pinch_of_commute": [
+        "LayerJoins.psd_mul_of_commute": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "LayerJoins.sandwich_split": [
+        "LayerJoins.commuting_effects_joint": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -8687,16 +9232,6 @@
           "propext"
         ],
         "LayerJoins.sharp_joint_iff_commute": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.rieszHerm_effect_isPosSemidef": [
-          "Classical.choice",
-          "Quot.sound",
-          "propext"
-        ],
-        "LayerJoins.one_sub_rieszHerm_effect_isPosSemidef": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -8816,7 +9351,6 @@
     "Becoming.LumpingCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Mechanism.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Metaethics.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.MultiScaleViability.lean": "82bc79218876f09c56fba28f911133451be98f2cc761982c21837940858c8a79",
     "Becoming.MultiScaleViability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Narrowing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Onward.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -8896,22 +9430,20 @@
     "FiniteProbKrylov.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "GenerativeCore.log": "eae342f61e22744208cddbc5144ff1f5b58b3849a5a827563fb58e65833a3257",
     "InquirySufficiency.log": "34c3b77a268784c2e82a9b368559c1a5ac2ee7c1f32f776b6d03110dbeb4ddf0",
-    "LayerJoins.SharpCompatibility.lean": "247b77d800a65713864d70e59fc54d4381a309bfa13739db51a8e3e30434e88c",
-    "LayerJoins.SharpCompatibility.log": "408571ebebd0753b7f89007162ccc3b399ea17e412a20150608fd598e2051388",
-    "LayerJoins.SharpCompatibilityAxiomAudit.lean": "565033d5d0f9f3a79d536493c51851b8b8469efe5efe072f7b78551ba38b8366",
-    "LayerJoins.SharpCompatibilityAxiomAudit.log": "48791216c088c4baba7ae6df32ba5e40d7e6a060573f8888f59ad4129ae9e80c",
-    "LayerJoins.SharpCompatibilitySignatures.lean": "8cb6813ba979f49e5fa8c8df1c9d1985d9e6c8bc3e07ea091e257607bf4f251b",
-    "LayerJoins.SharpCompatibilitySignatures.log": "c925a9ebd32e2b1e645f84622897d94b1ecee6ddc37826fcd38912d75dd19598",
+    "LayerJoins.SharpCompatibility.lean": "db1a4785d77b948f2e27389333a76b39f9cd19036a6f49c002bda1d96c354897",
+    "LayerJoins.SharpCompatibility.log": "30c74ff96c87bca16f3158c3796ead7f47485e6b14b0fc724a1647edb49875b7",
+    "LayerJoins.SharpCompatibilityAxiomAudit.lean": "556d8c528c29f778ad8ec9784650396ec645b5032054ec8487df91110b8ab356",
+    "LayerJoins.SharpCompatibilityAxiomAudit.log": "a90e8e0a3e5017082952fc958c2967707ea01212febe891694625cc1b7faf7b4",
+    "LayerJoins.SharpCompatibilitySignatures.lean": "aa8be4a802441e3c1052b3ba4d08f244b41326557fd1de602c69092ee7992f4d",
+    "LayerJoins.SharpCompatibilitySignatures.log": "53663bfa8c4bcae3d3adf0859c75036b34536621e24612751c1305db68d20222",
     "ObservationalFidelity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.Base.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.Classicality.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.Models.ClassicalL2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "OperationalSpace.Models.QuantumL3.lean": "0b7a2d95460ace1ca50063ff903a28a00bae1902398187ff1d8c6d16e5ab6a81",
     "OperationalSpace.Models.QuantumL3.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.PureMarginalFactorization.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.RealScale.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "QuantumOperatorLayer.BellBlindness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "QuantumOperatorLayer.EvaluativeFirewallBridge.lean": "2203f33ad2906fd5a1bd78fefd406619c9faecb91d87d8a741d5374dd53f8f87",
     "QuantumOperatorLayer.EvaluativeFirewallBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "QuantumOperatorLayer.IncompatibleObservables.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "QuantumOperatorLayer.PetzRecovery.log": "7512b1cd139ccdd3516975d5e0d371239c94baa5a8f12681c45c86e1fba030f9",
@@ -8920,7 +9452,6 @@
     "QuantumOperatorLayer.SubalgebraBoundary.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "QuantumOperatorLayer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_becoming.py": "c522ccd9cb936a9430c6e1d79dfa9065cae4a72f208a8184dddd9d98a76ac344",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

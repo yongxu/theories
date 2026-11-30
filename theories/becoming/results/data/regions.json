@@ -3119,7 +3119,7 @@
     "joins-between-the-layers": {
       "region": "knowing",
       "base": "periphery",
-      "note": "What a finite stochastic system surely keeps is the relational kernel of its support; a sharp effect has a joint table exactly under commutation; the integer square's lines are its jointly measurable pairs; the classical model is the diagonal states."
+      "note": "What a finite stochastic system surely keeps is the relational kernel of its support; a sharp effect has a joint table exactly under commutation; the integer square's lines are its jointly measurable pairs; the diagonal density states in the chosen basis are exactly the embedded finite distributions."
     },
     "one-picture-across-contexts": {
       "region": "knowing",
@@ -3630,6 +3630,11 @@
       "region": "map",
       "base": "general",
       "note": "LeftOfRenewal (row SA): what demand leaves of renewal; home 02"
+    },
+    "dephasing-image-and-effect-compatibility": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Finite basis dephasing recovers the diagonal distributions. Joint measurement of equally noisy qubit X and Z effects has an exact visibility threshold."
     }
   },
   "modules": {
@@ -6733,6 +6738,16 @@
       "region": "collective",
       "base": "general",
       "note": "a perfect profile for position in the two-drawer, two-step Stopping world (WDL)"
+    },
+    "LayerJoins.PauliCompatibility": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "For qubit X and Z effects with equal visibility η in [0,1], a joint table exists exactly when 2η² ≤ 1."
+    },
+    "LayerJoins.Dephasing": {
+      "region": "knowing",
+      "base": "periphery",
+      "note": "Complete basis dephasing has the diagonal distributions as its image and makes every pair of pulled-back effects compatible. Partial basis dephasing scales the trace distance of states with equal diagonals by the retained fraction."
     }
   }
 }
