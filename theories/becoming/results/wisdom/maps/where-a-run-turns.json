@@ -1,0 +1,254 @@
+{
+ "record": "where-a-run-turns",
+ "owner": "WD",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
+ "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "entries": [
+  {
+   "id": "order-kept-one-way",
+   "kind": "region",
+   "where": {
+    "en": "A run of a determined law on any carrier, from a start x under a step g, with a relation between states that the step keeps (wherever the relation holds from a to b, it holds from g a to g b), and a first step that stands in the relation (it holds from x to g x).",
+    "zh": "确定的律在任意载体上的运行，自起点 x 出发、步为 g，有一个该步所保持的状态间关系（凡关系自 a 到 b 成立，则自 g a 到 g b 也成立），且运行的第一步处于该关系之中（自 x 到 g x 成立）。"
+   },
+   "proves": {
+    "en": "Every step of every such run stands in the relation: for every n, it holds from the run's state at n to its state at n + 1. With the order of whole numbers, or its converse, as the relation, the run moves one way only: it never turns.",
+    "zh": "每个这样的运行的每一步都处于该关系之中：对每个 n，关系自运行在 n 的状态到其在 n + 1 的状态成立。若以自然数的次序或其逆为该关系，运行只朝一个方向移动：它永不转向。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.BandRest.keeps_one_way"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "Whole-number levels, the relation a ≤ b, and the step g y = min(y + 1, 2). The step keeps the relation (a ≤ b gives min(a + 1, 2) ≤ min(b + 1, 2)); from x = 0 the first step stands in it (0 ≤ 1). The run is 0, 1, 2, 2, …, each state at most the next. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "order-kept-band-rests",
+   "kind": "region",
+   "where": {
+    "en": "Whole-number levels, a step g and a top level hi, where the step keeps the order of the levels up to hi (a ≤ b ≤ hi gives g a ≤ g b) and keeps those levels within hi (y ≤ hi gives g y ≤ hi), and the run starts at a level x ≤ hi.",
+    "zh": "自然数水平、步 g 与顶层 hi：该步保持 hi 以下各水平的次序（a ≤ b ≤ hi 推出 g a ≤ g b），并使这些水平保持在 hi 之内（y ≤ hi 推出 g y ≤ hi），运行自水平 x ≤ hi 出发。"
+   },
+   "proves": {
+    "en": "Every such run comes to rest within hi steps: there is a step N ≤ hi from which its state at each later step equals its state at the step before.",
+    "zh": "每个这样的运行都在 hi 步之内终于静止：有某步 N ≤ hi，自此之后每一步的状态都等于前一步的状态。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.BandRest.rests_on_band",
+    "Becoming.LastChange.StillFrom"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "hi = 2 and the step g y = min(y + 1, 2): it keeps the order (a ≤ b gives min(a + 1, 2) ≤ min(b + 1, 2)) and the band (never above 2); from x = 0 ≤ 2 the run is 0, 1, 2, 2, …, still from step N = 2 ≤ hi. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "turning-run",
+   "kind": "region",
+   "where": {
+    "en": "A run of a determined law on any carrier (which may carry history), from a start x under a step g, with a relation decided on every pair of states, where the relation holds from x to g x and fails from the run's state at some step n to its state at n + 1.",
+    "zh": "确定的律在任意载体（可带有历史）上的运行，自起点 x 出发、步为 g，有一个对每对状态都可判定的关系：关系自 x 到 g x 成立，而自运行在某步 n 的状态到其在 n + 1 的状态不成立。"
+   },
+   "proves": {
+    "en": "Every such run has, at some step k before n, the relation holding from its state at k to its state at k + 1 and failing from the step's image of the first to the step's image of the second: the step breaks the relation on two of the run's own successive states.",
+    "zh": "每个这样的运行都在 n 之前的某步 k 处，关系自其在 k 的状态到其在 k + 1 的状态成立，而自该步对前者的像到该步对后者的像不成立：该步在运行自身两个相继状态上打破了此关系。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RunTurns.turns_where_order_breaks"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RunTurns.ThreeCycle.cycle"
+   }
+  },
+  {
+   "id": "turning-levels",
+   "kind": "region",
+   "where": {
+    "en": "Whole-number levels with their order, a step g, and a run from x whose first step does not lower it (x ≤ g x) and which falls at some step n (its state at n + 1 is below its state at n).",
+    "zh": "带次序的自然数水平、步 g，以及自 x 出发的一个运行：其第一步不使它降低（x ≤ g x），且在某步 n 下降（其在 n + 1 的状态低于在 n 的状态）。"
+   },
+   "proves": {
+    "en": "Every such run has, at some step k before n, a state below the next one (state at k < state at k + 1) which the step carries above the next one's image (g of the state at k + 1 < g of the state at k): two levels of the run, the lower first, carried the other way.",
+    "zh": "每个这样的运行都在 n 之前的某步 k 处，有一个低于下一个的状态（k 处状态 < k + 1 处状态），而该步把它带到高于下一个之像的位置（k + 1 处状态的 g 值 < k 处状态的 g 值）：运行的两个水平，较低者在先，被反向带过。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RunTurns.turns_names_levels"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RunTurns.ThreeCycle.cycle"
+   }
+  },
+  {
+   "id": "turning-regime",
+   "kind": "region",
+   "where": {
+    "en": "A regime on whole-number levels under a standing draw H with giving g: the draw is taken first, what is left being x − H in natural subtraction, and the next level is what is left plus g of it, (x − H) + g(x − H); a run from x whose first step does not lower it and which falls at some step n.",
+    "zh": "自然数水平上、常设汲取 H、给予 g 的体制：先行汲取，所余为自然数减法中的 x − H，下一水平为所余加上其 g 值，即 (x − H) + g(x − H)；自 x 出发的一个运行，其第一步不使它降低，且在某步 n 下降。"
+   },
+   "proves": {
+    "en": "Every such run has, at some step k before n, a level below the next one whose amount left is below the next one's amount left, and at which more left is given less: g of the next one's amount left is below g of its own.",
+    "zh": "每个这样的运行都在 n 之前的某步 k 处，有一个低于下一个的水平，其所余低于下一个的所余，且在此所余较多者所得较少：下一个所余的 g 值低于它自己所余的 g 值。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RunTurns.regime_turn_overcompensates",
+    "Becoming.RegimeMargin.step"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RunTurns.ThreeCycle.cycle"
+   }
+  },
+  {
+   "id": "reversing-band",
+   "kind": "region",
+   "where": {
+    "en": "Whole-number levels, a step g and a top level hi, where the step reverses the order of the levels up to hi (a ≤ b ≤ hi gives g b ≤ g a) and keeps those levels within hi, and the run starts at a level x ≤ hi.",
+    "zh": "自然数水平、步 g 与顶层 hi：该步反转 hi 以下各水平的次序（a ≤ b ≤ hi 推出 g b ≤ g a），并使这些水平保持在 hi 之内，运行自水平 x ≤ hi 出发。"
+   },
+   "proves": {
+    "en": "From step hi + hi on, every such run is had again two steps later: its state at n + 2 equals its state at n for every n ≥ hi + hi. The run's even steps are the run of the step taken twice from x (orbit_twice), and its odd steps are that run from g x (argued from orbit_twice and step_after_twice). That the step taken twice keeps the order on the band, and that these two runs each come to rest by the band law, are steps inside the proof of reversing_period_two, not stated by it. Reading this as 'at rest or at period two' is argued from the theorem.",
+    "zh": "自第 hi + hi 步起，每个这样的运行在两步之后都重现：对每个 n ≥ hi + hi，其在 n + 2 的状态等于在 n 的状态。运行的偶数步是自 x 出发、取两次之步的运行（orbit_twice），奇数步是自 g x 出发的该运行（由 orbit_twice 与 step_after_twice 论证所得）。取两次之步保持带上的次序、这两个运行各依带之律终于静止，是 reversing_period_two 证明中的步骤，并非其所陈述。将此读作“静止或二周期”是由此定理论证所得。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RunTurns.reversing_period_two",
+    "Becoming.RunTurns.orbit_twice",
+    "Becoming.RunTurns.step_after_twice",
+    "Becoming.BandRest.rests_on_band"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "hi = 2 and the step g x = 2 − x: it reverses the order (a ≤ b ≤ 2 gives 2 − b ≤ 2 − a) and keeps the band (x ≤ 2 gives 2 − x ≤ 2). From x = 0 the run is 0, 2, 0, 2, … (period two); from x = 1 it is 1, 1, … (at rest); in both the state at n + 2 equals that at n from n = 4 on. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "three-cycle",
+   "kind": "region",
+   "where": {
+    "en": "One regime: a draw of one on whole-number levels, giving three from nothing and nothing from anything more, the next level being (x − 1) + giving(x − 1) in natural subtraction; the band up to three; the run from one.",
+    "zh": "一个体制：自然数水平上汲取为一，自无给三，自有不给，下一水平为自然数减法中的 (x − 1) + 给予(x − 1)；带至三；自一出发的运行。"
+   },
+   "proves": {
+    "en": "The step keeps every level up to three within three. The run from one goes to three, then two, and is back at one at the third step; it is at one at every third step and at neither of steps one and two. The step neither keeps nor reverses the order of the band: one below two goes to three and one, and two below three goes to one and two.",
+    "zh": "该步使三以下每个水平保持在三之内。自一出发的运行到三、再到二，第三步回到一；它在每个第三步处于一，而在第一、第二步都不处于一。该步既不保持也不反转带上的次序：一低于二，被带到三与一；二低于三，被带到一与二。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.RunTurns.ThreeCycle.giving",
+    "Becoming.RunTurns.ThreeCycle.keeps",
+    "Becoming.RunTurns.ThreeCycle.cycle",
+    "Becoming.RunTurns.ThreeCycle.returns",
+    "Becoming.RunTurns.ThreeCycle.neither",
+    "Becoming.RegimeMargin.step",
+    "Becoming.RegimeMargin.Keeps"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.RunTurns.ThreeCycle.returns"
+   }
+  },
+  {
+   "id": "breaks-order",
+   "kind": "decides",
+   "where": {
+    "en": "Only where the step breaks the relation on two of the run's own successive states does a run that starts in the relation leave it: for a relation decided on every pair, leaving it at step n needs, before n, two successive states in the relation whose images under the step are not. Wherever the step keeps the relation on every pair, a run that starts in it never leaves it. Necessary, not sufficient: that the step breaks the relation somewhere is not shown to make a run turn.",
+    "zh": "只有在该步于运行自身两个相继状态上打破关系之处，始于该关系的运行才离开它：对每对都可判定的关系，在第 n 步离开它，需要在 n 之前有两个处于该关系的相继状态，而其在该步下的像不处于该关系。凡该步在每对上都保持此关系，始于其中的运行便永不离开它。这是必要而非充分条件：并未证明该步在某处打破此关系会使运行转向。"
+   },
+   "form": "necessary",
+   "separates": [
+    "turning-run",
+    "order-kept-one-way"
+   ],
+   "declarations": [
+    "Becoming.RunTurns.turns_where_order_breaks",
+    "Becoming.BandRest.keeps_one_way"
+   ]
+  },
+  {
+   "id": "levels-carried-back",
+   "kind": "decides",
+   "where": {
+    "en": "On whole-number levels, a run whose first step does not lower it falls only where the step carries two of its levels, the lower first, the other way. Wherever the step keeps the order on a band it keeps, every run from within comes to rest within hi steps. Necessary, not sufficient: that a step carries two levels the other way is not shown to make a run fall.",
+    "zh": "在自然数水平上，第一步不使其降低的运行，只在该步把其两个水平（较低者在先）反向带过之处下降。凡该步保持其所保之带上的次序，带内出发的每个运行都在 hi 步之内终于静止。这是必要而非充分条件：并未证明把两个水平反向带过的步会使运行下降。"
+   },
+   "form": "necessary",
+   "separates": [
+    "turning-levels",
+    "order-kept-band-rests"
+   ],
+   "declarations": [
+    "Becoming.RunTurns.turns_names_levels",
+    "Becoming.BandRest.rests_on_band"
+   ]
+  },
+  {
+   "id": "giving-falls",
+   "kind": "decides",
+   "where": {
+    "en": "On a regime, a run whose first step does not lower it falls only where more left is given less, at two amounts left met on the run. Wherever giving rises with what is left, the step keeps the order and every run from within a band the step keeps comes to rest (RegimeMargin.step_mono and RegimeMargin.rests_within, laws of record where-a-run-of-a-regime-comes-to-rest). Necessary, not sufficient: giving that falls somewhere says where a turn comes from, not that one comes.",
+    "zh": "在体制上，第一步不使其降低的运行，只在所余较多者所得较少之处下降，这两个所余都在运行上出现。凡给予随所余而升，该步保持次序，自该步所保之带内出发的每个运行都终于静止（RegimeMargin.step_mono 与 RegimeMargin.rests_within，记录 where-a-run-of-a-regime-comes-to-rest 之律）。这是必要而非充分条件：给予在某处下降，说的是转向从何而来，而非转向必定到来。"
+   },
+   "form": "necessary",
+   "separates": [
+    "turning-regime",
+    "where-a-run-of-a-regime-comes-to-rest#regime-giving-rises"
+   ],
+   "declarations": [
+    "Becoming.RunTurns.regime_turn_overcompensates",
+    "Becoming.RegimeMargin.step_mono",
+    "Becoming.RegimeMargin.rests_within"
+   ]
+  },
+  {
+   "id": "keeps-order-on-band",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever the step keeps the order on a band it keeps, every run from within comes to rest within hi steps. Sufficient: rest is not stated to need it. The period-three regime keeps its band, neither keeps nor reverses its order, and its run from one returns to one every third step and is not at one at steps one and two, so it never comes to rest (argued from ThreeCycle.returns).",
+    "zh": "凡该步保持其所保之带上的次序，带内出发的每个运行都在 hi 步之内终于静止。这是充分条件：并未陈述静止需要它。三周期体制保其带，既不保持也不反转其次序，自一出发的运行每第三步回到一，而在第一、第二步不处于一，故永不静止（由 ThreeCycle.returns 论证所得）。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "order-kept-band-rests",
+    "three-cycle"
+   ],
+   "declarations": [
+    "Becoming.BandRest.rests_on_band",
+    "Becoming.RunTurns.ThreeCycle.neither",
+    "Becoming.RunTurns.ThreeCycle.returns"
+   ]
+  },
+  {
+   "id": "reverses-order-on-band",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever the step reverses the order on a band it keeps, every run from within is had again two steps later from step hi + hi on. Sufficient: it is not stated to be needed. The period-three regime keeps its band and neither keeps nor reverses its order, and its run from one returns to one every third step and at neither of steps one and two (ThreeCycle.returns); that it is therefore not had again two steps later at any late step is argued from returns and cycle.",
+    "zh": "凡该步反转其所保之带上的次序，带内出发的每个运行自第 hi + hi 步起，两步之后都重现。这是充分条件：并未陈述它是必需的。三周期体制保其带，既不保持也不反转其次序，自一出发的运行每第三步回到一，而在第一、第二步都不处于一（ThreeCycle.returns）；故它在任何较晚之步都不于两步之后重现，是由 returns 与 cycle 论证所得。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "reversing-band",
+    "three-cycle"
+   ],
+   "declarations": [
+    "Becoming.RunTurns.reversing_period_two",
+    "Becoming.RunTurns.ThreeCycle.neither",
+    "Becoming.RunTurns.ThreeCycle.returns"
+   ]
+  }
+ ]
+}
