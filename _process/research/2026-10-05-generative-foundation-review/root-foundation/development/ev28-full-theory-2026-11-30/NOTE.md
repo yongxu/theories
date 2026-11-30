@@ -12,10 +12,12 @@ The gathering is a summary, not the whole theory: the founding of wholes and the
 
 ## What each open item became
 
-- **The dependence bound jointly with the lasting premises.**
-  - Balance adds nothing. Every web has a flow balancing on it: one formation takes part at every step, taking each condition's fall and giving its rise (`Flow.levelling`, `Flow.levelling_balances`). It is a new flow, not the members' own.
-  - Keeping only the step's data, the failure holds for every reading, jointly with every lasting premise. Freeze the web at the step (`Web.frozenAt`) with the condition's level one less than the whole's need, and let the formations exchange nothing (`Flow.idle`). Then the flow balances, only active formations give and take, and activity needs support among the formations but not among the wholes (`Web.dependence_fails_frozen`).
-  - `support_does_not_pass` is now a summed-reading witness of this, its flow `Flow.idle`.
+- **The dependence bound jointly with the flow's premises.**
+  - Keeping only the step's data, the failure holds for every reading, under that same reading, jointly with balance and with only active formations giving and taking. Freeze the web at the step (`Web.frozenAt`) with the condition's level one less than the whole's need, and let the formations exchange nothing (`Flow.idle`). Then the flow balances, only active formations give and take (nothing being given or taken), and activity needs support among the formations but not among the wholes (`Web.dependence_fails_frozen`).
+  - Nothing is consumed there, so the failure jointly with a composition that consumes is not shown.
+  - `support_does_not_pass` shows the summed reading meeting its premises, its flow `Flow.idle`.
+  - `Web.dependence_fails_above` stays beside it as the law of webs alone, changing one level.
+  - Every web has a flow balancing on it, one formation taking each condition's fall and giving its rise (`Flow.levelling`, `Flow.levelling_balances`). This is a new flow, meeting neither acting nor taking in general; it serves the netted reading below.
 - **Lost dependence.** Under the reading of the neediest of a kind at every step, a condition is lost for the wholes exactly where, at some step, some member's dependence is broken and never met again (against that step's need), while every other member of its whole of the kind requiring it is met there (`Web.wholesWith_lost_iff`). Without that, a member's loss need not be its whole's (`loss_not_lifted`).
 - **Wholes that arise.** `Flow.wholesAlong` lists the wholes afresh at each step, the grouping fixed; `Flow.wholes` is its constant case.
   - Taking, giving, balance and feeding pass step by step (`Flow.wholesAlong_taken`, `Flow.wholesAlong_given`, `Flow.wholesAlong_balancesOn_iff`, `Flow.wholesAlong_fedBy_iff`). The one-list forms are now their calls.
@@ -30,7 +32,8 @@ The gathering is a summary, not the whole theory: the founding of wholes and the
   - Chains of shared needs in which each giving member also requires the condition (`SharesFrom`) join read forward (`shares_from_join_forward`); `sharers_giving_join_forward` is now a call of it.
   - In a list closed under feeding whose members give only to conditions they then require (`GivesOnlyNeeded`), from a member, such chains are exactly joining read forward (`forward_iff_shares_from`). This is near-definitional: such a sharing is a feeding whose giver also requires the condition.
   - Giving only to what one requires passes to wholes (`WhatLasts.GivesOnlyNeeded.wholes`).
-  - Where members give to what they do not need, gifts join read forward with no shared need (`forward_by_gifts`, a witness of the relations only). So in general only EV25's bracket holds, and the discovery stands where EV25 put it: no condition on the totals and shared needs decides joining (`no_shared_need_condition_decides_forward`).
+  - Where members give to what they do not require, gifts join read forward with no shared requirement, in a balanced composition that consumes: two formations each taking from their own condition and giving to the other's (`forward_by_gifts`, on `NotPassing.cycle`). So in general only EV25's bracket holds, and the discovery stands where EV25 put it: no condition on the totals and shared needs decides joining (`same_needs_apart_forward`, `no_shared_need_condition_decides_forward`).
+  - `SharesFrom` is lighter than `SharesNeed`: both require a condition at a step and the second then gives to it.
 
 ## The laws gathered
 
@@ -62,6 +65,28 @@ In the tellings:
 - "Never met again" is read against that step's need.
 - Method item 9 no longer says wholes last.
 
+## The second independent read and what changed
+
+A second Fable read, of the folded work, found no false theorem.
+
+In the Lean:
+- `Web.dependence_fails_frozen` concludes under the reading itself, not one frozen at the step.
+- `WholeLoopInTime.flow` holds under any reading of a whole's need, not only the summed one.
+- `forward_by_gifts` moved to `NotPassing.cycle`, a balanced composition that consumes, where only active formations give and take and activity needs support.
+
+In the tellings:
+- "Jointly with every lasting premise" became "jointly with balance and with only active formations giving and taking, nothing consumed".
+- The gathering:
+  - names its §5 and §6 laws (`selected_draw_ends`, `own_condition_at_horizon`, `shared_condition_at_horizon`);
+  - states the model (natural amounts, discrete steps, finite lists, a fixed grouping);
+  - restores the premises of the stock bound, the loops law, the drain and the selection clauses;
+  - retitles item 3 "selection within the group favours the drawers until it does";
+  - marks `unfed_or_renewed`'s sides not shown exclusive and the counting laws as counts;
+  - tells joining read forward as feeding by definition.
+- `SharesFrom` is told as its own, lighter link.
+- The Open list no longer says wholes last.
+- The lists of what is left agree.
+
 ## Checks
 
 - Scratch builds: `Becoming.WholeFlows` (67 theorems) and `Becoming.WhatLasts` (157 theorems), with the modules they import, all with empty axiom lists and no warnings.
@@ -70,7 +95,7 @@ In the tellings:
 
 ## Left
 
-- A grouping that changes with the step: wholes merging, splitting, members moving.
+- A grouping that changes with the step. Its per-step laws and counting hold verbatim (argued); what is left is the identity of a whole across steps, its closures and loops in time.
 - Joining read forward in time, beside mutual feeding with time collapsed.
-- The lasting laws beyond loops and kinds stated of the wholes' own flow, as consumption ending with its feeders (argued to pass under a reading both bounded and covering).
+- The lasting laws beyond loops and kinds stated of the wholes' own flow, as consumption ending with its feeders (argued to pass under a reading both bounded and covering), and the dependence failure jointly with a composition that consumes.
 - How wholes are founded by several parts, and how parts first come to live as one.

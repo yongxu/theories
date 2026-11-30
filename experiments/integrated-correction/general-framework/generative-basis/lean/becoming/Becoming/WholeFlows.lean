@@ -48,12 +48,13 @@ whole's need, and which do not.
   that does not vary with the level the bound is exact: where it fails at a step, active whole and
   required condition, the need is positive and above every active requirer's, and setting that one
   level to one less than the whole's need keeps activity needing support among the formations and not
-  among the wholes (`Web.dependence_fails_above`). Balance adds nothing: every web has a flow balancing on
-  it, a new flow, not the members' own (`Flow.levelling`, `Flow.levelling_balances`). Keeping only the
-  step's data, the failure holds jointly with every lasting premise: frozen at the step, the web with a
-  flow exchanging nothing balances, only active formations give and take, activity needs support among
-  the formations and not among the wholes (`Web.dependence_fails_frozen`, through `Flow.idle` and
-  `Web.frozenAt`); under the summed reading, two members of one shared condition witness it
+  among the wholes (`Web.dependence_fails_above`, a law of webs alone, changing one level). Keeping only
+  the step's data, the failure holds under the same reading jointly with balance and with only active
+  formations giving and taking: frozen at the step, the web with a flow exchanging nothing balances,
+  only active formations give and take (nothing being given or taken), activity needs support among the
+  formations and not among the wholes (`Web.dependence_fails_frozen`, through `Flow.idle` and
+  `Web.frozenAt`); nothing is consumed there, so the failure jointly with a composition that consumes is
+  not shown. Under the summed reading, two members of one shared condition meet its premises
   (`support_does_not_pass`). Down: under a reading by which a whole needs at least what each of its
   active members needs, the members' dependence follows from the wholes' (`Web.supported_of_whole`,
   `Web.dependent_of_whole`). Under the reading of its neediest active member, a whole is supported at a
@@ -148,11 +149,14 @@ whole's need, and which do not.
   and consumption and feeding need not; its loops in time are loops of the summed flow
   (`WhatLasts.wholesNet_loop_in_time`). Netted into one whole of everything, on a step where a condition
   balances, the whole takes its fall and gives its rise (`Flow.wholesNet_of_all`), the balance equation
-  read through truncated subtraction: the amounts of `Flow.levelling`. Read as a whole seen from outside, by its exchange with what lies
-  beyond it: a reading, not a theorem, since netting cancels a whole's gives against its takes on a
-  condition whether or not the counterpart lies within the whole.
-* **What is left.** A grouping that changes with the step; joining read forward in time; the lasting
-  laws beyond loops and kinds stated of the wholes' own flow.
+  read through truncated subtraction: the amounts of the levelling flow, which balances on any web
+  (`Flow.levelling`, `Flow.levelling_balances`). Read as a whole seen from outside, by its exchange with
+  what lies beyond it: a reading, not a theorem, since netting cancels a whole's gives against its takes
+  on a condition whether or not the counterpart lies within the whole.
+* **What is left.** A grouping that changes with the step: its per-step laws and counting hold verbatim
+  (argued), leaving the identity of a whole across steps, its closures and loops in time; joining read
+  forward in time; the lasting laws beyond loops and kinds stated of the wholes' own flow, and the
+  dependence failure jointly with a composition that consumes; how wholes are founded.
 
 So, argued from the statements: over wholes listed without repeats holding every formation taking part,
 every theorem of the core whose premises are exactly balance, only active formations giving and
@@ -169,8 +173,12 @@ stays a reading.
 `Becoming.WhatLasts` applies the loops-in-time theorem and its plural
 form to the wholes' own flow (`WhatLasts.wholes_flow_loops_in_time`,
 `WhatLasts.wholes_flow_plural_loops_in_time`) and shows each loop of wholes read off the members to be
-a loop of that flow (`WhatLasts.WholeLoopInTime.flow`). Natural-number amounts, discrete steps, a decided
-equality of wholes; no axiom.
+a loop of that flow (`WhatLasts.WholeLoopInTime.flow`) and, where every formation taking part or
+requiring a condition is a member, each loop of that flow to be one read off the members
+(`WhatLasts.WholeLoopInTime.of_flow`); loops of the netted flow are loops of the summed flow
+(`WhatLasts.wholesNet_loop_in_time`); and where every formation taking part is a member, giving only
+to what one requires passes to the wholes (`WhatLasts.GivesOnlyNeeded.wholes`). Natural-number
+amounts, discrete steps, a decided equality of wholes; no axiom.
 -/
 
 namespace Becoming
@@ -622,8 +630,8 @@ def Flow.levelling (V : Web F C) (f₀ : F) : Flow F C :=
     fun t _ c => V.level (t + 1) c - V.level t c⟩
 
 /-- **Balance does not constrain the levels**: every web has a flow balancing on it, one formation
-taking part (`add_sub_turn`). So a law of webs alone, as `Web.dependence_fails_above`, is exact jointly
-with balance. -/
+taking part (`add_sub_turn`); a new flow, meeting neither only active formations giving nor taking in
+general. Netted into one whole of everything, a flow has its amounts (`Flow.wholesNet_of_all`). -/
 theorem Flow.levelling_balances (V : Web F C) (f₀ : F) : (Flow.levelling V f₀).Balances V :=
   fun t c => by
     show V.level (t + 1) c + ((V.level t c - V.level (t + 1) c) + 0) =
@@ -641,12 +649,13 @@ def Web.frozenAt [DecidableEq C] (W : Web F C) (t : Nat) (c : C) (v : Nat) : Web
   ⟨fun _ x => if x = c then v else W.level t x, fun _ f => W.active t f,
     fun _ f x => W.requires t f x, fun _ f x => W.need t f x, fun _ f x => W.draws t f x⟩
 
-/-- **Dependence fails to pass under a reading above every active requirer, jointly with every lasting
-premise.** Where at step `t` activity needs support among the formations, and an active whole requiring
-`c` needs of it, under the reading at `t`, a positive amount more than every active formation requiring
-`c` then needs, freeze the web at `t` with `c`'s level one less than that need, and let the formations
-exchange nothing: the flow balances, only active formations give and take, activity needs support among
-the formations, and not among the wholes under the reading frozen at `t`. -/
+/-- **Dependence fails to pass under a reading above every active requirer, jointly with balance and
+with only active formations giving and taking.** Where at step `t` activity needs support among the
+formations, and an active whole requiring `c` needs of it a positive amount more than every active
+formation requiring `c` then needs, freeze the web at `t` with `c`'s level one less than that need, and
+let the formations exchange nothing: the flow balances, only active formations give and take (nothing
+being given or taken), activity needs support among the formations, and not among the wholes under the
+same reading. Nothing is consumed: the failure jointly with a composition that consumes is not shown. -/
 theorem Web.dependence_fails_frozen [DecidableEq C] {t : Nat} {d : D} {c : C}
     (dependent : ∀ f, W.active t f → W.Supported t f) (active : (W.wholesWith q nd).active t d)
     (requires : (W.wholesWith q nd).requires t d c) (positive : 0 < nd t d c)
@@ -655,7 +664,7 @@ theorem Web.dependence_fails_frozen [DecidableEq C] {t : Nat} {d : D} {c : C}
       (Flow.idle xs).Acting (W.frozenAt t c (nd t d c - 1)) ∧
       (Flow.idle xs).Taking (W.frozenAt t c (nd t d c - 1)) ∧
       (W.frozenAt t c (nd t d c - 1)).Dependent ∧
-      ¬ ((W.frozenAt t c (nd t d c - 1)).wholesWith q (fun _ => nd t)).Dependent := by
+      ¬ ((W.frozenAt t c (nd t d c - 1)).wholesWith q nd).Dependent := by
   refine ⟨fun _ _ => by
       show _ + total xs (fun _ => 0) = _ + total xs (fun _ => 0)
       rfl,
@@ -670,7 +679,7 @@ theorem Web.dependence_fails_frozen [DecidableEq C] {t : Nat} {d : D} {c : C}
       else by
         rw [if_neg here]
         exact dependent f act x req
-  · have needs := wholeDependent 0 d active c requires
+  · have needs := wholeDependent t d active c requires
     change nd t d c ≤ (if c = c then nd t d c - 1 else W.level t c) at needs
     rw [if_pos rfl] at needs
     exact absurd needs (Nat.not_le_of_lt (Nat.sub_lt positive Nat.zero_lt_one))
@@ -682,9 +691,9 @@ than the whole's need, all else kept: activity still needs support among the for
 the wholes, the whole being unsupported there. With `Web.wholesWith_dependent`: where the reading's
 bound fails at a step, active whole and required condition, the need is positive and above every active
 requirer's, and setting that one level fails dependence among the wholes. So the bound is exact for a
-reading that does not vary with the level. Balance adds nothing: every web, this one among them, has a
-flow balancing on it (`Flow.levelling_balances`), a new flow, not the members' own. Keeping only the
-step's data, the failure holds jointly with all the lasting premises (`Web.dependence_fails_frozen`). -/
+reading that does not vary with the level, as a law of webs alone. Keeping only the step's data, the
+failure holds jointly with balance and with only active formations giving and taking, nothing consumed
+(`Web.dependence_fails_frozen`). -/
 theorem Web.dependence_fails_above [DecidableEq C] (dependent : W.Dependent) {t : Nat} {d : D}
     {c : C} (active : (W.wholesWith q nd).active t d) (requires : (W.wholesWith q nd).requires t d c)
     (positive : 0 < nd t d c)
@@ -1047,13 +1056,14 @@ theorem exchange_feeds_whole_itself :
     exact Nat.zero_lt_one
 
 open NotPassing in
-/-- **Support does not pass up under the summed reading, jointly with the lasting premises.** Two
-formations share one condition standing at one, each needing one unit of it, and exchange nothing: the
-flow balances, only active formations give and take, and activity needs support among the formations.
-The whole they make is active and, needing two under the summed reading (`Web.wholes`), is not
-supported, so activity does not need support among the wholes: the setting of
-`Web.dependence_fails_above` at a level one less than the whole's need, jointly with balance, acting and
-taking. Down it passes (`Web.wholes_covers`). -/
+/-- **Support does not pass up under the summed reading, jointly with balance and with only active
+formations giving and taking.** Two formations share one condition standing at one, each needing one
+unit of it, and exchange nothing (`still`, a `Flow.idle`): the flow balances, only active formations
+give and take, and activity needs support among the formations. The whole they make is active and,
+needing two under the summed reading (`Web.wholes`), is not supported, so activity does not need support
+among the wholes. Its content is that the summed reading meets the premises of
+`Web.dependence_fails_frozen`, at a level one less than the whole's need. Down it passes
+(`Web.wholes_covers`). -/
 theorem support_does_not_pass :
     still.Balances shared ∧ still.Acting shared ∧ still.Taking shared ∧ shared.Dependent ∧
       (shared.wholes (fun _ => ()) [true, false]).active 0 () ∧

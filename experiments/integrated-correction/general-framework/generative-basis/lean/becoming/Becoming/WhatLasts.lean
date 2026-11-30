@@ -109,13 +109,15 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   condition, one unit each, has the same formations taking part, the same takes and the same totals,
   so the same shared needs, and is one piece read forward (`same_needs_apart_forward`,
   `no_shared_need_condition_decides_forward`): joining read forward turns on who gives, which the totals and
-  the needs do not show; every two members share a need in both flows. Chains of shared needs each
-  giving member also requiring (`SharesFrom`: both require the condition and the second gives to it)
-  join read forward (`shares_from_join_forward`); in a list closed under feeding whose members give only
-  to conditions they then require (`GivesOnlyNeeded`), from a member, they are exactly joining read
-  forward (`forward_iff_shares_from`), near-definitionally, such a sharing being a feeding whose giver
-  also requires; where members give to what they do not need, gifts join read forward with no shared
-  need at all (`forward_by_gifts`, a witness of the relations only). Over wholes listed without
+  the needs do not show; every two members share a need in both flows. Chains of links in which both
+  require a condition at a step and the second, taking part, then gives to it (`SharesFrom`, lighter
+  than `SharesNeed`) join read forward (`shares_from_join_forward`); in a list closed under feeding whose
+  members give only to conditions they then require (`GivesOnlyNeeded`), from a member, they are exactly
+  joining read forward (`forward_iff_shares_from`), near-definitionally, such a link being a feeding
+  whose giver also requires; where members give to what they do not require, gifts join read forward
+  with no shared requirement, in a balanced composition that consumes (`forward_by_gifts`). Where every
+  formation taking part is a member, giving only to what one requires passes to the wholes
+  (`GivesOnlyNeeded.wholes`), so the exact form applies at the wholes' scale (argued). Over wholes listed without
   repeats holding every formation taking part, a shared need of two members whose wholes are listed
   passes to the wholes as an image (`SharesNeed.wholes`); where the wholes also hold every listed
   member, chains of shared needs join wholes, kinds among them, read either way in their own flow
@@ -216,7 +218,10 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   loops in time within every `wholes.length · w` steps, between distinct wholes where no formation of
   a whole gives to its representative's condition (`wholes_flow_loops_in_time`,
   `wholes_flow_plural_loops_in_time`); under that listing each loop of wholes read off the members is
-  a loop of that flow (`WholeLoopInTime.flow`). Which further laws of the members pass to that flow,
+  a loop of that flow (`WholeLoopInTime.flow`), and where every formation taking part or requiring a
+  condition is a member, each loop of that flow is one read off the members
+  (`WholeLoopInTime.of_flow`); loops of the netted flow are loops of the summed flow
+  (`wholesNet_loop_in_time`). Which further laws of the members pass to that flow,
   and under which readings of a whole's need, `Becoming.WholeFlows` states. A member's balance and
   consumption at a step are its whole's (`wholes_at_member`), so the members' lasting premises pass
   to that flow at representatives (`wholes_lasting_premises`): over wholes listed without repeats, each
@@ -1230,21 +1235,29 @@ theorem one_need_not_one_forward :
         ⟨.c, PairsSharing.listed _, (fun same => nomatch same),
           ⟨0, rfl, .q, trivial, PairsSharing.listed _, Nat.zero_lt_one⟩⟩⟩
 
-/-- **Gifts join read forward with no shared need.** The exchange's two formations each give, at step
-zero, to the other's condition and not to their own: each lies within the other's feeding closure, so
-the two are one piece read forward, yet no condition is required by both at any step. So where members
-give to what they do not need, chains of shared needs are not necessary for joining read forward; where
-they give only to conditions they require, they are exactly it (`forward_iff_shares_from`). A witness of
-the relations only: one gift at step zero, balance not met. -/
+/-- **Gifts join read forward with no shared requirement, in a balanced composition that consumes.**
+Two formations each take a unit a step from their own condition and give one to the other's
+(`NotPassing.cycle`): the flow balances, only active formations give and take, activity needs support,
+and each lies within the other's feeding closure, so the two are one piece read forward; yet no
+condition is required by both at any step. So where members give to what they do not require, chains
+of shared requirements are not necessary for joining read forward; where they give only to conditions
+they require, they are exactly it (`forward_iff_shares_from`). -/
 theorem forward_by_gifts :
-    (∀ f g, Flow.WithinFeeding NotPassing.exchange NotPassing.web f g) ∧
+    NotPassing.cycle.Balances NotPassing.web ∧ NotPassing.cycle.Acting NotPassing.web ∧
+      NotPassing.cycle.Taking NotPassing.web ∧ NotPassing.web.Dependent ∧
+      (∀ f g, Flow.WithinFeeding NotPassing.cycle NotPassing.web f g) ∧
       ∀ t c, ¬ (NotPassing.web.requires t true c ∧ NotPassing.web.requires t false c) :=
-  ⟨fun f g => match f, g with
-    | true, true => «所闭之自反» _ _
-    | false, false => «所闭之自反» _ _
-    | true, false => «缘在所闭» ⟨0, rfl, true, rfl, .tail _ (.head _), Nat.zero_lt_one⟩
-    | false, true => «缘在所闭» ⟨0, rfl, false, rfl, .head _, Nat.zero_lt_one⟩,
-   fun _ _ ⟨first, second⟩ => Bool.noConfusion (first.symm.trans second)⟩
+  match netting_hides_feeding with
+  | ⟨balances, fed, _⟩ =>
+    ⟨balances, fun _ _ _ _ _ => trivial, fun _ _ _ _ _ => ⟨trivial, trivial⟩,
+      fun _ f _ c _ => if here : c = f then Nat.le_of_eq (if_pos here)
+        else Nat.le_trans (Nat.le_of_eq (if_neg here)) (Nat.zero_le 1),
+      fun f g => match f, g with
+        | true, true => «所闭之自反» _ _
+        | false, false => «所闭之自反» _ _
+        | true, false => «缘在所闭» ⟨0, fed 0 true⟩
+        | false, true => «缘在所闭» ⟨0, fed 0 false⟩,
+      fun _ _ ⟨first, second⟩ => Bool.noConfusion (first.symm.trans second)⟩
 
 /-- **Everything but who gives the same, one piece read forward and not.** On `PairsSharing`'s web, its
 flow, where `a` alone renews the shared condition `s` with four units a step, and the flow where all four
@@ -1400,7 +1413,7 @@ formations into wholes, by the grammar's image (`«像»`). Whole `a.1` feeds wh
 `b.2` where some member grouped into `a.1` feeds, from step `a.2`, some member grouped into `b.1`
 before step `b.2`. A link may join two members of one whole. The image keeps feeding within a whole.
 The summed flow of `Becoming.WholeFlows` keeps it too (`Flow.wholes_fedBy_iff`, and
-`WholeLoopInTime.flow` for loops); a netted one would not (argued; not built). -/
+`WholeLoopInTime.flow` for loops); the netted flow can hide it (`netting_hides_feeding`). -/
 def WholesFeedBefore {D : Type} (q : F → D) : D × Nat → D × Nat → Prop :=
   «像» (fun a : F × Nat => (q a.1, a.2)) (FeedsBefore L W members)
 
@@ -1484,10 +1497,11 @@ theorem WholeLoopInTime.lift {D : Type} (q : F → D)
 whole is listed in `ws` and every formation taking part is in a listed whole, each link of wholes
 feeding before is a link of feeding before in the summed flow of the wholes (`Flow.wholes_fedBy_iff`),
 so every loop of wholes in time is a loop in time of that flow. -/
-theorem WholeLoopInTime.flow {D : Type} [DecidableEq D] (q : F → D) {ws : List D} (fs : List F)
-    (listed : ∀ f, f ∈ members → q f ∈ ws) (into : ∀ t f, f ∈ L.present t → q f ∈ ws)
-    {d : D} {s s' : Nat} (loop : WholeLoopInTime L W members q d s s') :
-    LoopInTime (L.wholes q ws) (W.wholes q fs) ws d s s' :=
+theorem WholeLoopInTime.flow {D : Type} [DecidableEq D] (q : F → D) {ws : List D}
+    {nd : Nat → D → C → Nat} (listed : ∀ f, f ∈ members → q f ∈ ws)
+    (into : ∀ t f, f ∈ L.present t → q f ∈ ws) {d : D} {s s' : Nat}
+    (loop : WholeLoopInTime L W members q d s s') :
+    LoopInTime (L.wholes q ws) (W.wholesWith q nd) ws d s s' :=
   «保之及» (fun a => a) (fun a b link => by
     obtain ⟨x, y, named, edge, ended⟩ := link
     subst named
@@ -1495,10 +1509,11 @@ theorem WholeLoopInTime.flow {D : Type} [DecidableEq D] (q : F → D) {ws : List
     exact ⟨listed _ edge.1, listed _ edge.2.1, edge.2.2.1,
       (Flow.wholes_fedBy_iff (into x.2)).mpr ⟨y.1, x.1, rfl, rfl, edge.2.2.2⟩⟩) loop
 
-/-- **Loops of wholes read off the members are exactly loops of the wholes' own flow**, where every
-formation taking part is a member and every formation requiring a condition is a member: the converse
-of `WholeLoopInTime.flow`, each link of the flow being fed through members
-(`Flow.wholes_fedBy_members`), under any reading of a whole's need. -/
+/-- **A loop of the wholes' own flow is a loop of wholes read off the members**, where every formation
+taking part is a member and every formation requiring a condition is a member, under any reading of a
+whole's need: each link of the flow is fed through members (`Flow.wholes_fedBy_members`). With
+`WholeLoopInTime.flow`, which asks every member's whole listed and every formation taking part in a
+listed whole, the two kinds of loop are the same. -/
 theorem WholeLoopInTime.of_flow {D : Type} [DecidableEq D] (q : F → D) {ws : List D}
     {nd : Nat → D → C → Nat} (present : ∀ t g, g ∈ L.present t → g ∈ members)
     (requirers : ∀ t f c, W.requires t f c → f ∈ members) {d : D} {s s' : Nat}
