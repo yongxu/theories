@@ -125,6 +125,13 @@ class StoreCheck(unittest.TestCase):
             case_errors = [e for e in rep.errors if 'case ' in e]
             self.assertEqual(len(case_errors), 1)
             self.assertIn("case 'law-gone' is not a live result record", case_errors[0])
+            rep2 = wisdom.Report()      # a no-counterpart link may keep the wisdom node it was read against, not a law
+            where = str(a / 'links.jsonl')
+            nc = [(where, {**link, 'relation': 'no-counterpart', 'cases': ['law-x']}),
+                  (where, {**link, 'relation': 'no-counterpart', 'cases': []})]
+            wisdom.check_links(nc, REG, {'s-chinese-w': ''}, {'law-x'}, rep2)
+            self.assertEqual(rep2.warnings['no-counterpart names a law under cases'], 1)
+            self.assertEqual(rep2.warnings['no-counterpart names a law as its wisdom'], 0)
             conn = sqlite3.connect(':memory:')
             wisdom.index_tables(conn, {str(a): rows_by}, REG, {'law-x'}, checks={})
             self.assertEqual(conn.execute('SELECT wisdom, record FROM wisdom_link_case ORDER BY record').fetchall(),

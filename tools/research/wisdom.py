@@ -484,8 +484,10 @@ def check_links(rows, reg, said, recs, rep, elsewhere=None):
         w = d.get('wisdom')
         if w is None and rel != 'no-counterpart':
             rep.err(where, 'wisdom is empty only for no-counterpart')
-        if w is not None and rel == 'no-counterpart':
-            rep.warn(where, 'no-counterpart with a wisdom named')
+        if rel == 'no-counterpart' and recs is not None and isinstance(w, str) and w in recs:
+            rep.warn(where, 'no-counterpart names a law as its wisdom')    # a wisdom node it was read against may stay
+        if rel == 'no-counterpart' and d.get('cases'):
+            rep.warn(where, 'no-counterpart names a law under cases')
         for x in ([w] if isinstance(w, str) else (w or [])):
             if recs is not None and isinstance(x, str) and x not in recs:
                 rep.warn(where, 'wisdom is not a record id (a page or new node?)')
