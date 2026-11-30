@@ -19,11 +19,11 @@ How does a bounded adaptive system—whose state carrier, entities, and observat
 
 ## Coupled handoffs, measured error and three-block readout
 
-A coordinated handoff sums each component debit once. Two towers can pay one unit each, moving total reserve from eight to six with a shared affordable port. A harm witness must extend to a tuple allowed by the target wiring. The gain pairs (½, 2) and (2, ½) each admit invariant storage sublevels. Updating only the first gain takes the boundary state (0, 2) to (4, 0) and raises its original storage from 1 to 16. [Coupled handoffs](ConcernEmergence/CompositionalOpen.lean)
+A coordinated handoff sums each component debit once. Two towers can pay one unit each, moving total reserve from eight to six with a shared affordable port. A harm witness must extend to a tuple allowed by the target wiring. The gain pairs (½, 2) and (2, ½) each admit invariant storage sublevels. Updating only the first gain takes the boundary state (0, 2) to (4, 0) and raises its original storage from 1 to 16. [Coupled handoffs](OpenConcern/NetworkHandoff.lean)
 
-In the exact-meter example, a supplied inflow of two covers a draw of one while reserve grows by one. Generally each inflow allocation is a nonnegative input. The balance bounds draw plus the reading by source reserve plus that allocation and the meter tolerance. A reading that clears the floor by this tolerance certifies the actual floor. The product recurrence gives the worst error after any finite sequence and admits equality. If each storage derivative is bounded by its supply rate, nonnegative weights and nonpositive weighted net supply make total weighted storage nonincreasing on the interval. The replicator ODE has a local solution. On each solution interval the population stays in its initial basin and the sign of the advantage sets its drift. [Measured handoffs and ODEs](ConcernEmergence/ContinuousPhase.lean)
+In the exact-meter example, a supplied inflow of two covers a draw of one while reserve grows by one. Generally each inflow allocation is a nonnegative input. The balance bounds draw plus the reading by source reserve plus that allocation and the meter tolerance. A reading that clears the floor by this tolerance certifies the actual floor. The product recurrence gives the worst error after any finite sequence and admits equality. If each storage derivative is bounded by its supply rate, nonnegative weights and nonpositive weighted net supply make total weighted storage nonincreasing on the interval. The replicator ODE has a local solution. On each solution interval the population stays in its initial basin and the sign of the advantage sets its drift. [Measured handoffs and ODEs](OpenConcern/ReplicatorThresholds.lean)
 
-The three W3 harm blocks occupy three of four sectors. For each micro input, the Kraus output and all occupied central traces recover the projected transition probabilities exactly. The FT trace is the probability of landing where action A would harm the minority. The policy chooses C there. Merging FF with FT hides their respective FT probabilities of ¾ and ¼. [Three-block bridge](ConcernEmergence/PeriodicTable.lean)
+The three W3 harm blocks occupy three of four sectors. For each micro input, the Kraus output and all occupied central traces recover the projected transition probabilities exactly. The FT trace is the probability of landing where action A would harm the minority. The policy chooses C there. Merging FF with FT hides their respective FT probabilities of ¾ and ¼. [Three-block bridge](OpenConcern/CrossLayerCondensation.lean)
 
 ## Architecture & Verification Status
 
@@ -31,13 +31,13 @@ The checker builds the relational L1 modules in a Mathlib-isolated environment. 
 
 | Layer | Module | Theorems | Declarations | Axiom and import checks |
 |---|---|---:|---:|---|
-| L1 | [Core](ConcernEmergence/Core.lean) | 31 | 84 | Mathlib-isolated, empty authored axiom set |
-| L1 | [ScaleConcern](ConcernEmergence/ScaleConcern.lean) | 40 | 106 | Mathlib-isolated, empty authored axiom set |
-| L2 | [ContinuousPhase](ConcernEmergence/ContinuousPhase.lean) | 59 | 101 | Pinned Mathlib, excludes direct and transitive project L3 imports |
-| L2 | [CompositionalOpen](ConcernEmergence/CompositionalOpen.lean) | 6 | 16 | Same import boundary as ContinuousPhase |
-| L3 | [QuantumConcern](ConcernEmergence/QuantumConcern.lean) | 15 | 28 | Pinned Mathlib, standard three-axiom ceiling |
-| L1–L3 | [PeriodicTable](ConcernEmergence/PeriodicTable.lean) | 27 | 54 | Pinned Mathlib, standard three-axiom ceiling |
-| Root | [ConcernEmergence](ConcernEmergence.lean) | 0 | 0 | Import-only module |
+| L1 | [Core](OpenConcern/Core.lean) | 31 | 84 | Mathlib-isolated, empty authored axiom set |
+| L1 | [ScaleConcern](OpenConcern/HarmAwareCondensation.lean) | 40 | 106 | Mathlib-isolated, empty authored axiom set |
+| L2 | [ContinuousPhase](OpenConcern/ReplicatorThresholds.lean) | 59 | 101 | Pinned Mathlib, excludes direct and transitive project L3 imports |
+| L2 | [CompositionalOpen](OpenConcern/NetworkHandoff.lean) | 6 | 16 | Same import boundary as ContinuousPhase |
+| L3 | [QuantumConcern](OpenConcern/OperatorConcern.lean) | 15 | 28 | Pinned Mathlib, standard three-axiom ceiling |
+| L1–L3 | [PeriodicTable](OpenConcern/CrossLayerCondensation.lean) | 27 | 54 | Pinned Mathlib, standard three-axiom ceiling |
+| Root | [ConcernEmergence](OpenConcern.lean) | 0 | 0 | Import-only module |
 | **Total** | **7 modules** | **178** | **389** | 71 L1 theorems with empty authored axiom sets |
 
 The checker pins Lean `v4.30.0-rc2` and Mathlib `ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa`. The tamper suite compiles its positive controls, then requires every reported error in a mutated run to resolve to the intended file and probe span. The same suite inspects the constants used by the elaborated proofs. [Checker](check_concern_emergence.py) · [Tamper suite](test_concern_emergence_tampers.py) · [Adversarial audit](PAPER-ATTACK.md)
@@ -76,7 +76,7 @@ Each module proves distinct substrate-appropriate theorems (never claiming an `L
 
 ## Exact Relation to Upstream Packages (Board Rule 9)
 
-In the PeriodicTable module, `dualCoreConstructiveRow_holds` is proved separately from the master theorem `concern_emergence_periodic_table`. Its row uses W3 to transport Pillar 3 open futures through condensation. Every observation affordable at reserve 5 decodes the lifted macro-target queries with zero indicator error. The same W3 transition rows give the diagonal distance identity, and a satisfied W3 open future supplies the premise for the evaluative firewall. A Bell pair supplies the XX separation. Independent two-channel reserve-plant trajectories supply the indistinguishable finite prefixes. [Proof and both firewalls](ConcernEmergence/PeriodicTable.lean)
+In the PeriodicTable module, `dualCoreConstructiveRow_holds` is proved separately from the master theorem `concern_emergence_periodic_table`. Its row uses W3 to transport Pillar 3 open futures through condensation. Every observation affordable at reserve 5 decodes the lifted macro-target queries with zero indicator error. The same W3 transition rows give the diagonal distance identity, and a satisfied W3 open future supplies the premise for the evaluative firewall. A Bell pair supplies the XX separation. Independent two-channel reserve-plant trajectories supply the indistinguishable finite prefixes. [Proof and both firewalls](OpenConcern/CrossLayerCondensation.lean)
 
 For each audited declaration pair, the suite looks up the owners of both declarations and checks that the downstream proof body uses the upstream constant. The checker rejects discarded `have _ :=` bindings. The semantic mutations and their positive controls are listed beside the proof-body evidence. [Audit ledger](PAPER-ATTACK.md)
 

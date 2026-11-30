@@ -27,7 +27,7 @@ Most formal models of adaptive systems presuppose a fixed carrier of states, act
 | **L1** | [`OpenOntology/ScaleCondensation.lean`](OpenOntology/ScaleCondensation.lean) | `61` | `119` | `244` | **0 Mathlib imports** (physically isolated + kernel `ENV_IMPORT`), `authored_axioms = []`, `compiler_generated_axioms = ["propext"]` (`1` `MacroBlock.mk.injEq`) |
 | **L2** | [`OpenOntology/ContinuousCondensation.lean`](OpenOntology/ContinuousCondensation.lean) | `18` | `42` | `167` | Prebuilt Mathlib whitelist, `0` L3 imports, `≤ {propext, Classical.choice, Quot.sound}`, `0` `sorryAx` |
 | **L3** | [`OpenOntology/OperatorTower.lean`](OpenOntology/OperatorTower.lean) | `35` | `57` | `108` | Prebuilt Mathlib whitelist, `≤ {propext, Classical.choice, Quot.sound}`, `0` `sorryAx` |
-| **L1–L3** | [`OpenOntology/PeriodicTable.lean`](OpenOntology/PeriodicTable.lean) | `10` | `21` | `75` | Prebuilt Mathlib whitelist, `≤ {propext, Classical.choice, Quot.sound}`, `0` `sorryAx` |
+| **L1–L3** | [`OpenOntology/PeriodicTable.lean`](OpenOntology/CrossLayerCondensation.lean) | `10` | `21` | `75` | Prebuilt Mathlib whitelist, `≤ {propext, Classical.choice, Quot.sound}`, `0` `sorryAx` |
 | **Root** | [`OpenOntology.lean`](OpenOntology.lean) | `0` | `0` | `0` | Pure import-only barrel (`0` declarations, `0` commands, kernel-audited) |
 
 Lean 4.30.0-rc2 and the pinned Mathlib revision are recorded alongside the checker and suite hashes. [open-ontology-verification.json](open-ontology-verification.json)

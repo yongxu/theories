@@ -131,7 +131,7 @@
   ],
   "counterexamples": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/PeriodicTable.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/ClassicalitySeparations.lean",
       "detail": {
         "en": "l3_pauli_not_joint_povm_compatible, l3_pauliZ_not_nondisturbing, l3_full_quantum_violates_bell_local, and l3_no_universal_quantum_cloning witness the four distinct Tier +1 breaks separating commutative/classical systems from full Type I operator dynamics."
       }
@@ -243,7 +243,7 @@
       "sha256": "81ac2819deee622fd7c2cf4ac4accd6852391e2af8859e5feba70131e709f6d5"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/PeriodicTable.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/ClassicalitySeparations.lean",
       "role": "proof",
       "declarations": [
         "UniversalKernel.JointPOVMCompatiblePair",

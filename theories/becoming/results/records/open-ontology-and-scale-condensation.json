@@ -368,7 +368,7 @@
       "sha256": "7939db16a49780857dd1d349904249a48c6c19129f45fe4a7c6bb483a4e44110"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean",
       "role": "proof",
       "declarations": [
         "OpenOntology.PeriodicTable.openOntology_l1_to_l2_condensation_bridge",
@@ -439,7 +439,7 @@
       "success_value": "passed"
     },
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/PeriodicTable.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "sha256_pointer": "/source_sha256/OpenOntology.PeriodicTable",
       "success_pointer": "/status",

@@ -12,7 +12,7 @@
 | L1 | [ScaleIrreducibility/LearnedInterface.lean](ScaleIrreducibility/LearnedInterface.lean) | 5 | 5 | Zero authored axioms |
 | L2 | [ScaleIrreducibility/ContinuousMargin.lean](ScaleIrreducibility/ContinuousMargin.lean) | 19 | 27 | Mathlib standard axioms |
 | L3 | [ScaleIrreducibility/OperatorBoundary.lean](ScaleIrreducibility/OperatorBoundary.lean) | 11 | 13 | Mathlib standard axioms |
-| L1–L3 | [ScaleIrreducibility/PeriodicTable.lean](ScaleIrreducibility/PeriodicTable.lean) | 1 | 1 | Mathlib standard axioms |
+| L1–L3 | [ScaleIrreducibility/PeriodicTable.lean](ScaleIrreducibility/FourQuadrants.lean) | 1 | 1 | Mathlib standard axioms |
 
 Root re-export: [`ScaleIrreducibility.lean`](ScaleIrreducibility.lean) (`0` declarations, kernel-audited). Zero compiler warnings, zero `sorry`/`admit`/`axiom`/`native_decide`/`private`/`lemma`/`class`/unnamed `instance`, and zero forbidden market words (`check_becoming.MARKET_WORDS`) in declaration or environment constant names. Canonical verification receipt: [`scale-irreducibility-verification.json`](scale-irreducibility-verification.json).
 

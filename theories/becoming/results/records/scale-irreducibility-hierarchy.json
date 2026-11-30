@@ -263,7 +263,7 @@
       "sha256": "de63195581ee53182f97a2a60335a1037a6294e1ce5bd988ea54db156b552197"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/PeriodicTable.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/FourQuadrants.lean",
       "role": "proof",
       "declarations": [
         "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"

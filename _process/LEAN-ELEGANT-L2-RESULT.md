@@ -4,7 +4,7 @@ AI-written, 29 November 2026. Names below are relative to the namespace in each 
 
 ## Coordinated network handoffs
 
-The network state is a dependent product. Its entities form a tagged sum. A target port tuple must satisfy the actual wiring. The constructed handoff retains an allowed tuple with sufficient headroom. [CompositionalOpen.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/CompositionalOpen.lean)
+The network state is a dependent product. Its entities form a tagged sum. A target port tuple must satisfy the actual wiring. The constructed handoff retains an allowed tuple with sufficient headroom. [CompositionalOpen.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoff.lean)
 
 | Theorems or constructions | Guarantee and boundary |
 |---|---|
@@ -15,7 +15,7 @@ The network state is a dependent product. Its entities form a tagged sum. A targ
 
 ## Measured handoffs and continuous time
 
-The reserve model uses a separate reading and true reserve. The flow theorems quantify over intervals on which solutions satisfy the indicated ODE. [ContinuousPhase.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ContinuousPhase.lean)
+The reserve model uses a separate reading and true reserve. The flow theorems quantify over intervals on which solutions satisfy the indicated ODE. [ContinuousPhase.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean)
 
 | Theorems or constructions | Guarantee and boundary |
 |---|---|
@@ -37,7 +37,7 @@ The reserve model uses a separate reading and true reserve. The flow theorems qu
 
 ## Three harm blocks across L1, L2 and L3
 
-The closed micro step and its macro quotient both update with probability 3/4 and stay with probability 1/4. The quantum law uses the measured output of a Kraus realization of that kernel. [PeriodicTable.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/PeriodicTable.lean)
+The closed micro step and its macro quotient both update with probability 3/4 and stay with probability 1/4. The quantum law uses the measured output of a Kraus realization of that kernel. [PeriodicTable.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean)
 
 | Theorems | Guarantee and boundary |
 |---|---|
@@ -47,7 +47,7 @@ The closed micro step and its macro quotient both update with probability 3/4 an
 
 ## Method §12
 
-These finite-model corollaries have empty axiom reports. [ScaleConcern.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/ConcernEmergence/ScaleConcern.lean)
+These finite-model corollaries have empty axiom reports. [ScaleConcern.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean)
 
 | Theorems | Guarantee and boundary |
 |---|---|
