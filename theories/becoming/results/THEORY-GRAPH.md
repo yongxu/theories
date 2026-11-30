@@ -302,7 +302,7 @@ Results (90):
 - [A negation's change, and cases into a stable conclusion](records/negation-change-and-stable-cases.md) (recorded-checked)
 - [A regularity kept and left along its own line](records/a-regularity-kept-and-changed.md) (recorded-checked)
 - [A world's reorderings as courses of growth](records/reorderings-as-courses-of-growth.md) (recorded-checked)
-- [Amounts, the root's second sort: balance represented by selected unit matchings, not derived](records/amounts-by-unit-matchings.md) (recorded-checked)
+- [Amounts, counted in a supplied unit: balance represented by selected unit matchings, not derived](records/amounts-by-unit-matchings.md) (recorded-checked)
 - [Balance from conservation along a relation](records/balance-from-conservation-along-a-relation.md) (recorded-checked)
 - [Balance from thermodynamics' first law](records/balance-from-the-first-law.md) (recorded-checked)
 - [Ceasing needs arising](records/ceasing-needs-arising.md) (recorded-checked) ◆
