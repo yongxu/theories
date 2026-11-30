@@ -359,13 +359,26 @@ def absorb(old_page: str, only: str, root=ROOT) -> dict:
 
 # --- the per-file check ----------------------------------------------------------------------------------------------
 
-def check(base='main', root=ROOT) -> dict:
+def heavy_reach(base='main', root=ROOT) -> list[str]:
+    """What of the lander's work a change would make it redo: `strict` and the writing steps (core run, shared laws,
+    proof uses, render), as the gate plans them. Outside this repository there is no gate to ask."""
+    if Path(root).resolve() != ROOT:
+        return []
+    sys.path.insert(0, str(ROOT))
+    from tools.research import gate
+    planned = gate.plan(base)
+    return (['strict'] if 'strict' in planned['selected'] else []) + [s['step'] for s in planned['before_the_gate']]
+
+
+def check(base='main', root=ROOT, reach=None) -> dict:
     """The board's rules over the committed tree against the base (the gate's `board` check after the cut-over):
     every file parses; the page is a view, not tracked; it has its headings and one Queue line; an item is in rows/
     or closed/, never both, and a row leaves only by moving to closed/; a queue file is never deleted, a landed or
     left clause never changes (it may move to queue/archive/ unchanged), a state moves only forward, and a new clause
-    sorts after every clause at the base; while a clause at the base holds the head, a board-only change waits; each
-    commit changes only its own row (the store owner check: a "Reason:" line in the message lets it pass)."""
+    sorts after every clause at the base; while a clause at the base holds the head, a change that would make the lander
+    redo strict or a writing step waits for a gap (stage 3: one that does not, a row, a clause, a filing, may go in,
+    and the lander merges it before its fast-forward); each commit changes only its own row (the store owner check:
+    a "Reason:" line in the message lets it pass). `reach` (base, root) -> names stands in for the gate in tests."""
     root = Path(root)
     merge_base = git('merge-base', base, 'HEAD', root=root).strip()
     head, old = Files(root, 'HEAD'), Files(root, merge_base)
@@ -430,8 +443,11 @@ def check(base='main', root=ROOT) -> dict:
                 errors.append(f'{FOLDER}/{p}: a new clause sorts after every clause at the base ({latest})')
         held = [p for p in old.under('queue') if parse(old.read(p))[0].get('state') == 'head']
         changed = [line.split('\t')[-1] for line in git('diff', '--name-status', '--no-renames', merge_base, 'HEAD', root=root).splitlines()]
-        if held and changed and all(c.startswith(FOLDER + '/') for c in changed) and not any(f'{FOLDER}/{p}' in changed for p in held):
-            errors.append('a clause holds the head; a board-only commit waits for a gap')
+        if held and changed and not any(f'{FOLDER}/{p}' in changed for p in held):
+            heavy = (reach or heavy_reach)(base, root)
+            if heavy:
+                errors.append(f'a clause holds the head, and this change reaches {", ".join(heavy)}, which the lander '
+                              'would have to run again; it waits for a gap')
     flagged = owner_flags(merge_base, root)
     return {'errors': errors + [f'{rev[:9]}: {path}: {why}' for rev, path, why in flagged], 'rows': len(head.under('rows')),
             'clauses': len(head.under('queue')), 'flagged': len(flagged)}

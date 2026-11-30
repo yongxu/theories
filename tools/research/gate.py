@@ -90,6 +90,8 @@ class Check:
     derived: str = ''        # name of a function in this module returning extra paths
     unread: tuple = ()       # globs whose modification (not addition or deletion) it never reads
     unread_when: tuple = ()  # (path, name of a predicate (before, path) -> bool): a modification it reads only when false
+    unread_added: tuple = ()  # globs whose additions it does not read (an `added` check is otherwise reached by any)
+    unread_deleted: tuple = ()  # globs whose deletions it does not read (a board row moved to closed/ is one and one)
     env: tuple = ()          # commands whose output (a version) is part of the pass's key
     full_only: bool = False  # selected only by a full run (`--full`: the batch's, and before a push), never by a path
     note: str = ''
@@ -389,6 +391,7 @@ CHECKS: tuple[Check, ...] = (
           note='every tracked file, for credential patterns'),
     Check('strict', (*PY, 'tools/research/research.py', 'check', '--strict-fresh'), ('**',), added=True, heavy=True,
           env=(('rg', '--version'),), unread=('tools/research/tests/**', '.github/**', *stores.strict_unread()),
+          unread_added=stores.strict_unread_added(), unread_deleted=stores.strict_unread(),
           unread_when=((BOARD, 'same_headings'),),
           note='records, their sources and receipts, every generated page, the directory indexes and the Lean catalogue; '
                'not the record stores it builds nothing from (tools/research/stores.py), whose own checks read them'),
@@ -564,6 +567,10 @@ def same_headings(before: str, path: str) -> bool:
 
 
 def unread(check: Check, status: str, path: str, before) -> bool:
+    if status == 'A':
+        return matches(path, check.unread_added)
+    if status == 'D':
+        return matches(path, check.unread_deleted)
     if status != 'M':
         return False
     if matches(path, check.unread):
@@ -584,7 +591,7 @@ def reached(check: Check, changed: list[tuple[str, str]], patterns=None, before=
     # Discovery adds the tests directory to sys.path. A fixture there can shadow imports within production code.
     return [p for s, p in changed if ((matches(p, patterns) or research_suite and shared_test_fixture(p))
                                      and not unread(check, s, p, before))
-            or (check.added and s in ('A', 'D')) or not placed(p)]
+            or (check.added and s in ('A', 'D') and not unread(check, s, p, before)) or not placed(p)]
 
 
 def script_of(check: Check) -> str | None:
