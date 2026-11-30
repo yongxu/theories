@@ -26,10 +26,10 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Stopping at a peak of intake](stopping-at-a-peak-of-intake.md) | 7 | 4 | 7 | 7 |
 | [Relative position is zero-sum; a race ends those ahead only through their dependence](relative-position-is-zero-sum.md) | 7 | 3 | 6 | 10 |
 | [A pool read by its majority](a-pool-read-by-its-majority.md) | 6 | 4 | 6 | 7 |
+| [A chooser reading what couples in, its rule read from the count of its choices](capture-by-counted-choices.md) | 6 | 4 | 6 | 12 |
 | [Mean wealth and growth on a shared course](mean-and-typical-growth-on-a-course.md) | 6 | 3 | 6 | 7 |
 | [Selection through the couplings](selection-through-couplings.md) | 5 | 4 | 4 | 5 |
 | [A loss read before its point of no return](a-loss-read-before-its-point-of-no-return.md) | 5 | 3 | 5 | 8 |
-| [A chooser reading what couples in, its rule read from the count of its choices](capture-by-counted-choices.md) | 5 | 3 | 5 | 11 |
 | [What giving that waits draws on](what-giving-that-waits-draws-on.md) | 5 | 3 | 4 | 5 |
 | [Generalization through a lumping](generalization-through-lumping.md) | 5 | 2 | 4 | 9 |
 | [Generation, keeping and degeneration at two grains](generation-and-degeneration-at-two-grains.md) | 5 | 2 | 4 | 5 |
@@ -39,6 +39,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Where seeking rests: more than now never does, above all others never for two](seeking-boundary.md) | 4 | 2 | 2 | 4 |
 | [A race for position draws everything](a-race-for-position-draws-everything.md) | 4 | 1 | 4 | 4 |
 | [Endogenous order formation, scope co-evolution, course Nash obstruction, and firewall](endogenous-order-scope-coevolution-and-nash.md) | 4 | 1 | 1 | 4 |
+| [When an odd jury improves on one judge](odd-jury-error.md) | 4 | 1 | 2 | 4 |
 | [On whom the loss falls](on-whom-the-loss-falls.md) | 4 | 1 | 1 | 4 |
 | [What a total keeps and loses across scales](what-a-total-keeps.md) | 4 | 1 | 3 | 4 |
 | [What would give an order meeting C on a listing](what-would-give-c.md) | 4 | 1 | 2 | 4 |
@@ -64,7 +65,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [Complete diagnosability with fallible witnesses](fallible-witness-diagnosability.md) | 3 | 1 | 2 | 3 |
 | [Graded significance and priority](graded-significance-and-priority.md) | 3 | 1 | 2 | 3 |
 | [Mutual dependence, and the exponential pace that loops of couplings give](mutual-dependence-and-its-pace.md) | 3 | 1 | 3 | 5 |
-| [When an odd jury improves on one judge](odd-jury-error.md) | 3 | 1 | 1 | 3 |
 | [Open-interface composition, boundary hiding, structural replacement, and laxity](open-interface-composition-and-replacement.md) | 3 | 1 | 2 | 3 |
 | [Scale irreducibility (#1) and recursive scale-lift hierarchy (#2) across L1–L3](scale-irreducibility-hierarchy.md) | 3 | 1 | 1 | 3 |
 | [Testing within the couplings](testing-within-couplings.md) | 3 | 1 | 1 | 3 |
@@ -163,6 +163,7 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [When drawing is favoured in a group and selected against in the whole](the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md) | 1 | 1 | 1 | 1 |
 | [The world an interleaving builds](the-world-an-interleaving-builds.md) | 1 | 1 | 1 | 1 |
 | [Transmission as inheritance with a bounded need](transmission-is-inheritance-and-need.md) | 1 | 1 | 1 | 1 |
+| [Two kinds breeding into each other forget their start](two-kinds-breeding-into-each-other-forget-their-start.md) | 1 | 1 | 1 | 1 |
 | [Unceasing arising needs renewal](unceasing-generation-needs-renewal.md) | 1 | 1 | 1 | 1 |
 | [One unfolding, read in context](unity-of-readings.md) | 1 | 1 | 1 | 2 |
 | [Valuing what is left at the horizon](valuing-what-is-left-at-the-horizon.md) | 1 | 1 | 1 | 1 |
@@ -172,5 +173,6 @@ One page per law that sayings in some language and system of thought bear on, mo
 | [What taking all that is given excludes](what-taking-all-excludes.md) | 1 | 1 | 1 | 1 |
 | [What the step across standpoints reaches](what-the-step-across-standpoints-reaches.md) | 1 | 1 | 1 | 1 |
 | [When an older reading helps](when-an-older-reading-helps.md) | 1 | 1 | 1 | 1 |
+| [When clearing receipts raises the assessment](when-clearing-receipts-raises-the-assessment.md) | 1 | 1 | 1 | 1 |
 | [Whether a loop closes, keeps or widens a difference](whether-a-loop-closes-a-difference.md) | 1 | 1 | 1 | 1 |
 | [The root of wisdom in the theory without the condition](wisdom-root-without-axiom.md) | 1 | 1 | 1 | 1 |
