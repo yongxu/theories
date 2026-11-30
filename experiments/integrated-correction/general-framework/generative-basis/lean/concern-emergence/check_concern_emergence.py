@@ -13,7 +13,7 @@ Compiles the full import closure of `#26 OpenConcern` cleanly across:
      `GenerativeViability.DynamicSubalgebraBoundary`, `OpenConcern.OperatorConcern`,
      `UniversalKernel.Instances`, and `UniversalKernel.ClassicalitySeparations`; note that Mathlib's general
      `Analysis` closure independently includes `Mathlib.Analysis.CStarAlgebra.Basic`),
-  4. `OpenConcern.NetworkHandoff` (`L2`, coupled Willems handoffs),
+  4. `OpenConcern.NetworkHandoffs` (`L2`, coupled Willems handoffs),
   5. `OpenConcern.OperatorConcern` (`L3`, whitelisted Mathlib + `QuantumOperatorLayer.*` +
      `OpenOntology.OperatorTower`),
   6. `OpenConcern.CrossLayerCondensation` (`L1`–`L3` master table synthesis + 4-dimension `not_entails`),
@@ -73,7 +73,7 @@ PACKAGE_MODULES = (
     "OpenConcern.Core",
     "OpenConcern.HarmAwareCondensation",
     "OpenConcern.ReplicatorThresholds",
-    "OpenConcern.NetworkHandoff",
+    "OpenConcern.NetworkHandoffs",
     "OpenConcern.OperatorConcern",
     "OpenConcern.CrossLayerCondensation",
     "OpenConcern",
@@ -85,7 +85,7 @@ CORE_ONLY_MODULES = frozenset({
 })
 L2_NO_L3_MODULES = frozenset({
     "OpenConcern.ReplicatorThresholds",
-    "OpenConcern.NetworkHandoff",
+    "OpenConcern.NetworkHandoffs",
 })
 # Forbidden project-L3 module prefixes for L2 modules (`L2_NO_L3_MODULES`).
 # This enforces strictly zero project-L3 direct or transitive imports; Mathlib's
@@ -141,7 +141,7 @@ EXPECTED_MODULE_CONTROLS = frozenset({
     "OpenConcern.Core",
     "OpenConcern.HarmAwareCondensation",
     "OpenConcern.ReplicatorThresholds",
-    "OpenConcern.NetworkHandoff",
+    "OpenConcern.NetworkHandoffs",
     "OpenConcern.OperatorConcern",
     "OpenConcern.CrossLayerCondensation",
 })
@@ -161,7 +161,7 @@ EXPECTED_PROBE_METADATA: dict[str, tuple[str, str]] = {
     "T23_drop_inhabited_witness_on_multi_dim_firewall": ("OpenConcern.CrossLayerCondensation", "openConcern_multi_dim_firewall_probe"),
     "T24_drop_independent_on_coupled_firewall": ("OpenConcern.CrossLayerCondensation", "openConcern_coupled_firewall_of_independent_probe"),
     "T25_remove_verified_inflow": ("OpenConcern.ReplicatorThresholds", "verified_inflow_probe"),
-    "T31_forget_port_compatibility": ("OpenConcern.NetworkHandoff", "network_wiring_probe"),
+    "T31_forget_port_compatibility": ("OpenConcern.NetworkHandoffs", "network_wiring_probe"),
     "T32_require_unaffordable_micro_for_row": ("OpenConcern.CrossLayerCondensation", "dualCoreConstructiveRow_decoder_probe"),
 }
 EXPECTED_PROBE_CONTROLS = frozenset(EXPECTED_PROBE_METADATA)
@@ -195,8 +195,8 @@ EXPECTED_TAMPER_METADATA: dict[str, tuple[str, str, str]] = {
     "T27_reverse_lower_basin_drift": ("OpenConcern.ReplicatorThresholds", "synergyODE_basin_drift", "replace"),
     "T28_put_weight_on_fourth_sector": ("OpenConcern.CrossLayerCondensation", "w3_tower_unused_mass", "replace"),
     "T29_merge_ft_with_itself": ("OpenConcern.CrossLayerCondensation", "w3_merge_ff_ft_breaks_trace", "replace"),
-    "T30_hide_asynchronous_boundary_escape": ("OpenConcern.NetworkHandoff", "asynchronous_boundary_step", "replace"),
-    "T31_forget_port_compatibility": ("OpenConcern.NetworkHandoff", "network_wiring_probe", "append_probe_replace"),
+    "T30_hide_asynchronous_boundary_escape": ("OpenConcern.NetworkHandoffs", "asynchronous_boundary_step", "replace"),
+    "T31_forget_port_compatibility": ("OpenConcern.NetworkHandoffs", "network_wiring_probe", "append_probe_replace"),
     "T32_require_unaffordable_micro_for_row": ("OpenConcern.CrossLayerCondensation", "dualCoreConstructiveRow_decoder_probe", "replace"),
 }
 EXPECTED_TAMPERS = frozenset(EXPECTED_TAMPER_METADATA)
@@ -261,12 +261,12 @@ EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
         ("OpenConcern.ReplicatorThresholds", "Mathlib.Analysis.ODE.Gronwall"),
     ("OpenConcern.CrossLayerCondensation.w3_post_channel_row", "QuantumOperatorLayer.kernelToKraus_applyDensity_diag"):
         ("OpenConcern.CrossLayerCondensation", "QuantumOperatorLayer.QuantumCommutativeBridge"),
-    ("OpenConcern.NetworkHandoff.network_sublevel_and_components_certify", "OperationalSpace.Willems.CyclicNetwork.sublevel_certifies_kernel"):
-        ("OpenConcern.NetworkHandoff", "OperationalSpace.WillemsDissipative"),
-    ("OpenConcern.NetworkHandoff.quadratic_handoff_certifies_kernel", "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel"):
-        ("OpenConcern.NetworkHandoff", "OperationalSpace.WillemsDissipative"),
-    ("OpenConcern.NetworkHandoff.asynchronous_small_gain_escape", "OperationalSpace.Willems.small_gain_gt_one_escapes_parametric"):
-        ("OpenConcern.NetworkHandoff", "OperationalSpace.WillemsDissipative"),
+    ("OpenConcern.NetworkHandoffs.network_sublevel_and_components_certify", "OperationalSpace.Willems.CyclicNetwork.sublevel_certifies_kernel"):
+        ("OpenConcern.NetworkHandoffs", "OperationalSpace.WillemsDissipative"),
+    ("OpenConcern.NetworkHandoffs.quadratic_handoff_certifies_kernel", "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel"):
+        ("OpenConcern.NetworkHandoffs", "OperationalSpace.WillemsDissipative"),
+    ("OpenConcern.NetworkHandoffs.asynchronous_small_gain_escape", "OperationalSpace.Willems.small_gain_gt_one_escapes_parametric"):
+        ("OpenConcern.NetworkHandoffs", "OperationalSpace.WillemsDissipative"),
     ("OpenConcern.CrossLayerCondensation.w3_tower_label_trace", "QuantumOperatorLayer.centralProj_mul_trace_eq"):
         ("OpenConcern.CrossLayerCondensation", "QuantumOperatorLayer.SubalgebraBoundary"),
 }
@@ -1328,7 +1328,7 @@ def layer_role_of(mod_name: str) -> str:
         return "L1-zero-axiom-scale-concern"
     if mod_name == "OpenConcern.ReplicatorThresholds":
         return "L2-continuous-phase"
-    if mod_name == "OpenConcern.NetworkHandoff":
+    if mod_name == "OpenConcern.NetworkHandoffs":
         return "L2-coupled-handoffs"
     if mod_name == "OpenConcern.OperatorConcern":
         return "L3-quantum-concern"
@@ -1599,7 +1599,7 @@ def run_verification(with_tampers: bool = False) -> dict:
         "frozen_core_becoming_tree_audited": frozen_core_info["frozen_core_becoming_tree_audited"],
         "frozen_core_legacy_bridges_verified": frozen_core_info["frozen_core_legacy_bridges_verified"],
         "source_commit": source_commit,
-        "scope": "L1-L3-constructive (#26 OpenConcern: Core & HarmAwareCondensation strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ReplicatorThresholds and NetworkHandoff strictly L2 with 0 project-L3 direct/transitive imports — Mathlib Analysis transitively includes Mathlib.Analysis.CStarAlgebra.Basic; OperatorConcern & CrossLayerCondensation standard Mathlib axioms)",
+        "scope": "L1-L3-constructive (#26 OpenConcern: Core & HarmAwareCondensation strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ReplicatorThresholds and NetworkHandoffs strictly L2 with 0 project-L3 direct/transitive imports — Mathlib Analysis transitively includes Mathlib.Analysis.CStarAlgebra.Basic; OperatorConcern & CrossLayerCondensation standard Mathlib axioms)",
         "lean_steps": sorted(lean_steps, key=lambda s: order.index(s["module"])),
         "inherited_receipts": collect_inherited_receipts(order, paths),
         "mathlib_imports": mathlib_imports,

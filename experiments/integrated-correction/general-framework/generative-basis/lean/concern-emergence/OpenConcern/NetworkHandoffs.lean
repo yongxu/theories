@@ -9,7 +9,7 @@ Entities keep their component tags, and each local switch draw occurs once in th
 The two-gain example distinguishes switching both components together from updating one first.
 -/
 
-namespace OpenConcern.NetworkHandoff
+namespace OpenConcern.NetworkHandoffs
 
 open Becoming Generative OpenOntology OperationalSpace.Willems
 
@@ -303,4 +303,4 @@ theorem synchronized_tower_handoff (k : Nat) :
               step := fun _ => ⟨rfl, fun _ => ⟨rfl, ?_⟩⟩ }, fun _ _ => rfl⟩
     simp [topLiveState, towerStep, towerEq_true_iff.mpr (rfl : topState (k + 1) = topState (k + 1))]
 
-end OpenConcern.NetworkHandoff
+end OpenConcern.NetworkHandoffs

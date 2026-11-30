@@ -4,7 +4,7 @@ import OperationalSpace.FourQuadrants
 import OpenConcern.Core
 import OpenConcern.HarmAwareCondensation
 import OpenConcern.ReplicatorThresholds
-import OpenConcern.NetworkHandoff
+import OpenConcern.NetworkHandoffs
 import OpenConcern.OperatorConcern
 import OpenOntology.CrossLayerCondensation
 import ScaleIrreducibility.FourQuadrants

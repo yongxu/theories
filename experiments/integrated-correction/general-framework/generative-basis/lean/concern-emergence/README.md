@@ -19,7 +19,7 @@ How does a bounded adaptive system—whose state carrier, entities, and observat
 
 ## Coupled handoffs, measured error and three-block readout
 
-A coordinated handoff sums each component debit once. Two towers can pay one unit each, moving total reserve from eight to six with a shared affordable port. A harm witness must extend to a tuple allowed by the target wiring. The gain pairs (½, 2) and (2, ½) each admit invariant storage sublevels. Updating only the first gain takes the boundary state (0, 2) to (4, 0) and raises its original storage from 1 to 16. [Coupled handoffs](OpenConcern/NetworkHandoff.lean)
+A coordinated handoff sums each component debit once. Two towers can pay one unit each, moving total reserve from eight to six with a shared affordable port. A harm witness must extend to a tuple allowed by the target wiring. The gain pairs (½, 2) and (2, ½) each admit invariant storage sublevels. Updating only the first gain takes the boundary state (0, 2) to (4, 0) and raises its original storage from 1 to 16. [Coupled handoffs](OpenConcern/NetworkHandoffs.lean)
 
 In the exact-meter example, a supplied inflow of two covers a draw of one while reserve grows by one. Generally each inflow allocation is a nonnegative input. The balance bounds draw plus the reading by source reserve plus that allocation and the meter tolerance. A reading that clears the floor by this tolerance certifies the actual floor. The product recurrence gives the worst error after any finite sequence and admits equality. If each storage derivative is bounded by its supply rate, nonnegative weights and nonpositive weighted net supply make total weighted storage nonincreasing on the interval. The replicator ODE has a local solution. On each solution interval the population stays in its initial basin and the sign of the advantage sets its drift. [Measured handoffs and ODEs](OpenConcern/ReplicatorThresholds.lean)
 
@@ -34,7 +34,7 @@ The checker builds the relational L1 modules in a Mathlib-isolated environment. 
 | L1 | [Core](OpenConcern/Core.lean) | 31 | 84 | Mathlib-isolated, empty authored axiom set |
 | L1 | [HarmAwareCondensation](OpenConcern/HarmAwareCondensation.lean) | 40 | 106 | Mathlib-isolated, empty authored axiom set |
 | L2 | [ReplicatorThresholds](OpenConcern/ReplicatorThresholds.lean) | 59 | 101 | Pinned Mathlib, excludes direct and transitive project L3 imports |
-| L2 | [NetworkHandoff](OpenConcern/NetworkHandoff.lean) | 6 | 16 | Same import boundary as ReplicatorThresholds |
+| L2 | [NetworkHandoffs](OpenConcern/NetworkHandoffs.lean) | 6 | 16 | Same import boundary as ReplicatorThresholds |
 | L3 | [OperatorConcern](OpenConcern/OperatorConcern.lean) | 15 | 28 | Pinned Mathlib, standard three-axiom ceiling |
 | L1–L3 | [CrossLayerCondensation](OpenConcern/CrossLayerCondensation.lean) | 27 | 54 | Pinned Mathlib, standard three-axiom ceiling |
 | Root | [OpenConcern](OpenConcern.lean) | 0 | 0 | Import-only module |

@@ -4,7 +4,7 @@ AI-written, 29 November 2026. Names below are relative to the namespace in each 
 
 ## Coordinated network handoffs
 
-The network state is a dependent product. Its entities form a tagged sum. A target port tuple must satisfy the actual wiring. The constructed handoff retains an allowed tuple with sufficient headroom. [CompositionalOpen.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoff.lean)
+The network state is a dependent product. Its entities form a tagged sum. A target port tuple must satisfy the actual wiring. The constructed handoff retains an allowed tuple with sufficient headroom. [CompositionalOpen.lean](../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean)
 
 | Theorems or constructions | Guarantee and boundary |
 |---|---|

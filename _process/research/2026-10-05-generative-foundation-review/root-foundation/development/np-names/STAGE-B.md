@@ -10,7 +10,7 @@
 | `ConcernEmergence.Core` | `OpenConcern.Core` | kept |
 | `ConcernEmergence.ScaleConcern` | `OpenConcern.HarmAwareCondensation` | harm-refined congruence, the coarsest harm-lumpable class, minority erasure by dynamics-only condensation |
 | `ConcernEmergence.ContinuousPhase` | `OpenConcern.ReplicatorThresholds` | replicator and discount thresholds between prestated types |
-| `ConcernEmergence.CompositionalOpen` | `OpenConcern.NetworkHandoff` | coordinated handoffs on dissipative networks |
+| `ConcernEmergence.CompositionalOpen` | `OpenConcern.NetworkHandoffs` | coordinated handoffs on dissipative networks |
 | `ConcernEmergence.QuantumConcern` | `OpenConcern.OperatorConcern` | ⋆-subalgebra stages with harm effects; "quantum" only at the Bell and Pauli witnesses |
 | `ConcernEmergence.PeriodicTable` | `OpenConcern.CrossLayerCondensation` | the W3 harm-aware bridge (`Fin 3 ≃ MacroBlock dom4 w3HarmEq`), then a conjunction |
 | `GenerativeViability.CognitiveFlow` | `GenerativeViability.ReserveCoupledReading` | reading, holding and refining draw on the reserve that acting draws on, both ways (`bidirectional_material_attentional_coupling`); nothing in a statement distinguishes a mind, so "cognitive" is a recognition, kept at the reading |

@@ -38,7 +38,7 @@ MODULES = (
     ("OpenConcern.ReplicatorThresholds", PKG_SRC_DIR / "ReplicatorThresholds.lean"),
     ("OpenConcern.OperatorConcern", PKG_SRC_DIR / "OperatorConcern.lean"),
     ("OpenConcern.CrossLayerCondensation", PKG_SRC_DIR / "CrossLayerCondensation.lean"),
-    ("OpenConcern.NetworkHandoff", PKG_SRC_DIR / "NetworkHandoff.lean"),
+    ("OpenConcern.NetworkHandoffs", PKG_SRC_DIR / "NetworkHandoffs.lean"),
     ("OpenConcern", PACKAGE_DIR / "OpenConcern.lean"),
 )
 NON_ROOT_MODULES = MODULES[:-1]
@@ -1010,7 +1010,7 @@ theorem verified_inflow_probe (r : ℝ) :
         },
         {
             "name": "T30_hide_asynchronous_boundary_escape",
-            "module": "OpenConcern.NetworkHandoff",
+            "module": "OpenConcern.NetworkHandoffs",
             "src_path": path_open,
             "mode": "replace",
             "target_decl": "asynchronous_boundary_step",
@@ -1020,10 +1020,10 @@ theorem verified_inflow_probe (r : ℝ) :
         },
         {
             "name": "T31_forget_port_compatibility",
-            "module": "OpenConcern.NetworkHandoff",
+            "module": "OpenConcern.NetworkHandoffs",
             "src_path": path_open,
             "mode": "append_probe_replace",
-            "end_marker": "end OpenConcern.NetworkHandoff",
+            "end_marker": "end OpenConcern.NetworkHandoffs",
             "target_decl": "network_wiring_probe",
             "mutation_summary": "Require only local port matching when lifting a harm witness to the joint process.",
             "positive_snippet": """
@@ -1099,9 +1099,9 @@ def run_rule9_kernel_dependency_check(lean_command: list[str], lean_env: dict[st
         ("OpenConcern.ReplicatorThresholds.storage_antitone_of_supply_nonpos", "antitoneOn_of_deriv_nonpos"),
         ("OpenConcern.ReplicatorThresholds.storage_le_gronwallBound", "le_gronwallBound_of_liminf_deriv_right_le"),
         ("OpenConcern.CrossLayerCondensation.w3_post_channel_row", "QuantumOperatorLayer.kernelToKraus_applyDensity_diag"),
-        ("OpenConcern.NetworkHandoff.network_sublevel_and_components_certify", "OperationalSpace.Willems.CyclicNetwork.sublevel_certifies_kernel"),
-        ("OpenConcern.NetworkHandoff.quadratic_handoff_certifies_kernel", "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel"),
-        ("OpenConcern.NetworkHandoff.asynchronous_small_gain_escape", "OperationalSpace.Willems.small_gain_gt_one_escapes_parametric"),
+        ("OpenConcern.NetworkHandoffs.network_sublevel_and_components_certify", "OperationalSpace.Willems.CyclicNetwork.sublevel_certifies_kernel"),
+        ("OpenConcern.NetworkHandoffs.quadratic_handoff_certifies_kernel", "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel"),
+        ("OpenConcern.NetworkHandoffs.asynchronous_small_gain_escape", "OperationalSpace.Willems.small_gain_gt_one_escapes_parametric"),
         ("OpenConcern.CrossLayerCondensation.w3_tower_label_trace", "QuantumOperatorLayer.centralProj_mul_trace_eq"),
     ]
     require(set(joins) == checker.EXPECTED_RULE9_JOINS, "Rule 9 dependency registry mismatch")

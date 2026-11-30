@@ -120,13 +120,13 @@
     {
       "en": "Local handoffs compose when harm witnesses extend to wired ports, a jointly allowed action meets each reserve bound, and the new storage lies in a sublevel protecting the joint guard. An asynchronous switch between two unit-gain modes can escape every finite positive-weight quadratic sublevel.",
       "declarations": [
-        "OpenConcern.NetworkHandoff.coordinatedNetworkHandoff",
-        "OpenConcern.NetworkHandoff.network_sublevel_and_components_certify",
-        "OpenConcern.NetworkHandoff.asynchronous_small_gain_escape",
-        "OpenConcern.NetworkHandoff.networkConcernPullback",
-        "OpenConcern.NetworkHandoff.synchronized_tower_handoff",
-        "OpenConcern.NetworkHandoff.quadratic_handoff_certifies_kernel",
-        "OpenConcern.NetworkHandoff.asynchronous_boundary_step"
+        "OpenConcern.NetworkHandoffs.coordinatedNetworkHandoff",
+        "OpenConcern.NetworkHandoffs.network_sublevel_and_components_certify",
+        "OpenConcern.NetworkHandoffs.asynchronous_small_gain_escape",
+        "OpenConcern.NetworkHandoffs.networkConcernPullback",
+        "OpenConcern.NetworkHandoffs.synchronized_tower_handoff",
+        "OpenConcern.NetworkHandoffs.quadratic_handoff_certifies_kernel",
+        "OpenConcern.NetworkHandoffs.asynchronous_boundary_step"
       ]
     },
     {
@@ -516,16 +516,16 @@
       "sha256": "e96973aa4beb36988e1f65a6dff7e367016eaff684e45aaec6f0b9423835f370"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoff.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean",
       "role": "proof",
       "declarations": [
-        "OpenConcern.NetworkHandoff.coordinatedNetworkHandoff",
-        "OpenConcern.NetworkHandoff.network_sublevel_and_components_certify",
-        "OpenConcern.NetworkHandoff.asynchronous_small_gain_escape",
-        "OpenConcern.NetworkHandoff.networkConcernPullback",
-        "OpenConcern.NetworkHandoff.synchronized_tower_handoff",
-        "OpenConcern.NetworkHandoff.quadratic_handoff_certifies_kernel",
-        "OpenConcern.NetworkHandoff.asynchronous_boundary_step"
+        "OpenConcern.NetworkHandoffs.coordinatedNetworkHandoff",
+        "OpenConcern.NetworkHandoffs.network_sublevel_and_components_certify",
+        "OpenConcern.NetworkHandoffs.asynchronous_small_gain_escape",
+        "OpenConcern.NetworkHandoffs.networkConcernPullback",
+        "OpenConcern.NetworkHandoffs.synchronized_tower_handoff",
+        "OpenConcern.NetworkHandoffs.quadratic_handoff_certifies_kernel",
+        "OpenConcern.NetworkHandoffs.asynchronous_boundary_step"
       ],
       "sha256": "986602b32d6cbdfd6d1c7f8a8424724ce72032f8cf691312a726133b2e8ec9ab"
     }
@@ -574,9 +574,9 @@
       "success_value": "passed"
     },
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoff.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
-      "sha256_pointer": "/source_sha256/OpenConcern.NetworkHandoff",
+      "sha256_pointer": "/source_sha256/OpenConcern.NetworkHandoffs",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -607,7 +607,7 @@
       "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `ConcernPhaseRegimeBundleLaw` → `ConcernPhaseRegimeCells`, `CoupledThreeLayerCoreLaw` → `NonConstantCondensesAcrossThreeLayers`, `concernPhaseRegimeBundleLaw_inhabited` → `concernPhaseRegimeCells_canonical`, `coupledThreeLayerCoreLaw_inhabited` → `nonConstantCondensesAcrossThreeLayers_canonical`. AI-written."
     },
     {
-      "en": "30 November 2026 (row NP stage B, at Ren's word that each name be the best for the whole; sources/15-codex-theory-conversations/2026-11-30-the-best-name-for-the-love-field-module.md): record id concern-emergence-and-open-ontology-phases → open-concern. The package and namespace ConcernEmergence → OpenConcern (concern kept along every handoff chain and never sealed; preservation is a field of the pullback and widening is declared by the stage, so \"emergence\" is not earned), its modules ScaleConcern, ContinuousPhase, CompositionalOpen, QuantumConcern, PeriodicTable → HarmAwareCondensation, ReplicatorThresholds, NetworkHandoff, OperatorConcern, CrossLayerCondensation, and the declarations named for concern emergence, a periodic table, a phase transition, a barrier, a wall or irreversibility (row KJ's list; other names with \"phase\" or \"wall\" are kept) → names at what they state (for example concern_emergence_periodic_table → openConcern_cross_layer_conjunction, bistable_hysteresis_irreversibility → bistable_hysteresis_basin_kept_after_parameter_return). Statements and proofs unchanged. The folder concern-emergence/, its checker, tamper suite and receipt keep their file names (the tamper suite is pinned by the foundation freeze), and experiments/concern-emergence-lab keeps its name (its frozen spec pins it). AI-written."
+      "en": "30 November 2026 (row NP stage B, at Ren's word that each name be the best for the whole; sources/15-codex-theory-conversations/2026-11-30-the-best-name-for-the-love-field-module.md): record id concern-emergence-and-open-ontology-phases → open-concern. The package and namespace ConcernEmergence → OpenConcern (concern kept along every handoff chain and never sealed; preservation is a field of the pullback and widening is declared by the stage, so \"emergence\" is not earned), its modules ScaleConcern, ContinuousPhase, CompositionalOpen, QuantumConcern, PeriodicTable → HarmAwareCondensation, ReplicatorThresholds, NetworkHandoffs, OperatorConcern, CrossLayerCondensation, and the declarations named for concern emergence, a periodic table, a phase transition, a barrier, a wall or irreversibility (row KJ's list; other names with \"phase\" or \"wall\" are kept) → names at what they state (for example concern_emergence_periodic_table → openConcern_cross_layer_conjunction, bistable_hysteresis_irreversibility → bistable_hysteresis_basin_kept_after_parameter_return). Statements and proofs unchanged. The folder concern-emergence/, its checker, tamper suite and receipt keep their file names (the tamper suite is pinned by the foundation freeze), and experiments/concern-emergence-lab keeps its name (its frozen spec pins it). AI-written."
     }
   ],
   "former_ids": [

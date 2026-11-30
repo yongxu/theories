@@ -228,7 +228,7 @@ The newest Lean in this lane is sound at the statement level: no sorry, axiom or
   - Suggested: Say 'two conclusions and a restatement' in the README and FRONTIER-PLAN, with a sentence that the result is an 8-start Boolean table whose deadline and reserve conjuncts never bind. If the plant is meant to matter, run the terminal command through `closedEncounterStep` so a wrong command costs reserve.
 
 - **`quadratic_handoff_certifies_kernel` returns hypothesis fields as conclusions and has no instance in the repo** — minor; second reader: confirmed.
-  - Where: `experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoff.lean:190`
+  - Where: `experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean:190`
   - As verified: quadratic_handoff_certifies_kernel adds one thing: storage-sublevel invariance (the earlier small-gain lemma) conjoined with projections of the handoff's own fields. Its reserve bound and target full guard are premises restated. No instance with a small-gain network interpretation and a handoff into it exists in the repository, so the hypotheses have not been shown satisfiable together. The genuine construction is coordinatedNetworkHandoff.
   - Already stated in the repo: not found by the second reader
   - Suggested: Either build the small-gain handoff with `coordinatedNetworkHandoff` (so the target certificate comes from the sublevel) and exhibit one instance with `gainComp`, or describe the theorem in the index and record as a projection lemma.

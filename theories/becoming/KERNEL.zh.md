@@ -217,7 +217,7 @@
 
 ### 协同交接、测量误差与连续流
 
-- 分量交接将状态按坐标回投，并保留每个实体的分量标记。将各分量的拉回组合起来的一个充分条件是，每个局部伤害动作都能延伸为目标接线允许的联合端口取值。每项切换支出计一次。增益从 (1/2, 2) 同步换到 (2, 1/2) 时，两种模式各有自己的不变子水平集。若先改第一项，混合模式 (2, 2) 一步就能使原储能从 1 升至 16。 [CompositionalOpen.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoff.lean)
+- 分量交接将状态按坐标回投，并保留每个实体的分量标记。将各分量的拉回组合起来的一个充分条件是，每个局部伤害动作都能延伸为目标接线允许的联合端口取值。每项切换支出计一次。增益从 (1/2, 2) 同步换到 (2, 1/2) 时，两种模式各有自己的不变子水平集。若先改第一项，混合模式 (2, 2) 一步就能使原储能从 1 升至 16。 [CompositionalOpen.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/NetworkHandoffs.lean)
 - 各实体的补给份额由外部给定且非负。仪表误差至多为 ε 时，支出 + 读数 ≤ 源储备 + 补给份额 + ε。误差为零，读数才保证等于实际储备。此时补给为零可还原精确拉回，若支出也为零，两种类型等价。每一步的误差只乘以后续各步的放大系数，所得乘积界可取等。读数高出底线至少一个误差界，即可认证真实底线。连续时间中，若各储能导数不超过其供给率，且非负权重下的总供给非正，则加权总储能在该区间不增。仿射比较优势的复制子方程有局部解。若群体比例始于 [0,1]，则在解存在的时间段内始终留在该区间，双稳态阈值两侧分别单调下降和上升。 [ContinuousPhase.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean)
 - 对 W3 的每个微观初态，以 3/4 概率按策略更新、以 1/4 概率停留。三个伤害块的分布等于 Kraus 演化后的测量分布，也等于二阶塔中三个中心投影的迹，第四扇区概率为零。FT 投影的迹给出抵达 FT 态的概率。在那里若选 A 会伤及少数方，实际策略选 C。从 FF 与 FT 出发，该概率分别为 3/4 与 1/4，合并两者便无法精确解码。 [CrossLayerCondensation.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean)
 - 在方法篇 §12 的有限模型中，W3 的闭环路径可返回起点，两个动作的伤害读数唯一确定后继宏观块。全称比较与 Hoare 比较在单一结果上相同，在结果集合 {0,4} 与 {3} 上给出不同判断。 [ScaleConcern.lean](../../experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean) · [L2 阶段定理索引](../../_process/LEAN-ELEGANT-L2-RESULT.md)
