@@ -1,4 +1,6 @@
 {"name": "Becoming.LaxSim.advance_blocks", "uses": ["Becoming.LaxSim.epoch_step", "Becoming.LaxSim.sim_block", "Becoming.LaxSim.slack_eq_iterMap", "Becoming.LaxSim.strict", "Becoming.Viability.blockAdvance", "Becoming.strict_mono_le"]}
+{"name": "Becoming.LaxSim.certifiedSet_invariant", "uses": ["Becoming.LaxSim.epoch_step", "Becoming.LaxSim.sim_block", "Becoming.succ_sub_self"]}
+{"name": "Becoming.LaxSim.certifiedSet_start", "uses": ["Becoming.LaxSim.epoch_proj", "Becoming.SlackDist.refl"]}
 {"name": "Becoming.LaxSim.epoch_proj", "uses": []}
 {"name": "Becoming.LaxSim.epoch_step", "uses": []}
 {"name": "Becoming.LaxSim.epoch_trace", "uses": ["Becoming.LaxSim.epoch_step", "Becoming.Viability.epochTrace"]}
@@ -9,6 +11,7 @@
 {"name": "Becoming.LaxSim.slack_id", "uses": []}
 {"name": "Becoming.LaxSim.slack_le_of_absorb", "uses": ["Becoming.LaxSim.slack_eq_iterMap", "Becoming.Viability.OrderedScale.iterMap_le_of_absorb"]}
 {"name": "Becoming.LaxSim.strict", "uses": []}
+{"name": "Becoming.LaxSim.unit_stride_certificate", "uses": ["Becoming.LaxSim.certifiedSet_invariant", "Becoming.LaxSim.β_ge_id", "Becoming.Viability.Certificate.closed", "Becoming.Viability.Certificate.within"]}
 {"name": "Becoming.LaxSim.α_mono", "uses": []}
 {"name": "Becoming.LaxSim.β_ge_id", "uses": []}
 {"name": "Becoming.LaxSim.β_mono", "uses": []}
