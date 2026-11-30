@@ -225,7 +225,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "9e1435bc8dd15f93cf8d3450949318b72dc4f9bbb902744ec43ed973e8cf7e39",
+      "sha256": "fdeccf10c6b23844edb0d8bd2204c26f3b0aefd9221792805d7ec13e88a6ebbb",
       "declarations": [
         "Becoming.WhatLasts.FeedsBefore",
         "Becoming.WhatLasts.LoopInTime",
@@ -285,8 +285,8 @@
       "zh": "2026年11月30日，EV21 以单独记录回答了本记录跨尺度的一步；下一步随之更新。"
     },
     {
-      "en": "30 November 2026. Row EV22 showed, in a record of its own, that the loops need only closure and each member's being fed within every window, and that otherwise some member goes unfed; for certified drains the question stays open.",
-      "zh": "2026年11月30日，EV22 以单独记录表明：环只需闭合及每个成员在每窗口受供给，否则某成员未受供给；就已证实的耗尽而言，问题仍未定。"
+      "en": "30 November 2026. Row EV22 showed, in a record of its own, that the loops need only closure, each member's requiring its condition throughout, and its being fed within every window, and that otherwise some member goes unfed; for certified drains the question stays open.",
+      "zh": "2026年11月30日，EV22 以单独记录表明：环只需闭合、每个成员全程需要其条件，以及在每窗口受供给，否则某成员未受供给；就已证实的耗尽而言，问题仍未定。"
     }
   ]
 }

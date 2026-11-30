@@ -28,8 +28,8 @@
       ]
     },
     {
-      "en": "A whole is fed by another at a step exactly where some member of the first is fed there by some member of the second (the giver's whole listed); every loop of wholes read off the members is a loop of the wholes' flow. Where each listed whole has a member meeting the members' premises, every listed whole is reached from loops in time of the wholes' own flow, between distinct wholes where none feeds its own.",
-      "zh": "一个整体在某步受另一整体供给，当且仅当前者某成员在该步受后者某成员供给（给予者所在整体已列出）；由成员读出的整体之环都是整体之流的环。若每个列出的整体有一成员满足成员的前提，则每个列出的整体都由整体自身之流的时间之环所达及；若无整体自我供给，环在不同整体之间。",
+      "en": "A whole is fed by another at a step exactly where some member of the first is fed there by some member of the second; every loop of wholes read off the members is a loop of the wholes' flow. Where each listed whole has a member meeting the members' premises, every listed whole is reached from loops in time of that flow, between distinct wholes where no formation of a whole gives to its representative's condition.",
+      "zh": "一个整体在某步受另一整体供给，当且仅当前者某成员在该步受后者某成员供给（给予者所在整体已列出）；由成员读出的整体之环都是整体之流的环。若每个列出的整体有一成员满足成员的前提，则每个列出的整体都由整体自身之流的时间之环所达及；若无一整体中的形成在区间上给予该整体代表成员所消耗的条件，环在不同整体之间。",
       "declarations": [
         "Becoming.Flow.wholes_fedBy_iff",
         "Becoming.Flow.wholes_fedClosed",
@@ -156,7 +156,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WholeFlows.lean",
       "role": "proof",
-      "sha256": "0e0d5d2c07a0e2379cf73c688b6f6b91d60424f0a20ef8347cc76605f58cb21b",
+      "sha256": "cfc33532f4c758932a8eedcb21290c5589d09b2e0134736fd1d88fda70af9805",
       "declarations": [
         "Becoming.total_single",
         "Becoming.total_regroup",
@@ -174,7 +174,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "9e1435bc8dd15f93cf8d3450949318b72dc4f9bbb902744ec43ed973e8cf7e39",
+      "sha256": "fdeccf10c6b23844edb0d8bd2204c26f3b0aefd9221792805d7ec13e88a6ebbb",
       "declarations": [
         "Becoming.WhatLasts.WholeLoopInTime.flow",
         "Becoming.WhatLasts.wholes_flow_premises",
@@ -201,8 +201,8 @@
   ],
   "history": [
     {
-      "en": "30 November 2026. At Ren's word \"finish still open and all named but not built\", row EV22 built the wholes' own flow left open by EV21: balance, feeding, closure and the loops in time pass to it, plural where no whole feeds its own; the absence of self-feeding and support do not.",
-      "zh": "2026年11月30日，依 Ren“完成仍开放的与所有已命名而未建的”之言，EV22 构建了 EV21 留下的整体自身之流：平衡、供给、闭合与时间之环传至此流，无整体自我供给时环在不同整体之间；“无自我供给”与“受支持”不传递。"
+      "en": "30 November 2026. At Ren's word \"finish still open and all named but not built\", row EV22 built the wholes' own flow left open by EV21: balance, feeding, closure and the loops in time pass to it, the loops between distinct wholes where no formation of a whole gives to its representative's consumed condition; the absence of self-feeding and support do not.",
+      "zh": "2026年11月30日，依 Ren“完成仍开放的与所有已命名而未建的”之言，EV22 构建了 EV21 留下的整体自身之流：平衡、供给、闭合与时间之环传至此流，无一整体中的形成给予其代表成员所消耗的条件时，环在不同整体之间；“无自我供给”与“受支持”不传递。"
     }
   ]
 }

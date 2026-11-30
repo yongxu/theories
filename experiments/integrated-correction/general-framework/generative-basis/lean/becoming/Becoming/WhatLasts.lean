@@ -70,8 +70,10 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   formations consume one condition and a third another, each is fed across kinds, and the two of
   one kind are distinct members (`Trio.fed_across_kinds`): the kind law at a kind coarser than the
   formation. A "kind" here is a map of formations, read in the two-condition law as the condition
-  a member consumes, nothing more: the grouping `q` of the wholes below, with time collapsed, whose
-  form in time under the window premise is `wholes_plural_loops_in_time`. A formation whose needs at a horizon the
+  a member consumes, nothing more: the same map as the grouping `q` of the wholes below. Under the
+  window premise `wholes_plural_loops_in_time` is its counterpart in time at the wholes' scale, a loop
+  of wholes and not a loop of members of differing kinds; the two are compared by their statements,
+  and no theorem joins them. A formation whose needs at a horizon the
   starting levels already meet is supported at that horizon, where on every earlier step each
   condition it then requires balances and its giving covers its uptake (`members_supported_of_cover`,
   a finite-stretch generalization of `Flow.supported_of_within` and `Flow.level_kept`).
@@ -124,22 +126,26 @@ and of evolution, that it "is also about harmony and plurality and their coexist
   time of members exists (`FeedsBefore.whole_loop`, `exchange_once_whole_loop`); and two wholes of
   two members each close a loop between them, each link joining distinct wholes, while no loop in
   time of members exists, the handoff inside a whole untraced (`two_wholes_loop_without_member_loop`,
-  a witness of the relations only). Summed into a flow of their own (`Becoming.WholeFlows`), where a
-  member of each whole meets the members' premises, the wholes' flow meets them too
-  (`wholes_flow_premises`) and closes loops in time within every `wholes.length · w` steps, between
-  distinct wholes where no formation of a whole gives to its representative's condition
-  (`wholes_flow_loops_in_time`, `wholes_flow_plural_loops_in_time`); each loop of wholes read off the
-  members is a loop of that flow (`WholeLoopInTime.flow`).
+  a witness of the relations only). Summed into a flow of their own (`Becoming.WholeFlows`) over
+  wholes listed without repeats that hold every formation taking part, where a member of each whole
+  meets the members' premises, the wholes' flow meets them too (`wholes_flow_premises`) and closes
+  loops in time within every `wholes.length · w` steps, between distinct wholes where no formation of
+  a whole gives to its representative's condition (`wholes_flow_loops_in_time`,
+  `wholes_flow_plural_loops_in_time`); under that listing each loop of wholes read off the members is
+  a loop of that flow (`WholeLoopInTime.flow`).
 * **Fed within every window, or unfed.** In a list closed under feeding whose members each require a
   condition at every step of a stretch, where something gives to each member's condition within
-  every `w` steps, every member from `length · w` steps in is reached from loops of feeding in time
-  (`predecessorsWithin_of_fed`): no balance, uptake or capacity enters, the amount premises above
-  being one way to meet it. So at every window size some member's condition goes unfed across some
-  `w` steps, or every member is reached from loops in time (`drain_or_renew`), decided over the
-  finitely many members, windows and givers. A member that goes unfed while it consumes runs its
-  condition down by `w` (`unfed_runs_down`). Each side holds without the other: the steady pair is
-  fed at every step and renews (`renewing_without_running_down`); the exchange-once pair from empty
-  conditions goes unfed at step one and has no loop in time (`running_down_without_renewing`).
+  every `w` steps, every member at every step from `w` steps in is fed before by a member giving
+  within the `w` steps before it (`predecessorsWithin_of_fed`), and so from `length · w` steps in is
+  reached from loops of feeding in time (`FiniteCycles.returns_in_time`): no balance, uptake or
+  capacity enters, the amount premises above being one way to meet it. So at every window size some
+  member's condition goes unfed across some `w` steps, or every member is reached from loops in time
+  (`unfed_or_renewed`), decided over the finitely many members, windows and givers. Where the condition
+  balances, a member that goes unfed while it consumes runs it down by at least `w` across that window
+  (`unfed_runs_down`). Each side holds without the other at window size one: the steady pair is fed at
+  every step and renews (`fed_and_renewing`); of two formations exchanging two units once at step zero
+  from empty conditions, one's condition goes unfed at step one, and no loop in time exists
+  (`unfed_without_renewing`).
 * **Where a drain is certified, nothing outlasts the stock.** A drain on a condition (`DrawGate`,
   `DrawGate.DrainedBy`): on the steps from its start to its deadline at which the condition meets its
   gate, the draw of a kind's members alone exceeds all giving, the consumers' own included, by at
@@ -166,8 +172,9 @@ and of evolution, that it "is also about harmony and plurality and their coexist
 
 Read together, at one horizon: a composition that has consumed beyond its stocks has been fed from
 within, through a loop; a composition on a drained condition has not lasted beyond its stock; and at
-every window size, some member goes unfed across the window, and so runs down while it consumes, or
-every member is reached from loops of feeding in time (`drain_or_renew`). That dichotomy is of unfed
+every window size, some member goes unfed across a window of that size, and runs its condition down
+where it consumes and the condition balances, or every member is reached from loops of feeding in time
+(`unfed_or_renewed`). That dichotomy is of unfed
 windows and loops, not of certified drains (`DrawGate.DrainedBy`) and renewal. Reading the plural loop as 和实生物，同则不继
 is a reading on the map, not a theorem. Modelling choices: natural-number amounts, discrete steps,
 finite lists of formations, balance only on the stretches stated; the giver is found by a search over
@@ -990,11 +997,11 @@ nothing, by anything taking part, across some `w` steps of the stretch; or every
 of, a loop in time that starts at most `length · w` steps before `t` and ends by `t`. Which holds is
 decided over the finitely many members, windows, steps and givers, with no excluded middle
 (`Decided.exists_mem`, `Decided.exists_below`); the second side is `predecessorsWithin_of_fed` with
-`FiniteCycles.returns_in_time`. An unfed member that consumes runs its condition down by `w`
-(`unfed_runs_down`). At `w = 0` the first side holds wherever the list has a member. Each side
-holds without the other (`renewing_without_running_down`, `running_down_without_renewing`); they
+`FiniteCycles.returns_in_time`. Where the condition balances, an unfed member that consumes runs it
+down by at least `w` (`unfed_runs_down`). At `w = 0` the first side holds wherever the list has a member. Each side
+holds without the other (`fed_and_renewing`, `unfed_without_renewing`); they
 are not shown to exclude each other. -/
-theorem drain_or_renew (w : Nat) :
+theorem unfed_or_renewed (w : Nat) :
     (∃ f, f ∈ members ∧ ∃ k, k + w ≤ N ∧
       ∀ j, j < w → ∀ g, g ∈ L.present (T + k + j) → L.give (T + k + j) g (need f) = 0) ∨
     (∀ f ∈ members, ∀ t, T + members.length * w ≤ t → t ≤ T + N →
@@ -1251,8 +1258,8 @@ theorem exchange_once_whole_loop (stock gift : Nat) (positive : 0 < gift) :
 
 /-- **Renewing without running down.** In the steady pair, at window size one, no member's
 condition goes unfed at any step: its level stays at one while it is taken from, so it is given to.
-So the first side of `drain_or_renew` fails at every stretch, and the second holds there. -/
-theorem renewing_without_running_down (T N : Nat) :
+So the first side of `unfed_or_renewed` fails at every stretch, and the second holds there. -/
+theorem fed_and_renewing (T N : Nat) :
     (¬ ∃ f, f ∈ [true, false] ∧ ∃ k, k + 1 ≤ N ∧ ∀ j, j < 1 → ∀ g,
       g ∈ steadyFlow.present (T + k + j) → steadyFlow.give (T + k + j) g f = 0) ∧
     (∀ f ∈ [true, false], ∀ t, T + [true, false].length * 1 ≤ t → t ≤ T + N →
@@ -1272,16 +1279,16 @@ theorem renewing_without_running_down (T N : Nat) :
       Nat.lt_of_lt_of_le taken (Nat.le_of_eq (Naturals.add_left_cancel balance))
     obtain ⟨g, present, gives⟩ := total_pos _ given
     exact Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le gives (Nat.le_of_eq (unfed 0 Nat.zero_lt_one g present)))
-  exact ⟨fedAlways, (drain_or_renew (T := T) (N := N) (fun f => f) closed
+  exact ⟨fedAlways, (unfed_or_renewed (T := T) (N := N) (fun f => f) closed
     (fun f _ k _ => (lives (T + k) f).2.2.1) 1).resolve_left fedAlways⟩
 
 open ExchangeOnce in
 /-- **Running down without renewing.** Two formations that exchange two units once, at step zero,
 from empty conditions, form a list closed under feeding whose members require their conditions at
 both steps of the stretch; at step one nothing is given to the first's condition, so the first side
-of `drain_or_renew` holds at window size one; and no loop in time exists at any steps, so the
+of `unfed_or_renewed` holds at window size one; and no loop in time exists at any steps, so the
 second side fails. -/
-theorem running_down_without_renewing :
+theorem unfed_without_renewing :
     (flow 0 2).FedClosed (web 0 2) (fun f => f ∈ [true, false]) ∧
     (∀ f ∈ [true, false], ∀ k, k < 2 → (web 0 2).requires (0 + k) f f) ∧
     (∃ f, f ∈ [true, false] ∧ ∃ k, k + 1 ≤ 2 ∧ ∀ j, j < 1 → ∀ g,
@@ -1365,8 +1372,9 @@ and `b₂` feeds `a₂` at step one: the whole of the `a`s feeds the whole of th
 back later, a loop of wholes in time each of whose links joins distinct wholes. No loop in time of
 members exists, since `b₁` and `a₂` never give: the handoff inside the `b`s, from `b₁` fed to `b₂`
 giving, is what the loop of wholes does not trace. `WholeLoopInTime.lift` needs members kept apart;
-here each whole holds two. The witness is of the relations only: nothing is taken and the levels do
-not balance, so it meets no premise of the loops-in-time theorems. -/
+here each whole holds two. The witness is of the relations only: nothing is taken and the two
+conditions given to do not balance, so it does not meet the balance and uptake premises of the
+loops-in-time theorems. -/
 theorem two_wholes_loop_without_member_loop :
     «及» (fun a b : Bool × Nat => a.1 ≠ b.1 ∧ WholesFeedBefore flow web all whole a b)
         (true, 0) (true, 2) ∧

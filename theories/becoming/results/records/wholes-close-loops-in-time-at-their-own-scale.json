@@ -108,8 +108,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "detail": {
-        "en": "Two wholes of two members each close a loop between them, each link joining distinct wholes, while no loop in time of members exists: the handoff inside a whole, from the member fed to the member giving, is untraced. The witness is of the relations only and meets no premise of the loops-in-time theorems.",
-        "zh": "两个各含两成员的整体在彼此之间闭合一个环，每一环节都连接不同整体，而成员没有任何时间之环：整体内部从受供给成员到给予成员的交接未被追踪。此例只涉关系，不满足时间之环诸定理的任何前提。"
+        "en": "Two wholes of two members each close a loop between them, each link joining distinct wholes, while no loop in time of members exists: the handoff inside a whole, from the member fed to the member giving, is untraced. The witness is of the relations only and does not meet the balance and uptake premises of the loops-in-time theorems.",
+        "zh": "两个各含两成员的整体在彼此之间闭合一个环，每一环节都连接不同整体，而成员没有任何时间之环：整体内部从受供给成员到给予成员的交接未被追踪。此例只涉关系，不满足时间之环诸定理的平衡与汲取前提。"
       },
       "declarations": [
         "Becoming.WhatLasts.two_wholes_loop_without_member_loop"
@@ -170,8 +170,8 @@
     {
       "id": "wholes-summed-into-a-flow-of-their-own",
       "detail": {
-        "en": "The wholes' own flow: its feeding is the image of the formations' feeding at each step, and each loop read here is a loop of it (WholeLoopInTime.flow).",
-        "zh": "整体自身之流：其供给在每一步即形成之供给的像，此处读出的每个环都是它的环（WholeLoopInTime.flow）。"
+        "en": "The wholes' own flow: its feeding is the image of the formations' feeding at each step, and, where the listed wholes hold every formation taking part, each loop read here is a loop of it (WholeLoopInTime.flow).",
+        "zh": "整体自身之流：其供给在每一步即形成之供给的像；在所列整体含每个参与形成时，此处读出的每个环都是它的环（WholeLoopInTime.flow）。"
       }
     },
     {
@@ -193,7 +193,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "9e1435bc8dd15f93cf8d3450949318b72dc4f9bbb902744ec43ed973e8cf7e39",
+      "sha256": "fdeccf10c6b23844edb0d8bd2204c26f3b0aefd9221792805d7ec13e88a6ebbb",
       "declarations": [
         "Becoming.WhatLasts.WholesFeedBefore",
         "Becoming.WhatLasts.WholeLoopInTime",

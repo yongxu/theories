@@ -24,7 +24,7 @@ to the wholes' own flow and which do not.
 * **What does not pass.** A whole can feed itself where no member feeds itself: two formations
   each giving to the other's condition and neither to its own make one whole that gives to a
   condition it requires (`exchange_feeds_whole_itself`), so a premise that no member gives to its
-  own consumed condition does not pass to the whole. Support does not pass: two members sharing one
+  own required condition does not pass to the whole. Support does not pass: two members sharing one
   condition that stands at one, each needing one unit, are each supported, and the whole they make
   is active and, needing two, is not supported (`support_does_not_pass`), so a premise that activity
   needs support does not pass either.
