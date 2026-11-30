@@ -587,7 +587,8 @@ class StatedTimes(unittest.TestCase):
         self.assertLessEqual(one_span[1], 20)
         cmap_span = span(navigation.reading_time(cmap))
         self.assertEqual(self.stated_words(cmap, r'\. ([A-Za-z-]+) to ([A-Za-z-]+) minutes to read'), cmap_span)
-        self.assertLessEqual(cmap_span[1], 30)
+        # No hard cap on the canonical map's length (Ren, 30 November 2026: text size is not to hold landings up);
+        # its stated time must still be the computed one.
 
     def test_stated_shorter_route_on_one_page_is_computed(self):
         text = page(ONE_PAGE)
