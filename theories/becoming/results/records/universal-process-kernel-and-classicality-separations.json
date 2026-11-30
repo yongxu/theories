@@ -381,6 +381,9 @@
     },
     {
       "en": "29 November 2026 (AI-written). Added a finite commuting-pair broadcaster and a full-rank noncommuting qubit obstruction to the broadcasting row. The OperationalSpace and UniversalKernel results each use their own promoted receipt."
+    },
+    {
+      "en": "30 November 2026 (row NP stage B, at Ren's word that each name be the best for the whole; sources/15-codex-theory-conversations/2026-11-30-the-best-name-for-the-love-field-module.md): record id universal-process-kernel-and-periodic-table → universal-process-kernel-and-classicality-separations; title \"4-tier periodic table\" → \"four classicality separations\". UniversalKernel.PeriodicTable → UniversalKernel.ClassicalitySeparations (four classicality predicates, each holding classically and failing at a named qubit witness; nothing periodic is proved), universal_kernel_periodic_table_synthesis → universalKernel_root_conjunction, OperationalSpace.PeriodicTable → OperationalSpace.FourQuadrants with PeriodicDomainRow → LayerRow. Statements and proofs unchanged. AI-written."
     }
   ],
   "former_ids": [

@@ -338,6 +338,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `scaleLiftHierarchyLaw_holds` → `alikeWithinDepthSeparatedAtNext_holds`. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NP stage B): ScaleIrreducibility.PeriodicTable → ScaleIrreducibility.FourQuadrants and scale_irreducibility_periodic_table → scaleIrreducibility_four_quadrants_hold (one four-part conjunction; nothing periodic is proved). Statements and proofs unchanged. AI-written."
     }
   ]
 }

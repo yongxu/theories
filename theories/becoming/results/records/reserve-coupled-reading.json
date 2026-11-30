@@ -2,7 +2,7 @@
   "schema_version": 2,
   "id": "reserve-coupled-reading",
   "title": {
-    "en": "Reserve-coupled reading, coupled hold-reading, parametric L1-L3 bridges, and co-regulation"
+    "en": "Reserve-coupled reading: the hold before steering, parametric L1-L3 bridges, and co-regulation"
   },
   "kind": "theorem",
   "status": "recorded-checked",
@@ -347,6 +347,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30N, row NP): the declarations renamed by row NP at what they state, statements and proofs unchanged, are named here by their new names: `GenuineCognitiveFlowLaw` → `HoldKeepsFloorSteerFalls`, `genuineCognitiveFlowLaw_inhabited` → `holdKeepsFloorSteerFalls_witness`. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row NP stage B, at Ren's word that each name be the best for the whole; sources/15-codex-theory-conversations/2026-11-30-the-best-name-for-the-love-field-module.md): record id material-cognitive-flow-and-metacognition → reserve-coupled-reading; title from \"Material-cognitive flow, …\". Modules GenerativeViability.CognitiveFlow → ReserveCoupledReading and CognitiveBridges → ReserveCoupledReadingBridges: reading, holding and refining draw on the reserve that acting draws on, both ways; nothing in a statement distinguishes a mind, so \"cognitive\" stays a reading. cognitiveFlow_evaluative_firewall → reserveCoupledReading_evaluative_firewall, material_cognitive_metacognitive_periodic_table → reserveCoupledReading_cross_layer_witnesses, l3_introspection_disturbance_vs_commuting_widening → l3_noncommuting_measurement_disturbs_commuting_widens; the lab moves to experiments/reserve-coupled-reading-lab. Statements and proofs unchanged. AI-written."
     }
   ],
   "former_ids": [
