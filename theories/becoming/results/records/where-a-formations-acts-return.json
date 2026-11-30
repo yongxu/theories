@@ -181,7 +181,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
       "role": "proof",
-      "sha256": "edf7ea2bf0fe0a29b58bb08099733b03482888a8b51e1949378b98da7384a5ef",
+      "sha256": "3226903286714b1ec1d32397c87a160437a1dd139c3696642447e9491501bcff",
       "declarations": [
         "Becoming.FiniteCycles.exists_returnsAlong",
         "Becoming.Flow.search"

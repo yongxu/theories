@@ -15,9 +15,9 @@ condition it depends on ends with it. This module proves the positive half. A co
 nothing beyond it feeds, and that consumes longer than its stocks allow, is fed from within; with
 finitely many members, what feeds it from within holds a loop of feeding; and where no member gives
 back to the condition it takes from, every member is reached from a loop of two or more distinct
-formations. Where no consumed condition falls by `w` across `w` steps, as under a capacity of
-`w - 1`, the loop is one in time: feeding links at strictly increasing steps return to a member,
-within `length · w` steps and again in every span of that length. On a condition a drain is
+formations. Where no consumed condition falls by `w` across `w` steps of one stretch, as under a
+capacity of `w - 1`, a loop is also found in time: feeding links at strictly increasing steps
+return to a member within every `length · w` steps of the stretch. On a condition a drain is
 certified on, no one's giving lets consumption outlast the stock. Ren, 29 November 2026: "harmony isn't in the western theory is a problem with the theory";
 and of evolution, that it "is also about harmony and plurality and their coexistence".
 
@@ -56,24 +56,30 @@ and of evolution, that it "is also about harmony and plurality and their coexist
 * **What lasts closes loops of feeding in time.** A member feeds another before a step
   (`FeedsBefore`) when it gives, at an earlier step, to a condition the other requires there; a loop
   in time (`LoopInTime`) is a chain of such links at strictly increasing steps from a member back to
-  it, and with time collapsed it is a loop of feeding (`feedsBefore_reach`). In a list closed under
-  feeding whose members each consume, at every step of a stretch of `N` steps, a required condition
-  that balances there and falls by less than `w` across any `w` steps, each member is given to from
-  within at one of every `w` consecutive steps (`fed_within_window`), and every member at every step
-  `t` from `length · w` steps into the stretch through its end is the end of, or is reached by
-  feeding before from the end of, a loop in time that starts at most `length · w` steps before `t`
+  it, and with time collapsed it is a loop of feeding (`feedsBefore_reach`). Take a list closed under
+  feeding whose members each consume, at every step of one stretch of `N` steps, a required condition
+  that balances there and falls by less than `w` across any `w` steps of it. Each member's consumed
+  condition is given to by a member, possibly itself, at one of every `w` consecutive steps of the
+  stretch (`fed_within_window`); every member at every step `t` from `length · w` steps into the
+  stretch through its end is the end of, or is reached by feeding before from the end of, a loop in
+  time that starts at most `length · w` steps before `t` and ends by `t`
   (`lasting_composition_loops_in_time`, the case of `FiniteCycles.returns_in_time`). So, where the
-  list has a member, a loop in time closes within the first `length · w` steps, and, the stretch's
-  start being any step, within every window of that length (`loop_in_time_within`); where no member
-  gives to the condition it consumes, each link of these loops joins two distinct formations
-  (`lasting_composition_plural_loops_in_time`). A capacity `cap` on each consumed condition gives the
-  window `cap + 1` (`keeps_of_capped`, `loop_in_time_within_capacity`); the steady pair closes a loop
-  in time within every four steps (`steady_pair_loops_in_time`). Two formations that exchange once,
-  `gift` units each across step `stock`, last `stock + gift` balanced steps with no loop in time,
-  though with time collapsed they feed each other (`exchange_once_without_loop_in_time`). At
-  `stock = cap` and `gift = cap + 1` that is one step short of the capacity bound at two members,
-  which is therefore attained; from empty conditions it is `gift` steps, so without a capacity no
-  bound in the members and their starting stocks holds.
+  list has a member, every window of `length · w` steps of the stretch holds a loop in time (that
+  theorem at the window's last step), the first window among them (`loop_in_time_within`). Where no
+  member gives to the condition it consumes, every member at every such step is, or is reached from
+  the end of, a loop in time each of whose links joins two distinct formations
+  (`lasting_composition_plural_loops_in_time`). A capacity `cap` on each consumed condition gives
+  `w = cap + 1` (`keeps_of_capped`, `loop_in_time_within_capacity`); the steady pair closes a loop in
+  time within every four steps (`steady_pair_loops_in_time`). Two formations that exchange once, each
+  starting with `stock` units of its own condition and giving `gift` to the other's across step
+  `stock`, meet the premises other than the stretch's length (closed, balanced, each present,
+  requiring and taking, both conditions at most `cap` where `stock ≤ cap` and `gift ≤ cap + 1`) for
+  `stock + gift` steps with no loop in time, though where `gift` is positive they feed each other
+  with time collapsed (`exchange_once_without_loop_in_time`). Support is not among the premises: at
+  step `stock` both conditions stand at zero. At `stock = cap` and `gift = cap + 1` that is
+  `2 · cap + 1` steps, so at two members the capacity form's stretch cannot be one step shorter; from
+  empty conditions it is `gift` steps for any `gift`, from which it follows that without a capacity
+  no bound in the members and their starting stocks holds.
 * **Where a drain is certified, nothing outlasts the stock.** A drain on a condition (`DrawGate`,
   `DrawGate.DrainedBy`): on the steps from its start to its deadline at which the condition meets its
   gate, the draw of a kind's members alone exceeds all giving, the consumers' own included, by at
@@ -480,8 +486,9 @@ variable {T N w : Nat} (need : F → C)
 
 include closed balances consumes keeps
 
-/-- **Where no consumed condition falls by `w` across `w` steps, each member is fed from within at
-one of every `w` steps.** At every step `t` from `T + w` through `T + N`, a member gives positively,
+/-- **Where no consumed condition falls by `w` across `w` steps, each member's consumed condition
+is given to by a member, possibly itself, at one of every `w` consecutive steps of the stretch.**
+At every step `t` from `T + w` through `T + N`, a member gives positively,
 at one of the `w` steps before `t`, to `need f`, the condition `f` consumes: across those steps at
 least `w` units are taken from it and it falls by less (`givenFromWithin_of_stock_lt`). -/
 theorem fed_within_window :
@@ -536,8 +543,8 @@ theorem lasting_composition_loops_in_time :
     | ⟨g, s, s', listed, early, _, ending, loop, onward⟩ => ⟨g, s, s', listed, early, ending, loop, onward⟩
 
 /-- **A loop in time closes within the first `length · w` steps** of a stretch of at least that
-length, where the list has a member. `T` is any step at which the premises begin, so every window
-of `length · w` steps within such a stretch holds a loop in time. -/
+length, where the list has a member: `lasting_composition_loops_in_time` at `t = T + length · w`.
+At a later `t` the same theorem puts a loop within the `length · w` steps ending at `t`. -/
 theorem loop_in_time_within {f : F} (member : f ∈ members) (room : members.length * w ≤ N) :
     ∃ g s s', T ≤ s ∧ s' ≤ T + members.length * w ∧ LoopInTime L W members g s s' := by
   obtain ⟨g, s, s', _, bound, ending, loop, _⟩ :=
@@ -548,9 +555,9 @@ theorem loop_in_time_within {f : F} (member : f ∈ members) (room : members.len
     exact bound
   exact ⟨g, s, s', Naturals.le_of_add_le_add_left early, ending, loop⟩
 
-/-- **Where no member gives to the condition it consumes, each member at each such step is reached
-from a loop in time whose every link joins two distinct formations**; the loop's first link leaves
-`g` for another formation. A member may still feed itself through another condition it requires.
+/-- **Where no member gives to the condition it consumes, each member at each such step is, or is
+reached from the end of, a loop in time each of whose links joins two distinct formations**; the
+loop's first link leaves `g` for another formation. A member may still feed itself through another condition it requires.
 The case of `FiniteCycles.returns_in_time` at feeding before between distinct formations. -/
 theorem lasting_composition_plural_loops_in_time
     (noReturn : ∀ f ∈ members, ∀ k, k < N → L.give (T + k) f (need f) = 0) :
@@ -716,14 +723,15 @@ theorem feedsBefore_at {stock gift : Nat} {a b : Bool × Nat}
 end ExchangeOnce
 
 open ExchangeOnce in
-/-- **Two formations last `stock + gift` balanced steps with no loop in time.** In `ExchangeOnce`
-the two formations form a list closed under feeding; each requires and takes one unit of its own
-condition at every step of the stretch and gives nothing to it; where `stock ≤ cap` and
-`gift ≤ cap + 1`, both conditions hold at most `cap` throughout; and no loop in time exists at any
-steps. Where the gift is positive they still feed each other with time collapsed. At
-`stock = cap`, `gift = cap + 1` the pair lasts `2 · cap + 1` steps, one fewer than
-`loop_in_time_within_capacity` needs at two members. At `stock = 0` it lasts `gift` steps from empty
-conditions. -/
+/-- **Two formations that exchange once meet the premises for `stock + gift` steps with no loop in
+time.** In `ExchangeOnce` the two formations form a list closed under feeding; at every step of the
+stretch each requires and takes one unit of its own condition, which balances, and gives nothing to
+it; where `stock ≤ cap` and `gift ≤ cap + 1`, both conditions hold at most `cap` throughout; where the
+gift is positive they feed each other with time collapsed; and no loop in time exists at any steps.
+Support is not among these: at step `stock` both conditions stand at zero. At `stock = cap`,
+`gift = cap + 1` the stretch is `2 · cap + 1` steps, one fewer than `loop_in_time_within_capacity`
+asks at two members. At `stock = 0` it is `gift` steps for any `gift`; choosing `gift` above any
+proposed bound, no bound in the members and their starting stocks holds without a capacity. -/
 theorem exchange_once_without_loop_in_time (stock gift cap : Nat) (low : stock ≤ cap)
     (small : gift ≤ cap + 1) :
     (flow stock gift).FedClosed (web stock gift) (fun f => f ∈ [true, false]) ∧

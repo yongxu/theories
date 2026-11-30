@@ -18,8 +18,9 @@ some `c` such that everything `c` reaches reaches `c` (`exists_returnsAlong`).
 The same law read in time. For a relation on members at steps, where every listed member, at every
 step from `T + w` through `T + N`, has a listed predecessor at one of the `w` steps before
 (`PredecessorsWithin`), every listed member at a step `t` from `T + length · w` through `T + N` is
-reached, within the relation's closure, from the end of a loop that returns to one member at a
-later step and starts at most `length · w` steps before `t` (`returns_in_time`): the predecessors
+the end of, or is reached within the relation's closure from the end of, a loop that returns to one
+listed member at a later step, starts at most `length · w` steps before `t` and ends by `t`
+(`returns_in_time`): the predecessors
 traced back (`trace_back`) revisit a member within `length + 1` places (`revisits_within`), and the
 grammar's «线则及» and «线则所闭» give the reaches.
 
@@ -27,9 +28,10 @@ Its cases: on feeding, a composition fed from within holds a loop of feeding, an
 gives to the condition it consumes, one of two or more distinct formations
 (`WhatLasts.lasting_composition_plural_loop`); on affecting, with the formations listed and reach
 decided, every formation's reach holds a formation whose acts return (`Flow.exists_reachReturns` in
-`Becoming.Centers`, the case of `exists_returnsAlong` at affecting); in time, a lasting composition
-whose consumed conditions fall by less than `w` across any `w` steps closes a loop of feeding in
-time within every `length · w` steps (`WhatLasts.lasting_composition_loops_in_time`). A cycle of the
+`Becoming.Centers`, the case of `exists_returnsAlong` at affecting); in time, where a list with a
+member, closed under feeding, consumes at every step of a stretch conditions that fall by less than
+`w` across any `w` steps, every window of `length · w` steps of the stretch holds a loop of feeding
+in time (`WhatLasts.lasting_composition_loops_in_time`). A cycle of the
 first law is a cycle of the relation; where the relation is read off steps in time, its edges may be
 witnessed at different steps, and the law in time keeps their order. No Lean axiom is used.
 -/
@@ -198,10 +200,11 @@ theorem trace_back (pred : PredecessorsWithin xs Q T N w) :
 
 /-- **A finite line in time returns.** Where every listed member has a listed predecessor within
 the `w` steps before each step from `T + w` through `T + N`, every listed member `x` at a step `t`
-from `T + length · w` through `T + N` is reached, within the closure of `Q`, from the end of a loop
-of `Q` whose steps run forward in time and which returns to one listed member `y`: the loop starts
-at `y` at step `s`, at most `length · w` steps before `t`, and ends at `y` at step `s'`, with
-`s < s' ≤ t`. Built from `revisits_within`, «线则及» and «线则所闭», with no decidable equality. -/
+from `T + length · w` through `T + N` is the end of, or is reached within the closure of `Q` from the
+end of, a loop of `Q` that returns to one listed member `y` at a later step: the loop starts at `y`
+at step `s`, at most `length · w` steps before `t`, and ends at `y` at step `s'`, with
+`s < s' ≤ t`. Each step of the traced line runs forward in time; the statement keeps only that
+bound. Built from `revisits_within`, «线则及» and «线则所闭», with no decidable equality. -/
 theorem returns_in_time (pred : PredecessorsWithin xs Q T N w) {x : α} (member : x ∈ xs)
     {t : Nat} (late : T + xs.length * w ≤ t) (within : t ≤ T + N) :
     ∃ y s s', y ∈ xs ∧ t ≤ s + xs.length * w ∧ s < s' ∧ s' ≤ t ∧ «及» Q (y, s) (y, s') ∧

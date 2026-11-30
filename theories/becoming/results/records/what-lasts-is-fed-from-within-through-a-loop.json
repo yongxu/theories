@@ -182,8 +182,8 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report.",
-    "zh": "暂存构建已编译 Becoming.WhatLasts：40 项定理、50 项声明，公理列表均为空（tmp/ev18-1130/join/BUILD.json）。合并树核心回执 `20261130T063548.155827Z` 绑定所引每个核心模块的源码哈希，自撰公理报告为空。"
+    "en": "The scratch build compiled Becoming.WhatLasts: 40 theorems and 50 declarations, all with empty axiom lists (tmp/ev18-1130/join/BUILD.json). The combined-tree core receipt `20261130T063548.155827Z` binds each cited core module's source hash, with an empty authored axiom report. That receipt binds the EV18 sources. Row EV20 has since extended Becoming.WhatLasts (50 theorems, 63 declarations) and Becoming.FiniteCycles; they were compiled by EV20's scratch build, and the receipt for the present source hashes is left to the next train.",
+    "zh": "暂存构建已编译 Becoming.WhatLasts：40 项定理、50 项声明，公理列表均为空（tmp/ev18-1130/join/BUILD.json）。合并树核心回执 `20261130T063548.155827Z` 绑定所引每个核心模块的源码哈希，自撰公理报告为空。该回执绑定的是 EV18 的源码。此后 EV20 扩展了 Becoming.WhatLasts（50 项定理、63 项声明）与 Becoming.FiniteCycles，已由 EV20 的暂存构建编译；当前源码哈希的回执留待下一班列车。"
   },
   "next_delta": {
     "en": "Whether draining and renewing exhaust the courses at a horizon; loops of compositions, where a whole fed through a loop is itself a member of a larger one. Loops in time are in what-lasts-closes-loops-in-time.",
@@ -300,8 +300,8 @@
     {
       "id": "what-lasts-closes-loops-in-time",
       "detail": {
-        "en": "The loop in time: where consumed conditions fall by less than w across w steps, a loop of feeding at strictly increasing steps closes within every length·w steps.",
-        "zh": "时间中的环：被消耗条件在 w 步内下降少于 w 时，每 length·w 步内闭合一个环节步次严格递增的供给之环。"
+        "en": "The loop in time: where consumed conditions fall by less than w across w steps, every window of length·w steps of the stretch holds a loop of feeding at strictly increasing steps.",
+        "zh": "时间中的环：被消耗条件在 w 步内下降少于 w 时，区间内每个 length·w 步的窗口都含一个环节步次严格递增的供给之环。"
       }
     },
     {
@@ -323,7 +323,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "e19f9dc943308f483f09ad5c18208b07fa7c0091e5bd522818392483d02cf664",
+      "sha256": "c7bac434d3fa98ff2269f34110d504fe5bc0b30bf00355587a6f697d856e4888",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin",
         "Becoming.WhatLasts.Feeds",
@@ -354,7 +354,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
       "role": "proof",
-      "sha256": "edf7ea2bf0fe0a29b58bb08099733b03482888a8b51e1949378b98da7384a5ef",
+      "sha256": "3226903286714b1ec1d32397c87a160437a1dd139c3696642447e9491501bcff",
       "declarations": [
         "Becoming.FiniteCycles.StepIn",
         "Becoming.FiniteCycles.PathIn",
