@@ -64,8 +64,8 @@
       ]
     },
     {
-      "en": "Shared needs are read off the web and the totals taken and given. On one web, a flow where one member renews a shared condition for all and one where all four renew it, a unit each, have the same totals and shared needs; all four lie within each other's feeding closures in the second only. So no condition on the totals and shared needs, read up to equal values and equivalent links, decides one piece read forward.",
-      "zh": "共享需要由网与所取所给之总量读出。在同一网上，一个成员为全体更新共享条件的流，与四者各以一单位更新它的流，总量与共享需要相同；后者中四者彼此都在对方的供给闭包之中，前者则否。故总量与共享需要上的任何条件（按相等之值与等价之连结读取）都不能判定顺向读法下的合一。",
+      "en": "Shared needs are read off the web and the totals taken and given. On one web, a flow where one member renews a shared condition for all and one where all four renew it, a unit each, have the same formations taking part, takes and totals, so the same shared needs; all four lie within each other's feeding closures in the second only. No condition on totals and shared needs, read up to equal values and equivalent links, decides.",
+      "zh": "共享需要由网与所取所给之总量读出。在同一网上，一个成员为全体更新共享条件的流，与四者各以一单位更新它的流，参与的形成、所取与总量都相同，故共享需要相同；只在后者中四者彼此都在对方的供给闭包之中。故总量与共享需要上的任何条件（按相等之值与等价之连结读取）都不能判定。",
       "declarations": [
         "Becoming.WhatLasts.SharesNeed.of_totals",
         "Becoming.WhatLasts.same_needs_apart_forward",
@@ -139,8 +139,8 @@
     "zh": "沿共享需要相连的，是否不只成员，亦及于类。"
   },
   "correspondence": {
-    "en": "To read the theorem on a community or an economy, a reader must recognise closure under feeding, balance, and which members consume which conditions. Then, as a reading, parts that each renew themselves can persist side by side without joining, while parts that draw on one store beyond what it holds are fed by a common source. Parts sharing every need may or may not sustain one another all round: which turns on who renews what they share, which their totals and needs do not show. Against the reading: members recognised as sharing a consumed condition beyond its stock with no common giver would show a premise misrecognised.",
-    "zh": "要在一个群落或一个经济体上读出此定理，须认定供给下的闭合、平衡，以及哪些成员消耗哪些条件。此时作为解读：各自更新的部分可以并存而不合一，而从同一存储中汲取超过其所存的部分，则由共同的来源供给。共享每项需要的部分，未必彼此全面相养：这取决于谁更新它们所共享者，而其总量与需要并不显示。反证此解读者：被认定共享一项所耗条件且超过其存量、却无共同给予者的成员，说明某前提被误认。"
+    "en": "To read the theorem on a community or an economy, a reader must recognise closure under feeding, balance, and which members consume which conditions. Then, as a reading, parts that each renew themselves can persist side by side without joining, while parts that draw on one store beyond what it holds are fed by a common source. Parts sharing every need may or may not sustain one another all round: which turns on who gives, which their totals and needs do not show. Against the reading: members recognised as sharing a consumed condition beyond its stock with no common giver would show a premise misrecognised.",
+    "zh": "要在一个群落或一个经济体上读出此定理，须认定供给下的闭合、平衡，以及哪些成员消耗哪些条件。此时作为解读：各自更新的部分可以并存而不合一，而从同一存储中汲取超过其所存的部分，则由共同的来源供给。共享每项需要的部分，未必彼此全面相养：这取决于谁在给予，而其总量与需要并不显示。反证此解读者：被认定共享一项所耗条件且超过其存量、却无共同给予者的成员，说明某前提被误认。"
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
   "aliases": [
@@ -192,7 +192,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "f5f570edeaac7baa32839ab267d86ba60eef37a125147972327e9113d0f3e108",
+      "sha256": "bedc215e1dcfd6960eca55199ab4c5e45f1adff75d025312f3bce4d00294deb9",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin.common_feeder",
         "Becoming.WhatLasts.GivenFromWithin.fedFrom",
@@ -260,8 +260,8 @@
       "zh": "2026年11月30日，依 Ren \"Yes, take them up and finish elegantly.\" 之言，EV25 处理了 EV24 留下的四项。持续并不为水平设界；它或是更新，或是消耗存量：对任一水平 M，在每个晚步，或有起于此前 length·(M+1) 步内的时间之环闭合，或某被消耗条件在其中连续 M+1 步间无所受、至少下降 M+1（起始存量亦计）。容量不减时，每一步的窗口由该步的容量决定。对每种映满非空整体的分组，整体之区间不能缩短一步，不论补给多少次环都不在此界之前闭合，而补给次数等于整体数时第一个环恰在此界闭合；成员的定理是每个整体一个成员的特例。顺向读法下的相连由一个充分条件（相连成员都给予）与一个必要条件（在有两个不同成员的闭合列表中，每个成员都供给另一成员并受另一成员供给）夹住，共享一项需要的两对表明后者并不充分。"
     },
     {
-      "en": "30 November 2026. At Ren's word \"Yes, take them up and finish elegantly.\", row EV26 showed that no condition on the totals and the shared needs decides joining read forward: shared needs are read off the totals, and on one web the same totals and shared needs come with all four members within each other's feeding closures where all renew the shared condition, and not where one renews it for all.",
-      "zh": "2026年11月30日，依 Ren \"Yes, take them up and finish elegantly.\" 之言，EV26 表明总量与共享需要上的任何条件都不能判定顺向读法下的相连：共享需要由总量读出；在同一网上，相同的总量与共享需要，在四者都更新共享条件时伴随四者彼此都在对方供给闭包之中，在一个成员为全体更新时则否。"
+      "en": "30 November 2026. At Ren's word \"Yes, take them up and finish elegantly.\", row EV26 showed that no condition on the totals and the shared needs decides joining read forward: shared needs are read off the web and the totals, and on one web the same formations, takes, totals and shared needs come with all four members within each other's feeding closures where all renew the shared condition, and not where one renews it for all.",
+      "zh": "2026年11月30日，依 Ren \"Yes, take them up and finish elegantly.\" 之言，EV26 表明总量与共享需要上的任何条件都不能判定顺向读法下的相连：共享需要由网与总量读出；在同一网上，相同的形成、所取、总量与共享需要，在四者都更新共享条件时伴随四者彼此都在对方供给闭包之中，在一个成员为全体更新时则否。"
     }
   ]
 }
