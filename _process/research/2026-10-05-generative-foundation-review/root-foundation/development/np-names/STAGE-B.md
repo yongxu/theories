@@ -84,3 +84,29 @@ The eighth, `love_field_cross_layer_periodic_table`, became `nonPossessiveSuppor
 - After the running train lands: one compile of the 22 modules downstream of the change against its finished library.
 - An independent read.
 - Owed to the train after that: the package refreshes with tamper suites for open-concern (folder `concern-emergence`), generative-viability, open-ontology, scale-irreducibility, operational-space, universal-kernel and constructive-synthesis; the record re-points; the render; the gate.
+
+## Checked (30 November 2026, on main `9ada3bf08d` merged)
+
+**Read.** An independent Opus reader found no change to any statement or proof (word-level diff of the 22 `.lean` files), and nothing frozen touched. It asked for:
+- one name, `greedy_trap_learner_reversal_and_carer_cases_conjunction`, so that the learner reversal is named;
+- docstrings and tellings that drop "master", "phase transition", "irreversible" and "cognition" where no statement proves them;
+- §3.3 of the canonical map titled by what its table holds.
+
+All were taken, along with `core_kernel_ii_master_synthesis` → `core_kernel_ii_root_conjunction`.
+
+**Compiled.** The 76 package modules in the import closure compiled against a copy-on-write snapshot of TR-30C's library; the snapshot's package oleans predate TR-30C, so the closure was rebuilt from source. Four linter warnings on `OpenConcern.NetworkHandoff` showed that the module duplicated the namespace of its structure `NetworkHandoff`. The module is now `OpenConcern.NetworkHandoffs`, and no warning is left.
+
+**Axiom reports.**
+- Empty: the reserve-coupled-reading firewall and `greedy_trap_learner_reversal_and_carer_cases_conjunction`.
+- Mathlib's standard three: the conjunctions of the Mathlib-side modules.
+
+**Core.** Row AM's five comment-only edits (`UnitMatchings`, `Weightings`, `ModelStatements`, and the root `Becoming`) passed `scratch_build.py`: `unclean: []`, `with_axioms: {}`, with 978 steps reused for the root.
+
+**Lab and records.** The reserve-coupled-reading lab reruns to identical outputs, and its 13 tests pass. `research.py links` finds broken links only in generated pages and in links to the renamed record pages, which the render writes. `research.py check` leaves the following, each owed to the train:
+- proof bindings and aliases waiting on the refreshed package receipts;
+- 70 source drifts. Most come from the four core comment edits, which every record citing those modules reads.
+
+**Owed to the train.**
+- The core run.
+- Package refreshes with tamper suites for open-concern (folder `concern-emergence`), generative-viability, open-ontology, scale-irreducibility, operational-space, universal-kernel and constructive-synthesis.
+- `proof_uses.py`, the re-points, the render and the gate.
