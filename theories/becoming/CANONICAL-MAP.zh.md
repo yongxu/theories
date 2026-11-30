@@ -98,8 +98,6 @@ $$\text{floor} + V_O(b) + \mathrm{ifaceDraw}(O) \le \text{reserve}$$
 
 ### 3.3 基底普适性的四类经典性分离
 
-在 Lean 中，`four_quadrants_hold` 是四组各自证明的单元的合取。
-
 | 定律族 | 层级 | `L1`（关系） | `L2`（经典概率 / 实数） | `L3`（量子算子代数） | 结构性原因 |
 |---|---|---|---|---|---|
 | **1. 商盲区与精确证书当且仅当** | **Tier 0a（`0` 公理 `Init`）** | **成立**（`Frame`、`SeamLoop`） | **成立**（零 TV 分裂） | **成立**（`commutant_drain` 调用 `Frame`） | 任何合并守卫分裂的商划分必击穿因子分解监视器。 |
