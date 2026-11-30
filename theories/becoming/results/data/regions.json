@@ -6688,6 +6688,16 @@
       "region": "knowing",
       "base": "periphery",
       "note": "KolmogorovHalting shows that definedness of a Mathlib code on its own number is not computable and that a length-first universal code diverges on a named word (row MP6 halt, 03)"
+    },
+    "Becoming.TurnsBothWays": {
+      "region": "map",
+      "base": "general",
+      "note": "strict reversal on a finite band and fall-then-rise turn witnesses (WDL)"
+    },
+    "Becoming.PerfectStopping": {
+      "region": "collective",
+      "base": "general",
+      "note": "a perfect profile for position in the two-drawer, two-step Stopping world (WDL)"
     }
   }
 }

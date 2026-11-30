@@ -298,6 +298,7 @@ import Becoming.BandRest
 import Becoming.RegimeMargin
 import Becoming.RunTurns
 import Becoming.LeftOfRenewal
+import Becoming.TurnsBothWays
 import Becoming.DrawHistory
 import Becoming.RoomNet
 import Becoming.RoomRuns
@@ -539,6 +540,7 @@ import Becoming.WebEnsembles
 import Becoming.OpenGames
 import Becoming.OpenGamesOneShot
 import Becoming.PerfectInTurn
+import Becoming.PerfectStopping
 import Becoming.RobustReading
 import Becoming.ShortDescriptions
 import Becoming.LinearGluing
@@ -4598,6 +4600,10 @@ tagged instance or application.
   step neither keeps nor reverses the order (`ThreeCycle`). A leaf; the laws on levels are laws of
   scalar steps, ranking no courses; none new as mathematics.
 * `Becoming.LeftOfRenewal` (L1): what demand leaves of renewal (demand rising, renewal not): at most one rest, rest or period two, and under strictly rising demand collapse or an alternation that never rests (`collapses_or_never_settles`); two walls (board item SA).
+* `Becoming.TurnsBothWays` (L1, through `Becoming.RunTurns`) proves strict reflection on a
+  finite band and identifies the levels and remainders at a fall followed by a rise.
+* `Becoming.PerfectStopping` (L1, through `Becoming.Optimum`) constructs a perfect
+  two-drawer profile for position in the Stopping example.
 * `Becoming.BandRest` (L1, through `Becoming.Lasting`, `Becoming.LastChange` and `Becoming.Optimum`):
   rest on a band. A step that keeps a relation never turns a run that starts in it
   (`keeps_one_way`, R1: the closure law on the region where the step stands in the relation, by

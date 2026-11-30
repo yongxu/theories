@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-29T19:25:39+00:00",
+  "reviewed_at_utc": "2026-11-30T20:30:24+00:00",
   "statement": {
     "en": "With independent votes of equal competence on a binary question, an odd majority’s error share tends to zero when each judge is more often right than wrong. If every later vote copies the first, any nonempty majority has the first judge’s error share."
   },
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "en": "With G = C(2k+1,k)·(pq)^(k+1), E(k+1) + Gp = (p+q)²·E(k) + Gq for every p and q. With positive unequal weights, adding two votes increases the share of the side already ahead.",
+      "en": "With G = C(2k+1,k)·(pq)^(k+1), E(k+1) + Gp = (p+q)²·E(k) + Gq for every p and q.",
       "declarations": [
         "Becoming.JudgingTogether.jury_balance"
       ]
@@ -31,19 +31,22 @@
       ]
     },
     {
-      "en": "For 0 < q < p, E(k+1) < (p+q)²·E(k), so each added pair strictly lowers the majority’s error share.",
+      "en": "For 0 < q < p, E(k+1) < (p+q)²E(k). For 0 < p < q the inequality reverses. Each added pair therefore increases the majority share of the more heavily weighted verdict. At weights (1,2), error rises from 2/3 to 20/27.",
+      "zh": "若 0 < q < p，则 E(k+1) < (p+q)²E(k)。若 0 < p < q，则不等号反向。每增两票，较重一方获得多数的份额严格增大。权重为 (1,2) 时，错误份额从 2/3 升至 20/27。",
       "declarations": [
-        "Becoming.JudgingTogether.jury_improves"
+        "Becoming.JudgingTogether.jury_improves",
+        "Becoming.JudgingTogether.jury_worsens",
+        "Becoming.JudgingTogether.competence_and_tie_walls"
       ]
     },
     {
-      "en": "At p = q the error mass equals p·(2p)^(2k), giving error share 1/2 for every odd size when p is positive.",
+      "en": "At p = q the error mass equals p·(2p)^(2k). Dividing by the positive total gives one half at every odd size when p > 0.",
       "declarations": [
         "Becoming.JudgingTogether.fair_stays_half"
       ]
     },
     {
-      "en": "For q ≤ p, E(k) ≤ q·(p+q)^(2k), giving at most one judge’s error share whenever p+q is positive.",
+      "en": "For q ≤ p, E(k) ≤ q·(p+q)^(2k). At p+q > 0, dividing by the whole gives q/(p+q) as an upper bound on the error share.",
       "declarations": [
         "Becoming.JudgingTogether.jury_vs_one"
       ]
@@ -58,6 +61,25 @@
       "en": "For q < p and every natural M there is a K such that M·E(k) < (p+q)^(2k+1) for every k ≥ K.",
       "declarations": [
         "Becoming.JudgingTogether.jury_vanishes"
+      ]
+    },
+    {
+      "en": "At n = 2k+1, interchanging the weights gives the complement of the error mass E(k) in the whole W = (p+q)ⁿ. For p < q and every natural M, eventually M·(W−E(k)) < W at every size. Thus the error share tends to one.",
+      "zh": "在 n = 2k+1 时，交换两权重所得的错误质量恰为总质量 W = (p+q)ⁿ 减去原错误质量 E(k)。若 p < q，对任意自然数 M，充分大的每一规模都有 M·(W−E(k)) < W，故多数错误的份额趋于一。",
+      "declarations": [
+        "Becoming.JudgingTogether.jury_complement",
+        "Becoming.JudgingTogether.jury_error_tends_to_one"
+      ]
+    },
+    {
+      "en": "Both unanimous courses occur at every odd size n = 2k+1. The all-wrong course weighs qⁿ and the all-correct course weighs pⁿ. Hence E(k) ≥ qⁿ and W−E(k) ≥ pⁿ. Error has positive weight exactly when q > 0, and correctness has positive weight exactly when p > 0.",
+      "zh": "在每个奇数规模 n = 2k+1 上，全错与全对的进程都存在。全错进程重 qⁿ，全对进程重 pⁿ。因此 E(k) ≥ qⁿ，W−E(k) ≥ pⁿ。错误有正权重当且仅当 q > 0，正确有正权重当且仅当 p > 0。",
+      "declarations": [
+        "Becoming.JudgingTogether.unanimous_course",
+        "Becoming.JudgingTogether.unanimous_error_le",
+        "Becoming.JudgingTogether.jury_error_pos_iff",
+        "Becoming.JudgingTogether.unanimous_correct_le",
+        "Becoming.JudgingTogether.jury_correct_pos_iff"
       ]
     },
     {
@@ -78,12 +100,12 @@
       "en": "All binary courses are present. Votes use common natural weights p for correct and q for wrong, and a course weighs the product of its votes’ weights. A ratio requires p+q > 0."
     },
     {
-      "en": "The one-judge and exponential bounds use odd jury size and q ≤ p. Strict improvement requires 0 < q < p, and convergence to zero requires q < p. The copying result uses at least one report on any finite list of naturally weighted worlds."
+      "en": "The one-judge and exponential bounds use odd jury size and q ≤ p. Strict improvement requires 0 < q < p, and convergence to zero requires q < p. Strict worsening requires 0 < p < q, and convergence to one requires p < q. The copying result uses at least one report on any finite list of naturally weighted worlds."
     }
   ],
   "does_not_show": [
     {
-      "en": "Equal individual error does not determine majority error under dependence. Three copies err with share 1/3, independent votes with 7/27 and their equal mixture with 8/27, while each judge in the mixture errs on 18 of 54.",
+      "en": "Equal individual error does not determine majority error under dependence. The majority errs on 9 of 27 for three copies, 7 of 27 for independent votes and 16 of 54 for their equal mixture, while each judge in the mixture errs on 18 of 54. That each judge also errs on 9 of 27 in the copies and in the independent votes is argued from the bit weights, not stated in Lean.",
       "kind": "non-implication",
       "witness": "Becoming.JudgingTogether.mixture_wall"
     },
@@ -91,11 +113,6 @@
       "en": "Without q < p, adding judges need not lower the error share. At equal positive weights it stays at 1/2 for every odd size.",
       "kind": "non-implication",
       "witness": "Becoming.JudgingTogether.fair_stays_half"
-    },
-    {
-      "en": "Judges worse than chance can amplify error. At weights (1,2), the error share rises from 2/3 for one judge to 20/27 for three.",
-      "kind": "non-implication",
-      "witness": "Becoming.JudgingTogether.competence_and_tie_walls"
     },
     {
       "en": "The exponential bound can fail when q > p. At (p,q,k) = (0,1,1), the error mass is 1 and the proposed upper bound is 0.",
@@ -229,7 +246,15 @@
         "Becoming.JudgingTogether.Option3",
         "Becoming.JudgingTogether.cycleProfile",
         "Becoming.JudgingTogether.beats",
-        "Becoming.JudgingTogether.majority_cycle"
+        "Becoming.JudgingTogether.majority_cycle",
+        "Becoming.JudgingTogether.jury_worsens",
+        "Becoming.JudgingTogether.jury_complement",
+        "Becoming.JudgingTogether.jury_error_tends_to_one",
+        "Becoming.JudgingTogether.unanimous_course",
+        "Becoming.JudgingTogether.unanimous_error_le",
+        "Becoming.JudgingTogether.jury_error_pos_iff",
+        "Becoming.JudgingTogether.unanimous_correct_le",
+        "Becoming.JudgingTogether.jury_correct_pos_iff"
       ]
     },
     {
@@ -260,6 +285,12 @@
     },
     {
       "en": "30 November 2026 (train TR-30N, row WD's install step 2): installed from lanes/WD2/record-draft.json; status recorded-checked; proofs bound to core receipt 20261129T191502.046872Z. AI-written."
+    },
+    {
+      "en": "1 December 2026, row WDL. Stated the below-chance increase, the complementary limit and both unanimous bounds. The strict two-sided comparison now cites its two inequalities."
+    },
+    {
+      "en": "1 December 2026, WDL reader revision. Distinguished the proved three-judge counts from the individual-error calculation and stated the odds for each direction."
     }
   ],
   "text_versions": []
