@@ -1709,8 +1709,11 @@ theorem hidden_site_moves :
 kept modulus and outer part, no `ρ` satisfies `hide_closed_lax_kernel`'s `absorb` at any
 `Δ ≤ 17`. The hidden term alone, `(Δ + clusterSim 30 .drawMod ρ + 1) / 2` with the cluster's draw
 modulus at least `30`, plus the slack `1`, exceeds `Δ`. The macro process and `sealedPairCert`
-are unchanged: they do not depend on the phase weight. From computation, not Lean: the condition
-at `ρ = Δ` first holds at `Δ = 78`, where the hidden floor `185 - Δ` is `107`. -/
+are unchanged: they do not depend on the phase weight. The condition at `ρ = Δ` fails at every
+`Δ ≤ 77` and holds at `78`: `SealedStrideWitness.heavy_phase_coarse_threshold` in
+`StridedLaxComposition` states this for the closing read in blocks at every block length, which at
+drift `0` is the same condition by `sealTree_coarsened_absorb_iff`. From computation, not Lean: the
+hidden floor `185 - Δ` there would be `107`; no kernel at weight `30` is built. -/
 theorem heavy_phase_absorb_fails :
     ∀ Δ ρ : Nat, Δ ≤ 17 →
       ¬ (CoreHelpers.natMax

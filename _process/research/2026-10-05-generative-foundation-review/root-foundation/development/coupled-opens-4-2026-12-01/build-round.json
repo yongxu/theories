@@ -1,0 +1,435 @@
+{
+ "lanes": {
+  "Domination": {
+   "reports": [
+    {
+     "lane": "Domination",
+     "status": "done",
+     "overlay_files": [
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Domination/becoming/Becoming/StridedLaxComposition.lean"
+     ],
+     "declarations_added": [
+      "OpenSubPathSim.CoarseLe (structure; after OpenSubLaxSim.coarsenPath_absorb_slack)",
+      "OpenSubLaxSim.coarsenPath_coarseLe",
+      "OpenSubPathSim.CoarseLe.compose",
+      "composeListPathSim_coarseLe",
+      "coarsened_closing_of_coarseLe (immediately before coarsened_closing_of_unit)",
+      "StrideTwoWitness.tripleSim2_coarseLe (after tripleSim2)",
+      "StrideTwoWitness.triple2_closing (after the moved triple_absorb_seven, before triple2_absorb)",
+      "StrideTwoWitness.triple_absorb_seven_drift_one (before pair2_absorb)",
+      "StrideTwoWitness.pair2_closing (before pair2_absorb)"
+     ],
+     "old_made_calls": "These bodies became calls, as the spec allows:\n- `coarsened_closing_of_unit` is now `coarsened_closing_of_coarseLe simX stepQ detX freeQX stepQX simC n (simC.coarsenPath …) (simC.coarsenPath_coarseLe …) δ Δ absorb`. Through it, `coarsened_closing_absorb_iff`.mpr, `close_coarsen_absorb_iff` and `three_part_close_coarsen_seven` (all three unchanged) now run through the general law.\n- `triple2_absorb := triple2_closing.1` and `triple2_radius := triple2_closing.2`. `triple2_closing` is one call of `coarsened_closing_of_coarseLe` on `tripleSim2_coarseLe` and `triple_absorb_seven`.\n- `pair2_absorb := pair2_closing.1` and `pair2_radius := pair2_closing.2`. `pair2_closing` is one call at δ = 1 on `triple_absorb_seven_drift_one`.\n- `triple_absorb_seven` moved to just before `triple2_closing` and `triple2_absorb`, so it now sits before `three_part_stride_two_lax_kernel`. Its docstring, statement and proof moved as one block. A check confirmed the original statement-and-proof text appears verbatim, exactly once, in the overlay.\n- `triple2_absorb_fails_six` and `uniform_drift_absorb_fails` stay `decide`.\n\nHow I checked that no statement changed: a Python script pulled the header (keyword through the first ` :=`, `where` or `:= by`) of every theorem, def and structure from the worktree source and from the overlay and compared them. Of 94 old declarations, 0 are missing and 0 changed; 9 were added. I also confirmed that the worktree source still matches HEAD (diff is empty) and that `git status` is clean.",
+     "build": "Last scratch build was run 3 of 3: `Becoming.StridedLaxComposition` only, through `leanq` with `BECOMING_JOBS=1`.\n- `unclean`: [] (the PreludeOnly recompile is clean too).\n- `with_axioms`: {}.\n- 79 theorems, 103 declarations (before: 71 theorems, 94 declarations).\n- build_dir: /Users/ren/.cache/becoming-lean/scratch/becoming-18372e1fd1346228\n- log: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Domination/build-3.log\n- Run 1 (build-1.log): two unused-variable warnings (`fun x` in the iterMap comparisons in `CoarseLe.compose`), fixed by changing them to `fun _`.\n- Run 2 (build-2.log): clean, with every item including the optional pair2.\n- Run 3: clean, after the docstring edits.\n- Lean runs used: 4 of 30 (3 builds and 1 environment audit).\n- Load was checked before each run: 20 to 38, memory 63% free.\n- The full suite, the checker, lake, the places rerun and the verification registry were deliberately not run. They are deferred to the landing core run.",
+     "env_audit": "EnvAudit.lean imports `Becoming.StridedLaxComposition` and was run with the pinned v4.30.0-rc2 lean through leanq. LEAN_PATH pointed at the build_dir; its `StridedLaxComposition.olean` is timestamped 01:57, which is build 3.\n- Output: `CONSTANTS Becoming.StridedLaxComposition 142`.\n- No AXIOMS lines at all, not even `.injEq [propext]`.\n- Saved log: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Domination/envaudit.log\n- Audit file: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Domination/EnvAudit.lean",
+     "falsifiers_fired": "none.\n- (i) `tripleSim2_coarseLe` elaborated with the spec's direct `coarsenPath_coarseLe` member premise. The anonymous-constructor fallback was not needed.\n- (ii) `coarsened_closing_of_coarseLe` at δ = 0, Δ = 7, with `triple_absorb_seven`, gives `triple2_closing`, which matches the statements of `triple2_absorb` and `triple2_radius` by defeq (2 against 1 + 1, 2 - 1 against 1, `simX240x2` against `simX240.coarsenPath … 1`).\n- (iii) In the new body of `coarsened_closing_of_unit`, the coarsening's slack `(coarsenPath).ε` is accepted as `simC.ε` by defeq.\n- (iv) No existing statement changed bytes, and the moved `triple_absorb_seven` is verbatim.\n- (v) Both axiom reports are empty.\n- The optional item (9) also held: the `decide` in `triple_absorb_seven_drift_one` succeeded (6 + 1 ≤ 7), so the pair2 change is in.",
+     "deviations": "No deviation in any statement or name. Every new statement is as frozen in design C, binders included.\n\nChoices the spec left to the implementer:\n1. Two section headings were added. `/-! ## Domination by the coarsening formula -/` sits before `CoarseLe`. `/-! ## Absorption of the coarsened parts at the closing -/` sits before `natMax_add_le_of_add_le`, so the old absorption section does not run on under the new heading.\n2. The heading of the stride-1 subsection gained one sentence. It says that `triple_absorb_seven` now sits above, before `triple2_closing`, which calls it.\n3. Proof of `coarsened_closing_of_coarseLe`: it is the old body of `coarsened_closing_of_unit` with the le-steps the spec describes.\n   - `hstep` uses `drawMod_le` with `gain_mono`, and `excursion_le`.\n   - `aX'` uses `gain_mono` with `drawMod_le`.\n   - `aC'` uses `gain_le` into the old chain, which is restated over `IC := iterMap (fun r => simC.gain r (Δ + δ) + simC.ε) n Δ` in place of `C'`.\n   - The slack step is natMax εX εC' ≤ natMax εX εC, via `ε_le`.\n   - Only `CoreHelpers`, `Naturals.add_sub_of_le`, `iterMap_absorb_slack_of_step` and `iterMap_succ_apply` are used.\n4. Docstrings brought to the round:\n   - The module doc: the closing-data bullet, a new domination bullet, and the witness paragraph. \"whose absorption stays a `decide`\" was replaced with the statement that both closings at 7 are calls of the law on the one stride-1 evaluation `triple_absorb_seven`.\n   - `coarsened_closing_of_unit`: \"the case of `coarsened_closing_of_coarseLe` at the part's own coarsening\".\n   - `coarsened_closed_absorb_unit` and `part_coarsened_closed_absorb_unit`: \"not covered\" now applies only to the converse, coarse to unit. They name the forward direction for `composeListPathSim` (`coarsened_closing_of_coarseLe`, and `triple2_closing` through `tripleSim2_coarseLe`).\n   - `triple2_absorb`, `triple2_radius`, `pair2_absorb` and `pair2_radius`: each is now described as a half of `triple2_closing` or `pair2_closing`. The old numeric values are kept and marked \"not stated in Lean\".\n   - `three_part_stride_two_lax_kernel`: says the evaluation moved to `triple_absorb_seven`, shared with `three_part_stride_one_seven` and `three_part_close_coarsen_seven`, as the wording falsifier asks.\n   - `three_part_drift_one_lax_kernel`: brought into line with the pair2 change, which the spec's list did not name.\n   - `three_part_close_coarsen_seven`: says the closing of `tripleSim2` is a call of the same law on the same premise.\n   - Nothing claims strictness, that one route does better, or that certificates or kernels were compared.\n\nSize: about 300 added or changed lines (the diff counts 461 changed lines against the source). That is over the spec's \"about 200\", mostly from docstrings and the roughly 75-line proof of (5).",
+     "notes": "The whole frozen spec is built, including optional item (9), in spec order. The overlay is ready for lane Sealed, which runs next in the same StridedLaxComposition overlay chain. Its file is /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Domination/becoming/Becoming/StridedLaxComposition.lean.\n\nPoints for the reader and the landing:\n- (a) The evaluation that the 191 kernel at stride 2 rests on is now the single stride-1 `decide` in `triple_absorb_seven`. The drift-1 kernel rests on the new stride-1 `decide` in `triple_absorb_seven_drift_one`.\n- (b) Lean proves only ≤ for domination, plus the transfer of closing data from unit to coarse. That the two routes have equal moduli in the witness is outside Lean and is not claimed in any docstring.\n- (c) Still not built, per the spec: the peak bound, the converse (coarse to unit for dominated parts), and the substrate-side generalization.\n- Owed at landing, per the spec and not done here: the verification registry via the core run, the places rerun, KERNEL §2.3 with its zh stamp, and the CL3 VERDICT and NOTE lines (the domination item closes; the converse is added as open).\n\nChecks that ran: the focused scratch build of the one module (3 runs) and the environment audit (1 run). The full suite and the checker were deliberately deferred. Nothing was committed, and no file in the worktree or the main checkout was edited."
+    }
+   ],
+   "read": {
+    "lane": "Domination",
+    "verdict": "ready",
+    "findings": [
+     {
+      "severity": "minor",
+      "where": "tmp/cl4/Domination/becoming/Becoming/StridedLaxComposition.lean, part_coarsened_closed_absorb_unit docstring (around line 1700)",
+      "issue": "The docstring says that for `composeListPathSim` (`tripleSim2`) \"the forward direction, unit to coarse, is proved (`triple2_closing`, through `tripleSim2_coarseLe`)\". `triple2_closing` is only the instance at δ = 0, Δ = 7. For tripleSim2, the forward direction at any δ and Δ is `coarsened_closing_of_coarseLe` applied to `tripleSim2_coarseLe`. A reader could take the cited name to be the general statement.",
+      "fix": "Write \"(`coarsened_closing_of_coarseLe` with `tripleSim2_coarseLe`; at δ = 0, Δ = 7, `triple2_closing`)\"."
+     },
+     {
+      "severity": "minor",
+      "where": "Module docstring, 'Domination by the coarsening formula' bullet (line ~90)",
+      "issue": "\"at most those `OpenSubLaxSim.coarsenPath` gives that part at the same block length\": `CoarseLe` is stated for a `sim'` at any stride σ' against the formula at block length n + 1. It does not tie σ' to n + 1. Only `coarsened_closing_of_coarseLe` fixes σ' = (n+1)·k. The structure's own docstring says this correctly (\"with any ... stride\").",
+      "fix": "Write \"at block length `n + 1` (the stride of the dominated simulation is free in the relation; the closing law takes it at `(n + 1) k`)\" or similar."
+     },
+     {
+      "severity": "minor",
+      "where": "Becoming.lean (root), the StridedLaxComposition paragraph (line ~5659); outside the lane's file",
+      "issue": "The root module account does not name the lane's new law (`OpenSubPathSim.CoarseLe`, `coarsened_closing_of_coarseLe`, `tripleSim2_coarseLe`). It also still says \"the three-part closing by `composeListPathSim` is not covered\". In context that sentence is about the coarse-to-unit direction, so it is still true, but it no longer says that the forward direction is now covered. The spec's owed-at-landing list (registry, places, KERNEL §2.3, CL3 VERDICT/NOTE) does not name the root account.",
+      "fix": "At landing, add one clause to the root account naming the domination law and its forward direction, and make the \"not covered\" parenthesis say it applies to the converse only. Or record that this is deliberately left for the landing."
+     },
+     {
+      "severity": "minor",
+      "where": "coarsened_closing_of_coarseLe docstring; OpenSubLaxSim.coarsenPath_coarseLe / composeListPathSim_coarseLe docstrings",
+      "issue": "Style only. \"ANY open path simulation\" uses capitals for emphasis. \"meets the formula with equality\" says more than the Lean statement, which proves ≤ only. The equality is honest, since the proof is `Nat.le_refl` and the fields are defeq, and coarsenPath_coarseLe's docstring says \"by definition\". Still, no Lean statement asserts equality.",
+      "fix": "Lower-case \"any\". Optionally say \"meets the formula field by field by definition (proved as ≤ by reflexivity)\"."
+     },
+     {
+      "severity": "minor",
+      "where": "Size",
+      "issue": "About 300 added or changed lines (diff 461 lines) against the spec's \"about 200\". The implementer reported this; most of it is docstrings and the roughly 75-line proof of (5).",
+      "fix": "None required; noted for the landing."
+     }
+    ],
+    "summary": "Verdict: ready. I found no blocking or telling findings; the five findings above are all minor.\n\nEvidence I checked (I ran no Lean, as instructed):\n(3) Build and audit. tmp/cl4/Domination/build-3.log shows \"unclean\": [] and the Becoming.StridedLaxComposition audit has \"with_axioms\": {} (79 theorems, 103 declarations); the PreludeOnly recompile also ran. The build_dir copy of the source is byte-identical (cmp) to the overlay file. The overlay was last modified at 01:57:06, before the build-3 olean (01:57:34). envaudit.log, written after that, reads only \"CONSTANTS Becoming.StridedLaxComposition 142\" with no AXIOMS lines; that is plausible, since CoarseLe is a Prop structure and generates no injEq. A grep for sorry, axiom, native_decide, simp and omega found nothing but the module sentence \"All declarations have empty axiom reports\". The only decides are the spec's small closed terms: the two absorption tables, and `(121+240)/3 ≤ 121` copied from partPathSim.\n\n(2) Existing statements. My own script compared the headers of the declarations in the worktree source and the overlay: of 94 old declarations, none is missing and none has a changed header; 9 were added. Exactly five bodies changed: coarsened_closing_of_unit, triple2_absorb, triple2_radius, pair2_absorb and pair2_radius, which are the ones the spec allows. Each is a real call: coarsened_closing_of_unit is one call of coarsened_closing_of_coarseLe on `simC.coarsenPath_coarseLe`, and the other four are `triple2_closing.1` / `.2` and `pair2_closing.1` / `.2`. triple_absorb_seven moved with its statement and proof verbatim and now sits before triple2_closing and three_part_stride_two_lax_kernel. triple2_absorb_fails_six and uniform_drift_absorb_fails are still `decide`.\n\n(1) New statements. All of them match the frozen spec, binders included: CoarseLe's four fields; coarsenPath_coarseLe; CoarseLe.compose; composeListPathSim_coarseLe with the `i = head ∨ i ∈ tail` premise; coarsened_closing_of_coarseLe with simC' at stride `fun k => (n + 1) * k` and the conclusion's slack `natMax simX.ε simC'.ε`; tripleSim2_coarseLe; triple2_closing at `(2 - 1)`; and the optional item (9), triple_absorb_seven_drift_one with pair2_closing. Placement follows the spec. The closing reads exactly the fields CoarseLe bounds (gain, ε, β + η, drawMod; PolyComposition.lean:2602 and 2655), so the relation is the right one. The proof of (5) follows the frozen recipe: drawMod_le with gain_mono, excursion_le for hstep, gain_le into the iterated chain, and ε_le for the slack. I checked the numbers in the drift-one docstring against partSim and simX240 (OpenLaxComposition.lean:592 and 706): draw moduli 3, 1, 1 at 8; (7+5+1)/2 = 6; (7+8+2)/3 = 5.\n\n(5) Vacuity. Nothing is vacuous. triple2_closing and pair2_closing instantiate (5) on a real witness. tripleSim2_coarseLe elaborated with the direct coarsenPath_coarseLe member premise, which confirms that partsPathSim is the per-part coarsenPath (partPathSim, line 1686).\n\n(4) Wording falsifiers. All are respected. The 191 kernel's docstring and the module doc say that the evaluation moved to triple_absorb_seven, shared with three_part_stride_one_seven and three_part_close_coarsen_seven (it is used at lines 2223 and 2385). Nothing claims strictness, that the parts-first route does better, or that certificates or kernels were compared; the module doc says \"These compare moduli and closing data, not certificates\". The \"not covered\" wording in coarsened_closed_absorb_unit and part_coarsened_closed_absorb_unit is now limited to the converse, coarse to unit. The old numeric values are kept and marked \"not stated in Lean\".\n\nThe minor points: part_coarsened_closed_absorb_unit cites the δ = 0, Δ = 7 instance (triple2_closing) where the general forward direction is coarsened_closing_of_coarseLe with tripleSim2_coarseLe; the module bullet's \"at the same block length\", where CoarseLe leaves the stride free; the root Becoming.lean account, which does not mention the new law and should be brought along at landing; \"ANY\" in capitals and \"with equality\" where the Lean states ≤; and the size, about 300 lines against about 200, which the implementer reported.\n\nFiles read: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Domination/becoming/Becoming/StridedLaxComposition.lean, /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Domination/build-3.log, /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Domination/envaudit.log and /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Domination/EnvAudit.lean."
+   }
+  },
+  "Menu": {
+   "reports": [
+    {
+     "lane": "Menu (E: LaxCausalAbs.restrict and ModeMenuWitness, in Becoming/FamilyLaxViability.lean)",
+     "status": "done",
+     "overlay_files": [
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Menu/becoming/Becoming/FamilyLaxViability.lean"
+     ],
+     "declarations_added": [
+      "Becoming.LaxCausalAbs.restrict (def, section Aligned, after scheduled_kernel)",
+      "Becoming.ModeMenuWitness.Mode (inductive: drop | recover | leak)",
+      "Becoming.ModeMenuWitness.g",
+      "Becoming.ModeMenuWitness.dir",
+      "Becoming.ModeMenuWitness.nextM",
+      "Becoming.ModeMenuWitness.Cfine",
+      "Becoming.ModeMenuWitness.Cmac",
+      "Becoming.ModeMenuWitness.menu",
+      "Becoming.ModeMenuWitness.guardS",
+      "Becoming.ModeMenuWitness.guardQ",
+      "Becoming.ModeMenuWitness.K",
+      "Becoming.ModeMenuWitness.memberK",
+      "Becoming.ModeMenuWitness.κL",
+      "Becoming.ModeMenuWitness.g_lo (helper)",
+      "Becoming.ModeMenuWitness.g_hi (helper)",
+      "Becoming.ModeMenuWitness.step_of_eq (helper)",
+      "Becoming.ModeMenuWitness.step_id (helper)",
+      "Becoming.ModeMenuWitness.step_pred (helper)",
+      "Becoming.ModeMenuWitness.g_step_39 (helper, decide on the closed table at 39)",
+      "Becoming.ModeMenuWitness.g_step",
+      "Becoming.ModeMenuWitness.g_shift",
+      "Becoming.ModeMenuWitness.g_mono (helper)",
+      "Becoming.ModeMenuWitness.g_bound",
+      "Becoming.ModeMenuWitness.le_block",
+      "Becoming.ModeMenuWitness.nextM_even",
+      "Becoming.ModeMenuWitness.nextM_block",
+      "Becoming.ModeMenuWitness.lcM",
+      "Becoming.ModeMenuWitness.K_within (helper)",
+      "Becoming.ModeMenuWitness.drop_closed (helper)",
+      "Becoming.ModeMenuWitness.recover_closed (helper)",
+      "Becoming.ModeMenuWitness.menu_cert",
+      "Becoming.ModeMenuWitness.member_cert",
+      "Becoming.ModeMenuWitness.floor",
+      "Becoming.ModeMenuWitness.menu_on_grid_kept",
+      "Becoming.ModeMenuWitness.members_not_menu"
+     ],
+     "old_made_calls": "No existing declaration was changed to call the new ones. This follows the spec: sampled_kernel's body stays as it is, and CausalAbstraction is not touched. The new declarations call existing ones. menu_on_grid_kept is the frozen single call `(lcM.restrict menu false).sampled_kernel menu_cert 0 (Nat.le_refl 0) (fun q u gq hd => floor q u.1 gq hd) (s₀ := s₀) rfl (Or.inr rfl) starts h0 π' κ j₀`; the only addition is the named argument `(s₀ := s₀)`, as on_grid_not_off_grid does. members_not_menu (i) calls lax_kernel_of_certificate on lcM.toLaxSim i with member_cert. menu_cert calls Viability.certificate_pooled_iff. lcM reuses SwitchedDrainWitness.sim's strict and the SwitchedDrainWitness helpers (next_even, next_odd, cond_twice, step_drop, stride_two, odd_two_mul, odd_succ_of_even, and the private pair_of_length, lt_two, trace_end). How I checked that existing statements are unchanged: I ran diff of the overlay against the worktree's Becoming/FamilyLaxViability.lean. Every removed or changed ('<') line is a module-docstring line: the sentence 'No lax causal abstraction whose macros depend on the intervention ... (`lcW`'s macro is the same under every intervention).' was replaced by the restrict bullet; one 'Read together' line was rewrapped to add one clause; the date stamp '30 November 2026' became '1 December 2026'. Every other hunk is an addition, at lines 1177 (restrict) and 1266 onward (ModeMenuWitness). No declaration statement or body changed.",
+     "build": "Last scratch build: module Becoming.FamilyLaxViability. unclean: []. with_axioms: {}. The audit reports 95 theorems and 144 declarations; its generated #print axioms file covers the new names (restrict, g_step, lcM, menu_cert, menu_on_grid_kept, members_not_menu and the others). build_dir: /Users/ren/.cache/becoming-lean/scratch/becoming-5ad58493f4fdbbec. 79 modules in the closure, 156 steps reused; FamilyLaxViability compiled in about 3 s, and its PreludeOnly step also passed. Logs: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Menu/build-1.log (first build, already clean) and /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Menu/build-2.log (final, after docstring-only edits). Lean runs used: 4 of 30 (2 scratch builds, 2 environment audits), all through leanq. uptime and memory_pressure were checked before each heavy run (load 35 to 38, memory 37 to 40% free). Only the focused compile of FamilyLaxViability ran. StrideTube (its importer) is compiled at the join, per the spec. The full suite, the checker and lake were deliberately not run and are deferred to the end of the phase.",
+     "env_audit": "The audit file is /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Menu/EnvAudit.lean, run against the final build_dir. It printed no AXIOMS lines at all, not even the admitted .injEq [propext] kind: none of the 287 generated or declared constants in the module has a non-empty axiom report, including Mode's generated constants, g.match_*, lcM's fields and the structural recursion of g_shift. It printed one line: 'CONSTANTS Becoming.FamilyLaxViability 287'. Saved log: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Menu/envaudit.log.",
+     "falsifiers_fired": "None fired. g_step holds at every y: it is proved by cases y < 39, y = 39 (decide on the closed table) and y ≥ 40, and lcM.sim_block closes at α r = 2 r through g_bound. menu_cert is proved; the computed values are drop 39 = 39, drop 40 = 39, recover 39 = 40 and recover 40 = 40. The κL course on σ₂ reaches 37 at clock 5 by the explicit states (1,drop,(39,1)), (2,leak,(39,2)), (3,leak,(38,3)), (4,leak,(38,4)), (5,leak,(37,5)); each step is ⟨⟨trivial, rfl⟩, rfl, rfl⟩. Every mode alone keeps 38 ≤ x from (40,0), via member_cert and lax_kernel_of_certificate. `restrict` lets sampled_kernel elaborate against menu_cert: menu_cert is stated as `Viability.Certificate (pooledLaw (fun j => Cmac.proc (menu j))) guardQ K` and is accepted by defeq; no unfolded restatement was needed. The axiom reports are empty. Wording falsifiers: none of the forbidden tellings is used. The docstrings say that per-intervention certificates give neither aligned_kernel's premise nor its conclusion. They say the failure is in the macro closed loop (40 →drop 39 →leak 38), not in the stride or the slack, marked as argued, and they name CrossingContexts.pooled_crosses and SwitchedDrainWitness.pooled_leaves as near relatives. They say no converse of aligned_kernel is proved. They make no claim of reach on the slice σ' = σ, π' = π, i₀ = κ (π s₀), no claim about off-grid schedules with long blocks, and no 'load-bearing' claim.",
+     "deviations": "Statements: none changed relative to the frozen spec. restrict, menu_cert, member_cert, floor, menu_on_grid_kept and members_not_menu are stated exactly as frozen. member_cert takes (i : Mode) and does case analysis by match. g_step, g_shift, g_bound, le_block, nextM_even and nextM_block have the design's signatures. Additions beyond the named lemmas: small helpers in ModeMenuWitness (g_lo, g_hi, step_of_eq, step_id, step_pred, g_step_39, g_mono, K_within, drop_closed, recover_closed), so the threshold arithmetic avoids simp and omega. g_step_39 uses `decide` only on the closed table at 39. g_bound follows the attack's route: g_mono via le_dest, g_shift, Nat.add_le_add, Nat.mul_le_mul_left, then Naturals.sub_le_of_le_add. Core Nat.sub_le_sub_left is not used, and Naturals.sub_antitone turned out not to be needed. menu_on_grid_kept adds the named argument (s₀ := s₀) to the frozen call. Not built: the optional every_clock_leaves and the optional LaxCausalAbs.menu_sampled_kernel; the witness call is readable without it. The added declarations come to about 325 lines, against the spec's budget of 230 to 280, mostly docstrings and the small helpers. Module docstring: the date stamp was changed to 1 December 2026, and the 'Read together' paragraph gained one clause pointing to menu_on_grid_kept and members_not_menu.",
+     "notes": "Overlay file: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Menu/becoming/Becoming/FamilyLaxViability.lean. Nothing was written in the worktree or the main checkout, and nothing was committed. Owed at landing (not this lane): the KERNEL §2.3 clause and its zh edition, the lax-multi-scale-viability record, the CL4 NOTE (kept-open 6 answered), the places rerun, and the join compile of StrideTube after this file. Still open, as the verdict lists: necessity of a pooled certificate (no converse proved), off-grid schedules with long blocks on ModeMenuWitness, and the argued sentence that a member certificate is a pooled one when the macro is constant in the intervention."
+    },
+    {
+     "lane": "Menu (E: LaxCausalAbs.restrict and ModeMenuWitness, in Becoming/FamilyLaxViability.lean), fix pass",
+     "status": "done",
+     "overlay_files": [
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Menu/becoming/Becoming/FamilyLaxViability.lean"
+     ],
+     "declarations_added": [
+      "Becoming.LaxCausalAbs.restrict (def, section Aligned, after scheduled_kernel)",
+      "Becoming.ModeMenuWitness.Mode (inductive: drop | recover | leak)",
+      "Becoming.ModeMenuWitness.g",
+      "Becoming.ModeMenuWitness.dir",
+      "Becoming.ModeMenuWitness.nextM",
+      "Becoming.ModeMenuWitness.Cfine",
+      "Becoming.ModeMenuWitness.Cmac",
+      "Becoming.ModeMenuWitness.menu",
+      "Becoming.ModeMenuWitness.guardS",
+      "Becoming.ModeMenuWitness.guardQ",
+      "Becoming.ModeMenuWitness.K",
+      "Becoming.ModeMenuWitness.memberK",
+      "Becoming.ModeMenuWitness.κL",
+      "Becoming.ModeMenuWitness.g_lo (helper)",
+      "Becoming.ModeMenuWitness.g_hi (helper)",
+      "Becoming.ModeMenuWitness.step_of_eq (helper)",
+      "Becoming.ModeMenuWitness.step_id (helper)",
+      "Becoming.ModeMenuWitness.step_pred (helper)",
+      "Becoming.ModeMenuWitness.g_step_39 (helper, decide on the closed table at 39)",
+      "Becoming.ModeMenuWitness.g_step",
+      "Becoming.ModeMenuWitness.g_shift",
+      "Becoming.ModeMenuWitness.g_mono (helper)",
+      "Becoming.ModeMenuWitness.g_bound",
+      "Becoming.ModeMenuWitness.le_block",
+      "Becoming.ModeMenuWitness.nextM_even",
+      "Becoming.ModeMenuWitness.nextM_block",
+      "Becoming.ModeMenuWitness.lcM",
+      "Becoming.ModeMenuWitness.K_within (helper)",
+      "Becoming.ModeMenuWitness.drop_closed (helper)",
+      "Becoming.ModeMenuWitness.recover_closed (helper)",
+      "Becoming.ModeMenuWitness.menu_cert",
+      "Becoming.ModeMenuWitness.member_cert",
+      "Becoming.ModeMenuWitness.floor",
+      "Becoming.ModeMenuWitness.menu_on_grid_kept",
+      "Becoming.ModeMenuWitness.members_not_menu"
+     ],
+     "old_made_calls": "As in the implementation pass, no existing declaration was changed to call the new ones. The spec asks for this: sampled_kernel's body stays as it is, and CausalAbstraction is not touched. The new declarations call existing ones. menu_on_grid_kept is the frozen single call `(lcM.restrict menu false).sampled_kernel menu_cert 0 (Nat.le_refl 0) (fun q u gq hd => floor q u.1 gq hd) (s₀ := s₀) rfl (Or.inr rfl) starts h0 π' κ j₀`. members_not_menu (i) calls lax_kernel_of_certificate on lcM.toLaxSim i. menu_cert calls Viability.certificate_pooled_iff. This fix pass changed docstrings only; no Lean statement or proof term changed.\n\nHow I checked: I ran `diff` of the worktree's Becoming/FamilyLaxViability.lean against the overlay and took every '<' line, meaning every line removed or changed. All of them are module-docstring lines:\n- the stale sentence 'No lax causal abstraction whose macros depend on the intervention ... is exhibited here (`lcW`'s macro is the same ...)', together with its rewrapped neighbour;\n- the 'Read together' line ending at on_grid_not_off_grid, and the 'Not covered' line after it, both rewrapped;\n- the date stamp '30 November 2026'.\n\nEvery other hunk is an addition. The signatures file is regenerated by the scratch build, and the build reports the same 95 theorems and 144 declarations as before the fix.",
+     "build": "Last scratch build: module Becoming.FamilyLaxViability.\n- Result: unclean is []. Audits for Becoming.FamilyLaxViability: theorems 95, declarations 144, with_axioms {}.\n- build_dir: /Users/ren/.cache/becoming-lean/scratch/becoming-5ad58493f4fdbbec.\n- Scope: 79 modules in the closure, 156 steps reused. Steps that ran: FamilyLaxViability (2.2 s), its AxiomAudit, its Signatures and its PreludeOnly.\n- Log: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Menu/build-3.log. Earlier logs: build-1.log and build-2.log in the same folder.\n- Lean runs for the lane: 6 of 30. The implementation pass used 4; this fix pass used 1 scratch build and 1 environment audit, both through leanq.\n- Load before the build: load 28, memory 61% free.\n- Only the focused compile ran. The full suite, the checker and lake were deliberately not run; they are deferred to the end of the phase. StrideTube, which imports this file, is compiled at the join.",
+     "env_audit": "EnvAudit.lean imports Becoming.FamilyLaxViability. I reran it against the final build_dir and saved the output to /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Menu/envaudit.log.\n\nThe output has no AXIOMS lines, not even the admitted '.injEq [propext]' kind. Its only line is 'CONSTANTS Becoming.FamilyLaxViability 287'.",
+     "falsifiers_fired": "None fired. The Lean is unchanged from the implementation pass, which the reader found sound and matching the spec:\n- g_step holds at every y.\n- menu_cert is proved; its cycle is 40 →drop 39 →recover 40.\n- Every mode alone keeps 38 ≤ x via member_cert.\n- The pooled macro of all three modes has no certificate containing 40 (40 →drop 39 →leak 38).\n- The κL course on σ₂ reaches 37 at clock 5.\n- All axiom reports are empty.\n\nThe wording falsifiers are now respected in the module docstring as well. Per-intervention certificates are said to 'need not' keep an on-grid controller, and only 'on this family', no longer 'do not' as a general law. The tellings of restrict and of sampled_kernel's use now name the sample-and-hold controller and the remaining premises.",
+     "deviations": "Statements: none changed against the frozen spec. These carry over from the implementation pass:\n- the named argument `(s₀ := s₀)` in menu_on_grid_kept's frozen call;\n- the small helper lemmas;\n- the optional every_clock_leaves and LaxCausalAbs.menu_sampled_kernel, which were not built;\n- the length, about 330 added lines against a budget of 230 to 280, mostly docstrings and helpers.\n\nThis fix pass applied all four reader findings and disagreed with none:\n\n(1) Telling, the 'Read together' paragraph. It now says: 'Where the macros depend on the intervention, a certificate common to a menu keeps the sample-and-hold controllers on the grid that are confined to it, while certificates of each intervention alone need not keep an on-grid controller over all of them (on this family: `ModeMenuWitness.menu_on_grid_kept`, `ModeMenuWitness.members_not_menu`).'\n\n(2) Telling, the restrict bullet in the module docstring. It now lists sampled_kernel's other premises: the radius `α Δ + ε ≤ Δ`, the margin, a start in the epoch at `σ 0` whose reading is in the certificate, and a schedule `σ'` whose block starts are starts of `σ` with `σ' 0 = σ 0`. It says the controller is sample-and-hold, and adds that scheduled_kernel applies to the restriction the same way. I made the same scoping in restrict's own docstring, which had the same compressed telling.\n\n(3) Minor, menu_on_grid_kept's heading. It is now 'On a menu with a common certificate, every on-grid sample-and-hold controller on the menu is kept'.\n\n(4) Minor, the ModeMenuWitness bullet and the members_not_menu docstring. 'here' and 'on this instance' are added to the 'give neither the premise of aligned_kernel nor its conclusion' sentences.",
+     "notes": "The overlay file is /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Menu/becoming/Becoming/FamilyLaxViability.lean. Nothing was written in the worktree or the main checkout, and nothing was committed.\n\nOwed at landing, not by this lane:\n- the KERNEL §2.3 clause and its zh edition;\n- the lax-multi-scale-viability record;\n- the CL4 NOTE (kept-open 6 answered);\n- the places rerun;\n- the join compile of StrideTube.\n\nStill open, as the verdict lists:\n- whether a pooled certificate is necessary; no converse is proved;\n- off-grid schedules with long blocks on ModeMenuWitness;\n- the argued sentence that a member certificate is a pooled one when the macro is the same under every intervention."
+    }
+   ],
+   "read": {
+    "lane": "Menu (E: LaxCausalAbs.restrict and ModeMenuWitness, Becoming/FamilyLaxViability.lean)",
+    "verdict": "fix",
+    "findings": [
+     {
+      "severity": "telling",
+      "where": "FamilyLaxViability.lean module docstring, 'Read together' paragraph (overlay lines 123-126)",
+      "issue": "The sentence reads 'Where the macros depend on the intervention, a certificate common to a menu keeps the controllers confined to it, while certificates of each intervention alone do not keep an on-grid controller over all of them (`ModeMenuWitness.menu_on_grid_kept`, `ModeMenuWitness.members_not_menu`).' This is a general claim, but the Lean proves it for one instance only, and as a general claim it is false. With lcW the member certificate {40} is also the pooled one (pooled_kcert), and macros that differ can still share a member certificate. The spec's wording falsifier allows only 'per-intervention certificates give neither aligned_kernel's premise nor its conclusion'. The rest of this paragraph keeps the qualifier: '…on this family off-grid sampling can leave the guard'.",
+      "fix": "Rewrite as: 'Where the macros depend on the intervention, a certificate common to a menu keeps the sample-and-hold controllers on the grid that are confined to it, while certificates of each intervention alone need not keep an on-grid controller over all of them (on this family: `ModeMenuWitness.menu_on_grid_kept`, `ModeMenuWitness.members_not_menu`).'"
+     },
+     {
+      "severity": "telling",
+      "where": "FamilyLaxViability.lean module docstring, restrict bullet (overlay lines 65-69)",
+      "issue": "The bullet ends: 'a controller confined to the menu is kept by `sampled_kernel` of the restriction and one certificate of the menu's pooled macro.' sampled_kernel covers only sample-and-hold controllers (sampledFeedbackProcess). It also needs the radius `lc.α Δ + lc.ε ≤ Δ`, the margin, the start in the epoch with `K (π s₀)`, and a schedule σ' whose block starts are starts of σ with σ' 0 = σ 0. The bullet says 'a controller' and drops these premises, so it claims more than the Lean proves.",
+      "fix": "Rewrite as: '…with the other premises of `sampled_kernel` (radius, margin, start, a schedule whose block starts are starts of `σ` with `σ' 0 = σ 0`), a sample-and-hold controller confined to the menu is kept by `sampled_kernel` of the restriction and one certificate of the menu's pooled macro.' Optionally add that `scheduled_kernel` applies to the restriction the same way."
+     },
+     {
+      "severity": "minor",
+      "where": "ModeMenuWitness.menu_on_grid_kept docstring heading",
+      "issue": "The heading '**On a menu with a common certificate, every block-aligned controller is kept**' is broader than the theorem. The theorem covers sample-and-hold controllers on schedules whose block starts are starts of σ₂, with first sample 0. It does not cover open-loop schedules or controllers that carry their own state. The body of the docstring states the scope correctly. A name should be at what it states.",
+      "fix": "Change the heading to '**On a menu with a common certificate, every on-grid sample-and-hold controller on the menu is kept**'."
+     },
+     {
+      "severity": "minor",
+      "where": "Module bullet for ModeMenuWitness (line 106) and the members_not_menu docstring",
+      "issue": "The text says 'certificates of each intervention give neither the premise of `aligned_kernel` nor its conclusion'. The spec allows this wording, but in a bullet it can be read as a general law. It is shown on this instance.",
+      "fix": "Add 'here' or '(on this instance)': 'certificates of each intervention here give neither …'."
+     }
+    ],
+    "summary": "I read the code only and ran no Lean. My evidence is the implementer's build-2.log and envaudit.log, the overlay and its diff against the worktree file.\n\n(1) Statements. These match the frozen spec exactly, apart from line breaks: restrict, menu_cert, member_cert, floor, menu_on_grid_kept and members_not_menu. The lemmas g_step, g_shift, g_bound, le_block, nextM_even and nextM_block match the design's signatures; g_step uses binders `(i : Mode) (y : Nat)` where the design has `∀ (i : Mode) (y : Nat)`, which is the same statement. menu_on_grid_kept is the frozen single call `(lcM.restrict menu false).sampled_kernel menu_cert 0 (Nat.le_refl 0) (fun q u gq hd => floor q u.1 gq hd) (s₀ := s₀) rfl (Or.inr rfl) starts h0 π' κ j₀`. The only addition is the named argument `(s₀ := s₀)`, the same as on_grid_not_off_grid, and the implementer reported it. menu_cert type-checks against the restricted pooled law by defeq. members_not_menu calls lax_kernel_of_certificate on `lcM.toLaxSim i`. Its part (ii) chains `cert.closed` along 40 →drop 39 →leak 38 to `Nat.lt_irrefl 38`. Its part (iii) gives the explicit course (1,drop,(39,1)), (2,leak,(39,2)), (3,leak,(38,3)), (4,leak,(38,4)), (5,leak,(37,5)). I checked this course against nextM and SwitchedDrainWitness.next by hand, and it agrees with the spec's hand values. The optional every_clock_leaves and menu_sampled_kernel were not built, so no 'load-bearing' wording is allowed, and none is used.\n\n(2) Existing declarations. The diff against the worktree's Becoming/FamilyLaxViability.lean removes or changes only module-docstring lines: the replaced sentence 'No lax causal abstraction whose macros depend on the intervention … is exhibited here', one clause in 'Read together', and the date. Everything else is added after scheduled_kernel (restrict) and after `end SwitchedDrainWitness` (ModeMenuWitness). The spec asks for no new calls inside existing declarations, and no existing statement or body changed.\n\n(3) Forbidden tactics and evidence. A grep finds no sorry, axiom, native_decide, simp or omega. The new `decide` appears only in g_step_39, on the closed table at 39. build-2.log is newer (02:00:14) than the overlay's last edit (01:59:55), and the scratch copy of the file is byte-identical to the overlay (cmp). The log shows \"unclean\": [] and \"Becoming.FamilyLaxViability\": {\"theorems\": 95, \"declarations\": 144, \"with_axioms\": {}}. The generated #print axioms file lists restrict, lcM, menu_cert, menu_on_grid_kept and members_not_menu. envaudit.log contains only 'CONSTANTS Becoming.FamilyLaxViability 287', with no AXIOMS lines.\n\n(4) Docstrings. The spec's wording falsifiers are respected. Nothing says the pooled certificate is necessary or is the right premise. The failure is placed in the macro closed loop, 'not in the stride or the slack (argued)', with near relatives CrossingContexts.pooled_crosses (which exists in ContextArrivalTraces) and SwitchedDrainWitness.pooled_leaves. The docstrings say 'No converse of aligned_kernel is proved here'. They make no slice-reach claim, no off-grid drain claim and no load-bearing claim. The stale sentence was removed, and the file holds no other sentence the change made false. Two module-docstring sentences generalise past the Lean, and both are telling findings. The 'Read together' line says per-intervention certificates 'do not keep' an on-grid controller, which is false as a general law (lcW is a counterexample). The restrict bullet says 'a controller … is kept' without sampled_kernel's premises and without saying sample-and-hold. menu_on_grid_kept's heading is slightly too broad (minor).\n\n(5) Vacuity. Nothing is vacuous. σ₂ meets menu_on_grid_kept's premises. The start is in the epoch at σ₂ 0 and K(40) holds. Part (ii) is a real negation, set against member certificates that do exist.\n\nVerdict: fix. The Lean is sound and matches the spec; only the two docstring sentences need one-line edits."
+   }
+  },
+  "Restart": {
+   "reports": [
+    {
+     "lane": "Restart",
+     "status": "done",
+     "overlay_files": [
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/becoming/Becoming/StrideTube.lean",
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/EnvAudit.lean",
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/envaudit.log",
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/build-1.log",
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/build-2.log",
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/build-3.log"
+     ],
+     "declarations_added": [
+      "LaxSim.restart_tube (1)",
+      "LaxSim.UnitCertifiesAt.restart_margin (2)",
+      "CrossRestart (5)",
+      "traces_of_live (6, public)",
+      "LaxSim.crossRestart (7)",
+      "LaxSim.UnitCertifiesAt.orbitMargin (8)",
+      "single_step (private helper: a one-letter course is one step)",
+      "restartSim (9)",
+      "restartSim_certifiesAt (9)",
+      "unitCertifiesAt_iff_crossRestart (10)",
+      "LaxSim.floorSim (11)",
+      "LaxSim.floor_unitCertifies (11)",
+      "LaxSim.restart_relational (optional b: relational restart law via LaxSim.advance_blocks at sigma = id)",
+      "PhaseWitness.kick",
+      "PhaseWitness.nextPh",
+      "PhaseWitness.next",
+      "PhaseWitness.P",
+      "PhaseWitness.cyc",
+      "PhaseWitness.rootQ",
+      "PhaseWitness.stepR",
+      "PhaseWitness.Kg",
+      "PhaseWitness.cyc_trace",
+      "PhaseWitness.cyc_cases",
+      "PhaseWitness.cyc_floor",
+      "PhaseWitness.grid_two (helper)",
+      "PhaseWitness.cyc_grid",
+      "PhaseWitness.grid_step_values (helper)",
+      "PhaseWitness.grid_step",
+      "PhaseWitness.excursion_values (helper)",
+      "PhaseWitness.grid_excursion",
+      "PhaseWitness.kgcert",
+      "PhaseWitness.kept",
+      "PhaseWitness.gridSim",
+      "PhaseWitness.grid_certifies",
+      "PhaseWitness.root_unit_never_closes",
+      "PhaseWitness.root_relational_never_closes (optional b: every R1 whose length-2 traces from 40 all end at 41)",
+      "PhaseWitness.cyc_reach (helper for optional a)",
+      "PhaseWitness.le_of_sub_le_zero (private)",
+      "PhaseWitness.le_of_sub_le_one (private)",
+      "PhaseWitness.root_iter_never_closes (optional a)",
+      "PhaseWitness.stride_needed_for_macro"
+     ],
+     "old_made_calls": "LaxSim.UnitCertifiesAt.restart_defect: body is now one call of LaxSim.restart_tube at the course [a] (.cons step (.nil s')); SwitchedDrainWitness.swap_unit_never_closes: body is now one call of LaxSim.UnitCertifiesAt.restart_margin at w := [()], s := (39,1), v := [()], s' := (40,2), u := (38,0), closed by Nat.lt_irrefl 38 (near by `decide` on the closed numeric term). stride_needed_for_swap_step untouched. New uses of existing laws: unit_chain, epoch_trace, epoch_proj, slack_eq_iterMap, slack_le_of_absorb (restart_tube, crossRestart, orbitMargin), advance_blocks (restart_relational), iterCertifies_iff_tube (root_iter_never_closes), SwitchedDrainWitness.floor/stride_two/sub_pred_le (PhaseWitness). How checked: `diff` of the worktree's Becoming/StrideTube.lean against the overlay, listing every removed line (`grep '^<'`): the only removed lines are the two old docstrings and the two old bodies (restart_defect and swap_unit_never_closes). No statement line of an existing declaration changed, so both statements are byte-identical. FamilyLaxViability was not overlaid; the build compiled against the worktree's unchanged copy. The scratch build's signature step (BecomingStrideTubeSignatures) passed.",
+     "build": "Last scratch build: build-3.log. Module Becoming.StrideTube, 81 modules in the closure, 160 steps reused, ran [Becoming.StrideTube, BecomingStrideTubeAxiomAudit, BecomingStrideTubeSignatures, Becoming.StrideTube.PreludeOnly]. unclean: [], with_axioms: {}, theorems 46, declarations 64. build_dir /Users/ren/.cache/becoming-lean/scratch/becoming-4ca89ea1f2691309. Lean runs used: 5 of 30 (3 builds, all clean, plus 2 environment-audit runs). Builds 1 and 2 were also clean; build 3 came after docstring-only edits. uptime was checked before each run; load averages were 12 to 43, memory free 53 to 61%. Only this module was compiled. As instructed, I did not run the full suite, the gate, lake or the checker; the full suite is deferred.",
+     "env_audit": "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/envaudit.log comes from EnvAudit.lean exactly as specified, run against build_dir /Users/ren/.cache/becoming-lean/scratch/becoming-4ca89ea1f2691309. Output: `CONSTANTS Becoming.StrideTube 156`, with no AXIOMS lines at all, not even `.injEq [propext]`. An earlier run of the same file also had `#print axioms` for PhaseWitness.root_iter_never_closes and unitCertifiesAt_iff_crossRestart, and both reported \"does not depend on any axioms\". The saved log is from the exact spec file, without those lines.",
+     "falsifiers_fired": "None. (i) root_unit_never_closes is proved with only the start-agreement premise `root : iterMap stepQ 2 (π₀ s₀) = stepR (π₀ s₀)` and det₁, as one call of restart_margin at w := [(),(),()], s := (40,3), v := [(),()], s' := (39,1), u := (38,0). (ii) grid_certifies is proved: stride two onto detProcess stepR, Δ = 0, η = 1, K = {40, 41}. (iii) restart_tube uses only epoch₀ and absorption (no certificate, no margin). (iv) crossRestart and orbitMargin need only `live` (plus det and epoch₀ / the closing), and `live` is a visible premise of both and of the iff. (v) Every axiom report is empty. (vi) Neither body-only reroute changed a statement byte (checked by diff).",
+     "deviations": "1) Optional parts: both (a) PhaseWitness.root_iter_never_closes and (b) LaxSim.restart_relational with PhaseWitness.root_relational_never_closes were built. (b)'s premise reads `root : ∀ (wR : List B₁) (c : Nat), wR.length = 2 → Trace R₁ (π₀ s₀) wR c → c = stepR (π₀ s₀)`. The spec does not place the optional parts: restart_relational is at the end of section Restart; root_relational_never_closes, cyc_reach and root_iter_never_closes are in PhaseWitness between root_unit_never_closes and stride_needed_for_macro. 2) Helpers beyond the spec: private single_step (a local single-letter helper, as the notes ask), and in PhaseWitness grid_two, grid_step_values, excursion_values, cyc_reach, plus private le_of_sub_le_zero and le_of_sub_le_one. 3) grid_excursion is written `(k : Nat) : ∀ i, i < 2 → ...`. This is the same Pi type as the design's `(k i : Nat) (hi : i < 2)`. 4) Docstrings: the docstrings of restart_defect and swap_unit_never_closes now name their new routes; their statements are unchanged. The module docstring was also updated. The spec lists that update as a telling owed with the landing, but leaving \"an iff there stays open\" in the same file would have been false. It now adds the restart tube; the iff, scoped 'at unit stride, onto a deterministic step, every reached state live'; the floor macro; and the phase witness, told as relative to the held coarse macro value at the start. It says the phase witness does not separate the restart route from orbit tracking and that the swap witness does. CrossRestart is told as a one-step invariance of the Δ-ball over cross pairs (same-time pairs included) plus a monotone growth bound. The claim that it does not measure contraction is marked 'argued, not proved here', with the α' witness. It lists as open the stride-(n+1) lax iff and an iff for relational unit macros. The integrator may revise this wording. 5) The design's rfl conjunct is dropped from stride_needed_for_macro, as the spec says. 6) Size: StrideTube.lean grows from 538 to 1183 lines (+645), above the 450 to 550 budget. The excess comes from both optional parts and about 45 lines of module docstring. No statement in the spec was weakened or changed.",
+     "notes": "I avoided every wording falsifier in the docstrings. None says 'least' (restartSim says 'built'), 'measures contraction' as proved, 'needed for this process', 'needed for every coarse macro', that the 39↔42 pair is forced, or 'this is what the stride buys'. The stride_needed_for_macro docstring says the floor step 39, iterated twice, sends 40 to 39 rather than to stepR 40 = 41. Hand values were confirmed by the build: the cycle is (40,0)→(39,1)→(41,2)→(40,3)→(40,0); stepR 40 = 41 and stepR 41 = 40; the grid excursion drop is 1; the phase-3 restart defect is 41 − 39 = 2; the margin fails at (38,0). The root_iter_never_closes proof splits on the radius D (0, 1, ≥2) without omega or simp: the margin at (38,0) excludes D ≥ 2. At D = 1 the tube and the margin at time 1 force stepQ 40 = 40, against root. At D = 0 they give stepQ 40 = 39 and stepQ 39 = 41, and then o3 ∈ {39, 40} breaks the tube at time 4 or 5. `decide` is used only on closed numeric terms. Telling updates owed at landing, not done in this lane: KERNEL.md §2.3's last sentence and its zh edition with stamp, the lax-multi-scale-viability record, the CL4 NOTE, and a rerun of the places listing (build_places.py). Nothing was committed, and nothing in the worktree or the main checkout was edited; all writes are under /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/."
+    },
+    {
+     "lane": "Restart",
+     "status": "done",
+     "overlay_files": [
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/becoming/Becoming/StrideTube.lean",
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/EnvAudit.lean",
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/envaudit.log",
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/build-1.log",
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/build-2.log",
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/build-3.log",
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/build-4.log"
+     ],
+     "declarations_added": [
+      "LaxSim.restart_tube (1)",
+      "LaxSim.UnitCertifiesAt.restart_margin (2)",
+      "CrossRestart (5)",
+      "traces_of_live (6, public)",
+      "LaxSim.crossRestart (7)",
+      "LaxSim.UnitCertifiesAt.orbitMargin (8)",
+      "single_step (private helper: a one-letter course is one step)",
+      "restartSim (9)",
+      "restartSim_certifiesAt (9)",
+      "unitCertifiesAt_iff_crossRestart (10)",
+      "LaxSim.floorSim (11)",
+      "LaxSim.floor_unitCertifies (11)",
+      "LaxSim.restart_relational (optional b)",
+      "PhaseWitness.kick",
+      "PhaseWitness.nextPh",
+      "PhaseWitness.next",
+      "PhaseWitness.P",
+      "PhaseWitness.cyc",
+      "PhaseWitness.rootQ",
+      "PhaseWitness.stepR",
+      "PhaseWitness.Kg",
+      "PhaseWitness.cyc_trace",
+      "PhaseWitness.cyc_cases",
+      "PhaseWitness.cyc_floor",
+      "PhaseWitness.grid_two (helper)",
+      "PhaseWitness.cyc_grid",
+      "PhaseWitness.grid_step_values (helper)",
+      "PhaseWitness.grid_step",
+      "PhaseWitness.excursion_values (helper)",
+      "PhaseWitness.grid_excursion",
+      "PhaseWitness.kgcert",
+      "PhaseWitness.kept",
+      "PhaseWitness.gridSim",
+      "PhaseWitness.grid_certifies",
+      "PhaseWitness.root_unit_never_closes",
+      "PhaseWitness.root_relational_never_closes (optional b)",
+      "PhaseWitness.cyc_reach (helper for optional a)",
+      "PhaseWitness.le_of_sub_le_zero (private)",
+      "PhaseWitness.le_of_sub_le_one (private)",
+      "PhaseWitness.root_iter_never_closes (optional a)",
+      "PhaseWitness.stride_needed_for_macro"
+     ],
+     "old_made_calls": "Unchanged from the implementation pass, because this fix pass edited docstrings only. LaxSim.UnitCertifiesAt.restart_defect: its body is one call of LaxSim.restart_tube at the course [a] (.cons step (.nil s')). SwitchedDrainWitness.swap_unit_never_closes: its body is one call of LaxSim.UnitCertifiesAt.restart_margin at w := [()], s := (39,1), v := [()], s' := (40,2), u := (38,0), closed by Nat.lt_irrefl 38. stride_needed_for_swap_step is untouched. How checked after this pass: I diffed the worktree's Becoming/StrideTube.lean against the overlay and listed every removed line (`grep '^<'`). Those lines are only module-docstring lines (the old title included), the two old docstrings and the two old bodies of restart_defect and swap_unit_never_closes. No statement line of an existing declaration is removed, so both rerouted statements are byte-identical. A diff of the overlay against its state before this pass shows 22 changed lines, all inside docstrings. FamilyLaxViability was not overlaid; the build compiled against the worktree's unchanged copy. The signature step (BecomingStrideTubeSignatures) passed.",
+     "build": "Last scratch build: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/build-4.log. It compiled only the module Becoming.StrideTube: 81 modules in the closure, 160 steps reused, and it ran [Becoming.StrideTube, BecomingStrideTubeAxiomAudit, BecomingStrideTubeSignatures, Becoming.StrideTube.PreludeOnly]. Result: unclean [], with_axioms {}, theorems 46, declarations 64. build_dir: /Users/ren/.cache/becoming-lean/scratch/becoming-4ca89ea1f2691309. Lean runs used: 7 of 30 in total (5 in the implementation pass, plus 1 build and 1 environment audit in this pass). Before the run, load averages were 48/33/26 and memory free was 53%. I did not run the full suite, the gate, lake or the checker: the full suite is deliberately deferred. File length is 1187 lines.",
+     "env_audit": "I reran /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/EnvAudit.lean, exactly as the spec gives it, against build_dir /Users/ren/.cache/becoming-lean/scratch/becoming-4ca89ea1f2691309. The output is saved at /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/envaudit.log and reads `CONSTANTS Becoming.StrideTube 156`. It has no AXIOMS lines at all, not even `.injEq [propext]`.",
+     "falsifiers_fired": "None. (i) root_unit_never_closes is proved with only `root : iterMap stepQ 2 (π₀ s₀) = stepR (π₀ s₀)` and det₁. (ii) grid_certifies is proved: stride two onto detProcess stepR, with Δ = 0, η = 1 and K = {40, 41}. (iii) restart_tube uses only epoch₀ and absorption. (iv) crossRestart and orbitMargin need only `live` (plus det and epoch₀ / the closing), and `live` is visible in both and in the iff. (v) Every axiom report is empty. (vi) Neither body reroute changed a statement byte. No statement was weakened.",
+     "deviations": "Fix pass, against the reader's findings. All fixes are docstring edits; no Lean statement or body changed.\n- (telling) root_iter_never_closes: the last sentence now reads \"So on this witness, for every such step, no radius has both a reading tube of its orbit from `π s₀` and the orbit margin (`iterCertifies_iff_tube`), apart from any restart; at `D ≥ 2` the tube may hold (it does for `rootQ`) but the margin reaches `(38, 0)`.\" The false reading \"fails to follow the course time for time\" is removed.\n- (minor) Module docstring, restart-tube bullet: it now says `swap_unit_never_closes` and `root_unit_never_closes` are each one call of restart_margin, and that `root_relational_never_closes` goes through `LaxSim.restart_relational`.\n- (minor) CrossRestart docstring: the case `u = s`, `j = 0` now \"bounds the one-step restart defect by `α 0 + ε` (as `LaxSim.unit_restart_defect`)\". I checked that unit_restart_defect's statement is that bound.\n- (minor) Closing paragraph: I took the suggested wording. The reachable-set route is now said to be settled in the path class (`tiedSet`, `tubeSim`) and, at unit stride onto a deterministic step with every state reached from `s₀` live, in the lax class, through `restartSim`. I checked that restartSim's Epoch is literally `∃ w, w.length = t ∧ Trace P s₀ w s`, the time-exact reach. Whether this matches row CL2's record is not checked; the integrator should confirm it against the record.\n- (minor) Module title: it is now \"The reading tube and the restart tube: path closings at every stride, unit lax closings onto a deterministic step\".\n- (minor, size) I kept both optional parts. The file is 1187 lines, against a budget of 450 to 550. The reader agrees that nothing is duplicated, and each optional part can be dropped on its own. I leave the choice to the integrator rather than drop proved, non-vacuous results unasked.\n- Earlier deviations stand as reported in the implementation pass. Both optional parts were built and placed as described. Helpers were added beyond the spec. grid_excursion has the same Pi type as the design, written as `(k) : ∀ i, i < 2 → …`. The rfl conjunct is dropped from stride_needed_for_macro, as the spec says. The module docstring was updated in this lane.",
+     "notes": "The reader found no problem in the statements or proofs; their findings were about wording only. This pass fixed every finding except the size finding, which needs no change and is left to the integrator. The docstrings still avoid every wording falsifier in the spec. Tellings owed at landing, not done in this lane: the last sentence of KERNEL.md §2.3 and its zh edition with stamp, the lax-multi-scale-viability record, the CL4 NOTE, and a rerun of build_places.py. Nothing was committed, and nothing in the worktree or the main checkout was edited. All writes are under /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/. A temporary backup copy made in this pass was removed."
+    }
+   ],
+   "read": {
+    "lane": "Restart",
+    "verdict": "fix",
+    "findings": [
+     {
+      "severity": "telling",
+      "where": "tmp/cl4/Restart/becoming/Becoming/StrideTube.lean:1119-1121, docstring of PhaseWitness.root_iter_never_closes, last sentence",
+      "issue": "The sentence \"So on this witness the orbit of every such step fails to follow the course time for time, apart from any restart\" says more than the Lean proves. The theorem proves `¬ IterCertifies ...` for every n and Δ, which by `iterCertifies_iff_tube` means there is no `ReadingTube ∧ OrbitMargin` at any D. It does not prove that the tube fails. For stepQ := rootQ (which meets `root`) the tube does hold at D = 2. The course is the only one, since P is deterministic, and its readings are 40,39,41,40 with period 4. The orbit from 40 is 40,39,41,42 with period 4. Under the drop distance the per-time distances are 0,0,0,2. What fails is the margin at that radius: it reaches (38,0). Read as \"no reading tube\", the sentence is false. The proof's own case split (D ≥ 2 is excluded by the margin) shows the same thing. The module docstring (lines 101-103) has it right: \"no reading tube with orbit margin at any radius\".",
+      "fix": "Replace the last sentence with: \"So on this witness, for every such step, no radius has both a reading tube of its orbit from `π s₀` and the orbit margin (`iterCertifies_iff_tube`), apart from any restart; at `D ≥ 2` the tube may hold (it does for `rootQ`) but the margin reaches `(38, 0)`.\""
+     },
+     {
+      "severity": "minor",
+      "where": "StrideTube.lean:69-70, module docstring, bullet 'The restart tube'",
+      "issue": "\"both unit negatives below are one call of it\" is out of date. The file now has three unit negatives: swap_unit_never_closes, root_unit_never_closes and root_relational_never_closes. The third is not a call of restart_margin. It goes through LaxSim.restart_relational and destructures the closing itself (lines 1082-1093).",
+      "fix": "Write: \"`swap_unit_never_closes` and `root_unit_never_closes` are each one call of it; `root_relational_never_closes` goes through `LaxSim.restart_relational`.\""
+     },
+     {
+      "severity": "minor",
+      "where": "StrideTube.lean:529, docstring of CrossRestart",
+      "issue": "\"Its case `u = s`, `j = 0` is the one-step restart defect.\" At u = s, j = 0 (w₁ = w₂) the def gives the bound `M.d (π s') (stepQ (π s)) ≤ α (M.d (π s) (π s)) + ε`, which is `α 0 + ε` by `M.refl`. That is a bound on the defect, not the defect itself.",
+      "fix": "Write: \"Its case `u = s`, `j = 0` bounds the one-step restart defect by `α 0 + ε` (as `LaxSim.unit_restart_defect`).\""
+     },
+     {
+      "severity": "minor",
+      "where": "StrideTube.lean:105-107, module docstring closing paragraph (pre-existing sentence)",
+      "issue": "\"the reachable-set route is settled in the path class only (`tiedSet`, the time-exact reach epochs of `tubeSim`)\" may now be stale. restartSim's fine epochs are also the time-exact reach from s₀, and with unitCertifiesAt_iff_crossRestart the route is now settled in the lax class too, at unit stride, onto a deterministic step, with live reach. This is argued from the file, not checked against row CL2's record.",
+      "fix": "Consider: \"... settled in the path class (`tiedSet`, `tubeSim`) and, at unit stride onto a deterministic step with every reached state live, in the lax class (`restartSim`, whose fine epochs are the time-exact reach)\", or leave it and note it for the integrator."
+     },
+     {
+      "severity": "minor",
+      "where": "StrideTube.lean:5, module title",
+      "issue": "The title \"The reading tube: path closings along the iterates of a held step, at every stride\" now names less than the module states. The module also holds the unit lax iff (CrossRestart), the restart tube, the floor macro and the phase witness. The rule is to put names at what they state.",
+      "fix": "For example: \"The reading tube and the restart tube: path closings at every stride, unit lax closings onto a deterministic step\". Or leave it to the integrator."
+     },
+     {
+      "severity": "minor",
+      "where": "StrideTube.lean overall (538 → 1183 lines)",
+      "issue": "The lane added +645 lines against a 450-550 budget. The implementer reports this. The overrun comes from both optional parts ((a) root_iter_never_closes with two private helpers and cyc_reach; (b) restart_relational and root_relational_never_closes) and about 45 lines of module docstring. Nothing is duplicated, but Rule 4 asks for compression.",
+      "fix": "No change is needed for correctness. The integrator may drop optional (a) or (b) if the line budget binds. Each part can be dropped on its own, and nothing required calls either."
+     }
+    ],
+    "summary": "I read the spec (design-round.json, lane Restart), all of the overlay file /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Restart/becoming/Becoming/StrideTube.lean, its diff against the worktree's Becoming/StrideTube.lean, build-1..3.log, EnvAudit.lean and envaudit.log. I ran no Lean; the full suite stays deferred.\n\n1. Statements. Items (1), (2) and (5)-(12) match the frozen spec token for token, binders included: restart_tube, restart_margin, CrossRestart, traces_of_live, crossRestart, orbitMargin, restartSim/restartSim_certifiesAt, unitCertifiesAt_iff_crossRestart, floorSim/floor_unitCertifies, and the PhaseWitness definitions, which match design A's kick/nextPh/next/P/cyc/rootQ/stepR/Kg/gridSim exactly. root_unit_never_closes has only `root : iterMap stepQ 2 (π₀ s₀) = stepR (π₀ s₀)` and det₁. stride_needed_for_macro drops the rfl conjunct, as the spec says. grid_excursion's `(k) : ∀ i, i < 2 → …` is the same Pi type; this is reported. Placement is as frozen: (1) and (2) sit right before restart_defect inside section Tube, the section Restart follows `end Tube`, and PhaseWitness follows `end SwitchedDrainWitness`. The optional parts (a) and (b) were built, and they state what the spec describes.\n\n2. Existing declarations. The diff's removed lines (`grep '^<'`) are only module-docstring lines, the two old docstrings and the two old bodies. The statements of restart_defect and swap_unit_never_closes are byte-identical. restart_defect is now `LaxSim.restart_tube sim stepQ det epoch₀ absorb w s tr [a] s' (.cons step (.nil s'))` after destructuring h. swap_unit_never_closes is `Nat.lt_irrefl 38 (LaxSim.UnitCertifiesAt.restart_margin … (w := [()]) (s := (39, 1)) … (v := [()]) (s' := (40, 2)) … (38, 0) (by decide : …))`. Both are real calls. stride_needed_for_swap_step is untouched.\n\n3. Hygiene. There is no sorry, axiom, native_decide, simp or omega. `decide` appears only on closed numeric terms (stepR 40 = 41, 0 < 2, 40 ≠ 41, drop values). build-3.log shows `\"unclean\": []` and `\"Becoming.StrideTube\": {\"theorems\": 46, \"declarations\": 64, \"with_axioms\": {}}`. envaudit.log reads only `CONSTANTS Becoming.StrideTube 156`, with no AXIOMS lines at all. Its timestamp (02:04:02) comes after the build-3 olean (02:03:52), and the file was last edited at 02:03:14. No new name clashes with any other module in the package (grep over Becoming/).\n\n4. Wording. Every falsifier is respected. Nothing says 'least', 'needed for this process' or 'every coarse macro', or that 39↔42 is forced. Contraction is marked argued, with the α' witness. The iff is scoped to unit stride, a deterministic step and every reached state live. The phase witness is told as not separating the restart route from orbit tracking, and swap as separating them. The relational iff is listed as open. One telling defect: the last sentence of root_iter_never_closes's docstring says the orbit \"fails to follow the course time for time\". For rootQ the tube itself holds at D = 2 (per-time distances 0,0,0,2); only tube ∧ margin fails. Minor: \"both unit negatives\" when there are three; CrossRestart's u = s, j = 0 case is a bound, not the defect; a possibly stale \"path class only\" sentence; the module title; the line budget.\n\n5. Vacuity. None found. floorSim shows that UnitCertifiesAt and CrossRestart can hold. detProcess rootQ meets both root premises. live holds on PhaseWitness.P. root_relational_never_closes is non-vacuous even when R₁ has no 2-traces, because restart_relational produces one.\n\nVerdict: fix. The one telling fix is a single docstring sentence; the rest is minor. The lane's main claims are proved as frozen."
+   }
+  },
+  "Sealed": {
+   "reports": [
+    {
+     "lane": "Sealed",
+     "status": "done",
+     "overlay_files": [
+      "/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Sealed/becoming/Becoming/StridedLaxComposition.lean"
+     ],
+     "declarations_added": [
+      "SealTree.inner_at_unit (L1; new section '## A sealed level read in blocks' after close_coarsen_absorb_iff, before StrideTwoWitness)",
+      "SealTree.gain_eq_at_unit (L0)",
+      "sealTree_coarsened_absorb_unit (T1mp, every drift δ)",
+      "sealTree_coarsened_closing (T2)",
+      "sealTree_coarsened_absorb_iff (T1, δ = 0)",
+      "sealedStep (def, D1)",
+      "sealedMacroProcess_det (D1)",
+      "pairPortProcess_det (D2)",
+      "SealedStrideWitness.cellStep (def; namespace after end StrideTwoWitness)",
+      "SealedStrideWitness.sealedRootStep (def)",
+      "SealedStrideWitness.sealedRoot_det",
+      "SealedStrideWitness.sealedRootSim (def)",
+      "SealedStrideWitness.sealedRoot_epochStep",
+      "SealedStrideWitness.simX240Path (def)",
+      "SealedStrideWitness.sealedRootPath (def)",
+      "SealedStrideWitness.sealed_pair_coarse_closing (W1, failure half at every δ)",
+      "SealedStrideWitness.heavy_phase_coarse_threshold (W3, built; W2 not built because W3 replaces it)"
+     ],
+     "old_made_calls": "No existing declaration was changed. As the spec allows, the new laws call these existing declarations by their statements:\n- T1mp calls `coarsened_closed_absorb_unit`.\n- T2 calls `coarsened_closing_of_unit`, `SealTree.gain_le` and `natMax_le_natMax`.\n- L0 calls `SealTree.gain_le`.\n- W1 takes `sealed_pair_absorb` and `sealed_pair_absorb_fails_at_ten` as inputs.\n\nHow I checked that nothing old changed:\n- (1) `diff` of the overlay against a verbatim copy of Domination's finished file (/Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Sealed/dom-original.lean, which `diff` confirms is identical to tmp/cl4/Domination/becoming/Becoming/StridedLaxComposition.lean) shows 0 removed or changed lines and 410 added lines. The additions are the general section, inserted before the heading `/-! ## Witness \\`StrideTwoWitness\\` -/`, and the SealedStrideWitness namespace, inserted after `end StrideTwoWitness`.\n- (2) A script compared each new statement, whitespace-normalised, with the frozen text. L0, T1, T2, sealedStep, sealedMacroProcess_det, pairPortProcess_det and every witness def or theorem header match design B. W1, W3, T1mp and L1 match the verdict's frozen_spec.\n- (3) `git status` in the worktree is clean: nothing outside the overlay was edited, and nothing was committed.",
+     "build": "Build: scratch build of `Becoming.StridedLaxComposition` only, through leanq with BECOMING_JOBS=1.\n- Run 1 (build-1.log) was clean on the first attempt: unclean [], with_axioms {}, 90 theorems, 120 declarations. Before this lane it was 79 theorems and 103 declarations; this lane adds 11 theorems and 6 defs.\n- Run 2 (build-2.log) followed two docstring edits and was clean in the same way. It is the final state.\n- The PreludeOnly recompile is clean.\n- build_dir: /Users/ren/.cache/becoming-lean/scratch/becoming-c31327c46721b972\n- Logs: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Sealed/build-1.log and build-2.log.\n- Lean runs used: 4 of 30 (2 builds and 2 environment audits).\n- uptime and memory_pressure were checked before each run: load 20 to 40, 49 to 57% memory free.\n- The full suite, lake, the checker, the places rerun and the registry were deliberately not run; they are deferred to the landing core run. What ran is selected evidence (focused build and audit), not a full pass.",
+     "env_audit": "EnvAudit.lean imports Becoming.StridedLaxComposition and was run with the pinned v4.30.0-rc2 lean through leanq, against the final build (olean from 02:10, build 2).\n- Output: `CONSTANTS Becoming.StridedLaxComposition 162`. Before this lane it was 142.\n- There are no AXIOMS lines, not even `.injEq [propext]`.\n- Saved log: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Sealed/envaudit.log\n- Audit file: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Sealed/EnvAudit.lean",
+     "falsifiers_fired": "None.\n- (i) L0's sealing case held: `1 - 1` and `iterMap _ 0 Δ` reduce, and hideEnv's gain is as read. L0 was proved by antisymmetry. The `≤` direction is `gain_le` with `inner_at_unit`. The `≥` direction is an induction, with `gain_mono` and `le_natMax_left` in the sealing case and the sealed part left as `_`.\n- (ii) `sealed_pair_absorb`, `sealed_pair_absorb_fails_at_ten`, and the decide table and value at 78 in tree form at ρ = Δ were all accepted by defeq as the T1mp and T2 forms at sealedRootSim. The tree was built as in hide_closed_absorb, with `tolOuter` and `stride_le` given explicitly.\n- (iii) The gaps `Nat.le_refl 1` and `Nat.le_succ 1` were accepted.\n- (iv) The W3 table (∀ Δ < 78, under `maxRecDepth 100000`, following the uniform_drift_absorb_fails precedent) and the absorption at 78 were both accepted by `decide`. So W3 is built and the fallback was not needed.\n- (v) The axiom reports are empty, and no existing statement changed bytes.",
+     "deviations": "No statement or name deviates from the frozen spec. W3 was built, so W2 (heavy_phase_coarse_absorb_fails) was not, as the spec says.\n\nChoices left to the implementer:\n1. **sealedRootStep and sealedRoot_det bodies.**\n   - In both, the step lambdas carry binder types, `(c : Nat × Nat) (qYH : Nat × Nat)` and `(y : Nat) (h : Unit → Nat)`.\n   - sealedRoot_det passes the implicit processes by name: `(RA := …)`, `(RB := …)`, `(RC := …)`, `(RH := RX240)`. This avoids higher-order unification on `fun _ _ _ _ h => h`.\n   - Both are definitionally the design's terms.\n2. **sealedRoot_epochStep.** It is proved in tactic mode with a local bound `(u + natMin 240 x)/3 ≤ 121` and `halfStep_le` for the hidden level, as the plan says.\n3. **W1 and W3.** Both build the tree `hT` in a tactic-mode `have`.\n4. **Section heading.** The general part has the heading `/-! ## A sealed level read in blocks: trees of products and sealings at unit stride -/`, and the witness has `/-! ## Witness \\`SealedStrideWitness\\`: the sealed pair read in blocks -/`.\n5. **Module header.** The module header was not edited (the lane note says not to change what Domination wrote). The one header bullet is owed at landing.\n\nDocstrings follow the wording falsifiers:\n- T1 and T1mp are described as coarsened_closing_absorb_iff and coarsened_closed_absorb_unit read in the tree's bound. They are not presented as a new invariance law.\n- T1mp is stated at every drift, and T1's docstring says that at δ > 0 both halves are proved and only the iff is missing.\n- T2 is described as working from the tree's absorption at any ρ ≥ Δ + δ.\n- The failures at 10 and at Δ ≤ 77 are worded as failures of the absorption premise at every block length and drift. heavy_phase_leaves is named as the system fact.\n- No kernel or certificate is built, claimed or compared at stride n+1, and no absorption above 78 is claimed.\n- The det laws say that the epoch premises are not composed, and sealedRoot_epochStep says it is proved at the instance.\n- hideCoarsenPath, DetTree, closedMacroProcess_det and the epoch-composition laws are not built.\n- HiddenDrawWitness and NestedCellsWitness are not mentioned as covered.\n\nSize: 410 added lines, against the spec's budget of about 300. Most of the difference is docstrings and the two spelled-out decide forms in W3.",
+     "notes": "The whole frozen spec is built in priority order: L0, L1, T1mp, T2, T1, D1, D2, the witness defs, W1 and W3.\n\nFor the reader:\n- (a) The general laws are joins. L0 and L1 are the new facts: at unit stride a SealTree's recorded bound is exact on the diagonal, and its inner conditions hold whenever Δ ≤ ρ.\n- (b) W3 puts into Lean the figure 78 that heavy_phase_absorb_fails's docstring in SealedLaxComposition gives as \"from computation, not Lean\": the condition at ρ = Δ fails for Δ < 78 and holds at 78, now for every block length, and with failures at every drift. SealedLaxComposition was not touched. Whether to point its sentence to SealedStrideWitness.heavy_phase_coarse_threshold is a landing decision, and editing it rebuilds that module.\n- (c) Only determinism composes, by sealedMacroProcess_det and pairPortProcess_det. The root's epoch premises are proved by hand at the instance.\n\nOwed at landing, per the spec and not done here: one module-header bullet in StridedLaxComposition, KERNEL §2.3 with its zh stamp, the coupled-laxity record, the places rerun, and the verification registry via the core run.\n\nFiles in the lane folder:\n- The overlay: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Sealed/becoming/Becoming/StridedLaxComposition.lean\n- A diff base, a copy of Domination's file: /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Sealed/dom-original.lean\n- Logs: build-1.log, build-2.log and envaudit.log in /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Sealed/\n\nNothing was committed, and no file in the worktree or the main checkout was edited."
+    }
+   ],
+   "read": {
+    "lane": "Sealed",
+    "verdict": "ready",
+    "findings": [
+     {
+      "severity": "minor",
+      "where": "SealedLaxComposition.lean:1714, docstring of heavy_phase_absorb_fails (not in this lane's overlay)",
+      "issue": "That docstring still says \"From computation, not Lean: the condition at `ρ = Δ` first holds at `Δ = 78`\". SealedStrideWitness.heavy_phase_coarse_threshold now proves this in Lean: `table` covers every Δ < 78 by decide, and `at78` covers 78. Once this lane lands, the sentence is stale. The spec freezes SealedLaxComposition as untouched, so the lane was right not to edit it. The implementer flagged it as a landing decision.",
+      "fix": "At landing, change the sentence to point to `SealedStrideWitness.heavy_phase_coarse_threshold` in StridedLaxComposition, or record why it stays. Editing it rebuilds SealedLaxComposition, so put it on the landing train's path."
+     },
+     {
+      "severity": "minor",
+      "where": "StridedLaxComposition.lean module header (lines 4-139 of the overlay)",
+      "issue": "The header has no bullet for the new section ('A sealed level read in blocks') or for the SealedStrideWitness namespace. Nothing in the header has become false: 'All declarations have empty axiom reports' still holds, and no existing bullet is contradicted. It is only incomplete. The spec lists this bullet as owed at landing, not as lane work.",
+      "fix": "At landing, add one bullet. It should say: L0 and L1 (at unit stride the tree's bound is exact on the diagonal and its inner conditions are automatic); T1mp at every drift; T2 from ρ ≥ Δ + δ; the δ = 0 iff; determinism only composes, by D1 and D2; and W1 and W3 as failures of the absorption premise at every block length and drift. Keep the spec's wording falsifiers."
+     }
+    ],
+    "summary": "I found no blocking or telling findings. The lane is ready, with two minor items that are owed at landing.\n\nI read the spec (verdict frozen_spec and design B), the overlay /Users/ren/theories/.claude/worktrees/full-review-20261129/tmp/cl4/Sealed/becoming/Becoming/StridedLaxComposition.lean, its diff, the logs and the env audit. I did not run Lean.\n\n**1. Statements**\n- A whitespace-normalised script finds each of these headers verbatim in design B: L0, T1, T2, sealedStep, sealedMacroProcess_det, pairPortProcess_det, cellStep, sealedRoot_det, sealedRootSim, sealedRoot_epochStep, simX240Path and sealedRootPath.\n- W1 (`∀ δ : Nat, ¬ (... δ (n + 1) 10 ...)`) and W3 (`∀ δ Δ : Nat, Δ ≤ 77 → ¬ ...`) match the verdict's frozen text.\n- T1mp's absorb premise and conclusion, and L1's `∀ {Δ ρ : Nat}, Δ ≤ ρ → inner Δ ρ`, match the frozen text.\n- The one textual difference is in sealedRootStep: its lambdas carry binder types. This is definitionally the same term, and the implementer reported it.\n- W3 was built, so per the spec the fallback W2 was not.\n- T1 is proved as the verdict asks, from T1mp at δ = 0 and from `(sealTree_coarsened_closing ... n 0 Δ Δ (Nat.le_refl Δ) (hT.inner_at_unit (Nat.le_refl Δ)) h).1`.\n\n**2. Existing code**\n- The diff against Domination's file has only `a` (added) hunks: 1582a, 1583a, 2398a and 2399a. No existing line is removed or changed.\n- Domination's file is identical to the implementer's diff base, dom-original.lean (`diff -q` is silent).\n- These are real calls:\n  - T1mp calls `coarsened_closed_absorb_unit ... n δ Δ gapX gapC absorb` and then `hT.gain_eq_at_unit Δ`.\n  - T2 calls `coarsened_closing_of_unit` with `hT.gain_le hρ hInner` and `simC.drawMod_mono hρ`.\n  - W1's failing half calls `sealed_pair_absorb_fails_at_ten (sealTree_coarsened_absorb_unit ... n δ 10 (Nat.le_refl 1) (Nat.le_succ 1) h)`.\n\n**3. Evidence**\n- The added lines contain no simp, omega, sorry, axiom, native_decide, rw or admit. `decide` appears only on closed numeric terms: the W3 table and value at 78, and `(by decide)` arguments in the existing style.\n- build-2.log shows `\"unclean\": []` and `\"with_axioms\": {}` for Becoming.StridedLaxComposition (90 theorems).\n- The source's sha1 46d02e5d… equals the copy in the scratch build dir. The olean time (02:10:31) comes before envaudit.log (02:10:44).\n- envaudit.log is just `CONSTANTS Becoming.StridedLaxComposition 162`, with no AXIOMS lines at all.\n\n**4. Docstrings**\n- T1 and T1mp are told as `coarsened_closing_absorb_iff` and `coarsened_closed_absorb_unit` read in the tree's bound, not as a new invariance law.\n- T1 says: \"At δ > 0 the backward half ... and the forward half from ρ ≥ Δ + δ ... are proved, and no iff.\"\n- T2 is told \"from the tree's absorption at an outer radius ρ ≥ Δ + δ\". It makes no claim to be general in the stride as content.\n- The failures at 10 and at Δ ≤ 77 are worded as \"a failure of the absorption premise at every block length and drift, not a statement about the system\", and heavy_phase_leaves is named as the system fact.\n- D1, D2 and sealedRoot_epochStep say the epoch premises are not composed and that the root's epochs are proved at the instance.\n- No kernel or certificate at stride n+1 is claimed, and no absorption above 78. hideCoarsenPath and DetTree are not mentioned as built, and HiddenDrawWitness and NestedCellsWitness are not mentioned at all.\n- The hand arithmetic in W3 checks out. The cluster drawMod at Δ = 77 and 78 is 76, and following the existing convention, the \"hidden term\" includes the slack: (78+76+1)/2+1 = 78 and (77+76+1)/2+1 = 78 > 77.\n- The L1 claim that hInner of `sealTree_closed_absorb` and `sealTree_closed_lax_kernel` is automatic at ρ ≥ Δ matches their signatures (`hInner : inner Δ ρ`, with hT at Mstride).\n\n**5. Vacuity**\n- T1, T1mp and T2 are instantiated nonvacuously by the W1 and W3 trees, which are built as `hide_closed_absorb` builds its tree.\n- At the instance the gap premises are true by defeq: εX = 0 and the root's ε = 1.\n- T2 at Mstride = 0 would be vacuous, but nothing claims it.\n\n**Minor items for landing**\n- The \"From computation, not Lean\" sentence for 78 in SealedLaxComposition's heavy_phase_absorb_fails is now superseded by W3. The spec forbids editing that file in this lane.\n- The module-header bullet is owed, as the spec says.\n\nThe size, 410 added lines against a budget of about 300, is not a finding."
+   }
+  }
+ },
+ "integration": {
+  "readers_minor_fixes": "Domination (four docstring precisions) and Sealed (the module-header bullet; the stale 'from computation, not Lean' sentence in SealedLaxComposition now points to SealedStrideWitness.heavy_phase_coarse_threshold) applied by the integrator; Restart's and Menu's fix passes took their findings",
+  "statements": "script: no existing statement changed or removed in StrideTube, FamilyLaxViability, StridedLaxComposition (the flagged guardQ, K, floor are same-named defs in the new ModeMenuWitness namespace)",
+  "joined_build": "tmp/cl4/joined/build-1.log: 106 modules, 12 ran, 208 reused, unclean [], with_axioms {} for FamilyLaxViability (95 theorems), StrideTube (46), SealedLaxComposition (80), StridedLaxComposition (90)",
+  "env_audit": "tmp/cl4/joined/envaudit-1.log: 287 + 156 + 342 + 162 = 947 constants; one .injEq on propext (NestedCellsWitness.NestOuter, pre-existing)"
+ }
+}

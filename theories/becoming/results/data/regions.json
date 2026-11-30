@@ -6482,7 +6482,7 @@
     "Becoming.StrideTube": {
       "region": "map",
       "base": "general",
-      "note": "path closings along the iterates of a held macro step exist exactly when the fine courses stay in a reading tube around the orbit and every state within that radius of the orbit meets the guard; neither condition mentions the stride, so closability in this class is the same at every stride; on SwitchedDrainWitness, for the held fine step swapQ no unit-stride lax simulation closes (LaxSim.UnitCertifiesAt) while stride two certifies (row CL3)"
+      "note": "path closings along the iterates of a held macro step exist exactly when the fine courses stay in a reading tube around the orbit and every state within that radius of the orbit meets the guard; neither condition mentions the stride, so closability in this class is the same at every stride; on SwitchedDrainWitness, for the held fine step swapQ no unit-stride lax simulation closes (LaxSim.UnitCertifiesAt) while stride two certifies (row CL3); when every reached state has a step, a unit lax closing onto a deterministic step exists exactly when a cross-restart bound with a monotone absorbing gain and the orbit margin hold; on PhaseWitness stride two closes onto a held coarse macro, no unit step whose second iterate agrees with it at the start's reading gives a unit lax closing, and the process closes at unit stride onto a floor (row CL4)"
     },
     "Becoming.LaxCoarsening": {
       "region": "map",
