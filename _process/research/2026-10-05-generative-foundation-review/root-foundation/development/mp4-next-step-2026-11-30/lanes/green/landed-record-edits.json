@@ -3,7 +3,7 @@
  "lane": "green",
  "made": "30 November 2026",
  "what": "Revise row MP2's landed record a-grid-map-nearly-fixes-some-point (this row's own) for the new proof route of its two-sides law and its degree law. Written by the row's assembler; no statement of the record changes.",
- "apply_after": "the installation of the record a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns, which edit 9 names as a dependency. Apply the edits in their order. The old values are the values at 68013e5032.",
+ "apply_after": "the installation of the record a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns, which edit 10 names as a dependency. Apply the edits in their order. The old values are the values at 68013e5032.",
  "with": "Lane green's HOME-draft item 4 (next_delta: the triangle step retired) and lane brouwer2's record edit 1 (the scope item) revise the same record; apply all in one revision. Restate validation_scope against the train's receipt: on the payload's joint scratch build GridFixedPoint is at 128 declarations and 75 theorems and CircleAggregation at 185 and 136.",
  "edits": [
   {
@@ -191,7 +191,23 @@
    "why": "As above."
   },
   {
-   "n": 8,
+   "file": "theories/becoming/results/records/a-grid-map-nearly-fixes-some-point.json",
+   "id": "a-grid-map-nearly-fixes-some-point",
+   "path": [
+    "dependencies",
+    0,
+    "interface",
+    "conditions",
+    "en"
+   ],
+   "op": "replace",
+   "old": "Flat cells on the grid 0, …, N; nearness on a cycle of n places, n at least 3 for the reversal.",
+   "new": "Nearness on a cycle of n places, n at least 3 for the reversal.",
+   "why": "After the two edits before this one the dependency's output and input no longer involve flat cells or the path.",
+   "n": 8
+  },
+  {
+   "n": 9,
    "file": "theories/becoming/results/records/a-grid-map-nearly-fixes-some-point.json",
    "id": "a-grid-map-nearly-fixes-some-point",
    "path": [
@@ -458,7 +474,7 @@
    "why": "As in law 1. Re-pin the reference's sha256 to the installed bytes."
   },
   {
-   "n": 9,
+   "n": 10,
    "file": "theories/becoming/results/records/a-grid-map-nearly-fixes-some-point.json",
    "id": "a-grid-map-nearly-fixes-some-point",
    "path": [
@@ -475,7 +491,7 @@
    "why": "The two-sides law and the degree law now rest on Green's identity by proof term. Install the record a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns first. Appended, so the indices of the edits above stand. If the schema asks an interface for a dependency, write it as the other entries do: output, the rim alike the sum of cell turns and its flat case; input, the labels hMove and vMove of the near grid on the square 0, …, N; conditions, flat cells for the flat case and a cycle of at least three places for the boundary walk."
   },
   {
-   "n": 10,
+   "n": 11,
    "file": "theories/becoming/results/records/a-grid-map-nearly-fixes-some-point.json",
    "id": "a-grid-map-nearly-fixes-some-point",
    "path": [
@@ -483,7 +499,7 @@
    ],
    "op": "append",
    "new": {
-    "en": "30 November 2026, row MP4. Green's identity for a grid rectangle went into CircleAggregation under the strip lemma of the path law (a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns). At row MP's owner's word that one proof is right, boundary_same_of_flat, its statement unchanged, became a call of that identity's flat case on the square (flat_square_sides), and boundary_turns_zero_of_flat, its statement unchanged, the flat case of the new boundary_cell_sum: for a near grid on at least three places, flat or not, the walk round the boundary is alike the sum of the cell turns. The path law is still stated here and still under the staircase law and the circle obstruction; the nearly fixed point no longer calls it, and both now rest on CircleAggregation.flat_rectangle_sides. loop_shift, and in CircleAggregation the helpers ups, rights, pathEnd_append, pathSum_append, pathEnd_ups, pathEnd_rights, ups_sum and rights_sum, are no longer called by any proof. The triangle step of next_delta is done in tricolored-triangles-count-the-boundary-rounds-on-three-places, and the square's fixed point over the reals in a-continuous-map-of-the-square-to-itself-fixes-some-point. An independent reader checked the move."
+    "en": "30 November 2026, row MP4. Green's identity for a grid rectangle went into CircleAggregation under the strip lemma of the path law (a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns). At row MP's owner's word that one proof is right, boundary_same_of_flat, its statement unchanged, became a call of that identity's flat case on the square (flat_square_sides), and boundary_turns_zero_of_flat, its statement unchanged, the flat case of the new boundary_cell_sum: for a near grid on at least three places, flat or not, the walk round the boundary is alike the sum of the cell turns. The path law is still stated here and still under the staircase law and the circle obstruction; the nearly fixed point no longer calls it, and both now rest on CircleAggregation.flat_rectangle_sides. loop_shift, and in CircleAggregation the helpers ups, rights, pathEnd_append, pathSum_append, pathEnd_ups, pathEnd_rights, ups_sum and rights_sum, are called by no proof outside their own group. The triangle step of next_delta is done in tricolored-triangles-count-the-boundary-rounds-on-three-places, and the square's fixed point over the reals in a-continuous-map-of-the-square-to-itself-fixes-some-point. An independent reader checked the move."
    },
    "why": "The record's history."
   }

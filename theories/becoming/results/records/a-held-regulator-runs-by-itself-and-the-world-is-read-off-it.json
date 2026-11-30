@@ -143,7 +143,7 @@
       "witness": "Becoming.InternalModel.Follower.law"
     },
     {
-      "en": "A function from regulator states to world parts for an unlisted regulator: in general only the single-valued relation on the reached orbit is proved; the search needs the window that listing gives.",
+      "en": "A function from regulator states to world parts for an unlisted regulator: in general only the single-valued relation on the reached orbit is proved; the search needs the window that listing gives. In part in the record a-model-as-a-function-of-every-held-regulator-is-an-omniscience-principle: asking such a function for every held, detecting regulator with decided equality of its parts is equivalent to extending every single-valued reading of an orbit, on state types with decided equality, to a function on all states, and either gives the limited principle of omniscience; where being on the orbit is decided as data, the function exists by search.",
       "kind": "scope"
     },
     {
@@ -151,7 +151,7 @@
       "kind": "scope"
     },
     {
-      "en": "The internal model principle of Francis and Wonham: no linear systems, no structural stability or robustness, and not its sufficiency half.",
+      "en": "The internal model principle of Francis and Wonham: no linear systems, no structural stability or robustness, and not its sufficiency half, in this record. In part in two records. The record a-regulator-carrying-a-model-along-its-orbit-holds-what-it-senses proves the other half on one course: from a start whose sensed value is held and whose world is the model's value, a model that commutes with the world's step and keeps the sensed value along the frozen orbit gives holding. The record a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes gives, outside the core, the linear algebraic core of the necessity half under exact regulation on one course. Structural stability and robustness are in neither.",
       "kind": "correspondence"
     },
     {
@@ -170,7 +170,7 @@
     "en": "Focused scratch builds of the Init-only core module, through the row's queue, report no unclean declaration and an empty axiom report for its 47 theorems and their definitions; the one example checking the stock obstruction's type is not a declaration and has no axiom report. Read by one AI reader who did not write it, over three rounds, every finding handled; not reviewed by a person. The full core run and gate have not been run on it."
   },
   "next_delta": {
-    "en": "Prove the sufficiency half: a regulator whose map carries a model of the world's law onto it holds its sensed value. State the stock obstruction as a named case of eventual periodicity, and give a linear form with robustness on the Mathlib side."
+    "en": "State the stock obstruction as a named case of eventual periodicity. Then robustness: holding that survives a perturbation of the law, and with it Francis and Wonham's structurally stable theorem in the linear form."
   },
   "correspondence": {
     "en": "A deterministic, possibilistic form of the necessity half of the internal model principle (Francis and Wonham 1976, Automatica 12(5); locator unverified): a regulator whose sensed quantity stays fixed, where the blanket detects the world, carries the world's course in its own autonomous dynamics, and where the exosystem runs on its own the regulator's step, read through the single-valued relation of its orbit to the world, is the exosystem's step; where, besides, the regulator's states are listed and equality is decided, that relation is a constructed function from regulator states to world parts, through which the regulator's step on the reached orbit factors onto the exosystem's. The classical statement is for linear systems, asks structural stability, holds the error at zero under perturbation and gives sufficiency as well; none of these is reproduced. Here the held quantity is the regulator's whole sensory part, holding is assumed rather than achieved by feedback, and the world may read the regulator's active part except in the exosystem forms. The good regulator theorem (Conant and Ashby 1970) is not reproduced. Reading [AI]: blindness says that a regulator whose sensed value stays fixed receives no signal of a change in the world's law until a sensed value leaves the held one."
@@ -540,6 +540,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30E, at the integrator's ask): the statement shortened to the record check's limit by a plain cut; no claim changed. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP4): the next step and two not-shown items now say what row MP4 proved of them. The sufficiency half on one course and the calibration of a model as a function without a list are in InternalModelSufficiency (two records), and a linear form of necessity, without robustness, is in LinearInternalModel outside the core. Robustness and the structurally stable theorem stay open. Nothing else in the record changed. AI-written."
     }
   ],
   "text_versions": []

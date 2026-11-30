@@ -16,7 +16,7 @@
   },
   "laws": [
     {
-      "en": "For edge labels h, v on the grid 0, …, N valued in difference pairs with every cell flat, the potential at (x, y) plus the sum along any up-and-right lattice path from (x, y) ending at (x', y') with x', y' ≤ N is alike the potential at (x', y'); so two such paths with the same ends have alike sums, and bottom then right side is alike left side then top.",
+      "en": "For edge labels h, v on the grid 0, …, N valued in difference pairs with every cell flat, the potential at (x, y) plus the sum along any up-and-right lattice path from (x, y) ending at (x', y') with x', y' ≤ N is alike the potential at (x', y'); so two such paths with the same ends have alike sums. Bottom then right side is alike left side then top: the flat case, on the square, of Green's identity for a rectangle (a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns), whose flat case on a strip one column wide is the lemma under the path law.",
       "declarations": [
         "Becoming.CircleAggregation.pathSum",
         "Becoming.CircleAggregation.pathEnd",
@@ -34,13 +34,13 @@
         "Becoming.CircleAggregation.rights_sum",
         "Becoming.CircleAggregation.ups_sum",
         "Becoming.CircleAggregation.stairs_sum",
-        "Becoming.GridFixedPoint.boundary_same_of_flat"
+        "Becoming.GridFixedPoint.boundary_same_of_flat",
+        "Becoming.CircleAggregation.plus_zero_right"
       ]
     },
     {
-      "en": "For a near grid into a cycle of n places with every cell flat, the turns along the bottom and up the right side are alike those up the left side and along the top; with n at least 3, the walk once round the boundary turns alike zero. Every cell is flat or a search finds one that is not. At n = 2 a grid with its one cell flat has a boundary walk turning (2, 0).",
+      "en": "For a near grid into a cycle of n places with every cell flat, the turns along the bottom and up the right side are alike those up the left side and along the top. With n at least 3, flat or not, the walk once round the boundary is alike the sum of the cell turns, so with every cell flat it turns alike zero. Every cell is flat or a search finds one that is not. At n = 2 a grid with its one cell flat has a boundary walk turning (2, 0).",
       "declarations": [
-        "Becoming.CircleAggregation.plus_zero_right",
         "Becoming.GridFixedPoint.turns_cons",
         "Becoming.GridFixedPoint.turns_reverse",
         "Becoming.GridFixedPoint.rowSum_eq_at",
@@ -52,7 +52,8 @@
         "Becoming.GridFixedPoint.CellFlatAt",
         "Becoming.GridFixedPoint.decidableCellFlatAt",
         "Becoming.GridFixedPoint.sides_same_of_flat",
-        "Becoming.GridFixedPoint.loop_shift",
+        "Becoming.GridFixedPoint.boundary_rim",
+        "Becoming.GridFixedPoint.boundary_cell_sum",
         "Becoming.GridFixedPoint.boundary_turns_zero_of_flat",
         "Becoming.GridFixedPoint.flat_or_unflat",
         "Becoming.GridFixedPoint.unflat_cell_of_sides",
@@ -239,7 +240,7 @@
       "witness": "Becoming.GridFixedPoint.boundary_needs_three_places"
     },
     {
-      "en": "Exact fixed points of continuous maps over the reals, Brouwer's theorem, and the limit from grids to continuous maps are not stated; already the one-dimensional intermediate value theorem is equivalent to LLPO.",
+      "en": "Exact fixed points of continuous maps over the reals and the limit from grids to continuous maps are not stated in this record; already the one-dimensional intermediate value theorem is equivalent to LLPO (cited). In part in the record a-continuous-map-of-the-square-to-itself-fixes-some-point: classically, outside the core, every continuous map of the unit square to itself, and of a nonempty closed rectangle to itself, has a fixed point, by this record's sign-change law on fine grids and compactness.",
       "kind": "scope"
     },
     {
@@ -263,10 +264,10 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "The row's joint scratch build of these bytes (payload-scratch-build.json in the row's study folder) ends with no unclean module and empty axiom reports for GridFixedPoint (126 declarations, 73 theorems) and CircleAggregation (163 declarations, 121 theorems, 17 declarations moved in). The three kernel-evaluated checks were recomputed by a script. Two independent statement reads preceded the fold and the change to the core's rises_between; a script found the moved and the staying statements unchanged. The core run is the batch's."
+    "en": "Row MP4's joint scratch build of these bytes (payload-scratch-build.json in its study folder mp4-next-step-2026-11-30) ends with no unclean module and empty axiom reports: GridFixedPoint at 128 declarations and 75 theorems, CircleAggregation at 185 and 136. No statement of this record changed; row MP2's two statement reads and its script's recomputation of the three kernel-evaluated checks stand for them. An independent reader checked row MP4's change of the two proofs. The core receipt is bound by the train that lands it."
   },
   "next_delta": {
-    "en": "The cube by induction on its faces, and Sperner on a triangulated triangle by the same winding."
+    "en": "The cube by induction on its faces."
   },
   "correspondence": {
     "en": "Brouwer (1911/1912, Mathematische Annalen 71): a continuous self-map of the square has a fixed point. Poincaré (1883, 1886) stated, and Miranda (1940, Bollettino dell'Unione Matematica Italiana) proved, the equivalent form: two continuous functions with opposite signs on opposite sides of the square have a common zero; Kulpa (1997, American Mathematical Monthly 104) gives an elementary proof. Sperner (1928) is the combinatorial route. Here the setting is the integer grid: continuity is read as a change of at most one per axis step, the common zero becomes a point where both readings are within one of zero, found through a cell carrying all four sign quadrants, and the fixed point becomes a point moved by at most one, which is sharp. Discrete fixed-point theorems for maps of grids that move neighbours to near points are in Iimura (2003) and Chen and Deng (2006); no paper stating exactly this form was checked, and no novelty is claimed. All locators unverified, from the AI's knowledge."
@@ -285,17 +286,17 @@
       "id": "near-aggregation-on-a-cycle",
       "relation": "formal-reuse",
       "detail": {
-        "en": "boundary_same_of_flat calls CircleAggregation.path_potential at the path up then right, with the stock's paths and sums (pathEnd_append, pathSum_append, pathEnd_ups, pathEnd_rights, ups_sum, rights_sum); path_potential, moved into CircleAggregation at the fold, calls potential_first at each step right and potential_second at each step up, and the stock's stair_same_upto is a call of it; turns_reverse calls move_reverse; unflat_cell_once calls closed_turns_whole, turns_le, loop4_near, loop4_turns and same_of_loop; closed_turns_once calls eq_of_wrap; boundary_needs_three_places calls near_two; boundary_turns_zero_of_flat uses plus_zero_right, moved into CircleAggregation beside plus_zero_left; the near grid is the circle lane's NearGrid."
+        "en": "path_potential, moved into CircleAggregation at row MP2's fold, calls potential_first at each step right and potential_second at each step up, and the stock's stair_same_upto is a call of it; since row MP4 no proof of GridFixedPoint calls it (boundary_same_of_flat is a call of flat_square_sides, see the dependency on Green's identity); turns_reverse calls move_reverse; unflat_cell_once calls closed_turns_whole, turns_le, loop4_near, loop4_turns and same_of_loop; closed_turns_once calls eq_of_wrap; boundary_needs_three_places calls near_two; the near grid is the circle lane's NearGrid."
       },
       "interface": {
         "output": {
-          "en": "On flat cells the potential at (x, y) plus the sum along an up-and-right lattice path inside the grid is alike the potential at its end; a near step taken back on at least three places has the swapped turn; a closed near walk turns a whole number of rounds."
+          "en": "A near step taken back on at least three places has the swapped turn; a closed near walk turns a whole number of rounds."
         },
         "input": {
-          "en": "The path up then right from (0, 0) to (N, N); each backward side of the boundary walk; the walk round one cell on four places."
+          "en": "Each backward side of the boundary walk; the walk round one cell on four places."
         },
         "conditions": {
-          "en": "Flat cells on the grid 0, …, N; nearness on a cycle of n places, n at least 3 for the reversal."
+          "en": "Nearness on a cycle of n places, n at least 3 for the reversal."
         },
         "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GridFixedPoint.lean"
       }
@@ -312,6 +313,13 @@
       "relation": "formal-reuse",
       "detail": {
         "en": "CausalGrowth.searchBelow is the bounded search in flat_or_unflat, zero_or_sign_change_cell and small_readings_point."
+      }
+    },
+    {
+      "id": "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "boundary_same_of_flat is a call of CircleAggregation.flat_square_sides, the flat case of Green's identity on the square. boundary_cell_sum applies CircleAggregation.rectangle_turns to hMove and vMove, with boundary_rim for the two sides walked back; boundary_turns_zero_of_flat is its flat case, through flat_iff_zero and pairSum_zero."
       }
     }
   ],
@@ -341,7 +349,8 @@
         "Becoming.GridFixedPoint.CellFlatAt",
         "Becoming.GridFixedPoint.decidableCellFlatAt",
         "Becoming.GridFixedPoint.sides_same_of_flat",
-        "Becoming.GridFixedPoint.loop_shift",
+        "Becoming.GridFixedPoint.boundary_rim",
+        "Becoming.GridFixedPoint.boundary_cell_sum",
         "Becoming.GridFixedPoint.boundary_turns_zero_of_flat",
         "Becoming.GridFixedPoint.flat_or_unflat",
         "Becoming.GridFixedPoint.unflat_cell_of_sides",
@@ -523,6 +532,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30E, at the integrator's ask): the validation scope shortened to the record check's limit by a plain cut; no claim changed. AI-written."
+    },
+    {
+      "en": "30 November 2026, row MP4. Green's identity for a grid rectangle went into CircleAggregation under the strip lemma of the path law (a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns). At row MP's owner's word that one proof is right, boundary_same_of_flat, its statement unchanged, became a call of that identity's flat case on the square (flat_square_sides), and boundary_turns_zero_of_flat, its statement unchanged, the flat case of the new boundary_cell_sum: for a near grid on at least three places, flat or not, the walk round the boundary is alike the sum of the cell turns. The path law is still stated here and still under the staircase law and the circle obstruction; the nearly fixed point no longer calls it, and both now rest on CircleAggregation.flat_rectangle_sides. loop_shift, and in CircleAggregation the helpers ups, rights, pathEnd_append, pathSum_append, pathEnd_ups, pathEnd_rights, ups_sum and rights_sum, are called by no proof outside their own group. The triangle step of next_delta is done in tricolored-triangles-count-the-boundary-rounds-on-three-places, and the square's fixed point over the reals in a-continuous-map-of-the-square-to-itself-fixes-some-point. An independent reader checked the move."
     }
   ],
   "text_versions": []

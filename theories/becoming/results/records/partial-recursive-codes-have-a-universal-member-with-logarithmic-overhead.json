@@ -76,7 +76,7 @@
       "kind": "correspondence"
     },
     {
-      "en": "The bound under word' is linear in the bit length of the certifier's code number with factor four, not that bit length plus a constant.",
+      "en": "The bound under word' is linear in the bit length of the certifier's code number with factor four, not that bit length plus a constant. In part in the record partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing: among Mathlib's partial recursive codes some member is universal under the length-first pairing word'' as well, and a code s sound for it outputs nothing at any n with size n + size s + 2·size(size s) + 1 ≤ n, its bit length plus logarithmic terms.",
       "kind": "scope"
     },
     {
@@ -98,7 +98,7 @@
     "en": "Compiled with Lean 4.30.0-rc2 from the worktree against the pinned Mathlib, whose Computability modules were compiled to private files, and the core's scratch build: exit 0 with no output, and the axiom listing reports propext, Classical.choice and Quot.sound and no other (payload-mathlib.txt in the row's study folder). Read against the Lean by two independent AI statement reads, not reviewed by a person; its periphery checker had not run when this was written."
   },
   "next_delta": {
-    "en": "Land the file in the periphery under a checker with Mathlib's Computability built; then a formal theory whose theorems a member enumerates, giving the limit as the incompleteness of that theory."
+    "en": "A formal theory whose theorems a member enumerates, giving the limit as the incompleteness of that theory."
   },
   "correspondence": {
     "en": "Kleene's enumeration of the partial recursive functions with a universal function (Kleene 1938, On notation for ordinal numbers, and Introduction to Metamathematics 1952; Turing 1936 for the universal machine), in Mathlib's formalization of partial recursive codes (Carneiro 2019, Formalizing computability theory via partial recursive functions, ITP); the plain complexity K and its invariance (Solomonoff 1964; Kolmogorov 1965; Chaitin 1969); Chaitin's limit (Chaitin 1974). All locators unverified. Here the universal member decodes the core's own pairings by unbounded search, sizes are bit lengths of numbers, and the certifier is a member, not a formal theory."
@@ -246,6 +246,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30E, at the integrator's ask): the statement and the validation scope shortened to the record check's limit by a plain cut; no claim changed. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP4): the not-shown item on the bound's shape now says that KolmogorovPairing states the limit under the length-first pairing (record partial-recursive-codes-have-a-universal-member-under-the-length-first-pairing). The file's landing under its checker, named in the next step, was done by train TR-30E. Nothing else in the record changed. AI-written."
     }
   ],
   "text_versions": []
