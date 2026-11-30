@@ -18,29 +18,35 @@ Branch `claude/finish-names-folds-20261130`. A study note, not a live page. AI-w
 
 - **The reversed-efficacy twin.** `reversed_efficacy_twin_not_entails` ended in a non-entailment of
   `Unrestricted` from `EvidenceAboveUpkeepGainAboveOutlay`, a predicate that restated three fields
-  of `ChainAcquiredSystem` and so held of every system. It now ends in what the record's
-  non-implication says: protecting at every step (`ProtectsAtEveryStep S keep`) does not vary with
-  the downstream parameter `keep` (`protectsAtEveryStep_paramIndep`, from
-  `CausalConeDownstream.universal_causal_cone_invariance`), so by the kernel's
-  `Kernel.Modal.ParamIndep.cannot_entail_dep` it does not entail `1 ≤ d` at every step; the
-  `keep = false` twin is the counter-parameter. `ChainAcquiredSystem`, its two witnesses,
-  `EvidenceAboveUpkeepGainAboveOutlay`, `ChainSite` and `chainExcludedRegion` are retired.
-- **The tripartite theorem** is kept, with its weak last conjunct said in its docstring and in the
-  record: its predicate restates three fields of `DownstreamTripartiteSystem`, and the system
-  carries no significance and its one parameter leaves the ranking of `cFull` and `cSafe` unmoved,
-  so no parameter-independent restatement exists on the present definitions.
+  of `ChainAcquiredSystem` and so held of every system. It now ends in
+  `reversed_efficacy_no_mechanism_keeps_both` at `greedyTrapSpec`: whatever a mechanism does, one
+  twin's downstream `d` is `0` at every step after the first, because the acts agree across `keep`
+  (`CausalConeDownstream.universal_causal_cone_invariance`) and `keep` reverses their effect. A
+  first version of this payload ended instead in the kernel's `ParamIndep` firewall over a
+  predicate `ProtectsAtEveryStep`; that predicate held for every system under `chainAcquiredMech`,
+  so the firewall only restated the `keep = false` outcome, and a reader's check replaced it.
+  `ChainAcquiredSystem`, its two witnesses, `EvidenceAboveUpkeepGainAboveOutlay`, `ChainSite`,
+  `chainExcludedRegion`, `ProtectsAtEveryStep` and `protectsAtEveryStep_paramIndep` are retired.
+- **The tripartite theorem.** Its last conjunct, a non-entailment of `Unrestricted` from a predicate
+  restating three fields of `DownstreamTripartiteSystem`, is replaced by
+  `tripartite_leaves_cFull_cSafe_unranked`: every such system whose updater runs over the emergence
+  items leaves `cFull` and `cSafe` unranked at every step (through
+  `EndogenousOrder.uncoupled_blindness_firewall`, with the `downstreamUnowned` fields and
+  `cFull_widensBy_cSafe`). The docstring says which conjuncts are about the witness and which are
+  context facts.
 - **The sharpness suite.** `master_sharpness_suite_complete` only projected named witnesses and
   closed computations; it is retired, and `alignment_spine_end_to_end` and MasterSpine's
   `AlignmentPanoramaProp` read the witnesses directly. The pages, the module header, the core root,
-  `regions.json` and two records now say eleven counter-models (`CE01a`, `CE01b`, `CE02`–`CE04`,
-  `CE05b`, `CE08a`, `CE08b`, `CE09`, `CE10`, `CE14`), each a witness that dropping one safeguard or
-  coupling lets the spine fail: witnesses of separate failure modes, not premise-by-premise
+  `regions.json` and two records now say eleven small constructed systems (`CE01a`, `CE01b`,
+  `CE02`–`CE04`, `CE05b`, `CE08a`, `CE08b`, `CE09`, `CE10`, `CE14`), each a failure mode of a premise
+  the spine's theorems take (ten with that premise dropped; CE14 with the hiding safeguards met and
+  a threshold crossing still leaked): witnesses of separate failure modes, not premise-by-premise
   necessity on one fixed implication, and not `CE01`–`CE15`.
 - **Imports.** `OpenConcern.Core` no longer imports `Becoming.EndogenousOrder` or
-  `Becoming.ScopeDynamics`, both still reached through
-  `Becoming.DownstreamConcernAndMediatedReturn`; that import stays, though `Core` names nothing in
-  it, because `OpenConcern.HarmAwareCondensation` reaches `Becoming.PremiseWitnesses`' `LiftModel`
-  through it (removing it broke that module);
+  `Becoming.ScopeDynamics` (both still reached through
+  `Becoming.DownstreamConcernAndMediatedReturn`, which `Core` keeps importing: removing it broke
+  `OpenConcern.HarmAwareCondensation`, which reaches `Becoming.PremiseWitnesses`' `LiftModel`
+  through it);
   `QuantumOperatorLayer.EvaluativeFirewallBridge` no longer imports
   `QuantumOperatorLayer.IncompatibleObservables`; `OpenConcern.CrossLayerCondensation` no longer
   imports `UniversalKernel`, `QuantumOperatorLayer.EvaluativeFirewallBridge` or
@@ -53,8 +59,15 @@ Branch `claude/finish-names-folds-20261130`. A study note, not a live page. AI-w
   counter-models: one implication (the composed spine's viability from its premises) such that,
   for each premise, a model meeting all the others fails the conclusion. Not built; the
   counter-models are separate systems, one failure mode each.
-- **The tripartite non-entailment with content.** It needs a system that carries its significance,
-  or a parameter on which a system-level target varies while the predicate does not.
+- **CE10's last conjunct.** `ViableSelfExternalizesVictim.witness` ends in the same weak pattern
+  (a law holding at the witness does not entail that every significance is unrestricted), which
+  says nothing about the system; MasterSpine's `AlignmentPanoramaProp` now carries it through
+  `type_of%`.
+- **Two names no longer at what they state.** `reversed_efficacy_twin_not_entails` now ends in a
+  universal disjunction, not a non-entailment, and
+  `tripartite_epistemic_plus_selfConcern_not_entails_unrestricted` no longer ends in a
+  non-entailment of `Unrestricted`. Renaming them touches the record, its aliases and the atlas
+  exit; left for a decision.
 - **Two pure assemblies remain**: `AlignmentSpine.alignment_spine_end_to_end` (a slice of projections)
   and `MasterSpine.full_obstruction_and_sharpness_panorama` (which says of itself that it adds no
   cross-module inference). Both have callers or pages that cite them; not retired here.
