@@ -3449,7 +3449,7 @@
     "a-held-regulator-runs-by-itself-and-the-world-is-read-off-it": {
       "region": "knowing",
       "base": "general",
-      "note": "InternalModel: with the sensed value fixed the regulator runs by itself and the world is read off that run (row MP2 imp, 03 §12)"
+      "note": "InternalModel: with the sensed value fixed the regulator runs by itself, and where the blanket detects the world the world is read off that run (row MP2 imp, 03 §12)"
     },
     "mutual-reach-told-apart-at-a-resolution": {
       "region": "map",
@@ -3464,7 +3464,7 @@
     "a-grid-map-nearly-fixes-some-point": {
       "region": "knowing",
       "base": "general",
-      "note": "GridFixedPoint: a near grid map of the square moves some point by at most one in each coordinate (row MP2 brouwer, 03 §6)"
+      "note": "GridFixedPoint: a map of the grid square whose image changes by at most one in each coordinate per axis step moves some point by at most one in each coordinate (row MP2 brouwer, 03 §6)"
     },
     "sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead": {
       "region": "knowing",
@@ -6367,7 +6367,7 @@
     "Becoming.GridFixedPoint": {
       "region": "knowing",
       "base": "general",
-      "note": "a grid map of the square that moves neighbours to neighbours moves some point by at most one in each coordinate; a grid form of Poincaré–Miranda (row MP2 brouwer, 03)"
+      "note": "a map of the grid square whose image changes by at most one in each coordinate per axis step moves some point by at most one in each coordinate; a grid form of Poincaré–Miranda (row MP2 brouwer, 03)"
     },
     "Becoming.DescriptionComplexity": {
       "region": "knowing",
