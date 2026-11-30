@@ -104,7 +104,8 @@ def owner_of(path, root=ROOT, rev=None):
             d = json.loads(meta) if meta else {}
         except json.JSONDecodeError:
             d = {}
-        return d.get('owner') or _row_of(str(d.get('reader') or '')) or _row_of(str(d.get('id') or '').replace('r-', '', 1).upper())
+        m = re.match(r'r-([a-z][a-z0-9]*)-', str(d.get('id') or ''))     # the pass id names its row: r-<row>-<slug>
+        return d.get('owner') or (m.group(1).upper() if m else None) or _row_of(str(d.get('reader') or ''))
     if s.owner.startswith('field:'):
         body = read(path)
         try:

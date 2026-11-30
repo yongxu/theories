@@ -71,6 +71,11 @@ class Owners(unittest.TestCase):
         self.assertEqual(len(f), 1)
         self.assertIn('owned by row DT, changed under row WT', f[0][2])
 
+    def test_a_pass_id_names_its_row_before_any_row_its_reader_text_mentions(self):
+        write(self.root, f'{PASSES}/r-way-c/read.json',
+              json.dumps({'id': 'r-way-c', 'reader': 'a session of row WAY, handed to row WS as one pass'}))
+        self.assertEqual(stores.owner_of(f'{PASSES}/r-way-c/links.jsonl', self.root), 'WAY')
+
     def test_an_addition_is_never_flagged(self):
         write(self.root, f'{PASSES}/r-dt-b/terms.jsonl', '{"id": "t-x-1"}\n')
         self.assertEqual(self.flags(commit(self.root, 'Row WT: an addition', f'{PASSES}/r-dt-b/terms.jsonl')), [])
