@@ -32,7 +32,7 @@
   ],
   "does_not_show": [
     {
-      "en": "Sperner's lemma in two or more dimensions, an odd number of fully labelled cells, and Brouwer's fixed point through it. In part, and by another route, in the record a-grid-map-nearly-fixes-some-point: a map of the grid square that changes each coordinate of the image by at most one along a step moves some point by at most one in each coordinate, by a winding argument and not through Sperner's lemma; not over the reals, and not above two dimensions.",
+      "en": "Sperner's lemma in two or more dimensions, and Brouwer's fixed point through it. In part: with three labels, distinct corners and endpoint-only sides on the standard grid right triangle the count of fully labelled triangles is odd (tricolored-triangles-count-the-boundary-rounds-on-three-places). General triangulations, higher dimensions and Brouwer via Sperner remain open here.",
       "kind": "scope"
     },
     {
@@ -137,6 +137,9 @@
     },
     {
       "en": "30 November 2026 (row MP2, at row MP's owner's yes): the not-shown item on two dimensions and Brouwer's fixed point now says that row MP2's GridFixedPoint answers it in part (record a-grid-map-nearly-fixes-some-point). Nothing else in the record changed. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP4, at row MP's owner's yes): the not-shown item on two or more dimensions now says that Sperner's parity is proved in part, on the standard triangulation of a right triangle with three labels (record tricolored-triangles-count-the-boundary-rounds-on-three-places, GridSperner). The earlier pointer to the grid's nearly fixed point leaves this item; that record and the square's fixed point over the reals are joined to it by their own records. Nothing else in the record changed. AI-written."
     }
   ],
   "text_versions": []

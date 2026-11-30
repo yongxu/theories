@@ -74,7 +74,7 @@
 
    | Lane | Record (owner) | Edit |
    |---|---|---|
-   | green, `landed-record-edits.json` | `a-grid-map-nearly-fixes-some-point` (row MP2) | **required**: ten edits, to be applied in their order, for the new proof route of its two-sides law and its degree law (two laws' wording, declaration lists, the dependency on `near-aggregation-on-a-cycle`, a new dependency on Green's record, a history entry), each with its exact old value. Apply in one revision with green 4 and brouwer2 1 below, and restate the validation scope against the train's receipt |
+   | green, `landed-record-edits.json` | `a-grid-map-nearly-fixes-some-point` (row MP2) | **required**: eleven edits, to be applied in their order, for the new proof route of its two-sides law and its degree law (two laws' wording, declaration lists, the dependency on `near-aggregation-on-a-cycle`, a new dependency on Green's record, a history entry), each with its exact old value. Apply in one revision with green 4 and brouwer2 1 below, and restate the validation scope against the train's receipt |
    | green, 2 | `sperner-on-a-line` (row MP) | its first not-shown item, replaced whole: the triangle case is now proved in part. Its owner said yes, 30 November |
    | green, 4 | `a-grid-map-nearly-fixes-some-point` (row MP2, this row's own) | `next_delta`: the triangle step retired |
    | green, 5 | `near-aggregation-on-a-cycle` (row MP) | related pointer to Green's record. Its owner said yes, 30 November |
@@ -84,12 +84,26 @@
 5. **The crosswalk.** Two lanes have a `crosswalk-edits.json`, each edit with its exact old value: lane conley2 (the attractor reading, and one more target) and lane tree2 (one sentence of `cx-dpc-transcritical` that row MP2's tree record made incomplete). Apply them once steps 3 and 4 are done.
 6. **The Chinese editions**, the render, then the path-selected gate.
 
-Steps 4 and 5 are done by this row, at the integrator's word, on the branch `claude/mp4-install-20261130`, cut from this branch's tip: the home paragraphs with their line edits, the two crosswalk files, and the edits of landed records. That branch's commit message says what it holds. Its new paragraphs link record pages that exist only once step 3 has installed the records, and its record edits name records of this batch, so it is merged after step 3.
+Steps 4 and 5 are done by this row, at the integrator's word, on the branch `claude/mp4-install-20261130`: see the next section.
+
+## Steps 4 and 5, on `claude/mp4-install-20261130`
+
+The branch is cut from the payload's tip. Two scripts made its changes, each asserting every exact old value before writing (`tmp/mp-round3-2026-11-30/install/install_homes.py` and `install_records.py`, in the row's git-ignored working folder). An independent reader read the result ([ASSEMBLY-READ-B.md](ASSEMBLY-READ-B.md), last section), and its findings are taken.
+
+- **Chapters 02, 03, 05 and 08:** every home paragraph of the table above at its place, under thirteen new anchors, and the thirteen line edits of the drafts.
+- **`correspondences.json`:** the three crosswalk edits (step 5).
+- **Eight landed records, each with one history entry:**
+  - `a-grid-map-nearly-fixes-some-point` (row MP2's): the eleven edits of `lanes/green/landed-record-edits.json`, the next step with the triangle retired, the scope item on fixed points over the reals (lane brouwer2's edit, in this row's wording, so that the item still says what the record does not show), and a restated validation scope.
+  - `sperner-on-a-line` and `near-aggregation-on-a-cycle` (row MP's, at their owner's yes).
+  - Five of row MP2's records, narrowed where this row answers a next step or a not-shown item, as row MP2 did for row MP's records: `a-held-regulator-runs-by-itself-and-the-world-is-read-off-it`, `mutual-reach-told-apart-at-a-resolution`, `sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead`, `partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead` and `every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root`. This is the narrowing listed below under later pieces; it is done there, not owed.
+  - Lane brouwer2's superseded record edit 2 is not applied.
+- **Left to the train:** the sha256 pins of landed records, which it re-points with the receipt (source and receipt together): the eight records edited here pin Lean files this payload changed, and three records pin a chapter this branch changed (`exit-from-a-margin` and `capture-by-counted-choices` pin 03, `what-would-give-c` pins 08). Also the Chinese editions and the render.
+- **Merge it after step 3 and before the render.** Until the thirteen records are installed and the core receipt is the train's, the branch fails exactly these checks, and no others were found: thirteen chapter links to record pages of this batch; four `related` or `dependencies` links to records of this batch (`test_schema2`: "missing or self result link"); and the receipt binding of `a-grid-map-nearly-fixes-some-point`, because the landed core receipt does not know `boundary_rim` and `boundary_cell_sum`.
 
 ## Later pieces, not claimed
 
 The second wave and what is out of reach are on [the row's page](README.md#what-stays-unproved). Besides those:
 
-- Nine declarations are now called by no proof: `GridFixedPoint.loop_shift`, and in `CircleAggregation` the path helpers `ups`, `rights`, `pathEnd_append`, `pathSum_append`, `pathEnd_ups`, `pathEnd_rights`, `ups_sum` and `rights_sum`, which row MP2 added for the earlier proof of the two-sides law. They stay in this payload so that no landed declaration leaves with it (row MP2's landed record names the eight helpers; `loop_shift` is named by no record once that record's edits are applied). Retiring them, with that record's reference lists, is row MP's row MP5, after this payload lands: its owner will retire the eight, and takes `loop_shift` in the same pass at this row's yes.
+- Nine declarations are now called by no proof outside their own group: `GridFixedPoint.loop_shift`, called by nothing, and in `CircleAggregation` the eight path helpers `ups`, `rights`, `pathEnd_append`, `pathSum_append`, `pathEnd_ups`, `pathEnd_rights`, `ups_sum` and `rights_sum`, which row MP2 added for the earlier proof of the two-sides law and which call only each other. They stay in this payload so that no landed declaration leaves with it (row MP2's landed record lists the eight helpers; `loop_shift` is in no record's declaration list once that record's edits are applied). Retiring them, with that record's reference lists, is row MP's row MP5, after this payload lands: its owner will retire the eight, and takes `loop_shift` in the same pass at this row's yes.
 - The inner bound `size (w * 2 ^ size e + e) ≤ size w + size e` is proved in both `DescriptionComplexity.word'_overhead` and `DescriptionPairing.word''_overhead`; one shared lemma would do.
-- Row MP2's records for the six pieces have `next_delta` and `does_not_show` items that this row answers in part (the sufficiency half, the linear form, the passage to resolution zero, the self-delimiting length code, Sperner on a triangle). Narrowing them with history notes, as row MP2 did for four of row MP's records, is owed and not done here.
+- Row MP2's records for the six pieces had `next_delta` and `does_not_show` items that this row answers in part (the sufficiency half, the linear form, the passage to resolution zero, the self-delimiting length code, Sperner on a triangle). They are narrowed with history notes on the install branch (the section above); the tree record needed none.

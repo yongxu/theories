@@ -209,3 +209,164 @@ One older wording I did not flag before, which you may also want to fix: the res
 ## Verdicts
 - **README.md:** ready once R1, R2 and R4 are fixed, R4 meaning the rebuild has ended and its receipts and the two read files are in SF.
 - **INSTALL.md:** ready once R1, R3 and R4 are fixed.
+
+---
+
+## Read of the install branch (homes, crosswalk, edits of landed records)
+
+*The install step was applied on claude/mp4-install-20261130, cut from the payload's tip, and the reader was asked to check it before it was committed.*
+
+The install does what the drafts say, except for one thing: none of the sha256 pins in the eight records were updated. You said the grid record's two pins must equal the files' bytes, and they don't. Everything else I found is wording: 1 FALSE (the pins), 6 UNCLEAR, no OVERSTATED or STALE. I ran no builds or tests and edited nothing; my helper scripts and outputs are under `tmp/mp-round3-2026-11-30/assembly/read-B/`.
+
+## 1. Chapters (02, 03, 05, 08)
+
+All right. I compared each chapter line by line, HEAD against the worktree, using the drafts at HEAD under `$SF/lanes/`. Your scripts read the same drafts from `tmp/…/lanes/`; those are byte-identical to HEAD apart from perron2's draft, whose first (header) line differs, and that line is not placed.
+
+- **Insertions.** Every inserted line is verbatim from a draft, at the place and in the order the INSTALL table names:
+  - 03 §12: imp2's four paragraphs, then lin's two, before `#r-common-responses-across-question-languages`.
+  - 03 §6: green's Sperner paragraph, then brouwer2's, directly after the grid paragraph and before "The merge of a part…". pair's three paragraphs sit after row MP2's periphery paragraph and before `#r-mean-and-typical-growth-on-a-course`.
+  - 02: conley2's two paragraphs, before "Earlier modules state cases on frames".
+  - 05: tree2's paragraph and Reading, before `#r-a-pair-tolerates-only-within-a-window`; Green's paragraph between `#r-near-aggregation-on-a-cycle` and `#r-reading-through-a-pool`.
+  - 08: perron2's paragraph group, before `#what-a-summary-keeps`.
+- **Line edits.** Every changed line is explained by a draft's old → new: imp2, lin, green ×3 (03 Sperner line, 03 grid item 6, 05 pointer), brouwer2, pair ×2, conley2 ×2 and perron2 C1–C3. Nothing else in the chapters changed.
+- **Links.** Every new in-chapter `#r-…` and `0X-….md#r-…` link resolves. The only broken links are the 13 record pages of this batch (02: 2, 03: 8, 05: 2, 08: 1). I found no other.
+
+## 2. The green paragraphs and the grid paragraph against the Lean now
+
+Every `Module.name` cited in all changed chapter lines exists under its module. That includes `GridFixedPoint.boundary_cell_sum`, `boundary_rim`, `boundary_turns_zero_of_flat` (now the flat case of `boundary_cell_sum`), `unflat_cell_of_boundary_turns`, `boundary_needs_three_places` and `CircleAggregation.flat_square_sides` (now the whole proof of `boundary_same_of_flat`). No paragraph still cites the retired `GridSperner.flat_boundary_walk` or `flat_forward_sides`. The mathematical sentences match the Lean.
+
+**UNCLEAR, U1. 05, `#r-a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns`**
+- **As written:** "the two-sides law on that square (link to `03-KNOWING.md#r-a-grid-map-nearly-fixes-some-point`) is the flat case on the square itself (`CircleAggregation.flat_square_sides`)".
+- **What the branch states:** the 03 grid paragraph never states or names the two-sides law (`GridFixedPoint.boundary_same_of_flat` or `sides_same_of_flat`). It gives only the degree law and its sum form, so the link lands on a paragraph without the law it names.
+- **Replacement:** "the two-sides law on that square (`GridFixedPoint.boundary_same_of_flat`, under the grid paragraph (link to `03-KNOWING.md#r-a-grid-map-nearly-fixes-some-point`)) is now a call of the flat case on the square itself (`CircleAggregation.flat_square_sides`)". Alternatively, add one clause naming `boundary_same_of_flat` to the grid paragraph.
+
+## 3. correspondences.json
+
+Right. Applying the three drafted edits to HEAD reproduces the worktree file exactly (the `cx-dpc-attractor` reading, one appended target to 5, and the `cx-dpc-transcritical` `source_adds`). Nothing else changed. The format is kept: indent 1, non-ASCII written as is, as at HEAD.
+
+## 4. The eight records
+
+All eight parse and keep their format. Every statement is within 300 characters and every validation scope within 600. Every `related` or `dependencies` id is either a landed record or one of the 13 drafts.
+
+**FALSE, F1. The sha256 pins.**
+- **What I found:** the two pins you said were updated in `a-grid-map-nearly-fixes-some-point` (GridFixedPoint, CircleAggregation) are unchanged from HEAD. They do not equal the files: GridFixedPoint is now `67013606…` (pin `cf10e4a4…`) and CircleAggregation `81d2b386…` (pin `98662f06…`).
+- **Same in the other seven records:** InternalModel, PerronGap, ConleyResolution, CircleAggregation, DescriptionComplexity ×2 and Equilibria are all still pinned to old bytes.
+- **Outside the eight, for the re-pin list:**
+  - `where-unilateral-improvement-comes-to-rest` (Equilibria) and `tree-reach-keeps-a-floor-exactly-where-kept-outweighs-dropped` (TreeThreshold) are stale too.
+  - Three records pinned the HEAD bytes of a chapter this install changed and are now stale: `exit-from-a-margin` and `capture-by-counted-choices` (03) and `what-would-give-c` (08). Most other chapter pins in the repository were already stale at HEAD.
+- **Fix:** re-pin before committing, or state that the INSTALL step 3 re-pin is left to the train.
+
+### a-grid-map-nearly-fixes-some-point
+- **The ten edits:** applying `landed-record-edits.json` in order to HEAD reproduces the record exactly, apart from three intended changes: `next_delta`, the reworded scope item and the validation scope.
+- **`next_delta`:** "The cube by induction on its faces." is right.
+- **Your scope item:** right. `brouwer_square` covers the unit square and `brouwer_rectangle` covers `a ≤ b`, `c ≤ d`. The proof uses this record's `zero_or_sign_change_cell` on fine grids (via `approximate_common_zero`) and then compactness, and it matches the brouwer2 draft.
+- **Validation scope:** 528 characters. Its figures (GridFixedPoint 128 / 75, CircleAggregation 185 / 136) match `payload-scratch-build.json`.
+- **Declarations:** every declaration under a law is in a reference list, and each one exists.
+- **Laws, dependency details and history:** laws 0 and 1, the new dependency on Green's record and the near-aggregation detail are true of the Lean. `path_potential` is no longer called by any GridFixedPoint proof; it appears only in a docstring. `loop_shift` is called by nothing.
+
+**UNCLEAR, U2. History entry: "loop_shift, and in CircleAggregation the helpers ups, rights, pathEnd_append, pathSum_append, pathEnd_ups, pathEnd_rights, ups_sum and rights_sum, are no longer called by any proof."**
+- **What the Lean states:** `ups` and `rights` are still called by `pathEnd_ups`, `pathEnd_rights`, `ups_sum` and `rights_sum`, and those (with the two append lemmas) call themselves by recursion. What is true is that no proof outside this group calls any of them.
+- **Replacement:** "… are called by no proof outside their own group." Law 0 still lists these eight helpers, which no proof of the path law now uses. That is harmless, but you could drop them or note it.
+
+**UNCLEAR, U3. The dependency on `near-aggregation-on-a-cycle`, `interface.conditions`.**
+- **As written:** "Flat cells on the grid 0, …, N; nearness on a cycle of n places, n at least 3 for the reversal."
+- **What the branch states:** after edits 6 and 7 the output and input no longer involve flat cells or the path.
+- **Replacement:** "Nearness on a cycle of n places, n at least 3 for the reversal."
+
+### sperner-on-a-line
+The fact stated is right (`triangle_sperner`), and the history is right: the grid record and the Brouwer draft both carry `sperner-on-a-line` as related.
+
+**UNCLEAR, U4. The replaced not-shown item no longer says what is not shown.**
+- **As written:** "In part: with three labels, distinct corners and endpoint-only sides on the standard grid right triangle the count of fully labelled triangles is odd (…). General triangulations, higher dimensions and Brouwer via Sperner remain open here."
+- **Replacement:** "Sperner's lemma in two or more dimensions, and Brouwer's fixed point through it. In part: with three labels, … is odd (tricolored-triangles-count-the-boundary-rounds-on-three-places). General triangulations, higher dimensions and Brouwer via Sperner remain open here."
+
+### near-aggregation-on-a-cycle
+Right. The related entry is the draft's text verbatim, and the history is true: 22 declarations before `strip_same`, now a call of `flat_rectangle_sides`, with earlier statements unchanged.
+
+### a-held-regulator-runs-by-itself-and-the-world-is-read-off-it
+Right. The two not-shown items match `held_extension_iff_orbit_extension`, `lpo_of_held_extension`, `orbitDecoder_reads` and `holds_of_model_along`; they correctly say "on one course" and keep robustness and structural stability open. The `next_delta` drops only the steps now done, and the history ("the next step and two not-shown items") is true.
+
+### mutual-reach-told-apart-at-a-resolution
+Right. All three items match `listed_complete` (total preorder, positive value, `d x x = 0`, `d x y ≤ 0 → x = y`) and `separation_iff_bool_choice`, including that the converse for mutual reach alone is not shown. The history's "the receipt … was bound when the record landed" is true: the status is `recorded-checked`, with one proof binding and the TR-30E history entry.
+
+### sound-certifiers-of-no-short-description-fall-silent-beyond-their-overhead
+The item is true: it matches `chaitin_limit_word''` and `no_constant_index_allowance` ("one to one on pairs"). The new related detail is true too: `chaitin_limit_word''` is `silent_where_room univ word''_overhead sound (room_of_ge_size big) x`, and `silent_where_room` is in this record's declarations.
+
+**UNCLEAR, U5. History: "the first step of the next step, a self-delimiting code of the index, is done".**
+- **What the Lean states:** the old step asked for overhead "size e plus lower terms, giving the classical shape of the bound". The overhead `size e + 2·size(size e) + 1` is done. But the classical shape the record's own item names (own size plus a constant) is not reached, and `no_constant_index_allowance` shows no pairing that is one to one on pairs can reach it.
+- **Replacement:** "… is done in DescriptionPairing (overhead size e + 2·size(size e) + 1). The constant form of the classical shape is shown unreachable for any pairing one to one on pairs, so only prefix-free descriptions remain of that step."
+
+### partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead
+Right. The item matches `exists_universal_word''` and `chaitin_K_word''`, whose premise is the K-soundness `t < K_U x` that the item calls "sound for it". The landing claim holds: `kolmogorov-codes-verification.json` and the manifest entry are on the branch, from row MP2's TR-30E train.
+
+### every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root
+The `next_delta` and the related detail are right; the detail matches `exists_primitive_settling` and `primitive_generalized`. The history is true as written.
+
+**UNCLEAR, U6. The not-shown item gets no pointer, unlike every other narrowed record.**
+- **As written (unchanged):** "Settling and the line of eigenvectors are stated for positive matrices, not for a primitive one through its positive power; irreducible webs no power of which is positive are not treated."
+- **Suggest appending:** "In part in the record every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step: for a nonnegative matrix with a positive power `M^k`, `k > 0`, the whole sequence settles and the complex generalized eigenspace at ρ is one line."
+
+## 5. Against INSTALL's step 4 and 5 tables
+
+- **Done as listed:** every home and line edit, including green's required item 6 on the grid paragraph; the crosswalk (step 5); `landed-record-edits.json`; green 2, 4 and 5; brouwer2 1 (in your wording); and pair's named narrowing of sound-certifiers. brouwer2 2 was not applied, as intended.
+- **Beyond the tables:** four more narrowings (held-regulator, mutual-reach, partial-recursive, every-kind). The INSTALL text should list them, so the integrator does not take them for unreviewed edits.
+- **Done in a different order:** INSTALL puts step 3 first (install the 13 records, then re-pin). This branch has step 4 and the record edits but not the 13 records. So the new `dependencies` and `related` entries pointing at batch ids (grid-map → `a-grid-rectangle-rim-…` and six `related` links), and the 13 chapter links, fail the registry and link checks until step 3 lands. That is fine if step 3 lands in the same commit or train; the re-pin is F1.
+- **The 13 drafts after the move:** every declaration they cite still exists. (I did not check their sha pins.)
+
+## Verdict
+Fix F1 (re-pin, or record the deferral) and U1–U6, all one-line wording changes; then this install can be committed. Commit it with, or after, step 3, the installation of the 13 records.
+
+*Assembler's note: U1 to U6 are taken as proposed. On F1, the pins are left as main has them on purpose: the train re-points landed records, source and receipt together, and a source pin moved alone fails the receipt binding; the hand-over says so and lists the records.*
+
+---
+
+## Confirm of the install fixes
+
+All six fixes are right, and none introduced a new error in the chapters or the records. The new INSTALL section is true of the branch, with one exception: an older bullet still says what the U2 fix corrected. I checked read only, re-applying the eleven drafted edits to HEAD and re-tracing every chapter change against the working drafts; I ran no tests.
+
+## The six fixes
+
+- **U1 (05, Green paragraph): right.** It now names `GridFixedPoint.boundary_same_of_flat`, whose whole proof is `flat_square_sides flat`, and links to the grid paragraph without saying that paragraph states the law. The placed text equals the updated green home draft.
+- **U2 (grid record history): right.** It now ends "are called by no proof outside their own group." Law 0 still listing the eight helpers is fine with that explanation.
+- **U3: right.** `landed-record-edits.json` now has eleven edits; edit 8 sets `interface.conditions` to "Nearness on a cycle of n places, n at least 3 for the reversal." Applying the eleven to HEAD reproduces the record. The only other differences are the three intended ones: `next_delta`, the scope item (`does_not_show[4]`) and the validation scope.
+- **U4 (sperner-on-a-line): right.** The item now begins "Sperner's lemma in two or more dimensions, and Brouwer's fixed point through it. In part: …", and matches `triangle_sperner`.
+- **U5 (sound-certifiers history): right.** It names the overhead reached, `size e + 2·size(size e) + 1` (`word''_overhead`), and says the constant form is out of reach for any pairing one to one on pairs (`no_constant_index_allowance`).
+- **U6 (every-kind, not-shown item 4): right.** Your wording checks against the Lean:
+  - "positive right and left eigenvectors exist at one positive eigenvalue ρ" is `exists_primitive_settling`;
+  - "every ratio settles at every step" is `primitive_settles`: an explicit bound at every `t`, then convergence, for any `x`;
+  - "every complex vector killed by a power of M − ρ is a multiple of the right eigenvector" is `primitive_generalized`.
+  
+  The history ("the not-shown item … now says so") is true.
+
+## The rest of the install, re-checked
+- Every chapter change still traces to a working draft line, at the place and in the order the table names. The only broken links are the 13 record pages of this batch.
+- All eight records parse in their earlier format and stay within the 300 and 600 character limits.
+- Every `related` or `dependencies` id is either a landed record or one of the 13 drafts.
+
+## INSTALL, new section "Steps 4 and 5, on `claude/mp4-install-20261130`"
+
+Each of these checks out against the branch:
+- "thirteen new anchors" and "the thirteen line edits": both 13.
+- "the eleven edits of `lanes/green/landed-record-edits.json`": true.
+- The scripts are in a git-ignored folder: true, `/tmp/` in `.gitignore`.
+- The eight records each carry one new history entry, and brouwer2's edit 2 is not applied: true.
+- "Left to the train": true. All eight edited records pin Lean files this payload changed. The three chapter-pinning records are `exit-from-a-margin` and `capture-by-counted-choices` (03) and `what-would-give-c` (08).
+- "four `related` or `dependencies` links to records of this batch": exactly four, from `a-grid-map-nearly-fixes-some-point` (dependency), `near-aggregation-on-a-cycle`, `sound-certifiers-…` and `every-kind-…-gap-below-the-root` (related).
+- "thirteen chapter links to record pages of this batch": true.
+- The receipt-binding failure is plausible, since `boundary_rim` and `boundary_cell_sum` are new, but I did not run it. "No others were found" rests on your test run, not my read.
+- "the tree record needed none": true. Its `next_delta` (a coding as a web of kept links) and its not-shown items are not answered by `TreeSubcritical`.
+- "Later pieces", third bullet, saying the narrowing is done: true.
+
+**Still wrong (UNCLEAR, the same point as U2): "Later pieces", first bullet.**
+- **As written:** "Nine declarations are now called by no proof: `GridFixedPoint.loop_shift`, and in `CircleAggregation` the path helpers …"
+- **What the Lean states:** `ups` and `rights` are still called by `pathEnd_ups`, `pathEnd_rights`, `ups_sum` and `rights_sum`, and the append lemmas call themselves. Only `loop_shift` is called by nothing at all.
+- **Also in that bullet:** "`loop_shift` is named by no record once that record's edits are applied". It is dropped from every declaration list, but the record's new history entry still names it.
+- **Replacement:** "Nine declarations are now called by no proof outside their own group: `GridFixedPoint.loop_shift`, called by nothing, and in `CircleAggregation` the eight path helpers … (`loop_shift` is in no record's declaration list once that record's edits are applied)."
+
+## New errors introduced
+None in the chapters or records. The only wording still wrong is the "Later pieces" bullet above.
+
+## Verdict
+The install branch can be committed as it stands; it must be merged after step 3 installs the 13 records, as the new section says. INSTALL.md needs the one-bullet fix first.
+
+*Assembler's note: the one bullet still wrong, in the hand-over's later pieces, is reworded as proposed. The receipt-binding failure the reader did not run is the output of the repository's test_schema2 on this branch.*

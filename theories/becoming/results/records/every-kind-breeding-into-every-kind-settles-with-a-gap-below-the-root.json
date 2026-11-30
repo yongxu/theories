@@ -119,7 +119,7 @@
       "witness": "Becoming.Representation.PerronGap.root_generalized_pow"
     },
     {
-      "en": "Settling and the line of eigenvectors are stated for positive matrices, not for a primitive one through its positive power; irreducible webs no power of which is positive are not treated.",
+      "en": "Settling and the line of eigenvectors are stated for positive matrices, not for a primitive one through its positive power; irreducible webs no power of which is positive are not treated. In part in the record every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step: for a nonnegative matrix with an entrywise positive power M^k, k > 0, positive right and left eigenvectors exist at one positive eigenvalue ρ, every ratio settles at every step, and every complex vector killed by a power of M − ρ is a multiple of the right eigenvector.",
       "kind": "scope",
       "witness": "Becoming.Representation.PerronGap.positive_settles"
     },
@@ -140,7 +140,7 @@
     "en": "Compiled by lean v4.30.0-rc2 from the worktree at the hash bound here, after Representation.Perron with its docstring pointer: exit 0 with no output, and the axiom listing reports Lean's three standard axioms and no other (payload-mathlib.txt in the row's study folder). 45 theorems and 3 definitions by declaration keyword; no sorry, axiom or private. A statement reader who did not write the file read it after each revision and found the last ready. Bound at landing to the package receipt `20261130T093831.004299Z`."
   },
   "next_delta": {
-    "en": "Settling and the line of eigenvectors for a primitive matrix through its positive power; the simple root of the characteristic polynomial through Mathlib's charpoly; the primitivity premise as Mathlib's Matrix.IsPrimitive."
+    "en": "The simple root of the characteristic polynomial through Mathlib's charpoly; the primitivity premise as Mathlib's Matrix.IsPrimitive; an irreducible web no power of which is positive."
   },
   "correspondence": {
     "en": "Perron's theorem for positive matrices (Perron 1907) and its extension to primitive ones (Frobenius 1912): the Perron root is simple and strictly dominant, and M^t / ρ^t tends to v wᵀ / (wᵀv). Here the route is the coefficient of ergodicity of Doeblin (1937–1940) and Dobrushin (1956), applied to the matrix divided by its eigenvector (Doob's h-transform), as in Seneta's account of nonnegative matrices (1981); Birkhoff (1957) and Hopf (1963) contract in Hilbert's projective metric instead. It differs from the classical statement: the gap is the bound 1 − nδ, not the ratio of the two largest moduli; simplicity is a one-line generalized eigenspace, not a simple root of the characteristic polynomial; settling is for positive matrices. Locators unverified: from the AI's knowledge, not checked against the texts."
@@ -197,6 +197,12 @@
       "id": "two-kinds-breeding-into-each-other-forget-their-start",
       "detail": {
         "en": "The two-kind form in counts: every pair of courses forgets its start. Reading it as a case of the spread contraction is a recognition, not a stated theorem."
+      }
+    },
+    {
+      "id": "every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step",
+      "detail": {
+        "en": "For real M ≥ 0 on n > 0 kinds with M^k entrywise positive, k > 0, positive right and left eigenvectors v,w exist at ρ > 0. For lo ≤ x/v ≤ hi, each ratio converges to (w·x)/(w·v) with error ≤ (1−nδ)^⌊t/k⌋(hi−lo), δ the least divided entry of M^k. Every complex generalized ρ-eigenvector lies on ℂv."
       }
     }
   ],
@@ -322,6 +328,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30E, at the integrator's ask): the validation scope shortened to the record check's limit by a plain cut; no claim changed. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP4): the first step of the next step, settling and the line of eigenvectors for a primitive matrix through its positive power, is done in Representation.PerronPrimitive (record every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step, added as related). The not-shown item on positive matrices now says so; it stays true of this record's own theorems. Nothing else in the record changed. AI-written."
     }
   ],
   "text_versions": []

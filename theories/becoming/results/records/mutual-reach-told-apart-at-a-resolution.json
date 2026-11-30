@@ -88,11 +88,11 @@
   ],
   "does_not_show": [
     {
-      "en": "It is not Conley's theorem: there is no compact space, no passage ε → 0, no chain-recurrent set as an intersection over ε and no complete Lyapunov function; nor attractor–repeller pairs or a Morse decomposition.",
+      "en": "It is not Conley's theorem: there is no compact space, no passage ε → 0, no chain-recurrent set as an intersection over ε and no complete Lyapunov function; nor attractor–repeller pairs or a Morse decomposition. In part in the record strict-chain-recurrence-is-return-on-listed-configurations: on listed configurations, with a decided total preorder on the scale that has a positive value, d(x, x) = 0 and d(x, y) ≤ 0 → x = y, the configurations returning by strict chains at every positive ε are those returning under the law, and one code never rises along the law, falls exactly off them and separates mutual strict reach at every positive ε. Compact spaces, attractor–repeller pairs and a Morse decomposition are not there either.",
       "kind": "correspondence"
     },
     {
-      "en": "Chains here use d(T x, y) ≤ ε; the usual chains use < ε. On the natural numbers, < ε + 1 is ≤ ε; on other scales the two are not compared.",
+      "en": "Chains here use d(T x, y) ≤ ε; the usual chains use < ε. On the natural numbers, < ε + 1 is ≤ ε; on other scales the two are not compared. The record strict-chain-recurrence-is-return-on-listed-configurations states the listed case with < ε chains.",
       "kind": "scope"
     },
     {
@@ -116,7 +116,7 @@
       "witness": "Becoming.ConleyResolution.Witness.zero_le_needed"
     },
     {
-      "en": "That mutual reach decided as a proposition, x related to y or not, gives a separating reading on a listed type is not shown; its decision as data does.",
+      "en": "That mutual reach decided as a proposition, x related to y or not, gives a separating reading on a listed type is not shown; its decision as data does. Calibrated in the record separating-a-propositionally-decided-equivalence-is-two-valued-unique-choice: taken over all listed types of a universe at once, separating every equivalence decided as a proposition is equivalent to two-valued unique choice on listed types. For mutual reach alone the converse is not shown, and whether that choice principle holds without Classical.choice is not settled.",
       "kind": "scope"
     }
   ],
@@ -130,7 +130,7 @@
     "en": "A zero-axiom scratch build of Becoming.ConleyResolution over Becoming.ConleySplit and Becoming.Kernel.Enriched: 50 theorems and 60 declarations, nothing unclean, every axiom report empty, no warnings; the row's joint scratch build of the placed bytes reports the same (payload-scratch-build.json in the row's study folder). Decide checks the three-point witnesses, and exact_at_zero applies the exact laws at the line's ε = 0. An independent statement reader read the module twice and found it ready."
   },
   "next_delta": {
-    "en": "Bind the integrated core receipt to the checked source. Then the passage ε → 0 on a compact metric space: the configurations returning at every ε > 0, a reading falling strictly off them and separating their classes, compared with < ε chains."
+    "en": "The passage ε → 0 on a compact metric space: the configurations returning at every ε > 0, a reading falling strictly off them and separating their classes. On listed configurations the passage is taken, with < ε chains, in the record strict-chain-recurrence-is-return-on-listed-configurations."
   },
   "correspondence": {
     "en": "Conley's chain recurrence and his fundamental theorem (C. Conley, Isolated Invariant Sets and the Morse Index, CBMS Regional Conference Series in Mathematics 38, AMS, 1978; locator unverified): on a compact metric space the chain-recurrent set is the set of points returning by ε-chains, with steps d(f(x_i), x_{i+1}) < ε, for every ε > 0, and a complete Lyapunov function strictly decreases off it, is constant on each chain component and distinct on distinct ones. Here a single ε is fixed, steps are d(T x, y) ≤ ε over any ordered scale, with no law of the distance used beyond d(x, x) = 0 where stated (never the triangle law), configurations are listed and the reading is whole-numbered; the ε → 0 limit and compactness are absent. The finite, computable route at a fixed resolution follows Kalies, Mischaikow and VanderVorst, An algorithmic approach to chain recurrence (Foundations of Computational Mathematics, 2005; locator unverified). The separation is the classes of mutual reach of a finite directed graph, read as the set each configuration reaches; their order is the condensation of the graph (as in Tarjan's strongly connected components, SIAM J. Computing, 1972; locator unverified)."
@@ -253,6 +253,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30E, at the integrator's ask): the validation scope shortened to the record check's limit by a plain cut; no claim changed. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP4): the next step and three not-shown items now say what row MP4 proved of them in ConleyListed: strict chains and the passage to every positive resolution on listed configurations, and the calibration of separation by a propositional decision as two-valued unique choice (two records). The receipt named in the next step was bound when the record landed. Nothing else in the record changed. AI-written."
     }
   ],
   "text_versions": []

@@ -243,6 +243,12 @@
       "detail": {
         "en": "Arrow's theorem for weak orders, another obstruction to aggregation treating voters alike, reached by decisive coalitions rather than by turns. No proof-term join."
       }
+    },
+    {
+      "id": "a-grid-rectangle-rim-is-alike-the-sum-of-its-cell-turns",
+      "detail": {
+        "en": "For difference-pair labels flat on the N-square, x < N and y ≤ N, strip_same uses the one-column flat case of Green’s identity. The proofs of the rightward potential difference and, through it, the flat-to-potential direction and the in-bounds path law reach this strip."
+      }
     }
   ],
   "references": [
@@ -363,6 +369,9 @@
     },
     {
       "en": "30 November 2026 (UTC). Statement shortened to the 300-character limit with no claim changed; premises it no longer names are stated in the hypotheses or the laws (row MP, read independently)."
+    },
+    {
+      "en": "30 November 2026 (row MP4, at row MP's owner's yes): Green's identity for a grid rectangle went into CircleAggregation as 22 declarations before strip_same, which is now a call of its flat case on a strip one column wide; every earlier statement of the module is unchanged. This record gains the identity's record as related. Nothing else in the record changed. AI-written."
     }
   ],
   "text_versions": []
