@@ -2,7 +2,7 @@
 
 [English](THE-MAP-OF-WISDOM.md) · [首页](../../README.zh.md) · [形式数学核](KERNEL.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [一页](ONE-PAGE.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [检验](../../TESTS.zh.md)
 
-*2026 年 11 月 28 日版，约需 18–24 分钟读完。*
+*2026 年 11 月 28 日版，约需 18–23 分钟读完。*
 
 > **在碰任何数学之前，先问三个问题：**
 > **是什么维系它继续下去？哪些变化能到达它的决策？它们何时还来得及改变走向？**
@@ -64,7 +64,7 @@
 
 $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \le \text{当前储备}$$
 
-中国古代的治国之言里有一句，常被拿来与此并提：**和实生物，同则不继**——相异者相和，物乃得生；一味相同，则不能相继（史伯语，见《国语·郑语》；[THEWAY.md](../../THEWAY.md) 引以为说）。把这句话逐句对照定理来读，它与存活性锥是两回事。锥说的是同一个观察者在读得太粗与读得太细之间的取舍。图上与这句话相近的内容在别处，且各有其前提：一个池所能分开的，恰是其成员并不都同样耦合的；成员若把两段历史都耦合为同，池便分不开它们（[池的耦合](results/records/what-pooled-coupling-reaches.md)）；一个见证者若在报告、支持与故障集上都照抄名册上已有的一个，便不改变任何凭证（[照抄的见证者](results/records/copied-witnesses-change-nothing.md)）；各自都在所给之内的取用者，合起来可以超出所给（[合取超取](results/records/own-count-misses-joint-excess.md)）；在一个供给下闭合、成员各自消耗超过其起始存量的列表里，若同类成员无一给予该类成员所消耗的条件，则每个成员都由另一类的成员供给（[持续者](results/records/what-lasts-is-fed-from-within-through-a-loop.md)）。这里没有任何定理说「和」是什么，也没有定理说它能生出新的东西。
+[THEWAY.md](../../THEWAY.md) 引了中国古代治国之言里的一句：**和实生物，同则不继**（史伯语，见《国语·郑语》：相异者相和，物乃得生；一味相同，则不能相继）。存活性锥并不证明这句话。锥说的是单个观察者在读得太粗与读得太细之间的取舍；不过它的记录里确有一条定理与此句的后半相近：第二个见证者若分辨不出第一个所不能分辨的东西，余量便一如其旧，而只要协调有所耗费、且余量有限，负担就会加重（[锥的记录](results/records/generative-viability-core.md)）。图上另有几条定理与此句相近，各有其前提：[一组读者合起来能分辨什么](results/records/what-pooled-coupling-reaches.md)、[照抄者无所增益](results/records/copied-witnesses-change-nothing.md)、[联合取用超出所给](results/records/own-count-misses-joint-excess.md)、[持续者由异类供给](results/records/what-lasts-is-fed-from-within-through-a-loop.md)。这里没有任何定理说「和」是什么，也没有定理说它能生出新的东西；把 THEWAY.md 逐句对照定理来读的结果，见[智慧库中的这一遍阅读](results/wisdom/passes/r-way-theway/read.json)。
 
 在这个锥体之内，我们的形式模型支撑六条可直接落进 AI 架构与共同生活的**建设性设计原则**：
 
