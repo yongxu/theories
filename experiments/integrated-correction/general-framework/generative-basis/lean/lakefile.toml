@@ -154,6 +154,11 @@ name = "UniversalKernel"
 srcDir = "universal-kernel"
 roots = ["UniversalKernel"]
 
+[[lean_lib]]
+name = "LayerJoins"
+srcDir = "layer-joins"
+roots = ["LayerJoins"]
+
 # --- Constructive Cross-Layer Generative Core (L1 0-axiom + L2/L3 Mathlib) ---
 
 [[lean_lib]]
