@@ -733,60 +733,15 @@ theorem path_independent {N : Nat} {h v : Nat → Nat → Nat × Nat} (flat : Fl
   same_cancel_left ((path_potential flat p x y x' y' ep hx hy).trans
     (path_potential flat q x y x' y' eq' hx hy).symm)
 
-/-- `k` steps right. -/
-def rights (k : Nat) : List Bool := List.replicate k true
-
-/-- `k` steps up. -/
-def ups (k : Nat) : List Bool := List.replicate k false
-
 /-- `k` stairs: right, then up, `k` times. -/
 def stairs : Nat → List Bool
   | 0 => []
   | k + 1 => true :: false :: stairs k
 
-theorem pathEnd_append : ∀ (p : List Bool) (x y : Nat) (q : List Bool),
-    pathEnd x y (p ++ q) = pathEnd (pathEnd x y p).1 (pathEnd x y p).2 q
-  | [], _, _, _ => rfl
-  | true :: p, x, y, q => pathEnd_append p (x + 1) y q
-  | false :: p, x, y, q => pathEnd_append p x (y + 1) q
-
-theorem pathSum_append (h v : Nat → Nat → Nat × Nat) : ∀ (p : List Bool) (x y : Nat)
-    (q : List Bool), pathSum h v x y (p ++ q) =
-      plus (pathSum h v x y p) (pathSum h v (pathEnd x y p).1 (pathEnd x y p).2 q)
-  | [], _, _, _ => (plus_zero_left _).symm
-  | true :: p, x, y, q =>
-    (congrArg (plus (h x y)) (pathSum_append h v p (x + 1) y q)).trans (plus_assoc _ _ _).symm
-  | false :: p, x, y, q =>
-    (congrArg (plus (v x y)) (pathSum_append h v p x (y + 1) q)).trans (plus_assoc _ _ _).symm
-
-theorem pathEnd_rights : ∀ (k x y : Nat), pathEnd x y (rights k) = (x + k, y)
-  | 0, _, _ => rfl
-  | k + 1, x, y =>
-    (pathEnd_rights k (x + 1) y).trans (congrArg (fun z => (z, y)) (Nat.add_right_comm x 1 k))
-
-theorem pathEnd_ups : ∀ (k x y : Nat), pathEnd x y (ups k) = (x, y + k)
-  | 0, _, _ => rfl
-  | k + 1, x, y =>
-    (pathEnd_ups k x (y + 1)).trans (congrArg (fun z => (x, z)) (Nat.add_right_comm y 1 k))
-
 theorem pathEnd_stairs : ∀ (k x : Nat), pathEnd x x (stairs k) = (x + k, x + k)
   | 0, _ => rfl
   | k + 1, x =>
     (pathEnd_stairs k (x + 1)).trans (congrArg (fun z => (z, z)) (Nat.add_right_comm x 1 k))
-
-theorem rights_sum (h v : Nat → Nat → Nat × Nat) (y : Nat) :
-    ∀ k x, plus (rowSum h y x) (pathSum h v x y (rights k)) = rowSum h y (x + k)
-  | 0, _ => plus_zero_right _
-  | k + 1, x =>
-    (plus_assoc (rowSum h y x) (h x y) (pathSum h v (x + 1) y (rights k))).symm.trans
-      ((rights_sum h v y k (x + 1)).trans (congrArg (rowSum h y) (Nat.add_right_comm x 1 k)))
-
-theorem ups_sum (h v : Nat → Nat → Nat × Nat) (x : Nat) :
-    ∀ k y, plus (colSum v x y) (pathSum h v x y (ups k)) = colSum v x (y + k)
-  | 0, _ => plus_zero_right _
-  | k + 1, y =>
-    (plus_assoc (colSum v x y) (v x y) (pathSum h v x (y + 1) (ups k))).symm.trans
-      ((ups_sum h v x k (y + 1)).trans (congrArg (colSum v x) (Nat.add_right_comm y 1 k)))
 
 theorem stairs_sum (h v : Nat → Nat → Nat × Nat) :
     ∀ k x, plus (stairSum h v x) (pathSum h v x x (stairs k)) = stairSum h v (x + k)
