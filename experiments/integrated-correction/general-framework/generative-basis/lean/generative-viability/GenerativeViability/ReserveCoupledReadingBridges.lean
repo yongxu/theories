@@ -411,7 +411,7 @@ theorem l2_fep_coarse_blindness_vs_refined_flow_viability
       le_rfl le_rfl le_rfl (by norm_num) (by norm_num) (by norm_num)
   exact ⟨u, hFineKern, hFineSave, hCoarseNotHead, hCoarseKern⟩
 
-/-! ## 2. Gap 3-L3: Parametric Subalgebra Flow & Non-Commuting cross-layer conjunction Wall -/
+/-! ## 2. Gap 3-L3: Parametric Subalgebra Flow & Non-Commuting Wall -/
 
 noncomputable def l3FlowSpec
     {n κ : Type} [Fintype n] [DecidableEq n] [Fintype κ]

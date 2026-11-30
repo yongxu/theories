@@ -688,7 +688,7 @@ noncomputable def canonicalDiscountParams : DiscountParams where
 
 /-- **Companion Regime-Specific Phase Bundle (`ConcernPhaseRegimeBundle`):**
 Explicitly separated from `CoupledThreeLayerCoreWitness`. Collects companion regime-specific
-phase-model witnesses spanning the `L1–L3` cross-layer conjunction — NOT claimed to be one single Markov
+phase-model witnesses spanning `L1`–`L3` — NOT claimed to be one single Markov
 chain or one coupled physical trajectory:
 - `L1`: `l1Witness` (open concern tower) & `l1ScaleWitness` (W2/W3 multi-scale + `NonPossessiveSupport`);
 - `L2`: `l2Assort` (supercritical assortment), `l2Synergy` (bistable synergy), `l2Discount` &
