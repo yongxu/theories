@@ -44604,7 +44604,6 @@
       "ObservationalFidelity.sequential_kernel_tv_bound",
       "ObservationalFidelity.tvDist_prodDist_le",
       "ObservationalFidelity.independent_tensor_tv_bound",
-      "ObservationalFidelity.three_regime_kernel_contrast",
       "ObservationalFidelity.rowDefect",
       "ObservationalFidelity.optimal_floor_le_rowDefect",
       "ObservationalFidelity.tvDist_pushKernel_dobrushin",
