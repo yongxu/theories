@@ -172,9 +172,9 @@ srcDir = "open-ontology"
 roots = ["OpenOntology"]
 
 [[lean_lib]]
-name = "ConcernEmergence"
+name = "OpenConcern"
 srcDir = "concern-emergence"
-roots = ["ConcernEmergence"]
+roots = ["OpenConcern"]
 
 [[lean_lib]]
 name = "SharedEncounter"

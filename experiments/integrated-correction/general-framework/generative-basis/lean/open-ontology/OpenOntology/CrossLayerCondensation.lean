@@ -3,17 +3,17 @@ import OpenOntology.ScaleCondensation
 import OpenOntology.ContinuousCondensation
 import OpenOntology.OperatorTower
 import UniversalKernel
-import ScaleIrreducibility.PeriodicTable
+import ScaleIrreducibility.FourQuadrants
 import GenerativeViability.Core
 import QuantumOperatorLayer.EvaluativeFirewallBridge
 
 /-!
-# Unified `L0–L3` Periodic Table & Multi-Dimensional Firewall (`OpenOntology.PeriodicTable`)
+# The W1 Cross-Layer Condensation & Multi-Dimensional Firewall (`OpenOntology.CrossLayerCondensation`)
 
-Track A `#23 OpenOntology`, 28 November 2026. Master cross-layer synthesis joining
+Track A `#23 OpenOntology`, 28 November 2026. cross-layer synthesis joining
 `OpenOntology.Core` (`L1`, `0` authored axioms), `OpenOntology.ScaleCondensation` (`L1`, `0`
 authored axioms), `OpenOntology.ContinuousCondensation` (`L2`, Mathlib),
-`OpenOntology.OperatorTower` (`L3`, Mathlib), `UniversalKernel`, `ScaleIrreducibility.PeriodicTable`,
+`OpenOntology.OperatorTower` (`L3`, Mathlib), `UniversalKernel`, `ScaleIrreducibility.FourQuadrants`,
 `GenerativeViability.Core`, and `QuantumOperatorLayer.EvaluativeFirewallBridge`.
 
 ## Honest Per-Layer Scope Map (Rule 2 Discipline)
@@ -32,7 +32,7 @@ authored axioms), `OpenOntology.ContinuousCondensation` (`L2`, Mathlib),
   monotone premise schedule `coneIface` (`0 / 1 / 4`), W1 reserve-coupled `4 → 2 → 3` (`6 → 3 → 3`)
   multi-scale loop, W2 unanchored wireheading rejection, and one-way specialization adapters from
   `OpenEndedComposition` and `GenerativeViability.Core`.
-- **Cross-layer `L1 ↔ L2` bridge (`PeriodicTable`):**
+- **Cross-layer `L1 ↔ L2` bridge (`CrossLayerCondensation`):**
   exact Dirac-kernel `rowDefect = 0 ↔ ProjectedLaws.Commuting` equivalence
   (`openOntology_l1_to_l2_condensation_bridge`), instantiated concretely on W1's `MacroBlock dom4 eqLeft`
   via an explicit `Bool ≃ MacroBlock dom4 eqLeft` `Fintype`/`DecidableEq` witness
@@ -46,7 +46,7 @@ authored axioms), `OpenOntology.ContinuousCondensation` (`L2`, Mathlib),
   `exactLinearFastSlow_decays_and_certifies`), sharpness counterexamples
   (`noncontractive_fast_mode_never_decays_witness`, `leakage_excess_escapes_tube_witness`),
   quantitative headroom-gated dimension growth, fixed-dimension linear & stochastic blindness walls,
-  and `UniversalKernel.universal_kernel_periodic_table_synthesis`.
+  and `UniversalKernel.universalKernel_root_conjunction`.
 - **`L3` non-commutative operator algebras (`OperatorTower` + `QuantumOperatorLayer`):**
   inductive Type I `⋆`-algebra tower `StageAlg k ↪ StageAlg (k + 1)` with strict center growth
   (`2 ^ k < 2 ^ (k + 1)` and `(m + 1) ^ k < (m + 1) ^ (k + 1)` vs `m = 0` flat collapse
@@ -62,14 +62,14 @@ authored axioms), `OpenOntology.ContinuousCondensation` (`L2`, Mathlib),
   `openOntology_three_layer_combined_firewall`), parametric 4-dimension firewall
   (`openOntology_multi_dim_firewall`), coupled `Independent` firewall
   (`openOntology_coupled_firewall_of_independent`), canonical 3-layer firewall, and
-  `Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table`.
+  `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold`.
 
 Every declaration depends only on Lean's three standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`), with zero `sorry`, zero `private`, zero `lemma`/`class`/unnamed `instance`,
 and zero forbidden market words.
 -/
 
-namespace OpenOntology.PeriodicTable
+namespace OpenOntology.CrossLayerCondensation
 
 open scoped Matrix Kronecker BigOperators
 open Becoming
@@ -894,10 +894,10 @@ theorem openOntology_canonical_three_layer_firewall
     hCoup.1, hSynth.1.2.2.2.2.2,
     ⟨hSynth.2.2.2.2.1, hSynth.2.2.2.2.2.1, hSynth.2.2.2.2.2.2.2⟩⟩
 
-/-! ## Section 3: Master `L0–L3` Open-Ontology Periodic Table -/
+/-! ## Section 3: The `L0–L3` Open-Ontology cross-layer conjunction -/
 
-/-- **Master `L0–L3` Periodic Table of Open Ontology & Endogenous Scale Condensation
-(`open_ontology_periodic_table`):**
+/-- **The `L0–L3` cross-layer conjunction of Open Ontology & Endogenous Scale Condensation
+(`openOntology_cross_layer_conjunction`):**
 Unites all four tiers in one kernel-checked theorem with explicit per-layer attribution:
 1. **`L1` Core & Scale Condensation (`Core` + `ScaleCondensation` + `Becoming.Frame`, `0` authored axioms):**
    unindexed `OpenChain` anchor preservation, source-obligation binding, constructive headroom-driven
@@ -916,7 +916,7 @@ Unites all four tiers in one kernel-checked theorem with explicit per-layer attr
    `MetricLaxSim` viability transfer, zero-residual fast-slow decay & tube certification
    (`exactLinearFastSlow_decays_and_certifies`), sharpness counterexamples (`lamFast = 1` stall &
    excess leakage tube escape), quantitative headroom-gated dimension growth, fixed-dimension linear
-   & stochastic blindness walls, and `UniversalKernel.universal_kernel_periodic_table_synthesis`.
+   & stochastic blindness walls, and `UniversalKernel.universalKernel_root_conjunction`.
 3. **`L3` Non-Commutative Operator Tower (`OperatorTower` + `QuantumOperatorLayer`):**
    injective `⋆`-algebra tower `StageAlg k ↪ StageAlg (k + 1)`, strict Type I center growth (`2 ^ k`
    and `(m + 1) ^ k` vs `m = 0` flat collapse), edge-law condensation duality, commutant-blindness
@@ -924,10 +924,10 @@ Unites all four tiers in one kernel-checked theorem with explicit per-layer attr
    classical non-disturbance vs `luders_nondisturb_iff_commute`, qubit (`Fin 2`) no-joint-POVM /
    no-cloning wall, bipartite Bell (`Fin 2 × Fin 2`) entangled cross-stage obstruction, and
    commutative classical recovery (`I = J = Unit`).
-4. **Normative Boundary (`L0–L3`) + `ScaleIrreducibility.PeriodicTable` Join:**
+4. **Normative Boundary (`L0–L3`) + `ScaleIrreducibility.FourQuadrants` Join:**
    mutually coupled 3-layer witness firewall (`OpenOntologyCondensesAcrossThreeLayers`) + canonical multi-dim
-   firewall joined with `Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table`. -/
-theorem open_ontology_periodic_table :
+   firewall joined with `Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold`. -/
+theorem openOntology_cross_layer_conjunction :
     -- Tier 1: L1 Core & Scale Condensation (0 authored axioms)
     ((∀ {O₀ Oₙ : OntologyStage.{0}} {s₀ : O₀.State} {sₙ : Oₙ.State} (ch : OpenChain O₀ s₀ Oₙ sₙ),
         Viability.Kernel Oₙ.proc Oₙ.fullGuard sₙ ∧
@@ -1228,7 +1228,7 @@ theorem open_ontology_periodic_table :
           Matrix.diagonal (fun p =>
             ((edgeLaw (Λ := StageSector k) (fun _ => Unit) (fun _ => Unit) ρ).w p.1 : ℂ)) ∧
         UniversalBellLocality IsSeparable)) ∧
-    -- Tier 4: Normative Boundary (Combined 3-Layer Firewall + ScaleIrreducibility.PeriodicTable Join)
+    -- Tier 4: Normative Boundary (Combined 3-Layer Firewall + ScaleIrreducibility.FourQuadrants Join)
     ((∀ {Pos F : Type}, Pos → F → ∀ (region : Pos → F → Prop),
         (∃ p' f', ¬ region p' f') → ∀ (T N K : Nat) (Kr : ℝ), 0 < Kr →
         (OpenKeptNonSealingObsGrow canonicalOpenWitness ∧
@@ -1275,8 +1275,8 @@ theorem open_ontology_periodic_table :
           Becoming.ScaleIrreducibility.ContinuousMargin.ApproxSummary
             (Becoming.ScaleIrreducibility.ContinuousMargin.indMargin live) q 0 ↔
           ExactSummary live q))) := by
-  have hUK := UniversalKernel.universal_kernel_periodic_table_synthesis
-  have hSI := Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table
+  have hUK := UniversalKernel.universalKernel_root_conjunction
+  have hSI := Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold
   have hLoop := micro_condensation_then_macro_extension_chain
   have hCone := condensation_two_wall_necessity_cone
   have hBell := l3_entangled_cross_stage_obstruction
@@ -1368,4 +1368,4 @@ theorem open_ontology_periodic_table :
          hF.2.2.2.2.1.1, hF.2.2.2.2.1.2.1, hF.2.2.2.2.1.2.2.1⟩,
       ⟨hSI.1.2.2.2.2.1, hSI.1.2.2.2.2.2.2.2.2, hSI.2.2.2.1⟩⟩⟩
 
-end OpenOntology.PeriodicTable
+end OpenOntology.CrossLayerCondensation

@@ -325,7 +325,7 @@
       "source": "operational-space/OperationalSpace.lean",
       "receipt": "operational-space/operational-space-verification.json",
       "checker": "operational-space/check_operational_space.py",
-      "record": "universal-process-kernel-and-periodic-table"
+      "record": "universal-process-kernel-and-classicality-separations"
     },
     {
       "module": "UniversalKernel",
@@ -339,7 +339,7 @@
       "source": "universal-kernel/UniversalKernel.lean",
       "receipt": "universal-kernel/universal-kernel-verification.json",
       "checker": "universal-kernel/check_universal_kernel.py",
-      "record": "universal-process-kernel-and-periodic-table"
+      "record": "universal-process-kernel-and-classicality-separations"
     },
     {
       "module": "GenerativeViability",
@@ -398,18 +398,18 @@
       "record": "generative-viability-core"
     },
     {
-      "module": "ConcernEmergence",
+      "module": "OpenConcern",
       "region": "knowing",
       "layer": "L1-L3-constructive",
       "package": "BecomingConstructive",
-      "role": "concern-emergence-and-open-ontology-phases",
+      "role": "open-concern",
       "axiom_policy": "standard-mathlib",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "mathlib": true,
-      "source": "concern-emergence/ConcernEmergence.lean",
+      "source": "concern-emergence/OpenConcern.lean",
       "receipt": "concern-emergence/concern-emergence-verification.json",
       "checker": "concern-emergence/check_concern_emergence.py",
-      "record": "concern-emergence-and-open-ontology-phases"
+      "record": "open-concern"
     },
     {
       "module": "ProbabilisticLearning.Agnostic",

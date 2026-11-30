@@ -1,10 +1,10 @@
-import ConcernEmergence.Core
+import OpenConcern.Core
 import OpenOntology.ScaleCondensation
 
 /-!
-# Harm-Aware Scale Condensation, Minority Erasure, & Coalition Phase Transitions (`ConcernEmergence.ScaleConcern`)
+# Harm-Aware Scale Condensation, Minority Erasure, & Coalition Regimes (`OpenConcern.HarmAwareCondensation`)
 
-Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026. Pure `0`-authored-axiom `L1`
+Deep-Water Track B `#26 OpenConcern`, 28 November 2026. Pure `0`-authored-axiom `L1`
 module compiled without Mathlib (`0` Mathlib imports, `0` authored axioms across every authored
 declaration — compiler-generated `*.injEq` helpers on `propext` are audited separately and never
 used inside authored proofs — `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`, `0` `sorry`,
@@ -35,9 +35,9 @@ Implements harm-aware endogenous scale condensation and open-coalition concern f
    (`4 → 3 → 4` finite configuration blocks, each full state carrying two reserve coordinates
    `(rJoint, rMin)`, `2 → 2 → 3` entities with dynamical `OpenLoopHarmableEntity w3NextOpenProc (.inr ())`,
    `10 → 5 → 5` joint reserves).
-4. **Open Reciprocal `careFieldGate` Coalition Phase Transition & Evaluative Firewall:**
+4. **Open Reciprocal `careFieldGate` Coalition and Gate Regimes & Evaluative Firewall:**
    bundled cross-regime specs (`CoalitionCommonsSpec`, `CoalitionAssortmentSpec`, `CoalitionNashGateSpec`,
-   `CoalitionCareFieldSpec`), `open_careFieldGate_coalition_phase_transition` (cross-regime synthesis join
+   `CoalitionCareFieldSpec`), `coalition_gate_regimes_conjunction` (cross-regime synthesis join
    across four upstream coalition/gate specs — not a single common trajectory), `careFieldSoloStage`,
    `careFieldCoalitionStage`, `careFieldOpenProc` (shared pool reserve `R`, individual floors `floor`,
    and open-loop unguarded overdraw dropping `R → 0 < floor`),
@@ -48,9 +48,9 @@ What is not shown: whether any empirical multi-scale system meets `MicroConstant
 schedules, or care-field surplus premises (`AGENTS.md` Rule 2). No ethical premise is entailed.
 -/
 
-namespace ConcernEmergence.ScaleConcern
+namespace OpenConcern.HarmAwareCondensation
 
-open Becoming Generative OpenOntology OpenOntology.ScaleCondensation ConcernEmergence
+open Becoming Generative OpenOntology OpenOntology.ScaleCondensation OpenConcern
 
 universe u v
 
@@ -1889,7 +1889,7 @@ theorem w3_micro_to_nextScale_concern_chain :
   exact ⟨hPres.1, hMacKern, Nat.lt_succ_self 3, rfl, rfl, Nat.lt_succ_self 3, rfl,
     Nat.lt_succ_self 2, rfl, rfl, rfl, rfl, rfl, hNotSealObs, hNotSealConc, hAt.2.1, rfl, hOpenHarm⟩
 
-/-! ## Part 4: Open Reciprocal `careFieldGate` Coalition Phase Transition & Evaluative Firewall -/
+/-! ## Part 4: Open Reciprocal `careFieldGate` Coalition and Gate Regimes & Evaluative Firewall -/
 
 /-- Bundled regime specification for uncoordinated commons collapse vs. reciprocal pool stabilization
 and open-composition viability (`Becoming.ScopeDynamics`). -/
@@ -2082,14 +2082,14 @@ structure CoalitionCareFieldSpec : Type where
   m_med : EvaluativeIndependence.ScopeContinuationModel
   hMedRet : m_med.downstreamSupport < m_med.feedbackSupport
 
-/-- **Open Reciprocal `careFieldGate` Coalition Phase Transition (`open_careFieldGate_coalition_phase_transition`):**
+/-- **Open Reciprocal `careFieldGate` Coalition and Gate Regimes (`coalition_gate_regimes_conjunction`):**
 Cross-regime synthesis join across four bundled upstream coalition/gate specifications
 (`CoalitionCommonsSpec`, `CoalitionAssortmentSpec`, `CoalitionNashGateSpec`, `CoalitionCareFieldSpec`),
 joining all 12 L1 theorems across `Becoming.ScopeDynamics`, `Becoming.EndogenousOrder`, and
 `GenerativeViability.NonPossessiveSupport` via direct proof-body calls. Each bundled spec stands for its own
 upstream regime (this theorem synthesizes their combined structural landscape rather than claiming
 a single common trajectory across all four regimes). -/
-theorem open_careFieldGate_coalition_phase_transition
+theorem coalition_gate_regimes_conjunction
     (com : CoalitionCommonsSpec)
     (assort : CoalitionAssortmentSpec)
     (nash : CoalitionNashGateSpec)
@@ -2329,10 +2329,10 @@ theorem careField_concern_handoff_admits_vulnerable_and_rejects_predator
     Bool.noConfusion ((hRejPred R₀).symm.trans hT)
   exact ⟨⟨hHandoff, hNotSeal, hAdmit, hOpenHarmVuln, hGuardedNoHarm, hKernVuln⟩, hStrictRej, ⟨hPredNotConc, hRejPred, hKernPred⟩⟩
 
-/-- Combined multi-scale concern witness pairing `ConcernEmergenceWitness` with W3 condensation
+/-- Combined multi-scale concern witness pairing `OpenConcernWitness` with W3 condensation
 and `GenerativeViability.NonPossessiveSupportWitnessParams`. -/
 structure ScaleConcernWitness : Type 2 where
-  coreWitness : ConcernEmergenceWitness
+  coreWitness : OpenConcernWitness
   loveParams : GenerativeViability.NonPossessiveSupportWitnessParams
 
 /-- Two conjuncts on the witness, `ConcernKeptNonSealingEntitiesGrow w.coreWitness` and
@@ -2360,7 +2360,7 @@ theorem scaleConcernKeptNonSealingEntitiesGrow_canonical :
    w3_micro_to_nextScale_concern_chain.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /-- **Multi-Scale Concern Evaluative Firewall (`scaleConcern_evaluative_firewall`):**
-Directly joins `concernEmergence_evaluative_firewall` AND `GenerativeViability.nonPossessiveSupport_evaluative_firewall`,
+Directly joins `openConcern_evaluative_firewall` AND `GenerativeViability.nonPossessiveSupport_evaluative_firewall`,
 plus proves `ScaleConcernKeptNonSealingEntitiesGrow` entails NONE of `Unrestricted`, `NonWindowMyopic`,
 `BothSupported` preference, or either direction of symmetric stochastic risk attitude. -/
 theorem scaleConcern_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
@@ -2370,7 +2370,7 @@ theorem scaleConcern_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
       GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit GenerativeViability.witnessNonPossessiveSupportParams) ∧
     (¬ (∀ (w : ScaleConcernWitness) (sig : Pos → Nat → F → Prop),
         ScaleConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) ∧
-     ¬ (∀ (w : ConcernEmergenceWitness) (sig : Pos → Nat → F → Prop),
+     ¬ (∀ (w : OpenConcernWitness) (sig : Pos → Nat → F → Prop),
         ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) ∧
      ¬ (∀ (lp : GenerativeViability.NonPossessiveSupportWitnessParams) (sig : Pos → Nat → F → Prop),
         GenerativeViability.CareKeepsFloorsOnlyEnablingSurvivesExit lp → Unrestricted sig)) ∧
@@ -2398,7 +2398,7 @@ theorem scaleConcern_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.safeLottery EvaluativeIndependence.riskyLottery)) := by
-  have hCoreFw := concernEmergence_evaluative_firewall p f region outside T N K
+  have hCoreFw := openConcern_evaluative_firewall p f region outside T N K
   have hLoveFw := GenerativeViability.nonPossessiveSupport_evaluative_firewall p f region outside T N K
   have hInh := scaleConcernKeptNonSealingEntitiesGrow_canonical
   have hNotUnrScale : ¬ (∀ (w : ScaleConcernWitness) (sig : Pos → Nat → F → Prop),
@@ -2500,4 +2500,4 @@ theorem mixed_high_separates_outcome_lifts :
   obtain ⟨_, rfl⟩ := hy
   exact ⟨4, ⟨rfl, Or.inr rfl⟩, Nat.lt_succ_self 3⟩
 
-end ConcernEmergence.ScaleConcern
+end OpenConcern.HarmAwareCondensation

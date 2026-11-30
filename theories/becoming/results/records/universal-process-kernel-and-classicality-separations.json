@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "id": "universal-process-kernel-and-periodic-table",
+  "id": "universal-process-kernel-and-classicality-separations",
   "title": {
-    "en": "Two-tier universal process kernel, 4-tier periodic table, and Rule-2-bounded cross-language map"
+    "en": "Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map"
   },
   "kind": "theorem",
   "status": "recorded-checked",
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "en": "4-Tier Periodic Table Tier +1 Separations (UniversalKernel.PeriodicTable): Separates four classical/commutative predicates cleanly without conflation via OR: (1) JointPOVMCompatiblePair (commuting observables succeed via l3_commuting_joint_compatible vs. Pauli X/Z failure l3_pauli_not_joint_povm_compatible); (2) ProjectiveNonDisturbing (l3_nondisturb_iff_commutes vs. l3_pauliZ_not_nondisturbing); (3) UniversalBellLocality (l2_lhv_bell_local, l2_diagonal_bell_local, l3_separable_bell_local vs. Bell CHSH 2*sqrt(2) > 2 in l3_full_quantum_violates_bell_local); (4) UniversalBroadcastable (l2_classical_universal_broadcastable via diagonal pushforward vs. rational trace-distance proof l3_no_universal_quantum_cloning showing no qubit CPTP KrausChannel clones |0><0| and |+><+|).",
+      "en": "Four Tier +1 classicality separations (UniversalKernel.ClassicalitySeparations): Separates four classical/commutative predicates cleanly without conflation via OR: (1) JointPOVMCompatiblePair (commuting observables succeed via l3_commuting_joint_compatible vs. Pauli X/Z failure l3_pauli_not_joint_povm_compatible); (2) ProjectiveNonDisturbing (l3_nondisturb_iff_commutes vs. l3_pauliZ_not_nondisturbing); (3) UniversalBellLocality (l2_lhv_bell_local, l2_diagonal_bell_local, l3_separable_bell_local vs. Bell CHSH 2*sqrt(2) > 2 in l3_full_quantum_violates_bell_local); (4) UniversalBroadcastable (l2_classical_universal_broadcastable via diagonal pushforward vs. rational trace-distance proof l3_no_universal_quantum_cloning showing no qubit CPTP KrausChannel clones |0><0| and |+><+|).",
       "declarations": [
         "UniversalKernel.JointPOVMCompatiblePair",
         "UniversalKernel.l3_commuting_joint_compatible",
@@ -69,7 +69,7 @@
       ]
     },
     {
-      "en": "Cross-Layer Instances, Downward TV-DPI Derivation, L3 Commutant-Drain Split & Root Synthesis (UniversalKernel.Instances & UniversalKernel): Embeds L1 via trivial discrete {0,1} metric and SeamLoop downward bridge (discreteDistinguishability, l1_discrete_map_trivial_dpi, l1InvariantTube, l1_seamloop_factorizing_via_frame); proves classical finite-kernel TV data processing downward from QuantumOperatorLayer.traceDist_data_processing via diagState_traceDist_eq_tvDist and kernelToKraus_applyDensity_diag (l2_kernel_tv_dpi_from_quantum); builds generic metric contraction tubes (metricLaxContractiveTube); establishes non-expansive DPI for all CPTP KrausChannels (l3_kraus_obeys_dpi), strict (1 - lam) contractive viability tubes for depolarizing replacer maps mixDensity (l3_mixDensity_contractive, l3MixDensityContractiveTube), and L3 Type I subalgebra commutant-drain splits and widening calling Tier 0a Becoming.Frame (LocalSubalgebraAgree, quantumExpectGuard, WidenedSubalgebraAgree, l3_commutant_drain_viability_split, l3_commutant_widening_heals); and unifies all components in universal_kernel_periodic_table_synthesis.",
+      "en": "Cross-Layer Instances, Downward TV-DPI Derivation, L3 Commutant-Drain Split & Root Synthesis (UniversalKernel.Instances & UniversalKernel): Embeds L1 via trivial discrete {0,1} metric and SeamLoop downward bridge (discreteDistinguishability, l1_discrete_map_trivial_dpi, l1InvariantTube, l1_seamloop_factorizing_via_frame); proves classical finite-kernel TV data processing downward from QuantumOperatorLayer.traceDist_data_processing via diagState_traceDist_eq_tvDist and kernelToKraus_applyDensity_diag (l2_kernel_tv_dpi_from_quantum); builds generic metric contraction tubes (metricLaxContractiveTube); establishes non-expansive DPI for all CPTP KrausChannels (l3_kraus_obeys_dpi), strict (1 - lam) contractive viability tubes for depolarizing replacer maps mixDensity (l3_mixDensity_contractive, l3MixDensityContractiveTube), and L3 Type I subalgebra commutant-drain splits and widening calling Tier 0a Becoming.Frame (LocalSubalgebraAgree, quantumExpectGuard, WidenedSubalgebraAgree, l3_commutant_drain_viability_split, l3_commutant_widening_heals); and unifies all components in universalKernel_root_conjunction.",
       "declarations": [
         "UniversalKernel.discreteDistinguishability",
         "UniversalKernel.l1_discrete_map_trivial_dpi",
@@ -90,7 +90,7 @@
         "UniversalKernel.WidenedSubalgebraAgree",
         "UniversalKernel.l3_commutant_drain_viability_split",
         "UniversalKernel.l3_commutant_widening_heals",
-        "UniversalKernel.universal_kernel_periodic_table_synthesis"
+        "UniversalKernel.universalKernel_root_conjunction"
       ]
     },
     {
@@ -131,7 +131,7 @@
   ],
   "counterexamples": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/PeriodicTable.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/ClassicalitySeparations.lean",
       "detail": {
         "en": "l3_pauli_not_joint_povm_compatible, l3_pauliZ_not_nondisturbing, l3_full_quantum_violates_bell_local, and l3_no_universal_quantum_cloning witness the four distinct Tier +1 breaks separating commutative/classical systems from full Type I operator dynamics."
       }
@@ -161,14 +161,14 @@
     "en": "UniversalKernel receipt 20261129T002435.800952Z verifies 37 theorems and 75 declarations. OperationalSpace receipt 20261129T001934.291906Z binds the commuting-pair construction and the full-rank qubit obstruction in their respective source modules. Both use Lean 4.30.0-rc2 and pinned Mathlib."
   },
   "next_delta": {
-    "en": "Independent cold read by Ren across CANONICAL-MAP.md, Periodic Table, and 5-domain Rule-2 map; extend Tier +2/+3 contractive/cadence lifts if new empirical cracks in empirical-closed-loop or neural-alignment-stress-lab require them."
+    "en": "Independent cold read by Ren across CANONICAL-MAP.md, cross-layer conjunction, and 5-domain Rule-2 map; extend Tier +2/+3 contractive/cadence lifts if new empirical cracks in empirical-closed-loop or neural-alignment-stress-lab require them."
   },
   "correspondence": {
-    "en": "Unifies Becoming across Tier 0a (0-axiom Becoming.Frame), Tier 0b (UniversalKernel), L1 (SeamLoop/MasterSpine), L2 (ObservationalFidelity/AlignmentReals), and L3 (QuantumOperatorLayer) into one Periodic Table and a 5-domain Rule-2 public map (AI oversight, cybernetics, statistical inference, institutional commons, and explicit Daoist/process reading) separated cleanly by not_entails."
+    "en": "Unifies Becoming across Tier 0a (0-axiom Becoming.Frame), Tier 0b (UniversalKernel), L1 (SeamLoop/MasterSpine), L2 (ObservationalFidelity/AlignmentReals), and L3 (QuantumOperatorLayer) into one cross-layer conjunction and a 5-domain Rule-2 public map (AI oversight, cybernetics, statistical inference, institutional commons, and explicit Daoist/process reading) separated cleanly by not_entails."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
   "aliases": [
-    "UniversalKernel.universal_kernel_periodic_table_synthesis",
+    "UniversalKernel.universalKernel_root_conjunction",
     "Becoming.agree_refutes_factorizing_cert",
     "UniversalKernel.ContractiveTube.certifies_kernel",
     "UniversalKernel.l3_commutant_drain_viability_split",
@@ -205,7 +205,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
       "role": "proof",
       "declarations": [
-        "UniversalKernel.universal_kernel_periodic_table_synthesis"
+        "UniversalKernel.universalKernel_root_conjunction"
       ],
       "sha256": "a59dcc1bc14e39f7151a802d08725891ac8e56a69407569ceb9db5bc5e5cd207"
     },
@@ -243,7 +243,7 @@
       "sha256": "81ac2819deee622fd7c2cf4ac4accd6852391e2af8859e5feba70131e709f6d5"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/PeriodicTable.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/ClassicalitySeparations.lean",
       "role": "proof",
       "declarations": [
         "UniversalKernel.JointPOVMCompatiblePair",
@@ -381,6 +381,12 @@
     },
     {
       "en": "29 November 2026 (AI-written). Added a finite commuting-pair broadcaster and a full-rank noncommuting qubit obstruction to the broadcasting row. The OperationalSpace and UniversalKernel results each use their own promoted receipt."
+    },
+    {
+      "en": "30 November 2026 (row NP stage B, at Ren's word that each name be the best for the whole; sources/15-codex-theory-conversations/2026-11-30-the-best-name-for-the-love-field-module.md): record id universal-process-kernel-and-periodic-table → universal-process-kernel-and-classicality-separations; title \"4-tier periodic table\" → \"four classicality separations\". UniversalKernel.PeriodicTable → UniversalKernel.ClassicalitySeparations (four classicality predicates, each holding classically and failing at a named qubit witness; nothing periodic is proved), universal_kernel_periodic_table_synthesis → universalKernel_root_conjunction, OperationalSpace.PeriodicTable → OperationalSpace.FourQuadrants with PeriodicDomainRow → LayerRow. Statements and proofs unchanged. AI-written."
     }
+  ],
+  "former_ids": [
+    "universal-process-kernel-and-periodic-table"
   ]
 }

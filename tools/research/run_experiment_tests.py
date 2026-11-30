@@ -29,7 +29,7 @@ ACTIVE_LABS = (
     "experiments/concern-emergence-lab",
     "experiments/non-possessive-support-lab",
     "experiments/generative-viability-lab",
-    "experiments/cognitive-flow-lab",
+    "experiments/reserve-coupled-reading-lab",
     "experiments/empirical-closed-loop",
 )
 

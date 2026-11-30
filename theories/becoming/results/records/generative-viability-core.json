@@ -62,7 +62,7 @@
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), CognitiveFlow (125 thms / 261 decls), and NonPossessiveSupport (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
+      "en": "Lean v4.30.0-rc2 Tier B #21 package (329 theorems / 637 declarations across 7 source submodules + root re-export): Core (83 thms / 178 decls), ReserveCoupledReading (125 thms / 261 decls), and NonPossessiveSupport (33 thms / 66 decls) have 0 axioms; L2/L3 bridge modules import Mathlib ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa with standard axioms [Classical.choice, Quot.sound, propext]."
     },
     {
       "en": "Finite state/action/probe lists in L1, discrete finite-support distributions in L2 variational bridges, and finite-dimensional Type I matrix direct-sum subalgebras in L3."
@@ -107,7 +107,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Record dated 27-28 Nov 2026. Compiled cleanly under Lean v4.30.0-rc2 (check_generative_viability.py --with-tampers, 292 theorems / 567 declarations, Core and CognitiveFlow 0 axioms, 44/44 tamper/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and tested in generative-viability-lab/ (16/16 PASS) and cognitive-flow-lab/ v5.0.0 (13/13 PASS)."
+    "en": "Record dated 27-28 Nov 2026. Compiled cleanly under Lean v4.30.0-rc2 (check_generative_viability.py --with-tampers, 292 theorems / 567 declarations, Core and ReserveCoupledReading 0 axioms, 44/44 tamper/hygiene tests PASS under -B -O, receipt generative-viability-checks/20261127T195231.218529Z) and tested in generative-viability-lab/ (16/16 PASS) and reserve-coupled-reading-lab/ v5.0.0 (13/13 PASS)."
   },
   "next_delta": {
     "en": "Human read by Ren; investigate lagged near-floor adaptive reserve headroom in Regime 3 and noisy counterfactual calibration under high observation noise."
@@ -163,9 +163,9 @@
   ],
   "related": [
     {
-      "id": "material-cognitive-flow-and-metacognition",
+      "id": "reserve-coupled-reading",
       "detail": {
-        "en": "Extends GenerativeViability with zero-axiom L1 CognitiveFlow and L2/L3 CognitiveBridges for inner thought ecology, autonomous flow steering with inhibitory hold, and cross-layer meta-cognition."
+        "en": "Extends GenerativeViability with zero-axiom L1 ReserveCoupledReading and L2/L3 ReserveCoupledReadingBridges for inner thought ecology, autonomous flow steering with inhibitory hold, and cross-layer meta-cognition."
       }
     },
     {

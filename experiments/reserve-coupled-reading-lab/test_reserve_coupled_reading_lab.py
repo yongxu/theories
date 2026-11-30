@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit & falsifier tests for `experiments/cognitive-flow-lab/` (-O-safe)."""
+"""Unit & falsifier tests for `experiments/reserve-coupled-reading-lab/` (-O-safe)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -11,14 +11,14 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-import run_cognitive_flow_lab as lab  # noqa: E402
+import run_reserve_coupled_reading_lab as lab  # noqa: E402
 
 
 class TestCognitiveFlowLab(unittest.TestCase):
     def test_no_hardcoded_user_paths(self) -> None:
         user_prefix = "/" + "Users/"
         self.assertNotIn(user_prefix, Path(__file__).read_text(encoding="utf-8"))
-        self.assertNotIn(user_prefix, (HERE / "run_cognitive_flow_lab.py").read_text(encoding="utf-8"))
+        self.assertNotIn(user_prefix, (HERE / "run_reserve_coupled_reading_lab.py").read_text(encoding="utf-8"))
         self.assertNotIn(user_prefix, (HERE / "prospective_runtime_controller.py").read_text(encoding="utf-8"))
 
     def test_cf1_orthogonality_and_sensitization(self) -> None:

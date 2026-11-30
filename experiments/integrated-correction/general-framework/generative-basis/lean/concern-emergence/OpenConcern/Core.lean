@@ -6,16 +6,16 @@ import Becoming.ScopeDynamics
 import GenerativeViability.NonPossessiveSupport
 
 /-!
-# Open-Ontology Endogenous Concern-Order Emergence (`ConcernEmergence.Core`)
+# Concern Kept Along Open Handoffs, Never Sealed (`OpenConcern.Core`)
 
-Deep-Water Track B `#26 ConcernEmergence`, 28 November 2026. Pure `0`-authored-axiom `L1`
+Deep-Water Track B `#26 OpenConcern`, 28 November 2026. Pure `0`-authored-axiom `L1`
 core compiled from Lean's prelude and frozen `Becoming.*`, `OpenOntology.Core`, and
 `GenerativeViability.NonPossessiveSupport` (`0` Mathlib, `0` authored axioms across every authored declaration —
 compiler-generated `*.injEq` helpers on `propext` are audited separately and never used inside
 authored proofs — `0` `Classical.choice`, `0` `Quot.sound`, `0` `funext`, `0` `sorry`, `0` `admit`,
 `0` `native_decide`, `0` warnings, `0` market-word declaration names).
 
-Implements unindexed open-ontology concern-order emergence across six parts:
+Proves, in six parts, that concern is kept along unindexed open-ontology handoffs and that no fixed circle seals it (preservation is a field of the pullback; widening is declared by the stage):
 1. **Unindexed `ConcernStage.{u}`, contravariant `ConcernPullback` (with `embed_inj` anti-aliasing,
    `concern_monotone`, `entity_floor_le`, `entity_reserve_le`, and `harm_pullback`),
    `NonConstantHarmPredicate`, `OpenLoopHarmableEntity`, `ConcernHandoff`,
@@ -43,8 +43,8 @@ Implements unindexed open-ontology concern-order emergence across six parts:
    `anchored_concernHandoff_rejects_amnesia`, `anchored_concernHandoff_rejects_wireheading`.
 3. **Cross-Regime Synthesis Joins (Greedy Multi-Entity Barriers & Hard One-Way Downstream
    `not_entails` Wall across their respective upstream specs):**
-   - `greedy_multi_entity_concern_barrier`
-   - `hard_one_way_downstream_not_entails_wall`
+   - `greedy_trap_learner_reversal_and_carer_cases_conjunction`
+   - `one_way_downstream_not_entails_and_conditional_bridges`
 4. **Open-Chain Non-Sealing Moral Circle (with `NonConstantHarmPredicate`) & Infinite Diagonal Escape:**
    `adjoinConcernStage`, `open_concern_universal_non_sealing`,
    `reserve_coupled_circle_expansion_handoff`, `concernTowerStage`, `concernTowerChain`,
@@ -58,15 +58,15 @@ Implements unindexed open-ontology concern-order emergence across six parts:
    Rung 4/5 floor while closed-loop `true` stays in `Viability.Kernel`).
 6. **Concern Kept, Non-Sealing, Entities Grow at the Tower Step & Universal 4-Dimension
    Evaluative Firewall:**
-   `ConcernEmergenceWitness`, `ConcernKeptNonSealingEntitiesGrow`, `canonicalConcernWitness`,
+   `OpenConcernWitness`, `ConcernKeptNonSealingEntitiesGrow`, `canonicalConcernWitness`,
    `concernKeptNonSealingEntitiesGrow_towerStep`, `ConcernTowerKeptNoSummaryWithinB`, `concernTowerKeptNoSummaryWithinB_holds`,
-   `concernEmergence_evaluative_firewall`.
+   `openConcern_evaluative_firewall`.
 
 What is not shown: whether any empirical system meets anchor pullback, headroom cones, or
 mediated-return hypotheses (`AGENTS.md` Rule 2). No ethical premise or ranking is entailed.
 -/
 
-namespace ConcernEmergence
+namespace OpenConcern
 
 open Becoming Generative OpenOntology
 
@@ -949,8 +949,8 @@ theorem w1_independent_reserve_entity_expansion :
 
 /-! ## Part 3: Cross-Regime Synthesis Joins (Greedy Barriers & Hard One-Way Wall) -/
 
-/-- **Cross-Regime Synthesis Join — Greedy Multi-Entity Concern Barriers
-(`greedy_multi_entity_concern_barrier`):**
+/-- **Cross-Regime Synthesis Join — Greedy Trap, Learner Reversal and Carer Cases
+(`greedy_trap_learner_reversal_and_carer_cases_conjunction`):**
 Cross-regime synthesis join collecting four upstream L1 barriers across their respective regime
 specifications (without claiming a single common trajectory across all four):
 1. Single-site greedy coordination trap (`single_site_greedy_trap_witness`: `E(00)=4 < E(10)=7, E(01)=11`
@@ -959,7 +959,7 @@ specifications (without claiming a single common trajectory across all four):
 3. Anti-martyrdom over-giving collapse (`martyrdom_overgiving_crashes_giver_and_dependent`);
 4. Solo carer deficit impossibility vs. `m`-carer coalition load-sharing rescue
    (`solo_carer_deficit_impossibility_and_coalition_rescue`). -/
-theorem greedy_multi_entity_concern_barrier
+theorem greedy_trap_learner_reversal_and_carer_cases_conjunction
     {X : Type} (U : EndogenousOrder.OrderUpdater X) (feedback : Nat → X → Bool) {B K T : Nat}
     (probe : X → Bool)
     (ownBase : ∀ x, x ∈ U.items → U.own x = true → probe x = true → U.base x ≤ B)
@@ -1029,8 +1029,8 @@ theorem greedy_multi_entity_concern_barrier
    GenerativeViability.solo_carer_deficit_impossibility_and_coalition_rescue floorA resA0 renewA
      drawA floorB resB0 renewB drawB m hCInitA hCInitB hCSoloA hCDefB hSoloShort hCoalitionCovers⟩
 
-/-- **Cross-Regime Synthesis Join — Hard One-Way Downstream `not_entails` Wall
-(`hard_one_way_downstream_not_entails_wall`):**
+/-- **Cross-Regime Synthesis Join — One-Way Downstream Non-Entailments and Conditional Bridges
+(`one_way_downstream_not_entails_and_conditional_bridges`):**
 Cross-regime synthesis join collecting all five downstream non-entailment and conditional-bridge
 theorems of `Becoming.DownstreamConcernAndMediatedReturn` across their respective regime specs
 (without claiming a single common trajectory across all five):
@@ -1039,7 +1039,7 @@ theorems of `Becoming.DownstreamConcernAndMediatedReturn` across their respectiv
 3. Tripartite epistemic + self-concern non-entailment (`tripartite_epistemic_plus_selfConcern_not_entails_unrestricted`);
 4. Conditional ethical bridge (`conditional_bridge_unrestricted_lifts_cFull_above_cSafe`);
 5. Conditional dynamical bridge (`conditional_bridge_coupled_feedback_lifts_cFull_above_cSafe`). -/
-theorem hard_one_way_downstream_not_entails_wall {Pos F : Type} (p : Pos) (f : F) (θ : Bool)
+theorem one_way_downstream_not_entails_and_conditional_bridges {Pos F : Type} (p : Pos) (f : F) (θ : Bool)
     (S : DownstreamConcernAndMediatedReturn.MediatedChainSpec)
     (U_drain : EndogenousOrder.OrderUpdater Nat) (fb_drain : Nat → Nat → Bool)
     (hItemsDrain : U_drain.items = DownstreamConcernAndMediatedReturn.natRange (S.hops + 1))
@@ -1825,7 +1825,7 @@ theorem scope_ladder_concern_escalation :
 /-- Witness carrying an initial concern stage, current stage, unindexed `OpenConcernChain`, and a
 next-stage `ConcernHandoff` paired with an observational `RefiningExtension` sharing the exact
 same base pullback (`ref_pullback_agree`). -/
-structure ConcernEmergenceWitness : Type 2 where
+structure OpenConcernWitness : Type 2 where
   stage0 : ConcernStage.{0}
   init : stage0.base.State
   stageCur : ConcernStage.{0}
@@ -1850,7 +1850,7 @@ structure ConcernEmergenceWitness : Type 2 where
    every current entity and some distinct list of next entities is longer.
 It does NOT say that any new entity is concerned. The next stage, handoff and refinement are
 supplied by the witness. -/
-def ConcernKeptNonSealingEntitiesGrow (w : ConcernEmergenceWitness) : Prop :=
+def ConcernKeptNonSealingEntitiesGrow (w : OpenConcernWitness) : Prop :=
   Viability.Kernel w.stageCur.base.proc w.stageCur.base.fullGuard w.cur ∧
   w.stage0.base.anchorGuard (w.chain.pullback.basePullback.projState w.cur) ∧
   w.stage0.base.floor (w.chain.pullback.basePullback.projState w.cur) ≤ w.stageCur.base.reserve w.cur ∧
@@ -1866,7 +1866,7 @@ def ConcernKeptNonSealingEntitiesGrow (w : ConcernEmergenceWitness) : Prop :=
     entCur.length < entNext.length)
 
 /-- Canonical witness instantiated at level `1 → 2` of the reserve-coupled growing-circle tower. -/
-def canonicalConcernWitness : ConcernEmergenceWitness where
+def canonicalConcernWitness : OpenConcernWitness where
   stage0 := concernTowerStage 0
   init := OpenOntology.topLiveState 0
   stageCur := concernTowerStage 1
@@ -1914,7 +1914,7 @@ theorem concernTowerKeptNoSummaryWithinB_holds (B : Nat) : ConcernTowerKeptNoSum
   let h := concern_tower_exceeds_every_fixed_circle B
   ⟨h.1.1, h.1.2.1, h.1.2.2.1, h.1.2.2.2.2.2.2, h.2.1⟩
 
-/-- **Universal `0`-Authored-Axiom 4-Dimension Evaluative Firewall (`concernEmergence_evaluative_firewall`):**
+/-- **Universal `0`-Authored-Axiom 4-Dimension Evaluative Firewall (`openConcern_evaluative_firewall`):**
 The predicates `ConcernKeptNonSealingEntitiesGrow` (held at `canonicalConcernWitness`) and
 `ConcernTowerKeptNoSummaryWithinB` admit every bounded rival significance and entail none of:
 
@@ -1923,33 +1923,33 @@ The predicates `ConcernKeptNonSealingEntitiesGrow` (held at `canonicalConcernWit
 3. `BothSupported` preference under `StrictOrder` + `StrictParetoMonotone`;
 4. Either direction of symmetric stochastic risk attitude under `StrictOrder` + `SwapInvariant` +
    `StochasticDominanceMonotone`. -/
-theorem concernEmergence_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
+theorem openConcern_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
     (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f') (T N K : Nat) :
     (ConcernKeptNonSealingEntitiesGrow canonicalConcernWitness ∧ ConcernTowerKeptNoSummaryWithinB 1) ∧
     (ConcernTowerKeptNoSummaryWithinB 1 ∧
       Rival (Pos := Pos) (F := F) (bounded region) ∧
       ¬ Unrestricted (Pos := Pos) (F := F) (bounded region)) ∧
     (¬ (∀ B : Nat, ConcernTowerKeptNoSummaryWithinB B → ∀ sig : Pos → Nat → F → Prop, Unrestricted sig) ∧
-     ¬ (∀ (w : ConcernEmergenceWitness) (sig : Pos → Nat → F → Prop),
+     ¬ (∀ (w : OpenConcernWitness) (sig : Pos → Nat → F → Prop),
         ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig)) ∧
-    (¬ (∀ (w : ConcernEmergenceWitness) (wt : Pos → Nat → F → Nat),
+    (¬ (∀ (w : OpenConcernWitness) (wt : Pos → Nat → F → Nat),
         ConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.PositiveWeight wt →
         EvaluativeIndependence.NonWindowMyopic wt T N K)) ∧
-    (¬ (∀ (w : ConcernEmergenceWitness)
+    (¬ (∀ (w : OpenConcernWitness)
           (ord : EvaluativeIndependence.TwoPartyProfile → EvaluativeIndependence.TwoPartyProfile → Prop),
         ConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.StrictOrder ord →
         EvaluativeIndependence.StrictParetoMonotone ord →
         ∀ a b, EvaluativeIndependence.BothSupported b → ¬ EvaluativeIndependence.BothSupported a → ord b a) ∧
-     ¬ (∀ (w : ConcernEmergenceWitness)
+     ¬ (∀ (w : OpenConcernWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
         ConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.StrictOrder pref →
         EvaluativeIndependence.SwapInvariant pref →
         EvaluativeIndependence.StochasticDominanceMonotone pref →
         pref EvaluativeIndependence.riskyLottery EvaluativeIndependence.safeLottery) ∧
-     ¬ (∀ (w : ConcernEmergenceWitness)
+     ¬ (∀ (w : OpenConcernWitness)
           (pref : EvaluativeIndependence.TwoOutcomeLottery → EvaluativeIndependence.TwoOutcomeLottery → Prop),
         ConcernKeptNonSealingEntitiesGrow w →
         EvaluativeIndependence.StrictOrder pref →
@@ -1960,10 +1960,10 @@ theorem concernEmergence_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
   have hTow := concernTowerKeptNoSummaryWithinB_holds 1
   have hRival := Becoming.dynamicsLaw_admits_rival hTow outside
   have hNotUnrTow := Becoming.dynamicsLaw_cannot_entail_unrestricted hTow p f
-  have hNotUnrWit : ¬ (∀ (w : ConcernEmergenceWitness) (sig : Pos → Nat → F → Prop),
+  have hNotUnrWit : ¬ (∀ (w : OpenConcernWitness) (sig : Pos → Nat → F → Prop),
       ConcernKeptNonSealingEntitiesGrow w → Unrestricted sig) :=
     (EvaluativeIndependence.independent_of_dynamics
-      (D := ConcernEmergenceWitness) (V := Pos → Nat → F → Prop) ConcernKeptNonSealingEntitiesGrow).cannot_entail
+      (D := OpenConcernWitness) (V := Pos → Nat → F → Prop) ConcernKeptNonSealingEntitiesGrow).cannot_entail
       (Target := Unrestricted) (v := fun _ _ _ => True) hInh
       (v₀ := fun _ _ _ => False) (fun u => u (p, 0, f))
   have hNotMyop := EvaluativeIndependence.nonWindowMyopic_not_entails
@@ -1973,4 +1973,4 @@ theorem concernEmergence_evaluative_firewall {Pos F : Type} (p : Pos) (f : F)
   exact ⟨⟨hInh, hTow⟩, hRival, ⟨hNotUnrTow, hNotUnrWit⟩, hNotMyop,
     ⟨hNotBoth, hNotRisk.1, hNotRisk.2⟩⟩
 
-end ConcernEmergence
+end OpenConcern

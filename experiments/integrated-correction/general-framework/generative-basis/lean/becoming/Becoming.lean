@@ -3103,7 +3103,7 @@ tagged instance or application.
   that rests, leaves a sentence undecided: the gap reappears as undecidedness. The run of a
   monotone map from the undecided value rests from its first step, so the gap of
   `Diagonal.gap_unsaid` needs a map that is not monotone.
-* `Becoming.UnitMatchings` (L1): amounts, the root's second sort, by their interface: balance is
+* `Becoming.UnitMatchings` (L1): amounts, counted in a supplied unit, by their interface: balance is
   represented by selected matchings of units, not derived from the unfolding. A selected matching of
   a frame (`UnitMatchings.FrameMatch`), a bijection of its in-positions with its out-positions given
   as data, forces equal counts by pigeonhole through `revisits_within`, with no

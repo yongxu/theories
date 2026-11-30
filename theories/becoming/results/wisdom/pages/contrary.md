@@ -414,7 +414,7 @@ Sayings held as wisdom that a law shows false, or shows not to follow, within th
 
 ## Concern-preserving handoffs and persistence of a prestated wide-concern type (L1–L3)
 
-[The law and its premises](../../records/concern-emergence-and-open-ontology-phases.md); 1 saying.
+[The law and its premises](../../records/open-concern.md); 1 saying.
 
 - <span lang="lzh-Hant">物極必反</span>  
   chinese/reformist/tan-sitong; 譚嗣同《仁學》, V4SO005.txt:315, discussing two powers harming each other; saying `s-chinese-extremes`, read under wisdom `w-reversal`

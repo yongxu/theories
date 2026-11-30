@@ -1,16 +1,16 @@
 import ScaleIrreducibility.Core
 import ScaleIrreducibility.ContinuousMargin
 import ScaleIrreducibility.OperatorBoundary
-import UniversalKernel.PeriodicTable
+import UniversalKernel.ClassicalitySeparations
 import UniversalKernel.Instances
 
 /-!
-# Unified `L0–L3` Periodic Table of Scale Irreducibility & Constructive Hierarchy (`PeriodicTable`)
+# The Four Quadrants of Scale Irreducibility & the Constructive Hierarchy (`ScaleIrreducibility.FourQuadrants`)
 
 27 November 2026; unified across `#22 ScaleIrreducibility` and `#20 UniversalKernel`.
-Single canonical Periodic Table uniting `L0`/`L1` (`Becoming.Viability`, `ScaleIrreducibility.Core`,
+Single canonical cross-layer conjunction uniting `L0`/`L1` (`Becoming.Viability`, `ScaleIrreducibility.Core`,
 `0` axioms), `L2` (`ScaleIrreducibility.ContinuousMargin`), and `L3`
-(`UniversalKernel.PeriodicTable` + `ScaleIrreducibility.OperatorBoundary`) across four quadrants:
+(`UniversalKernel.ClassicalitySeparations` + `ScaleIrreducibility.OperatorBoundary`) across four quadrants:
 1. **Universal across `L0` / `L1` / `L2` / `L3`:** anti-ranking against crossed contexts (`L1`/`L2`/`L3`),
    unified `CatalyticRateLive` scale-lift hierarchy (`k → k + 1` + `catalyticRate_anti_ranking`),
    `ε < 1/2` summary cardinality/bit bounds `(m + 1) ^ k` (`k * bits (m + 1)`), greedy `Optimum.Room`
@@ -29,7 +29,7 @@ Single canonical Periodic Table uniting `L0`/`L1` (`Becoming.Viability`, `ScaleI
    commutative/diagonal `L3` states recover `L2` `tvDist`, `UniversalBellLocality` (`CHSH ≤ 2`), and `A = A'`.
 -/
 
-namespace Becoming.ScaleIrreducibility.PeriodicTable
+namespace Becoming.ScaleIrreducibility.FourQuadrants
 
 open scoped Matrix Kronecker BigOperators
 open Becoming
@@ -39,11 +39,11 @@ open Becoming.ScaleIrreducibility.OperatorBoundary
 open QuantumOperatorLayer
 open ObservationalFidelity
 
-/-- **Unified `L0–L3` Master Periodic Table (`scale_irreducibility_periodic_table`):**
+/-- **`L0–L3` four-quadrant conjunction (`scaleIrreducibility_four_quadrants_hold`):**
 Synthesizes the universal `L0–L3` laws, the `L1 → L2` probabilistic shifts and classical broadcasting,
-all four `UniversalKernel.PeriodicTable` Tier +1 `L2 → L3` separations alongside recursive scale-lift
+all four `UniversalKernel.ClassicalitySeparations` Tier +1 `L2 → L3` separations alongside recursive scale-lift
 and Type I edge-mode breaks, and the exact downward recovery maps in one theorem. -/
-theorem scale_irreducibility_periodic_table :
+theorem scaleIrreducibility_four_quadrants_hold :
     -- Quadrant I: Universal across L0, L1, L2, and L3
     ((∀ (α V : Type) (P : TotalPreorder V) (Viab : α → α → Prop) {a b : α},
         Viab a b → ¬ Viab a a → ¬ Viab b b →
@@ -188,4 +188,4 @@ theorem scale_irreducibility_periodic_table :
     fun p ρ => l3_commutative_recovers_l2.2.1 p ρ,
     fun ρ => l3_commutative_recovers_l2.2.2 ρ⟩⟩
 
-end Becoming.ScaleIrreducibility.PeriodicTable
+end Becoming.ScaleIrreducibility.FourQuadrants

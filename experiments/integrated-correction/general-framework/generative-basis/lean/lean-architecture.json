@@ -61,7 +61,7 @@
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
       "freeze_policy": "review-gated-revisable",
-      "description": "Mathlib Core Kernel II (OperationalSpace, 10 submodules (one of them the real ordered scale), 2 joins between them + root: Base-norm DPI, 4 matrix-free Tier +1 classicality predicates, Donsker-Varadhan theta in (0,infty], Willems dissipative small-gain, pure marginal factorization, commuting mixed-state broadcasting and a faithful qubit obstruction, L2/L3 sister models, 5-in-1 Periodic Table) plus downward-inverted Tier 0b UniversalKernel (4 submodules + root).",
+      "description": "Mathlib Core Kernel II (OperationalSpace, 10 submodules (one of them the real ordered scale), 2 joins between them + root: Base-norm DPI, 4 matrix-free Tier +1 classicality predicates, Donsker-Varadhan theta in (0,infty], Willems dissipative small-gain, pure marginal factorization, commuting mixed-state broadcasting and a faithful qubit obstruction, L2/L3 sister models, four-quadrant conjunction) plus downward-inverted Tier 0b UniversalKernel (4 submodules + root).",
       "modules": [
         "OperationalSpace",
         "UniversalKernel"
@@ -164,18 +164,18 @@
         "ScaleIrreducibility",
         "OpenOntology",
         "ConstructiveSynthesis",
-        "ConcernEmergence"
+        "OpenConcern"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
       "freeze_policy": "additive-extension",
-      "description": "Constructive generative, scale-irreducibility, open-ontology, stochastic synthesis, & concern-emergence cores: GenerativeViability (7 submodules + root, 329 theorems / 637 declarations incl. Donsker-Varadhan FEP bridge), ScaleIrreducibility (5 submodules + root, 116 theorems / 165 declarations), OpenOntology (#23, 5 submodules + root, 176 theorems / 339 declarations across 102 L1 0-authored-axiom theorems in Core and ScaleCondensation plus Mathlib L2/L3 condensation and PeriodicTable), ConstructiveSynthesis (#25, 7 flagship pillars, 3 kernel-join modules + root, 435 theorems / 645 declarations incl. 0-axiom ReflectiveCaptureAndOpenFuture), and ConcernEmergence (#26, 6 submodules + root, 178 theorems / 389 declarations across 71 zero-axiom L1 theorems in Core and ScaleConcern, L2 ContinuousPhase and CompositionalOpen with zero project-L3 imports, L3 QuantumConcern, and the three-block PeriodicTable bridge).",
+      "description": "Constructive generative, scale-irreducibility, open-ontology, stochastic synthesis, & concern-emergence cores: GenerativeViability (7 submodules + root, 329 theorems / 637 declarations incl. Donsker-Varadhan FEP bridge), ScaleIrreducibility (5 submodules + root, 116 theorems / 165 declarations), OpenOntology (#23, 5 submodules + root, 176 theorems / 339 declarations across 102 L1 0-authored-axiom theorems in Core and ScaleCondensation plus Mathlib L2/L3 condensation and PeriodicTable), ConstructiveSynthesis (#25, 7 flagship pillars, 3 kernel-join modules + root, 435 theorems / 645 declarations incl. 0-axiom ReflectiveCaptureAndOpenFuture), and OpenConcern (#26, 6 submodules + root, 178 theorems / 389 declarations across 71 zero-axiom L1 theorems in Core and ScaleConcern, L2 ContinuousPhase and CompositionalOpen with zero project-L3 imports, L3 QuantumConcern, and the three-block PeriodicTable bridge).",
       "modules": [
         "GenerativeViability",
         "ScaleIrreducibility",
         "OpenOntology",
         "ConstructiveSynthesis",
-        "ConcernEmergence"
+        "OpenConcern"
       ]
     }
   }

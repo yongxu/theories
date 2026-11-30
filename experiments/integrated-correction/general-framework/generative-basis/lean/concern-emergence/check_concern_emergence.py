@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""AI-written (28 November 2026) canonical Tier B verifier for `#26 ConcernEmergence` (`26/26` periphery).
+"""AI-written (28 November 2026) canonical Tier B verifier for `#26 OpenConcern` (`26/26` periphery).
 
 Pure stdlib + repo helpers, safe under `python3 -B -O` (uses explicit `require`, never bare `assert`).
-Compiles the full import closure of `#26 ConcernEmergence` cleanly across:
-  1. `ConcernEmergence.Core` (`L1`, `Init` + frozen `Becoming.*` + `GenerativeViability.Core` +
+Compiles the full import closure of `#26 OpenConcern` cleanly across:
+  1. `OpenConcern.Core` (`L1`, `Init` + frozen `Becoming.*` + `GenerativeViability.Core` +
      `ScaleIrreducibility.Core` + `OpenOntology.Core`, strictly 0 Mathlib imports & 0 authored axioms),
-  2. `ConcernEmergence.ScaleConcern` (`L1`, `Init` + frozen `Becoming.*` + `ConcernEmergence.Core` +
+  2. `OpenConcern.HarmAwareCondensation` (`L1`, `Init` + frozen `Becoming.*` + `OpenConcern.Core` +
      `OpenOntology.ScaleCondensation`, strictly 0 Mathlib imports & 0 authored axioms),
-  3. `ConcernEmergence.ContinuousPhase` (`L2`, whitelisted Mathlib + L2 foundations, strictly 0
+  3. `OpenConcern.ReplicatorThresholds` (`L2`, whitelisted Mathlib + L2 foundations, strictly 0
      project-L3 direct or transitive imports — enforcing zero imports from `QuantumOperatorLayer`,
      `OpenOntology.OperatorTower`, `ScaleIrreducibility.OperatorBoundary`,
-     `GenerativeViability.DynamicSubalgebraBoundary`, `ConcernEmergence.QuantumConcern`,
-     `UniversalKernel.Instances`, and `UniversalKernel.PeriodicTable`; note that Mathlib's general
+     `GenerativeViability.DynamicSubalgebraBoundary`, `OpenConcern.OperatorConcern`,
+     `UniversalKernel.Instances`, and `UniversalKernel.ClassicalitySeparations`; note that Mathlib's general
      `Analysis` closure independently includes `Mathlib.Analysis.CStarAlgebra.Basic`),
-  4. `ConcernEmergence.CompositionalOpen` (`L2`, coupled Willems handoffs),
-  5. `ConcernEmergence.QuantumConcern` (`L3`, whitelisted Mathlib + `QuantumOperatorLayer.*` +
+  4. `OpenConcern.NetworkHandoffs` (`L2`, coupled Willems handoffs),
+  5. `OpenConcern.OperatorConcern` (`L3`, whitelisted Mathlib + `QuantumOperatorLayer.*` +
      `OpenOntology.OperatorTower`),
-  6. `ConcernEmergence.PeriodicTable` (`L1`–`L3` master table synthesis + 4-dimension `not_entails`),
-  7. `ConcernEmergence` (package root import-only barrel, 0 declarations, 0 commands, kernel-audited),
+  6. `OpenConcern.CrossLayerCondensation` (`L1`–`L3` master table synthesis + 4-dimension `not_entails`),
+  7. `OpenConcern` (package root import-only barrel, 0 declarations, 0 commands, kernel-audited),
 audits kernel environment constants (including inductive constructors and `eqStemIsCtor` on imported
 `.congr_simp` lemmas), declaration hygiene (including zero discarded `have _ :=` joins),
 `MARKET_WORDS`, pre-built Mathlib whitelist, L1 Mathlib isolation, L2-vs-project-L3 import isolation,
@@ -70,22 +70,22 @@ DEFAULT_MATHLIB_REVISION = (
 )
 
 PACKAGE_MODULES = (
-    "ConcernEmergence.Core",
-    "ConcernEmergence.ScaleConcern",
-    "ConcernEmergence.ContinuousPhase",
-    "ConcernEmergence.CompositionalOpen",
-    "ConcernEmergence.QuantumConcern",
-    "ConcernEmergence.PeriodicTable",
-    "ConcernEmergence",
+    "OpenConcern.Core",
+    "OpenConcern.HarmAwareCondensation",
+    "OpenConcern.ReplicatorThresholds",
+    "OpenConcern.NetworkHandoffs",
+    "OpenConcern.OperatorConcern",
+    "OpenConcern.CrossLayerCondensation",
+    "OpenConcern",
 )
 PACKAGE_MODULE_SET = frozenset(PACKAGE_MODULES)
 CORE_ONLY_MODULES = frozenset({
-    "ConcernEmergence.Core",
-    "ConcernEmergence.ScaleConcern",
+    "OpenConcern.Core",
+    "OpenConcern.HarmAwareCondensation",
 })
 L2_NO_L3_MODULES = frozenset({
-    "ConcernEmergence.ContinuousPhase",
-    "ConcernEmergence.CompositionalOpen",
+    "OpenConcern.ReplicatorThresholds",
+    "OpenConcern.NetworkHandoffs",
 })
 # Forbidden project-L3 module prefixes for L2 modules (`L2_NO_L3_MODULES`).
 # This enforces strictly zero project-L3 direct or transitive imports; Mathlib's
@@ -96,20 +96,20 @@ PROJECT_L3_MODULE_PREFIXES = (
     "OpenOntology.OperatorTower",
     "ScaleIrreducibility.OperatorBoundary",
     "GenerativeViability.DynamicSubalgebraBoundary",
-    "ConcernEmergence.QuantumConcern",
+    "OpenConcern.OperatorConcern",
     "UniversalKernel.Instances",
-    "UniversalKernel.PeriodicTable",
+    "UniversalKernel.ClassicalitySeparations",
 )
 L3_MODULE_PREFIXES = PROJECT_L3_MODULE_PREFIXES
 L2_L3_ISOLATION_POLICY = (
     "Enforces zero direct or transitive project-L3 imports "
     "(QuantumOperatorLayer, OpenOntology.OperatorTower, ScaleIrreducibility.OperatorBoundary, "
-    "GenerativeViability.DynamicSubalgebraBoundary, ConcernEmergence.QuantumConcern, "
-    "UniversalKernel.Instances, UniversalKernel.PeriodicTable) in L2_NO_L3_MODULES; "
+    "GenerativeViability.DynamicSubalgebraBoundary, OpenConcern.OperatorConcern, "
+    "UniversalKernel.Instances, UniversalKernel.ClassicalitySeparations) in L2_NO_L3_MODULES; "
     "Mathlib's general Analysis closure independently includes Mathlib.Analysis.CStarAlgebra.Basic."
 )
-TARGET_MODULE = "ConcernEmergence"
-BRIDGE_MODULE = "ConcernEmergence"
+TARGET_MODULE = "OpenConcern"
+BRIDGE_MODULE = "OpenConcern"
 PACKAGE_NUMBER = 26
 RECEIPT_FILE = PACKAGE_DIR / "concern-emergence-verification.json"
 RETAINED_DIR = PACKAGE_DIR / "concern-emergence-checks"
@@ -138,137 +138,137 @@ FROZEN_CORE_LEGACY_BRIDGE_RECEIPTS: dict[str, tuple[str, Path]] = {
 # validate_tamper_report enforces strict uniqueness, exact set equality, and exact
 # per-entry (module, target_decl[, mode]) metadata bindings against these constants.
 EXPECTED_MODULE_CONTROLS = frozenset({
-    "ConcernEmergence.Core",
-    "ConcernEmergence.ScaleConcern",
-    "ConcernEmergence.ContinuousPhase",
-    "ConcernEmergence.CompositionalOpen",
-    "ConcernEmergence.QuantumConcern",
-    "ConcernEmergence.PeriodicTable",
+    "OpenConcern.Core",
+    "OpenConcern.HarmAwareCondensation",
+    "OpenConcern.ReplicatorThresholds",
+    "OpenConcern.NetworkHandoffs",
+    "OpenConcern.OperatorConcern",
+    "OpenConcern.CrossLayerCondensation",
 })
 EXPECTED_PROBE_METADATA: dict[str, tuple[str, str]] = {
-    "CM1_countermodel_drop_embed_inj_admits_aliasing": ("ConcernEmergence.Core", "cm1_drop_embed_inj_admits_entity_aliasing"),
-    "CM2_countermodel_drop_entity_reserve_le_admits_relabel": ("ConcernEmergence.Core", "cm2_drop_entity_reserve_le_admits_relabel_probeB"),
-    "T1_drop_embed_inj_in_aliasing_rejection": ("ConcernEmergence.Core", "anchored_concernHandoff_rejects_entity_aliasing_probe"),
-    "T2_drop_entity_reserve_le_in_relabel_rejection": ("ConcernEmergence.Core", "anchored_concernHandoff_rejects_relabel_probe"),
-    "T6_drop_stabilization_in_harmBehavRefineEq": ("ConcernEmergence.ScaleConcern", "harmBehavRefineEq_stabilized_congruent_probe"),
-    "T7_drop_harm_invariance_in_condensationConcernHandoff": ("ConcernEmergence.ScaleConcern", "condensationConcernHandoff_probe"),
-    "T10_relax_w3_micro_exhaustion_careIface": ("ConcernEmergence.ScaleConcern", "w3MicroConeStage_exhausts_at_reserve_5_probe"),
-    "T12_weaken_supercritical_assort_strict_ineq": ("ConcernEmergence.ContinuousPhase", "assortOrbit_kernel_to_one_of_lt_coupling_probe"),
-    "T13_weaken_bistable_tipping_ineq_in_hysteresis": ("ConcernEmergence.ContinuousPhase", "bistable_hysteresis_irreversibility_probe"),
-    "T20_coupled_core_rejects_zero_observable": ("ConcernEmergence.PeriodicTable", "coupled_core_nonzero_obs_probe"),
-    "T21_coupled_core_rejects_constant_macro_step": ("ConcernEmergence.PeriodicTable", "coupled_core_nonconst_step_probe"),
-    "T22_coupled_core_rejects_constant_l3_state": ("ConcernEmergence.PeriodicTable", "coupled_core_state_indexed_l3_probe"),
-    "T23_drop_inhabited_witness_on_multi_dim_firewall": ("ConcernEmergence.PeriodicTable", "concernEmergence_multi_dim_firewall_probe"),
-    "T24_drop_independent_on_coupled_firewall": ("ConcernEmergence.PeriodicTable", "concernEmergence_coupled_firewall_of_independent_probe"),
-    "T25_remove_verified_inflow": ("ConcernEmergence.ContinuousPhase", "verified_inflow_probe"),
-    "T31_forget_port_compatibility": ("ConcernEmergence.CompositionalOpen", "network_wiring_probe"),
-    "T32_require_unaffordable_micro_for_row": ("ConcernEmergence.PeriodicTable", "dualCoreConstructiveRow_decoder_probe"),
+    "CM1_countermodel_drop_embed_inj_admits_aliasing": ("OpenConcern.Core", "cm1_drop_embed_inj_admits_entity_aliasing"),
+    "CM2_countermodel_drop_entity_reserve_le_admits_relabel": ("OpenConcern.Core", "cm2_drop_entity_reserve_le_admits_relabel_probeB"),
+    "T1_drop_embed_inj_in_aliasing_rejection": ("OpenConcern.Core", "anchored_concernHandoff_rejects_entity_aliasing_probe"),
+    "T2_drop_entity_reserve_le_in_relabel_rejection": ("OpenConcern.Core", "anchored_concernHandoff_rejects_relabel_probe"),
+    "T6_drop_stabilization_in_harmBehavRefineEq": ("OpenConcern.HarmAwareCondensation", "harmBehavRefineEq_stabilized_congruent_probe"),
+    "T7_drop_harm_invariance_in_condensationConcernHandoff": ("OpenConcern.HarmAwareCondensation", "condensationConcernHandoff_probe"),
+    "T10_relax_w3_micro_exhaustion_careIface": ("OpenConcern.HarmAwareCondensation", "w3MicroConeStage_exhausts_at_reserve_5_probe"),
+    "T12_weaken_supercritical_assort_strict_ineq": ("OpenConcern.ReplicatorThresholds", "assortOrbit_kernel_to_one_of_lt_coupling_probe"),
+    "T13_weaken_bistable_tipping_ineq_in_hysteresis": ("OpenConcern.ReplicatorThresholds", "bistable_hysteresis_irreversibility_probe"),
+    "T20_coupled_core_rejects_zero_observable": ("OpenConcern.CrossLayerCondensation", "coupled_core_nonzero_obs_probe"),
+    "T21_coupled_core_rejects_constant_macro_step": ("OpenConcern.CrossLayerCondensation", "coupled_core_nonconst_step_probe"),
+    "T22_coupled_core_rejects_constant_l3_state": ("OpenConcern.CrossLayerCondensation", "coupled_core_state_indexed_l3_probe"),
+    "T23_drop_inhabited_witness_on_multi_dim_firewall": ("OpenConcern.CrossLayerCondensation", "openConcern_multi_dim_firewall_probe"),
+    "T24_drop_independent_on_coupled_firewall": ("OpenConcern.CrossLayerCondensation", "openConcern_coupled_firewall_of_independent_probe"),
+    "T25_remove_verified_inflow": ("OpenConcern.ReplicatorThresholds", "verified_inflow_probe"),
+    "T31_forget_port_compatibility": ("OpenConcern.NetworkHandoffs", "network_wiring_probe"),
+    "T32_require_unaffordable_micro_for_row": ("OpenConcern.CrossLayerCondensation", "dualCoreConstructiveRow_decoder_probe"),
 }
 EXPECTED_PROBE_CONTROLS = frozenset(EXPECTED_PROBE_METADATA)
 EXPECTED_TAMPER_METADATA: dict[str, tuple[str, str, str]] = {
-    "T1_drop_embed_inj_in_aliasing_rejection": ("ConcernEmergence.Core", "anchored_concernHandoff_rejects_entity_aliasing_probe", "append_probe_replace"),
-    "T2_drop_entity_reserve_le_in_relabel_rejection": ("ConcernEmergence.Core", "anchored_concernHandoff_rejects_relabel_probe", "append_probe_replace"),
-    "T3_drop_concerned_premise_in_concern_monotone_obligations": ("ConcernEmergence.Core", "concernHandoff_preserves_concern_obligations", "replace"),
-    "T4_flip_non_sealing_to_concern_sealing": ("ConcernEmergence.Core", "open_concern_universal_non_sealing", "replace"),
-    "T5_inflate_concern_tower_entity_count": ("ConcernEmergence.Core", "concern_tower_exceeds_every_fixed_circle", "replace"),
-    "T6_drop_stabilization_in_harmBehavRefineEq": ("ConcernEmergence.ScaleConcern", "harmBehavRefineEq_stabilized_congruent_probe", "append_probe_replace"),
-    "T7_drop_harm_invariance_in_condensationConcernHandoff": ("ConcernEmergence.ScaleConcern", "condensationConcernHandoff_probe", "append_probe_replace"),
-    "T8_tighten_w3_sharp_cone_ceiling": ("ConcernEmergence.ScaleConcern", "concern_scale_cone_necessity", "replace"),
-    "T9_relax_w3_partition_uniqueness_ceiling": ("ConcernEmergence.ScaleConcern", "concern_unique_viable_partition_of_dom4", "replace"),
-    "T10_relax_w3_micro_exhaustion_careIface": ("ConcernEmergence.ScaleConcern", "w3MicroConeStage_exhausts_at_reserve_5_probe", "append_probe_replace"),
-    "T11_flip_careField_vulnerable_flag_to_false": ("ConcernEmergence.ScaleConcern", "careField_concern_handoff_admits_vulnerable_and_rejects_predator", "replace"),
-    "T12_weaken_supercritical_assort_strict_ineq": ("ConcernEmergence.ContinuousPhase", "assortOrbit_kernel_to_one_of_lt_coupling_probe", "append_probe_replace"),
-    "T13_weaken_bistable_tipping_ineq_in_hysteresis": ("ConcernEmergence.ContinuousPhase", "bistable_hysteresis_irreversibility_probe", "append_probe_replace"),
-    "T14_weaken_discount_threshold_strict_ineq": ("ConcernEmergence.ContinuousPhase", "discount_myopia_phase_threshold_iff", "replace"),
-    "T15_tighten_silent_breach_harm_threshold": ("ConcernEmergence.ContinuousPhase", "excess_harm_leakage_breaks_minority_protection_witness", "replace"),
-    "T16_tighten_exact_one_eighth_leakage_sharpness": ("ConcernEmergence.ContinuousPhase", "paramLeakyHarmKernel_viability_iff", "replace"),
-    "T17_weaken_quantumConcernStage_commutant_d_pos": ("ConcernEmergence.QuantumConcern", "quantumConcernStage_commutant_blind_then_healed", "replace"),
-    "T18_flip_quantumConcernStage_noncommuting_harm": ("ConcernEmergence.QuantumConcern", "quantumConcernStage_noncommuting_monitoring_harms_other", "replace"),
-    "T19_inflate_bell_chsh_bound_above_tsirelson": ("ConcernEmergence.QuantumConcern", "l3_entangled_relational_concern_wall", "replace"),
-    "T20_coupled_core_rejects_zero_observable": ("ConcernEmergence.PeriodicTable", "coupled_core_nonzero_obs_probe", "append_probe_replace"),
-    "T21_coupled_core_rejects_constant_macro_step": ("ConcernEmergence.PeriodicTable", "coupled_core_nonconst_step_probe", "append_probe_replace"),
-    "T22_coupled_core_rejects_constant_l3_state": ("ConcernEmergence.PeriodicTable", "coupled_core_state_indexed_l3_probe", "append_probe_replace"),
-    "T23_drop_inhabited_witness_on_multi_dim_firewall": ("ConcernEmergence.PeriodicTable", "concernEmergence_multi_dim_firewall_probe", "append_probe_replace"),
-    "T24_drop_independent_on_coupled_firewall": ("ConcernEmergence.PeriodicTable", "concernEmergence_coupled_firewall_of_independent_probe", "append_probe_replace"),
-    "T25_remove_verified_inflow": ("ConcernEmergence.ContinuousPhase", "verified_inflow_probe", "append_probe_replace"),
-    "T26_shift_sharp_tube": ("ConcernEmergence.ContinuousPhase", "measured_error_tube_attained", "replace"),
-    "T27_reverse_lower_basin_drift": ("ConcernEmergence.ContinuousPhase", "synergyODE_basin_drift", "replace"),
-    "T28_put_weight_on_fourth_sector": ("ConcernEmergence.PeriodicTable", "w3_tower_unused_mass", "replace"),
-    "T29_merge_ft_with_itself": ("ConcernEmergence.PeriodicTable", "w3_merge_ff_ft_breaks_trace", "replace"),
-    "T30_hide_asynchronous_boundary_escape": ("ConcernEmergence.CompositionalOpen", "asynchronous_boundary_step", "replace"),
-    "T31_forget_port_compatibility": ("ConcernEmergence.CompositionalOpen", "network_wiring_probe", "append_probe_replace"),
-    "T32_require_unaffordable_micro_for_row": ("ConcernEmergence.PeriodicTable", "dualCoreConstructiveRow_decoder_probe", "replace"),
+    "T1_drop_embed_inj_in_aliasing_rejection": ("OpenConcern.Core", "anchored_concernHandoff_rejects_entity_aliasing_probe", "append_probe_replace"),
+    "T2_drop_entity_reserve_le_in_relabel_rejection": ("OpenConcern.Core", "anchored_concernHandoff_rejects_relabel_probe", "append_probe_replace"),
+    "T3_drop_concerned_premise_in_concern_monotone_obligations": ("OpenConcern.Core", "concernHandoff_preserves_concern_obligations", "replace"),
+    "T4_flip_non_sealing_to_concern_sealing": ("OpenConcern.Core", "open_concern_universal_non_sealing", "replace"),
+    "T5_inflate_concern_tower_entity_count": ("OpenConcern.Core", "concern_tower_exceeds_every_fixed_circle", "replace"),
+    "T6_drop_stabilization_in_harmBehavRefineEq": ("OpenConcern.HarmAwareCondensation", "harmBehavRefineEq_stabilized_congruent_probe", "append_probe_replace"),
+    "T7_drop_harm_invariance_in_condensationConcernHandoff": ("OpenConcern.HarmAwareCondensation", "condensationConcernHandoff_probe", "append_probe_replace"),
+    "T8_tighten_w3_sharp_cone_ceiling": ("OpenConcern.HarmAwareCondensation", "concern_scale_cone_necessity", "replace"),
+    "T9_relax_w3_partition_uniqueness_ceiling": ("OpenConcern.HarmAwareCondensation", "concern_unique_viable_partition_of_dom4", "replace"),
+    "T10_relax_w3_micro_exhaustion_careIface": ("OpenConcern.HarmAwareCondensation", "w3MicroConeStage_exhausts_at_reserve_5_probe", "append_probe_replace"),
+    "T11_flip_careField_vulnerable_flag_to_false": ("OpenConcern.HarmAwareCondensation", "careField_concern_handoff_admits_vulnerable_and_rejects_predator", "replace"),
+    "T12_weaken_supercritical_assort_strict_ineq": ("OpenConcern.ReplicatorThresholds", "assortOrbit_kernel_to_one_of_lt_coupling_probe", "append_probe_replace"),
+    "T13_weaken_bistable_tipping_ineq_in_hysteresis": ("OpenConcern.ReplicatorThresholds", "bistable_hysteresis_irreversibility_probe", "append_probe_replace"),
+    "T14_weaken_discount_threshold_strict_ineq": ("OpenConcern.ReplicatorThresholds", "discount_myopia_phase_threshold_iff", "replace"),
+    "T15_tighten_silent_breach_harm_threshold": ("OpenConcern.ReplicatorThresholds", "excess_harm_leakage_breaks_minority_protection_witness", "replace"),
+    "T16_tighten_exact_one_eighth_leakage_sharpness": ("OpenConcern.ReplicatorThresholds", "paramLeakyHarmKernel_viability_iff", "replace"),
+    "T17_weaken_quantumConcernStage_commutant_d_pos": ("OpenConcern.OperatorConcern", "quantumConcernStage_commutant_blind_then_healed", "replace"),
+    "T18_flip_quantumConcernStage_noncommuting_harm": ("OpenConcern.OperatorConcern", "quantumConcernStage_noncommuting_monitoring_harms_other", "replace"),
+    "T19_inflate_bell_chsh_bound_above_tsirelson": ("OpenConcern.OperatorConcern", "l3_entangled_relational_concern_wall", "replace"),
+    "T20_coupled_core_rejects_zero_observable": ("OpenConcern.CrossLayerCondensation", "coupled_core_nonzero_obs_probe", "append_probe_replace"),
+    "T21_coupled_core_rejects_constant_macro_step": ("OpenConcern.CrossLayerCondensation", "coupled_core_nonconst_step_probe", "append_probe_replace"),
+    "T22_coupled_core_rejects_constant_l3_state": ("OpenConcern.CrossLayerCondensation", "coupled_core_state_indexed_l3_probe", "append_probe_replace"),
+    "T23_drop_inhabited_witness_on_multi_dim_firewall": ("OpenConcern.CrossLayerCondensation", "openConcern_multi_dim_firewall_probe", "append_probe_replace"),
+    "T24_drop_independent_on_coupled_firewall": ("OpenConcern.CrossLayerCondensation", "openConcern_coupled_firewall_of_independent_probe", "append_probe_replace"),
+    "T25_remove_verified_inflow": ("OpenConcern.ReplicatorThresholds", "verified_inflow_probe", "append_probe_replace"),
+    "T26_shift_sharp_tube": ("OpenConcern.ReplicatorThresholds", "measured_error_tube_attained", "replace"),
+    "T27_reverse_lower_basin_drift": ("OpenConcern.ReplicatorThresholds", "synergyODE_basin_drift", "replace"),
+    "T28_put_weight_on_fourth_sector": ("OpenConcern.CrossLayerCondensation", "w3_tower_unused_mass", "replace"),
+    "T29_merge_ft_with_itself": ("OpenConcern.CrossLayerCondensation", "w3_merge_ff_ft_breaks_trace", "replace"),
+    "T30_hide_asynchronous_boundary_escape": ("OpenConcern.NetworkHandoffs", "asynchronous_boundary_step", "replace"),
+    "T31_forget_port_compatibility": ("OpenConcern.NetworkHandoffs", "network_wiring_probe", "append_probe_replace"),
+    "T32_require_unaffordable_micro_for_row": ("OpenConcern.CrossLayerCondensation", "dualCoreConstructiveRow_decoder_probe", "replace"),
 }
 EXPECTED_TAMPERS = frozenset(EXPECTED_TAMPER_METADATA)
 EXPECTED_RULE9_OWNERS: dict[tuple[str, str], tuple[str, str]] = {
-    ("ConcernEmergence.concernHandoff_preserves_concern_obligations", "OpenOntology.admissibleHandoff_preserves_source_obligation"):
-        ("ConcernEmergence.Core", "OpenOntology.Core"),
-    ("ConcernEmergence.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"):
-        ("ConcernEmergence.Core", "OpenOntology.Core"),
-    ("ConcernEmergence.greedy_multi_entity_concern_barrier", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"):
-        ("ConcernEmergence.Core", "GenerativeViability.NonPossessiveSupport"),
-    ("ConcernEmergence.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"):
-        ("ConcernEmergence.Core", "Becoming.EvaluativeIndependence"),
-    ("ConcernEmergence.ScaleConcern.harmContextEq_core_is_coarsest_harm_lumpable", "Becoming.«定后遍后则核为其内最粗同行之类»"):
-        ("ConcernEmergence.ScaleConcern", "Becoming.GrammarLaws"),
-    ("ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall", "Becoming.unresolved_fiber_forces_joint_action"):
-        ("ConcernEmergence.ScaleConcern", "Becoming.Frame"),
-    ("ConcernEmergence.ScaleConcern.w2_dynamics_only_minority_erasure_wall", "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"):
-        ("ConcernEmergence.ScaleConcern", "Becoming.OplaxHistory"),
-    ("ConcernEmergence.ScaleConcern.concern_scale_cone_necessity", "GenerativeViability.boundary_sweet_spot_sandwich"):
-        ("ConcernEmergence.ScaleConcern", "GenerativeViability.Core"),
-    ("ConcernEmergence.ScaleConcern.w3_macro_kernel_lifts_to_micro_closedLoop", "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff"):
-        ("ConcernEmergence.ScaleConcern", "OpenOntology.ScaleCondensation"),
-    ("ConcernEmergence.ScaleConcern.open_careFieldGate_coalition_phase_transition", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"):
-        ("ConcernEmergence.ScaleConcern", "Becoming.ScopeDynamics"),
-    ("ConcernEmergence.ScaleConcern.careField_concern_handoff_admits_vulnerable_and_rejects_predator", "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"):
-        ("ConcernEmergence.ScaleConcern", "GenerativeViability.NonPossessiveSupport"),
-    ("ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube", "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel"):
-        ("ConcernEmergence.ContinuousPhase", "OpenOntology.ContinuousCondensation"),
-    ("ConcernEmergence.ContinuousPhase.approxCondensation_minority_harm_tube", "ObservationalFidelity.viability_risk_transfer_bound"):
-        ("ConcernEmergence.ContinuousPhase", "ObservationalFidelity"),
-    ("ConcernEmergence.QuantumConcern.l3_noncommuting_care_disturbance_wall", "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall"):
-        ("ConcernEmergence.QuantumConcern", "OpenOntology.OperatorTower"),
-    ("ConcernEmergence.QuantumConcern.l3_entangled_relational_concern_wall", "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action"):
-        ("ConcernEmergence.QuantumConcern", "QuantumOperatorLayer.EvaluativeFirewallBridge"),
-    ("ConcernEmergence.PeriodicTable.concern_emergence_periodic_table", "UniversalKernel.universal_kernel_periodic_table_synthesis"):
-        ("ConcernEmergence.PeriodicTable", "UniversalKernel"),
-    ("ConcernEmergence.PeriodicTable.concern_emergence_periodic_table", "OpenOntology.PeriodicTable.open_ontology_periodic_table"):
-        ("ConcernEmergence.PeriodicTable", "OpenOntology.PeriodicTable"),
-    ("ConcernEmergence.PeriodicTable.concern_emergence_periodic_table", "Becoming.ScaleIrreducibility.PeriodicTable.scale_irreducibility_periodic_table"):
-        ("ConcernEmergence.PeriodicTable", "ScaleIrreducibility.PeriodicTable"),
-    ("ConcernEmergence.PeriodicTable.openFuture_condensation_iff", "OpenOntology.ScaleCondensation.condensedProcess_trace_lift"):
-        ("ConcernEmergence.PeriodicTable", "OpenOntology.ScaleCondensation"),
-    ("ConcernEmergence.PeriodicTable.openFuture_condensation_iff", "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff"):
-        ("ConcernEmergence.PeriodicTable", "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"),
-    ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "Becoming.Kernel.Modal.exactSummary_iff_fibers"):
-        ("ConcernEmergence.PeriodicTable", "Becoming.Kernel.Modal"),
-    ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"):
-        ("ConcernEmergence.PeriodicTable", "ScaleIrreducibility.ContinuousMargin"),
-    ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2"):
-        ("ConcernEmergence.PeriodicTable", "OperationalSpace.Models.QuantumL3"),
-    ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"):
-        ("ConcernEmergence.PeriodicTable", "Becoming.PremiseRecognition"),
-    ("ConcernEmergence.PeriodicTable.dualCoreConstructiveRow_holds", "ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_target_choice"):
-        ("ConcernEmergence.PeriodicTable", "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"),
-    ("ConcernEmergence.ContinuousPhase.measured_error_tube", "discrete_gronwall_prod_general"):
-        ("ConcernEmergence.ContinuousPhase", "Mathlib.Analysis.ODE.DiscreteGronwall"),
-    ("ConcernEmergence.ContinuousPhase.replicatorODE_local_exists", "IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt"):
-        ("ConcernEmergence.ContinuousPhase", "Mathlib.Analysis.ODE.PicardLindelof"),
-    ("ConcernEmergence.ContinuousPhase.storage_antitone_of_supply_nonpos", "antitoneOn_of_deriv_nonpos"):
-        ("ConcernEmergence.ContinuousPhase", "Mathlib.Analysis.Calculus.Deriv.MeanValue"),
-    ("ConcernEmergence.ContinuousPhase.storage_le_gronwallBound", "le_gronwallBound_of_liminf_deriv_right_le"):
-        ("ConcernEmergence.ContinuousPhase", "Mathlib.Analysis.ODE.Gronwall"),
-    ("ConcernEmergence.PeriodicTable.w3_post_channel_row", "QuantumOperatorLayer.kernelToKraus_applyDensity_diag"):
-        ("ConcernEmergence.PeriodicTable", "QuantumOperatorLayer.QuantumCommutativeBridge"),
-    ("ConcernEmergence.CompositionalOpen.network_sublevel_and_components_certify", "OperationalSpace.Willems.CyclicNetwork.sublevel_certifies_kernel"):
-        ("ConcernEmergence.CompositionalOpen", "OperationalSpace.WillemsDissipative"),
-    ("ConcernEmergence.CompositionalOpen.quadratic_handoff_certifies_kernel", "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel"):
-        ("ConcernEmergence.CompositionalOpen", "OperationalSpace.WillemsDissipative"),
-    ("ConcernEmergence.CompositionalOpen.asynchronous_small_gain_escape", "OperationalSpace.Willems.small_gain_gt_one_escapes_parametric"):
-        ("ConcernEmergence.CompositionalOpen", "OperationalSpace.WillemsDissipative"),
-    ("ConcernEmergence.PeriodicTable.w3_tower_label_trace", "QuantumOperatorLayer.centralProj_mul_trace_eq"):
-        ("ConcernEmergence.PeriodicTable", "QuantumOperatorLayer.SubalgebraBoundary"),
+    ("OpenConcern.concernHandoff_preserves_concern_obligations", "OpenOntology.admissibleHandoff_preserves_source_obligation"):
+        ("OpenConcern.Core", "OpenOntology.Core"),
+    ("OpenConcern.open_concern_universal_non_sealing", "OpenOntology.open_ontology_universal_non_sealing"):
+        ("OpenConcern.Core", "OpenOntology.Core"),
+    ("OpenConcern.greedy_trap_learner_reversal_and_carer_cases_conjunction", "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent"):
+        ("OpenConcern.Core", "GenerativeViability.NonPossessiveSupport"),
+    ("OpenConcern.scope_ladder_concern_escalation", "Becoming.EvaluativeIndependence.scope_ladder_strict_separations"):
+        ("OpenConcern.Core", "Becoming.EvaluativeIndependence"),
+    ("OpenConcern.HarmAwareCondensation.harmContextEq_core_is_coarsest_harm_lumpable", "Becoming.«定后遍后则核为其内最粗同行之类»"):
+        ("OpenConcern.HarmAwareCondensation", "Becoming.GrammarLaws"),
+    ("OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall", "Becoming.unresolved_fiber_forces_joint_action"):
+        ("OpenConcern.HarmAwareCondensation", "Becoming.Frame"),
+    ("OpenConcern.HarmAwareCondensation.w2_dynamics_only_minority_erasure_wall", "Becoming.OplaxHistory.fiberSplit_refutes_macro_viability_soundness"):
+        ("OpenConcern.HarmAwareCondensation", "Becoming.OplaxHistory"),
+    ("OpenConcern.HarmAwareCondensation.concern_scale_cone_necessity", "GenerativeViability.boundary_sweet_spot_sandwich"):
+        ("OpenConcern.HarmAwareCondensation", "GenerativeViability.Core"),
+    ("OpenConcern.HarmAwareCondensation.w3_macro_kernel_lifts_to_micro_closedLoop", "OpenOntology.ScaleCondensation.condensedProcess_kernel_iff"):
+        ("OpenConcern.HarmAwareCondensation", "OpenOntology.ScaleCondensation"),
+    ("OpenConcern.HarmAwareCondensation.coalition_gate_regimes_conjunction", "Becoming.ScopeDynamics.reciprocal_coupling_stabilizes_scope"):
+        ("OpenConcern.HarmAwareCondensation", "Becoming.ScopeDynamics"),
+    ("OpenConcern.HarmAwareCondensation.careField_concern_handoff_admits_vulnerable_and_rejects_predator", "GenerativeViability.symmetric_careFieldGate_admits_vulnerability_and_blocks_predation"):
+        ("OpenConcern.HarmAwareCondensation", "GenerativeViability.NonPossessiveSupport"),
+    ("OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube", "OpenOntology.ContinuousCondensation.approxCondensation_transfers_viability_kernel"):
+        ("OpenConcern.ReplicatorThresholds", "OpenOntology.ContinuousCondensation"),
+    ("OpenConcern.ReplicatorThresholds.approxCondensation_minority_harm_tube", "ObservationalFidelity.viability_risk_transfer_bound"):
+        ("OpenConcern.ReplicatorThresholds", "ObservationalFidelity"),
+    ("OpenConcern.OperatorConcern.l3_noncommuting_care_disturbance_wall", "OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall"):
+        ("OpenConcern.OperatorConcern", "OpenOntology.OperatorTower"),
+    ("OpenConcern.OperatorConcern.l3_entangled_relational_concern_wall", "QuantumOperatorLayer.quantum_local_marginal_cannot_split_bell_action"):
+        ("OpenConcern.OperatorConcern", "QuantumOperatorLayer.EvaluativeFirewallBridge"),
+    ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "UniversalKernel.universalKernel_root_conjunction"):
+        ("OpenConcern.CrossLayerCondensation", "UniversalKernel"),
+    ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "OpenOntology.CrossLayerCondensation.openOntology_cross_layer_conjunction"):
+        ("OpenConcern.CrossLayerCondensation", "OpenOntology.CrossLayerCondensation"),
+    ("OpenConcern.CrossLayerCondensation.openConcern_cross_layer_conjunction", "Becoming.ScaleIrreducibility.FourQuadrants.scaleIrreducibility_four_quadrants_hold"):
+        ("OpenConcern.CrossLayerCondensation", "ScaleIrreducibility.FourQuadrants"),
+    ("OpenConcern.CrossLayerCondensation.openFuture_condensation_iff", "OpenOntology.ScaleCondensation.condensedProcess_trace_lift"):
+        ("OpenConcern.CrossLayerCondensation", "OpenOntology.ScaleCondensation"),
+    ("OpenConcern.CrossLayerCondensation.openFuture_condensation_iff", "ConstructiveSynthesis.ReflectiveCapture.openFuture_preserved_under_revocable_handoff"):
+        ("OpenConcern.CrossLayerCondensation", "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"),
+    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.Kernel.Modal.exactSummary_iff_fibers"):
+        ("OpenConcern.CrossLayerCondensation", "Becoming.Kernel.Modal"),
+    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.ScaleIrreducibility.ContinuousMargin.approxSummary_zero_recovers_exact"):
+        ("OpenConcern.CrossLayerCondensation", "ScaleIrreducibility.ContinuousMargin"),
+    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "OperationalSpace.Models.QuantumL3.l3_commutative_recovers_l2"):
+        ("OpenConcern.CrossLayerCondensation", "OperationalSpace.Models.QuantumL3"),
+    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"):
+        ("OpenConcern.CrossLayerCondensation", "Becoming.PremiseRecognition"),
+    ("OpenConcern.CrossLayerCondensation.dualCoreConstructiveRow_holds", "ConstructiveSynthesis.ReflectiveCapture.openFuture_not_entails_target_choice"):
+        ("OpenConcern.CrossLayerCondensation", "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"),
+    ("OpenConcern.ReplicatorThresholds.measured_error_tube", "discrete_gronwall_prod_general"):
+        ("OpenConcern.ReplicatorThresholds", "Mathlib.Analysis.ODE.DiscreteGronwall"),
+    ("OpenConcern.ReplicatorThresholds.replicatorODE_local_exists", "IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt"):
+        ("OpenConcern.ReplicatorThresholds", "Mathlib.Analysis.ODE.PicardLindelof"),
+    ("OpenConcern.ReplicatorThresholds.storage_antitone_of_supply_nonpos", "antitoneOn_of_deriv_nonpos"):
+        ("OpenConcern.ReplicatorThresholds", "Mathlib.Analysis.Calculus.Deriv.MeanValue"),
+    ("OpenConcern.ReplicatorThresholds.storage_le_gronwallBound", "le_gronwallBound_of_liminf_deriv_right_le"):
+        ("OpenConcern.ReplicatorThresholds", "Mathlib.Analysis.ODE.Gronwall"),
+    ("OpenConcern.CrossLayerCondensation.w3_post_channel_row", "QuantumOperatorLayer.kernelToKraus_applyDensity_diag"):
+        ("OpenConcern.CrossLayerCondensation", "QuantumOperatorLayer.QuantumCommutativeBridge"),
+    ("OpenConcern.NetworkHandoffs.network_sublevel_and_components_certify", "OperationalSpace.Willems.CyclicNetwork.sublevel_certifies_kernel"):
+        ("OpenConcern.NetworkHandoffs", "OperationalSpace.WillemsDissipative"),
+    ("OpenConcern.NetworkHandoffs.quadratic_handoff_certifies_kernel", "OperationalSpace.Willems.quadratic_small_gain_certifies_kernel"):
+        ("OpenConcern.NetworkHandoffs", "OperationalSpace.WillemsDissipative"),
+    ("OpenConcern.NetworkHandoffs.asynchronous_small_gain_escape", "OperationalSpace.Willems.small_gain_gt_one_escapes_parametric"):
+        ("OpenConcern.NetworkHandoffs", "OperationalSpace.WillemsDissipative"),
+    ("OpenConcern.CrossLayerCondensation.w3_tower_label_trace", "QuantumOperatorLayer.centralProj_mul_trace_eq"):
+        ("OpenConcern.CrossLayerCondensation", "QuantumOperatorLayer.SubalgebraBoundary"),
 }
 EXPECTED_RULE9_JOINS = frozenset(EXPECTED_RULE9_OWNERS)
 
@@ -307,7 +307,7 @@ SIZEOF_AUX_RE = re.compile(r"^_sizeOf_\d+$")
 
 def require(cond: bool, msg: object = "") -> None:
     if not cond:
-        raise RuntimeError(str(msg) if msg else "ConcernEmergence verification check failed")
+        raise RuntimeError(str(msg) if msg else "OpenConcern verification check failed")
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -1322,17 +1322,17 @@ def collect_inherited_receipts(order: list[str], paths: dict[str, Path]) -> list
 
 
 def layer_role_of(mod_name: str) -> str:
-    if mod_name == "ConcernEmergence.Core":
+    if mod_name == "OpenConcern.Core":
         return "L1-zero-axiom-core"
-    if mod_name == "ConcernEmergence.ScaleConcern":
+    if mod_name == "OpenConcern.HarmAwareCondensation":
         return "L1-zero-axiom-scale-concern"
-    if mod_name == "ConcernEmergence.ContinuousPhase":
+    if mod_name == "OpenConcern.ReplicatorThresholds":
         return "L2-continuous-phase"
-    if mod_name == "ConcernEmergence.CompositionalOpen":
+    if mod_name == "OpenConcern.NetworkHandoffs":
         return "L2-coupled-handoffs"
-    if mod_name == "ConcernEmergence.QuantumConcern":
+    if mod_name == "OpenConcern.OperatorConcern":
         return "L3-quantum-concern"
-    if mod_name == "ConcernEmergence.PeriodicTable":
+    if mod_name == "OpenConcern.CrossLayerCondensation":
         return "L1-L3-periodic-table"
     return "package-root"
 
@@ -1599,7 +1599,7 @@ def run_verification(with_tampers: bool = False) -> dict:
         "frozen_core_becoming_tree_audited": frozen_core_info["frozen_core_becoming_tree_audited"],
         "frozen_core_legacy_bridges_verified": frozen_core_info["frozen_core_legacy_bridges_verified"],
         "source_commit": source_commit,
-        "scope": "L1-L3-constructive (#26 ConcernEmergence: Core & ScaleConcern strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ContinuousPhase and CompositionalOpen strictly L2 with 0 project-L3 direct/transitive imports — Mathlib Analysis transitively includes Mathlib.Analysis.CStarAlgebra.Basic; QuantumConcern & PeriodicTable standard Mathlib axioms)",
+        "scope": "L1-L3-constructive (#26 OpenConcern: Core & HarmAwareCondensation strictly 0 authored axioms, Mathlib-isolated compile & kernel import audit; ReplicatorThresholds and NetworkHandoffs strictly L2 with 0 project-L3 direct/transitive imports — Mathlib Analysis transitively includes Mathlib.Analysis.CStarAlgebra.Basic; OperatorConcern & CrossLayerCondensation standard Mathlib axioms)",
         "lean_steps": sorted(lean_steps, key=lambda s: order.index(s["module"])),
         "inherited_receipts": collect_inherited_receipts(order, paths),
         "mathlib_imports": mathlib_imports,

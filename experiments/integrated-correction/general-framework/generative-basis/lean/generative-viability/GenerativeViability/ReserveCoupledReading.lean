@@ -8,16 +8,16 @@ import Becoming.Prelude
 import GenerativeViability.Core
 
 /-!
-# Material–Cognitive Flow, Inhibitory Steering & Meta-Cognition (`GenerativeViability.CognitiveFlow`)
+# Reserve-Coupled Reading: the Hold Before Steering & Refined Partitions (`GenerativeViability.ReserveCoupledReading`)
 
 27 November 2026 on branch `feat/cognitive-flow-20261127`.
 Zero Mathlib imports (`Init` + frozen `Becoming.*` + `GenerativeViability.Core` only),
 strictly zero axioms (`#print axioms` empty on every declaration), zero `sorry`/`admit`,
 and zero `MARKET_WORDS` in declaration names.
 
-Formalizes the three L1 pillars connecting physical/metabolic support, concurrent streams of
-thought, autonomous multi-timescale flow adjustment (beyond dualist `Intention → Action`),
-and cognition about cognition (meta-cognition):
+Proves three L1 groups in which reading, holding and refining draw on the reserve that acting
+draws on (read, not proved, as metabolic support, concurrent thought, multi-timescale adjustment
+and meta-cognition):
 
 1. **Pillar I — Material Structure & Inner Ecology of Thoughts:**
    - `concurrent_thoughts_metabolic_overload_breaches` & `concurrent_thought_overload_witness`:
@@ -46,7 +46,7 @@ and cognition about cognition (meta-cognition):
      `(lag - 1) * (dFast - dHold) > 0` reserve, rescues states where unpaused reflection crashes,
      and joins to `HeldForReading` (`観`) where refining partitions lowers decision `shortfall`.
 
-3. **Pillar III — Cognition About Cognition (Meta-Cognition) & Evaluative Firewall:**
+3. **Pillar III — Refining the Reading Partition (read as meta-cognition) & Evaluative Firewall:**
    - `metacognitive_diagonal_tower_breaches_cone`: chasing complete self-transparency along
      `Diagonal.unfolding_open` breaches every finite material ceiling `R_max`, whereas interior
      sweet-spot self-reflection (`c1_coarse_viable_fine_sandwich`) stays viable by leaving diagonal
@@ -57,7 +57,7 @@ and cognition about cognition (meta-cognition):
    - `flow_tension_metacog_births_concept_and_opens_correction`: dynamical post-step reserve
      divergence inside one coarse concept triggers `splitBy`, witnesses `OpenedCorrection.OpensAlong`
      directly on `closedLoopProcess`, and certifies `Viability.Kernel`.
-   - `cognitiveFlow_evaluative_firewall`: inhabited `HoldKeepsFloorSteerFalls` (`witnessFlowParams`)
+   - `reserveCoupledReading_evaluative_firewall`: inhabited `HoldKeepsFloorSteerFalls` (`witnessFlowParams`)
      admits bounded rivals and never entails `Unrestricted`, `NonWindowMyopic`, `BothSupported`
      preference, or risk attitude (`Becoming.EvaluativeIndependence`).
 
@@ -1852,7 +1852,7 @@ theorem inhibitory_hold_buys_reading_witness :
     rfl
   exact ⟨hCoup.2.1.2.2.2.2.1, hCrash.1, hCrash.2, hHeadO0, hHeadO', hGain, by decide⟩
 
-/-! ## 3. Cognition About Cognition (Meta-Cognition) & Evaluative Firewall -/
+/-! ## 3. Refining the Reading Partition (read as meta-cognition) & Evaluative Firewall -/
 
 theorem metacognitive_diagonal_tower_breaches_cone
     {Idx : Type} (read : Idx → Nat → Bool) (rep : Nat → List Idx)
@@ -2117,7 +2117,7 @@ theorem holdKeepsFloorSteerFalls_witness :
     witnessFlowParams 7 (by decide) (by decide) (by decide) (by decide)
   exact ⟨by decide, by decide, by decide, by decide, hMain.2.2.1, hMain.2.2.2.2.2⟩
 
-theorem cognitiveFlow_evaluative_firewall {F Pos : Type}
+theorem reserveCoupledReading_evaluative_firewall {F Pos : Type}
     (p : Pos) (f : F) (region : Pos → F → Prop) (outside : ∃ p' f', ¬ region p' f')
     (T N K : Nat) :
     (HoldKeepsFloorSteerFalls witnessFlowParams 7 ∧
