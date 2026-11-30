@@ -99,7 +99,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean",
       "role": "proof",
-      "sha256": "6397172ed41634cc697a820c6316168c6af43c8bcee4eb9e9f7cfb7758eb7aa6",
+      "sha256": "05ffd3708291ee3743c4ad9ec9760d892da34f1882c879d3ccefce2cf201c771",
       "declarations": [
         "KolmogorovPairing.primrec_word''",
         "KolmogorovPairing.exists_universal_word''",
@@ -110,7 +110,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean",
       "role": "proof",
-      "sha256": "9b6c23e49c5290092d4f494d9b9401af9c12e2a77978b64f39c82201911d625f",
+      "sha256": "fc55bb01a0b29a557354618df23777cf219808f92b32f4db4d3f0a32129f8bb8",
       "declarations": [
         "KolmogorovCodes.codeRun",
         "KolmogorovCodes.exists_universal_of",
@@ -124,7 +124,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
       "role": "proof",
-      "sha256": "e4dc2a03c1eb0630e3c28de5df525bc764260f9ee7360b14c07724170417a4f3",
+      "sha256": "bcaa6639b0351139e2197b0edbed2d1a049a8c4257972b3e7fa8615f6a9d1d11",
       "declarations": [
         "Becoming.DescriptionPairing.word''",
         "Becoming.DescriptionPairing.word''_inj",
@@ -140,19 +140,19 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "baf5506060fc63675f27595d3593cb4f07086d02ec3630d8b956388a7b791faf",
+      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-pairing-verification.json",
       "role": "receipt",
-      "sha256": "a6f7bcea351a65b663d0797bbc2ff61798776f90952343479a1f95aa792b3e8b",
+      "sha256": "66d0afa259be53ae39de0d7216b16c5ffbb92444a2aa02b79c8db28946182c56",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
       "role": "receipt",
-      "sha256": "d0e473f5df00442219a57dc4dbf59f54290fa0010bb8ee72928b384b8d9913a4",
+      "sha256": "e12fe04194eb1993fa5f34818640678a3b8a526deae1e7a96c03dac4d37410a4",
       "declarations": []
     }
   ],

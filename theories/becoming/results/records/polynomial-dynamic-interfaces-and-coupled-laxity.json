@@ -813,7 +813,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StridedLaxComposition.lean",
       "role": "proof",
-      "sha256": "3a5a40b51e857388a8ea7474989110839972af914b6c31a5687401524efe341b",
+      "sha256": "1d4acd0efd220038acfb9333f7beff3d8f986fca764104b5fd4aa0b4a839eafe",
       "declarations": [
         "Becoming.PolyComposition.SubstrateLaxSim.drawn_step_le_of_excursion",
         "Becoming.PolyComposition.closed_margin_drawn_step",
@@ -875,7 +875,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "baf5506060fc63675f27595d3593cb4f07086d02ec3630d8b956388a7b791faf",
+      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
       "declarations": []
     }
   ],

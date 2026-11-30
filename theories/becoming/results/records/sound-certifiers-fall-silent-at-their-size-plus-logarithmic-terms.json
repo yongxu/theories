@@ -153,7 +153,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionPairing.lean",
       "role": "proof",
-      "sha256": "e4dc2a03c1eb0630e3c28de5df525bc764260f9ee7360b14c07724170417a4f3",
+      "sha256": "bcaa6639b0351139e2197b0edbed2d1a049a8c4257972b3e7fa8615f6a9d1d11",
       "declarations": [
         "Becoming.DescriptionPairing.word''",
         "Becoming.DescriptionPairing.word''_overhead",
@@ -178,7 +178,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DescriptionComplexity.lean",
       "role": "proof",
-      "sha256": "0aa7a6437f124c0c37b2dfc7ab1d907de1125b6924bd6caa80482e9740b81bd9",
+      "sha256": "c6a9183edbd06a7df1b34f6c78e3c91294ba41fa159d9397b6729f0794e67360",
       "declarations": [
         "Becoming.DescriptionComplexity.size",
         "Becoming.DescriptionComplexity.size_bounds",
@@ -214,7 +214,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "baf5506060fc63675f27595d3593cb4f07086d02ec3630d8b956388a7b791faf",
+      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
       "declarations": []
     }
   ],

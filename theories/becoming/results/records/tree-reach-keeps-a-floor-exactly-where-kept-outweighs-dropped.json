@@ -213,7 +213,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/TreeThreshold.lean",
       "role": "proof",
-      "sha256": "b9c99ed60d5e7fb1a9ae51fdcd7642ff1798826a4e4f686b91769ddf9a979acf",
+      "sha256": "ac1e02c4ee855f2f4ca45fb8eb492ef5876a96490474b34ce804bd73a04f42d0",
       "declarations": [
         "Becoming.TreeThreshold.Tree",
         "Becoming.TreeThreshold.weight",
@@ -261,7 +261,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "baf5506060fc63675f27595d3593cb4f07086d02ec3630d8b956388a7b791faf",
+      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
       "declarations": []
     },
     {

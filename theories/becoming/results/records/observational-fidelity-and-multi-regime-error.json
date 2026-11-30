@@ -245,7 +245,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-fidelity/observational-fidelity-verification.json",
       "role": "receipt",
-      "sha256": "5eef92b194aae3d8b28051fd0d8529558e0fcc8c22dfef94a94db4493a02e146",
+      "sha256": "ebf089d8fc3f949ca3268703aab2da089c2f41caec34510081aed525b7e5afc9",
       "declarations": []
     }
   ],

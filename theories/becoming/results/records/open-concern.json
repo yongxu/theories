@@ -344,19 +344,19 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "d3a9f8a500a2056ad96e66e18668e272380ed703ccd0b31579463de7038e4187"
+      "sha256": "9b9c02fbc5909b2b2e779d8e59e90c5a66b940a5b40e271bbc2c339dc6e1eee2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "3b657dc8783eb1ac9c411d86fd1d7a7a13cfdd15320da26e9b1274144730d09c"
+      "sha256": "d82b4863edb7af2fc7b0e8643fe60e703d586c49b87d70c3f6d192e9789d5b06"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "3848e4a0351f12ce9fe8938c91a2d969253b2c0c95e8985bbdb4232149fb599d"
+      "sha256": "0efd7ecfd61dcf694398fce9ab49f23d077a5d05f24eb07709e927df61bc9195"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/Core.lean",
@@ -378,7 +378,7 @@
         "OpenConcern.scope_ladder_concern_escalation",
         "OpenConcern.concernKeptNonSealingEntitiesGrow_towerStep"
       ],
-      "sha256": "25697f5b0ea1569f1567a7a4efce0e0bbbd6533d387a3b55a5bbd21b98efffc9"
+      "sha256": "40eee68010346ea0b0fbbaa933781640ca83ea919140b63767e8a3e8936b8952"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/HarmAwareCondensation.lean",
@@ -403,7 +403,7 @@
         "OpenConcern.HarmAwareCondensation.outcome_lifts_agree_on_singletons",
         "OpenConcern.HarmAwareCondensation.mixed_high_separates_outcome_lifts"
       ],
-      "sha256": "d5763f8213b5d09d69168fdfb92dbb8f0c80732b95d170a19950bc5924e192b4"
+      "sha256": "8a604ad617b45ed4cd8b2d5e8425de4da0dc8e0d9373c31a05f30b77a898ff48"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/ReplicatorThresholds.lean",
@@ -430,7 +430,7 @@
         "OpenConcern.ReplicatorThresholds.replicatorODE_local_exists",
         "OpenConcern.ReplicatorThresholds.assortmentODE_drift"
       ],
-      "sha256": "0dd7528af8beafbdf8cc49c05a65e38ea654ec6d1b3937cc74a14d62fc9e899e"
+      "sha256": "54d7bdcc107150be1771c6ae906970a0f0d05712dbb9ac717d3b6ba8d500583f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/MeasuredHandoffs.lean",
@@ -444,7 +444,7 @@
         "OpenConcern.MeasuredHandoffs.reserve_inflation_rejected",
         "OpenConcern.MeasuredHandoffs.slackConcernPullback_zero_equiv"
       ],
-      "sha256": "d980d1c7c2bc264154a0140a3d47f54632d280577c5d1450ee01301a9e8a1139"
+      "sha256": "523d69bf317528f182d16f8b4c88fe9f16039ea4375c66372b8d95015db6a4ed"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/OperatorConcern.lean",
@@ -461,7 +461,7 @@
         "OpenConcern.OperatorConcern.l3_entangled_relational_concern_wall",
         "OpenConcern.OperatorConcern.l3_concern_commutative_recovers_classical"
       ],
-      "sha256": "350dfc0df5208c102fc1a8ceaca4df6a1195abf403869f9671a6bd154821d4c1"
+      "sha256": "0494007c510e8d6078c210bf0dde18caf66833c6239b02e80b8446d8088f40f0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/OpenConcern/CrossLayerCondensation.lean",
@@ -478,19 +478,19 @@
         "OpenConcern.CrossLayerCondensation.w3_merge_ff_ft_breaks_trace",
         "OpenConcern.CrossLayerCondensation.w3_tower_unused_mass"
       ],
-      "sha256": "05c2bf55b1d7c32253a92e7ae701e1a07a9ab2c6bc331625dc48956305684ec3"
+      "sha256": "81854e57184704b96fb743af6e3d07e3df4cfb07e0e42507d660b726ab4058ba"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "9d78ef221f536409553f0afa7438b5a668df6258c45ff5ff7f24733ce31a3461"
+      "sha256": "0b33b9922a71fd394f9cab878ffd096692ab7e14f1669038863db253a7c3af6a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "7b54987c08a7ea436bc7b68d4abebf0e2c470a5be096b280366b4df8256e675e"
+      "sha256": "89bb63c1589f8997710b31594ad9156cde4da431001eea6201117fa0aa950438"
     },
     {
       "path": "experiments/concern-emergence-lab/RESULTS.md",

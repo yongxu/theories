@@ -258,19 +258,19 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "e0d89c4c915387fd0d0311bd52d0556c9cf866cd7ed675a7f8e30147eef74387"
+      "sha256": "994d974ac53a0443d50950defa04836145d3c14d716c1cd94e852a77a2be8005"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/PAPER-ATTACK.md",
       "role": "review",
       "declarations": [],
-      "sha256": "e6ab6682aca24d6e12172ee1c34b9b9c19cd40333d9ea473f391f3e61399a202"
+      "sha256": "2d153bb7434406ddd388e3f154710dab4677b3a19806818aa52f76f377fac0c0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "693f2365df1188f865183932e476f7079885fcd307ea92b82558ba3b6706e257"
+      "sha256": "e118db8abc7539b1c1b3886ee336dcb6435df1dbc40f465f84f5a8634ac02b38"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/Core.lean",
@@ -294,7 +294,7 @@
         "OpenOntology.unitEpoch_recovers_openChain",
         "OpenOntology.openKeptNonSealingObsGrow_towerStep"
       ],
-      "sha256": "ab2d4aaf2c3772fd684b486f015998455c9e452f7bb7802c57b76b3173da0a6b"
+      "sha256": "fec03b1a5597e82c4fdcdd32b011c4cda8b0bc0b4dd8ae8da0b0e1d3dfe4c127"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean",
@@ -368,19 +368,19 @@
         "OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube",
         "OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical"
       ],
-      "sha256": "879c3ba4afbc844bcfa05aca7e18ccaf41f9441891272688de3654cdbf527741"
+      "sha256": "2d75b75dbf6adc13ad3a21971c4343105000e50c1d15917d89ca44ebc32195e4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/open-ontology-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "492c19fbf644c9c0e76dc477aee59d999a9abaa3050c7d5eeff265531b18b611"
+      "sha256": "882d2d361c008f28357bda5e84ea21dfa18f80b15afa20286d4bc069aca8aacf"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/test_open_ontology_tampers.py",
       "role": "provenance",
       "declarations": [],
-      "sha256": "95bc3d2a2832ddc10848ff0e29b6708acca7bcc84ebd1a9762036cc68a55d67f"
+      "sha256": "2dd3f2e4eddbf72b9ce0ae3838edaab3d9d1a92e005fb103c8523ccda831f0ad"
     },
     {
       "path": "experiments/open-ontology-lab/RESULTS.md",

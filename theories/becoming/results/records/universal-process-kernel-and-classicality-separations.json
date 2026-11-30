@@ -219,7 +219,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "6e339f4fde4774e02aa77293deeb01e1342e48547a89358c215e881fcb0b3462"
+      "sha256": "742cd7da4b9597d48e615bf629c5698dc80e49a18bab93d61c81f04921dd0752"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Base.lean",
@@ -251,7 +251,7 @@
         "UniversalKernel.ContractiveTube.toViabilityCertificate",
         "UniversalKernel.ContractiveTube.certifies_kernel"
       ],
-      "sha256": "81ac2819deee622fd7c2cf4ac4accd6852391e2af8859e5feba70131e709f6d5"
+      "sha256": "b4f5814222730e48925f81e9e112f50b114c8418d8edf6aa05dbf0230a9fd6fb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/ClassicalitySeparations.lean",
@@ -277,7 +277,7 @@
         "UniversalKernel.universalBellLocality_of_chshBounded",
         "UniversalKernel.stateBroadcastable_iff_universalBroadcastable"
       ],
-      "sha256": "cd570cbd90decf1ea010960a891da65f65a7918ade628501baf2a7d439666be0"
+      "sha256": "c16eb0f222a864ee1fb0d3af2169c612557b35591ad1741c133ae9d4b61e06bb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/UniversalKernel/Instances.lean",
@@ -304,7 +304,7 @@
         "UniversalKernel.l3_commutant_drain_viability_split",
         "UniversalKernel.l3_commutant_widening_heals"
       ],
-      "sha256": "efbe40ca24a4f30f201f9224f85dcfa101dad865cf1009e98ba5016bc15cd636"
+      "sha256": "1338f85e88eaa2a12ca854bfd906bf2ea3e58c607a31a3b488fe3cdbb2a4ebfd"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
@@ -330,17 +330,17 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/check_universal_kernel.py",
       "role": "integration",
-      "sha256": "9271ed1323d3eab21170477989fb26c0fed9334f06e91a86bc2ca65942840d42"
+      "sha256": "d04f04ca4915824b8b2b6f539a8603cb47d79c2029c99d08d9ffe9de599a9aaa"
     },
     {
       "path": "tools/research/tests/test_universal_kernel_tampers.py",
       "role": "provenance",
-      "sha256": "e28671992983b04cef7175b169c0679a8b39f8d773082fb9b60ff4d3aea73529"
+      "sha256": "9c80e7d06f5ee89f5fec03580c5c3cd6fc11bea17cacdbe81ca1262514799e14"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/universal-kernel/universal-kernel-verification.json",
       "role": "receipt",
-      "sha256": "6e8327233488352ca8e77152557ba56cd98ae9f33ca9ff4a20e99e191a3b7176",
+      "sha256": "901e059c48cd2f64f7d4df356d42d0a242e377162bc8084555fcbe59e62db135",
       "declarations": []
     },
     {
@@ -381,13 +381,13 @@
         "OperationalSpace.Models.QuantumL3.l3_chsh_separable_vs_entangled",
         "OperationalSpace.Models.QuantumL3.l3_no_cloning_zeroQubit_plusState"
       ],
-      "sha256": "ca112781d9f3c3aa22809e34da8927133ca262f367d9df7ce28590abf0776f4e"
+      "sha256": "0b7a2d95460ace1ca50063ff903a28a00bae1902398187ff1d8c6d16e5ab6a81"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "35b85a127a93348b3299b4b8753662d1286f57fb03fe88c4f8fac2341f3ac336"
+      "sha256": "a0eec41d093d60c9a2758092e4fff5dbd33bed3982e5e2bb2eb8404e4d00e59b"
     }
   ],
   "proof_bindings": [

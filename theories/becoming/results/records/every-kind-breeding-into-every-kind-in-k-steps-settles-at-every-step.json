@@ -149,7 +149,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronPrimitive.lean",
       "role": "proof",
-      "sha256": "1e0c7bdce311e60271976f87d5aa4b07da1e864fb47ade4442412534d9502be2",
+      "sha256": "0e9f1a867f613f3bae06aea47a1cfb68657829840577ae03b40ae9bfc72bc1cb",
       "declarations": [
         "Becoming.Representation.PerronPrimitive.range_preserved",
         "Becoming.Representation.PerronPrimitive.spread_nonincreasing",
@@ -165,7 +165,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",
       "role": "proof",
-      "sha256": "ffd698dd0c9ded2ee6b26ab1713a2d44175cf888b2e03d8b0020b12599465c1a",
+      "sha256": "9162f9d35743e5fd62f73951005d538a7bfcf282f80cde3bc2936dfcbd723860",
       "declarations": [
         "Becoming.Representation.PerronGap.divided",
         "Becoming.Representation.PerronGap.spread_step",
@@ -201,13 +201,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-primitive-verification.json",
       "role": "receipt",
-      "sha256": "3e25d7dc48f344f4b6c9b022b5588b65ed69e00665722e8d5f3e2310a4aea87c",
+      "sha256": "8671c90dff52d76c013e83f4bcb30dc6cfcf59a4382a88afe48d6f83627f9ed0",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
       "role": "receipt",
-      "sha256": "c4e45f66b14ab4f72a9d840a54c3c3fd8b5da19a5b950a022513bc95f904ed76",
+      "sha256": "27d6ae7c4c2b22bedb2ceae70db010619d0eadd80b5aa734c1ec58024b9c513f",
       "declarations": []
     },
     {

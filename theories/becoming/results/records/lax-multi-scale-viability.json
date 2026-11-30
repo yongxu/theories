@@ -555,7 +555,7 @@
         "Becoming.LaxSim.compPath",
         "Becoming.LaxSim.comp_toPath"
       ],
-      "sha256": "14e55c1b5a5e91a30c70e926c7de7c3289b290f9fab1aac2a5e869eb180dba52"
+      "sha256": "82bc79218876f09c56fba28f911133451be98f2cc761982c21837940858c8a79"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LaxCoarsening.lean",
@@ -596,7 +596,7 @@
         "Becoming.PathTowerWitness.tower",
         "Becoming.PathTowerWitness.tower_certifies"
       ],
-      "sha256": "32def3c53f69ad9fe3725c0dc0083ffa2defefb947c89f53a76e52e55e75c02e"
+      "sha256": "d7e4b9c7804958a9b7ac33c84065c9481666612c3731b6dacdbb402ff1b43d1f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/StrideTube.lean",
@@ -780,7 +780,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FamilyLaxViability.lean",
       "role": "proof",
-      "sha256": "9b2d403302ccfcc90f66cdab17bafc7b82bcf5dbe081707ba3eb29f446a63c86",
+      "sha256": "c79167d768ecf7a1189850b8c0d5e3ec457fe08b3250ea6491cf9015b9d2290d",
       "declarations": [
         "Becoming.Viability.certificate_pooled_iff",
         "Becoming.JoinClosed.pooled_kernel",
@@ -851,7 +851,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "baf5506060fc63675f27595d3593cb4f07086d02ec3630d8b956388a7b791faf",
+      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
       "declarations": []
     }
   ],

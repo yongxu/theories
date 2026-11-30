@@ -224,7 +224,7 @@
         "GenerativeViability.scale_ecology_overload_breaches",
         "GenerativeViability.nat_ecology_via_ordered_spec"
       ],
-      "sha256": "bc05ab0cfd0d4b26dc44863c8603b4a9b52d63f7615a589a9182492bba52fed5"
+      "sha256": "54713625c2a7a4ed4b5c6f17a723e84d5d4638bd027ab5d64b5081044aded758"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/HoldBeforeSteering.lean",
@@ -296,22 +296,22 @@
         "GenerativeViability.cf2_precision_agility_tradeoff_l2",
         "GenerativeViability.cf2_calibration_iff_alignment"
       ],
-      "sha256": "ccf84bb08faae03b489580e8285f4bd384dbbe4883a8ca8082570d028e1e7a30"
+      "sha256": "68899e9e1ff7bc3dcb8bbf08217de9b0d7521190519b2034c209113739fa4c5b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/check_generative_viability.py",
       "role": "integration",
-      "sha256": "3a91690a6c4820f0445ddea9e2914682c9319113d1f6220aa79e3b7af1df5d06"
+      "sha256": "9467214cb9854a7fcbd347b41f31a67c028f94e1d2d6c5ffd99083723901ac8e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/test_generative_viability_tampers.py",
       "role": "provenance",
-      "sha256": "ac880f2c7d718cfda29a0cef333134aa0582dfb58284a4d25621cbecaba03113"
+      "sha256": "ade2a7a5445351218876930fd031a7616fe9c7601d31673d3a67df32fc44622d"
     },
     {
       "path": "experiments/reserve-coupled-reading-lab/run_reserve_coupled_reading_lab.py",
       "role": "integration",
-      "sha256": "817b82eae3782cca224805db56d241442da5edbfebb2f4cd04e064189964e219"
+      "sha256": "f1b22f799078436f727f19fb2acca2cd0206f2fafd1d08f9f0b8d7b520764d19"
     },
     {
       "path": "experiments/reserve-coupled-reading-lab/test_reserve_coupled_reading_lab.py",
@@ -326,12 +326,12 @@
     {
       "path": "experiments/reserve-coupled-reading-lab/RESULTS.md",
       "role": "review",
-      "sha256": "ea2386be10a622049bd572970557255b516f0e4530095da3cb0507d2f1a56e6a"
+      "sha256": "776b9d2e99e5b8a6ce3d3190ce43e31ea513d4f2e861af35539b84488b986a8d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/generative-viability-verification.json",
       "role": "receipt",
-      "sha256": "db7df50375627b080e4b9a06d2d0ffbb559104ecbaaf5685f26ffb65088453f9",
+      "sha256": "e95ad861e27a5d4f300da50fd769d9638a299fe8139ba6fed403106e8a5e4cda",
       "declarations": []
     }
   ],
