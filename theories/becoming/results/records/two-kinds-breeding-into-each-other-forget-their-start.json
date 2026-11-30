@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "Where each carrier and each other leave fixed numbers of both kinds, every pair of courses has a cross gap within any share of its spread at a generation independent of the starts, exactly where the others leave carriers or the carriers leave none; one-way mutation is the case without return."
+    "en": "A population is a count of carriers and a positive count of others; a rule is what each carrier leaves, u, and what each other leaves, v, each a count of carriers and a positive count of others; one generation sends c carriers and o others to c times u plus o times v, and a course is the sequence of a start's generations; ⟨a, b⟩ is a carriers with b others. The cross products of two populations x and y are x's carriers times y's others and y's carriers times x's others; their absolute difference is the pair's cross gap and their sum its spread, so the gap over the spread compares the two shares. The rule's determinant gap e and its cross sum are the absolute difference and the sum of u's carriers times v's others and v's carriers times u's others. For every rule, the following holds if and only if v leaves at least one carrier or u leaves none: for each N, some number of generations brings every pair of courses, whatever their starts, to a cross gap at most a 1/N share of its spread. Where v leaves at least one carrier, generation 2N(e·e + 1) does so; where neither leaves carriers, one generation does so, leaving no carriers; where v leaves none and u some, the courses from one carrier with one other and from one other alone have at every generation a cross gap equal to their spread, which is positive. Underneath is an exact law. For every rule and every two populations, one generation multiplies the cross gap by exactly e, and where u's carriers times v's others exceed v's carriers times u's others by e and x's carriers times y's others exceed y's carriers times x's others by g, the images' same cross products differ in the same direction by exactly e·g; the images' spread is twice the sum of x's carriers times y's carriers times u's carriers times u's others and x's others times y's others times v's carriers times v's others, plus the cross sum times the pair's spread. So after t generations the cross gap is exactly e^t times the start's, for every rule and every two populations, and in the same direction under those two premises; and the spread is at least the cross sum to the t times the start's spread. The one-step factor, e over the cross sum, is below one if and only if u and v each leave at least one carrier, and no smaller factor holds for every pair: for any counts a and b with a times the cross sum below b times e, some pair, no carriers with one other against n carriers with one other (its cross gap and spread both n), has after one generation cross gap e·n and spread times a below e·n times b. Wherever e is below the cross sum, at generation N(e + 1) every pair's cross gap is at most a 1/N share of its spread. Two generations are one generation of the rule made of u's image and v's image, whose determinant gap is e·e, and where v leaves at least one carrier e·e lies below that rule's cross sum, which gives generation 2N(e·e + 1) above. Where u stands to the carriers at least as v does (v's carriers times u's others at most u's carriers times v's others), each generation of any population lies in share between v and u, the courses keep the share order of any two starts, and every course at generation t + 1 lies in share between the courses from v and from u at generation t; for every rule those two courses have, at generation t, cross gap e^(t+1) and spread at least the cross sum to the t + 1, and under that order e is below the cross sum if and only if v leaves at least one carrier. One-way mutation, each carrier leaving k carriers and m others and each other w others and no carriers, run from c carriers and d others, has c·k^t carriers after t generations and is the course of that rule wherever m, w and d are positive. With k = w + s for a count s, the gap between the carriers times m and s times the others is multiplied by exactly w each generation, keeping its sign, for all counts; where m and w are positive the balance, s carriers with m others, is carried to (w + s)^t times itself after t generations, and where m, w and d are positive the deviation law also follows through the determinant law of one generation, and with it the stock bound that a run starting at or below the balance stays at or below it. With k = w + s, s and w positive, and a count q with c·m + s·d at most q·c·m, for every N, from generation w·N·q on the run's gap between its carriers times m and s times its others is at most a 1/N share of their sum. With k = w + s and s, w and m positive, no number of generations does this for every start at a half share: for every T some start with one carrier still has, at generation T, a gap above half that sum. Selection by a rule, each carrier leaving the rule's carriers and each other its others, multiplies both cross products of any two populations by the same factor, the rule's carriers times its others, and so, where the rule leaves carriers, keeps every gap over spread. Where each generation is selection by the proportional reading, which squares each count, followed by one generation of the fixed rule u = ⟨4, 1⟩, v = ⟨1, 4⟩, the carriers stay at least twice the others at every generation from every start so placed, and the others at least twice the carriers from every start so placed; so, of the courses from ⟨2, 1⟩ and from ⟨1, 2⟩, the first's carriers times the second's others stay at least four times the second's carriers times the first's others at every generation. Under that fixed rule alone, whose determinant gap is 15, every pair of courses has at generation 2N(15·15 + 1) a cross gap at most a 1/N share of its spread, and the courses from those two starts fall below four to one in one generation. The fixed rule u = ⟨2, 1⟩, v = ⟨1, 2⟩, whose determinant gap is 3, keeps more carriers than others at every generation from every start with more carriers than others, and still every pair of its courses has at generation 2N(3·3 + 1) a cross gap at most a 1/N share of its spread; in one generation it brings ⟨3, 1⟩ below three carriers to one other and ⟨2, 1⟩ below two to one. Under the rule u = ⟨2, 1⟩, v = ⟨1, 1⟩ no population's next generation has the same share as it."
   },
   "laws": [
     {
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "en": "For every N there is a number of generations at which every pair's cross gap is within a 1/N share of its spread, exactly where the others leave carriers or the carriers leave none. Where the others leave none and the carriers some, the courses from one carrier with one other and from one other alone keep a cross gap equal to their positive spread at every generation.",
+      "en": "Exactly where the others leave carriers or the carriers leave none, for every N some number of generations brings every pair's cross gap, whatever the starts, within a 1/N share of its spread. Where the others leave none and the carriers some, the courses from one carrier with one other and from one other alone keep a cross gap equal to their positive spread at every generation.",
       "declarations": [
         "Becoming.ShareMixing.carriers_gone",
         "Becoming.ShareMixing.none_return",
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "en": "Where each carrier's offspring stand to the carriers at least as each other's do, each generation lies between v and u in share, so every course from its first generation lies between the courses from v and from u. That bracket has cross gap e^(t+1) and spread at least the cross sum to the t + 1, a factor below one exactly where the others leave carriers.",
+      "en": "Where each carrier's offspring stand to the carriers at least as each other's do, each generation lies between v and u in share and the share order of any two courses is kept, so every course at generation t + 1 lies between the courses from v and from u at generation t. For every rule the courses from u and from v have, at generation t, cross gap e^(t+1) and spread at least the cross sum to the t + 1; under the order the factor, e over the cross sum, is below one exactly where the others leave carriers.",
       "declarations": [
         "Becoming.ShareMixing.mediant_between",
         "Becoming.ShareMixing.course_mono",
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "en": "One-way mutation, carriers leaving k carriers and m others and others w others, is the course of the rule ⟨k, m⟩, ⟨0, w⟩ wherever m, w and the start's others are positive; with k = w + s the balance ⟨s, m⟩ is carried to w + s times itself. For all counts, with k = w + s, the gap between the carriers times m and s times the others is multiplied by exactly w each generation, with its sign.",
+      "en": "One-way mutation, carriers leaving k carriers and m others and others w others, is the course of the rule ⟨k, m⟩, ⟨0, w⟩ wherever m, w and the start's others are positive; with k = w + s and m, w positive the balance ⟨s, m⟩ is carried to w + s times itself. For all counts, with k = w + s, the gap between the carriers times m and s times the others is multiplied by exactly w each generation, with its sign.",
       "declarations": [
         "Becoming.ShareMixing.run_parts",
         "Becoming.ShareMixing.run_eq_course",
@@ -104,7 +104,7 @@
       ]
     },
     {
-      "en": "Selection by a rule multiplies both cross products by the same factor and so keeps every gap over spread. Selection by the proportional reading followed by the fixed mixing ⟨4, 1⟩, ⟨1, 4⟩ keeps carriers at least twice the others at every generation from every start so placed, and the mirror, so two mirrored courses stay four to one apart in cross ratio, while that mixing alone forgets uniformly.",
+      "en": "Selection by a rule multiplies both cross products by the same factor, the rule's carriers times its others, and so, where the rule leaves carriers, keeps every gap over spread. Selection by the proportional reading (each count squared) followed by the fixed mixing ⟨4, 1⟩, ⟨1, 4⟩ keeps carriers at least twice the others at every generation from every start so placed, and the mirror, so the mirrored courses from ⟨2, 1⟩ and ⟨1, 2⟩ stay at least four to one apart in cross ratio, while that mixing alone forgets uniformly and brings those two below four to one in one generation.",
       "declarations": [
         "Becoming.ShareMixing.select_keeps_gap",
         "Becoming.ShareMixing.selectThenMix",
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "en": "The fixed rule ⟨2, 1⟩, ⟨1, 2⟩ keeps more carriers than others at every generation from every start so placed and still forgets uniformly, ⟨2, 1⟩ falling below two carriers to one other in one generation. Under ⟨2, 1⟩, ⟨1, 1⟩, whose others leave carriers, no population keeps its share.",
+      "en": "The fixed rule ⟨2, 1⟩, ⟨1, 2⟩ keeps more carriers than others at every generation from every start so placed and still forgets uniformly, ⟨3, 1⟩ falling below three carriers to one other and ⟨2, 1⟩ below two to one in one generation. Under ⟨2, 1⟩, ⟨1, 1⟩, whose others leave carriers, no population keeps its share.",
       "declarations": [
         "Becoming.ShareMixing.symmetric_keeps_side",
         "Becoming.ShareMixing.fixed_symmetric_keeps_side_and_forgets",
@@ -134,13 +134,13 @@
       "en": "The cross products of two populations are the first's carriers times the second's others and the second's carriers times the first's others; their difference is the cross gap and their sum the spread. The rule's determinant gap e and cross sum are the same of u and v."
     },
     {
-      "en": "Forgetting takes the others leaving carriers; the bracket takes each carrier's offspring standing to the carriers at least as each other's do."
+      "en": "Uniform forgetting at generation 2N(e·e + 1) takes the others leaving carriers; exactly where they do or the carriers leave none, for each N some generation brings every pair, whatever the starts, to a cross gap at most a 1/N share of its spread. The bracket takes each carrier's offspring standing to the carriers at least as each other's do; its width holds for every rule."
     },
     {
-      "en": "One-way mutation is the stock run with k = w + s. Its identity with the pool takes m, w and the start's others positive; convergence takes s and w positive and a bound q on the start's sum over its carriers' part, and its non-uniformity s, w and m positive."
+      "en": "One-way mutation is the stock run, each carrier leaving k carriers and m others and each other w others and no carriers. Its identity with the pool takes m, w and the start's others positive; the deviation law takes k = w + s and holds for all counts, the balance's course also m and w positive, and the forms through the pool m, w and the start's others positive; convergence takes k = w + s, s and w positive and a bound q on the start's sum over its carriers' part, and its non-uniformity k = w + s with s, w and m positive."
     },
     {
-      "en": "The share-read wall fixes the mixing ⟨4, 1⟩, ⟨1, 4⟩ after selection by the proportional reading; the calibration fixes the rule ⟨2, 1⟩, ⟨1, 1⟩."
+      "en": "The share-read wall fixes the mixing ⟨4, 1⟩, ⟨1, 4⟩ after selection by the proportional reading; the side-keeping witness fixes the rule ⟨2, 1⟩, ⟨1, 2⟩; the calibration fixes the rule ⟨2, 1⟩, ⟨1, 1⟩."
     }
   ],
   "does_not_show": [
@@ -150,12 +150,12 @@
       "witness": "Becoming.ShareMixing.no_return_keeps_gap"
     },
     {
-      "en": "Exact transmission keeps every gap of shares, so a fixed selection without mixing does not forget.",
+      "en": "Exact transmission by a rule that leaves carriers keeps every gap of shares, so a fixed selection without mixing does not forget.",
       "kind": "non-implication",
       "witness": "Becoming.ShareMixing.select_keeps_gap"
     },
     {
-      "en": "A rule that reads the share need not forget: selection by the proportional reading, then a mixing that alone forgets, keeps two mirrored courses four to one apart for ever.",
+      "en": "A rule that reads the share need not forget: selection by the proportional reading, then a mixing that alone forgets, keeps two mirrored courses at least four to one apart for ever.",
       "kind": "non-implication",
       "witness": "Becoming.ShareMixing.selectThenMix_cross"
     },
@@ -175,7 +175,7 @@
       "witness": "Becoming.ShareMixing.no_share_kept_golden"
     },
     {
-      "en": "The settling of proportions is stated for two kinds; more kinds, the threshold in the mixing strength for the share-read wall and a wall read from the counts are not stated.",
+      "en": "The settling of proportions is stated here for two kinds in counts; more kinds (over the reals, in the two records the next step names), the threshold in the mixing strength for the share-read wall and a wall read from the counts are not stated here.",
       "kind": "scope"
     },
     {
@@ -190,10 +190,10 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds of the core overlay through the lane queue, and the joint overlay build of row MP: Becoming.ShareMixing (94 theorems, 99 declarations) reports no unclean module and an empty axiom list at the hash bound here. A lister run shows the calls named in the dependencies. Two readers who did not write the Lean read it in full, and a confirming read checked the finishing pass. The scout's checks in Python, frozen before the build, sampled the exact gap law over 4000 rules. The core receipt is bound at landing."
+    "en": "Every cited theorem is in its module's passed core receipt, bound by source hash; the receipt lists the module's 99 declarations, 94 of them theorems, each with an empty axiom report. The module's bytes are those row MP installed; before that, its scratch builds through the lane queue and row MP's joint overlay build reported no unclean module and empty axiom lists. A proof-term lister run in the lane, before later edits that changed docstrings only, shows the calls named in the dependencies. Two AI readers who did not write the Lean each read the module in full, the first at the lane's first build (80 theorems) and the second at the pushed version (94 theorems); the statements the push added or restated, among them the deviation law for all counts, convergence on the run's own deviation, the non-uniformity witness, the two halves of the share-read wall and the bracket's factor iff, were read by the second alone. An AI confirming read checked the finishing pass, which changed the module's docstrings only. The scout's in-memory Python checks, frozen before the build, sampled the exact gap law over 4000 rules for 8 generations with no failure. No person has reviewed it."
   },
   "next_delta": {
-    "en": "The settling of proportions for any number of kinds in counts: under a nonnegative step some power of which has positive entries, every pair of courses has its cross gaps fall to any share of their spread, with the two-kind law its case."
+    "en": "The settling of proportions for any number of kinds in counts, in the axiom-free core: under a nonnegative step some power of which has positive entries, every pair of courses has its cross gaps fall to any share of their spread, with the two-kind law here its case. Over the reals, on the Mathlib side, it is stated in two records: for a matrix with positive entries the proportions settle at a geometric rate (every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root, row MP2), and for a nonnegative matrix some power of which has every entry positive they settle at every step (every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step, row MP4). The law in counts, and the fold that makes this record's law its two-kind case, stay open."
   },
   "correspondence": {
     "en": "The two-kind case of the convergence of proportions under a fixed primitive nonnegative step (Perron 1907; Frobenius 1912), and of strong ergodicity of population projection under a fixed step, by which a population forgets its initial structure (Sharpe and Lotka 1911; for matrices, Leslie 1945 with Perron–Frobenius); its time-varying counterpart, weak ergodicity (Coale 1957; Lopez 1961), is not stated. Gap over spread is tanh of half Hilbert's projective distance between two shares, a reading not proved; the one-step factor e over the cross sum is that reading of the image's projective diameter, and Birkhoff's contraction coefficient tanh(Δ/4) for the distance itself (Birkhoff 1957) is not stated. One-way mutation with balance s/(s + m) is mutation-selection balance (Haldane 1927), approached at the ratio w/(w + s) of the step's two eigenvalues, the deviation multiplied by w while the carriers' part grows by w + s. Locators unverified: from the AI's knowledge, not checked against the texts."
@@ -358,6 +358,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/perron/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement now carries the whole claim with its premises: the setting in counts (every population and both halves of the rule with at least one other) and the glosses of cross gap, spread, determinant gap and cross sum; uniform forgetting as an iff stated both ways, its whole condition (for each N, some generation for every pair) on one side, with its generation where the others leave carriers, the one-generation clearing where neither kind leaves carriers and the kept gap where only carriers leave carriers; the exact determinant, sign and spread laws of one generation and along courses; the one-step factor's iff and its sharpness; forgetting at generation N(e + 1) from any factor below one; the two-generation rule; the bracket with its order premise and its width for every rule; one-way mutation with each premise (m, w and the start's others positive for its identity with the pool and the forms through it, k = w + s for the deviation law at all counts, m and w positive for the balance's course, s and w positive with a bound q for convergence, s, w and m positive for its non-uniformity); and the walls beside the law (selection by a rule that leaves carriers keeps every gap over spread; selection by the proportional reading, then the mixing ⟨4, 1⟩, ⟨1, 4⟩, keeps two courses at least four to one apart though that mixing alone forgets; the rule ⟨2, 1⟩, ⟨1, 2⟩ keeps a side and still forgets; under ⟨2, 1⟩, ⟨1, 1⟩ no share is kept). Laws 4, 5, 6, 9 and 10 and hypotheses 3, 4 and 5 corrected (the forgetting iff with its whole condition on one side, the bracket's shift by one generation and its width for every rule, m and w positive for the balance, the selection factor and its premise that the rule leaves carriers, the named starts, the mixing's one-step fall below four to one and at least four to one, ⟨3, 1⟩'s one-step fall below three to one, forgetting for each N also where neither kind leaves carriers, the run's k free outside the balance laws, the side-keeping rule fixed); two not-shown items brought to their witnesses (a selecting rule that leaves carriers; at least four to one), and the settling of more kinds marked as not stated here. The scope cites the passed core receipt by source hash (99 declarations, 94 theorems, empty axiom reports) in place of the binding owed at landing, names the readers as AI and says which version each read and what the second alone read, gives the scout's gap-law check in full (in memory, 4000 rules, 8 generations, no failure), places the lister run before the later docstring-only edits and says that no person has reviewed it; the next step points to the many-kind settling over the reals in rows MP2 (positive entries, a geometric rate) and MP4 (a positive power, at every step) and keeps the law in counts and its fold open; scope and next step are as they stand after trains TR-30C to TR-30J. AI-written."
     }
   ],
   "text_versions": []
