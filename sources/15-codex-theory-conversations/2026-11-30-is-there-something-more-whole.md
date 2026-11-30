@@ -170,6 +170,25 @@ What the fork did (AI-written; scratch, one file, nothing built into the package
 
 Neither makes a kernel law *derived* in the 1 November record's sense. The fork's first wording, "the same notion had been written twice", was wrong for the first (a generalization and its degenerate case) and not new for the second.
 
+## Amount
+
+In the first session, after its report that the home already names where the root stops (amounts represented, not derived), Ren wrote (dictated):
+
+> Not sure if amount is uh or your understanding or our understanding is right at the point, because when we think amount, there is a recognition of the existence of thing, and there is his structure, his modeling, his understanding with like a quantity of these things within is reality. So that's the cognitive system that itself creating a signal for the system to adjust. So that is amount. But in physics, there could be some other amount. But generally speaking, I think there should be a unified way of looking at this. Please dig into it.
+
+What the session did (AI-written; reading only, nothing built, no board claim). It read the home first: `chapters/01-ROOT.md` §7 (balance in the grammar), §8.4 to §8.6 (balance from physics, amounts by unit matchings, standings not read off the occurrence model) and §9.5 (counting), the October design `u1-balance-under-units/DESIGN.md`, and the register of row MP's measurement lane; and it opened the Lean those name.
+
+What the home already has, in four places not told as one:
+
+- A count exists exactly where membership is decided (`counts_iff_decided`), and counting a region's units reads the region as a test (`«计»`).
+- Counting tallies beginnings and endings: the list at the end with what ceased is the list at the start with what came (`Listed.over_stretch`), and that tally is the whole law of counting (`counting_laws`). `Listed.over_stretch_on` is a call of the prelude's `balance_over_stretch_on`, the same law the amounts' balance uses.
+- A flow balances exactly where its units pair one to one (`Flow.balances_iff_units`); read along a continuation, the census balance is exact where nothing splits and nothing merges (`Web.Census.balanceFrom_eq`); from physics, a quantity carried only by the exchanges balances exactly where no condition produces it (`balances_iff_unproduced`).
+- The World's selected relations read amounts only through sign, comparison and conservation's equation, so they agree at a finer unit and no reading of them gives the count (`World.standing_not_read`); in still worlds only sign and order are kept.
+
+The session's reading (its own, not his sentences, and not proved): an amount is a count of occurrences taken as alike under a class whose membership is decided, in a region, at a grain; its one law is the tally; a reader can count under any class, and a count is conserved where its units continue one to one along the relation; what the relations fix of an amount is its scale type, and the unit is the reader's. On this reading "amounts cannot be derived from relations" is shown only of the World's relations at the World's grain, where a level is a number and not a list of unit occurrences.
+
+What is not shown, by the home's own words: a root in which unit occurrences and their residence are fixed by relations independent of the counts; and "the World's amount laws are exactly the re-pairing invariants of unit lines", which the October design leaves a proposal, with a witness in which renaming, re-pairing and forgetting do not relate two matchings. Not read by the session: whether any statement joins a World level to an effect of the operational kernel, where an amount is the outcome of a reading that can disturb.
+
 ## Where the checks are
 
 The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11), `Counted.lean` (16) and `RootJoins.lean` (5), each with its own build log, and the count in `edge-count/`, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
