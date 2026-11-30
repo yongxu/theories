@@ -294,8 +294,17 @@ class Situations(unittest.TestCase):
     def test_a_situational_link_holds_on_every_course_and_its_decides_separates(self):
         with tempfile.TemporaryDirectory() as d:
             self.root(d)
-            rep, _ = self.check(d, {'relation': 'situational', 'situations': [{**self.HOLDS, 'extent': 'share-to-one'}, self.FAILS, self.DECIDES]})
-            self.assertTrue(any('extent every' in e for e in rep.errors))
+            weak = {**self.HOLDS, 'extent': 'share-to-one'}
+            rep, _ = self.check(d, {'relation': 'situational', 'credits': CREDITS, 'situations': [weak, self.FAILS, self.DECIDES]})
+            self.assertTrue(any('its entries give contrary-reading' in e for e in rep.errors))   # a weak holding is no holds side
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [weak, self.FAILS]})
+            self.assertEqual(rep.errors, [])                                                  # the truthful map of "always"
+            part = {'holds': 'part', 'where': 'the return alone', 'law': 'law-x', 'declarations': ['A.turns'],
+                    'clause': {'en': 'the return is proved; the fixed order of six forms is not', 'zh': '复归得证；六体之定序未证'}}
+            rep, _ = self.check(d, {'relation': 'contrary-reading', 'situations': [part, self.FAILS]})
+            self.assertEqual(rep.errors, [])                                                  # a part is never a holds side
+            rep, _ = self.check(d, {'relation': 'divergence', 'situations': [{k: v for k, v in part.items() if k != 'clause'}]})
+            self.assertTrue(any('a part names in its clause' in e for e in rep.errors))
             rep, _ = self.check(d, {'relation': 'situational', 'situations': [self.HOLDS, self.FAILS, {**self.DECIDES, 'separates': [1, 1]}]})
             self.assertTrue(any('separates names one holds entry and one fails entry' in e for e in rep.errors))
             rep, _ = self.check(d, {'relation': 'situational', 'situations': [self.HOLDS, self.FAILS, {k: v for k, v in self.DECIDES.items() if k != 'separates'}]})

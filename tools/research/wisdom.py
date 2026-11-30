@@ -467,7 +467,7 @@ def record_ids(root):
     return {f[:-5] for f in os.listdir(d) if f.endswith('.json')}
 
 
-SITUATION_KINDS = ('holds', 'fails', 'decides', 'outside')
+SITUATION_KINDS = ('holds', 'fails', 'decides', 'outside', 'part')
 
 
 def _record_sources(rid, root):
@@ -582,11 +582,16 @@ def check_maps(maps, recs, rep, root=None):
                         rep.warn(path, "a map names a declaration not found in its records' Lean files")
 
 
-def map_relation(kinds):
-    """The relation a map gives (version 7, S8): holds and fails, situational; holds only, scope or agreement; fails
-    only, contrary-reading; neither, divergence (or no-counterpart)."""
-    h, f = 'holds' in kinds, 'fails' in kinds
-    return 'situational' if h and f else ('scope or agreement' if h else ('contrary-reading' if f else 'divergence'))
+def map_relation(sits):
+    """The relation a map gives (version 7): a holds side (a holds placement of extent every) and a fails side,
+    situational; a fails side and no holds side, contrary-reading (weaker holdings may be placed); holds placements and
+    no fails, scope or agreement; neither, divergence (or no-counterpart). A part is never a holds side."""
+    kinds = [x.get('holds') for x in sits]
+    every = any(x.get('holds') == 'holds' and x.get('extent') == 'every' for x in sits)
+    f = 'fails' in kinds
+    if f:
+        return 'situational' if every else 'contrary-reading'
+    return 'scope or agreement' if 'holds' in kinds else 'divergence'
 
 
 def check_situations(where, d, recs, rep, root=None, maps=None):
@@ -626,6 +631,8 @@ def check_situations(where, d, recs, rep, root=None, maps=None):
                     rep.err(where, f"{at}: extent {x['extent']} exceeds what the map proves there ({e['extent']})")
             if x.get('clause') is not None and not _txt(x.get('clause')):
                 rep.err(where, f'{at}: clause says what is specific to the saying (en, zh)')
+            if k == 'part' and not _txt(x.get('clause')):
+                rep.err(where, f'{at}: a part names in its clause the part proved and the remainder no law proves')
             continue
         w = x.get('where')
         if not ((isinstance(w, str) and w.strip()) or (isinstance(w, dict) and str(w.get('en') or '').strip())):
@@ -635,6 +642,8 @@ def check_situations(where, d, recs, rep, root=None, maps=None):
                 rep.err(where, f'{at}: extent is one of {EXTENTS}')
             if x.get('basis') not in ENTRY_BASES:
                 rep.err(where, f'{at}: basis is class (every situation meeting the law\'s premises) or example (one the record states)')
+        if k == 'part' and not _txt(x.get('clause')):
+            rep.err(where, f'{at}: a part names in its clause the part proved and the remainder no law proves')
         if k == 'decides' and x.get('form') is not None and x.get('form') not in FORMS:
             rep.err(where, f'{at}: form is one of {FORMS}')
         if k == 'decides':
@@ -667,7 +676,7 @@ def check_situations(where, d, recs, rep, root=None, maps=None):
             for n in names:
                 if not _decl_hits(n, sources, root):
                     rep.warn(where, 'a situation names a declaration not found in its law\'s Lean files')
-    given = map_relation(kinds)
+    given = map_relation(sits)
     if rel in ('agreement', 'scope'):
         ok = given == 'scope or agreement'
     elif rel in ('divergence', 'no-counterpart'):
@@ -676,8 +685,6 @@ def check_situations(where, d, recs, rep, root=None, maps=None):
         ok = given == rel
     if not ok:
         rep.err(where, f'the relation is read off the map (version 7): its entries give {given}, the link says {rel}')
-    if rel == 'situational' and not any(x.get('holds') == 'holds' and x.get('extent') == 'every' for x in sits):
-        rep.err(where, 'a situational link holds somewhere on every course (extent every); a weaker holding goes under decides')
     if rel in ('situational', 'contrary-reading') and 'decides' in kinds and not _txt(d.get('credits')):
         rep.err(where, 'credits says what the saying itself says brings its outcome, beside what the laws show decides')
 
@@ -1114,7 +1121,8 @@ def _second(v, relation=None):
     return f"second reader reads it as **{v.get('second_relation') or v['second']}** ({v['second']}): {v.get('second_reason') or ''}".rstrip(': ')
 
 
-SITUATION_HEADS = {'holds': 'Holds', 'fails': 'Fails', 'decides': 'What decides', 'outside': "Outside the saying's own conditions"}
+SITUATION_HEADS = {'holds': 'Holds', 'fails': 'Fails', 'decides': 'What decides', 'outside': "Outside the saying's own conditions",
+                   'part': 'Part of it proved'}
 FORM_WORDS = {'exactly-where': 'exactly where', 'necessary': 'only where', 'sufficient': 'wherever'}
 EXTENT_WORDS = {'every': 'on every course', 'positive-weight': 'on courses of positive weight',
                 'share-to-one': 'on a share tending to one', 'some': 'on some course'}
@@ -1129,7 +1137,7 @@ def _situations(conn, link_id, indent='  '):
     for holds, wen, wzh, law, decls, wk, wit, extent, basis, outside, existence, at, cen, czh, form in conn.execute(
             'SELECT holds, where_en, where_zh, law, declarations, witness_kind, witness, extent, basis, outside, existence, at, '
             'clause_en, clause_zh, form FROM wisdom_situation WHERE link_id = ? ORDER BY CASE holds WHEN \'holds\' THEN 0 '
-            'WHEN \'fails\' THEN 1 WHEN \'decides\' THEN 2 ELSE 3 END, n', (link_id,)).fetchall():
+            'WHEN \'part\' THEN 1 WHEN \'fails\' THEN 2 WHEN \'decides\' THEN 3 ELSE 4 END, n', (link_id,)).fetchall():
         line = f'{indent}- **{SITUATION_HEADS[holds]}**' + (f' ({EXTENT_WORDS.get(extent, extent)})' if extent else '')
         line += f' {FORM_WORDS[form]}' if holds == 'decides' and form in FORM_WORDS else ' where'
         line += f' {(wen or "").strip().rstrip(".")}'
