@@ -20,7 +20,7 @@ declarations: `Becoming.World.UnderExchange.linear_premised`, `Becoming.World.Un
 
 **`does_not_show`, item 1, replace** (kind `scope`):
 
-> What conservation's equation does fix of the standings in worlds with exchange, beyond not fixing them up to a unit; a reading up to a unit on a class holding neither the two still worlds nor the two premised worlds with taking is not ruled out.
+> What conservation's equation fixes of the standings in worlds with exchange, beyond not fixing them up to a unit; a reading up to a unit on a class holding neither the still pair nor the premised pair with taking is not ruled out.
 
 **`does_not_show`, a new item** (kind `scope`):
 
@@ -30,14 +30,14 @@ declarations: `Becoming.World.UnderExchange.linear_premised`, `Becoming.World.Un
 
 > What conservation's equation does fix of the standings in worlds with exchange; whether a relation comparing two takes, added to the selection, gives a reading up to a unit; review by a person.
 
-**`validation_scope`:** "UnreadStandings imports WorldRepresentation, a leaf nothing imports" is already false (`ScaleTypes` imports it) and becomes: "UnreadStandings imports WorldRepresentation; UnreadUnderExchange is a leaf importing it and Premises." The declaration and theorem counts are the batch's, from its core run. Add: "Row UX's leaf and the pair law had two independent AI reads before landing, every finding taken."
+**`validation_scope`:** "UnreadStandings imports WorldRepresentation, a leaf nothing imports" is already false (`ScaleTypes` imports it) and becomes: "UnreadStandings imports WorldRepresentation; UnreadUnderExchange, a leaf, imports UnreadStandings and Premises." The declaration and theorem counts are the batch's, from its core run. Add: "The leaf had two independent AI reads, and the pair law, its registration and these sentences a third; the findings taken are listed in the study."
 
-**`references`:** add `Becoming/UnreadUnderExchange.lean` and `Becoming/Premises.lean`, hashed at the landed bytes; re-hash `Becoming/UnreadStandings.lean` and `chapters/01-ROOT.md` after reading their diffs (the record's reviewed text in 01 §8.6 changes, see `HOME-draft.md`).
+**`references`:** add `Becoming.World.not_read_up_to_unit_of_pair` to the declarations of the `Becoming/UnreadStandings.lean` reference (every law's declaration is named in a reference). Add a reference for `Becoming/UnreadUnderExchange.lean`, hashed at the landed bytes, with the nine declarations of law 5, and a `proof_bindings` entry for it (`/source_sha256/Becoming.UnreadUnderExchange`). `Becoming/Premises.lean` needs no reference of its own: the dependency below carries it. Add this study's `INSTALL.md` as the review reference; the three reads' findings are at its end. Re-hash `Becoming/UnreadStandings.lean` and `chapters/01-ROOT.md` after reading their diffs (the record's reviewed text in 01 §8.6 changes, see `HOME-draft.md`). Twelve records bind `chapters/01-ROOT.md` at a hash the file had already left before this branch; that drift is not this row's, and only this record is re-hashed here.
 
 **`dependencies`:** add `map-of-premises`, relation `formal-reuse`, detail: "The eight premises and `World.Premised.of`, which the two worlds with taking are shown to meet." (Check that `map-of-premises` is the record that holds `World.Premised`; it is the one of five naming it that reads as its home.)
 
 **`history`, one note:**
 
-> 30 November 2026, board item UX: the last law is proved through a pair law stated once (`World.not_read_up_to_unit_of_pair`), and a second pair is added, two worlds meeting every premise with something taken, so a reading up to a unit is ruled out on any class holding them; the open sentence on worlds with exchange is narrowed to what conservation does fix. No earlier law changed.
+> 30 November 2026, board item UX: the last law is proved through a pair law stated once (`World.not_read_up_to_unit_of_pair`), and a second pair is added, two worlds meeting every premise with something taken, so a reading up to a unit is ruled out on any class holding them; the open sentence on worlds with exchange is narrowed to what conservation does fix. No earlier theorem's statement changed; the fourth law's sentence is restated through the pair law.
 
 **`regions.json`,** the record's note: append "; with exchange too, on any class holding two premised worlds with taking".

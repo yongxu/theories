@@ -8,13 +8,15 @@
     "BecomingUnreadStandingsSignatures",
     "Becoming.UnreadUnderExchange",
     "BecomingUnreadUnderExchangeAxiomAudit",
+    "BecomingUnreadUnderExchangeSignatures",
     "Becoming.ScaleTypes",
     "BecomingScaleTypesAxiomAudit",
     "BecomingScaleTypesSignatures",
     "Becoming.UnreadStandings.PreludeOnly",
+    "Becoming.UnreadUnderExchange.PreludeOnly",
     "Becoming.ScaleTypes.PreludeOnly"
   ],
-  "reused": 113,
+  "reused": 114,
   "unclean": [],
   "audits": {
     "Becoming.UnreadStandings": {
@@ -34,15 +36,17 @@
     }
   },
   "seconds": {
-    "Becoming.UnreadStandings": 0.941,
-    "BecomingUnreadStandingsAxiomAudit": 0.462,
-    "BecomingUnreadStandingsSignatures": 0.41,
-    "Becoming.UnreadUnderExchange": 0.593,
-    "BecomingUnreadUnderExchangeAxiomAudit": 0.392,
-    "Becoming.ScaleTypes": 1.244,
-    "BecomingScaleTypesAxiomAudit": 0.486,
-    "BecomingScaleTypesSignatures": 0.541,
-    "Becoming.UnreadStandings.PreludeOnly": 1.174,
-    "Becoming.ScaleTypes.PreludeOnly": 0.754
+    "Becoming.UnreadStandings": 0.938,
+    "BecomingUnreadStandingsAxiomAudit": 0.549,
+    "BecomingUnreadStandingsSignatures": 0.559,
+    "Becoming.UnreadUnderExchange": 0.721,
+    "BecomingUnreadUnderExchangeAxiomAudit": 0.541,
+    "BecomingUnreadUnderExchangeSignatures": 0.717,
+    "Becoming.ScaleTypes": 0.972,
+    "BecomingScaleTypesAxiomAudit": 0.565,
+    "BecomingScaleTypesSignatures": 0.841,
+    "Becoming.UnreadStandings.PreludeOnly": 0.813,
+    "Becoming.UnreadUnderExchange.PreludeOnly": 0.615,
+    "Becoming.ScaleTypes.PreludeOnly": 1.108
   }
 }

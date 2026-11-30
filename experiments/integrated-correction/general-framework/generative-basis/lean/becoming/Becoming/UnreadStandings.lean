@@ -57,8 +57,8 @@ every relation a World carries.
   in a coarser unit (`standing_not_read_up_to_unit`). It is a case of the pair law
   `not_read_up_to_unit_of_pair`: two worlds that agree on every model relation and stand at 1 and 2,
   and at 1 and 4, at the same two occurrences refute such a reading on any class of worlds holding
-  both. The two used here are still worlds on two relata. `Becoming.UnreadUnderExchange` gives the
-  same law two worlds that meet every premise and in which something is taken, so a reading up to a
+  both. The two used here are still worlds on two relata. `Becoming.UnreadUnderExchange` applies the
+  same law to two worlds that meet every premise and in which something is taken, so a reading up to a
   unit is ruled out on any class holding those; on a class holding neither pair it is not ruled
   out. The freedom the model leaves is more than the unit. What conservation's equation does fix of
   the standings in worlds with exchange is not stated here.

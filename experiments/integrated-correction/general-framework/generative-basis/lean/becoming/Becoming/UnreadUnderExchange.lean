@@ -8,9 +8,9 @@ Row UX, 30 November 2026. `Init`-only, no axioms.
 
 `World.standing_not_read_up_to_unit` (`Becoming.UnreadStandings`) shows that no reading of a
 world's selected relations gives its standings up to a unit for every world. The two worlds that
-refute it are still: nothing is taken or given in them, and they fail embodiment. Its record leaves
-open "what conservation's equation fixes of the standings in worlds with exchange", and says that a
-reading up to a unit on worlds with exchange is not ruled out.
+refute it are still: nothing is taken or given in them, and they fail embodiment. Its record left
+open "what conservation's equation fixes of the standings in worlds with exchange", and said that a
+reading up to a unit on worlds with exchange was not ruled out.
 
 This module rules it out for every class of worlds that holds two named worlds, each of which
 meets all eight premises of the World and has something taken in it.
@@ -28,8 +28,8 @@ required or needed. What is taken enters no standing: the exchange is a one-way 
 Each meets every premise (`linear_premised`, `squared_premised`): activity needing support,
 balance, only active relata giving, only active relata taking and only from what they draw on,
 dissipation, embodiment, a census and bounded transmission. Activity needing support, bounded
-transmission and only active relata giving hold because nothing is required or given; balance,
-only active relata taking, dissipation, embodiment and the census bind. In each something is taken
+transmission, only active relata giving and dissipation hold because nothing is required or given;
+balance, only active relata taking, embodiment and the census bind. In each something is taken
 across the first step (`linear_takes`, `squared_takes`).
 
 **They agree on every selected relation** (`squared_agree`): conservation's step, activity,
@@ -49,10 +49,10 @@ times what it reads. It is a call of `World.not_read_up_to_unit_of_pair`, the la
 1, 4 across two steps. The worlds meeting
 every premise are such a class (`not_read_on_premised_worlds`), and so are those of them in which
 something is taken (`not_read_on_premised_worlds_with_taking`). The still pair of
-`Becoming.UnreadStandings` fails embodiment and is in neither. The first of these two results does
-not need exchange: a still pair whose relata are active exactly while they stand would meet every
-premise too. What needs exchange is the second, and the general statement for a class that
-excludes still worlds.
+`Becoming.UnreadStandings` fails embodiment and is in neither. A still pair whose relata are active
+exactly while they stand would, by a reading of the eight definitions not built here, meet every
+premise too, so the first of these two results need not rest on exchange. What needs exchange is
+the second, and the general statement for a class that excludes still worlds.
 
 **A remark, not a theorem.** In `linear` the two takes are equal and in `squared` they are not
 (`linear_equal_takes`, `squared_unequal_takes`), and the two worlds agree on the selection. No
