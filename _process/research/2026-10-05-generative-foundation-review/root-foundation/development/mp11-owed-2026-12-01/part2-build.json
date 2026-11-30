@@ -1,0 +1,52 @@
+{
+  "tree": "/Users/ren/theories/.claude/worktrees/mp11-owed-20261201/tmp/mp11/part2-overlay",
+  "build_dir": "/Users/ren/theories/.claude/worktrees/mp11-owed-20261201/tmp/mp11/part2-build",
+  "modules": 235,
+  "ran": [
+    "Becoming.Correlation",
+    "BecomingCorrelationAxiomAudit",
+    "BecomingCorrelationSignatures",
+    "Becoming.WebEnsembles",
+    "BecomingWebEnsemblesAxiomAudit",
+    "BecomingWebEnsemblesSignatures",
+    "Becoming.Equilibria",
+    "BecomingEquilibriaAxiomAudit",
+    "BecomingEquilibriaSignatures",
+    "Becoming.Correlation.PreludeOnly",
+    "Becoming.WebEnsembles.PreludeOnly",
+    "Becoming.Equilibria.PreludeOnly"
+  ],
+  "reused": 464,
+  "unclean": [],
+  "audits": {
+    "Becoming.WebEnsembles": {
+      "theorems": 42,
+      "declarations": 52,
+      "with_axioms": {}
+    },
+    "Becoming.Correlation": {
+      "theorems": 44,
+      "declarations": 53,
+      "with_axioms": {}
+    },
+    "Becoming.Equilibria": {
+      "theorems": 103,
+      "declarations": 143,
+      "with_axioms": {}
+    }
+  },
+  "seconds": {
+    "Becoming.Correlation": 4.096,
+    "BecomingCorrelationAxiomAudit": 0.588,
+    "BecomingCorrelationSignatures": 1.166,
+    "Becoming.WebEnsembles": 1.851,
+    "BecomingWebEnsemblesAxiomAudit": 0.537,
+    "BecomingWebEnsemblesSignatures": 0.506,
+    "Becoming.Equilibria": 2.682,
+    "BecomingEquilibriaAxiomAudit": 1.005,
+    "BecomingEquilibriaSignatures": 0.821,
+    "Becoming.Correlation.PreludeOnly": 1.24,
+    "Becoming.WebEnsembles.PreludeOnly": 1.255,
+    "Becoming.Equilibria.PreludeOnly": 3.163
+  }
+}

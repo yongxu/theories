@@ -29,9 +29,11 @@ compares the step at a draw with the step at the edge. Each premise does work: t
 (`Walls.order_needed`) and the domination (`Walls.dominated_needed`); and the conjunct `rel a a`
 cannot be dropped (`Walls.self_needed`).
 
-**The band law** (`band_low_iff`, `band_high_iff`; their conjunction `band_iff_thresholds`). For
-`L ≤ U ≤ hi`, under every draw in `[L, U]` the low level `a` is kept exactly when `lowKeptFrom f a hi ≤ L`, and the high
-level `b` exactly when `U < highLostAt f b hi`. The forward direction needs no order
+**The band law.** Assume `mono`, `lowers` and `L ≤ U`. With `L ≤ hi`, every course of draws in
+`[L, U]` from `a` stays at or below `a` exactly when `lowKeptFrom f a hi ≤ L` (`band_low_iff`).
+With `U ≤ hi`, every such course from `b` stays at or above `b` exactly when `U < highLostAt f b hi`
+(`band_high_iff`). Since `L ≤ U ≤ hi` gives both bounds, `band_iff_thresholds` joins the two halves.
+The forward direction needs no order
 (`band_low_forward`, `band_high_forward`); without the order the backward direction fails
 (`Walls.order_needed`); without the fall in the draw the forward direction fails
 (`Walls.lowering_needed`) and so does the backward one (`Walls.lowering_needed_back`); for
@@ -46,12 +48,19 @@ ordered regime, leaving the inflow is upward and needs a draw below a threshold 
 (`inflow_left_upward`), which sharpens `DrawHistory.leaving_needs_a_lower_draw`; the sharpening can
 be strict (`Sharper.leaving_needs_zero_draw`: a threshold of one below an inflow of two).
 
-**The loop** (`settles_low`, `settles_high`, `band_loop_low`, `band_loop_high`). Where the step at a
-draw `Hc` keeps the band up to `hi`, `b ≤ hi`, `b` does not rise under `Hc` and no rest of it lies in
-`(a, b]`, at least `hi` steps of draws at or beyond `Hc` bring every level at most `b` to at most `a`
-(through `BandRest.rests_on_band`, `BandRest.keeps_one_way` and `Lasting.below_orbit`), and every later
-course of draws at least `L ≥ lowKeptFrom f a hi` keeps it there; mirrored for a draw `Hr` and draws
-at most `U < highLostAt f b hi`. So within `[L, U]` the draws before decide the level (`Hump.loop`).
+**The loop.** Assume `mono`, `lowers` and `hi ≤ T`. Suppose the step at `Hc` keeps levels up to
+`hi` within that bound, `b ≤ hi`, `f b Hc ≤ b`, and every rest at or below `b` is at or below `a`.
+From any start at or below `b`, draws at least `Hc` for the first `T` steps bring the level to at
+most `a` (`settles_low`). With `L ≤ hi` and `lowKeptFrom f a hi ≤ L`, draws at least `L` from
+time `T` onward keep it there (`band_loop_low`).
+For the high side, suppose the step at `Hr` keeps levels up to `hi` within that bound, `a ≤ hi`,
+`a ≤ f a Hr`, and every rest in `[a, hi]` is at least `b`. From any start at or above `a`, draws
+at most `Hr` for the first `T` steps bring the level to at least `b` (`settles_high`). With `U ≤ hi`
+and `U < highLostAt f b hi`, draws at most `U` from time `T` onward keep it there (`band_loop_high`).
+The two bounds keep the level on the side reached at time `T`. In `Hump.loop`, the later draw
+is `2` in all three courses. From `8`, constant draw `2` keeps the level at least `8`, while
+eight draws of `5` leave it at `1` thereafter. From `1`, eight draws of `0` leave it at `8`
+thereafter.
 This is not "the side from which the draw last left the band": a schedule that touches `Hc` briefly
 need not collapse. `DrawHistory.history_decides` is the one-sided, unordered kin.
 
