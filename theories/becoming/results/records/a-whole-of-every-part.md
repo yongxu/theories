@@ -43,7 +43,7 @@
 - Weighted parts, wholes of wholes, or the grade of infinitely many parts.
 - Which whole a given formation is, or which formations are its parts: these are readings.
 - That any of the three wholes is constitution rather than coincidence of activity.
-- The new laws compare two wholes at one step in one web by the parts they require. Nothing is said of a whole growing over time, fragility is not defined, and the needs that added parts bring are not counted.
+- The laws that compare wholes do so at each step of one web, by the parts the wholes require, and they point both ways: listing more parts while requiring no more of them loses no activity, and requiring more parts can only lose it. Whether a growth in complexity is the first or the second is a reading. Nothing is said of a whole growing over time, fragility is not defined, and the needs that added parts bring are not counted.
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision. · The model omits relations; what it omits it neither shows nor rules out.
 
@@ -98,6 +98,7 @@ Aliases: `a whole of every part`, `conjunctive whole`, `graded whole`, `diminish
 - 22 October 2026: added (WH1), the whole of every part, the grade and the diminished whole, for the gap the ZH reading raised; study section 333.
 - Normalized recurring hypothesis wordings and factored shared representation premises (M2 atlas/store convergence).
 - 30 November 2026, row WAY2. At Ren's word "please address them elegantly", three laws comparing wholes by the parts they require were added in Becoming.Wholes, with two counting lemmas beside their use and two witnesses in Rafters.
+- 30 November 2026, row WAY2. The limit on the laws comparing wholes says that they point both ways and hold at each step, as the blind second reader of the THEWAY.md pass's line 138 asked.
 
 </details>
 
