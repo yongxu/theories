@@ -48417,7 +48417,7 @@
         "to": "observational-fidelity-and-multi-regime-error",
         "law": "UniversalKernel.l2_kernel_tv_dpi_from_quantum",
         "edge": {
-          "en": "Finite-kernel classical total-variation DPI is derived downward from QuantumOperatorLayer.traceDist_data_processing."
+          "en": "Finite-kernel classical total-variation DPI goes through OperationalSpace's base-norm DPI (l2_kernel_tv_dpi_via_operational_space, which l2_kernel_tv_dpi_from_quantum delegates to)."
         },
         "strength": "exact",
         "records": [

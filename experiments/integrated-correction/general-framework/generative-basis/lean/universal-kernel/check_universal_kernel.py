@@ -92,7 +92,7 @@ SCOPE = (
     "InstrumentNonDisturbing of QuantumL3.ludersInstrument, with l3_pauliZ_not_nondisturbing the "
     "contrapositive of l3_pauliZ_instrument_disturbs; CHSHBounded gives UniversalBellLocality, with "
     "l3_separable_bell_local a call of l3_chsh_separable_vs_entangled; UniversalBroadcastable iff "
-    "StateBroadcastable, with l3_no_universal_quantum_cloning a call of "
+    "StateBroadcastable on every state, with l3_no_universal_quantum_cloning a call of "
     "QuantumL3.l3_no_cloning_zeroQubit_plusState from OperationalSpace.no_cloning_of_product_dist_expansion), "
     "and L1/L2/L3 instances backed directly by OperationalSpace.Models.{ClassicalL2,QuantumL3} "
     "(l2_kernel_tv_dpi_via_operational_space, compatibility wrapper l2_kernel_tv_dpi_from_quantum, "

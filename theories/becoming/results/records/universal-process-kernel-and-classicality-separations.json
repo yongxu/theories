@@ -79,7 +79,7 @@
       ]
     },
     {
-      "en": "Cross-Layer Instances, Downward TV-DPI Derivation & L3 Commutant-Drain Split (UniversalKernel.Instances): Embeds L1 via trivial discrete {0,1} metric and SeamLoop downward bridge (discreteDistinguishability, l1_discrete_map_trivial_dpi, l1InvariantTube, l1_seamloop_factorizing_via_frame); proves classical finite-kernel TV data processing downward from QuantumOperatorLayer.traceDist_data_processing via diagState_traceDist_eq_tvDist and kernelToKraus_applyDensity_diag (l2_kernel_tv_dpi_from_quantum); builds generic metric contraction tubes (metricLaxContractiveTube); establishes non-expansive DPI for all CPTP KrausChannels (l3_kraus_obeys_dpi), strict (1 - lam) contractive viability tubes for depolarizing replacer maps mixDensity (l3_mixDensity_contractive, a case of OperationalSpace.baseDist_mixState_le through densityToState_mixDensity; l3MixDensityContractiveTube), and L3 Type I subalgebra commutant-drain splits and widening calling Tier 0a Becoming.Frame (LocalSubalgebraAgree, quantumExpectGuard, WidenedSubalgebraAgree, l3_commutant_drain_viability_split, l3_commutant_widening_heals).",
+      "en": "Cross-Layer Instances, Downward TV-DPI Derivation & L3 Commutant-Drain Split (UniversalKernel.Instances): Embeds L1 via trivial discrete {0,1} metric and SeamLoop downward bridge (discreteDistinguishability, l1_discrete_map_trivial_dpi, l1InvariantTube, l1_seamloop_factorizing_via_frame); proves classical finite-kernel TV data processing through OperationalSpace's base-norm DPI (l2_kernel_tv_dpi_via_operational_space, a call of OperationalSpace.Models.ClassicalL2.l2_kernel_tv_dpi_via_baseNorm; l2_kernel_tv_dpi_from_quantum is a compatibility wrapper that delegates to it); builds generic metric contraction tubes (metricLaxContractiveTube); establishes non-expansive DPI for all CPTP KrausChannels (l3_kraus_obeys_dpi), strict (1 - lam) contractive viability tubes for depolarizing replacer maps mixDensity (l3_mixDensity_contractive, a case of OperationalSpace.baseDist_mixState_le through densityToState_mixDensity; l3MixDensityContractiveTube), and L3 Type I subalgebra commutant-drain splits and widening calling Tier 0a Becoming.Frame (LocalSubalgebraAgree, quantumExpectGuard, WidenedSubalgebraAgree, l3_commutant_drain_viability_split, l3_commutant_widening_heals).",
       "declarations": [
         "UniversalKernel.discreteDistinguishability",
         "UniversalKernel.l1_discrete_map_trivial_dpi",
@@ -160,7 +160,7 @@
     {
       "path": "tools/research/tests/test_universal_kernel_tampers.py",
       "detail": {
-        "en": "Negative Lean tamper suite rejecting alpha = 1 non-contractive ContractiveTube, omitted Respects hypothesis in agree_refutes_factorizing_cert, and invalid rank-deficient PSD cloning witness, plus Expr.getUsedConstantsAsSet kernel verification of Rule 9 downward calls."
+        "en": "Negative Lean tamper suite rejecting alpha = 1 non-contractive ContractiveTube, omitted Respects hypothesis in agree_refutes_factorizing_cert, and the live proof of broadcastSplitP_psd run on a non-PSD copy of the broadcast split witness (with an unperturbed copy as its positive control), plus Expr.getUsedConstantsAsSet kernel verification of Rule 9 downward calls."
       }
     }
   ],
@@ -202,7 +202,7 @@
       "id": "quantum-operator-layer-three-layer-architecture",
       "relation": "formal-reuse",
       "detail": {
-        "en": "UniversalKernel derives l2_kernel_tv_dpi_from_quantum downward from QuantumOperatorLayer.traceDist_data_processing, proves l3_commutant_drain_viability_split calling Becoming.Frame, and formalizes the four Tier +1 classicality separations and rational no-cloning theorem."
+        "en": "UniversalKernel proves l3_commutant_drain_viability_split calling Becoming.Frame and formalizes the four Tier +1 classicality separations and the no-cloning theorem; its finite-kernel TV-DPI (l2_kernel_tv_dpi_from_quantum) now goes through OperationalSpace's base-norm DPI rather than QuantumOperatorLayer.traceDist_data_processing."
       }
     },
     {
@@ -444,7 +444,7 @@
       "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): UniversalKernel.metaethical_firewall_universal, whose body was the same as OperationalSpace.metaethical_firewall_universal, is retired; law 2 and the aliases name the one copy in OperationalSpace.Base, added to the references and proof bindings. AI-written."
     },
     {
-      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): law 2 names the four joins to OperationalSpace's matrix-free predicates (jointPOVMCompatiblePair_iff_jointEffectCompatible, instrumentNonDisturbing_of_projectiveNonDisturbing, universalBellLocality_of_chshBounded, stateBroadcastable_iff_universalBroadcastable) and the QuantumL3 theorems they use; l3_no_universal_quantum_cloning, l3_separable_bell_local and l3_pauliZ_not_nondisturbing are now calls of QuantumL3, with names and statements unchanged; law 3 gives l3_mixDensity_contractive as a case of baseDist_mixState_le; the unused rational witnesses and traceNormSplit_real_smul_le are retired; QuantumL3.lean is added to the references and proof bindings; a scope line on what the joins do not show. AI-written."
+      "en": "30 November 2026 (row NPF, at Ren's word \"continue and finish elegantly\"; sources/15-codex-theory-conversations/2026-11-30-continue-and-finish-elegantly.md): law 2 names the four joins to OperationalSpace's matrix-free predicates (jointPOVMCompatiblePair_iff_jointEffectCompatible, instrumentNonDisturbing_of_projectiveNonDisturbing, universalBellLocality_of_chshBounded, stateBroadcastable_iff_universalBroadcastable) and the QuantumL3 theorems they use; l3_no_universal_quantum_cloning, l3_separable_bell_local and l3_pauliZ_not_nondisturbing are now calls of QuantumL3, with names and statements unchanged; law 3 gives l3_mixDensity_contractive as a case of baseDist_mixState_le; the unused rational witnesses and traceNormSplit_real_smul_le are retired; QuantumL3.lean is added to the references and proof bindings; a scope line on what the joins do not show. Later the same day: the finite-kernel TV-DPI is told as going through OperationalSpace's base-norm DPI, which l2_kernel_tv_dpi_from_quantum now delegates to, not QuantumOperatorLayer.traceDist_data_processing; 'rational' is dropped from the no-cloning theorem; and the tamper suite's PSD tamper, which had targeted the retired cloning witness, now runs the live proof of broadcastSplitP_psd on a non-PSD copy. AI-written."
     }
   ],
   "former_ids": [
