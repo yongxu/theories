@@ -157,9 +157,22 @@ What the fork counted (AI-written; scratch, a lister and two prints, nothing bui
 
 What the count does not show, by the reader's finding and the record's own warning: for `Modal` the absence of reach is packaging, since `Box` is the grammar's "held of the converse" by `Iff.rfl` and `Closed` is `«闭»` with its arguments reordered. Whether a `Modal` law is a case of a grammar law, which is the record's *derived*, was not examined. No comparison with the record's 45 of 117 is made. The count is in `edge-count/EDGE-COUNT.md` in the tmp folder named below.
 
+## "Continue, please."
+
+After the machine's restart of that morning (a kernel panic at 05:44), at about 12:54, Ren wrote to the fork:
+
+> Continue, please.
+
+What the fork did (AI-written; scratch, one file, nothing built into the package, no board claim; read by an independent reader, Opus, read-only, before it was told, and the file's head rewritten to that read). It took up the two items its count had left: the unchecked lead on `VSimulation`, and whether a kernel law is a case of a law of the root. `RootJoins.lean` has 5 theorems and no axioms. **Both are unfoldings that need no new idea and save no proof, and the second was already in the home.**
+
+- **Constancy is plain self-simulation, the case of the kernel's `VSimulation` in which the radius is ignored** (`constancy_iff_self_simulation`). The right side is `«有常之逐点»` with the structure's other fields unused, so what the scale carries is thrown away: the kernel's notion is the more general one and the root has its degenerate case. On main `VSimulation` is named in no file but `Kernel/Enriched.lean`; landed, this would be its first instance. One call of the kernel's `VSimulation.trace_sim` then lifts constancy along a path (`constancy_along_traces`), a routine lifting.
+- **The kernel's judge law in its closed-fibre form against the common-response law** (`closed_fibres_iff_common_response`). The reader found this is the home's own lumping-law case, `«映应共应当且仅当同读同应»` in `Becoming.CommonResponse`, with `↔` in place of `=` on the acts; chapter 08's "Sameness" row already ties that theorem to `Learning.goAlike_iff_lumped`. So it is not a new join. The fork had again not looked in the home for it first.
+
+Neither makes a kernel law *derived* in the 1 November record's sense. The fork's first wording, "the same notion had been written twice", was wrong for the first (a generalization and its degenerate case) and not new for the second.
+
 ## Where the checks are
 
-The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11) and `Counted.lean` (16), each with its own build log, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
+The three scratch files and one build log for their final bytes are in the git-ignored `tmp/fit-check-kept-two-valued-2026-11-30/` (`KeptTwoValued.lean`, 14 theorems; `KeptAnyProp.lean`, 1; `LobMeets.lean`, 5), with `OneInequality.lean` (11), `Counted.lean` (16) and `RootJoins.lean` (5), each with its own build log, and the count in `edge-count/`, beside them. Row KP carries the first two into its study folder on its payload branch. `LobMeets.lean` is row MP's to take or leave. `OneInequality.lean` and `Counted.lean` have no owner; the first imports row MP's `Becoming.LobFrame`. The sort is in `law-sort/` there (`LAW-SORT.md`, the lister, its print, and the script and output for what the laws share).
 
 ## Reading (AI-written; this session's, not his sentences)
 
