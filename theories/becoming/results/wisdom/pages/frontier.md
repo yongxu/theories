@@ -11,10 +11,10 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 | Relation | Links | Share |
 |---|---:|---:|
 | agreement | 46 | 5% |
-| scope | 223 | 22% |
-| situational | 7 | 1% |
-| divergence | 505 | 50% |
-| contrary-reading | 101 | 10% |
+| scope | 205 | 20% |
+| situational | 12 | 1% |
+| divergence | 524 | 52% |
+| contrary-reading | 95 | 9% |
 | no-counterpart | 128 | 13% |
 
 ## Each wisdom node: how much of it the laws prove
@@ -42,13 +42,14 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [evaluative-independence-universal](../../records/evaluative-independence-universal.md) | 64 | 1 | 25 | 38 |
 | [where-a-formations-acts-return](../../records/where-a-formations-acts-return.md) | 18 | 0 | 18 | 0 |
 | [organizational-rule-inheritance](../../records/organizational-rule-inheritance.md) | 22 | 5 | 17 | 0 |
+| [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 28 | 5 | 16 | 7 |
 | [self-concern-through-dependence](../../records/self-concern-through-dependence.md) | 23 | 9 | 14 | 0 |
 | [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 13 | 2 |
-| [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 28 | 6 | 11 | 11 |
+| [seeking-boundary](../../records/seeking-boundary.md) | 14 | 1 | 11 | 0 |
+| [selection-through-couplings](../../records/selection-through-couplings.md) | 15 | 5 | 10 | 0 |
 | [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 20 | 0 | 10 | 10 |
 | [a-need-with-a-cap](../../records/a-need-with-a-cap.md) | 15 | 6 | 9 | 0 |
-| [seeking-boundary](../../records/seeking-boundary.md) | 14 | 5 | 9 | 0 |
-| [selection-through-couplings](../../records/selection-through-couplings.md) | 15 | 6 | 9 | 0 |
+| [a-pattern-lasts-through-passing](../../records/a-pattern-lasts-through-passing.md) | 8 | 0 | 8 | 0 |
 | [a-pool-read-by-its-majority](../../records/a-pool-read-by-its-majority.md) | 8 | 0 | 8 | 0 |
 | [basins-of-a-determined-law](../../records/basins-of-a-determined-law.md) | 9 | 0 | 8 | 1 |
 | [learned-procedure-transmission](../../records/learned-procedure-transmission.md) | 8 | 0 | 8 | 0 |
@@ -57,11 +58,10 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [supported-renewal-recovery](../../records/supported-renewal-recovery.md) | 12 | 4 | 8 | 0 |
 | [what-pooled-coupling-reaches](../../records/what-pooled-coupling-reaches.md) | 15 | 7 | 8 | 0 |
 | [giving-that-waits-on-giving](../../records/giving-that-waits-on-giving.md) | 10 | 3 | 7 | 0 |
+| [relative-position-is-zero-sum](../../records/relative-position-is-zero-sum.md) | 14 | 7 | 7 | 0 |
 | [stopping-at-a-peak-of-intake](../../records/stopping-at-a-peak-of-intake.md) | 7 | 0 | 7 | 0 |
 | [two-sided-regulation-and-late-reading](../../records/two-sided-regulation-and-late-reading.md) | 18 | 11 | 7 | 0 |
 | [what-taking-all-excludes](../../records/what-taking-all-excludes.md) | 8 | 1 | 7 | 0 |
-| [a-pattern-lasts-through-passing](../../records/a-pattern-lasts-through-passing.md) | 8 | 2 | 6 | 0 |
-| [relative-position-is-zero-sum](../../records/relative-position-is-zero-sum.md) | 14 | 8 | 6 | 0 |
 | [unceasing-generation-needs-renewal](../../records/unceasing-generation-needs-renewal.md) | 7 | 1 | 6 | 0 |
 | [a-loss-read-before-its-point-of-no-return](../../records/a-loss-read-before-its-point-of-no-return.md) | 10 | 5 | 5 | 0 |
 
@@ -123,6 +123,11 @@ What the laws prove here, no saying in the store yet speaks to: a place to look 
 
 Credited, not yet judged: what each saying says brings its outcome. Where its link maps what decides, the laws are the judge; a credited condition may be a law to prove, a value, a recognition, or simply wrong.
 
+- `s-chinese-hanshu-han-fire` ([evaluative-independence-universal](evaluative-independence-universal.md)): The generative order of the phases: wood generates fire, and Han follows Zhou, whose power was wood; therefore (故) Han holds the power of fire.
+- `s-greek-aristotle-slavery` ([evaluative-independence-universal](evaluative-independence-universal.md)): Nature, in the capacities: one who can belong to another and shares in reason so far as to perceive it but not to have it therefore (διό) belongs to another.
+- `s-greek-aristotle-empedocles-oxen` ([evolution-on-descent](evolution-on-descent.md)): How a thing is constituted: those not suitably constituted perished and still perish.
+- `s-indian-manu-desire-fire` ([seeking-boundary](seeking-boundary.md)): Enjoying what is desired: the verse says enjoyment never stills desire (its second half, that desire grows by it like fire fed with ghee, is another claim, a mechanism the record leaves unmodelled).
+- `s-indian-yayati-fire` ([seeking-boundary](seeking-boundary.md)): Enjoying what is desired: Yayāti's line says enjoyment never stills desire (that desire grows by it like fire fed with ghee is the verse's second half, another claim; that he found it so after a thousand years is his recognition).
 - `s-european-ibsen-billing-majority-truth` (`w-judging-together`): The majority: that a view is held by the most is what gives it truth.
 - `s-european-ibsen-majority-never` (`w-judging-together`): The majority: being the many is what keeps it from being right. His speech grounds this in what the many are made of ('the stupid are the overwhelming majority').
 - `s-european-time-heals-quarrel` (`w-repair`): Time: the passing of time is what the proverb says heals every wound.
@@ -136,6 +141,8 @@ Credited, not yet judged: what each saying says brings its outcome. Where its li
 - `s-ai-alignment-asc-horizon-and-slack` (`w-ruin-and-time`): Winning itself: having won is what puts the winner under the obligation. The paragraph gives the mechanism as rivalry: winnings are inputs to the next round, and a winner who does not redeploy them is overtaken.
 - `s-economics-stocks-always-rise` (`w-ruin-and-time`): The long run: holding long enough is what the maxim gives as bringing the rise.
 - `s-economics-wamo-rational-ruin` (`w-ruin-and-time`): Rivalry: that a competitor stands after me and will take what I leave is what makes my restraint useless. In the full line, the competitor's price advantage is another clause.
+- `s-abrahamic-deut-prophecy` ([what-a-finite-history-refutes](what-a-finite-history-refutes.md)): The thing's not happening and not coming: the saying gives that as what shows the word is one the LORD has not spoken.
+- `s-chinese-guoyu-zhengyu-harmony` ([what-lasts-is-fed-from-within-through-a-loop](what-lasts-is-fed-from-within-through-a-loop.md)): Sameness itself: adding the same to the same (以同裨同), which Shi Bo's next sentence says is used up and cast aside (若以同裨同，盡乃棄矣).
 
 ## Sayings no law speaks to, by system
 
