@@ -908,6 +908,8 @@ def contrary_page(conn, root=ROOT):
     """Every contrary-reading in the store, by the law that reads the saying against it: the record Ren asked for of
     sayings held as wisdom that a law shows to fail, kept with where they fail and where they may still hold."""
     out = [GENERATED, '', '# Where a law reads a saying against it', '',
+           'Ren, 30 November 2026: "for the wisdoms that are not real wisdoms, maybe we should also keep a record of them" '
+           '([his words](../../../../../sources/15-codex-theory-conversations/2026-11-30-a-record-of-wisdoms-that-are-not-real.md)).', '',
            'Sayings held as wisdom that a law shows false, or shows not to follow, within the law\'s premises: every '
            '`contrary-reading` link in the store, by law. Each gives the part of the saying the law reads against (where '
            'it fails, and under which premises), and the reader\'s note, which says where the saying may still hold. A law holds of whatever meets its premises, and whether an actual '
