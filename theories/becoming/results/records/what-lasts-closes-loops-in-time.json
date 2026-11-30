@@ -52,6 +52,13 @@
         "Becoming.WhatLasts.levels_kept_of_no_gain",
         "Becoming.WhatLasts.loop_in_time_within_of_no_gain"
       ]
+    },
+    {
+      "en": "In a list closed under feeding, at a step where a balanced condition a member requires loses less than is taken from it, as wherever it rises, a member present there gives to it and so feeds that member: each rise of a required condition is given from within.",
+      "zh": "在供给下闭合的列表中，若某成员所需的平衡条件在某一步的损失少于被取之量（如其上升之处），则在场的某成员在该步给予它，从而供给该成员：所需条件的每次上升都由内部给予。",
+      "declarations": [
+        "Becoming.WhatLasts.given_from_within_at"
+      ]
     }
   ],
   "hypotheses": [
@@ -117,8 +124,8 @@
       "kind": "non-implication"
     },
     {
-      "en": "A capacity the members' own giving builds, rising across the stretch, enters only as the largest level reached on it, which gives the bound (argued, through keeps_of_capped); a bound window by window for a rising capacity is not shown.",
-      "zh": "由成员自身的给予所建立、在区间中上升的容量，只以区间上达到的最高水平进入，由此给出界（经 keeps_of_capped 论证）；对上升的容量逐窗口给出的界未证明。",
+      "en": "A capacity that rises across a stretch enters the bound as the largest level reached there, or on any sub-stretch as that sub-stretch's own largest (instances of loop_in_time_within_capacity; that a largest level exists is argued); where levels only rise, the window premise holds at w = 1. The every-late-step form with a window growing as the capacity rises is not shown.",
+      "zh": "在区间中上升的容量，以区间上达到的最高水平进入此界，或在任一子区间以其自身的最高水平进入（loop_in_time_within_capacity 的实例；最高水平之存在为论证）；水平只升不降时，窗口前提在 w = 1 时成立。窗口随容量上升而增长的“每个晚步”形式未证明。",
       "kind": "scope"
     }
   ],
@@ -179,12 +186,12 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds compiled Becoming.FiniteCycles and Becoming.WhatLasts, the latter extended since by rows EV21 to EV24 (122 theorems), all with empty axiom lists; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads of each row are folded in. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.FiniteCycles 与 Becoming.WhatLasts（后者此后经 EV21 至 EV24 扩展，122 项定理），公理列表均为空；生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。各行的独立审读均已采纳。回执与源码绑定留待下一班列车。"
+    "en": "Scratch builds compiled Becoming.FiniteCycles and Becoming.WhatLasts, the latter extended since by rows EV21 to EV24 (128 theorems), all with empty axiom lists; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads of each row are folded in. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.FiniteCycles 与 Becoming.WhatLasts（后者此后经 EV21 至 EV24 扩展，128 项定理），公理列表均为空；生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。各行的独立审读均已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
-    "en": "Whether a stretch longer than the bound has its loops sooner; a bound window by window for a capacity that rises. Draining or renewing is in a-composition-runs-down-or-renews-in-time.",
-    "zh": "长于此界的区间是否更早有环；对上升的容量逐窗口给出的界。耗尽或更新见 a-composition-runs-down-or-renews-in-time。"
+    "en": "Whether a stretch longer than the bound has its loops sooner; the every-late-step form for a capacity that rises. Draining or renewing is in a-composition-runs-down-or-renews-in-time.",
+    "zh": "长于此界的区间是否更早有环；对上升容量的“每个晚步”形式。耗尽或更新见 a-composition-runs-down-or-renews-in-time。"
   },
   "correspondence": {
     "en": "To read the theorem on a living composition (the members of a metabolic network, the species of an ecosystem, the parties to an exchange) a reader must recognise discrete steps, closure under feeding, balance, each member consuming a required condition at every step, and a bounded store on each consumed condition, or more weakly that none falls by w across w steps. Then meeting these for length·w steps or longer requires a loop in time: some member's giving is followed, through later givings, by a giving to a condition that member requires, and every member is reached from such a loop; where none gives to the condition it consumes, each link runs between distinct members. Which units pass is not traced. As a reading, not a derivation, this stands beside the cycling of matter in ecosystems and hypercycles (Eigen and Schuster); the theorem has no catalysis or fitness relation. Against the reading: a composition recognised as meeting the premises through length·w steps with no such returning chain of givings would show a premise misrecognised (an outside feeder, an unbalanced flow, an unbounded store).",
@@ -265,7 +272,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "cae17f5292ca4a1d43bbf442acff896d2ca6136c4e70177510d6eee1db5fb133",
+      "sha256": "6fe5642b0abdfd41a0809cc5caecdb6635a1381d3744ddd5876f9c9cc0650a67",
       "declarations": [
         "Becoming.WhatLasts.FeedsBefore",
         "Becoming.WhatLasts.LoopInTime",
@@ -298,7 +305,8 @@
         "Becoming.WhatLasts.Growing.web",
         "Becoming.WhatLasts.Rotation.premises",
         "Becoming.WhatLasts.Rotation.link",
-        "Becoming.WhatLasts.Rotation.no_return"
+        "Becoming.WhatLasts.Rotation.no_return",
+        "Becoming.WhatLasts.given_from_within_at"
       ]
     },
     {
@@ -346,8 +354,8 @@
       "zh": "2026年11月30日，依 Ren \"Yes, please claim them. Keep pushing frontier.\" 之言，EV23 以绕圈轮转之例表明此界在任何正的成员数下都恰好，表明环未必保持容量，且无净增则保持起始存量为容量。"
     },
     {
-      "en": "30 November 2026. At Ren's word \"Yeah, let's figure out all that's still open.\", row EV24 settled what EV23 left open: a drawn-down window is a certified drain where its givers are gated, and not otherwise; the wholes' bound is attained above the members' scale; chains of shared conditions join a group read either way, and a common feeder need not be fed back.",
-      "zh": "2026年11月30日，依 Ren \"Yeah, let's figure out all that's still open.\" 之言，EV24 解决了 EV23 留下的未定之处：给予者受门所限时，被耗下的窗口即已证实的耗尽，否则不然；整体之界在成员以上的尺度被取到；共享条件之链使群体在双向读法下相连，而共同的供给者未必得到回馈。"
+      "en": "30 November 2026. At Ren's word \"Yeah, let's figure out all that's still open.\", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, and a giving by one that does not require it blocks every certificate; the wholes' bound is attained for every grouping into wholes of equal size; chains of shared needs join a group read either way, a shared need is renewed by one who requires it, and a common feeder need not be fed back; each rise of a required condition is given from within.",
+      "zh": "2026年11月30日，依 Ren \"Yeah, let's figure out all that's still open.\" 之言，EV24 处理了 EV23 留下的四项：每个在场给予者都在门处需要该条件时，足够长且被某类耗下的窗口即为该类的已证实耗尽，而不需要它者的一次给予即阻断一切证实；整体之界对每个等大小整体的分组都被取到；共享需要之链使群体在双向读法下相连，共享需要由需要它者之一更新，而共同的供给者未必得到回馈；所需条件的每次上升都由内部给予。"
     }
   ]
 }

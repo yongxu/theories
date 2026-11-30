@@ -10,8 +10,8 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-30T17:30:00+00:00",
   "statement": {
-    "en": "Two pairs can meet the capacity form's premises with disjoint feeding closures and no common feeder. Chains of conditions shared two at a time and given from within are chains of feeding read either way; givers to a shared condition feed one another; a common feeder need not be fed back.",
-    "zh": "两对形成可满足容量形式的前提，而供给闭包互不相交、无共同供给者。两两共享且由内部给予的条件之链，即双向读法下的供给之链；共享条件的给予者彼此供给；共同的供给者未必得到回馈。"
+    "en": "Two pairs can meet the capacity form's premises with disjoint feeding closures and no common feeder. Chains of shared needs join a lasting group read either way; a shared need is renewed by one who requires it; givers to it feed one another; a common feeder need not be fed back.",
+    "zh": "两对形成可满足容量形式的前提，而供给闭包互不相交、无共同供给者。共享需要之链使持续的群体在双向读法下相连；共享需要由需要它者之一更新；其给予者彼此供给；共同的供给者未必得到回馈。"
   },
   "laws": [
     {
@@ -31,20 +31,29 @@
       ]
     },
     {
-      "en": "Where members are linked two at a time by a condition given from within over a stretch on which both linked members require it, every chain of such links is a chain of members each feeding or fed by the next; under the stock premises each such condition is given from within, so chains of shared needs join a lasting group read either way.",
-      "zh": "若成员两两由一项条件相连，该条件在两成员全程需要它的区间内由内部给予，则此类连结之链即成员之链，每个成员供给下一个或受其供给；在存量前提下每项此类条件都由内部给予，故共享需要之链使持续的群体在双向读法下相连。",
+      "en": "Where members are linked two at a time by a condition given from within over a stretch on which both linked members require it, every chain of such links is a chain of members each feeding or fed by the next. In a list closed under feeding a shared need (balanced, positive uptake, falling by less than the stretch's length) is such a condition, so chains of shared needs join a lasting group read either way.",
+      "zh": "若成员两两由一项条件相连，该条件在两成员全程需要它的区间内由内部给予，则此类连结之链即成员之链，每个成员供给下一个或受其供给。在供给下闭合的列表中，共享需要（平衡、汲取为正、下降少于区间长度）即此类条件，故共享需要之链使持续的群体在双向读法下相连。",
       "declarations": [
         "Becoming.WhatLasts.Joined",
         "Becoming.WhatLasts.SharesGiven",
         "Becoming.WhatLasts.shared_given_join",
+        "Becoming.WhatLasts.SharesNeed",
+        "Becoming.WhatLasts.SharesNeed.given",
         "Becoming.WhatLasts.shared_needs_join"
       ]
     },
     {
-      "en": "Two formations each giving to a condition at some step of a stretch on which both require it feed each other, and each feeds every formation requiring it throughout.",
-      "zh": "两个形成若在二者都需要某条件的区间内各于某一步给予它，则彼此供给，且各自供给全程需要它的每个形成。",
+      "en": "Two formations each giving to a condition at some step of a stretch on which both require it feed each other; each also feeds every formation requiring it throughout (feeds_of_gives).",
+      "zh": "两个形成若在二者都需要某条件的区间内各于某一步给予它，则彼此供给；各自亦供给全程需要它的每个形成（feeds_of_gives）。",
       "declarations": [
         "Becoming.WhatLasts.givers_feed_each_other"
+      ]
+    },
+    {
+      "en": "Under the common-feeder premises, some member that requires the shared condition throughout gives to it at a step of the stretch: a lasting shared need is renewed by one who requires it, so members all requiring one condition, none giving to a condition it requires, cannot meet those premises.",
+      "zh": "在共同供给者的前提下，某个全程需要该共享条件的成员在区间某一步给予它：持续的共享需要由需要它者之一更新，故全体需要同一条件而无一给予自身所需条件的成员，不能满足这些前提。",
+      "declarations": [
+        "Becoming.WhatLasts.shared_need_renewed_by_a_sharer"
       ]
     }
   ],
@@ -61,8 +70,8 @@
       "kind": "scope"
     },
     {
-      "en": "Chains of shared needs join a group read either way, not read forward (the steward); which premises make a lasting group one read forward is not shown.",
-      "zh": "共享需要之链使群体在双向读法下相连，而非顺向读法（见守护者之例）；何种前提使持续的群体在顺向读法下合一，未证明。",
+      "en": "Chains of shared needs join a group read either way; read forward they need not (the steward: the other member does not reach it along feeding). Which premises make a lasting group one read forward, every member within every other's feeding closure, is not shown.",
+      "zh": "共享需要之链使群体在双向读法下相连；顺向读法下未必（守护者之例：另一成员沿供给达不到它）。何种前提使持续的群体在顺向读法下合一，即每个成员都在其他每个成员的供给闭包之中，未证明。",
       "kind": "scope"
     },
     {
@@ -88,8 +97,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "detail": {
-        "en": "A steward and one other formation require one shared condition at every step and each takes one unit; the steward gives two. The list is closed, the condition balances and falls less than any stretch, so a common feeder exists; the steward feeds the other, which neither feeds it nor lies in its feeding closure.",
-        "zh": "一位守护者与另一形成每步都需要同一共享条件，各取一单位；守护者给予二。列表闭合，条件平衡且下降少于任何区间，故有共同供给者；守护者供给另一形成，后者既不供给它，也不在其供给闭包之中。"
+        "en": "A steward and one other formation require one shared condition at every step and each takes one unit; the steward gives two. The list is closed, the condition balances and falls by less than any positive stretch's length, so a common feeder exists; the steward feeds the other, which neither feeds it nor lies in its feeding closure.",
+        "zh": "一位守护者与另一形成每步都需要同一共享条件，各取一单位；守护者给予二。列表闭合，条件平衡且下降少于任何正区间的长度，故有共同供给者；守护者供给另一形成，后者既不供给它，也不在其供给闭包之中。"
       },
       "declarations": [
         "Becoming.WhatLasts.steward_not_fed_back",
@@ -104,8 +113,8 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds compiled Becoming.WhatLasts (122 theorems) with the modules it imports, all with empty axiom lists and no warnings; the environment audit of its generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads are folded in. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.WhatLasts（122 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。独立审读已采纳。回执与源码绑定留待下一班列车。"
+    "en": "Scratch builds compiled Becoming.WhatLasts (128 theorems) with the modules it imports, all with empty axiom lists and no warnings; the environment audit of its generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads are folded in. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.WhatLasts（128 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。独立审读已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
     "en": "Which premises make a lasting group one read forward; whether kinds, not only members, are joined along shared needs.",
@@ -163,7 +172,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "cae17f5292ca4a1d43bbf442acff896d2ca6136c4e70177510d6eee1db5fb133",
+      "sha256": "6fe5642b0abdfd41a0809cc5caecdb6635a1381d3744ddd5876f9c9cc0650a67",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin.common_feeder",
         "Becoming.WhatLasts.GivenFromWithin.fedFrom",
@@ -182,7 +191,10 @@
         "Becoming.WhatLasts.steward_not_fed_back",
         "Becoming.WhatLasts.Steward.flow",
         "Becoming.WhatLasts.Steward.web",
-        "Becoming.WhatLasts.Steward.fed_only_by_steward"
+        "Becoming.WhatLasts.Steward.fed_only_by_steward",
+        "Becoming.WhatLasts.SharesNeed",
+        "Becoming.WhatLasts.SharesNeed.given",
+        "Becoming.WhatLasts.shared_need_renewed_by_a_sharer"
       ]
     }
   ],
@@ -201,8 +213,8 @@
       "zh": "2026年11月30日，依 Ren \"Yes, please claim them. Keep pushing frontier.\" 之言，EV23 回答了 WAY2 提出的问题：由环达及并不使组合合一，两对可分离而持续；共享的所需条件给出共同的供给者；一次独立审读把见证加强为供给闭包互不相交、无共同供给者。"
     },
     {
-      "en": "30 November 2026. At Ren's word \"Yeah, let's figure out all that's still open.\", row EV24 settled what EV23 left open: a drawn-down window is a certified drain where its givers are gated, and not otherwise; the wholes' bound is attained above the members' scale; chains of shared conditions join a group read either way, and a common feeder need not be fed back.",
-      "zh": "2026年11月30日，依 Ren \"Yeah, let's figure out all that's still open.\" 之言，EV24 解决了 EV23 留下的未定之处：给予者受门所限时，被耗下的窗口即已证实的耗尽，否则不然；整体之界在成员以上的尺度被取到；共享条件之链使群体在双向读法下相连，而共同的供给者未必得到回馈。"
+      "en": "30 November 2026. At Ren's word \"Yeah, let's figure out all that's still open.\", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, and a giving by one that does not require it blocks every certificate; the wholes' bound is attained for every grouping into wholes of equal size; chains of shared needs join a group read either way, a shared need is renewed by one who requires it, and a common feeder need not be fed back; each rise of a required condition is given from within.",
+      "zh": "2026年11月30日，依 Ren \"Yeah, let's figure out all that's still open.\" 之言，EV24 处理了 EV23 留下的四项：每个在场给予者都在门处需要该条件时，足够长且被某类耗下的窗口即为该类的已证实耗尽，而不需要它者的一次给予即阻断一切证实；整体之界对每个等大小整体的分组都被取到；共享需要之链使群体在双向读法下相连，共享需要由需要它者之一更新，而共同的供给者未必得到回馈；所需条件的每次上升都由内部给予。"
     }
   ]
 }
