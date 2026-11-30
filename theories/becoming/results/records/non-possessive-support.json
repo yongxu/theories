@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "id": "non-possessive-generative-coupling-and-love-field",
+  "id": "non-possessive-support",
   "title": {
     "en": "Non-possessive support (L1-L3)"
   },
@@ -288,5 +288,8 @@
     {
       "en": "30 November 2026 (row NP, at Ren's word that the name was a little random and should be the best for the whole; sources/15-codex-theory-conversations/2026-11-30-the-best-name-for-the-love-field-module.md): the title is now \"Non-possessive support\". The modules move to GenerativeViability.NonPossessiveSupport and GenerativeViability.NonPossessiveSupportWitnesses, the lab to experiments/non-possessive-support-lab, and LoveFieldWitnessParams, witnessLoveFieldParams, loveField_evaluative_firewall and love_field_cross_layer_periodic_table to NonPossessiveSupportWitnessParams, witnessNonPossessiveSupportParams, nonPossessiveSupport_evaluative_firewall and nonPossessiveSupport_cross_layer_witnesses. One statement changed: possessive_vs_enabling_coupled_reserve_fiber_split now defines Possessive (kept at the floor at every tick while coupled, below it after some exit) and NonPossessive, proves the two modes are one of each, and states its certificate clause for Possessive in place of PostExitAutonomous. AI-written."
     }
+  ],
+  "former_ids": [
+    "non-possessive-generative-coupling-and-love-field"
   ]
 }

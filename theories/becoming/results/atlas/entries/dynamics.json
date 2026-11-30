@@ -48817,7 +48817,7 @@
     ]
   },
   {
-    "id": "non-possessive-generative-coupling-and-love-field",
+    "id": "non-possessive-support",
     "name": {
       "en": "Non-possessive support across L1, L2, and L3"
     },
@@ -48826,7 +48826,7 @@
       "en": "Bounds caring viability inside the two-sided duty-cycle care cone (P * dB <= give <= P * sA) with anti-martyrdom burnout collapse and coalition load-sharing; proves possessive capture and enabling autonomy agree identically on coupled reserves yet split on post-exit survival; separates destructive assimilation from plural complementarity and irreconcilable mixed-preference coexistence; contrasts sole-carer indispensability against self-effacing succession; upgrades strictNonDrainGate to the symmetric vulnerability-tolerant careFieldGate alongside the L2 stochastic capacity phase boundary pVuln <= sAct / (sAct + dVuln), L2 coarse Markov defect wall, L3 non-commutative intrusive-definition disturbance break, and universal evaluative firewall."
     },
     "records": [
-      "non-possessive-generative-coupling-and-love-field"
+      "non-possessive-support"
     ],
     "declarations": [
       "GenerativeViability.martyrdom_overgiving_crashes_giver_and_dependent",
@@ -48847,11 +48847,11 @@
     "base": "any type",
     "hypotheses": [
       {
-        "record": "non-possessive-generative-coupling-and-love-field",
+        "record": "non-possessive-support",
         "index": 1
       },
       {
-        "record": "non-possessive-generative-coupling-and-love-field",
+        "record": "non-possessive-support",
         "index": 2
       }
     ],
@@ -48872,7 +48872,7 @@
       "en": "Zero-axiom L1 NonPossessiveSupport + Mathlib L2/L3 NonPossessiveSupportWitnesses inside Tier B #21 GenerativeViability."
     },
     "sources": [
-      "theories/becoming/chapters/07-SIGNIFICANCE.md#r-non-possessive-generative-coupling-and-love-field"
+      "theories/becoming/chapters/07-SIGNIFICANCE.md#r-non-possessive-support"
     ],
     "standing_without_record": null,
     "premises": [
