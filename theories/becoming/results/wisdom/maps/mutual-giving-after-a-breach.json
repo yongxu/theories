@@ -1,0 +1,478 @@
+{
+ "record": "mutual-giving-after-a-breach",
+ "owner": "WD",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
+ "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "entries": [
+  {
+   "id": "restoring-round",
+   "kind": "region",
+   "where": {
+    "en": "One round of the pair's step (each player gives if the partner last gave or the player pardons, unless the player errs), in which neither player errs and both pardon; any two last actions at the start.",
+    "zh": "配对之一步（每位参与者若对方上次给予或自己宽恕则给予，除非自己出错）中的一轮，其中两位都不出错且都宽恕；起点的两个上次行动可为任意。"
+   },
+   "proves": {
+    "en": "Every start is at mutual giving after the round.",
+    "zh": "每一起点在这一轮之后都处于相互给予。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.PairForgiveness.step",
+    "Becoming.PairForgiveness.clean_pardons_restore"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "Start (false, false), errors (false, false), pardons (true, true): each player gives since it pardons and does not err, so the step gives (true, true), as clean_pardons_restore states for every start. Argued, not stated in Lean.",
+    "existence": "The round with no errors and two pardons is one of the sixteen rounds, and every one of the four starts meets the premise."
+   }
+  },
+  {
+   "id": "other-round-from-withholding",
+   "kind": "region",
+   "where": {
+    "en": "One round of the pair's step from mutual withholding, in which at least one player errs or at least one player refuses to pardon.",
+    "zh": "配对之一步从相互扣留出发的一轮，其中至少一位出错，或至少一位拒绝宽恕。"
+   },
+   "proves": {
+    "en": "Every such round leaves the pair short of mutual giving.",
+    "zh": "每一这样的轮都使这一对达不到相互给予。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.PairForgiveness.step",
+    "Becoming.PairForgiveness.dd_return_iff"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "From (false, false), errors (false, false), pardons (true, false): the second player neither saw a gift nor pardons, so it withholds; the step gives (true, false), not (true, true), as dd_return_iff states. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "dd-return-round",
+   "kind": "decides",
+   "where": {
+    "en": "From mutual withholding, one round reaches mutual giving exactly where neither player errs and both pardon.",
+    "zh": "从相互扣留出发，一轮到达相互给予，恰当两位都不出错且都宽恕。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "restoring-round",
+    "other-round-from-withholding"
+   ],
+   "declarations": [
+    "Becoming.PairForgiveness.dd_return_iff"
+   ]
+  },
+  {
+   "id": "no-weight",
+   "kind": "region",
+   "where": {
+    "en": "The pair's step with four independent draws a round (two error bits of error weight p and clean weight q, two pardon bits of pardon weight g and refusal weight h, the same weights for both players, natural numbers multiplied across players, draw types and rounds), where p and q are both zero or g and h are both zero.",
+    "zh": "配对之一步，每轮四个独立抽取（两个出错位，出错权重 p、无误交付权重 q；两个宽恕位，宽恕权重 g、拒绝权重 h；两位参与者权重相同；自然数权重在参与者、抽取种类与轮之间相乘），其中 p 与 q 皆为零，或 g 与 h 皆为零。"
+   },
+   "proves": {
+    "en": "The whole of n rounds weighs Bⁿ with B = ((p+q)(g+h))² = 0, so for every n ≥ 1 no course of n rounds carries weight and no share is defined. The laws state nothing else here.",
+    "zh": "n 轮之整体的权重为 Bⁿ，其中 B = ((p+q)(g+h))² = 0，故对每一 n ≥ 1，没有 n 轮的进程带有权重，份额无定义。此处诸定律不再陈述别的。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.PairForgiveness.whole",
+    "Becoming.PairForgiveness.B"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = q = 0, g = h = 1: B = ((0+0)(1+1))² = 0, and by whole the n-round whole weighs 0ⁿ = 0 for n ≥ 1. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "total-weight",
+   "kind": "decides",
+   "where": {
+    "en": "The n-round whole weighs exactly Bⁿ; for n ≥ 1 it is positive exactly where p+q > 0 and g+h > 0 (the positivity of the product is arithmetic, argued from the theorem). Every other region of this map that rests on the independent weights takes them on the positive side; the round regions, the coupled courses and the single stated courses are read without a share.",
+    "zh": "n 轮之整体的权重恰为 Bⁿ；对 n ≥ 1，它为正恰当 p+q > 0 且 g+h > 0（乘积之为正是算术，由该定理论证）。本图其余凡依独立权重之区域皆在为正的一侧；单轮之区域、耦合进程与所陈述的单一进程，不以份额来读。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "no-weight",
+    "tendency-healing"
+   ],
+   "declarations": [
+    "Becoming.PairForgiveness.whole"
+   ]
+  },
+  {
+   "id": "no-clean",
+   "kind": "region",
+   "where": {
+    "en": "The pair's step with four independent draws a round (error:clean weights p:q, pardon:refusal weights g:h, the same for both players, multiplied across players, draw types and rounds), where clean delivery has no weight (q = 0) and the whole is positive (p > 0, g+h > 0); any start.",
+    "zh": "配对之一步，每轮四个独立抽取（出错:无误交付权重 p:q，宽恕:拒绝权重 g:h，两位相同，在参与者、抽取种类与轮之间相乘），其中无误交付没有权重（q = 0）且整体为正（p > 0，g+h > 0）；起点任意。"
+   },
+   "proves": {
+    "en": "Every round that carries weight sends every start to mutual withholding, whatever the pardons; so every course that carries weight is at mutual withholding after each of its rounds (the course reading is argued from the round theorem, since a course carries weight only where each of its rounds does).",
+    "zh": "每一带有权重的轮都把每一起点送到相互扣留，无论宽恕如何；故每一带有权重的进程在其每一轮之后都处于相互扣留（进程的读法由该轮定理论证，因为进程带有权重仅当其每一轮都带有权重）。"
+   },
+   "extent": "every-weighted",
+   "basis": "class",
+   "declarations": [
+    "Becoming.PairForgiveness.zero_clean",
+    "Becoming.PairForgiveness.roundWeight"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = 1, q = 0, g = h = 1: B = 4 > 0; the round with both errors and both pardons weighs 1·1 = 1 > 0, and by zero_clean it sends every start to (false, false). Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "clean-weight-zero",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever clean delivery has no weight, every round that carries weight ends at mutual withholding. This brings the loss of every return about; the loss can also come without it, where pardon has no weight.",
+    "zh": "凡无误交付没有权重之处，每一带有权重的轮都止于相互扣留。这带来一切回归的丧失；该丧失也可不经它而来，即在宽恕没有权重之处。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "no-clean",
+    "tendency-healing"
+   ],
+   "declarations": [
+    "Becoming.PairForgiveness.zero_clean"
+   ]
+  },
+  {
+   "id": "no-pardon-from-breach",
+   "kind": "region",
+   "where": {
+    "en": "The pair's step with four independent draws a round (error:clean weights p:q, pardon:refusal weights g:h, the same for both players, multiplied across players, draw types and rounds), where pardon has no weight (g = 0) and the whole is positive (p+q > 0, h > 0); the start is anything but mutual giving.",
+    "zh": "配对之一步，每轮四个独立抽取（出错:无误交付权重 p:q，宽恕:拒绝权重 g:h，两位相同，在参与者、抽取种类与轮之间相乘），其中宽恕没有权重（g = 0）且整体为正（p+q > 0，h > 0）；起点不是相互给予。"
+   },
+   "proves": {
+    "en": "The weight of courses ending at mutual giving after n rounds is exactly zero, for every n; so no course that carries weight is at mutual giving after any round (argued from the zero weight). Every round that carries weight has both players refusing to pardon and agrees on the last actions with strict answering; from mutual withholding every such round keeps mutual withholding; and without pardons a round ends at mutual giving exactly where it began there and neither player errs.",
+    "zh": "n 轮后止于相互给予之进程的权重恰为零，对每一 n；故没有带权重的进程在任何一轮之后处于相互给予（由零权重论证）。每一带有权重的轮都是两位皆拒绝宽恕，且在上次行动上与严格回应一致；从相互扣留出发，每一这样的轮都保持相互扣留；无宽恕时，一轮止于相互给予，恰当它始于相互给予且两位都不出错。"
+   },
+   "extent": "every-weighted",
+   "basis": "class",
+   "declarations": [
+    "Becoming.PairForgiveness.strict_joint",
+    "Becoming.PairForgiveness.zero_pardon",
+    "Becoming.PairForgiveness.zero_pardon_answering",
+    "Becoming.PairForgiveness.answering_step",
+    "Becoming.PairForgiveness.zero_pardon_trap",
+    "Becoming.PairForgiveness.strict_step"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = q = h = 1, g = 0, start (false, false): B = ((1+1)(0+1))² = 4 > 0, and by strict_joint the endpoint weight is 0 at every n; the round with no errors and no pardons weighs 1 > 0 and keeps (false, false). Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "no-pardon-kept-clean",
+   "kind": "region",
+   "where": {
+    "en": "The pair's step with four independent draws a round (error:clean weights p:q, pardon:refusal weights g:h, the same for both players, multiplied across players, draw types and rounds), where pardon and error have no weight (g = 0, p = 0) and clean delivery and refusal do (q > 0, h > 0); the start is mutual giving.",
+    "zh": "配对之一步，每轮四个独立抽取（出错:无误交付权重 p:q，宽恕:拒绝权重 g:h，两位相同，在参与者、抽取种类与轮之间相乘），其中宽恕与出错没有权重（g = 0，p = 0），无误交付与拒绝有权重（q > 0，h > 0）；起点为相互给予。"
+   },
+   "proves": {
+    "en": "The weight ending at mutual giving after n rounds is (qh)^(2n), which equals the whole Bⁿ; so every course that carries weight is at mutual giving after every round (argued from the equal weights).",
+    "zh": "n 轮后止于相互给予的权重为 (qh)^(2n)，等于整体 Bⁿ；故每一带有权重的进程在每一轮之后都处于相互给予（由两权重相等论证）。"
+   },
+   "extent": "every-weighted",
+   "basis": "class",
+   "declarations": [
+    "Becoming.PairForgiveness.strict_joint",
+    "Becoming.PairForgiveness.whole"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = g = 0, q = h = 1, start (true, true): B = 1, and by strict_joint the endpoint weight is 1^(2n) = 1 = Bⁿ. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "no-pardon-kept-erodes",
+   "kind": "region",
+   "where": {
+    "en": "The pair's step with four independent draws a round (error:clean weights p:q, pardon:refusal weights g:h, the same for both players, multiplied across players, draw types and rounds), where pardon has no weight (g = 0) and error, clean delivery and refusal do (p > 0, q > 0, h > 0); the start is mutual giving.",
+    "zh": "配对之一步，每轮四个独立抽取（出错:无误交付权重 p:q，宽恕:拒绝权重 g:h，两位相同，在参与者、抽取种类与轮之间相乘），其中宽恕没有权重（g = 0），出错、无误交付与拒绝有权重（p > 0，q > 0，h > 0）；起点为相互给予。"
+   },
+   "proves": {
+    "en": "The weight ending at mutual giving after n rounds is exactly (qh)^(2n) of the whole ((p+q)h)^(2n), so the share at mutual giving after n rounds is (q/(p+q))^(2n), and the share not at mutual giving tends to one (both shares argued from the two theorems). Every round that carries weight agrees with strict answering, and without pardons a round ends at mutual giving only where it began there; so a course that leaves mutual giving does not come back (argued from the round theorems).",
+    "zh": "n 轮后止于相互给予的权重恰为整体 ((p+q)h)^(2n) 中的 (qh)^(2n)，故 n 轮后处于相互给予的份额为 (q/(p+q))^(2n)，不处于相互给予的份额趋于一（两份额皆由这两个定理论证）。每一带有权重的轮都与严格回应一致，无宽恕时一轮止于相互给予仅当它始于相互给予；故离开相互给予的进程不再回来（由诸轮定理论证）。"
+   },
+   "extent": "share-to-one",
+   "basis": "class",
+   "declarations": [
+    "Becoming.PairForgiveness.strict_joint",
+    "Becoming.PairForgiveness.whole",
+    "Becoming.PairForgiveness.zero_pardon",
+    "Becoming.PairForgiveness.zero_pardon_answering",
+    "Becoming.PairForgiveness.strict_step"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = q = h = 1, g = 0, start (true, true): B = 4, and by strict_joint the endpoint weight is 1 of 4ⁿ, a share (1/2)^(2n). Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "start-under-no-pardon",
+   "kind": "decides",
+   "where": {
+    "en": "Where pardon has no weight, the weight ending at mutual giving after n rounds is (qh)^(2n) if the start is mutual giving and zero otherwise; with q > 0 and h > 0 it is positive exactly where the start is mutual giving.",
+    "zh": "凡宽恕没有权重之处，n 轮后止于相互给予的权重，若起点为相互给予则为 (qh)^(2n)，否则为零；当 q > 0 且 h > 0，它为正恰当起点为相互给予。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "no-pardon-from-breach",
+    "no-pardon-kept-erodes"
+   ],
+   "declarations": [
+    "Becoming.PairForgiveness.strict_joint"
+   ]
+  },
+  {
+   "id": "error-under-no-pardon",
+   "kind": "decides",
+   "where": {
+    "en": "Where pardon has no weight and the start is mutual giving (q > 0, h > 0), the weight kept at mutual giving after n ≥ 1 rounds, (qh)^(2n), equals the whole ((p+q)h)^(2n) exactly where error has no weight (the comparison is arithmetic, argued from the two theorems).",
+    "zh": "凡宽恕没有权重且起点为相互给予之处（q > 0，h > 0），n ≥ 1 轮后保持相互给予的权重 (qh)^(2n) 等于整体 ((p+q)h)^(2n)，恰当出错没有权重（此比较是算术，由这两个定理论证）。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "no-pardon-kept-clean",
+    "no-pardon-kept-erodes"
+   ],
+   "declarations": [
+    "Becoming.PairForgiveness.strict_joint",
+    "Becoming.PairForgiveness.whole"
+   ]
+  },
+  {
+   "id": "sure-healing",
+   "kind": "region",
+   "where": {
+    "en": "The pair's step with four independent draws a round (error:clean weights p:q, pardon:refusal weights g:h, the same for both players, multiplied across players, draw types and rounds), where error and refusal have no weight (p = 0, h = 0) and clean delivery and pardon do (q > 0, g > 0); any start.",
+    "zh": "配对之一步，每轮四个独立抽取（出错:无误交付权重 p:q，宽恕:拒绝权重 g:h，两位相同，在参与者、抽取种类与轮之间相乘），其中出错与拒绝没有权重（p = 0，h = 0），无误交付与宽恕有权重（q > 0，g > 0）；起点任意。"
+   },
+   "proves": {
+    "en": "From every start the one-round weight reaching mutual giving, q²H(a)H(b) = (qg)², equals the whole round weight B; the only round that carries weight has no errors and two pardons, which restores mutual giving from every start; so every course that carries weight is at mutual giving after its first round and after every later one (argued from the theorems).",
+    "zh": "从每一起点，一轮到达相互给予的权重 q²H(a)H(b) = (qg)² 等于整轮权重 B；唯一带有权重的轮是无出错且两次宽恕，它从每一起点恢复相互给予；故每一带有权重的进程在其第一轮之后及其后每一轮之后都处于相互给予（由诸定理论证）。"
+   },
+   "extent": "every-weighted",
+   "basis": "class",
+   "declarations": [
+    "Becoming.PairForgiveness.one_round",
+    "Becoming.PairForgiveness.whole",
+    "Becoming.PairForgiveness.clean_pardons_restore",
+    "Becoming.PairForgiveness.H",
+    "Becoming.PairForgiveness.roundWeight"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = h = 0, q = g = 1: B = ((0+1)(1+0))² = 1 > 0; a round with an error or a refusal weighs 0 (a factor p = 0 or h = 0), so the round of weight 1 has no errors and two pardons, and by clean_pardons_restore it reaches mutual giving from any start; by one_round the one-round weight reaching it is 1·H(a)·H(b) = 1 = B. Argued, not stated in Lean; first built by row WD's second reader."
+   }
+  },
+  {
+   "id": "tendency-healing",
+   "kind": "region",
+   "where": {
+    "en": "The pair's step with four independent draws a round (error:clean weights p:q, pardon:refusal weights g:h, the same for both players, multiplied across players, draw types and rounds), where clean delivery and pardon have weight (q > 0, g > 0) and error or refusal has weight too (p > 0 or h > 0); any start.",
+    "zh": "配对之一步，每轮四个独立抽取（出错:无误交付权重 p:q，宽恕:拒绝权重 g:h，两位相同，在参与者、抽取种类与轮之间相乘），其中无误交付与宽恕有权重（q > 0，g > 0），且出错或拒绝也有权重（p > 0 或 h > 0）；起点任意。"
+   },
+   "proves": {
+    "en": "From every start, at least U·Bⁿ of the whole B^(n+1) ends at mutual giving after round n+1, with U = (qg)² > 0: a floor U/B on that share at every positive time (the share and its positivity argued from the theorem). At most (B−U)ⁿ of the whole Bⁿ misses mutual giving after every one of rounds one to n, so the share that reaches mutual giving at some round by n is at least 1 − (1 − U/B)ⁿ and tends to one (argued from the theorem). The laws state a floor for the endpoint share, not its value or its limit, and no time by which a given course returns.",
+    "zh": "从每一起点，整体 B^(n+1) 中至少 U·Bⁿ 在第 n+1 轮后止于相互给予，其中 U = (qg)² > 0：在每一正时刻该份额有下界 U/B（份额及其为正由该定理论证）。整体 Bⁿ 中至多 (B−U)ⁿ 在第一至第 n 轮的每一轮之后都错过相互给予，故在 n 轮内某一轮到达相互给予的份额至少为 1 − (1 − U/B)ⁿ，趋于一（由该定理论证）。诸定律给出止点份额的下界，不给出其值或其极限，也不给出某一进程回归的时限。"
+   },
+   "extent": "share-to-one",
+   "basis": "class",
+   "declarations": [
+    "Becoming.PairForgiveness.endpoint_floor",
+    "Becoming.PairForgiveness.miss_return",
+    "Becoming.PairForgiveness.one_round",
+    "Becoming.PairForgiveness.whole",
+    "Becoming.PairForgiveness.dd_return_iff",
+    "Becoming.PairForgiveness.clean_pardons_restore",
+    "Becoming.PairForgiveness.U",
+    "Becoming.PairForgiveness.B"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.PairForgiveness.frozen_counts"
+   }
+  },
+  {
+   "id": "return-from-withholding",
+   "kind": "decides",
+   "where": {
+    "en": "From mutual withholding the one-round weight reaching mutual giving is exactly q²·g·g = U; it is positive exactly where clean delivery and pardon both have weight (the positivity of the product is arithmetic, argued from the theorem). Across every horizon the positive side holds from every start by the floor U·Bⁿ, and the zero side holds where pardon has no weight by strict_joint and where clean delivery has none by zero_clean.",
+    "zh": "从相互扣留出发，一轮到达相互给予的权重恰为 q²·g·g = U；它为正恰当无误交付与宽恕皆有权重（乘积之为正是算术，由该定理论证）。在每一时限上，为正的一侧凭下界 U·Bⁿ 从每一起点成立；为零的一侧，在宽恕没有权重处凭 strict_joint 成立，在无误交付没有权重处凭 zero_clean 成立。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "tendency-healing",
+    "no-pardon-from-breach"
+   ],
+   "declarations": [
+    "Becoming.PairForgiveness.one_round",
+    "Becoming.PairForgiveness.endpoint_floor",
+    "Becoming.PairForgiveness.strict_joint",
+    "Becoming.PairForgiveness.zero_clean"
+   ]
+  },
+  {
+   "id": "error-and-refusal-weight",
+   "kind": "decides",
+   "where": {
+    "en": "Where clean delivery and pardon have weight, the one-round weight from mutual withholding reaching mutual giving, (qg)², equals the whole round weight ((p+q)(g+h))² exactly where error and refusal have no weight (the comparison is arithmetic, argued from the two theorems).",
+    "zh": "凡无误交付与宽恕有权重之处，从相互扣留出发一轮到达相互给予的权重 (qg)² 等于整轮权重 ((p+q)(g+h))²，恰当出错与拒绝没有权重（此比较是算术，由这两个定理论证）。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "sure-healing",
+    "tendency-healing"
+   ],
+   "declarations": [
+    "Becoming.PairForgiveness.one_round",
+    "Becoming.PairForgiveness.whole"
+   ]
+  },
+  {
+   "id": "error-course-misses",
+   "kind": "region",
+   "where": {
+    "en": "From mutual withholding, the course of n rounds in each of which both players err and both pardon, for any n; in the independent weights it carries weight (pg)^(2n), positive where error and pardon have weight (p > 0, g > 0).",
+    "zh": "从相互扣留出发，n 轮的进程，每一轮两位都出错且都宽恕，n 任意；在独立权重下它带有权重 (pg)^(2n)，凡出错与宽恕有权重（p > 0，g > 0）则为正。"
+   },
+   "proves": {
+    "en": "The course misses mutual giving after every one of its n rounds, at every finite horizon n. So where error and pardon have weight, a course that carries weight misses at every horizon even when both always pardon, and healing from mutual withholding holds on no more than a share (the weight and this reading argued from the theorem).",
+    "zh": "该进程在其 n 轮的每一轮之后都错过相互给予，在每一有限时限 n。故凡出错与宽恕皆有权重之处，有一带权重的进程在每一时限都错过，即使两位总是宽恕；从相互扣留的愈合至多在一个份额上成立（其权重与此读法由该定理论证）。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.PairForgiveness.all_error_misses",
+    "Becoming.PairForgiveness.roundWeight"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.PairForgiveness.all_error_misses"
+   }
+  },
+  {
+   "id": "error-weight-necessary",
+   "kind": "decides",
+   "where": {
+    "en": "Every course from mutual withholding that carries weight reaches mutual giving only where error has no weight: where it has weight (with pardon weight positive), the all-error, all-pardon course carries weight and misses at every horizon. No error weight does not by itself bring healing; refusal weight and the floor's premises still matter.",
+    "zh": "从相互扣留出发的每一带权重进程都到达相互给予，仅当出错没有权重：凡出错有权重（且宽恕权重为正），全出错、全宽恕之进程带有权重并在每一时限都错过。出错没有权重本身并不带来愈合；拒绝权重与下界的前提仍起作用。"
+   },
+   "form": "necessary",
+   "separates": [
+    "sure-healing",
+    "error-course-misses"
+   ],
+   "declarations": [
+    "Becoming.PairForgiveness.all_error_misses"
+   ]
+  },
+  {
+   "id": "refusal-course-misses",
+   "kind": "region",
+   "where": {
+    "en": "From mutual withholding, the course of n rounds in each of which neither player errs and both refuse to pardon, for any n; in the independent weights it carries weight (qh)^(2n), positive where clean delivery and refusal have weight (q > 0, h > 0).",
+    "zh": "从相互扣留出发，n 轮的进程，每一轮两位都不出错且都拒绝宽恕，n 任意；在独立权重下它带有权重 (qh)^(2n)，凡无误交付与拒绝有权重（q > 0，h > 0）则为正。"
+   },
+   "proves": {
+    "en": "A round with no errors and no pardons swaps the two last actions, so mutual withholding stays mutual withholding, and the course misses mutual giving after every round, at every horizon (argued by iterating the round theorem).",
+    "zh": "无出错无宽恕的一轮交换两个上次行动，故相互扣留仍为相互扣留，该进程在每一轮之后、在每一时限都错过相互给予（反复应用该轮定理论证）。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.PairForgiveness.clean_strict",
+    "Becoming.PairForgiveness.roundWeight"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = q = g = h = 1, start (false, false), every round with errors (false, false) and pardons (false, false): each round weighs 1·1 = 1 > 0 and, by clean_strict, sends (false, false) to (false, false); after n rounds the pair is at (false, false), never (true, true). Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "refusal-weight-necessary",
+   "kind": "decides",
+   "where": {
+    "en": "Every course from mutual withholding that carries weight reaches mutual giving only where refusal has no weight: where it has weight (with clean weight positive), the clean, all-refusal course carries weight and misses at every horizon. No refusal weight does not by itself bring healing.",
+    "zh": "从相互扣留出发的每一带权重进程都到达相互给予，仅当拒绝没有权重：凡拒绝有权重（且无误交付权重为正），无误、全拒绝之进程带有权重并在每一时限都错过。拒绝没有权重本身并不带来愈合。"
+   },
+   "form": "necessary",
+   "separates": [
+    "sure-healing",
+    "refusal-course-misses"
+   ],
+   "declarations": [
+    "Becoming.PairForgiveness.clean_strict"
+   ]
+  },
+  {
+   "id": "unit-weights-two-rounds",
+   "kind": "region",
+   "where": {
+    "en": "All four weights one (p = q = g = h = 1), from mutual withholding, over two rounds.",
+    "zh": "四个权重皆为一（p = q = g = h = 1），从相互扣留出发，历两轮。"
+   },
+   "proves": {
+    "en": "Of the whole weight 256, 25 ends at mutual giving after round two and 219 misses mutual giving after both rounds.",
+    "zh": "整体权重 256 中，25 在第二轮后止于相互给予，219 在两轮之后都错过相互给予。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.PairForgiveness.frozen_counts"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.PairForgiveness.frozen_counts"
+   }
+  },
+  {
+   "id": "coupled-trap",
+   "kind": "region",
+   "where": {
+    "en": "Outside the independent draws: from mutual withholding, any course of rounds in which each player's pardon bit is its own error bit (a player pardons exactly when it errs).",
+    "zh": "在独立抽取之外：从相互扣留出发，任意一串轮，其中每位参与者的宽恕位就是它自己的出错位（参与者宽恕恰当它出错）。"
+   },
+   "proves": {
+    "en": "Every such course ends at mutual withholding after its last round, for every list of rounds; since each prefix is again such a course, it stays at mutual withholding after every round (argued from the theorem). At unit weights each error bit and each pardon bit, taken alone, is set on weight 2 of 4. The Lean defines no weight on the coupled courses; the laws are silent on partial couplings between errors and pardons.",
+    "zh": "每一这样的进程，对每一串轮，在其最后一轮之后止于相互扣留；因每一前缀亦是这样的进程，它在每一轮之后都停在相互扣留（由该定理论证）。在单位权重下，每一出错位与每一宽恕位单独看，都在权重 4 中的 2 上取真。Lean 未对耦合进程定义权重；对出错与宽恕之间的部分耦合，诸定律未言。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.PairForgiveness.coupled_trap",
+    "Becoming.PairForgiveness.coupled_marginals"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "The one-round coupled course with error and pardon bits both (true, false): the first player errs, so withholds; the second neither errs nor pardons and saw no gift, so withholds; the pair stays at (false, false), as coupled_trap states for every list. Argued, not stated in Lean.",
+    "existence": "Every list of bit pairs gives a coupled course; the empty list and every one-round list are instances."
+   }
+  },
+  {
+   "id": "independence-of-pardon-and-error",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever each pardon is its own error, mutual withholding persists on every course, although each bit has positive weight alone; under independent draws with the same positive weights the floor U·Bⁿ is positive. Coupling brings the trap about; the trap can also come without it, where pardon or clean delivery has no weight.",
+    "zh": "凡每一宽恕就是其自身之出错之处，相互扣留在每一进程上持续，尽管每一位单独看都有正的权重；在相同正权重的独立抽取下，下界 U·Bⁿ 为正。耦合带来这一困局；该困局也可不经耦合而来，即在宽恕或无误交付没有权重之处。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "coupled-trap",
+    "tendency-healing"
+   ],
+   "declarations": [
+    "Becoming.PairForgiveness.coupled_trap",
+    "Becoming.PairForgiveness.coupled_marginals",
+    "Becoming.PairForgiveness.endpoint_floor"
+   ]
+  }
+ ]
+}

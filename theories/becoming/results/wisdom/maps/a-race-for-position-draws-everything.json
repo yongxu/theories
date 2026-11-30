@@ -1,0 +1,246 @@
+{
+ "record": "a-race-for-position-draws-everything",
+ "owner": "WD",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
+ "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "entries": [
+  {
+   "id": "keeps-for-nothing",
+   "kind": "region",
+   "where": {
+    "en": "k drawers in turn, no floor, the profile's rules each leaving at most what they are given; what stands next is any law G. A revision for position over a horizon of N steps: a revised rule, at every step and whatever its drawer is given, leaves what places its drawer highest against the profile, ranking k times its own draw there and later against what all draw from it on. Drawer d of the k, at a step t with j steps after it (t + j + 1 = N), given a. For the first clause, at least two drawers, and both: the drawer's own later draw is the same whatever it leaves, and all draw no less later from what passes the drawers after it than from nothing. For the second clause (a statement about numbers), at least one drawer and an amount b ≤ a left: its own later draw is the same whether it leaves b or nothing, what passes on of b is at most b, and all draw no less later for it.",
+    "zh": "k 个无下限的轮流抽取者，组合的各规则留至多所给；下一步所立是任意律 G。在 N 步视野上为位次的修订：修订的规则在每一步、不论其抽取者得到多少，留下使其抽取者位次最高者，以 k 倍其此步与此后所抽对自其起全体所抽排序。k 个中的抽取者 d，在其后尚有 j 步的第 t 步（t + j + 1 = N），得 a。就第一句而言，至少两个抽取者，且两者皆成立：该抽取者自身此后所抽不论其所留皆相同；自其后各抽取者所传，全体此后所抽不少于自无。就第二句（关于数的陈述）而言，至少一个抽取者，所留为 b ≤ a：其自身此后所抽在留 b 与一无所留时相同，b 中所传至多为 b，且全体此后所抽不因此减少。"
+   },
+   "proves": {
+    "en": "Every such revised rule of d leaves nothing at t, whatever d is given there. The reason, from the proof and not a separate statement: what it keeps lowers k times its own draw by k times that, and what all draw by at most once that. And, as a statement about numbers, leaving nothing places the drawer no lower than leaving any amount b within a.",
+    "zh": "d 的每个这样的修订规则在 t 皆一无所留，不论 d 在此得到多少。理由来自证明，并非另一陈述：所留使 k 倍自身所抽降低 k 倍所留，而全体所抽至多降低一倍。且作为关于数的陈述，一无所留则其位次不低于留下 a 之内任何量 b。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Optimum.InTurn.pass",
+    "Becoming.Optimum.InTurn.drawn",
+    "Becoming.Optimum.InTurn.later",
+    "Becoming.Optimum.InTurn.drawnAll",
+    "Becoming.Optimum.InTurn.whole",
+    "Becoming.Optimum.InTurn.RevisesPosition",
+    "Becoming.Optimum.InTurn.position_keeps_nothing",
+    "Becoming.Optimum.InTurn.position_nothing_best",
+    "Becoming.Optimum.InTurn.position_step",
+    "Becoming.Optimum.InTurn.pass_le",
+    "Becoming.Optimum.InTurn.pass_zero"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "Two drawers (k = 2), horizon N = 1, G t x = 1 for every t and x, and the profile and its revision both drawing everything (every rule leaves nothing). Each rule leaves at most what it is given (0 ≤ a). By Optimum.InTurn.zero_position_perfect (its premise G t 0 ≤ G t x holds, 1 ≤ 1) the profile is perfect for position, so it revises itself for position. At t = 0, j = 0 (0 + 0 + 1 = 1): later is drawn over zero steps, nothing, whatever is left, so the drawer's own later draw is the same; what all draw later is drawnAll over zero steps, nothing from every level, so all draw no less later. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "last-step-draws-all",
+   "kind": "region",
+   "where": {
+    "en": "A revision for position (as in keeps-for-nothing) among at least two drawers in turn with no floor, the profile's rules each leaving at most what they are given, at the last step of the horizon (t + 1 = N); what stands next is any law G.",
+    "zh": "无下限的至少两个轮流抽取者之间为位次的修订（如 keeps-for-nothing），组合的各规则留至多所给，在视野的最后一步（t + 1 = N）；下一步所立是任意律 G。"
+   },
+   "proves": {
+    "en": "Every drawer's revised rule leaves nothing at that step, whatever it is given, whatever stands next.",
+    "zh": "每个抽取者的修订规则在该步皆一无所留，不论其得到多少，不论下一步所立。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Optimum.InTurn.RevisesPosition",
+    "Becoming.Optimum.InTurn.whole",
+    "Becoming.Optimum.InTurn.drawnAll",
+    "Becoming.Optimum.InTurn.position_last",
+    "Becoming.Optimum.InTurn.position_step",
+    "Becoming.Optimum.InTurn.position_keeps_nothing",
+    "Becoming.Optimum.InTurn.pass_le",
+    "Becoming.Optimum.InTurn.pass_zero"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "The same as for keeps-for-nothing: k = 2, N = 1, G t x = 1, profile and revision drawing everything; each rule leaves at most what it is given; by Optimum.InTurn.zero_position_perfect the profile revises itself for position; t = 0 is the last step (0 + 1 = 1). Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "race-draws-all",
+   "kind": "region",
+   "where": {
+    "en": "At least two drawers in turn with no floor; a profile perfect for position over a horizon of N steps (each rule leaves at most what it is given and the profile revises itself for position); what stands from nothing is at most what stands from anything left, at every step (G t 0 ≤ G t x for every t and x).",
+    "zh": "无下限的至少两个轮流抽取者；在 N 步视野上为位次完美的组合（各规则留至多所给，且组合为位次修订自身）；每一步无中所立至多是任何所留所立（对每个 t 与 x，G t 0 ≤ G t x）。"
+   },
+   "proves": {
+    "en": "Every such perfect profile leaves nothing at every step before the horizon, every drawer whatever it is given; so from any start the level at each step t + 1 with t before the horizon is what stands from nothing, G t 0. Drawing everything is itself perfect for position there.",
+    "zh": "每个这样的完美组合在视野前每一步、每个抽取者不论得到多少皆一无所留；故自任何起点，视野前每个 t 的第 t + 1 步水平即无中所立 G t 0。在此全部抽取本身即为位次完美。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Optimum.InTurn.PerfectPosition",
+    "Becoming.Optimum.InTurn.RevisesPosition",
+    "Becoming.Optimum.InTurn.whole",
+    "Becoming.Optimum.InTurn.drawnAll",
+    "Becoming.Optimum.InTurn.levels",
+    "Becoming.Optimum.InTurn.position_perfect_ends",
+    "Becoming.Optimum.InTurn.position_perfect_draws",
+    "Becoming.Optimum.InTurn.position_levels",
+    "Becoming.Optimum.InTurn.zero_position_perfect",
+    "Becoming.Optimum.InTurn.position_step",
+    "Becoming.Optimum.InTurn.position_last",
+    "Becoming.Optimum.InTurn.position_keeps_nothing",
+    "Becoming.Optimum.InTurn.position_nothing_best",
+    "Becoming.Optimum.InTurn.pass_le",
+    "Becoming.Optimum.InTurn.pass_zero",
+    "Becoming.Optimum.InTurn.pass_through",
+    "Becoming.Optimum.InTurn.drawn_first_none",
+    "Becoming.Optimum.InTurn.drawn_other_none",
+    "Becoming.Optimum.InTurn.drawnAll_none",
+    "Becoming.Optimum.InTurn.later_same",
+    "Becoming.Optimum.InTurn.drawnAll_grows",
+    "Becoming.Optimum.InTurn.levels_through"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "Two drawers (k = 2), any horizon N, G t x = 1 for every t and x, so G t 0 ≤ G t x (1 ≤ 1). The profile drawing everything (every rule leaves nothing) meets the premises: Optimum.InTurn.zero_position_perfect states that it is perfect for position at every such G and N. Argued, not stated in Lean.",
+    "existence": "The theorem ranges over every perfect profile; at least one exists wherever the premises hold, since Optimum.InTurn.zero_position_perfect states that drawing everything is perfect for position among at least two drawers wherever G t 0 ≤ G t x."
+   }
+  },
+  {
+   "id": "race-breaks-what-depends",
+   "kind": "region",
+   "where": {
+    "en": "As in race-draws-all, with a horizon of at least one step, and a web whose base condition's level at every step up to the horizon is the profile's level from a start s; a formation depending on the base at the first step, whose need there is met at the start and lies above what stands from nothing at the first step (G 0 0 below the need).",
+    "zh": "如 race-draws-all，视野至少一步，且有一个网，其基础条件在至视野的每一步的水平即组合自起点 s 的水平；一个在第一步依赖基础的形成，其所需在起点得到满足，且高于第一步的无中所立（G 0 0 低于所需）。"
+   },
+   "proves": {
+    "en": "Along every such perfect profile, the formation's dependence on the base is broken at the first step, and the base stands at G t 0 at every step t + 1 with t before the horizon. Drawing everything is perfect for position and, where the base follows it, breaks that dependence at the first step.",
+    "zh": "沿每个这样的完美组合，该形成对基础的依赖在第一步断开，且视野前每个 t 的第 t + 1 步基础立于 G t 0。全部抽取为位次完美，基础随之时，它在第一步断开该依赖。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Web.position_broken",
+    "Becoming.Web.drain_position_broken",
+    "Becoming.Web.Broken",
+    "Becoming.Optimum.InTurn.position_levels",
+    "Becoming.Optimum.InTurn.position_perfect_draws",
+    "Becoming.Optimum.InTurn.zero_position_perfect",
+    "Becoming.Optimum.InTurn.levels",
+    "Becoming.Optimum.InTurn.PerfectPosition"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "k = 2, N = 1, start s = 5, G t x = 1 for every t and x (so G t 0 ≤ G t x), the profile drawing everything (perfect by Optimum.InTurn.zero_position_perfect). A web W : Web Unit Unit with level t () = Optimum.InTurn.levels G (fun _ _ _ => 0) 2 5 t, requires always true, need always 3, active and draws any. Then follows holds by definition; 0 < N; requires holds; G 0 0 = 1 < 3; need 3 ≤ level 0 = 5. Broken 0 holds directly: requires, 3 ≤ 5, and level 1 = G 0 (what the two drawers pass of 5) = G 0 0 = 1 < 3. Argued, not stated in Lean.",
+    "existence": "Optimum.InTurn.zero_position_perfect: drawing everything is perfect for position wherever there are at least two drawers and G t 0 ≤ G t x; Web.drain_position_broken states this together with the break."
+   }
+  },
+  {
+   "id": "one-drawer",
+   "kind": "region",
+   "where": {
+    "en": "One drawer, its rule leaving at most what it is given; any law G of what stands next; any horizon.",
+    "zh": "一个抽取者，其规则留至多所给；下一步所立是任意律 G；任意视野。"
+   },
+   "proves": {
+    "en": "Every such profile is perfect for position, keeping ones included: its draw is all that is drawn.",
+    "zh": "每个这样的组合皆为位次完美，有所留者亦然：其所抽即全部所抽。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Optimum.InTurn.position_one",
+    "Becoming.Optimum.InTurn.PerfectPosition"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "k = 1, any G, any N, the rule that keeps everything it is given (rules 0 t a = a, so it leaves at most what it is given, a ≤ a). Optimum.InTurn.position_one states that it is perfect for position; it keeps a positive amount wherever it is given one. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "stopping-keeps",
+   "kind": "region",
+   "where": {
+    "en": "Two drawers over two steps, with no floor. What stands next (Stopping): two from nothing and nothing from anything left, at every step; so what stands from nothing is not least.",
+    "zh": "两个无下限的抽取者，两步。下一步所立（Stopping）：每一步，无中立二，有所留则无所立；故无中所立并非最少。"
+   },
+   "proves": {
+    "en": "In this constructed world, drawing everything is not perfect for position, and in every perfect profile the second drawer, given one unit at the first step, keeps it.",
+    "zh": "在此构造的世界中，全部抽取不是位次完美，且每个完美组合中第二个抽取者在第一步得到一个单位时留下它。"
+   },
+   "extent": "every",
+   "basis": "example",
+   "declarations": [
+    "Becoming.Optimum.InTurn.stopping",
+    "Becoming.Optimum.InTurn.Stopping.not_least",
+    "Becoming.Optimum.InTurn.Stopping.zero_not_perfect",
+    "Becoming.Optimum.InTurn.Stopping.perfect_keeps",
+    "Becoming.Optimum.InTurn.PerfectPosition",
+    "Becoming.Optimum.InTurn.position_last",
+    "Becoming.Optimum.InTurn.drawn_other_none",
+    "Becoming.Optimum.InTurn.drawnAll_none"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Optimum.InTurn.Stopping.perfect_keeps",
+    "existence": "A perfect profile exists there, checked by hand against the definitions of Optimum.lean, not stated in Lean: the first drawer draws everything at both steps; the second draws everything at the second step and at the first leaves the lesser of one and what it is given. Each rule leaves at most what it is given. Last step (t = 1, j = 0): no later draws; for drawer 0, what passes drawer 1 is nothing, so k(a − b) + a ≤ k·a + a; for drawer 1, k(a − b) + a ≤ k·a + (a − b). First step (t = 0, j = 1), writing S for Stopping: for drawer 0 the revised amount is 0, what passes drawer 1 of b is min(1, b), its later draw is S(min(1, b)) and what all draw later is the same; the condition 2(a − b) + 2·S(min(1, b)) + a + 2 ≤ 2(a + 2) + (a − min(1, b)) + S(min(1, b)) holds at b = 0 (equal) and at b ≥ 1 (3a − 2b + 2 ≤ 3a + 3). For drawer 1, with r = min(1, a), its later draw is nothing and what all draw later is S of what it leaves; the condition reduces to r + S(r) ≤ b + S(b) for every b ≤ a: at a = 0, 2 ≤ 2; at a ≥ 1, 1 ≤ 2 at b = 0 and 1 ≤ b at b ≥ 1."
+   }
+  },
+  {
+   "id": "at-least-two-drawers",
+   "kind": "decides",
+   "where": {
+    "en": "Between one drawer and two or more: every perfect profile draws everything only with at least two drawers, since with one drawer every profile is perfect, keeping ones included. At least two drawers do not bring it about by themselves (Stopping).",
+    "zh": "一个抽取者与两个或以上之间：只有至少两个抽取者时，每个完美组合才全部抽取，因一个抽取者时每个组合皆完美，有所留者亦然。至少两个抽取者本身不带来它（Stopping）。"
+   },
+   "form": "necessary",
+   "separates": [
+    "race-draws-all",
+    "one-drawer"
+   ],
+   "declarations": [
+    "Becoming.Optimum.InTurn.position_one",
+    "Becoming.Optimum.InTurn.position_perfect_draws",
+    "Becoming.Optimum.InTurn.Stopping.zero_not_perfect"
+   ]
+  },
+  {
+   "id": "nothing-least",
+   "kind": "decides",
+   "where": {
+    "en": "Among at least two drawers: wherever what stands from nothing is at most what stands from anything left, every perfect profile draws everything before the horizon and drawing everything is perfect. Where it fails, both can fail (Stopping, two drawers over two steps). The Lean does not show that it fails wherever it is missing.",
+    "zh": "至少两个抽取者之间：凡无中所立至多是任何所留所立处，每个完美组合在视野前全部抽取，且全部抽取为完美。其不成立处两者皆可不成立（Stopping，两个抽取者两步）。Lean 未表明凡其缺失处皆不成立。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "race-draws-all",
+    "stopping-keeps"
+   ],
+   "declarations": [
+    "Becoming.Optimum.InTurn.position_perfect_draws",
+    "Becoming.Optimum.InTurn.zero_position_perfect",
+    "Becoming.Optimum.InTurn.Stopping.not_least",
+    "Becoming.Optimum.InTurn.Stopping.zero_not_perfect",
+    "Becoming.Optimum.InTurn.Stopping.perfect_keeps"
+   ]
+  },
+  {
+   "id": "all-draw-no-less-later",
+   "kind": "decides",
+   "where": {
+    "en": "For a drawer in a revision for position among at least two, whose own later draw is the same whatever it leaves: wherever all draw no less later from what passes on than from nothing, it keeps nothing. In Stopping the second drawer at the first step has the same own later draw, nothing, whatever it leaves (argued from the definitions, as in the proof of Stopping.perfect_keeps), but what all draw later falls from two to nothing when it keeps its unit, and it keeps it.",
+    "zh": "对至少两个之间为位次修订中的抽取者，其自身此后所抽不论所留皆相同：凡自所传，全体此后所抽不少于自无处，它一无所留。在 Stopping 中，第二个抽取者在第一步不论所留，自身此后所抽皆同为无（由定义论证，如 Stopping.perfect_keeps 的证明），但它留下其单位时全体此后所抽自二降为无，而它留下它。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "keeps-for-nothing",
+    "stopping-keeps"
+   ],
+   "declarations": [
+    "Becoming.Optimum.InTurn.position_step",
+    "Becoming.Optimum.InTurn.position_keeps_nothing",
+    "Becoming.Optimum.InTurn.Stopping.perfect_keeps"
+   ]
+  }
+ ]
+}

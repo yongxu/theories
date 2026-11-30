@@ -1,0 +1,99 @@
+{
+ "record": "basins-of-a-determined-law",
+ "owner": "WD",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
+ "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "entries": [
+  {
+   "id": "courses-meet",
+   "kind": "region",
+   "where": {
+    "en": "Any determined law (a step on configurations of any kind, finitely or infinitely many, with no list), and any configurations x, y, z. The courses of two configurations meet where, at some steps n and m, they are at one configuration.",
+    "zh": "任意确定的律（任意种类构型上的一步，构型有限或无限多，无列表），以及任意构型 x、y、z。两个构型的进程相遇，是指在某步 n 与某步 m 它们处于同一构型。"
+   },
+   "proves": {
+    "en": "Every course meets itself; where the courses of x and y meet, those of y and x meet; where those of x and y meet and those of y and z meet, those of x and z meet. Where the course of x at step n and that of y at step m are at one configuration, they are at one configuration at steps n + j and m + j for every j: after meeting they run together. That meeting divides the configurations into basins is the reading of this equivalence; the Lean names no basin.",
+    "zh": "每个进程与自身相遇；凡 x 与 y 的进程相遇，y 与 x 的进程也相遇；凡 x 与 y 的进程相遇且 y 与 z 的进程相遇，x 与 z 的进程也相遇。凡 x 的进程在第 n 步与 y 的进程在第 m 步处于同一构型，对每个 j，它们在第 n + j 步与第 m + j 步也处于同一构型：相遇之后它们一同运行。相遇把诸构型分为盆地，是对此等价关系的解读；Lean 中并未命名盆地。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Law.Meet",
+    "Becoming.Law.Meet.refl",
+    "Becoming.Law.Meet.symm",
+    "Becoming.Law.Meet.later",
+    "Becoming.Law.Meet.trans"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "The ratchet of Attraction.lean: configurations true and false, every configuration going to true (Becoming.Ratchet.next). The course of false at step 1 and that of true at step 0 are both at true, so they meet, and from then on both are at true at every step. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "basin-reaches-return",
+   "kind": "region",
+   "where": {
+    "en": "Any determined law, with no list; a configuration x whose course meets that of a configuration b, where b returns: the course from b is at b again after some positive number of steps.",
+    "zh": "任意确定的律，无列表；一个构型 x，其进程与构型 b 的进程相遇，且 b 复归：自 b 出发的进程在某个正的步数之后又处于 b。"
+   },
+   "proves": {
+    "en": "The course of every such x is at b at some step: a course reaches every returning configuration whose course it meets.",
+    "zh": "每个这样的 x 的进程都在某步处于 b：一个进程到达与之相遇的每个复归构型。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Law.Meet.reaches_returning",
+    "Becoming.Law.Meet",
+    "Becoming.Law.Returns",
+    "Becoming.Law.returns_iff"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "The ratchet of Attraction.lean (Becoming.Ratchet.next, every configuration going to true): x = false and b = true. Their courses meet (false at step 1 and true at step 0 are both at true); true returns, after one step (Becoming.Ratchet.true_returns); the course of false is at true at step 1. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "listed-enters-cycle",
+   "kind": "region",
+   "where": {
+    "en": "A determined law on configurations every one of which is held in one list, of length m (entries may repeat), and any start x.",
+    "zh": "一个确定的律，其每个构型都在同一个长为 m 的列表之中（条目可重复），以及任意起点 x。"
+   },
+   "proves": {
+    "en": "Every course is at a returning configuration at some step below m. Any two returning configurations a and b whose courses meet the course of x reach each other: the course from a is at b at some step. That each basin therefore holds one cycle is argued from this: under a determined law, returning configurations that reach one another lie on one cycle.",
+    "zh": "每个进程都在小于 m 的某步处于一个复归构型。凡两个复归构型 a 与 b，其进程都与 x 的进程相遇，则二者互相到达：自 a 出发的进程在某步处于 b。由此每个盆地只有一个循环，是由此论证所得：在确定的律下，互相到达的复归构型位于同一个循环上。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Law.enters_returning_within",
+    "Becoming.Law.basin_one_cycle",
+    "Becoming.Law.Meet",
+    "Becoming.Law.Returns",
+    "Becoming.Law.returns_iff"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "The ratchet of Attraction.lean (Becoming.Ratchet.next, every configuration going to true) with the list [false, true], of length 2, holding both configurations. From false the course is at true at step 1 < 2; from true it is at true at step 0 < 2; true returns (Becoming.Ratchet.true_returns); the only returning configuration is true, so the one basin holds the one cycle {true}. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "finitely-listed",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever one list holds every configuration, every course enters what returns at some step below the number of the list's entries. Sufficient: the Lean does not state that entering what returns needs the list. Counting on has no returning configuration at all (Law.succ_open, record recurrence-without-premise); that no list holds every whole number is argued from this: a list would give a returning configuration by enters_returning_within.",
+    "zh": "凡有一个列表包含每个构型，每个进程都在小于列表条目数的某步进入会复归者。这是充分条件：Lean 并未陈述进入会复归者需要此列表。向上计数根本没有复归构型（Law.succ_open，记录 recurrence-without-premise）；没有列表包含每个自然数，是由此论证所得：若有此列表，由 enters_returning_within 便会有复归构型。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "listed-enters-cycle",
+    "recurrence-without-premise#counting-on-never-returns"
+   ],
+   "declarations": [
+    "Becoming.Law.enters_returning_within",
+    "Becoming.Law.succ_open"
+   ]
+  }
+ ]
+}

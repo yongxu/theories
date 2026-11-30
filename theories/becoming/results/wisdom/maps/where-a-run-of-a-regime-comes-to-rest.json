@@ -1,0 +1,38 @@
+{
+ "record": "where-a-run-of-a-regime-comes-to-rest",
+ "owner": "WD",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
+ "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "partial": {
+  "en": "Only the region that row WD's maps of other records cite. The rest of this record's laws are not yet mapped.",
+  "zh": "仅含 WD 行其他记录之图所引用的区域。本记录其余定律尚未成图。"
+ },
+ "entries": [
+  {
+   "id": "regime-giving-rises",
+   "kind": "region",
+   "where": {
+    "en": "A regime on whole-number levels under a standing draw H with giving g, the next level being (x − H) + g(x − H) in natural subtraction, where giving rises with what is left (a ≤ b gives g a ≤ g b), the step keeps every level up to hi within hi, and the run starts at a level x ≤ hi.",
+    "zh": "自然数水平上、常设汲取 H、给予 g 的体制，下一水平为自然数减法中的 (x − H) + g(x − H)：给予随所余而升（a ≤ b 推出 g a ≤ g b），该步使 hi 以下每个水平保持在 hi 之内，运行自水平 x ≤ hi 出发。"
+   },
+   "proves": {
+    "en": "The step keeps the order of the levels, and every such run comes to rest within hi steps: there is a step N ≤ hi from which its state at each later step equals its state at the step before. That the run moves one way only is argued from the kept order by keeps_one_way.",
+    "zh": "该步保持各水平的次序，且每个这样的运行都在 hi 步之内终于静止：有某步 N ≤ hi，自此之后每一步的状态都等于前一步的状态。运行只朝一个方向移动，是由所保持的次序经 keeps_one_way 论证所得。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.RegimeMargin.rests_within",
+    "Becoming.RegimeMargin.step_mono",
+    "Becoming.RegimeMargin.step",
+    "Becoming.RegimeMargin.Keeps",
+    "Becoming.BandRest.keeps_one_way",
+    "Becoming.LastChange.StillFrom"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "Draw H = 1, giving g z = 1 for every z (it rises weakly with what is left), hi = 3. The step is (x − 1) + 1: it sends 0 to 1 and every x from 1 to 3 to itself, so it keeps every level up to 3 within 3. From x = 0 the run is 0, 1, 1, …, still from step N = 1 ≤ 3. Argued, not stated in Lean."
+   }
+  }
+ ]
+}

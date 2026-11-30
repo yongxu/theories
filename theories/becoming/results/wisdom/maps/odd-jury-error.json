@@ -1,0 +1,394 @@
+{
+ "record": "odd-jury-error",
+ "owner": "WD",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
+ "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "entries": [
+  {
+   "id": "no-error-weight",
+   "kind": "region",
+   "where": {
+    "en": "One binary question; an odd jury of 2k+1 judges; every course of 2k+1 votes is present, each vote weighing p when correct and q when wrong (natural numbers), a course weighing the product of its votes' weights; the majority errs on a course with at least k+1 errors. Here the error weight q is 0 (jury_vs_one then needs nothing of p); p is taken positive only so that some course carries weight.",
+    "zh": "一个二元问题；由 2k+1 名判断者组成的奇数陪审团；2k+1 票的每一进程皆在场，每票正确时权重为 p、出错时权重为 q（自然数），一进程之权重为其各票权重之积；在至少有 k+1 个错误的进程上，多数出错。此处出错权重 q 为 0（此时 jury_vs_one 对 p 无所要求）；取 p 为正，仅为使某一进程带有权重。"
+   },
+   "proves": {
+    "en": "At every odd size the majority's error mass is 0, since it is at most q·(p+q)^(2k) = 0. Argued from this, not stated in Lean: every course on which the majority errs weighs nothing, so the majority is right on every course that carries weight. Courses on which judges err, including the all-wrong course, are still present; they carry no weight.",
+    "zh": "在每一奇数规模上，多数之错误质量为 0，因其至多为 q·(p+q)^(2k) = 0。由此论证而得、Lean 未陈述：多数出错的每一进程权重为零，故多数在每一有权重的进程上都是对的。判断者出错的进程（包括全错的进程）仍然在场，只是不带权重。"
+   },
+   "extent": "every-weighted",
+   "basis": "class",
+   "declarations": [
+    "Becoming.JudgingTogether.jury_vs_one",
+    "Becoming.JudgingTogether.jury_share"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "p = 1, q = 0, k = 1 (three judges). q = 0 ≤ p = 1 meets jury_vs_one's premise, so errorMass 1 0 1 ≤ 0·1^2 = 0. The only course carrying weight is the all-correct course (weight 1·1·1 = 1); it has no errors, so the majority is right there. The all-wrong course is present with weight 0. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "at-least-as-competent",
+   "kind": "region",
+   "where": {
+    "en": "The same jury model (odd size 2k+1, every course present, product weights), with the error weight at most the correct weight: q ≤ p.",
+    "zh": "同一陪审团模型（奇数规模 2k+1，每一进程皆在场，权重相乘），出错权重不大于正确权重：q ≤ p。"
+   },
+   "proves": {
+    "en": "At every odd size: the majority's error mass E(k) is at most q·(p+q)^(2k); it is at most 2q·(4pq)^k; and, with both juries weighed on the enlarged courses, E(k+1) + C(2k+1,k)·(pq)^(k+1)·(p−q) = (p+q)²·E(k). The share has numerator E(k) and whole (p+q)^(2k+1). Argued by dividing, not stated in Lean: where p+q > 0, the majority's error share is at most one judge's, q/(p+q).",
+    "zh": "在每一奇数规模上：多数之错误质量 E(k) 至多为 q·(p+q)^(2k)；至多为 2q·(4pq)^k；且两陪审团皆在扩大的进程上衡量时，E(k+1) + C(2k+1,k)·(pq)^(k+1)·(p−q) = (p+q)²·E(k)。份额之分子为 E(k)，全体为 (p+q)^(2k+1)。以除法论证、Lean 未陈述：若 p+q > 0，多数之错误份额至多为单个判断者之错误份额 q/(p+q)。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.JudgingTogether.jury_vs_one",
+    "Becoming.JudgingTogether.jury_tail",
+    "Becoming.JudgingTogether.jury_step",
+    "Becoming.JudgingTogether.jury_share"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.JudgingTogether.competence_and_tie_walls"
+   }
+  },
+  {
+   "id": "competent-error-falls",
+   "kind": "region",
+   "where": {
+    "en": "The same jury model, with the error weight positive and below the correct weight: 0 < q < p.",
+    "zh": "同一陪审团模型，出错权重为正且小于正确权重：0 < q < p。"
+   },
+   "proves": {
+    "en": "At every odd size, adding two judges strictly lowers the majority's error share: E(k+1) < (p+q)²·E(k), with the share's numerator E(k) over the whole (p+q)^(2k+1). Argued, not stated in Lean: the error mass is never 0, since the all-wrong course weighs q^(2k+1) > 0 and the majority errs on it.",
+    "zh": "在每一奇数规模上，增加两名判断者都严格降低多数之错误份额：E(k+1) < (p+q)²·E(k)，份额以 E(k) 为分子、(p+q)^(2k+1) 为全体。论证而得、Lean 未陈述：错误质量从不为 0，因全错之进程权重为 q^(2k+1) > 0，多数在其上出错。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.JudgingTogether.jury_improves",
+    "Becoming.JudgingTogether.jury_step",
+    "Becoming.JudgingTogether.jury_balance",
+    "Becoming.JudgingTogether.jury_share"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.JudgingTogether.competence_and_tie_walls"
+   }
+  },
+  {
+   "id": "competent-error-vanishes",
+   "kind": "region",
+   "where": {
+    "en": "The same jury model, with the error weight below the correct weight: q < p (q may be 0).",
+    "zh": "同一陪审团模型，出错权重小于正确权重：q < p（q 可为 0）。"
+   },
+   "proves": {
+    "en": "For every natural M there is a size K past which M·E(k) < (p+q)^(2k+1) at every k ≥ K: the majority's error share falls below 1/M and stays there, so the majority is right on a share of the weight tending to one as judges are added. It is not stated that the majority is right on every course.",
+    "zh": "对每一自然数 M，存在规模 K，使对每一 k ≥ K 都有 M·E(k) < (p+q)^(2k+1)：多数之错误份额降至 1/M 以下并保持，故随判断者增加，多数在趋于一的权重份额上是对的。并未陈述多数在每一进程上都对。"
+   },
+   "extent": "share-to-one",
+   "basis": "class",
+   "declarations": [
+    "Becoming.JudgingTogether.jury_vanishes",
+    "Becoming.JudgingTogether.jury_tail",
+    "Becoming.JudgingTogether.jury_share"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.JudgingTogether.competence_and_tie_walls"
+   }
+  },
+  {
+   "id": "fair-half",
+   "kind": "region",
+   "where": {
+    "en": "The same jury model, with equal correct and error weights: p = q.",
+    "zh": "同一陪审团模型，正确权重与出错权重相等：p = q。"
+   },
+   "proves": {
+    "en": "At every odd size the majority's error mass is p·(2p)^(2k). Argued by dividing, not stated in Lean: where p > 0, the whole is (2p)^(2k+1) and the error share is exactly 1/2 at every odd size, so adding judges neither lowers nor raises it.",
+    "zh": "在每一奇数规模上，多数之错误质量为 p·(2p)^(2k)。以除法论证、Lean 未陈述：若 p > 0，全体为 (2p)^(2k+1)，错误份额在每一奇数规模上恰为 1/2，故增加判断者既不降低也不提高它。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.JudgingTogether.fair_stays_half",
+    "Becoming.JudgingTogether.jury_share"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.JudgingTogether.competence_and_tie_walls"
+   }
+  },
+  {
+   "id": "worse-error-grows",
+   "kind": "region",
+   "where": {
+    "en": "The same jury model, with the correct weight positive and below the error weight: 0 < p < q.",
+    "zh": "同一陪审团模型，正确权重为正且小于出错权重：0 < p < q。"
+   },
+   "proves": {
+    "en": "Argued from the balance E(k+1) + G·p = (p+q)²·E(k) + G·q, with G = C(2k+1,k)·(pq)^(k+1) > 0, not stated in Lean: at every odd size E(k+1) > (p+q)²·E(k), so adding two judges strictly raises the majority's error share. Stated in Lean at weights p = 1, q = 2: three judges have error mass 20 of 27, while one judge errs on 2 of 3 by the definition of the error mass.",
+    "zh": "由平衡式 E(k+1) + G·p = (p+q)²·E(k) + G·q（其中 G = C(2k+1,k)·(pq)^(k+1) > 0）论证而得、Lean 未陈述：在每一奇数规模上 E(k+1) > (p+q)²·E(k)，故增加两名判断者严格提高多数之错误份额。Lean 在 p = 1、q = 2 处陈述：三名判断者的错误质量为 27 中之 20，而按错误质量之定义，单个判断者在 3 中错 2。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.JudgingTogether.jury_balance",
+    "Becoming.JudgingTogether.binom_pos",
+    "Becoming.JudgingTogether.jury_share",
+    "Becoming.JudgingTogether.competence_and_tie_walls"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.JudgingTogether.competence_and_tie_walls"
+   }
+  },
+  {
+   "id": "all-error-weight",
+   "kind": "region",
+   "where": {
+    "en": "One stated case of the jury model: three judges (k = 1), correct weight p = 0, error weight q = 1.",
+    "zh": "陪审团模型之一个陈述的例子：三名判断者（k = 1），正确权重 p = 0，出错权重 q = 1。"
+   },
+   "proves": {
+    "en": "The majority's error mass is 1, the whole weight (0+1)^3 = 1, and the exponential bound 2q·(4pq)^k = 0 lies strictly below it.",
+    "zh": "多数之错误质量为 1，即全部权重 (0+1)^3 = 1；指数界 2q·(4pq)^k = 0 严格低于它。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.JudgingTogether.tail_bound_fails",
+    "Becoming.JudgingTogether.jury_share"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.JudgingTogether.tail_bound_fails"
+   }
+  },
+  {
+   "id": "copies-keep-one-share",
+   "kind": "region",
+   "where": {
+    "en": "Any finite list of worlds with natural weights; a first report on each world; n+1 reports (at least one), each later report copying the first; the majority test errs when more than half the reports err.",
+    "zh": "任一带自然数权重的有限世界列表；每一世界上有一份首个报告；n+1 份报告（至少一份），其后每份都照抄首份；多于一半报告出错时，多数测试出错。"
+   },
+   "proves": {
+    "en": "On every such list, the majority of the copied reports has exactly the first report's error mass and the same whole, so its error share is the first report's.",
+    "zh": "在每一这样的列表上，抄写报告之多数恰有首份报告之错误质量与同一全体，故其错误份额即首份报告之份额。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.JudgingTogether.copy_share",
+    "Becoming.JudgingTogether.copied_acts",
+    "Becoming.JudgingTogether.maj_copies"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.JudgingTogether.mixture_wall"
+   }
+  },
+  {
+   "id": "mixture-equal-judges",
+   "kind": "region",
+   "where": {
+    "en": "One stated case: three judges, correct weight 2 and error weight 1 per source bit; three copies of the first bit, three independent bits, and the equal mixture of the two (54 weight in all).",
+    "zh": "一个陈述的例子：三名判断者，每一来源位正确权重为 2、出错权重为 1；首位之三份抄本、三个独立位，以及二者之等量混合（共 54 份权重）。"
+   },
+   "proves": {
+    "en": "The majority errs on 9 of 27 for the copies, 7 of 27 for the independent bits, and 16 of 54 for the mixture, while each of the three judges in the mixture errs on 18 of 54. Argued, not stated in Lean: each judge also errs on 9 of 27 in the copies and in the independent bits (its bit is an error on weight 1·3·3), so equal individual error leaves the majority's error undetermined.",
+    "zh": "多数之出错：抄本为 27 中之 9，独立位为 27 中之 7，混合为 54 中之 16；而混合中三名判断者各在 54 中错 18。论证而得、Lean 未陈述：在抄本与独立位中，每名判断者亦各在 27 中错 9（其位出错之权重为 1·3·3），故个体错误相等，并不决定多数之错误。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.JudgingTogether.mixture_wall"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.JudgingTogether.mixture_wall"
+   }
+  },
+  {
+   "id": "even-jury-ties",
+   "kind": "region",
+   "where": {
+    "en": "One stated case outside the odd-size premise: two judges, correct weight 2, error weight 1, a tie counted as an error (at least one error).",
+    "zh": "奇数规模前提之外的一个陈述的例子：两名判断者，正确权重 2、出错权重 1，平票计为出错（至少一个错误）。"
+   },
+   "proves": {
+    "en": "The courses with at least one error weigh 5 of 9. Argued, not stated in Lean: one judge errs on 1 of 3, that is 3 of 9, so this two-judge rule errs more than one judge.",
+    "zh": "至少有一个错误的进程权重为 9 中之 5。论证而得、Lean 未陈述：单个判断者在 3 中错 1，即 9 中之 3，故此二人规则比单个判断者错得更多。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.JudgingTogether.competence_and_tie_walls",
+    "Becoming.JudgingTogether.tailMass"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.JudgingTogether.competence_and_tie_walls"
+   }
+  },
+  {
+   "id": "majority-cycle",
+   "kind": "region",
+   "where": {
+    "en": "One stated profile: three voters with the strict rankings A>B>C, B>C>A and C>A>B over three alternatives.",
+    "zh": "一个陈述的选票组合：三名投票者对三个选项的严格排序为 A>B>C、B>C>A、C>A>B。"
+   },
+   "proves": {
+    "en": "Pairwise majority puts A over B, B over C and C over A, each two ballots to one, and the pairwise majority relation is not transitive.",
+    "zh": "两两多数使 A 胜 B、B 胜 C、C 胜 A，各以二比一；两两多数关系不具传递性。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.JudgingTogether.majority_cycle"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.JudgingTogether.majority_cycle"
+   }
+  },
+  {
+   "id": "error-weight-zero",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever q = 0 (with p positive), the majority's error mass is 0 at every odd size; where 0 < q < p it falls strictly with each added pair. q = 0 is sufficient for zero error mass by jury_vs_one. That positive q keeps the error mass above 0 is argued from the all-wrong course, not stated in Lean.",
+    "zh": "凡 q = 0（且 p 为正）之处，多数之错误质量在每一奇数规模上为 0；在 0 < q < p 之处，它随每增一对而严格下降。由 jury_vs_one，q = 0 足以使错误质量为零。q 为正时错误质量保持大于 0，是由全错之进程论证而得，Lean 未陈述。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "no-error-weight",
+    "competent-error-falls"
+   ],
+   "declarations": [
+    "Becoming.JudgingTogether.jury_vs_one",
+    "Becoming.JudgingTogether.jury_improves"
+   ]
+  },
+  {
+   "id": "competence-gap-strict-fall",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever 0 < q < p, each added pair strictly lowers the error share; at p = q the error mass stays p·(2p)^(2k), share 1/2 when p > 0. The condition 0 < q < p is sufficient for the fall (at q = 0 the error mass is 0 at every size and does not fall); the Lean does not state it as an if-and-only-if.",
+    "zh": "凡 0 < q < p 之处，每增一对都严格降低错误份额；在 p = q 时，错误质量保持为 p·(2p)^(2k)，p > 0 时份额为 1/2。条件 0 < q < p 足以带来下降（q = 0 时错误质量在每一规模上皆为 0，并不下降）；Lean 未将其陈述为当且仅当。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "competent-error-falls",
+    "fair-half"
+   ],
+   "declarations": [
+    "Becoming.JudgingTogether.jury_improves",
+    "Becoming.JudgingTogether.fair_stays_half"
+   ]
+  },
+  {
+   "id": "competence-gap-vanish",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever q < p, the error share tends to zero; at p = q > 0 it stays 1/2 at every odd size. q < p is sufficient; the Lean shows its failure at equality, and for 0 < p < q only by the argued rise from jury_balance.",
+    "zh": "凡 q < p 之处，错误份额趋于零；在 p = q > 0 时，它在每一奇数规模上保持 1/2。q < p 是充分条件；Lean 在相等处显示其不成立，而对 0 < p < q 只有由 jury_balance 论证而得的上升。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "competent-error-vanishes",
+    "fair-half"
+   ],
+   "declarations": [
+    "Becoming.JudgingTogether.jury_vanishes",
+    "Becoming.JudgingTogether.fair_stays_half"
+   ]
+  },
+  {
+   "id": "worse-than-chance",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever both weights are positive, the balance identity sets the direction: with 0 < p < q each added pair raises the error share, with 0 < q < p it lowers it. jury_balance is an identity for all weights; that p < q brings the rise is argued from it in one step, not stated in Lean; that q < p brings the fall is stated (jury_improves).",
+    "zh": "凡两权重皆为正之处，平衡恒等式决定方向：0 < p < q 时每增一对都提高错误份额，0 < q < p 时则降低。jury_balance 是对一切权重成立的恒等式；p < q 带来上升，是由它一步论证而得，Lean 未陈述；q < p 带来下降则已陈述（jury_improves）。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "worse-error-grows",
+    "competent-error-falls"
+   ],
+   "declarations": [
+    "Becoming.JudgingTogether.jury_balance",
+    "Becoming.JudgingTogether.jury_improves",
+    "Becoming.JudgingTogether.binom_pos"
+   ]
+  },
+  {
+   "id": "one-judge-premise",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever q ≤ p (odd size), the majority's error mass is at most q·(p+q)^(2k), one judge's share; at p = 1, q = 2 three judges err on 20 of 27, above one judge's 2 of 3. q ≤ p is sufficient for the one-judge bound.",
+    "zh": "凡 q ≤ p（奇数规模）之处，多数之错误质量至多为 q·(p+q)^(2k)，即单个判断者之份额；在 p = 1、q = 2 时，三名判断者在 27 中错 20，高于单个判断者的 3 中错 2。q ≤ p 足以带来单人之界。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "at-least-as-competent",
+    "worse-error-grows"
+   ],
+   "declarations": [
+    "Becoming.JudgingTogether.jury_vs_one",
+    "Becoming.JudgingTogether.competence_and_tie_walls"
+   ]
+  },
+  {
+   "id": "tail-premise",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever q ≤ p, the error mass is at most 2q·(4pq)^k; at p = 0, q = 1, k = 1 it is 1 against a bound of 0. q ≤ p is sufficient for the exponential bound, not necessary (at p = 1, q = 2, k = 0 the bound 4 still exceeds the mass 2, by direct computation not stated in Lean).",
+    "zh": "凡 q ≤ p 之处，错误质量至多为 2q·(4pq)^k；在 p = 0、q = 1、k = 1 时，它为 1，而界为 0。q ≤ p 是指数界之充分条件，而非必要条件（在 p = 1、q = 2、k = 0 时，界 4 仍大于质量 2，此为直接计算，Lean 未陈述）。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "at-least-as-competent",
+    "all-error-weight"
+   ],
+   "declarations": [
+    "Becoming.JudgingTogether.jury_tail",
+    "Becoming.JudgingTogether.tail_bound_fails"
+   ]
+  },
+  {
+   "id": "odd-size",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever the jury is odd (no ties) and q ≤ p, the majority errs on at most one judge's share; with two judges at weights 2 and 1 and ties counted as errors, the rule errs on 5 of 9. Odd size is part of what is sufficient for the one-judge bound.",
+    "zh": "凡陪审团为奇数（无平票）且 q ≤ p 之处，多数至多在单个判断者之份额上出错；两名判断者、权重二比一、平票计为出错时，此规则在 9 中错 5。奇数规模是单人之界的充分条件之一部分。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "at-least-as-competent",
+    "even-jury-ties"
+   ],
+   "declarations": [
+    "Becoming.JudgingTogether.jury_vs_one",
+    "Becoming.JudgingTogether.competence_and_tie_walls"
+   ]
+  },
+  {
+   "id": "copying-or-independent",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever every later report copies the first, the majority keeps exactly the first report's error share; with independent votes at 0 < q < p, three judges already err on less than one judge's share (jury_improves at k = 0). Copying is sufficient for keeping one share.",
+    "zh": "凡其后每份报告都照抄首份之处，多数恰保持首份报告之错误份额；独立投票且 0 < q < p 时，三名判断者已比单个判断者之份额错得更少（jury_improves 于 k = 0）。照抄足以保持单一份额。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "copies-keep-one-share",
+    "competent-error-falls"
+   ],
+   "declarations": [
+    "Becoming.JudgingTogether.copy_share",
+    "Becoming.JudgingTogether.jury_improves",
+    "Becoming.JudgingTogether.mixture_wall"
+   ]
+  }
+ ]
+}

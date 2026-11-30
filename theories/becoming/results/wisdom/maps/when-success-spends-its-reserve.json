@@ -1,0 +1,513 @@
+{
+ "record": "when-success-spends-its-reserve",
+ "owner": "WD",
+ "written_by": "Opus sessions for row WD, 1 December 2026 (tmp/wisdom-domains-2026-11-29/maps/WRITE-BRIEF.md)",
+ "checked_by": "a second Opus session for row WD, 1 December 2026, entry by entry against the Lean (SECOND-READ-1.md, SECOND-READ-2.md); its fixes applied by row WD's session",
+ "entries": [
+  {
+   "id": "capped-inflow-empties",
+   "kind": "region",
+   "where": {
+    "en": "Whole-number steps and amounts. A flow and a web of two stocks, success s(t) and reserve r(t), and one formation whose take from reserve at step t is a(t). The flow balances: at every step each stock's next level plus what is taken from it equals its level plus what is given to it. Demand q rises strictly with success (u < v gives q u < q v). The initial request b = q(s(0)) is positive, and so are the first two reserves r(0) and r(1). At zero reserve the take is zero. Through every step t up to which every reserve is positive: the inflow to the two stocks (what each formation taking part gives to them beyond what it takes from them, summed over the formations) is at most b, the take is the lesser of demand q(s(t)) and r(t) + b, and success rises by the take, s(t + 1) = s(t) + a(t).",
+    "zh": "自然数的步与存量。一个流与两种存量（成功 s(t) 与储备 r(t)）之网，以及一个构成者，其在第 t 步自储备的所取为 a(t)。流平衡：每一步，每种存量的下一水平加上自其取走者，等于其水平加上给予它者。需求 q 随成功严格上升（u < v 推出 q u < q v）。首次请求 b = q(s(0)) 为正，前两期储备 r(0) 与 r(1) 亦为正。储备为零时所取为零。在每个此前储备皆为正的步 t：两种存量的流入（各参与的构成者给予它们者超过自它们取走者的部分，对诸构成者求和）至多为 b，所取为需求 q(s(t)) 与 r(t) + b 中的较小者，成功按所取上升，s(t + 1) = s(t) + a(t)。"
+   },
+   "proves": {
+    "en": "In every such course there is a step n with 2 ≤ n ≤ r(0) + 1 at which reserve is zero for the first time (positive at every step before n) and the take is zero; the take rises on the first step, a(0) < a(1); and some step k with k + 1 < n has a weak rise followed at once by a strict fall: a(k) ≤ a(k + 1) and a(k + 2) < a(k + 1).",
+    "zh": "每个这样的进程中都有一步 n，2 ≤ n ≤ r(0) + 1，储备在此首次为零（n 之前每一步皆为正），且所取为零；所取在第一步上升，a(0) < a(1)；且有某步 k，k + 1 < n，先是不降、紧接着严格下降：a(k) ≤ a(k + 1) 且 a(k + 2) < a(k + 1)。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Reversal.funded_turn",
+    "Becoming.Reversal.TurnAt",
+    "Becoming.Reversal.PositiveThrough"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "The course model Reversal.course q M with q = n ↦ n + 1 and M = 5, read as a flow and a web by Reversal.flow and Reversal.web. The flow balances (Reversal.course_balances); q rises strictly; b = q(0) = 1 > 0; r(0) = r(1) = 5 > 0 (Reversal.frozen_run); at zero reserve the course is released and takes nothing; while every reserve so far is positive the course is drawing, its inflow to both stocks is at most b, the take is min(q(s), r + b), and success rises by the take (Reversal.drawing_accounts). These checks are made inside the proof of Reversal.cycle, which applies funded_turn to this course for every strictly rising q with q(0) > 0 and M > 0; its statement gives only the conclusion. Here the takes are 1, 2, 4, 2, 0 and the reserves 5, 5, 4, 1, 0, so n = 4 ≤ 6 and k = 1. Argued, not stated in Lean."
+   }
+  },
+  {
+   "id": "matching-inflow-keeps",
+   "kind": "region",
+   "where": {
+    "en": "The reserve course model with supply matching every request: it starts drawing at success zero with reserve M > 0; while drawing it takes the lesser of demand q(success) and reserve plus supply, the supply at each step being q(success) itself; success rises by the take, the reserve after is reserve plus supply minus take, and drawing continues while that reserve is positive; any demand q and any release rule.",
+    "zh": "供给满足每次请求的储备进程模型：以成功为零、储备 M > 0 开始汲取；汲取时所取为需求 q(成功) 与储备加供给中的较小者，每步的供给即为 q(成功) 本身；成功按所取上升，之后的储备为储备加供给减所取，储备为正时继续汲取；需求 q 任意，释放规则任意。"
+   },
+   "proves": {
+    "en": "At every step the course is drawing and its reserve is M.",
+    "zh": "每一步进程都在汲取，其储备为 M。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Reversal.matching_inflow",
+    "Becoming.Reversal.step",
+    "Becoming.Reversal.draw",
+    "Becoming.Reversal.start"
+   ],
+   "witness": {
+    "kind": "argued",
+    "detail": "q = n ↦ n + 1, M = 5, release leaving the state as it is: 0 < 5 meets the one premise. At step 0 the take is min(1, 5 + 1) = 1 and the reserve after is 5 + 1 − 1 = 5, success 1; at step 1 the take is min(2, 5 + 2) = 2 and the reserve stays 5. Argued, not stated in Lean.",
+    "existence": "matching_inflow ranges over every demand q, every capacity M > 0 and every release rule; M = 5 with any q and any release is one case."
+   }
+  },
+  {
+   "id": "drawing-take-falls",
+   "kind": "region",
+   "where": {
+    "en": "The reserve course model Reversal.course q M: it starts drawing at success zero with reserve M; while drawing, the take is the lesser of demand q(success) and reserve plus b = q(0), b entering reserve at each drawing step; success rises by the take, the reserve after is reserve + b − take, and drawing continues exactly while that reserve is positive; while released, release clears success to zero, adds one unit to reserve, and restarts drawing once the reserve reaches M. Demand rises strictly with success. Steps t and t + 1 are both drawing, and r(t) + 2b < 2a(t).",
+    "zh": "储备进程模型 Reversal.course q M：以成功为零、储备 M 开始汲取；汲取时所取为需求 q(成功) 与储备加 b = q(0) 中的较小者，每个汲取步有 b 进入储备；成功按所取上升，之后的储备为储备 + b − 所取，恰在该储备为正时继续汲取；释放时，释放把成功清为零、给储备加一单位，储备达到 M 时重新开始汲取。需求随成功严格上升。第 t 步与第 t + 1 步都在汲取，且 r(t) + 2b < 2a(t)。"
+   },
+   "proves": {
+    "en": "The take falls: a(t + 1) < a(t). On each drawing step the reserve balances exactly, r(t + 1) + a(t) = r(t) + b.",
+    "zh": "所取下降：a(t + 1) < a(t)。每个汲取步上储备恰好平衡，r(t + 1) + a(t) = r(t) + b。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Reversal.paid_fall_iff",
+    "Becoming.Reversal.drawing_accounts",
+    "Becoming.Reversal.course",
+    "Becoming.Reversal.refill",
+    "Becoming.Reversal.paidTake"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.frozen_run"
+   }
+  },
+  {
+   "id": "drawing-take-holds",
+   "kind": "region",
+   "where": {
+    "en": "The reserve course model Reversal.course q M as in drawing-take-falls, demand rising strictly with success, steps t and t + 1 both drawing, and 2a(t) ≤ r(t) + 2b.",
+    "zh": "如 drawing-take-falls 中的储备进程模型 Reversal.course q M，需求随成功严格上升，第 t 步与第 t + 1 步都在汲取，且 2a(t) ≤ r(t) + 2b。"
+   },
+   "proves": {
+    "en": "The take does not fall: a(t) ≤ a(t + 1). On each drawing step r(t + 1) + a(t) = r(t) + b.",
+    "zh": "所取不降：a(t) ≤ a(t + 1)。每个汲取步上 r(t + 1) + a(t) = r(t) + b。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Reversal.paid_fall_iff",
+    "Becoming.Reversal.drawing_accounts",
+    "Becoming.Reversal.course",
+    "Becoming.Reversal.refill",
+    "Becoming.Reversal.paidTake"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.rises_until_empty"
+   }
+  },
+  {
+   "id": "request-exceeds-stock",
+   "kind": "region",
+   "where": {
+    "en": "The reserve course model Reversal.course q M as in drawing-take-falls, demand rising strictly with success, steps t and t + 1 both drawing, and the request at t + 1 above what is available: r(t + 1) + b < q(s(t + 1)).",
+    "zh": "如 drawing-take-falls 中的储备进程模型 Reversal.course q M，需求随成功严格上升，第 t 步与第 t + 1 步都在汲取，且第 t + 1 步的请求高于可得者：r(t + 1) + b < q(s(t + 1))。"
+   },
+   "proves": {
+    "en": "The take at t + 1 is all that is available, a(t + 1) = r(t + 1) + b, and the reserve after it is zero, r(t + 2) = 0.",
+    "zh": "第 t + 1 步的所取为全部可得者，a(t + 1) = r(t + 1) + b，其后的储备为零，r(t + 2) = 0。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Reversal.paid_fall_iff",
+    "Becoming.Reversal.course",
+    "Becoming.Reversal.refill",
+    "Becoming.Reversal.paidTake"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.frozen_run"
+   }
+  },
+  {
+   "id": "release-returns",
+   "kind": "region",
+   "where": {
+    "en": "The reserve course model Reversal.course q M as in drawing-take-falls, whose release clears spent success, restores one unit of reserve a step and restarts drawing at capacity M; demand rising strictly with success; b = q(0) > 0; M > 0.",
+    "zh": "如 drawing-take-falls 中的储备进程模型 Reversal.course q M，其释放清除已用的成功、每步恢复一单位储备、在容量 M 处重新开始汲取；需求随成功严格上升；b = q(0) > 0；M > 0。"
+   },
+   "proves": {
+    "en": "The flow balances on the course, read as two stocks with release taking spent success from success and the source giving one unit a step to reserve. There is a first-empty step n with 2 ≤ n ≤ M + 1 at which reserve and take are zero, the take rising on the first step and a weak rise followed at once by a strict fall before n; and the course is at its full starting state (drawing, success zero, reserve M) at every multiple of n + M.",
+    "zh": "读作两种存量时（释放自成功取走已用的成功，源每步给储备一单位），流在此进程上平衡。有一个首次耗尽步 n，2 ≤ n ≤ M + 1，储备与所取在此为零，所取在第一步上升，且 n 之前有先不降、紧接着严格下降的一处；进程在 n + M 的每个倍数步处于其完整起始状态（汲取、成功为零、储备为 M）。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Reversal.cycle",
+    "Becoming.Reversal.course_balances",
+    "Becoming.Reversal.funded_turn",
+    "Becoming.Reversal.TurnAt",
+    "Becoming.Reversal.course",
+    "Becoming.Reversal.refill",
+    "Becoming.Reversal.start"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.frozen_run"
+   }
+  },
+  {
+   "id": "five-units-falls-early",
+   "kind": "region",
+   "where": {
+    "en": "One course: the reserve course model with demand one above success (q = n ↦ n + 1, so b = 1), capacity five, release refill 5.",
+    "zh": "一个进程：需求比成功多一（q = n ↦ n + 1，故 b = 1）、容量为五、释放为 refill 5 的储备进程模型。"
+   },
+   "proves": {
+    "en": "The takes at steps 0 to 4 are 1, 2, 4, 2, 0 and the reserves 5, 5, 4, 1, 0. The request first exceeds reserve plus b at step 3. At step 4 the course is released with success nine and reserve zero. It is at its full starting state at steps 9 and 18. The take falls from four to two, from step 2 to step 3, while one reserve unit remains.",
+    "zh": "第 0 至 4 步的所取为 1、2、4、2、0，储备为 5、5、4、1、0。请求在第 3 步首次超过储备加 b。第 4 步进程处于释放，成功为九，储备为零。它在第 9 步与第 18 步处于完整起始状态。所取自第 2 步到第 3 步由四降为二，此时尚余一单位储备。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.Reversal.frozen_run",
+    "Becoming.Reversal.paid_fall_iff"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.frozen_run"
+   }
+  },
+  {
+   "id": "ten-units-rise-to-stop",
+   "kind": "region",
+   "where": {
+    "en": "One course: the reserve course model with demand one above success (b = 1), capacity ten, release refill 10.",
+    "zh": "一个进程：需求比成功多一（b = 1）、容量为十、释放为 refill 10 的储备进程模型。"
+   },
+   "proves": {
+    "en": "The takes at steps 0 to 4 are 1, 2, 4, 7, 0 and the reserves 10, 10, 9, 6, 0: the take rises at every step up to step 3 and first falls, to zero, at step 4, when the reserve is empty.",
+    "zh": "第 0 至 4 步的所取为 1、2、4、7、0，储备为 10、10、9、6、0：所取直到第 3 步每步上升，在第 4 步储备耗尽时首次下降，降为零。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.Reversal.rises_until_empty"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.rises_until_empty"
+   }
+  },
+  {
+   "id": "idle-release-stays-empty",
+   "kind": "region",
+   "where": {
+    "en": "One course: the reserve course model with demand one above success, supply one per drawing step, capacity five, and a release that leaves the state as it is.",
+    "zh": "一个进程：需求比成功多一、每个汲取步供给一、容量为五、释放使状态保持原样的储备进程模型。"
+   },
+   "proves": {
+    "en": "From step 4 on, at every step, the course is released with success nine and reserve zero.",
+    "zh": "自第 4 步起，每一步进程都处于释放，成功为九，储备为零。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.Reversal.empty_absorbs"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.empty_absorbs"
+   }
+  },
+  {
+   "id": "refill-without-restart",
+   "kind": "region",
+   "where": {
+    "en": "One course: the reserve course model with demand one above success, supply one per drawing step, capacity five, and a release that clears success and adds one unit of reserve while the reserve is below five, and leaves the state as it is at five, never restarting drawing.",
+    "zh": "一个进程：需求比成功多一、每个汲取步供给一、容量为五的储备进程模型，其释放在储备低于五时清除成功并加一单位储备，在储备为五时使状态保持原样，永不重新开始汲取。"
+   },
+   "proves": {
+    "en": "From step 9 on, at every step, the course is released with success zero and reserve five.",
+    "zh": "自第 9 步起，每一步进程都处于释放，成功为零，储备为五。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.Reversal.refilled_absorbs",
+    "Becoming.Reversal.holdFull"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.refilled_absorbs"
+   }
+  },
+  {
+   "id": "uncleared-restart",
+   "kind": "region",
+   "where": {
+    "en": "One course: the reserve course model with demand one above success, supply one per drawing step, capacity five, and the release refill 5 changed to keep accumulated success instead of clearing it.",
+    "zh": "一个进程：需求比成功多一、每个汲取步供给一、容量为五的储备进程模型，其释放 refill 5 改为保留累积的成功而不清除。"
+   },
+   "proves": {
+    "en": "At step 4 the course is released with success nine and reserve zero; at step 9 it is drawing again with success nine and reserve five, which is not its starting state.",
+    "zh": "第 4 步进程处于释放，成功为九，储备为零；第 9 步它重新汲取，成功为九，储备为五，这不是其起始状态。"
+   },
+   "extent": "some",
+   "basis": "example",
+   "declarations": [
+    "Becoming.Reversal.uncleared_restart"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.uncleared_restart"
+   }
+  },
+  {
+   "id": "two-rests-low",
+   "kind": "region",
+   "where": {
+    "en": "Whole-number levels up to a height H > 0 and a step g that keeps the order there (a ≤ b ≤ H gives g a ≤ g b), fixes 0 and H (g 0 = 0, g H = H) and fixes no other level up to H. The threshold θ is the least start up to H whose run is not at 0 at step H. A start x with x < θ.",
+    "zh": "高度 H > 0 以下的自然数水平，以及一个步 g：它保持其中的次序（a ≤ b ≤ H 推出 g a ≤ g b），固定 0 与 H（g 0 = 0，g H = H），且不固定 H 以下的其他水平。阈值 θ 是 H 以下其运行在第 H 步不处于 0 的最小起点。起点 x 满足 x < θ。"
+   },
+   "proves": {
+    "en": "0 < θ ≤ H, and every start below θ is at 0 at step H. Where θ > 1, the starts 1 and θ − 1 are among them.",
+    "zh": "0 < θ ≤ H，且每个低于 θ 的起点在第 H 步处于 0。若 θ > 1，起点 1 与 θ − 1 都在其中。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Reversal.two_rest_cost",
+    "Becoming.Reversal.threshold",
+    "Becoming.Reversal.TwoRests"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.three_orders"
+   }
+  },
+  {
+   "id": "two-rests-high",
+   "kind": "region",
+   "where": {
+    "en": "A step g on whole-number levels up to H > 0 as in two-rests-low (order kept, 0 and H fixed, no other fixed level), its threshold θ, and a start x with θ ≤ x ≤ H.",
+    "zh": "如 two-rests-low 中 H > 0 以下自然数水平上的步 g（保持次序，固定 0 与 H，无其他固定水平）、其阈值 θ，以及满足 θ ≤ x ≤ H 的起点 x。"
+   },
+   "proves": {
+    "en": "Every start from θ up to H is at H at step H; θ is the least such start.",
+    "zh": "自 θ 到 H 的每个起点在第 H 步处于 H；θ 是这样的最小起点。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Reversal.two_rest_cost",
+    "Becoming.Reversal.threshold",
+    "Becoming.Reversal.TwoRests"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.three_orders"
+   }
+  },
+  {
+   "id": "upward-push-smaller",
+   "kind": "region",
+   "where": {
+    "en": "A step g on whole-number levels up to H > 0 as in two-rests-low, its threshold θ, with 2θ ≤ H. A downward push by d ≤ H moves the state from H to H − d; an upward push by d ≤ H moves it from 0 to d.",
+    "zh": "如 two-rests-low 中 H > 0 以下自然数水平上的步 g 及其阈值 θ，且 2θ ≤ H。向下推动 d ≤ H 把状态自 H 移到 H − d；向上推动 d ≤ H 把状态自 0 移到 d。"
+   },
+   "proves": {
+    "en": "A downward push by d ≤ H leaves a run at 0 at step H exactly when d ≥ H − θ + 1, and an upward push by d ≤ H leaves it at H at step H exactly when d ≥ θ; so the least downward push is H − θ + 1 ≤ H and the least upward push is θ. Here the upward push is the smaller: θ < H − θ + 1.",
+    "zh": "向下推动 d ≤ H 后，运行在第 H 步处于 0，恰当 d ≥ H − θ + 1；向上推动 d ≤ H 后，运行在第 H 步处于 H，恰当 d ≥ θ；故最小向下推动为 H − θ + 1 ≤ H，最小向上推动为 θ。此处向上推动较小：θ < H − θ + 1。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Reversal.two_rest_cost",
+    "Becoming.Reversal.threshold",
+    "Becoming.Reversal.TwoRests"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.three_orders"
+   }
+  },
+  {
+   "id": "pushes-tie",
+   "kind": "region",
+   "where": {
+    "en": "A step g on whole-number levels up to H > 0 as in two-rests-low, its threshold θ, with neither H + 1 < 2θ nor 2θ ≤ H, that is 2θ = H + 1.",
+    "zh": "如 two-rests-low 中 H > 0 以下自然数水平上的步 g 及其阈值 θ，既非 H + 1 < 2θ，亦非 2θ ≤ H，即 2θ = H + 1。"
+   },
+   "proves": {
+    "en": "The least downward push H − θ + 1 and the least upward push θ are equal. This is argued from the two exactly-where clauses of two_rest_cost: neither push is the smaller.",
+    "zh": "最小向下推动 H − θ + 1 与最小向上推动 θ 相等。这是由 two_rest_cost 的两条“恰当”条款论证所得：两种推动都不较小。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Reversal.two_rest_cost",
+    "Becoming.Reversal.threshold",
+    "Becoming.Reversal.TwoRests"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.three_orders"
+   }
+  },
+  {
+   "id": "downward-push-smaller",
+   "kind": "region",
+   "where": {
+    "en": "A step g on whole-number levels up to H > 0 as in two-rests-low, its threshold θ, with H + 1 < 2θ.",
+    "zh": "如 two-rests-low 中 H > 0 以下自然数水平上的步 g 及其阈值 θ，且 H + 1 < 2θ。"
+   },
+   "proves": {
+    "en": "The least downward push H − θ + 1 is smaller than the least upward push θ: H − θ + 1 < θ.",
+    "zh": "最小向下推动 H − θ + 1 小于最小向上推动 θ：H − θ + 1 < θ。"
+   },
+   "extent": "every",
+   "basis": "class",
+   "declarations": [
+    "Becoming.Reversal.two_rest_cost",
+    "Becoming.Reversal.threshold",
+    "Becoming.Reversal.TwoRests"
+   ],
+   "witness": {
+    "kind": "lean",
+    "name": "Becoming.Reversal.three_orders"
+   }
+  },
+  {
+   "id": "inflow-capped",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever the inflow to the two stocks is at most the initial request b while every reserve so far is positive (with balance, demand rising strictly with success, positive b and first two reserves, and taking stopped at an empty reserve), the reserve empties by step r(0) + 1. Sufficient: the Lean does not state that emptying needs the cap. With supply matching every request, the reserve stays at M at every step; the Lean does not read that model as a flow, and that its supply breaks the cap (the request q(success) enters reserve, above b once success is positive under strictly rising demand) is argued, not stated.",
+    "zh": "凡在此前储备皆为正时两种存量的流入至多为首次请求 b（且流平衡、需求随成功严格上升、b 与前两期储备为正、储备为空即停止取用），储备至第 r(0) + 1 步耗尽。这是充分条件：Lean 并未陈述耗尽需要此上限。供给满足每次请求时，储备每一步都保持为 M；Lean 并未把该模型读作流，其供给打破此上限（请求 q(成功) 进入储备，需求严格上升时一旦成功为正即高于 b）是论证所得，并非陈述。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "capped-inflow-empties",
+    "matching-inflow-keeps"
+   ],
+   "declarations": [
+    "Becoming.Reversal.funded_turn",
+    "Becoming.Reversal.matching_inflow"
+   ]
+  },
+  {
+   "id": "fall-test",
+   "kind": "decides",
+   "where": {
+    "en": "On the reserve course model, with demand rising strictly with success and steps t and t + 1 both drawing, the take falls from t to t + 1 exactly where twice the take at t exceeds the reserve at t plus twice b: r(t) + 2b < 2a(t).",
+    "zh": "在储备进程模型上，需求随成功严格上升，第 t 步与第 t + 1 步都在汲取，所取自 t 到 t + 1 下降，恰当 t 处所取的两倍超过 t 处储备加两倍 b：r(t) + 2b < 2a(t)。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "drawing-take-falls",
+    "drawing-take-holds"
+   ],
+   "declarations": [
+    "Becoming.Reversal.paid_fall_iff",
+    "Becoming.Reversal.drawing_accounts"
+   ]
+  },
+  {
+   "id": "release-refills",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever release clears spent success, restores one unit of reserve a step and restarts drawing at capacity (with demand rising strictly, b > 0 and M > 0), the full starting state returns at every multiple of n + M. Sufficient. Under a release that leaves the state as it is, the five-unit course stays empty from step 4.",
+    "zh": "凡释放清除已用的成功、每步恢复一单位储备、在容量处重新开始汲取（且需求严格上升、b > 0、M > 0），完整起始状态在 n + M 的每个倍数步回归。这是充分条件。在使状态保持原样的释放下，五单位的进程自第 4 步起保持耗尽。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "release-returns",
+    "idle-release-stays-empty"
+   ],
+   "declarations": [
+    "Becoming.Reversal.cycle",
+    "Becoming.Reversal.empty_absorbs"
+   ]
+  },
+  {
+   "id": "release-restarts",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever release clears spent success, restores one unit of reserve a step and restarts drawing at capacity (with demand rising strictly, b > 0 and M > 0), the full starting state returns at every multiple of n + M. Sufficient. Under a release that refills and clears but never restarts, the five-unit course stays released at full reserve from step 9.",
+    "zh": "凡释放清除已用的成功、每步恢复一单位储备、在容量处重新开始汲取（且需求严格上升、b > 0、M > 0），完整起始状态在 n + M 的每个倍数步回归。这是充分条件。在补充并清除却永不重启的释放下，五单位的进程自第 9 步起以满储备保持释放。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "release-returns",
+    "refill-without-restart"
+   ],
+   "declarations": [
+    "Becoming.Reversal.cycle",
+    "Becoming.Reversal.refilled_absorbs"
+   ]
+  },
+  {
+   "id": "release-clears",
+   "kind": "decides",
+   "where": {
+    "en": "Wherever release clears spent success, restores one unit of reserve a step and restarts drawing at capacity (with demand rising strictly, b > 0 and M > 0), the full starting state returns at every multiple of n + M. Sufficient. Under the same release keeping accumulated success, the five-unit course is not at its starting state at step 9 = n + M.",
+    "zh": "凡释放清除已用的成功、每步恢复一单位储备、在容量处重新开始汲取（且需求严格上升、b > 0、M > 0），完整起始状态在 n + M 的每个倍数步回归。这是充分条件。在同样的释放但保留累积成功时，五单位的进程在第 9 = n + M 步不处于其起始状态。"
+   },
+   "form": "sufficient",
+   "separates": [
+    "release-returns",
+    "uncleared-restart"
+   ],
+   "declarations": [
+    "Becoming.Reversal.cycle",
+    "Becoming.Reversal.uncleared_restart"
+   ]
+  },
+  {
+   "id": "threshold",
+   "kind": "decides",
+   "where": {
+    "en": "On a step with only two rests on its band (order kept, 0 and H fixed, no other fixed level, H > 0), a start up to H is at 0 at step H exactly where it is below the threshold θ, and at H otherwise.",
+    "zh": "在其带上只有两个静止处的步上（保持次序，固定 0 与 H，无其他固定水平，H > 0），H 以下的起点在第 H 步处于 0，恰当它低于阈值 θ；否则处于 H。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "two-rests-low",
+    "two-rests-high"
+   ],
+   "declarations": [
+    "Becoming.Reversal.two_rest_cost",
+    "Becoming.Reversal.threshold"
+   ]
+  },
+  {
+   "id": "down-cheaper",
+   "kind": "decides",
+   "where": {
+    "en": "On a step with only two rests on its band, the least downward push is smaller than the least upward push exactly where H + 1 < 2θ.",
+    "zh": "在其带上只有两个静止处的步上，最小向下推动小于最小向上推动，恰当 H + 1 < 2θ。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "downward-push-smaller",
+    "pushes-tie"
+   ],
+   "declarations": [
+    "Becoming.Reversal.two_rest_cost"
+   ]
+  },
+  {
+   "id": "up-cheaper",
+   "kind": "decides",
+   "where": {
+    "en": "On a step with only two rests on its band, the least upward push is smaller than the least downward push exactly where 2θ ≤ H.",
+    "zh": "在其带上只有两个静止处的步上，最小向上推动小于最小向下推动，恰当 2θ ≤ H。"
+   },
+   "form": "exactly-where",
+   "separates": [
+    "upward-push-smaller",
+    "pushes-tie"
+   ],
+   "declarations": [
+    "Becoming.Reversal.two_rest_cost"
+   ]
+  }
+ ]
+}
