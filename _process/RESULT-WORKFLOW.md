@@ -5,9 +5,13 @@ Use this workflow to register a finding, connect it to earlier work and land it 
 
 ## Bringing a first contribution
 
+To try the map on a case, begin with the [repair co-op first attempt](../theories/becoming/review/README.md#first-attempt).
+
 Add a small example to the closest study note, or propose a correction to the source of the claim. If the page you found is generated or you find no matching study, write a short Markdown note in the [review directory](../theories/becoming/review/README.md), for example `theories/becoming/review/loan-window-scheduling.md`. Link the claim and say which assumption your case tests, or state your new question in your own words. Give a calculation, observation or source another reader can check.
 
 You can prepare the Markdown file on your computer without a GitHub account. If you choose to share it with the project, include it in a [pull request](https://github.com/yongxu/theories/compare) from your fork. The maintainer can help find a permanent home, register the result and take it through the shared queue.
+
+想先试着用这张图看一个案例，可以从[修车合作社首次作答](../theories/becoming/review/README.zh.md#first-attempt)开始。
 
 初次贡献可以从一个例子或一处订正开始。把例子加入最接近的研究笔记，或订正主张的原文。如果找到的是生成页面，或者没有找到相近的研究，可以在[审查资料目录](../theories/becoming/review/README.zh.md)里另写一份简短的 Markdown 笔记，例如 `theories/becoming/review/loan-window-scheduling.md`。附上相关主张的链接并说明你检验的是哪条前提，或用自己的话写下新问题。给出别人能复核的计算、观察或出处。
 

@@ -76,10 +76,10 @@
    "english_commit": "0f11b3bbb"
   },
   "theories/becoming/review/README.zh.md": {
-   "revised": "2026-11-29",
-   "english": "7cb0e76512767b0975d1bfcd75274e8f023479b645e16846f1b9a80b980b4c79",
-   "chinese": "375c515b44d30189d814389b313c4aa9bcc246c3e522536f52a7ede0ccefa4ba",
-   "english_commit": "878098ea8"
+   "revised": "2026-11-30",
+   "english": "194d6a8ef4d0834fe5c7214db2721d85b7e5daec3c6d33022f1583b781f3a376",
+   "chinese": "f2712ddedc5829673843cea14827f9b5188a8b1a2e5a832162c79ac7f0c2dc9b",
+   "english_commit": "46d780b52"
   }
  }
 }
