@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T18:23:44+00:00",
+  "reviewed_at_utc": "2026-11-30T18:28:42+00:00",
   "statement": {
     "en": "On a finite-dimensional base-norm space whose positive cone is its own double dual and whose states are bounded by the unit, every pair of effects has a joint table exactly where a linear equivalence carries its cone and unit onto those of a finite classical model."
   },
@@ -421,7 +421,7 @@
     {
       "path": "sources/15-codex-theory-conversations/2026-11-30-prove-the-general-base-norm-statement.md",
       "role": "provenance",
-      "sha256": "c63e833755f27a88c6b122b4a4d213d12797c572c3229dc716e01f85fe74f2f9"
+      "sha256": "ce975d6e9ecef09c2145d3526db3d47b4a80b98973a9fd59147e5838452f3bcf"
     }
   ],
   "proof_bindings": [
