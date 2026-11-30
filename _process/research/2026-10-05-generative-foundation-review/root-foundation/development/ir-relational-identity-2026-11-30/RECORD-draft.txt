@@ -126,8 +126,8 @@ case of it; `identity-across-steps` keeps its statements and gains a `related` e
       "kind": "scope"
     },
     {
-      "en": "Nothing about information as such is modelled: \"informational or organizational relations\" in 08 §12 item 8 are not represented beyond arbitrary two-place relations.",
-      "zh": "信息本身未建模：08 §12 第 8 项中的“信息或组织关系”，除任意二元关系外未得表示。",
+      "en": "Nothing about information as such is modelled: the \"informational or organizational relations\" of the method chapter's open item on identity are not represented beyond arbitrary two-place relations.",
+      "zh": "信息本身未建模：方法章关于同一的开放项中的“信息或组织关系”，除任意二元关系外未得表示。",
       "kind": "scope"
     }
   ],

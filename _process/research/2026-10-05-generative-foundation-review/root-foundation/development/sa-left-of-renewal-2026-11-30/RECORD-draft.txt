@@ -138,8 +138,8 @@ the train: receipt, hashes, the full declaration list in references, proof_bindi
   "collapse, or an alternation that never rests",
   "需求在更新中所剩",
   "Becoming.LeftOfRenewal.collapses_or_never_settles",
-  "Becoming.LeftOfRenewal.ClimbsToExhaustion",
-  "Becoming.LeftOfRenewal.ConservedPeriodThree"
+  "Becoming.LeftOfRenewal.ClimbsToExhaustion.climbs",
+  "Becoming.LeftOfRenewal.ConservedPeriodThree.returns"
  ],
  "dependencies": [
   {"id": "where-a-run-turns", "relation": "formal-reuse", "detail": {"en": "period_two and rests_or_alternates_of_reverses call RunTurns.reversing_period_two, which applies RunTurns.orbit_twice.", "zh": "period_two 与 rests_or_alternates_of_reverses 调用 RunTurns.reversing_period_two，后者应用 RunTurns.orbit_twice。"}},
