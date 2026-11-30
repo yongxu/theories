@@ -73,6 +73,15 @@
         "Becoming.WhatLasts.PairsSharing.everyone",
         "Becoming.WhatLasts.PairsSharing.same_totals"
       ]
+    },
+    {
+      "en": "Kinds join as members do. Over wholes listed without repeats holding every formation taking part and every listed member, chains of shared needs join the members' wholes, kinds among them, read either way in their own summed flow; read as two kinds, two pairs every two of whose members share a need are joined so and are not one piece read forward.",
+      "zh": "类之相连如成员。整体不重复列出且含每个参与的形成与每个列出成员时，共享需要之链使成员所在的整体（类亦在其中）在其自身汇总之流中双向相连；读作两类时，每两个成员都共享某项需要的两对如此相连，而在顺向读法下不合一。",
+      "declarations": [
+        "Becoming.WhatLasts.wholes_shared_needs_join",
+        "Becoming.WhatLasts.kinds_joined_not_forward",
+        "Becoming.«保之所闭»"
+      ]
     }
   ],
   "hypotheses": [
@@ -131,12 +140,12 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds compiled Becoming.WhatLasts (145 theorems) with the modules it imports, all with empty axiom lists and no warnings; the environment audit of its generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads, two of row EV26's work among them, are folded in. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.WhatLasts（145 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。独立审读（其中两次审读 EV26 的工作）已采纳。回执与源码绑定留待下一班列车。"
+    "en": "Scratch builds compiled Becoming.GrammarLaws and Becoming.WhatLasts (148 theorems) with the modules they import, all with empty axiom lists and no warnings; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads, two of row EV26's work among them, are folded in; row EV27's reads follow. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.GrammarLaws 与 Becoming.WhatLasts（148 项定理）及其导入的模块，公理列表均为空、无警告；其生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。独立审读（其中两次审读 EV26 的工作）已采纳；EV27 的审读随后。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
-    "en": "Whether kinds, not only members, are joined along shared needs.",
-    "zh": "沿共享需要相连的，是否不只成员，亦及于类。"
+    "en": "Whether a condition on who gives to shared needs, weaker than every linked member giving, suffices for one piece read forward.",
+    "zh": "是否存在关于谁给予共享需要的条件，弱于每个相连成员都给予，而足以使顺向读法下合一。"
   },
   "correspondence": {
     "en": "To read the theorem on a community or an economy, a reader must recognise closure under feeding, balance, and which members consume which conditions. Then, as a reading, parts that each renew themselves can persist side by side without joining, while parts that draw on one store beyond what it holds are fed by a common source. Parts every two of which share a need may or may not sustain one another all round: which turns on who gives, which their totals and needs do not show. Against the reading: members recognised as sharing a consumed condition beyond its stock with no common giver would show a premise misrecognised.",
@@ -192,7 +201,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "d3cae1a3e636d65e8c215cfda07d0ee3139b8d654a078046a2afdab2c02fe4ef",
+      "sha256": "9871b227bc185c1edcac8efa09c2f48009d5b69e61e9802d79789c47c7794848",
       "declarations": [
         "Becoming.WhatLasts.GivenFromWithin.common_feeder",
         "Becoming.WhatLasts.GivenFromWithin.fedFrom",
@@ -227,7 +236,17 @@
         "Becoming.WhatLasts.same_needs_apart_forward",
         "Becoming.WhatLasts.no_shared_need_condition_decides_forward",
         "Becoming.WhatLasts.PairsSharing.everyone",
-        "Becoming.WhatLasts.PairsSharing.same_totals"
+        "Becoming.WhatLasts.PairsSharing.same_totals",
+        "Becoming.WhatLasts.wholes_shared_needs_join",
+        "Becoming.WhatLasts.kinds_joined_not_forward"
+      ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
+      "role": "proof",
+      "sha256": "e4f22b83d925f519aca5ef10e3df01aa53899696b1c642150181b97130c11334",
+      "declarations": [
+        "Becoming.«保之所闭»"
       ]
     },
     {
@@ -242,6 +261,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.WhatLasts",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.GrammarLaws",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -262,6 +288,10 @@
     {
       "en": "30 November 2026. At Ren's word \"Yes, take them up and finish elegantly.\", row EV26 showed that no condition on the totals and the shared needs decides joining read forward: shared needs are read off the web and the totals, and on one web the same formations, takes, totals and shared needs come with all four members within each other's feeding closures where all renew the shared condition, and not where one renews it for all.",
       "zh": "2026年11月30日，依 Ren \"Yes, take them up and finish elegantly.\" 之言，EV26 表明总量与共享需要上的任何条件都不能判定顺向读法下的相连：共享需要由网与总量读出；在同一网上，相同的形成、所取、总量与共享需要，在四者都更新共享条件时伴随四者彼此都在对方供给闭包之中，在一个成员为全体更新时则否。"
+    },
+    {
+      "en": "30 November 2026. At Ren's word \"Yes, take them up and finish elegantly.\", row EV27 showed that kinds join as members do: chains of shared needs join wholes, kinds among them, read either way in their own summed flow, carried by the grammar's closure along a map, and two kinds every two of whose members share a need need not be one piece read forward.",
+      "zh": "2026年11月30日，依 Ren \"Yes, take them up and finish elegantly.\" 之言，EV27 表明类之相连如成员：共享需要之链借文法沿映射保持闭包，使整体（类亦在其中）在其自身汇总之流中双向相连；每两个成员都共享某项需要的两类，未必在顺向读法下合一。"
     }
   ]
 }
