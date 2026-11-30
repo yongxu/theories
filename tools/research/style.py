@@ -3,11 +3,12 @@
 Reports, never rewrites. The lint judges form only: process narration in public fields,
 boundaries written out that belong in standard_boundaries, rounds accreted in one field,
 evidence disclaimers or restated status in the wrong field, a statement that opens with a
-negation, items of more than two sentences in does_not_show and not_required, words of
+negation, words of
 exchange, a cross-reference written as prose, and (schema 1) a title that carries a statement
 after a colon. Whether a boundary is substantive stays the author's reading.
 
-No finding concerns how long a field is or how many items a list has. Ren, 30 November
+No finding concerns how long a field or an item is, how many sentences it has, or how many
+items a list has. Ren, 30 November
 2026: "don't set a hard limit on how many words things needs to be. If there needs to be
 more words that is necessary, then so be it." Cutting repetition stays the writer's
 judgement, not a number's (row NW).
@@ -121,13 +122,6 @@ def lint(r):
     def add(field, rule, detail, hard=False):
         error = hard and not field.startswith('overview.') and (v2 or field.split('[')[0] == 'statement')
         out.append({'id': ident, 'field': field, 'rule': rule, 'severity': 'error' if error else 'warning', 'detail': detail})
-
-    if v2:
-        for key in ('does_not_show', 'not_required'):
-            items = r.get(key) if isinstance(r.get(key), list) else []
-            for i, item in enumerate(items):
-                if isinstance(item, dict) and len(sentences(text(item, 'en'), 'en')) > 2:
-                    add(f'{key}[{i}]', 'one-sentence', 'item has more than two sentences')
 
     markers_by_field = {}
     for field, lang, body in text_fields(r):

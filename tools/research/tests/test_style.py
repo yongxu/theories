@@ -86,11 +86,12 @@ class LintTests(unittest.TestCase):
             statement={'en': 'A fall of the level makes no difference to the way while the level meets the need.', 'zh': '水平满足所需时，其下降于其道无别。'})))
         self.assertNotIn('negation-lead', self.rules(v2_record(statement={'en': 'A run returns exactly when it is lossless.', 'zh': '运行恰在无损时返回。'})))
 
-    def test_does_not_show_items_of_more_than_two_sentences_warn(self):
-        item = {'en': 'One. Two. Three.', 'zh': '一。二。三。', 'kind': 'scope'}
-        found = [f for f in style.lint(v2_record(does_not_show=[item] * 9)) if f['field'].startswith('does_not_show')]
-        self.assertEqual({f['rule'] for f in found}, {'one-sentence'})  # nine items are not counted against a number
-        self.assertEqual({f['severity'] for f in found}, {'warning'})
+    def test_items_of_several_sentences_give_no_finding(self):
+        # The two-sentence rule was removed at Ren's word (row NW, second round).
+        item = {'en': 'It holds at one model. It holds at the next. It does not reach a third. Nor a fourth.',
+                'zh': '在一个模型上成立。在下一个上成立。不及第三个。也不及第四个。', 'kind': 'scope'}
+        r = v2_record(does_not_show=[item] * 9, not_required=[item] * 3)
+        self.assertEqual([f for f in style.lint(r) if f['field'].startswith(('does_not_show', 'not_required'))], [])
 
 
 class NoLengthLimitTests(unittest.TestCase):
@@ -137,8 +138,7 @@ class NoLengthLimitTests(unittest.TestCase):
         self.assertEqual(by_rule[('statement', 'negation-lead')], 'warning')
         self.assertEqual(by_rule[('validation_scope', 'round-accretion')], 'error')
         self.assertEqual(by_rule[('claim', 'stock-boundary')], 'warning')
-        self.assertEqual(by_rule[('does_not_show', 'one-sentence')], 'warning')
-        self.assertFalse({rule for _, rule in by_rule} & {'length', 'item-count', 'v1-growth'})
+        self.assertFalse({rule for _, rule in by_rule} & {'length', 'item-count', 'v1-growth', 'one-sentence'})
 
     def test_no_cap_constants_remain(self):
         for name in ('STATEMENT_CAP', 'CAPS_V1', 'CAPS_V2', 'HARD_CAPS', 'ITEM_CAPS_V2', 'GROWTH_FIELDS', 'GROWTH_TOLERANCE'):
