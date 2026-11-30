@@ -53,6 +53,29 @@ After that:
 
 All readers were AI models, and no person has read the pass. No Lean was built: the records' claims rest on the receipts already bound.
 
+## The chapters
+
+The record pass changed no chapter. The home sections had been assumed complete, but they had never been read against the Lean, so they were read now. One reader per record read its home section, and every live line the gate lists as restating it (`gate.py restated`), against the record's whole claim and the Lean. Some lines restate several records.
+
+The readers found 74 things in 29 of the 39 records: 2 wrong, 12 overstated, 23 incomplete and 37 small. The two wrong ones:
+- **The grid map's home.** It said the boundary walk of the quadrant labels "goes round once" under the side conditions. The Lean shows something else: under the side conditions, with no common zero on the left side and nearness, the two ways round differ by one round. Readings zero everywhere meet every side condition and turn zero times.
+- **The pooling home.** It called its result, read as rates, Bishop, Fienberg and Holland's collapsibility. Its record says collapsibility concerns odds ratios and is not what is stated there.
+
+Every finding, with its old and new text and its reason, is in [chapters-pass.json](chapters-pass.json).
+
+A fixer per chapter file applied each finding after checking it, and a fresh reader confirmed each file's diff. Six files changed: 01-ROOT, 02-MAP, 03-KNOWING, 04-LIFE, 05-COLLECTIVES and 07-SIGNIFICANCE.
+
+The coordinator then completed seven sentences the confirms had left as small, each a premise or a claim:
+- the universe of the variety theorem;
+- whose parity table it is;
+- the dimension clause of the linear transfer;
+- the one outcome type of perfect chains;
+- decided equality for the strict code;
+- the glosses of dominance and nesting;
+- all four walls of the unit rung.
+
+These were read by one more reader. No anchor, heading or link changed. The optional citations the confirms offered were left.
+
 ## What a train does with it (text only)
 
 1. Merge the branch `claude/mp7-complete-claims-20261130` (records, this folder, Ren's words filed on main at `4490212e98`).
@@ -61,7 +84,7 @@ All readers were AI models, and no person has read the pass. No Lean was built: 
    - `rising-events-hold-together` → `tree-reach-is-root-reach-on-a-web-of-kept-links` and `reach-on-a-web-of-bounded-degree-falls-geometrically-below-one-over-the-degree`
    - `partial-recursive-codes-have-a-universal-member-with-logarithmic-overhead` → `a-family-without-reflection-has-a-member-universal-under-the-length-first-pairing`
 3. Render. No receipt changes, and no pin is moved by hand. Where row MP6's payload changes `DescriptionComplexity` or `DescriptionPairing`, the train re-points the three records here that pin them.
-4. Run `gate.py restated` and have a reader other than this session re-read the lines it lists. The home sections in the chapters already carried the full premises; the records were what was cut.
+4. The lines `gate.py restated` lists were read in this row by readers other than the author (see [The chapters](#the-chapters)). After the train's last merge of main, rerun it: re-read any line it lists that this row did not read.
 5. Row MP8's edit of the linear-controller record comes on top. Its scope will then end like the others.
 
-The Chinese editions of the records are not touched; these records carry no Chinese statement.
+The Chinese editions are not touched: these records carry no Chinese statement, and the chapter sentences changed here are English.
