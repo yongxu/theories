@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T20:30:24+00:00",
+  "reviewed_at_utc": "2026-11-30T20:46:40+00:00",
   "statement": {
     "en": "With independent votes of equal competence on a binary question, an odd majority’s error share tends to zero when each judge is more often right than wrong. If every later vote copies the first, any nonempty majority has the first judge’s error share."
   },
@@ -135,7 +135,7 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Focused Lean scratch build and declaration axiom audit, with independent enumeration of 105 parameter triples and the concrete walls. The consolidated receipt belongs to the landing run. The combined-tree core receipt `20261129T191502.046872Z` binds each cited module's source hash, with an empty authored axiom report."
+    "en": "Focused Lean scratch build and declaration axiom audit, with independent enumeration of 105 parameter triples and the concrete walls. On the combined tree, core receipt 20261130T204237.477855Z passed on Lean 4.30.0-rc2 and bound the cited core source files with empty authored axiom reports."
   },
   "next_delta": {
     "en": "Test whether a proposed panel’s joint errors support the product weights that justify the gain."
@@ -260,7 +260,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
       "declarations": []
     }
   ],

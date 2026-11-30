@@ -7,7 +7,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T20:30:24+00:00",
+  "reviewed_at_utc": "2026-11-30T20:46:40+00:00",
   "statement": {
     "en": "Two pardons and two clean deliveries restore mutual giving from every start. Under independent draws of positive total weight, their share is a floor at every positive time, exact in one round from mutual withholding and positive exactly when clean delivery and pardon both have positive weight."
   },
@@ -101,7 +101,7 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "The focused scratch build checked 21 theorems in 44 declarations with an empty axiom report. Direct enumeration checked four starts, weights from zero through two and horizons one and two. The unit-weight counts from mutual withholding agree with the Lean witness. The core receipt and proof bindings await landing. The combined-tree core receipt `20261129T191502.046872Z` binds each cited module's source hash, with an empty authored axiom report."
+    "en": "The focused scratch build checked 21 theorems in 44 declarations with an empty axiom report. Direct enumeration checked four starts, weights from zero through two and horizons one and two. The unit-weight counts from mutual withholding agree with the Lean witness. On the combined tree, core receipt 20261130T204237.477855Z passed on Lean 4.30.0-rc2 and bound the cited core source files with empty authored axiom reports."
   },
   "next_delta": {
     "en": "Run the pardon rule through PairSelection.step, which retains the previous two actions, and compare it with the deterministic window over a common horizon."
@@ -186,7 +186,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
       "declarations": []
     }
   ],

@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T20:30:24+00:00",
+  "reviewed_at_utc": "2026-11-30T20:46:40+00:00",
   "statement": {
     "en": "With at least two drawers acting in turn, if what stands from nothing is least, every profile perfect for position draws everything before the horizon. In the two-drawer, two-step Stopping example, every perfect profile has the second drawer keep the unit when first offered one. There is a perfect profile in which the second drawer keeps one from every positive first offer.",
     "zh": "至少两个抽取者轮流行动，若无中所立者最少，则每个为位次完美的组合在视野内每一步都全部抽取。在两个抽取者、两步的 Stopping 例中，每个完美组合都使第二个抽取者在首步得到一个单位时留下这一个单位。又存在一个完美组合，第二个抽取者首步只要得到正量就留下一个单位。"
@@ -126,8 +126,8 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261022T130149.371173Z): the declarations named here in Becoming.Optimum's InTurn have empty axiom reports; the checker verifies core purity. Author review in study section 355; not independently reviewed.",
-    "zh": "Lean 4.29.1 合并检查器实查（回执 20261022T130149.371173Z）：此处所列 Becoming.Optimum 中 InTurn 的声明公理报告为空；检查器并核对核心纯净。作者审查见研究第 355 节；未经独立审查。"
+    "en": "Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261022T130149.371173Z): the declarations named here in Becoming.Optimum's InTurn have empty axiom reports; the checker verifies core purity. Author review in study section 355; not independently reviewed. On the combined tree, core receipt 20261130T204237.477855Z passed on Lean 4.30.0-rc2 and bound the cited core source files with empty authored axiom reports.",
+    "zh": "Lean 4.29.1 合并检查器实查（回执 20261022T130149.371173Z）：此处所列 Becoming.Optimum 中 InTurn 的声明公理报告为空；检查器并核对核心纯净。作者审查见研究第 355 节；未经独立审查。 合并后的核心回执 20261130T204237.477855Z 在 Lean 4.30.0-rc2 上通过，绑定了所引核心源码，各撰写声明的公理报告均为空。"
   },
   "next_delta": {
     "en": "Drawing at once ranking position; floors under a race for position; drawers mixing a race for position with their own draw.",
@@ -226,7 +226,8 @@
         "Becoming.PerfectStopping.profile",
         "Becoming.PerfectStopping.profile_perfect",
         "Becoming.PerfectStopping.keeps_one"
-      ]
+      ],
+      "sha256": "facd19be5263a9cffd6339c882125dbd1b74d0844c49ab66bb34f19c5e170084"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -241,7 +242,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "9d11d394d261a0999d2d77cf3d09a1db8d507a71bb7b378aed8d7fe8127bf228",
+      "sha256": "a52fbc1085a953107cdda3e5a2d46165a4270d3ac31af4373963fbc95a239f32",
       "declarations": []
     }
   ],
@@ -250,6 +251,13 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.Optimum",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectStopping.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.PerfectStopping",
       "success_pointer": "/status",
       "success_value": "passed"
     }
