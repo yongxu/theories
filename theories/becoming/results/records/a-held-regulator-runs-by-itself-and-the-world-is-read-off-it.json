@@ -353,7 +353,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RequisiteVariety.lean",
       "role": "proof",
-      "sha256": "abfa0b63c385726c5931e84da5b764d04d9aa9e5143e7abf974ab8c9fc22f6c0",
+      "sha256": "d7e1bbd5cf21f63f17b6eac1d69c72e8d1bd7a725609a0b2b93df8ba13499e90",
       "declarations": [
         "Becoming.RequisiteVariety.Detects",
         "Becoming.RequisiteVariety.HeldAt",
@@ -449,7 +449,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
+      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
       "declarations": []
     }
   ],

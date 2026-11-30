@@ -80,8 +80,8 @@
   ],
   "does_not_show": [
     {
-      "en": "No dichotomy of draining or renewing is proved: with the record of what lasts, these are two theorems read at one horizon.",
-      "zh": "未证明“耗尽或更新”的二分：与持续者一记录合观，这是在同一时界读出的两条定理。",
+      "en": "The dichotomy proved (a-composition-runs-down-or-renews-in-time) is of unfed windows and loops in time; no dichotomy of certified drains and renewal is proved.",
+      "zh": "已证的二分（a-composition-runs-down-or-renews-in-time）是关于未受供给的窗口与时间之环；未证明已证实的耗尽与更新之间的二分。",
       "kind": "non-implication"
     },
     {
@@ -116,8 +116,8 @@
     "zh": "暂存构建已编译 Becoming.WhatLasts：40 项定理、50 项声明，公理列表均为空（tmp/ev18-1130/join/BUILD.json）。合并树的回执与源码绑定待补。"
   },
   "next_delta": {
-    "en": "A dichotomy of draining or renewing at a horizon, if one holds; the mutual-fate system's lineage half read through the drain.",
-    "zh": "若成立，则给出某时界上耗尽或更新的二分；借耗尽来读互命系统的世系部分。"
+    "en": "A dichotomy with certified drains in place of observed falls; the mutual-fate system's lineage half read through the drain.",
+    "zh": "以已证实的耗尽代替观察到的下降的二分；借耗尽来读互命系统的世系部分。"
   },
   "correspondence": {
     "en": "A drain corresponds to a kind whose draw on a condition, while the condition still meets the level others need, exceeds everything given to it: the tragedy of the commons in evolutionary biology (Rankin, Bargum and Kokko, 2007), overharvest of a shared stock, a training that consumes what sustains its evaluators. To read the theorem on one, a reader must recognise the gate, the kind's draw and all the giving to the condition at each step before the deadline.",
@@ -204,6 +204,13 @@
   ],
   "related": [
     {
+      "id": "a-composition-runs-down-or-renews-in-time",
+      "detail": {
+        "en": "Unfed windows or loops in time at every window, with unfed windows in place of certified drains.",
+        "zh": "每个窗口的未受供给或时间之环，以未受供给的窗口代替已证实的耗尽。"
+      }
+    },
+    {
       "id": "what-lasts-is-fed-from-within-through-a-loop",
       "detail": {
         "en": "The positive counterpart: what consumes beyond its stocks has been fed from within, through a loop.",
@@ -215,7 +222,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "62dcdfabd8f2c53f636353ae6f8da153442c74382ef08475cfbfbac0f1b885ad",
+      "sha256": "1bb99dcfb2331b71becd4b45c7a7b0c65c89232e5c208baed410dc08c3b8db54",
       "declarations": [
         "Becoming.WhatLasts.DrawGate",
         "Becoming.WhatLasts.DrawGate.deadline",
@@ -245,7 +252,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
+      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
       "declarations": []
     }
   ],
@@ -262,6 +269,10 @@
     {
       "en": "30 November 2026. At Ren's word after he asked whether the work is yet a better theory of evolution, EV18 proved the positive half of his point beside EV17's negative half: what consumes beyond its stocks is fed from within, through a loop, plural where none gives back what it takes. Built in three parallel lanes and one integration, with three independent reads folded in.",
       "zh": "2026年11月30日，Ren 问这是否已是更好的演化理论，随后同意认领；EV18 在 EV17 的负面一半之旁证明了其论点的正面一半：消耗超过存量者由内供给，经由一个环，在无一回馈所取之处，此环为多元。三条并行线路与一次整合完成，三次独立审读均已采纳。"
+    },
+    {
+      "en": "30 November 2026. Row EV22 proved a dichotomy of unfed windows and loops in time; this record's statement of what is not shown and its next step were brought to it.",
+      "zh": "2026年11月30日，EV22 证明了未受供给窗口与时间之环的二分；本记录的“未表明”与下一步随之更新。"
     }
   ]
 }

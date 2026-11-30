@@ -5,12 +5,12 @@
 
 `wholes-close-loops-in-time-at-their-own-scale` · **recorded-checked** · theorem · F01 · [record](wholes-close-loops-in-time-at-their-own-scale.json) · [register](../../../../RESULTS.md)
 
-> Group the members of a list with a member, meeting the premises of loops in time, into listed wholes, each member's whole listed and each listed whole holding a member. From the members' premises alone, every window of wholes·w steps of the stretch holds a loop of wholes in time.
+> Group the members of a list with a member, meeting the premises of loops in time, into listed wholes, each member's whole listed and each whole holding a member. From the members' premises alone, every wholes·w-step window of the stretch holds a loop of wholes; one rotation per size shows it exact.
 
 <a id="laws--规律"></a>
 ## Laws
 
-1. Predecessors within w steps pass to any grouping onto a covering list, through the grammar's image: the group of a member's predecessor precedes its group. So the finite line law in time holds for the groups, with their number in place of the members'; listed without repeats, groups are no more than members. (`Becoming.FiniteCycles.PredecessorsWithin.regroup`, `Becoming.FiniteCycles.reach_image`, `Becoming.FiniteCycles.image_image`, `Becoming.FiniteCycles.groups_length_le`, `Becoming.FiniteCycles.returns_within`)
+1. Predecessors within w steps pass to any grouping onto a covering list, through the grammar's image: the group of a member's predecessor precedes its group. So the finite line law in time holds for the groups, with their number in place of the members'; listed without repeats, groups are no more than members. (`Becoming.FiniteCycles.PredecessorsWithin.regroup`, `Becoming.«保之及»`, `Becoming.FiniteCycles.image_image`, `Becoming.FiniteCycles.groups_length_le`, `Becoming.FiniteCycles.returns_within`)
    - *Shared laws, by Lean dependency:* closure and finite runs; its declarations reach the grammar.
 2. Grouped into wholes, from the members' premises alone, every listed whole at every step from wholes·w steps into the stretch through its end is the end of, or is reached from the end of, a loop of wholes in time begun at most wholes·w steps earlier; where no member gives, on the stretch, to the consumed condition of a member of its own whole, each link joins distinct wholes. (`Becoming.WhatLasts.WholesFeedBefore`, `Becoming.WhatLasts.WholeLoopInTime`, `Becoming.WhatLasts.predecessorsWithin_feedsBefore`, `Becoming.WhatLasts.wholes_loops_in_time`, `Becoming.WhatLasts.whole_loop_in_time_within`, `Becoming.WhatLasts.wholes_plural_loops_in_time`)
    - *Shared laws, by Lean dependency:* closure, balance and finite runs; its declarations reach the grammar.
@@ -28,26 +28,28 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- Nothing at the wholes' scale is a flow: wholes have no balance, levels or takes of their own here; their feeding is read off the members' through the image.
+- Nothing at the wholes' scale is a flow: wholes have no balance, levels or takes of their own here; their feeding is read off the members' through the image. A summed flow is in wholes-summed-into-a-flow-of-their-own.
 - Links of a loop of wholes meet in a whole, not in one member: a whole fed through one member and giving through another counts, with no handoff between them traced.
-- For one whole the window bound says only that some member is given to within every w steps; the bound is not shown attained at any scale above the members'.
+- For one whole the window bound says only that some member is given to within every w steps. The bound is shown attained above the members' scale at every number of wholes and every common size, by one grouping each; for wholes of unequal sizes it is not shown attained.
 - Only one grouping map at a time is treated and time is not coarsened; a whole is a set of members, not a formation of its own.
 - Reading a whole's loop that no member is on as the step at which parts live as one is a reading on the map, not a theorem.
 - **Counterexample:** Read as one whole, the exchange-once pair with a positive gift closes a loop of the whole of one link at step stock, while no loop in time of its members exists: a loop of wholes need not lift where members are merged. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
+- **Counterexample:** Two wholes of two members each close a loop between them, each link joining distinct wholes, while no loop in time of members exists: the handoff inside a whole, from the member fed to the member giving, is untraced. The witness is of the relations only and does not meet the balance and uptake premises of the loops-in-time theorems. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
+- **Counterexample:** m·k formations round a circle, refilling k−1 times, grouped by place modulo k into k wholes, meet every premise of whole_loop_in_time_within under a capacity but its length, one step short, on k·(cap+1)−1 steps, with no loop of wholes: at every number of wholes k ≥ 1 and common size m ≥ 1 this grouping attains the bound (that each whole holds m members is argued). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 
 **Standard boundaries:** Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation.
 
 <a id="evidence--证据"></a>
 ## Evidence
 
-The scratch build compiled Becoming.FiniteCycles (13 theorems, 17 declarations) and Becoming.WhatLasts (59 theorems, 74 declarations) with empty axiom lists; the environment audit of their generated constants admitted only the earlier DrawGate.mk.injEq on propext. Two independent reads are folded in. Receipts and source bindings are left to the next train.
+The scratch build compiled Becoming.FiniteCycles (13 theorems, 17 declarations) and Becoming.WhatLasts with empty axiom lists; the environment audit of their generated constants admitted only the earlier DrawGate.mk.injEq on propext. Independent reads are folded in. Receipts and source bindings are left to the next train. Rows EV23 and EV24 have since extended Becoming.WhatLasts (126 theorems), compiled with empty axiom lists.
 
 Canonical source: [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
 
 <a id="next--下一步"></a>
 ## Next
 
-A whole with a flow of its own: wholes summing their members' exchanges, and which of the members' laws pass to it; a loop of wholes between distinct wholes that lifts to no loop of members; whether draining and renewing exhaust the courses at a horizon.
+Whether the bound wholes·w is attained for groupings into wholes of unequal sizes; which further laws of the members pass to the wholes' own flow (wholes-summed-into-a-flow-of-their-own).
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -63,6 +65,7 @@ To read the theorem across scales (cells and organs, organisms and populations, 
   - Output: Each member has a feeding predecessor within every w steps of the stretch.
   - Input: The grouping passes these predecessors to the wholes.
   - Preserved conditions: Each member's whole listed; each listed whole holding a member. [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean)
+- related, not a proved adapter: [wholes-summed-into-a-flow-of-their-own](wholes-summed-into-a-flow-of-their-own.md). The wholes' own flow: its feeding is the image of the formations' feeding at each step, and, where the listed wholes hold every formation taking part, each loop read here is a loop of it (WholeLoopInTime.flow).
 - related, not a proved adapter: [what-lasts-closes-loops-in-time](what-lasts-closes-loops-in-time.md). The members' scale: loops of feeding in time within every length·w steps.
 - related, not a proved adapter: [what-lasts-is-fed-from-within-through-a-loop](what-lasts-is-fed-from-within-through-a-loop.md). Loops of feeding with time collapsed.
 
@@ -71,8 +74,9 @@ To read the theorem across scales (cells and organs, organisms and populations, 
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) | `Becoming.WhatLasts.WholesFeedBefore`, `Becoming.WhatLasts.WholeLoopInTime`, `Becoming.WhatLasts.LoopInTime.whole`, `Becoming.WhatLasts.FeedsBefore.whole_loop`, `Becoming.WhatLasts.WholeLoopInTime.up`, `Becoming.WhatLasts.WholeLoopInTime.lift`, `Becoming.WhatLasts.predecessorsWithin_feedsBefore`, `Becoming.WhatLasts.wholes_loops_in_time`, `Becoming.WhatLasts.whole_loop_in_time_within`, `Becoming.WhatLasts.wholes_plural_loops_in_time`, `Becoming.WhatLasts.exchange_once_whole_loop` |
-| proof | [FiniteCycles.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean) | `Becoming.FiniteCycles.returns_within`, `Becoming.FiniteCycles.reach_image`, `Becoming.FiniteCycles.image_image`, `Becoming.FiniteCycles.groups_length_le`, `Becoming.FiniteCycles.PredecessorsWithin.regroup` |
+| proof | [WhatLasts.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean) | `Becoming.WhatLasts.WholesFeedBefore`, `Becoming.WhatLasts.WholeLoopInTime`, `Becoming.WhatLasts.LoopInTime.whole`, `Becoming.WhatLasts.FeedsBefore.whole_loop`, `Becoming.WhatLasts.WholeLoopInTime.up`, `Becoming.WhatLasts.WholeLoopInTime.lift`, `Becoming.WhatLasts.predecessorsWithin_feedsBefore`, `Becoming.WhatLasts.wholes_loops_in_time`, `Becoming.WhatLasts.whole_loop_in_time_within`, `Becoming.WhatLasts.wholes_plural_loops_in_time`, `Becoming.WhatLasts.exchange_once_whole_loop`, `Becoming.WhatLasts.TwoWholes.flow`, `Becoming.WhatLasts.TwoWholes.link`, `Becoming.WhatLasts.two_wholes_loop_without_member_loop`, `Becoming.WhatLasts.rotation_wholes_without_loop_in_time`, `Becoming.WhatLasts.Rotation.whole_link`, `Becoming.WhatLasts.Rotation.phase_prev` |
+| proof | [FiniteCycles.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean) | `Becoming.FiniteCycles.returns_within`, `Becoming.FiniteCycles.image_image`, `Becoming.FiniteCycles.groups_length_le`, `Becoming.FiniteCycles.PredecessorsWithin.regroup` |
+| proof | [Grammar.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean) | `Becoming.«保之及»` |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
 
 Aliases: `loops of wholes in time`, `整体的时间之环`, `loops of compositions across scales`, `Becoming.WhatLasts.wholes_loops_in_time`, `Becoming.WhatLasts.WholeLoopInTime.lift`, `Becoming.FiniteCycles.PredecessorsWithin.regroup`
@@ -81,6 +85,8 @@ Aliases: `loops of wholes in time`, `整体的时间之环`, `loops of compositi
 ### History
 
 - 30 November 2026. At Ren's word "please", to the cross-scale step EV20 left open, row EV21 showed that grouped into wholes a lasting composition closes loops of wholes in time from its members' premises alone, that loops pass up a tower and lift where members are kept apart, and that a whole can close a loop no member is on.
+- 30 November 2026. Row EV22 added the two-whole loop that lifts to no loop of members, moved the reach of an image to the grammar's «保之及», and built the wholes' own flow in a record of its own.
+- 30 November 2026. At Ren's word "Yeah, let's figure out all that's still open.", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, a giving by one that does not require it blocks every certificate, and without that gating a drawn-down window can be followed by the condition's return; at every number of wholes and every common size, a rotation grouped by place modulo the number of wholes attains the wholes' bound; chains of shared needs join a closed list read either way, and read forward where the linked members all give; the common feeder of a shared need gives to it, and need not be fed back; in a closed list every giver to a required condition is a member.
 
 </details>
 

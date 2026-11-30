@@ -18,8 +18,8 @@ such as all of `Nat`, is not covered. Two cases follow by proof term:
   the composite is that both take (`par_restraint_iff`, through `Weighting.Restraint.wide_best_iff`);
 * matching pennies has no pure Nash equilibrium on the full Boolean menu (`pennies_no_pureNash`).
   It is the case of the second conjunct of `Equilibria.MatchingPennies.no_equilibrium` (through that
-  module's improvement-path equilibrium), carried point by point along `pennies_pay_fst` and
-  `pennies_pay_snd`: on `Bool`, the components of `OpenGames.Pennies.pay` are `matcher` and
+  module's improvement-path equilibrium), carried point by point along `pennies_utility_fst` and
+  `pennies_utility_snd`: on `Bool`, the components of `OpenGames.Pennies.utility` are `matcher` and
   `mismatcher`. It also reads off the parallel composite with no equilibrium (`Pennies.par_none`).
   No earlier statement that a pure equilibrium can fail to exist was found in the stock's statements
   (a shape search for negated existence of `PureNash`, `MutualBest` or `Perfect`); the stock's
@@ -74,7 +74,7 @@ theorem par_restraint_iff (p : (oneShot false [true] false [true]).Strat) :
 Boolean menus `menu₁`, `menu₂` admit exactly the moves of the lists `a₁ :: as₁`, `a₂ :: as₂`, and the
 profile's two moves are on those menus, the profile is at equilibrium in the parallel composite closed
 by `r₁`, `r₂` iff its moves are an `Equilibria.Equilibrium` of the pair game
-`Equilibria.twoDev menu₁ menu₂` under `Equilibria.byPay (Equilibria.twoPay r₁ r₂)`:
+`Equilibria.twoDev menu₁ menu₂` under `Equilibria.byUtility (Equilibria.twoUtility r₁ r₂)`:
 `par_decisions_equil_iff_pureNash` followed by `Equilibria.two_equilibrium_iff_pureNash`. -/
 theorem par_decisions_equil_iff_equilibrium {A : Type} {a₁ a₂ : A} {as₁ as₂ : List A}
     {r₁ r₂ : A → A → Nat} (menu₁ menu₂ : A → Bool) (lists₁ : ∀ z, menu₁ z = true ↔ z ∈ a₁ :: as₁)
@@ -82,31 +82,31 @@ theorem par_decisions_equil_iff_equilibrium {A : Type} {a₁ a₂ : A} {as₁ as
     (h₁ : menu₁ (p.1 ()) = true) (h₂ : menu₂ (p.2 ()) = true) :
     (oneShot a₁ as₁ a₂ as₂).Equil ((), ()) (oneShotClose r₁ r₂) p ↔
       Equilibria.Equilibrium (Equilibria.twoDev menu₁ menu₂)
-        (Equilibria.byPay (Equilibria.twoPay r₁ r₂)) (p.1 (), p.2 ()) :=
+        (Equilibria.byUtility (Equilibria.twoUtility r₁ r₂)) (p.1 (), p.2 ()) :=
   (par_decisions_equil_iff_pureNash (r₁ := r₁) (r₂ := r₂) menu₁ menu₂ lists₁ lists₂ p).trans
     (Equilibria.two_equilibrium_iff_pureNash (rank₁ := r₁) (rank₂ := r₂) h₁ h₂).symm
 
-/-- On `Bool`, the first component of `Pennies.pay` is `Equilibria.MatchingPennies.matcher`. -/
-theorem pennies_pay_fst (a b : Bool) : (Pennies.pay a b).1 = Equilibria.MatchingPennies.matcher a b := by
+/-- On `Bool`, the first component of `Pennies.utility` is `Equilibria.MatchingPennies.matcher`. -/
+theorem pennies_utility_fst (a b : Bool) : (Pennies.utility a b).1 = Equilibria.MatchingPennies.matcher a b := by
   cases a <;> cases b <;> rfl
 
-/-- On `Bool`, the second component of `Pennies.pay` is `Equilibria.MatchingPennies.mismatcher`. -/
-theorem pennies_pay_snd (a b : Bool) :
-    (Pennies.pay a b).2 = Equilibria.MatchingPennies.mismatcher a b := by
+/-- On `Bool`, the second component of `Pennies.utility` is `Equilibria.MatchingPennies.mismatcher`. -/
+theorem pennies_utility_snd (a b : Bool) :
+    (Pennies.utility a b).2 = Equilibria.MatchingPennies.mismatcher a b := by
   cases a <;> cases b <;> rfl
 
 /-- **Matching pennies has no pure Nash equilibrium** on the full Boolean menu. The case of the second
 conjunct of `Equilibria.MatchingPennies.no_equilibrium`: each inequality of a supposed `PureNash` is
-carried, one point at a time, along `pennies_pay_fst` and `pennies_pay_snd` (no function
+carried, one point at a time, along `pennies_utility_fst` and `pennies_utility_snd` (no function
 extensionality is used). The same fact also reads off the parallel composite with no equilibrium,
 `Pennies.par_none`, through `par_decisions_equil_iff_pureNash` at `full_menu_lists`. -/
-theorem pennies_no_pureNash : ¬ ∃ x y, EndogenousOrder.PureNash (fun a b => (Pennies.pay a b).1)
-    (fun a b => (Pennies.pay a b).2) (fun _ => true) (fun _ => true) x y :=
+theorem pennies_no_pureNash : ¬ ∃ x y, EndogenousOrder.PureNash (fun a b => (Pennies.utility a b).1)
+    (fun a b => (Pennies.utility a b).2) (fun _ => true) (fun _ => true) x y :=
   fun ⟨x, y, h⟩ => Equilibria.MatchingPennies.no_equilibrium.2 x y
     ⟨h.1, h.2.1,
-     fun x' m => Nat.le_trans (Nat.le_of_eq (pennies_pay_fst x' y).symm)
-       (Nat.le_trans (h.2.2.1 x' m) (Nat.le_of_eq (pennies_pay_fst x y))),
-     fun y' m => Nat.le_trans (Nat.le_of_eq (pennies_pay_snd x y').symm)
-       (Nat.le_trans (h.2.2.2 y' m) (Nat.le_of_eq (pennies_pay_snd x y)))⟩
+     fun x' m => Nat.le_trans (Nat.le_of_eq (pennies_utility_fst x' y).symm)
+       (Nat.le_trans (h.2.2.1 x' m) (Nat.le_of_eq (pennies_utility_fst x y))),
+     fun y' m => Nat.le_trans (Nat.le_of_eq (pennies_utility_snd x y').symm)
+       (Nat.le_trans (h.2.2.2 y' m) (Nat.le_of_eq (pennies_utility_snd x y)))⟩
 
 end Becoming.OpenGames

@@ -214,7 +214,7 @@
       ]
     },
     {
-      "en": "One lax certificate for a family of fine processes (FamilyLaxViability). A fine set serves the whole family when it is a certificate of the pooled law, in which the member may change at every step (Viability.certificate_pooled_iff). 'Needed for a family' is a proposition that can fail (LaxSim.FamilyNeeded, LaxSim.LaxNeededForFamily): the shared macro data certify every member with common epochs, and no set of a given shape containing the start is a certificate of the pooled law. Against every set this is the pooled law having no kernel at the start (familyNeeded_iff, a call of Viability.kernel_iff_certificate). At unit stride, with common epochs and a member, it never holds (unit_stride_not_needed): the union of the members' certified sets is a certificate of the pooled law (family_unit_stride_certificate, which calls unit_stride_certificate and certifiedSet_invariant). A JoinClosed family needs nothing (JoinClosed.pooled_kernel). At stride two, SwitchedDrainWitness is a family that one identity macro with σ k = 2k, K = {40} and Δ = 0 certifies at floor 39 for each member, while the pooled law reaches (40 − n, n) for every n (needed, lax_needed). That family is not JoinClosed, and no unit-stride family with common epochs certifies its members (stride_needed). Held for a whole block, the same data keep the floor (dwell_kernel). With epochs specific to each member, the weaker Certifies holds together with FamilyNeeded (orbit_weak_needed, orbit_not_common), which is why common epochs are in the definition.",
+      "en": "One lax certificate for a family of fine processes (FamilyLaxViability). A fine set serves the whole family when it is a certificate of the pooled law, in which the member may change at every step (Viability.certificate_pooled_iff). 'Needed for a family' is a proposition that can fail (LaxSim.FamilyNeeded, LaxSim.LaxNeededForFamily): the shared macro data certify every member with common epochs, and no set of a given shape containing the start is a certificate of the pooled law. Against every set this is the pooled law having no kernel at the start (familyNeeded_iff, a call of Viability.kernel_iff_certificate). At unit stride, with common epochs and a member, it never holds (unit_stride_not_needed): the union of the members' certified sets is a certificate of the pooled law (family_unit_stride_certificate, which calls unit_stride_certificate and certifiedSet_invariant). A JoinClosed family needs nothing (JoinClosed.pooled_kernel). At stride two, SwitchedDrainWitness is a family that one identity macro with σ k = 2k, K = {40} and Δ = 0 certifies at floor 39 for each member, while the pooled law reaches (40 − n, n) for every n (needed, lax_needed). That family is not JoinClosed, and no unit-stride family with common epochs certifies its members (stride_needed). Under the dwell law, where a member may change only at block starts, the same data keep the floor (dwell_kernel, a case of LaxSim.dwell_lax_kernel). Switching only at block starts keeps what one certificate with common bounds keeps: dwellLaw P σ carries a clock and the active member, whose step is always the one taken and which may change only on arriving at a block start; a dwell trace with no block start inside is one member's trace (dwell_held_trace, no_start_inside); the members' lax simulations with common epochs and common bounds give one of the dwell law (LaxSim.dwellSim), and one macro certificate keeps the guard under every choice of members at the block starts (LaxSim.dwell_lax_kernel). With epochs specific to each member, the weaker Certifies holds together with FamilyNeeded (orbit_weak_needed, orbit_not_common), which is why common epochs are in the definition.",
       "declarations": [
         "Becoming.Viability.certificate_pooled_iff",
         "Becoming.JoinClosed.pooled_kernel",
@@ -240,7 +240,12 @@
         "Becoming.SwitchedDrainWitness.stride_needed",
         "Becoming.SwitchedDrainWitness.dwell_kernel",
         "Becoming.SwitchedDrainWitness.orbit_weak_needed",
-        "Becoming.SwitchedDrainWitness.orbit_not_common"
+        "Becoming.SwitchedDrainWitness.orbit_not_common",
+        "Becoming.dwellLaw",
+        "Becoming.dwell_held_trace",
+        "Becoming.no_start_inside",
+        "Becoming.LaxSim.dwellSim",
+        "Becoming.LaxSim.dwell_lax_kernel"
       ]
     }
   ],
@@ -287,7 +292,7 @@
       "kind": "scope"
     },
     {
-      "en": "The general dwell-time law is not proved: that uniform block-level certification is robust when switches cannot fall inside a block is a reading of SwitchedDrainWitness and dwell_kernel, not a theorem. The hypotheses of stride_needed are shown satisfiable only by argument.",
+      "en": "The dwell-time law is proved for switches at block starts (LaxSim.dwell_lax_kernel), and the pooled law can drain (SwitchedDrainWitness.needed); the hypotheses of stride_needed are shown satisfiable only by argument.",
       "kind": "scope"
     }
   ],
@@ -304,7 +309,7 @@
     "en": "Core run receipt 20261129T151032.225585Z (becoming-verification.json, status passed, 483 modules) binds the five cited Lean sources by hash: MultiScaleViability (82 declarations, 41 theorems), MultiScaleTowerBridge (20, 11), Tower (9, 6), LaxChain (12, 8) and LaxChainWitness (91, 57), every declaration with an empty axiom report."
   },
   "next_delta": {
-    "en": "certifiedSet, unit_stride_certificate and comp for PathLaxSim; the dwell-time law for families; a coupled family at stride 2 or more; real or stochastic contraction bounds for the macro guarantees in a Mathlib periphery module."
+    "en": "certifiedSet, unit_stride_certificate and comp for PathLaxSim; a coupled family at stride 2 or more; real or stochastic contraction bounds for the macro guarantees in a Mathlib periphery module."
   },
   "correspondence": {
     "en": "Reading: coarse oversight need not satisfy exact state lumping so long as block boundaries track a contractive macro model within slack Δ and inter-sample excursion stays inside the margin β Δ + η."
@@ -570,7 +575,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "6c650cc48c25e291744057bd51babf8b1fac8848c312fa98c64f4382757a8d82",
+      "sha256": "27a412e4297f71a86ad19a60cf947b0c50a05e807d7c7c5cfb55c3021612ac0f",
       "declarations": []
     },
     {
@@ -584,7 +589,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FamilyLaxViability.lean",
       "role": "proof",
-      "sha256": "dbbb346c4bec16d81a4486ad4e18440e1f679314b4ab05e53ae0737ab1b69960",
+      "sha256": "7a0c6fd9bef169ab3cc54cd516867adbae838f7fab4796c38873157263a5c0b0",
       "declarations": [
         "Becoming.Viability.certificate_pooled_iff",
         "Becoming.JoinClosed.pooled_kernel",
@@ -610,7 +615,12 @@
         "Becoming.SwitchedDrainWitness.stride_needed",
         "Becoming.SwitchedDrainWitness.dwell_kernel",
         "Becoming.SwitchedDrainWitness.orbit_weak_needed",
-        "Becoming.SwitchedDrainWitness.orbit_not_common"
+        "Becoming.SwitchedDrainWitness.orbit_not_common",
+        "Becoming.dwellLaw",
+        "Becoming.dwell_held_trace",
+        "Becoming.no_start_inside",
+        "Becoming.LaxSim.dwellSim",
+        "Becoming.LaxSim.dwell_lax_kernel"
       ]
     }
   ],
@@ -679,6 +689,9 @@
     },
     {
       "en": "30 November 2026 (row CL): the excursion measured along a path within the block (PathLaxSim), with lax_kernel_of_certificate its call; a certificate for a family (FamilyLaxViability): needed as a proposition that can fail, never needed at unit stride with common epochs, needed at stride two."
+    },
+    {
+      "en": "30 November 2026 (row CL, third round): the dwell law (LaxSim.dwell_lax_kernel): switching only at block starts keeps what one certificate with common bounds keeps; SwitchedDrainWitness.dwell_kernel its case."
     }
   ]
 }
