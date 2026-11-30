@@ -3155,9 +3155,8 @@ tagged instance or application.
   so by the pair law no reading keeping pointwise agreement gives the standings up to a unit on any
   class of worlds holding both (`World.UnderExchange.standing_not_read_up_to_unit_under_exchange`):
   not on the worlds meeting every premise, nor on those of them in which something is taken. The
-  first of these would hold of a premised still pair too (argued, not built); there is one pair, not
-  a family of relabellings; and what
-  conservation does fix is not stated. A leaf importing `Becoming.UnreadStandings` and
+  first of these would follow from a pair without exchange too (argued, not built); there is one
+  pair, not a family of relabellings; and what conservation does fix is not stated. A leaf importing `Becoming.UnreadStandings` and
   `Becoming.Premises`.
 * `Becoming.Junctures` (L1): where a configuration can still be had again and where it is lost.
   A juncture for `s` has a step after which `s` can still be had and one after which it cannot.

@@ -60,7 +60,7 @@ every relation a World carries.
   both. The two used here are still worlds on two relata. `Becoming.UnreadUnderExchange` applies the
   same law to two worlds that meet every premise and in which something is taken, so a reading up to a
   unit is ruled out on any class holding those; on a class holding neither pair it is not ruled
-  out. The freedom the model leaves is more than the unit. What conservation's equation does fix of
+  out here. The freedom the model leaves is more than the unit. What conservation's equation does fix of
   the standings in worlds with exchange is not stated here.
 * **Balance does not need the unit.** A world at a finer unit balances exactly where it does
   (`atFinerUnit_balanced_iff`). So one thing the model leaves free, the unit, is not what balance

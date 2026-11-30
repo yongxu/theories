@@ -27,10 +27,16 @@ required or needed. What is taken enters no standing: the exchange is a one-way 
 
 Each meets every premise (`linear_premised`, `squared_premised`): activity needing support,
 balance, only active relata giving, only active relata taking and only from what they draw on,
-dissipation, embodiment, a census and bounded transmission. Activity needing support, bounded
-transmission, only active relata giving and dissipation hold because nothing is required or given;
-balance, only active relata taking, embodiment and the census bind. In each something is taken
-across the first step (`linear_takes`, `squared_takes`).
+dissipation, embodiment, a census and bounded transmission. In the sense of
+`World.Premise.Binds` (a premise binds where something meets its condition), three bind in these
+worlds and five do not. Balance binds, and is the one premise met by arithmetic: the takes are
+chosen so that conservation holds. Only active relata taking binds, met by the formation being
+active and drawing on the condition. Dissipation binds, the formation taking from a closed family,
+and holds whatever is taken, since nothing is given. Activity needing support, only active relata
+giving and bounded transmission hold vacuously, since nothing is required or given. Embodiment
+holds because each relatum is active exactly while it stands, and the census because there are two
+relata; neither binds, since nothing arises and the world is finite. In each world something is
+taken across the first step (`linear_takes`, `squared_takes`).
 
 **They agree on every selected relation** (`squared_agree`): conservation's step, activity,
 standing, presence, requiring, drawing, a need met, giving, taking, falling and the order of
@@ -49,10 +55,11 @@ times what it reads. It is a call of `World.not_read_up_to_unit_of_pair`, the la
 1, 4 across two steps. The worlds meeting
 every premise are such a class (`not_read_on_premised_worlds`), and so are those of them in which
 something is taken (`not_read_on_premised_worlds_with_taking`). The still pair of
-`Becoming.UnreadStandings` fails embodiment and is in neither. A still pair whose relata are active
-exactly while they stand would, by a reading of the eight definitions not built here, meet every
-premise too, so the first of these two results need not rest on exchange. What needs exchange is
-the second, and the general statement for a class that excludes still worlds.
+`Becoming.UnreadStandings` fails embodiment and is in neither. A pair like it, with standings 1, 2
+and 1, 4 at every step and nothing taken or given, but with each relatum active exactly while it
+stands, would meet every premise too (argued from the eight definitions, not built here), so the
+first of these two results need not rest on exchange. The second's class requires something taken,
+so of the pairs considered only one with taking, such as this one, reaches it.
 
 **A remark, not a theorem.** In `linear` the two takes are equal and in `squared` they are not
 (`linear_equal_takes`, `squared_unequal_takes`), and the two worlds agree on the selection. No

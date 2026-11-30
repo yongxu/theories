@@ -36,17 +36,22 @@
     }
   },
   "seconds": {
-    "Becoming.UnreadStandings": 0.938,
-    "BecomingUnreadStandingsAxiomAudit": 0.549,
-    "BecomingUnreadStandingsSignatures": 0.559,
-    "Becoming.UnreadUnderExchange": 0.721,
-    "BecomingUnreadUnderExchangeAxiomAudit": 0.541,
-    "BecomingUnreadUnderExchangeSignatures": 0.717,
-    "Becoming.ScaleTypes": 0.972,
-    "BecomingScaleTypesAxiomAudit": 0.565,
-    "BecomingScaleTypesSignatures": 0.841,
-    "Becoming.UnreadStandings.PreludeOnly": 0.813,
-    "Becoming.UnreadUnderExchange.PreludeOnly": 0.615,
-    "Becoming.ScaleTypes.PreludeOnly": 1.108
+    "Becoming.UnreadStandings": 0.586,
+    "BecomingUnreadStandingsAxiomAudit": 0.373,
+    "BecomingUnreadStandingsSignatures": 0.409,
+    "Becoming.UnreadUnderExchange": 0.496,
+    "BecomingUnreadUnderExchangeAxiomAudit": 0.321,
+    "BecomingUnreadUnderExchangeSignatures": 0.447,
+    "Becoming.ScaleTypes": 0.635,
+    "BecomingScaleTypesAxiomAudit": 0.334,
+    "BecomingScaleTypesSignatures": 0.372,
+    "Becoming.UnreadStandings.PreludeOnly": 0.462,
+    "Becoming.UnreadUnderExchange.PreludeOnly": 0.36,
+    "Becoming.ScaleTypes.PreludeOnly": 0.475
+  },
+  "source_sha256": {
+    "UnreadStandings": "952b984a88fa43cd8b70899071785465bef50fe596dbdd82c3f80a6165bd8d81",
+    "UnreadUnderExchange": "4e3b5d31dd55d769b256ce3a5810e41a093bcbe0c2978041284dbcf311af0854",
+    "ScaleTypes": "a0ab33a103dbc2423f5b789fd557d5305d73d4dc347b4d894d2fb2f17f2783d0"
   }
 }
