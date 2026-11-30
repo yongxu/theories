@@ -198,7 +198,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "1bb99dcfb2331b71becd4b45c7a7b0c65c89232e5c208baed410dc08c3b8db54",
+      "sha256": "c257ec3d7f629b2ceda57cc2e988c6506fc44115ce67a74dd08d78febdffa6dc",
       "declarations": [
         "Becoming.WhatLasts.predecessorsWithin_of_fed",
         "Becoming.WhatLasts.unfed_or_renewed",
@@ -219,7 +219,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
       "role": "proof",
-      "sha256": "84cd77901db85e0ddf96fe6ccda145851dd0544f720200bdffec6bc9cd07bc9a",
+      "sha256": "3c5088d5c3868c128700b86fd4cc6aa3364094b12a65c342d5e43db34a53b479",
       "declarations": [
         "Becoming.FiniteCycles.returns_in_time"
       ]

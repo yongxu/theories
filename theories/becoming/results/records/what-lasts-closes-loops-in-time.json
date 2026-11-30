@@ -60,6 +60,25 @@
         "Becoming.WhatLasts.giver_within",
         "Becoming.WhatLasts.given_from_within_at"
       ]
+    },
+    {
+      "en": "In a list closed under feeding whose members each require, are present at and take from a balanced condition at every step of a stretch, with no capacity assumed: for any level M, every member at every step t from T+length·(M+1) through T+N is the end of, or is reached from the end of, a loop in time begun within the length·(M+1) steps before t; or some member's consumed condition is given nothing across M+1 consecutive steps of them and falls by at least M+1, having stood above M (a starting stock counts). It is the case of unfed_or_renewed on that window. Under a non-decreasing cap bounding every consumed level at each step, every member at every step t with T+length·(cap t+1) ≤ t ≤ T+N is reached from a loop in time begun within the length·(cap t+1) steps before t.",
+      "zh": "在供给下闭合的列表中，若每个成员在区间每一步都需要、在场并汲取一项平衡条件，且不假定容量：对任一水平 M，自 T+length·(M+1) 至 T+N 的每一步 t，每个成员或即一个起于 t 之前 length·(M+1) 步内的时间之环的终点，或由其终点所达及；或某成员所消耗的条件在其中连续 M+1 步间无所受，并因此至少下降 M+1，其起点高于 M（起始存量亦计）。这是 unfed_or_renewed 在该窗口上的特例。若一个不减的 cap 在每一步为每个被消耗水平设界，则在满足 T+length·(cap t+1) ≤ t ≤ T+N 的每一步 t，每个成员都由一个起于 t 之前 length·(cap t+1) 步内的时间之环所达及。",
+      "declarations": [
+        "Becoming.WhatLasts.renew_or_store",
+        "Becoming.WhatLasts.loops_in_time_under_rising_capacity"
+      ]
+    },
+    {
+      "en": "However many refills the rotation makes, no loop in time of its members, or of its wholes under any grouping onto k wholes with a head in each, closes before step n·(cap+1) for n members (k·(cap+1) for wholes); with as many refills as places (or wholes) a loop closes exactly at that step. So a stretch longer than the bound need not bring the first loop sooner.",
+      "zh": "不论轮转补给多少次，其 n 个成员的时间之环，或在任何以每个整体有首的方式映满 k 个整体的分组下其整体之环，都不在第 n·(cap+1) 步（整体为 k·(cap+1)）之前闭合；补给次数与位置数（或整体数）相同时，环恰在该步闭合。故长于此界的区间未必使第一个环更早出现。",
+      "declarations": [
+        "Becoming.WhatLasts.loops_not_sooner",
+        "Becoming.WhatLasts.whole_loops_not_sooner",
+        "Becoming.WhatLasts.loop_at_the_bound",
+        "Becoming.WhatLasts.whole_loop_at_the_bound",
+        "Becoming.FiniteCycles.within_end"
+      ]
     }
   ],
   "hypotheses": [
@@ -110,8 +129,8 @@
       "kind": "scope"
     },
     {
-      "en": "In the capacity form length·(cap+1) cannot be one step shorter at any positive number of members, and so length·w at every w ≥ 1 (argued, through keeps_of_capped); a longer stretch is not shown to have a shorter loop-free window.",
-      "zh": "容量形式中，任何正的成员数下 length·(cap+1) 都不能缩短一步，故每个 w ≥ 1 的 length·w 亦然（经 keeps_of_capped 论证）；未证明更长区间存在更短而无环的窗口。",
+      "en": "In the capacity form length·(cap+1) cannot be one step shorter at any positive number of members, and so length·w at every w ≥ 1 (argued, through keeps_of_capped); on a longer stretch the first loop need not come sooner (loops_not_sooner).",
+      "zh": "容量形式中，任何正的成员数下 length·(cap+1) 都不能缩短一步，故每个 w ≥ 1 的 length·w 亦然（经 keeps_of_capped 论证）；在更长的区间上，第一个环也未必更早（loops_not_sooner）。",
       "kind": "scope"
     },
     {
@@ -125,8 +144,8 @@
       "kind": "non-implication"
     },
     {
-      "en": "A capacity that rises across a stretch enters the bound as the largest level reached there, or on any sub-stretch as that sub-stretch's own largest (instances of loop_in_time_within_capacity; that a largest level exists is argued); where levels only rise, the window premise holds at w = 1 (argued). The every-late-step form with a window growing as the capacity rises is not shown.",
-      "zh": "在区间中上升的容量，以区间上达到的最高水平进入此界，或在任一子区间以其自身的最高水平进入（loop_in_time_within_capacity 的实例；最高水平之存在为论证）；水平只升不降时，窗口前提在 w = 1 时成立（论证）。窗口随容量上升而增长的“每个晚步”形式未证明。",
+      "en": "The two sides of renew_or_store are not shown exclusive, and which side an actual composition is on, and how fast its stores rise, is a recognition from its givings and levels, not a theorem. That loops keep closing where the capacity grows slowly is argued; no growth-rate theorem is stated.",
+      "zh": "renew_or_store 的两边未证互斥；实际组合处于哪一边、其存量上升多快，是由其给予与水平作出的认定，而非定理。容量增长缓慢处环持续闭合，为论证；未陈述增长率定理。",
       "kind": "scope"
     }
   ],
@@ -157,13 +176,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "detail": {
-        "en": "n formations round a circle, each giving cap+1 to the next one's condition at every (cap+1)-th step, all at the same steps, n−1 times in all, meet every premise of the capacity form but its length for n·(cap+1)−1 steps with no loop in time: the bound is attained at every positive number of members.",
-        "zh": "n 个形成围成一圈，每隔 cap+1 步各以 cap+1 补给下一个（同步进行），共 n−1 次，在 n·(cap+1)−1 步内满足容量形式除长度外的全部前提，且无时间之环：此界在任何正的成员数下都被取到。"
+        "en": "n formations round a circle, each giving cap+1 to the next one's condition at every (cap+1)-th step, all at the same steps, n−1 times in all, meet every premise of the capacity form but its length for n·(cap+1)−1 steps with no loop in time: the stretch cannot be one step shorter at any positive number of members. It is the case of the wholes' rotation where each whole is one member.",
+        "zh": "n 个形成围成一圈，每隔 cap+1 步各以 cap+1 补给下一个（同步进行），共 n−1 次，在 n·(cap+1)−1 步内满足容量形式除长度外的全部前提，且无时间之环：在任何正的成员数下区间都不能缩短一步。这是整体轮转中每个整体只含一个成员的特例。"
       },
       "declarations": [
         "Becoming.WhatLasts.rotation_without_loop_in_time",
+        "Becoming.WhatLasts.rotation_wholes_without_loop_in_time",
         "Becoming.WhatLasts.Rotation.premises",
-        "Becoming.WhatLasts.Rotation.link",
         "Becoming.WhatLasts.Rotation.chain",
         "Becoming.WhatLasts.Rotation.no_return",
         "Becoming.WhatLasts.Rotation.clock"
@@ -187,12 +206,12 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Scratch builds compiled Becoming.FiniteCycles and Becoming.WhatLasts, the latter extended since by rows EV21 to EV24 (126 theorems), all with empty axiom lists; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads of each row are folded in. Receipts and source bindings are left to the next train.",
-    "zh": "暂存构建已编译 Becoming.FiniteCycles 与 Becoming.WhatLasts（后者此后经 EV21 至 EV24 扩展，126 项定理），公理列表均为空；生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。各行的独立审读均已采纳。回执与源码绑定留待下一班列车。"
+    "en": "Scratch builds compiled Becoming.FiniteCycles and Becoming.WhatLasts, the latter extended since by rows EV21 to EV25 (138 theorems), all with empty axiom lists; the environment audit of their generated constants admitted only the earlier structure injEq lemmas on propext. Independent reads of each row are folded in. Receipts and source bindings are left to the next train.",
+    "zh": "暂存构建已编译 Becoming.FiniteCycles 与 Becoming.WhatLasts（后者此后经 EV21 至 EV25 扩展，138 项定理），公理列表均为空；生成常量的环境审计只放行此前已有的结构 injEq（依赖 propext）。各行的独立审读均已采纳。回执与源码绑定留待下一班列车。"
   },
   "next_delta": {
-    "en": "Whether the premises of lasting yield a bound on levels, so that a capacity or window need not be assumed; whether a stretch longer than the bound has its loops sooner; the every-late-step form for a capacity that rises. Draining or renewing is in a-composition-runs-down-or-renews-in-time.",
-    "zh": "持续的前提是否给出水平之界，使容量或窗口不必假定；长于此界的区间是否更早有环；对上升容量的“每个晚步”形式。耗尽或更新见 a-composition-runs-down-or-renews-in-time。"
+    "en": "Draining or renewing is in a-composition-runs-down-or-renews-in-time; loops of wholes are in wholes-close-loops-in-time-at-their-own-scale.",
+    "zh": "耗尽或更新见 a-composition-runs-down-or-renews-in-time；整体之环见 wholes-close-loops-in-time-at-their-own-scale。"
   },
   "correspondence": {
     "en": "To read the theorem on a living composition (the members of a metabolic network, the species of an ecosystem, the parties to an exchange) a reader must recognise discrete steps, closure under feeding, balance, each member consuming a required condition at every step, and a bounded store on each consumed condition, or more weakly that none falls by w across w steps. Then meeting these for length·w steps or longer requires a loop in time: some member's giving is followed, through later givings, by a giving to a condition that member requires, and every member is reached from such a loop; where none gives to the condition it consumes, each link runs between distinct members. Which units pass is not traced. As a reading, not a derivation, this stands beside the cycling of matter in ecosystems and hypercycles (Eigen and Schuster); the theorem has no catalysis or fitness relation. Against the reading: a composition recognised as meeting the premises through length·w steps with no such returning chain of givings would show a premise misrecognised (an outside feeder, an unbalanced flow, an unbounded store).",
@@ -273,7 +292,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean",
       "role": "proof",
-      "sha256": "1bb99dcfb2331b71becd4b45c7a7b0c65c89232e5c208baed410dc08c3b8db54",
+      "sha256": "c257ec3d7f629b2ceda57cc2e988c6506fc44115ce67a74dd08d78febdffa6dc",
       "declarations": [
         "Becoming.WhatLasts.FeedsBefore",
         "Becoming.WhatLasts.LoopInTime",
@@ -305,20 +324,27 @@
         "Becoming.WhatLasts.Growing.flow",
         "Becoming.WhatLasts.Growing.web",
         "Becoming.WhatLasts.Rotation.premises",
-        "Becoming.WhatLasts.Rotation.link",
         "Becoming.WhatLasts.Rotation.no_return",
         "Becoming.WhatLasts.given_from_within_at",
-        "Becoming.WhatLasts.giver_within"
+        "Becoming.WhatLasts.giver_within",
+        "Becoming.WhatLasts.renew_or_store",
+        "Becoming.WhatLasts.loops_in_time_under_rising_capacity",
+        "Becoming.WhatLasts.rotation_wholes_without_loop_in_time",
+        "Becoming.WhatLasts.loops_not_sooner",
+        "Becoming.WhatLasts.whole_loops_not_sooner",
+        "Becoming.WhatLasts.loop_at_the_bound",
+        "Becoming.WhatLasts.whole_loop_at_the_bound"
       ]
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FiniteCycles.lean",
       "role": "proof",
-      "sha256": "84cd77901db85e0ddf96fe6ccda145851dd0544f720200bdffec6bc9cd07bc9a",
+      "sha256": "3c5088d5c3868c128700b86fd4cc6aa3364094b12a65c342d5e43db34a53b479",
       "declarations": [
         "Becoming.FiniteCycles.PredecessorsWithin",
         "Becoming.FiniteCycles.trace_back",
-        "Becoming.FiniteCycles.returns_in_time"
+        "Becoming.FiniteCycles.returns_in_time",
+        "Becoming.FiniteCycles.within_end"
       ]
     },
     {
@@ -364,6 +390,10 @@
     {
       "en": "30 November 2026. At Ren's word \"Yeah, let's figure out all that's still open.\", row EV24 took up the four items EV23 left open: where every present giver requires the condition at a gate, a long-enough window drawn down by a kind is a certified drain by that kind, a giving by one that does not require it blocks every certificate, and without that gating a drawn-down window can be followed by the condition's return; at every number of wholes and every common size, a rotation grouped by place modulo the number of wholes attains the wholes' bound; chains of shared needs join a closed list read either way, and read forward where the linked members all give; the common feeder of a shared need gives to it, and need not be fed back; in a closed list every giver to a required condition is a member.",
       "zh": "2026年11月30日，依 Ren \"Yeah, let's figure out all that's still open.\" 之言，EV24 处理了 EV23 留下的四项：每个在场给予者都在门处需要该条件时，足够长且被某类耗下的窗口即为该类的已证实耗尽，不需要它者的一次给予即阻断一切证实，而无此门限时被耗下的窗口之后条件可以回升；在每个整体数与每个共同大小下，按位置模整体数分组的轮转取到整体之界；共享需要之链使闭合列表在双向读法下相连，链上成员都给予时亦在顺向读法下相连；共享需要的共同供给者给予该条件，且未必得到回馈；在闭合列表中，所需条件的每个给予者都是成员。"
+    },
+    {
+      "en": "30 November 2026. At Ren's word \"Yes, take them up and finish elegantly.\", row EV25 took up the four items EV24 left. Lasting does not bound the levels; it is renewal or the running down of a store: for any level M, at each late step a loop in time begun within the length·(M+1) steps before closes, or some consumed condition is given nothing across M+1 consecutive steps of them and falls by at least M+1, a starting stock counting. Under a non-decreasing capacity the window at each step is set by the capacity there. For every grouping onto nonempty wholes the wholes' stretch cannot be one step shorter, no loop closes before the bound however many refills are made, and with as many refills as wholes the first loop closes exactly at it; the members' theorems are the case of one member per whole. Joining read forward is bracketed by a sufficient condition (linked members both give) and a necessary one (in a closed list with two distinct members, every member feeds another and is fed by another), which two pairs sharing one need show is not sufficient.",
+      "zh": "2026年11月30日，依 Ren \"Yes, take them up and finish elegantly.\" 之言，EV25 处理了 EV24 留下的四项。持续并不为水平设界；它或是更新，或是消耗存量：对任一水平 M，在每个晚步，或有起于此前 length·(M+1) 步内的时间之环闭合，或某被消耗条件在其中连续 M+1 步间无所受、至少下降 M+1（起始存量亦计）。容量不减时，每一步的窗口由该步的容量决定。对每种映满非空整体的分组，整体之区间不能缩短一步，不论补给多少次环都不在此界之前闭合，而补给次数等于整体数时第一个环恰在此界闭合；成员的定理是每个整体一个成员的特例。顺向读法下的相连由一个充分条件（相连成员都给予）与一个必要条件（在有两个不同成员的闭合列表中，每个成员都供给另一成员并受另一成员供给）夹住，共享一项需要的两对表明后者并不充分。"
     }
   ]
 }
