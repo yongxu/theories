@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T12:30:01+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "Total decoding for all held, detecting blankets with decidable regulator equality is equivalent to extending single-valued orbit readings on decidable-equality states into any world type, giving LPO. On optional natural numbers, extension into Booleans gives LLPO and into natural numbers gives LPO."
+    "en": "Asking for a total decoder of every held, detecting regulator with decidable equality on its internal and active parts is equivalent to asking that, on every state type with decidable equality, every single-valued reading of an orbit extend to a total function, and either demand gives the limited principle of omniscience, LPO (every Boolean sequence has a true term or is false at every term), and hence the lesser one, LLPO (of every Boolean sequence with at most one true term, the terms at even places are all false or the terms at odd places are all false). The decoding demand ranges over every blanketed law (internal, sensory, active and world parts stepping together, the next internal and active parts computed from the internal, sensory and active parts, the next sensory and world parts from the sensory, active and world parts) whose four part types lie in the lowest universe of types, with decidable equality on the internal and active parts, and over every sensed value o and every start x: if the law detects (two courses alike in their sensory and active parts at every step start from the same world) and the course from x holds o (its sensory part is o at every step after the start), there is a function m from regulator states, the pairs of internal and active parts, to world parts that agrees with the frozen reading, so that m(q) = e whenever, for some k, applying k times the regulator's own step with the sensed value fixed at o to the regulator's parts at step 1 gives q and the world at step 1 + k is e. The extension demand ranges over every type T in the lowest universe with decidable equality, every type E in the lowest universe, every self-map F of T, every start r and every reading w from steps to E that is single-valued on the orbit (w(j) = w(k) whenever the j-th and k-th iterates of F from r are equal): there is a function f from T to E whose value at the k-th iterate is w(k) for every k. Both demands ask only that the function exist, as a proposition. On a type T with decidable equality, with a self-map F and a start r, two constructions join the demands. First, where membership in the orbit of F from r is decided as data at every state, every single-valued reading of the orbit into any type in the lowest universe has a total decoder agreeing with it at every iterate: at a visited state it returns the reading at a visiting step found by search, and elsewhere the reading at step zero. Second, call visited states the states of T that some iterate of F from r reaches, each carrying a proof of its visit, and the visit reading the one that gives at step k the k-th iterate with k as its proof: a function from T to the visited states that agrees with the visit reading at every iterate decides, as data, at every state t whether some iterate of F from r is t, by testing whether the visited state it gives at t equals t. The direction from decoding to extension passes through a realization of every orbit as a held, detecting blanket. For every such T, F and r there is a blanketed law with a one-point internal part, a state of T as its active part, an optional state of T as its sensory part, and the visited states as its world; its next sensory part is empty when the world's state equals the active part and shows the world's state otherwise, and a sensory part that shows a state resets the active part and the world to r at the next step, while an empty one moves both one step by F. This law detects; from the start whose sensory part shows r, with active part r and world r, its course holds the empty value; and its frozen reading at that value relates a regulator state with active part a to a world e exactly when some iterate of F from r is a and e is that iterate. So a decoder of this law, read at the active part, is a function as in the second construction; it decides membership in the orbit, and the search decoder of the first construction then gives the extension. In the other direction, holding and detection make the world single-valued along the frozen orbit, so extension on the regulator states, whose equality is decidable from that of their two parts, gives the decoder. The stopping counter of a Boolean sequence s runs on optional natural numbers (the natural numbers with one added stop value): it starts at 0, moves from n to the stop if s(n) is true and to n + 1 otherwise, and stays at the stop; at each time n it is at n, or at the stop with some term of s true, and it reaches the stop exactly when some term of s is true. Applied to the counter's visit reading, the universal extension demand gives a function deciding whether the stop is visited, and so gives LPO. Fixed types already suffice for LPO and LLPO. For any type V in the lowest universe, extension of every single-valued reading of every orbit on optional natural numbers into V gives, for every Boolean sequence, every labelling of indices by V and every default value in V, a value of V that equals the label of the true index found by search whenever some term is true. So such extension into the natural numbers gives LPO (label each index by itself and test the sequence at that value), and into the Booleans gives LLPO (label by parity)."
   },
   "laws": [
     {
-      "en": "Given decidable state equality and an orbit-membership decision as data at every state, each reading w that agrees at equal iterates has a total decoder. At a visited state the decoder searches for a visiting step and returns w at that step. Elsewhere it returns w at step zero.",
+      "en": "Given decidable equality on the state type and membership in the orbit decided as data at every state, each reading w into any type in the lowest universe that agrees at equal iterates has a total decoder agreeing with it at every iterate. At a visited state the decoder searches for a visiting step and returns w at that step. Elsewhere it returns w at step zero.",
       "declarations": [
         "Becoming.InternalModelSufficiency.orbitDecoder",
         "Becoming.InternalModelSufficiency.orbitDecoder_reads",
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "en": "Suppose that for every state type with decidable equality and every world type, each single-valued orbit reading has a total extension. This implies LPO and hence LLPO. For the stopping counter, a decoder that agrees at each iterate with its visited-state reading decides whether the stopped state is reached.",
+      "en": "Suppose that for every state type in the lowest universe with decidable equality and every world type in the lowest universe, each single-valued orbit reading has a total extension. This implies LPO and hence LLPO: a function into the visited states that agrees with the visit reading at every iterate decides membership in the orbit, and for the stopping counter it decides whether the stop is reached.",
       "declarations": [
         "Becoming.InternalModelSufficiency.OrbitExtensionAt",
         "Becoming.InternalModelSufficiency.OrbitExtension",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "en": "For Option Nat states, extension of every single-valued Nat reading implies LPO. In the hit-index reading a reached stop has the index of a true bit, so testing the bit at the decoder’s value settles existence. Extension of every single-valued Bool reading gives LLPO: for a sequence with at most one true bit, the parity reading at a reached stop determines a parity on which all bits are false.",
+      "en": "With optional natural numbers as states and any type V in the lowest universe as world, extension of every single-valued reading of every orbit into V gives, for each Boolean sequence, labelling of indices by V and default in V, a value of V (in the proof, a decoder's value at the stop) that equals the label of the true index found by search whenever some term is true. With the natural numbers as worlds and each index labelled by itself, testing the sequence at that value settles existence, so extension of every single-valued reading into the natural numbers gives LPO. With the Booleans as worlds and parity as the label, for a sequence with at most one true term that value is the parity of the true term whenever there is one, so every term of the other parity is false: extension of every single-valued reading into the Booleans gives LLPO.",
       "declarations": [
         "Becoming.InternalModelSufficiency.Hit.stopped_label",
         "Becoming.InternalModelSufficiency.lpo_of_nat_orbit_extension",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "en": "Every orbit on a state type with decidable equality has a detecting blanket with a start holding from step one. Its frozen reading relates ((), a) to e exactly when some iterate is a and its visit is e. Universal total decoding of held, detecting blankets with decidable regulator equality is equivalent to universal orbit extension for decidable-equality states and arbitrary worlds. Each implies LPO and LLPO.",
+      "en": "Every orbit on a state type with decidable equality has a detecting blanket with a start from which its course holds the empty sensed value. Its frozen reading at that value relates the regulator state with active part a to a world e exactly when some iterate is a and its visit is e. The decoding demand for held, detecting blankets with decidable equality on their internal and active parts is equivalent to the extension demand on state types with decidable equality, for all world types. Each implies LPO and LLPO.",
       "declarations": [
         "Becoming.InternalModelSufficiency.OrbitBlanket.advance",
         "Becoming.InternalModelSufficiency.OrbitBlanket.law",
@@ -66,29 +66,29 @@
   ],
   "hypotheses": [
     {
-      "en": "The core uses no axioms. Each implication assumes the extension or decoding principle on its stated types."
+      "en": "No cited declaration depends on an axiom. Each implication assumes the extension or decoding demand on its stated types."
     },
     {
-      "en": "The universal orbit principle ranges over all state types in Type with decidable equality and all world types in Type. The fixed-pair principle takes the two types as given. Each reading must agree at equal iterates, and existence of its total extension is asserted in Prop."
+      "en": "The universal extension demand ranges over all state types in the lowest universe with decidable equality and all world types in the lowest universe. The extension demand at a fixed pair of types takes the two types as given. Each reading must agree at equal iterates, and existence of its total extension is asserted as a proposition."
     },
     {
-      "en": "For the decoder by search: membership in the orbit decided as data at every state."
+      "en": "For the decoder by search: decidable equality on the state type, and membership in the orbit decided as data at every state."
     },
     {
-      "en": "For the blanket form: a blanketed law with decided equality on its internal and active parts, a course holding its sensed value from step 1, and a blanket whose course fixes the world's start."
+      "en": "For the blanket form: the decoding demand ranges over all four part types in the lowest universe; a blanketed law with decidable equality on its internal and active parts, a course holding its sensed value from step 1, and a blanket whose course fixes the world's start."
     }
   ],
   "does_not_show": [
     {
-      "en": "That LPO as a proposition gives the orbit principle: the decoder branches on membership decided as data, which a disjunction in Prop does not supply; this is neither derived nor refuted.",
+      "en": "That LPO as a proposition gives the extension demand: the decoder branches on membership decided as data, which a disjunction that is only a proposition does not supply; this is neither derived nor refuted.",
       "kind": "converse"
     },
     {
-      "en": "That extension of all Boolean readings on Option Nat states implies full LPO.",
+      "en": "That extension into the Booleans of every single-valued reading of every orbit on optional natural numbers gives full LPO.",
       "kind": "converse"
     },
     {
-      "en": "An equivalence of universal orbit extension with LPO, LLPO, or a classical choice principle.",
+      "en": "An equivalence of the extension demand with LPO, LLPO, or a classical choice principle.",
       "kind": "correspondence"
     }
   ],
@@ -102,10 +102,10 @@
     "decidability"
   ],
   "validation_scope": {
-    "en": "The final guarded scratch build of the Init-only module reported 27 theorems, 41 audited declarations, no warnings and empty axiom reports. The independent AI reader gave a statement review and a confirmation review, then checked the final Nat-world revision while drafting the records. The receipt is for the module build. It does not certify a full core run, gate or human review."
+    "en": "Every cited theorem is in its module's passed core receipt, bound by source hash: InternalModelSufficiency and the eight other core modules whose declarations this record cites (InternalModel, RequisiteVariety, Blanket, Onward, Change, Likeness, Flow and Recurrence) stand in that receipt at their current bytes, and the run holds core modules to the prelude only, with an empty axiom report for every authored declaration. The module holds 27 theorems and 14 definitions; before that run, the lane's final guarded scratch build of the module reported 27 theorems and 41 audited declarations, no warnings and empty axiom reports. An independent AI reader gave a statement review and a confirmation review, then checked the final Nat-world revision while drafting the records, and the implementer checked the drafts against the final source. The first AI assembly read of row MP4's install found the module header's claims right, among them the equivalence, the optional-natural-number forms and the open converse from propositional LPO; the second found the row page's tellings of the LPO and LLPO forms right and checked this record's source pins (unchanged since) and its counts of 27 theorems and 41 declarations. In row MP7 this record's text, rewritten to carry the whole claim, was read against the Lean by AI readers who did not write it, whose findings were checked against the Lean and answered. No person has reviewed it."
   },
   "next_delta": {
-    "en": "Settle whether LPO gives the orbit principle, or calibrate the principle exactly, and whether Boolean worlds alone give LPO."
+    "en": "Settle whether LPO as a proposition gives the extension demand (the search decoder needs orbit membership decided as data, which a disjunction that is only a proposition does not supply), or else find the exact principle the two equivalent demands calibrate to; and settle whether extension into the Booleans on optional natural numbers alone gives full LPO."
   },
   "correspondence": {
     "en": "Reading [AI]. This is a calibration in the sense of constructive reverse mathematics (Bishop 1967, Bridges and Richman 1987, locators unverified). A listed, held, detecting regulator with decidable part equality admits a decoder by bounded search when its lists cover the required window. Requiring a total decoder for every held, detecting blanket with decidable regulator equality yields LPO through extension of single-valued orbit readings on decidable-equality state types, for all world types. In the stopping-counter construction, agreement at the visited states lets one value of the decoder settle whether a particular Boolean search succeeds. Equivalence with LPO is unresolved here."
@@ -406,6 +406,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30H, row MP4's install step 3): installed from lanes/imp2/record-draft-2.json; status recorded-checked; proofs bound to core receipt 20261130T122854.873128Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\", with the yes of rows MP2 and MP4's owner): the statement now carries every result with its premises: both demands defined in full (the blanketed law, detection, holding, the frozen reading and single-valued orbit readings; every part, state and world type in the lowest universe; decidable equality on the internal and active parts, and on the states; existence as a proposition); LPO and LLPO glossed, with LLPO stated beside LPO for each universal demand; the decoder by search under membership decided as data and decidable equality on the states; the membership decision from a decoder into the visited states that agrees with the visit reading (membershipOfDecoder), through which the forward half of the equivalence and LPO from the universal demand both pass; the orbit-blanket realization (it detects, holds the empty value from its start, and its frozen reading is exactly the orbit's visited states) and the converse through single-valuedness; the stopping counter, and the fixed-world lemma behind the natural-number and Boolean forms with its value the label of the true index found by search, as the theorem states it, with fixed types said to suffice for LPO and LLPO, each form said once. Law 1 adds that the decoder agrees at every iterate, for any world type; law 2 states the membership decision from a function into the visited states in general, then for the counter; law 3 states that fixed-world lemma as the statement does, noting that in the proof its value is a decoder's value at the stop, and says the LLPO step uses that value rather than a reached stop; law 4 names the regulator state with active part a and the held empty value. The axiom hypothesis now speaks of the cited declarations, the decoder-by-search hypothesis adds decidable equality on the state type, and the blanket hypothesis says the decoding demand ranges over all four part types. The laws, hypotheses, exclusions and next step now use the statement's words: decidable equality, the lowest universe, the decoding and extension demands, a proposition, optional natural numbers, terms, the visit reading and the stop. Scope: the stale \"The receipt is for the module build. It does not certify a full core run, gate or human review.\" replaced by the timeless binding (the module and the eight other core modules whose declarations this record cites in the passed core receipt, bound by source hash, with an empty axiom report for every authored declaration), with the recounted 27 theorems and 14 definitions; the scratch build and the independent reads kept; the implementer's check of the drafts and the two AI assembly reads added, each with what it found (the second's pin check named as of the source pins, unchanged since); row MP7's reads by AI readers added, and the closing sentence that no person has reviewed it. Next step: the two open questions kept, stated in full. AI-written."
     }
   ],
   "text_versions": []

@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "For the fold step x + h(m − x²) over the reals with h > 0, the rests are ±√m where m ≥ 0 and none where m < 0; where m > 0 and h√m < 1 runs near √m converge to it geometrically, and past the fold the run from √(−m) first falls below −√(−m) after more than 1/(h√(−m)) steps and by 2/(h√(−m)) + 1."
+    "en": "Over the reals, write f(x) = x + h(m − x²) for the fold step, with h the step length and m the margin, and call x a rest when f(x) = x. For any h and m, f has derivative 1 − 2hx at every x. For h ≠ 0, x is a rest exactly when x² = m: where m < 0 there is no rest, and where m ≥ 0 the rests are exactly √m and −√m (one rest, 0, at m = 0). For h > 0 and m > 0, the derivative 1 − 2h√m at the rest √m has absolute value below one exactly when h√m < 1, and where it does, the derivative 1 + 2h√m at the rest −√m is above one. For m ≥ 0 and any h, the step factors through each rest: f(x) − √m = (x − √m)(1 − h(x + √m)) and f(x) + √m = (x + √m)(1 − h(x − √m)). So, for m ≥ 0, one step takes every x ≠ √m with 0 < h(x + √m) < 2 strictly closer to √m; and for h > 0 and m ≥ 0, one step takes every x < √m other than −√m strictly farther from −√m, and takes the distance of every x to √m to at most (|1 − 2h√m| + h|x − √m|) times itself. For h > 0, m > 0 and h√m < 1, put c = (1 + |1 − 2h√m|)/2 and r = (1 − |1 − 2h√m|)/(2h); then for every x with |x − √m| ≤ r, 0 ≤ c < 1 and r > 0 hold, the run from x satisfies |fⁿ(x) − √m| ≤ cⁿ|x − √m| at every n, and it converges to √m. Past the fold, for h > 0 and m < 0, the run from √(−m) is at or above −√(−m) at every whole n with n · 2h(−m) ≤ 2√(−m), that is n ≤ 1/(h√(−m)), and is below −√(−m) at some whole n ≤ 2/(h√(−m)) + 1."
   },
   "laws": [
     {
@@ -28,14 +28,14 @@
       ]
     },
     {
-      "en": "For h, m > 0, the multiplier 1 − 2 h √m at √m has absolute value below one exactly when h √m < 1; where also h √m < 1, √m and −√m are rests with derivatives 1 − 2 h √m and 1 + 2 h √m, the second above one.",
+      "en": "For h, m > 0, the derivative 1 − 2 h √m at √m has absolute value below one exactly when h √m < 1; where h √m < 1, √m and −√m are rests with derivatives 1 − 2 h √m and 1 + 2 h √m, the second above one.",
       "declarations": [
         "Becoming.FoldBifurcation.fold_node_multiplier_iff",
         "Becoming.FoldBifurcation.fold_rests_stability"
       ]
     },
     {
-      "en": "The step factors through each rest: f x − √m = (x − √m)(1 − h (x + √m)) and f x + √m = (x + √m)(1 − h (x − √m)), for m ≥ 0. So each x ≠ √m with 0 < h (x + √m) < 2 is strictly closer to √m after one step, and for h > 0 each x < √m other than −√m is strictly farther from −√m.",
+      "en": "For m ≥ 0 and any h, the step factors through each rest: f x − √m = (x − √m)(1 − h (x + √m)) and f x + √m = (x + √m)(1 − h (x − √m)). So, for m ≥ 0, each x ≠ √m with 0 < h (x + √m) < 2 is strictly closer to √m after one step, and for h > 0 and m ≥ 0 each x < √m other than −√m is strictly farther from −√m.",
       "declarations": [
         "Becoming.FoldBifurcation.foldStep_sub_sqrt",
         "Becoming.FoldBifurcation.foldStep_add_sqrt",
@@ -44,14 +44,14 @@
       ]
     },
     {
-      "en": "For h, m > 0 and h √m < 1, with c = (1 + |1 − 2 h √m|) / 2 < 1 and r = (1 − |1 − 2 h √m|) / (2 h) > 0, every run from within r of √m has |fⁿ x − √m| ≤ cⁿ |x − √m| at every n and converges to √m.",
+      "en": "For h > 0 and m ≥ 0, one step takes the distance of every x to √m to at most (|1 − 2 h √m| + h |x − √m|) times itself. For h, m > 0 and h √m < 1, with c = (1 + |1 − 2 h √m|) / 2 and r = (1 − |1 − 2 h √m|) / (2 h), for every x with |x − √m| ≤ r, 0 ≤ c < 1 and r > 0 hold and the run from x has |fⁿ x − √m| ≤ cⁿ |x − √m| at every n and converges to √m. The facts on c and r are stated with each such start; the proof derives them from h > 0, m > 0 and h √m < 1 alone, through |1 − 2 h √m| < 1.",
       "declarations": [
         "Becoming.FoldBifurcation.fold_node_step_bound",
         "Becoming.FoldBifurcation.fold_node_attracts"
       ]
     },
     {
-      "en": "For h > 0 and m < 0, the run from √(−m) is at or above −√(−m) at every n with n · 2 h (−m) ≤ 2 √(−m), that is n ≤ 1 / (h √(−m)), and below it at some n ≤ 2 / (h √(−m)) + 1: on that window each step falls by at least h (−m) and at most 2 h (−m).",
+      "en": "For h > 0 and m < 0, the run from √(−m) is at or above −√(−m) at every n with n · 2 h (−m) ≤ 2 √(−m), that is n ≤ 1 / (h √(−m)), and below it at some n ≤ 2 / (h √(−m)) + 1. The proofs rest on each step's fall: at least h (−m), and at most 2 h (−m) while the run lies between −√(−m) and √(−m).",
       "declarations": [
         "Becoming.FoldBifurcation.fold_bottleneck",
         "Becoming.FoldBifurcation.fold_bottleneck_exits"
@@ -105,13 +105,13 @@
     "names-provisional"
   ],
   "validation_scope": {
-    "en": "A single-file compile under Lean 4.30.0-rc2 with the pinned Mathlib, through the queue, exits 0 with no messages, and axiom prints on a scratch copy show only propext, Classical.choice and Quot.sound for each of the 15 theorems. Two reads by models that did not write it read the file in full; the convergence laws were added after the second, and a confirming read found nothing unhandled. The warning package's build and receipt are bound at landing. Bound at landing to the package receipt `20261130T074538.974100Z`."
+    "en": "Every cited theorem is in the module's periphery receipt, bound by source hash: its status is passed, and its run compiled the module under Lean 4.30.0-rc2 with the pinned Mathlib against the core modules and SlowingDown that it imports, kernel-checked it, and audited each of the module's 15 theorems as using only propext, Classical.choice and Quot.sound. Before that run, a single-file compile through the queue exited 0 with no messages, and axiom prints on a scratch copy showed the same three axioms for each of the 15 theorems. The whole file was read twice by AI readers that did not write the module; the convergence laws were added after the second read, and a confirming read by an AI reader found nothing unhandled. In row MP7 this record's text was read against the Lean by an AI reader who did not write it, and its findings were checked against the Lean. No person has reviewed it."
   },
   "next_delta": {
-    "en": "A basin of √m beyond the explicit radius, a bound on the linearization's error near the fold that carries the stationary statistics to the nonlinear runs, and the passage under a margin that moves."
+    "en": "A basin of √m beyond the explicit radius r; the passage time's constant; a bound on the linearization's error near the fold that carries the stationary statistics to the nonlinear runs; the passage under a margin that moves; and the derivative law at every point moved into SlowingDown, so that its derivative at √m becomes a case by proof rather than by reading."
   },
   "correspondence": {
-    "en": "The saddle-node (fold) bifurcation: a stable and an unstable fixed point approach as the parameter falls to its critical value, meet and vanish, and just past it a run lingers in a bottleneck whose passage time grows as the inverse square root of the distance past the fold (Guckenheimer and Holmes, Nonlinear Oscillations, Dynamical Systems and Bifurcations of Vector Fields, 1983; Strogatz, Nonlinear Dynamics and Chaos, 1994; Kuznetsov, Elements of Applied Bifurcation Theory, 1995, 2nd edition 1998). Here the map x + h (m − x²), the Euler step of x′ = m − x², is a chosen model: its rests and multipliers are exact, convergence near the node has an explicit rate and radius, and the passage from √(−m) to below −√(−m) is bounded below by 1/(h√(−m)) and above by 2/(h√(−m)) + 1, without its constant. Sources from the AI's knowledge; locators unverified."
+    "en": "The saddle-node (fold) bifurcation: a stable and an unstable fixed point approach as the parameter falls to its critical value, meet and vanish, and just past it a run lingers in a bottleneck whose passage time grows as the inverse square root of the distance past the fold (Guckenheimer and Holmes, Nonlinear Oscillations, Dynamical Systems and Bifurcations of Vector Fields, 1983; Strogatz, Nonlinear Dynamics and Chaos, 1994; Kuznetsov, Elements of Applied Bifurcation Theory, 1995, 2nd edition 1998). Here the map x + h (m − x²), the Euler step of x′ = m − x², is a chosen model: its rests (the fixed points) and the derivatives at them (the multipliers) are exact, convergence near √m has an explicit rate and radius, and the passage from √(−m) to below −√(−m) is bounded below by 1/(h√(−m)) and above by 2/(h√(−m)) + 1, without its constant. Sources from the AI's knowledge; locators unverified."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean",
   "aliases": [
@@ -191,6 +191,9 @@
     },
     {
       "en": "30 November 2026 (train TR-30C, row MP's install step 3): installed from lanes/bifurcation/record-draft.json; status recorded-checked; proofs bound to core receipt 20261130T073411.538725Z. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement now carries every theorem of the module with its premises: the derivative 1 − 2hx at every point, for any h and m; the rest laws under h ≠ 0 in place of h > 0; the iff for the derivative at √m and the two rests' derivatives (h > 0, m > 0, h√m < 1); the two factorizations (m ≥ 0) and the one-step laws with theirs (m ≥ 0, 0 < h(x + √m) < 2 and x ≠ √m; h > 0, m ≥ 0, x < √m and x ≠ −√m); the one-step contraction bound (h > 0, m ≥ 0); the explicit c and r, with 0 ≤ c < 1, r > 0 and the bound cⁿ|x − √m| on the convergence stated for each start |x − √m| ≤ r, as the theorem states them; and the bottleneck's window n · 2h(−m) ≤ 2√(−m). Law 3 says derivative where it said multiplier; law 4 now names m ≥ 0 on both its one-step laws; law 5 states the one-step contraction bound it cites, adds 0 ≤ c, names the start |x − √m| ≤ r and states the facts on c and r with it, as the theorem does; law 6 tells the bounds on each step's fall as what the proofs rest on, the upper one while the run lies between −√(−m) and √(−m). The correspondence names the rests and the derivatives at them as the fixed points and the multipliers, and says √m for the node. The scope reads the periphery receipt (passed, bound by source hash, the standard three axioms for each of the 15 theorems) in place of the landing note, says the reads were by AI readers, adds this pass's read and ends that no person has reviewed it; the next step names the radius r and adds the passage constant and the derivative law's move into SlowingDown. AI-written."
     }
   ],
   "text_versions": []

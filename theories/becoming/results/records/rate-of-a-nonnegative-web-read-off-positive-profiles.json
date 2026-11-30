@@ -7,13 +7,13 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-30T07:43:17+00:00",
+  "reviewed_at_utc": "2026-11-30T15:50:57+00:00",
   "statement": {
-    "en": "The rate of a nonnegative real square matrix lies between any bounds within which it carries a positive profile, is the eigenvalue of every positive eigenvector, bounds every complex eigenvalue's modulus, and is below one exactly where some positive profile or weighting strictly falls."
+    "en": "For a real square matrix M over a finite, nonempty index set with decidable equality, acting by the step x ↦ Mx on real profiles over that set with the sup norm, let the rate be the infimum over k ≥ 1 of the k-th root of the operator norm of M^k; such an M with nonnegative entries, read as its step, is a nonnegative web. Where M has nonnegative entries, the rate lies between lo and hi wherever a profile v with every entry positive has lo·v_i ≤ (Mv)_i ≤ hi·v_i for every i; the upper half needs only (Mv)_i ≤ hi·v_i at such a v, and the lower half holds for every real lo and every nonnegative nonzero profile v with lo·v_i ≤ (Mv)_i for every i. So the eigenvalue of every nonnegative nonzero real eigenvector of a nonnegative M is at most its rate, and the rate lies between the least and the greatest row sum. The rate of a nonnegative M is the eigenvalue ρ of every real eigenvector of M with every entry positive; at such an eigenvector the operator norms of the powers of M tend to zero exactly where ρ < 1. Where M is nonnegative and some nonnegative nonzero profile v has lo·v_i ≤ (Mv)_i for every i with lo > 1, the operator norms of the powers of M exceed every bound. For a nonnegative M the rate is below one exactly where some profile v with every entry positive strictly falls, (Mv)_i < v_i for every i, and exactly where some weighting w with every entry positive strictly falls, Σ_i w_i·M_ij < w_j for every j; such a weighting keeps its sublevels by the sublevel law. The sublevel law: for a nonnegative M and any real weighting w whose weighted column sums are at most its weights, Σ_i w_i·M_ij ≤ w_j for every j, the matrix read as a Willems component on nonnegative profiles (step x ↦ Mx, storage the weighted total Σ_i w_i·x_i, supply zero) keeps every sublevel of the storage: from a nonnegative profile whose weighted total is at most R, every profile reached in any number of steps has weighted total at most R. For every real square M, the operator norm of its step is at most a number b ≥ 0 exactly where every row's sum of absolute entries is at most b; every complex μ for which M, read over the complex numbers, carries some nonzero complex profile z to μz has modulus at most the rate, and so at most ρ where M is nonnegative with a real eigenvector at ρ with every entry positive; and the transpose of M has the rate of M. Where 0 ≤ M_ij ≤ N_ij for all i and j, the rate of M is at most the rate of N. A matrix with every entry positive has an eigenvector with every entry positive at a positive eigenvalue. A matrix M with nonnegative entries some power M^k of which, with k ≥ 1, has every entry positive (a primitive matrix) has a positive rate, and the rate, its Perron root, is the eigenvalue of an eigenvector of M with every entry positive. Where M is nonnegative and some power M^k has every entry positive, k any natural number with zero included (at k = 1, a matrix with every entry positive), every nonnegative nonzero eigenvector of M has the eigenvalue of any eigenvector of M with every entry positive and is a positive multiple of it. As checks, the matrix with rows (0, 2) and (1, 1) has rate 2, the matrix with rows (1/2, 1/4) and (1/4, 1/2) rate 3/4, and the matrix with rows (2, 1) and (1, 1) rate (3 + √5)/2. The row-sum norm law, the general complex eigenvalue bound, monotonicity and the sublevel law hold on an empty index set too, and the row-sum norm law, the sublevel law and existence for a matrix with every entry positive hold without decidable equality."
   },
   "laws": [
     {
-      "en": "For a real square matrix with nonnegative entries, acting on profiles with the sup norm, where a positive profile v has lo·v ≤ Mv ≤ hi·v entrywise, the rate lies between lo and hi. The lower half holds for every nonnegative nonzero profile and every lo, so no nonnegative nonzero eigenvector has an eigenvalue above the rate; the least and greatest row sums bound the rate.",
+      "en": "For a real square matrix with nonnegative entries on a nonempty finite index set, acting on profiles with the sup norm, where a profile v with every entry positive has lo·v ≤ Mv ≤ hi·v entrywise, the rate lies between lo and hi. The lower half holds for every nonnegative nonzero profile and every real lo, so no nonnegative nonzero eigenvector has an eigenvalue above the rate; the least and greatest row sums bound the rate.",
       "declarations": [
         "Becoming.Representation.Perron.step",
         "Becoming.Representation.Perron.step_pow",
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "en": "The rate is the eigenvalue of every positive eigenvector. With it the powers' norms tend to zero exactly where that eigenvalue is below one, and where a nonnegative nonzero profile grows by a factor above one the powers' norms exceed every bound.",
+      "en": "For a nonnegative matrix on a nonempty index set, the rate is the eigenvalue of every eigenvector with every entry positive. With it the operator norms of the powers tend to zero exactly where that eigenvalue is below one, and where a nonnegative nonzero profile grows by a factor above one the operator norms of the powers exceed every bound.",
       "declarations": [
         "Becoming.Representation.Perron.rate_eq_of_eigen",
         "Becoming.Representation.Perron.vanishes_iff_eigen",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "en": "The rate is below one exactly where some positive profile strictly falls, Mv < v entrywise, and exactly where some positive weighting w strictly falls, the sum over i of w_i M_ij below w_j for every j. For every real square matrix the transpose has the same rate.",
+      "en": "For a nonnegative matrix on a nonempty index set, the rate is below one exactly where some profile v with every entry positive strictly falls, Mv < v entrywise, and exactly where some weighting w with every entry positive strictly falls, the sum over i of w_i M_ij below w_j for every j. For every real square matrix on a nonempty index set the transpose has the same rate.",
       "declarations": [
         "Becoming.Representation.Perron.rate_lt_one_iff_profile",
         "Becoming.Representation.Perron.rate_lt_one_iff_transpose",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "en": "A weighting whose weighted column sums are at most its weights is a storage of the web read as a Willems component on nonnegative profiles with supply zero, so every state within a sublevel of the weighted total lies in that sublevel's viability kernel: no course of the web from it leaves the sublevel. Below rate one a strictly falling positive storage exists.",
+      "en": "For a nonnegative matrix on any finite index set, a real weighting whose weighted column sums are at most its weights is a storage of the matrix read as a Willems component on nonnegative profiles with supply zero, so every nonnegative profile within a sublevel of the weighted total lies in that sublevel's viability kernel: no course of the step from it leaves the sublevel. Below rate one, on a nonempty index set, such a storage exists whose weighting has every entry positive and strictly falls.",
       "declarations": [
         "Becoming.Representation.Perron.Profiles",
         "Becoming.Representation.Perron.weighted_le",
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "en": "For every real square matrix the step's operator norm is at most b ≥ 0 exactly where every absolute row sum is, and every complex eigenvalue has modulus at most the rate. So where a nonnegative matrix has a positive eigenvector at ρ, the rate is ρ and bounds every complex eigenvalue's modulus. Between nonnegative matrices the rate is monotone in the entries.",
+      "en": "For every real square matrix the step's operator norm is at most b ≥ 0 exactly where every row's sum of absolute entries is, and every complex eigenvalue, at a nonzero complex eigenvector, has modulus at most the rate. So where a nonnegative matrix on a nonempty index set has an eigenvector with every entry positive at ρ, the rate is ρ and bounds every complex eigenvalue's modulus. Where 0 ≤ M ≤ N entrywise, the rate of M is at most the rate of N.",
       "declarations": [
         "Becoming.Representation.Perron.abs_rowsum_le",
         "Becoming.Representation.Perron.norm_step_le_iff",
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "en": "A matrix with positive entries has a positive eigenvector at a positive eigenvalue, and every nonnegative nonzero eigenvector has that eigenvalue and is a positive multiple of it. The same holds of a nonnegative matrix some positive power of which has positive entries, and its rate is that eigenvalue.",
+      "en": "On a nonempty index set, a matrix with every entry positive has an eigenvector with every entry positive at a positive eigenvalue, and every nonnegative nonzero eigenvector has that eigenvalue and is a positive multiple of it. The same holds of a primitive matrix, a nonnegative one some power M^k of which, k ≥ 1, has every entry positive, and its rate is that eigenvalue; the uniqueness half needs only some power M^k with every entry positive, k = 0 included.",
       "declarations": [
         "Becoming.Representation.Perron.exists_pos_eigen_of_pos",
         "Becoming.Representation.Perron.pos_eigen_unique",
@@ -85,31 +85,31 @@
   ],
   "hypotheses": [
     {
-      "en": "A finite index type with decidable equality, nonempty where a profile or a Perron law needs it. A real square matrix acts on profiles from the index to the reals with the sup norm as a continuous linear map; its rate is the least k-th root of its k-th power's norm, in the normed ring of such maps."
+      "en": "A finite index set, with decidable equality for every law but the row-sum norm law, the sublevel law and existence for a matrix with every entry positive, and nonempty for every law but the row-sum norm law, the general complex eigenvalue bound, monotonicity and the sublevel law. A real square matrix acts on profiles from the index set to the reals with the sup norm as a continuous linear map; its rate is the infimum over k ≥ 1 of the k-th root of its k-th power's operator norm, in the normed ring of such maps."
     },
     {
-      "en": "The profile, eigenvector, storage and monotonicity laws take nonnegative entries; the norm law, the transpose law and the complex eigenvalue bound hold for every real square matrix."
+      "en": "The profile, eigenvector, sublevel and monotonicity laws take nonnegative entries; the row-sum norm law, the transpose law and the general complex eigenvalue bound hold for every real square matrix."
     },
     {
-      "en": "Perron's laws take positive entries, or nonnegative entries with some positive power whose entries are positive; the existence proof uses compactness of the simplex. Lean's three standard axioms are used on this side."
+      "en": "Perron's laws take a matrix with every entry positive, or a primitive one: nonnegative entries and some power M^k, k ≥ 1, with every entry positive (for uniqueness, some power M^k with every entry positive, k = 0 included); the existence proof uses compactness of the simplex. Lean's three standard axioms are used on this side."
     },
     {
-      "en": "The storage reads the web as a Willems component on nonnegative profiles, its storage the weighted total and its supply zero, for a weighting whose weighted column sums are at most its weights."
+      "en": "The sublevel law reads the matrix as a Willems component on nonnegative profiles, its storage the weighted total and its supply zero, for a weighting whose weighted column sums are at most its weights."
     }
   ],
   "does_not_show": [
     {
-      "en": "A positive power with positive entries does not give a positive eigenvector at a positive eigenvalue without nonnegative entries: the 1×1 matrix −1 has a positive square.",
+      "en": "A power M^k with k ≥ 1 and every entry positive does not give an eigenvector with every entry positive at a positive eigenvalue without nonnegative entries: the 1×1 matrix −1 has a square with every entry positive.",
       "kind": "non-implication",
       "witness": "Becoming.Representation.Perron.primitive_needs_nonneg"
     },
     {
-      "en": "A positive zero-th power does not give it: the 1×1 zero matrix's zero-th power is positive, and it has no positive eigenvector at a positive eigenvalue.",
+      "en": "A zeroth power with every entry positive does not give it: the 1×1 zero matrix's zeroth power has every entry positive, and it has no eigenvector with every entry positive at a positive eigenvalue.",
       "kind": "non-implication",
       "witness": "Becoming.Representation.Perron.primitive_needs_positive_power"
     },
     {
-      "en": "The simplicity of the Perron root and its strict dominance over the other eigenvalues of a primitive web are not stated here; only that every complex eigenvalue's modulus is at most the rate. In part in the record every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root: strict dominance for a nonnegative matrix with a positive power, and, for a matrix with positive entries, a gap below the root and a generalized eigenspace at the root that is one line. Simplicity as a root of the characteristic polynomial, and the irreducible but imprimitive case, are not shown there either.",
+      "en": "The simplicity of the Perron root and its strict dominance over the other eigenvalues of a primitive matrix are not stated here; only that every complex eigenvalue's modulus is at most the rate. In part in three other records. The record every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root (row MP2) states strict dominance for a primitive matrix, and, for a matrix with every entry positive, a gap below the root and a generalized eigenspace at the root that is one line. The record every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step (row MP4) states that generalized eigenspace as one line for a primitive matrix. For an irreducible matrix, imprimitive ones included, row MP6 has built the peripheral spectrum, in the record irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one: the eigenvalues of modulus the rate are the rate times the roots of unity of the matrix's period, and the matrix is primitive exactly at period one; it also states, for every irreducible matrix on a nonempty index set, that the generalized eigenspace at the rate is one line. Simplicity as a root of the characteristic polynomial is shown in none of the three.",
       "kind": "scope",
       "witness": "Becoming.Representation.Perron.eigen_abs_le_rate"
     },
@@ -119,16 +119,16 @@
       "witness": "Becoming.Representation.Perron.eigen_le_rate"
     },
     {
-      "en": "That the rate is the largest eigenvalue modulus of a matrix with no positive eigenvector, Gelfand's formula, is not stated here.",
+      "en": "That the rate is the largest eigenvalue modulus of a matrix having no eigenvector with every entry positive, Gelfand's formula, is not stated here.",
       "kind": "scope"
     },
     {
-      "en": "Strict monotonicity of the rate in the entries is not stated; the settling of proportions under a primitive web is not stated here. In part in the same record: for a matrix with positive entries the proportions settle at a geometric rate; for a primitive web whose entries are not all positive, settling is not stated there.",
+      "en": "Strict monotonicity of the rate in the entries is not stated; the settling of proportions is not stated here. It is stated, for a matrix with every entry positive and for a primitive matrix, in two other records. For a matrix with every entry positive, the proportions settle at a geometric rate (record every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root, row MP2). For a primitive M on n kinds, with v and w eigenvectors of M and of its transpose at the rate ρ with every entry positive, and δ > 0 the least entry of the matrix (M^k)_ij·v_j/(ρ^k·v_i), each (M^t x)_i/(ρ^t v_i) of a real profile x tends to (w·x)/(w·v) within (1 − nδ)^⌊t/k⌋ times the spread of x/v (record every-kind-breeding-into-every-kind-in-k-steps-settles-at-every-step, row MP4).",
       "kind": "scope",
       "witness": "Becoming.Representation.Perron.rate_mono"
     },
     {
-      "en": "That an actual structured population or coupled web acts by one fixed nonnegative matrix at every step is a correspondence the theorems do not show.",
+      "en": "That an actual structured population or other coupled system acts by one fixed nonnegative matrix at every step is a correspondence the theorems do not show.",
       "kind": "correspondence"
     }
   ],
@@ -137,13 +137,13 @@
     "formal-not-empirical"
   ],
   "validation_scope": {
-    "en": "Compiled with lake env lean at the pinned toolchain through the lane queue, exit 0 with no output, at the hash bound here: 55 theorems, no sorry, axiom or private, Lean's three standard axioms allowed. Two readers who did not write it read the file before the finishing pass, which added the absolute row-sum norm law and the complex eigenvalue bound with its corollary and lemmas; those six statements await an independent read. The package receipt is bound at landing. Bound at landing to the package receipts `20261130T080451.892313Z`, `20261130T074516.722253Z`."
+    "en": "Every cited theorem is in its module's passed periphery receipt, bound by source hash: Representation.Perron at the hash bound here in representation/perron-verification.json, and Representation, whose rate laws it reads, in representation/representation-verification.json; OperationalSpace.WillemsDissipative, whose law the sublevel law calls (where the supply is at most zero on the allowed inputs, every sublevel of a storage certifies a viability kernel), is in operational-space/operational-space-verification.json (passed) and among the Perron receipt's sources, at the same source hash in both receipts, which is the hash referenced here and the hash of its current bytes. The Perron receipt lists 55 theorems in the module (a count of the file agrees), each checked by the kernel and resting on propext, Quot.sound and Classical.choice only; the file has no sorry, no axiom and no private declaration. Before placement the lane compiled the file with lake env lean at the pinned toolchain, exit 0 with no output; the bytes bound here differ from those in docstrings only. Two AI readers that did not write the file read it before the finishing pass, and a confirming read found nothing unhandled; the six statements that pass added (abs_rowsum_le, norm_step_le_iff, norm_complex_mulVec_le, complex_pow_mulVec_eigen, eigen_abs_le_rate, rate_is_spectral_radius) were read afterwards by an AI reader that did not write them, verdict ready. No person has reviewed it."
   },
   "next_delta": {
-    "en": "Identify this rate with the rate of the matrix in Mathlib's Matrix.linftyOpNormedRing and the primitivity premise with Matrix.IsPrimitive, once those modules are compiled at the pin; then the Perron root's strict dominance over the other eigenvalues of a primitive web."
+    "en": "Identify this rate with the rate of the matrix in Mathlib's Matrix.linftyOpNormedRing (Matrix.linfty_opNorm_eq_opNorm); that module is compiled at the pin, so this bridge is the next Lean step. The primitivity premise is Mathlib's Matrix.IsPrimitive (nonnegative entries and some power M^k, k > 0, with every entry positive) by Mathlib's own Matrix.isPrimitive_iff. Beyond what rows MP2, MP4 and MP6 state (the not-shown items on simplicity and dominance and on settling name their records): a nonnegative eigenvector at the rate for every nonnegative matrix (the reducible case), the rate as the largest eigenvalue modulus without an eigenvector with every entry positive (Gelfand's formula), the Perron root as a simple root of the characteristic polynomial, and strict monotonicity of the rate in the entries."
   },
   "correspondence": {
-    "en": "Perron's theorem for positive matrices (Perron 1907, Math. Ann. 64) and its extension to nonnegative ones (Frobenius 1912), here for positive and primitive matrices with the rate in place of the spectral radius. The two-sided bounds are the Collatz–Wielandt bounds (Collatz 1942; Wielandt 1950). The rate is the spectral radius by Gelfand's formula (1941), cited; here one half, every eigenvalue's modulus at most the rate, holds for every real square matrix, with equality where a nonnegative matrix has a positive eigenvector. A falling positive weighting is a linear storage in Willems's sense (Willems 1972), a linear copositive Lyapunov function of a positive system. The checks are a Leslie-type juvenile-adult step (Leslie 1945) and the golden step of Fibonacci growth. Mathlib's Matrix.IsPrimitive is the primitivity premise spelled out here. Locators unverified: from the AI's knowledge, not checked against the texts."
+    "en": "Perron's theorem for matrices with every entry positive (Perron 1907, Math. Ann. 64) and its extension to nonnegative ones (Frobenius 1912), here for matrices with every entry positive and for primitive ones, with the rate in place of the spectral radius. The two-sided bounds are the Collatz–Wielandt bounds (Collatz 1942; Wielandt 1950). The rate is the spectral radius by Gelfand's formula (1941), cited; here one half, every eigenvalue's modulus at most the rate, holds for every real square matrix, with equality where a nonnegative matrix has an eigenvector with every entry positive. A falling weighting with every entry positive is a linear storage in Willems's sense (Willems 1972), a linear copositive Lyapunov function of a positive system. The checks are a Leslie-type juvenile-adult step (Leslie 1945) and the golden step of Fibonacci growth. Mathlib's Matrix.IsPrimitive is the primitivity premise spelled out here. Locators unverified: from the AI's knowledge, not checked against the texts."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
   "aliases": [
@@ -304,6 +304,9 @@
     },
     {
       "en": "30 November 2026 (row MP2, at row MP's owner's yes): the not-shown items on the Perron root's simplicity and strict dominance, and on the settling of proportions, now say that row MP2's Representation.PerronGap answers them in part (record every-kind-breeding-into-every-kind-settles-with-a-gap-below-the-root). Nothing else in the record changed. AI-written."
+    },
+    {
+      "en": "30 November 2026 (row MP7, at Ren's word \"make claims complete\"): the statement brought to the whole claim, every result the laws name with its premises, each said once: the finite index set with decidable equality, nonempty where the Lean takes it (the old statement named neither); a nonnegative web glossed as a matrix with nonnegative entries read as its step, and a primitive matrix and its Perron root named; the two Collatz-Wielandt halves (above, any profile with every entry positive; below, any real lo and any nonnegative nonzero profile), the row-sum bounds and the eigenvalue of nonnegative nonzero eigenvectors; vanishing and runaway; the falling right and left profiles; the sublevel law for any real weighting with weighted column sums at most its weights, which a falling weighting meets; the row-sum norm law; the complex eigenvalue bound for every real square matrix (the old statement had it for nonnegative ones), and through it the bound ρ at an eigenvector with every entry positive; the transpose; monotonicity; Perron's existence for matrices with every entry positive and for primitive ones, and uniqueness for any power with every entry positive, the zeroth included, the first power giving the case of a matrix with every entry positive; and the three checks. Law 1 gained any real lo; laws 2 to 4 the nonnegative matrix; laws 1 to 6 the nonempty index set where the Lean takes it; law 4 any real weighting, nonnegative profiles in place of \"every state\", on any finite index set; law 5 the nonzero complex eigenvector and monotonicity's own premise; law 6 the general power of primitive uniqueness. Throughout the laws, hypotheses, not-shown items, next step and correspondence, a profile, eigenvector, weighting or matrix is said to have every entry positive and a power's exponent is written k ≥ 1, k > 0 or k = 0 (\"positive\" had named both), the index is an index set, and the matrix stands where \"web\" had (an actual coupled web became a coupled system). Hypothesis 1 gives the rate as an infimum (it read \"least\") and where decidable equality and nonemptiness are taken; hypotheses 1, 2 and 4 name the laws as the statement does (the sublevel law, the row-sum norm law, the general complex eigenvalue bound); hypothesis 3 the general power. The not-shown items on simplicity and dominance and on settling now also point to row MP4's record for a primitive matrix (its generalized eigenspace at the root is one line; its proportions settle within (1 − nδ)^⌊t/k⌋); the one on simplicity and dominance points to row MP6's record irreducible-web-outer-eigenvalues-are-rate-times-period-roots-positive-power-iff-period-one for the peripheral spectrum of an irreducible matrix, imprimitive ones included, so it is stated in part in three other records, and says simplicity as a root of the characteristic polynomial is shown in none of the three; the one on settling no longer limits itself to a primitive matrix and says for which matrices the two records state it. Scope and next step brought to what is true after trains TR-30C to TR-30J: the periphery receipts bound by source hash, the 55 theorems and their three axioms read from the Perron receipt, the lane's compile kept as done before placement (the bytes bound here differ from those in docstrings only), the Willems module's own receipt named, the law of it the sublevel law calls stated with its premise that the supply is at most zero, and its source hash the same in both receipts and in its current bytes, the six finishing statements read, and the scope ending that no person has reviewed it; dominance and primitive settling pointed to rows MP2 and MP4, the irreducible case to row MP6's record, the bridge to Matrix.linftyOpNormedRing, now compiled at the pin, named as the next Lean step, and the primitivity premise read as Mathlib's Matrix.IsPrimitive through Matrix.isPrimitive_iff; the pointers to rows MP2, MP4 and MP6 kept once, in the not-shown items, with row MP6's one-line generalized eigenspace at the rate for every irreducible matrix on a nonempty index set, and what stays unproved beyond these listed (the reducible case, Gelfand's formula, the Perron root as a simple root of the characteristic polynomial, strict monotonicity). AI-written."
     }
   ],
   "text_versions": []
